@@ -45,6 +45,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Can I print New Year bingo cards?", "Yes. Open the Caller and choose Print to get 6 bingo cards ready for the party."],
       ],
     },
+    "wordsearch-valentine": {
+      intro:
+        "Valentine's Day word search puzzles, free in your browser: find love words, a date night, chocolates and love notes, each letter on a candy heart. Four word lists, Easy, Medium and Hard grids and a new puzzle every game.",
+      howTo: ["Pick Easy, Medium or Hard: bigger grids hide more words in more directions.", "Drag across the letters of a word from the list (or tap its first and last letter).", "Find every word to finish the puzzle; Hint shows where a word starts."],
+      tips: ["Look for the rare letters first: a Y, a K or a double letter stands out.", "Long words like SWEETHEART are easier to spot than short ones like HUG.", "On Hard, words also run backwards and diagonally: scan in every direction."],
+      faq: [["Is the Valentine's word search free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no printing."], ["Can we play it together?", "Yes. Sit side by side and take turns finding words: one spots a word, the other drags it."]],
+    },
     "wordsearch-newyear": {
       intro:
         "New Year's word search puzzles, free in your browser: find the countdown, the confetti, the fireworks and the party food. Four word lists (New Year's Eve, fireworks, new beginnings and party food), Easy, Medium and Hard grids and a new puzzle every game.",
@@ -62,6 +69,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Is the New Year word search free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no printing."],
         ["Is it good for kids?", "Yes. Easy has a small grid with words that only run across and down."],
       ],
+    },
+    "crossword-valentine": {
+      intro:
+        "Free Valentine's Day crosswords with clues about Cupid, roses, chocolates, love letters and sweet names. Every round builds a new grid from about 40 Valentine's words, set on a lace-paper love letter. Pick Easy, Medium or Hard, tap a square and type.",
+      howTo: ["Pick Easy (5 words), Medium (8) or Hard (12).", "Tap a square to choose a word and read its clue; tap again to switch between across and down.", "Type the answer. Finish every word to solve the crossword; Hint shows one letter if you're stuck."],
+      tips: ["Start with the short words: answers like HUG or KISS give you letters for the long ones.", "Many clues are pet names and gifts: think of what goes in a card or a box of chocolates.", "Teach me points to the clue that's easiest to crack right now."],
+      faq: [["Is the Valentine's crossword free?", "Yes. It's free in your browser, with no sign-up and no download, on phones and computers."], ["Can couples solve it together?", "Yes. One reads the clues out loud and the other types, or swap after every word."], ["Do I get a new crossword each time?", "Yes. Every round picks words from the Valentine's list and builds a fresh grid."]],
     },
     "crossword-christmas": {
       intro:
@@ -460,6 +474,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["¿Puedo imprimir cartones?", "Sí. Abre el cantor y elige Imprimir para tener 6 cartones listos para la fiesta."],
       ],
     },
+    "wordsearch-valentine": {
+      intro:
+        "Sopas de letras de San Valentín gratis en el navegador: encuentra palabras de amor, una cita, bombones y detalles, cada letra en un corazón de caramelo. Cuatro listas, tableros fácil, medio y difícil y uno nuevo en cada partida.",
+      howTo: ["Elige fácil, medio o difícil: los tableros grandes esconden más palabras en más direcciones.", "Arrastra sobre las letras de una palabra de la lista (o toca la primera y la última).", "Encuéntralas todas para terminar; Pista muestra dónde empieza una palabra."],
+      tips: ["Busca primero las letras raras: una Ñ, una Z o una doble letra destacan.", "Las palabras largas como ATARDECER se ven antes que las cortas como BESO.", "En difícil las palabras también van al revés y en diagonal: mira en todas las direcciones."],
+      faq: [["¿La sopa de letras de San Valentín es gratis?", "Sí. Es gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni impresora."], ["¿Podemos jugar en pareja?", "Sí. Sentaos juntos y buscad a la vez: uno ve la palabra y el otro la marca."]],
+    },
     "wordsearch-newyear": {
       intro:
         "Sopas de letras de Año Nuevo gratis en el navegador: encuentra las campanadas, el confeti, los fuegos artificiales y la cena. Cuatro listas (Nochevieja, fuegos, año nuevo y cena), tableros fácil, medio y difícil y uno nuevo en cada partida.",
@@ -477,6 +498,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["¿La sopa de letras de Año Nuevo es gratis?", "Sí. Es gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni imprimir."],
         ["¿Sirve para niños?", "Sí. Fácil tiene un tablero pequeño con palabras solo en horizontal y vertical."],
       ],
+    },
+    "crossword-valentine": {
+      intro:
+        "Crucigramas de San Valentín gratis con pistas sobre Cupido, rosas, bombones, cartas de amor y palabras tiernas. Cada ronda arma una cuadrícula nueva con unas 40 palabras, sobre una carta de amor con encaje. Elige fácil, medio o difícil, toca una casilla y escribe.",
+      howTo: ["Elige fácil (5 palabras), medio (8) o difícil (12).", "Toca una casilla para elegir una palabra y leer su pista; toca otra vez para cambiar entre horizontal y vertical.", "Escribe la respuesta. Completa todas para resolverlo; Pista muestra una letra si te atascas."],
+      tips: ["Empieza por las cortas: respuestas como BESO o CITA te dan letras para las largas.", "Muchas pistas son regalos y palabras cariñosas: piensa en lo que va en una tarjeta.", "Enséñame señala la pista más fácil de resolver ahora."],
+      faq: [["¿El crucigrama de San Valentín es gratis?", "Sí. Es gratis en el navegador, sin registro ni descargas, en el móvil y en el ordenador."], ["¿Se puede resolver en pareja?", "Sí. Uno lee las pistas en voz alta y el otro escribe, o cambiad después de cada palabra."], ["¿Hay un crucigrama nuevo cada vez?", "Sí. Cada ronda elige palabras de la lista de San Valentín y arma una cuadrícula nueva."]],
     },
     "crossword-christmas": {
       intro:
@@ -875,6 +903,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Dá para imprimir cartelas?", "Sim. Abra o sorteador e escolha Imprimir para ter 6 cartelas prontas para a festa."],
       ],
     },
+    "wordsearch-valentine": {
+      intro:
+        "Caça-palavras do Dia dos Namorados grátis no navegador: ache palavras de amor, um encontro, docinhos e presentes, cada letra num coração de bala. Quatro listas, grades fácil, médio e difícil e uma nova a cada jogo.",
+      howTo: ["Escolha fácil, médio ou difícil: grades maiores escondem mais palavras em mais direções.", "Arraste sobre as letras de uma palavra da lista (ou toque na primeira e na última).", "Ache todas para terminar; a Dica mostra onde uma palavra começa."],
+      tips: ["Procure primeiro as letras raras: um Ç, um X ou uma letra dobrada se destacam.", "Palavras longas como BRIGADEIRO são mais fáceis de ver que as curtas como ANEL.", "No difícil as palavras também vão de trás para frente e na diagonal: olhe em todas as direções."],
+      faq: [["O caça-palavras do Dia dos Namorados é grátis?", "Sim. É grátis no navegador do celular, tablet ou computador, sem download e sem imprimir."], ["Dá para jogar a dois?", "Sim. Sentem juntos e procurem por turnos: um acha a palavra e o outro marca."]],
+    },
     "wordsearch-newyear": {
       intro:
         "Caça-palavras de Ano-Novo grátis no navegador: ache a virada, o confete, os fogos e a ceia. Quatro listas (Réveillon, fogos, Ano-Novo e ceia), grades fácil, médio e difícil e uma nova a cada jogo.",
@@ -892,6 +927,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["O caça-palavras de Ano-Novo é grátis?", "Sim. É grátis no navegador do celular, tablet ou computador, sem download e sem imprimir."],
         ["Serve para crianças?", "Sim. O fácil tem uma grade pequena com palavras só na horizontal e na vertical."],
       ],
+    },
+    "crossword-valentine": {
+      intro:
+        "Cruzadinhas do Dia dos Namorados grátis com dicas sobre Cupido, rosas, docinhos, cartas de amor e apelidos carinhosos. Cada rodada monta uma grade nova com cerca de 40 palavras, numa carta de amor com renda. Escolha fácil, médio ou difícil, toque num quadrado e digite.",
+      howTo: ["Escolha fácil (5 palavras), médio (8) ou difícil (12).", "Toque num quadrado para escolher uma palavra e ler a dica; toque de novo para trocar entre horizontal e vertical.", "Digite a resposta. Complete todas para resolver; a Dica mostra uma letra se você travar."],
+      tips: ["Comece pelas curtas: respostas como LUA ou ANEL dão letras para as longas.", "Muitas dicas são presentes e apelidos: pense no que vai num cartão.", "Me ensina aponta a dica mais fácil de resolver agora."],
+      faq: [["A cruzadinha do Dia dos Namorados é grátis?", "Sim. É grátis no navegador, sem cadastro e sem download, no celular e no computador."], ["Dá para resolver a dois?", "Sim. Um lê as dicas em voz alta e o outro digita, ou troquem a cada palavra."], ["Tem uma cruzadinha nova toda vez?", "Sim. Cada rodada escolhe palavras da lista do Dia dos Namorados e monta uma grade nova."]],
     },
     "crossword-christmas": {
       intro:
@@ -1290,6 +1332,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Kartları yazdırabilir miyim?", "Evet. Çekilişi aç ve Yazdır'ı seç: parti için 6 kart hazır."],
       ],
     },
+    "wordsearch-valentine": {
+      intro:
+        "Ücretsiz Sevgililer Günü kelime avı: aşk sözlerini, akşam yemeğini, tatlıları ve hediyeleri bul; her harf bir şeker kalbin üstünde. Dört kelime listesi, kolay, orta ve zor tablolar ve her oyunda yeni bir bulmaca.",
+      howTo: ["Kolay, orta ya da zor seç: büyük tablolar daha çok kelimeyi daha çok yöne gizler.", "Listedeki bir kelimenin harflerinin üstünden kaydır (ya da ilk ve son harfine dokun).", "Hepsini bulunca bulmaca biter; İpucu bir kelimenin nerede başladığını gösterir."],
+      tips: ["Önce seyrek harflere bak: Ğ, Ş ya da çift harf hemen göze çarpar.", "GÜNBATIMI gibi uzun kelimeler OK gibi kısa olanlardan kolay bulunur.", "Zor seviyede kelimeler tersten ve çapraz da gider: her yöne bak."],
+      faq: [["Sevgililer Günü kelime avı ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıda ücretsiz; indirme ya da yazdırma yok."], ["Birlikte oynayabilir miyiz?", "Evet. Yan yana oturup sırayla kelime bulun; biri kelimeyi görsün, öbürü işaretlesin."]],
+    },
     "wordsearch-newyear": {
       intro:
         "Tarayıcıda ücretsiz yeni yıl kelime avı: geri sayımı, konfetiyi, havai fişekleri ve sofrayı bul. Dört liste (yılbaşı gecesi, havai fişek, yeni yıl ve sofra), kolay, orta ve zor tablolar ve her oyunda yenisi.",
@@ -1307,6 +1356,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Yeni yıl kelime avı ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıda ücretsiz; indirme ya da yazdırma yok."],
         ["Çocuklar için uygun mu?", "Evet. Kolay seviyede kelimeler sadece yatay ve dikey giden küçük bir tablo var."],
       ],
+    },
+    "crossword-valentine": {
+      intro:
+        "Küpid, güller, çikolata, aşk mektupları ve tatlı sözler üzerine ücretsiz Sevgililer Günü bulmacaları. Her tur yaklaşık 40 kelimeden yeni bir bulmaca kurar, dantelli bir aşk mektubunun üstünde. Kolay, orta ya da zor seç, bir kareye dokun ve yaz.",
+      howTo: ["Kolay (5 kelime), orta (8) ya da zor (12) seç.", "Bir kelime seçmek ve ipucunu okumak için kareye dokun; yatay ile dikey arasında geçmek için tekrar dokun.", "Cevabı yaz. Hepsini doldurunca bulmaca biter; takılırsan İpucu bir harf gösterir."],
+      tips: ["Kısa kelimelerle başla: MUM ya da KALP gibi cevaplar uzunlar için harf verir.", "İpuçlarının çoğu hediyeler ve tatlı sözler: bir kartın içine ne yazılır, düşün.", "Öğret düğmesi şu an en kolay çözülecek ipucunu gösterir."],
+      faq: [["Sevgililer Günü bulmacası ücretsiz mi?", "Evet. Tarayıcıda ücretsiz; üyelik ya da indirme yok, telefonda ve bilgisayarda çalışır."], ["Sevgilimle birlikte çözebilir miyim?", "Evet. Biri ipuçlarını sesli okusun, öbürü yazsın ya da her kelimede yer değiştirin."], ["Her seferinde yeni bulmaca mı var?", "Evet. Her tur Sevgililer Günü listesinden kelime seçip yeni bir bulmaca kurar."]],
     },
     "crossword-christmas": {
       intro:
@@ -1705,6 +1761,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Peut-on imprimer des cartons ?", "Oui. Ouvrez le tirage et choisissez Imprimer : 6 cartons prêts pour la fête."],
       ],
     },
+    "wordsearch-valentine": {
+      intro:
+        "Des mots mêlés de la Saint-Valentin gratuits dans le navigateur : trouvez les mots doux, le dîner à deux, les douceurs et les cadeaux, chaque lettre sur un cœur en sucre. Quatre listes, des grilles facile, moyenne et difficile et une nouvelle à chaque partie.",
+      howTo: ["Choisissez facile, moyen ou difficile : les grandes grilles cachent plus de mots dans plus de sens.", "Glissez sur les lettres d'un mot de la liste (ou touchez sa première et sa dernière lettre).", "Trouvez-les tous pour finir ; Indice montre où un mot commence."],
+      tips: ["Cherchez d'abord les lettres rares : un Q, un Z ou une lettre double se repère vite.", "Les mots longs comme TENDRESSE se voient plus vite que les courts comme BAGUE.", "En difficile, les mots vont aussi à l'envers et en diagonale : regardez dans tous les sens."],
+      faq: [["Les mots mêlés de la Saint-Valentin sont-ils gratuits ?", "Oui. C'est gratuit dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni impression."], ["Peut-on jouer à deux ?", "Oui. Asseyez-vous côte à côte et cherchez chacun votre tour: l'un repère le mot, l'autre le trace."]],
+    },
     "wordsearch-newyear": {
       intro:
         "Mots mêlés du Nouvel An gratuits dans le navigateur : trouvez minuit, les cotillons, le feu d'artifice et le repas. Quatre listes (réveillon, feu d'artifice, nouvelle année et repas), grilles facile, moyenne et difficile, et une nouvelle à chaque partie.",
@@ -1722,6 +1785,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Les mots mêlés du Nouvel An sont-ils gratuits ?", "Oui. Gratuits dans le navigateur, sur mobile, tablette ou ordinateur, sans téléchargement ni impression."],
         ["Est-ce adapté aux enfants ?", "Oui. Facile a une petite grille avec des mots seulement à l'horizontale et à la verticale."],
       ],
+    },
+    "crossword-valentine": {
+      intro:
+        "Des mots croisés de la Saint-Valentin gratuits, avec des définitions sur Cupidon, les roses, les chocolats, les lettres d'amour et les petits noms. Chaque partie crée une grille neuve à partir d'une quarantaine de mots, sur une lettre d'amour en papier dentelle. Choisissez facile, moyen ou difficile, touchez une case et tapez.",
+      howTo: ["Choisissez facile (5 mots), moyen (8) ou difficile (12).", "Touchez une case pour choisir un mot et lire sa définition ; touchez encore pour passer de l'horizontal au vertical.", "Tapez la réponse. Remplissez tout pour finir ; Indice montre une lettre si vous bloquez."],
+      tips: ["Commencez par les mots courts : BISOU ou LUNE vous donnent des lettres pour les longs.", "Beaucoup de définitions parlent de cadeaux et de petits noms : pensez à ce qu'on écrit dans une carte.", "Apprends-moi montre la définition la plus facile à trouver maintenant."],
+      faq: [["Les mots croisés de la Saint-Valentin sont-ils gratuits ?", "Oui. C'est gratuit dans le navigateur, sans inscription ni téléchargement, sur téléphone et ordinateur."], ["Peut-on les faire à deux ?", "Oui. L'un lit les définitions à voix haute et l'autre tape, ou échangez à chaque mot."], ["Y a-t-il une nouvelle grille à chaque fois ?", "Oui. Chaque partie choisit des mots de la liste de la Saint-Valentin et crée une grille neuve."]],
     },
     "crossword-christmas": {
       intro:
@@ -2125,6 +2195,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Kann ich Bingokarten ausdrucken?", "Ja. Öffne die Ziehung und wähle Drucken: 6 Karten für die Party."],
       ],
     },
+    "wordsearch-valentine": {
+      intro:
+        "Kostenlose Valentinstag-Suchsel im Browser: finde liebe Worte, ein Date, Pralinen und kleine Geschenke, jeder Buchstabe auf einem Zuckerherz. Vier Wortlisten, leichte, mittlere und schwere Gitter und in jedem Spiel ein neues Rätsel.",
+      howTo: ["Wähle leicht, mittel oder schwer: größere Gitter verstecken mehr Wörter in mehr Richtungen.", "Zieh über die Buchstaben eines Worts aus der Liste (oder tippe auf den ersten und letzten Buchstaben).", "Finde alle Wörter, um das Rätsel zu lösen; der Tipp zeigt, wo ein Wort anfängt."],
+      tips: ["Such zuerst die seltenen Buchstaben: ein Ä, ein Ü oder ein doppelter Buchstabe fällt auf.", "Lange Wörter wie SCHOKOLADE findest du schneller als kurze wie RING.", "Auf schwer laufen Wörter auch rückwärts und schräg: schau in alle Richtungen."],
+      faq: [["Ist das Valentinstag-Suchsel kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Ausdrucken."], ["Können wir zu zweit spielen?", "Ja. Setzt euch nebeneinander und sucht abwechselnd: einer entdeckt das Wort, der andere zieht es nach."]],
+    },
     "wordsearch-newyear": {
       intro:
         "Kostenlose Silvester-Suchsel im Browser: finde Countdown, Konfetti, Raketen und das Buffet. Vier Wortlisten (Silvester, Feuerwerk, neues Jahr und Buffet), leichte, mittlere und schwere Gitter und jedes Spiel ein neues Rätsel.",
@@ -2142,6 +2219,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Ist das Silvester-Suchsel kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Ausdrucken."],
         ["Ist es für Kinder geeignet?", "Ja. Leicht hat ein kleines Gitter mit Wörtern nur waagerecht und senkrecht."],
       ],
+    },
+    "crossword-valentine": {
+      intro:
+        "Kostenlose Valentinstag-Kreuzworträtsel mit Fragen zu Amor, Rosen, Pralinen, Liebesbriefen und Kosenamen. Jede Runde baut aus rund 40 Wörtern ein neues Gitter, auf einem Liebesbrief aus Spitzenpapier. Wähle leicht, mittel oder schwer, tippe auf ein Feld und schreib los.",
+      howTo: ["Wähle leicht (5 Wörter), mittel (8) oder schwer (12).", "Tippe auf ein Feld, um ein Wort und seine Frage zu sehen; tippe noch einmal, um zwischen waagerecht und senkrecht zu wechseln.", "Gib die Antwort ein. Füll alle Wörter aus, um das Rätsel zu lösen; der Tipp zeigt einen Buchstaben."],
+      tips: ["Fang mit den kurzen Wörtern an: KUSS oder HERZ geben dir Buchstaben für die langen.", "Viele Fragen drehen sich um Geschenke und Kosenamen: denk an das, was in einer Karte steht.", "Zeig's mir zeigt die Frage, die gerade am leichtesten zu lösen ist."],
+      faq: [["Ist das Valentinstag-Kreuzworträtsel kostenlos?", "Ja. Es ist kostenlos im Browser, ohne Anmeldung und ohne Download, auf Handy und Computer."], ["Können Paare es zusammen lösen?", "Ja. Einer liest die Fragen vor und der andere tippt, oder ihr wechselt nach jedem Wort."], ["Gibt es jedes Mal ein neues Rätsel?", "Ja. Jede Runde wählt Wörter aus der Valentinstag-Liste und baut ein neues Gitter."]],
     },
     "crossword-christmas": {
       intro:
@@ -2540,6 +2624,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Posso stampare le cartelle?", "Sì. Apri il tabellone e scegli Stampa: 6 cartelle pronte per la festa."],
       ],
     },
+    "wordsearch-valentine": {
+      intro:
+        "Cerca parole di San Valentino gratis nel browser: trova parole d'amore, una serata a due, dolcetti e regali, ogni lettera su un cuore di zucchero. Quattro liste, griglie facile, media e difficile e una nuova a ogni partita.",
+      howTo: ["Scegli facile, medio o difficile: le griglie grandi nascondono più parole in più direzioni.", "Trascina sulle lettere di una parola della lista (o tocca la prima e l'ultima lettera).", "Trovale tutte per finire; Aiuto mostra dove comincia una parola."],
+      tips: ["Cerca prima le lettere rare: una Z, una Q o una doppia saltano all'occhio.", "Le parole lunghe come CIOCCOLATO si vedono prima di quelle corte come ROSE.", "In difficile le parole vanno anche al contrario e in diagonale: guarda in ogni direzione."],
+      faq: [["Il cerca parole di San Valentino è gratis?", "Sì. È gratis nel browser di telefono, tablet o computer, senza download e senza stampare."], ["Possiamo giocare in coppia?", "Sì. Sedetevi vicini e cercate a turno: uno trova la parola, l'altro la segna."]],
+    },
     "wordsearch-newyear": {
       intro:
         "Cerca parole di Capodanno gratis nel browser: trova la mezzanotte, i coriandoli, i fuochi d'artificio e il cenone. Quattro liste (Capodanno, fuochi, anno nuovo e cenone), griglie facili, medie e difficili e una nuova a ogni partita.",
@@ -2557,6 +2648,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Il cerca parole di Capodanno è gratis?", "Sì. È gratis nel browser di telefono, tablet o computer, senza download e senza stampare."],
         ["Va bene per i bambini?", "Sì. Facile ha una griglia piccola con parole solo in orizzontale e verticale."],
       ],
+    },
+    "crossword-valentine": {
+      intro:
+        "Cruciverba di San Valentino gratis con definizioni su Cupido, rose, cioccolatini, lettere d'amore e nomi teneri. Ogni partita crea una griglia nuova da una quarantina di parole, su una lettera d'amore di carta merlettata. Scegli facile, medio o difficile, tocca una casella e scrivi.",
+      howTo: ["Scegli facile (5 parole), medio (8) o difficile (12).", "Tocca una casella per scegliere una parola e leggere la definizione; tocca ancora per passare da orizzontale a verticale.", "Scrivi la risposta. Completa tutte le parole per finire; Aiuto mostra una lettera se ti blocchi."],
+      tips: ["Comincia dalle parole corte: BACIO o LUNA ti danno lettere per quelle lunghe.", "Molte definizioni parlano di regali e nomi teneri: pensa a cosa si scrive in un biglietto.", "Insegnami indica la definizione più facile da risolvere adesso."],
+      faq: [["Il cruciverba di San Valentino è gratis?", "Sì. È gratis nel browser, senza registrazione né download, su telefono e computer."], ["Si può risolvere in coppia?", "Sì. Uno legge le definizioni ad alta voce e l'altro scrive, oppure vi date il cambio a ogni parola."], ["C'è un cruciverba nuovo ogni volta?", "Sì. Ogni partita sceglie parole dalla lista di San Valentino e crea una griglia nuova."]],
     },
     "crossword-christmas": {
       intro:
@@ -2955,6 +3053,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Mogę wydrukować karty?", "Tak. Otwórz losowanie i wybierz Drukuj: 6 kart gotowych na imprezę."],
       ],
     },
+    "wordsearch-valentine": {
+      intro:
+        "Darmowe wykreślanki walentynkowe w przeglądarce: znajdź czułe słówka, randkę, słodkości i prezenty, każda litera na cukrowym serduszku. Cztery listy słów, łatwe, średnie i trudne diagramy i nowa łamigłówka w każdej grze.",
+      howTo: ["Wybierz łatwy, średni albo trudny: większe diagramy kryją więcej słów w więcej kierunkach.", "Przeciągnij po literach słowa z listy (albo dotknij pierwszej i ostatniej litery).", "Znajdź wszystkie, żeby skończyć; Podpowiedź pokazuje, gdzie słowo się zaczyna."],
+      tips: ["Szukaj najpierw rzadkich liter: Ś, Ż albo podwójna litera od razu się wyróżniają.", "Długie słowa jak CZEKOLADA znajdziesz szybciej niż krótkie jak LIST.", "Na trudnym słowa biegną też wspak i po skosie: patrz w każdą stronę."],
+      faq: [["Czy wykreślanka walentynkowa jest darmowa?", "Tak. Jest darmowa w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i drukowania."], ["Możemy grać we dwoje?", "Tak. Usiądźcie obok siebie i szukajcie na zmianę: jedno wypatruje słowo, drugie je zaznacza."]],
+    },
     "wordsearch-newyear": {
       intro:
         "Darmowa wykreślanka sylwestrowa w przeglądarce: znajdź odliczanie, konfetti, fajerwerki i potrawy. Cztery listy (sylwester, fajerwerki, Nowy Rok i stół), diagramy łatwe, średnie i trudne, a w każdej grze nowy.",
@@ -2972,6 +3077,13 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Czy wykreślanka sylwestrowa jest darmowa?", "Tak. Jest darmowa w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i drukowania."],
         ["Czy nadaje się dla dzieci?", "Tak. Łatwy ma mały diagram ze słowami tylko poziomo i pionowo."],
       ],
+    },
+    "crossword-valentine": {
+      intro:
+        "Darmowe krzyżówki walentynkowe z pytaniami o Amora, róże, czekoladki, listy miłosne i czułe słówka. Każda runda układa nową krzyżówkę z około 40 słów, na liście miłosnym z koronkowego papieru. Wybierz łatwą, średnią albo trudną, dotknij kratki i pisz.",
+      howTo: ["Wybierz łatwą (5 słów), średnią (8) albo trudną (12).", "Dotknij kratki, żeby wybrać słowo i przeczytać pytanie; dotknij jeszcze raz, żeby zmienić poziomo na pionowo.", "Wpisz odpowiedź. Uzupełnij wszystkie słowa, żeby skończyć; Podpowiedź pokazuje jedną literę."],
+      tips: ["Zacznij od krótkich słów: LIST albo PARA dają litery do długich.", "Wiele pytań dotyczy prezentów i czułych słówek: pomyśl, co pisze się w kartce.", "Naucz mnie wskazuje pytanie, które najłatwiej teraz rozwiązać."],
+      faq: [["Czy krzyżówka walentynkowa jest darmowa?", "Tak. Jest darmowa w przeglądarce, bez rejestracji i pobierania, na telefonie i komputerze."], ["Czy pary mogą ją rozwiązywać razem?", "Tak. Jedno czyta pytania na głos, drugie wpisuje, albo zamieniajcie się po każdym słowie."], ["Czy za każdym razem jest nowa krzyżówka?", "Tak. Każda runda wybiera słowa z listy walentynkowej i układa nową krzyżówkę."]],
     },
     "crossword-christmas": {
       intro:

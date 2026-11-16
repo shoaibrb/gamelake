@@ -4325,6 +4325,69 @@ function wordsearchNyN() {
   o += sparkle(370, 360, 9, "#FFD36B") + sparkle(26, 200, 7, "#FFFFFF", 0.9);
   return o;
 }
+/* ---------- Valentine's Crossword (variant page, "Love Letter"): a crossword on a lace doily over an envelope, sealed with wax ---------- */
+function crosswordValN() {
+  let o = bgFill("#8C1238", "#2A0A1C", { light: "#FF9FBF", lo: 0.28, lx: 40, ly: 12, vig: 0.34 });
+  // the envelope behind
+  o += `<g transform="rotate(8 200 220)"><rect x="40" y="96" width="330" height="240" rx="10" fill="#F6D9DF"/><path d="M40 106 L205 236 L370 106" stroke="#E4B6C0" stroke-width="4" fill="none"/></g>`;
+  // lace doily: scallops round a paper disc
+  const cx = 196, cy = 214, R = 158;
+  for (let k = 0; k < 36; k++) { const a = (k / 36) * Math.PI * 2; o += `<circle cx="${f(cx + Math.cos(a) * R)}" cy="${f(cy + Math.sin(a) * R)}" r="17" fill="#FFF6F8"/>`; }
+  o += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#FFF6F8"/>`;
+  for (let k = 0; k < 36; k++) { const a = ((k + 0.5) / 36) * Math.PI * 2; o += `<circle cx="${f(cx + Math.cos(a) * (R - 6))}" cy="${f(cy + Math.sin(a) * (R - 6))}" r="4" fill="#F1C3D0"/>`; }
+  const s = 44, N = 5, x0 = cx - (s * N) / 2, y0 = cy - (s * N) / 2;
+  const grid = ["ROSES", "I#W#E", "N#E#A", "G#E#L", "##T##"];
+  const nums = { "0,0": 1, "2,0": 2, "4,0": 3 };
+  const typed = new Set(["2,3", "2,4"]);
+  o += `<g transform="rotate(-5 ${cx} ${cy})">`;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const ch = grid[r][c], x = x0 + c * s, y = y0 + r * s;
+    if (ch === "#") continue;
+    const on = c === 2;
+    o += `<rect x="${x + 2}" y="${y + 2}" width="${s - 4}" height="${s - 4}" rx="6" fill="${on ? "#FFE3EC" : "#FFFFFF"}" stroke="#E6C3C6" stroke-width="1.5"/>`;
+    if (nums[`${c},${r}`]) o += `<text x="${x + 6}" y="${y + 15}" font-family="Bric" font-weight="800" font-size="10" fill="#C4466E">${nums[`${c},${r}`]}</text>`;
+    if (!typed.has(`${c},${r}`)) o += T(x + s / 2, y + s / 2 + 4, ch, 24, "#8C1238");
+  }
+  // the cursor: a wax seal with a gold ring on the next square
+  const sx = x0 + 2 * s + s / 2, sy = y0 + 3 * s + s / 2;
+  o += `<circle cx="${sx}" cy="${sy}" r="${s / 2 - 1}" fill="#C8203F" stroke="#F4D27A" stroke-width="3"/>`;
+  o += `</g>`;
+  // a big wax seal bottom right
+  const wx = 330, wy = 330;
+  o += ssh(wx, wy + 40, 40, 7, 0.35, 6);
+  o += `<path d="M${wx} ${wy - 44} q14 6 22 2 q8 12 18 16 q-2 14 4 22 q-8 10 -6 22 q-12 4 -18 16 q-14 -4 -22 2 q-12 -8 -22 -4 q-6 -12 -18 -16 q2 -14 -4 -22 q8 -10 6 -22 q12 -4 18 -16 q12 4 22 -2z" fill="#B3163A"/>`;
+  o += `<circle cx="${wx}" cy="${wy}" r="28" fill="#C8203F" stroke="#8E0F2C" stroke-width="3"/>`;
+  o += `<path d="${heartPath(wx, wy, 30)}" fill="#8E0F2C"/>`;
+  o += sparkle(56, 52, 10, "#FFE1EA") + sparkle(364, 70, 8, "#F4D27A");
+  return o;
+}
+/* ---------- Valentine's Word Search (variant page): candy hearts with ruby letters on a rose card ---------- */
+function heartPath(cx, cy, w) {
+  const k = w / 100, x = (v) => f(cx + (v - 50) * k), y = (v) => f(cy + (v - 46) * k);
+  return `M${x(50)} ${y(90)}C${x(22)} ${y(70)} ${x(2)} ${y(52)} ${x(2)} ${y(28)}C${x(2)} ${y(12)} ${x(14)} ${y(2)} ${x(28)} ${y(2)}C${x(38)} ${y(2)} ${x(45)} ${y(7)} ${x(50)} ${y(15)}C${x(55)} ${y(7)} ${x(62)} ${y(2)} ${x(72)} ${y(2)}C${x(86)} ${y(2)} ${x(98)} ${y(12)} ${x(98)} ${y(28)}C${x(98)} ${y(52)} ${x(78)} ${y(70)} ${x(50)} ${y(90)}Z`;
+}
+function wordsearchValN() {
+  let o = bgFill("#C23C69", "#2A0A1C", { light: "#FF8FB1", lo: 0.32, lx: 50, ly: 8, vig: 0.34 });
+  const rnd = rng(3201);
+  for (let i = 0; i < 18; i++) { const cx = rnd() * 400, cy = rnd() * 400, w = 8 + rnd() * 14; o += `<path d="${heartPath(cx, cy, w)}" fill="#FF7FA6" opacity="${f(0.18 + rnd() * 0.25)}"/>`; }
+  const rows = ["LOVEXB", "KISSAE", "ROSESS", "HEARTW", "DATEUE", "CANDYT"];
+  const candy = ["#FFC2D6", "#FFE7A8", "#C9F0D8", "#D9D0FF", "#FFD9C2"];
+  const sz = 46, x0 = 62, y0 = 76;
+  o += `<g transform="rotate(-4 200 220)">`;
+  o += ssh(200, 384, 160, 12, 0.4, 10);
+  o += slab(x0 - 16, y0 - 16, 6 * sz + 32, 6 * sz + 32, 22, "#E35D86", "#7A1A3E", 8);
+  const cap = (c0, r0, c1, r1, col) => `<path d="M${x0 + c0 * sz + sz / 2} ${y0 + r0 * sz + sz / 2} L${x0 + c1 * sz + sz / 2} ${y0 + r1 * sz + sz / 2}" stroke="${col}" stroke-width="${sz * 0.86}" stroke-linecap="round" opacity=".55"/>`;
+  o += cap(0, 0, 3, 0, "#FFFFFF") + cap(0, 3, 4, 3, "#FFE7A8") + cap(5, 0, 5, 5, "#C9F0D8");
+  rows.forEach((row, r) => [...row].forEach((ch, c) => {
+    const cx = x0 + c * sz + sz / 2, cy = y0 + r * sz + sz / 2;
+    o += `<path d="${heartPath(cx, cy + 1, sz * 0.94)}" fill="${candy[(r * 6 + c) % 5]}"/>`;
+    o += `<ellipse cx="${f(cx - sz * 0.2)}" cy="${f(cy - sz * 0.22)}" rx="${f(sz * 0.12)}" ry="${f(sz * 0.07)}" fill="#fff" opacity=".7" transform="rotate(-30 ${f(cx - sz * 0.2)} ${f(cy - sz * 0.22)})"/>`;
+    o += T(cx, cy - 1, ch, 21, "#A3123F");
+  }));
+  o += `</g>`;
+  o += `<path d="${heartPath(352, 52, 48)}" fill="#FF5F8F"/>` + sparkle(36, 360, 8, "#FFE1EA") + sparkle(372, 340, 9, "#FFD36B");
+  return o;
+}
 function bingoNyN() {
   let o = bgFill("#2A2466", "#0D1420", { light: "#5B4FB8", lo: 0.3, lx: 50, ly: 10, vig: 0.32 });
   const rnd = rng(3102);
@@ -5199,6 +5262,8 @@ const COVERS = {
   "mahjong-christmas": mahjongXmasN,
   "crossword-christmas": crosswordXmasN,
   "wordsearch-newyear": wordsearchNyN,
+  "wordsearch-valentine": wordsearchValN,
+  "crossword-valentine": crosswordValN,
   "bingo-newyear": bingoNyN,
   "xmasquiz-newyear": xmasquizNyN,
   rivercrossing,

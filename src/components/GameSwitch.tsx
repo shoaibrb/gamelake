@@ -101,7 +101,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "sudoku" ? (
         <Sudoku locale={locale} />
       ) : id === "wordsearch" ? (
-        <WordSearch locale={locale} variant={v === "wordsearch-hard" ? "hard" : v === "wordsearch-kids" ? "kids" : v === "wordsearch-christmas" ? "xmas" : v === "wordsearch-newyear" ? "ny" : undefined} />
+        <WordSearch locale={locale} variant={v === "wordsearch-hard" ? "hard" : v === "wordsearch-kids" ? "kids" : v === "wordsearch-christmas" ? "xmas" : v === "wordsearch-newyear" ? "ny" : v === "wordsearch-valentine" ? "val" : undefined} />
       ) : id === "tictactoe" ? (
         <TicTacToe locale={locale} />
       ) : id === "connect4" ? (
@@ -143,7 +143,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "ludo" ? (
         <Ludo locale={locale} />
       ) : id === "crossword" ? (
-        <Crossword locale={locale} xmas={v === "crossword-christmas"} />
+        <Crossword locale={locale} xmas={v === "crossword-christmas"} val={v === "crossword-valentine"} />
       ) : id === "whackamole" ? (
         <WhackAMole locale={locale} />
       ) : id === "wordguess" ? (

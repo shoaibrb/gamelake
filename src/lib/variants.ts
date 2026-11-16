@@ -50,7 +50,9 @@ export type VariantId =
   | "crossword-christmas"
   | "wordsearch-newyear"
   | "bingo-newyear"
-  | "xmasquiz-newyear";
+  | "xmasquiz-newyear"
+  | "wordsearch-valentine"
+  | "crossword-valentine";
 
 export type Variant = {
   id: VariantId;
@@ -2513,6 +2515,142 @@ export const variants: Variant[] = [
     }
   },
   {
+    "id": "wordsearch-valentine",
+    "parent": "wordsearch",
+    "name": {
+      "en": "Valentine's Word Search",
+      "es": "Sopa de letras de San Valentín",
+      "pt": "Caça-palavras do Dia dos Namorados",
+      "tr": "Sevgililer Günü Kelime Avı",
+      "fr": "Mots mêlés de la Saint-Valentin",
+      "de": "Valentinstag-Suchsel",
+      "it": "Cerca parole di San Valentino",
+      "pl": "Wykreślanka walentynkowa"
+    },
+    "slug": {
+      "en": "valentines-word-search",
+      "es": "sopa-de-letras-de-san-valentin",
+      "pt": "caca-palavras-dia-dos-namorados",
+      "tr": "sevgililer-gunu-kelime-avi",
+      "fr": "mots-meles-saint-valentin",
+      "de": "valentinstag-suchsel",
+      "it": "cerca-parole-san-valentino",
+      "pl": "wykreslanka-walentynkowa"
+    },
+    "blurb": {
+      "en": "Candy hearts in a grid: find sweet nothings, a date night, chocolates and love notes.",
+      "es": "Corazones de caramelo en un tablero: busca palabras de amor, una cita, bombones y detalles.",
+      "pt": "Corações de bala numa grade: ache palavras de amor, um encontro, docinhos e presentes.",
+      "tr": "Şeker kalplerle dolu bir tablo: aşk sözleri, bir akşam yemeği, tatlılar ve hediyeler bul.",
+      "fr": "Des cœurs en sucre dans une grille : trouvez des mots doux, un dîner à deux, des douceurs et des cadeaux.",
+      "de": "Zuckerherzen im Gitter: finde liebe Worte, ein Date, Pralinen und kleine Geschenke.",
+      "it": "Cuori di zucchero in una griglia: trova parole d'amore, una serata a due, dolcetti e regali.",
+      "pl": "Cukrowe serduszka w diagramie: znajdź czułe słówka, randkę, słodkości i prezenty."
+    },
+    "seo": {
+      "en": {
+        "title": "Valentine's Word Search: Free Online Puzzles",
+        "description": "Free Valentine's Day word search online: find love words, date night, chocolates and love notes on candy hearts. Easy to Hard, a new grid every game."
+      },
+      "es": {
+        "title": "Sopa de letras de San Valentín gratis online",
+        "description": "Sopa de letras de San Valentín gratis: encuentra palabras de amor, una cita, bombones y detalles en corazones de caramelo. Tres niveles, siempre nuevos."
+      },
+      "pt": {
+        "title": "Caça-palavras do Dia dos Namorados grátis",
+        "description": "Caça-palavras do Dia dos Namorados grátis: ache palavras de amor, um encontro, docinhos e presentes em corações de bala. Fácil, médio e difícil."
+      },
+      "tr": {
+        "title": "Sevgililer Günü Kelime Avı: ücretsiz oyna",
+        "description": "Ücretsiz Sevgililer Günü kelime avı: aşk sözlerini, akşam yemeğini, tatlıları ve hediyeleri şeker kalplerde bul. Kolay, orta ve zor; her oyunda yeni tablo."
+      },
+      "fr": {
+        "title": "Mots mêlés de la Saint-Valentin gratuits",
+        "description": "Mots mêlés de la Saint-Valentin gratuits en ligne : trouvez les mots doux, le dîner à deux, les douceurs et les cadeaux sur des cœurs en sucre."
+      },
+      "de": {
+        "title": "Valentinstag-Suchsel: kostenlos online",
+        "description": "Kostenloses Valentinstag-Suchsel: finde liebe Worte, ein Date, Pralinen und Geschenke auf Zuckerherzen. Drei Stufen, jedes Spiel neu."
+      },
+      "it": {
+        "title": "Cerca parole di San Valentino gratis online",
+        "description": "Cerca parole di San Valentino gratis: trova parole d'amore, la serata a due, i dolcetti e i regali su cuori di zucchero. Facile, medio e difficile."
+      },
+      "pl": {
+        "title": "Wykreślanka walentynkowa online za darmo",
+        "description": "Darmowa wykreślanka walentynkowa: znajdź czułe słówka, randkę, słodkości i prezenty na cukrowych serduszkach. Łatwa, średnia i trudna, co grę nowa."
+      }
+    }
+  },
+  {
+    "id": "crossword-valentine",
+    "parent": "crossword",
+    "name": {
+      "en": "Valentine's Crossword",
+      "es": "Crucigrama de San Valentín",
+      "pt": "Cruzadinha do Dia dos Namorados",
+      "tr": "Sevgililer Günü Bulmacası",
+      "fr": "Mots croisés de la Saint-Valentin",
+      "de": "Valentinstag-Kreuzworträtsel",
+      "it": "Cruciverba di San Valentino",
+      "pl": "Krzyżówka walentynkowa"
+    },
+    "slug": {
+      "en": "valentines-crossword",
+      "es": "crucigrama-de-san-valentin",
+      "pt": "cruzadinha-dia-dos-namorados",
+      "tr": "sevgililer-gunu-bulmacasi",
+      "fr": "mots-croises-saint-valentin",
+      "de": "valentinstag-kreuzwortraetsel",
+      "it": "cruciverba-di-san-valentino",
+      "pl": "krzyzowka-walentynkowa"
+    },
+    "blurb": {
+      "en": "A love letter of a crossword: Cupid, roses, chocolates and sweet names, a new grid every round.",
+      "es": "Un crucigrama como una carta de amor: Cupido, rosas, bombones y palabras tiernas, uno nuevo en cada ronda.",
+      "pt": "Uma cruzadinha que é uma carta de amor: Cupido, rosas, brigadeiro e apelidos carinhosos, uma nova a cada rodada.",
+      "tr": "Aşk mektubu gibi bir bulmaca: Küpid, güller, çikolata ve tatlı sözler, her turda yeni bir tane.",
+      "fr": "Des mots croisés comme une lettre d'amour : Cupidon, roses, chocolats et petits noms, une grille neuve à chaque partie.",
+      "de": "Ein Kreuzworträtsel wie ein Liebesbrief: Amor, Rosen, Pralinen und Kosenamen, jede Runde ein neues Gitter.",
+      "it": "Un cruciverba come una lettera d'amore: Cupido, rose, cioccolatini e nomi teneri, una griglia nuova a ogni partita.",
+      "pl": "Krzyżówka jak list miłosny: Amor, róże, czekoladki i czułe słówka, w każdej rundzie nowa."
+    },
+    "seo": {
+      "en": {
+        "title": "Valentine's Crossword: Free Online Puzzles",
+        "description": "Free Valentine's Day crossword puzzles online: Cupid, roses, chocolates and love-letter clues in a new grid every round. Easy to Hard, no sign-up."
+      },
+      "es": {
+        "title": "Crucigrama de San Valentín gratis online",
+        "description": "Crucigramas de San Valentín gratis: pistas de Cupido, rosas, bombones y cartas de amor en una cuadrícula nueva cada ronda. De fácil a difícil."
+      },
+      "pt": {
+        "title": "Cruzadinha do Dia dos Namorados grátis",
+        "description": "Cruzadinhas do Dia dos Namorados grátis online: dicas de Cupido, rosas, brigadeiro e cartas de amor numa grade nova a cada rodada. Do fácil ao difícil."
+      },
+      "tr": {
+        "title": "Sevgililer Günü Bulmacası: ücretsiz",
+        "description": "Ücretsiz Sevgililer Günü bulmacası: Küpid, güller, çikolata ve aşk mektubu ipuçlarıyla her turda yeni bir bulmaca. Kolaydan zora, üyelik yok."
+      },
+      "fr": {
+        "title": "Mots croisés de la Saint-Valentin gratuits",
+        "description": "Mots croisés de la Saint-Valentin gratuits en ligne : Cupidon, roses, chocolats et lettres d'amour dans une grille neuve à chaque partie."
+      },
+      "de": {
+        "title": "Valentinstag-Kreuzworträtsel kostenlos",
+        "description": "Kostenlose Valentinstag-Kreuzworträtsel online: Amor, Rosen, Pralinen und Liebesbriefe in einem neuen Gitter jede Runde. Leicht bis schwer, ohne Anmeldung."
+      },
+      "it": {
+        "title": "Cruciverba di San Valentino gratis online",
+        "description": "Cruciverba di San Valentino gratis online: Cupido, rose, cioccolatini e lettere d'amore in una griglia nuova a ogni partita. Da facile a difficile."
+      },
+      "pl": {
+        "title": "Krzyżówka walentynkowa online za darmo",
+        "description": "Darmowe krzyżówki walentynkowe online: Amor, róże, czekoladki i listy miłosne w nowej krzyżówce w każdej rundzie. Od łatwych do trudnych."
+      }
+    }
+  },
+  {
     "id": "bingo-newyear",
     "parent": "bingo",
     "name": {
@@ -2653,7 +2791,7 @@ export const variants: Variant[] = [
 const byId = new Map(variants.map((v) => [v.id, v]));
 
 /** Variation pages with their own cover (/covers/<variant id>.webp, drawn in scripts/covers). */
-const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas", "crossword-christmas", "wordsearch-newyear", "bingo-newyear", "xmasquiz-newyear"]);
+const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas", "crossword-christmas", "wordsearch-newyear", "bingo-newyear", "xmasquiz-newyear", "wordsearch-valentine", "crossword-valentine"]);
 export const variantCoverUrl = (v?: Variant) => (v && variantCovers.has(v.id) ? `/covers/${v.id}.webp` : null);
 
 export function variantById(id: string): Variant | undefined {

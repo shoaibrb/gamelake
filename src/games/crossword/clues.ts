@@ -8,6 +8,7 @@ import pl from "./bank/pl";
 import pt from "./bank/pt";
 import tr from "./bank/tr";
 import { xmasBank } from "./xmasBank";
+import { valBank } from "./valBank";
 
 /**
  * Word → clue, written the way the grid shows them (uppercase, accents dropped
@@ -409,4 +410,9 @@ export const clues: Record<Locale, [string, string][]> = Object.fromEntries(
 /** The Christmas Crossword's words (xmasBank.ts), filtered the same way. */
 export const xmasClues: Record<Locale, [string, string][]> = Object.fromEntries(
   (Object.keys(core) as Locale[]).map((l) => [l, wordList(l, [], xmasBank[l])]),
+) as Record<Locale, [string, string][]>;
+
+/** The Valentine's crossword's words (valBank.ts, the Love Letter page), filtered the same way. */
+export const valClues: Record<Locale, [string, string][]> = Object.fromEntries(
+  (Object.keys(core) as Locale[]).map((l) => [l, wordList(l, [], valBank[l])]),
 ) as Record<Locale, [string, string][]>;

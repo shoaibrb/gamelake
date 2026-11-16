@@ -571,6 +571,25 @@ export const SCENES: Record<string, Scene> = {
       ["snow", 96, 94, 110, 20],
     ],
   },
+  /* Valentine's pages (Love Letter crossword, Sweetheart Search): a deep rose evening, a grid and a heart in the corners */
+  "crossword-valentine": {
+    c: ["#4a1730", "#3a1228", "#2a0d1e"],
+    blobs: [[50, -8, 360, "rgba(255, 143, 177, 0.14)"], [92, 100, 260, "rgba(255, 211, 107, 0.07)"]],
+    a: 0.08,
+    marks: [
+      ["xword", 3, 4, 110, -8],
+      ["heart", 96, 94, 100, 14],
+    ],
+  },
+  "wordsearch-valentine": {
+    c: ["#4a1730", "#3a1228", "#2a0d1e"],
+    blobs: [[50, -8, 360, "rgba(255, 143, 177, 0.14)"]],
+    a: 0.08,
+    marks: [
+      ["heart", 4, 6, 80, -12],
+      ["heart", 96, 94, 100, 14],
+    ],
+  },
   xmasquiz: {
     c: ["#16352d", "#11282a", "#0c1f24"],
     blobs: [[50, -8, 360, "rgba(233, 75, 75, 0.12)"], [90, 100, 280, "rgba(255, 211, 107, 0.07)"]],

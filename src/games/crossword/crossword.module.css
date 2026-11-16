@@ -289,3 +289,71 @@
 .xmas .cursor .num {
   color: #ffffff;
 }
+
+/* Valentine's crossword (Love Letter): the grid is a letter on a lace doily, ink-red letters, the cursor a wax seal */
+.val .board {
+  border: 12px solid transparent;
+  border-radius: 22px;
+  background:
+    linear-gradient(160deg, #fff8f1 0%, #fbe9e0 100%) padding-box,
+    radial-gradient(circle, #fff4f6 0 46%, transparent 50%) border-box 0 0 / 12px 12px,
+    linear-gradient(#f3c6d4, #f3c6d4) border-box;
+  box-shadow:
+    0 10px 24px rgba(40, 4, 20, 0.45),
+    inset 0 0 0 2px rgba(196, 70, 110, 0.25);
+}
+.val .block {
+  background:
+    repeating-linear-gradient(45deg, rgba(196, 70, 110, 0.08) 0 4px, transparent 4px 8px);
+}
+.val .cell {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(160deg, #ffffff 0%, #fdf1ea 100%);
+  box-shadow:
+    0 2px 0 #e6c3c6,
+    0 3px 6px rgba(120, 30, 60, 0.18);
+}
+.val .letter {
+  color: #8c1238;
+}
+.val .num {
+  color: #c4466e;
+}
+.val .inWord {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(160deg, #ffe3ec 0%, #f8c2d3 100%);
+}
+.val .cursor {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 40%),
+    radial-gradient(circle, #c8203f 0 58%, #9e1430 60% 100%);
+}
+.val .cursor:not(.teach) {
+  box-shadow:
+    0 3px 0 #5e0b1d,
+    0 0 0 3px #f4d27a,
+    0 0 14px rgba(244, 210, 122, 0.45);
+}
+.val .cursor .letter,
+.val .cursor .num {
+  color: #fff3e0;
+}
+.val .clue {
+  background: linear-gradient(160deg, #8c1238 0%, #6a0d2b 100%);
+  color: #fff4f6;
+}
+.val .clue b {
+  background: #f4d27a;
+  color: #6a0d2b;
+}
+.val .key {
+  background: #fff8f1;
+  color: #8c1238;
+  box-shadow: 0 3px 0 #d9a7b5;
+}
+.val .key:active {
+  box-shadow: 0 1px 0 #d9a7b5;
+}
