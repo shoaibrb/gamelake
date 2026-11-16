@@ -3,7 +3,7 @@
  * lanterns, brown stone roofs, glowing pink and blue blocks, and two little lantern spirits tied by a glowing
  * string. Everything is drawn from the level and the engine's own numbers, so what you see is what you touch.
  */
-import { H, ROPE, tension, W, type Game, type Level } from "./engine";
+import { BELT, CLOCK, H, ROPE, THIN, clockPhase, tension, tileOf, W, type Game, type Level } from "./engine";
 
 export const ROSA = { core: "#ff6f99", glow: "#ffd1de", deep: "#c23a66" };
 export const BLU = { core: "#4f9bff", glow: "#d7ecff", deep: "#2a5fc0" };
@@ -50,8 +50,164 @@ function rand(seed: number) {
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
 
-/** The sky, moon, far roofs and lantern strings: drawn once per size into a cached canvas. */
-export function drawSky(c: CanvasRenderingContext2D, w: number, h: number, seed: number) {
+/** The backdrop for the level's world, drawn once per size into a cached canvas. */
+export function drawSky(c: CanvasRenderingContext2D, w: number, h: number, seed: number, world = 0) {
+  if (world === 1) return clockSky(c, w, h, seed);
+  if (world === 2) return snowSky(c, w, h, seed);
+  roofSky(c, w, h, seed);
+}
+
+/** World 2, Clockwork Tower: inside the tower at dusk light, a great clock face, brass pipes and gears in the shadows. */
+function clockSky(c: CanvasRenderingContext2D, w: number, h: number, seed: number) {
+  const g = c.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, "#1c120d");
+  g.addColorStop(0.5, "#2e1c12");
+  g.addColorStop(1, "#4a2c18");
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  const r = rand(seed + 11);
+  const m = Math.min(w, h);
+  // warm light through a round window behind the clock face
+  const cx = w * 0.72;
+  const cy = h * 0.3;
+  const R = m * 0.24;
+  const halo = c.createRadialGradient(cx, cy, R * 0.5, cx, cy, R * 2.2);
+  halo.addColorStop(0, "rgba(255,190,110,0.35)");
+  halo.addColorStop(1, "rgba(255,190,110,0)");
+  c.fillStyle = halo;
+  c.fillRect(0, 0, w, h);
+  c.fillStyle = "#f4e2bf";
+  c.beginPath();
+  c.arc(cx, cy, R, 0, Math.PI * 2);
+  c.fill();
+  c.strokeStyle = "#8a5a2a";
+  c.lineWidth = R * 0.08;
+  c.stroke();
+  c.fillStyle = "#5a3a1e";
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const l = i % 3 === 0 ? 0.16 : 0.09;
+    c.save();
+    c.translate(cx + Math.sin(a) * R * 0.82, cy - Math.cos(a) * R * 0.82);
+    c.rotate(a);
+    c.fillRect(-R * 0.018, -R * l * 0.5, R * 0.036, R * l);
+    c.restore();
+  }
+  c.strokeStyle = "#3a2410";
+  c.lineCap = "round";
+  c.lineWidth = R * 0.05;
+  c.beginPath();
+  c.moveTo(cx, cy);
+  c.lineTo(cx + R * 0.45, cy - R * 0.25);
+  c.moveTo(cx, cy);
+  c.lineTo(cx - R * 0.1, cy - R * 0.68);
+  c.stroke();
+  // pipes along the walls
+  c.strokeStyle = "rgba(170,110,60,0.35)";
+  c.lineWidth = Math.max(4, m * 0.018);
+  for (let k = 0; k < 3; k++) {
+    const x = w * (0.08 + k * 0.11);
+    c.beginPath();
+    c.moveTo(x, h);
+    c.lineTo(x, h * (0.2 + r() * 0.3));
+    c.lineTo(x + w * 0.05, h * (0.15 + r() * 0.1));
+    c.stroke();
+  }
+  // big gears in the shadows (they turn in drawBack)
+  // dust in the light
+  c.fillStyle = "rgba(255,220,170,0.4)";
+  for (let i = 0; i < 40; i++) c.fillRect(cx - R * 2 + r() * R * 4, cy - R + r() * R * 3, 1.5, 1.5);
+}
+
+/** World 3, Snowy Pass: a cold dawn over snowy peaks and pines, a ribbon of northern lights. */
+function snowSky(c: CanvasRenderingContext2D, w: number, h: number, seed: number) {
+  const g = c.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, "#0f1a3a");
+  g.addColorStop(0.45, "#26386a");
+  g.addColorStop(0.8, "#7a7fb0");
+  g.addColorStop(1, "#c9b7d8");
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  const r = rand(seed + 23);
+  for (let i = 0; i < 60; i++) {
+    c.globalAlpha = 0.25 + r() * 0.5;
+    c.fillStyle = "#ffffff";
+    c.fillRect(r() * w, r() * h * 0.4, 1.4, 1.4);
+  }
+  c.globalAlpha = 1;
+  // northern lights
+  for (let k = 0; k < 3; k++) {
+    const y0 = h * (0.12 + k * 0.05);
+    const grad = c.createLinearGradient(0, y0 - h * 0.08, 0, y0 + h * 0.12);
+    grad.addColorStop(0, "rgba(120,255,200,0)");
+    grad.addColorStop(0.5, `rgba(${k === 1 ? "160,140,255" : "120,255,200"},${0.18 - k * 0.04})`);
+    grad.addColorStop(1, "rgba(120,255,200,0)");
+    c.fillStyle = grad;
+    c.beginPath();
+    c.moveTo(0, y0);
+    for (let i = 0; i <= 30; i++) {
+      const x = (i / 30) * w;
+      c.lineTo(x, y0 + Math.sin(i * 0.5 + k) * h * 0.04);
+    }
+    c.lineTo(w, y0 + h * 0.16);
+    c.lineTo(0, y0 + h * 0.16);
+    c.closePath();
+    c.fill();
+  }
+  // two rows of mountains with snow caps
+  const rows: [number, string, number][] = [
+    [0.5, "#4a5a8a", 0.22],
+    [0.66, "#34406e", 0.16],
+  ];
+  rows.forEach(([base, col, var_], ri) => {
+    const peaks: [number, number][] = [];
+    let x = -w * 0.1;
+    while (x < w * 1.1) {
+      peaks.push([x, h * (base - r() * var_)]);
+      x += w * (0.12 + r() * 0.12);
+    }
+    c.fillStyle = col;
+    c.beginPath();
+    c.moveTo(-10, h);
+    peaks.forEach(([px, py], i) => {
+      const prev = peaks[i - 1];
+      if (prev) c.lineTo((prev[0] + px) / 2, Math.max(prev[1], py) + h * 0.08);
+      c.lineTo(px, py);
+    });
+    c.lineTo(w + 10, h);
+    c.closePath();
+    c.fill();
+    c.fillStyle = ri ? "rgba(235,242,255,0.8)" : "rgba(235,242,255,0.65)";
+    peaks.forEach(([px, py]) => {
+      const s = h * 0.035;
+      c.beginPath();
+      c.moveTo(px - s * 1.4, py + s * 1.1);
+      c.lineTo(px, py);
+      c.lineTo(px + s * 1.4, py + s * 1.1);
+      c.lineTo(px + s * 0.5, py + s * 0.8);
+      c.lineTo(px, py + s * 1.2);
+      c.lineTo(px - s * 0.5, py + s * 0.8);
+      c.closePath();
+      c.fill();
+    });
+  });
+  // pines
+  c.fillStyle = "#1e2a4a";
+  for (let i = 0; i < 26; i++) {
+    const x = r() * w;
+    const b = h * (0.82 + r() * 0.12);
+    const s = h * (0.04 + r() * 0.04);
+    c.beginPath();
+    c.moveTo(x, b - s * 2.2);
+    c.lineTo(x + s * 0.7, b);
+    c.lineTo(x - s * 0.7, b);
+    c.closePath();
+    c.fill();
+  }
+}
+
+/** Lantern Rooftops: the sky, moon, far roofs and lantern strings. */
+function roofSky(c: CanvasRenderingContext2D, w: number, h: number, seed: number) {
   const g = c.createLinearGradient(0, 0, 0, h);
   g.addColorStop(0, "#1a1440");
   g.addColorStop(0.45, "#2c1d55");
@@ -156,6 +312,46 @@ export function drawSky(c: CanvasRenderingContext2D, w: number, h: number, seed:
   }
 }
 
+/** Things that move in the backdrop: turning gears in the tower. Drawn over the cached sky, under the level. */
+export function drawBack(c: CanvasRenderingContext2D, world: number, w: number, h: number, now: number) {
+  if (world !== 1) return;
+  const m = Math.min(w, h);
+  const gears: [number, number, number, number][] = [
+    [w * 0.12, h * 0.28, m * 0.2, 1],
+    [w * 0.12 + m * 0.33, h * 0.28 + m * 0.12, m * 0.14, -1.43],
+    [w * 0.92, h * 0.78, m * 0.18, 0.8],
+  ];
+  for (const [gx, gy, R, sp] of gears) gear(c, gx, gy, R, (now / 4000) * sp, "rgba(120,80,40,0.28)");
+}
+
+function gear(c: CanvasRenderingContext2D, x: number, y: number, R: number, a: number, col: string) {
+  const n = Math.max(8, Math.round(R / 6));
+  c.save();
+  c.translate(x, y);
+  c.rotate(a);
+  c.fillStyle = col;
+  c.beginPath();
+  for (let i = 0; i < n * 2; i++) {
+    const r = i % 2 ? R * 0.84 : R;
+    const a0 = (i / (n * 2)) * Math.PI * 2;
+    const a1 = ((i + 1) / (n * 2)) * Math.PI * 2;
+    c.lineTo(Math.cos(a0) * r, Math.sin(a0) * r);
+    c.lineTo(Math.cos(a1) * r, Math.sin(a1) * r);
+  }
+  c.closePath();
+  c.moveTo(R * 0.32, 0);
+  c.arc(0, 0, R * 0.32, 0, Math.PI * 2, true);
+  c.fill("evenodd");
+  for (let k = 0; k < 5; k++) {
+    const a1 = (k / 5) * Math.PI * 2;
+    c.beginPath();
+    c.arc(Math.cos(a1) * R * 0.58, Math.sin(a1) * R * 0.58, R * 0.1, 0, Math.PI * 2);
+    c.fillStyle = "rgba(0,0,0,0.18)";
+    c.fill();
+  }
+  c.restore();
+}
+
 const solidAt = (lv: Level, x: number, y: number) => x < 0 || x >= lv.w || (y >= 0 && y < lv.h && lv.rows[y][x] === "#");
 
 /** The stone roofs, spikes and the door: everything that never changes, drawn once per level and size. */
@@ -165,7 +361,76 @@ export function drawStatic(c: CanvasRenderingContext2D, lv: Level, t: number) {
       const ch = lv.rows[y][x];
       const px = x * t;
       const py = y * t;
-      if (ch === "#") {
+      if (ch === "#" && lv.world === 1) {
+        // brass plates with rivets, a polished rim on every top edge
+        const top = !solidAt(lv, x, y - 1);
+        c.fillStyle = (x + y) % 2 ? "#5e3f24" : "#5a3c22";
+        c.fillRect(px, py, t + 0.5, t + 0.5);
+        c.strokeStyle = "rgba(0,0,0,0.25)";
+        c.lineWidth = Math.max(1, t * 0.04);
+        c.strokeRect(px + t * 0.04, py + t * 0.04, t * 0.92, t * 0.92);
+        c.fillStyle = "rgba(230,180,110,0.55)";
+        for (const [ax, ay] of [[0.16, 0.16], [0.84, 0.16], [0.16, 0.84], [0.84, 0.84]])
+          c.fillRect(px + ax * t - t * 0.035, py + ay * t - t * 0.035, t * 0.07, t * 0.07);
+        if (top) {
+          const gr = c.createLinearGradient(0, py, 0, py + t * 0.26);
+          gr.addColorStop(0, "#f2c57a");
+          gr.addColorStop(1, "#9a6a34");
+          c.fillStyle = gr;
+          c.fillRect(px, py, t + 0.5, t * 0.26);
+          c.fillStyle = "rgba(255,240,200,0.5)";
+          c.fillRect(px, py, t + 0.5, Math.max(1, t * 0.05));
+        }
+        if (!solidAt(lv, x - 1, y)) {
+          c.fillStyle = "rgba(0,0,0,0.25)";
+          c.fillRect(px, py, Math.max(1, t * 0.08), t);
+        }
+      } else if (ch === "#" && lv.world === 2) {
+        // blue-grey rock with a cap of snow on every top edge
+        const top = !solidAt(lv, x, y - 1);
+        c.fillStyle = (x * 7 + y * 3) % 5 === 0 ? "#4d5c80" : (x + y) % 2 ? "#47557a" : "#435176";
+        c.fillRect(px, py, t + 0.5, t + 0.5);
+        c.strokeStyle = "rgba(20,25,50,0.3)";
+        c.lineWidth = Math.max(1, t * 0.04);
+        c.beginPath();
+        c.moveTo(px + t * 0.2, py + t * (0.3 + ((x * 13) % 5) * 0.08));
+        c.lineTo(px + t * 0.55, py + t * 0.55);
+        c.lineTo(px + t * 0.8, py + t * 0.45);
+        c.stroke();
+        if (top) {
+          c.fillStyle = "#eef4ff";
+          c.fillRect(px, py, t + 0.5, t * 0.22);
+          for (let k = 0; k < 3; k++) {
+            c.beginPath();
+            c.arc(px + (k + 0.5) * (t / 3), py + t * 0.2, t / 6.5, 0, Math.PI);
+            c.fill();
+          }
+          c.fillStyle = "rgba(150,180,230,0.5)";
+          c.fillRect(px, py + t * 0.3, t + 0.5, Math.max(1, t * 0.04));
+        }
+        if (!solidAt(lv, x - 1, y)) {
+          c.fillStyle = "rgba(10,15,40,0.25)";
+          c.fillRect(px, py, Math.max(1, t * 0.08), t);
+        }
+      } else if (ch === "i") {
+        // ice: clear blue with a white shine
+        const gr = c.createLinearGradient(0, py, 0, py + t);
+        gr.addColorStop(0, "#d8f1ff");
+        gr.addColorStop(0.5, "#9fd6f5");
+        gr.addColorStop(1, "#6aaedc");
+        c.fillStyle = gr;
+        c.fillRect(px, py, t + 0.5, t + 0.5);
+        c.fillStyle = "rgba(255,255,255,0.75)";
+        c.fillRect(px, py, t + 0.5, Math.max(1, t * 0.1));
+        c.beginPath();
+        c.moveTo(px + t * 0.15, py + t * 0.75);
+        c.lineTo(px + t * 0.45, py + t * 0.25);
+        c.lineTo(px + t * 0.55, py + t * 0.25);
+        c.lineTo(px + t * 0.25, py + t * 0.75);
+        c.closePath();
+        c.fillStyle = "rgba(255,255,255,0.35)";
+        c.fill();
+      } else if (ch === "#") {
         const top = !solidAt(lv, x, y - 1);
         c.fillStyle = (x + y) % 2 ? "#5a3a33" : "#55362f";
         c.fillRect(px, py, t + 0.5, t + 0.5);
@@ -201,8 +466,8 @@ export function drawStatic(c: CanvasRenderingContext2D, lv: Level, t: number) {
         for (let k = 0; k < 3; k++) {
           const sx = px + (k * t) / 3;
           const g = c.createLinearGradient(0, py + t * 0.3, 0, py + t);
-          g.addColorStop(0, "#d9c7d2");
-          g.addColorStop(1, "#5e4a5c");
+          g.addColorStop(0, lv.world === 2 ? "#f2fbff" : lv.world === 1 ? "#e8edf2" : "#d9c7d2");
+          g.addColorStop(1, lv.world === 2 ? "#7fb8e6" : lv.world === 1 ? "#5a6470" : "#5e4a5c");
           c.fillStyle = g;
           c.beginPath();
           c.moveTo(sx + t * 0.02, py + t * 0.85);
@@ -228,8 +493,8 @@ export function drawStatic(c: CanvasRenderingContext2D, lv: Level, t: number) {
   c.closePath();
   c.fill();
   const inner = c.createLinearGradient(0, y0, 0, y0 + dh);
-  inner.addColorStop(0, "#ffd89a");
-  inner.addColorStop(1, "#ff9a5c");
+  inner.addColorStop(0, lv.world === 2 ? "#fff4d6" : "#ffd89a");
+  inner.addColorStop(1, lv.world === 2 ? "#ffc08a" : lv.world === 1 ? "#ffb347" : "#ff9a5c");
   c.fillStyle = inner;
   c.beginPath();
   c.moveTo(x0, y0 + dh);
@@ -356,6 +621,121 @@ export function drawLive(c: CanvasRenderingContext2D, g: Game, v: View, now: num
         }
       }
     }
+  // World 2 and 3 tiles that move or change: belts, springs, clock blocks, thin ice
+  if (lv.world) {
+    const ph = clockPhase(g);
+    const into = (g.t % CLOCK) / CLOCK;
+    for (let y = 0; y < lv.h; y++)
+      for (let x = 0; x < lv.w; x++) {
+        const ch = lv.rows[y][x];
+        const px = x * t;
+        const py = y * t;
+        if (ch === "<" || ch === ">") {
+          // a rubber belt over two rollers; the chevrons run the way it carries you
+          c.fillStyle = "#2a2a30";
+          rr(c, px, py + t * 0.08, t + 0.5, t * 0.84, t * 0.2);
+          c.fill();
+          c.fillStyle = "#4a4a54";
+          c.fillRect(px, py + t * 0.08, t + 0.5, t * 0.14);
+          const dir = ch === ">" ? 1 : -1;
+          const off = (((now / 1000) * BELT * dir) % 1 + 1) % 1;
+          c.save();
+          c.beginPath();
+          c.rect(px, py, t + 0.5, t);
+          c.clip();
+          c.strokeStyle = "#ffb347";
+          c.lineWidth = Math.max(1.5, t * 0.09);
+          for (let k = -1; k <= 1; k++) {
+            const cx0 = px + (k + off) * t + t * 0.5;
+            c.beginPath();
+            c.moveTo(cx0 - dir * t * 0.14, py + t * 0.34);
+            c.lineTo(cx0 + dir * t * 0.1, py + t * 0.52);
+            c.lineTo(cx0 - dir * t * 0.14, py + t * 0.7);
+            c.stroke();
+          }
+          c.restore();
+        } else if (ch === "s") {
+          // a spring: a coil under a bouncy pad, squashed for a moment after a bounce
+          const near = g.p.some((b) => Math.abs(b.x + W / 2 - (x + 0.5)) < 0.9 && b.vy < -12 && b.y + H > y - 2.5);
+          const sq = near ? 0.55 : 1;
+          const top = py + t * (1 - 0.78 * sq);
+          c.strokeStyle = lv.world === 2 ? "#cfe6ff" : "#d8a050";
+          c.lineWidth = Math.max(1.5, t * 0.08);
+          c.beginPath();
+          const coils = 4;
+          for (let k = 0; k <= coils * 2; k++) {
+            const yy = py + t - ((py + t - top - t * 0.12) * k) / (coils * 2);
+            c.lineTo(px + t * (k % 2 ? 0.8 : 0.2), yy);
+          }
+          c.stroke();
+          c.fillStyle = lv.world === 2 ? "#ffffff" : "#ff6f99";
+          rr(c, px + t * 0.06, top - t * 0.08, t * 0.88, t * 0.22, t * 0.1);
+          c.fill();
+          c.fillStyle = "rgba(255,255,255,0.5)";
+          c.fillRect(px + t * 0.18, top - t * 0.04, t * 0.4, Math.max(1, t * 0.05));
+        } else if (ch === "{" || ch === "}") {
+          // clock blocks: solid brass on their beat, a dashed ghost with a countdown dial off it
+          const on = (ch === "{" ? 0 : 1) === ph;
+          const col = ch === "{" ? "#ffcf6b" : "#7fd6ff";
+          if (on) {
+            const gr = c.createLinearGradient(0, py, 0, py + t);
+            gr.addColorStop(0, ch === "{" ? "#ffe2a0" : "#bfeaff");
+            gr.addColorStop(1, ch === "{" ? "#c98a2e" : "#3f8fc8");
+            c.fillStyle = gr;
+            rr(c, px + 1, py + 1, t - 2, t - 2, t * 0.14);
+            c.fill();
+            c.strokeStyle = "rgba(60,30,10,0.5)";
+            c.lineWidth = Math.max(1, t * 0.05);
+            c.stroke();
+          } else {
+            c.strokeStyle = hexA(col, 0.55);
+            c.setLineDash([t * 0.12, t * 0.1]);
+            c.lineWidth = Math.max(1, t * 0.05);
+            rr(c, px + 2, py + 2, t - 4, t - 4, t * 0.14);
+            c.stroke();
+            c.setLineDash([]);
+          }
+          // a little dial: the hand goes round once per beat, the last quarter blinks
+          const cxx = px + t / 2;
+          const cyy = py + t / 2;
+          const rad = t * 0.22;
+          c.fillStyle = on ? "rgba(255,255,255,0.75)" : hexA(col, 0.35);
+          c.beginPath();
+          c.arc(cxx, cyy, rad, 0, Math.PI * 2);
+          c.fill();
+          const warn = into > 0.75 && Math.floor(now / 120) % 2 === 0;
+          c.strokeStyle = warn ? "#ff5f6d" : "#3a2410";
+          c.lineWidth = Math.max(1, t * 0.05);
+          c.beginPath();
+          c.moveTo(cxx, cyy);
+          c.lineTo(cxx + Math.sin(into * Math.PI * 2) * rad * 0.85, cyy - Math.cos(into * Math.PI * 2) * rad * 0.85);
+          c.stroke();
+        } else if (ch === "~") {
+          // thin ice: pale and see-through, cracks spread while someone stands on it, then it is gone
+          const k = y * lv.w + x;
+          const cr = Math.min(1, (g.crack[k] ?? 0) / THIN);
+          if (tileOf(g, x, y) !== "~") continue;
+          c.fillStyle = `rgba(200,235,255,${0.55 - cr * 0.2})`;
+          rr(c, px + 1, py + 1, t - 2, t * 0.5, t * 0.12);
+          c.fill();
+          c.fillStyle = "rgba(255,255,255,0.8)";
+          c.fillRect(px + 2, py + 1, t - 4, Math.max(1, t * 0.06));
+          if (cr > 0) {
+            c.strokeStyle = `rgba(40,70,120,${0.4 + cr * 0.5})`;
+            c.lineWidth = Math.max(1, t * 0.04);
+            c.beginPath();
+            const n = 1 + Math.floor(cr * 4);
+            for (let q = 0; q < n; q++) {
+              const sx0 = px + t * (0.2 + ((q * 37) % 60) / 100);
+              c.moveTo(sx0, py + t * 0.08);
+              c.lineTo(sx0 + t * 0.12 * (q % 2 ? 1 : -1), py + t * 0.28);
+              c.lineTo(sx0 + t * 0.05, py + t * 0.48);
+            }
+            c.stroke();
+          }
+        }
+      }
+  }
   // stars
   lv.stars.forEach(([sx, sy], i) => {
     if (g.stars[i]) return;
@@ -375,6 +755,20 @@ export function drawLive(c: CanvasRenderingContext2D, g: Game, v: View, now: num
   drawString(c, g, t, now);
   g.p.forEach((b, k) => lantern(c, g, k, t, now, active));
   c.restore();
+  if (lv.world === 2) {
+    // light snow over the whole frame
+    c.fillStyle = "rgba(255,255,255,0.75)";
+    for (let i = 0; i < 46; i++) {
+      const sp = 18 + ((i * 53) % 30);
+      const x0 = ((i * 97.3) % 100) / 100;
+      const yy = (((now / 1000) * sp + i * 41) % (v.h + 20)) - 10;
+      const xx = x0 * v.w + Math.sin(now / 900 + i) * 12;
+      const r = 1 + (i % 3) * 0.6;
+      c.beginPath();
+      c.arc(xx, yy, r, 0, Math.PI * 2);
+      c.fill();
+    }
+  }
   if (g.flash > 0) {
     c.fillStyle = `rgba(255,111,153,${(g.flash / 0.5) * 0.25})`;
     c.fillRect(0, 0, v.w, v.h);
@@ -507,17 +901,19 @@ function lantern(c: CanvasRenderingContext2D, g: Game, k: number, t: number, now
 export function drawThumb(c: CanvasRenderingContext2D, lv: Level, w: number, h: number) {
   const t = Math.min(w / lv.w, h / lv.h);
   const g = c.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, "#2c1d55");
-  g.addColorStop(1, "#5a3260");
+  const sky = lv.world === 1 ? ["#2e1c12", "#5a3a20"] : lv.world === 2 ? ["#26386a", "#8a8fc0"] : ["#2c1d55", "#5a3260"];
+  g.addColorStop(0, sky[0]);
+  g.addColorStop(1, sky[1]);
   c.fillStyle = g;
   c.fillRect(0, 0, w, h);
   c.save();
   c.translate((w - lv.w * t) / 2, (h - lv.h * t) / 2);
+  const stone = lv.world === 1 ? "#8a5e34" : lv.world === 2 ? "#5d6d96" : "#7a4c3e";
   for (let y = 0; y < lv.h; y++)
     for (let x = 0; x < lv.w; x++) {
       const ch = lv.rows[y][x];
       const col =
-        ch === "#" ? "#7a4c3e" : ch === "p" ? "#ff8fb1" : ch === "b" ? "#78beff" : ch === "^" ? "#bfa9bb" : "!@%".includes(ch) ? "#ffc86b" : "xyz".includes(ch) ? "rgba(255,200,107,0.5)" : ch === "*" ? "#ffd76b" : ch === "D" ? "#ffb36b" : null;
+        ch === "#" ? stone : ch === "i" ? "#a8dcf7" : ch === "~" ? "rgba(210,240,255,0.7)" : ch === "<" || ch === ">" ? "#3a3a44" : ch === "s" ? "#ff6f99" : ch === "{" ? "#ffcf6b" : ch === "}" ? "#7fd6ff" : ch === "p" ? "#ff8fb1" : ch === "b" ? "#78beff" : ch === "^" ? "#bfa9bb" : "!@%".includes(ch) ? "#ffc86b" : "xyz".includes(ch) ? "rgba(255,200,107,0.5)" : ch === "*" ? "#ffd76b" : ch === "D" ? "#ffb36b" : null;
       if (!col) continue;
       c.fillStyle = col;
       if (ch === "*") {

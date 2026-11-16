@@ -13,7 +13,7 @@
  * until someone leaves.
  */
 export const LIVE_HZ = 15;
-export const LEVEL_COUNT = 12;
+export const LEVEL_COUNT = 36;
 
 /** A lantern as reported: position, speed, ground, facing, input bits (1 left, 2 right, 4 jump, 8 pull). */
 export type Pose = { x: number; y: number; vx: number; vy: number; g: 0 | 1; f: 1 | -1; i: number };

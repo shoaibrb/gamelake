@@ -13,6 +13,13 @@
  *   1 2 3  plates      pressed while someone stands on them
  *   ! @ %  gates       solid while their plate (1 / 2 / 3) is up
  *   x y z  glow bridges solid only while their plate (1 / 2 / 3) is held down
+ * World 2, Clockwork Tower (17 Nov 2026):
+ *   < >    conveyor belts  solid; carry whoever stands on them left / right
+ *   s      spring          solid; landing on it throws you high (about 5.5 tiles)
+ *   { }    clock blocks    solid on the tick / on the tock: they swap every CLOCK seconds (the level's own clock)
+ * World 3, Snowy Pass:
+ *   i      ice             solid and slippery: slow to start, slow to stop
+ *   ~      thin ice        slippery, and cracks away after THIN seconds under someone (back on a restart)
  */
 
 export const STEP = 1 / 60;
@@ -25,6 +32,10 @@ export const REEL_SPEED = 9;
 export const W = 0.72;
 export const H = 0.86;
 const MAX_FALL = 22;
+export const CLOCK = 1.5;
+export const SPRING = 21;
+export const BELT = 3.2;
+export const THIN = 0.7;
 const COYOTE = 0.09;
 const JUMP_BUFFER = 0.1;
 
@@ -41,6 +52,8 @@ export type Body = {
   buffer: number;
   face: 1 | -1;
   wasJump: boolean;
+  /** Thrown by a spring: letting go of jump doesn't cut this flight short. */
+  sprung?: boolean;
 };
 
 export type Level = {
@@ -51,6 +64,8 @@ export type Level = {
   start: [[number, number], [number, number]];
   door: [number, number];
   stars: [number, number][];
+  /** 0 Lantern Rooftops, 1 Clockwork Tower, 2 Snowy Pass (the picture's theme). */
+  world: number;
 };
 
 export type Game = {
@@ -68,9 +83,11 @@ export type Game = {
   /** Online: the lantern this device steers. It alone is judged here (spikes, stars); the door is the table's call. */
   only?: number;
   events: string[];
+  /** Thin ice: seconds stood on per tile (y * w + x); THIN or more = gone until a restart. */
+  crack: Record<number, number>;
 };
 
-export function parse(id: string, rows: string[]): Level {
+export function parse(id: string, rows: string[], world = 0): Level {
   const w = Math.max(...rows.map((r) => r.length));
   const grid = rows.map((r) => r.padEnd(w, "."));
   let start: [[number, number], [number, number]] = [
@@ -87,7 +104,7 @@ export function parse(id: string, rows: string[]): Level {
       if (c === "*") stars.push([x, y]);
     }),
   );
-  return { id, rows: grid, w, h: grid.length, start, door, stars };
+  return { id, rows: grid, w, h: grid.length, start, door, stars, world };
 }
 
 function spawn(cx: number, cy: number): Body {
@@ -106,17 +123,27 @@ export function newGame(lv: Level): Game {
     flash: 0,
     reel: -1,
     events: [],
+    crack: {},
   };
 }
 
 export const tileAt = (lv: Level, x: number, y: number) => (y < 0 ? "." : x < 0 || x >= lv.w ? "#" : y >= lv.h ? "." : lv.rows[y][x]);
+/** The tile as it is now in this game (thin ice that has cracked away is empty). */
+export function tileOf(g: Game, x: number, y: number): string {
+  const c = tileAt(g.lv, x, y);
+  return c === "~" && (g.crack[y * g.lv.w + x] ?? 0) >= THIN ? "." : c;
+}
+/** Tick (0) or tock (1): which clock blocks are solid now. */
+export const clockPhase = (g: Game) => Math.floor(g.t / CLOCK + 1e-9) % 2;
 const GATES = "!@%";
 const GLOWS = "xyz";
 const PLATES = "123";
 
 /** Is tile c solid for player k (0 Rosa, 1 Blu)? */
 export function solidFor(g: Game, c: string, k: number): boolean {
-  if (c === "#") return true;
+  if (c === "#" || c === "<" || c === ">" || c === "s" || c === "i" || c === "~") return true;
+  if (c === "{") return clockPhase(g) === 0;
+  if (c === "}") return clockPhase(g) === 1;
   if (c === "p") return k === 0;
   if (c === "b") return k === 1;
   const gi = GATES.indexOf(c);
@@ -131,8 +158,19 @@ function hits(g: Game, b: Body, k: number): boolean {
   const x1 = Math.floor(b.x + W - 1e-6);
   const y0 = Math.floor(b.y);
   const y1 = Math.floor(b.y + H - 1e-6);
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (solidFor(g, tileAt(g.lv, x, y), k)) return true;
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (solidFor(g, tileOf(g, x, y), k)) return true;
   return false;
+}
+
+/** The tiles under this body's feet that hold it (the ones it stands on). */
+function feet(g: Game, b: Body, k: number): [number, number, string][] {
+  const y = Math.floor(b.y + H + 0.05);
+  const out: [number, number, string][] = [];
+  for (const x of new Set([Math.floor(b.x + 0.08), Math.floor(b.x + W - 0.08)])) {
+    const c = tileOf(g, x, y);
+    if (solidFor(g, c, k)) out.push([x, y, c]);
+  }
+  return out;
 }
 
 function touches(g: Game, b: Body, what: string): boolean {
@@ -187,6 +225,7 @@ function updatePlates(g: Game) {
 
 function respawn(g: Game) {
   g.p = [spawn(...g.lv.start[0]), spawn(...g.lv.start[1])];
+  g.crack = {};
   g.deaths++;
   g.flash = 0.5;
   g.events.push("ouch");
@@ -195,7 +234,16 @@ function respawn(g: Game) {
 export function step(g: Game, inp: [Input, Input]) {
   if (g.done) return;
   g.events = [];
+  const tick = clockPhase(g);
   g.t += STEP;
+  if (clockPhase(g) !== tick) {
+    g.events.push("tick");
+    // a clock block that comes in where someone is lifts them out on top of it
+    g.p.forEach((b, k) => {
+      for (let i = 0; i < 24 && hits(g, b, k); i++) b.y -= 0.05;
+      if (hits(g, b, k)) b.y += 1.2;
+    });
+  }
   g.flash = Math.max(0, g.flash - STEP);
   updatePlates(g);
   g.reel = -1;
@@ -205,7 +253,8 @@ export function step(g: Game, inp: [Input, Input]) {
     const dir = (i.right ? 1 : 0) - (i.left ? 1 : 0);
     if (dir) b.face = dir as 1 | -1;
     const target = dir * RUN;
-    const a = ACCEL * (b.ground ? 1 : 0.65);
+    const slick = b.ground && feet(g, b, k).some((f) => f[2] === "i" || f[2] === "~");
+    const a = slick ? (dir ? ACCEL * 0.22 : ACCEL * 0.1) : ACCEL * (b.ground ? 1 : 0.65);
     if (b.vx < target) b.vx = Math.min(target, b.vx + a * STEP);
     else if (b.vx > target) b.vx = Math.max(target, b.vx - a * STEP);
     // jump: buffered press, coyote time, variable height
@@ -219,7 +268,8 @@ export function step(g: Game, inp: [Input, Input]) {
       b.coyote = 0;
       g.events.push(k ? "jumpB" : "jumpA");
     }
-    if (!i.jump && b.vy < -4) b.vy += GRAVITY * 1.6 * STEP;
+    if (b.vy >= 0) b.sprung = false;
+    if (!i.jump && b.vy < -4 && !b.sprung) b.vy += GRAVITY * 1.6 * STEP;
     b.vy = Math.min(MAX_FALL, b.vy + GRAVITY * STEP);
   });
 
@@ -235,13 +285,20 @@ export function step(g: Game, inp: [Input, Input]) {
       you.vx = (dx / d) * REEL_SPEED;
       you.vy = Math.min(you.vy, (dy / d) * REEL_SPEED - 1.5);
       g.reel = k;
+    } else if (!you.ground && cy(you) > cy(me) - 0.25 && Math.abs(dx) > 0.45) {
+      // pulled in close but still hanging below the edge: lift them the last bit, up onto it
+      you.vy = Math.min(you.vy, -REEL_SPEED * 0.7);
+      you.vx = (dx >= 0 ? 1 : -1) * Math.min(REEL_SPEED * 0.4, Math.abs(you.vx) + 1);
+      g.reel = k;
     }
   }
 
   // move
   g.p.forEach((b, k) => {
     const wasGround = b.ground;
-    if (moveAxis(g, b, k, b.vx * STEP, 0)) b.vx = 0;
+    const under = b.ground ? feet(g, b, k) : [];
+    const belt = under.some((f) => f[2] === ">") ? BELT : under.some((f) => f[2] === "<") ? -BELT : 0;
+    if (moveAxis(g, b, k, (b.vx + belt) * STEP, 0)) b.vx = 0;
     const hitY = moveAxis(g, b, k, 0, b.vy * STEP);
     b.ground = hitY && b.vy > 0;
     if (hitY) {
@@ -253,6 +310,23 @@ export function step(g: Game, inp: [Input, Input]) {
       b.y += 0.02;
       b.ground = hits(g, b, k);
       b.y -= 0.02;
+    }
+    if (b.ground) {
+      const fs = feet(g, b, k);
+      if (fs.some((f) => f[2] === "s") && b.vy >= 0) {
+        b.vy = -SPRING;
+        b.sprung = true;
+        b.ground = false;
+        b.coyote = 0;
+        g.events.push("spring");
+      }
+      for (const [fx, fy, c] of fs)
+        if (c === "~") {
+          const key = fy * g.lv.w + fx;
+          const was = g.crack[key] ?? 0;
+          g.crack[key] = was + STEP;
+          if (was < THIN && was + STEP >= THIN) g.events.push("crack");
+        }
     }
   });
 

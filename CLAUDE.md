@@ -317,7 +317,15 @@ Jump rises ~2.6 tiles and carries ~4.4; a star counts within 0.75 × 0.8 tiles o
 away from a grounded partner. `draw.ts` (twilight sky cached per size, stone cached per level, the roofs sit on the frame's bottom, small
 screens zoom to ≥ 26 px tiles and follow the pair), `Heartstring.tsx` (modes Two players / Solo with Tab or the switch button; keys by
 `e.code`: Rosa WASD, Blu arrows; phone pads per player, below the level upright and over its bottom corners on its side). Progress
-`gl-heartstring` (best stars per level, a level opens when the one before is done). Worlds 2–3 (Clockwork Tower, Snowy Pass) show as "Coming soon".
+`gl-heartstring` (best stars per level, a level opens when the one before is done, across worlds).
+Worlds 2 and 3 (17 Nov 2026), 12 levels each in `levels.ts` (WORLD2, WORLD3; gen.py runs `/home/claude/tools/hs/w23.py`), world tabs on the level
+list: Clockwork Tower (`<` `>` belts carry you, `s` springs throw you ~5.5 tiles and letting go of jump doesn't cut that flight, `{` `}` clock
+blocks solid on the tick / tock, swapping every `CLOCK` 1.5 s, with a dial that blinks red before the swap; a block that comes in where you
+stand lifts you on top) and Snowy Pass (`i` ice: slow to start and stop; `~` thin ice: slippery and gone after `THIN` 0.7 s under someone,
+back on a restart, `Game.crack`). Look per world (`Level.world`): brass plates, a big clock face and turning gears (`drawBack`) / blue rock
+with snow caps, peaks, pines, northern lights and falling snow. Reeling also lifts a partner hanging just below the edge. Check with
+`W=2 npx tsx /home/claude/tools/hs/sim2.ts` and `W=3 …` (plans in `plans23.ts`); all 36 levels and all their stars must pass (World 1 still
+`sim.ts`). Online: `LEVEL_COUNT` 36, the table's level option offers 1–12 plus 13 and 25 (the first of World 2 and 3).
 Online (16 Nov 2026, invite only, `live.ts` + plugin `tables/src/plugins/heartstring.ts`, option `level` = first level, names via
 `couplePackNames` hs_*): each browser runs the whole level with `Game.only` = its own lantern (only that one is judged for spikes and
 stars) and reports it 15×/s (pose, input bits so the partner's pull and jumps replay, spike count, star mask, in the door); the partner is

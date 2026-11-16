@@ -250,30 +250,54 @@
   stroke: #ffe9d6;
   stroke-width: 2;
 }
-.soonRow {
+/* the three worlds (17 Nov 2026): Lantern Rooftops, Clockwork Tower, Snowy Pass */
+.worldTabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
-.soon {
-  padding: 14px 16px;
-  border-radius: 16px;
-  border: 1px dashed rgba(255, 215, 180, 0.25);
-  background: linear-gradient(135deg, rgba(60, 40, 90, 0.5), rgba(30, 20, 50, 0.5));
+.worldTab {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 215, 180, 0.2);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(60, 40, 90, 0.55), rgba(30, 20, 50, 0.55));
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
 }
-.soon[data-w="1"] {
-  background: linear-gradient(135deg, rgba(60, 80, 120, 0.45), rgba(30, 30, 60, 0.5));
+.worldTab[data-w="1"] {
+  background: linear-gradient(135deg, rgba(120, 78, 30, 0.55), rgba(50, 30, 20, 0.6));
 }
-.soon b {
-  font-size: 1.05rem;
+.worldTab[data-w="2"] {
+  background: linear-gradient(135deg, rgba(70, 110, 160, 0.5), rgba(25, 35, 70, 0.6));
 }
-.soon em {
+.worldTab[aria-selected="true"] {
+  border-color: #ffd36b;
+  box-shadow: 0 0 0 2px rgba(255, 211, 107, 0.35);
+}
+.worldTab:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+.worldTab:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.worldTab b {
+  overflow: hidden;
+  font-size: 1.02rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.worldTab em {
+  font-size: 0.82rem;
   font-style: normal;
-  font-size: 0.85rem;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 .keys {
   margin: 0;
@@ -511,8 +535,15 @@
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .soonRow {
-    grid-template-columns: 1fr;
+  .worldTabs {
+    gap: 6px;
+  }
+  .worldTab {
+    padding: 8px 10px;
+  }
+  .worldTab b {
+    font-size: 0.86rem;
+    white-space: normal;
   }
   .keys {
     display: none;
@@ -574,4 +605,11 @@
   .done {
     animation: none;
   }
+}
+/* the level list takes its world's colours */
+.levels[data-world="1"] {
+  background: radial-gradient(80% 60% at 80% 0%, rgba(255, 180, 90, 0.12), transparent 70%), linear-gradient(180deg, rgba(70, 42, 20, 0.6), rgba(30, 18, 10, 0.35));
+}
+.levels[data-world="2"] {
+  background: radial-gradient(80% 60% at 80% 0%, rgba(120, 255, 200, 0.1), transparent 70%), linear-gradient(180deg, rgba(40, 60, 110, 0.6), rgba(20, 28, 60, 0.35));
 }

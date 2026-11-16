@@ -14,8 +14,8 @@ import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { BLU, drawLive, drawSky, drawStatic, drawThumb, makeView, ROSA, type View } from "./draw";
-import { WORLD1 } from "./levels";
+import { BLU, drawBack, drawLive, drawSky, drawStatic, drawThumb, makeView, ROSA, type View } from "./draw";
+import { WORLD1, WORLD2, WORLD3 } from "./levels";
 import { hsStrings } from "./strings";
 import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
 import s from "./heartstring.module.css";
@@ -32,7 +32,9 @@ type Screen = "levels" | "play";
 type Done = { stars: number; time: number; restarts: number; best: boolean };
 
 const SAVE = "gl-heartstring";
-const LEVELS: Level[] = WORLD1.map((l) => parse(l.id, l.rows));
+/** All three worlds in play order (12 levels each): Lantern Rooftops, Clockwork Tower, Snowy Pass. */
+const LEVELS: Level[] = [WORLD1, WORLD2, WORLD3].flatMap((ws, w) => ws.map((l) => parse(l.id, l.rows, w)));
+const PER_WORLD = 12;
 
 function loadSave(): Record<string, number> {
   try {
@@ -95,6 +97,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
   const net = useRef<Net>({ me: 0, gen: 0, rep: null, repAt: 0, seenOuch: 0, myOuch: 0, sentAt: 0 });
   const [screen, setScreen] = useState<Screen>("levels");
   const [idx, setIdx] = useState(0);
+  const [world, setWorld] = useState(0);
   const [best, setBest] = useState<Record<string, number>>({});
   const [active, setActive] = useState(0);
   const [hud, setHud] = useState({ stars: 0, time: 0 });
@@ -113,7 +116,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
   const activeRef = useRef(0);
   const modeRef = useRef<Mode>("duo");
   const view = useRef<View | null>(null);
-  const skyCache = useRef<{ c: HTMLCanvasElement; w: number; h: number } | null>(null);
+  const skyCache = useRef<{ c: HTMLCanvasElement; w: number; h: number; world: number } | null>(null);
   const staticCache = useRef<{ c: HTMLCanvasElement; id: string; t: number } | null>(null);
   const finishRef = useRef<(g: Game) => void>(() => undefined);
 
@@ -142,11 +145,23 @@ export function Heartstring({ locale }: { locale: Locale }) {
   const lv = LEVELS[idx];
   const totalStars = useMemo(() => Object.values(best).reduce((a, b) => a + b, 0), [best]);
   const unlocked = (i: number) => i === 0 || best[LEVELS[i - 1].id] !== undefined;
+  const worldStars = (w: number) => LEVELS.slice(w * PER_WORLD, (w + 1) * PER_WORLD).reduce((a, l) => a + (best[l.id] ?? 0), 0);
+  const firstOpenWorld = useMemo(() => {
+    const i = LEVELS.findIndex((l) => best[l.id] === undefined);
+    return i < 0 ? 2 : Math.floor(i / PER_WORLD);
+  }, [best]);
+  const shownWorld = useRef(false);
+  useEffect(() => {
+    if (shownWorld.current || Object.keys(best).length === 0) return;
+    shownWorld.current = true;
+    setWorld(firstOpenWorld);
+  }, [best, firstOpenWorld]);
 
   const start = useCallback(
     (i: number, onlineSeat?: number) => {
       unlock();
       setIdx(i);
+      setWorld(Math.floor(i / PER_WORLD));
       game.current = newGame(LEVELS[i]);
       if (onlineSeat !== undefined) game.current.only = onlineSeat;
       view.current = null;
@@ -189,7 +204,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
     haptic(30);
     particles.current?.fireworks();
     const all = LEVELS.every((l) => next[l.id] !== undefined);
-    say("win", idx === LEVELS.length - 1 && all ? x.hopsAll : x.hopsWin);
+    say("win", idx === PER_WORLD - 1 && LEVELS.slice(0, PER_WORLD).every((l) => next[l.id] !== undefined) ? x.hopsAll : all && idx === LEVELS.length - 1 ? x.hopsAll : x.hopsWin);
   };
 
   /* ---------------- online: one lantern each ---------------- */
@@ -360,6 +375,10 @@ export function Heartstring({ locale }: { locale: Locale }) {
               haptic(40);
               say("nervous", x.hopsOuch);
             } else if (ev === "plate") vel.sfx.tap();
+            else if (ev === "spring") {
+              vel.sfx.pick();
+              haptic(12);
+            } else if (ev === "crack") vel.sfx.next();
             else if (ev === "win") finishRef.current(g);
           }
           if (g.done) break;
@@ -409,18 +428,23 @@ export function Heartstring({ locale }: { locale: Locale }) {
       view.current = v;
       c.setTransform(1, 0, 0, 1, 0, 0);
       // sky (cached per size)
-      if (!skyCache.current || skyCache.current.w !== cv.width || skyCache.current.h !== cv.height) {
+      if (!skyCache.current || skyCache.current.w !== cv.width || skyCache.current.h !== cv.height || skyCache.current.world !== g.lv.world) {
         const sc = document.createElement("canvas");
         sc.width = cv.width;
         sc.height = cv.height;
         const sg = sc.getContext("2d");
         if (sg) {
           sg.scale(dpr, dpr);
-          drawSky(sg, w, h, 7);
+          drawSky(sg, w, h, 7, g.lv.world);
         }
-        skyCache.current = { c: sc, w: cv.width, h: cv.height };
+        skyCache.current = { c: sc, w: cv.width, h: cv.height, world: g.lv.world };
       }
       c.drawImage(skyCache.current.c, 0, 0);
+      if (g.lv.world === 1) {
+        c.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawBack(c, g.lv.world, w, h, now);
+        c.setTransform(1, 0, 0, 1, 0, 0);
+      }
       // stone, spikes and door (cached per level and tile size)
       const tt = v.t * dpr;
       if (!staticCache.current || staticCache.current.id !== g.lv.id || Math.abs(staticCache.current.t - tt) > 0.01) {
@@ -497,26 +521,48 @@ export function Heartstring({ locale }: { locale: Locale }) {
     pads.current = [{ ...NO_INPUT }, { ...NO_INPUT }];
   };
 
+  const worldNames = [x.worldName, ...x.worlds2];
+  const worldOpen = (w: number) => unlocked(w * PER_WORLD);
   const levelsScreen = (
-    <div className={s.levels}>
+    <div className={s.levels} data-world={world}>
+      <div className={s.worldTabs} role="tablist" aria-label={x.levels}>
+        {worldNames.map((nm, w) => (
+          <button
+            key={nm}
+            type="button"
+            role="tab"
+            aria-selected={world === w}
+            className={s.worldTab}
+            data-w={w}
+            disabled={!worldOpen(w)}
+            title={worldOpen(w) ? undefined : x.locked}
+            onClick={() => setWorld(w)}
+          >
+            <span className={s.kicker}>{x.world.replace(/1/, String(w + 1))}</span>
+            <b>{nm}</b>
+            <em>{worldOpen(w) ? `★ ${worldStars(w)}/${PER_WORLD * 3}` : "🔒"}</em>
+          </button>
+        ))}
+      </div>
       <div className={s.levelsHead}>
         <div>
-          <span className={s.kicker}>{x.world}</span>
-          <h2 className={s.worldTitle}>{x.worldName}</h2>
-          <p className={s.intro}>{x.help}</p>
+          <span className={s.kicker}>{x.world.replace(/1/, String(world + 1))}</span>
+          <h2 className={s.worldTitle}>{worldNames[world]}</h2>
+          <p className={s.intro}>{world === 0 ? x.help : x.hints[world * PER_WORLD]}</p>
         </div>
         <span className={s.total}>
           <b>★</b> {x.starsOf(totalStars, LEVELS.length * 3)}
         </span>
       </div>
       <div className={s.grid}>
-        {LEVELS.map((l, i) => {
+        {LEVELS.slice(world * PER_WORLD, (world + 1) * PER_WORLD).map((l, j) => {
+          const i = world * PER_WORLD + j;
           const open = unlocked(i);
           const got = best[l.id];
           return (
             <button key={l.id} type="button" className={s.card} disabled={!open} onClick={() => start(i)} title={open ? undefined : x.locked}>
               <Thumb lv={l} />
-              <span className={s.cardNum}>{i + 1}</span>
+              <span className={s.cardNum}>{j + 1}</span>
               <span className={s.cardName}>{x.names[i]}</span>
               <span className={s.cardStars} aria-label={x.starsOf(got ?? 0, 3)}>
                 {[0, 1, 2].map((k) => (
@@ -537,15 +583,6 @@ export function Heartstring({ locale }: { locale: Locale }) {
           );
         })}
       </div>
-      <div className={s.soonRow}>
-        {x.worlds2.map((n, k) => (
-          <div key={n} className={s.soon} data-w={k}>
-            <span className={s.kicker}>{`${x.world.replace(/1/, String(k + 2))}`}</span>
-            <b>{n}</b>
-            <em>{x.soon}</em>
-          </div>
-        ))}
-      </div>
       <p className={s.keys}>{mode === "solo" ? x.keysSolo : `${x.keysRosa} · ${x.keysBlu}`}</p>
     </div>
   );
@@ -565,7 +602,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
         </button>
         )}
         <div className={s.hudTitle}>
-          <span>{x.levelN(idx + 1)}</span>
+          <span>{x.levelN((idx % PER_WORLD) + 1)}</span>
           <b>{x.names[idx]}</b>
         </div>
         <div className={s.hudStars} aria-label={x.starsOf(hud.stars, lv.stars.length)}>

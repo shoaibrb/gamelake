@@ -243,7 +243,7 @@ export const TABLE_GAMES = {
     kind: "live",
     seats: { min: 2, max: 2 },
     friendsOnly: true,
-    options: { level: { values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], default: "1" } },
+    options: { level: { values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "25"], default: "1" } },
   },
   // 2–8 friends take turns drawing while the others type guesses; invited by link (typed guesses are shown to everyone)
   hopsketch: {
