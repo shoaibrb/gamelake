@@ -727,7 +727,11 @@
   width: auto;
 }
 .narrow .lobbyBottom .mapCard {
-  height: 52px;
+  height: 42px;
+}
+.narrow .lobbyBottom .mapCard span {
+  padding: 10px 8px 5px;
+  font-size: 12px;
 }
 
 /* the runner picker on the menu: arrows either side of the character, a swipe on it, and its name */
