@@ -413,6 +413,27 @@ const pt: GuideSet = {
         ["Como funciona a contagem?", "Seu número mágico conta por todas as opções que restam e risca cada uma em que cai, até cada linha ficar com uma só."],
       ],
     },
+    heartstring: {
+      intro:
+        "Heartstring é um jogo de plataforma cooperativo grátis para dois, direto no navegador. Rosa e Blu, dois espíritos lanterna, estão presos por um fio de luz, e cada telhado só termina quando os dois chegam à porta da lanterna. Joguem num teclado (WASD e setas), num celular com botões para cada um ou sozinho trocando de personagem. Doze fases feitas à mão, sem download.",
+      howTo: [
+        "A Rosa anda com A e D, pula com W e puxa com S. O Blu usa as setas. No celular, cada um usa um lado da tela. No Solo, aperte Tab ou o botão de troca para escolher quem você controla.",
+        "O fio é curto: quando estica, segura vocês, e quem está em chão firme segura quem está no ar.",
+        "Blocos rosa só seguram a Rosa e blocos azuis só o Blu. A pedra segura os dois. Paredes rosa param a Rosa e deixam o Blu passar, e as azuis ao contrário.",
+        "Pise numa placa para abrir o portão dela ou acender uma ponte de luz. Os espinhos mandam os dois de volta ao começo da fase.",
+        "Fique em chão firme e segure Puxar para trazer o outro, até subindo uma parede alta demais para pular. Entrem os dois na porta para terminar e peguem as três estrelas no caminho.",
+      ],
+      tips: [
+        "Conversem: quase toda fase pede que um espere, segure uma placa ou ancore o fio enquanto o outro anda.",
+        "Não alcançou uma beirada? Quem consegue subir vai primeiro e depois puxa o outro.",
+        "Pendurado no fio? Aperte esquerda ou direita para balançar até uma estrela.",
+      ],
+      faq: [
+        ["Dá para jogar Heartstring sozinho?", "Dá. Escolha Solo e troque entre Rosa e Blu com Tab ou o botão de troca; quem você não controla fica parado e segura o fio."],
+        ["Duas pessoas podem jogar num celular?", "Podem. Em Dois jogadores cada um tem seus botões no seu lado da tela: andar, pular e puxar."],
+        ["Como ganho três estrelas?", "Peguem as três estrelas da fase antes de entrarem os dois na porta. Algumas só a Rosa ou só o Blu alcança."],
+      ],
+    },
     thisorthat: {
       intro:
         "Jogue Isto ou Aquilo grátis online com seu par: escolha a carta de que mais gosta e adivinhe qual o outro escolheu. É um jeito leve e divertido de descobrir o quanto vocês se conhecem, ótimo entre os jogos para casais. Jogue em um só celular, juntos online por link ou experimente Os 5 de hoje, as mesmas cinco perguntas para todo mundo a cada dia. 100 perguntas em cinco pacotes: Dia a dia, Encontro, Viagens, Comida e Sonhos.",

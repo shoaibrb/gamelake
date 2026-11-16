@@ -595,6 +595,14 @@ export const SCENES: Record<string, Scene> = {
       ["spark", 97, 96, 100, 20],
     ],
   },
+  heartstring: {
+    c: ["#1a1440", "#2c1d55", "#4a2a5e"],
+    blobs: [[82, 10, 300, "rgba(255, 231, 191, 0.14)"]],
+    marks: [
+      ["heart", 3, 4, 100, -10],
+      ["heart", 97, 96, 100, 170],
+    ],
+  },
   lovetester: {
     c: ["#4a0b1e", "#2c0614", "#16030b"],
     blobs: [[50, -8, 360, "rgba(255, 45, 95, 0.18)"]],

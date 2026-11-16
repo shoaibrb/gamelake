@@ -263,6 +263,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Scrivi quattro opzioni per riga o tieni le nostre idee.", "Disegna la spirale e di' stop: è il tuo numero magico.", "MASH cancella opzioni finché resta il tuo futuro."],
     pl: ["Wpisz cztery opcje w każdej linijce albo zostaw nasze pomysły.", "Narysuj spiralę i powiedz stop: to twoja magiczna liczba.", "MASH skreśla opcje, aż zostanie twoja przyszłość."],
   },
+  heartstring: {
+    en: ["Rosa and Blu are tied by one string: move together.", "Rosa stands on pink, Blu on blue, both on stone.", "Stand firm and hold Pull to lift your partner. Both in the door wins."],
+    es: ["Rosa y Blu están atados por un hilo: muévanse juntos.", "Rosa pisa lo rosa, Blu lo azul, los dos la piedra.", "Quédate firme y mantén Tirar para subir al otro. Los dos en la puerta y listo."],
+    pt: ["Rosa e Blu estão presos por um fio: andem juntos.", "Rosa pisa no rosa, Blu no azul, os dois na pedra.", "Fique firme e segure Puxar para levantar o outro. Os dois na porta e pronto."],
+    tr: ["Rosa ile Blu tek iple bağlı: birlikte hareket edin.", "Rosa pembeye, Blu maviye, ikiniz de taşa basarsınız.", "Sağlam durup Çek'i basılı tutun. İkiniz de kapıda olunca bölüm biter."],
+    fr: ["Rosa et Blu sont reliés par un fil : avancez ensemble.", "Rosa marche sur le rose, Blu sur le bleu, tous deux sur la pierre.", "Tenez bon et maintenez Tirer pour hisser l'autre. Tous deux dans la porte, c'est gagné."],
+    de: ["Rosa und Blu hängen an einem Faden: bewegt euch zusammen.", "Rosa steht auf Rosa, Blu auf Blau, beide auf Stein.", "Steht fest und haltet Ziehen, um den anderen hochzuholen. Beide in der Tür, geschafft."],
+    it: ["Rosa e Blu sono legati da un filo: muovetevi insieme.", "Rosa sta sul rosa, Blu sul blu, tutti e due sulla pietra.", "Resta fermo e tieni Tira per sollevare l'altro. Tutti e due nella porta e fatto."],
+    pl: ["Rosę i Blu łączy jedna nitka: ruszajcie się razem.", "Rosa staje na różowym, Blu na niebieskim, oboje na kamieniu.", "Stój pewnie i trzymaj Ciągnij, żeby wciągnąć drugie. Oboje w drzwiach i gotowe."],
+  },
   thisorthat: {
     en: ["Pick the card you like more. Only you see it.", "Then guess which card your partner picked.", "See your matches, your surprises and what to ask each other."],
     es: ["Elige la carta que más te guste. Solo tú la ves.", "Luego adivina cuál eligió tu pareja.", "Mira tus coincidencias, tus sorpresas y qué preguntarse."],

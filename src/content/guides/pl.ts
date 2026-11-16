@@ -413,6 +413,27 @@ const pl: GuideSet = {
         ["Jak działa liczenie?", "Magiczna liczba odlicza po wszystkich pozostałych opcjach i skreśla tę, na którą trafi, aż w każdej linijce zostanie jedna."],
       ],
     },
+    heartstring: {
+      intro:
+        "Heartstring to darmowa platformówka w kooperacji dla dwojga, prosto w przeglądarce. Rosę i Blu, dwa małe duszki-lampiony, łączy jedna świecąca nitka, a każdy dach kończy się dopiero wtedy, gdy oboje dojdziecie do drzwi z lampionem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie z przyciskami dla każdego albo w pojedynkę, przełączając się między postaciami. Dwanaście ręcznie zrobionych poziomów, bez pobierania.",
+      howTo: [
+        "Rosa chodzi klawiszami A i D, skacze W i ciągnie S. Blu używa strzałek. Na telefonie każde z was bierze jedną stronę ekranu. W trybie Solo zmieniasz postać klawiszem Tab albo przyciskiem przełączania.",
+        "Nitka jest krótka: gdy się napina, zatrzymuje was, a kto stoi na twardym gruncie, trzyma tego w powietrzu.",
+        "Różowe bloki trzymają tylko Rosę, a niebieskie tylko Blu. Kamień trzyma oboje. Różowe ściany zatrzymują Rosę i przepuszczają Blu, a niebieskie odwrotnie.",
+        "Stań na płytce, żeby otworzyć jej bramę albo zapalić świetlny most. Kolce odsyłają was oboje na początek poziomu.",
+        "Stój na twardym gruncie i trzymaj Ciągnij, żeby przyciągnąć drugie, nawet po ścianie za wysokiej na skok. Wejdźcie oboje do drzwi, żeby skończyć, i zbierzcie po drodze trzy gwiazdki.",
+      ],
+      tips: [
+        "Rozmawiajcie: prawie każdy poziom wymaga, żeby jedno czekało, trzymało płytkę albo kotwiczyło nitkę, gdy drugie idzie.",
+        "Za wysoka półka? Niech pierwsze wejdzie to, które potrafi się wspiąć, a potem wciągnie drugie.",
+        "Wisisz na nitce? Wciśnij w lewo albo w prawo, żeby rozbujać się do gwiazdki.",
+      ],
+      faq: [
+        ["Czy w Heartstring da się grać samemu?", "Tak. Wybierz Solo i przełączaj się między Rosą a Blu klawiszem Tab albo przyciskiem; postać, której nie sterujesz, stoi i trzyma nitkę."],
+        ["Czy dwie osoby mogą grać na jednym telefonie?", "Tak. W trybie Dwoje graczy każde ma swoje przyciski po swojej stronie ekranu: chodzenie, skok i ciągnięcie."],
+        ["Jak zdobyć trzy gwiazdki?", "Zbierzcie wszystkie trzy gwiazdki z poziomu, zanim oboje wejdziecie do drzwi. Do niektórych dociera tylko Rosa albo tylko Blu."],
+      ],
+    },
     thisorthat: {
       intro:
         "Zagraj w Wolisz? online za darmo ze swoją drugą połówką: wybierz kartę, która bardziej ci się podoba, a potem zgadnij, co wybrała druga osoba. To łagodny sposób, żeby sprawdzić, jak dobrze się znacie. Gracie na jednym telefonie, razem online przez link albo w Codziennej piątce, czyli tych samych pięciu pytaniach dla wszystkich każdego dnia. W grze jest 100 pytań w pięciu zestawach: Codzienne, Randka, Podróże, Jedzenie i Marzenia.",

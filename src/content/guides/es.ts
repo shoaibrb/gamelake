@@ -413,6 +413,27 @@ const es: GuideSet = {
         ["¿Cómo funciona la cuenta?", "Tu número mágico va contando por todas las opciones que quedan y tacha cada una en la que cae, hasta que cada línea tiene una sola."],
       ],
     },
+    heartstring: {
+      intro:
+        "Heartstring es un juego de plataformas cooperativo gratis para dos, en el navegador. Rosa y Blu, dos espíritus farolillo, están atados por un hilo de luz, y cada tejado solo se supera cuando los dos llegan a la puerta del farolillo. Jueguen en un teclado (WASD y flechas), en un móvil con botones para cada uno o solos cambiando de personaje. Doce niveles hechos a mano, sin descargas.",
+      howTo: [
+        "Rosa se mueve con A y D, salta con W y tira con S. Blu usa las flechas. En el móvil, cada uno usa un lado de la pantalla. En Solo, pulsa Tab o el botón de cambio para elegir a quién mueves.",
+        "El hilo es corto: cuando se tensa, los frena, y quien está en suelo firme sostiene al que está en el aire.",
+        "Los bloques rosas solo sostienen a Rosa y los azules solo a Blu. La piedra sostiene a los dos. Los muros rosas paran a Rosa y dejan pasar a Blu, y los azules al revés.",
+        "Pisa una placa para abrir su puerta o encender un puente de luz. Los pinchos los mandan a los dos al principio del nivel.",
+        "Quédate en suelo firme y mantén Tirar para recoger al otro, incluso por una pared demasiado alta para saltar. Entren los dos en la puerta para terminar y recojan las tres estrellas por el camino.",
+      ],
+      tips: [
+        "Hablen: casi todos los niveles piden que uno espere, sostenga una placa o ancle el hilo mientras el otro avanza.",
+        "¿No llegas a un saliente? Que suba primero quien pueda y luego tire del otro.",
+        "¿Colgando del hilo? Pulsa izquierda o derecha para balancearte hacia una estrella.",
+      ],
+      faq: [
+        ["¿Puedo jugar a Heartstring solo?", "Sí. Elige Solo y cambia entre Rosa y Blu con Tab o el botón de cambio; el que no mueves se queda quieto y sostiene el hilo."],
+        ["¿Pueden jugar dos en un móvil?", "Sí. En Dos jugadores cada uno tiene sus botones en su lado de la pantalla: mover, saltar y tirar."],
+        ["¿Cómo consigo tres estrellas?", "Recojan las tres estrellas del nivel antes de entrar los dos por la puerta. Algunas solo las alcanza Rosa o solo Blu."],
+      ],
+    },
     thisorthat: {
       intro:
         "Juega a Esto o Aquello gratis online con tu pareja: elige la carta que más te guste y adivina cuál eligió la otra persona. Es una forma suave y divertida de descubrir cuánto se conocen, y un buen juego para parejas. Juega en un solo móvil, juntos en línea con un enlace o prueba Los 5 de hoy, las mismas cinco preguntas para todos cada día. 100 preguntas en cinco packs: Del día a día, Cita, Viajes, Comida y Sueños.",

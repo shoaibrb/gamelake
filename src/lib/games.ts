@@ -96,7 +96,8 @@ export type GameArt =
   | "compatibility"
   | "lovetester"
   | "minddial"
-  | "mash";
+  | "mash"
+  | "heartstring";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
@@ -158,6 +159,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "lovetester",
   "minddial",
   "mash",
+  "heartstring",
   ...coupleIds,
 ]);
 
@@ -1641,6 +1643,24 @@ export const games: Game[] = [
       de: "Das klassische Zukunftsspiel auf Papier: Trag deine Möglichkeiten ein, zeichne die Spirale und lass MASH deine Zukunft auszählen.",
       it: "Il classico gioco di carta per predire il futuro: scrivi le tue opzioni, disegna la spirale e lascia che MASH conti il tuo futuro.",
       pl: "Klasyczna papierowa wróżba na kartce z zeszytu: wpisz opcje, narysuj spiralę i niech MASH odliczy twoją przyszłość.",
+    },
+  },
+  {
+    id: "heartstring",
+    art: "heartstring",
+    category: "couples",
+    original: true,
+    name: { en: "Heartstring", es: "Heartstring", pt: "Heartstring", tr: "Heartstring", fr: "Heartstring", de: "Heartstring", it: "Heartstring", pl: "Heartstring" },
+    slug: { en: "heartstring", es: "heartstring", pt: "heartstring", tr: "heartstring", fr: "heartstring", de: "heartstring", it: "heartstring", pl: "heartstring" },
+    blurb: {
+      en: "A co-op platformer for two: Rosa and Blu are tied by one glowing string. Jump, pull each other up and reach the lantern door together.",
+      es: "Un juego de plataformas cooperativo para dos: Rosa y Blu están atados por un hilo de luz. Salten, súbanse el uno al otro y lleguen juntos a la puerta.",
+      pt: "Um jogo de plataforma cooperativo para dois: Rosa e Blu estão presos por um fio de luz. Pulem, puxem um ao outro e cheguem juntos à porta.",
+      tr: "İki kişilik ortak bir platform oyunu: Rosa ile Blu parlayan tek bir iple bağlı. Zıplayın, birbirinizi yukarı çekin ve fenerli kapıya birlikte varın.",
+      fr: "Un jeu de plateforme coopératif à deux : Rosa et Blu sont reliés par un fil lumineux. Sautez, hissez-vous l'un l'autre et rejoignez la porte ensemble.",
+      de: "Ein Koop-Jump-'n'-Run für zwei: Rosa und Blu hängen an einem leuchtenden Faden. Springt, zieht euch gegenseitig hoch und erreicht zusammen die Laternentür.",
+      it: "Un platform cooperativo per due: Rosa e Blu sono legati da un filo luminoso. Saltate, tiratevi su a vicenda e raggiungete insieme la porta della lanterna.",
+      pl: "Platformówka dla dwojga: Rosę i Blu łączy jedna świecąca nitka. Skaczcie, wciągajcie się nawzajem i dojdźcie razem do drzwi z lampionem.",
     },
   },
   ...coupleGames,

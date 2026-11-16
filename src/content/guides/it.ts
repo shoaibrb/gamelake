@@ -412,6 +412,27 @@ const it: GuideSet = {
         ["Come funziona il conteggio?", "Il tuo numero magico conta tra tutte le opzioni rimaste e cancella quella su cui cade, finché ogni riga ne ha una sola."],
       ],
     },
+    heartstring: {
+      intro:
+        "Heartstring è un platform cooperativo gratis per due, direttamente nel browser. Rosa e Blu, due piccoli spiriti lanterna, sono legati da un filo luminoso, e ogni tetto si supera solo quando arrivate entrambi alla porta della lanterna. Giocate su una tastiera (WASD e frecce), su un telefono con i pulsanti per ognuno o da soli passando dall'uno all'altro. Dodici livelli fatti a mano, senza download.",
+      howTo: [
+        "Rosa si muove con A e D, salta con W e tira con S. Blu usa le frecce. Sul telefono ognuno usa un lato dello schermo. In Da solo, premi Tab o il pulsante di cambio per scegliere chi guidi.",
+        "Il filo è corto: quando è teso vi trattiene, e chi sta su un terreno solido regge chi è in aria.",
+        "I blocchi rosa reggono solo Rosa e quelli blu solo Blu. La pietra regge entrambi. I muri rosa fermano Rosa e lasciano passare Blu, quelli blu il contrario.",
+        "Sali su una piastra per aprire il suo cancello o accendere un ponte di luce. Le punte vi rimandano entrambi all'inizio del livello.",
+        "Resta su un terreno solido e tieni Tira per riportare l'altro da te, anche su per un muro troppo alto da saltare. Entrate entrambi nella porta per finire e raccogliete le tre stelle lungo la strada.",
+      ],
+      tips: [
+        "Parlatevi: quasi ogni livello chiede che uno aspetti, tenga una piastra o faccia da ancora mentre l'altro si muove.",
+        "Una sporgenza troppo alta? Sale prima chi può arrampicarsi, poi tira su l'altro.",
+        "Appeso al filo? Premi sinistra o destra per dondolarti verso una stella.",
+      ],
+      faq: [
+        ["Posso giocare a Heartstring da solo?", "Sì. Scegli Da solo e passa da Rosa a Blu con Tab o il pulsante di cambio; chi non guidi resta fermo e regge il filo."],
+        ["Si può giocare in due su un telefono?", "Sì. In Due giocatori ognuno ha i suoi pulsanti sul proprio lato dello schermo: muovi, salta e tira."],
+        ["Come prendo tre stelle?", "Raccogliete le tre stelle del livello prima di entrare entrambi nella porta. Alcune le raggiunge solo Rosa o solo Blu."],
+      ],
+    },
     thisorthat: {
       intro:
         "Gioca a Meglio questo o quello? online gratis con il tuo partner: scegli la carta che ti piace di più, poi indovina quale ha scelto l’altro. È un modo leggero per scoprire quanto vi conoscete davvero. Gioca sullo stesso telefono, online insieme con un link, oppure prova i 5 del giorno: ogni giorno le stesse cinque domande per tutti. 100 domande in cinque pacchetti: Quotidiano, Serata romantica, Viaggi, Cibo e Sogni.",

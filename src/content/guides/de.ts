@@ -413,6 +413,27 @@ const de: GuideSet = {
         ["Wie funktioniert das Zählen?", "Deine Zauberzahl zählt durch alle übrigen Möglichkeiten und streicht jede, auf der sie landet, bis in jeder Zeile eine übrig ist."],
       ],
     },
+    heartstring: {
+      intro:
+        "Heartstring ist ein kostenloses Koop-Jump-'n'-Run für zwei, direkt im Browser. Rosa und Blu, zwei kleine Laternengeister, hängen an einem leuchtenden Faden, und jedes Dach ist erst geschafft, wenn ihr beide die Laternentür erreicht. Spielt an einer Tastatur (WASD und Pfeiltasten), auf einem Handy mit eigenen Knöpfen für jeden oder allein, indem ihr zwischen beiden wechselt. Zwölf handgebaute Level, kein Download.",
+      howTo: [
+        "Rosa läuft mit A und D, springt mit W und zieht mit S. Blu nutzt die Pfeiltasten. Auf dem Handy nimmt jeder eine Seite des Bildschirms. Im Solo wechselt ihr mit Tab oder dem Wechselknopf, wen ihr steuert.",
+        "Der Faden ist kurz: Ist er straff, hält er euch zurück, und wer festen Boden unter den Füßen hat, hält den in der Luft.",
+        "Rosa Blöcke tragen nur Rosa, blaue nur Blu. Stein trägt beide. Rosa Wände halten Rosa auf und lassen Blu durch, blaue Wände umgekehrt.",
+        "Stellt euch auf eine Platte, um ihr Tor zu öffnen oder eine Leuchtbrücke anzuschalten. Stacheln schicken euch beide zurück zum Levelstart.",
+        "Steht auf festem Boden und haltet Ziehen, um den anderen heranzuholen, sogar eine Wand hoch, die zu hoch zum Springen ist. Bringt beide in die Laternentür und sammelt unterwegs die drei Sterne.",
+      ],
+      tips: [
+        "Redet miteinander: Fast jedes Level verlangt, dass einer wartet, eine Platte hält oder den Faden sichert, während der andere läuft.",
+        "Kante zu hoch? Wer klettern kann, geht zuerst und zieht den anderen nach.",
+        "Hängst du am Faden? Drück links oder rechts, um zu einem Stern zu schwingen.",
+      ],
+      faq: [
+        ["Kann ich Heartstring allein spielen?", "Ja. Wählt Solo und wechselt mit Tab oder dem Wechselknopf zwischen Rosa und Blu; wen ihr nicht steuert, bleibt stehen und hält den Faden."],
+        ["Können zwei auf einem Handy spielen?", "Ja. Bei Zwei Spieler hat jeder seine Knöpfe auf seiner Seite des Bildschirms: laufen, springen und ziehen."],
+        ["Wie bekomme ich drei Sterne?", "Sammelt alle drei Sterne eines Levels, bevor ihr beide in die Tür geht. Manche erreicht nur Rosa oder nur Blu."],
+      ],
+    },
     thisorthat: {
       intro:
         "Spiel Dies oder Das kostenlos online mit deinem Partner oder deiner Partnerin: Wähl die Karte, die dir besser gefällt, und rate, welche der andere gewählt hat. So findest du auf sanfte, lustige Art heraus, wie gut ihr euch kennt, ein schönes Spiel für Paare. Spiel an einem Handy, zusammen online per Link oder probier Die Tages-5, jeden Tag dieselben fünf Fragen für alle. 100 Fragen in fünf Paketen: Alltag, Date-Abend, Reisen, Essen und Träume.",

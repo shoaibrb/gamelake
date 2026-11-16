@@ -413,6 +413,27 @@ const tr: GuideSet = {
         ["Sayma nasıl işliyor?", "Sihirli sayın kalan tüm seçenekleri sayar ve denk geldiğini çizer; her satırda bir seçenek kalana kadar."],
       ],
     },
+    heartstring: {
+      intro:
+        "Heartstring, tarayıcıda oynanan ücretsiz, iki kişilik ortak bir platform oyunu. İki küçük fener ruhu Rosa ile Blu parlayan tek bir iple birbirine bağlı ve her çatı ancak ikiniz de fenerli kapıya varınca biter. Tek klavyede (WASD ve oklar), herkesin kendi düğmeleriyle tek telefonda ya da karakterler arasında geçerek tek başına oynayın. El yapımı on iki bölüm, indirme yok.",
+      howTo: [
+        "Rosa A ve D ile yürür, W ile zıplar, S ile çeker. Blu okları kullanır. Telefonda her biriniz ekranın bir yanını kullanır. Tek kişilikte kimi yöneteceğinizi Tab ya da değiştir düğmesiyle seçin.",
+        "İp kısa: gerilince sizi tutar ve sağlam zeminde duran, havadakini taşır.",
+        "Pembe bloklar yalnızca Rosa'yı, mavi bloklar yalnızca Blu'yu taşır. Taş ikinizi de taşır. Pembe duvarlar Rosa'yı durdurur ama Blu'yu geçirir, mavi duvarlar tam tersi.",
+        "Kapısını açmak ya da bir ışık köprüsünü yakmak için plakaya basın. Dikenler ikinizi de bölümün başına gönderir.",
+        "Sağlam zeminde durup Çek'i basılı tutarak arkadaşınızı kendinize çekin, zıplayamayacağınız kadar yüksek bir duvardan bile. Bitirmek için ikiniz de fenerli kapıya girin, yolda üç yıldızı toplayın.",
+      ],
+      tips: [
+        "Konuşun: çoğu bölümde biri beklerken, plakayı tutarken ya da ipi sabitlerken öbürü ilerler.",
+        "Bir çıkıntıya yetişemediniz mi? Tırmanabilen önce çıksın, sonra öbürünü çeksin.",
+        "İpte mi sallanıyorsunuz? Bir yıldıza doğru sallanmak için sola ya da sağa basın.",
+      ],
+      faq: [
+        ["Heartstring tek başına oynanır mı?", "Evet. Tek kişi'yi seçin ve Rosa ile Blu arasında Tab ya da değiştir düğmesiyle geçin; yönetmediğiniz karakter durur ve ipi tutar."],
+        ["İki kişi tek telefonda oynayabilir mi?", "Evet. İki oyuncu'da her birinizin ekranın kendi yanında düğmeleri olur: yürü, zıpla ve çek."],
+        ["Üç yıldızı nasıl alırım?", "İkiniz de kapıya girmeden önce bölümdeki üç yıldızı toplayın. Bazılarına yalnızca Rosa ya da yalnızca Blu ulaşabilir."],
+      ],
+    },
     thisorthat: {
       intro:
         "Bu mu Şu mu oyununu partnerinle ücretsiz oyna: daha çok sevdiğin kartı seç, sonra partnerinin hangisini seçtiğini tahmin et. Birbirinizi ne kadar iyi tanıdığınızı öğrenmenin tatlı bir yolu ve çiftler için güzel bir oyun. Tek telefonda, bağlantıyla birlikte çevrimiçi oyna ya da her gün herkes için aynı beş soruluk Günün 5'ini dene. Beş pakette 100 soru: Günlük, Randevu, Seyahat, Yemek ve Hayaller.",

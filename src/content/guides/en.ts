@@ -413,6 +413,27 @@ const en: GuideSet = {
         ["How does the counting work?", "Your magic number from the spiral counts round all the options still in play, crossing out each one it lands on, until every line has one left."],
       ],
     },
+    heartstring: {
+      intro:
+        "Heartstring is a free co-op platformer for two, right in your browser. Rosa and Blu, two little lantern spirits, are tied together by one glowing string, and every rooftop only opens when you both reach the lantern door. Play on one keyboard (WASD and the arrows), on one phone with a pad set each, or alone by switching between them. Twelve hand-made levels, no download.",
+      howTo: [
+        "Rosa moves with A and D, jumps with W and pulls with S. Blu uses the arrow keys. On a phone, each of you takes one side of the screen. In Solo, press Tab or the switch button to change who you steer.",
+        "The string is short: when it is tight, it holds you back, and whoever stands on firm ground holds the one in the air.",
+        "Pink blocks only hold Rosa and blue blocks only hold Blu. Stone holds both. Pink walls stop Rosa but let Blu through, and blue walls the other way round.",
+        "Stand on a plate to open its gate, or to light up a glow bridge. Spikes send you both back to the start of the level.",
+        "Stand on firm ground and hold Pull to reel your partner in, even up a wall too high to jump. Get both of you into the lantern door to finish, and grab the three stars on the way.",
+      ],
+      tips: [
+        "Talk it through: most levels need one of you to wait, hold a plate or anchor the string while the other moves.",
+        "Fell short of a ledge? Let the one who can climb go first, then pull the other one up.",
+        "Dangling on the string? Press left or right to swing towards a star.",
+      ],
+      faq: [
+        ["Can I play Heartstring alone?", "Yes. Pick Solo and switch between Rosa and Blu with Tab or the switch button; whoever you are not steering stands still and holds the string."],
+        ["Can two people play on one phone?", "Yes. In Two players each of you gets a set of buttons on your own side of the screen: move, jump and pull."],
+        ["How do I get three stars?", "Collect all three stars in a level before you both step into the door. Some stars sit where only Rosa or only Blu can reach."],
+      ],
+    },
     thisorthat: {
       intro:
         "Play This or That free online with your partner: pick the card you like more, then guess which one they picked. It's a gentle way to find out how well you know each other. Play on one phone, together online with a link, or try the Daily 5, the same five questions for everyone each day. 100 questions in five packs: Everyday, Date night, Travel, Food and Dreams.",

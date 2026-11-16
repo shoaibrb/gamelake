@@ -413,6 +413,27 @@ const fr: GuideSet = {
         ["Comment marche le décompte ?", "Ton chiffre magique compte à travers tous les choix restants et barre celui où il tombe, jusqu'à ce que chaque ligne n'en ait plus qu'un."],
       ],
     },
+    heartstring: {
+      intro:
+        "Heartstring est un jeu de plateforme coopératif gratuit à deux, dans le navigateur. Rosa et Blu, deux petits esprits-lanternes, sont reliés par un fil lumineux, et chaque toit ne s'ouvre que lorsque vous atteignez tous les deux la porte-lanterne. Jouez sur un clavier (ZQSD et les flèches), sur un téléphone avec des boutons pour chacun, ou seul en passant de l'un à l'autre. Douze niveaux faits main, sans téléchargement.",
+      howTo: [
+        "Rosa avance avec Q et D, saute avec Z et tire avec S. Blu utilise les flèches. Sur téléphone, chacun prend un côté de l'écran. En Solo, appuyez sur Tab ou le bouton de changement pour choisir qui vous dirigez.",
+        "Le fil est court : quand il est tendu, il vous retient, et celui qui a les pieds sur un sol ferme retient celui qui est en l'air.",
+        "Les blocs roses ne portent que Rosa et les bleus que Blu. La pierre porte les deux. Les murs roses arrêtent Rosa et laissent passer Blu, et les bleus l'inverse.",
+        "Montez sur une dalle pour ouvrir sa grille ou allumer un pont de lumière. Les pics vous renvoient tous deux au début du niveau.",
+        "Restez sur un sol ferme et maintenez Tirer pour ramener l'autre, même le long d'un mur trop haut pour sauter. Entrez tous les deux dans la porte pour finir et ramassez les trois étoiles en chemin.",
+      ],
+      tips: [
+        "Parlez-vous : presque chaque niveau demande que l'un attende, tienne une dalle ou ancre le fil pendant que l'autre avance.",
+        "Un rebord trop haut ? Celui qui peut grimper passe d'abord, puis hisse l'autre.",
+        "Suspendu au fil ? Appuyez à gauche ou à droite pour vous balancer vers une étoile.",
+      ],
+      faq: [
+        ["Peut-on jouer à Heartstring seul ?", "Oui. Choisissez Solo et passez de Rosa à Blu avec Tab ou le bouton de changement ; celui que vous ne dirigez pas reste immobile et tient le fil."],
+        ["Peut-on jouer à deux sur un téléphone ?", "Oui. En Deux joueurs, chacun a ses boutons de son côté de l'écran : avancer, sauter et tirer."],
+        ["Comment obtenir trois étoiles ?", "Ramassez les trois étoiles du niveau avant d'entrer tous les deux dans la porte. Certaines ne sont accessibles qu'à Rosa ou qu'à Blu."],
+      ],
+    },
     thisorthat: {
       intro:
         "Jouez à Ceci ou Cela gratuitement en ligne avec votre partenaire : choisissez la carte que vous préférez, puis devinez celle qu'il ou elle a choisie. C'est une façon douce de découvrir à quel point vous vous connaissez, et un chouette jeu pour couples. Jouez sur un seul téléphone, ensemble en ligne avec un lien, ou tentez Les 5 du jour, les mêmes cinq questions pour tout le monde chaque jour. 100 questions en cinq packs : Quotidien, Rendez-vous, Voyage, Cuisine et Rêves.",

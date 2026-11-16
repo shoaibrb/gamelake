@@ -83,6 +83,7 @@ const ThisOrThat = dynamic(() => import("@/games/thisorthat/ThisOrThat").then((m
 const DrawTogether = dynamic(() => import("@/games/drawtogether/DrawTogether").then((m) => m.DrawTogether));
 const Hopsketch = dynamic(() => import("@/games/hopsketch/Hopsketch").then((m) => m.Hopsketch));
 const LoveTester = dynamic(() => import("@/games/lovetester/LoveTester").then((m) => m.LoveTester));
+const Heartstring = dynamic(() => import("@/games/heartstring/Heartstring").then((m) => m.Heartstring));
 const MindDial = dynamic(() => import("@/games/minddial/MindDial").then((m) => m.MindDial));
 const Mash = dynamic(() => import("@/games/mash/Mash").then((m) => m.Mash));
 const CoupleGame = dynamic(() => import("@/games/couples/CoupleGame").then((m) => m.CoupleGame));
@@ -195,6 +196,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Memory locale={locale} />
       ) : deck ? (
         <CoupleGame id={id} locale={locale} />
+      ) : id === "heartstring" ? (
+        <Heartstring locale={locale} />
       ) : id === "mash" ? (
         <Mash locale={locale} />
       ) : id === "minddial" ? (
