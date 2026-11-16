@@ -8,7 +8,8 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, bandanaFor, coloredModel, runnerModel } from "./model";
-import { DAY_SKY_SUN, daySkyTex, envTex, harbourTex } from "./assets";
+import { makeMocapBody, type Clip } from "./mocap";
+import { envTex, harbourTex } from "./assets";
 import { containerDoors, containerSide, containerTop, skyEnvironment, treadPlate } from "./steel";
 
 const rndOf = (seed: number) => () => {
@@ -222,10 +223,11 @@ function vivid(c: string) {
   k.getHSL(hsl);
   return k.setHSL(hsl.h, Math.min(1, hsl.s * 1.3), Math.min(0.92, hsl.l * 1.06));
 }
-function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture, tile = ROOF_TILE_M) {
+function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture, tile = ROOF_TILE_M, grime = true) {
   const m = new THREE.MeshStandardMaterial({ map: set?.map ?? fallback, normalMap: set?.normal ?? null, roughnessMap: set?.rough ?? null, roughness: set ? 1 : 0.9, side: THREE.DoubleSide, normalScale: new THREE.Vector2(DAYLIGHT.bump, DAYLIGHT.bump) });
   m.onBeforeCompile = (sh) => {
     fadeBumps(sh);
+    if (grime) {
     // weathering over the tiles: big soft stains and damp patches, finer grime, a few brighter sun-bleached slabs, all
     // in world space so no two stretches of roof look the same and the tile repeat disappears
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vWxz;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWxz = (modelMatrix * vec4(position, 1.0)).xz;");
@@ -243,6 +245,7 @@ function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture,
       diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.93, 0.97, 0.9), smoothstep(0.6, 0.9, gn(vWxz * 0.07 + 11.0)) * 0.6);`)
       .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
       roughnessFactor = mix(roughnessFactor, roughnessFactor * 0.72, wx);`);
+    }
     sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
       vec2 wuv = (modelMatrix * vec4(position, 1.0)).xz / ${tile.toFixed(2)};
       #ifdef USE_MAP
@@ -382,13 +385,11 @@ const BRIGHT: Record<string, number> = { "#b9c0c7": 2.4, "#6b7279": 1.6 };
 
 /** City Rooftops' daylight: the sun, the sky's fill (hemisphere), its reflections (environment), exposure, and how
  *  strongly the bump maps show up close. */
-export const DAYLIGHT = { sun: 3.6, hemi: 0.55, env: 0.6, exposure: 1.0, bump: 0.85, shadow: 20, dir: [-26, 21, 17] as [number, number, number], warm: "#ffe6c2" };
+export const DAYLIGHT = { grime: true, sun: 3.6, hemi: 0.55, env: 0.6, exposure: 1.0, bump: 0.85, shadow: 20, dir: [-26, 21, 17] as [number, number, number], warm: "#ffe6c2" };
 /** The chase camera: metres behind and above the runner, and where it looks (metres ahead, height). */
 export const CHASE = { back: 4.4, up: 2.7, ahead: 1, lookY: 1.2 };
 /** The artist's brick wall with windows: one repeat is 6.4 × 6.4 m (two floors of four windows), five repeats
  *  down the 32 m wall. Buildings get a slight tint each so a street isn't all one colour. */
-/** The haze at the photographed sky's horizon (also the fog the far city fades into). */
-const DAY_HAZE = "#b4c0cf";
 const WALL_TINTS = ["#ffffff", "#f3d9c8", "#e6ece9", "#ffe6c2", "#d9cfc4", "#f5c9b8", "#e9e0d2", "#cfd8dc"];
 /** Facade per building number (k % 8): null = the red brick; otherwise [set, metres per repeat, tint]. */
 const FACADES: ([string, number, string] | null)[] = [null, ["fac_ybrick", 1.5, "#ffffff"], null, ["fac_stucco", 3, "#f3e6cf"], ["fac_stone", 2.6, "#fff6ea"], ["fac_stucco", 3, "#e2b39a"], null, ["fac_stucco", 3, "#cfdac9"]];
@@ -455,33 +456,6 @@ function windowGeometry(flat: boolean) {
 /** The sky: deep blue overhead fading to the hazy horizon colour of the fog, a soft glow around the sun, and
  *  slowly drifting cumulus clouds (noise in the shader, nothing to download). Follows the camera. */
 function skyDome(gold = false) {
-  const photo = gold ? null : daySkyTex();
-  if (photo) {
-    // City Rooftops: the photographed sky, turned so its sun sits where the light comes from; a little more colour and
-    // light than the raw photo, and below the horizon the haze the city fades into
-    const az = Math.atan2(SUN_DIR.z, SUN_DIR.x), photoAz = (DAY_SKY_SUN.u - 0.5) * Math.PI * 2;
-    const pm = new THREE.ShaderMaterial({
-      side: THREE.BackSide, depthWrite: false, fog: false,
-      uniforms: { sky: { value: photo }, turn: { value: az - photoAz }, haze: { value: new THREE.Color(DAY_HAZE) }, t: { value: 0 }, oct: { value: 5 }, sunDir: { value: SUN_DIR.clone() } },
-      vertexShader: `varying vec3 vDir; void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w * 0.9999; }`,
-      fragmentShader: `
-        uniform sampler2D sky; uniform float turn; uniform vec3 haze; varying vec3 vDir;
-        void main() {
-          vec3 d = normalize(vDir);
-          float e = asin(clamp(d.y, 0.0, 1.0));
-          vec2 uv = vec2((atan(d.z, d.x) - turn) / 6.2831853 + 0.5, clamp(e / 1.5707963, 0.004, 0.996));
-          vec3 c = texture2D(sky, uv).rgb;
-          float l = dot(c, vec3(0.299, 0.587, 0.114));
-          c = mix(vec3(l), c, 1.3) * 1.12;
-          c = mix(haze, c, smoothstep(-0.03, 0.12, d.y));
-          gl_FragColor = vec4(c, 1.0);
-          #include <colorspace_fragment>
-        }`,
-    });
-    const sky = new THREE.Mesh(new THREE.SphereGeometry(380, 48, 24), pm);
-    sky.renderOrder = -1; sky.frustumCulled = false; sky.name = "sky";
-    return sky;
-  }
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: { t: { value: 0 }, sunDir: { value: SUN_DIR.clone() }, oct: { value: 5 }, gold: { value: gold ? 1 : 0 } },
@@ -521,14 +495,17 @@ function skyDome(gold = false) {
         float sd = max(dot(d, sunDir), 0.0);
         col += vec3(1.0, 0.86, 0.6) * (pow(sd, 8.0) * 0.25 + pow(sd, 120.0) * 0.6) + vec3(1.0) * smoothstep(0.9993, 0.9997, sd);
         if (d.y > 0.0) {
-          // clouds on a flat layer overhead, drifting with the wind
+          // puffy cartoon clouds on a layer overhead, drifting with the wind: two noise layers, a crisp rounded edge,
+          // bright tops, a soft blue-lilac underside (the side away from the sun) and a light rim
           vec2 uv = d.xz / (d.y + 0.12) * 1.3 + vec2(t * 0.012, t * 0.004);
-          float c = fbm(uv * 0.9);
-          float cover = smoothstep(0.5, 0.78, c) * smoothstep(0.02, 0.2, d.y);
-          float shade = fbm(uv * 0.9 + vec2(0.06, 0.04));
-          vec3 cloud = mix(vec3(1.0, 0.99, 0.97), vec3(0.72, 0.77, 0.85), smoothstep(0.45, 0.85, shade));
-          cloud += vec3(1.0, 0.9, 0.7) * pow(sd, 6.0) * 0.25;
-          col = mix(col, cloud, cover * 0.92);
+          float c = noise(uv * 0.55) * 0.68 + noise(uv * 1.35 + 5.3) * 0.32;
+          float cover = smoothstep(0.585, 0.615, c) * smoothstep(0.02, 0.18, d.y);
+          vec2 toSun = normalize(sunDir.xz + 1e-4) * 0.35;
+          float back = noise((uv - toSun) * 0.55) * 0.68 + noise((uv - toSun) * 1.35 + 5.3) * 0.32;
+          float lit = smoothstep(-0.03, 0.06, c - back);
+          vec3 cloud = mix(vec3(0.76, 0.81, 0.93), vec3(1.0, 0.995, 0.98), 0.35 + 0.65 * lit);
+          cloud = mix(cloud, vec3(1.0), (1.0 - smoothstep(0.615, 0.68, c)) * 0.35);
+          col = mix(col, cloud, cover);
         }
         // colours above are already display (sRGB) values, matched to the fog
         gl_FragColor = vec4(col, 1.0);
@@ -855,13 +832,8 @@ export class World {
     this.renderer = r;
     this.camera = new THREE.PerspectiveCamera(62, 1, 0.1, 420);
     // Harbour Docks: a low golden sun from the south-west, warm haze; the day map: high noon light, pale blue haze
-    if (this.harbour) setSun(-30, 13, 24);
-    else if (daySkyTex()) {
-      // the light comes from the photo's sun height, from the side (raking across the track)
-      const el = (DAY_SKY_SUN.elev * Math.PI) / 180, az = Math.atan2(DAYLIGHT.dir[2], DAYLIGHT.dir[0]);
-      setSun(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az));
-    } else setSun(...DAYLIGHT.dir);
-    this.scene.fog = this.harbour ? new THREE.Fog("#eebc94", 70, 270) : new THREE.Fog(daySkyTex() ? DAY_HAZE : "#cfe0ee", 70, 260);
+    if (this.harbour) setSun(-30, 13, 24); else setSun(...DAYLIGHT.dir);
+    this.scene.fog = this.harbour ? new THREE.Fog("#eebc94", 70, 270) : new THREE.Fog("#cfe0ee", 70, 260);
     this.sky = skyDome(this.harbour);
     this.scene.add(this.sky);
     this.scene.add(this.harbour ? new THREE.HemisphereLight("#ffd9b8", "#5d6f78", 0.55) : new THREE.HemisphereLight("#dfeaf7", "#8a7b6c", DAYLIGHT.hemi));
@@ -884,7 +856,7 @@ export class World {
     this.sun = sun;
     this.facades = this.harbour ? PAINTS.map((_, i) => steelTex(i)) : WALLS.map((w, i) => facadeTex(w, i + 3));
     this.tar = tarTex();
-    this.roofMat = groundMaterial(this.harbour ? envTex("roof") : envTex("slab") ?? envTex("roof"), this.tar, !this.harbour && !!envTex("slab") ? 3 : ROOF_TILE_M);
+    this.roofMat = groundMaterial(this.harbour ? envTex("roof") : envTex("slab") ?? envTex("roof"), this.tar, !this.harbour && !!envTex("slab") ? 3 : ROOF_TILE_M, DAYLIGHT.grime && !phone && quality > 0);
     if (this.harbour) {
       // warm the roofs a little in the low sun; the sea all round the docks
       this.roofMat.color.set("#f2e2d0");
@@ -895,9 +867,10 @@ export class World {
       this.scene.environmentIntensity = 1.0;
     } else {
       // the day sky (and a warm grey city below it) lights and reflects in everything: glass, metal, wet-looking stone
-      this.scene.environment = skyEnvironment(r, this.sky, "#9a8a78");
-      this.scene.environmentIntensity = DAYLIGHT.env;
-      if (DAYLIGHT.env <= 0) this.scene.environment = null;
+      if (!phone && quality > 0 && DAYLIGHT.env > 0) {
+        this.scene.environment = skyEnvironment(r, this.sky, "#9a8a78");
+        this.scene.environmentIntensity = DAYLIGHT.env;
+      }
     }
     // the pigeon flock that chases everyone
     this.flock = new Flock(World.BIRDS);
@@ -2882,7 +2855,15 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   let skinned: THREE.SkinnedMesh | null = null;
   /** Dissolve while right in front of the chase camera (someone close behind you); never your own runner. */
   let fade = 0;
-  if (base) {
+  // the motion-captured runner when its file has loaded (the procedural body below is the fallback)
+  const mc = makeMocapBody(r.color, (m) => fadeable(m));
+  if (mc) {
+    body.add(mc.object);
+    const fadeU = (mc.mesh.material as THREE.Material).userData.fade ??= { value: 0 };
+    mc.mesh.onBeforeRender = () => { (fadeU as { value: number }).value = fade; };
+  }
+  let mcAnim = -1;
+  if (base && !mc) {
     const mesh = new THREE.SkinnedMesh(paint(r.color), w.mat(`runnermodel${r.id}`, () => clothMaterial(envTex("fabric"), envTex("denim"))));
     skinned = mesh;
     const fadeU = ((mesh.material as THREE.Material).userData.fade ??= { value: 0 }) as { value: number };
@@ -2949,6 +2930,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     update(dt, W) {
       const race = W.race;
       // online, a player's hoodie colour can arrive after the race was built: repaint
+      if (mc && paintKey() !== painted) { painted = paintKey(); mc.setHoodie(r.color); }
       if (skinned && paintKey() !== painted) {
         painted = paintKey();
         const old = skinned.geometry;
@@ -2976,6 +2958,12 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
           trailT = 0.12;
           const a = Math.random() * Math.PI * 2, tc = W.look.trail[Math.floor(W.t * 4) % W.look.trail.length];
           W.puff(pl.x + Math.cos(a) * 0.45, pl.y + 0.05 + Math.random() * 0.25, pl.z + Math.sin(a) * 0.45, tc, true);
+        }
+        if (mc) {
+          body.rotation.set(0, 0, 0); body.position.y = 0;
+          mc.play("idle");
+          mc.update(dt);
+          return;
         }
         const kS = 160, cS = 2 * Math.sqrt(kS) * 0.9, h = Math.min(dt, 1 / 30);
         for (const key of Object.keys(J) as (keyof typeof J)[]) { Vj[key] += (kS * (T[key] - J[key]) - cS * Vj[key]) * h; J[key] += Vj[key] * h; }
@@ -3276,6 +3264,37 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       }
       grabRing.visible = r.grabbedBy >= 0 || r.pushedBy >= 0;
       if (grabRing.visible) grabRing.scale.setScalar(1 + Math.abs(Math.sin(W.t * 10)) * 0.35);
+      if (mc) {
+        // pick the clip from what the runner is doing; one-shot clips restart when a new event starts them
+        const fresh = !!r.anim && r.anim.t !== mcAnim;
+        if (r.anim) mcAnim = r.anim.t;
+        const dur = r.anim?.dur ?? 1.2;
+        let c: Clip = "idle", sp = 1, once = false, from = 0, restart = false;
+        if (caught || r.mob > 0) c = "hit";
+        else if (r.trapped > 0) c = "push";
+        else if (falling) c = "fall";
+        else if (k === "down" && tAnim < dur) { c = "getup"; once = true; sp = 8.6 / dur; restart = fresh; }
+        else if (r.slip > 0) c = "stumble";
+        else if (r.stuck > 0) { c = "run"; sp = 0.45; }
+        else if (r.floatT > 0 && r.y > 0.05) { c = "flip"; once = true; from = 0.15; sp = 1.3; restart = fresh; }
+        else if ((k === "push" || k === "shove" || k === "elbow") && tAnim < 0.5) { c = "push"; from = 0.1; sp = 2; restart = fresh; }
+        else if (r.launch > 0 && r.y > 0.05) c = "fall";
+        else if (race.zipping(r)) c = "hang";
+        else if ((r.climb ?? 0) > 0) { c = "climb"; sp = 1.6; }
+        else if (r.grabbing >= 0) c = "push";
+        else if (r.grabbedBy >= 0) c = "stumble";
+        else if ((k === "shoved" || k === "trip") && tAnim < 0.75) { c = "stumble"; once = true; restart = fresh; }
+        else if (k === "bumped" && tAnim < 0.55) { c = "hit"; once = true; restart = fresh; }
+        else if (sliding) { c = "slide"; once = true; from = 0.22; }
+        else if (r.y > 0.05) { c = "jump"; once = true; from = 0.3; sp = 0.9; }
+        else if (moving) { c = "run"; sp = Math.max(0.7, Math.min(1.5, r.speed / 11)) * (boosted ? 1.12 : 1); }
+        mc.play(c, { speed: sp, once, from, restart, fade: c === "run" ? 0.12 : 0.18 });
+        mc.update(dt);
+        // lean into lane changes
+        body.rotation.set(0, -ls * 0.18 * la, -ls * 0.3 * la);
+        body.position.y = 0;
+        return;
+      }
       // the somersault turns more than once round: don't ease it, set it
       body.rotation.set(J.bx, J.byaw, J.bz);
       body.position.y = J.by;
