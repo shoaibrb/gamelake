@@ -17,7 +17,7 @@ const FILE_H = 1.0, GAME_H = 1.82;
 /** The characters: file, and the hue of the texture's own hoodie/trainer colour (0–1) that each runner's colours replace. */
 export type Char = "boy" | "girl";
 export const CHARS: Record<Char, { file: string; hue: number; width: number; ref: number }> = {
-  boy: { file: "/rooftop/runner.glb", hue: 258 / 360, width: 26 / 360, ref: 0.42 },
+  boy: { file: "/rooftop/runner.glb", hue: 268 / 360, width: 22 / 360, ref: 0.42 },
   girl: { file: "/rooftop/runner_girl.glb", hue: 330 / 360, width: 24 / 360, ref: 0.8 },
 };
 type Src = { scene: THREE.Group; clips: Map<string, THREE.AnimationClip> };
@@ -67,7 +67,7 @@ const HOODIE_FRAG = `
   {
     vec3 c = diffuseColor.rgb;
     // hue / saturation in sRGB-ish space: the texture's own hoodie and trainer colour (purple for the boy, pink for the
-    // girl) is replaced, from deep shadow to the lightest highlight; skin, hair and the dark joggers are left alone
+    // girl) is replaced, from deep shadow to the lightest highlight; skin, hair and the dark joggers (navy, hue ~240°, and darker than 0.22) are left alone
     vec3 g = pow(max(c, vec3(0.0)), vec3(0.4545));
     float mx = max(g.r, max(g.g, g.b)), mn = min(g.r, min(g.g, g.b)), d = mx - mn;
     float sat = d / max(mx, 1e-3);
@@ -79,7 +79,7 @@ const HOODIE_FRAG = `
       h /= 6.0;
     }
     float dh = abs(h - keyHue); dh = min(dh, 1.0 - dh);
-    float hood = smoothstep(0.1, 0.22, sat) * smoothstep(0.12, 0.25, mx) * (1.0 - smoothstep(keyWidth * 0.7, keyWidth, dh));
+    float hood = smoothstep(0.1, 0.22, sat) * smoothstep(0.22, 0.32, mx) * (1.0 - smoothstep(keyWidth * 0.7, keyWidth, dh));
     float lin = max(c.r, max(c.g, c.b));
     vec3 tint = mix(hoodieCol, shoeCol, vShoe) * clamp(lin / keyRef, 0.25, 1.7);
     diffuseColor.rgb = mix(c, tint, hood * hoodieMix);
