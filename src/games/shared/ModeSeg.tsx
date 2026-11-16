@@ -10,6 +10,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { createPortal } from "react-dom";
 import ms from "../minesweeper/minesweeper.module.css";
 import d from "./modeseg.module.css";
+import { peekPlayLink } from "./playLink";
 
 export type ModeItem = { id: string; label: string; daily?: boolean; done?: boolean };
 
@@ -38,6 +39,17 @@ export function ModeSeg({
   label: string;
   segRef?: React.Ref<HTMLDivElement>;
 }) {
+  // A Together link (?play=…): switch to the game's Online or Race mode as soon as it appears (it shows once the
+  // table server has answered). Every game's mode row is this one, the games with their own frame included.
+  const linkUsed = useRef(false);
+  const online = modes.find((m) => m.id === "online" || m.id === "race")?.id;
+  useEffect(() => {
+    if (linkUsed.current || !online || !peekPlayLink()) return;
+    linkUsed.current = true;
+    if (mode !== online) onMode(online);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online]);
+
   const levels = modes.filter((m) => isLevel(m.id));
   const fold = levels.length >= 2;
   // the level shown while another mode (Daily, Online) is on: the last one played, else Medium

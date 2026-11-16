@@ -1,6 +1,5 @@
 "use client";
 
-import { peekPlayLink } from "./playLink";
 import { useAudioSync } from "./useAudioSync";
 
 import { useSwipeDown } from "@/lib/useSwipeDown";
@@ -327,16 +326,6 @@ export function GameShell(p: Props) {
     return () => ro.disconnect();
   }, [showEnd]);
 
-  // a Together link (?play=…): open the online card
-  // (the Online mode appears once the table server has answered, so wait for it)
-  const playLinkUsed = useRef(false);
-  const hasOnline = p.modes.some((m) => m.id === "online");
-  useEffect(() => {
-    if (playLinkUsed.current || !hasOnline || !peekPlayLink()) return;
-    playLinkUsed.current = true;
-    if (p.mode !== "online") p.onMode("online");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasOnline]);
 
   // the online card's ×: switch to the game's normal mode (Medium if it has one)
   const { modes, onMode } = p;

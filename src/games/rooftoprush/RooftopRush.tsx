@@ -1,5 +1,6 @@
 "use client";
 
+import { takePlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DROPS, THROWS, Race, Runner, Power } from "./engine";
 import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
@@ -109,6 +110,12 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     if (c && validCode(c)) void table.join(c);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // a Together link (?play=…): open a party for friends as soon as the table server answers
+  useEffect(() => {
+    if (table.available !== true || table.phase !== "idle") return;
+    if (takePlayLink()) void table.invite(8, { mode: "duos" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
   /** Do something: at once on your screen; online it also goes to the table. */
   // the game's sponsor (gamelake.com only): its logo goes on the spinning billboards and the end card
   const sponsorImg = useSponsorLogoImage();
