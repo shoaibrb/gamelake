@@ -17,12 +17,12 @@ import { parseFlair } from "@/lib/rewards";
 import { localePath, type Locale } from "@/lib/i18n";
 import { todayKey } from "@/games/minesweeper/engine";
 import { isTableGame } from "@/games/shared/tableProtocol";
+import { DAILY_BITS } from "@/games/shared/dailies";
+import { BOARD_TABS, type BoardTab } from "@/lib/boardModes";
 import s from "./account.module.css";
 
 type Period = "today" | "week" | "all";
 
-/** Score games with no Daily mode (no empty Daily tab). Rooftop Scramble's Easy/Medium/Hard are 2-4, 6 and 8 runners. */
-const NO_DAILY = new Set(["rooftop"]);
 
 export function Leaderboard({
   locale,
@@ -40,11 +40,14 @@ export function Leaderboard({
   const t = accountStrings[locale];
   const vs = (vsGames as readonly string[]).includes(game);
   // games with online tables get an "Online" board: wins against other people, recorded by the table server
-  const modes = [
-    ...(vs || NO_DAILY.has(game) ? (["easy", "medium", "hard"] as const) : (["easy", "medium", "hard", "daily"] as const)),
-    ...(isTableGame(game) ? (["online"] as const) : []),
+  // only the boards this game really has (lib/boardModes.ts): a game's own tabs, or Easy/Medium/Hard plus its Daily
+  const tabs: BoardTab[] = [
+    ...(BOARD_TABS[game] ?? [{ id: "easy" }, { id: "medium" }, { id: "hard" }, ...((DAILY_BITS as readonly string[]).includes(game) ? [{ id: "daily" }] : [])]),
+    ...(isTableGame(game) ? [{ id: "online" }] : []),
   ];
-  const [mode, setMode] = useState<string>(fixedMode ?? (vs ? "hard" : "medium"));
+  const ids = tabs.map((b) => b.id);
+  const first = vs && ids.includes("hard") ? "hard" : ids.includes("medium") ? "medium" : ids[0] ?? "medium";
+  const [mode, setMode] = useState<string>(fixedMode ?? first);
   const guest = !getAccount()?.user.claimed;
   const [period, setPeriod] = useState<Period>("week");
   const [board, setBoard] = useState<Board | null>(null);
@@ -77,15 +80,15 @@ export function Leaderboard({
       <div className={s.boardHead}>
         {!bare && <h2 id="lb-title">🏆 {t.leaderboard}</h2>}
         {!fixedMode && <div className={s.pills} role="group" aria-label={t.leaderboard}>
-          {modes.map((m) => (
+          {tabs.map((b) => (
             <button
-              key={m}
+              key={b.id}
               type="button"
               className={s.pill}
-              aria-pressed={mode === m}
-              onClick={() => setMode(m)}
+              aria-pressed={mode === b.id}
+              onClick={() => setMode(b.id)}
             >
-              {t[m]}
+              {b.label ? b.label[locale] : t[b.id as "easy" | "medium" | "hard" | "daily" | "online"]}
             </button>
           ))}
         </div>}

@@ -226,7 +226,9 @@ const SCORE_GAMES = new Set([
   "hangman",
 ]);
 const VS_GAMES = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "tabletennis", "stickragdoll", "mancala", "hearts", "crazyeights", "spades", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "hopsketch", "xmasquiz", "bingo"]);
-const MODES = new Set(["easy", "medium", "hard", "daily"]);
+// solo and party: Memory / Shut the Box solo games, the Christmas Quiz solo and party, Mini Golf's party (17 Nov 2026: their
+// scores used to be refused, so their boards were always empty)
+const MODES = new Set(["easy", "medium", "hard", "daily", "solo", "party"]);
 const MAX_SCORE = 1_000_000;
 const GUEST_WORDS = [
   "Lily",

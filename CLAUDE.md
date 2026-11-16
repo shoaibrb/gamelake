@@ -536,6 +536,7 @@ reminder, Hops' hats, nickname, export progress, account) live in a sheet behind
 `src/lib/meStrings.ts` (10 locales). Sheets use `Sheet.tsx` (bottom sheet on phones, centred card ≥720 px, swipe down, Escape).
 Leaderboard (`/leaderboard/`, `LeaderboardPage.tsx`, noindex like Me): Everyone (points = XP, This week / All time), Games (each
 game's board, `Leaderboard` with `bare`), Daily (`fixedMode="daily"`), Countries; Your best spots; Badges.
+Game boards (17 Nov 2026, Shoaib: "Easy/Medium/Hard boards for modes that don't exist"): each game shows only the boards it really has: `BOARD_TABS` in `src/lib/boardModes.ts` (own tabs with labels in 10 locales: Rooftop by runners, Word Quad 4/8 words, Bingo paces, Christmas Quiz solo/party/daily, Memory and Shut the Box + solo, Mini Golf + party, Hopsketch online only), otherwise Easy/Medium/Hard + Daily if the game is in `DAILY_BITS`, + Online for table games. The API's `MODES` also takes `solo` and `party` (those scores were refused before). A new mode a game records needs a tab there and, if new, a place in `MODES`.
 Only people with an account show on any leaderboard (Shoaib, 14 Nov: `ON_BOARDS` in the API); guests get the sign-up sheet
 (`SignUpSheet.tsx`, username + password, no email) on Me and Leaderboard, "Not now" holds for the browser session
 (`useSignupPrompt`, sessionStorage `gl-signup-later`). API `ranks?board=players|countries&period=week|all`: total XP in
