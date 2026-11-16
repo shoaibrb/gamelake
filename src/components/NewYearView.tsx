@@ -105,7 +105,7 @@ export function NewYearView({ locale }: { locale: Locale }) {
     },
   ];
   return (
-    <SiteShell locale={locale} alternates={newYearAlternates}>
+    <SiteShell locale={locale} alternates={newYearAlternates} look="ny">
       <PageTracker page="newyear" locale={locale} />
       <main className={x.page}>
         <section className={x.hero} aria-labelledby="ny-title">

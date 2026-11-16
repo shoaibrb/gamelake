@@ -364,6 +364,12 @@ love-letter cards (new) and more games for two. Up all year; the Valentine's occ
 Every occasion page has the live clock `OccasionClock` (`src/lib/occasionClock.ts`: targets, names with the year "Christmas {y}",
 units in 10 locales): d/h/m/s ticking, greeting on the day, then next year's date by itself. Christmas counts to 25 Dec, then New Year
 from 26 Dec (Turkey: New Year only); New Year page to 1 Jan (greeting to 7 Jan); Valentine's to 14 Feb. Each page brings its own classes.
+Occasion pages pass `look` ("xmas" | "ny" | "val") to SiteShell: their header takes the page's top colour with a strip on its edge (snow, gold
+sparkles, hearts) and their footer the page's night colours with a scene on top (snow and icicles, skyline with a burst, lace with hearts);
+`eventShell.module.css`, two-class selectors, so no other page changes (Shoaib, 16 Nov: "only events pages").
+Couples page banner (16 Nov 2026, Shoaib picked mockup A "Starlit date night"): `CouplesHero.tsx` / `couplesHero.module.css`, full width (no
+box, like category pages): night sky, pink and blue lanterns tied by a glowing string round this week's most played couples game (+ next
+four, `byPopularity`), polaroids of games on fairy lights.
 
 ## Hopsketch (Guess the Drawing, Nov 2026)
 `src/games/hopsketch/`: 2–8 players take turns drawing a word while the others guess. `engine.ts` is shared with the

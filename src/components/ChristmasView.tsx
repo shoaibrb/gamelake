@@ -218,7 +218,7 @@ export function ChristmasView({ locale }: { locale: Locale }) {
   const daily = quiz ? `${entryHref(locale, quiz)}#daily` : home;
   let wrap = 0;
   return (
-    <SiteShell locale={locale} alternates={christmasAlternates}>
+    <SiteShell locale={locale} alternates={christmasAlternates} look="xmas">
       <PageTracker page="christmas" locale={locale} />
       <main className={x.page}>
         <div className={x.flakes} aria-hidden="true">

@@ -10,8 +10,10 @@ import {
   couplesAll,
   moodWords,
 } from "@/lib/couples";
-import { CATEGORIES, categoryPath } from "@/lib/categories";
-import { games } from "@/lib/games";
+import { CATEGORIES, categoryPath, categoryWords } from "@/lib/categories";
+import { countLine } from "@/lib/countLine";
+import { byPopularity } from "@/lib/popular";
+import { CouplesHero } from "./CouplesHero";
 import { CouplesSeason } from "./CouplesSeason";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { getDictionary, hreflang, localePath, type Locale } from "@/lib/i18n";
@@ -97,54 +99,30 @@ export function CouplesView({ locale }: { locale: Locale }) {
   return (
     <SiteShell locale={locale} alternates={couplesAlternates}>
       <PageTracker page="couples" locale={locale} />
-      <main className={`${g.main} ${c.wrap}`}>
-        <nav aria-label={w.breadcrumb} className={g.crumbs}>
-          <Link href={home}>GameLake</Link>
-          <span aria-hidden="true">›</span>
-          <span aria-current="page">{w.nav}</span>
-        </nav>
-        <section className={c.hero} aria-labelledby="cp-title">
-          <div className={c.heroText}>
-            <span className={c.chip}>{w.nav}</span>
-            <h1 id="cp-title" className={c.heroTitle}>{w.h1}</h1>
-            <p className={c.heroAnswer} aria-label={plain}>
-              <Rich text={w.intro} />
-            </p>
-            <div className={c.heroBtns}>
+      <main className={c.wrap}>
+        <CouplesHero
+          locale={locale}
+          crumbs={
+            <nav aria-label={w.breadcrumb}>
+              <Link href={home}>GameLake</Link>
+              <span aria-hidden="true"> › </span>
+              <span aria-current="page">{w.nav}</span>
+            </nav>
+          }
+          kicker={countLine(locale, all, false)}
+          title={w.h1}
+          intro={<Rich text={w.intro} />}
+          buttons={
+            <>
               <a href="#cp-quick" className={c.cta}>{m.cta}</a>
               <a href="#cp-how" className={c.ghost}>{m.how}</a>
-            </div>
-          </div>
-          <div className={c.heroArt} aria-hidden="true">
-            <svg className={c.hearts} viewBox="0 0 400 300">
-              <path transform="translate(40 -50) scale(14)" d="M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z" fill="none" stroke="rgba(238,246,238,0.28)" strokeWidth="3" vectorEffect="non-scaling-stroke" />
-              <path transform="translate(70 -17) scale(11.4)" d="M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z" fill="none" stroke="var(--cp-second)" strokeWidth="4" vectorEffect="non-scaling-stroke" opacity="0.85" />
-              <path transform="translate(100 18) scale(8.6)" d="M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z" fill="var(--cp-rose)" />
-              <circle cx="186" cy="128" r="22" fill="none" stroke="var(--cp-on)" strokeWidth="6" />
-              <circle cx="220" cy="128" r="22" fill="none" stroke="var(--cp-on)" strokeWidth="6" />
-            </svg>
-            <div className={c.hops}>
-              <svg className={c.wings} viewBox="-128 -40 768 560">
-                <g fill="var(--cp-wing)" stroke="var(--cp-wingline)" strokeWidth="6">
-                  <g transform="translate(78 250) rotate(58)"><ellipse cx="-78" cy="0" rx="82" ry="26" /></g>
-                  <g transform="translate(78 250) rotate(32)"><ellipse cx="-86" cy="0" rx="92" ry="28" /></g>
-                  <g transform="translate(78 250) rotate(6)"><ellipse cx="-80" cy="0" rx="84" ry="26" /></g>
-                  <g transform="translate(512 0) scale(-1 1)">
-                    <g transform="translate(78 250) rotate(58)"><ellipse cx="-78" cy="0" rx="82" ry="26" /></g>
-                    <g transform="translate(78 250) rotate(32)"><ellipse cx="-86" cy="0" rx="92" ry="28" /></g>
-                    <g transform="translate(78 250) rotate(6)"><ellipse cx="-80" cy="0" rx="84" ry="26" /></g>
-                  </g>
-                </g>
-              </svg>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hop/happy.webp" alt={m.hops} width={84} height={84} />
-              <svg viewBox="0 0 512 512">
-                <ellipse cx="256" cy="66" rx="74" ry="16" fill="none" stroke="#FFD76A" strokeWidth="12" />
-              </svg>
-            </div>
-            <p className={c.bubble}>{w.how[1]}</p>
-          </div>
-        </section>
+            </>
+          }
+          ranked={byPopularity(all)}
+          mostPlayed={categoryWords[locale].mostPlayed}
+          play={categoryWords[locale].play}
+        />
+        <div className={g.main}>
 
         <CouplesSeason locale={locale} className={c.valBanner} />
 
@@ -231,6 +209,7 @@ export function CouplesView({ locale }: { locale: Locale }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
+        </div>
       </main>
     </SiteShell>
   );

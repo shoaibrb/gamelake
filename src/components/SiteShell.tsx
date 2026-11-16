@@ -33,6 +33,7 @@ import { parkourPath, parkourWords } from "@/lib/parkour";
 import { friendsPath, friendsWords } from "@/lib/friendsGames";
 import { categoryPath } from "@/lib/categories";
 import s from "./site.module.css";
+import ev from "./eventShell.module.css";
 
 /** "Language", in each language (the language menu's name for screen readers). */
 const LANGUAGE_LABEL: Record<Locale, string> = {
@@ -57,6 +58,8 @@ type ShellProps = {
   alternates: Record<Locale, string>;
   /** Game pages: on phones, hide search and language rows so the game sits near the top. */
   compact?: boolean;
+  /** Occasion pages only (16 Nov 2026): the header and footer take the page's own look (eventShell.module.css). */
+  look?: "xmas" | "ny" | "val";
   children: ReactNode;
 };
 
@@ -91,6 +94,7 @@ export function SiteShell({
   locale,
   alternates,
   compact,
+  look,
   children,
 }: ShellProps) {
   const t = getDictionary(locale);
@@ -98,7 +102,7 @@ export function SiteShell({
     <>
       <OfflineWatcher locale={locale} />
       <AppLinks browserPaths={APP_BROWSER_PATHS} />
-      <header className={`${s.header} ${compact ? s.headerCompact : ""}`}>
+      <header className={`${s.header} ${compact ? s.headerCompact : ""} ${look ? `${ev.hdr} ${ev[look]}` : ""}`}>
         <Link
           href={localePath(locale)}
           className={s.logo}
@@ -158,7 +162,7 @@ export function SiteShell({
       </header>
       <ServiceWorker />
       {children}
-      <footer className={s.footer} data-app-hide data-build={process.env.NEXT_PUBLIC_BUILD}>
+      <footer className={`${s.footer} ${look ? `${ev.ftr} ${ev[look]}` : ""}`} data-app-hide data-build={process.env.NEXT_PUBLIC_BUILD}>
         <div className={s.footerInner}>
           <div className={s.footerTop}>
             <Link href={localePath(locale)} className={s.footerLogo} aria-label="GameLake home">

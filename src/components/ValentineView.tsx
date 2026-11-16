@@ -195,7 +195,7 @@ export function ValentineView({ locale }: { locale: Locale }) {
     },
   ];
   return (
-    <SiteShell locale={locale} alternates={valentineAlternates}>
+    <SiteShell locale={locale} alternates={valentineAlternates} look="val">
       <PageTracker page="valentine" locale={locale} />
       <main className={v.page}>
         <Garland />
