@@ -547,7 +547,7 @@ No post-processing (16 Nov 2026): an ambient-occlusion composer and HDR sky ligh
 Runner (16 Nov 2026): a motion-captured character (Tripo model, Mixamo rig, 14 clips) in `public/rooftop/runner.glb` (meshopt + webp,
 ~650 KB; built by Blender from `Downloads\New folder (3)\mixamo\boy`, slimmed with `/home/claude/tools/gt/slim.mjs` then
 `gltf-transform meshopt`). `mocap.ts` loads it (the clips are in place; never lock the hips, that made the feet slide sideways), marks the trainers by height (`shoe` attribute, Shoes colour), keeps the lowest sole on the floor each frame (`plant`), recolours the texture's purple to
-each runner's hoodie colour in the shader, and `makeRunnerMesh` picks the clip from the runner's state (run speed scales the clip).
+each runner's hoodie colour in the shader (only on triangles whose middle is that colour: `hood` attribute, since the colour bleeds across the texture's patch edges into hair and joggers), and `makeRunnerMesh` picks the clip from the runner's state (run speed scales the clip).
 The old procedural runner (`model.ts`, runner.bin) is only loaded if runner.glb fails.
 Two characters (16 Nov 2026): the boy (`runner.glb`, purple key) and the girl (`runner_girl.glb`, pink key, built the same way from
 `mixamo\girl`); `CHARS` in mocap.ts holds each file and the hue of its own hoodie colour that gets recoloured. Looks has a Runner tab

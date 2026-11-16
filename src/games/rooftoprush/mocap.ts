@@ -40,7 +40,41 @@ export function loadMocap(c: Char = "boy"): Promise<unknown> {
       // (no hips locking here: the clips are already in place, and holding the hips still made the feet slide side to side)
       clips.set(c.name, c);
     }
-    // mark the trainers (the lowest ~9% of the body in its rest pose) so they take the Shoes colour, not the hoodie's
+    // mark the trainers (the lowest ~9% of the body in its rest pose) so they take the Shoes colour, not the hoodie's;
+    // and mark which parts of the body are hoodie/trainers at all (`hood`), triangle by triangle from the colour at each
+    // triangle's middle: the texture is cut into many small patches and the hoodie's colour bleeds a few pixels across
+    // their edges into the hair and joggers, so a colour test alone tinted thin lines there
+    const key = CHARS[c];
+    g.scene.traverse((o) => {
+      const m = o as THREE.SkinnedMesh;
+      if (!m.isSkinnedMesh) return;
+      const img = (m.material as THREE.MeshStandardMaterial).map?.image as CanvasImageSource & { width: number; height: number } | undefined;
+      const uv = m.geometry.getAttribute("uv"), pos = m.geometry.getAttribute("position"), idx = m.geometry.index;
+      const hood = new Float32Array(pos.count);
+      if (!img || !uv || typeof document === "undefined") { hood.fill(1); m.geometry.setAttribute("hood", new THREE.BufferAttribute(hood, 1)); return; }
+      const S = 512, cv = document.createElement("canvas");
+      cv.width = cv.height = S;
+      const ctx = cv.getContext("2d", { willReadFrequently: true })!;
+      ctx.drawImage(img, 0, 0, S, S);
+      const px = ctx.getImageData(0, 0, S, S).data;
+      const isHood = (u: number, v: number) => {
+        const x = Math.min(S - 1, Math.max(0, Math.floor(u * S))), y = Math.min(S - 1, Math.max(0, Math.floor(v * S)));
+        const i = (y * S + x) * 4, r = px[i] / 255, gg = px[i + 1] / 255, b = px[i + 2] / 255;
+        const mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), d = mx - mn;
+        if (mx < 0.27 || d / Math.max(mx, 1e-3) < 0.16 || d < 1e-4) return false;
+        let h = mx === r ? ((gg - b) / d + 6) % 6 : mx === gg ? (b - r) / d + 2 : (r - gg) / d + 4;
+        h /= 6;
+        let dh = Math.abs(h - key.hue); dh = Math.min(dh, 1 - dh);
+        return dh < key.width * 0.85;
+      };
+      const tri = idx ? idx.count / 3 : pos.count / 3;
+      for (let t = 0; t < tri; t++) {
+        const a = idx ? idx.getX(t * 3) : t * 3, bI = idx ? idx.getX(t * 3 + 1) : t * 3 + 1, cI = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+        const u = (uv.getX(a) + uv.getX(bI) + uv.getX(cI)) / 3, v = (uv.getY(a) + uv.getY(bI) + uv.getY(cI)) / 3;
+        if (isHood(u, v)) { hood[a] = 1; hood[bI] = 1; hood[cI] = 1; }
+      }
+      m.geometry.setAttribute("hood", new THREE.BufferAttribute(hood, 1));
+    });
     g.scene.traverse((o) => {
       const m = o as THREE.SkinnedMesh;
       if (!m.isSkinnedMesh) return;
@@ -79,7 +113,7 @@ const HOODIE_FRAG = `
       h /= 6.0;
     }
     float dh = abs(h - keyHue); dh = min(dh, 1.0 - dh);
-    float hood = smoothstep(0.1, 0.22, sat) * smoothstep(0.22, 0.32, mx) * (1.0 - smoothstep(keyWidth * 0.7, keyWidth, dh));
+    float hood = smoothstep(0.1, 0.22, sat) * smoothstep(0.22, 0.32, mx) * (1.0 - smoothstep(keyWidth * 0.7, keyWidth, dh)) * step(0.999, vHood);
     float lin = max(c.r, max(c.g, c.b));
     vec3 tint = mix(hoodieCol, shoeCol, vShoe) * clamp(lin / keyRef, 0.25, 1.7);
     diffuseColor.rgb = mix(c, tint, hood * hoodieMix);
@@ -125,10 +159,10 @@ export function makeMocapBody(hoodie: string, shoes: string, wrap: (m: THREE.Mes
     sh.uniforms.keyWidth = { value: key.width };
     sh.uniforms.keyRef = { value: key.ref };
     sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute float shoe;\nvarying float vShoe;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvShoe = shoe;");
+      .replace("#include <common>", "#include <common>\nattribute float shoe;\nvarying float vShoe;\nattribute float hood;\nvarying float vHood;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvShoe = shoe;\nvHood = hood;");
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nuniform vec3 hoodieCol;\nuniform float hoodieMix;\nuniform vec3 shoeCol;\nvarying float vShoe;\nuniform float keyHue;\nuniform float keyWidth;\nuniform float keyRef;")
+      .replace("#include <common>", "#include <common>\nuniform vec3 hoodieCol;\nuniform float hoodieMix;\nuniform vec3 shoeCol;\nvarying float vShoe;\nuniform float keyHue;\nuniform float keyWidth;\nuniform float keyRef;\nvarying float vHood;")
       .replace("#include <map_fragment>", "#include <map_fragment>" + HOODIE_FRAG);
   };
   mat.customProgramCacheKey = () => "mocapRunner";
