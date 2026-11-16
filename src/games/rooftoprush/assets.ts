@@ -58,7 +58,8 @@ export function loadHarbourKit(): Promise<void> {
  */
 export type HarbourTex = { map: THREE.Texture; normalMap: THREE.Texture; roughnessMap: THREE.Texture; metalnessMap?: THREE.Texture };
 const hTex: Record<string, HarbourTex> = {};
-export const harbourTex = (k: "cside" | "tread") => hTex[k] ?? null;
+export type HarbourKey = "cside" | "tread" | "rpaint" | "roof" | "corr" | "grate" | "quay" | "wood";
+export const harbourTex = (k: HarbourKey) => hTex[k] ?? null;
 async function loadHarbourTextures() {
   const L = new THREE.TextureLoader();
   const one = (f: string, srgb: boolean) => new Promise<THREE.Texture | null>((ok) => L.load(`/rooftop/${f}`, (t) => {
@@ -67,8 +68,10 @@ async function loadHarbourTextures() {
     if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     ok(t);
   }, undefined, () => ok(null)));
-  for (const k of ["cside", "tread"] as const) {
+  // rpaint (rusty painted corrugated steel: the containers' sides) and roof (painted steel plate: their roofs) carry
+  // a paint mask in their alpha, so each container's paint recolours only the paint and the rust stays rust
+  await Promise.all((["cside", "tread", "rpaint", "roof", "corr", "grate", "quay", "wood"] as const).map(async (k) => {
     const [map, normalMap, roughnessMap, metalnessMap] = await Promise.all([one(`hb_${k}_base.webp`, true), one(`hb_${k}_normal.webp`, false), one(`hb_${k}_rough.webp`, false), k === "tread" ? one(`hb_${k}_metal.webp`, false) : Promise.resolve(null)]);
     if (map && normalMap && roughnessMap) hTex[k] = { map, normalMap, roughnessMap, ...(metalnessMap ? { metalnessMap } : {}) };
-  }
+  }));
 }

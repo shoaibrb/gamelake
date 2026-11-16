@@ -263,9 +263,16 @@ export class Course {
       const cur = roofY(sec, d);
       if (this.harbour && sec.i > 0 && d + 22 < len - 14 && !nearStrip(d - 12, d + 30)) {
         // Harbour Docks: the stacks are 1, 2 or 3 containers high (roof at -5.2, -2.6 or 0). A ramp takes you up one
-        // container across all lanes; a zipline in the outer lanes takes you down one or two
+        // container across all lanes (and another down one); a zipline in the outer lanes takes you down one or two
         if (hz < 0.24 && cur < -0.1) {
           sec.obs.push({ kind: "gap", d, lane: 0, len: 8, ramp: true, rise: STACK_H });
+          [-1, 0, 1].forEach((l, j) => j === Math.floor(hz * 300) % 3 && [2, 4, 6].forEach((o) => sec.obs.push({ kind: "coin", d: d + o, lane: l })));
+          d += 8 + 10;
+          continue;
+        }
+        // …and now and then a ramp down one container across all lanes instead (a slope you keep running on)
+        if (hz < 0.31 && cur > -STACK_H * 2 + 0.1) {
+          sec.obs.push({ kind: "gap", d, lane: 0, len: 8, ramp: true, rise: -STACK_H });
           [-1, 0, 1].forEach((l, j) => j === Math.floor(hz * 300) % 3 && [2, 4, 6].forEach((o) => sec.obs.push({ kind: "coin", d: d + o, lane: l })));
           d += 8 + 10;
           continue;
@@ -965,6 +972,9 @@ export class Race {
           if (r.shield > 0) { r.shield = 0; r.y = 0; r.vy = 6; }
           else { r.speed *= 0.5; this.dropOff(r, "hit the wall", g ? g.d + (g.len ?? 4) + 0.5 : r.d); return; }
         } else r.y = 0;
+      } else if (ny > 0 && ny < 0.3 && r.vy <= 0 && s.obs.some((o) => o.ramp && r.d >= o.d - 0.3 && r.d < o.d + (o.len ?? 4) + 0.3)) {
+        // running down a ramp: your feet stay on it (without this every step down would be a tiny fall)
+        r.y = 0;
       } else r.y = ny;
     }
     this.course.ensure(this.S(r));
