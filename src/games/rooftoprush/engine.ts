@@ -356,8 +356,9 @@ export class Course {
     } else if (k < 0.64) {
       // steam vents puffing on a beat: jump them or time your run
       const l = pick();
-      sec.obs.push({ kind: "vent", d, lane: l });
-      if (r() < 0.5) { const l2 = free([l])[Math.floor(r() * 2)]; if (l2 !== undefined) sec.obs.push({ kind: "vent", d: d + 0.01, lane: l2 }); }
+      // (Harbour Docks: no steam vents on a container; a bundle of lashing rods lying across the lane to jump)
+      sec.obs.push({ kind: this.harbour ? "low" : "vent", d, lane: l, ...(this.harbour ? { skin: 2 } : {}) });
+      if (r() < 0.5) { const l2 = free([l])[Math.floor(r() * 2)]; if (l2 !== undefined) sec.obs.push({ kind: this.harbour ? "low" : "vent", d: d + 0.01, lane: l2, ...(this.harbour ? { skin: 2 } : {}) }); }
       coins(free([l]));
     } else if (k < (this.harbour ? 0.73 : 0.69) && !forkRoof) {
       // a wrecking ball swinging across the roof on a chain: slide under it, or time it. Harbour Docks: a crane
@@ -372,15 +373,17 @@ export class Course {
     } else if (k < 0.79 && !forkRoof) {
       // a turbine vent in the middle of the roof, its two-bladed arm sweeping both outer lanes at shin height:
       // go round the housing and jump the arm (or time it)
-      sec.obs.push({ kind: "turbine", d, lane: 0 });
+      // (Harbour Docks: no roof turbines; a crane swinging a loaded pallet across instead)
+      sec.obs.push({ kind: this.harbour ? "pallet" : "turbine", d, lane: 0 });
     } else if (k < 0.84 && !forkRoof) {
       // a crane drags a loaded pallet back and forth across the roof: jump it
       sec.obs.push({ kind: "pallet", d, lane: 0 });
     } else if (k < 0.88 && !forkRoof) {
       // a spinning billboard on a pole outside the wall sweeps over the outer lane: slide under it or time it
       const l = r() < 0.5 ? -1 : 1;
-      sec.obs.push({ kind: "billboard", d, lane: l });
-      coins(free([l]));
+      // (Harbour Docks: no billboards; another crane container across the track)
+      if (this.harbour) for (const c of [-1, 0, 1]) sec.obs.push({ kind: "high", d, lane: c, crane: true });
+      else { sec.obs.push({ kind: "billboard", d, lane: l }); coins(free([l])); }
     } else {
       const l = pick();
       sec.obs.push({ kind: "box", d, lane: l, taken: [], item: POWERS[Math.floor(r() * POWERS.length)] });

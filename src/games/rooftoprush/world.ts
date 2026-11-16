@@ -8,7 +8,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, bandanaFor, coloredModel, runnerModel } from "./model";
-import { envTex, harbourKit, harbourTex, type KitModel } from "./assets";
+import { envTex, harbourTex } from "./assets";
 import { containerDoors, containerSide, containerTop, skyEnvironment, treadPlate } from "./steel";
 
 const rndOf = (seed: number) => () => {
@@ -148,33 +148,6 @@ const QUAY_X = ROOF_W / 2 + 74;
 const FLOOR = -STACK_H * 3, SEA_Y = FLOOR - 2;
 /** Container paints (sea-faded): red, blue, green, orange, white, teal, maroon, grey. */
 const BOX_PAINT = ["#9a3a2c", "#2c5576", "#3b6a47", "#c07a30", "#d2cdc3", "#2f6866", "#6f2c27", "#58626b", "#a8562c", "#1f3f5e"];
-/** Container pictures (white, tinted per container): the long side (one tile = 6.1 m × 2.6 m: ribs, rails and the
- *  corner posts at each end), the roof (2.44 × 6.1 m, ribs across) and the doors end (2.44 × 2.6 m). */
-function boxSideTex() {
-  return canvasTex(256, 112, (g) => {
-    g.fillStyle = "#ffffff"; g.fillRect(0, 0, 256, 112);
-    for (let x = 6; x < 250; x += 8) { g.fillStyle = "rgba(0,0,0,0.13)"; g.fillRect(x + 4, 6, 3, 100); g.fillStyle = "rgba(255,255,255,0.6)"; g.fillRect(x, 6, 2, 100); }
-    g.fillStyle = "rgba(20,22,26,0.45)"; g.fillRect(0, 0, 256, 6); g.fillRect(0, 106, 256, 6); g.fillRect(0, 0, 6, 112); g.fillRect(250, 0, 6, 112);
-    const r = rndOf(17);
-    for (let i = 0; i < 10; i++) { const x = r() * 250, gr = g.createLinearGradient(0, 8, 0, 8 + 30 + r() * 60); gr.addColorStop(0, "rgba(110,55,25,0.35)"); gr.addColorStop(1, "rgba(110,55,25,0)"); g.fillStyle = gr; g.fillRect(x, 6, 3 + r() * 4, 90); }
-  }, [1, 1]);
-}
-function boxTopTex() {
-  return canvasTex(64, 160, (g) => {
-    g.fillStyle = "#ffffff"; g.fillRect(0, 0, 64, 160);
-    for (let y = 4; y < 156; y += 6) { g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(3, y + 3, 58, 2); g.fillStyle = "rgba(255,255,255,0.55)"; g.fillRect(3, y, 58, 1); }
-    g.fillStyle = "rgba(20,22,26,0.4)"; g.fillRect(0, 0, 64, 3); g.fillRect(0, 157, 64, 3); g.fillRect(0, 0, 3, 160); g.fillRect(61, 0, 3, 160);
-  }, [1, 1]);
-}
-function boxDoorTex() {
-  return canvasTex(96, 104, (g) => {
-    g.fillStyle = "#ffffff"; g.fillRect(0, 0, 96, 104);
-    for (let x = 6; x < 90; x += 6) { g.fillStyle = "rgba(0,0,0,0.1)"; g.fillRect(x + 3, 8, 2, 88); }
-    g.fillStyle = "rgba(20,22,26,0.5)"; g.fillRect(0, 0, 96, 6); g.fillRect(0, 98, 96, 6); g.fillRect(0, 0, 5, 104); g.fillRect(91, 0, 5, 104); g.fillRect(47, 6, 2, 92);
-    g.fillStyle = "rgba(30,32,36,0.7)"; for (const x of [18, 34, 62, 78]) g.fillRect(x, 8, 3, 88);
-    for (const x of [16, 32, 60, 76]) g.fillRect(x, 48, 8, 6);
-  }, [1, 1]);
-}
 /** A box whose faces have their UVs in metres over each picture's tile size, so one shared material covers any size
  *  (side tile su × sv, top tile tu × tv, ends eu × ev; ±x faces are the long sides). */
 function tiledBox(w: number, h: number, l: number, side: [number, number], top: [number, number], end: [number, number]) {
@@ -837,7 +810,6 @@ export class World {
       // reflections: the golden sky over a warm quay, so painted and bare steel look like metal
       this.scene.environment = skyEnvironment(r, this.sky, "#8d877b");
       this.scene.environmentIntensity = 1.0;
-      this.kit = harbourKit(); // loaded with the map (RooftopRush waits for it); without it the docks have no models
     }
     // the pigeon flock that chases everyone
     this.flock = new Flock(World.BIRDS);
@@ -1094,7 +1066,6 @@ export class World {
     this.box(G, 0.44, 0.1, l + 0.1, this.std("#d9cbb8", 0.8), x, 0.75, -(d0 + d1) / 2).name = "parapet_cap";
   }
   private sea: THREE.Mesh | null = null;
-  private kit: Record<string, KitModel> | null = null;
   private parapetX(G: THREE.Group, x0: number, x1: number, d: number) {
     if (this.harbour) { this.rail(G, d, x0, x1, true); return; }
     this.box(G, x1 - x0, 0.7, 0.32, this.std("#a5523c", 0.9), (x0 + x1) / 2, 0.35, -d).name = "parapet";
@@ -1386,27 +1357,32 @@ export class World {
   /** Harbour Docks: a stack of shipping containers standing side by side, a column per 2.44 m across (on the track,
    *  a column per lane) and this.deep metres high down to the quay: each column its own paint. */
   private stack(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, seed: number) {
-    const w = x1 - x0, l = d1 - d0, n = Math.max(1, Math.round(w / 2.44)), cw = w / n, h = this.deep;
+    // every box its own: 40 ft (12.2 m) or 20 ft (6.1 m) long, each in its own paint, a row per 2.6 m of height; the
+    // steel frame where boxes meet (corner posts, rails, the dark corner castings on top) stands a hand's width proud
+    const w = x1 - x0, n = Math.max(1, Math.round(w / 2.44)), cw = w / n, h = this.deep;
+    const rows = Math.max(1, Math.round(h / STACK_H)), rh = h / rows;
+    const r = rndOf(Math.floor(seed * 131 + d0 * 7 + x0 * 3));
+    const frame = this.metal("#2b2f33", 0.5, 0.6);
+    const geo = (len: number) => this.geo[`box${len.toFixed(2)}x${rh.toFixed(2)}x${cw.toFixed(2)}`] ??= tiledBox(cw - 0.03, rh - 0.01, len - 0.04, [6.1, STACK_H], [2.44, 6.1], [2.44, STACK_H]);
     for (let c = 0; c < n; c++) {
-      const m = this.boxMats(seed * 3 + c * 5 + Math.floor(d0 / 7));
-      const geo = tiledBox(cw - 0.02, h, l, [6.1, STACK_H], [2.44, 6.1], [2.44, STACK_H]);
-      const b = new THREE.Mesh(geo, [m.side, m.side, m.top, m.top, m.end, m.end]);
-      b.position.set(x0 + cw * (c + 0.5), -h / 2, -(d0 + d1) / 2);
-      b.receiveShadow = true;
-      b.castShadow = true;
-      b.name = "containers";
-      G.add(b);
-    }
-    // the steel frame every box has: corner posts where two boxes meet along the stack and a rail at each box's top
-    // and bottom edge, standing a hand's width proud of the outer walls (the scan is only the ribbed panel)
-    if (!harbourTex("cside")) return;
-    const frame = this.metal("#2f3337", 0.5, 0.6), rows = Math.max(1, Math.round(h / STACK_H));
-    for (const [sx, x] of [[-1, x0], [1, x1]] as const) {
-      for (let k = 0; k <= Math.round(l / 6.1); k++) {
-        const d = Math.min(d1, d0 + k * 6.1);
-        this.box(G, 0.1, h, 0.18, frame, x + sx * 0.04, -h / 2, -d, false);
+      const cx = x0 + cw * (c + 0.5);
+      for (let row = 0; row < rows; row++) {
+        let d = d0;
+        while (d < d1 - 0.05) {
+          const len = Math.min(d1 - d, r() < 0.7 ? 12.2 : 6.1);
+          const m = this.boxMats(Math.floor(r() * 1000));
+          const b = new THREE.Mesh(geo(len), [m.side, m.side, m.top, m.top, m.end, m.end]);
+          b.position.set(cx, -rh * (row + 0.5), -(d + len / 2));
+          b.receiveShadow = true;
+          b.castShadow = row === 0;
+          b.name = "containers";
+          G.add(b);
+          // corner castings on the top row's roof, posts down the outer walls where two boxes meet
+          if (row === 0) for (const ex of [-1, 1]) for (const ez of [d + 0.12, d + len - 0.12]) this.box(G, 0.18, 0.06, 0.2, frame, cx + ex * (cw / 2 - 0.1), 0.02, -ez, false);
+          for (const [edge, sx] of [[0, -1], [n - 1, 1]] as const) if (c === edge) for (const ez of [d + 0.06, d + len - 0.06]) this.box(G, 0.08, rh - 0.02, 0.16, frame, cx + sx * (cw / 2 + 0.01), -rh * (row + 0.5), -ez, false);
+          d += len;
+        }
       }
-      for (let r = 0; r <= rows; r++) this.box(G, 0.08, 0.14, l, frame, x + sx * 0.03, -Math.min(h, r * STACK_H) + (r === 0 ? -0.07 : r === rows ? 0.07 : 0), -(d0 + d1) / 2, false);
     }
   }
   /** Harbour Docks: a low yellow safety rail along an edge (posts every 2.4 m, a top and a middle bar). `across`: the
@@ -1552,8 +1528,16 @@ export class World {
     if (ob.kind === "block" && this.harbour) {
       // Harbour Docks: cargo on the container roofs instead of rooftop kit: a wooden crate, a pair of oil drums
       // stood on a pallet, or a little reefer box with its fan
-      const B = new THREE.Group(); B.position.set(x, 0, z); G.add(B);
-      if (ob.skin === 1) {
+      if (ob.skin === 4) return; // the second lane of a wide load (drawn with the first)
+      const B = new THREE.Group(); B.position.set(x + (ob.skin === 3 ? LANE_W / 2 : 0), 0, z); G.add(B);
+      if (ob.skin === 3) {
+        // a wide load across two lanes: a long crate on timber dunnage, strapped down
+        const ws = envTex("wood");
+        const wood = this.mat("crate", () => ws ? texMat(ws, 1.1, "#e8cfa6") : new THREE.MeshStandardMaterial({ color: "#b08350", roughness: 0.8 }));
+        for (const o of [-1.4, 0, 1.4]) this.box(B, 0.25, 0.15, 1.3, this.std("#7a5a3c", 0.8), o, 0.075, 0);
+        this.box(B, 3.9, 1.25, 1.3, wood, 0, 0.78, 0);
+        for (const o of [-1.2, 1.2]) this.box(B, 0.06, 1.3, 1.34, this.metal("#c9a227", 0.4, 0.4), o, 0.8, 0, false);
+      } else if (ob.skin === 1) {
         const drum = this.std("#2f6f9a", 0.5, 0.5), ring = this.std("#1f4f6e", 0.5, 0.5);
         this.box(B, 1.3, 0.14, 1.1, this.std("#a8743f", 0.8), 0, 0.07, 0);
         for (const ox of [-0.32, 0.32]) for (const k of [0, 1]) { this.cyl(B, 0.3, 0.3, 0.88, 14, drum, ox, 0.6 + k * 0.9, 0); this.cyl(B, 0.31, 0.31, 0.05, 14, ring, ox, 0.6 + k * 0.9 + 0.25, 0); }
@@ -1598,6 +1582,16 @@ export class World {
       } else if (ob.skin === 4) {
         // the other half of a wide hut: drawn with its first lane
       } else turnWith(this.ac(G, x, z, 0));
+    } else if (ob.kind === "low" && this.harbour) {
+      // Harbour Docks: a bundle of galvanised lashing rods lying across the lane on two timber dunnage blocks (jump it)
+      const L = new THREE.Group(); L.position.set(x, 0, z); G.add(L);
+      const galv = this.metal("#a7adb3", 0.32, 0.9), timber = this.mat("dunnage", () => { const ws = envTex("wood"); return ws ? texMat(ws, 0.8, "#cfa878") : new THREE.MeshStandardMaterial({ color: "#a07648", roughness: 0.85 }); });
+      for (const o of [-0.7, 0.7]) this.box(L, 0.22, 0.16, 0.5, timber, o, 0.08, 0);
+      for (let k = 0; k < 9; k++) {
+        const rod = this.cyl(L, 0.045, 0.045, 2.15, 8, galv, 0, 0.2 + Math.floor(k / 3) * 0.09, (k % 3 - 1) * 0.095 + (Math.floor(k / 3) % 2) * 0.045);
+        rod.rotation.z = Math.PI / 2;
+      }
+      for (const o of [-0.4, 0.4]) { const band = this.cyl(L, 0.2, 0.2, 0.04, 12, this.metal("#2b2f33", 0.5, 0.6), o, 0.29, 0); band.rotation.z = Math.PI / 2; }
     } else if (ob.kind === "low" && ob.skin === 1) {
       // a pile of black garbage bags, knotted at the top (jump it)
       const L = turnWith(new THREE.Group()); L.position.set(x, 0, z); G.add(L);
@@ -1616,6 +1610,13 @@ export class World {
       for (const o of [-0.85, 0.85]) this.box(L, 0.12, 0.5, 0.4, this.std("#3d434b", 0.5, 0.5), o, 0.25, 0);
     } else if (ob.kind === "high" && ob.crane) {
       if (ob.lane === 0) this.craneBox(G, s, ob);
+    } else if (ob.kind === "high" && this.harbour) {
+      // Harbour Docks: a container spreader bar hanging on its wires across the lane (slide under it)
+      const H = new THREE.Group(); H.position.set(x, 0, z); G.add(H);
+      const yel = this.metal("#e2ad2c", 0.38, 0.5), dark = this.metal("#33373c", 0.4, 0.85);
+      this.box(H, 2.3, 0.38, 0.5, yel, 0, 1.36, 0);
+      for (const o of [-1.05, 1.05]) { this.box(H, 0.22, 0.22, 0.6, dark, o, 1.2, 0); this.box(H, 0.06, 6, 0.06, dark, o * 0.7, 4.55, 0, false); }
+      this.box(H, 0.5, 0.3, 0.3, dark, 0, 1.68, 0);
     } else if (ob.kind === "high") {
       const H = turnWith(new THREE.Group()); H.position.set(x, 0, z); G.add(H);
       // a painted steel board, red and white stripes with rust coming through the paint
@@ -1623,6 +1624,18 @@ export class World {
       const t = this.mat("stripe", () => bs ? new THREE.MeshStandardMaterial({ map: bs.map, normalMap: bs.normal ?? null, roughnessMap: bs.rough ?? null, roughness: 1, metalness: 0.1, normalScale: new THREE.Vector2(SOFT_BUMP, SOFT_BUMP) }) : new THREE.MeshStandardMaterial({ roughness: 0.5, map: canvasTex(256, 32, (g) => { g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 32); g.fillStyle = "#e8392e"; for (let i = -1; i < 10; i++) { g.beginPath(); g.moveTo(i * 32, 32); g.lineTo(i * 32 + 16, 0); g.lineTo(i * 32 + 30, 0); g.lineTo(i * 32 + 14, 32); g.fill(); } }) }));
       this.box(H, 2.0, 0.4, 0.12, t, 0, 1.35, 0);
       for (const o of [-0.92, 0.92]) this.cyl(H, 0.06, 0.06, 1.6, 8, this.std("#3d434b", 0.5, 0.5), o, 0.8, 0);
+    } else if (ob.kind === "net" && this.harbour) {
+      // Harbour Docks: a rope cargo net slung between two steel stanchions (run in and you're tangled)
+      const N = new THREE.Group(); N.position.set(x, 0, z); G.add(N);
+      const post = this.metal("#e2ad2c", 0.38, 0.5), rope = this.mat("rope", () => new THREE.MeshStandardMaterial({ color: "#6b5a43", roughness: 0.95 }));
+      for (const o of [-1.0, 1.0]) { this.cyl(N, 0.06, 0.06, 2.2, 10, post, o, 1.1, 0); this.box(N, 0.4, 0.06, 0.4, this.metal("#33373c", 0.45, 0.8), o, 0.03, 0); }
+      const pts: THREE.Vector3[] = [];
+      const sag = (u: number) => 0.18 * Math.sin(u * Math.PI);
+      for (let i = 0; i <= 8; i++) { const u = i / 8, xx = -0.95 + u * 1.9; pts.push(new THREE.Vector3(xx, 2.05 - sag(u), 0), new THREE.Vector3(xx, 0.25, 0.05 * Math.sin(i))); }
+      for (let j = 0; j <= 7; j++) { const yy = 0.25 + j * 0.257; for (let i = 0; i < 8; i++) { const u0 = i / 8, u1 = (i + 1) / 8; pts.push(new THREE.Vector3(-0.95 + u0 * 1.9, yy - sag(u0) * (yy - 0.25) / 1.8, 0), new THREE.Vector3(-0.95 + u1 * 1.9, yy - sag(u1) * (yy - 0.25) / 1.8, 0)); } }
+      const lines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), this.mat("ropeline", () => new THREE.LineBasicMaterial({ color: "#5a4a36" })));
+      N.add(lines);
+      this.cyl(N, 0.035, 0.035, 2.0, 6, rope, 0, 2.08, 0).rotation.z = Math.PI / 2;
     } else if (ob.kind === "net") {
       const N = turnWith(new THREE.Group()); N.position.set(x, 0, z); G.add(N);
       // a wooden drying frame: two posts on splayed feet, a top rail, the line and pegged washing
@@ -2311,27 +2324,18 @@ export class World {
   /** Harbour Docks beyond the warehouses: the yard (Kenney's sheds, tanks, chimneys and water towers), gantry cranes
    *  on the quay edge and ships moored off it. */
   private harbourYard(G: THREE.Group, s: Section, rnd: () => number) {
-    const half = ROOF_W / 2, Y = FLOOR, k = this.kit;
-    const add = (name: string, S: number, x: number, y: number, d: number, yaw: number) => {
-      const km = k?.[name];
-      if (!km) return;
-      const o = km.obj.clone();
-      o.scale.setScalar(S);
-      o.position.set(x, y, -d);
-      o.rotation.y = yaw;
-      o.name = "harbour";
-      G.add(o);
-    };
-    const YARD: [string, number][] = [["building-a", 11], ["building-c", 11], ["building-e", 11], ["building-g", 11], ["building-h", 12], ["building-k", 12], ["building-m", 11], ["building-q", 11], ["building-s", 12], ["detail-tank-large", 10], ["detail-tank", 10], ["water-tower", 10]];
-    if (k) for (let dd = -6; dd < s.len + CORNER; dd += 14 + rnd() * 10)
+    const half = ROOF_W / 2, Y = FLOOR;
+    // the yard: blocks of containers in rows, 2–5 high (real terminals are mostly containers, nothing else)
+    for (let dd = -6; dd < s.len + CORNER; dd += 16 + rnd() * 10)
       for (const side of [-1, 1]) {
-        const [name, S] = YARD[Math.floor(rnd() * YARD.length)], km = k[name];
-        if (!km) continue;
-        const turn = rnd() < 0.5, w = (turn ? km.size.z : km.size.x) * S, l = (turn ? km.size.x : km.size.z) * S;
+        const w = 2.44 * (4 + Math.floor(rnd() * 5)), l = 12.2 * (2 + Math.floor(rnd() * 3)), n = 2 + Math.floor(rnd() * 4);
         const x = side * (half + 46 + w / 2 + rnd() * 5);
         if (Math.abs(x) + w / 2 > QUAY_X - 18) continue;
         if (!this.claim(s, x, dd, w, l)) continue;
-        add(name, S, x, Y, dd + l / 2, (turn ? Math.PI / 2 : 0) + (rnd() < 0.5 ? 0 : Math.PI));
+        const N = new THREE.Group(); N.position.y = Y + n * STACK_H; N.name = "yard"; G.add(N);
+        this.deep = n * STACK_H;
+        this.stack(N, x - w / 2, x + w / 2, dd, dd + l, Math.floor(rnd() * 999));
+        this.deep = 32;
       }
     // gantry cranes on the quay edge, their booms out over the water
     for (const side of [-1, 1]) {
@@ -2340,20 +2344,57 @@ export class World {
       if (this.claim(s, x, dd, 16, 18)) this.crane(G, x, dd + 9, side, rnd);
     }
     // ships moored alongside, bows either way (only where no other quay is: the water must really be water there)
-    const SHIPS: [string, number][] = [["ship-cargo-a", 10], ["ship-cargo-b", 10], ["ship-cargo-c", 10], ["boat-tug-a", 7], ["boat-tug-b", 7], ["boat-fishing-small", 7], ["ship-ocean-liner-small", 9]];
-    if (k) for (const side of [-1, 1]) {
-      if (rnd() < 0.25) continue;
-      const [name, S] = SHIPS[Math.floor(rnd() * SHIPS.length)], km = k[name];
-      if (!km) continue;
-      const w = km.size.x * S, l = km.size.z * S;
-      const x = side * (QUAY_X + 3 + w / 2), dd = -10 + rnd() * Math.max(1, s.len + CORNER + 20 - l);
+    for (const side of [-1, 1]) {
+      if (rnd() < 0.3) continue;
+      const w = 30, l = 120 + Math.floor(rnd() * 3) * 20;
+      const x = side * (QUAY_X + 4 + w / 2), dd = -20 + rnd() * Math.max(1, s.len + CORNER + 40 - l);
       if (!this.claim(s, x, dd, w, l, QUAY_X - half + 1)) continue;
-      // hull sits a fifth of its height in the water
-      add(name, S, x, SEA_Y - km.size.y * S * 0.08, dd + l / 2, rnd() < 0.5 ? 0 : Math.PI);
-      if (name.startsWith("ship")) for (const f of [0.2, 0.8]) this.box(G, 0.5, 0.5, 0.5, this.std("#2a2d31", 0.6), x - side * (w / 2 + 1), Y + 0.3, -(dd + l * f), false);
+      this.ship(G, x, dd, w, l, rnd() < 0.5 ? 1 : -1, rnd);
+      for (const f of [0.15, 0.85]) this.box(G, 0.5, 0.5, 0.5, this.metal("#2e3236", 0.45, 0.8), x - side * (w / 2 + 2), Y + 0.3, -(dd + l * f), false);
     }
     // bollards along the quay edge
     for (const side of [-1, 1]) for (let dd = -60; dd < s.len + CORNER + 60; dd += 12) this.cyl(G, 0.28, 0.32, 0.7, 8, this.std("#2a2d31", 0.6, 0.4), side * (QUAY_X - 0.7), Y + 0.35, -dd);
+  }
+  /** A container ship moored alongside: a dark hull with its red boot-top at the waterline and a raked bow, hatch
+   *  bays stacked with containers (one instanced mesh, the same scanned steel, painted per box), and the white
+   *  accommodation block with its bridge and funnel aft. `dir` = which end the bow is (+1: far end). */
+  private ship(G: THREE.Group, x: number, d0: number, w: number, l: number, dir: number, rnd: () => number) {
+    const S = new THREE.Group(); S.position.set(x, SEA_Y, -(d0 + l / 2)); S.rotation.y = dir > 0 ? 0 : Math.PI; S.name = "ship"; G.add(S);
+    const hullM = this.metal("#1d2836", 0.5, 0.35), red = this.metal("#7a2a24", 0.6, 0.2), white = this.metal("#e8e6e0", 0.45, 0.2), deck = this.metal("#5a3b30", 0.6, 0.3);
+    const fb = 11, body = l - 22;
+    this.box(S, w, fb + 3, body, hullM, 0, fb / 2 - 1.5, 11);
+    this.box(S, w + 0.2, 1.4, body, red, 0, 0.1, 11);
+    // the bow: a wedge narrowing forward, raked out above the water
+    const bow = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, 22)]);
+    const bg = new THREE.ExtrudeGeometry(bow, { depth: fb + 3, bevelEnabled: false });
+    bg.rotateX(-Math.PI / 2); bg.translate(0, -1.5, 0);
+    const bm = new THREE.Mesh(bg, hullM); bm.position.z = 11 - body / 2; bm.castShadow = true; S.add(bm);
+    this.box(S, w - 1, 0.4, body, deck, 0, fb + 1.6, 11);
+    // accommodation aft: white block, dark window band, bridge wings, funnel
+    const az = 11 + body / 2 - 14;
+    this.box(S, w - 6, 18, 12, white, 0, fb + 10.5, az);
+    this.box(S, w - 5.8, 1.6, 12.2, this.metal("#1b2026", 0.2, 0.6), 0, fb + 17, az);
+    this.box(S, w + 4, 1.2, 4, white, 0, fb + 18.4, az - 4);
+    this.box(S, 4, 7, 5, this.metal("#a8392a", 0.45, 0.3), 0, fb + 22, az + 4);
+    // containers on deck: bays of stacks 3–6 high, a gap between bays for the lashing bridges
+    const geo = this.geo.shipBox ??= tiledBox(2.42, STACK_H - 0.02, 12.1, [6.1, STACK_H], [2.44, 6.1], [2.44, STACK_H]);
+    const m = this.boxMatsWhite(), mats = [m.side, m.side, m.top, m.top, m.end, m.end];
+    const cols = Math.floor((w - 2) / 2.44), mats4: THREE.Matrix4[] = [], colours: THREE.Color[] = [];
+    const q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
+    for (let bz = 11 - body / 2 + 6; bz < az - 12; bz += 13) {
+      const hgt = 3 + Math.floor(rnd() * 4);
+      for (let c = 0; c < cols; c++) {
+        const hc = Math.max(1, hgt - (c === 0 || c === cols - 1 ? 1 : 0) - (rnd() < 0.15 ? 1 : 0));
+        for (let r = 0; r < hc; r++) {
+          mats4.push(new THREE.Matrix4().compose(new THREE.Vector3(-w / 2 + 1 + 2.44 * (c + 0.5), fb + 1.8 + STACK_H * (r + 0.5), bz + 6.1), q, one));
+          colours.push(new THREE.Color(BOX_PAINT[Math.floor(rnd() * BOX_PAINT.length)]));
+        }
+      }
+    }
+    const im = new THREE.InstancedMesh(geo, mats as unknown as THREE.Material, mats4.length);
+    mats4.forEach((mm, i) => { im.setMatrixAt(i, mm); im.setColorAt(i, colours[i]); });
+    im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); im.name = "ship_boxes";
+    S.add(im);
   }
   /** A ship-to-shore gantry crane, 58 m tall: four legs on the quay rails, the portal, a machinery house, the A-frame
    *  and the boom reaching 52 m out over the water, with its trolley and spreader hanging on cables. */

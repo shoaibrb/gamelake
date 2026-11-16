@@ -38,44 +38,12 @@ export function loadEnvTextures(): Promise<void> {
   return loading;
 }
 
-/**
- * Harbour Docks' models (Kenney's City Kit Industrial and Watercraft Kit, both CC0): warehouses, chimneys, tanks, a
- * water tower, containers, cargo ships, tugs and a fishing boat, packed into one meshopt-compressed file
- * (public/rooftop/harbour.glb, ~430 KB). Loaded only when the harbour map is picked. Each model comes back as a
- * group standing on y = 0, centred on x/z, with its size in metres before scaling.
- */
-export type KitModel = { obj: THREE.Object3D; size: THREE.Vector3 };
-let kit: Record<string, KitModel> | null = null;
-let kitLoading: Promise<Record<string, KitModel> | null> | null = null;
-export const harbourKit = () => kit;
-export function loadHarbourKit(): Promise<Record<string, KitModel> | null> {
-  if (kitLoading) return kitLoading;
-  kitLoading = (async () => {
-    try {
-      const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import("three/examples/jsm/loaders/GLTFLoader.js"), import("three/examples/jsm/libs/meshopt_decoder.module.js")]);
-      const L = new GLTFLoader();
-      L.setMeshoptDecoder(MeshoptDecoder);
-      const [g] = await Promise.all([L.loadAsync("/rooftop/harbour.glb"), loadHarbourTextures()]);
-      const out: Record<string, KitModel> = {};
-      for (const c of [...g.scene.children]) {
-        c.updateMatrixWorld(true);
-        const box = new THREE.Box3().setFromObject(c), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
-        const holder = new THREE.Group();
-        c.position.sub(new THREE.Vector3(mid.x, box.min.y, mid.z));
-        c.traverse((o) => {
-          const m = o as THREE.Mesh;
-          if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; const mt = m.material as THREE.MeshStandardMaterial; if (mt.map) mt.map.anisotropy = 4; mt.roughness = 0.75; mt.metalness = 0; }
-        });
-        holder.add(c);
-        out[c.name] = { obj: holder, size };
-      }
-      kit = out;
-      return out;
-    } catch {
-      return null; // the harbour is drawn without them
-    }
-  })();
-  return kitLoading;
+/** Harbour Docks: everything it loads (the scanned steel below), the first time the map is picked. */
+let kitLoading: Promise<void> | null = null;
+let kitDone = false;
+export const harbourKit = () => kitDone;
+export function loadHarbourKit(): Promise<void> {
+  return (kitLoading ??= loadHarbourTextures().then(() => { kitDone = true; }));
 }
 
 /**

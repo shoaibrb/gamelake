@@ -455,5 +455,9 @@ The harbour has its own course (`Course(seed, map)`, `RaceOpts.map`; online the 
 snapshot): you run on container stacks 1–3 high (`STACK_H` 2.6, roofs at 0 / −2.6 / −5.2, the quay at `FLOOR` −7.8), ramps up across
 all lanes (gap with `ramp`), ziplines and drops down, and a crane's container hung across all three lanes instead of the wrecking
 ball (`high` with `crane`: slide under). World: `stack()` draws container columns (one per lane, `tiledBox` UVs in metres, `BOX_PAINT`),
-yellow rails instead of parapets, cargo crates/drums/reefers as blocks, the yard, gantry cranes and ships beyond (Kenney CC0 models in
-`public/rooftop/harbour.glb`, loaded only when the map is picked, `loadHarbourKit` in `assets.ts`). Not another neon city: other games already have one.
+steel rails instead of parapets. Shoaib, 16 Nov: nothing from the rooftop map on the containers (no laundry, chimneys, steam vents,
+glass, hatches, turbines, billboards, roof tiles): harbour obstacles are crates/drums/wide loads (block), lashing-rod bundles (low,
+also for vents and hatches), spreader bars (high), cargo nets (net), crane containers (swing and billboard), crane pallets (turbine).
+Look: Poly Haven CC0 scans (container_side, metal_plate → `public/rooftop/hb_*.webp`, `harbourTex`, loaded by `loadHarbourKit`), every
+container its own box and paint with frames and castings, sky reflections (`skyEnvironment` in steel.ts), the yard = container blocks,
+gantry cranes and procedural container ships (`ship()`); no Kenney models (they looked like toys). Not another neon city.
