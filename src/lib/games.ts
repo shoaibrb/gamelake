@@ -1411,7 +1411,7 @@ export const games: Game[] = [
     name: { en: "Oh Hell", es: "Oh Hell", pt: "Oh Hell", tr: "Oh Hell", fr: "Oh Hell", de: "Oh Hell", it: "Oh Hell", pl: "Oh Hell", nl: "Boerenbridge", sv: "Plump" },
     slug: { en: "oh-hell", es: "oh-hell", pt: "oh-hell", tr: "oh-hell", fr: "oh-hell", de: "oh-hell", it: "oh-hell", pl: "oh-hell", nl: "boerenbridge", sv: "plump" },
     blurb: {
-      en: "Bid exactly how many tricks you'll take: one too many is as bad as one too few.",
+      en: "Bid exactly how many tricks you'll take: one too many is as bad as one too few. Also known as Plump and Boerenbridge.",
       es: "Apuesta cuántas bazas vas a ganar: una de más es tan malo como una de menos.",
       pt: "Aposte exatamente quantas vazas você vai fazer: uma a mais é tão ruim quanto uma a menos.",
       tr: "Kaç el alacağını tam tahmin et: bir el fazla almak da bir el eksik almak kadar kötü.",

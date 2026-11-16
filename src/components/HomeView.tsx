@@ -33,6 +33,8 @@ export function HomeView({ locale }: { locale: Locale }) {
   const tables = TABLE_GAMES as Record<string, { seats: { max: number } }>;
   const occIds = OCCASIONS.map((o) => ({ id: o.id, ids: new Set(o.ids()) }));
   const occOf = (id: string) => occIds.filter((o) => o.ids.has(id)).map((o) => o.id);
+  // seasonal games: in filtered views only under their occasion (picking Word games shouldn't show a Christmas quiz)
+  const SEASONAL = new Set(["xmasquiz"]);
   const items: BrowseItem[] = games.map((g) => {
     const online = !!tables[g.id];
     const local = g.category === "couples" || LOCAL_PLAY.has(g.id);
@@ -48,6 +50,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       online,
       local,
       occ: occOf(g.id),
+      season: SEASONAL.has(g.id),
       card: <GameCard game={g} locale={locale} badge={g.daily ? t.nav.daily.toUpperCase() : undefined} players={max > 1 ? `${min}–${max}` : undefined} />,
     };
   });

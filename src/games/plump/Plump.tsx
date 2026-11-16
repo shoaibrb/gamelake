@@ -763,6 +763,7 @@ export function Plump({ locale }: { locale: Locale }) {
       <GameShell
         locale={locale}
         scene="plump"
+        edge
         modes={modes}
         mode={mode}
         onMode={(id) => {

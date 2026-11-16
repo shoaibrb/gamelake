@@ -932,6 +932,7 @@ export function Klaverjassen({ locale, amsterdam }: { locale: Locale; amsterdam?
       <GameShell
         locale={locale}
         scene="klaverjassen"
+        edge
         modes={modes}
         mode={mode}
         onMode={(id) => {

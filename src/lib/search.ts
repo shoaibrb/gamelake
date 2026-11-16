@@ -5,6 +5,8 @@ export type SearchGame = {
   name: string;
   /** English name, so "minesweeper" still finds Buscaminas on /es/. */
   en: string;
+  /** Its names in the other languages ("Plump", "Boerenbridge" for Oh Hell). */
+  aka?: string;
   slug: string;
   /** Category name in the page's language. */
   cat: string;
@@ -72,7 +74,13 @@ function sorted<T>(items: T[], q: string, fields: (x: T) => string[], label: (x:
 export function searchGames(index: SearchIndex, query: string, max = 8): SearchGame[] {
   const q = fold(query);
   if (!q) return [];
-  return sorted(index.games, q, (g) => [g.name, g.slug, g.en], (g) => g.name, max);
+  const own = sorted(index.games, q, (g) => [g.name, g.slug, g.en], (g) => g.name, max);
+  if (own.length >= max || q.length < 3) return own;
+  // then games whose name in another language starts a word with it ("plump" → Oh Hell)
+  const more = index.games.filter(
+    (g) => !own.includes(g) && !!g.aka && g.aka.split(" · ").some((n) => { const r = rank(q, n); return r === 0 || r === 1; }),
+  );
+  return [...own, ...more].slice(0, max);
 }
 
 export function searchGuides(index: SearchIndex, query: string, max = 3): SearchGuide[] {

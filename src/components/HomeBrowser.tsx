@@ -25,6 +25,8 @@ export type BrowseItem = {
   occ: string[];
   /** a variation page: shown only while one of its occasions is picked */
   only?: boolean;
+  /** a seasonal game (Christmas Quiz): filtered views list it only under its occasion, never under Word games */
+  season?: boolean;
   card: ReactNode;
 };
 export type BrowseOccasion = { id: string; label: string; window: [string, string]; hub?: string; order: string[] };
@@ -155,7 +157,7 @@ export function HomeBrowser({
   // a game passes the filters; `skip` leaves one filter out (to count what picking it would give)
   const pass = useCallback(
     (g: BrowseItem, skip?: keyof F) =>
-      (skip === "occ" || (f.occ ? g.occ.includes(f.occ) : !g.only)) &&
+      (skip === "occ" || (f.occ ? g.occ.includes(f.occ) : !g.only && !g.season)) &&
       (skip === "players" || !f.players || (g.min <= f.players && f.players <= g.max)) &&
       (skip === "online" || !f.online || g.online) &&
       (skip === "local" || !f.local || g.local) &&
@@ -173,7 +175,10 @@ export function HomeBrowser({
   const filtered = !!(f.occ || f.players || f.online || f.local || f.cat || f.genre);
   const byId = useMemo(() => new Map(items.map((g) => [g.id, g])), [items]);
   const games = useMemo(() => items.filter((g) => !g.only), [items]);
-  const genreList = Object.keys(genres).filter((g) => !f.cat || genreCat[g] === f.cat);
+  // genres with nothing to show here are left out (the quiz genre holds only the seasonal Christmas Quiz)
+  const genreList = Object.keys(genres).filter(
+    (g) => (!f.cat || genreCat[g] === f.cat) && (g === f.genre || items.some((x) => x.genre === g && pass(x, "genre"))),
+  );
   const count = (fn: (g: BrowseItem) => boolean, skip: keyof F) => items.filter((g) => pass(g, skip) && fn(g)).length;
 
   const toggle = <K extends keyof F>(k: K, v: F[K]) => update({ ...f, [k]: f[k] === v ? EMPTY[k] : v }, false);

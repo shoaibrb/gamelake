@@ -791,6 +791,7 @@ export function Toepen({ locale }: { locale: Locale }) {
       <GameShell
         locale={locale}
         scene="toepen"
+        edge
         modes={modes}
         mode={mode}
         onMode={(id) => {

@@ -16,6 +16,13 @@ export function generateStaticParams() {
  * /search-index/<locale>.json: the small index the header search box loads the
  * first time it is focused (games, plus guide titles), built at export time.
  */
+/** Names the game goes by in other languages that the page's own name and the English one don't already cover. */
+function aka(name: Record<string, string>, locale: string): { aka?: string } {
+  const seen = new Set([name[locale], name.en].map((n) => n.toLowerCase()));
+  const more = [...new Set(Object.values(name))].filter((n) => !seen.has(n.toLowerCase()));
+  return more.length ? { aka: more.join(" · ") } : {};
+}
+
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params;
   const locale = file.replace(/\.json$/, "");
@@ -26,6 +33,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
       ...games.map((g) => ({
         name: g.name[locale],
         en: g.name.en,
+        // the game's names in the other languages, so "plump" or "boerenbridge" finds Oh Hell on any page
+        ...aka(g.name, locale),
         slug: g.slug[locale],
         cat: categoryNames[g.category][locale],
         href: gameHref(locale, g),
