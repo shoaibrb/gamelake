@@ -34,6 +34,8 @@ export type VariantId =
   | "mapquiz-de-states"
   | "mapquiz-it-regions"
   | "mapquiz-pl-voivodeships"
+  | "mapquiz-nl-provinces"
+  | "mapquiz-se-counties"
   | "flags-capitals"
   | "flags-capitals-europe"
   | "wordsearch-christmas"
@@ -1787,7 +1789,171 @@ export const variants: Variant[] = [
         description: "Hitta Polens 16 vojvodskap på kartan, från Pommern till Lillpolen. Tryck dem nivå för nivå eller skriv namnen på Svår. Ett gratis kartspel.",
       },
     },
+  },  {
+    id: "mapquiz-nl-provinces",
+    parent: "mapquiz",
+    name: {
+      en: "Netherlands Provinces Quiz",
+      es: "Provincias de Países Bajos: juego",
+      pt: "Quiz das Províncias dos Países Baixos",
+      tr: "Hollanda Eyaletleri Oyunu",
+      fr: "Quiz des provinces des Pays-Bas",
+      de: "Niederlande-Provinzen-Quiz",
+      it: "Quiz delle province dei Paesi Bassi",
+      pl: "Prowincje Holandii quiz",
+      nl: "Provincies Nederland quiz",
+      sv: "Nederländernas provinser quiz",
+    },
+    slug: {
+      en: "netherlands-provinces-quiz",
+      es: "provincias-paises-bajos-juego",
+      pt: "provincias-dos-paises-baixos-quiz",
+      tr: "hollanda-eyaletleri-oyunu",
+      fr: "provinces-pays-bas-quiz",
+      de: "niederlande-provinzen-quiz",
+      it: "province-paesi-bassi-quiz",
+      pl: "prowincje-holandii-quiz",
+      nl: "provincies-nederland",
+      sv: "nederlandernas-provinser-quiz",
+    },
+    blurb: {
+      en: "Tap the Netherlands' 12 provinces on the map.",
+      es: "Toca las 12 provincias de los Países Bajos en el mapa.",
+      pt: "Toque nas 12 províncias dos Países Baixos no mapa.",
+      tr: "Hollanda'nın 12 eyaletini haritada bul.",
+      fr: "Touchez les 12 provinces des Pays-Bas sur la carte.",
+      de: "Tippe die 12 Provinzen der Niederlande auf der Karte an.",
+      it: "Tocca le 12 province dei Paesi Bassi sulla cartina.",
+      pl: "Wskaż na mapie Holandii wszystkie 12 prowincji.",
+      nl: "Tik de 12 provincies van Nederland aan op de kaart.",
+      sv: "Tryck på Nederländernas 12 provinser på kartan.",
+    },
+    seo: {
+      en: {
+        title: "Netherlands Provinces Quiz: All 12 on the Map",
+        description: "Find the Netherlands' 12 provinces on the map, from Groningen to Limburg. Tap them level by level, or type the names on Hard. A free map game.",
+      },
+      es: {
+        title: "Provincias de Países Bajos: los 12 en el mapa",
+        description: "Encuentra las 12 provincias de los Países Bajos en el mapa, de Groninga a Limburgo. Tócalas nivel a nivel o escribe los nombres en Difícil. Gratis.",
+      },
+      pt: {
+        title: "Províncias dos Países Baixos: as 12 no mapa",
+        description: "Encontre as 12 províncias dos Países Baixos no mapa, de Groninga a Limburgo. Toque nelas fase por fase ou digite os nomes no Difícil. Jogo grátis.",
+      },
+      tr: {
+        title: "Hollanda Eyaletleri: 12'sini Haritada Bul",
+        description: "Hollanda'nın 12 eyaletini haritada bul: Groningen'den Limburg'a. Seviye seviye dokun ya da Zor modda adlarını yaz. Ücretsiz harita oyunu.",
+      },
+      fr: {
+        title: "Provinces des Pays-Bas : les 12 sur la carte",
+        description: "Trouvez les 12 provinces des Pays-Bas sur la carte, de Groningue au Limbourg. Touchez-les niveau par niveau, ou tapez leur nom en Difficile. Gratuit.",
+      },
+      de: {
+        title: "Niederlande-Provinzen-Quiz: alle 12",
+        description: "Finde die 12 Provinzen der Niederlande auf der Karte, von Groningen bis Limburg. Tippe sie Level für Level an oder tippe die Namen auf Schwer. Gratis.",
+      },
+      it: {
+        title: "Quiz province dei Paesi Bassi: tutte e 12",
+        description: "Trova le 12 province dei Paesi Bassi sulla cartina, da Groninga al Limburgo. Toccale livello dopo livello o scrivi i nomi in Difficile. Gratis.",
+      },
+      pl: {
+        title: "Prowincje Holandii quiz: wszystkie 12 na mapie",
+        description: "Prowincje Holandii quiz za darmo: znajdź na mapie wszystkie 12 prowincji, od Groningen po Limburgię. Wskazuj je albo wpisuj nazwy w trybie Trudnym.",
+      },
+      nl: {
+        title: "Provincies Nederland quiz: alle 12 op de kaart",
+        description: "Zoek de 12 provincies van Nederland op de kaart, van Groningen tot Limburg. Tik ze aan of typ de namen op Moeilijk. Een gratis topografiespel.",
+      },
+      sv: {
+        title: "Nederländernas provinser: alla 12 på kartan",
+        description: "Hitta Nederländernas 12 provinser på kartan, från Groningen till Limburg. Tryck dem nivå för nivå eller skriv namnen på Svår. Ett gratis kartspel.",
+      },
+    },
   },
+  {
+    id: "mapquiz-se-counties",
+    parent: "mapquiz",
+    name: {
+      en: "Sweden Counties Quiz",
+      es: "Condados de Suecia: juego",
+      pt: "Quiz dos Condados da Suécia",
+      tr: "İsveç İlleri Oyunu",
+      fr: "Quiz des comtés de Suède",
+      de: "Schweden-Provinzen-Quiz",
+      it: "Quiz delle contee svedesi",
+      pl: "Hrabstwa Szwecji quiz",
+      nl: "Zweedse provincies quiz",
+      sv: "Sveriges län quiz",
+    },
+    slug: {
+      en: "sweden-counties-quiz",
+      es: "condados-de-suecia-juego",
+      pt: "condados-da-suecia-quiz",
+      tr: "isvec-illeri-oyunu",
+      fr: "comtes-de-suede-quiz",
+      de: "schweden-provinzen-quiz",
+      it: "contee-svedesi-quiz",
+      pl: "hrabstwa-szwecji-quiz",
+      nl: "zweedse-provincies-quiz",
+      sv: "sveriges-lan",
+    },
+    blurb: {
+      en: "Tap Sweden's 21 counties on the map.",
+      es: "Toca los 21 condados de Suecia en el mapa.",
+      pt: "Toque nos 21 condados da Suécia no mapa.",
+      tr: "İsveç'in 21 ilini haritada bul.",
+      fr: "Touchez les 21 comtés de Suède sur la carte.",
+      de: "Tippe die 21 Län Schwedens auf der Karte an.",
+      it: "Tocca le 21 contee della Svezia sulla cartina.",
+      pl: "Wskaż na mapie Szwecji wszystkie 21 hrabstw.",
+      nl: "Tik de 21 Zweedse provincies aan op de kaart.",
+      sv: "Tryck på Sveriges 21 län på kartan.",
+    },
+    seo: {
+      en: {
+        title: "Sweden Counties Quiz: All 21 Län on the Map",
+        description: "Find Sweden's 21 counties (län) on the map, from Norrbotten to Skåne, plus Gotland. Tap them level by level, or type the names on Hard. A free map game.",
+      },
+      es: {
+        title: "Condados de Suecia: los 21 län en el mapa",
+        description: "Encuentra los 21 condados de Suecia en el mapa, de Norrbotten a Escania, más Gotland. Tócalos nivel a nivel o escribe los nombres en Difícil. Gratis.",
+      },
+      pt: {
+        title: "Condados da Suécia: quiz com os 21 no mapa",
+        description: "Encontre os 21 condados da Suécia no mapa, de Norrbotten a Escânia, mais Gotland. Toque neles fase por fase ou digite os nomes no Difícil. Jogo grátis.",
+      },
+      tr: {
+        title: "İsveç İlleri Oyunu: 21 İli Haritada Bul",
+        description: "Norrbotten'den Skåne'ye, Gotland dahil İsveç'in 21 ilini (län) haritada bul. Seviye seviye dokun ya da Zor modda adlarını yaz. Ücretsiz harita oyunu.",
+      },
+      fr: {
+        title: "Quiz comtés de Suède : les 21 län sur la carte",
+        description: "Trouvez les 21 comtés de Suède sur la carte, de Norrbotten à la Scanie, plus Gotland. Touchez-les niveau par niveau, ou tapez leur nom en Difficile.",
+      },
+      de: {
+        title: "Schweden-Provinzen-Quiz: alle 21 Län",
+        description: "Finde die 21 Län Schwedens auf der Karte, von Norrbotten bis Schonen, dazu Gotland. Tippe sie Level für Level an oder tippe die Namen auf Schwer. Gratis.",
+      },
+      it: {
+        title: "Quiz contee svedesi: tutte e 21 sulla cartina",
+        description: "Trova le 21 contee della Svezia sulla cartina, dal Norrbotten alla Scania, e Gotland. Toccale livello dopo livello o scrivi i nomi in Difficile. Gratis.",
+      },
+      pl: {
+        title: "Hrabstwa Szwecji quiz: wszystkie 21 na mapie",
+        description: "Hrabstwa Szwecji quiz za darmo: znajdź na mapie 21 län, od Norrbotten po Skanię, razem z Gotlandią. Wskazuj je albo wpisuj nazwy w trybie Trudnym.",
+      },
+      nl: {
+        title: "Zweedse provincies quiz: alle 21 op de kaart",
+        description: "Zoek de 21 Zweedse provincies (län) op de kaart, van Norrbotten tot Skåne, plus Gotland. Tik ze aan of typ de namen op Moeilijk. Gratis topografiespel.",
+      },
+      sv: {
+        title: "Sveriges län: quiz med alla 21 på kartan",
+        description: "Hitta Sveriges 21 län på kartan, från Norrbotten till Skåne, plus Gotland. Tryck dem nivå för nivå eller skriv namnen på Svår. Gratis kartspel.",
+      },
+    },
+  },
+
   {
     id: "flags-capitals",
     parent: "flags",

@@ -19,10 +19,10 @@ export type Region =
 export const REGIONS: Region[] = ["world", "europe", "africa", "asia", "middle-east", "north-america", "central-america", "south-america", "oceania"];
 
 /** Home-country packs: the provinces, states or regions of one country (scripts/mapquiz/packs.mjs). */
-export type Pack = "es-provinces" | "tr-provinces" | "de-states" | "pl-voivodeships" | "it-regions" | "us-states" | "br-states" | "fr-departments";
-export const PACKS: Pack[] = ["us-states", "es-provinces", "tr-provinces", "br-states", "fr-departments", "de-states", "it-regions", "pl-voivodeships"];
+export type Pack = "es-provinces" | "tr-provinces" | "de-states" | "pl-voivodeships" | "it-regions" | "us-states" | "br-states" | "fr-departments" | "nl-provinces" | "se-counties";
+export const PACKS: Pack[] = ["us-states", "es-provinces", "tr-provinces", "br-states", "fr-departments", "de-states", "it-regions", "pl-voivodeships", "nl-provinces", "se-counties"];
 /** Each language's own country comes right after World in the map chips. */
-const HOME: Record<Locale, Pack> = { en: "us-states", es: "es-provinces", pt: "br-states", tr: "tr-provinces", fr: "fr-departments", de: "de-states", it: "it-regions", pl: "pl-voivodeships", nl: "us-states", sv: "us-states" };
+const HOME: Record<Locale, Pack> = { en: "us-states", es: "es-provinces", pt: "br-states", tr: "tr-provinces", fr: "fr-departments", de: "de-states", it: "it-regions", pl: "pl-voivodeships", nl: "nl-provinces", sv: "se-counties" };
 export const ALL_MAPS: Region[] = [...REGIONS, ...PACKS];
 export function chipOrder(l: Locale): Region[] {
   const home = HOME[l];

@@ -1,9 +1,9 @@
 /**
  * Builds Map Quiz's home-country packs (provinces, states, regions) from Natural Earth admin-1 (10m, public domain).
  * Download ne_10m_admin_1_states_provinces.geojson from github.com/nvkelso/natural-earth-vector (geojson/) and run:
- *   node scripts/mapquiz/packs.mjs /path/to/ne_10m_admin_1_states_provinces.geojson
+ *   node scripts/mapquiz/packs.mjs /path/to/ne_10m_admin_1_states_provinces.geojson [pack ...]   (no packs = all)
  * Output: src/games/mapquiz/data/<pack>.json, the same shape as the region maps plus
- *   names: { code: { en, es, pt, tr, fr, de, it, pl } } and area: { code: km² }.
+ *   names: { code: { en, es, pt, tr, fr, de, it, pl, nl, sv } } and area: { code: km² }.
  * The neighbouring countries are drawn as plain land (world-atlas 50m); GameLake's content rule applies to them too
  * (that land is part of Palestine, see build.mjs), though no pack map shows that area.
  */
@@ -22,7 +22,8 @@ if (!src) throw new Error("usage: node scripts/mapquiz/packs.mjs <ne_10m_admin_1
 const adm = JSON.parse(fs.readFileSync(src, "utf8")).features;
 const topo = require("world-atlas/countries-50m.json");
 const world = feature(topo, topo.objects.countries).features;
-const L = ["en", "es", "pt", "tr", "fr", "de", "it", "pl"];
+const L = ["en", "es", "pt", "tr", "fr", "de", "it", "pl", "nl", "sv"];
+const ONLY = process.argv.slice(3);
 const ovFile = path.join(root, "scripts/mapquiz/pack-names.json");
 const OVERRIDES = fs.existsSync(ovFile) ? JSON.parse(fs.readFileSync(ovFile, "utf8")) : {};
 
@@ -54,7 +55,8 @@ const IT_REGIONS = {
 function clean(n, l) {
   return n
     .replace(/^(Département |Departamento de |Voivodato de |Woiwodschaft |voïvodie (de |des |du |d')|voivodato (della |di |del |dell')|województwo |Prowincja |prowincja |Provincia de |Provincia di |Província de |Province de |Provinz )/i, "")
-    .replace(/( Voivodeship| Voyvodalığı| ili| Province| Eyaleti)$/i, "")
+    .replace(/( Voivodeship| Voyvodalığı| ili| Province| Eyaleti| provincie| County|s län| län)$/i, "")
+    .replace(/^(Provincie |Provincia de |Comté de |Provinz |Prowincja |Landskap )/i, "")
     .replace(/^./, (c) => (l === "pl" || l === "fr" ? c : c.toLocaleUpperCase(l)))
     .trim();
 }
@@ -68,6 +70,8 @@ const PACKS = {
   "us-states": { cc: "US", skip: ["US-DC"], albersUsa: true },
   "br-states": { cc: "BR", view: [-74.5, -34, -34.5, 5.5] },
   "fr-departments": { cc: "FR", skip: ["FR-GF", "FR-RE", "FR-GP", "FR-MQ", "FR-YT"], view: [-5.2, 41.2, 9.8, 51.2] },
+  "nl-provinces": { cc: "NL", skip: ["NL-BQ1", "NL-BQ2", "NL-BQ3"], view: [3.2, 50.7, 7.3, 53.6] },
+  "se-counties": { cc: "SE", view: [5.5, 55, 29.5, 69.3] },
 };
 
 function thin(d, min, tiny) {
@@ -91,6 +95,7 @@ const W = 1000;
 const outDir = path.join(root, "src/games/mapquiz/data");
 const sizes = {};
 for (const [id, pk] of Object.entries(PACKS)) {
+  if (ONLY.length && !ONLY.includes(id)) continue;
   let feats = adm.filter((f) => f.properties.iso_a2 === pk.cc && !(pk.skip ?? []).includes(f.properties.iso_3166_2));
   // the places: code, names, geometry
   let places;
@@ -111,8 +116,10 @@ for (const [id, pk] of Object.entries(PACKS)) {
       const names = {};
       for (const l of L) names[l] = clean(p[`name_${l}`] || p.name_en || local, l);
       // the country's own language uses the local, official name
-      const own = { ES: "es", TR: "tr", DE: "de", PL: "pl", IT: "it", BR: "pt", FR: "fr", US: "en" }[pk.cc];
+      const own = { ES: "es", TR: "tr", DE: "de", PL: "pl", IT: "it", BR: "pt", FR: "fr", US: "en", NL: "nl", SE: "sv" }[pk.cc];
       if (own === "pl" || own === "tr") names[own] = clean(p[`name_${own}`] || local, own);
+      // Swedish counties: "Norrbottens län" -> Norrbotten, "Örebro län" -> Örebro (the local name drops the dots)
+      else if (own === "sv") names[own] = (p.name_sv || local).replace(/s? län$/, "");
       else if (own !== "en") names[own] = clean(local, own);
       // hand-checked names (scripts/mapquiz/pack-names.json): { code: { locale: name } }
       Object.assign(names, OVERRIDES[p.iso_3166_2.toLowerCase()] ?? {});
