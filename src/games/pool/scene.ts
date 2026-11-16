@@ -890,11 +890,13 @@ export class PoolScene {
       want.pos.set(focus.x - dx * back, 0.42 + (aspect < 1 ? 0.14 : 0), focus.y - dy * back);
       want.look.set(focus.x + dx * 0.7, 0, focus.y + dy * 0.7);
     } else {
-      // watching the shot: lift back from the cue ball but stay under the lamp, looking down the shot
+      // watching the shot: rise to a high view over the whole table from the shooter's side (the lamp hides
+      // itself up there), so every ball can be followed to where it stops
       const dx = focus.dx ?? 1;
       const dy = focus.dy ?? 0;
-      want.pos.set(focus.x - dx * 1.25, 0.68, focus.y - dy * 1.25);
-      want.look.set(focus.x + dx * 0.9, 0, focus.y + dy * 0.9);
+      const back = aspect < 1 ? 1.1 : 1.75;
+      want.pos.set(-dx * back, aspect < 1 ? 2.4 : 2.15, -dy * back);
+      want.look.set(dx * 0.05, 0, dy * 0.05);
     }
   }
 
@@ -903,11 +905,16 @@ export class PoolScene {
     this.orbit = a;
   }
 
+  private lastSize = "";
   resize() {
     const c = this.renderer.domElement;
     const w = c.clientWidth;
     const h = c.clientHeight;
     if (!w || !h) return;
+    // only when the size really changed: re-sizing clears the canvas, which shows as a flicker
+    const key = `${w}x${h}`;
+    if (key === this.lastSize) return;
+    this.lastSize = key;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();

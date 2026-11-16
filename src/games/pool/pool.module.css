@@ -3,7 +3,8 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   width: 100%;
-  height: min(84vh, 64vw);
+  /* from the window's height only: a width-based height flips the page scrollbar on and off, which re-sizes the table in a loop */
+  height: clamp(460px, 78vh, 820px);
   min-height: 460px;
   border-radius: 18px;
   overflow: hidden;
