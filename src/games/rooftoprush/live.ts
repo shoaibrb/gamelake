@@ -11,9 +11,13 @@
  * race, re-applies whatever you pressed that the table hasn't seen yet, and runs it on to the present.
  * Small differences are eased out over a few frames instead of snapping.
  *
+ * Everyone else is drawn from the table's own snapshots, not guessed: a moment in the past, blended between
+ * the two snapshots around it (so their jumps, lane changes and Hops' choices are exactly the table's), and
+ * moved on along the roof by their speed so they still sit where they really are beside you.
+ *
  * The course itself never travels: it comes from the seed, the same on the table and every screen.
  */
-import { CORNER, Race, type Runner } from "./engine";
+import { CORNER, LANE_W, Race, type Runner } from "./engine";
 
 export const LIVE_HZ = 15;
 export const COUNT_MS = 4500;
@@ -275,6 +279,13 @@ export class RoofClient {
   out: LiveIn[] = [];
   private lookSent = "";
   look: string;
+  /** The table's last snapshots of the race (server time, race time, runners), for drawing the others. */
+  private hist: { now: number; t: number; rs: Runner[] }[] = [];
+  /** How far in the past the others are drawn (ms), eased; snapshot age and its spread, measured. */
+  private delay = 140;
+  private age = 80;
+  private ageDev = 15;
+  private lead: number[] = [];
   constructor(seat: number, race: Race, look: string) {
     this.seat = seat;
     this.race = race;
@@ -299,6 +310,17 @@ export class RoofClient {
     if (this.snap && d.now < this.snap.now) return; // out of order
     this.snap = d;
     this.fresh = true;
+    if (d.ph === "race" && d.st) {
+      if (this.hist.length && d.now <= this.hist[this.hist.length - 1].now) return;
+      this.hist.push({ now: d.now, t: d.st.t, rs: d.st.rs });
+      if (this.hist.length > 16) this.hist.shift();
+      // how old a snapshot is when it gets here, and how much that wobbles
+      const age = this.serverNow(local) - d.now;
+      if (Number.isFinite(age)) {
+        this.ageDev += (Math.abs(age - this.age) - this.ageDev) * 0.1;
+        this.age += (age - this.age) * 0.1;
+      }
+    }
   }
   /** You pressed something: it happens now on your screen, and goes to the table. */
   act(a: Act) {
@@ -330,21 +352,82 @@ export class RoofClient {
     if (this.fresh) {
       this.fresh = false;
       // where everyone was on my screen, to ease out the difference
-      const before = this.race.runners.map((r) => ({ s: this.race.S(r), sec: r.sec }));
+      const before = this.race.runners.map((r) => ({ s: this.race.S(r), sec: r.sec, x: r.x, y: r.y }));
       loadRace(this.race, sn.st);
       this.pending = this.pending.filter((p) => p.n > sn.ack);
       const me = this.race.runners[this.seat];
       for (const p of this.pending) applyAct(this.race, me, p.a);
       const ahead = Math.max(0, Math.min(0.35, (this.serverNow(local) - sn.now) / 1000));
       for (let t = 0; t < ahead - 1e-4; t += STEP) this.race.step(STEP);
-      this.race.runners.forEach((r, k) => {
-        const b = before[k];
-        if (!b) return;
-        const diff = b.s - this.race.S(r);
-        r.visD = Math.abs(diff) < 3 && b.sec === r.sec ? (r.visD ?? 0) + diff : 0;
-      });
+      // your own runner: ease out the table's correction (forward, sideways and height) instead of snapping
+      const me2 = this.race.runners[this.seat], b = before[this.seat];
+      if (me2 && b) {
+        const diff = b.s - this.race.S(me2), dx = b.x - me2.x, dy = b.y - me2.y;
+        me2.visD = Math.abs(diff) < 3 && b.sec === me2.sec ? (me2.visD ?? 0) + diff : 0;
+        me2.visX = Math.abs(dx) < LANE_W * 1.2 && me2.fall <= 0 ? (me2.visX ?? 0) + dx : 0;
+        me2.visY = Math.abs(dy) < 1.5 && me2.fall <= 0 ? (me2.visY ?? 0) + dy : 0;
+      }
     } else this.race.step(Math.min(0.05, dt));
-    for (const r of this.race.runners) if (r.visD) r.visD = Math.abs(r.visD) < 0.01 ? 0 : r.visD * Math.exp(-dt * 10);
+    const me = this.race.runners[this.seat];
+    if (me) for (const key of ["visD", "visX", "visY"] as const) {
+      const v = me[key];
+      if (v) me[key] = Math.abs(v) < 0.005 ? 0 : v * Math.exp(-dt * 12);
+    }
+    this.drawOthers(local, dt);
+  }
+
+  /** Everyone but you, as the table had them a moment ago (blended between snapshots), moved on by their speed. */
+  private drawOthers(local: number, dt: number) {
+    const h = this.hist;
+    if (!h.length) return;
+    // far enough back that the next snapshot has nearly always arrived: its usual age, a gap, and the wobble
+    const want = Math.max(70, Math.min(450, this.age + 1000 / LIVE_HZ + 2.5 * this.ageDev + 10));
+    this.delay += (want - this.delay) * Math.min(1, dt * 0.8);
+    const rt = this.serverNow(local) - this.delay;
+    let i = h.length - 1;
+    while (i > 0 && h[i - 1].now > rt) i--;
+    // a = the snapshot at or before rt, b = the one after (or none: run on from the newest)
+    const a = i > 0 && h[i].now > rt ? h[i - 1] : h[i];
+    const b = a === h[i] ? null : h[i];
+    const f = b ? Math.max(0, Math.min(1, (rt - a.now) / Math.max(1, b.now - a.now))) : 0;
+    const over = b ? 0 : Math.max(0, Math.min(250, rt - a.now)) / 1000;
+    const viewT = b ? a.t + (b.t - a.t) * f : a.t + over;
+    const shift = this.race.t - viewT;
+    const secs = this.race.course.sections;
+    this.race.runners.forEach((r, k) => {
+      if (k === this.seat) return;
+      const ra = a.rs[k], rb = b?.rs[k];
+      if (!ra) return;
+      // blend only a smooth stretch: a respawn, a fall or a jump across lanes is shown as it is
+      const sA = (secs[ra.sec]?.start ?? 0) + ra.d, sB = rb ? (secs[rb.sec]?.start ?? 0) + rb.d : sA;
+      const smooth = !!rb && Math.abs(sB - sA) < 6 && Math.abs(rb.x - ra.x) < LANE_W * 1.6 && Math.abs(rb.sec - ra.sec) <= 1 && ra.fall <= 0 && rb.fall <= 0 && ra.out === rb.out;
+      const src = rb && f >= 0.5 ? rb : ra;
+      const { name, color, bot } = r;
+      Object.assign(r, src);
+      r.name = name; r.color = color; r.bot = bot;
+      r.anim = src.anim ? { ...src.anim, t: src.anim.t + shift } : null;
+      r.ev = src.ev ? { ...src.ev, t: src.ev.t + shift } : null;
+      r.outAt = src.outAt + shift;
+      r.bumped = src.bumped + shift;
+      r.fallFrom = src.fallFrom ? { ...src.fallFrom } : null;
+      r.visD = 0; r.visX = 0; r.visY = 0;
+      if (smooth && rb) {
+        const s = sA + (sB - sA) * f;
+        r.sec = src.sec;
+        r.d = s - (secs[r.sec]?.start ?? 0);
+        r.x = ra.x + (rb.x - ra.x) * f;
+        r.y = ra.y + (rb.y - ra.y) * f;
+        r.speed = ra.speed + (rb.speed - ra.speed) * f;
+      }
+      // the moment in the past, made up by their speed (only while simply running on)
+      const running = r.fall <= 0 && !r.out && r.hold <= 0 && r.trapped <= 0 && r.grabbedBy < 0 && (r.climb ?? 0) <= 0;
+      const target = running ? r.speed * (this.delay / 1000 + over) : 0;
+      this.lead[k] = (this.lead[k] ?? target) + (target - (this.lead[k] ?? target)) * Math.min(1, dt * 6);
+      let d = r.d + this.lead[k], sec = r.sec;
+      while (secs[sec + 1] && d > secs[sec].len + CORNER) { d -= secs[sec + 1].start - secs[sec].start; sec++; }
+      if (sec !== r.sec && !secs[sec]) return;
+      r.sec = sec; r.d = d;
+    });
   }
   drain(): LiveIn[] {
     const o = this.out;

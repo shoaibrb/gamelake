@@ -2666,7 +2666,7 @@ const W_turnAt = (race: Race, r: Runner, s: Section) => race.turnAt(r, s);
 /** Where a runner is drawn: falling ones stay where they fell until they climb back up. */
 export function drawPos(race: Race, r: Runner) {
   if (r.fall > 0 && r.fallFrom && 2.0 - r.fall < 1.0) return race.course.pos(r.fallFrom.sec, r.fallFrom.d, r.fallFrom.x);
-  return race.course.pos(r.sec, r.d + (r.visD ?? 0), r.x, r.straight);
+  return race.course.pos(r.sec, r.d + (r.visD ?? 0), r.x + (r.visX ?? 0), r.straight);
 }
 
 export type Show = { mode: "menu" | "shop" | "lobby"; seats: boolean[]; teams: boolean; narrow: boolean; spin: number };
@@ -2911,7 +2911,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       const p = drawPos(race, r);
       if (falling && !climbing) { fallV -= 22 * dt; fallY += fallV * dt; }
       else if (climbing) { const q = (fallT - 1.35) / 0.65; fallY = 4.5 * (1 - q) * (1 - q); }
-      else fallY = r.y;
+      else fallY = r.y + (r.visY ?? 0);
       // climbing: from the foot of the step up to the roof edge
       const climbY = (r.climb ?? 0) > 0 ? -(r.climbH ?? 0) * Math.min(1, (r.climb ?? 0) / (0.35 + 0.18 * (r.climbH ?? 0))) : 0;
       root.position.set(p.x, p.y + fallY + climbY - (r.trapped > 0 && r.trapKind === "hatch" ? 0.95 : 0), p.z);
@@ -2929,7 +2929,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       phase += dt * (moving ? Math.PI * 2 * cycleHz(r.speed, gait) : 0);
       const sn = Math.sin(phase);
       const sliding = r.slide > 0 && r.y <= 0.01;
-      const sideV = (r.x - lastX) / Math.max(dt, 1e-3);
+      const drawX = r.x + (r.visX ?? 0), sideV = (drawX - lastX) / Math.max(dt, 1e-3);
       // a lane change on the ground kicks a little dust off the push-off foot
       if (r.lane !== laneWas) {
         if (r.y <= 0.001 && r.fall <= 0 && Math.abs(r.lane - laneWas) === 1 && root.visible) {
@@ -2938,7 +2938,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         }
         laneWas = r.lane;
       }
-      lastX = r.x;
+      lastX = drawX;
       // defaults: running
       // the run cycle, from key poses (contact, down, push-off, flight) like a hand-animated sprint: the
       // planted leg pushes back under the body, the other knee drives forward and up, the heel kicks to the
