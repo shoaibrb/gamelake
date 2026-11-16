@@ -176,6 +176,9 @@ export type Runner = {
   ev: { t: number; text: string } | null;
   /** Online: how far the runner is drawn ahead (+) or behind its real spot while a correction eases out. */
   visD?: number;
+  /** Online: the same for sideways position and height (your own runner's corrections). */
+  visX?: number;
+  visY?: number;
 };
 
 export const CORNER = ROOF_W;
