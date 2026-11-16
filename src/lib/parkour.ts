@@ -5,11 +5,11 @@ import type { XEntry } from "./christmas";
 
 /**
  * The parkour games page (/parkour-games/, /tr/parkur-oyunlari/ …): GameLake's parkour games up top (Rooftop
- * Scramble and its maps), then more running and jumping games, the parkour guides, tips and an FAQ.
+ * Scramble), then more running and jumping games, the parkour guides, tips and an FAQ.
  * Segments follow each language's main search phrase (Ahrefs, 16 Nov 2026: US "parkour games" 11K, TR "parkur
  * oyunları" 2.8K KD 0, BR "jogo de parkour" 1.3K KD 0, ES "juegos de parkour" 300, DE "parkour spiele" 200,
- * IT "giochi parkour" 150, PL "gry parkour" 80, FR "jeux de parkour" 40). A new parkour game or map goes in
- * PARKOUR_IDS.
+ * IT "giochi parkour" 150, PL "gry parkour" 80, FR "jeux de parkour" 40). A new parkour game goes in
+ * PARKOUR_IDS (maps live in the game's own map picker, not on pages of their own).
  */
 export const parkourSegment: Record<Locale, string> = {
   en: "parkour-games",
@@ -24,7 +24,7 @@ export const parkourSegment: Record<Locale, string> = {
 export const parkourPath = (l: Locale) => localePath(l, `${parkourSegment[l]}/`);
 export const parkourAlternates = Object.fromEntries(locales.map((l) => [l, parkourPath(l)])) as Record<Locale, string>;
 
-/** The parkour games (games or variation pages, e.g. a Rooftop Scramble map), in order. */
+/** The parkour games (games or variation pages), in order. */
 export const PARKOUR_IDS = ["rooftop"];
 /** More running, jumping and racing games under them. */
 export const PARKOUR_MORE = ["dinorun", "drift", "stickragdoll", "minigolf"];

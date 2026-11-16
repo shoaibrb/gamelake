@@ -28,6 +28,7 @@ import { couplesAll, couplesPath, couplesPromo, couplesWords } from "@/lib/coupl
 import { christmasAll, christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
 import { NEW_YEAR_IDS, newYearPath, newYearWords } from "@/lib/newyear";
 import { parkourPath, parkourWords } from "@/lib/parkour";
+import { friendsPath, friendsWords } from "@/lib/friendsGames";
 import { CategoryIcon, catColors } from "./CategoryIcon";
 import { categoryPath, categoryWords, gamesIn } from "@/lib/categories";
 import s from "./site.module.css";
@@ -201,6 +202,7 @@ export function SiteShell({
               <Link href={christmasPath(locale)}>{christmasWords[locale].nav}</Link>
               <Link href={newYearPath(locale)}>{newYearWords[locale].nav}</Link>
               <Link href={parkourPath(locale)}>{parkourWords[locale].nav}</Link>
+              <Link href={friendsPath(locale)}>{friendsWords[locale].nav}</Link>
               {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
             </nav>
           </div>

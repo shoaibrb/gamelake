@@ -39,3 +39,12 @@
 /embed/fireworks/* /new-years-eve-games/ 301
 /tr/rehberler/sonsuz-kosu-oyunlari/ /tr/rehberler/kosu-oyunlari/ 301
 /fr/guides/jeux-de-course-infinie/ /fr/guides/endless-runner/ 301
+# Neon District is a map inside Rooftop Scramble, not a page of its own (16 Nov 2026)
+/games/neon-parkour-game/ /games/rooftop-scramble/ 301
+/es/juegos/juego-de-parkour-neon/ /es/juegos/rooftop-scramble/ 301
+/pt/jogos/jogo-de-parkour-neon/ /pt/jogos/rooftop-scramble/ 301
+/tr/oyunlar/neon-parkur-oyunu/ /tr/oyunlar/rooftop-scramble/ 301
+/fr/jeux/jeu-de-parkour-neon/ /fr/jeux/rooftop-scramble/ 301
+/de/spiele/neon-parkour-spiel/ /de/spiele/rooftop-scramble/ 301
+/pl/gry/neonowa-gra-parkour/ /pl/gry/rooftop-scramble/ 301
+/it/giochi/gioco-parkour-neon/ /it/giochi/rooftop-scramble/ 301

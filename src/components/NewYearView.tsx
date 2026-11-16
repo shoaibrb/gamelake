@@ -18,28 +18,46 @@ export function newYearMetadata(locale: Locale) {
   return pageMetadata({ locale, title: w.title, description: w.description, alternates: newYearAlternates });
 }
 
-/** The night sky over the hero: a skyline and three bursts that bloom out of step (still under reduced motion). */
+/** The night skyline at the foot of the hero (stretches to any width). */
 function SkyArt() {
+  return (
+    <svg className={x.sky} viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <path
+        d="M0 420 V352 h40 v-26 h30 v18 h36 v-58 h44 v70 h30 v-40 h24 v-26 h20 v66 h40 v-84 h36 v94 h28 v-46 h40 v-24 h26 v56 h36 v-76 h34 v92 h30 v-52 h40 v40 h32 v-70 h40 v86 h28 v-34 h36 v-26 h28 v60 h40 v-80 h36 v90 h30 v-44 h36 v26 h44 v-60 h32 v72 h28 v-30 h40 V420 Z"
+        fill="#0D1420"
+      />
+    </svg>
+  );
+}
+
+/** The fireworks over the skyline: one fixed-size layer, so they never grow into the text or the countdown card on wide screens. */
+function Bursts() {
   const rays = (cx: number, cy: number, r: number, n: number) =>
     Array.from({ length: n }, (_, i) => {
       const a = (i / n) * Math.PI * 2;
       return `M${cx + Math.cos(a) * r * 0.2} ${cy + Math.sin(a) * r * 0.2} L${cx + Math.cos(a) * r} ${cy + Math.sin(a) * r}`;
     }).join(" ");
   return (
-    <svg className={x.sky} viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-      <g className={`${x.burst} ${x.b1}`} stroke="#FFD36B" strokeWidth="4" strokeLinecap="round">
-        <path d={rays(930, 120, 80, 16)} />
+    <svg className={x.bursts} viewBox="0 0 1200 420" aria-hidden="true">
+      {/* fixed size, centred under the content: low between the card and the skyline, never under the card or text; phones see x 405–795 */}
+      <g className={`${x.burst} ${x.b1}`} stroke="#FFD36B" strokeWidth="3.5" strokeLinecap="round">
+        <path d={rays(1010, 262, 50, 16)} />
       </g>
-      <g className={`${x.burst} ${x.b2}`} stroke="#FF5FA2" strokeWidth="3.5" strokeLinecap="round">
-        <path d={rays(1080, 230, 56, 14)} />
+      <g className={`${x.burst} ${x.b2}`} stroke="#FF5FA2" strokeWidth="3" strokeLinecap="round">
+        <path d={rays(870, 282, 34, 14)} />
       </g>
       <g className={`${x.burst} ${x.b3}`} stroke="#5FE3FF" strokeWidth="3" strokeLinecap="round">
-        <path d={rays(780, 210, 44, 12)} />
+        <path d={rays(1140, 290, 30, 12)} />
       </g>
-      <path
-        d="M0 420 V352 h40 v-26 h30 v18 h36 v-58 h44 v70 h30 v-40 h24 v-26 h20 v66 h40 v-84 h36 v94 h28 v-46 h40 v-24 h26 v56 h36 v-76 h34 v92 h30 v-52 h40 v40 h32 v-70 h40 v86 h28 v-34 h36 v-26 h28 v60 h40 v-80 h36 v90 h30 v-44 h36 v26 h44 v-60 h32 v72 h28 v-30 h40 V420 Z"
-        fill="#0D1420"
-      />
+      <g className={`${x.burst} ${x.b2}`} stroke="#FFD36B" strokeWidth="3" strokeLinecap="round">
+        <path d={rays(470, 284, 36, 14)} />
+      </g>
+      <g className={`${x.burst} ${x.b3}`} stroke="#FF5FA2" strokeWidth="3" strokeLinecap="round">
+        <path d={rays(640, 300, 28, 12)} />
+      </g>
+      <g className={`${x.burst} ${x.b1}`} stroke="#5FE3FF" strokeWidth="3" strokeLinecap="round">
+        <path d={rays(760, 270, 24, 12)} />
+      </g>
     </svg>
   );
 }
@@ -90,6 +108,7 @@ export function NewYearView({ locale }: { locale: Locale }) {
       <main className={x.page}>
         <section className={x.hero} aria-labelledby="ny-title">
           <SkyArt />
+          <Bursts />
           <div className={x.inner}>
             <nav aria-label={w.breadcrumb} className={`${g.crumbs} ${x.crumbs}`}>
               <Link href={home}>GameLake</Link>

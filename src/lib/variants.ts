@@ -2647,7 +2647,7 @@ export const variants: Variant[] = [
         "description": "Darmowy quiz sylwestrowy: 40 pytań o tradycje, przesądy i fajerwerki. Solo, z telefonem podawanym na imprezie albo online z maksymalnie 8 osobami."
       }
     }
-  }
+  },
 ];
 
 const byId = new Map(variants.map((v) => [v.id, v]));

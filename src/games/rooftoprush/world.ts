@@ -65,6 +65,87 @@ function facadeTex(wall: string, seed: number) {
   }, [1, 1]);
 }
 
+/** Rooftop Scramble's maps: the look only. The course, obstacles and rules are the same on every map (so online
+ *  tables and boards work on all of them); a map is the sky, light, buildings, signs, weather and music. */
+export type MapId = "day" | "neon";
+export const MAPS: MapId[] = ["day", "neon"];
+const NEON = ["#28f0ff", "#ff2bd6", "#a45cff", "#ffb02e", "#39ff9a"];
+/** Neon District walls: dark glass-and-concrete panels with a grid of small windows, some lit in neon colours
+ *  (the same picture is the glow map, so lit windows shine at night and the dark panels stay dark). */
+function neonFacadeTex(seed: number) {
+  const r = rndOf(seed + 70);
+  return canvasTex(512, 416, (g) => {
+    g.fillStyle = "#121522"; g.fillRect(0, 0, 512, 416);
+    // floor bands and panel seams
+    for (let y = 0; y < 416; y += 52) { g.fillStyle = "#1b2032"; g.fillRect(0, y, 512, 6); }
+    for (let x = 0; x < 512; x += 64) { g.fillStyle = "#0c0e18"; g.fillRect(x, 0, 3, 416); }
+    const tint = NEON[Math.floor(r() * NEON.length)];
+    for (let y = 12; y < 416; y += 52)
+      for (let x = 8; x < 512; x += 32) {
+        const v = r();
+        g.fillStyle = v > 0.86 ? tint : v > 0.74 ? "#ffd9a0" : v > 0.62 ? "#7fd6ff" : v > 0.5 ? "#2b3550" : "#0a0c14";
+        g.globalAlpha = v > 0.5 ? 0.55 + r() * 0.45 : 1;
+        g.fillRect(x, y, 22, 32);
+      }
+    g.globalAlpha = 1;
+    // a tall neon stripe down some walls
+    if (r() > 0.45) { const x = 40 + Math.floor(r() * 400); g.fillStyle = NEON[Math.floor(r() * NEON.length)]; g.fillRect(x, 0, 5, 416); }
+  }, [1, 1]);
+}
+/** Neon District streets far below: wet black asphalt, glowing lane lines and crossings. */
+function neonStreetTex() {
+  return canvasTex(1024, 1024, (g) => {
+    const px = 1024 / 32, r = rndOf(43);
+    g.fillStyle = "#07080e"; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 6000; i++) { g.fillStyle = `rgba(120,140,255,${r() * 0.05})`; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 3, 2 + r() * 3); }
+    const a = (16 - 5) * px, b = (16 + 5) * px;
+    g.fillStyle = "#10121c"; g.fillRect(a, 0, b - a, 1024); g.fillRect(0, a, 1024, b - a);
+    g.fillStyle = "#28f0ff";
+    for (let t = 0; t < 1024; t += px * 4) {
+      if (t + px * 2 > a - px * 4 && t < b + px * 4) continue;
+      g.fillRect(512 - 3, t, 6, px * 2); g.fillRect(t, 512 - 3, px * 2, 6);
+    }
+    g.fillStyle = "#ff2bd6";
+    for (const k of [a - 5, b]) { g.fillRect(k, 0, 4, 1024); g.fillRect(0, k, 1024, 4); }
+    for (let k = 0; k < 8; k++) {
+      const u = a + px * 0.6 + k * px * 1.15;
+      g.fillStyle = "rgba(255,43,214,0.55)";
+      g.fillRect(u, a - px * 3.4, px * 0.6, px * 2.6); g.fillRect(u, b + px * 0.8, px * 0.6, px * 2.6);
+      g.fillRect(a - px * 3.4, u, px * 2.6, px * 0.6); g.fillRect(b + px * 0.8, u, px * 2.6, px * 0.6);
+    }
+  });
+}
+/** Rain: short streaks in a 40 × 28 × 40 m box round the camera (moved with it every frame). */
+function makeRain(n: number) {
+  const r = rndOf(77), pos = new Float32Array(n * 6);
+  for (let i = 0; i < n; i++) {
+    const x = (r() - 0.5) * 40, y = (r() - 0.5) * 28, z = (r() - 0.5) * 40;
+    pos.set([x, y, z, x + 0.05, y - 0.7, z], i * 6);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: "#9fb4ff", transparent: true, opacity: 0.32, depthWrite: false, fog: false }));
+  l.frustumCulled = false;
+  l.name = "rain";
+  return l;
+}
+/** Hanging neon signs on the buildings (made-up shop words, no brands). */
+const SIGN_WORDS = ["NOODLE", "ARCADE", "24H", "HOTEL", "SYNTH", "PIXEL", "RAMEN", "CYBER", "NEON", "OPEN", "BAR", "VOLT"];
+function neonSignTex(word: string, col: string) {
+  return canvasTex(128, 384, (g) => {
+    g.fillStyle = "#0b0d16"; g.fillRect(0, 0, 128, 384);
+    g.strokeStyle = col; g.lineWidth = 6; g.shadowColor = col; g.shadowBlur = 18; g.strokeRect(10, 10, 108, 364);
+    g.fillStyle = "#ffffff"; g.font = "900 64px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    const ch = word.split(""), step = Math.min(66, 330 / ch.length);
+    ch.forEach((c, i) => { g.shadowColor = col; g.shadowBlur = 22; g.fillStyle = "#ffffff"; g.fillText(c, 64, 192 - ((ch.length - 1) * step) / 2 + i * step); });
+  });
+}
+/** Colours that become night versions in Neon District (stone, brick and the gap floors go dark steel). */
+const NEON_COL: Record<string, string> = {
+  "#d9cbb8": "#2b3142", "#a5523c": "#1c2130", "#6b5048": "#141720", "#4a4648": "#06070c",
+  "#9c3f2c": "#242a3a", "#b3593b": "#242a3a", "#b8664b": "#262b3b",
+};
+
 /** Roof paving and the cracked shortcut tiles (the artist's PBR sets), mapped from world X/Z so the tiles run on
  *  across every roof piece with no seams. Without the pictures it uses the drawn texture it's given. */
 const ROOF_TILE_M = 3.2;
@@ -278,13 +359,13 @@ function windowGeometry(flat: boolean) {
 
 /** The sky: deep blue overhead fading to the hazy horizon colour of the fog, a soft glow around the sun, and
  *  slowly drifting cumulus clouds (noise in the shader, nothing to download). Follows the camera. */
-function skyDome() {
+function skyDome(night = false) {
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { t: { value: 0 }, sunDir: { value: new THREE.Vector3(-18, 34, 14).normalize() }, oct: { value: 5 } },
+    uniforms: { t: { value: 0 }, sunDir: { value: new THREE.Vector3(-18, 34, 14).normalize() }, oct: { value: 5 }, night: { value: night ? 1 : 0 } },
     vertexShader: `varying vec3 vDir; void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w * 0.9999; }`,
     fragmentShader: `
-      uniform float t; uniform vec3 sunDir; uniform int oct; varying vec3 vDir;
+      uniform float t; uniform vec3 sunDir; uniform int oct; uniform float night; varying vec3 vDir;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
         return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
@@ -292,6 +373,26 @@ function skyDome() {
       void main() {
         vec3 d = normalize(vDir);
         float h = max(d.y, 0.0);
+        if (night > 0.5) {
+          // Neon District: deep violet night, a magenta-pink city glow on the horizon, stars, a pale moon and dark
+          // clouds lit from below by the city
+          vec3 zen = vec3(0.02, 0.015, 0.06), mid2 = vec3(0.09, 0.03, 0.17), hor = vec3(0.42, 0.10, 0.36);
+          vec3 c2 = mix(hor, mid2, smoothstep(0.0, 0.22, h));
+          c2 = mix(c2, zen, smoothstep(0.22, 0.8, h));
+          vec2 sp = floor(d.xz / (d.y + 0.3) * 160.0);
+          float st = step(0.9975, hash(sp)) * smoothstep(0.15, 0.5, d.y);
+          c2 += vec3(0.8, 0.85, 1.0) * st * (0.6 + 0.4 * sin(t * 2.0 + hash(sp + 3.0) * 40.0));
+          vec3 md = normalize(vec3(0.55, 0.42, -0.72));
+          float m = max(dot(d, md), 0.0);
+          c2 += vec3(0.85, 0.9, 1.0) * smoothstep(0.9985, 0.9992, m) + vec3(0.5, 0.45, 0.9) * pow(m, 60.0) * 0.25;
+          if (d.y > 0.0) {
+            vec2 uv2 = d.xz / (d.y + 0.12) * 1.3 + vec2(t * 0.01, t * 0.003);
+            float cc = smoothstep(0.52, 0.8, fbm(uv2 * 0.9)) * smoothstep(0.02, 0.25, d.y);
+            c2 = mix(c2, mix(vec3(0.22, 0.07, 0.24), vec3(0.06, 0.03, 0.1), smoothstep(0.0, 0.5, d.y)), cc * 0.8);
+          }
+          gl_FragColor = vec4(c2, 1.0);
+          return;
+        }
         vec3 zenith = vec3(0.22, 0.47, 0.86), mid = vec3(0.47, 0.7, 0.95), horizon = vec3(0.81, 0.88, 0.93);
         vec3 col = mix(horizon, mid, smoothstep(0.0, 0.25, h));
         col = mix(col, zenith, smoothstep(0.25, 0.85, h));
@@ -432,7 +533,18 @@ function streetTex() {
 /** Oil drums: barrel-sized. */
 const DRUM_R = 0.42, DRUM_H = 1.25;
 /** The billboard poster: GameLake's own, or the game's sponsor logo on a clean white board (set by World.setSponsor). */
-function billboardTex(logo?: HTMLImageElement | null) {
+function billboardTex(logo?: HTMLImageElement | null, neon = false) {
+  if (!(logo && logo.naturalWidth > 0) && neon) {
+    return canvasTex(512, 372, (g) => {
+      g.fillStyle = "#0b0a1a"; g.fillRect(0, 0, 512, 372);
+      const gr = g.createLinearGradient(0, 0, 512, 372);
+      gr.addColorStop(0, "#ff2bd6"); gr.addColorStop(1, "#28f0ff");
+      g.strokeStyle = gr; g.lineWidth = 10; g.shadowColor = "#ff2bd6"; g.shadowBlur = 24; g.strokeRect(18, 18, 476, 336);
+      g.textAlign = "center"; g.fillStyle = "#ffffff";
+      g.shadowColor = "#28f0ff"; g.font = "900 64px system-ui, sans-serif"; g.fillText("GAMELAKE", 256, 165);
+      g.shadowColor = "#ff2bd6"; g.font = "800 30px system-ui, sans-serif"; g.fillStyle = "#ffd6f6"; g.fillText("RUN THE NEON DISTRICT", 256, 225);
+    });
+  }
   if (logo && logo.naturalWidth > 0) {
     return canvasTex(512, 372, (g) => {
       const gr = g.createLinearGradient(0, 0, 0, 372);
@@ -610,8 +722,12 @@ export class World {
   private sizeR = 0;
   private warmed = false;
   private showPos = new THREE.Vector3();
-  constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; trail: string[] }) {
+  /** Which map's look (the course itself is the same on every map). */
+  map: MapId = "day";
+  private get neon() { return this.map === "neon"; }
+  constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; trail: string[] }, map: MapId = "day") {
     if (look) this.look = look;
+    this.map = map;
     // edge smoothing always on (on phones' tiled GPUs it costs little; without it everything shimmers like sand)
     const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     // phones: 2× on full quality (iPhones), 1.5× on light; the frame-time watch below can step down, never under 1×
@@ -624,14 +740,21 @@ export class World {
     // (plain PCF on phones, softened with a radius below: smooth edges without the soft filter's cost)
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.08;
+    r.toneMappingExposure = this.neon ? 1.12 : 1.08;
     this.renderer = r;
     this.camera = new THREE.PerspectiveCamera(62, 1, 0.1, 420);
-    this.scene.fog = new THREE.Fog("#cfe0ee", 70, 260);
-    this.sky = skyDome();
+    this.scene.fog = this.neon ? new THREE.Fog("#1a0f2e", 55, 230) : new THREE.Fog("#cfe0ee", 70, 260);
+    this.sky = skyDome(this.neon);
     this.scene.add(this.sky);
-    this.scene.add(new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.69));
-    const sun = new THREE.DirectionalLight("#fff0d8", 2.4);
+    this.scene.add(this.neon ? new THREE.HemisphereLight("#7d70ff", "#3a1a4a", 1.75) : new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.69));
+    if (this.neon) {
+      // a magenta fill from the other side (no shadows): the city's signs lighting the roofs
+      const fill = new THREE.DirectionalLight("#ff3fd0", 0.95);
+      fill.position.set(30, 18, -20);
+      this.scene.add(fill);
+    }
+    // night: the moon is the shadow light, cool and dimmer than the sun
+    const sun = this.neon ? new THREE.DirectionalLight("#a9c0ff", 1.5) : new THREE.DirectionalLight("#fff0d8", 2.4);
     sun.castShadow = true;
     sun.shadow.mapSize.setScalar(2048);
     if (phoneish()) sun.shadow.radius = 2.5;
@@ -640,9 +763,17 @@ export class World {
     sun.shadow.normalBias = 0.03;
     this.scene.add(sun, sun.target);
     this.sun = sun;
-    this.facades = WALLS.map((w, i) => facadeTex(w, i + 3));
+    this.facades = this.neon ? WALLS.map((_, i) => neonFacadeTex(i + 3)) : WALLS.map((w, i) => facadeTex(w, i + 3));
     this.tar = tarTex();
     this.roofMat = groundMaterial(envTex("roof"), this.tar);
+    if (this.neon) {
+      // wet night roofs: darker, cooler and shinier
+      this.roofMat.color.set("#6c7194");
+      this.roofMat.roughness = 0.55;
+      this.roofMat.metalness = 0.15;
+      this.rain = makeRain(phoneish() ? 260 : 520);
+      this.scene.add(this.rain);
+    }
     // the pigeon flock that chases everyone
     this.flock = new Flock(World.BIRDS);
     this.scene.add(this.flock.group);
@@ -660,10 +791,12 @@ export class World {
     this.sponsorLogo = logo;
     const m = this.mats.billboard as THREE.MeshStandardMaterial | undefined;
     if (!m) return; // no billboard built yet: it picks the logo up when it is
-    const old = m.map;
-    m.map = billboardTex(logo);
+    const old = m.map, oldE = m.emissiveMap;
+    m.map = billboardTex(logo, this.neon);
+    if (this.neon) m.emissiveMap = m.map;
     m.needsUpdate = true;
     old?.dispose();
+    if (oldE && oldE !== old) oldE.dispose();
   }
   mat(key: string, make: () => THREE.Material) {
     const m = this.mats[key] ?? (this.mats[key] = make());
@@ -701,6 +834,7 @@ export class World {
     this.camera.updateProjectionMatrix();
   }
   std(c: string, rough = 0.8, metal = 0, emissive?: string, ei = 0) {
+    if (this.neon && NEON_COL[c] && !emissive) return this.mat(`n${c}${rough}${metal}`, () => new THREE.MeshStandardMaterial({ color: NEON_COL[c], roughness: Math.min(rough, 0.6), metalness: Math.max(metal, 0.3) }));
     const t = TEX_FOR[c], set = t && envTex(t[0]);
     if (t && set && !emissive) return this.mat(`t${c}`, () => {
       const m = texMat(set, t[1], t[2], THREE.FrontSide, t[3] ?? 0);
@@ -776,6 +910,8 @@ export class World {
 
   /** Brick for building walls (a slight tint per building so a street isn't one colour). */
   private brickWall(k: number, double = false) {
+    // Neon District: dark glass-steel walls with a faint coloured glow instead of brick
+    if (this.neon) return this.mat(`neonwall:${k % NEON.length}:${double}`, () => new THREE.MeshStandardMaterial({ color: "#1b1f30", roughness: 0.45, metalness: 0.35, emissive: NEON[k % NEON.length], emissiveIntensity: 0.06, side: double ? THREE.DoubleSide : THREE.FrontSide }));
     return this.mat(`brickwall:${k % WALL_TINTS.length}:${double}`, () => texMat(envTex("brick")!, 4.4, WALL_TINTS[k % WALL_TINTS.length], double ? THREE.DoubleSide : THREE.FrontSide));
   }
   /** Windows on every face of a building: real 3D frames, sills and lintels around recessed glass, every 1.6 m
@@ -853,7 +989,7 @@ export class World {
     const gravel = nb ? envTex("gravel") : null;
     // the tiles only on top: the slab's edge is stone, like the ledge under it (roof tiles projected from above
     // smear into streaks on a vertical face)
-    const top = gravel ? this.mat("gravelroof", () => texMat(gravel, 3, "#ffffff")) : this.roofMat, edge = this.std("#d9cbb8", 0.8);
+    const top = gravel ? this.mat("gravelroof", () => texMat(gravel, 3, this.neon ? "#3a3d55" : "#ffffff")) : this.roofMat, edge = this.std("#d9cbb8", 0.8);
     const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, l), [edge, edge, top, edge, edge, edge]);
     roof.position.set((x0 + x1) / 2, -0.15, -(d0 + d1) / 2);
     roof.receiveShadow = true;
@@ -862,10 +998,11 @@ export class World {
     // a whole number of window tiles along every face (never a window cut in half at a corner)
     const brick = envTex("brick");
     const face = (len: number) => {
-      if (brick) return this.brickWall(wall);
+      if (brick && !this.neon) return this.brickWall(wall);
       const t = this.facades[wall % this.facades.length].clone();
       t.needsUpdate = true;
       t.repeat.set(Math.max(1, Math.round(len / 6.4)), 6);
+      if (this.neon) return new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: "#ffffff", emissiveIntensity: 0.9, roughness: 0.5, metalness: 0.2 });
       return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
     };
     const fm = face(l), fe = face(w);
@@ -875,7 +1012,7 @@ export class World {
     body.receiveShadow = true;
     body.name = "building";
     G.add(body);
-    if (brick) this.windows(G, x0, x1, d0, d1, nb ? 6 : 11, hide);
+    if (brick && !this.neon) this.windows(G, x0, x1, d0, d1, nb ? 6 : 11, hide);
     // cornice
     this.box(G, w + 0.3, 0.3, l + 0.3, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, -0.5, -(d0 + d1) / 2, false).name = "cornice";
   }
@@ -883,7 +1020,43 @@ export class World {
     const l = d1 - d0;
     this.box(G, 0.32, 0.7, l, this.std("#a5523c", 0.9), x, 0.35, -(d0 + d1) / 2).name = "parapet";
     this.box(G, 0.44, 0.1, l + 0.1, this.std("#d9cbb8", 0.8), x, 0.75, -(d0 + d1) / 2).name = "parapet_cap";
+    // Neon District: a glowing strip along the inside of the low wall, and one under the roof's outer edge
+    if (this.neon) {
+      const side = Math.sign(x) || 1;
+      this.box(G, 0.05, 0.06, l, this.neonMat(this.neonCol), x - side * 0.2, 0.62, -(d0 + d1) / 2, false).name = "neon";
+      this.box(G, 0.06, 0.08, l, this.neonMat((this.neonCol + 1) % NEON.length), x + side * 0.24, -0.62, -(d0 + d1) / 2, false).name = "neon";
+    }
   }
+  /** Neon District: blade signs sticking out from the building's sides under the roof edge (below the runners, so
+   *  they never block the way), one or two per roof stretch, on alternating sides. */
+  private neonSigns(G: THREE.Group, a: number, b: number, rnd: () => number) {
+    const L = b - a;
+    if (L < 9) return;
+    const n = L > 26 ? 2 : 1, half = ROOF_W / 2;
+    for (let k = 0; k < n; k++) {
+      const side = (k + Math.floor(rnd() * 2)) % 2 ? 1 : -1;
+      const d = a + L * ((k + 0.5) / n) + (rnd() - 0.5) * 3;
+      const word = SIGN_WORDS[Math.floor(rnd() * SIGN_WORDS.length)], ci = Math.floor(rnd() * NEON.length);
+      const m = this.mat(`sign${word}${ci}`, () => new THREE.MeshBasicMaterial({ map: neonSignTex(word, NEON[ci]), fog: true }));
+      const x = side * (half + 0.75), y = -2.6 - rnd() * 1.5;
+      this.box(G, 1.1, 3.2, 0.1, this.std("#2a2e33", 0.6, 0.5), x, y, -d, false).rotation.y = Math.PI / 2;
+      for (const sx of [0.06, -0.06]) {
+        const pl = new THREE.Mesh(this.geo.signPlane ?? (this.geo.signPlane = new THREE.PlaneGeometry(1.0, 3.0)), m);
+        pl.position.set(x + sx, y, -d);
+        pl.rotation.y = sx > 0 ? Math.PI / 2 : -Math.PI / 2;
+        G.add(pl);
+      }
+      // the bracket back to the wall
+      this.box(G, 0.7, 0.08, 0.08, this.std("#2a2e33", 0.6, 0.5), side * (half + 0.3), y + 1.5, -d, false);
+    }
+  }
+  /** A flat glowing colour (no lighting: it reads as light in the dark). */
+  private neonMat(k: number) {
+    return this.mat(`neon${k}`, () => new THREE.MeshBasicMaterial({ color: NEON[k % NEON.length], fog: true }));
+  }
+  /** This section's neon colour (set when a section is built). */
+  private neonCol = 0;
+  private rain: THREE.LineSegments | null = null;
   private parapetX(G: THREE.Group, x0: number, x1: number, d: number) {
     this.box(G, x1 - x0, 0.7, 0.32, this.std("#a5523c", 0.9), (x0 + x1) / 2, 0.35, -d).name = "parapet";
     this.box(G, x1 - x0 + 0.1, 0.1, 0.44, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, 0.75, -d).name = "parapet_cap";
@@ -898,6 +1071,7 @@ export class World {
     this.foot.delete(s.i);
     G.position.set(s.x, 0, s.z);
     G.rotation.y = headingYaw(s.h);
+    this.neonCol = s.i % NEON.length;
     const half = ROOF_W / 2;
     const rnd = rndOf(s.i * 97 + 11);
     const gaps = s.obs.filter((o) => o.kind === "gap");
@@ -926,6 +1100,7 @@ export class World {
       }
       this.parapet(G, -half + 0.16, a, b);
       this.parapet(G, half - 0.16, a, b);
+      if (this.neon) this.neonSigns(G, a, b, rnd);
     }
     // gaps: street far below, planks (sloping from one roof down or up to the next)
     for (const g of gaps) {
@@ -1052,7 +1227,7 @@ export class World {
     // the street far below (so a gap in the buildings shows a street, not the sky)
     // wide enough for the far row of buildings and long enough to overlap the next section round the corner, so
     // every building stands on the ground and no edge of it ever shows
-    const street = this.mat("street", () => texMat({ map: Object.assign(streetTex(), { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: 8 }) } as NonNullable<ReturnType<typeof envTex>>, STREET_M, "#ffffff"));
+    const street = this.mat("street", () => texMat({ map: Object.assign(this.neon ? neonStreetTex() : streetTex(), { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: 8 }) } as NonNullable<ReturnType<typeof envTex>>, STREET_M, "#ffffff"));
     const ground = this.box(G, 260, 0.2, s.len + CORNER + 140, street, 0, -32.2 - (s.i % 4) * 0.03, -(s.len + CORNER) / 2, false);
     ground.renderOrder = -1;
     this.flushWindows(G);
@@ -1489,7 +1664,7 @@ export class World {
       this.box(door, W + 0.3, 0.14, 0.14, post, cx - 0.15, 0, 0);
       for (const t of [0.15, 0.85]) this.box(door, 0.06, -cy - H / 2, 0.06, post, x0 + t * W, (cy + H / 2) / 2, 0);
       this.box(door, W + 0.16, H + 0.16, 0.12, post, cx, cy, 0);
-      const face = this.mat("billboard", () => new THREE.MeshStandardMaterial({ map: billboardTex(this.sponsorLogo), roughness: 0.55 }));
+      const face = this.mat("billboard", () => this.neon ? new THREE.MeshStandardMaterial({ map: billboardTex(this.sponsorLogo, true), emissiveMap: billboardTex(this.sponsorLogo, true), emissive: "#ffffff", emissiveIntensity: 0.9, roughness: 0.55 }) : new THREE.MeshStandardMaterial({ map: billboardTex(this.sponsorLogo), roughness: 0.55 }));
       for (const fz of [0.065, -0.065]) {
         const f = new THREE.Mesh(this.geo.bface3 ?? (this.geo.bface3 = new THREE.PlaneGeometry(W, H)), face);
         f.position.set(cx, cy, fz); if (fz < 0) f.rotation.y = Math.PI; f.castShadow = true; door.add(f);
@@ -1834,6 +2009,17 @@ export class World {
       this.sun.target.position.set(cx, cy, cz);
     }
     this.sky.position.copy(this.camera.position);
+    if (this.rain) {
+      // the rain box follows the camera; drops fall and wrap round inside it
+      this.rain.position.copy(this.camera.position);
+      const pa = this.rain.geometry.getAttribute("position") as THREE.BufferAttribute, arr = pa.array as Float32Array;
+      const fall = dt * 22;
+      for (let i = 0; i < arr.length; i += 6) {
+        arr[i + 1] -= fall; arr[i + 4] -= fall;
+        if (arr[i + 4] < -14) { arr[i + 1] += 28; arr[i + 4] += 28; }
+      }
+      pa.needsUpdate = true;
+    }
     (this.sky.material as THREE.ShaderMaterial).uniforms.t.value = this.t;
     if (this.show) this.showCamera(dt, w, h);
     else { this.showCam = false; this.flock.group.visible = true; this.updateFlock(dt, me); }
