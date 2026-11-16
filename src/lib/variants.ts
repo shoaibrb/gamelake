@@ -50,8 +50,7 @@ export type VariantId =
   | "crossword-christmas"
   | "wordsearch-newyear"
   | "bingo-newyear"
-  | "xmasquiz-newyear"
-  | "rooftop-neon";
+  | "xmasquiz-newyear";
 
 export type Variant = {
   id: VariantId;
@@ -2649,80 +2648,12 @@ export const variants: Variant[] = [
       }
     }
   },
-  {
-    id: "rooftop-neon",
-    parent: "rooftop",
-    name: {
-      en: "Rooftop Scramble: Neon District",
-      es: "Rooftop Scramble: Distrito Neón",
-      pt: "Rooftop Scramble: Distrito Neon",
-      tr: "Rooftop Scramble: Neon Bölgesi",
-      fr: "Rooftop Scramble : Quartier Néon",
-      de: "Rooftop Scramble: Neon-Viertel",
-      it: "Rooftop Scramble: Quartiere Neon",
-      pl: "Rooftop Scramble: Dzielnica Neonów",
-    },
-    slug: {
-      en: "neon-parkour-game",
-      es: "juego-de-parkour-neon",
-      pt: "jogo-de-parkour-neon",
-      tr: "neon-parkur-oyunu",
-      fr: "jeu-de-parkour-neon",
-      de: "neon-parkour-spiel",
-      it: "gioco-parkour-neon",
-      pl: "neonowa-gra-parkour",
-    },
-    blurb: {
-      en: "Cyberpunk parkour at night: race up to 8 friends across rain-soaked neon rooftops.",
-      es: "Parkour cyberpunk de noche: compite con hasta 8 amigos por tejados de neón bajo la lluvia.",
-      pt: "Parkour cyberpunk à noite: corra com até 8 amigos por telhados de neon na chuva.",
-      tr: "Gece cyberpunk parkur: yağmurlu neon çatılarda 8 arkadaşınla yarış.",
-      fr: "Parkour cyberpunk de nuit : fais la course avec jusqu'à 8 amis sur des toits néon sous la pluie.",
-      de: "Cyberpunk-Parkour bei Nacht: Renn mit bis zu 8 Freunden über verregnete Neon-Dächer.",
-      it: "Parkour cyberpunk di notte: sfida fino a 8 amici sui tetti al neon sotto la pioggia.",
-      pl: "Cyberpunkowy parkour nocą: ścigaj się z maksymalnie 8 znajomymi po mokrych neonowych dachach.",
-    },
-    seo: {
-      en: {
-        title: "Neon Parkour Game: Cyberpunk Rooftop Race",
-        description: "Free neon parkour game: run, jump and slide across rain-soaked cyberpunk rooftops at night and race up to 8 friends online. No download.",
-      },
-      es: {
-        title: "Juego de parkour neón: carrera cyberpunk",
-        description: "Juego de parkour neón gratis: corre, salta y deslízate por tejados cyberpunk bajo la lluvia y compite online con hasta 8 amigos. Sin descargas.",
-      },
-      pt: {
-        title: "Jogo de parkour neon: corrida cyberpunk",
-        description: "Jogo de parkour neon grátis: corra, pule e deslize por telhados cyberpunk na chuva e dispute online com até 8 amigos. Sem download.",
-      },
-      tr: {
-        title: "Neon parkur oyunu: cyberpunk çatı yarışı",
-        description: "Ücretsiz neon parkur oyunu: yağmurlu cyberpunk çatılarda gece koş, zıpla, kay ve 8 arkadaşınla çevrimiçi yarış. İndirme yok.",
-      },
-      fr: {
-        title: "Jeu de parkour néon : course cyberpunk",
-        description: "Jeu de parkour néon gratuit : cours, saute et glisse sur des toits cyberpunk sous la pluie et affronte jusqu'à 8 amis en ligne. Sans téléchargement.",
-      },
-      de: {
-        title: "Neon-Parkour-Spiel: Cyberpunk-Dächerrennen",
-        description: "Kostenloses Neon-Parkour-Spiel: Lauf, spring und rutsch nachts über verregnete Cyberpunk-Dächer und renn online gegen bis zu 8 Freunde.",
-      },
-      it: {
-        title: "Gioco parkour neon: corsa cyberpunk sui tetti",
-        description: "Gioco parkour neon gratis: corri, salta e scivola sui tetti cyberpunk sotto la pioggia e sfida online fino a 8 amici. Senza download.",
-      },
-      pl: {
-        title: "Neonowa gra parkour: cyberpunkowy wyścig",
-        description: "Darmowa neonowa gra parkour: biegaj, skacz i ślizgaj się nocą po mokrych cyberpunkowych dachach i ścigaj się online z 8 znajomymi.",
-      },
-    },
-  },
 ];
 
 const byId = new Map(variants.map((v) => [v.id, v]));
 
 /** Variation pages with their own cover (/covers/<variant id>.webp, drawn in scripts/covers). */
-const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas", "crossword-christmas", "wordsearch-newyear", "bingo-newyear", "xmasquiz-newyear", "rooftop-neon"]);
+const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas", "crossword-christmas", "wordsearch-newyear", "bingo-newyear", "xmasquiz-newyear"]);
 export const variantCoverUrl = (v?: Variant) => (v && variantCovers.has(v.id) ? `/covers/${v.id}.webp` : null);
 
 export function variantById(id: string): Variant | undefined {

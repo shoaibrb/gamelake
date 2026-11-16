@@ -45,11 +45,10 @@ type Hud = {
   feed: { text: string; color: string; age: number }[]; throwAt: string | null; incoming: boolean; watching: string | null; reach: string | null; mate: string | null; pushedBy: string | null; counterT: number; grabbing: string | null; grabbedBy: string | null; breakTaps: number; team: number; turn: "L" | "R" | null; turnSet: boolean; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
 };
 
-export default function RooftopRush({ locale = "en", startMap }: { locale?: Locale; startMap?: MapId }) {
+export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const t = roofStrings[locale];
-  // the map (the look; the course and rules are the same): the variant page's, else the last one picked
+  // the map (the look; the course and rules are the same): the last one picked
   const [map, setMapState] = useState<MapId>(() => {
-    if (startMap) return startMap;
     try { return localStorage.getItem("gl-rooftop-map") === "neon" ? "neon" : "day"; } catch { return "day"; }
   });
   const setMap = (m: MapId) => { setMapState(m); try { localStorage.setItem("gl-rooftop-map", m); } catch { /* storage off */ } };
