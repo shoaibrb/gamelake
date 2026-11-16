@@ -3860,6 +3860,20 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Welke thema’s zijn er?", "Huisdieren, boerderijdieren, de dierentuin, de zee, fruit, eten, speelgoed, kleuren, beestjes, de lucht en voertuigen, in acht talen."],
       ],
     },
+    "wordsearch-valentine": {
+      intro:
+        "Woordzoekers voor Valentijnsdag, gratis in je browser: vind liefdeswoorden, een date night, chocolaatjes en liefdesbriefjes, elke letter op een snoephartje. Vier woordenlijsten, rasters in Makkelijk, Gemiddeld en Moeilijk en bij elk spel een nieuwe puzzel.",
+      howTo: ["Kies Makkelijk, Gemiddeld of Moeilijk: grotere rasters verstoppen meer woorden in meer richtingen.", "Sleep over de letters van een woord uit de lijst (of tik op de eerste en de laatste letter).", "Vind alle woorden om de puzzel af te maken; Hint laat zien waar een woord begint."],
+      tips: ["Zoek eerst naar zeldzame letters: een Y, een K of een dubbele letter springt eruit.", "Lange woorden zie je makkelijker dan korte.", "Bij Moeilijk lopen woorden ook achterstevoren en schuin: kijk in alle richtingen."],
+      faq: [["Is de woordzoeker voor Valentijnsdag gratis?", "Ja. Je speelt gratis in je browser op telefoon, tablet of computer, zonder download en zonder uitprinten."], ["Kunnen we hem samen spelen?", "Ja. Ga naast elkaar zitten en zoek om de beurt woorden: de één ziet een woord, de ander sleept het."]],
+    },
+    "crossword-valentine": {
+      intro:
+        "Gratis kruiswoordpuzzels voor Valentijnsdag met aanwijzingen over Cupido, rozen, chocolade, liefdesbrieven en lieve koosnaampjes. Elke ronde bouwt een nieuw raster uit zo’n 40 Valentijnswoorden, op een liefdesbrief van kantpapier. Kies Makkelijk, Gemiddeld of Moeilijk, tik op een vakje en typ.",
+      howTo: ["Kies Makkelijk (5 woorden), Gemiddeld (8) of Moeilijk (12).", "Tik op een vakje om een woord te kiezen en de aanwijzing te lezen; tik nog een keer om te wisselen tussen horizontaal en verticaal.", "Typ het antwoord. Vul alle woorden in om de puzzel op te lossen; Hint toont één letter als je vastzit."],
+      tips: ["Begin met de korte woorden: die geven je letters voor de lange.", "Veel aanwijzingen gaan over koosnaampjes en cadeaus: denk aan wat in een kaartje of een doos chocolade zit.", "Leer het me wijst de aanwijzing aan die je nu het makkelijkst kunt oplossen."],
+      faq: [["Is de kruiswoordpuzzel voor Valentijnsdag gratis?", "Ja. Je speelt gratis in je browser, zonder account en zonder download, op telefoon en computer."], ["Kunnen koppels hem samen oplossen?", "Ja. De één leest de aanwijzingen voor en de ander typt, of wissel na elk woord."], ["Krijg ik elke keer een nieuwe puzzel?", "Ja. Elke ronde kiest woorden uit de Valentijnslijst en bouwt een nieuw raster."]],
+    },
   },
   sv: {
     "xmasquiz-newyear": {
@@ -4274,6 +4288,20 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["Kan barn spela på surfplatta eller mobil?", "Ja. Rutnätet är gjort för touch, med stora bokstäver som är lätta att dra över."],
         ["Vilka teman finns det?", "Husdjur, djur på gården, djurparken, havet, frukt, mat, leksaker, färger, småkryp, himlen och fordon, på åtta språk."],
       ],
+    },
+    "wordsearch-valentine": {
+      intro:
+        "Ordletare för alla hjärtans dag, gratis i webbläsaren: hitta kärleksord, dejtkväll, choklad och kärleksbrev, med varje bokstav på ett godishjärta. Fyra ordlistor, rutnät i Lätt, Medel och Svår och ett nytt pussel varje spel.",
+      howTo: ["Välj Lätt, Medel eller Svår: större rutnät gömmer fler ord i fler riktningar.", "Dra över bokstäverna i ett ord från listan (eller tryck på dess första och sista bokstav).", "Hitta alla ord för att klara pusslet. Ledtråd visar var ett ord börjar."],
+      tips: ["Leta efter ovanliga bokstäver först: ett Å, ett K eller en dubbelbokstav sticker ut.", "Långa ord som ÄLSKLING är lättare att upptäcka än korta som KRAM.", "På Svår går orden även baklänges och diagonalt: skanna åt alla håll."],
+      faq: [["Är ordletaren för alla hjärtans dag gratis?", "Ja. Den är gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan att skriva ut något."], ["Kan vi spela den tillsammans?", "Ja. Sätt er sida vid sida och turas om att hitta ord: en upptäcker ordet och den andra drar över det."]],
+    },
+    "crossword-valentine": {
+      intro:
+        "Gratis korsord för alla hjärtans dag med ledtrådar om Amor, rosor, choklad, kärleksbrev och smeknamn. Varje omgång bygger ett nytt rutnät av cirka 40 ord om alla hjärtans dag, på ett kärleksbrev i spetspapper. Välj Lätt, Medel eller Svår, tryck på en ruta och skriv.",
+      howTo: ["Välj Lätt (5 ord), Medel (8) eller Svår (12).", "Tryck på en ruta för att välja ett ord och läsa ledtråden. Tryck igen för att växla mellan vågrätt och lodrätt.", "Skriv svaret. Fyll i alla ord för att lösa korsordet. Ledtråd visar en bokstav om du kör fast."],
+      tips: ["Börja med de korta orden: svar som KRAM eller PUSS ger dig bokstäver till de långa.", "Många ledtrådar handlar om smeknamn och presenter: tänk på vad som får plats i ett kort eller en chokladask.", "Lär mig pekar ut den ledtråd som är lättast att knäcka just nu."],
+      faq: [["Är korsordet för alla hjärtans dag gratis?", "Ja. Det är gratis i webbläsaren, utan registrering och nedladdning, på både mobil och dator."], ["Kan par lösa det tillsammans?", "Ja. En läser upp ledtrådarna och den andra skriver, eller byt efter varje ord."], ["Får jag ett nytt korsord varje gång?", "Ja. Varje omgång väljer ord ur listan för alla hjärtans dag och bygger ett nytt rutnät."]],
     },
   },
 };

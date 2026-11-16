@@ -358,4 +358,92 @@ PREZENT|Daje się go zapakowany
 UŚMIECH|Pojawia się, gdy cię widzę
 PIECZĘĆ|Woskowy znak na liście
 `,
+  nl: `
+LIEFDE|Waar de hele dag om draait
+HART|Rood symbool op elke kaart
+CUPIDO|Gevleugelde boogschutter
+PIJL|Wat die boogschutter afschiet
+ROZEN|Twaalf rode zijn het klassieke cadeau
+KUS|Zet je onder aan een brief
+OMHELZING|Warme knuffel met beide armen
+DATE|Een avondje uit met z'n tweeën
+KAARS|Zorgt voor sfeer op een romantische dis
+DINER|Een tafel voor twee om acht uur
+CHOCOLADE|Zoet in een hartvormige doos
+TRUFFEL|Ronde bonbon met cacaopoeder
+VALENTIJN|De kaart, of degene die hem krijgt
+KAART|Gevouwen papier met een lief bericht
+BRIEF|Een boodschap in een envelop
+GEDICHT|Rozen zijn rood, viooltjes zijn blauw…
+LINT|Als strik om een cadeau
+BOEKET|Een bos bloemen
+MEDAILLON|Ketting die opengaat voor een foto
+RING|Draag je aan de vierde vinger
+ROMANTIEK|Kaarslicht, bloemen en liefde
+SCHATJE|Lief woord voor iemand dierbaars
+HONING|Zoet goud, gemaakt door bijen
+LIEFJE|Koosnaampje voor je geliefde
+VERLIEFD|Geheime gevoelens voor iemand
+BLOZEN|Roze wangen krijgen
+SERENADE|Lied onder een raam
+DANS|Een langzame aan het einde van de avond
+PICKNICK|Eten op een kleed in het park
+AVONDROOD|De lucht kleurt oranje als de dag eindigt
+STERREN|Ze twinkelen boven een avondwandeling
+MAAN|Ze schijnt bij een wandeling om middernacht
+KERS|Klein rood fruit op een taart
+AARDBEI|Rood fruit, gedoopt in chocolade
+CUPCAKE|Klein taartje met roze glazuur
+PARFUM|Een geurtje in een flesje
+KNUFFELBEER|Zachte beer met een hartje
+EEUWIG|Zonder einde
+SAMEN|Zij aan zij, als stel
+PARTNER|Degene met wie je alles deelt
+ENVELOP|Papieren hoesje voor een brief
+ZEGEL|Wasstempel op de achterkant van een brief
+`,
+  sv: `
+KÄRLEK|Det som hela dagen handlar om
+HJÄRTA|Röd symbol på varje kort
+AMOR|Bevingad skytt med pilbåge
+PIL|Det som skytten avfyrar
+ROSOR|Tolv röda är den klassiska gåvan
+KYSS|Sista hälsningen i ett kärleksbrev
+KRAM|Ett varmt tag med båda armarna
+DEJT|En kväll ute för två
+LJUS|Tänds på det romantiska middagsbordet
+MIDDAG|Bord för två klockan åtta
+CHOKLAD|Söt i en hjärtformad ask
+TRYFFEL|Rund choklad rullad i kakao
+VALENTIN|Den man ger kort till på alla hjärtans dag
+KORT|Vikt papper med en söt hälsning
+BREV|Ett meddelande i ett kuvert
+DIKT|Rosor är röda, violer är blå…
+BAND|Knyts till en rosett runt en present
+BUKETT|En bunt blommor
+MEDALJONG|Halsband som öppnas för ett foto
+RING|Sitter på det fjärde fingret
+ROMANTIK|Levande ljus, blommor och kärlek
+ÄLSKLING|Kärt smeknamn
+HONUNG|Bin gör den, och den är söt
+KÄRESTA|Den du är tillsammans med och förälskad i
+FÖRÄLSKELSE|Hemliga känslor för någon
+RODNA|Kinder som blir rosa
+SERENAD|Sång som sjungs under ett fönster
+DANS|Den långsamma i slutet av kvällen
+PICKNICK|Måltid på en filt i parken
+SOLNEDGÅNG|Himlen blir orange när dagen tar slut
+STJÄRNOR|De blinkar över kvällspromenaden
+MÅNE|Den lyser över en midnattspromenad
+KÖRSBÄR|Litet rött bär överst på en tårta
+JORDGUBBE|Rött bär doppat i choklad
+CUPCAKE|Liten tårta med rosa glasyr
+PARFYM|Doft i en liten flaska
+NALLE|Mjuk björn som håller ett hjärta
+EVIGHET|Tid utan slut
+TILLSAMMANS|Sida vid sida, som ett par
+PARTNER|Den du delar allt med
+KUVERT|Pappersficka för ett brev
+SIGILL|Vaxstämpel på baksidan av ett brev
+`,
 };

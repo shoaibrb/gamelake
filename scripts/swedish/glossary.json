@@ -467,6 +467,10 @@
   "compatibility": {
    "name": "Passar vi ihop? Partest",
    "slug": "partest"
+  },
+  "twentyone": {
+   "name": "21 frågor för par",
+   "slug": "21-fragor-for-par"
   }
  }
 }

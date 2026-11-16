@@ -555,6 +555,9 @@ const nl: S = {
   locked: "Haal eerst het vorige level om dit te openen.",
   rosa: "Rosa",
   blu: "Blu",
+  youAre: (n) => `Jij bent ${n}`,
+  onlineIntro: "Jullie besturen elk je eigen lantaarn op je eigen telefoon of computer. Nodig je partner uit met de link.",
+  startLevel: "Eerste level",
 };
 
 const sv: S = {
@@ -609,6 +612,9 @@ const sv: S = {
   locked: "Klara föregående nivå för att öppna den här.",
   rosa: "Rosa",
   blu: "Blu",
+  youAre: (n) => `Du är ${n}`,
+  onlineIntro: "Ni styr varsin lykta på er egen mobil eller dator. Bjud in din partner med länken.",
+  startLevel: "Första nivån",
 };
 
 const ALL: Record<Locale, S> = { en, es, pt, tr, fr, de, pl, it, nl, sv };

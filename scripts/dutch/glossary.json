@@ -474,6 +474,10 @@
   "compatibility": {
    "name": "Relatietest voor koppels",
    "slug": "relatietest"
+  },
+  "twentyone": {
+   "name": "21 vragen voor koppels",
+   "slug": "21-vragen-voor-koppels"
   }
  }
 }

@@ -55,4 +55,16 @@ export const valThemes: Record<Locale, Theme[]> = {
     { id: "treats", name: "Słodkości", words: ["CZEKOLADA", "PRALINKI", "TRUFLE", "CUKIERKI", "BABECZKA", "CIASTKA", "TRUSKAWKI", "WIŚNIE", "TORT", "KARMEL", "MAKARONIKI", "LIZAK", "BEZY", "SERNIK"] },
     { id: "gifts", name: "Walentynki", words: ["RÓŻE", "KARTKA", "LIST", "WIERSZ", "WSTĄŻKA", "BUKIET", "MEDALION", "NASZYJNIK", "AMOR", "STRZAŁA", "MIŚ", "PERFUMY", "SERENADA", "PREZENT"] },
   ],
+  nl: [
+    { id: "love", name: "Lieve woordjes", words: ["SCHATJE", "LIEFJE", "VERLIEFD", "ROMANTIEK", "KUS", "KNUFFEL", "ADOREREN", "GELIEFDE", "ZIELSVERWANT", "PARTNER", "EEUWIG", "SAMEN", "HARTJE", "KOOSNAAM"] },
+    { id: "date", name: "Date night", words: ["DINER", "KAARSEN", "FILM", "PICKNICK", "DANSEN", "STERREN", "AVONDROOD", "TAFEL", "MENU", "MUZIEK", "WANDELEN", "DESSERT", "BALKON", "RESERVEREN"] },
+    { id: "treats", name: "Zoete lekkernijen", words: ["CHOCOLADE", "TRUFFELS", "SNOEP", "CUPCAKE", "KOEKJES", "FUDGE", "MACARON", "BROWNIE", "AARDBEI", "KERS", "KARAMEL", "HAGELSLAG", "LOLLY", "PRALINE"] },
+    { id: "gifts", name: "Liefdesbriefjes", words: ["ROZEN", "KAART", "BRIEF", "GEDICHT", "LINT", "BOEKET", "MEDAILLON", "RING", "CUPIDO", "PIJL", "HARTJES", "KNUFFELBEER", "PARFUM", "SERENADE"] },
+  ],
+  sv: [
+    { id: "love", name: "Söta ord", words: ["KÄRESTA", "ÄLSKLING", "SMEKNAMN", "FÖRÄLSKAD", "ROMANTIK", "KYSS", "KRAM", "MYSA", "BEUNDRA", "ÄLSKAD", "SJÄLSFRÄNDE", "PARTNER", "EVIGT", "TILLSAMMANS"] },
+    { id: "date", name: "Dejtkväll", words: ["MIDDAG", "LJUS", "FILM", "PICKNICK", "DANS", "STJÄRNOR", "SOLNEDGÅNG", "BORD", "MENY", "MUSIK", "PROMENAD", "EFTERRÄTT", "BALKONG", "BOKAT"] },
+    { id: "treats", name: "Sötsaker", words: ["CHOKLAD", "TRYFFEL", "GODIS", "CUPCAKE", "KAKOR", "FUDGE", "MACARON", "BROWNIE", "JORDGUBBE", "KÖRSBÄR", "KARAMELL", "STRÖSSEL", "KLUBBA", "PRALIN"] },
+    { id: "gifts", name: "Kärleksbrev", words: ["ROSOR", "KORT", "BREV", "DIKT", "BAND", "BUKETT", "MEDALJONG", "RING", "AMOR", "PIL", "HJÄRTAN", "NALLE", "PARFYM", "SERENAD"] },
+  ],
 };

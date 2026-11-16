@@ -3029,7 +3029,9 @@ export const variants: Variant[] = [
       "fr": "Mots mêlés de la Saint-Valentin",
       "de": "Valentinstag-Suchsel",
       "it": "Cerca parole di San Valentino",
-      "pl": "Wykreślanka walentynkowa"
+      "pl": "Wykreślanka walentynkowa",
+      nl: "Valentijn woordzoeker",
+      sv: "Alla hjärtans dag-ordletare"
     },
     "slug": {
       "en": "valentines-word-search",
@@ -3039,7 +3041,9 @@ export const variants: Variant[] = [
       "fr": "mots-meles-saint-valentin",
       "de": "valentinstag-suchsel",
       "it": "cerca-parole-san-valentino",
-      "pl": "wykreslanka-walentynkowa"
+      "pl": "wykreslanka-walentynkowa",
+      nl: "valentijn-woordzoeker",
+      sv: "alla-hjartans-dag-ordletare"
     },
     "blurb": {
       "en": "Candy hearts in a grid: find sweet nothings, a date night, chocolates and love notes.",
@@ -3049,7 +3053,9 @@ export const variants: Variant[] = [
       "fr": "Des cœurs en sucre dans une grille : trouvez des mots doux, un dîner à deux, des douceurs et des cadeaux.",
       "de": "Zuckerherzen im Gitter: finde liebe Worte, ein Date, Pralinen und kleine Geschenke.",
       "it": "Cuori di zucchero in una griglia: trova parole d'amore, una serata a due, dolcetti e regali.",
-      "pl": "Cukrowe serduszka w diagramie: znajdź czułe słówka, randkę, słodkości i prezenty."
+      "pl": "Cukrowe serduszka w diagramie: znajdź czułe słówka, randkę, słodkości i prezenty.",
+      nl: "Snoephartjes in een raster: vind lieve woordjes, een date night, chocolaatjes en liefdesbriefjes.",
+      sv: "Hjärtgodis i ett rutnät: hitta kärleksord, dejtkväll, choklad och kärleksbrev."
     },
     "seo": {
       "en": {
@@ -3083,6 +3089,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Wykreślanka walentynkowa online za darmo",
         "description": "Darmowa wykreślanka walentynkowa: znajdź czułe słówka, randkę, słodkości i prezenty na cukrowych serduszkach. Łatwa, średnia i trudna, co grę nowa."
+      },
+      nl: {
+        "title": "Valentijn woordzoeker: gratis online puzzels",
+        "description": "Gratis Valentijn woordzoeker online: vind liefdeswoorden, date night, chocolaatjes en liefdesbriefjes. Makkelijk tot moeilijk, steeds een nieuw raster."
+      },
+      sv: {
+        "title": "Alla hjärtans dag-ordletare: Gratis pussel",
+        "description": "Gratis ordletare för alla hjärtans dag online: hitta kärleksord, dejtkväll, choklad och kärleksbrev. Lätt till Svår, nytt rutnät varje spel."
       }
     }
   },
@@ -3097,7 +3111,9 @@ export const variants: Variant[] = [
       "fr": "Mots croisés de la Saint-Valentin",
       "de": "Valentinstag-Kreuzworträtsel",
       "it": "Cruciverba di San Valentino",
-      "pl": "Krzyżówka walentynkowa"
+      "pl": "Krzyżówka walentynkowa",
+      nl: "Valentijn kruiswoordpuzzel",
+      sv: "Alla hjärtans dag-korsord"
     },
     "slug": {
       "en": "valentines-crossword",
@@ -3107,7 +3123,9 @@ export const variants: Variant[] = [
       "fr": "mots-croises-saint-valentin",
       "de": "valentinstag-kreuzwortraetsel",
       "it": "cruciverba-di-san-valentino",
-      "pl": "krzyzowka-walentynkowa"
+      "pl": "krzyzowka-walentynkowa",
+      nl: "valentijn-kruiswoordpuzzel",
+      sv: "alla-hjartans-dag-korsord"
     },
     "blurb": {
       "en": "A love letter of a crossword: Cupid, roses, chocolates and sweet names, a new grid every round.",
@@ -3117,7 +3135,9 @@ export const variants: Variant[] = [
       "fr": "Des mots croisés comme une lettre d'amour : Cupidon, roses, chocolats et petits noms, une grille neuve à chaque partie.",
       "de": "Ein Kreuzworträtsel wie ein Liebesbrief: Amor, Rosen, Pralinen und Kosenamen, jede Runde ein neues Gitter.",
       "it": "Un cruciverba come una lettera d'amore: Cupido, rose, cioccolatini e nomi teneri, una griglia nuova a ogni partita.",
-      "pl": "Krzyżówka jak list miłosny: Amor, róże, czekoladki i czułe słówka, w każdej rundzie nowa."
+      "pl": "Krzyżówka jak list miłosny: Amor, róże, czekoladki i czułe słówka, w każdej rundzie nowa.",
+      nl: "Een liefdesbrief als kruiswoordpuzzel: Cupido, rozen, chocolade en koosnaampjes, elke ronde een nieuw raster.",
+      sv: "Ett kärleksbrev i korsordsform: Amor, rosor, choklad och smeknamn, nytt rutnät varje runda."
     },
     "seo": {
       "en": {
@@ -3151,6 +3171,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Krzyżówka walentynkowa online za darmo",
         "description": "Darmowe krzyżówki walentynkowe online: Amor, róże, czekoladki i listy miłosne w nowej krzyżówce w każdej rundzie. Od łatwych do trudnych."
+      },
+      nl: {
+        "title": "Valentijn kruiswoordpuzzel: gratis online",
+        "description": "Gratis Valentijn kruiswoordpuzzel online: Cupido, rozen, chocolade en liefdesbrieven, elke ronde een nieuw raster. Makkelijk tot moeilijk, geen account."
+      },
+      sv: {
+        "title": "Alla hjärtans dag-korsord: Gratis pussel",
+        "description": "Gratis korsord för alla hjärtans dag: Amor, rosor, choklad och kärleksbrev i ett nytt rutnät varje runda. Lätt till Svår, ingen registrering."
       }
     }
   },

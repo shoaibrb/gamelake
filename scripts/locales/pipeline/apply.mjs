@@ -64,7 +64,7 @@ const OB = process.env.ONLY_BLOCKS ? new Set(process.env.ONLY_BLOCKS.split(",").
 const inline = J(process.env.INLINE || "inline.json", []).filter((i) => !OI || OI.has(i.id));
 const blocks = J("blocks.json", []).filter((b) => !OB || OB.has(b.id));
 const maps = J("maps.json", []);
-const res = Object.fromEntries(LANGS.map((l) => [l, { inline: J(`res_inline_${l}.json`), blocks: J(`res_blocks_${l}.json`) }]));
+const res = Object.fromEntries(LANGS.map((l) => [l, { inline: J(`${process.env.RES || "res_inline"}_${l}.json`), blocks: J(`res_blocks_${l}.json`) }]));
 const edits = {}; // file -> [{at, text, order}]
 const add = (file, at, text, order = 0) => (edits[file] ||= []).push({ at, text, order });
 const fails = Object.fromEntries(LANGS.map((l) => [l, { inline: {}, blocks: {} }]));

@@ -178,4 +178,48 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Czy to jest darmowe?", "Tak. Jest darmowe w przeglądarce, bez pobierania i rejestracji."],
     ],
   },
+  nl: {
+    intro:
+      "Speel gratis online 21 vragen voor koppels: een pot met 21 opgevouwen briefjes, en om de beurt trek je er een en stel je de vraag. Speel op één telefoon of online met een link, zonder download en zonder account. Er zijn vier potten met elk 21 briefjes: Leer me kennen, Alleen wij, Dromen en wat-als en Lief en flirterig. Of mix ze allemaal.",
+    howTo: [
+      "Kies een pot (of Mix) en druk op Start. Op één telefoon geef je hem heen en weer; online zien jullie allebei hetzelfde briefje op je eigen scherm.",
+      "Op het briefje staat wie de vraag stelt. Lees hem hardop voor en je partner antwoordt.",
+      "Wissel daarna: wie net antwoordde, stelt het volgende briefje. Antwoord zo uitgebreid of kort als je zelf wilt.",
+      "Sla een briefje over als je er geen zin in hebt. Zijn alle 21 briefjes op, dan is de pot leeg en kun je een nieuwe starten.",
+    ],
+    tips: [
+      "Stel eerst een vervolgvraag voordat je het volgende briefje trekt. De vraag is pas het begin.",
+      "Nog maar net samen? Begin met Leer me kennen. Al jaren samen? Met Alleen wij en Lief en flirterig komen verhalen boven die je nog niet kende.",
+      "Beantwoord je eigen vraag ook, na je partner. Zo is het eerlijk en dubbel zo leuk.",
+      "Lange autorit, rustig etentje of videobellen: het werkt overal waar je kunt praten.",
+    ],
+    faq: [
+      ["Hoe speel je 21 vragen met je partner?", "Om de beurt: de een stelt een vraag, de ander antwoordt, en dan wissel je, tot er 21 vragen zijn gesteld. Hier is elke vraag een briefje uit een pot, dus je komt nooit zonder ideeën te zitten."],
+      ["Wat zijn goede 21 vragen voor je partner?", "Mix luchtige en diepe vragen: je jeugd en favorieten, jullie verhaal samen, dromen voor de toekomst en een paar lieve, flirterige vragen. De vier potten hier hebben elk 21 briefjes."],
+      ["Kunnen we 21 vragen online spelen?", "Ja. Kies Online spelen, dan Speel tegen een vriend, en stuur je partner de link. Jullie zien allebei hetzelfde briefje op je eigen telefoon. Je kunt ook één telefoon delen."],
+      ["Is het gratis?", "Ja. Het is gratis in je browser, zonder download en zonder aanmelden."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela 21 frågor för par gratis online: en burk med 21 vikta lappar där ni turas om att dra en och ställa frågan. Dela en telefon eller spela online med en länk, utan nedladdning och utan konto. Fyra burkar med 21 lappar i varje: Lära känna dig, Bara vi, Drömmar och tänk om och Sött och flörtigt. Du kan också blanda alla fyra.",
+    howTo: [
+      "Välj en burk (eller Mix) och tryck på Start. På en telefon skickar ni den fram och tillbaka. Online ser ni samma lapp på varsin skärm.",
+      "På lappen står det vems tur det är att fråga. Läs högt, så svarar din partner.",
+      "Sedan byter ni: den som svarade ställer nästa fråga. Svara så mycket eller så lite du vill.",
+      "Hoppa över lappar du inte känner för. När alla 21 är dragna är burken tom, och då kan ni starta en ny.",
+    ],
+    tips: [
+      "Ställ en följdfråga innan du drar nästa lapp. Frågan är bara början.",
+      "Nyförälskade? Börja med Lära känna dig. Varit ihop i flera år? Bara vi och Sött och flörtigt får fram historier ni inte berättat än.",
+      "Svara på din egen fråga också, efter din partner. Då blir det rättvist och dubbelt så kul.",
+      "Lång bilresa, lugn middag eller videosamtal: det funkar överallt där ni kan prata.",
+    ],
+    faq: [
+      ["Hur spelar man 21 frågor med sin partner?", "Ni turas om: en ställer en fråga, den andra svarar, sedan byter ni, tills 21 frågor har ställts. Här är varje fråga en lapp ur en burk, så ni får aldrig slut på idéer."],
+      ["Vilka är bra 21 frågor att ställa till sin partner?", "Blanda lätt och djupt: barndom och favoriter, er gemensamma historia, framtidsdrömmar och några söta, flörtiga frågor. De fyra burkarna här har 21 lappar var."],
+      ["Kan vi spela 21 frågor online?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni ser samma lapp på varsin telefon. Ni kan också dela på en telefon."],
+      ["Är det gratis?", "Ja. Det är gratis i webbläsaren, utan nedladdning och utan registrering."],
+    ],
+  },
 };

@@ -4,8 +4,8 @@ import type { DeckMeta } from "../types";
 export const twentyone: DeckMeta = {
   id: "twentyone",
   kind: "talk",
-  name: { en: "21 Questions for Couples", es: "21 preguntas para parejas", pt: "21 perguntas para casais", tr: "Çiftler için 21 Soru", fr: "21 questions pour couples", de: "21 Fragen für Paare", it: "21 domande per coppie", pl: "21 pytań dla par" },
-  slug: { en: "21-questions-for-couples", es: "21-preguntas-para-parejas", pt: "21-perguntas-para-casais", tr: "ciftler-icin-21-soru", fr: "21-questions-pour-couples", de: "21-fragen-fuer-paare", it: "21-domande-per-coppie", pl: "21-pytan-dla-par" },
+  name: { en: "21 Questions for Couples", es: "21 preguntas para parejas", pt: "21 perguntas para casais", tr: "Çiftler için 21 Soru", fr: "21 questions pour couples", de: "21 Fragen für Paare", it: "21 domande per coppie", pl: "21 pytań dla par", nl: "21 vragen voor koppels", sv: "21 frågor för par" },
+  slug: { en: "21-questions-for-couples", es: "21-preguntas-para-parejas", pt: "21-perguntas-para-casais", tr: "ciftler-icin-21-soru", fr: "21-questions-pour-couples", de: "21-fragen-fuer-paare", it: "21-domande-per-coppie", pl: "21-pytan-dla-par", nl: "21-vragen-voor-koppels", sv: "21-fragor-for-par" },
   blurb: {
     en: "A jar of 21 folded notes: take turns pulling one and asking it. Four jars, from getting to know you to sweet and flirty.",
     es: "Un tarro con 21 notas dobladas: túrnense para sacar una y preguntarla. Cuatro tarros, de conocerse a lo tierno.",
@@ -15,6 +15,8 @@ export const twentyone: DeckMeta = {
     de: "Ein Glas mit 21 gefalteten Zetteln: abwechselnd zieht ihr einen und stellt die Frage. Vier Gläser, vom Kennenlernen bis süß.",
     it: "Un barattolo di 21 bigliettini piegati: a turno ne pescate uno e fate la domanda. Quattro barattoli, dal conoscersi al dolce.",
     pl: "Słoik z 21 złożonymi karteczkami: na zmianę wyciągacie jedną i zadajecie pytanie. Cztery słoiki, od poznawania się po czułości.",
+    nl: "Een pot met 21 opgevouwen briefjes: trek om de beurt een briefje en stel de vraag. Vier potten, van elkaar leren kennen tot lief en flirterig.",
+    sv: "En burk med 21 vikta lappar: dra en i taget och ställ frågan. Fyra burkar, från att lära känna varandra till sött och flörtigt.",
   },
   quickstart: {
     en: ["Pull a note from the jar and ask it out loud.", "Your partner answers, then it's their turn to pull one.", "21 notes later the jar is empty."],
@@ -25,6 +27,8 @@ export const twentyone: DeckMeta = {
     de: ["Zieh einen Zettel aus dem Glas und stell die Frage laut.", "Dein Partner antwortet und zieht den nächsten Zettel.", "Nach 21 Zetteln ist das Glas leer."],
     it: ["Pesca un bigliettino dal barattolo e fai la domanda.", "Il tuo partner risponde e pesca il prossimo.", "Dopo 21 bigliettini il barattolo è vuoto."],
     pl: ["Wyciągnij karteczkę ze słoika i zadaj pytanie na głos.", "Druga osoba odpowiada i teraz ona wyciąga.", "Po 21 karteczkach słoik jest pusty."],
+    nl: ["Trek een briefje uit de pot en stel de vraag hardop.", "Je partner antwoordt en trekt daarna zelf een briefje.", "Na 21 briefjes is de pot leeg."],
+    sv: ["Dra en lapp ur burken och ställ frågan högt.", "Din partner svarar, sedan drar partnern nästa lapp.", "Efter 21 lappar är burken tom."],
   },
   intro: {
     en: "The classic 21 Questions for two, in a jar of folded notes. Pick a jar: Getting to know you, Just us, Dreams and what-ifs or Sweet and flirty, or mix them. Take turns pulling a note and asking it; skip any you don't fancy.",
@@ -35,6 +39,8 @@ export const twentyone: DeckMeta = {
     de: "Der Klassiker 21 Fragen zu zweit, in einem Glas voller gefalteter Zettel. Wählt ein Glas: Kennenlernen, Nur wir, Träume und Was-wäre-wenn oder Süß und verspielt, oder mischt sie. Abwechselnd zieht ihr einen Zettel und stellt die Frage; überspringt, was euch nicht zusagt.",
     it: "Il classico gioco delle 21 domande per due, in un barattolo di bigliettini piegati. Scegliete un barattolo: Per conoscersi, Solo noi, Sogni e «e se...» o Dolce e civettuolo, oppure mescolateli. A turno pescate un bigliettino e fate la domanda; saltate quelle che non vi vanno.",
     pl: "Klasyczne 21 pytań dla dwojga, w słoiku pełnym złożonych karteczek. Wybierzcie słoik: Poznajmy się, Tylko my, Marzenia i co by było, gdyby albo Słodko i zalotnie, albo wszystko naraz. Na zmianę wyciągajcie karteczkę i zadawajcie pytanie; pomijajcie te, na które nie macie ochoty.",
+    nl: "De klassieker 21 vragen voor twee, in een pot met opgevouwen briefjes. Kies een pot: Elkaar leren kennen, Alleen wij, Dromen en wat als of Lief en flirterig, of meng ze. Trek om de beurt een briefje en stel de vraag; sla over wat je niet leuk vindt.",
+    sv: "Klassiska 21 frågor för två, i en burk med vikta lappar. Välj en burk: Lära känna varandra, Bara vi, Drömmar och tänk om eller Sött och flörtigt, eller blanda dem. Dra en lapp i taget och ställ frågan, och hoppa över de du inte känner för.",
   },
   hint: {
     en: "Ask it out loud. Your partner answers, then swap.",
@@ -45,27 +51,29 @@ export const twentyone: DeckMeta = {
     de: "Stell sie laut. Dein Partner antwortet, dann tauscht ihr.",
     it: "Falla ad alta voce. Il tuo partner risponde, poi vi scambiate.",
     pl: "Zadaj pytanie na głos. Druga osoba odpowiada, potem zamiana.",
+    nl: "Stel de vraag hardop. Je partner antwoordt, daarna wisselen jullie.",
+    sv: "Ställ frågan högt. Din partner svarar, sedan byter ni.",
   },
   packs: [
     {
       id: "tq_know",
-      name: { en: "Getting to know you", es: "Para conocerse", pt: "Para se conhecer", tr: "Tanışma", fr: "Faire connaissance", de: "Kennenlernen", it: "Per conoscersi", pl: "Poznajmy się" },
-      eg: { en: "Childhood, favourites, little joys", es: "Infancia, favoritos, pequeñas alegrías", pt: "Infância, favoritos, pequenas alegrias", tr: "Çocukluk, favoriler, küçük mutluluklar", fr: "Enfance, préférés, petits bonheurs", de: "Kindheit, Lieblinge, kleine Freuden", it: "Infanzia, preferiti, piccole gioie", pl: "Dzieciństwo, ulubione, małe radości" },
+      name: { en: "Getting to know you", es: "Para conocerse", pt: "Para se conhecer", tr: "Tanışma", fr: "Faire connaissance", de: "Kennenlernen", it: "Per conoscersi", pl: "Poznajmy się", nl: "Elkaar leren kennen", sv: "Lära känna varandra" },
+      eg: { en: "Childhood, favourites, little joys", es: "Infancia, favoritos, pequeñas alegrías", pt: "Infância, favoritos, pequenas alegrias", tr: "Çocukluk, favoriler, küçük mutluluklar", fr: "Enfance, préférés, petits bonheurs", de: "Kindheit, Lieblinge, kleine Freuden", it: "Infanzia, preferiti, piccole gioie", pl: "Dzieciństwo, ulubione, małe radości", nl: "Jeugd, favorieten, kleine geluksmomentjes", sv: "Barndom, favoriter, små glädjeämnen" },
     },
     {
       id: "tq_us",
-      name: { en: "Just us", es: "Solo nosotros", pt: "Só nós dois", tr: "Sadece biz", fr: "Rien que nous", de: "Nur wir", it: "Solo noi", pl: "Tylko my" },
-      eg: { en: "Your story so far", es: "Vuestra historia hasta hoy", pt: "A história de vocês até aqui", tr: "Bugüne kadarki hikâyeniz", fr: "Votre histoire jusqu'ici", de: "Eure Geschichte bis jetzt", it: "La vostra storia finora", pl: "Wasza historia do dziś" },
+      name: { en: "Just us", es: "Solo nosotros", pt: "Só nós dois", tr: "Sadece biz", fr: "Rien que nous", de: "Nur wir", it: "Solo noi", pl: "Tylko my", nl: "Alleen wij", sv: "Bara vi" },
+      eg: { en: "Your story so far", es: "Vuestra historia hasta hoy", pt: "A história de vocês até aqui", tr: "Bugüne kadarki hikâyeniz", fr: "Votre histoire jusqu'ici", de: "Eure Geschichte bis jetzt", it: "La vostra storia finora", pl: "Wasza historia do dziś", nl: "Jullie verhaal tot nu toe", sv: "Vår historia hittills" },
     },
     {
       id: "tq_dream",
-      name: { en: "Dreams and what-ifs", es: "Sueños e hipótesis", pt: "Sonhos e hipóteses", tr: "Hayaller", fr: "Rêves et « et si »", de: "Träume, Was-wäre-wenn", it: "Sogni e «e se...»", pl: "Marzenia i co gdyby" },
-      eg: { en: "Trips, homes, someday", es: "Viajes, casas, algún día", pt: "Viagens, casas, um dia", tr: "Yolculuklar, evler, bir gün", fr: "Voyages, maisons, un jour", de: "Reisen, Zuhause, irgendwann", it: "Viaggi, case, un giorno", pl: "Podróże, domy, kiedyś" },
+      name: { en: "Dreams and what-ifs", es: "Sueños e hipótesis", pt: "Sonhos e hipóteses", tr: "Hayaller", fr: "Rêves et « et si »", de: "Träume, Was-wäre-wenn", it: "Sogni e «e se...»", pl: "Marzenia i co gdyby", nl: "Dromen en wat als", sv: "Drömmar och tänk om" },
+      eg: { en: "Trips, homes, someday", es: "Viajes, casas, algún día", pt: "Viagens, casas, um dia", tr: "Yolculuklar, evler, bir gün", fr: "Voyages, maisons, un jour", de: "Reisen, Zuhause, irgendwann", it: "Viaggi, case, un giorno", pl: "Podróże, domy, kiedyś", nl: "Reizen, huizen, ooit", sv: "Resor, hem, någon gång" },
     },
     {
       id: "tq_sweet",
-      name: { en: "Sweet and flirty", es: "Tierno y coqueto", pt: "Fofo e romântico", tr: "Tatlı ve flörtöz", fr: "Doux et coquin", de: "Süß und verspielt", it: "Dolce e civettuolo", pl: "Słodko i zalotnie" },
-      eg: { en: "Butterflies and compliments", es: "Mariposas y piropos", pt: "Frio na barriga e elogios", tr: "Kelebekler ve iltifatlar", fr: "Papillons et compliments", de: "Schmetterlinge und Komplimente", it: "Farfalle e complimenti", pl: "Motyle i komplementy" },
+      name: { en: "Sweet and flirty", es: "Tierno y coqueto", pt: "Fofo e romântico", tr: "Tatlı ve flörtöz", fr: "Doux et coquin", de: "Süß und verspielt", it: "Dolce e civettuolo", pl: "Słodko i zalotnie", nl: "Lief en flirterig", sv: "Sött och flörtigt" },
+      eg: { en: "Butterflies and compliments", es: "Mariposas y piropos", pt: "Frio na barriga e elogios", tr: "Kelebekler ve iltifatlar", fr: "Papillons et compliments", de: "Schmetterlinge und Komplimente", it: "Farfalle e complimenti", pl: "Motyle i komplementy", nl: "Vlinders en complimenten", sv: "Fjärilar i magen och komplimanger" },
     },
   ],
   rounds: [21],
