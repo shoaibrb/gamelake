@@ -311,3 +311,41 @@ function VelvetEnd({ parts, locale, extra }: { parts: EndParts; locale: Locale; 
     </div>
   );
 }
+
+/* ---------- the note jar (21 Questions): folded notes in a glass jar; it empties as you play ---------- */
+const NOTE_COLS = ["#f6c9c4", "#f3e1b8", "#cfe2cc", "#d9cdea", "#f8d7e3", "#e9d3bd"];
+const NOTE_SPOTS = (() => {
+  let s = 2101;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  // filled from the bottom up: note k sits higher than note k-1
+  return Array.from({ length: 30 }, (_, k) => {
+    const row = Math.floor(k / 5);
+    return { x: 40 + ((k % 5) + r() * 0.8) * 26, y: 296 - row * 22 - r() * 8, a: -40 + r() * 80, c: NOTE_COLS[k % NOTE_COLS.length] };
+  });
+})();
+export function NoteJar({ left, total = 21, label }: { left: number; total?: number; label?: string }) {
+  const n = Math.max(0, Math.min(NOTE_SPOTS.length, Math.round((left / total) * 26)));
+  const body = "M30 70 Q24 80 24 100 V292 Q24 318 50 318 H150 Q176 318 176 292 V100 Q176 80 170 70 Z";
+  return (
+    <svg className={v.jar} viewBox="0 0 200 330" role="img" aria-label={label}>
+      <ellipse cx="100" cy="322" rx="86" ry="8" fill="rgba(60,30,30,.18)" />
+      <clipPath id="vjar">
+        <path d={body} />
+      </clipPath>
+      <g clipPath="url(#vjar)">
+        {NOTE_SPOTS.slice(0, n).map((p, k) => (
+          <g key={k} transform={`translate(${p.x.toFixed(0)} ${p.y.toFixed(0)}) rotate(${p.a.toFixed(0)})`}>
+            <rect x="-16" y="-9" width="32" height="18" rx="2" fill={p.c} stroke="rgba(90,60,50,.25)" />
+            <path d="M-16 0H16" stroke="rgba(90,60,50,.2)" />
+          </g>
+        ))}
+      </g>
+      <path d={body} fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.75)" strokeWidth="3" />
+      <rect x="34" y="44" width="132" height="28" rx="5" fill="#b08a6a" />
+      <rect x="34" y="44" width="132" height="8" rx="4" fill="#c9a483" />
+      <path d="M30 60 C70 76 130 76 170 60" stroke="#c46a7a" strokeWidth="4" fill="none" />
+      <path d="M150 62 q14 6 10 20 M150 62 q-4 16 8 22" stroke="#c46a7a" strokeWidth="3" fill="none" />
+      <path d="M44 110 V280" stroke="rgba(255,255,255,.55)" strokeWidth="6" strokeLinecap="round" />
+    </svg>
+  );
+}

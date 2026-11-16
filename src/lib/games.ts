@@ -94,6 +94,7 @@ export type GameArt =
   | "mostlikely"
   | "memories"
   | "compatibility"
+  | "twentyone"
   | "lovetester"
   | "minddial"
   | "mash"

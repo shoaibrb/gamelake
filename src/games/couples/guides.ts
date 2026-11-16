@@ -16,6 +16,7 @@ import { GUIDE as lovelanguageGuide } from "./decks/lovelanguage.guide";
 import { GUIDE as truthordareGuide } from "./decks/truthordare.guide";
 import { GUIDE as mostlikelyGuide } from "./decks/mostlikely.guide";
 import { GUIDE as compatibilityGuide } from "./decks/compatibility.guide";
+import { GUIDE as twentyoneGuide } from "./decks/twentyone.guide";
 
 /** The page guide of every couples game, by language (written by scripts/couples/register.ts). */
 export const COUPLE_GUIDES: Record<string, Record<Locale, DeckGuide>> = {
@@ -35,4 +36,5 @@ export const COUPLE_GUIDES: Record<string, Record<Locale, DeckGuide>> = {
   truthordare: truthordareGuide,
   mostlikely: mostlikelyGuide,
   compatibility: compatibilityGuide,
+  twentyone: twentyoneGuide,
 };

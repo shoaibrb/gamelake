@@ -8,10 +8,11 @@
  * - film: polaroids and tape, chunky rounded buttons, handwriting.
  * - blossom: pastel petals, very round soft buttons, script.
  * - starlight: a night sky, glass panels, thin bright edges.
+ * - jar: dusty rose, folded paper notes, a kraft-and-twine button, serif italics (21 Questions).
  */
 import type { RomanceSpec } from "./romance";
 
-export type Arch = "satin" | "letter" | "candle" | "neon" | "film" | "blossom" | "starlight";
+export type Arch = "satin" | "letter" | "candle" | "neon" | "film" | "blossom" | "starlight" | "jar";
 export type Motif = "hearts" | "petals" | "stars" | "flames" | "sparks" | "envelopes" | "planes" | "bubbles" | "notes" | "lanterns";
 
 export type VTheme = {
@@ -76,6 +77,20 @@ export const VELVET: Record<string, VTheme> = {
     cardInk: "#3a2552",
     motif: "petals",
     music: { key: 50, prog: [[0, "maj7"], [9, "m7"], [5, "maj7"], [7, "6"]], bpm: 66, comp: "harp", lead: "none", groove: "none", seed: 31 },
+  },
+  twentyone: {
+    arch: "jar",
+    bg: ["#c98b8b", "#a8676f", "#7f4a56"],
+    glow: "rgba(255, 240, 230, 0.4)",
+    accent: "#f7ead6",
+    accentInk: "#4a2a2a",
+    accent2: "#ffd1c4",
+    ink: "#fff6ef",
+    soft: "#f4dcd6",
+    card: "#fdf6ea",
+    cardInk: "#3a1e22",
+    motif: "hearts",
+    music: { key: 55, prog: [[0, "maj7"], [4, "m7"], [9, "m7"], [5, "maj7"]], bpm: 76, comp: "nylon", pad: true, lead: "whistle", groove: "shaker", seed: 211 },
   },
   knowme: {
     arch: "letter",

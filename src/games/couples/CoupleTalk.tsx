@@ -18,7 +18,7 @@ import { loadSeen, saveSeen } from "./seen";
 import { coupleStrings } from "./strings";
 import type { DeckMeta, Item } from "./types";
 import s from "./couples.module.css";
-import { useVelvet, VelvetRoot, VelvetTitle, VGroup, VChoice, velvetEnd, velvetCss } from "../shared/velvet/Velvet";
+import { useVelvet, VelvetRoot, VelvetTitle, VGroup, VChoice, velvetEnd, velvetCss, NoteJar } from "../shared/velvet/Velvet";
 
 type Mode = "same" | "online";
 const rnd = Math.random;
@@ -28,6 +28,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
   const t = coupleStrings(locale);
   const x = t.talk;
   const vel = useVelvet(meta.id);
+  const jar = vel.theme.arch === "jar";
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<Mode>("same");
@@ -180,21 +181,33 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
     const item = items[r.id];
     const txt = textsOf(item, locale)[0];
     const pic = item.pic?.[0];
+    const card = (
+      <div className={s.talkcard} key={r.id}>
+        {meta.packs.length > 1 && !jar && <span className={s.kind}>{packName(item.p)}</span>}
+        <span className={s.who}>{jar ? `${x.card(i + 1, n)} · ${you ? x.readsYou : x.reads(reader)}` : you ? x.readsYou : x.reads(reader)}</span>
+        {pic && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={s.pic} src={pic} alt="" width={64} height={64} draggable={false} />
+        )}
+        <p className={s.text}>{txt}</p>
+        <p className={s.both}>{jar ? meta.hint[locale] : x.both}</p>
+      </div>
+    );
     return (
       <>
         <div className={s.progress} aria-hidden="true">
           <i style={{ width: `${((i + 1) / n) * 100}%` }} />
         </div>
-        <div className={s.talkcard}>
-          {meta.packs.length > 1 && <span className={s.kind}>{packName(item.p)}</span>}
-          <span className={s.who}>{you ? x.readsYou : x.reads(reader)}</span>
-          {pic && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img className={s.pic} src={pic} alt="" width={64} height={64} draggable={false} />
-          )}
-          <p className={s.text}>{txt}</p>
-          <p className={s.both}>{x.both}</p>
-        </div>
+        {jar ? (
+          <div className={s.jarRow}>
+            <div className={s.jarSide}>
+              <NoteJar left={n - i - 1} total={n} />
+            </div>
+            {card}
+          </div>
+        ) : (
+          card
+        )}
       </>
     );
   };
@@ -206,7 +219,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
     if (!g) {
       const packs = [...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: meta.fixed ? t.allName : t.mixName, eg: meta.fixed ? "" : t.allName }];
       body = (
-        <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: x.start, onClick: start }}>
+        <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: x.start, onClick: start }} emblem={jar ? <NoteJar left={21} /> : undefined}>
           {meta.packs.length > 1 && (
             <VGroup label={t.packTitle}>
               {packs.map((p) => (

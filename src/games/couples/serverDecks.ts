@@ -36,6 +36,8 @@ import { mostlikely } from "./decks/mostlikely.meta";
 import { ITEMS as mostlikelyItems } from "./decks/mostlikely.items";
 import { compatibility } from "./decks/compatibility.meta";
 import { ITEMS as compatibilityItems } from "./decks/compatibility.items";
+import { twentyone } from "./decks/twentyone.meta";
+import { ITEMS as twentyoneItems } from "./decks/twentyone.items";
 
 export const SERVER_DECKS: { meta: DeckMeta; items: Item[] }[] = [
   { meta: fallinlove, items: fallinloveItems },
@@ -54,4 +56,5 @@ export const SERVER_DECKS: { meta: DeckMeta; items: Item[] }[] = [
   { meta: truthordare, items: truthordareItems },
   { meta: mostlikely, items: mostlikelyItems },
   { meta: compatibility, items: compatibilityItems },
+  { meta: twentyone, items: twentyoneItems },
 ];

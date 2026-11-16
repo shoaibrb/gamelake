@@ -788,3 +788,80 @@
     animation: none;
   }
 }
+
+/* ---------- jar (21 Questions): dusty rose, folded paper notes, a kraft tag tied with twine ---------- */
+.a_jar {
+  --v-title-style: italic;
+  --v-title-weight: 600;
+  --v-radius: 4px;
+  --v-btn-radius: 10px;
+  --v-panel: var(--v-card);
+  --v-panel-ink: var(--v-card-ink);
+  --v-panel-soft: color-mix(in srgb, var(--v-card-ink) 62%, transparent);
+  --v-panel-edge: rgba(120, 80, 60, 0.16);
+  --v-choice: transparent;
+  --v-choice-edge: rgba(120, 80, 60, 0.28);
+}
+.a_jar .menu {
+  background:
+    linear-gradient(90deg, transparent 49.7%, rgba(120, 80, 60, 0.1) 49.7% 50.3%, transparent 50.3%),
+    var(--v-card);
+  box-shadow: 0 22px 50px rgba(60, 20, 20, 0.35);
+  transform: rotate(-0.8deg);
+}
+.a_jar .choice[aria-pressed="true"] {
+  background: rgba(196, 106, 122, 0.12);
+  border-color: #c46a7a;
+  box-shadow: 0 0 0 1px #c46a7a;
+}
+.a_jar .go {
+  color: #4a2a2a;
+  background: #f7ead6;
+  box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px #b08a6a, 0 10px 20px rgba(60, 20, 20, 0.3);
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.a_jar .menu .go {
+  background: #c46a7a;
+  color: #fff6ef;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4), 0 0 0 2px #8e4a58, 0 10px 20px rgba(60, 20, 20, 0.3);
+}
+.a_jar .ghost {
+  border-color: rgba(255, 246, 239, 0.5);
+  color: var(--v-ink);
+}
+.a_jar .endCard {
+  color: var(--v-card-ink);
+  background: var(--v-card);
+  border-color: rgba(120, 80, 60, 0.16);
+}
+.a_jar .endCard .endBody,
+.a_jar .endCard .endCells dt,
+.a_jar .endCard .endGoal {
+  color: color-mix(in srgb, var(--v-card-ink) 65%, transparent);
+}
+.a_jar .endCard .go {
+  background: #c46a7a;
+  color: #fff6ef;
+}
+.a_jar .endCard .ghost {
+  color: var(--v-card-ink);
+  border-color: color-mix(in srgb, var(--v-card-ink) 25%, transparent);
+  background: transparent;
+}
+.a_jar .emblem {
+  width: clamp(70px, 12cqi, 110px);
+}
+.jar {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.a_jar .endCard .kicker,
+.a_jar .endCard .endCells dd,
+.a_jar .endCard .endStars svg[data-on] {
+  color: #a8576a;
+}
