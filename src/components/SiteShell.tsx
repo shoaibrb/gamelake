@@ -11,6 +11,7 @@ import { guideStrings } from "@/lib/guideStrings";
 import { guidesIndexPath, hasGuides } from "@/lib/guides";
 import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
+import { HeaderMe } from "./HeaderMe";
 import { RematchInbox } from "./RematchInbox";
 import { OfflineWatcher } from "./Offline";
 import { AppLinks } from "./AppMode";
@@ -24,13 +25,12 @@ import { games, gamesSegment, type Category, type Game } from "@/lib/games";
 import { HeaderMenu } from "./HeaderMenu";
 import { CouplesHeart } from "./CouplesHeart";
 import { LangFlag } from "./LangFlag";
-import { couplesAll, couplesPath, couplesPromo, couplesWords } from "@/lib/couples";
-import { christmasAll, christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
-import { NEW_YEAR_IDS, newYearPath, newYearWords } from "@/lib/newyear";
+import { couplesPath, couplesPromo, couplesWords } from "@/lib/couples";
+import { christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
+import { newYearPath, newYearWords } from "@/lib/newyear";
 import { parkourPath, parkourWords } from "@/lib/parkour";
 import { friendsPath, friendsWords } from "@/lib/friendsGames";
-import { CategoryIcon, catColors } from "./CategoryIcon";
-import { categoryPath, categoryWords, gamesIn } from "@/lib/categories";
+import { categoryPath } from "@/lib/categories";
 import s from "./site.module.css";
 
 /** "Language", in each language (the language menu's name for screen readers). */
@@ -110,74 +110,44 @@ export function SiteShell({
           t={{ label: t.searchLabel, placeholder: t.searchPlaceholder, ...t.search }}
         />
         <nav className={s.nav} aria-label="Main">
-          <HeaderMenu summary={t.search.games}>
-            <div className={s.menuCats}>
-              {christmasSeason() && (
-                <Link href={christmasPath(locale)} className={`${s.menuCat} ${s.menuCouples} ${s.xmasOnly}`}>
-                  <span className={s.menuCatIcon} style={{ background: "#e94b4b", color: "#fff" }} aria-hidden="true">
-                    🎄
-                  </span>
-                  <span>
-                    {christmasWords[locale].nav}
-                    <small>{christmasWords[locale].count(christmasAll().length)}</small>
-                  </span>
-                </Link>
-              )}
-              {christmasSeason() && (
-                <Link href={newYearPath(locale)} className={`${s.menuCat} ${s.menuCouples} ${s.nyeOnly}`}>
-                  <span className={s.menuCatIcon} style={{ background: "#2a2466", color: "#ffd36b" }} aria-hidden="true">
-                    🎆
-                  </span>
-                  <span>
-                    {newYearWords[locale].nav}
-                    <small>{christmasWords[locale].count(NEW_YEAR_IDS.length + 1)}</small>
-                  </span>
-                </Link>
-              )}
-              <Link href={couplesPath(locale)} className={`${s.menuCat} ${s.menuCouples}`}>
-                <span className={s.menuCatIcon} style={{ background: "#ffb8c9", color: "#2a1530" }}>
-                  <CouplesHeart />
-                </span>
-                <span>
-                  {couplesWords[locale].nav}
-                  <small>{couplesPromo[locale].count(couplesAll().length)}</small>
-                </span>
-              </Link>
-              {FOOTER_CATEGORIES.map((cat) => (
-                <Link key={cat} href={categoryPath(locale, cat)} className={s.menuCat}>
-                  <span className={s.menuCatIcon} style={{ background: catColors[cat] }}>
-                    <CategoryIcon category={cat} />
-                  </span>
-                  <span>
-                    {t.footer.cats[cat]}
-                    <small>{categoryWords[locale].count(gamesIn(cat).length)}</small>
-                  </span>
-                </Link>
-              ))}
-            </div>
-            <div className={s.menuFoot}>
-              <Link href={`${localePath(locale)}#new`}>{categoryWords[locale].allGames} ({games.length})</Link>
-            </div>
-          </HeaderMenu>
-          <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>
+          {/* Games menu and Daily went on 16 Nov 2026 (Shoaib): Home's filters browse, the footer links the categories,
+              Daily is on Me's Today strip. Each item has the phone tab bar's icon. */}
+          <Link href={localePath(locale, "together/")} className={s.navItem}>
+            <svg className={s.navIcon} viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8.5" r="3.2" />
+              <path d="M3 19.5c.8-3.2 3.1-5 6-5s5.2 1.8 6 5" />
+              <circle cx="16.5" cy="9" r="2.6" />
+              <path d="M15.6 14.6c2.6-.3 4.6 1.3 5.4 4.4" />
+            </svg>
+            <span className={s.navLabel}>{t.nav.together}</span>
+          </Link>
           {christmasSeason() && (
             <Link href={christmasPath(locale)} className={`${s.navCouples} ${s.navXmas} ${s.xmasOnly}`}>
               <span aria-hidden="true">🎄</span>
-              {christmasWords[locale].link}
+              <span className={s.navLabel}>{christmasWords[locale].link}</span>
             </Link>
           )}
           {christmasSeason() && (
             <Link href={newYearPath(locale)} className={`${s.navCouples} ${s.navNye} ${s.nyeOnly}`}>
               <span aria-hidden="true">🎆</span>
-              {newYearWords[locale].link}
+              <span className={s.navLabel}>{newYearWords[locale].link}</span>
             </Link>
           )}
           <Link href={couplesPath(locale)} className={`${s.navCouples} ${s.xmasOff}`}>
             <CouplesHeart size={16} />
-            {couplesPromo[locale].link}
+            <span className={s.navLabel}>{couplesPromo[locale].link}</span>
           </Link>
-          <Link href={localePath(locale, "leaderboard/")} rel="nofollow">{t.tabs.leaderboard}</Link>
-          <Link href={localePath(locale, "me/")} rel="nofollow">{t.nav.myGames}</Link>
+          <Link href={localePath(locale, "leaderboard/")} rel="nofollow" className={s.navItem}>
+            <svg className={s.navIcon} viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
+              <path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6" />
+            </svg>
+            <span className={s.navLabel}>{t.tabs.leaderboard}</span>
+          </Link>
+          <Link href={localePath(locale, "me/")} rel="nofollow" className={s.navItem}>
+            <HeaderMe className={s.navIcon} />
+            <span className={s.navLabel}>{t.tabs.me}</span>
+          </Link>
         </nav>
         <div data-app-hide>
           <InstallCard t={t.install} compact />

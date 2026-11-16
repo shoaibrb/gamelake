@@ -154,7 +154,7 @@ const article: Article = {
             ],
             [
               "27",
-              "Italians eat lentils at New Year for money. Which pork sausage goes with them?"
+              "In Denmark, what do people jump off at the stroke of midnight?"
             ],
             [
               "28",
@@ -342,7 +342,7 @@ const article: Article = {
             ],
             [
               "27",
-              "Cotechino (or zampone)"
+              "A chair"
             ],
             [
               "28",

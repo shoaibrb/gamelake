@@ -2722,7 +2722,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["C'è un cerca parole di Natale da stampare?", "Questo si gioca sullo schermo e crea una griglia nuova ogni volta, quindi non finisce mai. Gratis su telefono, tablet e computer."],
         ["Va bene per i bambini?", "Facile usa parole corte su una griglia piccola, ideale per i più piccoli; Difficile è una vera sfida per gli adulti."],
-        ["Quali parole di Natale ci sono?", "Natale (presepe, stella, befana), inverno (neve, sciarpa, slittino), cenone (panettone, cotechino, lenticchie) e il laboratorio dei giocattoli."],
+        ["Quali parole di Natale ci sono?", "Natale (presepe, stella, befana), inverno (neve, sciarpa, slittino), cenone (panettone, torrone, lenticchie) e il laboratorio dei giocattoli."],
       ],
     },
     "xmasquiz-movies": {

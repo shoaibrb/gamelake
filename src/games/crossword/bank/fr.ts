@@ -43,7 +43,7 @@ CIRQUE|Spectacle avec des clowns
 CLE|Elle ouvre la porte
 CLOCHE|Elle sonne en haut de l'église
 CLOWN|Il fait rire au cirque
-COCHON|Animal rose de la ferme
+AGNEAU|Petit de la brebis
 COEUR|Il bat dans la poitrine
 COQUILLAGE|Trésor ramassé sur la plage
 CORDE|Elle sert à attacher

@@ -15,7 +15,7 @@ type KidsTheme = { id: string; name: string; words: Pic[] };
 const raw: Record<Locale, KidsTheme[]> = {
   en: [
     { id: "pets", name: "Pets", words: [["CAT", "🐱"], ["DOG", "🐶"], ["FISH", "🐟"], ["BIRD", "🐦"], ["RABBIT", "🐰"], ["MOUSE", "🐭"], ["TURTLE", "🐢"], ["PONY", "🐴"], ["PARROT", "🦜"], ["HAMSTER", "🐹"]] },
-    { id: "farm", name: "On the farm", words: [["COW", "🐮"], ["PIG", "🐷"], ["HEN", "🐔"], ["SHEEP", "🐑"], ["GOAT", "🐐"], ["DUCK", "🦆"], ["HORSE", "🐴"], ["EGG", "🥚"], ["CORN", "🌽"], ["TRACTOR", "🚜"]] },
+    { id: "farm", name: "On the farm", words: [["COW", "🐮"], ["TURKEY", "🦃"], ["HEN", "🐔"], ["SHEEP", "🐑"], ["GOAT", "🐐"], ["DUCK", "🦆"], ["HORSE", "🐴"], ["EGG", "🥚"], ["CORN", "🌽"], ["TRACTOR", "🚜"]] },
     { id: "zoo", name: "At the zoo", words: [["LION", "🦁"], ["TIGER", "🐯"], ["BEAR", "🐻"], ["MONKEY", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["FOX", "🦊"], ["WOLF", "🐺"], ["OWL", "🦉"], ["SNAKE", "🐍"]] },
     { id: "sea", name: "In the sea", words: [["WHALE", "🐳"], ["CRAB", "🦀"], ["SHARK", "🦈"], ["SEAL", "🦭"], ["OCTOPUS", "🐙"], ["SHELL", "🐚"], ["BOAT", "⛵"], ["WAVE", "🌊"], ["DOLPHIN", "🐬"], ["FISH", "🐟"]] },
     { id: "fruit", name: "Fruit", words: [["APPLE", "🍎"], ["PEAR", "🍐"], ["GRAPE", "🍇"], ["LEMON", "🍋"], ["MELON", "🍈"], ["KIWI", "🥝"], ["BANANA", "🍌"], ["CHERRY", "🍒"], ["PEACH", "🍑"], ["MANGO", "🥭"]] },
@@ -28,7 +28,7 @@ const raw: Record<Locale, KidsTheme[]> = {
   ],
   es: [
     { id: "pets", name: "Mascotas", words: [["GATO", "🐱"], ["PERRO", "🐶"], ["PEZ", "🐟"], ["PAJARO", "🐦"], ["CONEJO", "🐰"], ["RATON", "🐭"], ["TORTUGA", "🐢"], ["PONI", "🐴"], ["LORO", "🦜"], ["HAMSTER", "🐹"]] },
-    { id: "farm", name: "La granja", words: [["VACA", "🐮"], ["CERDO", "🐷"], ["GALLINA", "🐔"], ["OVEJA", "🐑"], ["CABRA", "🐐"], ["PATO", "🦆"], ["CABALLO", "🐴"], ["HUEVO", "🥚"], ["MAIZ", "🌽"], ["TRACTOR", "🚜"]] },
+    { id: "farm", name: "La granja", words: [["VACA", "🐮"], ["PAVO", "🦃"], ["GALLINA", "🐔"], ["OVEJA", "🐑"], ["CABRA", "🐐"], ["PATO", "🦆"], ["CABALLO", "🐴"], ["HUEVO", "🥚"], ["MAIZ", "🌽"], ["TRACTOR", "🚜"]] },
     { id: "zoo", name: "En el zoo", words: [["LEON", "🦁"], ["TIGRE", "🐯"], ["OSO", "🐻"], ["MONO", "🐵"], ["CEBRA", "🦓"], ["PANDA", "🐼"], ["ZORRO", "🦊"], ["LOBO", "🐺"], ["BUHO", "🦉"], ["CULEBRA", "🐍"]] },
     { id: "sea", name: "En el mar", words: [["BALLENA", "🐳"], ["CANGREJO", "🦀"], ["TIBURON", "🦈"], ["FOCA", "🦭"], ["PULPO", "🐙"], ["CONCHA", "🐚"], ["BARCO", "⛵"], ["OLA", "🌊"], ["DELFIN", "🐬"], ["PEZ", "🐟"]] },
     { id: "fruit", name: "Frutas", words: [["MANZANA", "🍎"], ["PERA", "🍐"], ["UVA", "🍇"], ["LIMON", "🍋"], ["MELON", "🍈"], ["KIWI", "🥝"], ["PLATANO", "🍌"], ["CEREZA", "🍒"], ["FRESA", "🍓"], ["PIÑA", "🍍"]] },
@@ -41,7 +41,7 @@ const raw: Record<Locale, KidsTheme[]> = {
   ],
   pt: [
     { id: "pets", name: "Bichinhos", words: [["GATO", "🐱"], ["CACHORRO", "🐶"], ["PEIXE", "🐟"], ["PASSARO", "🐦"], ["COELHO", "🐰"], ["RATO", "🐭"], ["HAMSTER", "🐹"], ["PAPAGAIO", "🦜"], ["PONEI", "🐴"]] },
-    { id: "farm", name: "Na fazenda", words: [["VACA", "🐮"], ["PORCO", "🐷"], ["GALINHA", "🐔"], ["OVELHA", "🐑"], ["CABRA", "🐐"], ["PATO", "🦆"], ["CAVALO", "🐴"], ["OVO", "🥚"], ["MILHO", "🌽"], ["TRATOR", "🚜"]] },
+    { id: "farm", name: "Na fazenda", words: [["VACA", "🐮"], ["PERU", "🦃"], ["GALINHA", "🐔"], ["OVELHA", "🐑"], ["CABRA", "🐐"], ["PATO", "🦆"], ["CAVALO", "🐴"], ["OVO", "🥚"], ["MILHO", "🌽"], ["TRATOR", "🚜"]] },
     { id: "zoo", name: "No zoológico", words: [["LEAO", "🦁"], ["TIGRE", "🐯"], ["URSO", "🐻"], ["MACACO", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["RAPOSA", "🦊"], ["LOBO", "🐺"], ["CORUJA", "🦉"], ["COBRA", "🐍"]] },
     { id: "sea", name: "No mar", words: [["BALEIA", "🐳"], ["SIRI", "🦀"], ["TUBARAO", "🦈"], ["FOCA", "🦭"], ["POLVO", "🐙"], ["CONCHA", "🐚"], ["BARCO", "⛵"], ["ONDA", "🌊"], ["GOLFINHO", "🐬"], ["PEIXE", "🐟"]] },
     { id: "fruit", name: "Frutas", words: [["MAÇA", "🍎"], ["PERA", "🍐"], ["UVA", "🍇"], ["LIMAO", "🍋"], ["MELAO", "🍈"], ["KIWI", "🥝"], ["BANANA", "🍌"], ["CEREJA", "🍒"], ["MORANGO", "🍓"], ["ABACAXI", "🍍"]] },
@@ -67,7 +67,7 @@ const raw: Record<Locale, KidsTheme[]> = {
   ],
   fr: [
     { id: "pets", name: "Animaux de compagnie", words: [["CHAT", "🐱"], ["CHIEN", "🐶"], ["POISSON", "🐟"], ["OISEAU", "🐦"], ["LAPIN", "🐰"], ["SOURIS", "🐭"], ["TORTUE", "🐢"], ["PONEY", "🐴"], ["HAMSTER", "🐹"]] },
-    { id: "farm", name: "À la ferme", words: [["VACHE", "🐮"], ["COCHON", "🐷"], ["POULE", "🐔"], ["MOUTON", "🐑"], ["CHEVRE", "🐐"], ["CANARD", "🦆"], ["CHEVAL", "🐴"], ["OEUF", "🥚"], ["MAIS", "🌽"], ["TRACTEUR", "🚜"]] },
+    { id: "farm", name: "À la ferme", words: [["VACHE", "🐮"], ["DINDON", "🦃"], ["POULE", "🐔"], ["MOUTON", "🐑"], ["CHEVRE", "🐐"], ["CANARD", "🦆"], ["CHEVAL", "🐴"], ["OEUF", "🥚"], ["MAIS", "🌽"], ["TRACTEUR", "🚜"]] },
     { id: "zoo", name: "Au zoo", words: [["LION", "🦁"], ["TIGRE", "🐯"], ["OURS", "🐻"], ["SINGE", "🐵"], ["ZEBRE", "🦓"], ["PANDA", "🐼"], ["RENARD", "🦊"], ["LOUP", "🐺"], ["HIBOU", "🦉"], ["SERPENT", "🐍"]] },
     { id: "sea", name: "Dans la mer", words: [["BALEINE", "🐳"], ["CRABE", "🦀"], ["REQUIN", "🦈"], ["PHOQUE", "🦭"], ["PIEUVRE", "🐙"], ["BATEAU", "⛵"], ["VAGUE", "🌊"], ["DAUPHIN", "🐬"], ["POISSON", "🐟"], ["ETOILE", "⭐"]] },
     { id: "fruit", name: "Les fruits", words: [["POMME", "🍎"], ["POIRE", "🍐"], ["RAISIN", "🍇"], ["CITRON", "🍋"], ["MELON", "🍈"], ["KIWI", "🥝"], ["BANANE", "🍌"], ["CERISE", "🍒"], ["FRAISE", "🍓"], ["ANANAS", "🍍"]] },
@@ -80,7 +80,7 @@ const raw: Record<Locale, KidsTheme[]> = {
   ],
   de: [
     { id: "pets", name: "Haustiere", words: [["KATZE", "🐱"], ["HUND", "🐶"], ["FISCH", "🐟"], ["VOGEL", "🐦"], ["HASE", "🐰"], ["MAUS", "🐭"], ["HAMSTER", "🐹"], ["PONY", "🐴"], ["PAPAGEI", "🦜"]] },
-    { id: "farm", name: "Auf dem Bauernhof", words: [["KUH", "🐮"], ["SCHWEIN", "🐷"], ["HUHN", "🐔"], ["SCHAF", "🐑"], ["ZIEGE", "🐐"], ["ENTE", "🦆"], ["PFERD", "🐴"], ["MAIS", "🌽"], ["TRAKTOR", "🚜"], ["HAHN", "🐓"]] },
+    { id: "farm", name: "Auf dem Bauernhof", words: [["KUH", "🐮"], ["TRUTHAHN", "🦃"], ["HUHN", "🐔"], ["SCHAF", "🐑"], ["ZIEGE", "🐐"], ["ENTE", "🦆"], ["PFERD", "🐴"], ["MAIS", "🌽"], ["TRAKTOR", "🚜"], ["HAHN", "🐓"]] },
     { id: "zoo", name: "Im Zoo", words: [["LÖWE", "🦁"], ["TIGER", "🐯"], ["BÄR", "🐻"], ["AFFE", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["FUCHS", "🦊"], ["WOLF", "🐺"], ["EULE", "🦉"], ["SCHLANGE", "🐍"]] },
     { id: "sea", name: "Im Meer", words: [["WAL", "🐳"], ["KRABBE", "🦀"], ["HAI", "🦈"], ["ROBBE", "🦭"], ["KRAKE", "🐙"], ["MUSCHEL", "🐚"], ["BOOT", "⛵"], ["WELLE", "🌊"], ["DELFIN", "🐬"], ["FISCH", "🐟"]] },
     { id: "fruit", name: "Obst", words: [["APFEL", "🍎"], ["BIRNE", "🍐"], ["TRAUBE", "🍇"], ["ZITRONE", "🍋"], ["MELONE", "🍈"], ["KIWI", "🥝"], ["BANANE", "🍌"], ["KIRSCHE", "🍒"], ["ERDBEERE", "🍓"], ["MANGO", "🥭"]] },
@@ -93,7 +93,7 @@ const raw: Record<Locale, KidsTheme[]> = {
   ],
   it: [
     { id: "pets", name: "Animali domestici", words: [["GATTO", "🐱"], ["CANE", "🐶"], ["PESCE", "🐟"], ["UCCELLO", "🐦"], ["CONIGLIO", "🐰"], ["TOPO", "🐭"], ["TARTARUGA", "🐢"], ["PONY", "🐴"], ["PAPPAGALLO", "🦜"], ["CRICETO", "🐹"]] },
-    { id: "farm", name: "In fattoria", words: [["MUCCA", "🐮"], ["MAIALE", "🐷"], ["GALLINA", "🐔"], ["PECORA", "🐑"], ["CAPRA", "🐐"], ["ANATRA", "🦆"], ["CAVALLO", "🐴"], ["UOVO", "🥚"], ["MAIS", "🌽"], ["TRATTORE", "🚜"]] },
+    { id: "farm", name: "In fattoria", words: [["MUCCA", "🐮"], ["TACCHINO", "🦃"], ["GALLINA", "🐔"], ["PECORA", "🐑"], ["CAPRA", "🐐"], ["ANATRA", "🦆"], ["CAVALLO", "🐴"], ["UOVO", "🥚"], ["MAIS", "🌽"], ["TRATTORE", "🚜"]] },
     { id: "zoo", name: "Allo zoo", words: [["LEONE", "🦁"], ["TIGRE", "🐯"], ["ORSO", "🐻"], ["SCIMMIA", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["VOLPE", "🦊"], ["LUPO", "🐺"], ["GUFO", "🦉"], ["SERPENTE", "🐍"]] },
     { id: "sea", name: "In mare", words: [["BALENA", "🐳"], ["GRANCHIO", "🦀"], ["SQUALO", "🦈"], ["FOCA", "🦭"], ["POLPO", "🐙"], ["CONCHIGLIA", "🐚"], ["BARCA", "⛵"], ["ONDA", "🌊"], ["DELFINO", "🐬"], ["PESCE", "🐟"]] },
     { id: "fruit", name: "Frutta", words: [["MELA", "🍎"], ["PERA", "🍐"], ["UVA", "🍇"], ["LIMONE", "🍋"], ["MELONE", "🍈"], ["KIWI", "🥝"], ["BANANA", "🍌"], ["CILIEGIA", "🍒"], ["PESCA", "🍑"], ["MANGO", "🥭"]] },
@@ -106,7 +106,7 @@ const raw: Record<Locale, KidsTheme[]> = {
   ],
   pl: [
     { id: "pets", name: "Zwierzaki", words: [["KOT", "🐱"], ["PIES", "🐶"], ["RYBKA", "🐟"], ["PTAK", "🐦"], ["KRÓLIK", "🐰"], ["MYSZ", "🐭"], ["ŻÓŁW", "🐢"], ["KUCYK", "🐴"], ["PAPUGA", "🦜"], ["CHOMIK", "🐹"]] },
-    { id: "farm", name: "Na wsi", words: [["KROWA", "🐮"], ["ŚWINIA", "🐷"], ["KURA", "🐔"], ["OWCA", "🐑"], ["KOZA", "🐐"], ["KACZKA", "🦆"], ["KOŃ", "🐴"], ["JAJKO", "🥚"], ["KUKURYDZA", "🌽"], ["TRAKTOR", "🚜"]] },
+    { id: "farm", name: "Na wsi", words: [["KROWA", "🐮"], ["INDYK", "🦃"], ["KURA", "🐔"], ["OWCA", "🐑"], ["KOZA", "🐐"], ["KACZKA", "🦆"], ["KOŃ", "🐴"], ["JAJKO", "🥚"], ["KUKURYDZA", "🌽"], ["TRAKTOR", "🚜"]] },
     { id: "zoo", name: "W zoo", words: [["LEW", "🦁"], ["TYGRYS", "🐯"], ["MIŚ", "🐻"], ["MAŁPA", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["LIS", "🦊"], ["WILK", "🐺"], ["SOWA", "🦉"], ["WĄŻ", "🐍"]] },
     { id: "sea", name: "W morzu", words: [["WIELORYB", "🐳"], ["KRAB", "🦀"], ["REKIN", "🦈"], ["FOKA", "🦭"], ["OŚMIORNICA", "🐙"], ["MUSZLA", "🐚"], ["ŁÓDKA", "⛵"], ["FALA", "🌊"], ["DELFIN", "🐬"], ["RYBA", "🐟"]] },
     { id: "fruit", name: "Owoce", words: [["JABŁKO", "🍎"], ["GRUSZKA", "🍐"], ["WINOGRONO", "🍇"], ["CYTRYNA", "🍋"], ["MELON", "🍈"], ["KIWI", "🥝"], ["BANAN", "🍌"], ["WIŚNIA", "🍒"], ["BRZOSKWINIA", "🍑"], ["MANGO", "🥭"]] },

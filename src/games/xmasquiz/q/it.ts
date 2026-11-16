@@ -168,7 +168,7 @@ export const items: QuizItem[] = [
   ["Come si chiama il Capodanno persiano, festeggiato il primo giorno di primavera?", "Nowruz", "Diwali", "Songkran", "Tet", "Si festeggia da più di 3.000 anni."],
   ["Il Capodanno lunare del 2027 apre l'anno di quale animale?", "La capra", "Il cavallo", "Il drago", "Il coniglio", "Il 2026 è l'anno del cavallo, e il 2027 inizia il 6 febbraio."],
   ["Quali lunghi noodles mangiano le famiglie giapponesi a fine anno per una vita lunga?", "Toshikoshi soba", "Ramen", "Udon", "Yakisoba", "Il nome significa «soba per attraversare l'anno»."],
-  ["Le lenticchie di Capodanno portano soldi. Con quale insaccato di maiale si mangiano?", "Cotechino", "Salame", "Chorizo", "Mortadella", "Ogni lenticchia sembra una monetina."],
+  ["In Danimarca, da dove si salta a mezzanotte?", "Da una sedia", "Da un tavolo", "Dal letto", "Da una barca", "Saltare nel nuovo anno porta fortuna."],
   ["Di che colore è la biancheria che italiani e spagnoli indossano per fortuna?", "Rossa", "Gialla", "Bianca", "Dorata", "In Messico e in Colombia la biancheria gialla è per i soldi."],
   ["Come si chiama la torta greca di Capodanno con una moneta nascosta dentro?", "Vasilopita", "Baklava", "Galette", "Panettone", "Chi trova la moneta nella sua fetta è fortunato tutto l'anno."],
   ["Quali frittelle mangiano gli olandesi a Capodanno?", "Oliebollen", "Stroopwafel", "Poffertjes", "Bitterballen", "Si vendono nei chioschi per tutto dicembre, con lo zucchero a velo."],

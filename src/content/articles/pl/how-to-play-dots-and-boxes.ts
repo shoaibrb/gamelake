@@ -71,7 +71,7 @@ const article: TranslatedArticle = {
     ["Czy w Kropkach i kreskach można rysować kreski po skosie?", "Nie. Kreski łączą tylko sąsiednie kropki, w poziomie lub w pionie."],
     ["Ile kropek powinna mieć plansza do Kropek i kresek?", "Na szybką grę: 4 × 4 kropki (9 kwadracików). Na klasyczną: 6 × 6 kropek (25 kwadracików). Większe plansze to dłuższe i bardziej strategiczne partie."],
     ["Kto zaczyna w Kropki i kreski?", "Każdy może zacząć; w kolejnych partiach zaczynajcie na zmianę. Na większości plansz druga osoba nie ma dużej wady."],
-    ["Jak jeszcze nazywa się gra w Kropki i kreski?", "Znana jest też jako Kwadraty, Pola, Zagroda, Świnki w zagrodzie albo gra w kropki. Po hiszpańsku to często Timbiriche, po francusku Pipopipette, a po niemiecku Käsekästchen."],
+    ["Jak jeszcze nazywa się gra w Kropki i kreski?", "Znana jest też jako Kwadraty, Pola, Zagroda albo gra w kropki. Po hiszpańsku to często Timbiriche, po francusku Pipopipette, a po niemiecku Käsekästchen."],
   ],
   related: ["how-to-win-dots-and-boxes", "how-to-win-tic-tac-toe", "how-to-play-nine-mens-morris"],
 };

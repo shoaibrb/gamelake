@@ -5,7 +5,7 @@ export const fr: WordList = {
     "pomme", "banane", "ballon", "lit", "abeille", "cloche", "oiseau", "bateau", "livre", "pain", "pont", "bus", "gâteau", "voiture", "carotte",
     "chat", "chaise", "fromage", "nuage", "biscuit", "vache", "couronne", "tasse", "chien", "porte", "canard", "œuf", "œil", "poisson", "fleur",
     "fourchette", "fantôme", "chapeau", "cœur", "cheval", "maison", "glace", "clé", "cerf-volant", "échelle", "lampe", "feuille", "citron", "lune",
-    "souris", "champignon", "nez", "hibou", "poire", "crayon", "cochon", "pizza", "pluie", "arc-en-ciel", "bague", "fusée", "chaussette", "serpent",
+    "souris", "champignon", "nez", "hibou", "poire", "crayon", "pizza", "pluie", "arc-en-ciel", "bague", "fusée", "chaussette", "serpent",
     "bonhomme de neige", "cuillère", "étoile", "soleil", "table", "tente", "dent", "train", "arbre", "tortue", "parapluie", "fenêtre",
     "main", "pied", "chaussure", "horloge", "bougie", "ballon de baudruche", "panier", "boîte", "bouton", "cerise", "maïs", "tambour", "plume",
     "drapeau", "lunettes", "raisin", "guitare", "marteau", "igloo", "île", "sucette", "montagne", "orange", "citrouille", "robot", "sandwich",

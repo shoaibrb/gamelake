@@ -5,7 +5,7 @@ export const pl: WordList = {
     "jabłko", "banan", "piłka", "łóżko", "pszczoła", "dzwon", "ptak", "łódka", "książka", "chleb", "most", "autobus", "tort", "samochód", "marchewka",
     "kot", "krzesło", "ser", "chmura", "ciastko", "krowa", "korona", "kubek", "pies", "drzwi", "kaczka", "jajko", "oko", "ryba", "kwiat",
     "widelec", "duch", "kapelusz", "serce", "koń", "dom", "lody", "klucz", "latawiec", "drabina", "lampa", "liść", "cytryna", "księżyc",
-    "mysz", "grzyb", "nos", "sowa", "gruszka", "ołówek", "świnia", "pizza", "deszcz", "tęcza", "pierścionek", "rakieta", "skarpetka", "wąż",
+    "mysz", "grzyb", "nos", "sowa", "gruszka", "ołówek", "pizza", "deszcz", "tęcza", "pierścionek", "rakieta", "skarpetka", "wąż",
     "bałwan", "łyżka", "gwiazda", "słońce", "stół", "namiot", "ząb", "pociąg", "drzewo", "żółw", "parasol", "okno",
     "ręka", "stopa", "but", "zegar", "świeca", "balon", "koszyk", "pudełko", "guzik", "wiśnia", "kukurydza", "bęben", "pióro", "flaga",
     "okulary", "winogrona", "gitara", "młotek", "igloo", "wyspa", "lizak", "góra", "pomarańcza", "dynia", "robot", "kanapka", "szalik",

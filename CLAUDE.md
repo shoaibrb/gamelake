@@ -9,6 +9,11 @@ Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.
 guides, words, pictures), and does not target that audience (no Hebrew locale, no marketing there).** On maps and outlines that
 land is drawn as part of Palestine (merged into one shape): `scripts/flags/build.mjs` (`SKIP`, `mergeInto`) and
 `scripts/mapquiz/build.mjs`.
+**Content rule (Shoaib, 16 Nov 2026): no pigs or pork anywhere either**: no pig characters, avatars or art (Sparky the dragon was
+redrawn so it can't read as a pig), no pig/pork words in word lists, quizzes, crosswords, drawing words, lines or articles (pig, pork,
+bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 8 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
+are blanked to "###" in place (indexes and dailies stay put; `/home/claude/tools/nopig_ladder.py` fixed the puzzles that used them),
+Word Guess answers are swapped in place. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
 
 ## Geography games (Nov 2026)
 Flag Quiz (`src/games/flags/`): levels of 10 (8 to clear), kinds Flags / Capitals / Europe capitals (`kind`, data
@@ -324,7 +329,10 @@ so check that on the live site); phone swipe rows keep the 16 px page padding (`
 Own-frame games (Minesweeper, Sudoku, Word Search: `data-gl-frame`, `useFullFit`, sharing `minesweeper.module.css`) are centred
 below their top row in upright full screen (portrait rule in `globals.css`). Minesweeper: Dig/Flag are icon buttons
 (`.iconSwitch`) and there is no New game button (Play again or a mode starts a board).
-Phone tab bar (`TabBar.tsx`): Home / Together / Leaderboard / Me (Together replaced Daily on 16 Nov 2026, Shoaib approved the
+Desktop header (16 Nov 2026, Shoaib approved the mockup): Play together · Couples (pink pill; Christmas/New Year pills in season) ·
+Leaderboard · Me, each with the tab bar's icon (`.navItem`/`.navIcon`/`.navLabel`); Me shows your avatar in its frame (`HeaderMe`, loads
+Flair only for someone wearing one). No Games menu or Daily any more (Home's filters browse, the footer links the categories); under
+1100 px only the icons show. Phone tab bar (`TabBar.tsx`): Home / Together / Leaderboard / Me (Together replaced Daily on 16 Nov 2026, Shoaib approved the
 mockup). The Daily hub page and its URLs stay (SEO, push reminders) and stay reachable from Me's Today strip.
 
 ## Together (16 Nov 2026)

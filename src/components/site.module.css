@@ -56,7 +56,7 @@
 }
 .nav {
   display: flex;
-  gap: 20px;
+  gap: 6px;
   align-items: center;
   font-weight: 600;
   font-size: 15px;
@@ -64,6 +64,41 @@
 .nav a {
   color: var(--ink);
   text-decoration: none;
+}
+/* header items with the phone tab bar's icons (16 Nov 2026) */
+.nav .navItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  font-weight: 700;
+}
+.nav .navItem:hover {
+  background: var(--surface-raised);
+}
+.nav .navItem[aria-current="page"] {
+  background: var(--surface-raised);
+  color: var(--splash-text);
+}
+.navIcon {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Me with your avatar: the framed avatar shrunk to icon size */
+span.navIcon {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  margin: -6px 0;
+  align-items: center;
+  justify-content: center;
 }
 /* Couples link in the header (rose pill); hidden on narrower desktops, where the Games menu tile covers it */
 .nav .navCouples {
@@ -122,11 +157,19 @@
 :global(html[data-nye]) .nav .xmasOnly {
   display: none;
 }
+/* narrower desktops and tablets: icons only (the labels stay for screen readers) */
 @media (max-width: 1100px) {
-  .nav .navCouples,
-  :global(html[data-xmas]) .nav .xmasOnly,
-  :global(html[data-nye]) .nav .nyeOnly {
-    display: none;
+  .nav .navLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .nav .navItem,
+  .nav .navCouples {
+    padding: 9px;
   }
 }
 /* Header pop-up menus (HeaderMenu): Games and Language */
