@@ -25,7 +25,7 @@ export const parkourPath = (l: Locale) => localePath(l, `${parkourSegment[l]}/`)
 export const parkourAlternates = Object.fromEntries(locales.map((l) => [l, parkourPath(l)])) as Record<Locale, string>;
 
 /** The parkour games (games or variation pages, e.g. a Rooftop Scramble map), in order. */
-export const PARKOUR_IDS = ["rooftop"];
+export const PARKOUR_IDS = ["rooftop", "rooftop-neon"];
 /** More running, jumping and racing games under them. */
 export const PARKOUR_MORE = ["dinorun", "drift", "stickragdoll", "minigolf"];
 

@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { DROPS, THROWS, Race, Runner, Power } from "./engine";
 import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
 import { LOOKS, addCoins, buyOrWear, currentLook, item, owned, wallet, type Look, type LookKind } from "./looks";
-import { rooftopMusic, rrSfx } from "./audio";
+import { neonMusic, rooftopMusic, rrSfx } from "./audio";
 import { loadRunnerModel } from "./model";
 import { loadEnvTextures } from "./assets";
-import { World } from "./world";
+import { World, type MapId } from "./world";
 import { LookIcon } from "./LookIcons";
 import m from "./menu.module.css";
 import { useTable } from "../shared/useTable";
@@ -45,8 +45,14 @@ type Hud = {
   feed: { text: string; color: string; age: number }[]; throwAt: string | null; incoming: boolean; watching: string | null; reach: string | null; mate: string | null; pushedBy: string | null; counterT: number; grabbing: string | null; grabbedBy: string | null; breakTaps: number; team: number; turn: "L" | "R" | null; turnSet: boolean; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
 };
 
-export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
+export default function RooftopRush({ locale = "en", startMap }: { locale?: Locale; startMap?: MapId }) {
   const t = roofStrings[locale];
+  // the map (the look; the course and rules are the same): the variant page's, else the last one picked
+  const [map, setMapState] = useState<MapId>(() => {
+    if (startMap) return startMap;
+    try { return localStorage.getItem("gl-rooftop-map") === "neon" ? "neon" : "day"; } catch { return "day"; }
+  });
+  const setMap = (m: MapId) => { setMapState(m); try { localStorage.setItem("gl-rooftop-map", m); } catch { /* storage off */ } };
   /** A runner's name as shown: the engine calls you "You". */
   const nm = (n: string) => (n === "You" ? t.you : n);
   const [phase, setPhase] = useState<"menu" | "count" | "run" | "done">("menu");
@@ -82,6 +88,8 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
       client.current?.onMsg(m, performance.now());
     },
   });
+  /** The map behind the menu and lobby: the party's when you're in one, else yours. */
+  const roomMap: MapId = table.phase !== "idle" && table.view ? (table.view.options.map === "neon" ? "neon" : "day") : map;
   // ---- the show room behind the menu, the party lobby and the shop: the real scene, runners standing idle ----
   const [ready, setReady] = useState(false);
   useEffect(() => { Promise.all([loadRunnerModel(), loadEnvTextures()]).catch(() => {}).finally(() => setReady(true)); }, []);
@@ -141,11 +149,11 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     client.current = null;
     setOnline(false);
     world.current?.dispose();
-    world.current = new World(canvas.current!, r, 0, quality(), lookOf(lk));
+    world.current = new World(canvas.current!, r, 0, quality(), lookOf(lk), map);
     world.current.setSponsor(sponsorRef.current);
     setPhase("count");
     setCount(3);
-  }, [runners, duos]);
+  }, [runners, duos, map]);
 
   // online: the table started a round; build the same race here and follow it
   startOnline.current = (sn: LiveSnap) => {
@@ -163,7 +171,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     race.current = r;
     meIx.current = seat;
     world.current?.dispose();
-    world.current = new World(canvas.current!, r, seat, quality(), lookOf(lk));
+    world.current = new World(canvas.current!, r, seat, quality(), lookOf(lk), v?.options.map === "neon" ? "neon" : "day");
     world.current.setSponsor(sponsorRef.current);
     unlock();
     setOnline(true);
@@ -175,12 +183,12 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   // the show room: built when the menu shows, stepped every frame while it's up
   useEffect(() => {
     if (phase !== "menu" || !ready || !canvas.current) return;
-    if (!stage.current || world.current !== stage.current) {
+    if (!stage.current || world.current !== stage.current || stage.current.map !== roomMap) {
       world.current?.dispose();
       const r = new Race({ seed: 20261115, runners: 8, names: NAMES.slice(0, 8), colors: COLORS.slice(), youIndex: 0, duos: false });
       race.current = r;
       client.current = null;
-      const w = new World(canvas.current, r, 0, quality(), lookOf(currentLook()));
+      const w = new World(canvas.current, r, 0, quality(), lookOf(currentLook()), roomMap);
       w.setSponsor(sponsorRef.current);
       stage.current = w;
       world.current = w;
@@ -217,7 +225,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     };
     raf.current = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf.current);
-  }, [phase, ready]);
+  }, [phase, ready, roomMap]);
   // which layout (phones upright: everything stacks at the bottom)
   useEffect(() => {
     const el = wrap.current;
@@ -231,10 +239,11 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const [snd, setSnd] = useState({ sfx: false, music: false });
   useEffect(() => {
     setSnd({ sfx: !isMuted(), music: isMusicOn() });
-    setMusicTrack(rooftopMusic);
     requestMusic();
     return () => { setMusicTrack(null); releaseMusic(); };
   }, []);
+  const playMap = world.current && phase !== "menu" ? world.current.map : roomMap;
+  useEffect(() => { setMusicTrack(playMap === "neon" ? neonMusic : rooftopMusic); }, [playMap]);
 
   // countdown
   useEffect(() => {
@@ -493,6 +502,13 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
       <button type="button" className={duos ? m.on : ""} onClick={() => { setDuos(true); if (runners % 2) setRunners(runners + 1); }}>{t.duos}</button>
     </div>
   );
+  const mapSeg = (
+    <div className={m.seg} style={{ flex: 1 }}>
+      {(["day", "neon"] as const).map((k) => (
+        <button type="button" key={k} className={map === k ? m.on : ""} onClick={() => setMap(k)}>{t.maps[k]}</button>
+      ))}
+    </div>
+  );
   const numBtns = (ns: number[]) => ns.map((n) => (
     <button type="button" key={n} className={runners === n ? m.on : ""} onClick={() => setRunners(n)} aria-label={t.nRunners(n)} style={narrow ? { width: 40 } : undefined}>{n}</button>
   ));
@@ -639,12 +655,13 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                 <div className={m.phoneBottom}>
                   {problemNote}
                   {joinOpen && joinForm}
+                  <div className={m.row}>{mapSeg}</div>
                   <div className={m.row}>
                     {modeSeg}
                     <div className={m.nums} style={{ flex: "none" }}>{numBtns([4, 6, 8])}</div>
                   </div>
                   <div className={m.row}>
-                    {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos" })}>{t.friends}</button>}
+                    {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos", map })}>{t.friends}</button>}
                     <button type="button" className={`${m.btn} ${m.play}`} style={{ flex: 1.5 }} onClick={start}>{t.play}</button>
                   </div>
                   {table.available && !joinOpen && <button type="button" className={m.link} onClick={() => setJoinOpen(true)}>{t.haveCode} <u>{t.join}</u></button>}
@@ -652,6 +669,8 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
               ) : (
                 <>
                   <div className={m.bl}>
+                    <div className={m.lbl}>{t.map}</div>
+                    {mapSeg}
                     <div className={m.lbl}>{t.mode}</div>
                     {modeSeg}
                     <div className={m.lbl}>{t.runners}</div>
@@ -660,7 +679,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                   <div className={m.br}>
                     {problemNote}
                     {table.available && (joinOpen ? joinForm : <button type="button" className={m.link} onClick={() => setJoinOpen(true)}>{t.haveCode} <u>{t.join}</u></button>)}
-                    {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos" })}>{t.playFriends}</button>}
+                    {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos", map })}>{t.playFriends}</button>}
                     <button type="button" className={`${m.btn} ${m.play}`} onClick={start}>{t.play}</button>
                   </div>
                 </>
@@ -753,6 +772,13 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                         {(["duos", "solo"] as const).map((md) => (
                           <button type="button" key={md} className={(v.options.mode ?? "duos") === md ? m.on : ""} disabled={!host || v.status === "playing"} onClick={() => table.setOptions({ mode: md })}>
                             {md === "duos" ? t.duos : t.solo}
+                          </button>
+                        ))}
+                      </div>
+                      <div className={m.seg}>
+                        {(["day", "neon"] as const).map((k) => (
+                          <button type="button" key={k} className={(v.options.map ?? "day") === k ? m.on : ""} disabled={!host || v.status === "playing"} onClick={() => table.setOptions({ map: k })}>
+                            {t.maps[k]}
                           </button>
                         ))}
                       </div>

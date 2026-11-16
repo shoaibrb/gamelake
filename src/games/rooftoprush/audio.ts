@@ -216,3 +216,36 @@ export const rooftopMusic: MusicTrack = {
     return len;
   },
 };
+
+// Neon District: dark synthwave in A minor (Am F C G), four on the floor, a gated saw pad and a running arpeggio
+const NEON_PROG = [
+  [110, [220, 261.63, 329.63]],
+  [87.31, [174.61, 220, 261.63]],
+  [130.81, [261.63, 329.63, 392]],
+  [98, [196, 246.94, 293.66]],
+] as const;
+export const neonMusic: MusicTrack = {
+  gain: 0.5,
+  play(a, t, out, bar, intensity) {
+    const bpm = 112 + intensity * 14;
+    const beat = 60 / bpm;
+    const [root, chord] = NEON_PROG[bar % NEON_PROG.length];
+    const d = { a, out };
+    const at = (k: number) => t + k * beat - a.currentTime;
+    for (let k = 0; k < 4; k++) {
+      // four on the floor, a clap on 2 and 4, open hats on the offbeats
+      osc({ f: 110, to: 40, dur: 0.22, type: "sine", vol: 0.3, delay: at(k) }, d);
+      if (k % 2 === 1) hiss({ dur: 0.16, f: 1500, q: 0.7, vol: 0.12, delay: at(k) }, d);
+      hiss({ dur: 0.08, f: 8000, q: 1, type: "highpass", vol: 0.025, delay: at(k + 0.5) }, d);
+      if (intensity > 0.45) for (let h = 0; h < 4; h++) hiss({ dur: 0.025, f: 10000, q: 1, type: "highpass", vol: 0.015, delay: at(k + h / 4) }, d);
+    }
+    // driving eighth-note bass
+    for (let k = 0; k < 8; k++) osc({ f: root / 2 * (k % 4 === 3 ? 2 : 1), dur: beat * 0.42, type: "sawtooth", vol: 0.05, lp: 380 + intensity * 260, delay: at(k / 2) }, d);
+    // gated pad: the chord chopped into sixteenths
+    for (let k = 0; k < 16; k++) if (k % 4 !== 3) for (const f of chord) osc({ f, dur: beat * 0.2, type: "sawtooth", vol: 0.009, lp: 1400, delay: at(k / 4) }, d);
+    // the arpeggio, up and down the chord an octave up
+    const arp = [chord[0], chord[1], chord[2], chord[1] * 2, chord[2], chord[1], chord[0] * 2, chord[2]];
+    if (bar % 4 >= 1 || intensity > 0.5) arp.forEach((f, k) => osc({ f: f * 2, dur: beat * 0.22, type: "square", vol: 0.018, lp: 2600, delay: at(k / 2) }, d));
+    return beat * 4;
+  },
+};

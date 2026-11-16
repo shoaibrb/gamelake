@@ -98,6 +98,9 @@ export type RoofStrings = {
   change: string;
   looksCoins: (n: number) => string;
   ord: (n: number) => string;
+  /** Map picker: its label and the two maps. */
+  map: string;
+  maps: { day: string; neon: string };
   /** Shop item names, by item id. */
   items: Record<string, string>;
 };
@@ -106,6 +109,7 @@ const enOrd = (n: number) => n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10
 
 export const roofStrings: Record<Locale, RoofStrings> = {
   en: {
+    map: "Map", maps: { day: "City Rooftops", neon: "Neon District" },
     you: "You", hops: "Hops", runner: "Runner", looks: "Looks", solo: "Solo", duos: "Duos", mode: "Mode", runners: "Runners",
     nRunners: (n) => `${n} runners`, play: "▶ PLAY", friends: "Friends", playFriends: "Play with friends", haveCode: "Have a party code?", join: "Join",
     partyCode: "Party code", full: "That party is full or already running.", gone: "That party has ended.", offline: "Online play isn't available right now.",
@@ -133,6 +137,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     },
   },
   es: {
+    map: "Mapa", maps: { day: "Tejados de la ciudad", neon: "Distrito Neón" },
     you: "Tú", hops: "Hops", runner: "Corredor", looks: "Estilos", solo: "Solo", duos: "Dúos", mode: "Modo", runners: "Corredores",
     nRunners: (n) => `${n} corredores`, play: "▶ JUGAR", friends: "Amigos", playFriends: "Jugar con amigos", haveCode: "¿Tienes un código de grupo?", join: "Unirse",
     partyCode: "Código de grupo", full: "Ese grupo está lleno o ya está jugando.", gone: "Ese grupo ya terminó.", offline: "El juego online no está disponible ahora.",
@@ -160,6 +165,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     },
   },
   pt: {
+    map: "Mapa", maps: { day: "Telhados da cidade", neon: "Distrito Neon" },
     you: "Você", hops: "Hops", runner: "Corredor", looks: "Visual", solo: "Solo", duos: "Duplas", mode: "Modo", runners: "Corredores",
     nRunners: (n) => `${n} corredores`, play: "▶ JOGAR", friends: "Amigos", playFriends: "Jogar com amigos", haveCode: "Tem um código de grupo?", join: "Entrar",
     partyCode: "Código do grupo", full: "Esse grupo está cheio ou já começou.", gone: "Esse grupo já acabou.", offline: "O jogo online não está disponível agora.",
@@ -187,6 +193,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     },
   },
   tr: {
+    map: "Harita", maps: { day: "Şehir çatıları", neon: "Neon Bölgesi" },
     you: "Sen", hops: "Hops", runner: "Koşucu", looks: "Görünüm", solo: "Tek", duos: "İkili", mode: "Mod", runners: "Koşucu",
     nRunners: (n) => `${n} koşucu`, play: "▶ OYNA", friends: "Arkadaşlar", playFriends: "Arkadaşlarla oyna", haveCode: "Parti kodun mu var?", join: "Katıl",
     partyCode: "Parti kodu", full: "Bu parti dolu ya da başladı.", gone: "Bu parti bitti.", offline: "Çevrimiçi oyun şu an kullanılamıyor.",
@@ -214,6 +221,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     },
   },
   fr: {
+    map: "Carte", maps: { day: "Toits de la ville", neon: "Quartier Néon" },
     you: "Toi", hops: "Hops", runner: "Coureur", looks: "Looks", solo: "Solo", duos: "Duos", mode: "Mode", runners: "Coureurs",
     nRunners: (n) => `${n} coureurs`, play: "▶ JOUER", friends: "Amis", playFriends: "Jouer avec des amis", haveCode: "Tu as un code de groupe ?", join: "Rejoindre",
     partyCode: "Code du groupe", full: "Ce groupe est complet ou déjà en course.", gone: "Ce groupe est terminé.", offline: "Le jeu en ligne n'est pas disponible pour l'instant.",
@@ -241,6 +249,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     },
   },
   de: {
+    map: "Karte", maps: { day: "Stadtdächer", neon: "Neon-Viertel" },
     you: "Du", hops: "Hops", runner: "Läufer", looks: "Looks", solo: "Solo", duos: "Duos", mode: "Modus", runners: "Läufer",
     nRunners: (n) => `${n} Läufer`, play: "▶ SPIELEN", friends: "Freunde", playFriends: "Mit Freunden spielen", haveCode: "Hast du einen Partycode?", join: "Beitreten",
     partyCode: "Partycode", full: "Diese Party ist voll oder läuft schon.", gone: "Diese Party ist vorbei.", offline: "Online-Spiel ist gerade nicht verfügbar.",
@@ -268,6 +277,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     },
   },
   it: {
+    map: "Mappa", maps: { day: "Tetti della città", neon: "Quartiere Neon" },
     you: "Tu", hops: "Hops", runner: "Corridore", looks: "Look", solo: "Singolo", duos: "Coppie", mode: "Modalità", runners: "Corridori",
     nRunners: (n) => `${n} corridori`, play: "▶ GIOCA", friends: "Amici", playFriends: "Gioca con gli amici", haveCode: "Hai un codice del gruppo?", join: "Entra",
     partyCode: "Codice del gruppo", full: "Quel gruppo è pieno o sta già giocando.", gone: "Quel gruppo è finito.", offline: "Il gioco online non è disponibile ora.",
@@ -295,6 +305,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     },
   },
   pl: {
+    map: "Mapa", maps: { day: "Dachy miasta", neon: "Dzielnica Neonów" },
     you: "Ty", hops: "Hops", runner: "Biegacz", looks: "Wygląd", solo: "Solo", duos: "Duety", mode: "Tryb", runners: "Biegacze",
     nRunners: (n) => `Biegacze: ${n}`, play: "▶ GRAJ", friends: "Znajomi", playFriends: "Graj ze znajomymi", haveCode: "Masz kod drużyny?", join: "Dołącz",
     partyCode: "Kod drużyny", full: "Ta drużyna jest pełna albo już gra.", gone: "Ta drużyna już się skończyła.", offline: "Gra online jest teraz niedostępna.",
