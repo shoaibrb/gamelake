@@ -38,6 +38,16 @@ type S = {
   waiting: string;
   volume: string;
   lanes: [string, string, string];
+  melody: string;
+  drums: string;
+  great: string;
+  good: string;
+  getReady: string;
+  complete: string;
+  newBest: string;
+  score: string;
+  accuracy: string;
+  best: string;
 };
 
 const en: S = {
@@ -78,6 +88,16 @@ const en: S = {
   waiting: "Get ready…",
   volume: "Song volume",
   lanes: ["Left", "Middle", "Right"],
+  melody: "Melody",
+  drums: "Drums",
+  great: "Great",
+  good: "Good",
+  getReady: "Get ready",
+  complete: "Song complete",
+  newBest: "New best!",
+  score: "Score",
+  accuracy: "Accuracy",
+  best: "Best",
 };
 
 const es: S = {
@@ -118,6 +138,16 @@ const es: S = {
   waiting: "Preparados…",
   volume: "Volumen de la canción",
   lanes: ["Izquierda", "Centro", "Derecha"],
+  melody: "Melodía",
+  drums: "Batería",
+  great: "Genial",
+  good: "Bien",
+  getReady: "Preparados",
+  complete: "Canción completada",
+  newBest: "¡Nuevo récord!",
+  score: "Puntos",
+  accuracy: "Precisión",
+  best: "Mejor",
 };
 
 const pt: S = {
@@ -158,6 +188,16 @@ const pt: S = {
   waiting: "Preparem-se…",
   volume: "Volume da música",
   lanes: ["Esquerda", "Meio", "Direita"],
+  melody: "Melodia",
+  drums: "Bateria",
+  great: "Ótimo",
+  good: "Bom",
+  getReady: "Preparem-se",
+  complete: "Música completa",
+  newBest: "Novo recorde!",
+  score: "Pontos",
+  accuracy: "Precisão",
+  best: "Melhor",
 };
 
 const tr: S = {
@@ -198,6 +238,16 @@ const tr: S = {
   waiting: "Hazır olun…",
   volume: "Şarkı sesi",
   lanes: ["Sol", "Orta", "Sağ"],
+  melody: "Melodi",
+  drums: "Davul",
+  great: "Harika",
+  good: "İyi",
+  getReady: "Hazır olun",
+  complete: "Şarkı bitti",
+  newBest: "Yeni rekor!",
+  score: "Puan",
+  accuracy: "İsabet",
+  best: "En iyi",
 };
 
 const fr: S = {
@@ -238,6 +288,16 @@ const fr: S = {
   waiting: "Prêts…",
   volume: "Volume du morceau",
   lanes: ["Gauche", "Milieu", "Droite"],
+  melody: "Mélodie",
+  drums: "Batterie",
+  great: "Super",
+  good: "Bien",
+  getReady: "Prêts ?",
+  complete: "Morceau terminé",
+  newBest: "Nouveau record !",
+  score: "Score",
+  accuracy: "Précision",
+  best: "Record",
 };
 
 const de: S = {
@@ -278,6 +338,16 @@ const de: S = {
   waiting: "Macht euch bereit…",
   volume: "Song-Lautstärke",
   lanes: ["Links", "Mitte", "Rechts"],
+  melody: "Melodie",
+  drums: "Schlagzeug",
+  great: "Super",
+  good: "Gut",
+  getReady: "Macht euch bereit",
+  complete: "Song geschafft",
+  newBest: "Neuer Rekord!",
+  score: "Punkte",
+  accuracy: "Genauigkeit",
+  best: "Bestwert",
 };
 
 const pl: S = {
@@ -318,6 +388,16 @@ const pl: S = {
   waiting: "Przygotujcie się…",
   volume: "Głośność piosenki",
   lanes: ["Lewo", "Środek", "Prawo"],
+  melody: "Melodia",
+  drums: "Perkusja",
+  great: "Świetnie",
+  good: "Dobrze",
+  getReady: "Przygotujcie się",
+  complete: "Piosenka zagrana",
+  newBest: "Nowy rekord!",
+  score: "Wynik",
+  accuracy: "Celność",
+  best: "Najlepszy",
 };
 
 const it: S = {
@@ -358,6 +438,16 @@ const it: S = {
   waiting: "Pronti…",
   volume: "Volume della canzone",
   lanes: ["Sinistra", "Centro", "Destra"],
+  melody: "Melodia",
+  drums: "Batteria",
+  great: "Ottimo",
+  good: "Buono",
+  getReady: "Pronti",
+  complete: "Brano completato",
+  newBest: "Nuovo record!",
+  score: "Punti",
+  accuracy: "Precisione",
+  best: "Record",
 };
 
 const nl: S = {
@@ -398,6 +488,16 @@ const nl: S = {
   waiting: "Maak je klaar…",
   volume: "Volume van het liedje",
   lanes: ["Links", "Midden", "Rechts"],
+  melody: "Melodie",
+  drums: "Drums",
+  great: "Super",
+  good: "Goed",
+  getReady: "Maak je klaar",
+  complete: "Nummer gespeeld",
+  newBest: "Nieuw record!",
+  score: "Score",
+  accuracy: "Nauwkeurigheid",
+  best: "Beste",
 };
 
 const sv: S = {
@@ -438,6 +538,16 @@ const sv: S = {
   waiting: "Gör er redo…",
   volume: "Låtvolym",
   lanes: ["Vänster", "Mitten", "Höger"],
+  melody: "Melodi",
+  drums: "Trummor",
+  great: "Toppen",
+  good: "Bra",
+  getReady: "Gör er redo",
+  complete: "Låten klar",
+  newBest: "Nytt rekord!",
+  score: "Poäng",
+  accuracy: "Träffsäkerhet",
+  best: "Bäst",
 };
 
 const ALL: Record<Locale, S> = { en, es, pt, tr, fr, de, pl, it, nl, sv };

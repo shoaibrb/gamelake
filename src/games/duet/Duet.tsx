@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
@@ -15,7 +16,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useVelvet, velvetCss, velvetTrackOf } from "../shared/velvet/Velvet";
 import { playSong, songTime, type Band } from "./audio";
 import { accuracy, grade, newPlay, press, remote, starsOf, tick, type Grade, type Judge, type Play, type Stats } from "./engine";
-import { BANDS, BLUE, drawBand, drawBandThumb, drawHighways, drawMeter, drawStage, layout, PINK, setWords, type BandId, type Fx } from "./draw";
+import { BANDS, BLUE, drawBand, drawBandThumb, drawHighways, drawStage, GOLD, layout, PINK, setWords, type BandId, type Fx } from "./draw";
 import { DIFFS, J_CODE, J_OF, LIVE_HZ, type DuSnap } from "./live";
 import { chartOf, SONGS, type Diff } from "./songs";
 import { duetStrings } from "./strings";
@@ -77,7 +78,7 @@ export function Duet({ locale }: { locale: Locale }) {
   const [band, setBand] = useState<BandId>("turtles");
   const [recs, setRecs] = useState<Record<string, Rec>>({});
   const [result, setResult] = useState<Result | null>(null);
-  const [hud, setHud] = useState({ score: 0, left: 0 });
+  const [hud, setHud] = useState({ s0: 0, s1: 0, c0: 0, c1: 0, harm: 0, dbl: false, prog: 0, left: 0, ready: -1 });
   const [coarse, setCoarse] = useState(false);
   const [mood, setMood] = useState<Mood>("happy");
   const [quip, setQuip] = useState(x.hopsStart);
@@ -86,6 +87,8 @@ export function Duet({ locale }: { locale: Locale }) {
   const [vol, setVol] = useState(1);
   const particles = useRef<ParticlesHandle>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const hudRef = useRef<HTMLDivElement>(null);
+  const fsMine = useRef(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const playRef = useRef<Play | null>(null);
   const bandRef = useRef<Band | null>(null);
@@ -139,8 +142,17 @@ export function Duet({ locale }: { locale: Locale }) {
   const begin = useCallback(
     (i: number, d: Diff, startAt?: number, seat?: number) => {
       unlock();
-      // a music game plays on the whole screen
-      window.dispatchEvent(new Event("gl-want-full"));
+      // a music game plays on the whole screen: the browser's own full screen (from a click; online it may be refused,
+      // the stage still covers the page)
+      try {
+        const el = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => void };
+        if (!document.fullscreenElement) {
+          if (el.requestFullscreen) void el.requestFullscreen({ navigationUI: "hide" }).then(() => (fsMine.current = true)).catch(() => {});
+          else el.webkitRequestFullscreen?.();
+        }
+      } catch {
+        /* not supported */
+      }
       bandRef.current?.stop();
       setMusicTrack(null);
       const song = SONGS[i];
@@ -148,7 +160,7 @@ export function Duet({ locale }: { locale: Locale }) {
       playRef.current = newPlay(chart.notes, 60 / song.bpm, seat === undefined ? [true, true] : [seat === 0, seat === 1]);
       lenRef.current = chart.length;
       // your part plays only when you hit it; online the partner's part plays by itself here
-      const b = playSong(song, 2.6, vol, startAt, undefined, { notes: chart.notes, auto: seat === undefined ? [false, false] : [seat !== 0, seat !== 1] });
+      const b = playSong(song, 3.6, vol, startAt, undefined, { notes: chart.notes, auto: seat === undefined ? [false, false] : [seat !== 0, seat !== 1] });
       bandRef.current = b;
       fx.current = [];
       setSongIdx(i);
@@ -157,7 +169,7 @@ export function Duet({ locale }: { locale: Locale }) {
       setScreen("play");
       setLesson(null);
       say("happy", x.hopsStart);
-      setHud({ score: 0, left: chart.length });
+      setHud({ s0: 0, s1: 0, c0: 0, c1: 0, harm: 0, dbl: false, prog: 0, left: Math.ceil(chart.length), ready: 0 });
     },
     [say, vol, x],
   );
@@ -254,7 +266,7 @@ export function Duet({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (!online) return;
     stopSong();
-    setScreen("play");
+    setScreen("songs");
     playRef.current = null;
     net.current.gen = 0;
   }, [online, stopSong]);
@@ -307,13 +319,19 @@ export function Duet({ locale }: { locale: Locale }) {
     };
   }, [screen, hit]);
 
+  // the stage covers the whole screen: no page scrolling under it; leaving it leaves the browser's full screen we asked for
+  const stageOpen = screen === "play" || screen === "results";
   useEffect(() => {
-    const html = document.documentElement;
-    if (screen === "play") html.setAttribute("data-duet-play", "");
-    else html.removeAttribute("data-duet-play");
-    window.dispatchEvent(new Event("gl-relayout"));
-    return () => html.removeAttribute("data-duet-play");
-  }, [screen]);
+    if (!stageOpen) return;
+    const body = document.body;
+    const was = body.style.overflow;
+    body.style.overflow = "hidden";
+    return () => {
+      body.style.overflow = was;
+      if (fsMine.current && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      fsMine.current = false;
+    };
+  }, [stageOpen]);
 
   /* ---------------- the loop ---------------- */
   useEffect(() => {
@@ -346,7 +364,7 @@ export function Duet({ locale }: { locale: Locale }) {
       const w = cv.width / dpr;
       const h = cv.height / dpr;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const L = layout(w, h);
+      const L = layout(w, h, hudRef.current?.offsetHeight ?? 0);
       const t = b && pl ? songTime(b) : -9;
       const beat = pl ? t / pl.spb : 0;
       const dbl = !!pl && t < pl.dbl;
@@ -368,14 +386,6 @@ export function Duet({ locale }: { locale: Locale }) {
       fx.current = fx.current.filter((f) => wall - f.at < 700);
       const keys: [string[], string[]] = coarse ? [["", "", ""], ["", "", ""]] : modeRef.current === "online" ? (net.current.me === 0 ? [["A", "S", "D"], ["", "", ""]] : [["", "", ""], ["J", "K", "L"]]) : [["A", "S", "D"], ["J", "K", "L"]];
       drawHighways(c, L, pl, t, diff, held.current, keys, fx.current, wall);
-      drawMeter(c, L, pl.harmony, dbl ? pl.dbl - t : 0, x.harmony, x.duetMode, [pl.stats[0].combo, pl.stats[1].combo]);
-      if (t < 0) {
-        c.fillStyle = "#fff";
-        c.font = `900 ${Math.round(Math.min(64, w / 8))}px Figtree, system-ui, sans-serif`;
-        c.textAlign = "center";
-        c.textBaseline = "middle";
-        c.fillText(t > -pl.spb * 4 ? String(Math.ceil(-t / pl.spb)) : x.waiting, w / 2, L.narrow ? L.h * 0.12 : h * 0.24);
-      }
       // online: report what this device judged
       if (modeRef.current === "online") {
         const n = net.current;
@@ -388,20 +398,25 @@ export function Duet({ locale }: { locale: Locale }) {
           if (end && !sentEnd) sentEnd = true;
         }
       } else if (t > lenRef.current + 1.2) finishRef.current();
-      if (wall - hudAt > 150) {
+      if (wall - hudAt > 100) {
         hudAt = wall;
-        const sc = pl.stats[0].score + pl.stats[1].score;
-        const left = Math.max(0, Math.ceil(lenRef.current - t));
-        setHud((o) => (o.score === sc && o.left === left ? o : { score: sc, left }));
+        const st = pl.stats;
+        const next = {
+          s0: st[0].score,
+          s1: st[1].score,
+          c0: st[0].combo,
+          c1: st[1].combo,
+          harm: Math.round(pl.harmony * 50) / 50,
+          dbl,
+          prog: Math.round(Math.max(0, Math.min(1, t / lenRef.current)) * 200) / 200,
+          left: Math.max(0, Math.ceil(lenRef.current - Math.max(0, t))),
+          // the get-ready card: 0 = "get ready", 1–4 = the count-in, -1 = gone
+          ready: t >= 0 ? -1 : t > -pl.spb * 4 ? Math.ceil(-t / pl.spb) : 0,
+        };
+        setHud((o) => (Object.keys(next).every((k) => o[k as keyof typeof o] === next[k as keyof typeof next]) ? o : next));
       }
     };
     raf = requestAnimationFrame(frame);
-    // bring the whole stage and the pads into view: the hit line must be on screen
-    if (!document.documentElement.classList.contains("gl-full")) {
-      const play = stage.parentElement;
-      const r = play?.getBoundingClientRect();
-      if (play && r && (r.bottom > window.innerHeight - 90 || r.top < 0)) play.scrollIntoView({ block: r.height > window.innerHeight ? "start" : "end", behavior: "smooth" });
-    }
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -435,65 +450,131 @@ export function Duet({ locale }: { locale: Locale }) {
   };
 
   const names = x.who[BANDS.indexOf(band)];
-  const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
-  const starsTxt = (n: number) => "★★★".slice(0, n) + "☆☆☆".slice(0, 3 - n);
+  const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.round(sec) % 60).padStart(2, "0")}`;
+  const lengths = useMemo(() => SONGS.map((so) => chartOf(so, "easy").length), []);
+  const Stars = ({ n, big }: { n: number; big?: boolean }) => (
+    <span className={big ? `${s.stars} ${s.starsBig}` : s.stars} aria-label={`${n}/3`}>
+      {[0, 1, 2].map((i) => (
+        <i key={i} data-on={i < n ? "" : undefined}>
+          ★
+        </i>
+      ))}
+    </span>
+  );
+  const rec = recs[sp.id];
+  const keysOf = (p: 0 | 1) => (coarse ? null : p ? ["J", "K", "L"] : ["A", "S", "D"]);
 
+  /* ---------------- before a song: the setlist ---------------- */
   const songsScreen = (
     <div className={s.songs}>
-      <div className={s.list}>
-        <span className={s.kick}>{x.setlist}</span>
-        {SONGS.map((so, i) => {
-          const ok = open(i);
-          const r = recs[so.id];
-          return (
-            <button key={so.id} type="button" className={`${s.song} ${i === songIdx ? s.on : ""}`} disabled={!ok} title={ok ? undefined : x.locked} onClick={() => setSongIdx(i)}>
-              <span className={s.art} style={{ background: `${so.col}33`, borderColor: so.col }}>
-                {so.art}
-              </span>
-              <span className={s.songTxt}>
-                <b>{x.songNames[i]}</b>
-                <i>
-                  {x.styles[i]} · {so.bpm} BPM
-                </i>
-              </span>
-              <span className={s.stars}>{ok ? starsTxt(r?.stars ?? 0) : "🔒"}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div className={s.pick}>
-        <span className={s.kick}>
-          {x.songs} {songIdx + 1}/12 · {x.original}
-        </span>
-        <h2 className={s.big}>{x.songNames[songIdx]}</h2>
-        <div className={s.bandPic}>
-          <BandPic band={band} />
+      <section className={s.hero} style={{ ["--sc" as string]: sp.col } as CSSProperties}>
+        <div className={s.cover} aria-hidden="true">
+          <span className={s.disc} />
+          <span className={s.coverArt}>{sp.art}</span>
+          <span className={s.coverNum}>{String(songIdx + 1).padStart(2, "0")}</span>
         </div>
-        <div>
-          <span className={s.kick}>{x.difficulty}</span>
-          <div className={s.seg}>
-            {DIFFS.map((d) => (
-              <button key={d} type="button" aria-pressed={diff === d} onClick={() => pickDiff(d)}>
-                {x.diffs[d]}
-              </button>
-            ))}
+        <div className={s.heroText}>
+          <span className={s.kick}>
+            {x.original} · {songIdx + 1}/12
+          </span>
+          <h2 className={s.big}>{x.songNames[songIdx]}</h2>
+          <div className={s.meta}>
+            <span>{x.styles[songIdx]}</span>
+            <span>{sp.bpm} BPM</span>
+            <span>{fmt(lengths[songIdx])}</span>
+          </div>
+          <div className={s.bestRow}>
+            <Stars n={rec?.stars ?? 0} />
+            {rec && (
+              <span className={s.bestChip}>
+                {x.best} {rec.grade} · {rec.score.toLocaleString(locale)}
+              </span>
+            )}
           </div>
         </div>
-        <div>
-          <span className={s.kick}>{x.band}</span>
-          <div className={s.seg}>
-            {BANDS.map((b, i) => (
-              <button key={b} type="button" aria-pressed={band === b} onClick={() => pickBand(b)}>
-                {["🐢", "🐰", "🧂"][i]} {x.bands[i]}
-              </button>
+        <div className={s.opts}>
+          <div className={s.optRow}>
+            <span className={s.kick}>{x.difficulty}</span>
+            <div className={s.seg} role="group" aria-label={x.difficulty}>
+              {DIFFS.map((d, i) => (
+                <button key={d} type="button" aria-pressed={diff === d} onClick={() => pickDiff(d)}>
+                  <span className={s.dots} aria-hidden="true">
+                    {[0, 1, 2].map((k) => (
+                      <i key={k} data-on={k <= i ? "" : undefined} />
+                    ))}
+                  </span>
+                  {x.diffs[d]}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className={s.optRow}>
+            <span className={s.kick}>{x.band}</span>
+            <div className={s.bands} role="group" aria-label={x.band}>
+              {BANDS.map((b, i) => (
+                <button key={b} type="button" aria-pressed={band === b} onClick={() => pickBand(b)}>
+                  <BandPic band={b} />
+                  <span>{x.bands[i]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className={s.parts}>
+            {[0, 1].map((k) => (
+              <div key={k} className={s.part} style={{ ["--pc" as string]: k ? BLUE.core : PINK.core } as CSSProperties}>
+                <b>{names[k]}</b>
+                <span>{k ? x.drums : x.melody}</span>
+                {keysOf(k as 0 | 1) && (
+                  <span className={s.keyRow}>
+                    {keysOf(k as 0 | 1)!.map((key) => (
+                      <kbd key={key}>{locale === "fr" && key === "A" ? "Q" : key}</kbd>
+                    ))}
+                  </span>
+                )}
+              </div>
             ))}
           </div>
+          <button type="button" className={s.go} disabled={!open(songIdx)} onClick={() => begin(songIdx, diff)}>
+            <span aria-hidden="true">▶</span> {x.playTogether}
+          </button>
         </div>
-        <button type="button" className={s.go} disabled={!open(songIdx)} onClick={() => begin(songIdx, diff)}>
-          ▶ {x.playTogether}
-        </button>
-        <p className={s.keys}>{x.keysDuo}</p>
-      </div>
+      </section>
+      <section className={s.list} aria-label={x.setlist}>
+        <div className={s.listHead}>
+          <span className={s.kick}>{x.setlist}</span>
+          <span className={s.total}>★ {totalStars}/36</span>
+        </div>
+        <ol className={s.tracks}>
+          {SONGS.map((so, i) => {
+            const ok = open(i);
+            const r = recs[so.id];
+            return (
+              <li key={so.id}>
+                <button type="button" className={s.track} data-on={i === songIdx ? "" : undefined} disabled={!ok} title={ok ? undefined : x.locked} onClick={() => setSongIdx(i)} style={{ ["--sc" as string]: so.col } as CSSProperties}>
+                  <span className={s.num}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={s.art}>{so.art}</span>
+                  <span className={s.songTxt}>
+                    <b>{x.songNames[i]}</b>
+                    <i>
+                      {x.styles[i]} · {so.bpm} BPM
+                    </i>
+                  </span>
+                  <span className={s.trackEnd}>{ok ? r ? <span className={s.gradeChip}>{r.grade}</span> : <Stars n={0} /> : <span aria-hidden="true">🔒</span>}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    </div>
+  );
+
+  /* online, before the first song: a poster under the table card */
+  const poster = (
+    <div className={s.poster}>
+      <BandPic band={band} />
+      <h2 className={s.big}>{x.game}</h2>
+      <p>{x.onlineIntro}</p>
     </div>
   );
 
@@ -503,7 +584,7 @@ export function Duet({ locale }: { locale: Locale }) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     e.preventDefault();
     const r = e.currentTarget.getBoundingClientRect();
-    const L = layout(r.width, r.height);
+    const L = layout(r.width, r.height, hudRef.current?.offsetHeight ?? 0);
     const x = e.clientX - r.left;
     let k = 0;
     let bestD = Infinity;
@@ -528,100 +609,202 @@ export function Duet({ locale }: { locale: Locale }) {
     release(t[0], t[1]);
   };
 
-  const playScreen = (
-    <div className={s.play}>
-      <div className={s.hud}>
-        <span className={s.chip}>
-          ♪ {x.songNames[songIdx]} · {x.diffs[diff]}
-        </span>
-        <span className={s.gap} />
-        {online && playRef.current && <span className={s.chip}>{x.youAre(names[me])}</span>}
-        <span className={`${s.chip} ${s.score}`}>{hud.score.toLocaleString(locale)}</span>
-        <span className={s.chip}>{fmt(hud.left)}</span>
-        <button type="button" className={s.hudBtn} aria-label={x.volume} aria-pressed={vol > 0} onClick={() => {
-          const v = vol > 0 ? 0 : 1;
-          setVol(v);
-          bandRef.current?.setVolume(v);
-        }}>
-          {vol > 0 ? "🔊" : "🔇"}
-        </button>
-        {!online && (
-          <button type="button" className={s.hudBtn} aria-label={x.quit} onClick={quit}>
-            ✕
-          </button>
-        )}
-      </div>
-      <div className={s.stage} ref={stageRef}>
-        <canvas
-          ref={canvasRef}
-          className={s.canvas}
-          onPointerDown={onTouch}
-          onPointerUp={offTouch}
-          onPointerCancel={offTouch}
-          onContextMenu={(e) => e.preventDefault()}
-        />
+  /* ---------------- the stage: the whole screen ---------------- */
+  const player = (k: 0 | 1) => (
+    <div className={s.pl} data-side={k ? "r" : "l"} style={{ ["--pc" as string]: k ? BLUE.core : PINK.core } as CSSProperties}>
+      <span className={s.plName}>
+        <b>{names[k]}</b>
+        <i>
+          {online && me === k ? x.youAre(names[k]) : k ? x.drums : x.melody}
+        </i>
+      </span>
+      <span className={s.plScore}>{(k ? hud.s1 : hud.s0).toLocaleString(locale)}</span>
+      <span className={s.plCombo} data-hot={(k ? hud.c1 : hud.c0) >= 10 ? "" : undefined}>
+        ×{k ? hud.c1 : hud.c0}
+      </span>
+    </div>
+  );
+  const exitStage = () => {
+    if (online) {
+      stopSong();
+      playRef.current = null;
+      setScreen("songs");
+    } else quit();
+  };
+  const Ring = ({ v, col }: { v: number; col: string }) => (
+    <span className={s.ring} style={{ ["--v" as string]: `${Math.round(v * 100)}`, ["--pc" as string]: col } as CSSProperties}>
+      <b>{Math.round(v * 100)}%</b>
+    </span>
+  );
+  const resultsCard = result && (
+    <div className={s.res}>
+      <div className={s.resCard}>
+        <header className={s.resHead}>
+          <span className={s.kick}>
+            {x.complete} · {x.diffs[diff]}
+          </span>
+          <h2 className={s.big}>{x.songNames[songIdx]}</h2>
+        </header>
+        <div className={s.resGrid}>
+          {[0, 1].map((k) => {
+            const st = result.stats[k];
+            const tot = Math.max(1, st.perfect + st.great + st.good + st.miss);
+            const rows: [string, number, string][] = [
+              [x.perfect, st.perfect, GOLD],
+              [x.great, st.great, k ? BLUE.core : PINK.core],
+              [x.good, st.good, k ? "#9fd0ff" : "#ffb3cd"],
+              [x.miss, st.miss, "#8a7fa3"],
+            ];
+            return (
+              <div key={k} className={s.who} data-side={k ? "r" : "l"} style={{ ["--pc" as string]: k ? BLUE.core : PINK.core } as CSSProperties}>
+                <div className={s.whoTop}>
+                  <Ring v={result.acc[k]} col={k ? BLUE.core : PINK.core} />
+                  <span className={s.whoName}>
+                    <b>{names[k]}</b>
+                    <i>{k ? x.drums : x.melody}</i>
+                    <em>{st.score.toLocaleString(locale)}</em>
+                  </span>
+                </div>
+                <ul className={s.rows}>
+                  {rows.map(([label, n, col]) => (
+                    <li key={label}>
+                      <span>{label}</span>
+                      <span className={s.rowBar}>
+                        <i style={{ width: `${(n / tot) * 100}%`, background: col }} />
+                      </span>
+                      <b>{n}</b>
+                    </li>
+                  ))}
+                </ul>
+                <span className={s.comboLine}>
+                  {x.bestCombo} <b>×{st.best}</b>
+                </span>
+              </div>
+            );
+          })}
+          <div className={s.medal}>
+            <span className={s.medalRing}>
+              <span className={s.g}>{result.grade}</span>
+            </span>
+            <Stars n={starsOf(result.grade)} big />
+            <span className={s.total2}>
+              {(result.stats[0].score + result.stats[1].score).toLocaleString(locale)}
+              <small>{x.score}</small>
+            </span>
+            {result.best && <span className={s.newBest}>{x.newBest}</span>}
+          </div>
+        </div>
+        <div className={s.sync}>
+          <span>{x.inSync(result.sync)}</span>
+          <div className={s.syncBar}>
+            <i style={{ width: `${result.sync}%` }} />
+          </div>
+          <span className={s.small}>{x.duetNotes(result.together)}</span>
+        </div>
+        <div className={s.btns}>
+          {online ? (
+            <>
+              {songIdx + 1 < SONGS.length && (
+                <button type="button" className={s.go} onClick={() => goSong(songIdx + 1)}>
+                  {x.next}
+                </button>
+              )}
+              <button type="button" className={s.ghost} onClick={() => goSong(songIdx)}>
+                {x.again}
+              </button>
+              <button type="button" className={s.ghost} onClick={exitStage}>
+                {x.songs}
+              </button>
+            </>
+          ) : (
+            <>
+              {songIdx + 1 < SONGS.length && open(songIdx + 1) && (
+                <button type="button" className={s.go} onClick={() => begin(songIdx + 1, diff)}>
+                  {x.next}
+                </button>
+              )}
+              <button type="button" className={s.ghost} onClick={() => begin(songIdx, diff)}>
+                {x.again}
+              </button>
+              <button type="button" className={s.ghost} onClick={exitStage}>
+                {x.songs}
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
 
-  const resultsScreen = result && (
-    <div className={s.res}>
-      <div className={s.card}>
-        {[0, 1].map((k) => (
-          <div key={k} className={s.who} style={{ ["--pc" as string]: k ? BLUE.core : PINK.core }}>
-            <b>{names[k]}</b>
-            <span className={s.acc}>{Math.round(result.acc[k] * 100)}%</span>
-            <span className={s.row}>
-              {x.perfect} {result.stats[k].perfect} · {x.miss} {result.stats[k].miss}
-            </span>
-            <span className={s.row}>
-              {x.bestCombo} {result.stats[k].best}
-            </span>
-          </div>
-        ))}
-        <div className={s.grade}>
-          <span className={s.kick}>
-            {x.songNames[songIdx]} · {x.diffs[diff]}
+  const ready = hud.ready >= 0 && screen === "play";
+  const stage = (
+    <div className={s.stageWrap} data-coarse={coarse ? "1" : undefined} data-dbl={hud.dbl ? "" : undefined}>
+      <div className={s.stage} ref={stageRef}>
+        <canvas ref={canvasRef} className={s.canvas} onPointerDown={onTouch} onPointerUp={offTouch} onPointerCancel={offTouch} onContextMenu={(e) => e.preventDefault()} />
+      </div>
+      <div className={s.hud} ref={hudRef}>
+        <button type="button" className={s.hudBtn} data-pos="l" aria-label={x.quit} onClick={exitStage}>
+          ✕
+        </button>
+        {player(0)}
+        <div className={s.mid}>
+          <span className={s.songLine}>
+            <b>{x.songNames[songIdx]}</b> · {x.diffs[diff]}
           </span>
-          <span className={s.g}>{result.grade}</span>
-          <span className={s.stars}>{starsTxt(starsOf(result.grade))}</span>
-          <span>{x.inSync(result.sync)}</span>
-          <span className={s.small}>{x.duetNotes(result.together)}</span>
-          <div className={s.bar}>
-            <i style={{ width: `${result.sync}%` }} />
+          <div className={s.progress} aria-hidden="true">
+            <i style={{ width: `${hud.prog * 100}%` }} />
+          </div>
+          <div className={s.harm} data-dbl={hud.dbl ? "" : undefined}>
+            <span>{hud.dbl ? x.duetMode : x.harmony}</span>
+            <div className={s.harmBar}>
+              <i style={{ width: `${(hud.dbl ? 1 : hud.harm) * 100}%` }} />
+            </div>
+            <span className={s.time}>{fmt(hud.left)}</span>
           </div>
         </div>
+        {player(1)}
+        <button
+          type="button"
+          className={s.hudBtn}
+          data-pos="r"
+          aria-label={x.volume}
+          aria-pressed={vol > 0}
+          onClick={() => {
+            const v = vol > 0 ? 0 : 1;
+            setVol(v);
+            bandRef.current?.setVolume(v);
+          }}
+        >
+          {vol > 0 ? "🔊" : "🔇"}
+        </button>
       </div>
-      <div className={s.btns}>
-        {online ? (
-          <>
-            {songIdx + 1 < SONGS.length && (
-              <button type="button" className={s.go} onClick={() => goSong(songIdx + 1)}>
-                {x.next}
-              </button>
-            )}
-            <button type="button" className={s.ghost} onClick={() => goSong(songIdx)}>
-              {x.again}
-            </button>
-          </>
-        ) : (
-          <>
-            {songIdx + 1 < SONGS.length && open(songIdx + 1) && (
-              <button type="button" className={s.go} onClick={() => begin(songIdx + 1, diff)}>
-                {x.next}
-              </button>
-            )}
-            <button type="button" className={s.ghost} onClick={() => begin(songIdx, diff)}>
-              {x.again}
-            </button>
-            <button type="button" className={s.ghost} onClick={() => setScreen("songs")}>
-              {x.songs}
-            </button>
-          </>
-        )}
-      </div>
+      {ready && (
+        <div className={s.ready} aria-live="polite">
+          <div className={s.readyCard}>
+            {[0, 1].map((k) => (
+              <div key={k} className={s.readyP} style={{ ["--pc" as string]: k ? BLUE.core : PINK.core } as CSSProperties}>
+                <span className={s.readyRole}>{k ? x.drums : x.melody}</span>
+                <b>{names[k]}</b>
+                {keysOf(k as 0 | 1) && (!online || me === k) && (
+                  <span className={s.keyRow}>
+                    {keysOf(k as 0 | 1)!.map((key) => (
+                      <kbd key={key}>{locale === "fr" && key === "A" ? "Q" : key}</kbd>
+                    ))}
+                  </span>
+                )}
+              </div>
+            ))}
+            <div className={s.count}>{hud.ready > 0 ? <span key={hud.ready}>{hud.ready}</span> : <span className={s.getReady}>{x.getReady}</span>}</div>
+          </div>
+        </div>
+      )}
+      {screen === "results" && result && resultsCard}
+      <Particles ref={particles} />
     </div>
   );
+
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   return (
     <GameShell
@@ -638,18 +821,9 @@ export function Duet({ locale }: { locale: Locale }) {
       end={null}
       help={x.teach}
       lesson={lesson}
-      overlay={online ? <OnlineOverlay table={table} locale={locale} game="duet" intro={x.onlineIntro} look={velvetCss.online} /> : undefined}
+      overlay={online && !stageOpen ? <OnlineOverlay table={table} locale={locale} game="duet" intro={x.onlineIntro} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={[PINK.core, BLUE.core]} showTurn={false} /> : undefined}
-      teach={
-        screen === "play"
-          ? {
-              onClick: () => {
-                say("think", x.teach);
-                setLesson(x.teach);
-              },
-            }
-          : null
-      }
+      teach={null}
       together
       edge
       noCoach
@@ -657,10 +831,10 @@ export function Duet({ locale }: { locale: Locale }) {
       look={vel.look}
       lookStyle={vel.style}
     >
-      <div className={s.root} data-screen={screen} data-coarse={coarse ? "1" : undefined}>
-        {screen === "results" && result ? resultsScreen : screen === "play" || online ? playScreen : songsScreen}
+      <div className={s.root} data-coarse={coarse ? "1" : undefined}>
+        {online ? poster : songsScreen}
       </div>
-      <Particles ref={particles} />
+      {mounted && stageOpen && createPortal(stage, document.body)}
     </GameShell>
   );
 }

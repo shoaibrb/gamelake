@@ -1,14 +1,15 @@
 /**
- * Duet Rhythm's stage, drawn on one canvas each frame: night-club stage with curtains and swaying lights, the band
- * (player 1 on keytar, player 2 on drums) in the middle, and a note highway each side, falling towards the key rings.
- * Gold duet notes come down both highways at once, tied by a ribbon of light.
+ * Duet Rhythm's stage, drawn on one canvas each frame, mirrored down the middle: player 1's highway (pink, the melody)
+ * on the left, player 2's (blue, the drums) on the right, the band on a riser between them. Notes are tiles that run
+ * down three lanes in perspective onto a row of square pads; gold duet tiles come down both inner lanes at once, tied
+ * across the middle by a bar of light. The scores, the song and Harmony sit in the HTML bar above (Duet.tsx).
  */
 import { drawCharacter } from "../seesaw/draw";
 import { LOOK, type Judge, type Play } from "./engine";
 import type { Diff, Note } from "./songs";
 
-export const PINK = { core: "#ff6fa3", glow: "rgba(255,111,163,0.55)", deep: "#c2185b" };
-export const BLUE = { core: "#4fb0ff", glow: "rgba(79,176,255,0.55)", deep: "#1565c0" };
+export const PINK = { core: "#ff6fa3", glow: "rgba(255,111,163,0.55)", deep: "#c2185b", ink: "#ffd6e5" };
+export const BLUE = { core: "#4fb0ff", glow: "rgba(79,176,255,0.55)", deep: "#1565c0", ink: "#d3ebff" };
 export const GOLD = "#ffd36b";
 export const BANDS = ["turtles", "bunnies", "shakers"] as const;
 export type BandId = (typeof BANDS)[number];
@@ -16,41 +17,72 @@ export type BandId = (typeof BANDS)[number];
 export type Lay = {
   w: number;
   h: number;
-  /** The two highways: centre x, top y, hit-line y, half-width at the top and at the line. */
+  /** The two highways (0 left, 1 right, mirror images): centre x, top y, pad-row y, half-width at the top and at the pads. */
   hw: { cx: number; top: number; hit: number; wt: number; wb: number }[];
   /** The band: centre and scale. */
   band: { x: number; y: number; s: number };
   narrow: boolean;
 };
 
-export function layout(w: number, h: number): Lay {
+/** `top`: the room the HTML bar takes at the top. */
+export function layout(w: number, h: number, top = 0): Lay {
   const narrow = w / h < 1.05;
   if (narrow) {
-    // upright phone: the band on top, the two highways side by side below
-    const top = h * 0.36;
-    const hit = h - 46;
-    const half = w / 4;
-    return { w, h, narrow, band: { x: w / 2, y: h * 0.26, s: Math.min(1.2, w / 330) }, hw: [0, 1].map((k) => ({ cx: half + k * w * 0.5, top, hit, wt: half * 0.42, wb: half * 0.92 })) };
+    // upright phone: the band on a short riser at the top, the two highways side by side under it
+    const m = 8;
+    const gap = 10;
+    const half = (w - m * 2 - gap) / 4;
+    const hTop = top + Math.min(h * 0.27, 210);
+    const hit = h - Math.max(66, h * 0.09);
+    return {
+      w,
+      h,
+      narrow,
+      band: { x: w / 2, y: hTop - 14, s: Math.min(1, (hTop - top) / 190, w / 360) },
+      hw: [0, 1].map((k) => ({ cx: k ? w - m - half : m + half, top: hTop, hit, wt: half * 0.62, wb: half })),
+    };
   }
-  const hwW = Math.min(w * 0.17, 230);
+  // wide: a centre column for the band, a highway each side, mirrored
+  const col = Math.min(w * 0.26, 340);
+  const side = (w - col) / 2;
+  const half = Math.min(side * 0.42, 250);
+  const hit = h - Math.max(64, h * 0.12);
+  const hTop = top + Math.max(18, h * 0.04);
   return {
     w,
     h,
     narrow,
-    band: { x: w / 2, y: h * 0.52, s: Math.min(1.7, h / 360) },
-    hw: [0, 1].map((k) => ({ cx: k ? w - hwW - w * 0.03 : hwW + w * 0.03, top: h * 0.14, hit: h - Math.max(44, h * 0.1), wt: hwW * 0.38, wb: hwW })),
+    band: { x: w / 2, y: hit - Math.max(40, h * 0.1), s: Math.min(1.5, col / 250, (hit - hTop) / 300) },
+    hw: [0, 1].map((k) => {
+      const cx = k ? w / 2 + col / 2 + side * 0.5 : w / 2 - col / 2 - side * 0.5;
+      return { cx, top: hTop, hit, wt: half * 0.5, wb: half };
+    }),
   };
 }
 
-/** Where a note is at a moment: its height on the highway (0 at the top, 1 at the line) and its pixel spot. */
-function place(L: Lay, k: number, lane: number, f: number) {
+/** How far down the highway a moment `f` (0 at the top, 1 at the pads) is drawn: a gentle perspective. */
+const ease = (f: number) => f * f * 0.35 + f * 0.65;
+/** A point on highway k: `u` across it in lanes (0 = left edge, 3 = right edge), `f` along it. */
+function at(L: Lay, k: number, u: number, f: number) {
   const g = L.hw[k];
-  // a gentle perspective: notes speed up as they come near
-  const e = f * f * 0.35 + f * 0.65;
+  const e = ease(Math.max(-0.2, f));
   const y = g.top + (g.hit - g.top) * e;
   const half = g.wt + (g.wb - g.wt) * e;
-  const x = g.cx - half + ((lane + 0.5) / 3) * half * 2;
-  return { x, y, s: 0.45 + 0.55 * e };
+  return { x: g.cx - half + (u / 3) * half * 2, y, s: 0.5 + 0.5 * e };
+}
+/** The four corners of a lane between two moments. */
+function quad(L: Lay, k: number, lane: number, f0: number, f1: number, inset: number) {
+  const a = at(L, k, lane + inset, f0);
+  const b = at(L, k, lane + 1 - inset, f0);
+  const c = at(L, k, lane + 1 - inset, f1);
+  const d = at(L, k, lane + inset, f1);
+  return [a, b, c, d];
+}
+function poly(c: CanvasRenderingContext2D, pts: { x: number; y: number }[]) {
+  c.beginPath();
+  c.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+  c.closePath();
 }
 
 /* ---------------------------------------------------------------- the stage */
@@ -58,68 +90,70 @@ function place(L: Lay, k: number, lane: number, f: number) {
 export function drawStage(c: CanvasRenderingContext2D, L: Lay, t: number, beat: number, dbl: boolean) {
   const { w, h } = L;
   const g = c.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, "#1a0d3a");
-  g.addColorStop(0.6, "#2c0f48");
-  g.addColorStop(1, "#120a2a");
+  g.addColorStop(0, "#0e0820");
+  g.addColorStop(0.55, "#1d0d38");
+  g.addColorStop(1, "#0b0619");
   c.fillStyle = g;
   c.fillRect(0, 0, w, h);
-  // light beams, swaying to the beat
-  const beams: [number, string][] = [[0.14, "255,111,163"], [0.38, "255,211,107"], [0.62, "180,140,255"], [0.86, "79,176,255"]];
-  beams.forEach(([fx, col], i) => {
-    const sway = Math.sin(t * 0.7 + i * 1.7) * 0.25;
-    c.save();
-    c.translate(w * fx, -10);
-    c.rotate(sway);
-    const bg = c.createLinearGradient(0, 0, 0, h * 0.8);
-    bg.addColorStop(0, `rgba(${col},${dbl ? 0.28 : 0.16})`);
-    bg.addColorStop(1, `rgba(${col},0)`);
-    c.fillStyle = bg;
-    c.beginPath();
-    c.moveTo(-8, 0);
-    c.lineTo(8, 0);
-    c.lineTo(w * 0.09, h * 0.8);
-    c.lineTo(-w * 0.09, h * 0.8);
-    c.closePath();
-    c.fill();
-    c.restore();
-  });
-  // curtain swags across the top
-  c.fillStyle = "#7a1a3a";
-  c.beginPath();
-  c.moveTo(0, 0);
-  c.lineTo(w, 0);
-  const sw = Math.max(70, w / 9);
-  for (let x = w; x >= 0; x -= sw) c.quadraticCurveTo(x - sw / 2, Math.min(40, h * 0.07), x - sw, 0);
-  c.closePath();
-  c.fill();
-  c.fillStyle = "rgba(255,190,210,0.18)";
-  c.fillRect(0, 0, w, 4);
-  // the stage the band stands on
+  // two soft washes, one per side, in the players' colours
+  for (const k of [0, 1]) {
+    const x = k ? w * 0.82 : w * 0.18;
+    const r = c.createRadialGradient(x, h * 0.9, 0, x, h * 0.9, Math.max(w, h) * 0.55);
+    r.addColorStop(0, k ? "rgba(79,176,255,0.16)" : "rgba(255,111,163,0.16)");
+    r.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = r;
+    c.fillRect(0, 0, w, h);
+  }
+  // spotlight beams from the top, mirrored pairs swaying to the music
+  const pulse = 0.5 + 0.5 * Math.cos(beat * Math.PI * 2);
+  for (const k of [-1, 1]) {
+    for (const [fx, ph] of [[0.5 - 0.06, 0], [0.5 - 0.3, 1.2]] as const) {
+      const x0 = w / 2 + (fx - 0.5) * w * k;
+      const sway = Math.sin(t * 0.6 + ph) * 0.18 * k;
+      c.save();
+      c.translate(x0, -6);
+      c.rotate(sway + 0.12 * k * (ph ? 1 : -0.3));
+      const bg = c.createLinearGradient(0, 0, 0, h);
+      const a = (dbl ? 0.2 : 0.09) + pulse * 0.04;
+      bg.addColorStop(0, dbl ? `rgba(255,211,107,${a})` : `rgba(220,200,255,${a})`);
+      bg.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = bg;
+      c.beginPath();
+      c.moveTo(-5, 0);
+      c.lineTo(5, 0);
+      c.lineTo(w * 0.07, h);
+      c.lineTo(-w * 0.07, h);
+      c.closePath();
+      c.fill();
+      c.restore();
+    }
+  }
+  // the band's riser: a lit platform with a row of bulbs keeping the beat
   const { x, y, s } = L.band;
-  const sw2 = 240 * s;
-  c.fillStyle = "#3a1c5a";
+  const rw = (L.narrow ? 130 : 150) * s;
+  const rh = 12 * s;
+  const rg = c.createLinearGradient(0, y, 0, y + rh * 2.4);
+  rg.addColorStop(0, "#4a2475");
+  rg.addColorStop(1, "#22103e");
+  c.fillStyle = rg;
   c.beginPath();
-  c.moveTo(x - sw2, y + 4 * s);
-  c.lineTo(x + sw2, y + 4 * s);
-  c.lineTo(x + sw2 + 30 * s, y + 34 * s);
-  c.lineTo(x - sw2 - 30 * s, y + 34 * s);
-  c.closePath();
+  c.roundRect(x - rw, y + 2 * s, rw * 2, rh * 2.4, 6 * s);
   c.fill();
-  c.fillStyle = "#5a2a7a";
-  c.fillRect(x - sw2 - 30 * s, y + 34 * s, (sw2 + 30 * s) * 2, 10 * s);
-  for (let i = 0; i < 14; i++) {
+  c.fillStyle = "rgba(255,255,255,0.12)";
+  c.fillRect(x - rw + 6 * s, y + 3 * s, rw * 2 - 12 * s, 2 * s);
+  const bulbs = 9;
+  for (let i = 0; i < bulbs; i++) {
     const on = (Math.floor(beat) + i) % 2 === 0;
-    c.fillStyle = on ? GOLD : "rgba(255,211,107,0.3)";
+    c.fillStyle = on ? GOLD : "rgba(255,211,107,0.25)";
     c.beginPath();
-    c.arc(x - sw2 - 20 * s + (i * (sw2 * 2 + 40 * s)) / 13, y + 39 * s, 3 * s, 0, Math.PI * 2);
+    c.arc(x - rw + 14 * s + (i * (rw * 2 - 28 * s)) / (bulbs - 1), y + 2 * s + rh * 1.6, 2.6 * s, 0, Math.PI * 2);
     c.fill();
   }
-  // spotlight pool
-  const sp = c.createRadialGradient(x, y, 0, x, y, 220 * s);
-  sp.addColorStop(0, "rgba(255,242,200,0.22)");
-  sp.addColorStop(1, "rgba(255,242,200,0)");
+  const sp = c.createRadialGradient(x, y - 30 * s, 0, x, y - 30 * s, 170 * s);
+  sp.addColorStop(0, "rgba(255,240,210,0.18)");
+  sp.addColorStop(1, "rgba(255,240,210,0)");
   c.fillStyle = sp;
-  c.fillRect(x - 230 * s, y - 230 * s, 460 * s, 280 * s);
+  c.fillRect(x - 180 * s, y - 210 * s, 360 * s, 240 * s);
 }
 
 /* ---------------------------------------------------------------- the band */
@@ -305,151 +339,208 @@ export function drawBand(c: CanvasRenderingContext2D, L: Lay, band: BandId, t: n
   }
 }
 
+
 /* ---------------------------------------------------------------- highways and notes */
 
 export type Fx = { p: 0 | 1; j: Judge; at: number; lane: number };
+/** How long a tile is, in seconds of fall (drawn in perspective, so tiles grow as they come). */
+const TILE = 0.085;
+
+function tile(c: CanvasRenderingContext2D, L: Lay, k: number, lane: number, f: number, look: number, col: string, deep: string, alpha: number, heart: boolean) {
+  const df = TILE / look;
+  const q = quad(L, k, lane, f - df, f, 0.09);
+  const s = q[3].x - q[0].x; // unused width hint
+  void s;
+  c.globalAlpha = alpha;
+  // the tile's front edge (gives it a thickness)
+  const th = Math.max(2, 5 * at(L, k, lane, f).s);
+  const front = [q[3], q[2], { x: q[2].x, y: q[2].y + th }, { x: q[3].x, y: q[3].y + th }];
+  c.fillStyle = deep;
+  poly(c, front);
+  c.fill();
+  // the face
+  const gr = c.createLinearGradient(0, q[0].y, 0, q[3].y);
+  gr.addColorStop(0, col);
+  gr.addColorStop(1, deep);
+  c.fillStyle = gr;
+  c.lineJoin = "round";
+  c.lineWidth = 3;
+  c.strokeStyle = col;
+  poly(c, q);
+  c.fill();
+  c.stroke();
+  // a glint along the far edge
+  c.fillStyle = "rgba(255,255,255,0.55)";
+  const g0 = at(L, k, lane + 0.2, f - df * 0.82);
+  const g1 = at(L, k, lane + 0.8, f - df * 0.82);
+  c.fillRect(g0.x, g0.y - 1, g1.x - g0.x, Math.max(1.5, 2 * g0.s));
+  if (heart) {
+    const m = at(L, k, lane + 0.5, f - df / 2);
+    c.fillStyle = "#fff";
+    c.font = `900 ${Math.round(16 * m.s)}px system-ui, sans-serif`;
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillText("♥", m.x, m.y + 1);
+  }
+  c.globalAlpha = 1;
+}
 
 export function drawHighways(c: CanvasRenderingContext2D, L: Lay, pl: Play, now: number, diff: Diff, held: boolean[][], keys: [string[], string[]], fx: Fx[], wall: number) {
   const look = LOOK[diff];
+  const spb = pl.spb;
+  const dbl = now < pl.dbl;
+  const pulse = 0.5 + 0.5 * Math.cos((now / spb) * Math.PI * 2);
   for (const k of [0, 1] as const) {
     const g = L.hw[k];
     const col = k ? BLUE : PINK;
-    // the lane floor
+    const rail = dbl ? GOLD : col.core;
+    // the floor: dark glass fading in from the top
+    const outline = [at(L, k, 0, 0), at(L, k, 3, 0), at(L, k, 3, 1.12), at(L, k, 0, 1.12)];
     const gr = c.createLinearGradient(0, g.top, 0, g.hit);
-    gr.addColorStop(0, "rgba(0,0,0,0)");
-    gr.addColorStop(1, k ? "rgba(79,176,255,0.24)" : "rgba(255,111,163,0.24)");
+    gr.addColorStop(0, "rgba(12,6,28,0)");
+    gr.addColorStop(0.25, "rgba(12,6,28,0.72)");
+    gr.addColorStop(1, "rgba(12,6,28,0.9)");
     c.fillStyle = gr;
-    c.beginPath();
-    c.moveTo(g.cx - g.wt, g.top);
-    c.lineTo(g.cx + g.wt, g.top);
-    c.lineTo(g.cx + g.wb, g.hit + 30);
-    c.lineTo(g.cx - g.wb, g.hit + 30);
-    c.closePath();
+    poly(c, outline);
     c.fill();
-    c.strokeStyle = col.core;
-    c.globalAlpha = 0.55;
-    c.lineWidth = 2;
-    c.stroke();
-    c.globalAlpha = 0.22;
-    for (const f of [1 / 3, 2 / 3]) {
-      c.beginPath();
-      c.moveTo(g.cx - g.wt + 2 * g.wt * f, g.top);
-      c.lineTo(g.cx - g.wb + 2 * g.wb * f, g.hit + 30);
-      c.stroke();
+    // lanes: alternate a faint tint so three clear columns read at a glance
+    for (let lane = 0; lane < 3; lane++) {
+      const q = quad(L, k, lane, 0, 1.12, 0.02);
+      const lg = c.createLinearGradient(0, g.top, 0, g.hit);
+      lg.addColorStop(0, "rgba(255,255,255,0)");
+      lg.addColorStop(1, held[k][lane] ? (k ? "rgba(79,176,255,0.28)" : "rgba(255,111,163,0.28)") : lane === 1 ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.025)");
+      c.fillStyle = lg;
+      poly(c, q);
+      c.fill();
     }
-    // beat lines crossing the highway
-    c.globalAlpha = 0.18;
-    const spb = pl.spb;
+    // beat lines across, a brighter one on each bar's first beat
     const b0 = Math.ceil(now / spb);
     for (let b = b0; b * spb < now + look; b++) {
       const f = 1 - (b * spb - now) / look;
-      const top = place(L, k, -0.5, f);
-      const end = place(L, k, 2.5, f);
-      c.lineWidth = b % 4 === 0 ? 2 : 1;
+      const a = at(L, k, 0, f);
+      const e = at(L, k, 3, f);
+      c.strokeStyle = "#fff";
+      c.globalAlpha = 0.05 + 0.1 * f;
+      c.lineWidth = 1;
       c.beginPath();
-      c.moveTo(top.x, top.y);
-      c.lineTo(end.x, end.y);
+      c.moveTo(a.x, a.y);
+      c.lineTo(e.x, e.y);
       c.stroke();
     }
     c.globalAlpha = 1;
-    // the line and the key rings
-    const lw = g.wb * 2;
-    c.fillStyle = col.core;
-    c.globalAlpha = 0.6 + 0.4 * Math.max(0, Math.cos((now / spb) * Math.PI * 2));
-    c.fillRect(g.cx - g.wb, g.hit - 2, lw, 4);
-    c.globalAlpha = 1;
-    for (let lane = 0; lane < 3; lane++) {
-      const p = place(L, k, lane, 1);
-      const r = Math.min(26, g.wb / 3.4);
-      c.fillStyle = held[k][lane] ? col.core : "rgba(0,0,0,0.35)";
+    // lane dividers and the two neon rails
+    for (let u = 0; u <= 3; u++) {
+      const a = at(L, k, u, 0);
+      const e = at(L, k, u, 1.12);
+      const edge = u === 0 || u === 3;
+      const lg = c.createLinearGradient(0, a.y, 0, e.y);
+      lg.addColorStop(0, "rgba(255,255,255,0)");
+      lg.addColorStop(1, edge ? rail : "rgba(255,255,255,0.18)");
+      c.strokeStyle = lg;
+      c.lineWidth = edge ? 3 : 1.2;
       c.beginPath();
-      c.arc(p.x, p.y, r, 0, Math.PI * 2);
+      c.moveTo(a.x, a.y);
+      c.lineTo(e.x, e.y);
+      c.stroke();
+    }
+    // the hit bar and the pads: square tiles, outlined, lit while pressed
+    const bl = at(L, k, 0, 1);
+    const br = at(L, k, 3, 1);
+    c.fillStyle = rail;
+    c.globalAlpha = 0.45 + 0.4 * pulse;
+    c.fillRect(bl.x, bl.y - 1.5, br.x - bl.x, 3);
+    c.globalAlpha = 1;
+    const df = TILE / look;
+    for (let lane = 0; lane < 3; lane++) {
+      const q = quad(L, k, lane, 1 - df * 0.5, 1 + df * 1.5, 0.09);
+      const on = held[k][lane];
+      c.lineJoin = "round";
+      c.fillStyle = on ? col.core : "rgba(8,4,20,0.7)";
+      poly(c, q);
       c.fill();
-      c.strokeStyle = col.core;
-      c.lineWidth = 4;
+      c.lineWidth = 3;
+      c.strokeStyle = on ? "#fff" : col.core;
+      c.stroke();
+      // inner frame
+      const qi = quad(L, k, lane, 1 - df * 0.2, 1 + df * 1.2, 0.2);
+      c.lineWidth = 1.5;
+      c.strokeStyle = on ? "rgba(255,255,255,0.7)" : `${col.core}66`;
+      poly(c, qi);
       c.stroke();
       if (keys[k][lane]) {
-        c.fillStyle = "#fff";
-        c.font = `800 ${Math.round(r * 0.62)}px Figtree, system-ui, sans-serif`;
+        const m = at(L, k, lane + 0.5, 1 + df * 0.5);
+        c.fillStyle = on ? "#1a0b2e" : col.ink;
+        c.font = `800 ${Math.round(Math.max(11, Math.min(18, g.wb / 7)))}px Figtree, system-ui, sans-serif`;
         c.textAlign = "center";
         c.textBaseline = "middle";
-        c.fillText(keys[k][lane], p.x, p.y + 1);
+        c.fillText(keys[k][lane], m.x, m.y + 1);
       }
     }
   }
-  // notes (both highways), duet ribbons first
+  // the notes
   const visible: Note[] = [];
   for (let i = 0; i < pl.notes.length; i++) {
     const n = pl.notes[i];
-    if (n.t < now - 0.2) continue;
+    if (n.t < now - 0.25) continue;
     if (n.t > now + look) break;
     if (pl.done[i] && pl.done[i] !== "miss") continue;
     visible.push(n);
   }
+  // duet ties across the middle, under the tiles
   for (const n of visible) {
     if (!n.duet || n.p !== 0) continue;
     const f = 1 - (n.t - now) / look;
-    const a = place(L, 0, 1, f);
-    const b = place(L, 1, 1, f);
-    c.strokeStyle = GOLD;
-    c.globalAlpha = 0.75;
-    c.lineWidth = 3 * a.s;
-    c.setLineDash([2, 10 * a.s]);
-    c.lineCap = "round";
-    c.beginPath();
-    c.moveTo(a.x, a.y);
-    c.quadraticCurveTo((a.x + b.x) / 2, a.y - 50 * a.s, b.x, b.y);
-    c.stroke();
-    c.setLineDash([]);
-    c.globalAlpha = 1;
+    const a = at(L, 0, 2.9, f - TILE / look / 2);
+    const b = at(L, 1, 0.1, f - TILE / look / 2);
+    const gl = c.createLinearGradient(a.x, 0, b.x, 0);
+    gl.addColorStop(0, "rgba(255,211,107,0.9)");
+    gl.addColorStop(0.5, "rgba(255,240,200,0.5)");
+    gl.addColorStop(1, "rgba(255,211,107,0.9)");
+    c.fillStyle = gl;
+    const hh = Math.max(2, 4 * a.s);
+    c.fillRect(a.x, a.y - hh / 2, b.x - a.x, hh);
   }
   for (const n of visible) {
     const f = 1 - (n.t - now) / look;
-    const p = place(L, n.p, n.lane, f);
     const missed = pl.done[n.id] === "miss";
     const col = n.duet ? GOLD : n.p ? BLUE.core : PINK.core;
-    const rx = Math.min(26, L.hw[n.p].wb / 3.6) * p.s;
-    c.globalAlpha = missed ? 0.3 : 1;
-    c.fillStyle = col;
-    c.beginPath();
-    c.ellipse(p.x, p.y, rx, rx * 0.55, 0, 0, Math.PI * 2);
-    c.fill();
-    c.fillStyle = "rgba(255,255,255,0.85)";
-    c.beginPath();
-    c.ellipse(p.x, p.y - rx * 0.12, rx * 0.5, rx * 0.2, 0, 0, Math.PI * 2);
-    c.fill();
-    if (n.duet) {
-      c.fillStyle = "#ff5f9a";
-      c.font = `${Math.round(rx * 0.9)}px system-ui`;
-      c.textAlign = "center";
-      c.textBaseline = "middle";
-      c.fillText("♥", p.x, p.y + 1);
-    }
-    c.globalAlpha = 1;
+    const deep = n.duet ? "#b9801f" : n.p ? BLUE.deep : PINK.deep;
+    tile(c, L, n.p, n.lane, f, look, col, deep, missed ? 0.28 : 1, n.duet);
   }
-  // hit bursts and words
-  for (const f of fx) {
-    const age = (wall - f.at) / 1000;
+  // hits: a column of light up the lane and a square ring off the pad; the word over the highway
+  for (const e of fx) {
+    const age = (wall - e.at) / 1000;
     if (age > 0.6) continue;
-    const g = L.hw[f.p];
-    const col = f.p ? BLUE : PINK;
-    if (f.j !== "miss") {
-      const p = place(L, f.p, f.lane, 1);
-      c.strokeStyle = f.j === "perfect" ? GOLD : col.core;
-      c.globalAlpha = 1 - age / 0.4;
-      c.lineWidth = 3;
-      c.beginPath();
-      c.arc(p.x, p.y, 20 + age * 90, 0, Math.PI * 2);
-      c.stroke();
-      c.globalAlpha = 1;
+    const g = L.hw[e.p];
+    const col = e.p ? BLUE : PINK;
+    const df = TILE / look;
+    if (e.j !== "miss") {
+      const a = 1 - age / 0.25;
+      if (a > 0) {
+        const q = quad(L, e.p, e.lane, 0.55, 1 + df * 0.5, 0.09);
+        const bg = c.createLinearGradient(0, q[0].y, 0, q[3].y);
+        bg.addColorStop(0, "rgba(255,255,255,0)");
+        bg.addColorStop(1, e.j === "perfect" ? "rgba(255,226,150,0.55)" : e.p ? "rgba(79,176,255,0.45)" : "rgba(255,111,163,0.45)");
+        c.globalAlpha = a;
+        c.fillStyle = bg;
+        poly(c, q);
+        c.fill();
+        const grow = 0.09 - age * 0.35;
+        const q2 = quad(L, e.p, e.lane, 1 - df * (0.5 + age * 2.5), 1 + df * (1.5 + age * 2.5), grow);
+        c.strokeStyle = e.j === "perfect" ? GOLD : col.core;
+        c.lineWidth = 3;
+        poly(c, q2);
+        c.stroke();
+        c.globalAlpha = 1;
+      }
     }
     if (age < 0.5) {
       c.globalAlpha = 1 - age / 0.5;
-      c.fillStyle = f.j === "miss" ? "#c9c2d8" : f.j === "perfect" ? GOLD : col.core;
-      c.font = `900 ${Math.round(Math.min(26, g.wb / 6))}px Figtree, system-ui, sans-serif`;
+      c.fillStyle = e.j === "miss" ? "#bdb4d1" : e.j === "perfect" ? GOLD : col.core;
+      c.font = `900 ${Math.round(Math.max(16, Math.min(30, g.wb / 5.5)))}px Figtree, system-ui, sans-serif`;
       c.textAlign = "center";
       c.textBaseline = "middle";
-      c.fillText(WORD[f.j], g.cx, g.hit - 60 - age * 30);
+      c.fillText(WORD[e.j], g.cx, g.hit - (g.hit - g.top) * 0.28 - age * 26);
       c.globalAlpha = 1;
     }
   }
@@ -457,37 +548,6 @@ export function drawHighways(c: CanvasRenderingContext2D, L: Lay, pl: Play, now:
 
 let WORD: Record<Judge, string> = { perfect: "Perfect!", great: "Great", good: "Good", miss: "Miss" };
 export const setWords = (w: Record<Judge, string>) => (WORD = w);
-
-/** The Harmony meter and the combo, under the band. */
-export function drawMeter(c: CanvasRenderingContext2D, L: Lay, harmony: number, dblLeft: number, label: string, dblLabel: string, combo: [number, number]) {
-  const { x, y, s } = L.band;
-  const w = Math.min(320 * s, L.narrow ? L.w * 0.7 : 340);
-  const top = y + 58 * s;
-  c.fillStyle = "rgba(255,255,255,0.12)";
-  c.beginPath();
-  c.roundRect(x - w / 2, top, w, 14, 7);
-  c.fill();
-  const fill = dblLeft > 0 ? 1 : harmony;
-  const gr = c.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
-  gr.addColorStop(0, PINK.core);
-  gr.addColorStop(1, BLUE.core);
-  c.fillStyle = gr;
-  c.beginPath();
-  c.roundRect(x - w / 2, top, Math.max(14, w * fill), 14, 7);
-  c.fill();
-  c.textAlign = "center";
-  c.textBaseline = "top";
-  c.font = `800 ${Math.round(12 * Math.min(1.2, s))}px Figtree, system-ui, sans-serif`;
-  c.fillStyle = dblLeft > 0 ? GOLD : "#ffd1de";
-  c.fillText(dblLeft > 0 ? dblLabel : label, x, top + 20);
-  if (!L.narrow) {
-    c.font = `900 ${Math.round(18 * Math.min(1.3, s))}px Figtree, system-ui, sans-serif`;
-    c.fillStyle = PINK.core;
-    if (combo[0] >= 5) c.fillText(`×${combo[0]}`, x - w / 2 + 20, top + 44);
-    c.fillStyle = BLUE.core;
-    if (combo[1] >= 5) c.fillText(`×${combo[1]}`, x + w / 2 - 20, top + 44);
-  }
-}
 
 /** A small picture of a band for the picker. */
 export function drawBandThumb(c: CanvasRenderingContext2D, band: BandId, w: number, h: number) {
@@ -504,3 +564,4 @@ export function drawBandThumb(c: CanvasRenderingContext2D, band: BandId, w: numb
     c.restore();
   }
 }
+

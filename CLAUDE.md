@@ -371,8 +371,14 @@ plays even with the site's music switched off: that is the game; `songTime` corr
 belongs to that player's last note at or before it (`Note.own`, plus `Note.tone` for a note that falls where its part has none), and
 `band.hit(id)` plays them (on the beat for an early hit, at once for a late one); a miss leaves a hole and a soft dud. Online the
 partner's part plays by itself on your device (`auto`) and dips on their reported misses. No shell sound/music buttons (`noAudio`;
-the game's own volume button), and starting a song asks for full screen (`gl-want-full`, handled by PlayerFrame) with Hops' line
-hidden while a song plays (`html[data-duet-play]` rule in globals.css). `engine.ts`: windows
+the game's own volume button). Screens (17 Nov, Shoaib: "full full screen, its own cards pre and post match, tiles not circles, symmetric"):
+the page shows only the setlist card (cover with disc, style/BPM/length, best, difficulty with density dots, band thumbs, who plays what
+with keys, Play; tracklist 01–12 with grades); a song opens its own stage portalled to <body> (`.stageWrap`, fixed over everything,
+browser full screen asked from the click, body scroll locked, ✕ leaves): mirrored HUD (player cards with score/combo · song, progress,
+Harmony, time · player card), a get-ready card (who plays what, keys, 3·2·1 from the count-in, lead 3.6 s), then the results card
+(accuracy rings, judgement bars, grade medallion, stars, total, in-sync bar, Next / Again / Songs). `draw.ts` lays both highways out as
+mirror images (`layout(w, h, hudHeight)`, `at`/`quad` in lanes × fall), notes are tiles with a front edge, pads are square tiles, duet tiles
+are gold and tied across the middle. Online: the page shows a poster under the table card; the stage opens when the table starts a song. `engine.ts`: windows
 perfect 50 / great 95 / good 140 ms, grades S ≥ 94 %, A ≥ 86, B ≥ 74, C ≥ 60; misses only for the parts this device judges (`mine`).
 `draw.ts`: night stage, band (turtles / bunnies / salt & pepper from Seesaw's `drawCharacter`), perspective highways; upright phones put the
 band on top and the highways side by side. Touch: tap the highways themselves (each finger is a key). Songs 1–3 open, each song opens the
