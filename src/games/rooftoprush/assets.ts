@@ -55,7 +55,7 @@ export function loadHarbourKit(): Promise<Record<string, KitModel> | null> {
       const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import("three/examples/jsm/loaders/GLTFLoader.js"), import("three/examples/jsm/libs/meshopt_decoder.module.js")]);
       const L = new GLTFLoader();
       L.setMeshoptDecoder(MeshoptDecoder);
-      const g = await L.loadAsync("/rooftop/harbour.glb");
+      const [g] = await Promise.all([L.loadAsync("/rooftop/harbour.glb"), loadHarbourTextures()]);
       const out: Record<string, KitModel> = {};
       for (const c of [...g.scene.children]) {
         c.updateMatrixWorld(true);
@@ -76,4 +76,26 @@ export function loadHarbourKit(): Promise<Record<string, KitModel> | null> {
     }
   })();
   return kitLoading;
+}
+
+/**
+ * Harbour Docks' scanned steel (Poly Haven, CC0): a real container side (`cside`, 1.94 m square, ribs running up it;
+ * its colour turned grey so each container's paint tints it) and steel tread plate (`tread`, with a metal map).
+ * Loaded with the harbour kit; without them the world draws its own (steel.ts).
+ */
+export type HarbourTex = { map: THREE.Texture; normalMap: THREE.Texture; roughnessMap: THREE.Texture; metalnessMap?: THREE.Texture };
+const hTex: Record<string, HarbourTex> = {};
+export const harbourTex = (k: "cside" | "tread") => hTex[k] ?? null;
+async function loadHarbourTextures() {
+  const L = new THREE.TextureLoader();
+  const one = (f: string, srgb: boolean) => new Promise<THREE.Texture | null>((ok) => L.load(`/rooftop/${f}`, (t) => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 8;
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+    ok(t);
+  }, undefined, () => ok(null)));
+  for (const k of ["cside", "tread"] as const) {
+    const [map, normalMap, roughnessMap, metalnessMap] = await Promise.all([one(`hb_${k}_base.webp`, true), one(`hb_${k}_normal.webp`, false), one(`hb_${k}_rough.webp`, false), k === "tread" ? one(`hb_${k}_metal.webp`, false) : Promise.resolve(null)]);
+    if (map && normalMap && roughnessMap) hTex[k] = { map, normalMap, roughnessMap, ...(metalnessMap ? { metalnessMap } : {}) };
+  }
 }

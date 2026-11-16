@@ -8,7 +8,8 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, bandanaFor, coloredModel, runnerModel } from "./model";
-import { envTex, harbourKit, type KitModel } from "./assets";
+import { envTex, harbourKit, harbourTex, type KitModel } from "./assets";
+import { containerDoors, containerSide, containerTop, skyEnvironment, treadPlate } from "./steel";
 
 const rndOf = (seed: number) => () => {
   seed = (seed * 16807) % 2147483647;
@@ -135,13 +136,18 @@ function quayTex() {
 const HARB_COL: Record<string, string> = {
   "#a5523c": "#55626b", "#6b5048": "#4b4642", "#4a4648": "#7d776c",
 };
+/** Harbour Docks: the rooftop kit's greys become real steel (colour, roughness, metalness). */
+const STEELS: Record<string, [string, number, number]> = {
+  "#3d434b": ["#454b53", 0.38, 0.85], "#5d646c": ["#6b7279", 0.35, 0.85], "#2a2d31": ["#2e3236", 0.45, 0.8], "#34383d": ["#383c41", 0.4, 0.85],
+  "#ffcf3a": ["#e9b52c", 0.35, 0.5], "#e8b62e": ["#e2ad2c", 0.35, 0.5], "#b9c0c7": ["#b5bcc3", 0.3, 0.9],
+};
 /** Harbour Docks: how far the quay reaches either side of the track (m), and the water's height (the quay's top is
  *  the street level, 32.1 m under a roof at 0). */
 const QUAY_X = ROOF_W / 2 + 74;
 /** Harbour Docks: the quay is three containers under a roof at 0 (the course's stacks are 1–3 high), the sea 2 m below it. */
 const FLOOR = -STACK_H * 3, SEA_Y = FLOOR - 2;
 /** Container paints (sea-faded): red, blue, green, orange, white, teal, maroon, grey. */
-const BOX_PAINT = ["#b8402e", "#2f6f9a", "#3f8a4a", "#d58f2c", "#e5e0d6", "#2f7f7a", "#8c2f2a", "#5d6873"];
+const BOX_PAINT = ["#9a3a2c", "#2c5576", "#3b6a47", "#c07a30", "#d2cdc3", "#2f6866", "#6f2c27", "#58626b", "#a8562c", "#1f3f5e"];
 /** Container pictures (white, tinted per container): the long side (one tile = 6.1 m × 2.6 m: ribs, rails and the
  *  corner posts at each end), the roof (2.44 × 6.1 m, ribs across) and the doors end (2.44 × 2.6 m). */
 function boxSideTex() {
@@ -804,14 +810,14 @@ export class World {
     this.scene.fog = this.harbour ? new THREE.Fog("#eebc94", 70, 270) : new THREE.Fog("#cfe0ee", 70, 260);
     this.sky = skyDome(this.harbour);
     this.scene.add(this.sky);
-    this.scene.add(this.harbour ? new THREE.HemisphereLight("#ffd9b8", "#5d6f78", 1.45) : new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.69));
+    this.scene.add(this.harbour ? new THREE.HemisphereLight("#ffd9b8", "#5d6f78", 0.55) : new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.69));
     if (this.harbour) {
       // the sky's cool blue fill from the side away from the sun (no shadows), so shaded walls aren't flat brown
-      const fill = new THREE.DirectionalLight("#9fb8e8", 0.55);
+      const fill = new THREE.DirectionalLight("#9fb8e8", 0.35);
       fill.position.set(30, 20, -24);
       this.scene.add(fill);
     }
-    const sun = this.harbour ? new THREE.DirectionalLight("#ffc68a", 2.6) : new THREE.DirectionalLight("#fff0d8", 2.4);
+    const sun = this.harbour ? new THREE.DirectionalLight("#ffc68a", 3.2) : new THREE.DirectionalLight("#fff0d8", 2.4);
     sun.castShadow = true;
     sun.shadow.mapSize.setScalar(2048);
     if (phoneish()) sun.shadow.radius = 2.5;
@@ -828,6 +834,9 @@ export class World {
       this.roofMat.color.set("#f2e2d0");
       this.sea = makeSea();
       this.scene.add(this.sea);
+      // reflections: the golden sky over a warm quay, so painted and bare steel look like metal
+      this.scene.environment = skyEnvironment(r, this.sky, "#8d877b");
+      this.scene.environmentIntensity = 1.0;
       this.kit = harbourKit(); // loaded with the map (RooftopRush waits for it); without it the docks have no models
     }
     // the pigeon flock that chases everyone
@@ -891,6 +900,7 @@ export class World {
   std(c: string, rough = 0.8, metal = 0, emissive?: string, ei = 0) {
     // Harbour Docks: the low walls are grey cast concrete
     if (this.harbour && c === "#a5523c" && envTex("precast")) return this.mat("hparapet", () => texMat(envTex("precast")!, 2.4, "#a7b0b5"));
+    if (this.harbour && !emissive && STEELS[c]) return this.metal(STEELS[c][0], STEELS[c][1], STEELS[c][2]);
     if (this.harbour && HARB_COL[c] && !emissive) return this.mat(`h${c}${rough}${metal}`, () => new THREE.MeshStandardMaterial({ color: HARB_COL[c], roughness: rough, metalness: c === "#a5523c" ? 0.35 : metal }));
     const t = TEX_FOR[c], set = t && envTex(t[0]);
     if (t && set && !emissive) return this.mat(`t${c}`, () => {
@@ -1128,7 +1138,7 @@ export class World {
       if (g.plank) {
         const ws = envTex("wood");
         // flat ends resting on each roof, and the ramp exactly across the gap (the same line the runners follow)
-        const pm = ws ? this.mat("plank", () => texMat(ws, 1.4, "#e8d2b4")) : this.std("#a8743f", 0.75), px = (g.skin ?? 0) * LANE_W;
+        const pm = this.harbour ? this.tread(0.8 / 0.6, (l + 1) / 0.6) : ws ? this.mat("plank", () => texMat(ws, 1.4, "#e8d2b4")) : this.std("#a8743f", 0.75), px = (g.skin ?? 0) * LANE_W;
         this.box(G, 0.8, 0.12, 0.7, pm, px, ya + 0.06, -(g.d - 0.35));
         this.box(G, 0.8, 0.12, 0.7, pm, px, yb + 0.06, -(g.d + l + 0.35));
         const run = Math.hypot(l, yb - ya);
@@ -1321,15 +1331,58 @@ export class World {
   /** Harbour Docks: the shipping containers' three materials in one paint. */
   private boxMats(k: number) {
     const c = BOX_PAINT[((k % BOX_PAINT.length) + BOX_PAINT.length) % BOX_PAINT.length];
-    const mk = (key: string, tex: () => THREE.Texture) => this.mat(`box${key}${c}`, () => {
-      const t = tex();
-      t.wrapS = t.wrapT = THREE.RepeatWrapping;
-      return new THREE.MeshStandardMaterial({ map: t, color: c, roughness: 0.62, metalness: 0.3 });
-    });
-    const side = mk("s", () => (this.boxTex.s ??= boxSideTex()).clone()), top = mk("t", () => (this.boxTex.t ??= boxTopTex()).clone()), end = mk("e", () => (this.boxTex.e ??= boxDoorTex()).clone());
-    return { side, top, end };
+    const t = this.boxTex;
+    t.side ??= containerSide(); t.top ??= containerTop(); t.end ??= containerDoors();
+    // the scanned container side (if loaded) for the long sides and the roof: its UVs are in 6.1 × 2.6 m (side) and
+    // 2.44 × 6.1 m (roof) tiles, the scan covers 1.94 m, and on the roof its ribs run across
+    const scan = harbourTex("cside");
+    if (scan && !t.scanSide) {
+      const set = (rx: number, ry: number, rot: number) => {
+        const o = {} as typeof scan;
+        for (const key of ["map", "normalMap", "roughnessMap"] as const) {
+          const x = scan[key].clone();
+          x.repeat.set(rx, ry); x.rotation = rot; x.center.set(0.5, 0.5); x.needsUpdate = true;
+          o[key] = x;
+        }
+        return o;
+      };
+      t.scanSide = set(6.1 / 1.94, 2.6 / 1.94, 0);
+      t.scanTop = set(6.1 / 1.94, 2.44 / 1.94, Math.PI / 2);
+    }
+    // marine paint over steel: a little metal under the gloss, the maps decide where it's worn, dirty or rusty
+    const mk = (key: string, m: { map: THREE.Texture; normalMap: THREE.Texture; roughnessMap: THREE.Texture }) =>
+      this.mat(`box${key}${c}`, () => new THREE.MeshStandardMaterial({ ...m, color: c, roughness: 1, metalness: 0.2, normalScale: new THREE.Vector2(1.2, 1.2) }));
+    return { side: mk("s", t.scanSide ?? t.side), top: mk("t", t.scanTop ?? t.top), end: mk("e", t.end) };
   }
-  private boxTex: { s?: THREE.Texture; t?: THREE.Texture; e?: THREE.Texture } = {};
+  private boxTex: { side?: ReturnType<typeof containerSide>; top?: ReturnType<typeof containerTop>; end?: ReturnType<typeof containerDoors>; scanSide?: ReturnType<typeof containerSide>; scanTop?: ReturnType<typeof containerSide> } = {};
+  /** The container materials unpainted (white), for instanced boxes that take their paint from instance colours. */
+  private boxMatsWhite() {
+    this.boxMats(0);
+    const t = this.boxTex, side = t.scanSide ?? t.side!, top = t.scanTop ?? t.top!, end = t.end!;
+    const mk = (k: string, m: typeof side) => this.mat(`boxw${k}`, () => new THREE.MeshStandardMaterial({ ...m, roughness: 1, metalness: 0.2, normalScale: new THREE.Vector2(1.2, 1.2) }));
+    return { side: mk("s", side), top: mk("t", top), end: mk("e", end) };
+  }
+  /** Harbour Docks: diamond tread plate (ramps, planks, the speed strip's loose plates), tiled `rx` × `ry` times over a
+   *  face (one tile ≈ 0.6 m), optionally tinted (the loose plates are rusty). */
+  private tread(rx = 1, ry = 1, tint = "#ffffff") {
+    const kx = Math.max(1, Math.round(rx * 2) / 2), ky = Math.max(1, Math.round(ry * 2) / 2);
+    return this.mat(`tread${kx}x${ky}${tint}`, () => {
+      const src = harbourTex("tread") ?? (this.treadMaps ??= treadPlate());
+      const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: harbourTex("tread") ? 1 : 0.85, color: tint });
+      for (const key of ["map", "normalMap", "roughnessMap", "metalnessMap"] as const) {
+        const x = (src as Partial<Record<typeof key, THREE.Texture>>)[key];
+        if (!x) continue;
+        const cl = x.clone(); cl.repeat.set(kx, ky); cl.needsUpdate = true;
+        m[key] = cl;
+      }
+      return m;
+    });
+  }
+  private treadMaps: ReturnType<typeof treadPlate> | null = null;
+  /** Harbour Docks: painted or bare steel (the shine comes from the sky reflected in it). */
+  private metal(c: string, rough = 0.38, metal = 0.75) {
+    return this.mat(`metal${c}${rough}${metal}`, () => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal }));
+  }
   /** Harbour Docks: a stack of shipping containers standing side by side, a column per 2.44 m across (on the track,
    *  a column per lane) and this.deep metres high down to the quay: each column its own paint. */
   private stack(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, seed: number) {
@@ -1344,15 +1397,34 @@ export class World {
       b.name = "containers";
       G.add(b);
     }
+    // the steel frame every box has: corner posts where two boxes meet along the stack and a rail at each box's top
+    // and bottom edge, standing a hand's width proud of the outer walls (the scan is only the ribbed panel)
+    if (!harbourTex("cside")) return;
+    const frame = this.metal("#2f3337", 0.5, 0.6), rows = Math.max(1, Math.round(h / STACK_H));
+    for (const [sx, x] of [[-1, x0], [1, x1]] as const) {
+      for (let k = 0; k <= Math.round(l / 6.1); k++) {
+        const d = Math.min(d1, d0 + k * 6.1);
+        this.box(G, 0.1, h, 0.18, frame, x + sx * 0.04, -h / 2, -d, false);
+      }
+      for (let r = 0; r <= rows; r++) this.box(G, 0.08, 0.14, l, frame, x + sx * 0.03, -Math.min(h, r * STACK_H) + (r === 0 ? -0.07 : r === rows ? 0.07 : 0), -(d0 + d1) / 2, false);
+    }
   }
   /** Harbour Docks: a low yellow safety rail along an edge (posts every 2.4 m, a top and a middle bar). `across`: the
    *  rail runs across the roof at distance a, from x = b to c; otherwise along it at x = a, from d = b to c. */
   private rail(G: THREE.Group, a: number, b: number, c: number, across: boolean) {
-    const m = this.std("#e8b62e", 0.55, 0.3), L = c - b, mid = (b + c) / 2;
-    const at = (u: number, y: number, sx: number, sy: number, sz: number) => across ? this.box(G, sz, sy, sx, m, u, y, -a, false) : this.box(G, sx, sy, sz, m, a, y, -u, false);
-    at(mid, 0.95, 0.07, 0.07, L);
-    at(mid, 0.5, 0.05, 0.05, L);
-    for (let u = b + 0.1; u <= c - 0.05; u += 2.4) at(u, 0.48, 0.07, 0.96, 0.07);
+    // galvanised posts and a safety-yellow painted handrail and knee rail: real tubes, so the light runs along them
+    const paint = this.metal("#e2ad2c", 0.32, 0.55), galv = this.metal("#a9afb5", 0.35, 0.9), L = c - b, mid = (b + c) / 2;
+    const tube = (u: number, y: number, r0: number, len: number, along: boolean, m: THREE.Material) => {
+      const t = new THREE.Mesh(this.geo.tube ?? (this.geo.tube = new THREE.CylinderGeometry(1, 1, 1, 12)), m);
+      t.scale.set(r0, len, r0);
+      if (along) { if (across) { t.rotation.z = Math.PI / 2; t.position.set(u, y, -a); } else { t.rotation.x = Math.PI / 2; t.position.set(a, y, -u); } }
+      else if (across) t.position.set(u, y, -a); else t.position.set(a, y, -u);
+      t.castShadow = true;
+      G.add(t);
+    };
+    tube(mid, 1.0, 0.035, L, true, paint);
+    tube(mid, 0.52, 0.025, L, true, paint);
+    for (let u = b + 0.1; u <= c - 0.05; u += 2.4) tube(u, 0.5, 0.028, 1.0, false, galv);
   }
   /** Harbour Docks: a steel ramp up onto a higher stack, across the whole width, standing on the lower stack (which
    *  runs on under it to the higher one's face): a tread plate with cleats and triangular side cheeks. */
@@ -1361,14 +1433,14 @@ export class World {
     this.deep = -FLOOR + ya;
     this.stack(G, -ROOF_W / 2, ROOF_W / 2, d, d + l, Math.floor(d));
     this.deep = 32;
-    const rise = yb - ya, run = Math.hypot(l, rise), steel = this.std("#5d646c", 0.45, 0.5), yel = this.std("#e8b62e", 0.55, 0.3);
+    const rise = yb - ya, run = Math.hypot(l, rise), steel = this.tread((ROOF_W - 0.2) / 0.6, run / 0.6), yel = this.metal("#e2ad2c", 0.35, 0.5);
     const plate = this.box(G0, ROOF_W - 0.2, 0.14, run, steel, 0, (ya + yb) / 2 + 0.07, -(d + l / 2));
     plate.rotation.x = Math.atan2(rise, l);
     for (let k = 1; k < run / 0.7; k++) { const t = (k * 0.7) / run; this.box(G0, ROOF_W - 0.4, 0.05, 0.08, yel, 0, ya + rise * t + 0.15, -(d + l * t), false); }
     // side cheeks: a triangle each side, from the lower roof up to the ramp's edge
     const shape = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(l, 0), new THREE.Vector2(l, rise)]);
     for (const sx of [-1, 1]) {
-      const ch = new THREE.Mesh(new THREE.ShapeGeometry(shape), this.mat("cheek", () => new THREE.MeshStandardMaterial({ color: "#5d646c", roughness: 0.5, metalness: 0.5, side: THREE.DoubleSide })));
+      const ch = new THREE.Mesh(new THREE.ShapeGeometry(shape), this.mat("cheek", () => new THREE.MeshStandardMaterial({ color: "#6b7178", roughness: 0.35, metalness: 0.85, side: THREE.DoubleSide })));
       ch.rotation.y = Math.PI / 2;
       ch.position.set(sx * (ROOF_W / 2 - 0.1), ya, -d);
       G0.add(ch);
@@ -1380,7 +1452,7 @@ export class World {
    *  container hung across all three lanes at chest height (the obstacle's "high": slide under it). */
   private craneBox(G: THREE.Group, s: Section, ob: Section["obs"][number]) {
     const z = -ob.d, y0 = roofY(s, ob.d), floor = FLOOR - y0, half = ROOF_W / 2;
-    const paint = this.std("#c9432f", 0.55, 0.35), dark = this.std("#34383d", 0.5, 0.5);
+    const paint = this.metal("#a8392a", 0.42, 0.3), dark = this.metal("#33373c", 0.4, 0.85);
     const top = 8.4;
     for (const sx of [-1, 1]) {
       this.box(G, 0.7, top - floor, 0.7, paint, sx * (half + 3.6), (top + floor) / 2, z - 1.6);
@@ -1392,7 +1464,7 @@ export class World {
     this.box(G, 2.2, 1.0, 3.4, dark, 0, top - 0.8, z);
     for (const sx of [-1.6, 1.6]) this.box(G, 0.05, top - 4.3, 0.05, dark, sx, (top - 0.8 + 3.75) / 2, z);
     // the spreader and the container: bottom 1.15 m above the roof (the same clearance as the barrier boards)
-    this.box(G, 12.6, 0.3, 2.6, this.std("#e8b62e", 0.6, 0.3), 0, 1.15 + STACK_H + 0.15, z);
+    this.box(G, 12.6, 0.3, 2.6, this.metal("#e2ad2c", 0.35, 0.55), 0, 1.15 + STACK_H + 0.15, z);
     const m = this.boxMats(Math.floor(ob.d * 3));
     const c = new THREE.Mesh(tiledBox(12.2, STACK_H, 2.44, [12.2, STACK_H], [6.1, 2.44], [2.44, STACK_H]), [m.end, m.end, m.top, m.top, m.side, m.side]);
     c.position.set(0, 1.15 + STACK_H / 2, z);
@@ -1410,7 +1482,8 @@ export class World {
       g.strokeStyle = "#3b322c"; g.lineWidth = 3;
       g.beginPath(); g.moveTo(10, 20); g.lineTo(50, 60); g.lineTo(40, 110); g.moveTo(50, 60); g.lineTo(110, 70); g.lineTo(120, 30); g.stroke();
     })));
-    const plain = this.roofMat, edge = this.std("#d9cbb8", 0.8), x = s.stripLane! * LANE_W;
+    // Harbour Docks: loose steel deck plates on the container (the loose ones rusty), never roof tiles
+    const plain = this.harbour ? this.tread(4, 4) : this.roofMat, edge = this.harbour ? this.metal("#4a4f55", 0.45, 0.8) : this.std("#d9cbb8", 0.8), x = s.stripLane! * LANE_W;
     const chev = this.mat("chev", () => new THREE.MeshBasicMaterial({ map: canvasTex(128, 96, (g) => {
       g.clearRect(0, 0, 128, 96);
       g.fillStyle = "#ffd23a"; g.strokeStyle = "#ff8a00"; g.lineWidth = 6; g.lineJoin = "round";
@@ -1421,7 +1494,7 @@ export class World {
     const L = s.stripB! - s.stripA!, frame = this.std("#ffcf3a", 0.6);
     for (const sx of [-1, 1]) this.box(G, 0.1, 0.06, L, frame, x + sx * 1.24, 0.03, -(s.stripA! + L / 2), false);
     for (const t of s.tiles ?? []) {
-      const top = t.crumble ? crack : plain;
+      const top = this.harbour ? (t.crumble ? this.tread(4, 4, "#c08a62") : plain) : t.crumble ? crack : plain;
       const tile = new THREE.Mesh(this.geo.tile ?? (this.geo.tile = new THREE.BoxGeometry(2.4, 0.3, 2.36)), [edge, edge, top, edge, edge, edge]);
       tile.position.set(x, -0.13, -(t.d + 1.2));
       tile.receiveShadow = true;
@@ -2249,7 +2322,7 @@ export class World {
       o.name = "harbour";
       G.add(o);
     };
-    const YARD: [string, number][] = [["building-a", 11], ["building-c", 11], ["building-e", 11], ["building-g", 11], ["building-h", 12], ["building-k", 12], ["building-m", 11], ["building-q", 11], ["building-s", 12], ["detail-tank-large", 10], ["detail-tank", 10], ["water-tower", 10], ["chimney-large", 15], ["chimney-medium", 14]];
+    const YARD: [string, number][] = [["building-a", 11], ["building-c", 11], ["building-e", 11], ["building-g", 11], ["building-h", 12], ["building-k", 12], ["building-m", 11], ["building-q", 11], ["building-s", 12], ["detail-tank-large", 10], ["detail-tank", 10], ["water-tower", 10]];
     if (k) for (let dd = -6; dd < s.len + CORNER; dd += 14 + rnd() * 10)
       for (const side of [-1, 1]) {
         const [name, S] = YARD[Math.floor(rnd() * YARD.length)], km = k[name];
@@ -2329,7 +2402,7 @@ export class World {
     const [cx, cz] = this.toWorld(s, 0, (s.len + CORNER) / 2);
     const Y = FLOOR, g = this.geo;
     if (!g.box20) {
-      g.box20 = new THREE.BoxGeometry(2.44, 2.6, 6.1).translate(0, 1.3, 0);
+      g.box20 = tiledBox(2.44, STACK_H, 6.1, [6.1, STACK_H], [2.44, 6.1], [2.44, STACK_H]).translate(0, STACK_H / 2, 0);
       g.mast = new THREE.CylinderGeometry(0.18, 0.28, 22, 6).translate(0, 11, 0);
       g.mastHead = new THREE.BoxGeometry(2.4, 0.9, 0.6).translate(0, 22, 0);
     }
@@ -2343,7 +2416,9 @@ export class World {
       });
       return new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, metalness: 0.25 });
     });
-    const cols = ["#2f6f9a", "#b8402e", "#3f8a4a", "#d58f2c", "#7a3f8f", "#e5e0d6", "#1f4f6e", "#8c2f2a"].map((c) => vivid(c));
+    const cols = BOX_PAINT.map((c) => new THREE.Color(c));
+    // the same scanned steel as the track's containers, white here and painted per box by the instance colour
+    const w = this.boxMats(-1).side ? (() => { const m = this.boxMatsWhite(); return [m.side, m.side, m.top, m.top, m.end, m.end]; })() : tex;
     const boxes: [THREE.Matrix4, THREE.Color][] = [], masts: THREE.Matrix4[] = [];
     const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
     const turn = s.h % 2 ? Math.PI / 2 : 0;
@@ -2376,7 +2451,7 @@ export class World {
       list.forEach((mx, k) => { im.setMatrixAt(k, mx); if (c) im.setColorAt(k, c[k]); });
       im.name = "street"; im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); G.add(im);
     };
-    inst(g.box20, tex, boxes.map((b) => b[0]), boxes.map((b) => b[1]));
+    inst(g.box20, w as unknown as THREE.Material, boxes.map((b) => b[0]), boxes.map((b) => b[1]));
     inst(g.mast, this.std("#5d646c", 0.5, 0.5), masts);
     inst(g.mastHead, this.std("#fff1c8", 0.4, 0.3, "#ffd88a", 0.6), masts);
   }

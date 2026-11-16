@@ -284,7 +284,7 @@ export class Course {
       this.pattern(sec, d, onStrip ? sec.stripLane! : null, nearStrip(d - 3, d + 10) || d > len - 20);
       // a glass skylight in a lane between obstacles: slide over it for speed, run on it and you slip
       const hs = Math.abs(Math.sin(sec.i * 7.31 + d * 3.77) * 4517.3) % 1, hl = Math.floor(hs * 100) % 3 - 1;
-      if (hs < 0.14 && d + 12 < len - 14 && !s0Gap(sec, d) && !(nearStrip(d + 6, d + 11) && hl === sec.stripLane)) sec.obs.push({ kind: "skylight", d: d + 6, lane: hl, len: 5 });
+      if (!this.harbour && hs < 0.14 && d + 12 < len - 14 && !s0Gap(sec, d) && !(nearStrip(d + 6, d + 11) && hl === sec.stripLane)) sec.obs.push({ kind: "skylight", d: d + 6, lane: hl, len: 5 });
       d += 12 + Math.floor(r() * 5);
     }
     if (strip) {
@@ -350,7 +350,8 @@ export class Course {
     } else if (k < 0.57) {
       // an open roof hatch: run onto it and you drop in to the waist (jump it, or go round)
       const l = pick();
-      sec.obs.push({ kind: "hatch", d, lane: l });
+      // (Harbour Docks: no roof hatches in a container; a lashing bar across the lane to jump instead)
+      sec.obs.push({ kind: this.harbour ? "low" : "hatch", d, lane: l });
       coins(free([l]));
     } else if (k < 0.64) {
       // steam vents puffing on a beat: jump them or time your run
