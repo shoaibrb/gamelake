@@ -36,36 +36,24 @@
   pointer-events: none;
   z-index: 2;
 }
-.wire {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 60px;
-}
 .swing {
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform: translateX(-50%) rotate(-7deg);
-  transform-origin: 50% 0;
-  animation: swing 3.2s ease-in-out infinite alternate;
-}
-.swing i {
-  width: 1.5px;
-  height: 12px;
-  background: #e7b7c6;
+  transform: translateX(-50%);
+  animation: hover 5s ease-in-out infinite alternate;
 }
 .swing svg {
-  margin-top: -2px;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(255, 80, 140, 0.35));
 }
-@keyframes swing {
-  from {
-    transform: translateX(-50%) rotate(-7deg);
+@keyframes hover {
+  0% {
+    transform: translate(-50%, 0) rotate(-8deg);
   }
-  to {
-    transform: translateX(-50%) rotate(7deg);
+  50% {
+    transform: translate(calc(-50% + 6px), -10px) rotate(4deg);
+  }
+  100% {
+    transform: translate(calc(-50% - 4px), 6px) rotate(10deg);
   }
 }
 .glow {
@@ -258,6 +246,15 @@
   align-items: center;
   height: 88px;
 }
+/* the heart and its number bob together; the unit names stay on one line */
+.clkUnit > span {
+  position: absolute;
+  inset: 0 0 18px;
+  animation: bob 2.6s ease-in-out infinite alternate;
+}
+.clkUnit:nth-child(2n) > span {
+  animation-delay: -1.3s;
+}
 .clkUnit svg {
   position: absolute;
   top: 0;
@@ -265,17 +262,18 @@
   width: 76px;
   height: 70px;
   margin-left: -38px;
-  animation: bob 2.6s ease-in-out infinite alternate;
 }
-.clkUnit:nth-child(2n) svg {
-  animation-delay: -1.3s;
-}
+/* centred on the heart's body (the path's middle is at y ≈ 12.5 of 24) */
 .clkUnit b {
-  position: relative;
-  margin-top: 14px;
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
   color: #b0233a;
-  font: 800 28px/34px var(--font-display);
+  font: 800 24px/1 var(--font-display);
   font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 .clkUnit small {
   position: absolute;
@@ -726,8 +724,8 @@
     margin-left: -32px;
   }
   .clkUnit b {
-    margin-top: 11px;
-    font-size: 24px;
+    top: 30px;
+    font-size: 21px;
   }
   .clkUnit {
     height: 76px;
@@ -743,7 +741,7 @@
   .drift b svg,
   .bokeh,
   .title,
-  .clkUnit svg,
+  .clkUnit > span,
   .ball,
   .c.today,
   .card {

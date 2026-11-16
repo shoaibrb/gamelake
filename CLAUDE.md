@@ -325,8 +325,8 @@ Names follow Ahrefs (16 Nov): cootie catcher, comecocos, cocotte en papier, Himm
 sorulacak sorular, quiz di coppia, quiz dla par, jogo de perguntas para casal; old fortune/21Q slugs 301 in `_redirects`.
 
 ## Valentine's Day page and occasion clocks (16 Nov 2026)
-`/valentines-day-games/` (`valentine.ts`, `ValentineView.tsx`, `ValentineLive.tsx`, `valentine.module.css`, Shoaib approved the mockup): paper-heart
-garland, falling hearts/petals, bokeh, pink moon, glossy title, heart-balloon bouquet of the games, candy-heart clock, "14 days of love" box
+`/valentines-day-games/` (`valentine.ts`, `ValentineView.tsx`, `ValentineLive.tsx`, `valentine.module.css`, Shoaib approved the mockup): floating hearts (no string, Shoaib 16 Nov),
+falling hearts/petals, bokeh, pink moon, glossy title, heart-balloon bouquet of the games, candy-heart clock, "14 days of love" box
 of chocolates (`CHOCOLATES`: question/dare/date idea, 14 days ending on the day; open one a day then, all open the rest of the year),
 love-letter cards (new) and more games for two. Up all year; the Valentine's occasion links here. Badge is counted (`countLine`): never
 "for two" (Shoaib: couples are two people). pt follows Brazil's 12 June.

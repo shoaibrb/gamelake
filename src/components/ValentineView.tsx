@@ -31,19 +31,21 @@ function rng(seed: number) {
   };
 }
 
-/** Paper hearts on a drooping string across the top; each sways and glows out of step. */
+/** A loose band of hearts floating across the top, each bobbing and glowing out of step (no string: Shoaib, 16 Nov). */
 function Garland() {
-  const n = 26;
+  const r = rng(7);
+  const n = 22;
   const cols = ["#ff4f7b", "#ffd1de", "#ff8fb1", "#ffcf5a", "#c8174a", "#ffffff"];
   return (
     <div className={v.garland} aria-hidden="true">
       {Array.from({ length: n }, (_, i) => {
-        const t = (i + 0.5) / n;
-        const y = 4 + 34 * Math.abs(Math.sin(Math.PI * t * 2));
-        const s = 22 + (i % 3) * 6;
+        const s = 16 + r() * 20;
         return (
-          <span key={i} className={v.swing} style={{ left: `${t * 100}%`, top: `${y}px`, animationDelay: `${-i * 0.37}s` }}>
-            <i />
+          <span
+            key={i}
+            className={v.swing}
+            style={{ left: `${((i + 0.2 + r() * 0.6) / n) * 100}%`, top: `${8 + r() * 56}px`, animationDelay: `${-r() * 6}s`, animationDuration: `${4 + r() * 3}s` }}
+          >
             <svg viewBox="0 0 24 24" width={s} height={s}>
               <path d={H} fill={cols[i % cols.length]} className={v.glow} style={{ animationDelay: `${-i * 0.5}s` }} />
               <path d="M7 7c1-1 3-1 4 0" stroke="rgba(255,255,255,.7)" strokeWidth="1.4" fill="none" />
@@ -51,9 +53,6 @@ function Garland() {
           </span>
         );
       })}
-      <svg className={v.wire} viewBox="0 0 1000 60" preserveAspectRatio="none">
-        <path d="M0 4 Q250 72 500 4 T1000 4" stroke="#e7b7c6" strokeWidth="2" fill="none" opacity=".7" vectorEffect="non-scaling-stroke" />
-      </svg>
     </div>
   );
 }

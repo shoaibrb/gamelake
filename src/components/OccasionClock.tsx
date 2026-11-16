@@ -41,13 +41,17 @@ export function OccasionClock({ targets, units, cls, note, hearts = false }: { t
       <div className={cls.units} role="timer" aria-live="off" style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))` }}>
         {cells.map(([n, u], i) => (
           <div key={u} className={cls.unit}>
-            {hearts && (
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d={HEART} fill={CANDY[i % 4]} />
-                <ellipse cx="8" cy="9" rx="2.4" ry="1.2" fill="#fff" opacity=".6" transform="rotate(-30 8 9)" />
-              </svg>
+            {hearts ? (
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={HEART} fill={CANDY[i % 4]} />
+                  <ellipse cx="8" cy="9" rx="2.4" ry="1.2" fill="#fff" opacity=".6" transform="rotate(-30 8 9)" />
+                </svg>
+                <b>{st ? String(n).padStart(2, "0") : "··"}</b>
+              </span>
+            ) : (
+              <b>{st ? String(n).padStart(2, "0") : "··"}</b>
             )}
-            <b>{st ? String(n).padStart(2, "0") : "··"}</b>
             <small>{u}</small>
           </div>
         ))}
