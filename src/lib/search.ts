@@ -7,6 +7,8 @@ export type SearchGame = {
   en: string;
   /** Its names in the other languages ("Plump", "Boerenbridge" for Oh Hell). */
   aka?: string;
+  /** Set on a result found by one of its other names: the name that matched. */
+  also?: string;
   slug: string;
   /** Category name in the page's language. */
   cat: string;
@@ -77,9 +79,13 @@ export function searchGames(index: SearchIndex, query: string, max = 8): SearchG
   const own = sorted(index.games, q, (g) => [g.name, g.slug, g.en], (g) => g.name, max);
   if (own.length >= max || q.length < 3) return own;
   // then games whose name in another language starts a word with it ("plump" → Oh Hell)
-  const more = index.games.filter(
-    (g) => !own.includes(g) && !!g.aka && g.aka.split(" · ").some((n) => { const r = rank(q, n); return r === 0 || r === 1; }),
-  );
+  const more: SearchGame[] = [];
+  for (const g of index.games) {
+    if (own.includes(g) || !g.aka) continue;
+    const hit = g.aka.split(" · ").find((n) => { const r = rank(q, n); return r === 0 || r === 1; });
+    // the name that matched is shown with the result, so "plump" visibly finds "Oh Hell (Plump)"
+    if (hit) more.push({ ...g, also: hit });
+  }
   return [...own, ...more].slice(0, max);
 }
 

@@ -207,7 +207,7 @@ export function HeaderSearch({ locale, action, t }: { locale: string; action: st
                     )}
                   </span>
                   <span className={s.sText}>
-                    <span className={s.sName}>{g.name}</span>
+                    <span className={s.sName}>{g.also ? `${g.name} (${g.also})` : g.name}</span>
                     <span className={s.sMeta}>{g.cat}</span>
                   </span>
                   {g.daily && <span className={s.sChip}>{t.daily}</span>}
