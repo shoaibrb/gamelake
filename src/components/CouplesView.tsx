@@ -11,6 +11,10 @@ import {
   moodWords,
 } from "@/lib/couples";
 import { CATEGORIES, categoryPath } from "@/lib/categories";
+import { games } from "@/lib/games";
+import { variantById } from "@/lib/variants";
+import { VAL_PICKS, valentineWords } from "@/lib/valentineHub";
+import { CouplesSeason } from "./CouplesSeason";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { getDictionary, hreflang, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata, siteUrl } from "@/lib/seo";
@@ -46,6 +50,12 @@ export function CouplesView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const w = couplesWords[locale];
   const m = moodWords[locale];
+  const vw = valentineWords[locale];
+  const valPicks = VAL_PICKS.flatMap((id) => {
+    const v = variantById(id);
+    const game = v ? games.find((x) => x.id === v.parent) : games.find((x) => x.id === id);
+    return game ? [{ id, game, v }] : [];
+  });
   const home = localePath(locale);
   const url = `${siteUrl}${couplesPath(locale)}`;
   const all = couplesAll();
@@ -103,15 +113,24 @@ export function CouplesView({ locale }: { locale: Locale }) {
         </nav>
         <section className={c.hero} aria-labelledby="cp-title">
           <div className={c.heroText}>
-            <span className={c.chip}>{w.nav}</span>
+            <span className={`${c.chip} ${c.offSeason}`}>{w.nav}</span>
+            <span className={`${c.chip} ${c.inSeason}`}>💘 {vw.chip}</span>
             <h1 id="cp-title" className={c.heroTitle}>{w.h1}</h1>
             <p className={c.heroAnswer} aria-label={plain}>
               <Rich text={w.intro} />
             </p>
             <div className={c.heroBtns}>
-              <a href="#cp-quick" className={c.cta}>{m.cta}</a>
+              <a href="#cp-val" className={`${c.cta} ${c.inSeason}`}>{vw.cta}</a>
+              <a href="#cp-quick" className={`${c.cta} ${c.offSeason}`}>{m.cta}</a>
               <a href="#cp-how" className={c.ghost}>{m.how}</a>
             </div>
+          </div>
+          <div className={c.fall} aria-hidden="true">
+            {Array.from({ length: 14 }, (_, i) => (
+              <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${-(i * 1.7) % 12}s`, animationDuration: `${9 + (i % 5) * 1.6}s`, fontSize: `${12 + (i % 4) * 6}px` }}>
+                ♥
+              </i>
+            ))}
           </div>
           <div className={c.heroArt} aria-hidden="true">
             <svg className={c.hearts} viewBox="0 0 400 300">
@@ -141,6 +160,23 @@ export function CouplesView({ locale }: { locale: Locale }) {
               </svg>
             </div>
             <p className={c.bubble}>{w.how[1]}</p>
+          </div>
+        </section>
+
+        <section id="cp-val" className={`${s.section} ${c.valBand} ${c.inSeason}`} aria-labelledby="cp-val-title">
+          <div className={c.valHead}>
+            <div>
+              <h2 id="cp-val-title" className={s.sectionTitle}>{vw.title}</h2>
+              <p className={c.groupText}>{vw.text}</p>
+            </div>
+            <CouplesSeason locale={locale} className={c.valDays} />
+          </div>
+          <div className={c.grid}>
+            {valPicks.map(({ id, game, v }) => (
+              <div key={id} className={c.item}>
+                <GameCard game={game} locale={locale} variant={v} />
+              </div>
+            ))}
           </div>
         </section>
 
