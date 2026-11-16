@@ -433,6 +433,26 @@ const es: GuideSet = {
         ["¿Es gratis?", "Sí. Es gratis en el navegador del móvil o del ordenador, sin descargas."],
       ],
     },
+    coupleshow: {
+      intro:
+        "Juega gratis al show de las parejas: un concurso de tele retro para dos, al estilo de los clásicos programas de recién casados, en un solo móvil. En cada pregunta, la persona de la que trata elige en secreto su respuesta, pasa el móvil y su pareja adivina. Si coincide, suma puntos: 10 en la ronda 1, 20 en la 2 y 30 en la final. Tres rondas, doce preguntas, dos atriles y un gran pulsador rojo.",
+      howTo: [
+        "Escribid vuestros nombres y pulsad Empezar el show.",
+        "La tarjeta dice de quién trata la pregunta. Esa persona elige su respuesta mientras la otra no mira.",
+        "Pasad el móvil. La pareja adivina; si coincide, suma los puntos de la ronda.",
+        "Pulsad el botón para la siguiente pregunta. Tras tres rondas, la final muestra cuántas habéis acertado.",
+      ],
+      tips: [
+        "No lo penséis mucho: el primer instinto suele acertar.",
+        "Hablad de cada fallo. Las sorpresas son lo mejor.",
+        "La ronda 3 trata de vosotros y vale el triple, así que todo puede cambiar.",
+      ],
+      faq: [
+        ["¿Cómo se juega un concurso de parejas en casa?", "Uno responde en secreto una pregunta sobre sí mismo, el otro adivina y, si coincide, suma puntos. El show de las parejas lleva las preguntas, los turnos y los puntos en un solo móvil."],
+        ["¿Puntuamos los dos?", "Sí. Quien acierta se lleva los puntos, así que los dos suman."],
+        ["¿Es gratis?", "Sí. Es gratis en el navegador, sin descargas ni registro."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring es un juego de plataformas cooperativo gratis para dos, en el navegador. Rosa y Blu, dos espíritus farolillo, están atados por un hilo de luz, y cada tejado solo se supera cuando los dos llegan a la puerta del farolillo. Jueguen en un teclado (WASD y flechas), en un móvil con botones para cada uno o solos cambiando de personaje. Doce niveles hechos a mano, sin descargas.",

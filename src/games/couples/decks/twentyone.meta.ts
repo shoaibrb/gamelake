@@ -4,8 +4,8 @@ import type { DeckMeta } from "../types";
 export const twentyone: DeckMeta = {
   id: "twentyone",
   kind: "talk",
-  name: { en: "21 Questions for Couples", es: "21 preguntas para parejas", pt: "21 perguntas para casais", tr: "Çiftler için 21 Soru", fr: "21 questions pour couples", de: "21 Fragen für Paare", it: "21 domande per coppie", pl: "21 pytań dla par", nl: "21 vragen voor koppels", sv: "21 frågor för par" },
-  slug: { en: "21-questions-for-couples", es: "21-preguntas-para-parejas", pt: "21-perguntas-para-casais", tr: "ciftler-icin-21-soru", fr: "21-questions-pour-couples", de: "21-fragen-fuer-paare", it: "21-domande-per-coppie", pl: "21-pytan-dla-par", nl: "21-vragen-voor-koppels", sv: "21-fragor-for-par" },
+  name: { en: "21 Questions for Couples", es: "21 preguntas para parejas", pt: "21 perguntas para casais", tr: "Sevgiliye Sorulacak 21 Soru", fr: "21 questions pour couples", de: "21 Fragen für Paare", it: "21 domande di coppia", pl: "21 pytań dla par", nl: "21 vragen voor koppels", sv: "21 frågor för par" },
+  slug: { en: "21-questions-for-couples", es: "21-preguntas-para-parejas", pt: "21-perguntas-para-casais", tr: "sevgiliye-sorulacak-sorular", fr: "21-questions-pour-couples", de: "21-fragen-fuer-paare", it: "21-domande-di-coppia", pl: "21-pytan-dla-par", nl: "21-vragen-voor-koppels", sv: "21-fragor-for-par" },
   blurb: {
     en: "A jar of 21 folded notes: take turns pulling one and asking it. Four jars, from getting to know you to sweet and flirty.",
     es: "Un tarro con 21 notas dobladas: túrnense para sacar una y preguntarla. Cuatro tarros, de conocerse a lo tierno.",

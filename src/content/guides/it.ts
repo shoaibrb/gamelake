@@ -414,7 +414,7 @@ const it: GuideSet = {
     },
     fortune: {
       intro:
-        "Gioca gratis all'indovino di carta: il classico della scuola, fatto per due. Uno muove la carta, l'altro sceglie un colore e due numeri, e l'ultima linguetta svela una previsione. Quattro mazzi (Amore, Il nostro futuro, Sfide per due e Idee per uscire), oppure scrivi le tue otto previsioni e manda il link al tuo partner.",
+        "Gioca gratis a inferno e paradiso di carta: il classico della scuola, fatto per due. Uno muove la carta, l'altro sceglie un colore e due numeri, e l'ultima linguetta svela una previsione. Quattro mazzi (Amore, Il nostro futuro, Sfide per due e Idee per uscire), oppure scrivi le tue otto previsioni e manda il link al tuo partner.",
       howTo: [
         "Scegli un mazzo. Il tuo partner sceglie uno dei quattro colori.",
         "L'indovino si apre una volta per ogni lettera del colore, in larghezza e in altezza a turno. Il tuo partner sceglie uno dei numeri che si vedono.",
@@ -427,9 +427,29 @@ const it: GuideSet = {
         "Crea il tuo: scrivi otto frasi dolci e manda il link, così il tuo partner apre l'indovino che hai piegato.",
       ],
       faq: [
-        ["Come funziona l'indovino di carta?", "Scegli un colore e si apre una volta per lettera, scegli un numero e si apre altrettante volte, poi scegli un ultimo numero e alzi la sua linguetta per leggere la previsione."],
+        ["Come funziona il gioco inferno e paradiso?", "Scegli un colore e si apre una volta per lettera, scegli un numero e si apre altrettante volte, poi scegli un ultimo numero e alzi la sua linguetta per leggere la previsione."],
         ["Posso scrivere le mie previsioni?", "Sì. Scegli Crea il tuo, scrivi otto previsioni e gioca con quelle o manda il link al tuo partner."],
         ["È gratis?", "Sì. È gratis nel browser, su telefono o computer, senza download."],
+      ],
+    },
+    coupleshow: {
+      intro:
+        "Gioca gratis a Quiz di coppia: un quiz televisivo rétro per due, nello spirito dei classici quiz per sposini, su un solo telefono. A ogni domanda, la persona di cui si parla sceglie in segreto la propria risposta, passa il telefono e il partner indovina. Se coincide, punti: 10 nella manche 1, 20 nella 2 e 30 nella finale. Tre manche, dodici domande, due podi e un grande pulsante rosso.",
+      howTo: [
+        "Scrivete i vostri nomi e toccate Inizia lo show.",
+        "La scheda dice di chi parla la domanda. Quella persona sceglie la risposta mentre l'altra non guarda.",
+        "Passate il telefono. Il partner indovina; se coincide, prende i punti della manche.",
+        "Premete il pulsante per la domanda successiva. Dopo tre manche, la finale mostra quante ne avete indovinate.",
+      ],
+      tips: [
+        "Non pensateci troppo: il primo istinto di solito è giusto.",
+        "Parlate di ogni errore. Le sorprese sono la parte migliore.",
+        "La manche 3 parla di voi due e vale il triplo, quindi tutto può cambiare.",
+      ],
+      faq: [
+        ["Come si gioca a un quiz di coppia in casa?", "Uno risponde in segreto a una domanda su di sé, l'altro indovina e, se coincide, fa punti. Lo show delle coppie gestisce domande, turni e punteggi su un solo telefono."],
+        ["Facciamo punti tutti e due?", "Sì. Chi indovina prende i punti, quindi segnate entrambi."],
+        ["È gratis?", "Sì. È gratis nel browser, senza download e senza registrazione."],
       ],
     },
     heartstring: {

@@ -99,7 +99,8 @@ export type GameArt =
   | "minddial"
   | "mash"
   | "heartstring"
-  | "fortune";
+  | "fortune"
+  | "coupleshow";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
@@ -163,6 +164,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "mash",
   "heartstring",
   "fortune",
+  "coupleshow",
   ...coupleIds,
 ]);
 
@@ -1831,19 +1833,39 @@ export const games: Game[] = [
     art: "fortune",
     category: "couples",
     original: true,
-    name: { en: "Paper Fortune Teller", es: "Comecocos de papel", pt: "Adivinho de papel", tr: "Kağıttan Fal", fr: "Cocotte en papier", de: "Himmel und Hölle aus Papier", it: "Indovino di carta", pl: "Piekło-niebo z papieru", nl: "Happertje", sv: "Spågumma" },
-    slug: { en: "paper-fortune-teller", es: "comecocos-de-papel", pt: "adivinho-de-papel", tr: "kagittan-fal", fr: "cocotte-en-papier", de: "himmel-und-hoelle-papier", it: "indovino-di-carta", pl: "pieklo-niebo-z-papieru", nl: "happertje", sv: "spagumma" },
+    name: { en: "Paper Fortune Teller", es: "Comecocos de papel", pt: "Come-come de papel", tr: "Kağıt Falı", fr: "Cocotte en papier", de: "Himmel und Hölle Spiel", it: "Inferno e paradiso", pl: "Piekło-niebo z papieru", nl: "Happertje", sv: "Spågumma" },
+    slug: { en: "paper-fortune-teller", es: "comecocos-de-papel", pt: "come-come-de-papel", tr: "kagit-fali", fr: "cocotte-en-papier", de: "himmel-und-hoelle-spiel", it: "inferno-e-paradiso", pl: "pieklo-niebo-z-papieru", nl: "happertje", sv: "spagumma" },
     blurb: {
-      en: "The folded paper fortune teller from school, made for two: pick a colour, pick a number, lift the flap. Love, future, dares and date ideas.",
+      en: "The folded paper fortune teller (cootie catcher) from school, made for two: pick a colour, pick a number, lift the flap. Love, future, dares and date ideas.",
       es: "El comecocos de papel del colegio, hecho para dos: elige un color, un número y levanta la solapa. Amor, futuro, retos e ideas de citas.",
-      pt: "O adivinho de papel da escola, feito para dois: escolha uma cor, um número e levante a aba. Amor, futuro, desafios e ideias de encontro.",
+      pt: "O come-come de papel da escola, feito para dois: escolha uma cor, um número e levante a aba. Amor, futuro, desafios e ideias de encontro.",
       tr: "Okuldaki kağıttan fal, iki kişi için: bir renk seç, bir sayı seç, kapağı kaldır. Aşk, gelecek, cesaret ve buluşma fikirleri.",
       fr: "La cocotte en papier de l'école, faite pour deux : choisis une couleur, un chiffre, soulève le rabat. Amour, avenir, gages et sorties.",
       de: "Das gefaltete Himmel und Hölle aus der Schule, für zwei: Farbe wählen, Zahl wählen, Lasche anheben. Liebe, Zukunft, Mutproben und Dates.",
-      it: "L'indovino di carta della scuola, fatto per due: scegli un colore, un numero e alza la linguetta. Amore, futuro, sfide e idee per uscire.",
+      it: "L'inferno e paradiso di carta della scuola, fatto per due: scegli un colore, un numero e alza la linguetta. Amore, futuro, sfide e idee per uscire.",
       pl: "Papierowe piekło-niebo ze szkoły, dla dwojga: wybierz kolor, liczbę i podnieś klapkę. Miłość, przyszłość, wyzwania i pomysły na randkę.",
       nl: "Het opvouwbare papieren orakel uit je schooltijd, nu voor twee: kies een kleur, kies een getal, til het flapje op. Liefde, toekomst, opdrachten en date-ideeën.",
       sv: "Den hopvikta spågumman från skolan, nu för två: välj en färg, välj en siffra, lyft luckan. Kärlek, framtid, utmaningar och dejtidéer.",
+    },
+  },
+  {
+    id: "coupleshow",
+    art: "coupleshow",
+    category: "couples",
+    original: true,
+    name: { en: "Couples Quiz Show", es: "El show de las parejas", pt: "Show de perguntas para casal", tr: "Çift Şov", fr: "Le Show des couples", de: "Paar-Quiz-Show", it: "Quiz di coppia", pl: "Quiz dla par", nl: "Koppelquiz", sv: "Parquiz" },
+    slug: { en: "couples-quiz-game", es: "concurso-de-parejas", pt: "jogo-de-perguntas-para-casal", tr: "cift-sov-oyunu", fr: "jeu-question-couple", de: "paar-quiz", it: "quiz-di-coppia", pl: "quiz-dla-par", nl: "koppelquiz", sv: "parquiz" },
+    blurb: {
+      en: "A retro TV game show for two on one phone: answer about yourself in secret, guess your partner's answers, and watch the scores climb over three rounds.",
+      es: "Un concurso de tele retro para dos en un solo móvil: responde en secreto sobre ti, adivina las respuestas de tu pareja y suma puntos en tres rondas.",
+      pt: "Um programa de auditório retrô para dois num celular só: responda em segredo sobre você, adivinhe as respostas do seu par e some pontos em três rodadas.",
+      tr: "Tek telefonda iki kişilik retro yarışma: kendinle ilgili gizlice cevap ver, partnerinin cevaplarını tahmin et, üç turda puanları topla.",
+      fr: "Un jeu télé rétro à deux sur un seul téléphone : réponds en secret sur toi, devine les réponses de ton partenaire et marquez des points en trois manches.",
+      de: "Eine Retro-Spielshow für zwei auf einem Handy: heimlich über dich antworten, die Antworten deines Partners erraten und in drei Runden punkten.",
+      it: "Un quiz televisivo rétro per due su un solo telefono: rispondi in segreto su di te, indovina le risposte del partner e fate punti in tre manche.",
+      pl: "Retro teleturniej dla dwojga na jednym telefonie: odpowiadaj w tajemnicy o sobie, zgaduj odpowiedzi drugiej osoby i zbierajcie punkty w trzech rundach.",
+      nl: "Een retro tv-quiz voor twee op één telefoon: kies stiekem je eigen antwoord, raad dat van je partner en scoor punten in drie rondes.",
+      sv: "En retro tv-frågesport för två på en mobil: välj ditt eget svar i hemlighet, gissa din partners svar och samla poäng i tre omgångar.",
     },
   },
   ...coupleGames,

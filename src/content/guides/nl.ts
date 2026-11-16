@@ -432,6 +432,26 @@ const nl: GuideSet = {
         ["Is het gratis?", "Ja. Je speelt gratis in je browser op je telefoon of computer, zonder iets te downloaden."],
       ],
     },
+    coupleshow: {
+      intro:
+        "Speel de Koppelquiz gratis online: een retro tv-quiz voor twee, in de geest van de klassieke quizzen voor pasgetrouwden, op één telefoon. Bij elke vraag kiest degene over wie het gaat stiekem het eigen antwoord, geeft de telefoon door en de partner raadt. Goed geraden levert punten op: 10 in ronde 1, 20 in ronde 2 en 30 in de finale. Drie rondes, twaalf vragen, twee spreekgestoelten en een grote rode buzzer.",
+      howTo: [
+        "Typ jullie namen en tik op Start de show.",
+        "De vraagkaart zegt over wie de vraag gaat. Die persoon kiest het eigen antwoord terwijl de ander wegkijkt.",
+        "Geef de telefoon door. De partner raadt; goed geraden levert de punten van de ronde op.",
+        "Druk op de buzzer voor de volgende vraag. Na drie rondes laat de finale zien hoeveel jullie goed hadden.",
+      ],
+      tips: [
+        "Denk niet te lang na: je eerste ingeving over je partner klopt meestal.",
+        "Praat over elke misser. De verrassingen zijn het leukst.",
+        "Ronde 3 gaat over jullie samen en telt drie keer, dus alles kan nog draaien.",
+      ],
+      faq: [
+        ["Hoe speel je een koppelquiz thuis?", "De een beantwoordt stiekem een vraag over zichzelf, de ander raadt, en goed geraden levert punten op. De Koppelquiz regelt vragen, beurten en punten op één telefoon."],
+        ["Scoren we allebei?", "Ja. Wie goed raadt, krijgt de punten, dus jullie scoren allebei."],
+        ["Is het gratis?", "Ja. Het is gratis in je browser, zonder download en zonder account."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring is een gratis coöperatief platformspel voor twee, gewoon in je browser. Rosa en Blu, twee kleine lantaarngeesten, zijn met één gloeiend touwtje aan elkaar vastgebonden, en elk dak gaat pas open als jullie samen bij de lantaarndeur komen. Speel op één toetsenbord (WASD en de pijltjes), op één telefoon met elk een eigen set knoppen, of alleen door te wisselen tussen de twee. Twaalf handgemaakte levels, zonder download.",

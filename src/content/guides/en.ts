@@ -415,7 +415,7 @@ const en: GuideSet = {
     },
     fortune: {
       intro:
-        "Play the Paper Fortune Teller free online: the folded paper fortune teller (or cootie catcher) from school, made for two. One of you works the paper, the other picks a colour and two numbers, and the last flap reveals a fortune. Four packs (Love, Our future, Dares for two and Date ideas), or write your own eight fortunes and send the link to your partner.",
+        "Play the Paper Fortune Teller free online: the folded paper fortune teller, also called a cootie catcher, from school, made for two. One of you works the paper, the other picks a colour and two numbers, and the last flap reveals a fortune. Four packs (Love, Our future, Dares for two and Date ideas), or write your own eight fortunes and send the link to your partner.",
       howTo: [
         "Pick a pack. Your partner chooses one of the four colours.",
         "The teller opens once for each letter of the colour, across and down in turn. Your partner picks one of the numbers showing.",
@@ -431,6 +431,26 @@ const en: GuideSet = {
         ["How does a paper fortune teller work?", "Pick a colour and it opens once per letter, pick a number and it opens that many times, then pick a last number and lift its flap to read the fortune."],
         ["Can I write my own fortunes?", "Yes. Choose Make your own, write eight fortunes and either play them or send the link to your partner."],
         ["Is it free?", "Yes. It's free in your browser on phone or computer, with no download."],
+      ],
+    },
+    coupleshow: {
+      intro:
+        "Play Couples Quiz Show free online: a retro TV game show for two, in the spirit of the classic newlywed quiz, played on one phone. For each question the person it's about secretly picks their own answer, then hands the phone over and their partner guesses. A match scores points: 10 in round 1, 20 in round 2 and 30 in the final round. Three rounds, twelve questions, two podiums and a big red buzzer.",
+      howTo: [
+        "Type your names and press Start the show.",
+        "The question card says who it's about. That person picks their own answer while the other looks away.",
+        "Hand the phone over. The partner guesses what was picked; a match adds the round's points to the guesser's podium.",
+        "Press the buzzer for the next question. After three rounds the finale shows how many you matched.",
+      ],
+      tips: [
+        "Don't overthink it: your first instinct about your partner is usually right.",
+        "Talk about every miss. The surprises are the best part.",
+        "Round 3 is about the two of you and worth triple, so a slow start can still turn around.",
+      ],
+      faq: [
+        ["How do you play a couples game show at home?", "One partner secretly answers a question about themselves, the other guesses the answer, and a match scores points. Couple Show does the questions, turns and scores for you on one phone."],
+        ["Do we both score?", "Yes. Whoever guesses correctly gets the points, so you both score as you play."],
+        ["Is it free?", "Yes. It's free in your browser, with no download and no sign-up."],
       ],
     },
     heartstring: {

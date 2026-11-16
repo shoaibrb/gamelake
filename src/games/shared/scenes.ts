@@ -606,6 +606,14 @@ export const SCENES: Record<string, Scene> = {
       ["heart", 97, 96, 100, 20],
     ],
   },
+  coupleshow: {
+    c: ["#2a0f3a", "#1a0a26", "#0f0618"],
+    blobs: [[50, -8, 360, "rgba(255, 207, 90, 0.16)"]],
+    marks: [
+      ["spark", 3, 4, 100, -10],
+      ["spark", 97, 96, 100, 20],
+    ],
+  },
   mash: {
     c: ["#1c2536", "#161e2d", "#121a28"],
     blobs: [[30, 10, 340, "rgba(255, 242, 122, 0.06)"]],

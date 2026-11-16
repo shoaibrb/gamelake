@@ -415,7 +415,7 @@ const de: GuideSet = {
     },
     fortune: {
       intro:
-        "Spiel Himmel und Hölle aus Papier kostenlos online: das gefaltete Papier-Orakel aus der Schule, gemacht für zwei. Einer bewegt das Papier, der andere wählt eine Farbe und zwei Zahlen, und die letzte Lasche verrät einen Spruch. Vier Pakete (Liebe, Unsere Zukunft, Mutproben zu zweit und Date-Ideen) oder schreib deine eigenen acht Sprüche und schick den Link an deinen Partner.",
+        "Spiel Himmel und Hölle kostenlos online: das gefaltete Papier-Orakel aus der Schule, gemacht für zwei. Einer bewegt das Papier, der andere wählt eine Farbe und zwei Zahlen, und die letzte Lasche verrät einen Spruch. Vier Pakete (Liebe, Unsere Zukunft, Mutproben zu zweit und Date-Ideen) oder schreib deine eigenen acht Sprüche und schick den Link an deinen Partner.",
       howTo: [
         "Wähl ein Paket. Dein Partner wählt eine der vier Farben.",
         "Es öffnet sich für jeden Buchstaben der Farbe einmal, abwechselnd quer und längs. Dein Partner wählt eine der sichtbaren Zahlen.",
@@ -428,9 +428,29 @@ const de: GuideSet = {
         "Selbst gestalten: Schreib acht süße Sätze und schick den Link, damit dein Partner dein Himmel und Hölle öffnet.",
       ],
       faq: [
-        ["Wie funktioniert Himmel und Hölle aus Papier?", "Man wählt eine Farbe, und es öffnet sich einmal pro Buchstabe, dann eine Zahl, und es öffnet sich so oft, dann eine letzte Zahl, deren Lasche man anhebt und den Spruch liest."],
+        ["Wie funktioniert das Himmel-und-Hölle-Spiel?", "Man wählt eine Farbe, und es öffnet sich einmal pro Buchstabe, dann eine Zahl, und es öffnet sich so oft, dann eine letzte Zahl, deren Lasche man anhebt und den Spruch liest."],
         ["Kann ich eigene Sprüche schreiben?", "Ja. Wähl Selbst gestalten, schreib acht Sprüche und spiel sie selbst oder schick den Link an deinen Partner."],
         ["Ist es kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy oder Computer, ohne Download."],
+      ],
+    },
+    coupleshow: {
+      intro:
+        "Spiel die Paar-Quiz-Show kostenlos online: eine Retro-Spielshow für zwei im Stil klassischer Paar-Quizshows, auf einem einzigen Handy. Bei jeder Frage wählt die Person, um die es geht, heimlich ihre eigene Antwort, gibt das Handy weiter, und der Partner rät. Ein Treffer bringt Punkte: 10 in Runde 1, 20 in Runde 2 und 30 im Finale. Drei Runden, zwölf Fragen, zwei Pulte und ein großer roter Buzzer.",
+      howTo: [
+        "Gebt eure Namen ein und tippt auf Show starten.",
+        "Die Karte zeigt, um wen es geht. Diese Person wählt ihre Antwort, während der andere wegschaut.",
+        "Gebt das Handy weiter. Der Partner rät; ein Treffer bringt die Punkte der Runde.",
+        "Drückt den Buzzer für die nächste Frage. Nach drei Runden zeigt das Finale, wie viele Treffer ihr hattet.",
+      ],
+      tips: [
+        "Nicht zu lange überlegen: Das erste Bauchgefühl liegt oft richtig.",
+        "Redet über jede Niete. Die Überraschungen sind das Beste.",
+        "Runde 3 dreht sich um euch beide und zählt dreifach, also kann sich alles noch drehen.",
+      ],
+      faq: [
+        ["Wie spielt man eine Paar-Spielshow zu Hause?", "Einer beantwortet heimlich eine Frage über sich, der andere rät, und ein Treffer bringt Punkte. Die Paar-Show übernimmt Fragen, Reihenfolge und Punkte auf einem Handy."],
+        ["Punkten wir beide?", "Ja. Wer richtig rät, bekommt die Punkte, also punktet ihr beide."],
+        ["Ist es kostenlos?", "Ja. Es ist kostenlos im Browser, ohne Download und ohne Anmeldung."],
       ],
     },
     heartstring: {

@@ -433,6 +433,26 @@ const pl: GuideSet = {
         ["Czy to jest darmowe?", "Tak. Jest darmowe w przeglądarce na telefonie i komputerze, bez pobierania."],
       ],
     },
+    coupleshow: {
+      intro:
+        "Zagraj za darmo w Quiz dla par: retro teleturniej dla dwojga w duchu klasycznych quizów dla nowożeńców, na jednym telefonie. Przy każdym pytaniu osoba, której ono dotyczy, w tajemnicy wybiera swoją odpowiedź, podaje telefon, a druga osoba zgaduje. Trafienie daje punkty: 10 w rundzie 1, 20 w rundzie 2 i 30 w finale. Trzy rundy, dwanaście pytań, dwa pulpity i wielki czerwony przycisk.",
+      howTo: [
+        "Wpiszcie imiona i dotknijcie Zaczynamy show.",
+        "Karta mówi, kogo dotyczy pytanie. Ta osoba wybiera odpowiedź, a druga nie patrzy.",
+        "Podajcie telefon. Druga osoba zgaduje; trafienie daje punkty rundy.",
+        "Naciśnijcie przycisk, żeby przejść dalej. Po trzech rundach finał pokazuje, ile razy trafiliście.",
+      ],
+      tips: [
+        "Nie myślcie za długo: pierwsze przeczucie zwykle jest trafne.",
+        "Rozmawiajcie o każdym pudle. Niespodzianki są najlepsze.",
+        "Runda 3 jest o was i liczy się potrójnie, więc wszystko może się odwrócić.",
+      ],
+      faq: [
+        ["Jak grać w teleturniej dla par w domu?", "Jedno w tajemnicy odpowiada na pytanie o siebie, drugie zgaduje, a trafienie daje punkty. Show dla par prowadzi pytania, kolejkę i punkty na jednym telefonie."],
+        ["Czy punktujemy oboje?", "Tak. Punkty dostaje ten, kto trafnie zgadnie, więc zbieracie je oboje."],
+        ["Czy to jest darmowe?", "Tak. Jest darmowe w przeglądarce, bez pobierania i rejestracji."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring to darmowa platformówka w kooperacji dla dwojga, prosto w przeglądarce. Rosę i Blu, dwa małe duszki-lampiony, łączy jedna świecąca nitka, a każdy dach kończy się dopiero wtedy, gdy oboje dojdziecie do drzwi z lampionem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie z przyciskami dla każdego albo w pojedynkę, przełączając się między postaciami. Dwanaście ręcznie zrobionych poziomów, bez pobierania.",

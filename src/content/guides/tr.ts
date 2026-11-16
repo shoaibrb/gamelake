@@ -415,7 +415,7 @@ const tr: GuideSet = {
     },
     fortune: {
       intro:
-        "Kağıttan falı ücretsiz oyna: okuldaki klasik katlama kağıt fal, iki kişi için. Biriniz kağıdı oynatır, öbürü bir renk ve iki sayı seçer; son kapak falı gösterir. Dört paket (Aşk, Geleceğimiz, İkimize cesaret ve Buluşma fikirleri) ya da kendi sekiz falını yazıp bağlantıyı partnerine gönder.",
+        "Kağıt falını ücretsiz oyna: okuldaki klasik katlama kağıt fal, iki kişi için. Biriniz kağıdı oynatır, öbürü bir renk ve iki sayı seçer; son kapak falı gösterir. Dört paket (Aşk, Geleceğimiz, İkimize cesaret ve Buluşma fikirleri) ya da kendi sekiz falını yazıp bağlantıyı partnerine gönder.",
       howTo: [
         "Bir paket seç. Partnerin dört renkten birini seçsin.",
         "Fal, rengin her harfi için bir kez açılır; bir yana, bir yukarı. Partnerin görünen sayılardan birini seçer.",
@@ -428,9 +428,29 @@ const tr: GuideSet = {
         "Kendin yap: sekiz tatlı cümle yaz ve bağlantıyı gönder, partnerin senin katladığın falı açsın.",
       ],
       faq: [
-        ["Kağıttan fal nasıl oynanır?", "Bir renk seçersin, her harfte bir açılır; bir sayı seçersin, o kadar açılır; sonra son bir sayı seçip kapağını kaldırır ve falı okursun."],
+        ["Kağıt falı nasıl oynanır?", "Bir renk seçersin, her harfte bir açılır; bir sayı seçersin, o kadar açılır; sonra son bir sayı seçip kapağını kaldırır ve falı okursun."],
         ["Kendi fallarımı yazabilir miyim?", "Evet. Kendin yap'ı seç, sekiz fal yaz ve onlarla oyna ya da bağlantıyı partnerine gönder."],
         ["Ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda tarayıcıda ücretsiz, indirme yok."],
+      ],
+    },
+    coupleshow: {
+      intro:
+        "Çift Şov'u ücretsiz oyna: tek telefonda oynanan, klasik yeni evliler yarışmalarının havasında iki kişilik retro bir TV yarışması. Her soruda, soru hakkında olan kişi kendi cevabını gizlice seçer, telefonu verir ve partneri tahmin eder. Tutarsa puan: 1. turda 10, 2. turda 20, finalde 30. Üç tur, on iki soru, iki kürsü ve kocaman kırmızı bir buton.",
+      howTo: [
+        "İsimlerinizi yazıp Şov başlasın'a basın.",
+        "Kart sorunun kim hakkında olduğunu söyler. O kişi cevabını seçerken diğeri bakmaz.",
+        "Telefonu verin. Partner tahmin eder; tutarsa turun puanını alır.",
+        "Sonraki soru için butona basın. Üç turun sonunda final kaç kez tuttuğunu gösterir.",
+      ],
+      tips: [
+        "Çok düşünmeyin: partnerinizle ilgili ilk sezginiz genelde doğrudur.",
+        "Her ıskayı konuşun. En güzeli sürprizler.",
+        "3. tur ikinizle ilgili ve üç kat değerli, yani her şey değişebilir.",
+      ],
+      faq: [
+        ["Evde çift yarışması nasıl oynanır?", "Biri kendisiyle ilgili bir soruyu gizlice cevaplar, diğeri tahmin eder; tutarsa puan alır. Çift Şov soruları, sırayı ve puanları tek telefonda halleder."],
+        ["İkimiz de puan alıyor muyuz?", "Evet. Doğru tahmin eden puanı alır, yani ikiniz de toplarsınız."],
+        ["Ücretsiz mi?", "Evet. Tarayıcıda ücretsiz, indirme ya da üyelik yok."],
       ],
     },
     heartstring: {

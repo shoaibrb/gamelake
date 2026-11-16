@@ -70,7 +70,7 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   tr: {
     intro:
-      "Çiftler için 21 Soru'yu ücretsiz oyna: 21 katlanmış notla dolu bir kavanoz; sırayla bir not çekip soruyu soruyorsunuz. Tek telefonda ya da bir bağlantıyla çevrimiçi oynayın, indirme ve hesap yok. 21 notluk dört kavanoz: Tanışma, Sadece biz, Hayaller ve Tatlı ve flörtöz; ya da hepsini karıştırın.",
+      "Sevgiliye Sorulacak 21 Soru'yu ücretsiz oyna: 21 katlanmış notla dolu bir kavanoz; sırayla bir not çekip soruyu soruyorsunuz. Tek telefonda ya da bir bağlantıyla çevrimiçi oynayın, indirme ve hesap yok. 21 notluk dört kavanoz: Tanışma, Sadece biz, Hayaller ve Tatlı ve flörtöz; ya da hepsini karıştırın.",
     howTo: [
       "Bir kavanoz (ya da Karışık) seçip Başla'ya bas. Tek telefonda telefonu birbirinize verin; çevrimiçi ikiniz de aynı notu kendi ekranında görür.",
       "Not, soru sorma sırasının kimde olduğunu söyler. Sesli oku, partnerin cevaplasın.",
@@ -136,7 +136,7 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   it: {
     intro:
-      "Gioca gratis a 21 domande per coppie: un barattolo di 21 bigliettini piegati, e a turno ne pescate uno e fate la domanda. Su un solo telefono o online con un link, senza download e senza account. Quattro barattoli da 21 bigliettini: Per conoscersi, Solo noi, Sogni e «e se...» e Dolce e civettuolo, oppure mescolateli.",
+      "Gioca gratis a 21 domande di coppia: un barattolo di 21 bigliettini piegati, e a turno ne pescate uno e fate la domanda. Su un solo telefono o online con un link, senza download e senza account. Quattro barattoli da 21 bigliettini: Per conoscersi, Solo noi, Sogni e «e se...» e Dolce e civettuolo, oppure mescolateli.",
     howTo: [
       "Scegliete un barattolo (o Mix) e toccate Inizia. Su un solo telefono ve lo passate; online ognuno vede lo stesso bigliettino sul proprio schermo.",
       "Il bigliettino dice a chi tocca chiedere. Leggilo ad alta voce e il tuo partner risponde.",

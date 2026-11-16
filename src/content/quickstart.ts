@@ -325,6 +325,18 @@ const QUICK: Record<string, Quick> = {
     nl: ["Een van jullie bedient het papier, de ander kiest een kleur.", "Het gaat open en dicht voor elke letter, kies dan een getal.", "Kies nog een getal en til dat flapje op: dat is jouw voorspelling."],
     sv: ["En av er sköter pappret, den andra väljer en färg.", "Vik upp och ihop en gång per bokstav, välj sedan en siffra.", "Välj en siffra till och lyft luckan: där står din spådom."],
   },
+  coupleshow: {
+    en: ["One of you secretly picks your own answer.", "Hand over the phone: your partner guesses it.", "A match scores points. Round 3 is worth triple!"],
+    es: ["Uno elige en secreto su propia respuesta.", "Pasa el móvil: tu pareja la adivina.", "Si coincide, puntos. ¡La ronda 3 vale el triple!"],
+    pt: ["Um escolhe em segredo a própria resposta.", "Passe o celular: seu par adivinha.", "Acertou, pontuou. A rodada 3 vale o triplo!"],
+    tr: ["Biriniz kendi cevabını gizlice seçer.", "Telefonu verin: partneriniz tahmin eder.", "Tutarsa puan! 3. tur üç kat değerli."],
+    fr: ["L'un choisit en secret sa propre réponse.", "Passe le téléphone : ton partenaire devine.", "Bonne réponse = des points. La manche 3 compte triple !"],
+    de: ["Einer wählt heimlich die eigene Antwort.", "Handy weitergeben: dein Partner rät.", "Treffer bringen Punkte. Runde 3 zählt dreifach!"],
+    it: ["Uno sceglie in segreto la propria risposta.", "Passa il telefono: il partner indovina.", "Se coincide, punti! La manche 3 vale il triplo."],
+    pl: ["Jedno w tajemnicy wybiera swoją odpowiedź.", "Podaj telefon: druga osoba zgaduje.", "Trafienie to punkty. Runda 3 liczy się potrójnie!"],
+    nl: ["Eén van jullie kiest stiekem het eigen antwoord.", "Geef de telefoon door: je partner raadt.", "Goed geraden levert punten op. Ronde 3 telt drie keer!"],
+    sv: ["En av er väljer i hemlighet sitt eget svar.", "Ge mobilen vidare: partnern gissar.", "Rätt gissning ger poäng. Omgång 3 räknas tredubbelt!"],
+  },
   heartstring: {
     en: ["Rosa and Blu are tied by one string: move together.", "Rosa stands on pink, Blu on blue, both on stone.", "Stand firm and hold Pull to lift your partner. Both in the door wins."],
     es: ["Rosa y Blu están atados por un hilo: muévanse juntos.", "Rosa pisa lo rosa, Blu lo azul, los dos la piedra.", "Quédate firme y mantén Tirar para subir al otro. Los dos en la puerta y listo."],

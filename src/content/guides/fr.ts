@@ -433,6 +433,26 @@ const fr: GuideSet = {
         ["C'est gratuit ?", "Oui. C'est gratuit dans le navigateur, sur téléphone ou ordinateur, sans téléchargement."],
       ],
     },
+    coupleshow: {
+      intro:
+        "Joue gratuitement au Show des couples : un jeu télé rétro à deux, dans l'esprit des quiz de jeunes mariés, sur un seul téléphone. À chaque question, la personne concernée choisit en secret sa propre réponse, passe le téléphone, et son partenaire devine. Bonne réponse : 10 points en manche 1, 20 en manche 2 et 30 en finale. Trois manches, douze questions, deux pupitres et un gros buzzer rouge.",
+      howTo: [
+        "Tapez vos prénoms et appuyez sur Lancer le show.",
+        "La carte dit de qui parle la question. Cette personne choisit sa réponse pendant que l'autre ne regarde pas.",
+        "Passez le téléphone. Le partenaire devine ; bonne réponse = les points de la manche.",
+        "Appuyez sur le buzzer pour la question suivante. Après trois manches, la finale montre combien vous en avez trouvé.",
+      ],
+      tips: [
+        "Ne réfléchissez pas trop : la première intuition est souvent la bonne.",
+        "Parlez de chaque erreur. Les surprises sont le meilleur moment.",
+        "La manche 3 parle de vous deux et compte triple : tout peut basculer.",
+      ],
+      faq: [
+        ["Comment jouer à un jeu télé de couples à la maison ?", "L'un répond en secret à une question sur lui-même, l'autre devine, et une bonne réponse rapporte des points. Le Show des couples gère les questions, les tours et les scores sur un seul téléphone."],
+        ["Est-ce qu'on marque tous les deux ?", "Oui. Celui qui devine juste gagne les points, donc vous marquez tous les deux."],
+        ["C'est gratuit ?", "Oui. C'est gratuit dans le navigateur, sans téléchargement ni inscription."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring est un jeu de plateforme coopératif gratuit à deux, dans le navigateur. Rosa et Blu, deux petits esprits-lanternes, sont reliés par un fil lumineux, et chaque toit ne s'ouvre que lorsque vous atteignez tous les deux la porte-lanterne. Jouez sur un clavier (ZQSD et les flèches), sur un téléphone avec des boutons pour chacun, ou seul en passant de l'un à l'autre. Douze niveaux faits main, sans téléchargement.",

@@ -415,7 +415,7 @@ const pt: GuideSet = {
     },
     fortune: {
       intro:
-        "Jogue grátis o adivinho de papel: o clássico da escola, feito para dois. Um mexe o papel, o outro escolhe uma cor e dois números, e a última aba revela a sorte. Quatro pacotes (Amor, Nosso futuro, Desafios a dois e Ideias de encontro), ou escreva suas oito sortes e mande o link para seu par.",
+        "Jogue grátis o come-come de papel: o clássico da escola, feito para dois. Um mexe o papel, o outro escolhe uma cor e dois números, e a última aba revela a sorte. Quatro pacotes (Amor, Nosso futuro, Desafios a dois e Ideias de encontro), ou escreva suas oito sortes e mande o link para seu par.",
       howTo: [
         "Escolha um pacote. Seu par escolhe uma das quatro cores.",
         "O adivinho abre uma vez para cada letra da cor, para os lados e para cima, alternando. Seu par escolhe um dos números que aparecem.",
@@ -428,9 +428,29 @@ const pt: GuideSet = {
         "Faça o seu: escreva oito frases fofas e mande o link para seu par abrir o adivinho que você fez.",
       ],
       faq: [
-        ["Como funciona o adivinho de papel?", "Escolha uma cor e ele abre uma vez por letra, escolha um número e ele abre essa quantidade de vezes, depois escolha um último número e levante a aba para ler a sorte."],
+        ["Como funciona o come-come de papel?", "Escolha uma cor e ele abre uma vez por letra, escolha um número e ele abre essa quantidade de vezes, depois escolha um último número e levante a aba para ler a sorte."],
         ["Posso escrever minhas próprias sortes?", "Sim. Escolha Faça o seu, escreva oito sortes e jogue com elas ou mande o link para seu par."],
         ["É grátis?", "Sim. É grátis no navegador do celular ou do computador, sem download."],
+      ],
+    },
+    coupleshow: {
+      intro:
+        "Jogue grátis o Show de perguntas para casal, um jogo de perguntas para casal: um programa de auditório retrô para dois, no estilo dos clássicos quizzes de recém-casados, num celular só. Em cada pergunta, quem é o assunto escolhe em segredo a própria resposta, passa o celular e o par adivinha. Acertou, pontuou: 10 na rodada 1, 20 na 2 e 30 na final. Três rodadas, doze perguntas, dois púlpitos e um grande botão vermelho.",
+      howTo: [
+        "Digitem os nomes e toquem em Começar o show.",
+        "O cartão diz sobre quem é a pergunta. Essa pessoa escolhe a resposta enquanto a outra não olha.",
+        "Passem o celular. O par adivinha; se acertar, ganha os pontos da rodada.",
+        "Apertem o botão para a próxima pergunta. Depois de três rodadas, a final mostra quantos acertos vocês tiveram.",
+      ],
+      tips: [
+        "Não pensem demais: o primeiro instinto costuma acertar.",
+        "Conversem sobre cada erro. As surpresas são a melhor parte.",
+        "A rodada 3 é sobre vocês e vale o triplo, então tudo pode virar.",
+      ],
+      faq: [
+        ["Como jogar um show de casais em casa?", "Um responde em segredo uma pergunta sobre si mesmo, o outro adivinha e, se acertar, pontua. O Show dos Casais cuida das perguntas, da vez e dos pontos num celular só."],
+        ["Os dois pontuam?", "Sim. Quem acerta leva os pontos, então os dois somam."],
+        ["É grátis?", "Sim. É grátis no navegador, sem download e sem cadastro."],
       ],
     },
     heartstring: {

@@ -315,6 +315,15 @@ Full screen (all games): GameShell sets `--gl-avail-h` on the fit box (the exact
 `:global(html.gl-full) .root { min-height: var(--gl-avail-h, …) }` so they fill the frame instead of being shrunk with a gap round them,
 and long screens (MASH, Heartstring's level list) set `height` to it and scroll inside.
 
+## Valentine batch (16 Nov 2026)
+Variant pages `wordsearch-valentine` (candy-heart tiles, `valThemes.ts`, `.val` in wordsearch.module.css) and `crossword-valentine`
+(lace love letter, `valBank.ts`, Crossword's `val` prop), both in the `valentines` occasion. 21 Questions (`twentyone`, a talk deck: four
+jars of 21 notes) uses the Velvet material `jar` (`NoteJar` beside the card empties as you play). Paper Fortune Teller (`src/games/fortune/`:
+colour spells out, number counts, flap reveals; packs + Make your own shared as `#t=` link) and Couples Quiz Show (`src/games/coupleshow/`:
+same phone, 3 rounds × 4 questions, the subject picks in secret, the partner guesses, 10/20/30 points; questions in first person).
+Names follow Ahrefs (16 Nov): cootie catcher, comecocos, cocotte en papier, Himmel und Hölle Spiel, inferno e paradiso, sevgiliye
+sorulacak sorular, quiz di coppia, quiz dla par, jogo de perguntas para casal; old fortune/21Q slugs 301 in `_redirects`.
+
 ## Hopsketch (Guess the Drawing, Nov 2026)
 `src/games/hopsketch/`: 2–8 players take turns drawing a word while the others guess. `engine.ts` is shared with the
 clockless table plugin (`tables/src/plugins/hopsketch.ts`, `hz: 0`; its `flushAt` returns the next timer, word pick, hints

@@ -432,6 +432,26 @@ const sv: GuideSet = {
         ["Är det gratis?", "Ja. Det är gratis i webbläsaren på mobil eller dator, utan nedladdning."],
       ],
     },
+    coupleshow: {
+      intro:
+        "Spela Parquiz gratis online: en retro tv-frågesport för två, i andan av de klassiska frågesporterna för nygifta, på en enda mobil. Vid varje fråga väljer den som frågan handlar om i hemlighet sitt eget svar, ger mobilen vidare och partnern gissar. Rätt gissning ger poäng: 10 i omgång 1, 20 i omgång 2 och 30 i finalen. Tre omgångar, tolv frågor, två podier och en stor röd buzzer.",
+      howTo: [
+        "Skriv era namn och tryck på Starta showen.",
+        "Frågekortet visar vem frågan handlar om. Den personen väljer sitt svar medan den andra tittar bort.",
+        "Ge mobilen vidare. Partnern gissar; rätt gissning ger omgångens poäng.",
+        "Tryck på buzzern för nästa fråga. Efter tre omgångar visar finalen hur många ni fick rätt.",
+      ],
+      tips: [
+        "Tänk inte för länge: första magkänslan om din partner stämmer oftast.",
+        "Prata om varje miss. Överraskningarna är det roligaste.",
+        "Omgång 3 handlar om er två och räknas tredubbelt, så allt kan vända.",
+      ],
+      faq: [
+        ["Hur spelar man parquiz hemma?", "Den ena svarar i hemlighet på en fråga om sig själv, den andra gissar, och rätt gissning ger poäng. Parquiz sköter frågor, turer och poäng på en mobil."],
+        ["Får vi båda poäng?", "Ja. Den som gissar rätt får poängen, så ni samlar båda två."],
+        ["Är det gratis?", "Ja. Det är gratis i webbläsaren, utan nedladdning och utan konto."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring är ett gratis samarbetsspel för två i webbläsaren, ett plattformsspel där ni hjälps åt. Rosa och Blu, två små lyktandar, hålls ihop av ett enda glödande snöre, och varje hustak öppnas först när ni båda tagit er till lyktdörren. Spela på samma tangentbord (WASD och piltangenterna), på samma mobil med varsin knappsats, eller själv genom att växla mellan dem. Tolv handgjorda banor, ingen nedladdning.",

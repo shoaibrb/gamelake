@@ -115,9 +115,9 @@ const es: FortuneStrings = {
 const pt: FortuneStrings = {
   play: "Jogar",
   make: "Faça o seu",
-  kicker: "Adivinho de papel",
+  kicker: "Come-come de papel",
   title: "O que o futuro guarda para nós?",
-  intro: "O adivinho de papel da escola, feito para dois. Um mexe o papel, o outro escolhe uma cor e dois números, e a última aba revela a sorte de vocês.",
+  intro: "O come-come de papel da escola, feito para dois. Um mexe o papel, o outro escolhe uma cor e dois números, e a última aba revela a sorte de vocês.",
   packs: { love: "Amor", future: "Nosso futuro", dares: "Desafios a dois", dates: "Ideias de encontro" },
   colors: ["Rosa", "Lilás", "Menta", "Mel"],
   steps: ["Escolha uma cor: abre uma vez por letra", "Escolha um número: abre essa quantidade de vezes", "Escolha mais um número e levante a aba"],
@@ -131,7 +131,7 @@ const pt: FortuneStrings = {
   fold: "Dobrar um novo",
   share: "Compartilhar",
   copied: "Copiado!",
-  shareText: (f) => `Nosso adivinho de papel diz: "${f}"`,
+  shareText: (f) => `Nosso come-come de papel diz: "${f}"`,
   makeTitle: "Escreva suas próprias sortes",
   makeBody: "Oito abas, oito sortes: promessas fofas, pequenos desafios ou planos de encontro. Dobre e mande o link para seu par jogar com o seu.",
   slot: (n) => `Aba ${n}`,
@@ -145,15 +145,15 @@ const pt: FortuneStrings = {
   hopsSpell: "Abre, fecha, abre…",
   hopsDone: "O papel falou!",
   hopsMake: "Escreva algo que seu par vai amar achar debaixo da aba.",
-  help: "Um mexe o adivinho de papel e o outro escolhe. Escolha uma cor: abre uma vez para cada letra. Escolha um número: abre essa quantidade de vezes. Escolha mais um número e levante essa aba para ler a sorte.",
+  help: "Um mexe o come-come de papel e o outro escolhe. Escolha uma cor: abre uma vez para cada letra. Escolha um número: abre essa quantidade de vezes. Escolha mais um número e levante essa aba para ler a sorte.",
 };
 
 const tr: FortuneStrings = {
   play: "Oyna",
   make: "Kendin yap",
-  kicker: "Kağıttan fal",
+  kicker: "Kağıt falı",
   title: "Bizi neler bekliyor?",
-  intro: "Okuldaki kağıttan fal oyunu, iki kişi için. Biri kağıdı oynatır, öbürü bir renk ve iki sayı seçer; son kapak falınızı söyler.",
+  intro: "Okuldaki kağıt falı oyunu, iki kişi için. Biri kağıdı oynatır, öbürü bir renk ve iki sayı seçer; son kapak falınızı söyler.",
   packs: { love: "Aşk", future: "Geleceğimiz", dares: "İkimize cesaret", dates: "Buluşma fikirleri" },
   colors: ["Pembe", "Lila", "Nane", "Bal"],
   steps: ["Bir renk seç: her harfte bir açılır", "Bir sayı seç: o kadar açılır", "Bir sayı daha seç ve kapağını kaldır"],
@@ -181,7 +181,7 @@ const tr: FortuneStrings = {
   hopsSpell: "Aç, kapa, aç…",
   hopsDone: "Kağıt konuştu!",
   hopsMake: "Kapağın altında bulunca çok sevineceği bir şey yaz.",
-  help: "Biri kağıttan falı oynatır, öbürü seçer. Bir renk seç: her harf için bir kez açılır. Bir sayı seç: o kadar açılır. Bir sayı daha seç ve o kapağı kaldırıp falını oku.",
+  help: "Biri kağıt falını oynatır, öbürü seçer. Bir renk seç: her harf için bir kez açılır. Bir sayı seç: o kadar açılır. Bir sayı daha seç ve o kapağı kaldırıp falını oku.",
 };
 
 const fr: FortuneStrings = {
@@ -223,7 +223,7 @@ const fr: FortuneStrings = {
 const de: FortuneStrings = {
   play: "Spielen",
   make: "Selbst gestalten",
-  kicker: "Himmel und Hölle aus Papier",
+  kicker: "Himmel und Hölle",
   title: "Was hält die Zukunft für uns bereit?",
   intro: "Das gefaltete Himmel und Hölle aus der Schule, gemacht für zwei. Einer bewegt das Papier, der andere wählt eine Farbe und zwei Zahlen, und die letzte Lasche verrät eure Zukunft.",
   packs: { love: "Liebe", future: "Unsere Zukunft", dares: "Mutproben zu zweit", dates: "Date-Ideen" },
@@ -259,9 +259,9 @@ const de: FortuneStrings = {
 const it: FortuneStrings = {
   play: "Gioca",
   make: "Crea il tuo",
-  kicker: "Indovino di carta",
+  kicker: "Inferno e paradiso",
   title: "Cosa ci riserva il futuro?",
-  intro: "L'indovino di carta della scuola, fatto per due. Uno muove la carta, l'altro sceglie un colore e due numeri, e l'ultima linguetta svela il vostro futuro.",
+  intro: "L'inferno e paradiso di carta della scuola, fatto per due. Uno muove la carta, l'altro sceglie un colore e due numeri, e l'ultima linguetta svela il vostro futuro.",
   packs: { love: "Amore", future: "Il nostro futuro", dares: "Sfide per due", dates: "Idee per uscire" },
   colors: ["Rosa", "Lilla", "Menta", "Miele"],
   steps: ["Scegli un colore: si apre una volta per lettera", "Scegli un numero: si apre altrettante volte", "Scegli un altro numero e alza la linguetta"],
@@ -275,7 +275,7 @@ const it: FortuneStrings = {
   fold: "Piegane uno nuovo",
   share: "Condividi",
   copied: "Copiato!",
-  shareText: (f) => `Il nostro indovino di carta dice: «${f}»`,
+  shareText: (f) => `Il nostro inferno e paradiso dice: «${f}»`,
   makeTitle: "Scrivi le tue previsioni",
   makeBody: "Otto linguette, otto previsioni: promesse dolci, piccole sfide o idee per uscire. Piegalo e manda il link, così il tuo partner gioca con il tuo.",
   slot: (n) => `Linguetta ${n}`,
@@ -289,7 +289,7 @@ const it: FortuneStrings = {
   hopsSpell: "Apri, chiudi, apri…",
   hopsDone: "La carta ha parlato!",
   hopsMake: "Scrivi qualcosa che adorerà trovare sotto una linguetta.",
-  help: "Uno muove l'indovino di carta, l'altro sceglie. Scegli un colore: si apre una volta per ogni lettera. Scegli un numero: si apre altrettante volte. Scegli un altro numero e alza quella linguetta per leggere la previsione.",
+  help: "Uno muove l'inferno e paradiso di carta, l'altro sceglie. Scegli un colore: si apre una volta per ogni lettera. Scegli un numero: si apre altrettante volte. Scegli un altro numero e alza quella linguetta per leggere la previsione.",
 };
 
 const nl: FortuneStrings = {
