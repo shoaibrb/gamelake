@@ -12,6 +12,15 @@ const FILES: Record<string, [string, string | null, string | null]> = {
 };
 // Poly Haven sets (CC0), AO baked into the colour
 for (const k of ["brick", "precast", "tie", "ymetal", "rust", "dark", "gravel", "fabric", "wood", "shutter", "denim", "barrier", "plastic", "paint"]) FILES[k] = [`${k}_base.webp`, `${k}_normal.webp`, `${k}_rough.webp`];
+// City Rooftops (16 Nov 2026, Poly Haven CC0): stone roof slabs (large_grey_tiles, 3 m a repeat), the parapets' brick
+// (red_bricks_04, 2.5 m), and three more facades (yellow_brick 1.5 m, white_sandstone_bricks_03 2.6 m, white_stucco_02 3 m)
+for (const k of ["slab", "pbrick", "fac_ybrick", "fac_stone", "fac_stucco"]) FILES[k] = [`${k}_base.webp`, `${k}_normal.webp`, `${k}_rough.webp`];
+
+/** City Rooftops' sky: the upper half of a photographed sky (kloofendal_48d_partly_cloudy_puresky, Poly Haven CC0),
+ *  2048 × 512, the horizon along the bottom row; its sun is at u 0.5996, 54.8° up. */
+let daySky: THREE.Texture | null = null;
+export const daySkyTex = () => daySky;
+export const DAY_SKY_SUN = { u: 0.5996, elev: 54.8 };
 const sets: Record<string, Set> = {};
 let loading: Promise<void> | null = null;
 
@@ -34,7 +43,7 @@ export function loadEnvTextures(): Promise<void> {
   loading = Promise.all(Object.entries(FILES).map(async ([k, [b, n, r]]) => {
     const [map, normal, rough] = await Promise.all([one(b, true), one(n, false), one(r, false)]);
     if (map) sets[k] = { map, normal, rough };
-  })).then(() => undefined);
+  })).then(() => new Promise<void>((ok) => L.load("/rooftop/day_sky.webp", (t) => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; daySky = t; ok(); }, undefined, () => ok()))).then(() => undefined);
   return loading;
 }
 

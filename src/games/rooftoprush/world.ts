@@ -8,7 +8,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, bandanaFor, coloredModel, runnerModel } from "./model";
-import { envTex, harbourTex } from "./assets";
+import { DAY_SKY_SUN, daySkyTex, envTex, harbourTex } from "./assets";
 import { containerDoors, containerSide, containerTop, skyEnvironment, treadPlate } from "./steel";
 
 const rndOf = (seed: number) => () => {
@@ -222,12 +222,29 @@ function vivid(c: string) {
   k.getHSL(hsl);
   return k.setHSL(hsl.h, Math.min(1, hsl.s * 1.3), Math.min(0.92, hsl.l * 1.06));
 }
-function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture) {
-  const m = new THREE.MeshStandardMaterial({ map: set?.map ?? fallback, normalMap: set?.normal ?? null, roughnessMap: set?.rough ?? null, roughness: set ? 1 : 0.9, side: THREE.DoubleSide, normalScale: new THREE.Vector2(SOFT_BUMP, SOFT_BUMP) });
+function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture, tile = ROOF_TILE_M) {
+  const m = new THREE.MeshStandardMaterial({ map: set?.map ?? fallback, normalMap: set?.normal ?? null, roughnessMap: set?.rough ?? null, roughness: set ? 1 : 0.9, side: THREE.DoubleSide, normalScale: new THREE.Vector2(DAYLIGHT.bump, DAYLIGHT.bump) });
   m.onBeforeCompile = (sh) => {
     fadeBumps(sh);
+    // weathering over the tiles: big soft stains and damp patches, finer grime, a few brighter sun-bleached slabs, all
+    // in world space so no two stretches of roof look the same and the tile repeat disappears
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vWxz;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWxz = (modelMatrix * vec4(position, 1.0)).xz;");
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+      varying vec2 vWxz;
+      float gh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(gh(i), gh(i + vec2(1, 0)), f.x), mix(gh(i + vec2(0, 1)), gh(i + vec2(1, 1)), f.x), f.y); }`)
+      .replace("#include <map_fragment>", `#include <map_fragment>
+      float stain = gn(vWxz * 0.11) * 0.6 + gn(vWxz * 0.31 + 7.3) * 0.4;
+      float grime = gn(vWxz * 1.7 + 3.1);
+      float slab = gh(floor(vWxz / ${tile.toFixed(2)} * 2.0));
+      float wx = smoothstep(0.45, 0.85, stain);
+      diffuseColor.rgb *= mix(1.0, 0.72, wx) * mix(0.92, 1.04, grime) * (slab > 0.9 ? 1.07 : slab < 0.08 ? 0.9 : 1.0);
+      diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.93, 0.97, 0.9), smoothstep(0.6, 0.9, gn(vWxz * 0.07 + 11.0)) * 0.6);`)
+      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+      roughnessFactor = mix(roughnessFactor, roughnessFactor * 0.72, wx);`);
     sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
-      vec2 wuv = (modelMatrix * vec4(position, 1.0)).xz / ${ROOF_TILE_M.toFixed(2)};
+      vec2 wuv = (modelMatrix * vec4(position, 1.0)).xz / ${tile.toFixed(2)};
       #ifdef USE_MAP
         vMapUv = wuv;
       #endif
@@ -243,7 +260,7 @@ function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture)
 /** A PBR set mapped by world position and facing (each face takes the two world axes it lies along), so any
  *  box, cylinder or ribbon gets the texture at real size with no UVs needed. `tile` = metres per repeat. */
 function texMat(set: NonNullable<ReturnType<typeof envTex>>, tile: number, color: THREE.ColorRepresentation = "#ffffff", side: THREE.Side = THREE.FrontSide, metal = 0) {
-  const m = new THREE.MeshStandardMaterial({ map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, metalness: metal, color, side, normalScale: new THREE.Vector2(SOFT_BUMP, SOFT_BUMP) });
+  const m = new THREE.MeshStandardMaterial({ map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, metalness: metal, color, side, normalScale: new THREE.Vector2(DAYLIGHT.bump, DAYLIGHT.bump) });
   m.onBeforeCompile = (sh) => {
     fadeBumps(sh);
     sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
@@ -348,7 +365,7 @@ function clothMaterialBase(set: ReturnType<typeof envTex>, den: ReturnType<typeo
 }
 /** Which plain colours become which texture set (and at what size), once the sets have loaded. */
 const TEX_FOR: Record<string, [string, number, string, number?]> = {
-  "#a5523c": ["brick", 4.4, "#ffffff"], // low walls
+  "#a5523c": ["pbrick", 2.5, "#ffffff"], // low walls (the parapets beside the track)
   "#9c3f2c": ["brick", 4.4, "#d9c4bc"], // chimneys
   "#b3593b": ["brick", 4.4, "#f2d8cc"],
   "#d9cbb8": ["precast", 2.4, "#ffffff"], // caps, ledges, sills
@@ -363,11 +380,18 @@ const TEX_FOR: Record<string, [string, number, string, number?]> = {
 };
 const BRIGHT: Record<string, number> = { "#b9c0c7": 2.4, "#6b7279": 1.6 };
 
+/** City Rooftops' daylight: the sun, the sky's fill (hemisphere), its reflections (environment), exposure, and how
+ *  strongly the bump maps show up close. */
+export const DAYLIGHT = { sun: 3.6, hemi: 0.55, env: 0.6, exposure: 1.0, bump: 0.85, shadow: 20, dir: [-26, 21, 17] as [number, number, number], warm: "#ffe6c2" };
 /** The chase camera: metres behind and above the runner, and where it looks (metres ahead, height). */
 export const CHASE = { back: 4.4, up: 2.7, ahead: 1, lookY: 1.2 };
 /** The artist's brick wall with windows: one repeat is 6.4 × 6.4 m (two floors of four windows), five repeats
  *  down the 32 m wall. Buildings get a slight tint each so a street isn't all one colour. */
+/** The haze at the photographed sky's horizon (also the fog the far city fades into). */
+const DAY_HAZE = "#b4c0cf";
 const WALL_TINTS = ["#ffffff", "#f3d9c8", "#e6ece9", "#ffe6c2", "#d9cfc4", "#f5c9b8", "#e9e0d2", "#cfd8dc"];
+/** Facade per building number (k % 8): null = the red brick; otherwise [set, metres per repeat, tint]. */
+const FACADES: ([string, number, string] | null)[] = [null, ["fac_ybrick", 1.5, "#ffffff"], null, ["fac_stucco", 3, "#f3e6cf"], ["fac_stone", 2.6, "#fff6ea"], ["fac_stucco", 3, "#e2b39a"], null, ["fac_stucco", 3, "#cfdac9"]];
 
 function tarTex() {
   const r = rndOf(5);
@@ -431,6 +455,33 @@ function windowGeometry(flat: boolean) {
 /** The sky: deep blue overhead fading to the hazy horizon colour of the fog, a soft glow around the sun, and
  *  slowly drifting cumulus clouds (noise in the shader, nothing to download). Follows the camera. */
 function skyDome(gold = false) {
+  const photo = gold ? null : daySkyTex();
+  if (photo) {
+    // City Rooftops: the photographed sky, turned so its sun sits where the light comes from; a little more colour and
+    // light than the raw photo, and below the horizon the haze the city fades into
+    const az = Math.atan2(SUN_DIR.z, SUN_DIR.x), photoAz = (DAY_SKY_SUN.u - 0.5) * Math.PI * 2;
+    const pm = new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, fog: false,
+      uniforms: { sky: { value: photo }, turn: { value: az - photoAz }, haze: { value: new THREE.Color(DAY_HAZE) }, t: { value: 0 }, oct: { value: 5 }, sunDir: { value: SUN_DIR.clone() } },
+      vertexShader: `varying vec3 vDir; void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w * 0.9999; }`,
+      fragmentShader: `
+        uniform sampler2D sky; uniform float turn; uniform vec3 haze; varying vec3 vDir;
+        void main() {
+          vec3 d = normalize(vDir);
+          float e = asin(clamp(d.y, 0.0, 1.0));
+          vec2 uv = vec2((atan(d.z, d.x) - turn) / 6.2831853 + 0.5, clamp(e / 1.5707963, 0.004, 0.996));
+          vec3 c = texture2D(sky, uv).rgb;
+          float l = dot(c, vec3(0.299, 0.587, 0.114));
+          c = mix(vec3(l), c, 1.3) * 1.12;
+          c = mix(haze, c, smoothstep(-0.03, 0.12, d.y));
+          gl_FragColor = vec4(c, 1.0);
+          #include <colorspace_fragment>
+        }`,
+    });
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(380, 48, 24), pm);
+    sky.renderOrder = -1; sky.frustumCulled = false; sky.name = "sky";
+    return sky;
+  }
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: { t: { value: 0 }, sunDir: { value: SUN_DIR.clone() }, oct: { value: 5 }, gold: { value: gold ? 1 : 0 } },
@@ -800,33 +851,40 @@ export class World {
     // (plain PCF on phones, softened with a radius below: smooth edges without the soft filter's cost)
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = this.harbour ? 1.05 : 1.08;
+    r.toneMappingExposure = this.harbour ? 1.05 : DAYLIGHT.exposure;
     this.renderer = r;
     this.camera = new THREE.PerspectiveCamera(62, 1, 0.1, 420);
     // Harbour Docks: a low golden sun from the south-west, warm haze; the day map: high noon light, pale blue haze
-    if (this.harbour) setSun(-30, 13, 24); else setSun(-18, 34, 14);
-    this.scene.fog = this.harbour ? new THREE.Fog("#eebc94", 70, 270) : new THREE.Fog("#cfe0ee", 70, 260);
+    if (this.harbour) setSun(-30, 13, 24);
+    else if (daySkyTex()) {
+      // the light comes from the photo's sun height, from the side (raking across the track)
+      const el = (DAY_SKY_SUN.elev * Math.PI) / 180, az = Math.atan2(DAYLIGHT.dir[2], DAYLIGHT.dir[0]);
+      setSun(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az));
+    } else setSun(...DAYLIGHT.dir);
+    this.scene.fog = this.harbour ? new THREE.Fog("#eebc94", 70, 270) : new THREE.Fog(daySkyTex() ? DAY_HAZE : "#cfe0ee", 70, 260);
     this.sky = skyDome(this.harbour);
     this.scene.add(this.sky);
-    this.scene.add(this.harbour ? new THREE.HemisphereLight("#ffd9b8", "#5d6f78", 0.55) : new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.69));
+    this.scene.add(this.harbour ? new THREE.HemisphereLight("#ffd9b8", "#5d6f78", 0.55) : new THREE.HemisphereLight("#dfeaf7", "#8a7b6c", DAYLIGHT.hemi));
     if (this.harbour) {
       // the sky's cool blue fill from the side away from the sun (no shadows), so shaded walls aren't flat brown
       const fill = new THREE.DirectionalLight("#9fb8e8", 0.35);
       fill.position.set(30, 20, -24);
       this.scene.add(fill);
     }
-    const sun = this.harbour ? new THREE.DirectionalLight("#ffc68a", 3.2) : new THREE.DirectionalLight("#fff0d8", 2.4);
+    const sun = this.harbour ? new THREE.DirectionalLight("#ffc68a", 3.2) : new THREE.DirectionalLight(DAYLIGHT.warm, DAYLIGHT.sun);
     sun.castShadow = true;
     sun.shadow.mapSize.setScalar(2048);
     if (phoneish()) sun.shadow.radius = 2.5;
-    Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
+    // the low chase camera only sees the roofs near the runner, so the shadow map covers less and is sharper
+    const sh = this.harbour ? 30 : DAYLIGHT.shadow;
+    Object.assign(sun.shadow.camera, { left: -sh, right: sh, top: sh, bottom: -sh, near: 1, far: 120 });
     sun.shadow.bias = -0.0005;
     sun.shadow.normalBias = 0.03;
     this.scene.add(sun, sun.target);
     this.sun = sun;
     this.facades = this.harbour ? PAINTS.map((_, i) => steelTex(i)) : WALLS.map((w, i) => facadeTex(w, i + 3));
     this.tar = tarTex();
-    this.roofMat = groundMaterial(envTex("roof"), this.tar);
+    this.roofMat = groundMaterial(this.harbour ? envTex("roof") : envTex("slab") ?? envTex("roof"), this.tar, !this.harbour && !!envTex("slab") ? 3 : ROOF_TILE_M);
     if (this.harbour) {
       // warm the roofs a little in the low sun; the sea all round the docks
       this.roofMat.color.set("#f2e2d0");
@@ -835,6 +893,11 @@ export class World {
       // reflections: the golden sky over a warm quay, so painted and bare steel look like metal
       this.scene.environment = skyEnvironment(r, this.sky, "#8d877b");
       this.scene.environmentIntensity = 1.0;
+    } else {
+      // the day sky (and a warm grey city below it) lights and reflects in everything: glass, metal, wet-looking stone
+      this.scene.environment = skyEnvironment(r, this.sky, "#9a8a78");
+      this.scene.environmentIntensity = DAYLIGHT.env;
+      if (DAYLIGHT.env <= 0) this.scene.environment = null;
     }
     // the pigeon flock that chases everyone
     this.flock = new Flock(World.BIRDS);
@@ -978,6 +1041,9 @@ export class World {
       t.repeat.set(2, 6);
       return new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, metalness: 0.25, side: double ? THREE.DoubleSide : THREE.FrontSide });
     });
+    // City Rooftops: London-stock yellow brick, pale sandstone and painted stucco between the red brick buildings
+    const alt = this.harbour ? null : FACADES[k % FACADES.length], aset = alt && envTex(alt[0]);
+    if (alt && aset) return this.mat(`facade:${k % FACADES.length}:${double}`, () => texMat(aset, alt[1], alt[2], double ? THREE.DoubleSide : THREE.FrontSide));
     return this.mat(`brickwall:${k % WALL_TINTS.length}:${double}`, () => texMat(envTex("brick")!, 4.4, WALL_TINTS[k % WALL_TINTS.length], double ? THREE.DoubleSide : THREE.FrontSide));
   }
   /** Windows on every face of a building: real 3D frames, sills and lintels around recessed glass, every 1.6 m
@@ -1003,7 +1069,11 @@ export class World {
     const n = Math.floor((L - 0.4) / 1.6);
     if (n < 1) return;
     const rnd = rndOf(Math.floor(pts[0][0] * 7 + pts[0][1] * 13 + L * 3));
-    const glass = [new THREE.Color("#2e4a66"), new THREE.Color("#4f7396"), new THREE.Color("#d8c9a8"), new THREE.Color("#3a5878"), new THREE.Color("#ffd28a")];
+    // daylight glass: the same blue-grey everywhere (it reflects the sky), a touch lighter or darker pane to pane,
+    // and now and then a drawn blind (the harbour keeps its warm lit windows)
+    const glass = this.harbour
+      ? [new THREE.Color("#2e4a66"), new THREE.Color("#4f7396"), new THREE.Color("#d8c9a8"), new THREE.Color("#3a5878"), new THREE.Color("#ffd28a")]
+      : [new THREE.Color("#3b5670"), new THREE.Color("#46637e"), new THREE.Color("#42607a"), new THREE.Color("#405c76"), new THREE.Color("#b9b2a4")];
     const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
     const start = (L - n * 1.6) / 2 + 0.8;
     let seg = 0, acc = 0;
@@ -1084,17 +1154,51 @@ export class World {
     // cornice
     this.box(G, w + 0.3, 0.3, l + 0.3, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, -0.5, -(d0 + d1) / 2, false).name = "cornice";
   }
+  /** Soft contact shade where a wall meets the roof: a dark-to-clear strip on the floor and one up the foot of the
+   *  wall (`along` = which way the wall runs: "d" along the track, "x" across it; `inX`/`inD` = the way into the roof). */
+  private contactShade(G: THREE.Group, cx: number, cz: number, len: number, along: "d" | "x", inward: number) {
+    const g = this.geo;
+    if (!g.aoFloor) {
+      // floor strip 0.6 m wide, dark at the wall edge (u = 0); wall strip 0.45 m high, dark at the floor (v = 0)
+      g.aoFloor = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+      g.aoWall = new THREE.PlaneGeometry(1, 1);
+    }
+    const ramp = this.aoRamp ??= canvasTex(64, 4, (c) => { const gr = c.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.35, "rgba(255,255,255,.45)"); gr.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = gr; c.fillRect(0, 0, 64, 4); });
+    const mk = (k: string) => this.mat(k, () => new THREE.MeshBasicMaterial({ color: "#1d1a17", alphaMap: ramp, transparent: true, opacity: k === "aoF" ? 0.42 : 0.3, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, fog: true }));
+    const f = new THREE.Mesh(g.aoFloor, mk("aoF")), w = new THREE.Mesh(g.aoWall, mk("aoW"));
+    // the gradient runs along u; turn each strip so u points away from the wall (floor) or up (wall)
+    if (along === "d") {
+      f.scale.set(0.6, 1, len); f.position.set(cx + inward * 0.3, 0.004, cz); f.rotation.y = inward > 0 ? 0 : Math.PI;
+      w.scale.set(0.45, len, 1); w.rotation.set(0, inward > 0 ? Math.PI / 2 : -Math.PI / 2, Math.PI / 2); w.position.set(cx + inward * 0.004, 0.225, cz);
+    } else {
+      // (inward = the way into the roof along world z here)
+      f.scale.set(0.6, 1, len); f.rotation.y = inward > 0 ? -Math.PI / 2 : Math.PI / 2; f.position.set(cx, 0.004, cz + inward * 0.3);
+      w.scale.set(0.45, len, 1); w.rotation.set(0, inward > 0 ? 0 : Math.PI, Math.PI / 2); w.position.set(cx, 0.225, cz + inward * 0.004);
+    }
+    f.name = w.name = "contact";
+    G.add(f, w);
+  }
+  private aoRamp: THREE.Texture | null = null;
+  /** Coping on a parapet: a stone cap overhanging both faces with a narrower raised top, so the edge catches light. */
+  private coping(G: THREE.Group, w: number, l: number, x: number, z: number) {
+    const stone = this.std("#d9cbb8", 0.8);
+    this.box(G, w, 0.08, l, stone, x, 0.74, z).name = "parapet_cap";
+    this.box(G, w - 0.1, 0.05, l, stone, x, 0.805, z, false).name = "parapet_cap";
+  }
   private parapet(G: THREE.Group, x: number, d0: number, d1: number) {
     const l = d1 - d0;
     if (this.harbour) { this.rail(G, x, d0, d1, false); return; }
     this.box(G, 0.32, 0.7, l, this.std("#a5523c", 0.9), x, 0.35, -(d0 + d1) / 2).name = "parapet";
-    this.box(G, 0.44, 0.1, l + 0.1, this.std("#d9cbb8", 0.8), x, 0.75, -(d0 + d1) / 2).name = "parapet_cap";
+    this.coping(G, 0.46, l + 0.1, x, -(d0 + d1) / 2);
+    this.contactShade(G, x - Math.sign(x) * 0.16, -(d0 + d1) / 2, l, "d", -Math.sign(x));
   }
   private sea: THREE.Mesh | null = null;
   private parapetX(G: THREE.Group, x0: number, x1: number, d: number) {
     if (this.harbour) { this.rail(G, d, x0, x1, true); return; }
     this.box(G, x1 - x0, 0.7, 0.32, this.std("#a5523c", 0.9), (x0 + x1) / 2, 0.35, -d).name = "parapet";
-    this.box(G, x1 - x0 + 0.1, 0.1, 0.44, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, 0.75, -d).name = "parapet_cap";
+    const cap = this.box(G, 0.46, 0.08, x1 - x0 + 0.1, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, 0.74, -d); cap.rotation.y = Math.PI / 2; cap.name = "parapet_cap";
+    const top = this.box(G, 0.36, 0.05, x1 - x0 + 0.1, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, 0.805, -d, false); top.rotation.y = Math.PI / 2;
+    this.contactShade(G, (x0 + x1) / 2, -d + 0.16, x1 - x0, "x", 1);
   }
 
   buildSection(s: Section) {
