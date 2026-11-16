@@ -6,8 +6,10 @@ export type L6<T> = Record<Locale, T>;
 /**
  * "guess": both players answer a question privately, then guess the other's answer (like This or That).
  * "talk": a shared deck of cards to read and answer out loud; the game just moves you through it.
+ * "match": both answer privately, then both answers show (no guessing); the result is how often you matched,
+ * per pack (Couple Compatibility Test: the packs are its areas, and Mix takes the same number from each).
  */
-export type DeckKind = "guess" | "talk";
+export type DeckKind = "guess" | "talk" | "match";
 
 export type PackDef = {
   id: string;

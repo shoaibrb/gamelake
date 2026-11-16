@@ -92,3 +92,50 @@ export function bestPack(items: Item[], rounds: Round[], same: boolean[]): { pac
   for (const [pack, e] of by) if (e.k > 0 && (!best || e.k / e.n > best.k / best.n || (e.k / e.n === best.k / best.n && e.k > best.k))) best = { pack, ...e };
   return best ? { pack: best.pack, all: best.k === best.n && best.n > 1 } : null;
 }
+
+/* ---- match decks (Compatibility Test) ---- */
+
+/**
+ * Like pickRounds, but "mix" takes the same number of cards from every pack (the remainder from the first
+ * packs), so each area of the result has enough answers to mean something. A single pack works as usual.
+ */
+export function pickMatch(items: Item[], packs: string[], pack: string, n: number, rand: () => number, avoid: number[] = []): Round[] {
+  if (pack !== "mix" || packs.length < 2) return pickRounds(items, false, pack, n, rand, avoid);
+  const out: Round[] = [];
+  packs.forEach((p, k) => {
+    const take = Math.floor(n / packs.length) + (k < n % packs.length ? 1 : 0);
+    out.push(...pickRounds(items, false, p, take, rand, avoid));
+  });
+  return shuffle(out, rand);
+}
+
+export type MatchSummary = {
+  /** 0–100 */
+  pct: number;
+  same: number;
+  total: number;
+  /** One entry per pack that had cards, in the deck's pack order: share of matches 0–100. */
+  areas: { pack: string; pct: number; n: number }[];
+  /** Rounds (indexes into the game's rounds) where you matched, and where you didn't. */
+  hits: number[];
+  misses: number[];
+};
+
+export function matchSummary(items: Item[], packs: string[], rounds: Round[], a: number[], b: number[]): MatchSummary {
+  const hits: number[] = [];
+  const misses: number[] = [];
+  rounds.forEach((_, j) => (a[j] >= 0 && a[j] === b[j] ? hits : misses).push(j));
+  const areas = packs
+    .map((pack) => {
+      const js = rounds.map((r, j) => (items[r.id].p === pack ? j : -1)).filter((j) => j >= 0);
+      const k = js.filter((j) => hits.includes(j)).length;
+      return { pack, n: js.length, pct: js.length ? Math.round((100 * k) / js.length) : 0 };
+    })
+    .filter((x) => x.n > 0);
+  const total = rounds.length;
+  return { pct: total ? Math.round((100 * hits.length) / total) : 0, same: hits.length, total, areas, hits, misses };
+}
+
+/** Bands for the match result: everyone gets a warm title. */
+export type MatchBand = "twin" | "close" | "balanced" | "spice";
+export const matchBand = (pct: number): MatchBand => (pct >= 80 ? "twin" : pct >= 60 ? "close" : pct >= 40 ? "balanced" : "spice");

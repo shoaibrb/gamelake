@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { CoupleGuess } from "./CoupleGuess";
 import { CoupleTalk } from "./CoupleTalk";
+import { CoupleMatch } from "./CoupleMatch";
 import { deckById, loadItems } from "./registry";
 import type { Item } from "./types";
 
@@ -19,5 +20,6 @@ export function CoupleGame({ id, locale }: { id: string; locale: Locale }) {
     };
   }, [id]);
   if (!meta || !items) return <div style={{ minHeight: 320 }} aria-busy="true" />;
+  if (meta.kind === "match") return <CoupleMatch locale={locale} meta={meta} items={items} />;
   return meta.kind === "guess" ? <CoupleGuess locale={locale} meta={meta} items={items} /> : <CoupleTalk locale={locale} meta={meta} items={items} />;
 }

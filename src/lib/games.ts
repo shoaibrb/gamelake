@@ -92,7 +92,8 @@ export type GameArt =
   | "longdistance"
   | "firstdate"
   | "mostlikely"
-  | "memories";
+  | "memories"
+  | "compatibility";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 

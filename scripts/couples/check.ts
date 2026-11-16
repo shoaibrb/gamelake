@@ -53,7 +53,7 @@ async function main() {
       if (meta.blurb?.[l]?.length > 130) err(id, `blurb.${l} too long (${meta.blurb[l].length}, max 130)`);
       for (const q of meta.quickstart?.[l] ?? []) if (q.length > 80) err(id, `quickstart.${l} line over 80 chars: ${q}`);
     }
-    if (meta.kind !== "guess" && meta.kind !== "talk") err(id, "kind must be guess or talk");
+    if (meta.kind !== "guess" && meta.kind !== "talk" && meta.kind !== "match") err(id, "kind must be guess, talk or match");
     if (!meta.scene?.mark || !["heart", "flag", "thisor", "chat", "question", "spark", "plane"].includes(meta.scene.mark)) err(id, "scene.mark must be one of heart, flag, thisor, chat, question, spark, plane");
     if (!Array.isArray(meta.rounds) || !meta.rounds.length) err(id, "rounds missing");
     if (!meta.packs?.length) err(id, "needs packs");
@@ -81,7 +81,7 @@ async function main() {
       const n = it.t?.en?.length;
       const want = meta.kind === "talk" ? 1 : meta.opts ? 1 : undefined;
       if (want && n !== want) err(id, `${where}: expected ${want} line(s), has ${n}`);
-      if (meta.kind === "guess" && !meta.opts && !(n >= 3 && n <= 5)) err(id, `${where}: guess item needs prompt + 2 to 4 answers`);
+      if (meta.kind !== "talk" && !meta.opts && !(n >= 3 && n <= 5)) err(id, `${where}: guess item needs prompt + 2 to 4 answers`);
       for (const l of locales) {
         const v = it.t?.[l];
         if (!v || v.length !== n || v.some((x: string) => !x || !x.trim())) err(id, `${where}: ${l} missing or wrong length`);

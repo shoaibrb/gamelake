@@ -28,7 +28,7 @@ type Group = { id: "talk" | "quick" | "evening" | "active"; ids: string[] };
 
 /** The picks: games that are good with exactly two people and can be played online with a partner. */
 export const couplesGroups: Group[] = [
-  { id: "talk", ids: ["thisorthat","wouldyourather","knowme","hottakes","neverhaveiever","redgreen","lovelanguage","mostlikely","truthordare","fallinlove","deepquestions","firstdate","datenight","flirty","longdistance","memories"] },
+  { id: "talk", ids: ["compatibility", "thisorthat","wouldyourather","knowme","hottakes","neverhaveiever","redgreen","lovelanguage","mostlikely","truthordare","fallinlove","deepquestions","firstdate","datenight","flirty","longdistance","memories"] },
   { id: "quick", ids: ["connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
   { id: "evening", ids: ["drawtogether", "mancala", "backgammon", "cribbage", "chess", "ludo"] },
   { id: "active", ids: ["minigolf", "pingpong", "airhockey"] },
@@ -500,4 +500,4 @@ export const couplesPromo: Record<Locale, { link: string; count: (n: number) => 
   pl: { link: "Dla par", count: (n) => `Gry dla dwojga: ${n}`, badge: "Nowość · Dla dwojga", sub: "Pytania, wyzwania i klasyki dla dwojga. Na jednym telefonie albo online.", cta: (n) => `Zobacz wszystkie gry (${n})` },
 };
 /** The six question games shown in the home strip. */
-export const couplesShowcase = ["thisorthat", "wouldyourather", "truthordare", "deepquestions", "neverhaveiever", "mostlikely"];
+export const couplesShowcase = ["compatibility", "thisorthat", "wouldyourather", "truthordare", "deepquestions", "neverhaveiever"];

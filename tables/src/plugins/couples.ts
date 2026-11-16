@@ -1,4 +1,4 @@
-import { optionCount, pickRounds, type Round } from "../../../src/games/couples/engine";
+import { optionCount, pickMatch, pickRounds, type Round } from "../../../src/games/couples/engine";
 import { SERVER_DECKS } from "../../../src/games/couples/serverDecks";
 import type { CoupleId } from "../../../src/games/couples/decks";
 import type { DeckMeta, Item } from "../../../src/games/couples/types";
@@ -153,7 +153,87 @@ function talkPlugin(meta: DeckMeta, items: Item[]): TurnPlugin<TalkState, TalkMo
   return plugin;
 }
 
+/**
+ * match decks (Compatibility Test): both answer, then both answers show and both tap Next. No guessing.
+ * An answer stays on the server until the other has answered too.
+ */
+type MatchState = { rounds: Round[]; i: number; phase: "pick" | "reveal"; picks: Choice[][]; ready: boolean[]; done: boolean; pack: string; used: number[] };
+type MatchMove = { pick?: unknown; next?: unknown };
+
+function matchPlugin(meta: DeckMeta, items: Item[]): TurnPlugin<MatchState, MatchMove> {
+  const plugin: TurnPlugin<MatchState, MatchMove> = {
+    kind: "turn",
+    init(_seats, rand: Rand, _round, ctx) {
+      const { pack, n, used } = setup(meta, items, ctx as Ctx);
+      const rounds = pickMatch(items, meta.packs.map((p) => p.id), pack, n, rand, used);
+      return {
+        rounds,
+        i: 0,
+        phase: "pick",
+        picks: [blank(rounds.length), blank(rounds.length)],
+        ready: [false, false],
+        done: false,
+        pack,
+        used: [...rounds.map((r) => r.id).reverse(), ...used].slice(0, 120),
+      };
+    },
+    turn: () => null,
+    pending(s) {
+      if (s.done) return [];
+      if (s.phase === "reveal") return [0, 1].filter((p) => !s.ready[p]);
+      return [0, 1].filter((p) => s.picks[p][s.i] === null);
+    },
+    move(s, seat, m) {
+      if (s.done || (seat !== 0 && seat !== 1) || !m || typeof m !== "object") return null;
+      if (s.phase === "pick") {
+        const opts = optionCount(meta, items[s.rounds[s.i].id]);
+        const v = typeof m.pick === "number" && Number.isInteger(m.pick) && m.pick >= 0 && m.pick < opts ? m.pick : null;
+        if (v === null || s.picks[seat][s.i] !== null) return null;
+        const picks = s.picks.map((a) => a.slice());
+        picks[seat][s.i] = v;
+        return { ...s, picks, phase: picks.every((a) => a[s.i] !== null) ? "reveal" : "pick" };
+      }
+      if (m.next !== true || s.ready[seat]) return null;
+      const ready = s.ready.slice();
+      ready[seat] = true;
+      if (!ready.every(Boolean)) return { ...s, ready };
+      const last = s.i + 1 >= s.rounds.length;
+      return { ...s, ready: [false, false], i: last ? s.i : s.i + 1, phase: last ? "reveal" : "pick", done: last };
+    },
+    result: (s) => (s.done ? { winner: "draw" } : null),
+    view(s, seat) {
+      const other = seat === 0 ? 1 : 0;
+      const shown = (j: number) => j < s.i || s.done || (j === s.i && s.phase === "reveal");
+      return {
+        rounds: s.rounds,
+        i: s.i,
+        phase: s.phase,
+        pack: s.pack,
+        mine: s.picks[seat],
+        theirs: s.picks[other].map((v, j) => (shown(j) ? v : null)),
+        theyPicked: s.picks[other][s.i] !== null,
+        theyReady: s.ready[other],
+        ready: s.ready[seat],
+        done: s.done,
+      };
+    },
+    bot(s, _seat, rand) {
+      if (s.done) return null;
+      if (s.phase === "reveal") return { next: true };
+      return { pick: Math.floor(rand() * optionCount(meta, items[s.rounds[s.i].id])) };
+    },
+    onTimeout(s, seat, ctx) {
+      const m = plugin.bot?.(s, seat, ctx.rand);
+      return m ? plugin.move(s, seat, m, ctx.rand, ctx) : null;
+    },
+  };
+  return plugin;
+}
+
 /** One plugin per couples game, keyed by game id. */
 export const couplePlugins = Object.fromEntries(
-  SERVER_DECKS.map(({ meta, items }) => [meta.id, meta.kind === "guess" ? guessPlugin(meta, items) : talkPlugin(meta, items)]),
+  SERVER_DECKS.map(({ meta, items }) => [
+    meta.id,
+    meta.kind === "guess" ? guessPlugin(meta, items) : meta.kind === "match" ? matchPlugin(meta, items) : talkPlugin(meta, items),
+  ]),
 ) as unknown as Record<CoupleId, TurnPlugin<any, any>>;
