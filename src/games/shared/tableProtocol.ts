@@ -123,7 +123,7 @@ export const TABLE_GAMES = {
     friendsOnly: true,
     pickSeats: true,
     pairsWhen: { key: "mode", value: "duos" },
-    options: { mode: { values: ["duos", "solo"], default: "duos", tag: true }, map: { values: ["day", "neon"], default: "day" } },
+    options: { mode: { values: ["duos", "solo"], default: "duos", tag: true }, map: { values: ["day", "harbour"], default: "day" } },
   },
   drift: { kind: "live", seats: { min: 2, max: 8 }, options: { circuit: { values: ["midnight", "sakura", "dune", "frost"], default: "midnight", tag: true } } },
   // Ragdoll Ruckus: 1v1, the table runs the fight; the host picks the stage and weapons

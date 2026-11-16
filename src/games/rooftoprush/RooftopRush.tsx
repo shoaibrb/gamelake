@@ -5,9 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { DROPS, THROWS, Race, Runner, Power } from "./engine";
 import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
 import { LOOKS, addCoins, buyOrWear, currentLook, item, owned, wallet, type Look, type LookKind } from "./looks";
-import { neonMusic, rooftopMusic, rrSfx } from "./audio";
+import { harbourMusic, rooftopMusic, rrSfx } from "./audio";
 import { loadRunnerModel } from "./model";
-import { loadEnvTextures } from "./assets";
+import { harbourKit, loadEnvTextures, loadHarbourKit } from "./assets";
 import { World, type MapId } from "./world";
 import { LookIcon } from "./LookIcons";
 import m from "./menu.module.css";
@@ -50,7 +50,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const t = roofStrings[locale];
   // the map (the look; the course and rules are the same): the last one picked
   const [map, setMapState] = useState<MapId>(() => {
-    try { return localStorage.getItem("gl-rooftop-map") === "neon" ? "neon" : "day"; } catch { return "day"; }
+    try { return localStorage.getItem("gl-rooftop-map") === "harbour" ? "harbour" : "day"; } catch { return "day"; }
   });
   const setMap = (m: MapId) => { setMapState(m); try { localStorage.setItem("gl-rooftop-map", m); } catch { /* storage off */ } };
   /** A runner's name as shown: the engine calls you "You". */
@@ -89,11 +89,13 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     },
   });
   /** The map behind the menu and lobby: the party's when you're in one, else yours. */
-  const roomMap: MapId = table.phase !== "idle" && table.view ? (table.view.options.map === "neon" ? "neon" : "day") : map;
+  const roomMap: MapId = table.phase !== "idle" && table.view ? (table.view.options.map === "harbour" ? "harbour" : "day") : map;
   // ---- the show room behind the menu, the party lobby and the shop: the real scene, runners standing idle ----
   const [ready, setReady] = useState(false);
   useEffect(() => { Promise.all([loadRunnerModel(), loadEnvTextures()]).catch(() => {}).finally(() => setReady(true)); }, []);
   const stage = useRef<World | null>(null);
+  const [kitReady, setKitReady] = useState(() => !!harbourKit());
+  useEffect(() => { if (roomMap === "harbour" && !kitReady) void loadHarbourKit().finally(() => setKitReady(true)); }, [roomMap, kitReady]);
   const [narrow, setNarrow] = useState(false);
   const [joinOpen, setJoinOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -142,7 +144,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   useEffect(() => { loadRunnerModel().catch(() => {}); loadEnvTextures(); }, []);
   const start = useCallback(async () => {
     unlock();
-    try { await Promise.all([loadRunnerModel(), loadEnvTextures()]); } catch { /* drawn without what failed to load */ }
+    try { await Promise.all([loadRunnerModel(), loadEnvTextures(), map === "harbour" ? loadHarbourKit() : null]); } catch { /* drawn without what failed to load */ }
     const seed = (Math.random() * 1e9) | 0;
     const lk = currentLook(), mine = item(lk.hoodie).color;
     // your hoodie colour from the shop; a bot that would wear the same colour gets yours instead
@@ -177,7 +179,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     race.current = r;
     meIx.current = seat;
     world.current?.dispose();
-    world.current = new World(canvas.current!, r, seat, quality(), lookOf(lk), v?.options.map === "neon" ? "neon" : "day");
+    world.current = new World(canvas.current!, r, seat, quality(), lookOf(lk), v?.options.map === "harbour" ? "harbour" : "day");
     world.current.setSponsor(sponsorRef.current);
     unlock();
     setOnline(true);
@@ -189,6 +191,8 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   // the show room: built when the menu shows, stepped every frame while it's up
   useEffect(() => {
     if (phase !== "menu" || !ready || !canvas.current) return;
+    // the harbour's models load the first time it's picked; the room keeps the old map until they're in
+    if (roomMap === "harbour" && !kitReady) return;
     if (!stage.current || world.current !== stage.current || stage.current.map !== roomMap) {
       world.current?.dispose();
       const r = new Race({ seed: 20261115, runners: 8, names: NAMES.slice(0, 8), colors: COLORS.slice(), youIndex: 0, duos: false });
@@ -231,7 +235,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     };
     raf.current = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf.current);
-  }, [phase, ready, roomMap]);
+  }, [phase, ready, roomMap, kitReady]);
   // which layout (phones upright: everything stacks at the bottom)
   useEffect(() => {
     const el = wrap.current;
@@ -249,7 +253,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     return () => { setMusicTrack(null); releaseMusic(); };
   }, []);
   const playMap = world.current && phase !== "menu" ? world.current.map : roomMap;
-  useEffect(() => { setMusicTrack(playMap === "neon" ? neonMusic : rooftopMusic); }, [playMap]);
+  useEffect(() => { setMusicTrack(playMap === "harbour" ? harbourMusic : rooftopMusic); }, [playMap]);
 
   // countdown
   useEffect(() => {
@@ -510,7 +514,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   );
   const mapSeg = (
     <div className={m.seg} style={{ flex: 1 }}>
-      {(["day", "neon"] as const).map((k) => (
+      {(["day", "harbour"] as const).map((k) => (
         <button type="button" key={k} className={map === k ? m.on : ""} onClick={() => setMap(k)}>{t.maps[k]}</button>
       ))}
     </div>
@@ -782,7 +786,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                         ))}
                       </div>
                       <div className={m.seg}>
-                        {(["day", "neon"] as const).map((k) => (
+                        {(["day", "harbour"] as const).map((k) => (
                           <button type="button" key={k} className={(v.options.map ?? "day") === k ? m.on : ""} disabled={!host || v.status === "playing"} onClick={() => table.setOptions({ map: k })}>
                             {t.maps[k]}
                           </button>

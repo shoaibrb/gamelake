@@ -435,3 +435,11 @@ fetched before every build by `scripts/popular.mjs` into `src/data/popular.json`
 ## Look: navy (15 Nov 2026)
 Site surfaces are navy (`--surface #0d1420`, `--surface-raised #152031`; Shoaib picked it from the rewards mockup). Embeds keep the
 old teal tokens (`html[data-embed]` block in globals.css) until Shoaib says otherwise.
+
+## Rooftop Scramble (Nov 2026)
+`src/games/rooftoprush/`: `engine.ts` is deterministic and shared with the online table (tables Worker), so course changes ship to
+both at once. No forks any more (16 Nov 2026, Shoaib: "stay geometric"): every other section has a speed strip instead, a boost
+pad of 8–12 loose tiles in one random lane (`stripLane`/`stripA`/`stripB`, `tiles`); a broken tile drops you into the building and
+you climb out beside the strip. Maps change only the look and music: `day` (City Rooftops) and `harbour` (Harbour Docks, golden
+hour, corrugated-steel warehouses, quay, sea, cranes, container stacks; Kenney CC0 models packed in `public/rooftop/harbour.glb`,
+loaded only when the map is picked, `loadHarbourKit` in `assets.ts`). Not another neon city: other games already have one.

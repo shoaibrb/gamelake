@@ -217,35 +217,47 @@ export const rooftopMusic: MusicTrack = {
   },
 };
 
-// Neon District: dark synthwave in A minor (Am F C G), four on the floor, a gated saw pad and a running arpeggio
-const NEON_PROG = [
-  [110, [220, 261.63, 329.63]],
-  [87.31, [174.61, 220, 261.63]],
-  [130.81, [261.63, 329.63, 392]],
-  [98, [196, 246.94, 293.66]],
+// Harbour Docks: a bright sea-shanty jig in D major (D A Bm G): a stomp and shaker, a plucked bass, offbeat
+// "squeezebox" chords, a fiddle-ish tune on top; now and then a ship's horn far off and a gull overhead
+const HARB_PROG = [
+  [73.42, [293.66, 369.99, 440]],
+  [110, [277.18, 329.63, 440]],
+  [61.74, [246.94, 293.66, 369.99]],
+  [98, [293.66, 392, 493.88]],
 ] as const;
-export const neonMusic: MusicTrack = {
+// the tune, two bars of eighths per phrase (0 = rest), in D major
+const HARB_TUNE = [
+  587.33, 0, 659.25, 739.99, 880, 739.99, 659.25, 587.33, 554.37, 659.25, 880, 0, 659.25, 554.37, 440, 0,
+  493.88, 587.33, 739.99, 0, 587.33, 493.88, 440, 493.88, 587.33, 0, 783.99, 739.99, 659.25, 0, 587.33, 0,
+];
+export const harbourMusic: MusicTrack = {
   gain: 0.5,
   play(a, t, out, bar, intensity) {
-    const bpm = 112 + intensity * 14;
+    const bpm = 126 + intensity * 16;
     const beat = 60 / bpm;
-    const [root, chord] = NEON_PROG[bar % NEON_PROG.length];
+    const [root, chord] = HARB_PROG[bar % HARB_PROG.length];
     const d = { a, out };
     const at = (k: number) => t + k * beat - a.currentTime;
     for (let k = 0; k < 4; k++) {
-      // four on the floor, a clap on 2 and 4, open hats on the offbeats
-      osc({ f: 110, to: 40, dur: 0.22, type: "sine", vol: 0.3, delay: at(k) }, d);
-      if (k % 2 === 1) hiss({ dur: 0.16, f: 1500, q: 0.7, vol: 0.12, delay: at(k) }, d);
-      hiss({ dur: 0.08, f: 8000, q: 1, type: "highpass", vol: 0.025, delay: at(k + 0.5) }, d);
-      if (intensity > 0.45) for (let h = 0; h < 4; h++) hiss({ dur: 0.025, f: 10000, q: 1, type: "highpass", vol: 0.015, delay: at(k + h / 4) }, d);
+      // a boot stomp on every beat, a hand clap on 2 and 4, a shaker on the eighths
+      osc({ f: 100, to: 50, dur: 0.16, type: "sine", vol: k % 2 ? 0.2 : 0.28, delay: at(k) }, d);
+      if (k % 2 === 1) hiss({ dur: 0.1, f: 2200, q: 0.8, vol: 0.09, delay: at(k) }, d);
+      for (const e of [0, 0.5]) hiss({ dur: 0.05, f: 6500, q: 1.2, type: "highpass", vol: e ? 0.03 : 0.018, delay: at(k + e) }, d);
+      if (intensity > 0.45) for (const e of [0.25, 0.75]) hiss({ dur: 0.03, f: 7000, q: 1.2, type: "highpass", vol: 0.016, delay: at(k + e) }, d);
     }
-    // driving eighth-note bass
-    for (let k = 0; k < 8; k++) osc({ f: root / 2 * (k % 4 === 3 ? 2 : 1), dur: beat * 0.42, type: "sawtooth", vol: 0.05, lp: 380 + intensity * 260, delay: at(k / 2) }, d);
-    // gated pad: the chord chopped into sixteenths
-    for (let k = 0; k < 16; k++) if (k % 4 !== 3) for (const f of chord) osc({ f, dur: beat * 0.2, type: "sawtooth", vol: 0.009, lp: 1400, delay: at(k / 4) }, d);
-    // the arpeggio, up and down the chord an octave up
-    const arp = [chord[0], chord[1], chord[2], chord[1] * 2, chord[2], chord[1], chord[0] * 2, chord[2]];
-    if (bar % 4 >= 1 || intensity > 0.5) arp.forEach((f, k) => osc({ f: f * 2, dur: beat * 0.22, type: "square", vol: 0.018, lp: 2600, delay: at(k / 2) }, d));
+    // plucked bass: root and fifth, oom-pah
+    for (let k = 0; k < 4; k++) osc({ f: k % 2 ? root * 1.5 : root, dur: beat * 0.5, type: "triangle", vol: 0.11, lp: 600, delay: at(k) }, d);
+    // squeezebox chords on the offbeats (two detuned reeds)
+    for (const k of [0.5, 1.5, 2.5, 3.5]) for (const f of chord) for (const dt of [1, 1.006]) osc({ f: f * dt, dur: beat * 0.32, type: "square", vol: 0.008, lp: 1800, delay: at(k) }, d);
+    // the tune: from the second bar of every 4, and all the time when it's tense
+    if (intensity > 0.55 || bar % 4 >= 1)
+      for (let k = 0; k < 8; k++) {
+        const f = HARB_TUNE[((bar % 4) * 8 + k) % HARB_TUNE.length];
+        if (f) osc({ f, dur: beat * 0.44, type: "sawtooth", vol: 0.016, lp: 2400, delay: at(k / 2), attack: 0.015 }, d);
+      }
+    // a ship's horn far away now and then, a gull overhead
+    if (bar % 16 === 8) for (const f of [65.41, 98]) osc({ f, dur: beat * 3, type: "sawtooth", vol: 0.03, lp: 320, delay: at(0.5), attack: 0.25 }, d);
+    if (bar % 8 === 5) for (const k of [0, 0.4, 0.7]) osc({ f: 2100, to: 1300, dur: 0.18, type: "sine", vol: 0.012, delay: at(2 + k) }, d);
     return beat * 4;
   },
 };
