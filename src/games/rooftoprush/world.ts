@@ -194,7 +194,7 @@ const ROOF_TILE_M = 3.2;
 const SOFT_BUMP = 0.35;
 /** Lite drawing: no bump or shine map (the runners' cloth shader samples its own maps, so it keeps them). */
 function liteMat(m: THREE.Material, key: string) {
-  if (key === "runnermodel") return;
+  if (key.startsWith("runnermodel")) return;
   const s = m as THREE.MeshStandardMaterial;
   if (!s.isMeshStandardMaterial || (!s.normalMap && !s.roughnessMap)) return;
   s.normalMap = null;
@@ -267,7 +267,29 @@ function texMat(set: NonNullable<ReturnType<typeof envTex>>, tile: number, color
 /** The runners' material: vertex colours per region, with a knit cotton (colour, normal, roughness) on the hoodie
  *  and joggers only. The knit is projected from the model's own rest pose (box-projected on the axis each face looks
  *  along), so it sticks to the body as it bends; skin, hair and shoes stay smooth. */
+/** Each runner has its own copy of the cloth material (one shader for all) with a fade (0 = solid, 1 = gone), so a
+ *  runner right in front of the low chase camera (someone close behind you) dissolves instead of filling the screen. */
+const FADE_FRAG = `uniform float runnerFade;`;
+const FADE_CUT = `
+  if (runnerFade > 0.001) {
+    // ordered 4x4 dither: a clean screen-door dissolve, no sorting needed
+    vec2 fc = mod(floor(gl_FragCoord.xy), 4.0);
+    float th = (fc.x * 4.0 + fc.y + mod(fc.x + fc.y, 2.0) * 8.0) / 16.0;
+    if (fract(th + 0.03) < runnerFade) discard;
+  }`;
+function fadeable(m: THREE.MeshStandardMaterial) {
+  const prev = m.onBeforeCompile;
+  m.onBeforeCompile = (sh, r) => {
+    prev.call(m, sh, r);
+    sh.uniforms.runnerFade = m.userData.fade ??= { value: 0 };
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + FADE_FRAG).replace("#include <clipping_planes_fragment>", "#include <clipping_planes_fragment>" + FADE_CUT);
+  };
+  return m;
+}
 function clothMaterial(set: ReturnType<typeof envTex>, den: ReturnType<typeof envTex>) {
+  return fadeable(clothMaterialBase(set, den));
+}
+function clothMaterialBase(set: ReturnType<typeof envTex>, den: ReturnType<typeof envTex>) {
   if (!set) return new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68 });
   const d = den ?? set;
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, normalScale: new THREE.Vector2(0.4, 0.4) });
@@ -341,6 +363,8 @@ const TEX_FOR: Record<string, [string, number, string, number?]> = {
 };
 const BRIGHT: Record<string, number> = { "#b9c0c7": 2.4, "#6b7279": 1.6 };
 
+/** The chase camera: metres behind and above the runner, and where it looks (metres ahead, height). */
+export const CHASE = { back: 4.4, up: 2.7, ahead: 1, lookY: 1.2 };
 /** The artist's brick wall with windows: one repeat is 6.4 × 6.4 m (two floors of four windows), five repeats
  *  down the 32 m wall. Buildings get a slight tint each so a street isn't all one colour. */
 const WALL_TINTS = ["#ffffff", "#f3d9c8", "#e6ece9", "#ffe6c2", "#d9cfc4", "#f5c9b8", "#e9e0d2", "#cfd8dc"];
@@ -683,6 +707,7 @@ export class World {
   private camSideV = 0;
   private camSideFor = -1;
   private camDip = 0;
+  private camFloor = -1e9;
   private camWasAir = false;
   private camSlide = 0;
   private camJump = 0;
@@ -2072,10 +2097,19 @@ export class World {
     this.camDip *= Math.exp(-7 * dt);
     this.camSlide += ((follow.slide > 0 && grounded ? 1 : 0) - this.camSlide) * ease(10);
     this.camJump += (follow.y * 0.75 - this.camJump) * ease(5);
-    const back = 5.8, up = 4.6 + this.camJump - this.camDip - this.camSlide * 0.55;
+    const back = CHASE.back, up = CHASE.up + this.camJump - this.camDip - this.camSlide * 0.55;
     const target = caughtView ? new THREE.Vector3(p.x + fx * 6.5 - fz * 2, this.camY + 5.6, p.z + fz * 6.5 + fx * 2) : new THREE.Vector3(p.x - fx * back, this.camY + up, p.z - fz * back);
+    // the camera rides low behind the runner: after a drop to a lower roof it stays clear of the higher roof (and its
+    // parapets) it is still over, instead of ending up inside that building
+    if (!caughtView && follow.fall <= 0) {
+      const S = race.S(follow);
+      let top = -1e9;
+      for (let k = 0.5; k <= back + 0.6; k += 0.7) top = Math.max(top, this.posAtS(S - k, this.camSide).y);
+      this.camFloor = this.camFloor < -1e8 ? top + 1.7 : this.camFloor + (top + 1.7 - this.camFloor) * ease(8);
+      if (target.y < this.camFloor) target.y = this.camFloor;
+    }
     // the look point glides too (it used to snap with every sideways move while the camera eased)
-    const look = caughtView ? this.tmpV.set(p.x - fx * 1.5, this.camY + 0.8, p.z - fz * 1.5) : this.tmpV.set(lookX - fx, this.camY + 0.7 + follow.y * 0.3 - this.camSlide * 0.25, lookZ - fz);
+    const look = caughtView ? this.tmpV.set(p.x - fx * 1.5, this.camY + 0.8, p.z - fz * 1.5) : this.tmpV.set(lookX - fx * CHASE.ahead, this.camY + CHASE.lookY + follow.y * 0.3 - this.camSlide * 0.25, lookZ - fz * CHASE.ahead);
     if (this.camPos.lengthSq() === 0) { this.camPos.copy(target); this.camLook.copy(look); }
     // tight follow (the sideways ease is already done above), so the runner holds its place on screen
     this.camPos.lerp(target, ease(caughtView ? 3.2 : 14));
@@ -2742,9 +2776,13 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const paintKey = () => r.color + (r.id === w.you ? w.look.shoes : "");
   let painted = paintKey();
   let skinned: THREE.SkinnedMesh | null = null;
+  /** Dissolve while right in front of the chase camera (someone close behind you); never your own runner. */
+  let fade = 0;
   if (base) {
-    const mesh = new THREE.SkinnedMesh(paint(r.color), w.mat("runnermodel", () => clothMaterial(envTex("fabric"), envTex("denim"))));
+    const mesh = new THREE.SkinnedMesh(paint(r.color), w.mat(`runnermodel${r.id}`, () => clothMaterial(envTex("fabric"), envTex("denim"))));
     skinned = mesh;
+    const fadeU = ((mesh.material as THREE.Material).userData.fade ??= { value: 0 }) as { value: number };
+    mesh.onBeforeRender = () => { fadeU.value = fade; };
     mesh.castShadow = true;
     mesh.frustumCulled = false;
     body.add(mesh);
@@ -2861,6 +2899,12 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       // climbing: from the foot of the step up to the roof edge
       const climbY = (r.climb ?? 0) > 0 ? -(r.climbH ?? 0) * Math.min(1, (r.climb ?? 0) / (0.35 + 0.18 * (r.climbH ?? 0))) : 0;
       root.position.set(p.x, p.y + fallY + climbY - (r.trapped > 0 && r.trapKind === "hatch" ? 0.95 : 0), p.z);
+      if (r.id !== W.you && !W.show) {
+        const cam = W.camera.position, dx = root.position.x - cam.x, dz = root.position.z - cam.z, dyc = root.position.y + 1 - cam.y;
+        const dist = Math.hypot(dx, dz, dyc * 0.6);
+        fade = Math.min(1, Math.max(0, (4.6 - dist) / 2.0));
+        if (fade >= 0.98) { root.visible = false; return; }
+      } else fade = 0;
       let dy = p.yaw - yaw;
       while (dy > Math.PI) dy -= Math.PI * 2;
       while (dy < -Math.PI) dy += Math.PI * 2;
