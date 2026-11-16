@@ -258,6 +258,7 @@ export function GameShell(p: Props) {
 
   // a panel on the board (the online lobby, a game's setup card) never scrolls inside the lake: when the lake is
   // shorter than the panel, the lake grows to fit it
+  const grownFrom = useRef(0);
   useEffect(() => {
     const stage = fitRef.current?.parentElement;
     if (!stage) return;
@@ -272,10 +273,16 @@ export function GameShell(p: Props) {
           if (card) need = Math.max(need, card.scrollHeight + 32);
         }
         // a game's own setup panel on a layer over the lake (Dots and Boxes, Yatzy, …)
+        // (a card that scrolls itself says so with data-own-scroll and is left alone)
+        const cur0 = parseFloat(stage.style.minHeight) || 0;
         for (const d of stage.querySelectorAll<HTMLElement>("[role=dialog]")) {
           const layer = d.parentElement;
           if (!layer || layer === stage || d.classList.contains(ms.end) || layer.classList.contains(ms.end)) continue;
-          if (getComputedStyle(layer).position !== "absolute" || layer.offsetHeight < stage.clientHeight * 0.8) continue;
+          if (d.dataset.ownScroll !== undefined) continue;
+          // measured against the lake's height before this grew it: a layer that doesn't grow with the lake would
+          // otherwise stop counting once the lake is taller, the lake would shrink back, and so on every frame
+          const base = cur0 && Math.round(stage.clientHeight) <= Math.ceil(cur0) ? Math.min(stage.clientHeight, grownFrom.current || stage.clientHeight) : stage.clientHeight;
+          if (getComputedStyle(layer).position !== "absolute" || layer.offsetHeight < base * 0.8) continue;
           need = Math.max(need, d.scrollHeight + 32);
         }
         // a little room to spare, and never shrink by just a few pixels: a card on the edge of needing a
@@ -284,6 +291,8 @@ export function GameShell(p: Props) {
         const cur = parseFloat(stage.style.minHeight) || 0;
         if (px && cur && px < cur && cur - px < 48) px = cur;
         const want = px ? `${px}px` : "";
+        if (!cur && want) grownFrom.current = stage.clientHeight;
+        if (!want) grownFrom.current = 0;
         if (stage.style.minHeight !== want) stage.style.minHeight = want;
       });
     };

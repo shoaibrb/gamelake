@@ -1154,20 +1154,24 @@ export function Ruckus({ locale }: { locale: Locale }) {
 /** "Moves and controls": a centred card with the keys (keyboard only) and the moves. */
 function MovesCard({ t, touch, onClose }: { t: RuckusStrings; touch: boolean; onClose: () => void }) {
   const box = useRef<HTMLDivElement>(null);
+  // the game re-renders many times a second: keep the latest onClose in a ref so this runs once, when the card opens
+  // (it used to focus the card on every render, and Safari scrolled the page to it each time: the page shook)
+  const close = useRef(onClose);
+  close.current = onClose;
   useEffect(() => {
-    box.current?.focus();
+    box.current?.focus({ preventScroll: true });
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        onClose();
+        close.current();
       }
     };
     window.addEventListener("keydown", key, true);
     return () => window.removeEventListener("keydown", key, true);
-  }, [onClose]);
+  }, []);
   return (
     <div className={s.movesLayer} onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={box} tabIndex={-1} className={s.movesCard} role="dialog" aria-modal="true" aria-label={t.movesTitle}>
+      <div ref={box} tabIndex={-1} className={s.movesCard} role="dialog" aria-modal="true" aria-label={t.movesTitle} data-own-scroll>
         <div className={s.movesHead}>
           <h3>{t.movesTitle}</h3>
           <button type="button" className={s.movesX} aria-label="OK" onClick={onClose}>
