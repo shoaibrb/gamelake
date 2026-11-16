@@ -18,6 +18,9 @@ const loadRunner = () => {
   const boy = loadMocap("boy").catch(() => loadRunnerModel());
   return currentLook().char === "c-girl" ? Promise.all([boy, girl]) : boy;
 };
+// start the downloads the moment the game's code arrives (not after the menu has mounted): the menu's runner used to
+// show up seconds after the rest
+if (typeof window !== "undefined") { loadRunner().catch(() => {}); loadEnvTextures(); }
 import { harbourKit, loadEnvTextures, loadHarbourKit } from "./assets";
 import { World, type MapId } from "./world";
 import { LookIcon } from "./LookIcons";
@@ -708,7 +711,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                 {soundBtns}
                 <span className={m.slot} data-player-tools />
               </div>
-              {runnerPick}
+              {ready && (roomMap !== "harbour" || kitReady) ? runnerPick : <div className={m.loading} role="progressbar" aria-busy="true"><i /></div>}
               {narrow ? (
                 <div className={m.phoneBottom}>
                   {problemNote}
