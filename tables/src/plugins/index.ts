@@ -63,6 +63,7 @@ import { tressette } from "./tressette";
 import { machiavelli } from "./machiavelli";
 import { shutthebox } from "./shutthebox";
 import { drawtogether } from "./drawtogether";
+import { heartstring } from "./heartstring";
 import { hopsketch } from "./hopsketch";
 import { xmasquiz } from "./xmasquiz";
 import { bingo } from "./bingo";
@@ -130,6 +131,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   tressette,
   shutthebox,
   drawtogether,
+  heartstring,
   hopsketch,
   xmasquiz,
   bingo,

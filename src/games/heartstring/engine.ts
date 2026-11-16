@@ -65,6 +65,8 @@ export type Game = {
   flash: number;
   /** Who is reeling the other in this step (-1 nobody). */
   reel: number;
+  /** Online: the lantern this device steers. It alone is judged here (spikes, stars); the door is the table's call. */
+  only?: number;
   events: string[];
 };
 
@@ -280,7 +282,8 @@ export function step(g: Game, inp: [Input, Input]) {
   }
 
   // hazards, stars, the door
-  for (const p of g.p) {
+  const judged = g.only === undefined ? g.p : [g.p[g.only]];
+  for (const p of judged) {
     if (touches(g, p, "^") || p.y > g.lv.h + 2) {
       respawn(g);
       return;
@@ -288,7 +291,7 @@ export function step(g: Game, inp: [Input, Input]) {
   }
   g.lv.stars.forEach(([sx, sy], i) => {
     if (g.stars[i]) return;
-    for (const p of g.p) {
+    for (const p of judged) {
       if (Math.abs(cx(p) - (sx + 0.5)) < 0.75 && Math.abs(cy(p) - (sy + 0.5)) < 0.8) {
         g.stars[i] = true;
         g.events.push("star");
@@ -296,12 +299,33 @@ export function step(g: Game, inp: [Input, Input]) {
       }
     }
   });
-  const [ddx, ddy] = g.lv.door;
-  const inDoor = (p: Body) => Math.abs(cx(p) - (ddx + 0.5)) < 0.7 && cy(p) > ddy - 1 && cy(p) < ddy + 1.05 && p.ground;
-  if (inDoor(a) && inDoor(b)) {
+  if (g.only !== undefined) return;
+  if (inDoor(g, a) && inDoor(g, b)) {
     g.done = true;
     g.events.push("win");
   }
+}
+
+/** Is this lantern standing in the door? */
+export function inDoor(g: Game, p: Body): boolean {
+  const [ddx, ddy] = g.lv.door;
+  return Math.abs(cx(p) - (ddx + 0.5)) < 0.7 && cy(p) > ddy - 1 && cy(p) < ddy + 1.05 && p.ground;
+}
+
+/** Both back to the start (online: when the partner hit the spikes). */
+export function restart(g: Game) {
+  respawn(g);
+}
+
+/** Stars as a bit mask (online reports), and joining the partner's. */
+export const starMask = (g: Game) => g.stars.reduce((m, on, i) => (on ? m | (1 << i) : m), 0);
+export function joinStars(g: Game, mask: number) {
+  g.stars.forEach((on, i) => {
+    if (!on && mask & (1 << i)) {
+      g.stars[i] = true;
+      g.events.push("star");
+    }
+  });
 }
 
 /** Stars earned for a finished level: one per star picked up. */

@@ -280,8 +280,14 @@ Jump rises ~2.6 tiles and carries ~4.4; a star counts within 0.75 × 0.8 tiles o
 away from a grounded partner. `draw.ts` (twilight sky cached per size, stone cached per level, the roofs sit on the frame's bottom, small
 screens zoom to ≥ 26 px tiles and follow the pair), `Heartstring.tsx` (modes Two players / Solo with Tab or the switch button; keys by
 `e.code`: Rosa WASD, Blu arrows; phone pads per player, below the level upright and over its bottom corners on its side). Progress
-`gl-heartstring` (best stars per level, a level opens when the one before is done). Online is not built yet (planned: each browser runs
-its own lantern and reports it, like Drift). Worlds 2–3 (Clockwork Tower, Snowy Pass) show as "Coming soon".
+`gl-heartstring` (best stars per level, a level opens when the one before is done). Worlds 2–3 (Clockwork Tower, Snowy Pass) show as "Coming soon".
+Online (16 Nov 2026, invite only, `live.ts` + plugin `tables/src/plugins/heartstring.ts`, option `level` = first level, names via
+`couplePackNames` hs_*): each browser runs the whole level with `Game.only` = its own lantern (only that one is judged for spikes and
+stars) and reports it 15×/s (pose, input bits so the partner's pull and jumps replay, spike count, star mask, in the door); the partner is
+played from reports (moved on by speed, eased in, snaps past 3 tiles). A rise in the partner's spike count sends both back (`restart`);
+stars are joined (`joinStars`); the table calls a level done when both report the door, and `{k:"go", lv, gen}` after a level starts the
+next (or the same) one for both (`gen`). Never ends (result null), like Draw Together. Tests: `/home/claude/tools/hs/netsim.ts <lag ms>`
+(two lagged clients through the plugin) and `/home/claude/tests/hsnet.py` (two browsers on `wrangler dev` + `pages dev`, port 8790).
 
 ## Couples games: Velvet look and music (16 Nov 2026)
 Every couples game (the 16 decks, This or That, Draw Together, Love Tester, Mind Dial, MASH, Heartstring, Compatibility) has its own

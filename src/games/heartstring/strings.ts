@@ -42,6 +42,9 @@ type S = {
   locked: string;
   rosa: string;
   blu: string;
+  youAre: (name: string) => string;
+  onlineIntro: string;
+  startLevel: string;
 };
 
 const en: S = {
@@ -96,6 +99,9 @@ const en: S = {
   locked: "Finish the level before to open this one.",
   rosa: "Rosa",
   blu: "Blu",
+  youAre: (n) => `You are ${n}`,
+  onlineIntro: "Each of you steers your own lantern on your own phone or computer. Invite your partner with the link.",
+  startLevel: "First level",
 };
 
 const es: S = {
@@ -150,6 +156,9 @@ const es: S = {
   locked: "Termina el nivel anterior para abrir este.",
   rosa: "Rosa",
   blu: "Blu",
+  youAre: (n) => `Eres ${n}`,
+  onlineIntro: "Cada uno mueve su propio farolillo en su móvil u ordenador. Invita a tu pareja con el enlace.",
+  startLevel: "Primer nivel",
 };
 
 const pt: S = {
@@ -204,6 +213,9 @@ const pt: S = {
   locked: "Termine a fase anterior para abrir esta.",
   rosa: "Rosa",
   blu: "Blu",
+  youAre: (n) => `Você é ${n}`,
+  onlineIntro: "Cada um controla a própria lanterna no seu celular ou computador. Convide seu par com o link.",
+  startLevel: "Primeira fase",
 };
 
 const tr: S = {
@@ -258,6 +270,9 @@ const tr: S = {
   locked: "Bunu açmak için önceki bölümü bitirin.",
   rosa: "Rosa",
   blu: "Blu",
+  youAre: (n) => `Senin fenerin: ${n}`,
+  onlineIntro: "Her biriniz kendi telefonunda ya da bilgisayarında kendi fenerini yönetir. Partnerini bağlantıyla davet et.",
+  startLevel: "İlk bölüm",
 };
 
 const fr: S = {
@@ -312,6 +327,9 @@ const fr: S = {
   locked: "Terminez le niveau précédent pour ouvrir celui-ci.",
   rosa: "Rosa",
   blu: "Blu",
+  youAre: (n) => `Tu es ${n}`,
+  onlineIntro: "Chacun dirige sa propre lanterne sur son téléphone ou son ordinateur. Invite ton partenaire avec le lien.",
+  startLevel: "Premier niveau",
 };
 
 const de: S = {
@@ -366,6 +384,9 @@ const de: S = {
   locked: "Schafft zuerst das Level davor.",
   rosa: "Rosa",
   blu: "Blu",
+  youAre: (n) => `Du bist ${n}`,
+  onlineIntro: "Jeder steuert seine eigene Laterne auf dem eigenen Handy oder Computer. Lade deinen Partner mit dem Link ein.",
+  startLevel: "Erstes Level",
 };
 
 const pl: S = {
@@ -420,6 +441,9 @@ const pl: S = {
   locked: "Ukończ poprzedni poziom, żeby otworzyć ten.",
   rosa: "Rosa",
   blu: "Blu",
+  youAre: (n) => `Grasz jako ${n}`,
+  onlineIntro: "Każde z was steruje własnym lampionem na swoim telefonie lub komputerze. Zaproś partnera linkiem.",
+  startLevel: "Pierwszy poziom",
 };
 
 const it: S = {
@@ -474,6 +498,9 @@ const it: S = {
   locked: "Finisci il livello prima per aprire questo.",
   rosa: "Rosa",
   blu: "Blu",
+  youAre: (n) => `Sei ${n}`,
+  onlineIntro: "Ognuno guida la propria lanterna sul proprio telefono o computer. Invita il tuo partner con il link.",
+  startLevel: "Primo livello",
 };
 
 const ALL: Record<Locale, S> = { en, es, pt, tr, fr, de, pl, it };
