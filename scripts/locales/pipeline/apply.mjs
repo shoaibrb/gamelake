@@ -101,7 +101,7 @@ for (const b of blocks) {
 let okMaps = 0;
 for (const m of maps) {
   if (!blockOk.has(`${m.file}|${m.nlId}`)) continue;
-  const text = execFileSync("git", ["show", `HEAD:${m.file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
+  const text = process.env.FROM_DISK ? fs.readFileSync(`${ROOT}/${m.file}`, "utf8") : execFileSync("git", ["show", `HEAD:${m.file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
   const hasComma = text[m.insertAt - 1] === ",";
   const parts = m.shorthand && m.nlId === "nl" ? "nl, sv" : `nl: ${m.nlId}, sv: ${m.svId}`;
   add(m.file, m.insertAt, hasComma ? ` ${parts},` : `, ${parts}`, 2);

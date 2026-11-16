@@ -412,6 +412,26 @@ const sv: GuideSet = {
         ["Hur fungerar räkningen?", "Ditt magiska tal från spiralen räknas runt bland alla alternativ som fortfarande är med, och varje alternativ det landar på stryks, tills det bara finns ett kvar på varje rad."],
       ],
     },
+    fortune: {
+      intro:
+        "Spela Spågumma gratis i webbläsaren: den hopvikta pappersspågumman från skolan, fast för två. En av er sköter pappret, den andra väljer en färg och två siffror, och sista fliken avslöjar en spådom. Fyra paket (Kärlek, Vår framtid, Utmaningar för två och Dejtidéer), eller skriv egna åtta spådomar och skicka länken till din partner.",
+      howTo: [
+        "Välj ett paket. Din partner väljer en av de fyra färgerna.",
+        "Spågumman öppnas en gång för varje bokstav i färgen, om vartannat i sidled och på höjden. Din partner väljer en av siffrorna som syns.",
+        "Den öppnas lika många gånger. Din partner väljer en sista siffra, och den fliken lyfts för att visa spådomen.",
+        "Fråga igen med samma spågumma, eller vik en ny med åtta nya spådomar.",
+      ],
+      tips: [
+        "Turas om: en sköter pappret, den andra väljer, sedan byter ni.",
+        "Utmaningar för två och Dejtidéer är roliga att faktiskt göra: testa en redan ikväll.",
+        "Gör en egen: skriv åtta fina rader och skicka länken, så öppnar din partner spågumman du har gjort.",
+      ],
+      faq: [
+        ["Hur fungerar en spågumma av papper?", "Välj en färg så öppnas den en gång per bokstav, välj en siffra så öppnas den lika många gånger, välj sedan en sista siffra och lyft fliken för att läsa spådomen."],
+        ["Kan jag skriva egna spådomar?", "Ja. Välj ”Gör en egen”, skriv åtta spådomar och spela dem själv eller skicka länken till din partner."],
+        ["Är det gratis?", "Ja. Det är gratis i webbläsaren på mobil eller dator, utan nedladdning."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring är ett gratis samarbetsspel för två i webbläsaren, ett plattformsspel där ni hjälps åt. Rosa och Blu, två små lyktandar, hålls ihop av ett enda glödande snöre, och varje hustak öppnas först när ni båda tagit er till lyktdörren. Spela på samma tangentbord (WASD och piltangenterna), på samma mobil med varsin knappsats, eller själv genom att växla mellan dem. Tolv handgjorda banor, ingen nedladdning.",

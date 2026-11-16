@@ -322,6 +322,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Einer bewegt das Papier, der andere wählt eine Farbe.", "Es öffnet sich einmal pro Buchstabe, dann wähl eine Zahl.", "Wähl noch eine Zahl und heb die Lasche an: dein Spruch."],
     it: ["Uno muove la carta, l'altro sceglie un colore.", "Si apre una volta per lettera, poi scegli un numero.", "Scegli un altro numero e alza la linguetta: ecco il futuro."],
     pl: ["Jedno porusza papierem, drugie wybiera kolor.", "Otwiera się raz na literę, potem wybierz liczbę.", "Wybierz jeszcze jedną liczbę i podnieś klapkę: oto wróżba."],
+    nl: ["Een van jullie bedient het papier, de ander kiest een kleur.", "Het gaat open en dicht voor elke letter, kies dan een getal.", "Kies nog een getal en til dat flapje op: dat is jouw voorspelling."],
+    sv: ["En av er sköter pappret, den andra väljer en färg.", "Vik upp och ihop en gång per bokstav, välj sedan en siffra.", "Välj en siffra till och lyft luckan: där står din spådom."],
   },
   heartstring: {
     en: ["Rosa and Blu are tied by one string: move together.", "Rosa stands on pink, Blu on blue, both on stone.", "Stand firm and hold Pull to lift your partner. Both in the door wins."],

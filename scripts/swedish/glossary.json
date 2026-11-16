@@ -471,6 +471,11 @@
   "twentyone": {
    "name": "21 frågor för par",
    "slug": "21-fragor-for-par"
+  },
+  "fortune": {
+   "name": "Spågumma",
+   "slug": "spagumma",
+   "note": "the folded paper fortune teller from school"
   }
  }
 }

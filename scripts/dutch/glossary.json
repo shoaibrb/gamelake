@@ -478,6 +478,11 @@
   "twentyone": {
    "name": "21 vragen voor koppels",
    "slug": "21-vragen-voor-koppels"
+  },
+  "fortune": {
+   "name": "Happertje",
+   "slug": "happertje",
+   "note": "the folded paper fortune teller from school"
   }
  }
 }

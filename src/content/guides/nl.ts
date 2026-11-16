@@ -412,6 +412,26 @@ const nl: GuideSet = {
         ["Hoe werkt het tellen?", "Je magische getal uit de spiraal telt rond langs alle opties die nog meedoen en streept elke optie door waar het op uitkomt, tot er op elke regel nog één over is."],
       ],
     },
+    fortune: {
+      intro:
+        "Speel Happertje gratis online in je browser: het gevouwen papieren happertje (of hemel en hel) van school, gemaakt voor twee. De een bedient het papier, de ander kiest een kleur en twee getallen, en het laatste flapje onthult een voorspelling. Kies uit vier sets (Liefde, Onze toekomst, Durfopdrachten voor twee en Date-ideeën), of schrijf zelf acht voorspellingen en stuur de link naar je partner.",
+      howTo: [
+        "Kies een set. Je partner kiest een van de vier kleuren.",
+        "Het happertje gaat open voor elke letter van de kleur, om en om heen en weer. Je partner kiest een van de getallen die je ziet.",
+        "Het gaat zo vaak open als dat getal. Je partner kiest nog een laatste getal en dat flapje gaat omhoog en toont de voorspelling.",
+        "Vraag nog eens met hetzelfde happertje, of vouw een nieuwe voor acht verse voorspellingen.",
+      ],
+      tips: [
+        "Wissel elkaar af: de een bedient het papier, de ander kiest, en dan omdraaien.",
+        "Durfopdrachten voor twee en Date-ideeën zijn leuk om echt te doen: probeer er vanavond een.",
+        "Maak je eigen happertje: schrijf acht lieve zinnen en stuur de link, zodat je partner het happertje opent dat jij hebt gemaakt.",
+      ],
+      faq: [
+        ["Hoe werkt een papieren happertje?", "Kies een kleur en het happertje gaat open voor elke letter, kies een getal en het gaat zo vaak open, kies dan een laatste getal en til het flapje op om de voorspelling te lezen."],
+        ["Kan ik zelf voorspellingen schrijven?", "Ja. Kies Maak je eigen, schrijf acht voorspellingen en speel ze zelf of stuur de link naar je partner."],
+        ["Is het gratis?", "Ja. Je speelt gratis in je browser op je telefoon of computer, zonder iets te downloaden."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring is een gratis coöperatief platformspel voor twee, gewoon in je browser. Rosa en Blu, twee kleine lantaarngeesten, zijn met één gloeiend touwtje aan elkaar vastgebonden, en elk dak gaat pas open als jullie samen bij de lantaarndeur komen. Speel op één toetsenbord (WASD en de pijltjes), op één telefoon met elk een eigen set knoppen, of alleen door te wisselen tussen de twee. Twaalf handgemaakte levels, zonder download.",
