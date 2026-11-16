@@ -452,6 +452,26 @@ const it: GuideSet = {
         ["È gratis?", "Sì. È gratis nel browser, senza download e senza registrazione."],
       ],
     },
+    seesaw: {
+      intro:
+        "Altalena è un gioco cooperativo di equilibrio per due, gratis nel browser. Due amici condividono un'asse su un perno: salta su un'estremità e l'altra lancia in aria il tuo compagno. Usa questi lanci per raccogliere tutte le leccornie sullo schermo. Gioca su una tastiera, su un telefono con i comandi per ciascuno, o da solo passando dall'uno all'altro. 36 livelli in tre mondi, con pinguini, coniglietti o sale e pepe.",
+      howTo: [
+        "Il giocatore 1 si muove con A e D, salta con W e fa il pestone con S. Il giocatore 2 usa le frecce. Sul telefono ognuno usa un lato dello schermo. In Da solo, premi Tab o il pulsante di cambio per scegliere chi guidi.",
+        "Mettiti su un'estremità dell'altalena. Quando il tuo compagno atterra sull'altra, la tua si alza e ti lancia in aria.",
+        "Più forte è l'atterraggio, più alto è il lancio: lasciati cadere da un blocco alto o premi giù in aria per un pestone sull'asse.",
+        "In volo, spostati a sinistra o a destra per prendere una leccornia o un bordo. Raccogli tutte le leccornie per superare il livello; sii veloce per tre stelle.",
+      ],
+      tips: [
+        "Prima di un lancio controlla che chi deve volare sia proprio in punta all'asse: lì il lancio è più alto.",
+        "Mancato? L'asse resta inclinata dalla tua parte, al tuo compagno basta risaltare sopra.",
+        "In Da solo, l'amico lanciato passa ai tuoi comandi da solo, così puoi guidare il volo subito.",
+      ],
+      faq: [
+        ["Posso giocare ad Altalena da solo?", "Sì. Scegli Da solo e passa dall'uno all'altro con Tab o il pulsante di cambio. Quando uno viene lanciato, i comandi passano a lui per guidare il volo."],
+        ["Si può giocare in due su un telefono?", "Sì. In Due giocatori ognuno ha i pulsanti dal proprio lato dello schermo: sinistra, destra, salto e pestone."],
+        ["Come ottengo tre stelle?", "Raccogli tutte le leccornie in fretta. Ogni livello ha un tempo da battere: battilo per tre stelle, un po' di più per due."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring è un platform cooperativo gratis per due, direttamente nel browser. Rosa e Blu, due piccoli spiriti lanterna, sono legati da un filo luminoso, e ogni tetto si supera solo quando arrivate entrambi alla porta della lanterna. Giocate su una tastiera (WASD e frecce), su un telefono con i pulsanti per ognuno o da soli passando dall'uno all'altro. Dodici livelli fatti a mano, senza download.",

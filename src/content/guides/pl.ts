@@ -453,6 +453,26 @@ const pl: GuideSet = {
         ["Czy to jest darmowe?", "Tak. Jest darmowe w przeglądarce, bez pobierania i rejestracji."],
       ],
     },
+    seesaw: {
+      intro:
+        "Huśtawka to darmowa kooperacyjna gra zręcznościowa dla dwojga w przeglądarce. Dwoje przyjaciół dzieli deskę na podporze: wskocz na jeden koniec, a drugi wyrzuci twojego partnera w powietrze. Tymi rzutami zbierzcie wszystkie smakołyki na ekranie. Grajcie na jednej klawiaturze, na jednym telefonie z przyciskami dla każdego albo sam, przełączając się między postaciami. 36 poziomów w trzech światach, z pingwinami, króliczkami albo solą i pieprzem.",
+      howTo: [
+        "Gracz 1 chodzi A i D, skacze W i tupie S. Gracz 2 używa strzałek. Na telefonie każdy ma swoją stronę ekranu. W trybie Solo naciśnij Tab albo przycisk zmiany, żeby wybrać, kim sterujesz.",
+        "Stań na końcu huśtawki. Gdy partner wyląduje na drugim końcu, twój podskoczy i wyrzuci cię w powietrze.",
+        "Im mocniej ktoś wyląduje, tym wyżej poleci drugi: zeskocz z wysokiego bloku albo w powietrzu wciśnij w dół, żeby tupnąć w deskę.",
+        "W locie skręcaj w lewo albo w prawo, żeby złapać smakołyk albo półkę. Zbierz wszystkie smakołyki, żeby zaliczyć poziom; szybko, a dostaniesz trzy gwiazdki.",
+      ],
+      tips: [
+        "Przed rzutem sprawdź, czy ten, kto ma lecieć, stoi na samym końcu deski: stamtąd leci najwyżej.",
+        "Nie wyszło? Deska zostaje przechylona w twoją stronę, partner musi tylko znowu wskoczyć.",
+        "W trybie Solo sterowanie samo przechodzi na wyrzuconą postać, więc od razu możesz kierować lotem.",
+      ],
+      faq: [
+        ["Czy mogę grać w Huśtawkę sam?", "Tak. Wybierz Solo i przełączaj się między postaciami Tabem albo przyciskiem zmiany. Gdy ktoś zostanie wyrzucony, sterowanie przechodzi na niego, żebyś mógł kierować lotem."],
+        ["Czy dwie osoby mogą grać na jednym telefonie?", "Tak. W trybie Dwóch graczy każdy ma przyciski po swojej stronie ekranu: w lewo, w prawo, skok i tupnięcie."],
+        ["Jak zdobyć trzy gwiazdki?", "Zbierz szybko wszystkie smakołyki. Każdy poziom ma czas do pobicia: pobij go po trzy gwiazdki, trochę dłużej daje dwie."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring to darmowa platformówka w kooperacji dla dwojga, prosto w przeglądarce. Rosę i Blu, dwa małe duszki-lampiony, łączy jedna świecąca nitka, a każdy dach kończy się dopiero wtedy, gdy oboje dojdziecie do drzwi z lampionem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie z przyciskami dla każdego albo w pojedynkę, przełączając się między postaciami. Dwanaście ręcznie zrobionych poziomów, bez pobierania.",

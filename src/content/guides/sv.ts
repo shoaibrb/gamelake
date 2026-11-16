@@ -452,6 +452,26 @@ const sv: GuideSet = {
         ["Är det gratis?", "Ja. Det är gratis i webbläsaren, utan nedladdning och utan konto."],
       ],
     },
+    seesaw: {
+      intro:
+        "Gungbräda är ett gratis kooperativt balansspel för två i webbläsaren. Två kompisar delar en planka på ett stöd: hoppa ner på ena änden så slungar den andra änden upp din kompis i luften. Använd kasten för att ta alla godbitar på skärmen. Spela på ett tangentbord, på en mobil med egna knappar för var och en, eller ensam genom att växla mellan dem. 36 banor i tre världar, med pingviner, kaniner eller salt och peppar.",
+      howTo: [
+        "Spelare 1 går med A och D, hoppar med W och stampar med S. Spelare 2 använder piltangenterna. På mobilen tar ni var sin sida av skärmen. I Solo väljer du vem du styr med Tab eller bytknappen.",
+        "Ställ dig på ena änden av gungbrädan. När din kompis landar på den andra änden åker din ände upp och kastar dig i luften.",
+        "Ju hårdare landning, desto högre kast: släpp dig ner från ett högt block eller tryck nedåt i luften för att stampa på plankan.",
+        "I luften styr du åt vänster eller höger mot en godbit eller en avsats. Ta alla godbitar för att klara banan; var snabb för tre stjärnor.",
+      ],
+      tips: [
+        "Kolla före ett kast att den som ska flyga står längst ut på plankan: där kastar den högst.",
+        "Missade du? Plankan blir kvar lutad åt ditt håll, så din kompis behöver bara hoppa upp igen.",
+        "I Solo tar du automatiskt över den som kastas, så du kan styra flygningen direkt.",
+      ],
+      faq: [
+        ["Kan jag spela Gungbräda ensam?", "Ja. Välj Solo och växla mellan de två med Tab eller bytknappen. När en kastas går styrningen över till den så att du kan styra flygningen."],
+        ["Kan två spela på en mobil?", "Ja. I Två spelare har var och en knappar på sin sida av skärmen: vänster, höger, hoppa och stampa."],
+        ["Hur får jag tre stjärnor?", "Ta alla godbitar snabbt. Varje bana har en måltid: slå den för tre stjärnor, lite längre ger två."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring är ett gratis samarbetsspel för två i webbläsaren, ett plattformsspel där ni hjälps åt. Rosa och Blu, två små lyktandar, hålls ihop av ett enda glödande snöre, och varje hustak öppnas först när ni båda tagit er till lyktdörren. Spela på samma tangentbord (WASD och piltangenterna), på samma mobil med varsin knappsats, eller själv genom att växla mellan dem. Tolv handgjorda banor, ingen nedladdning.",

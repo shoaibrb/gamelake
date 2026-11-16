@@ -102,6 +102,7 @@ export type GameArt =
   | "minddial"
   | "mash"
   | "heartstring"
+  | "seesaw"
   | "fortune"
   | "coupleshow";
 
@@ -169,6 +170,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "minddial",
   "mash",
   "heartstring",
+  "seesaw",
   "fortune",
   "coupleshow",
   ...coupleIds,
@@ -1892,6 +1894,26 @@ export const games: Game[] = [
       pl: "Platformówka dla dwojga: Rosę i Blu łączy jedna świecąca nitka. Skaczcie, wciągajcie się nawzajem i dojdźcie razem do drzwi z lampionem.",
       nl: "Een coöp-platformspel voor twee: Rosa en Blu zijn met één gloeiend touw verbonden. Spring, trek elkaar omhoog en bereik samen de lantaarndeur.",
       sv: "Ett kooperativt plattformsspel för två: Rosa och Blu är sammanbundna av ett glödande snöre. Hoppa, dra upp varandra och nå lyktdörren tillsammans.",
+    },
+  },
+  {
+    id: "seesaw",
+    art: "seesaw",
+    category: "couples",
+    original: true,
+    name: { en: "Seesaw", es: "Balancín", pt: "Gangorra", tr: "Tahterevalli", fr: "Bascule", de: "Wippe", it: "Altalena", pl: "Huśtawka", nl: "Wipwap", sv: "Gungbräda" },
+    slug: { en: "seesaw-game", es: "balancin", pt: "gangorra", tr: "tahterevalli", fr: "jeu-de-bascule", de: "wippe-spiel", it: "altalena", pl: "hustawka", nl: "wipwap", sv: "gungbrada" },
+    blurb: {
+      en: "A co-op balancing game for two: jump onto one end of the seesaw and your partner flies up to the treats. Penguins, bunnies or salt and pepper, across 36 levels.",
+      es: "Un juego cooperativo de equilibrio para dos: salta sobre un extremo del balancín y tu pareja sale volando hacia los premios. Pingüinos, conejitos o sal y pimienta, en 36 niveles.",
+      pt: "Um jogo cooperativo de equilíbrio para dois: pule numa ponta da gangorra e sua dupla voa até os petiscos. Pinguins, coelhinhos ou sal e pimenta, em 36 fases.",
+      tr: "İki kişilik ortak bir denge oyunu: tahterevallinin bir ucuna atla, arkadaşın ödüllere uçsun. Penguenler, tavşancıklar ya da tuz ve biber, 36 bölüm boyunca.",
+      fr: "Un jeu d'équilibre coopératif à deux : saute sur un bout de la bascule et ton partenaire s'envole vers les friandises. Pingouins, lapins ou sel et poivre, sur 36 niveaux.",
+      de: "Ein Koop-Balancespiel für zwei: Spring auf ein Ende der Wippe und dein Partner fliegt zu den Leckereien. Pinguine, Häschen oder Salz und Pfeffer, in 36 Leveln.",
+      it: "Un gioco cooperativo di equilibrio per due: salta su un'estremità dell'altalena e il tuo compagno vola verso le leccornie. Pinguini, coniglietti o sale e pepe, in 36 livelli.",
+      pl: "Kooperacyjna gra zręcznościowa dla dwojga: wskocz na koniec huśtawki, a partner poleci do smakołyków. Pingwiny, króliczki albo sól i pieprz, w 36 poziomach.",
+      nl: "Een coöp-balansspel voor twee: spring op het ene uiteinde van de wipwap en je maatje vliegt naar de lekkernijen. Pinguïns, konijntjes of zout en peper, in 36 levels.",
+      sv: "Ett kooperativt balansspel för två: hoppa på ena änden av gungbrädan så flyger din kompis upp till godbitarna. Pingviner, kaniner eller salt och peppar, på 36 banor.",
     },
   },
   {

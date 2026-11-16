@@ -87,6 +87,7 @@ const DrawTogether = dynamic(() => import("@/games/drawtogether/DrawTogether").t
 const Hopsketch = dynamic(() => import("@/games/hopsketch/Hopsketch").then((m) => m.Hopsketch));
 const LoveTester = dynamic(() => import("@/games/lovetester/LoveTester").then((m) => m.LoveTester));
 const Heartstring = dynamic(() => import("@/games/heartstring/Heartstring").then((m) => m.Heartstring));
+const Seesaw = dynamic(() => import("@/games/seesaw/Seesaw").then((m) => m.Seesaw));
 const MindDial = dynamic(() => import("@/games/minddial/MindDial").then((m) => m.MindDial));
 const Fortune = dynamic(() => import("@/games/fortune/Fortune").then((m) => m.Fortune));
 const CoupleShow = dynamic(() => import("@/games/coupleshow/CoupleShow").then((m) => m.CoupleShow));
@@ -203,6 +204,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <CoupleGame id={id} locale={locale} />
       ) : id === "heartstring" ? (
         <Heartstring locale={locale} />
+      ) : id === "seesaw" ? (
+        <Seesaw locale={locale} />
       ) : id === "fortune" ? (
         <Fortune locale={locale} />
       ) : id === "coupleshow" ? (

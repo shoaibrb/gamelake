@@ -337,6 +337,18 @@ const QUICK: Record<string, Quick> = {
     nl: ["Eén van jullie kiest stiekem het eigen antwoord.", "Geef de telefoon door: je partner raadt.", "Goed geraden levert punten op. Ronde 3 telt drie keer!"],
     sv: ["En av er väljer i hemlighet sitt eget svar.", "Ge mobilen vidare: partnern gissar.", "Rätt gissning ger poäng. Omgång 3 räknas tredubbelt!"],
   },
+  seesaw: {
+    en: ["Stand on one end; your partner jumps on the other.", "The end you're on flies up and throws you.", "Collect every treat. Press down in the air to slam."],
+    es: ["Ponte en un extremo; tu pareja salta en el otro.", "Tu extremo sube y te lanza por los aires.", "Recoge todos los premios. Abajo en el aire: pisotón."],
+    pt: ["Fique numa ponta; sua dupla pula na outra.", "A sua ponta sobe e joga você para o alto.", "Pegue todos os petiscos. Para baixo no ar: pisão."],
+    tr: ["Bir uçta dur; arkadaşın öbür uca atlasın.", "Senin ucun kalkar ve seni havaya fırlatır.", "Bütün ödülleri topla. Havada aşağı: sert iniş."],
+    fr: ["Reste sur un bout ; ton partenaire saute sur l'autre.", "Ton bout se lève et te propulse en l'air.", "Ramasse toutes les friandises. En bas en l'air : plongeon."],
+    de: ["Stell dich auf ein Ende; dein Partner springt aufs andere.", "Dein Ende schnellt hoch und wirft dich.", "Sammle alle Leckereien. In der Luft nach unten: stampfen."],
+    it: ["Stai su un'estremità; il compagno salta sull'altra.", "La tua estremità si alza e ti lancia in aria.", "Raccogli tutte le leccornie. Giù in aria: pestone."],
+    pl: ["Stań na końcu; partner wskakuje na drugi.", "Twój koniec idzie w górę i cię wyrzuca.", "Zbierz wszystkie smakołyki. W dół w locie: tupnięcie."],
+    nl: ["Sta op het ene uiteinde; je maatje springt op het andere.", "Jouw kant schiet omhoog en lanceert je.", "Pak alle lekkernijen. Omlaag in de lucht: stampen."],
+    sv: ["Stå på ena änden; din kompis hoppar på den andra.", "Din ände åker upp och kastar dig.", "Ta alla godbitar. Nedåt i luften: stampa."],
+  },
   heartstring: {
     en: ["Rosa and Blu are tied by one string: move together.", "Rosa stands on pink, Blu on blue, both on stone.", "Stand firm and hold Pull to lift your partner. Both in the door wins."],
     es: ["Rosa y Blu están atados por un hilo: muévanse juntos.", "Rosa pisa lo rosa, Blu lo azul, los dos la piedra.", "Quédate firme y mantén Tirar para subir al otro. Los dos en la puerta y listo."],

@@ -453,6 +453,26 @@ const tr: GuideSet = {
         ["Ücretsiz mi?", "Evet. Tarayıcıda ücretsiz, indirme ya da üyelik yok."],
       ],
     },
+    seesaw: {
+      intro:
+        "Tahterevalli, tarayıcıda ücretsiz oynanan iki kişilik ortak bir denge oyunu. İki arkadaş bir destek üstündeki tahtayı paylaşır: bir uca atla, öbür uç arkadaşını havaya fırlatsın. Bu fırlatmalarla ekrandaki bütün ödülleri topla. Tek klavyede, tek telefonda herkes kendi tuşlarıyla ya da tek başına iki karakter arasında geçerek oyna. Üç dünyada 36 bölüm; penguenler, tavşancıklar ya da tuz ve biber.",
+      howTo: [
+        "1. oyuncu A ve D ile yürür, W ile zıplar, S ile sert iner. 2. oyuncu ok tuşlarını kullanır. Telefonda herkes ekranın bir yanını kullanır. Tek kişide Tab ya da değiştir düğmesiyle kimi yöneteceğini seç.",
+        "Tahterevallinin bir ucunda dur. Arkadaşın öbür uca indiğinde senin ucun kalkar ve seni havaya fırlatır.",
+        "İniş ne kadar sertse fırlatma o kadar yüksek olur: yüksek bir bloktan düş ya da havada aşağı basıp sert in.",
+        "Uçarken bir ödüle ya da çıkıntıya ulaşmak için sola ya da sağa yönel. Bölümü geçmek için bütün ödülleri topla; üç yıldız için hızlı ol.",
+      ],
+      tips: [
+        "Fırlatmadan önce uçacak olanın tahtanın tam ucunda durduğuna bak: en yükseğe oradan fırlatır.",
+        "Kaçırdın mı? Tahta senin yanına eğik kalır, arkadaşının yalnızca tekrar atlaması yeter.",
+        "Tek kişide fırlatılan karakterin kontrolü kendiliğinden sana geçer, hemen yön verebilirsin.",
+      ],
+      faq: [
+        ["Tahterevalli'yi tek başıma oynayabilir miyim?", "Evet. Tek kişi'yi seç ve Tab ya da değiştir düğmesiyle ikisi arasında geç. Biri fırlatılınca kontrol ona geçer, uçuşu sen yönetirsin."],
+        ["İki kişi tek telefonda oynayabilir mi?", "Evet. İki oyuncu modunda herkesin ekranın kendi yanında düğmeleri var: sol, sağ, zıpla ve sert iniş."],
+        ["Üç yıldızı nasıl alırım?", "Bütün ödülleri hızlıca topla. Her bölümün bir hedef süresi var: onu geçersen üç, biraz uzun sürerse iki yıldız alırsın."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring, tarayıcıda oynanan ücretsiz, iki kişilik ortak bir platform oyunu. İki küçük fener ruhu Rosa ile Blu parlayan tek bir iple birbirine bağlı ve her çatı ancak ikiniz de fenerli kapıya varınca biter. Tek klavyede (WASD ve oklar), herkesin kendi düğmeleriyle tek telefonda ya da karakterler arasında geçerek tek başına oynayın. El yapımı on iki bölüm, indirme yok.",

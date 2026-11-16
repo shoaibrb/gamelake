@@ -453,6 +453,26 @@ const pt: GuideSet = {
         ["É grátis?", "Sim. É grátis no navegador, sem download e sem cadastro."],
       ],
     },
+    seesaw: {
+      intro:
+        "Gangorra é um jogo cooperativo de equilíbrio para dois, grátis no navegador. Dois amigos dividem uma tábua sobre um apoio: pule numa ponta e a outra joga sua dupla para o alto. Use esses lançamentos para pegar todos os petiscos da tela. Jogue num teclado, num celular com controles para cada um, ou sozinho trocando de personagem. São 36 fases em três mundos, com pinguins, coelhinhos ou sal e pimenta.",
+      howTo: [
+        "O jogador 1 anda com A e D, pula com W e dá um pisão com S. O jogador 2 usa as setas. No celular, cada um usa um lado da tela. No Solo, aperte Tab ou o botão de troca para escolher quem você controla.",
+        "Fique numa ponta da gangorra. Quando sua dupla cair na outra ponta, a sua sobe e joga você para o alto.",
+        "Quanto mais forte a queda, mais alto o lançamento: caia de um bloco alto ou aperte para baixo no ar para dar um pisão.",
+        "Enquanto voa, vá para a esquerda ou a direita para alcançar um petisco ou uma beirada. Pegue todos os petiscos para passar de fase; seja rápido para ganhar três estrelas.",
+      ],
+      tips: [
+        "Antes de lançar, veja se quem vai voar está bem na ponta da tábua: é ali que o lançamento vai mais alto.",
+        "Errou? A tábua fica inclinada para o seu lado, então sua dupla só precisa pular de novo.",
+        "No Solo, o amigo que é lançado passa a ser controlado na hora, então você já pode guiar o voo.",
+      ],
+      faq: [
+        ["Dá para jogar Gangorra sozinho?", "Sim. Escolha Solo e troque entre os dois com Tab ou o botão de troca. Quando um é lançado, o controle passa para ele para você guiar o voo."],
+        ["Duas pessoas podem jogar num celular?", "Sim. Em Dois jogadores cada um tem botões no seu lado da tela: esquerda, direita, pular e pisão."],
+        ["Como ganho três estrelas?", "Pegue todos os petiscos rápido. Cada fase tem um tempo-alvo: bata-o para três estrelas ou demore um pouco mais para duas."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring é um jogo de plataforma cooperativo grátis para dois, direto no navegador. Rosa e Blu, dois espíritos lanterna, estão presos por um fio de luz, e cada telhado só termina quando os dois chegam à porta da lanterna. Joguem num teclado (WASD e setas), num celular com botões para cada um ou sozinho trocando de personagem. Doze fases feitas à mão, sem download.",

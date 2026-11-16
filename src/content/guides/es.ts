@@ -453,6 +453,26 @@ const es: GuideSet = {
         ["¿Es gratis?", "Sí. Es gratis en el navegador, sin descargas ni registro."],
       ],
     },
+    seesaw: {
+      intro:
+        "Balancín es un juego cooperativo de equilibrio para dos, gratis en tu navegador. Dos amigos comparten una tabla sobre un apoyo: salta sobre un extremo y el otro lanza a tu pareja por los aires. Usa esos lanzamientos para recoger todos los premios de la pantalla. Juega en un teclado, en un móvil con un mando para cada uno, o solo cambiando de personaje. 36 niveles en tres mundos, con pingüinos, conejitos o sal y pimienta.",
+      howTo: [
+        "El jugador 1 se mueve con A y D, salta con W y pisa fuerte con S. El jugador 2 usa las flechas. En el móvil, cada uno usa un lado de la pantalla. En Solo, pulsa Tab o el botón de cambio para elegir a quién manejas.",
+        "Ponte en un extremo del balancín. Cuando tu pareja caiga sobre el otro, tu extremo sube y te lanza por los aires.",
+        "Cuanto más fuerte la caída, más alto el lanzamiento: déjate caer desde un bloque alto o pulsa abajo en el aire para dar un pisotón.",
+        "Mientras vuelas, ve a izquierda o derecha para alcanzar un premio o una repisa. Recoge todos los premios para superar el nivel; hazlo rápido para tres estrellas.",
+      ],
+      tips: [
+        "Antes de lanzar, comprueba que quien va a volar está justo en la punta de la tabla: ahí es donde lanza más alto.",
+        "¿Has fallado? La tabla se queda inclinada hacia tu lado, así que tu pareja solo tiene que volver a saltar.",
+        "En Solo, el amigo que sale volando toma el control solo, así que puedes dirigirlo enseguida.",
+      ],
+      faq: [
+        ["¿Puedo jugar a Balancín solo?", "Sí. Elige Solo y cambia entre los dos con Tab o el botón de cambio. Cuando uno sale lanzado, el control pasa a él para que puedas dirigir el vuelo."],
+        ["¿Pueden jugar dos personas en un móvil?", "Sí. En Dos jugadores cada uno tiene botones en su lado de la pantalla: izquierda, derecha, saltar y pisotón."],
+        ["¿Cómo consigo tres estrellas?", "Recoge todos los premios rápido. Cada nivel tiene un tiempo objetivo: bátelo para tres estrellas o tarda un poco más para dos."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring es un juego de plataformas cooperativo gratis para dos, en el navegador. Rosa y Blu, dos espíritus farolillo, están atados por un hilo de luz, y cada tejado solo se supera cuando los dos llegan a la puerta del farolillo. Jueguen en un teclado (WASD y flechas), en un móvil con botones para cada uno o solos cambiando de personaje. Doce niveles hechos a mano, sin descargas.",

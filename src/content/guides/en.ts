@@ -453,6 +453,26 @@ const en: GuideSet = {
         ["Is it free?", "Yes. It's free in your browser, with no download and no sign-up."],
       ],
     },
+    seesaw: {
+      intro:
+        "Seesaw is a free co-op balancing game for two in your browser. Two friends share a plank on a pivot: jump down onto one end and the other end flings your partner into the air. Use those throws to collect every treat on the screen. Play on one keyboard, on one phone with a pad set each, or alone by switching between them. 36 levels in three worlds, with penguins, bunnies or salt and pepper.",
+      howTo: [
+        "Player 1 moves with A and D, jumps with W and slams with S. Player 2 uses the arrow keys. On a phone, each of you takes one side of the screen. In Solo, press Tab or the switch button to change who you steer.",
+        "Stand on one end of a seesaw. When your partner lands on the other end, your end shoots up and throws you into the air.",
+        "The harder the landing, the higher the throw: fall from a tall block, or press down in the air to slam onto the plank.",
+        "While you fly, steer left or right to reach a treat or a ledge. Collect every treat to clear the level; finish fast for three stars.",
+      ],
+      tips: [
+        "Before a throw, check that the one being thrown stands right at the end of the plank: that's where it throws highest.",
+        "Missed? The plank stays tipped your way, so your partner only has to hop on again.",
+        "In Solo, the friend who gets thrown takes the controls by themselves, so you can steer straight away.",
+      ],
+      faq: [
+        ["Can I play Seesaw alone?", "Yes. Pick Solo and switch between the two with Tab or the switch button. When one is thrown, the controls jump to them so you can steer the flight."],
+        ["Can two people play on one phone?", "Yes. In Two players each of you gets buttons on your own side of the screen: left, right, jump and slam."],
+        ["How do I get three stars?", "Collect every treat quickly. Each level has a target time: beat it for three stars, take a little longer for two."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring is a free co-op platformer for two, right in your browser. Rosa and Blu, two little lantern spirits, are tied together by one glowing string, and every rooftop only opens when you both reach the lantern door. Play on one keyboard (WASD and the arrows), on one phone with a pad set each, or alone by switching between them. Twelve hand-made levels, no download.",

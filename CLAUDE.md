@@ -334,6 +334,24 @@ stars are joined (`joinStars`); the table calls a level done when both report th
 next (or the same) one for both (`gen`). Never ends (result null), like Draw Together. Tests: `/home/claude/tools/hs/netsim.ts <lag ms>`
 (two lagged clients through the plugin) and `/home/claude/tests/hsnet.py` (two browsers on `wrangler dev` + `pages dev`, port 8790).
 
+## Seesaw (co-op balancing game, 17 Nov 2026)
+`src/games/seesaw/` (id `seesaw`, /games/seesaw-game/; Ahrefs US "seesaw game" 80, KD 0). Shoaib picked penguins over lanterns from the
+mockups, then: "different models to pick from … their own environments … a bunch of levels". `engine.ts` (deterministic 60 Hz, y UP,
+one screen of `WORLD_W` 24 × `WORLD_H` 13.5 units): boxes (`plats`, kinds ground/ice/bounce, optional `bob`), planks on pivots (`planks`:
+torque from riders and `crates`, an empty plank levels itself; a real landing out on one side starts a `flip` to the other stop and
+whoever rides the rising end is launched with the landing speed × `KL` × where they stand, capped `LAUNCH_MAX`), `hz` hazards (timed =
+hobs), `treats` (collect all to win), slam (down in the air, `SLAM`). Walking onto a plank end within `STEP_UP` steps on; a plank that
+cuts through your body is a wall (you never walk under one). Stars from time vs the level's `par` (`starsFor`). Levels in `levels.ts`:
+3 worlds × 12 (Ice Floes: planks over water; Spring Meadow and Kitchen Counter: planks on rocks/jars with the low end resting on the
+ground, max tilt 0.25 so the high end stays reachable). Rules learned: never put a box over a plank end (launches bump their heads), keep
+gaps between a floe and a plank end ≤ 0.4, two-sided levels need a way across for both. Check with the bot
+`/home/claude/tools/seesaw/bot.ts [levelId|world]` (beam search over one-player-at-a-time macro moves, so Solo can do it; BEAM/DEPTH env),
+`run.ts` replays a move list, `geo.ts` lints plank/box overlaps, `render.py` sketches layouts, `preview.ts`+`shot.py` render real frames.
+`draw.ts`: three backdrops and three pairs (penguins / bunnies / salt & pepper, `PAIRS`), any pair in any world (picker on the level
+list, saved in `gl-seesaw` with the stars; "World's own" by default); player 1 pink, player 2 blue; narrow screens zoom to ≥ 24 px a unit
+and follow the pair. `Seesaw.tsx`: Two players / Solo (Tab; a launched partner takes the controls by itself), pads ◀ ▶ slam jump.
+Velvet entry `seesaw` (music), cover `scripts/covers/couples/seesaw.js`. Online not built yet.
+
 ## Couples games: Velvet look and music (16 Nov 2026)
 Every couples game (the 16 decks, This or That, Draw Together, Love Tester, Mind Dial, MASH, Heartstring, Compatibility) has its own
 cards and music instead of GameLake's standard ones (Shoaib: "like Ragdoll Ruckus and Rooftop Scramble"). Kit in `src/games/shared/velvet/`:
@@ -439,7 +457,8 @@ so check that on the live site); phone swipe rows keep the 16 px page padding (`
 Own-frame games (Minesweeper, Sudoku, Word Search: `data-gl-frame`, `useFullFit`, sharing `minesweeper.module.css`) are centred
 below their top row in upright full screen (portrait rule in `globals.css`). Minesweeper: Dig/Flag are icon buttons
 (`.iconSwitch`) and there is no New game button (Play again or a mode starts a board).
-Desktop header (16 Nov 2026, Shoaib approved the mockup): Play together · Couples (pink pill; Christmas/New Year pills in season) ·
+Desktop header (16 Nov 2026, Shoaib approved the mockup; Couples pill removed 17 Nov: only seasonal pills now, Christmas/New Year by
+`christmasSeason()`, Valentine's 15 Jan–15 Feb (pt 20 May–13 Jun) by `seasonScript` → `<html data-val>`): Play together ·
 Leaderboard · Me, each with the tab bar's icon (`.navItem`/`.navIcon`/`.navLabel`); Me shows your avatar in its frame (`HeaderMe`, loads
 Flair only for someone wearing one). No Games menu or Daily any more (Home's filters browse, the footer links the categories); under
 1100 px only the icons show. Phone tab bar (`TabBar.tsx`): Home / Together / Leaderboard / Me (Together replaced Daily on 16 Nov 2026, Shoaib approved the

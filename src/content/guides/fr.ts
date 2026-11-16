@@ -453,6 +453,26 @@ const fr: GuideSet = {
         ["C'est gratuit ?", "Oui. C'est gratuit dans le navigateur, sans téléchargement ni inscription."],
       ],
     },
+    seesaw: {
+      intro:
+        "Bascule est un jeu d'équilibre coopératif à deux, gratuit dans ton navigateur. Deux amis partagent une planche posée sur un appui : saute sur un bout et l'autre bout envoie ton partenaire en l'air. Sers-toi de ces lancers pour ramasser toutes les friandises de l'écran. Joue sur un clavier, sur un téléphone avec des boutons pour chacun, ou seul en passant de l'un à l'autre. 36 niveaux dans trois mondes, avec des pingouins, des lapins ou le sel et le poivre.",
+      howTo: [
+        "Le joueur 1 bouge avec Q et D, saute avec Z et plonge avec S. Le joueur 2 utilise les flèches. Sur téléphone, chacun prend un côté de l'écran. En Solo, appuie sur Tab ou sur le bouton de changement pour choisir qui tu diriges.",
+        "Place-toi sur un bout de la bascule. Quand ton partenaire retombe sur l'autre bout, le tien se lève et te propulse en l'air.",
+        "Plus la chute est forte, plus le lancer est haut : laisse-toi tomber d'un bloc haut ou appuie vers le bas en l'air pour plonger sur la planche.",
+        "En vol, dirige-toi à gauche ou à droite pour attraper une friandise ou un rebord. Ramasse toutes les friandises pour finir le niveau ; sois rapide pour trois étoiles.",
+      ],
+      tips: [
+        "Avant un lancer, vérifie que celui qui va voler est bien au bout de la planche : c'est là que ça lance le plus haut.",
+        "Raté ? La planche reste penchée de ton côté, ton partenaire n'a qu'à resauter.",
+        "En Solo, l'ami qui s'envole prend la main tout seul : tu peux diriger son vol tout de suite.",
+      ],
+      faq: [
+        ["Peut-on jouer à Bascule seul ?", "Oui. Choisis Solo et passe de l'un à l'autre avec Tab ou le bouton de changement. Quand l'un s'envole, la main passe à lui pour que tu diriges le vol."],
+        ["Peut-on jouer à deux sur un téléphone ?", "Oui. En Deux joueurs, chacun a ses boutons de son côté de l'écran : gauche, droite, sauter et plonger."],
+        ["Comment avoir trois étoiles ?", "Ramasse toutes les friandises vite. Chaque niveau a un temps à battre : fais mieux pour trois étoiles, un peu plus lent pour deux."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring est un jeu de plateforme coopératif gratuit à deux, dans le navigateur. Rosa et Blu, deux petits esprits-lanternes, sont reliés par un fil lumineux, et chaque toit ne s'ouvre que lorsque vous atteignez tous les deux la porte-lanterne. Jouez sur un clavier (ZQSD et les flèches), sur un téléphone avec des boutons pour chacun, ou seul en passant de l'un à l'autre. Douze niveaux faits main, sans téléchargement.",
