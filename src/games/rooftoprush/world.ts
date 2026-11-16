@@ -2891,6 +2891,7 @@ export function legIK(u: number, g: Gait, by: number): [number, number, number] 
   return [lb, knee, pitch - g.bx - lb - knee];
 }
 
+const NO_IK: [number, number, number] = [0, 0, 0];
 function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const root = new THREE.Group();
   const body = new THREE.Group();
@@ -2932,7 +2933,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     return b;
   };
   let mc = buildMc();
-  let mcAnim = -1, mcSlide = 0, mcVy = 0;
+  let mcAnim = -1, mcSlide = 0, mcVy = 0, mcAcc = 0, mcTick = false;
   /** Swap the body when the character changes (picked in Looks) or the wanted one has finished loading. */
   const checkChar = () => {
     if (!mc) return;
@@ -3108,7 +3109,8 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       // seat, the body dips on landing and floats in the air, the arms pump from the shoulder, elbows at 90°
       const u = (((phase / (Math.PI * 2)) % 1) + 1) % 1;
       const bob = gaitBob(u, gait);
-      const L = legIK(u, gait, bob), R = legIK((u + 0.5) % 1, gait, bob);
+      // (the motion-captured body has its own clips: none of the hand-made pose maths below is needed for it)
+      const L = mc ? NO_IK : legIK(u, gait, bob), R = mc ? NO_IK : legIK((u + 0.5) % 1, gait, bob);
       // arms: each swings with the opposite leg, a full swing from the shoulder: forward until the fist is at
       // chest height, back until the elbow is behind the body, elbows bent at about 90° all the way; the chest
       // turns a little against the hips; knees track straight ahead (no waddle)
@@ -3325,7 +3327,8 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       if (sliding && (dustT -= dt) < 0) { dustT = 0.09; W.puff(p.x + (Math.random() - 0.5) * 0.4, p.y + 0.12, p.z + (Math.random() - 0.5) * 0.4, "#cbbba5", true); }
       if (!running) { T.fL = -0.15; T.fR = -0.15; }
       runT = running ? runT + dt : 0;
-      if (running) for (const key of Object.keys(J) as (keyof typeof J)[]) {
+      if (mc) { /* the clips pose the body */ }
+      else if (running) for (const key of Object.keys(J) as (keyof typeof J)[]) {
         // after a moment in the stride the legs, feet and bob follow the gait exactly (any lag = sliding feet)
         const exact = runT > 0.18 && (key[0] === "l" || key[0] === "k" || key[0] === "f" || key === "by" || key === "bx") && landT <= 0;
         J[key] = exact ? T[key] : J[key] + (T[key] - J[key]) * Math.min(1, dt * 22);
@@ -3385,7 +3388,10 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         if (once && !restart && mc.current() === c && mc.finished() && c !== "getup" && c !== "slide") { c = "run"; once = false; sp = 1; }
         mc.play(c, { speed: sp, once, from, until, restart, fade: c === "run" ? (mc.current() === "getup" ? 0.25 : 0.12) : c === "start" ? 0.05 : 0.18 });
         const planted = !atLine && (c === "run" || c === "idle" || c === "start" || c === "stumble" || c === "hit" || c === "push" || c === "getup") && r.y <= 0.05 && !falling;
-        mc.update(dt, planted || (atLine && c === "start"));
+        // far runners (small on screen) animate at half rate: every other frame with twice the step
+        const far = r.id !== W.you && root.position.distanceToSquared(W.camera.position) > 28 * 28;
+        mcAcc += dt;
+        if (!far || (mcTick = !mcTick)) { mc.update(mcAcc, planted || (atLine && c === "start")); mcAcc = 0; }
         // lean into lane changes
         body.rotation.set(0, -ls * 0.18 * la, -ls * 0.3 * la);
         body.position.y = 0;
