@@ -324,7 +324,10 @@ so check that on the live site); phone swipe rows keep the 16 px page padding (`
 Own-frame games (Minesweeper, Sudoku, Word Search: `data-gl-frame`, `useFullFit`, sharing `minesweeper.module.css`) are centred
 below their top row in upright full screen (portrait rule in `globals.css`). Minesweeper: Dig/Flag are icon buttons
 (`.iconSwitch`) and there is no New game button (Play again or a mode starts a board).
-Phone tab bar (`TabBar.tsx`): Home / Together / Leaderboard / Me (Together replaced Daily on 16 Nov 2026, Shoaib approved the
+Desktop header (16 Nov 2026, Shoaib approved the mockup): Play together · Couples (pink pill; Christmas/New Year pills in season) ·
+Leaderboard · Me, each with the tab bar's icon (`.navItem`/`.navIcon`/`.navLabel`); Me shows your avatar in its frame (`HeaderMe`, loads
+Flair only for someone wearing one). No Games menu or Daily any more (Home's filters browse, the footer links the categories); under
+1100 px only the icons show. Phone tab bar (`TabBar.tsx`): Home / Together / Leaderboard / Me (Together replaced Daily on 16 Nov 2026, Shoaib approved the
 mockup). The Daily hub page and its URLs stay (SEO, push reminders) and stay reachable from Me's Today strip.
 
 ## Together (16 Nov 2026)

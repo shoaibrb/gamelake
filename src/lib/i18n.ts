@@ -46,7 +46,7 @@ export type Dictionary = {
   searchLabel: string;
   /** Live search dropdown under the header search box. */
   search: { games: string; guides: string; noGames: string; daily: string };
-  nav: { new: string; daily: string; board: string; myGames: string };
+  nav: { new: string; daily: string; board: string; myGames: string; together: string };
   getApp: string;
   dailyBadge: string;
   dailyTitle: string;
@@ -97,7 +97,7 @@ const en: Dictionary = {
   searchPlaceholder: "Search games and guides",
   searchLabel: "Search games and guides",
   search: { games: "Games", guides: "Guides", noGames: "No games found", daily: "Daily" },
-  nav: { new: "New", daily: "Daily", board: "Board games", myGames: "My games" },
+  nav: { new: "New", daily: "Daily", board: "Board games", myGames: "My games", together: "Play together" },
   getApp: "Get the app",
   dailyBadge: "DAILY PUZZLE",
   dailyTitle: "A new crossword every day. Dive in.",
@@ -135,7 +135,7 @@ const es: Dictionary = {
   searchPlaceholder: "Buscar juegos y guías",
   searchLabel: "Buscar juegos y guías",
   search: { games: "Juegos", guides: "Guías", noGames: "No se encontraron juegos", daily: "Diario" },
-  nav: { new: "Nuevos", daily: "Diarios", board: "Juegos de mesa", myGames: "Mis juegos" },
+  nav: { new: "Nuevos", daily: "Diarios", board: "Juegos de mesa", myGames: "Mis juegos", together: "Jugar juntos" },
   getApp: "Instalar app",
   dailyBadge: "PUZZLE DIARIO",
   dailyTitle: "Un crucigrama nuevo cada día. Sumérgete.",
@@ -173,7 +173,7 @@ const pt: Dictionary = {
   searchPlaceholder: "Buscar jogos e guias",
   searchLabel: "Buscar jogos e guias",
   search: { games: "Jogos", guides: "Guias", noGames: "Nenhum jogo encontrado", daily: "Diário" },
-  nav: { new: "Novos", daily: "Diários", board: "Jogos de tabuleiro", myGames: "Meus jogos" },
+  nav: { new: "Novos", daily: "Diários", board: "Jogos de tabuleiro", myGames: "Meus jogos", together: "Jogar juntos" },
   getApp: "Instalar app",
   dailyBadge: "DESAFIO DIÁRIO",
   dailyTitle: "Palavras cruzadas novas todo dia. Mergulhe.",
@@ -211,7 +211,7 @@ const tr: Dictionary = {
   searchPlaceholder: "Oyun ve rehber ara",
   searchLabel: "Oyun ve rehber ara",
   search: { games: "Oyunlar", guides: "Rehberler", noGames: "Oyun bulunamadı", daily: "Günlük" },
-  nav: { new: "Yeni", daily: "Günlük", board: "Masa oyunları", myGames: "Oyunlarım" },
+  nav: { new: "Yeni", daily: "Günlük", board: "Masa oyunları", myGames: "Oyunlarım", together: "Birlikte oyna" },
   getApp: "Uygulamayı yükle",
   dailyBadge: "GÜNLÜK BULMACA",
   dailyTitle: "Her gün yeni bir bulmaca. Hemen dal.",
@@ -249,7 +249,7 @@ const fr: Dictionary = {
   searchPlaceholder: "Rechercher jeux et guides",
   searchLabel: "Rechercher jeux et guides",
   search: { games: "Jeux", guides: "Guides", noGames: "Aucun jeu trouvé", daily: "Du jour" },
-  nav: { new: "Nouveautés", daily: "Du jour", board: "Jeux de société", myGames: "Mes jeux" },
+  nav: { new: "Nouveautés", daily: "Du jour", board: "Jeux de société", myGames: "Mes jeux", together: "Jouer ensemble" },
   getApp: "Installer l'app",
   dailyBadge: "GRILLE DU JOUR",
   dailyTitle: "Des mots croisés chaque jour. Plongez.",
@@ -287,7 +287,7 @@ const de: Dictionary = {
   searchPlaceholder: "Spiele und Ratgeber suchen",
   searchLabel: "Spiele und Ratgeber suchen",
   search: { games: "Spiele", guides: "Ratgeber", noGames: "Keine Spiele gefunden", daily: "Täglich" },
-  nav: { new: "Neu", daily: "Täglich", board: "Brettspiele", myGames: "Meine Spiele" },
+  nav: { new: "Neu", daily: "Täglich", board: "Brettspiele", myGames: "Meine Spiele", together: "Zusammen spielen" },
   getApp: "App installieren",
   dailyBadge: "TAGESRÄTSEL",
   dailyTitle: "Jeden Tag ein neues Kreuzworträtsel. Eintauchen.",
@@ -325,7 +325,7 @@ const pl: Dictionary = {
   searchPlaceholder: "Szukaj gier i poradników",
   searchLabel: "Szukaj gier i poradników",
   search: { games: "Gry", guides: "Poradniki", noGames: "Nie znaleziono gier", daily: "Codziennie" },
-  nav: { new: "Nowe", daily: "Codziennie", board: "Planszówki", myGames: "Moje gry" },
+  nav: { new: "Nowe", daily: "Codziennie", board: "Planszówki", myGames: "Moje gry", together: "Graj razem" },
   getApp: "Zainstaluj aplikację",
   dailyBadge: "WYZWANIE DNIA",
   dailyTitle: "Nowa krzyżówka każdego dnia. Zanurz się.",
@@ -363,7 +363,7 @@ const it: Dictionary = {
   searchPlaceholder: "Cerca giochi e guide",
   searchLabel: "Cerca giochi e guide",
   search: { games: "Giochi", guides: "Guide", noGames: "Nessun gioco trovato", daily: "Ogni giorno" },
-  nav: { new: "Novità", daily: "Ogni giorno", board: "Da tavolo", myGames: "I miei giochi" },
+  nav: { new: "Novità", daily: "Ogni giorno", board: "Da tavolo", myGames: "I miei giochi", together: "Gioca insieme" },
   getApp: "Installa l'app",
   dailyBadge: "SFIDA DEL GIORNO",
   dailyTitle: "Un nuovo cruciverba ogni giorno. Tuffati.",
