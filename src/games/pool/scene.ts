@@ -10,8 +10,9 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 import ClipperLib from "clipper-lib";
-import { R, HALF_L, HALF_W, TABLE, HEAD_X, FOOT_X, type Ball } from "./engine";
+import { R, HALF_L, HALF_W, TABLE, FOOT_X, type Ball } from "./engine";
 
 const A = "/pool/";
 const RAIL_H = 0.044; // rail top above the cloth
@@ -212,6 +213,8 @@ export class PoolScene {
   camera: THREE.PerspectiveCamera;
   balls = new Map<number, { mesh: THREE.Mesh; q: THREE.Quaternion; sink: number }>();
   private clothMat!: THREE.MeshPhysicalMaterial;
+  private cushMat!: THREE.MeshPhysicalMaterial;
+  private clothMap!: THREE.CanvasTexture;
   private cue = new THREE.Group();
   private aimGroup = new THREE.Group();
   private ghost!: THREE.Mesh;
@@ -272,30 +275,74 @@ export class PoolScene {
 
   private lights() {
     const s = this.scene;
-    s.add(new THREE.HemisphereLight(0xffe7c4, 0x1a120c, 0.18));
-    // the lamp's three shades: the middle one throws the shadows
-    const xs = [-0.78, 0, 0.78];
-    xs.forEach((x, i) => {
-      const l = new THREE.SpotLight(0xfff1d6, i === 1 ? 5.5 : 3.5, 4, Math.PI / 3.1, 0.75, 1.6);
-      l.position.set(x, 1.05, 0);
-      l.target.position.set(x, 0, 0);
-      if (i === 1) {
-        l.castShadow = true;
-        l.shadow.mapSize.set(this.phone ? 1024 : 2048, this.phone ? 1024 : 2048);
-        l.shadow.camera.near = 0.3;
-        l.shadow.camera.far = 2.2;
-        l.shadow.bias = -0.0004;
-        l.shadow.radius = 4;
-      }
-      s.add(l, l.target);
-    });
-    // a soft fill so the rails and room aren't black
+    RectAreaLightUniformsLib.init();
+    s.add(new THREE.HemisphereLight(0xffe7c4, 0x1a120c, 0.22));
+    // the lamp: one long soft panel of light over the whole bed, so the cloth is lit evenly with no bands
+    const panel = new THREE.RectAreaLight(0xfff0d8, 6, 2.1, 0.55);
+    panel.position.set(0, 0.98, 0);
+    panel.lookAt(0, 0, 0);
+    s.add(panel);
+    // shadows straight down from the lamp, framed to the table
+    const sun = new THREE.DirectionalLight(0xfff3e0, 0.9);
+    sun.position.set(0.05, 2, 0.02);
+    sun.target.position.set(0, 0, 0);
+    sun.castShadow = true;
+    const sh = sun.shadow;
+    sh.mapSize.set(this.phone ? 1024 : 2048, this.phone ? 1024 : 2048);
+    sh.camera.left = -1.55;
+    sh.camera.right = 1.55;
+    sh.camera.top = 0.95;
+    sh.camera.bottom = -0.95;
+    sh.camera.near = 0.5;
+    sh.camera.far = 3.2;
+    sh.bias = -0.0003;
+    sh.normalBias = 0.002;
+    sh.radius = 3;
+    s.add(sun, sun.target);
+    // the room: warm, low fills so the walls and furniture read but stay dim
     const fill = new THREE.PointLight(0xffc98a, 2.2, 9, 1.4);
     fill.position.set(-2.4, 2.2, 1.8);
     s.add(fill);
     const fill2 = new THREE.PointLight(0xffc98a, 1.6, 9, 1.4);
     fill2.position.set(2.6, 2.2, -1.9);
     s.add(fill2);
+  }
+
+  /** The cloth's colour as a texture: even tournament cloth with a soft pool of lamp light and a faint nap. */
+  private clothTexture(hex: number): THREE.CanvasTexture {
+    const w = 1024;
+    const h = 512;
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const g = c.getContext("2d")!;
+    const base = new THREE.Color(hex);
+    g.fillStyle = `#${base.getHexString()}`;
+    g.fillRect(0, 0, w, h);
+    const lit = base.clone().lerp(new THREE.Color(0xffffff), 0.04);
+    const dim = base.clone().multiplyScalar(0.72);
+    const rg = g.createRadialGradient(w / 2, h / 2, h * 0.15, w / 2, h / 2, w * 0.62);
+    rg.addColorStop(0, `#${lit.getHexString()}`);
+    rg.addColorStop(0.55, `#${base.getHexString()}`);
+    rg.addColorStop(1, `#${dim.getHexString()}`);
+    g.fillStyle = rg;
+    g.fillRect(0, 0, w, h);
+    // fine wool speckle
+    const img = g.getImageData(0, 0, w, h);
+    const d = img.data;
+    let seed = 7;
+    for (let i = 0; i < d.length; i += 4) {
+      seed = (seed * 16807) % 2147483647;
+      const n = ((seed / 2147483647) - 0.5) * 10;
+      d[i] = Math.max(0, Math.min(255, d[i] + n));
+      d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + n));
+      d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + n));
+    }
+    g.putImageData(img, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
   }
 
   private table(cloth: ClothColor) {
@@ -307,8 +354,12 @@ export class PoolScene {
     const outerX = HALF_L + CUSH_D;
     const outerY = HALF_W + CUSH_D;
     const bed = clip([toP([[-outerX, -outerY], [outerX, -outerY], [outerX, outerY], [-outerX, outerY]])], tieHoles, ClipperLib.ClipType.ctDifference);
+    const clothMap = this.clothTexture(CLOTH[cloth]);
+    clothMap.repeat.set(1 / (2 * outerX), 1 / (2 * outerY));
+    clothMap.offset.set(0.5, 0.5);
+    this.clothMap = clothMap;
     const clothMat = new THREE.MeshPhysicalMaterial({
-      color: CLOTH[cloth],
+      map: clothMap,
       roughness: 1,
       normalMap: tex(`${A}cloth_normal.webp`, false, 22),
       normalScale: new THREE.Vector2(0.3, 0.3),
@@ -321,6 +372,17 @@ export class PoolScene {
     const bedGeo = flat(new THREE.ShapeGeometry(shapes(bed), 6), 0);
     // shape geometry UVs are world metres: scale for the cloth repeat
     const bedMesh = new THREE.Mesh(bedGeo, clothMat);
+    // the cushions wear the same cloth, a shade darker where the light falls off
+    this.cushMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(CLOTH[cloth]).multiplyScalar(0.85),
+      roughness: 1,
+      normalMap: clothMat.normalMap,
+      normalScale: new THREE.Vector2(0.3, 0.3),
+      sheen: 0.4,
+      sheenRoughness: 0.8,
+      sheenColor: new THREE.Color(CLOTH[cloth]).lerp(new THREE.Color(0xffffff), 0.2),
+      envMapIntensity: 0.25,
+    });
     bedMesh.receiveShadow = true;
     s.add(bedMesh);
 
@@ -329,9 +391,6 @@ export class PoolScene {
     const spot = new THREE.Mesh(new THREE.CircleGeometry(0.006, 16).rotateX(-Math.PI / 2), spotMat);
     spot.position.set(FOOT_X, 0.0005, 0);
     s.add(spot);
-    const head = new THREE.Mesh(new THREE.PlaneGeometry(0.0015, HALF_W * 2).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.12 }));
-    head.position.set(HEAD_X, 0.0004, 0);
-    s.add(head);
 
     // cushions: the profile swept along each cushion nose, ends cut along the jaws
     const cushions = TABLE.segs.filter((sg) => Math.abs(sg.ax) <= HALF_L + 1e-6 && Math.abs(sg.bx) <= HALF_L + 1e-6 && Math.abs(sg.ay) <= HALF_W + 1e-6 && Math.abs(sg.by) <= HALF_W + 1e-6 && (Math.abs(Math.abs(sg.ay) - HALF_W) < 1e-6 && Math.abs(Math.abs(sg.by) - HALF_W) < 1e-6 || Math.abs(Math.abs(sg.ax) - HALF_L) < 1e-6 && Math.abs(Math.abs(sg.bx) - HALF_L) < 1e-6));
@@ -392,7 +451,7 @@ export class PoolScene {
       cushGeo.push(g);
     }
     for (const g of cushGeo) {
-      const m = new THREE.Mesh(g, clothMat);
+      const m = new THREE.Mesh(g, this.cushMat);
       m.castShadow = false;
       m.receiveShadow = true;
       s.add(m);
@@ -406,9 +465,12 @@ export class PoolScene {
     const cut = clip([inner], pocketCuts, ClipperLib.ClipType.ctUnion);
     const railPoly = clip([toP([[-rx, -ry], [rx, -ry], [rx, ry], [-rx, ry]])], cut, ClipperLib.ClipType.ctDifference);
     const wood = pbr("walnut", 1, { roughness: 0.45, clearcoat: 1, clearcoatRoughness: 0.08, color: 0x7a4a2c });
-    (wood.map as THREE.Texture).repeat.set(1.6, 1.6);
-    (wood.normalMap as THREE.Texture).repeat.set(1.6, 1.6);
-    (wood.roughnessMap as THREE.Texture).repeat.set(1.6, 1.6);
+    for (const t of [wood.map, wood.normalMap, wood.roughnessMap] as THREE.Texture[]) {
+      // the veneer's grain runs up the picture: turn it to run along the long rails
+      t.center.set(0.5, 0.5);
+      t.rotation = Math.PI / 2;
+      t.repeat.set(2.2, 0.9);
+    }
     const railGeo = new THREE.ExtrudeGeometry(shapes(railPoly), { depth: 0.07, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 4, curveSegments: 24 });
     railGeo.rotateX(Math.PI / 2);
     railGeo.translate(0, RAIL_H - 0.012, 0);
@@ -454,20 +516,6 @@ export class PoolScene {
     };
     for (const k of [1, 2, 3, 5, 6, 7]) for (const sz of [-1, 1]) put(-HALF_L + (k * HALF_L * 2) / 8, sz * mid, Math.PI / 2);
     for (const k of [1, 2, 3]) for (const sx of [-1, 1]) put(sx * midX, -HALF_W + (k * HALF_W * 2) / 4, 0);
-
-    // brass corner castings: an L of brass over each outside corner of the rail
-    const brass = new THREE.MeshPhysicalMaterial({ color: 0xc89b4a, metalness: 1, roughness: 0.28, clearcoat: 0.4 });
-    for (const sx of [-1, 1]) {
-      for (const sy of [-1, 1]) {
-        const arm = 0.13;
-        const t = 0.03;
-        const a1 = new THREE.Mesh(new THREE.BoxGeometry(arm, 0.006, t), brass);
-        a1.position.set(sx * (rx - arm / 2 + 0.004), RAIL_H + 0.0125, sy * (ry - t / 2 + 0.004));
-        const a2 = new THREE.Mesh(new THREE.BoxGeometry(t, 0.006, arm), brass);
-        a2.position.set(sx * (rx - t / 2 + 0.004), RAIL_H + 0.0125, sy * (ry - arm / 2 + 0.004));
-        s.add(a1, a2);
-      }
-    }
 
     // apron and body
     const body = pbr("walnut", 1, { roughness: 0.45, clearcoat: 0.9, clearcoatRoughness: 0.12, color: 0x6a3f25 });
@@ -545,7 +593,7 @@ export class PoolScene {
 
   private room() {
     const s = this.scene;
-    const floor = pbr("floor", 1, { roughness: 0.6, clearcoat: 0.3, clearcoatRoughness: 0.3 });
+    const floor = pbr("floor", 1, { roughness: 0.8, clearcoat: 0, envMapIntensity: 0.25 });
     for (const t of [floor.map, floor.normalMap, floor.roughnessMap]) t!.repeat.set(5, 5);
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(12, 12).rotateX(-Math.PI / 2), floor);
     fl.position.y = FLOOR;
@@ -675,7 +723,16 @@ export class PoolScene {
   }
 
   setCloth(c: ClothColor) {
-    this.clothMat.color.setHex(CLOTH[c]);
+    const t = this.clothTexture(CLOTH[c]);
+    t.repeat.copy(this.clothMap.repeat);
+    t.offset.copy(this.clothMap.offset);
+    this.clothMap.dispose();
+    this.clothMap = t;
+    this.clothMat.map = t;
+    this.clothMat.sheenColor.set(CLOTH[c]).lerp(new THREE.Color(0xffffff), 0.15);
+    this.clothMat.needsUpdate = true;
+    this.cushMat.color.set(CLOTH[c]).multiplyScalar(0.85);
+    this.cushMat.sheenColor.set(CLOTH[c]).lerp(new THREE.Color(0xffffff), 0.2);
   }
 
   /** Add or update the balls. Rotation: integrate each ball's spin over `dt` (seconds). */
@@ -811,8 +868,6 @@ export class PoolScene {
     const w = this.renderer.domElement.clientWidth || 1;
     const h = this.renderer.domElement.clientHeight || 1;
     const aspect = w / h;
-    // seen from above, the lamp would hang right in front of the camera
-    this.lampGroup.visible = mode !== "top" && !!focus;
     if (mode === "top" || !focus) {
       // the whole table, long side along the screen's long side
       this.portrait = aspect < 1;
@@ -835,9 +890,11 @@ export class PoolScene {
       want.pos.set(focus.x - dx * back, 0.42 + (aspect < 1 ? 0.14 : 0), focus.y - dy * back);
       want.look.set(focus.x + dx * 0.7, 0, focus.y + dy * 0.7);
     } else {
-      // watching the shot: high over the table, a little behind the shooter
-      want.pos.set((focus.x ?? 0) * 0.2 - (focus.dx ?? 1) * 1.4, 2.0, (focus.y ?? 0) * 0.2 - (focus.dy ?? 0) * 1.4);
-      want.look.set(0, 0, 0);
+      // watching the shot: lift back from the cue ball but stay under the lamp, looking down the shot
+      const dx = focus.dx ?? 1;
+      const dy = focus.dy ?? 0;
+      want.pos.set(focus.x - dx * 1.25, 0.68, focus.y - dy * 1.25);
+      want.look.set(focus.x + dx * 0.9, 0, focus.y + dy * 0.9);
     }
   }
 
@@ -862,6 +919,8 @@ export class PoolScene {
     this.camLook.lerp(this.camWant.look, k);
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
+    // the lamp is only drawn while the camera is well below it
+    this.lampGroup.visible = this.mode !== "top" && this.camPos.y < 0.8;
     this.renderer.render(this.scene, this.camera);
   }
 

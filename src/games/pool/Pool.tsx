@@ -694,53 +694,29 @@ export default function Pool() {
 
   return (
     <div ref={wrapRef} className={`${s.wrap} ${full ? s.full : ""}`}>
-      <canvas
-        ref={canvasRef}
-        className={s.canvas}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-      />
-      {!ready && <div className={s.loading}>Racking the balls…</div>}
-
-      {hud.phase !== "menu" && (
-        <div className={s.top}>
-          {plate(0)}
-          <div className={s.vs}>8</div>
-          {plate(1)}
-        </div>
-      )}
-      {hud.msg && <div className={s.toast}>{hud.msg}</div>}
-      {hud.phase === "aim" && hud.call >= 0 && <div className={s.call}>Calling the 8: {POCKET_NAMES[hud.call]} pocket</div>}
-
-      {hud.phase !== "menu" && hud.phase !== "over" && (
-        <>
-          <div className={`${s.power} ${myTurn ? "" : s.off}`} onPointerDown={onPowDown} onPointerMove={onPowMove} onPointerUp={onPowUp} onPointerCancel={onPowUp}>
-            <div className={s.powFill} style={{ height: `${hud.power * 100}%` }} />
-            <div className={s.powCue} style={{ transform: `translateY(${hud.power * 100}%)` }} />
-            <span className={s.powLabel}>{myTurn ? "Pull" : ""}</span>
-          </div>
-          <div className={`${s.fine} ${myTurn ? "" : s.off}`} onPointerDown={onFineDown} onPointerMove={onFineMove} onPointerUp={onFineUp} onPointerCancel={onFineUp} aria-label="Fine aim" />
-          <div className={s.tools}>
-            <button type="button" className={s.spinBtn} onClick={() => setSpinOpen((v) => !v)} aria-label="Spin" disabled={!myTurn}>
-              <span className={s.spinDot} style={{ left: `${50 + (hud.side / 0.55) * 38}%`, top: `${50 - (hud.top / 0.55) * 38}%` }} />
-            </button>
-            <button type="button" className={s.tool} onClick={toggleView}>
-              {hud.view === "top" ? "3D" : "Top"}
-            </button>
-            {hud.phase === "roll" && (
-              <button type="button" className={s.tool} onClick={() => (g.current.ff = true)}>
-                ⏩
-              </button>
-            )}
-            <button type="button" className={s.tool} onClick={() => setSound((v) => !v)} aria-label="Sound">
-              {sound ? "🔊" : "🔈"}
-            </button>
-            <button type="button" className={s.tool} onClick={toggleFull} aria-label="Full screen">
-              ⛶
-            </button>
-          </div>
+      <div className={s.bar}>
+        {hud.phase !== "menu" ? (
+          <>
+            {plate(0)}
+            <div className={s.vs}>8</div>
+            {plate(1)}
+          </>
+        ) : (
+          <span className={s.barTitle}>8-Ball Pool</span>
+        )}
+      </div>
+      <div className={s.main}>
+        <div className={s.view}>
+          <canvas
+            ref={canvasRef}
+            className={s.canvas}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onUp}
+          />
+          {!ready && <div className={s.loading}>Racking the balls…</div>}
+          {hud.msg && <div className={s.toast}>{hud.msg}</div>}
           {spinOpen && myTurn && (
             <div className={s.spinPad}>
               <div className={s.spinBall} onPointerDown={setSpin} onPointerMove={(e) => e.buttons && setSpin(e)}>
@@ -765,8 +741,36 @@ export default function Pool() {
               <p className={s.spinHint}>Top = follow · Bottom = draw · Sides = english</p>
             </div>
           )}
-        </>
-      )}
+        </div>
+        <div className={s.side}>
+          <div className={`${s.fine} ${myTurn ? "" : s.off}`} onPointerDown={onFineDown} onPointerMove={onFineMove} onPointerUp={onFineUp} onPointerCancel={onFineUp} aria-label="Fine aim" />
+          <div className={`${s.power} ${myTurn ? "" : s.off}`} onPointerDown={onPowDown} onPointerMove={onPowMove} onPointerUp={onPowUp} onPointerCancel={onPowUp}>
+            <div className={s.powFill} style={{ height: `${hud.power * 100}%` }} />
+            <div className={s.powCue} style={{ transform: `translateY(${hud.power * 100}%)` }} />
+            <span className={s.powLabel}>{myTurn ? "Pull" : ""}</span>
+          </div>
+        </div>
+      </div>
+      <div className={s.bottom}>
+        <button type="button" className={s.spinBtn} onClick={() => setSpinOpen((v) => !v)} aria-label="Spin" disabled={!myTurn}>
+          <span className={s.spinDot} style={{ left: `${50 + (hud.side / 0.55) * 38}%`, top: `${50 - (hud.top / 0.55) * 38}%` }} />
+        </button>
+        <button type="button" className={s.tool} onClick={toggleView}>
+          {hud.view === "top" ? "3D" : "Top"}
+        </button>
+        <span className={s.status}>{hud.phase === "aim" && hud.call >= 0 ? `Calling the 8: ${POCKET_NAMES[hud.call]}` : ""}</span>
+        {hud.phase === "roll" && (
+          <button type="button" className={s.tool} onClick={() => (g.current.ff = true)} aria-label="Fast forward">
+            ⏩
+          </button>
+        )}
+        <button type="button" className={s.tool} onClick={() => setSound((v) => !v)} aria-label="Sound">
+          {sound ? "🔊" : "🔈"}
+        </button>
+        <button type="button" className={s.tool} onClick={toggleFull} aria-label="Full screen">
+          ⛶
+        </button>
+      </div>
 
       {hud.phase === "menu" && ready && (
         <div className={s.menu}>

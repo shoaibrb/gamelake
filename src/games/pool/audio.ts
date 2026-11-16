@@ -37,36 +37,37 @@ function noise(c: AudioContext, dur: number): AudioBufferSourceNode {
   return s;
 }
 
-/** Ball on ball: a bright, very short click with a ring. */
+/**
+ * Ball on ball: real phenolic balls make a short, dry "tock", not a ringing tone. A few milliseconds of noise
+ * shaped around 1.5–3 kHz carries the click, and a very short low knock gives it weight; nothing rings on.
+ */
 export function clack(speed: number, delay = 0) {
   const c = ac();
   if (!c || !on || !out) return;
   const t = c.currentTime + delay;
   if (t - lastClick < 0.012) return;
   lastClick = t;
-  const vol = Math.min(1, 0.08 + speed * 0.22);
-  const g = c.createGain();
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.0008, t + 0.06);
-  g.connect(out);
-  for (const f of [2550, 3900, 5600]) {
-    const o = c.createOscillator();
-    o.type = "sine";
-    o.frequency.setValueAtTime(f * (0.97 + Math.random() * 0.06), t);
-    const og = c.createGain();
-    og.gain.value = f === 2550 ? 0.6 : 0.25;
-    o.connect(og).connect(g);
-    o.start(t);
-    o.stop(t + 0.07);
-  }
-  const n = noise(c, 0.012);
+  const vol = Math.min(1, 0.06 + speed * 0.26);
+  const n = noise(c, 0.03);
   const bp = c.createBiquadFilter();
-  bp.type = "highpass";
-  bp.frequency.value = 3000;
+  bp.type = "bandpass";
+  bp.frequency.value = 1700 + Math.min(speed, 4) * 250 + Math.random() * 200;
+  bp.Q.value = 1.4;
   const ng = c.createGain();
-  ng.gain.value = 0.5;
-  n.connect(bp).connect(ng).connect(g);
+  ng.gain.setValueAtTime(vol, t);
+  ng.gain.exponentialRampToValueAtTime(0.0006, t + 0.018 + speed * 0.002);
+  n.connect(bp).connect(ng).connect(out);
   n.start(t);
+  const o = c.createOscillator();
+  o.type = "sine";
+  o.frequency.setValueAtTime(950 + Math.random() * 80, t);
+  o.frequency.exponentialRampToValueAtTime(520, t + 0.012);
+  const og = c.createGain();
+  og.gain.setValueAtTime(vol * 0.55, t);
+  og.gain.exponentialRampToValueAtTime(0.0006, t + 0.014);
+  o.connect(og).connect(out);
+  o.start(t);
+  o.stop(t + 0.02);
 }
 
 /** Ball into a cushion: a low muffled thump. */
@@ -102,16 +103,17 @@ export function pocketDrop(delay = 0) {
   if (!c || !on || !out) return;
   const t = c.currentTime + delay;
   for (let i = 0; i < 3; i++) {
-    const tt = t + i * 0.045 + Math.random() * 0.01;
-    const o = c.createOscillator();
-    o.type = "triangle";
-    o.frequency.setValueAtTime(900 - i * 180, tt);
+    const tt = t + i * 0.05 + Math.random() * 0.012;
+    const n = noise(c, 0.02);
+    const bp = c.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 900 - i * 200;
+    bp.Q.value = 1.2;
     const g = c.createGain();
-    g.gain.setValueAtTime(0.12 / (i + 1), tt);
-    g.gain.exponentialRampToValueAtTime(0.0008, tt + 0.05);
-    o.connect(g).connect(out);
-    o.start(tt);
-    o.stop(tt + 0.06);
+    g.gain.setValueAtTime(0.22 / (i + 1), tt);
+    g.gain.exponentialRampToValueAtTime(0.0008, tt + 0.03);
+    n.connect(bp).connect(g).connect(out);
+    n.start(tt);
   }
   const o = c.createOscillator();
   o.type = "sine";
@@ -134,20 +136,22 @@ export function cueHit(power: number) {
   const vol = 0.1 + power * 0.5;
   const o = c.createOscillator();
   o.type = "triangle";
-  o.frequency.setValueAtTime(700 + power * 500, t);
-  o.frequency.exponentialRampToValueAtTime(260, t + 0.05);
+  o.frequency.setValueAtTime(520 + power * 260, t);
+  o.frequency.exponentialRampToValueAtTime(220, t + 0.025);
   const g = c.createGain();
-  g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.0008, t + 0.08);
+  g.gain.setValueAtTime(vol * 0.7, t);
+  g.gain.exponentialRampToValueAtTime(0.0008, t + 0.035);
   o.connect(g).connect(out);
   o.start(t);
-  o.stop(t + 0.09);
+  o.stop(t + 0.04);
   const n = noise(c, 0.02);
   const bp = c.createBiquadFilter();
   bp.type = "bandpass";
-  bp.frequency.value = 2200;
+  bp.frequency.value = 1300;
+  bp.Q.value = 0.9;
   const ng = c.createGain();
-  ng.gain.value = vol * 0.6;
+  ng.gain.setValueAtTime(vol * 0.6, t);
+  ng.gain.exponentialRampToValueAtTime(0.0008, t + 0.02);
   n.connect(bp).connect(ng).connect(out);
   n.start(t);
 }
