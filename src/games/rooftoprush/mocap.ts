@@ -10,7 +10,7 @@ import { clone as cloneSkinned } from "three/examples/jsm/utils/SkeletonUtils.js
  * hoodie colour by recolouring the purple of the texture in the shader. If the file can't load, the game keeps
  * the old procedural runner (model.ts).
  */
-export type Clip = "idle" | "run" | "jump" | "slide" | "flip" | "stumble" | "roll" | "fall" | "getup" | "climb" | "push" | "hang" | "hit" | "victory";
+export type Clip = "idle" | "run" | "jump" | "slide" | "flip" | "stumble" | "roll" | "fall" | "getup" | "climb" | "push" | "hang" | "hit" | "victory" | "start";
 /** Model height in the file (metres) and the game's runner height. */
 const FILE_H = 1.0, GAME_H = 1.82;
 
@@ -57,7 +57,9 @@ const HOODIE_FRAG = `
 export type MocapBody = {
   object: THREE.Object3D;
   mesh: THREE.SkinnedMesh;
-  play: (clip: Clip, o?: { speed?: number; once?: boolean; from?: number; fade?: number; restart?: boolean }) => void;
+  play: (clip: Clip, o?: { speed?: number; once?: boolean; from?: number; until?: number; fade?: number; restart?: boolean }) => void;
+  /** A one-shot clip has played to its end (or its `until`). */
+  finished: () => boolean;
   update: (dt: number) => void;
   setHoodie: (hex: string) => void;
   current: () => Clip | null;
@@ -108,6 +110,7 @@ export function makeMocapBody(hoodie: string, wrap: (m: THREE.MeshStandardMateri
   };
   let cur: Clip | null = null;
   let curA: THREE.AnimationAction | null = null;
+  let until = 1, once = false;
   return {
     object: holder,
     mesh: sm,
@@ -127,8 +130,21 @@ export function makeMocapBody(hoodie: string, wrap: (m: THREE.MeshStandardMateri
       if (curA && curA !== a) curA.crossFadeTo(a, o.fade ?? 0.15, false);
       cur = c;
       curA = a;
+      until = o.until ?? 1;
+      once = !!o.once;
     },
-    update(dt) { mixer.update(dt); },
+    finished() {
+      if (!curA || !once) return false;
+      return curA.time >= curA.getClip().duration * until - 1e-3;
+    },
+    update(dt) {
+      mixer.update(dt);
+      // a window of a clip: hold its last wanted frame
+      if (curA && once && until < 1) {
+        const end = curA.getClip().duration * until;
+        if (curA.time > end) curA.time = end;
+      }
+    },
     setHoodie(hex) { uCol.value.set(hex); },
   };
 }

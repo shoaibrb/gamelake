@@ -2862,7 +2862,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     const fadeU = (mc.mesh.material as THREE.Material).userData.fade ??= { value: 0 };
     mc.mesh.onBeforeRender = () => { (fadeU as { value: number }).value = fade; };
   }
-  let mcAnim = -1;
+  let mcAnim = -1, mcSlide = 0, mcVy = 0;
   if (base && !mc) {
     const mesh = new THREE.SkinnedMesh(paint(r.color), w.mat(`runnermodel${r.id}`, () => clothMaterial(envTex("fabric"), envTex("denim"))));
     skinned = mesh;
@@ -3268,27 +3268,41 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         // pick the clip from what the runner is doing; one-shot clips restart when a new event starts them
         const fresh = !!r.anim && r.anim.t !== mcAnim;
         if (r.anim) mcAnim = r.anim.t;
+        // a new slide or jump while the last one's clip is still playing starts the clip again (spamming slide)
+        const newSlide = r.slide > mcSlide + 0.1, newJump = r.vy > mcVy + 3;
+        mcSlide = r.slide; mcVy = r.vy;
         const dur = r.anim?.dur ?? 1.2;
-        let c: Clip = "idle", sp = 1, once = false, from = 0, restart = false;
-        if (caught || r.mob > 0) c = "hit";
+        // the race hasn't started: crouched at the line in the set position; the first moment of the run bursts out of it
+        const atLine = race.t <= 0.001, burst = race.t < 0.45 && !k;
+        let c: Clip = "idle", sp = 1, once = false, from = 0, until = 1, restart = false;
+        if (atLine) { c = "start"; sp = 0; once = true; }
+        else if (caught || r.mob > 0) c = "hit";
         else if (r.trapped > 0) c = "push";
         else if (falling) c = "fall";
-        else if (k === "down" && tAnim < dur) { c = "getup"; once = true; sp = 8.6 / dur; restart = fresh; }
+        else if (k === "down" && tAnim < dur) {
+          // the clip lies still for 1.7 s, rises from 1.7 to 6.1 s, then stands in a guard: play only the rise, in the time the game gives
+          c = "getup"; once = true; from = 1.7 / 8.6; until = 6.1 / 8.6; sp = (6.1 - 1.7) / dur; restart = fresh;
+        }
         else if (r.slip > 0) c = "stumble";
         else if (r.stuck > 0) { c = "run"; sp = 0.45; }
-        else if (r.floatT > 0 && r.y > 0.05) { c = "flip"; once = true; from = 0.15; sp = 1.3; restart = fresh; }
+        else if (r.floatT > 0 && r.y > 0.05) { c = "flip"; once = true; from = 0.15; sp = 1.3; restart = fresh || newJump; }
         else if ((k === "push" || k === "shove" || k === "elbow") && tAnim < 0.5) { c = "push"; from = 0.1; sp = 2; restart = fresh; }
         else if (r.launch > 0 && r.y > 0.05) c = "fall";
         else if (race.zipping(r)) c = "hang";
         else if ((r.climb ?? 0) > 0) { c = "climb"; sp = 1.6; }
         else if (r.grabbing >= 0) c = "push";
         else if (r.grabbedBy >= 0) c = "stumble";
-        else if ((k === "shoved" || k === "trip") && tAnim < 0.75) { c = "stumble"; once = true; restart = fresh; }
-        else if (k === "bumped" && tAnim < 0.55) { c = "hit"; once = true; restart = fresh; }
-        else if (sliding) { c = "slide"; once = true; from = 0.22; }
-        else if (r.y > 0.05) { c = "jump"; once = true; from = 0.3; sp = 0.9; }
-        else if (moving) { c = "run"; sp = Math.max(0.7, Math.min(1.5, r.speed / 11)) * (boosted ? 1.12 : 1); }
-        mc.play(c, { speed: sp, once, from, restart, fade: c === "run" ? 0.12 : 0.18 });
+        else if ((k === "shoved" || k === "trip") && tAnim < 0.6) { c = "stumble"; once = true; sp = 1.3; restart = fresh; }
+        else if (k === "bumped" && tAnim < 0.45) { c = "hit"; once = true; restart = fresh; }
+        else if (sliding) { c = "slide"; once = true; from = 0.22; until = 0.6; restart = newSlide; }
+        else if (r.y > 0.05) { c = "jump"; once = true; from = 0.3; sp = 0.9; restart = newJump; }
+        else if (r.hold > 0 && !r.out) c = "idle";
+        else if (burst) { c = "start"; once = true; sp = 1.1; }
+        // otherwise running: straight back into the stride after any of the above, whatever the speed
+        else { c = "run"; sp = Math.max(0.75, Math.min(1.5, r.speed / 11)) * (boosted ? 1.12 : 1); }
+        // a one-shot clip that ran out while the state goes on: don't freeze on its last frame
+        if (once && !restart && mc.current() === c && mc.finished() && c !== "getup" && c !== "slide") { c = "run"; once = false; sp = 1; }
+        mc.play(c, { speed: sp, once, from, until, restart, fade: c === "run" ? 0.12 : c === "start" ? 0.05 : 0.18 });
         mc.update(dt);
         // lean into lane changes
         body.rotation.set(0, -ls * 0.18 * la, -ls * 0.3 * la);
