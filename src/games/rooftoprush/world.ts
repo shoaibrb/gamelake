@@ -3281,8 +3281,8 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         else if (r.trapped > 0) c = "push";
         else if (falling) c = "fall";
         else if (k === "down" && tAnim < dur) {
-          // the clip lies still for 1.7 s, rises from 1.7 to 6.1 s, then stands in a guard: play only the rise, in the time the game gives
-          c = "getup"; once = true; from = 1.7 / 8.6; until = 6.1 / 8.6; sp = (6.1 - 1.7) / dur; restart = fresh;
+          // the clip lies still for 1.7 s, rises from 1.7 s, then settles into a guard stance from ~5.5 s: play only the rise (to 5.4 s), in the time the game gives
+          c = "getup"; once = true; from = 1.7 / 8.6; until = 5.4 / 8.6; sp = (5.4 - 1.7) / dur; restart = fresh;
         }
         else if (r.slip > 0) c = "stumble";
         else if (r.stuck > 0) { c = "run"; sp = 0.45; }
@@ -3303,7 +3303,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         else { c = "run"; sp = Math.max(0.75, Math.min(1.5, r.speed / 11)) * (boosted ? 1.12 : 1); }
         // a one-shot clip that ran out while the state goes on: don't freeze on its last frame
         if (once && !restart && mc.current() === c && mc.finished() && c !== "getup" && c !== "slide") { c = "run"; once = false; sp = 1; }
-        mc.play(c, { speed: sp, once, from, until, restart, fade: c === "run" ? 0.12 : c === "start" ? 0.05 : 0.18 });
+        mc.play(c, { speed: sp, once, from, until, restart, fade: c === "run" ? (mc.current() === "getup" ? 0.25 : 0.12) : c === "start" ? 0.05 : 0.18 });
         const planted = !atLine && (c === "run" || c === "idle" || c === "start" || c === "stumble" || c === "hit" || c === "push" || c === "getup") && r.y <= 0.05 && !falling;
         mc.update(dt, planted || (atLine && c === "start"));
         // lean into lane changes

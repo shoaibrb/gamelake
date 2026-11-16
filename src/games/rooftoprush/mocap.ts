@@ -28,12 +28,7 @@ export function loadMocap() {
   loading = ld.loadAsync("/rooftop/runner.glb").then((g) => {
     const clips = new Map<string, THREE.AnimationClip>();
     for (const c of g.animations) {
-      // keep the hips' height and sway, but never let a clip carry the runner along the roof
-      for (const t of c.tracks) if (/Hips\.position$/.test(t.name)) {
-        const v = t.values;
-        // (the hips' parent is the rig node turned upright: x = across, y = along the run, z = height)
-        for (let i = 0; i < v.length; i += 3) { v[i] = v[0]; v[i + 1] = v[1]; }
-      }
+      // (no hips locking here: the clips are already in place, and holding the hips still made the feet slide side to side)
       clips.set(c.name, c);
     }
     // mark the trainers (the lowest ~9% of the body in its rest pose) so they take the Shoes colour, not the hoodie's
