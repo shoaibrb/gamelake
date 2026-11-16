@@ -87,8 +87,8 @@ const article: TranslatedArticle = {
   ],
   "related": [
     "new-year-trivia-questions",
-    "new-years-eve-traditions-around-the-world",
-    "would-you-rather-questions"
+    "would-you-rather-questions",
+    "this-or-that-questions"
   ]
 };
 

@@ -222,11 +222,9 @@ import t_how_to_play_scopa from "./how-to-play-scopa";
 import t_scopa_strategy from "./scopa-strategy";
 import t_new_years_eve_party_games from "./new-years-eve-party-games";
 import t_new_year_trivia_questions from "./new-year-trivia-questions";
-import t_new_years_eve_traditions_around_the_world from "./new-years-eve-traditions-around-the-world";
 
 export const translations: TranslatedArticle[] = [
   t_christmas_party_games,
-  t_new_years_eve_traditions_around_the_world,
   t_new_year_trivia_questions,
   t_new_years_eve_party_games,
   t_christmas_riddles_with_answers,

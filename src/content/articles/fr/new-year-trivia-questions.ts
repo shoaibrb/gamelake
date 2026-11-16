@@ -421,9 +421,9 @@ const article: TranslatedArticle = {
     ]
   ],
   "related": [
-    "new-years-eve-traditions-around-the-world",
     "new-years-eve-party-games",
-    "christmas-trivia-questions"
+    "christmas-trivia-questions",
+    "would-you-rather-questions"
   ]
 };
 

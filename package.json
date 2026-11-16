@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && cp out/page-not-found/index.html out/404.html && node scripts/offline-manifest.mjs",
+    "build": "node scripts/popular.mjs && next build && cp out/page-not-found/index.html out/404.html && node scripts/offline-manifest.mjs",
     "start": "next start",
     "lint": "eslint"
   },

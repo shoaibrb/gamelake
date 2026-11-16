@@ -923,6 +923,24 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const sponsors = publicSponsors(await readSponsors(db));
       return json({ ads, sponsors }, 200, { "cache-control": "public, max-age=60" });
     }
+    // This week's most played games, ranked by game starts (no counts are shared). Read before every build
+    // (scripts/popular.mjs) to order category pages; cached for an hour.
+    if (path === "popular" && method === "GET") {
+      const cache = (caches as unknown as { default: Cache }).default;
+      const key = new Request(new URL("/api/popular", req.url).toString());
+      const hit = await cache.match(key);
+      if (hit) return hit;
+      const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+      const rows = await db
+        .prepare("SELECT page FROM traffic WHERE kind = 'start' AND day >= ? GROUP BY page ORDER BY SUM(n) DESC LIMIT 300")
+        .bind(since)
+        .all<{ page: string }>();
+      const res = json({ updated: utcDay(), ids: (rows.results ?? []).map((r) => r.page).filter((p) => PAGES.has(p)) }, 200, {
+        "cache-control": "public, max-age=3600",
+      });
+      await cache.put(key, res.clone());
+      return res;
+    }
     // Where the law asks for an opt-in before analytics cookies. Nothing is stored; the country is not kept.
     if (path === "region" && method === "GET") {
       return json({ ask: CONSENT_REGIONS.has(countryOf(req)) || countryOf(req) === "XX" }, 200, { "cache-control": "no-store" });

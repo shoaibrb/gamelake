@@ -31,7 +31,7 @@
 /games/fireworks-countdown/* /new-years-eve-games/ 301
 /es/juegos/fuegos-artificiales/* /es/juegos-de-ano-nuevo/ 301
 /pt/jogos/fogos-de-artificio/* /pt/jogos-de-ano-novo/ 301
-/tr/oyunlar/havai-fisek-oyunu/* /tr/yilbasi-geri-sayim/ 301
+/tr/oyunlar/havai-fisek-oyunu/* /tr/yilbasi-oyunlari/ 301
 /fr/jeux/feux-d-artifice/* /fr/jeux-nouvel-an/ 301
 /de/spiele/feuerwerk-countdown/* /de/silvester-spiele/ 301
 /it/giochi/fuochi-d-artificio/* /it/giochi-di-capodanno/ 301
@@ -48,3 +48,13 @@
 /de/spiele/neon-parkour-spiel/ /de/spiele/rooftop-scramble/ 301
 /pl/gry/neonowa-gra-parkour/ /pl/gry/rooftop-scramble/ 301
 /it/giochi/gioco-parkour-neon/ /it/giochi/rooftop-scramble/ 301
+# New Year traditions guide removed (16 Nov 2026: GameLake is a games site, not a content site): to the New Year games page
+/guides/new-years-eve-traditions-around-the-world/* /new-years-eve-games/ 301
+/es/guias/tradiciones-de-ano-nuevo-en-el-mundo/* /es/juegos-de-ano-nuevo/ 301
+/pt/guias/simpatias-e-tradicoes-de-ano-novo/* /pt/jogos-de-ano-novo/ 301
+/tr/rehberler/dunyada-yilbasi-gelenekleri/* /tr/yilbasi-oyunlari/ 301
+/fr/guides/traditions-du-nouvel-an-dans-le-monde/* /fr/jeux-nouvel-an/ 301
+/de/ratgeber/silvester-braeuche-weltweit/* /de/silvester-spiele/ 301
+/it/guide/tradizioni-di-capodanno-nel-mondo/* /it/giochi-di-capodanno/ 301
+/pl/poradniki/tradycje-sylwestrowe-na-swiecie/* /pl/gry-sylwestrowe/ 301
+/tr/yilbasi-geri-sayim/* /tr/yilbasi-oyunlari/ 301

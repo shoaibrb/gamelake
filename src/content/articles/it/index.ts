@@ -215,12 +215,10 @@ import t_flirty_questions_to_ask_a_girl from "./flirty-questions-to-ask-a-girl";
 import t_flirty_questions_to_ask_a_guy from "./flirty-questions-to-ask-a-guy";
 import t_new_years_eve_party_games from "./new-years-eve-party-games";
 import t_new_year_trivia_questions from "./new-year-trivia-questions";
-import t_new_years_eve_traditions_around_the_world from "./new-years-eve-traditions-around-the-world";
 
 /** Italian guides, written for the Italian market (slugs from the Italian searches). */
 export const translations: TranslatedArticle[] = [
   t_christmas_party_games,
-  t_new_years_eve_traditions_around_the_world,
   t_new_year_trivia_questions,
   t_new_years_eve_party_games,
   t_christmas_riddles_with_answers,

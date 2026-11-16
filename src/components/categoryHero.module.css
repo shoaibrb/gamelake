@@ -1,0 +1,188 @@
+/* Category page banner (16 Nov 2026), built like the parkour page's hero: the category's sky and motif, title, and this week's most played. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-bottom: 140px;
+  color: #eef6ee;
+  background: linear-gradient(180deg, var(--cat-top) 0%, var(--cat-mid) 55%, #0d1420 100%);
+}
+.sky {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 420px;
+  z-index: 0;
+  pointer-events: none;
+}
+.inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+.crumbs {
+  padding-top: 32px;
+  color: #c4cfdf;
+}
+.crumbs a {
+  color: #eef2f8;
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: 20px;
+}
+.text {
+  flex: 1 1 380px;
+  min-width: 0;
+  padding-top: 12px;
+}
+.kicker {
+  display: inline-flex;
+  margin: 0 0 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(13, 20, 32, 0.45);
+  color: var(--cat-accent);
+  font: 700 12px var(--font-sans);
+  letter-spacing: 0.06em;
+}
+.title {
+  margin: 0;
+  font: 800 clamp(38px, 6.4vw, 70px) / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.lead {
+  max-width: 560px;
+  margin: 16px 0 0;
+  color: #d3dbe8;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.card {
+  flex: 0 1 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(13, 20, 32, 0.92);
+  box-shadow: 0 6px 0 #070b14;
+}
+.cardHead {
+  margin: 0;
+  color: #b8c4d6;
+  font: 700 12px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.feature {
+  position: relative;
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #1a2238;
+}
+.featureImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rank {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--cat-accent);
+  color: #0d1420;
+  font: 800 17px var(--font-display);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  border-radius: 16px;
+  background: #c8f53b;
+  color: #0d1420;
+  font: 800 17px var(--font-sans);
+  text-decoration: none;
+  box-shadow: 0 4px 0 #8fb21f;
+}
+.cta:hover {
+  filter: brightness(1.05);
+}
+.next {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nextRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 12px;
+  color: #eef2f8;
+  text-decoration: none;
+}
+.nextRow:hover {
+  background: #1a2238;
+}
+.nextRank {
+  flex: 0 0 22px;
+  color: var(--cat-accent);
+  font: 800 16px var(--font-display);
+  text-align: center;
+}
+.thumb {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  object-fit: cover;
+  background: #1a2238;
+}
+.thumb svg {
+  width: 100%;
+  height: 100%;
+}
+.nextName {
+  min-width: 0;
+  font: 700 15px var(--font-sans);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .hero {
+    padding-bottom: 110px;
+  }
+  .lead {
+    font-size: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card {
+    flex-basis: 100%;
+  }
+}

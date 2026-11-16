@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "Yetişkinler, aile ve çocuklar için 15 yılbaşı gecesi oyunu: yeni yıl tombalası, televizyonda yeni yıl bilgi yarışması, bu mu şu mu ve dilek pandomimi.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "En iyi **yılbaşı gecesi oyunları** gece yarısına kadar olan saatleri doldurur, geri sayım başladığında herkes bir arada olur. İşte **yetişkinler, aile ve çocuklar** için **15 fikir**: **yeni yıl tombalası**, televizyonda **yeni yıl bilgi yarışması**, bir çizim oyunu, dilek pandomimi ve gece yarısından sonrası için sakin oyunlar. Birçoğu **çevrimiçi** oynanır, uzaktaki arkadaşlar kendi telefonundan katılır. O gece için olan her şey [yılbaşı geri sayım ve oyunlar](/tr/yilbasi-geri-sayim/) sayfamızda.",
+  "answer": "En iyi **yılbaşı gecesi oyunları** gece yarısına kadar olan saatleri doldurur, geri sayım başladığında herkes bir arada olur. İşte **yetişkinler, aile ve çocuklar** için **15 fikir**: **yeni yıl tombalası**, televizyonda **yeni yıl bilgi yarışması**, bir çizim oyunu, dilek pandomimi ve gece yarısından sonrası için sakin oyunlar. Birçoğu **çevrimiçi** oynanır, uzaktaki arkadaşlar kendi telefonundan katılır. O gece için olan her şey [yılbaşı oyunları](/tr/yilbasi-oyunlari/) sayfamızda.",
   "sections": [
     {
       "heading": "Geri sayım oyunları",
@@ -87,8 +87,8 @@ const article: TranslatedArticle = {
   ],
   "related": [
     "new-year-trivia-questions",
-    "new-years-eve-traditions-around-the-world",
-    "would-you-rather-questions"
+    "would-you-rather-questions",
+    "this-or-that-questions"
   ]
 };
 
