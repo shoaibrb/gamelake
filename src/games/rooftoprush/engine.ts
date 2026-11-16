@@ -571,13 +571,15 @@ export class Race {
     r.slide = 0.5;
   }
   // ---- duos: boost your teammate ----
-  /** Your teammate just ahead of you (same or next lane, both on the ground): you can launch them. */
+  /** Your teammate beside you or just ahead (same or next lane, both on the ground): you can launch them. */
   boostReach(r: Runner): Runner | null {
     if (r.team < 0 || r.out || r.fall > 0 || r.trapped > 0 || r.hold > 0 || r.y > 0.3 || r.grabbedBy >= 0 || r.grabbing >= 0) return null;
     for (const o of this.runners) {
       if (o === r || o.team !== r.team || o.out || o.fall > 0 || o.trapped > 0 || o.sec !== r.sec || o.y > 0.3 || o.launch > 0) continue;
       const dd = o.d - r.d;
-      if (dd > -0.2 && dd < 3.2 && Math.abs(o.lane - r.lane) <= 1) return o;
+      // level with you or up to ~4.5 m ahead (online the table sees everyone a moment later than your screen does,
+      // so a tight window often said no to a boost the button had offered)
+      if (dd > -1.2 && dd < 4.5 && Math.abs(o.lane - r.lane) <= 1) return o;
     }
     return null;
   }

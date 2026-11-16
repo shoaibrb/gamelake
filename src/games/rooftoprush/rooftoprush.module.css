@@ -12,8 +12,10 @@
 .lime { color: #c8f53b; }
 .coin { width: 16px; height: 16px; border-radius: 50%; background: #ffe066; border: 3px solid #f5a524; align-self: center; }
 .board { position: absolute; top: calc(env(safe-area-inset-top) + 64px); left: 12px; padding: 6px 10px; border-radius: 12px; background: rgba(10, 31, 43, .62); pointer-events: none; }
-.row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; height: 21px; }
-.row i { width: 12px; height: 12px; border-radius: 50%; }
+.row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; height: 21px; min-width: 92px; white-space: nowrap; }
+/* 8 runners: a little tighter, so the board doesn't run down the screen */
+.board:has(> .row:nth-child(7)) .row { height: 18px; font-size: 11px; }
+.row i { flex: none; width: 12px; height: 12px; border-radius: 50%; }
 .n { width: 10px; color: #9fb3bd; font-weight: 800; font-size: 10.5px; }
 .rowMe { color: #c8f53b; font-weight: 800; }
 .rowOut { opacity: .45; text-decoration: line-through; }
@@ -74,7 +76,7 @@
 .bigPop { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); padding: 10px 22px; border-radius: 16px; background: #ff6b2c; color: #fff; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 28px; letter-spacing: 1px; pointer-events: none; animation: popIn .25s ease-out; box-shadow: 0 8px 24px rgba(0,0,0,.35); display: flex; flex-direction: column; align-items: center; }
 .bigPop small { font-size: 12px; letter-spacing: 0; font-weight: 800; opacity: .9; }
 @keyframes popIn { from { transform: translateX(-50%) scale(1.6); opacity: 0; } }
-.teamTag { font-style: normal; font-size: 9.5px; font-weight: 900; background: #20414f; color: #cfe0e6; border-radius: 4px; padding: 0 4px; }
+.teamTag { flex: none; margin-left: auto; font-style: normal; font-size: 9px; line-height: 14px; height: 14px; min-width: 14px; text-align: center; font-weight: 900; background: #20414f; color: #cfe0e6; border-radius: 4px; padding: 0 3px; }
 .teamMine { background: #c8f53b; color: #0a1f2b; }
 .kbd { font: 800 10px var(--font-body, system-ui); padding: 1px 5px; margin-left: 6px; border-radius: 4px; background: rgba(0,0,0,.25); }
 @media (pointer: coarse) { .kbd { display: none; } }

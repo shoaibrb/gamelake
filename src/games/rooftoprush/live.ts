@@ -248,9 +248,34 @@ export function liveTick(m: RoofMatch, now: number, bots?: boolean[]): boolean {
   return changed;
 }
 
+/**
+ * The race for a snapshot, packed: runners as plain value lists under one shared list of field names (`rk`/`rv`)
+ * instead of ~55 named fields each, which roughly halves what every player downloads 15 times a second. Built once per
+ * table step and shared by every seat. The names travel with it, so a page and a table from different releases
+ * still understand each other.
+ */
+const packed = new WeakMap<RoofMatch, { now: number; st: RaceState | null }>();
+function packRace(st: RaceState | null): RaceState | null {
+  if (!st) return st;
+  const rk = Object.keys(st.rs[0] ?? {});
+  const rv = st.rs.map((r) => rk.map((k) => (r as unknown as Record<string, unknown>)[k]));
+  const { rs: _drop, ...rest } = st;
+  return { ...rest, rk, rv } as unknown as RaceState;
+}
+/** Undo packRace (a snapshot from an older table has `rs` already and is left as it is). */
+export function unpackRace(st: RaceState | null): RaceState | null {
+  const p = st as unknown as { rk?: string[]; rv?: unknown[][]; rs?: unknown } | null;
+  if (!p || !p.rk || !p.rv || p.rs) return st;
+  const rk = p.rk;
+  (p as { rs: unknown }).rs = p.rv.map((v) => Object.fromEntries(rk.map((k, i) => [k, v[i]])));
+  delete p.rk; delete p.rv;
+  return st;
+}
 export function liveSnap(m: RoofMatch, seat: number, now: number): LiveSnap {
   const race = m.ph === "over" ? null : raceOf(m);
-  return { k: "s", now, ph: m.ph, t0: m.t0, ack: m.ack[seat] ?? 0, st: race ? saveRace(race) : m.st, cols: [...m.cols], bots: [...m.bots], duos: m.duos, seed: m.seed, n: m.n, id: m.id, map: m.map };
+  let c = packed.get(m);
+  if (!c || c.now !== now) { c = { now, st: packRace(race ? saveRace(race) : m.st) }; packed.set(m, c); }
+  return { k: "s", now, ph: m.ph, t0: m.t0, ack: m.ack[seat] ?? 0, st: c.st, cols: [...m.cols], bots: [...m.bots], duos: m.duos, seed: m.seed, n: m.n, id: m.id, map: m.map };
 }
 
 /** Finishing order for the table view (the runner in front, then the others by distance; caught last). */
@@ -308,6 +333,7 @@ export class RoofClient {
     }
     if (this.syncs === 0) this.offset = d.now - local;
     if (this.snap && d.now < this.snap.now) return; // out of order
+    unpackRace(d.st);
     this.snap = d;
     this.fresh = true;
     if (d.ph === "race" && d.st) {

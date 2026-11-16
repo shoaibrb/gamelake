@@ -585,4 +585,8 @@ Two characters (16 Nov 2026): the boy (`runner.glb`, purple key) and the girl (`
 `checkChar` swaps a body when the wanted one is in. Speed-strip holes: the hole decal is hidden until the tile breaks (it used to sit
 under the shaking tile and flicker), the tile bursts into chunks (`chunks`) and dust; tiles and holes stay out of `freezeStatic`.
 Engine: no lane changes while knocked down (`hold`); an obstacle only hits you when your body is over its lane (`r.x`).
+Phones (17 Nov 2026): the clips keep only bone rotations + the hips' position (the rest never change: 3× less mixer work), foot
+planting updates only the leg chains, runners farther than 28 m animate every other frame, and the hand-made pose maths
+(legIK, springs) is skipped for motion-captured bodies. Online snapshots are packed (`packRace`/`unpackRace`: runners as value lists
+under one key list, ~3.5 KB instead of 6.5 KB, built once per table step for every seat).
 City Rooftops look (16 Nov 2026, Shoaib: "grab the materials for the track … something for sky"): a drawn cartoon sky (puffy clouds from two noise layers, crisp edges, lit tops and blue-lilac undersides; Shoaib: a photo sky looked "slapped there", stay cheap), stone roof slabs (`slab_*`, large_grey_tiles), parapet brick (`pbrick_*`, red_bricks_04), three more facades (`FACADES`: yellow brick, sandstone, stucco tints), one daylight window glass, `DAYLIGHT` (less fill, stronger side sun, sky reflections from `skyEnvironment`), weathering in `groundMaterial` (world-space stains), contact shade strips along parapet bases (`contactShade`) and a stepped coping. Phones and quality 0 skip the sky reflections and the floor weathering (the two per-pixel extras).

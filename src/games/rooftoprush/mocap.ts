@@ -38,6 +38,9 @@ export function loadMocap(c: Char = "boy"): Promise<unknown> {
     const clips = new Map<string, THREE.AnimationClip>();
     for (const c of g.animations) {
       // (no hips locking here: the clips are already in place, and holding the hips still made the feet slide side to side)
+      // only what moves: every bone's rotation and the hips' position. The clips also carry a position and a scale for
+      // every bone that never change; dropping them is two thirds less work for each runner's mixer every frame
+      c.tracks = c.tracks.filter((t) => t.name.endsWith(".quaternion") || /Hips\.position$/.test(t.name));
       clips.set(c.name, c);
     }
     // mark the trainers (the lowest ~9% of the body in its rest pose) so they take the Shoes colour, not the hoodie's;
@@ -237,10 +240,11 @@ export function makeMocapBody(hoodie: string, shoes: string, wrap: (m: THREE.Mes
       let want = 0;
       if (plant && feet.length) {
         obj.position.y = 0;
-        obj.updateMatrixWorld(true);
+        // only the feet's own chains (hips → leg → foot), not the whole skeleton: the renderer updates the rest anyway
         let sole = Infinity;
         for (const [b, h] of feet) {
-          b.getWorldPosition(tmp);
+          b.updateWorldMatrix(true, false);
+          tmp.setFromMatrixPosition(b.matrixWorld);
           holder.worldToLocal(tmp);
           sole = Math.min(sole, tmp.y - h * S);
         }
