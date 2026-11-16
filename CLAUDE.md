@@ -461,3 +461,4 @@ also for vents and hatches), spreader bars (high), cargo nets (net), crane conta
 Look: Poly Haven CC0 scans (container_side, metal_plate → `public/rooftop/hb_*.webp`, `harbourTex`, loaded by `loadHarbourKit`), every
 container its own box and paint with frames and castings, sky reflections (`skyEnvironment` in steel.ts), the yard = container blocks,
 gantry cranes and procedural container ships (`ship()`); no Kenney models (they looked like toys). Not another neon city.
+No post-processing (16 Nov 2026): an ambient-occlusion composer and HDR sky lighting were tried and reverted the same day (Shoaib: "everything looks different now"): the extra frame time tripped the frame-time watch (`slowFor` → lower pixel ratio, then `goLite` for the rest of the run) on ordinary computers, and the HDR changed City Rooftops' look. Any new effect must be measured against that watch on a mid-range PC, and City Rooftops' lighting stays as it is.
