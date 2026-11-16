@@ -355,6 +355,26 @@ const en: GuideSet = {
         ["What happens if my partner leaves?", "The painting stays. You can keep painting on your own, or invite them again and the new table starts with the same picture."],
       ],
     },
+    lovetester: {
+      intro:
+        "Play the Love Tester free online: a retro arcade love machine for two. Instead of guessing from your names, it tests something real: whether you can tap to the same beat. Each of you gets a thumb pad; the closer your taps land together, the hotter the meter, from Ice cold to Soulmates. Play on one phone or keyboard, with Hops as your partner, or on two phones with an invite link.",
+      howTo: [
+        "Type your names, pick a track (Slow dance, Pop crush or Speed date) and press Start the machine.",
+        "After the count-in, rings fly in toward the heart. Tap your pad when a ring reaches it. On a keyboard, the left pad is A and the right pad is L.",
+        "Every beat scores how close your two taps were to each other, and to the beat. Taps close together fill the meter fastest.",
+        "After 30 seconds the machine gives its verdict: your love level, how often you were in sync, your best streak and who tends to tap early or late.",
+      ],
+      tips: [
+        "Watch the same ring, not each other's thumbs.",
+        "Start with Slow dance, then try a faster track once you've found the beat.",
+        "Count the beat out loud together. It works better than you'd think.",
+      ],
+      faq: [
+        ["How does the Love Tester work?", "It measures timing, not names. Each beat you both tap, and the closer your taps land to each other and to the beat, the higher your love score."],
+        ["Can we play on two phones?", "Yes. Choose Online and send your partner the link. You both press Ready and the machine counts you in at the same moment."],
+        ["Can I play alone?", "Pick With Hops and Hops plays the other pad. He's pretty good, but not perfect."],
+      ],
+    },
     thisorthat: {
       intro:
         "Play This or That free online with your partner: pick the card you like more, then guess which one they picked. It's a gentle way to find out how well you know each other. Play on one phone, together online with a link, or try the Daily 5, the same five questions for everyone each day. 100 questions in five packs: Everyday, Date night, Travel, Food and Dreams.",

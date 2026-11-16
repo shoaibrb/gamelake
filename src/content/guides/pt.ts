@@ -355,6 +355,26 @@ const pt: GuideSet = {
         ["E se meu par sair?", "A pintura fica. Você pode continuar pintando sozinho ou convidar de novo, e a nova mesa começa com o mesmo quadro."],
       ],
     },
+    lovetester: {
+      intro:
+        "Jogue de graça o Love Tester: uma máquina do amor de fliperama retrô para dois. Em vez de adivinhar pelos nomes, ela testa algo de verdade: se vocês conseguem tocar na mesma batida. Cada um tem um botão; quanto mais juntos os toques, mais quente o medidor, de Frio polar a Almas gêmeas. Num celular ou teclado, com o Hops de par ou em dois celulares com um link.",
+      howTo: [
+        "Digitem os nomes, escolham um ritmo (Dança lenta, Paixão pop ou Encontro rápido) e toquem em Ligar a máquina.",
+        "Depois da contagem, anéis voam até o coração. Toque no seu botão quando um anel chegar. No teclado, o botão da esquerda é A e o da direita, L.",
+        "Cada batida conta o quanto os dois toques ficaram perto um do outro e da batida. Toques juntos enchem o medidor mais rápido.",
+        "Em 30 segundos a máquina dá o veredito: nível de amor, quantas vezes ficaram em sintonia, melhor sequência e quem costuma tocar antes ou depois.",
+      ],
+      tips: [
+        "Olhem o mesmo anel, não o polegar do outro.",
+        "Comecem com Dança lenta e testem um ritmo mais rápido quando acharem a batida.",
+        "Contem a batida em voz alta juntos. Funciona melhor do que parece.",
+      ],
+      faq: [
+        ["Como funciona o Love Tester?", "Ele mede o ritmo, não os nomes. A cada batida os dois tocam, e quanto mais juntos e no tempo, maior a pontuação do amor."],
+        ["Dá para jogar em dois celulares?", "Sim. Escolham Online e mande o link para seu par. Os dois tocam em Pronto e a máquina conta a entrada ao mesmo tempo."],
+        ["Posso jogar sozinho?", "Escolha Com o Hops e ele toca o outro botão. Ele é bom, mas não é perfeito."],
+      ],
+    },
     thisorthat: {
       intro:
         "Jogue Isto ou Aquilo grátis online com seu par: escolha a carta de que mais gosta e adivinhe qual o outro escolheu. É um jeito leve e divertido de descobrir o quanto vocês se conhecem, ótimo entre os jogos para casais. Jogue em um só celular, juntos online por link ou experimente Os 5 de hoje, as mesmas cinco perguntas para todo mundo a cada dia. 100 perguntas em cinco pacotes: Dia a dia, Encontro, Viagens, Comida e Sonhos.",

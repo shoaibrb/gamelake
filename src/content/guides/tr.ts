@@ -355,6 +355,26 @@ const tr: GuideSet = {
         ["Partnerim çıkarsa ne olur?", "Resim kalır. Tek başına boyamaya devam edebilir ya da yeniden davet edebilirsin; yeni masa aynı resimle başlar."],
       ],
     },
+    lovetester: {
+      intro:
+        "Love Tester'ı ücretsiz oynayın: iki kişilik retro bir atari aşk makinesi. İsimlerinizden tahmin yürütmek yerine gerçek bir şeyi ölçer: aynı ritimde dokunabiliyor musunuz? Her birinizin bir düğmesi var; dokunuşlarınız ne kadar yakınsa ölçer o kadar ısınır, Buz gibi'den Ruh eşi'ne kadar. Tek telefonda ya da klavyede, Hops'la ya da iki telefonda bağlantıyla oynayın.",
+      howTo: [
+        "İsimlerinizi yazın, bir ritim seçin (Ağır dans, Pop aşkı ya da Hızlı buluşma) ve Makineyi çalıştır'a basın.",
+        "Geri sayımdan sonra halkalar kalbe doğru uçar. Halka kalbe ulaşınca düğmene dokun. Klavyede sol düğme A, sağ düğme L.",
+        "Her vuruş, iki dokunuşun birbirine ve ritme ne kadar yakın olduğunu puanlar. Birlikte dokunuşlar ölçeri en hızlı doldurur.",
+        "30 saniye sonra makine kararını verir: aşk seviyeniz, ne sıklıkla uyumlu olduğunuz, en iyi seriniz ve kimin erken ya da geç dokunduğu.",
+      ],
+      tips: [
+        "Birbirinizin parmağına değil, aynı halkaya bakın.",
+        "Ağır dans ile başlayın, ritmi bulunca daha hızlısını deneyin.",
+        "Vuruşu birlikte sesli sayın. Sandığınızdan iyi işe yarar.",
+      ],
+      faq: [
+        ["Love Tester nasıl çalışır?", "İsimleri değil zamanlamayı ölçer. Her vuruşta ikiniz de dokunursunuz; dokunuşlar birbirine ve ritme ne kadar yakınsa aşk puanı o kadar yüksek olur."],
+        ["İki telefonda oynayabilir miyiz?", "Evet. Çevrimiçi'yi seçin ve partnerinize bağlantıyı gönderin. İkiniz de Hazır'a basınca makine sizi aynı anda saydırır."],
+        ["Tek başıma oynayabilir miyim?", "Hops ile'yi seçin, diğer düğmeye Hops dokunur. Oldukça iyidir ama mükemmel değil."],
+      ],
+    },
     thisorthat: {
       intro:
         "Bu mu Şu mu oyununu partnerinle ücretsiz oyna: daha çok sevdiğin kartı seç, sonra partnerinin hangisini seçtiğini tahmin et. Birbirinizi ne kadar iyi tanıdığınızı öğrenmenin tatlı bir yolu ve çiftler için güzel bir oyun. Tek telefonda, bağlantıyla birlikte çevrimiçi oyna ya da her gün herkes için aynı beş soruluk Günün 5'ini dene. Beş pakette 100 soru: Günlük, Randevu, Seyahat, Yemek ve Hayaller.",

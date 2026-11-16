@@ -355,6 +355,26 @@ const pl: GuideSet = {
         ["Co się stanie, gdy druga osoba wyjdzie?", "Obraz zostaje. Możesz malować dalej sam albo zaprosić ją ponownie, a nowy stół zacznie od tego samego obrazu."],
       ],
     },
+    lovetester: {
+      intro:
+        "Zagraj za darmo w Love Tester: retro automat miłości dla dwojga. Zamiast zgadywać po imionach, sprawdza coś prawdziwego: czy potraficie stukać w tym samym rytmie. Każde ma swój przycisk; im bliżej siebie wypadną stuknięcia, tym goręcej na mierniku, od Lodowato do Bratnich dusz. Na jednym telefonie lub klawiaturze, z Hopsem jako partnerem albo na dwóch telefonach z linkiem.",
+      howTo: [
+        "Wpiszcie imiona, wybierzcie rytm (Wolny taniec, Popowe zauroczenie albo Szybka randka) i naciśnijcie Uruchom maszynę.",
+        "Po odliczaniu pierścienie lecą w stronę serca. Stuknij w swój przycisk, gdy pierścień do niego dotrze. Na klawiaturze lewy przycisk to A, prawy to L.",
+        "Każde uderzenie ocenia, jak blisko siebie i rytmu były wasze stuknięcia. Wspólne stuknięcia najszybciej napełniają miernik.",
+        "Po 30 sekundach maszyna ogłasza werdykt: poziom miłości, jak często byliście zgrani, najlepszą serię i kto stuka za wcześnie lub za późno.",
+      ],
+      tips: [
+        "Patrzcie na ten sam pierścień, nie na kciuk drugiej osoby.",
+        "Zacznijcie od Wolnego tańca, a gdy złapiecie rytm, spróbujcie szybszego.",
+        "Liczcie rytm razem na głos. Działa lepiej, niż myślicie.",
+      ],
+      faq: [
+        ["Jak działa Love Tester?", "Mierzy rytm, nie imiona. Przy każdym uderzeniu oboje stukacie, a im bliżej siebie i rytmu, tym wyższy wynik miłości."],
+        ["Czy możemy grać na dwóch telefonach?", "Tak. Wybierzcie Online i wyślij partnerowi link. Oboje naciskacie Gotowe, a maszyna odlicza wam start w tej samej chwili."],
+        ["Czy mogę grać sam?", "Wybierz Z Hopsem, a Hops zagra na drugim przycisku. Jest całkiem dobry, ale nie idealny."],
+      ],
+    },
     thisorthat: {
       intro:
         "Zagraj w Wolisz? online za darmo ze swoją drugą połówką: wybierz kartę, która bardziej ci się podoba, a potem zgadnij, co wybrała druga osoba. To łagodny sposób, żeby sprawdzić, jak dobrze się znacie. Gracie na jednym telefonie, razem online przez link albo w Codziennej piątce, czyli tych samych pięciu pytaniach dla wszystkich każdego dnia. W grze jest 100 pytań w pięciu zestawach: Codzienne, Randka, Podróże, Jedzenie i Marzenia.",

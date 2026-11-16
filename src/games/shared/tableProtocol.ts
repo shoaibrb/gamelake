@@ -188,6 +188,14 @@ export const TABLE_GAMES = {
       rounds: { values: ["10", "15", "20"], default: "10" },
     },
   },
+  // Love Tester: two people tap to the same beat on their own phones; the table only sets the start time
+  lovetester: {
+    kind: "turn",
+    seats: { min: 2, max: 2 },
+    turnS: 120,
+    friendsOnly: true,
+    options: { track: { values: ["slow", "pop", "speed"], default: "slow" } },
+  },
   // two people, invited by link; both answer at the same time, so the clock is relaxed
   thisorthat: {
     kind: "turn",

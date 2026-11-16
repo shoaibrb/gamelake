@@ -354,6 +354,26 @@ const it: GuideSet = {
         ["Cosa succede se il partner esce?", "Il quadro resta. Puoi continuare a dipingere da solo o invitarlo di nuovo, e il nuovo tavolo parte con lo stesso quadro."],
       ],
     },
+    lovetester: {
+      intro:
+        "Gioca gratis al Love Tester: una macchina dell'amore da sala giochi rétro per due. Invece di indovinare dai vostri nomi, misura qualcosa di vero: se riuscite a toccare a tempo insieme. Ognuno ha il suo pulsante; più i vostri tocchi cadono vicini, più si scalda il misuratore, da Gelido ad Anime gemelle. Su un telefono o una tastiera, con Hops come partner o su due telefoni con un link.",
+      howTo: [
+        "Scrivete i vostri nomi, scegliete un ritmo (Lento, Cotta pop o Speed date) e premete Accendi la macchina.",
+        "Dopo il conto alla rovescia, gli anelli volano verso il cuore. Tocca il tuo pulsante quando un anello lo raggiunge. Da tastiera, il pulsante sinistro è A e il destro L.",
+        "Ogni battito misura quanto i vostri tocchi erano vicini tra loro e al tempo. I tocchi insieme riempiono il misuratore più in fretta.",
+        "Dopo 30 secondi la macchina dà il verdetto: livello d'amore, quanto spesso eravate a tempo, serie migliore e chi tende ad anticipare o ritardare.",
+      ],
+      tips: [
+        "Guardate lo stesso anello, non il pollice dell'altro.",
+        "Iniziate con Lento, poi provate un ritmo più veloce quando avete trovato il tempo.",
+        "Contate il tempo ad alta voce insieme. Funziona meglio di quanto pensiate.",
+      ],
+      faq: [
+        ["Come funziona il Love Tester?", "Misura il tempo, non i nomi. A ogni battito toccate entrambi, e più i tocchi sono vicini tra loro e al tempo, più alto è il punteggio d'amore."],
+        ["Possiamo giocare su due telefoni?", "Sì. Scegliete Online e manda il link al partner. Premete entrambi Pronto e la macchina vi dà l'attacco nello stesso momento."],
+        ["Posso giocare da solo?", "Scegli Con Hops e Hops suona l'altro pulsante. È bravo, ma non perfetto."],
+      ],
+    },
     thisorthat: {
       intro:
         "Gioca a Meglio questo o quello? online gratis con il tuo partner: scegli la carta che ti piace di più, poi indovina quale ha scelto l’altro. È un modo leggero per scoprire quanto vi conoscete davvero. Gioca sullo stesso telefono, online insieme con un link, oppure prova i 5 del giorno: ogni giorno le stesse cinque domande per tutti. 100 domande in cinque pacchetti: Quotidiano, Serata romantica, Viaggi, Cibo e Sogni.",

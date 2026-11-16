@@ -355,6 +355,26 @@ const fr: GuideSet = {
         ["Que se passe-t-il si l'autre s'en va ?", "Le tableau reste. Vous pouvez continuer seul ou l'inviter à nouveau : la nouvelle table reprend le même tableau."],
       ],
     },
+    lovetester: {
+      intro:
+        "Jouez gratuitement au Love Tester : une machine à amour d'arcade rétro pour deux. Au lieu de deviner à partir de vos prénoms, elle teste quelque chose de vrai : savez-vous taper sur le même temps ? Chacun a son bouton ; plus vos tapes tombent ensemble, plus la jauge chauffe, de Glacial à Âmes sœurs. Sur un téléphone ou un clavier, avec Hops comme partenaire, ou sur deux téléphones avec un lien.",
+      howTo: [
+        "Entrez vos prénoms, choisissez un rythme (Slow, Coup de foudre pop ou Speed dating) et appuyez sur Lancer la machine.",
+        "Après le décompte, des anneaux filent vers le cœur. Tape ton bouton quand un anneau l'atteint. Au clavier, le bouton gauche est A et le droit L.",
+        "Chaque temps note l'écart entre vos deux tapes et avec le temps. Des tapes ensemble remplissent la jauge le plus vite.",
+        "Après 30 secondes, la machine rend son verdict : niveau d'amour, part de temps en rythme, meilleure série et qui tape plutôt en avance ou en retard.",
+      ],
+      tips: [
+        "Regardez le même anneau, pas le pouce de l'autre.",
+        "Commencez par le Slow, puis passez à plus rapide une fois le temps trouvé.",
+        "Comptez le temps à voix haute ensemble. Ça marche mieux qu'on ne croit.",
+      ],
+      faq: [
+        ["Comment marche le Love Tester ?", "Il mesure le rythme, pas les prénoms. À chaque temps vous tapez tous les deux ; plus vos tapes sont proches entre elles et du temps, plus le score d'amour monte."],
+        ["Peut-on jouer sur deux téléphones ?", "Oui. Choisissez En ligne et envoie le lien à l'autre. Vous appuyez tous les deux sur Prêt et la machine vous lance en même temps."],
+        ["Peut-on jouer seul ?", "Choisis Avec Hops et Hops joue l'autre bouton. Il se débrouille bien, sans être parfait."],
+      ],
+    },
     thisorthat: {
       intro:
         "Jouez à Ceci ou Cela gratuitement en ligne avec votre partenaire : choisissez la carte que vous préférez, puis devinez celle qu'il ou elle a choisie. C'est une façon douce de découvrir à quel point vous vous connaissez, et un chouette jeu pour couples. Jouez sur un seul téléphone, ensemble en ligne avec un lien, ou tentez Les 5 du jour, les mêmes cinq questions pour tout le monde chaque jour. 100 questions en cinq packs : Quotidien, Rendez-vous, Voyage, Cuisine et Rêves.",

@@ -51,6 +51,7 @@ import { morris } from "./morris";
 import { truco } from "./truco";
 import { cribbage } from "./cribbage";
 import { thisorthat } from "./thisorthat";
+import { lovetester } from "./lovetester";
 import { memory } from "./memory";
 import { pinochle } from "./pinochle";
 import { burraco } from "./burraco";
@@ -115,6 +116,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   truco,
   cribbage,
   thisorthat,
+  lovetester,
   ...couplePlugins,
   memory,
   pinochle,

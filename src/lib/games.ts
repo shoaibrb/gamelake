@@ -93,7 +93,8 @@ export type GameArt =
   | "firstdate"
   | "mostlikely"
   | "memories"
-  | "compatibility";
+  | "compatibility"
+  | "lovetester";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
@@ -152,6 +153,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "hopsketch",
   "xmasquiz",
   "bingo",
+  "lovetester",
   ...coupleIds,
 ]);
 
@@ -1581,6 +1583,24 @@ export const games: Game[] = [
       de: "Zeichnet zusammen ein Bild auf zwei Handys, live: Stift, Marker, Wachsmalstift, Regenbogen, Stempel und ein kostenloser Link.",
       it: "Disegnate un quadro insieme da due telefoni, dal vivo: penna, pennarello, pastello, arcobaleno, timbri e un link gratuito.",
       pl: "Rysujcie jeden obraz razem na dwóch telefonach, na żywo: pióro, marker, kredka, tęcza, stemple i darmowy link.",
+    },
+  },
+  {
+    id: "lovetester",
+    art: "lovetester",
+    category: "couples",
+    original: true,
+    name: { en: "Love Tester", es: "Test del amor", pt: "Teste do amor", tr: "Aşk Testi", fr: "Test d'amour", de: "Liebestest", it: "Test dell'amore", pl: "Test miłości" },
+    slug: { en: "love-tester", es: "test-del-amor", pt: "teste-do-amor", tr: "ask-testi", fr: "test-d-amour", de: "liebestest", it: "test-dell-amore", pl: "test-milosci" },
+    blurb: {
+      en: "A retro arcade love machine: tap to the beat together and see how hot the meter gets, from Ice cold to Soulmates.",
+      es: "Una máquina del amor de arcade retro: toquen al ritmo juntos y vean cuánto sube el medidor, de Frío polar a Almas gemelas.",
+      pt: "Uma máquina do amor de fliperama retrô: toquem juntos na batida e vejam o medidor esquentar, de Frio polar a Almas gêmeas.",
+      tr: "Retro bir atari aşk makinesi: birlikte ritme dokunun, ölçerin ne kadar ısındığını görün, Buz gibi'den Ruh eşi'ne.",
+      fr: "Une machine à amour d'arcade rétro : tapez ensemble en rythme et voyez la jauge chauffer, de Glacial à Âmes sœurs.",
+      de: "Eine Retro-Liebesmaschine aus der Spielhalle: Tippt gemeinsam im Takt und seht, wie heiß die Anzeige wird, von Eiskalt bis Seelenverwandt.",
+      it: "Una macchina dell'amore da sala giochi rétro: toccate a tempo insieme e guardate il misuratore scaldarsi, da Gelido ad Anime gemelle.",
+      pl: "Retro automat miłości: stukajcie razem w rytm i zobaczcie, jak gorąco robi się na mierniku, od Lodowato do Bratnich dusz.",
     },
   },
   ...coupleGames,

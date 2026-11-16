@@ -233,6 +233,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Scegli un tema e quante domande.", "Tocca una delle quattro risposte prima che scada il tempo: più veloce, più punti.", "Ogni risposta ha una curiosità natalizia."],
     pl: ["Wybierz zestaw i liczbę pytań.", "Dotknij jednej z czterech odpowiedzi, zanim skończy się czas: szybciej to więcej punktów.", "Każda odpowiedź ma świąteczną ciekawostkę."],
   },
+  lovetester: {
+    en: ["Each of you puts a thumb on your own pad.", "Tap when the ring reaches the heart, together.", "The closer your taps, the hotter the love meter."],
+    es: ["Cada uno pone el pulgar en su botón.", "Toquen a la vez cuando el anillo llegue al corazón.", "Cuanto más juntos, más sube el medidor del amor."],
+    pt: ["Cada um põe o polegar no seu botão.", "Toquem juntos quando o anel chegar ao coração.", "Quanto mais juntos, mais quente o medidor do amor."],
+    tr: ["Her biriniz başparmağını kendi düğmesine koysun.", "Halka kalbe ulaşınca birlikte dokunun.", "Dokunuşlar ne kadar yakınsa aşk ölçer o kadar ısınır."],
+    fr: ["Chacun pose un pouce sur son bouton.", "Tapez ensemble quand l'anneau touche le cœur.", "Plus vos tapes sont proches, plus la jauge d'amour chauffe."],
+    de: ["Jeder legt einen Daumen auf seine Taste.", "Tippt gemeinsam, wenn der Ring das Herz erreicht.", "Je näher eure Tipper, desto heißer die Liebesanzeige."],
+    it: ["Ognuno mette il pollice sul proprio pulsante.", "Toccate insieme quando l'anello arriva al cuore.", "Più i tocchi sono vicini, più si scalda il misuratore."],
+    pl: ["Każde kładzie kciuk na swoim przycisku.", "Stukajcie razem, gdy pierścień dotknie serca.", "Im bliżej siebie stuknięcia, tym goręcej na mierniku."],
+  },
   thisorthat: {
     en: ["Pick the card you like more. Only you see it.", "Then guess which card your partner picked.", "See your matches, your surprises and what to ask each other."],
     es: ["Elige la carta que más te guste. Solo tú la ves.", "Luego adivina cuál eligió tu pareja.", "Mira tus coincidencias, tus sorpresas y qué preguntarse."],

@@ -29,7 +29,7 @@ type Group = { id: "talk" | "quick" | "evening" | "active"; ids: string[] };
 /** The picks: games that are good with exactly two people and can be played online with a partner. */
 export const couplesGroups: Group[] = [
   { id: "talk", ids: ["compatibility", "thisorthat","wouldyourather","knowme","hottakes","neverhaveiever","redgreen","lovelanguage","mostlikely","truthordare","fallinlove","deepquestions","firstdate","datenight","flirty","longdistance","memories"] },
-  { id: "quick", ids: ["connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
+  { id: "quick", ids: ["lovetester", "connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
   { id: "evening", ids: ["drawtogether", "mancala", "backgammon", "cribbage", "chess", "ludo"] },
   { id: "active", ids: ["minigolf", "pingpong", "airhockey"] },
 ];

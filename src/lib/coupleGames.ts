@@ -2,6 +2,7 @@ import type { Locale } from "./i18n";
 import type { Game, GameArt } from "./games";
 import { DECKS, type CoupleId } from "@/games/couples/decks";
 import type { Scene } from "@/games/shared/scenes";
+import { ltStrings } from "@/games/lovetester/strings";
 
 /**
  * The couples question games (src/games/couples/decks) as entries for the site's registries, so adding a
@@ -37,7 +38,9 @@ export const coupleQuick: Record<string, Record<Locale, readonly [string, string
 
 /** Pack names for the online table's option pills, per language. */
 export function couplePackNames(locale: Locale): Record<string, string> {
-  const out: Record<string, string> = {};
+  const lt = ltStrings(locale);
+  // Love Tester's tracks ride along here (option "track", keys lt_<id>; lt_label names the option)
+  const out: Record<string, string> = { lt_label: lt.track, lt_slow: lt.tracks.slow, lt_pop: lt.tracks.pop, lt_speed: lt.tracks.speed };
   for (const d of DECKS) for (const p of d.packs) out[p.id] = p.name[locale];
   return out;
 }

@@ -1139,6 +1139,7 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
   if (key === "words") return value === "host" ? { pill: t.opt.words.host, about: t.opt.words.hostBody } : { pill: t.opt.words.table, about: t.opt.words.tableBody };
   if (key === "points") return { pill: value, about: t.opt.points.about(Number(value)) };
   if (key === "pack") return { pill: t.opt.pack.names[value] ?? value, about: "" };
+  if (key === "track") return { pill: t.opt.pack.names[`lt_${value}`] ?? value, about: "" };
   if (key === "rounds") return { pill: value, about: t.opt.rounds.about(Number(value)) };
   if (key === "holes") return { pill: value, about: t.opt.holes.about(Number(value)) };
   if (key === "course") return { pill: t.opt.course.names[value] ?? value, about: "" };
@@ -1155,7 +1156,7 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
 }
 /** An option's name ("Time", "Words"). */
 export const optionLabel = (t: OnlineStrings, key: string) =>
-  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "circuit" ? t.opt.circuit.label : key === "rules" ? t.opt.rules.label : key === "stage" ? t.opt.stage.label : key === "weapons" ? t.opt.weapons.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key === "style" ? t.opt.style.label : key === "pace" ? t.opt.pace.label : key === "theme" ? t.opt.theme.label : key;
+  key === "track" ? (t.opt.pack.names.lt_label ?? key) : key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "circuit" ? t.opt.circuit.label : key === "rules" ? t.opt.rules.label : key === "stage" ? t.opt.stage.label : key === "weapons" ? t.opt.weapons.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key === "style" ? t.opt.style.label : key === "pace" ? t.opt.pace.label : key === "theme" ? t.opt.theme.label : key;
 
 export function fmtTime(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));

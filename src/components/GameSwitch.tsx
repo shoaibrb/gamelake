@@ -82,6 +82,7 @@ const XmasQuiz = dynamic(() => import("@/games/xmasquiz/XmasQuiz").then((m) => m
 const ThisOrThat = dynamic(() => import("@/games/thisorthat/ThisOrThat").then((m) => m.ThisOrThat));
 const DrawTogether = dynamic(() => import("@/games/drawtogether/DrawTogether").then((m) => m.DrawTogether));
 const Hopsketch = dynamic(() => import("@/games/hopsketch/Hopsketch").then((m) => m.Hopsketch));
+const LoveTester = dynamic(() => import("@/games/lovetester/LoveTester").then((m) => m.LoveTester));
 const CoupleGame = dynamic(() => import("@/games/couples/CoupleGame").then((m) => m.CoupleGame));
 const ShutTheBox = dynamic(() => import("@/games/shutthebox/ShutTheBox").then((m) => m.ShutTheBox));
 const Golf = dynamic(() => import("@/games/golf/Golf").then((m) => m.Golf));
@@ -192,6 +193,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Memory locale={locale} />
       ) : deck ? (
         <CoupleGame id={id} locale={locale} />
+      ) : id === "lovetester" ? (
+        <LoveTester locale={locale} />
       ) : id === "thisorthat" ? (
         <ThisOrThat locale={locale} />
       ) : id === "drawtogether" ? (

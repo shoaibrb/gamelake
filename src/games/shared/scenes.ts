@@ -579,6 +579,14 @@ export const SCENES: Record<string, Scene> = {
       ["snow", 96, 94, 110, 20],
     ],
   },
+  lovetester: {
+    c: ["#4a0b1e", "#2c0614", "#16030b"],
+    blobs: [[50, -8, 360, "rgba(255, 45, 95, 0.18)"]],
+    marks: [
+      ["heart", 3, 4, 110, -10],
+      ["heart", 97, 96, 110, 170],
+    ],
+  },
   thisorthat: {
     c: ["#1d4d5e", "#143846", "#0e2733"],
     blobs: [[50, -8, 340, "rgba(255, 122, 162, 0.12)"]],

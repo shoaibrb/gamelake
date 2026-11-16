@@ -355,6 +355,26 @@ const de: GuideSet = {
         ["Was passiert, wenn mein Schatz den Tisch verlässt?", "Das Bild bleibt. Du kannst allein weitermalen oder wieder einladen, und der neue Tisch beginnt mit demselben Bild."],
       ],
     },
+    lovetester: {
+      intro:
+        "Spiel den Love Tester kostenlos online: eine Retro-Liebesmaschine aus der Spielhalle für zwei. Statt aus euren Namen zu raten, testet sie etwas Echtes: ob ihr im selben Takt tippen könnt. Jeder hat eine Daumentaste; je näher eure Tipper beieinander liegen, desto heißer die Anzeige, von Eiskalt bis Seelenverwandt. Auf einem Handy oder einer Tastatur, mit Hops als Partner oder auf zwei Handys per Link.",
+      howTo: [
+        "Gebt eure Namen ein, wählt einen Takt (Langsamer Tanz, Pop-Schwarm oder Speed-Date) und tippt auf Maschine starten.",
+        "Nach dem Einzählen fliegen Ringe auf das Herz zu. Tippe auf deine Taste, wenn ein Ring es erreicht. Auf der Tastatur ist links A und rechts L.",
+        "Jeder Schlag wertet, wie nah eure beiden Tipper beieinander und am Takt lagen. Gemeinsame Tipper füllen die Anzeige am schnellsten.",
+        "Nach 30 Sekunden gibt die Maschine ihr Urteil: euer Liebeslevel, wie oft ihr im Takt wart, eure beste Serie und wer eher zu früh oder zu spät tippt.",
+      ],
+      tips: [
+        "Schaut auf denselben Ring, nicht auf den Daumen des anderen.",
+        "Fangt mit Langsamer Tanz an und probiert einen schnelleren Takt, wenn ihr ihn gefunden habt.",
+        "Zählt den Takt gemeinsam laut mit. Das hilft mehr, als man denkt.",
+      ],
+      faq: [
+        ["Wie funktioniert der Love Tester?", "Er misst Timing, nicht Namen. Bei jedem Schlag tippt ihr beide, und je näher eure Tipper beieinander und am Takt liegen, desto höher euer Liebeswert."],
+        ["Können wir auf zwei Handys spielen?", "Ja. Wählt Online und schick deinem Schatz den Link. Ihr tippt beide auf Bereit, und die Maschine zählt euch gleichzeitig ein."],
+        ["Kann ich allein spielen?", "Wähle Mit Hops, dann spielt Hops die andere Taste. Er ist ziemlich gut, aber nicht perfekt."],
+      ],
+    },
     thisorthat: {
       intro:
         "Spiel Dies oder Das kostenlos online mit deinem Partner oder deiner Partnerin: Wähl die Karte, die dir besser gefällt, und rate, welche der andere gewählt hat. So findest du auf sanfte, lustige Art heraus, wie gut ihr euch kennt, ein schönes Spiel für Paare. Spiel an einem Handy, zusammen online per Link oder probier Die Tages-5, jeden Tag dieselben fünf Fragen für alle. 100 Fragen in fünf Paketen: Alltag, Date-Abend, Reisen, Essen und Träume.",
