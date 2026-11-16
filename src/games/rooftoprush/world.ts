@@ -2856,7 +2856,8 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   /** Dissolve while right in front of the chase camera (someone close behind you); never your own runner. */
   let fade = 0;
   // the motion-captured runner when its file has loaded (the procedural body below is the fallback)
-  const mc = makeMocapBody(r.color, (m) => fadeable(m));
+  const shoeOf = () => (r.id === w.you ? w.look.shoes : "#f4f4f4");
+  const mc = makeMocapBody(r.color, shoeOf(), (m) => fadeable(m));
   if (mc) {
     body.add(mc.object);
     const fadeU = (mc.mesh.material as THREE.Material).userData.fade ??= { value: 0 };
@@ -2930,7 +2931,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     update(dt, W) {
       const race = W.race;
       // online, a player's hoodie colour can arrive after the race was built: repaint
-      if (mc && paintKey() !== painted) { painted = paintKey(); mc.setHoodie(r.color); }
+      if (mc && paintKey() !== painted) { painted = paintKey(); mc.setHoodie(r.color); mc.setShoes(shoeOf()); }
       if (skinned && paintKey() !== painted) {
         painted = paintKey();
         const old = skinned.geometry;

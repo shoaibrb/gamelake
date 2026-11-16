@@ -36,6 +36,22 @@ export function loadMocap() {
       }
       clips.set(c.name, c);
     }
+    // mark the trainers (the lowest ~9% of the body in its rest pose) so they take the Shoes colour, not the hoodie's
+    g.scene.traverse((o) => {
+      const m = o as THREE.SkinnedMesh;
+      if (!m.isSkinnedMesh) return;
+      const pos = m.geometry.getAttribute("position");
+      m.geometry.computeBoundingBox();
+      const bb = m.geometry.boundingBox!, size = bb.getSize(new THREE.Vector3());
+      const ax = size.y >= size.x && size.y >= size.z ? 1 : size.z >= size.x ? 2 : 0;
+      const lo = bb.min.getComponent(ax), h = size.getComponent(ax);
+      const shoe = new Float32Array(pos.count);
+      for (let i = 0; i < pos.count; i++) {
+        const f = (pos.getComponent(i, ax) - lo) / h;
+        shoe[i] = f < 0.075 ? 1 : f < 0.1 ? (0.1 - f) / 0.025 : 0;
+      }
+      m.geometry.setAttribute("shoe", new THREE.BufferAttribute(shoe, 1));
+    });
     src = { scene: g.scene, clips };
   });
   loading.catch(() => { loading = null; });
@@ -49,7 +65,7 @@ const HOODIE_FRAG = `
     float sat = (mx - mn) / max(mx, 1e-3);
     // the purple of the hoodie and trainers, from deep shadow to lilac: blue clearly above green, some red in it
     float hood = smoothstep(0.12, 0.28, sat) * smoothstep(0.03, 0.08, c.b - c.g) * smoothstep(0.06, 0.18, c.r / max(c.b, 1e-3));
-    vec3 tint = hoodieCol * clamp(mx / 0.42, 0.25, 1.7);
+    vec3 tint = mix(hoodieCol, shoeCol, vShoe) * clamp(mx / 0.42, 0.25, 1.7);
     diffuseColor.rgb = mix(c, tint, hood * hoodieMix);
   }
 `;
@@ -62,6 +78,7 @@ export type MocapBody = {
   finished: () => boolean;
   update: (dt: number) => void;
   setHoodie: (hex: string) => void;
+  setShoes: (hex: string) => void;
   current: () => Clip | null;
 };
 
@@ -69,7 +86,7 @@ export type MocapBody = {
  * A runner's own copy: skeleton, mixer, material (hoodie colour in a uniform). `wrap` lets the world add its
  * own shader bits (the dither fade) to the material.
  */
-export function makeMocapBody(hoodie: string, wrap: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial): MocapBody | null {
+export function makeMocapBody(hoodie: string, shoes: string, wrap: (m: THREE.MeshStandardMaterial) => THREE.MeshStandardMaterial): MocapBody | null {
   if (!src) return null;
   const obj = cloneSkinned(src.scene);
   let mesh: THREE.SkinnedMesh | null = null;
@@ -77,12 +94,16 @@ export function makeMocapBody(hoodie: string, wrap: (m: THREE.MeshStandardMateri
   if (!mesh) return null;
   const m0 = (mesh as THREE.SkinnedMesh).material as THREE.MeshStandardMaterial;
   const mat = m0.clone();
-  const uCol = { value: new THREE.Color(hoodie) }, uMix = { value: 1 };
+  const uCol = { value: new THREE.Color(hoodie) }, uMix = { value: 1 }, uShoe = { value: new THREE.Color(shoes) };
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.hoodieCol = uCol;
     sh.uniforms.hoodieMix = uMix;
+    sh.uniforms.shoeCol = uShoe;
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute float shoe;\nvarying float vShoe;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvShoe = shoe;");
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nuniform vec3 hoodieCol;\nuniform float hoodieMix;")
+      .replace("#include <common>", "#include <common>\nuniform vec3 hoodieCol;\nuniform float hoodieMix;\nuniform vec3 shoeCol;\nvarying float vShoe;")
       .replace("#include <map_fragment>", "#include <map_fragment>" + HOODIE_FRAG);
   };
   mat.customProgramCacheKey = () => "mocapRunner";
@@ -146,5 +167,6 @@ export function makeMocapBody(hoodie: string, wrap: (m: THREE.MeshStandardMateri
       }
     },
     setHoodie(hex) { uCol.value.set(hex); },
+    setShoes(hex) { uShoe.value.set(hex); },
   };
 }
