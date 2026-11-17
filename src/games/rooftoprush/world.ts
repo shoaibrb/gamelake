@@ -2417,9 +2417,11 @@ export class World {
       if (this.built.has(i)) continue;
       if (i > maxSec + 1 && ahead++ > 0) break;
       const G = this.buildSection(c.sections[i]);
-      // a stretch built ahead of the runners: have its shaders compiled now, in the background where the browser can
-      // (it's still out of sight), rather than in the frame it first comes into view
-      if (this.warmed && G) this.renderer.compileAsync(G, this.camera, this.scene).catch(() => { /* not supported */ });
+      // a stretch built ahead of the runners: have its shaders compiled now (it's still out of sight), rather than in the
+      // frame it first comes into view. compile() starts the same programs compileAsync would (linking runs in the
+      // background where the browser can), without compileAsync's polling, which threw from a timer on materials that
+      // got no program ("reading 'isReady'")
+      if (this.warmed && G) this.renderer.compile(G, this.camera, this.scene);
     }
     for (const [i, G] of this.built) if (i < minSec - 1) { this.scene.remove(G); G.traverse((o) => { if (o.userData.merged) (o as THREE.Mesh).geometry.dispose(); }); this.built.delete(i); this.foot.delete(i - 6); }
     // coins and boxes picked up by the player disappear

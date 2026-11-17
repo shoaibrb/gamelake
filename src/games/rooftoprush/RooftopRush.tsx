@@ -7,7 +7,7 @@ import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicInten
 import { LOOKS, addCoins, buyOrWear, currentLook, item, owned, wallet, type Look, type LookKind } from "./looks";
 import { harbourMusic, rooftopMusic, rrSfx } from "./audio";
 import { loadRunnerModel } from "./model";
-import { loadMocap, type Char } from "./mocap";
+import { CHARS, loadMocap, type Char } from "./mocap";
 /**
  * The motion-captured runners. The boy is needed first (everyone falls back to him); the girl is fetched alongside and waited
  * for only if she's the one you play (until she's in, rivals who'd be her run as the boy). The old procedural runner
@@ -39,6 +39,53 @@ import type { Locale } from "@/lib/i18n";
 const COLORS = ["#c8f53b", "#ff6b2c", "#9b6dd6", "#1fd1c1", "#ff7aa8", "#ffd166", "#5b8def", "#ef476f"];
 const NAMES = ["You", "Maya", "Leo", "Ana", "Kai", "Zed", "Rio", "Ivy"];
 const POWER_COLOR: Record<Power, string> = { speed: "#ffd23a", shield: "#5fe3ff", sticky: "#5ed12f", ice: "#bfefff", double: "#ff7aa8", bread: "#e0a54f", balloon: "#3fb6ff" };
+/**
+ * The end card's portrait in the hoodie you ran in: the render's own hoodie colour (purple Rio, pink Nova) is swapped
+ * for yours the same way the 3D runner's shader does it (hue key from mocap's CHARS, shading kept). Done once per card.
+ */
+function usePortrait(char: "boy" | "girl" | null, hoodie: string | null) {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    setUrl(null);
+    if (!char || !hoodie) return;
+    let live = true;
+    const img = new Image();
+    img.onload = () => {
+      if (!live) return;
+      const c = document.createElement("canvas");
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const g = c.getContext("2d", { willReadFrequently: true });
+      if (!g) return;
+      g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height), px = d.data;
+      const key = CHARS[char];
+      const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      const srgb = (v: number) => { v = Math.min(1, Math.max(0, v)); return v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055; };
+      const ss = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      const hc = [1, 3, 5].map((i) => lin(parseInt(hoodie.slice(i, i + 2), 16) / 255));
+      for (let i = 0; i < px.length; i += 4) {
+        if (!px[i + 3]) continue;
+        const R = px[i] / 255, G = px[i + 1] / 255, B = px[i + 2] / 255;
+        const mx = Math.max(R, G, B), mn = Math.min(R, G, B), dd = mx - mn;
+        if (dd < 1e-4) continue;
+        let h = mx === R ? ((G - B) / dd) % 6 : mx === G ? (B - R) / dd + 2 : (R - G) / dd + 4;
+        h = (h < 0 ? h + 6 : h) / 6;
+        let dh = Math.abs(h - key.hue); dh = Math.min(dh, 1 - dh);
+        // a little deeper into the shadows than the shader (the inside of the hood is in the picture)
+        const k = ss(0.1, 0.22, dd / Math.max(mx, 1e-3)) * ss(0.08, 0.16, mx) * (1 - ss(key.width * 0.7, key.width, dh));
+        if (k <= 0) continue;
+        const f = Math.min(1.7, Math.max(0.25, Math.max(lin(R), lin(G), lin(B)) / key.ref));
+        for (let j = 0; j < 3; j++) px[i + j] = Math.round(srgb((1 - k) * lin(px[i + j] / 255) + k * hc[j] * f) * 255);
+      }
+      g.putImageData(d, 0, 0);
+      setUrl(c.toDataURL("image/webp"));
+    };
+    img.src = `/rooftop/char_${char}.webp`;
+    return () => { live = false; };
+  }, [char, hoodie]);
+  return url;
+}
+
 /** The pigeon flock's mark: on the chase bar, and beside a runner it caught. */
 function FlockMark({ size, caught = false }: { size: number; caught?: boolean }) {
   return caught ? (
@@ -67,7 +114,7 @@ function PowerIcon({ p, size = 30 }: { p: Power; size?: number }) {
 }
 
 /** What the end card shows beyond the HUD: XP, a new best, boosts, the duo and the race's set-up. */
-type EndInfo = { secs: number; won: boolean; gain: number | null; best: boolean; xp: number; boosts: number; mate: string | null; map: MapId; duos: boolean; n: number; char: "boy" | "girl" };
+type EndInfo = { hoodie: string; secs: number; won: boolean; gain: number | null; best: boolean; xp: number; boosts: number; mate: string | null; map: MapId; duos: boolean; n: number; char: "boy" | "girl" };
 const FONTS = "/fonts/rooftop.css";
 const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 /** "1st" → ["1", "st"]: the number big, the ending small (as in the approved HUD). */
@@ -327,7 +374,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
       let xp = 0;
       try { xp = loadProfile().xp; } catch { /* storage off */ }
       const mate = me.team >= 0 ? r.runners.find((x) => x !== me && x.team === me.team)?.name ?? null : null;
-      return { secs: me.out ? me.outAt : r.t, won, gain, best, xp, boosts: boosts.current, mate, map: r.course.harbour ? "harbour" : "day", duos: me.team >= 0, n: r.runners.length, char: currentLook().char === "c-girl" ? "girl" : "boy" };
+      return { hoodie: item(currentLook().hoodie).color, secs: me.out ? me.outAt : r.t, won, gain, best, xp, boosts: boosts.current, mate, map: r.course.harbour ? "harbour" : "day", duos: me.team >= 0, n: r.runners.length, char: currentLook().char === "c-girl" ? "girl" : "boy" };
     };
     if (phase === "count") boosts.current = 0;
     const sounds = (r: Race) => {
@@ -640,6 +687,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const meRow = hud?.board.find((b) => b.name === "You");
   if (hud && meRow && !standRows.includes(meRow)) standRows = [...standRows.slice(0, 4), meRow];
   const standRest = hud ? hud.board.filter((b) => !standRows.includes(b)) : [];
+  const portrait = usePortrait(end?.char ?? null, end?.hoodie ?? null);
   const shareRun = async () => {
     if (!hud || !end) return;
     const text = t.shareRun(t.ord(hud.place), hud.dist.toLocaleString(locale), t.maps[end.map]);
@@ -1030,7 +1078,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
             <span className={s.eChip}>{t.maps[end.map]} · {end.duos ? t.duos : t.solo} · {t.nRunners(end.n)}</span>
             <div className={s.eHero}>
               <div className={`${s.ePic} ${end.won ? s.ePicWon : ""}`}>
-                <div><img src={`/rooftop/char_${end.char}.webp`} alt={t.yourRunner(myRunner)} /></div>
+                <div><img src={portrait ?? `/rooftop/char_${end.char}.webp`} alt={t.yourRunner(myRunner)} /></div>
                 {end.won && <svg className={s.eCrown} width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><path d="M6 38 2 8l16 14L32 2l14 20L62 8l-4 30z" fill="#ffd23a" stroke="#c98a00" strokeWidth="2" strokeLinejoin="round" /><circle cx="32" cy="26" r="4" fill="#ff5c8a" /></svg>}
               </div>
               <div className={s.eHead}>
