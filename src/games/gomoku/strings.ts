@@ -23,10 +23,15 @@ type S = {
   onlineNote: string;
   play: string;
   menu: string;
+  /** Phones play upright (Shoaib, 18 Nov 2026, like Pool). */
+  turnTitle: string;
+  turnSub: string;
 };
 
 export const gomokuStrings: Record<Locale, S> = {
   en: {
+    turnTitle: "Turn your phone upright",
+    turnSub: "Gomoku plays upright, with the whole board on the screen.",
     you: "You",
     p1: "Player 1",
     p2: "Player 2",
@@ -56,6 +61,8 @@ export const gomokuStrings: Record<Locale, S> = {
     board: "Gomoku board",
   },
   es: {
+    turnTitle: "Pon el móvil en vertical",
+    turnSub: "El gomoku se juega en vertical, con todo el tablero en la pantalla.",
     you: "Tú",
     p1: "Jugador 1",
     p2: "Jugador 2",
@@ -85,6 +92,8 @@ export const gomokuStrings: Record<Locale, S> = {
     board: "Tablero de gomoku",
   },
   pt: {
+    turnTitle: "Deixe o celular em pé",
+    turnSub: "O gomoku é jogado na vertical, com o tabuleiro inteiro na tela.",
     you: "Você",
     p1: "Jogador 1",
     p2: "Jogador 2",
@@ -114,6 +123,8 @@ export const gomokuStrings: Record<Locale, S> = {
     board: "Tabuleiro de gomoku",
   },
   tr: {
+    turnTitle: "Telefonunu dik tut",
+    turnSub: "Gomoku dik oynanır; tahtanın tamamı ekranda görünür.",
     you: "Sen",
     p1: "1. oyuncu",
     p2: "2. oyuncu",
@@ -143,6 +154,8 @@ export const gomokuStrings: Record<Locale, S> = {
     board: "Gomoku tahtası",
   },
   fr: {
+    turnTitle: "Tenez votre téléphone droit",
+    turnSub: "Le gomoku se joue en portrait, avec tout le plateau à l'écran.",
     you: "Vous",
     p1: "Joueur 1",
     p2: "Joueur 2",
@@ -172,6 +185,8 @@ export const gomokuStrings: Record<Locale, S> = {
     board: "Plateau de gomoku",
   },
   de: {
+    turnTitle: "Halte dein Handy aufrecht",
+    turnSub: "Gomoku wird hochkant gespielt, mit dem ganzen Brett auf dem Bildschirm.",
     you: "Du",
     p1: "Spieler 1",
     p2: "Spieler 2",
@@ -201,6 +216,8 @@ export const gomokuStrings: Record<Locale, S> = {
     board: "Gomoku-Brett",
   },
   it: {
+    turnTitle: "Tieni il telefono in verticale",
+    turnSub: "Il gomoku si gioca in verticale, con tutto il tavoliere sullo schermo.",
     you: "Tu",
     p1: "Giocatore 1",
     p2: "Giocatore 2",
@@ -230,6 +247,8 @@ export const gomokuStrings: Record<Locale, S> = {
     board: "Tavoliere del gomoku",
   },
   pl: {
+    turnTitle: "Obróć telefon pionowo",
+    turnSub: "W gomoku grasz pionowo, z całą planszą na ekranie.",
     you: "Ty",
     p1: "Gracz 1",
     p2: "Gracz 2",
@@ -259,6 +278,8 @@ export const gomokuStrings: Record<Locale, S> = {
     board: "Plansza do gomoku",
   },
   nl: {
+    turnTitle: "Houd je telefoon rechtop",
+    turnSub: "Vijf op een rij speel je rechtop, met het hele bord op het scherm.",
     you: "Jij",
     p1: "Speler 1",
     p2: "Speler 2",
@@ -288,6 +309,8 @@ export const gomokuStrings: Record<Locale, S> = {
     board: "Gomokubord",
   },
   sv: {
+    turnTitle: "Håll mobilen upprätt",
+    turnSub: "Luffarschack spelas upprätt, med hela brädan på skärmen.",
     you: "Du",
     p1: "Spelare 1",
     p2: "Spelare 2",
@@ -317,6 +340,8 @@ export const gomokuStrings: Record<Locale, S> = {
     board: "Luffarschackbräde",
   },
   ja: {
+    turnTitle: "スマホを縦向きにしてください",
+    turnSub: "五目並べは縦画面で、盤全体を表示して遊びます。",
     you: "あなた",
     p1: "プレイヤー1",
     p2: "プレイヤー2",
