@@ -67,24 +67,45 @@ export async function countFiltered(db: D1Database, kind: string) {
 }
 
 type VisitBody = {
-  sid?: string; vid?: string | null; uid?: string; h?: number; staff?: number; src?: string; loc?: string; views?: number; act?: number;
+  sid?: string; c?: number; uid?: string; h?: number; staff?: number; src?: string; loc?: string; views?: number; act?: number;
   plays?: { seq: number; g: string; m: string; op: number; st: number; r: string; ag: number; act: number; at: number }[];
   acts?: { k: string; g: string }[];
 };
 
-/** Store one report from a page (idempotent: values are the page's running totals). */
-export async function recordVisit(db: D1Database, req: Request, country: string, b: VisitBody) {
+/**
+ * The browser id cookie: random, first-party, HttpOnly, sent only to /api/ (never with pages, games or pictures),
+ * kept 13 months and renewed on each visit. Set only when the page says it's allowed (`c`: no opt-in needed, or
+ * "yes" on the cookie banner, and no Global Privacy Control); otherwise deleted.
+ */
+export const VID_COOKIE = "gl_v";
+const VID_AGE = 395 * 86400;
+function cookieVid(req: Request): string | null {
+  const m = /(?:^|;\s*)gl_v=([0-9a-f]{16})(?:;|$)/.exec(req.headers.get("cookie") ?? "");
+  return m ? m[1] : null;
+}
+const vidCookie = (v: string, age: number) => `${VID_COOKIE}=${v}; Path=/api/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
+
+/** Store one report from a page (idempotent: values are the page's running totals). Returns a Set-Cookie header, if any. */
+export async function recordVisit(db: D1Database, req: Request, country: string, b: VisitBody): Promise<string | null> {
   const sid = hex(b.sid, 16);
-  if (!sid) return;
+  if (!sid) return null;
+  const had = cookieVid(req);
+  let vid: string | null = null;
+  let setCookie: string | null = null;
+  if (b.c) {
+    vid = had ?? [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
+    setCookie = vidCookie(vid, VID_AGE);
+  } else if (had) {
+    setCookie = vidCookie("", 0);
+  }
   const t = now();
   if (b.staff) {
     await db
       .prepare("INSERT INTO visits (sid, day, started_at, last_at, staff) VALUES (?, ?, ?, ?, 1) ON CONFLICT(sid) DO UPDATE SET staff = 1, last_at = excluded.last_at")
       .bind(sid, dayOf(t), t, t)
       .run();
-    return;
+    return setCookie;
   }
-  const vid = hex(b.vid, 16);
   const uid = typeof b.uid === "string" && /^[0-9a-f-]{36}$/.test(b.uid) ? b.uid : null;
   const ua = req.headers.get("user-agent") ?? "";
   const [os, , device] = deviceSummary(ua).split(", ");
@@ -136,6 +157,7 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
       ])
       .catch(() => {});
   }
+  return setCookie;
 }
 
 /* ------------------------------------------------------------------ admin */

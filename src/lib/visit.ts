@@ -10,8 +10,11 @@
  * load the page count as "no sign of a person". The owner, staff and test browsers send one flag and nothing
  * else (src/lib/consent.ts isIgnored).
  *
- * Return visits: a random browser id (localStorage `gl-vid`) only where no opt-in is needed or after "yes" on
- * the cookie banner, and never with Global Privacy Control. Signed-in players are counted by their account.
+ * Return visits: the server keeps a random browser id in a first-party cookie (`gl_v`, path /api/, 13 months,
+ * HttpOnly; server/insights.ts). The page only says whether that's allowed (`c`): where no opt-in is needed or
+ * after "yes" on the cookie banner, never with Global Privacy Control; otherwise the server deletes the cookie.
+ * A server-set cookie, unlike storage written by the page, isn't cut to 7 days by Safari. Signed-in players are
+ * counted by their account.
  */
 import { getConsent, globalPrivacyControl, isIgnored, mustAsk } from "./consent";
 
@@ -20,7 +23,7 @@ type Act = { k: string; g: string };
 
 let on = false;
 let sid = "";
-let vid: string | null = null;
+let allowed = false;
 let human = false;
 let staff = false;
 let views = 0;
@@ -85,7 +88,7 @@ function send(final = false) {
   if (!dirty && !changed.length && !acts.length && !final) return;
   const body = {
     sid,
-    vid,
+    c: allowed ? 1 : 0,
     uid: account(),
     h: human ? 1 : 0,
     src,
@@ -133,12 +136,22 @@ export function startVisit(loc: string) {
     send();
     return;
   }
-  void (async () => {
-    if (globalPrivacyControl() || getConsent() === "no") return;
-    if (getConsent() !== "yes" && (await mustAsk())) return;
-    vid = store("l", "gl-vid") || store("l", "gl-vid", rand(8));
-    dirty = true;
-  })();
+  // the old page-written id (17 Nov 2026 only) is no longer used
+  try {
+    localStorage.removeItem("gl-vid");
+  } catch {
+    /* storage blocked */
+  }
+  const check = async () => {
+    const ok = !globalPrivacyControl() && getConsent() !== "no" && (getConsent() === "yes" || !(await mustAsk()));
+    if (ok !== allowed) {
+      allowed = ok;
+      dirty = true;
+      send();
+    }
+  };
+  void check();
+  addEventListener("gl-consent-change", () => void check());
   for (const ev of ["pointerdown", "keydown", "scroll", "touchstart", "mousemove", "wheel"]) addEventListener(ev, touch, { passive: true, capture: true });
   setInterval(() => {
     if (document.visibilityState !== "visible" || Date.now() - lastInput > 60_000) return;

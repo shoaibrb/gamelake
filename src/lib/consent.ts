@@ -53,6 +53,12 @@ export function getConsent(): Consent {
 
 export function setConsent(value: "yes" | "no") {
   write(CONSENT_KEY, value);
+  // our own visit counter (src/lib/visit.ts) sets or deletes its browser-id cookie on its next report
+  try {
+    window.dispatchEvent(new Event("gl-consent-change"));
+  } catch {
+    /* not in a browser */
+  }
   if (value === "yes") loadAnalytics();
   else clearGoogleCookies();
 }

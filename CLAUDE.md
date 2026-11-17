@@ -626,8 +626,10 @@ POST `/api/visit` → `server/insights.ts` (tables `visits`, `rounds`, `visit_ac
 A visit = a tab session (`gl-sid` in sessionStorage). Nothing is sent until a real input (tap, key, scroll, mouse);
 staff/test browsers (`isIgnored`) send only a staff flag; data-centre networks are flagged by `cf.asOrganization`
 (`DC_ORG`); bot user agents are counted in `filtered`. Only `human = 1 AND dc = 0 AND staff = 0` visits count. A
-person is the account (`uid`), else the random browser id `gl-vid` (localStorage; only where no opt-in is needed or
-after "yes", never with GPC), else the visit. Rounds: opened (page open), started (first tap in `[data-player]`),
+person is the account (`uid`), else the random browser id in the first-party cookie `gl_v` (set by the server on
+`/api/visit`, path /api/ only, HttpOnly, 13 months rolling; only when the page sends `c: 1` = no opt-in needed or "yes",
+never with GPC; `c: 0` deletes it; Shoaib chose a cookie over page storage on 17 Nov because Safari cuts page-written
+storage to 7 days), else the visit. Rounds: opened (page open), started (first tap in `[data-player]`),
 finish (`afterGame` → `visitFinish`), quit (left mid-round), again (a round after a finished one), active seconds
 (tab visible + input in the last 60 s). Acts: share (navigator.share or copying a gamelake.com link), invite / quick /
 rematch / join (`useTable`). Admin API `insights?range=`, `people?q=`, `person?who=u:|v:|s:` (perm `overview`), UI in
@@ -635,6 +637,18 @@ rematch / join (`useTable`). Admin API `insights?range=`, `people?q=`, `person?w
 The older counters still run: `server/analytics.ts` (`/api/event` daily totals by page/kind/locale/device/country in
 `traffic`, salted daily/monthly visitor ids in `visitor_days`/`visitor_months`, `server/visitors.ts`), shown as
 admin "Older counts" and used by `/api/popular`. No cookies, no stored IPs anywhere.
+
+## In-game chat: privacy and moderation decisions (17 Nov 2026, chat not built yet)
+Decided with Shoaib before chat exists, so moderation works from day one without storing IPs:
+- Chatting needs an account (username): bans, mutes and reports attach to the account. Chat is for 13+ (the site's age line).
+- Ban evasion: a separate strictly-necessary security cookie (e.g. `gl_s`, random, HttpOnly, path /rt/ or /api/, set when
+  someone first opens chat; exempt from consent as it exists only to protect the service) plus a keyed hash of the IP
+  (HMAC with a secret Pages env var, not the rotating analytics salts) kept with a ban for at most 30 days. Never the raw IP;
+  the raw IP stays only in the 24-hour security records (`attempts`). The analytics cookie `gl_v` is never used for
+  moderation (it depends on consent).
+- Reports keep a snapshot of the reported messages (and a few around them) for staff review; ordinary chat stays
+  short-lived (frequentplay-style hourly deletion is fine). Word filter + report button + mute/ban in admin.
+- Privacy page and terms get a chat section (all 10 locales) when chat ships.
 
 ## Health (17 Nov 2026)
 `src/lib/errorLog.ts` (started by `ErrorLogger` in SiteShell, gamelake.com only) reports uncaught errors, failed

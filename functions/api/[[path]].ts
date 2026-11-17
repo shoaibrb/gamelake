@@ -754,8 +754,8 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         return json({ ok: true });
       }
       const b = await body<Parameters<typeof recordVisit>[3]>(req, 32768);
-      await recordVisit(db, req, countryOf(req), b as Parameters<typeof recordVisit>[3]);
-      return json({ ok: true });
+      const cookie = await recordVisit(db, req, countryOf(req), b as Parameters<typeof recordVisit>[3]);
+      return json({ ok: true }, 200, cookie ? { "set-cookie": cookie, "cache-control": "no-store" } : { "cache-control": "no-store" });
     }
 
     // ---- browser errors for the admin Health section (server/health.ts) ------------
