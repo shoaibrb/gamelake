@@ -133,6 +133,8 @@ export type MocapBody = {
   update: (dt: number, plant?: boolean) => void;
   setHoodie: (hex: string) => void;
   setShoes: (hex: string) => void;
+  /** Where the two hands are gripping right now (world space): the middle of the palms. */
+  grip: (out: THREE.Vector3) => THREE.Vector3;
   current: () => Clip | null;
   /** Which character this body actually is (a girl not loaded yet comes out as the boy). */
   char: Char;
@@ -186,7 +188,10 @@ export function makeMocapBody(hoodie: string, shoes: string, wrap: (m: THREE.Mes
     if (/(Left|Right)ToeBase$/.test(o.name)) feet.push([o, 0.0078]);
     else if (/(Left|Right)Foot$/.test(o.name)) feet.push([o, 0.0887]);
   });
-  const S = GAME_H / FILE_H, tmp = new THREE.Vector3();
+  const S = GAME_H / FILE_H, tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
+  // the palms: the hand bone and its index finger's root (the grip sits between them)
+  const palm: THREE.Object3D[] = [];
+  for (const n of ["LeftHand", "LeftHandIndex1", "RightHand", "RightHandIndex1"]) obj.traverse((o) => { if (o.name.endsWith(n) && !palm.includes(o) && new RegExp(n + "$").test(o.name)) palm.push(o); });
   let lift = 0;
   const acts = new Map<Clip, THREE.AnimationAction>();
   const act = (c: Clip) => {
@@ -252,6 +257,13 @@ export function makeMocapBody(hoodie: string, shoes: string, wrap: (m: THREE.Mes
       }
       lift += (want - lift) * Math.min(1, plant ? 1 : dt * 10);
       obj.position.y = lift;
+    },
+    grip(out) {
+      out.set(0, 0, 0);
+      if (!palm.length) return out;
+      holder.updateWorldMatrix(true, true);
+      for (const b of palm) out.add(tmp2.setFromMatrixPosition(b.matrixWorld));
+      return out.multiplyScalar(1 / palm.length);
     },
     setHoodie(hex) { uCol.value.set(hex); },
     setShoes(hex) { uShoe.value.set(hex); },

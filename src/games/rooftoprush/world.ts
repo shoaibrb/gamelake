@@ -5,7 +5,7 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, groundY, type Hazard, type Power, type Throw, type Tile } from "./engine";
+import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, groundY, zipAt, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, bandanaFor, coloredModel, runnerModel } from "./model";
 import { makeMocapBody, mocapReady, type Char, type Clip } from "./mocap";
@@ -1322,7 +1322,7 @@ export class World {
     // ziplines over the wide gaps: a steel mast on each roof, a cable per outer lane with a trolley handle
     for (const g of gaps) {
       if (!g.zip) continue;
-      const l = g.len ?? 4, ya = roofY(s, g.d), yb = ya + (g.rise ?? 0), H = 2.55;
+      const l = g.len ?? 4, ya = roofY(s, g.d), yb = ya + (g.rise ?? 0), H = ZIP_H;
       const steel = this.std("#3d434b", 0.5, 0.5), yel = this.std("#ffcf3a", 0.6);
       const cableM = this.mat("zipcable", () => new THREE.MeshStandardMaterial({ color: "#2a2d31", metalness: 0.7, roughness: 0.35 }));
       const rod = (a: THREE.Vector3, b: THREE.Vector3, r0: number, m: THREE.Material) => {
@@ -1346,9 +1346,7 @@ export class World {
       }
       for (const sx of [-1, 1]) {
         rod(new THREE.Vector3(sx * LANE_W, ya + H, -(g.d - 1.4)), new THREE.Vector3(sx * LANE_W, yb + H, -(g.d + l + 1.4)), 0.025, cableM);
-        // the trolley handle waiting at the start
-        this.box(G, 0.5, 0.06, 0.06, yel, sx * LANE_W, ya + H - 0.42, -(g.d - 0.6));
-        this.box(G, 0.05, 0.4, 0.05, steel, sx * LANE_W, ya + H - 0.2, -(g.d - 0.6));
+        // (each runner brings its own trolley along the cable: see makeRunnerMesh)
       }
     }
     // drainpipes up the face of a higher building you can climb (steps up to about 2 m)
@@ -3186,6 +3184,14 @@ export class World {
 }
 
 /** Where a runner is drawn: falling ones stay where they fell until they climb back up. */
+/** Zipline cables run this high over the roof (the gantries are built to it), and the trolley's bar hangs this far under the cable. */
+const ZIP_H = 2.55, BAR_DROP = 0.42;
+let trolleyM: { steel: THREE.MeshStandardMaterial; yel: THREE.MeshStandardMaterial; grip: THREE.MeshStandardMaterial } | null = null;
+const trolleyMats = () => trolleyM ??= {
+  steel: new THREE.MeshStandardMaterial({ color: "#3d434b", metalness: 0.6, roughness: 0.4 }),
+  yel: new THREE.MeshStandardMaterial({ color: "#ffcf3a", metalness: 0.2, roughness: 0.5 }),
+  grip: new THREE.MeshStandardMaterial({ color: "#1c1d21", roughness: 0.8 }),
+};
 export function drawPos(race: Race, r: Runner) {
   if (r.fall > 0 && r.fallFrom && 2.0 - r.fall < 1.0) return race.course.pos(r.fallFrom.sec, r.fallFrom.d, r.fallFrom.x);
   return race.course.pos(r.sec, r.d + (r.visD ?? 0), r.x + (r.visX ?? 0), r.straight);
@@ -3398,6 +3404,26 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   grabRing.rotation.x = Math.PI / 2;
   grabRing.position.y = 0.06;
   root.add(grabRing);
+  // the zipline trolley this runner rides: a pulley block on the cable, two straps and the handlebar the hands hold
+  // (the body is moved so the palms sit on the bar; Shoaib, 17 Nov 2026: hands holding thin air)
+  const trolley = new THREE.Group();
+  {
+    const m = trolleyMats();
+    const block = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.15, 0.3), m.yel); block.position.y = -0.02; trolley.add(block);
+    for (const z of [-0.1, 0.1]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.13, 14), m.steel); wh.rotation.z = Math.PI / 2; wh.position.set(0, 0.0, z); trolley.add(wh); }
+    for (const sx of [-1, 1]) {
+      const a = new THREE.Vector3(sx * 0.04, -0.08, 0), b = new THREE.Vector3(sx * 0.24, -BAR_DROP, 0);
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, a.distanceTo(b), 6), m.steel);
+      st.position.copy(a).add(b).multiplyScalar(0.5); st.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+      trolley.add(st);
+      const gripM = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.16, 10), m.grip); gripM.rotation.z = Math.PI / 2; gripM.position.set(sx * 0.17, -BAR_DROP, 0); trolley.add(gripM);
+    }
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.54, 10), m.yel); bar.rotation.z = Math.PI / 2; bar.position.y = -BAR_DROP; trolley.add(bar);
+    trolley.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; });
+  }
+  trolley.visible = false;
+  root.add(trolley);
+  const zipOff = new THREE.Vector3(), zipWant = new THREE.Vector3(), cableP = new THREE.Vector3(), gripP = new THREE.Vector3();
   let puffed = -1, kicked = -1;
   let phase = r.id * 0.7;
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; });
@@ -3742,7 +3768,9 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         const atLine = race.t <= 0.001, burst = race.t < 0.45 && !k;
         let c: Clip = "idle", sp = 1, once = false, from = 0, until = 1, restart = false;
         if (atLine) { c = "start"; sp = 0; once = true; }
-        else if (caught || r.mob > 0) c = "hit";
+        // (the "hit" clip ends in a boxer's guard that reads as holding a rifle: Shoaib, 17 Nov 2026. Caught by the flock or
+        // mobbed by pigeons = a stagger, swatting at the birds)
+        else if (caught || r.mob > 0) { c = "stumble"; sp = 0.9; }
         else if (r.trapped > 0) c = "push";
         else if (falling) c = "fall";
         else if (k === "down" && tAnim < dur) {
@@ -3759,7 +3787,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         else if (r.grabbing >= 0) c = "push";
         else if (r.grabbedBy >= 0) c = "stumble";
         else if ((k === "shoved" || k === "trip") && tAnim < 0.6) { c = "stumble"; once = true; sp = 1.3; restart = fresh; }
-        else if (k === "bumped" && tAnim < 0.45) { c = "hit"; once = true; restart = fresh; }
+        else if (k === "bumped" && tAnim < 0.45) { c = "stumble"; once = true; sp = 1.6; restart = fresh; }
         else if (sliding) { c = "slide"; once = true; from = 0.22; until = 0.6; restart = newSlide; }
         else if (r.y > 0.05) { c = "jump"; once = true; from = 0.3; sp = 0.9; restart = newJump; }
         else if (r.hold > 0 && !r.out) c = "idle";
@@ -3768,15 +3796,35 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         else { c = "run"; sp = Math.max(0.75, Math.min(1.5, r.speed / 11)) * (boosted ? 1.12 : 1); }
         // a one-shot clip that ran out while the state goes on: don't freeze on its last frame
         if (once && !restart && mc.current() === c && mc.finished() && c !== "getup" && c !== "slide") { c = "run"; once = false; sp = 1; }
-        mc.play(c, { speed: sp, once, from, until, restart, fade: c === "run" ? (mc.current() === "getup" ? 0.25 : 0.12) : c === "start" ? 0.05 : 0.18 });
-        const planted = !atLine && (c === "run" || c === "idle" || c === "start" || c === "stumble" || c === "hit" || c === "push" || c === "getup") && r.y <= 0.05 && !falling;
+        mc.play(c, { speed: sp, once, from, until, restart, fade: c === "run" ? (mc.current() === "getup" ? 0.25 : 0.12) : c === "start" || c === "hang" ? 0.05 : 0.18 });
+        const planted = !atLine && (c === "run" || c === "idle" || c === "start" || c === "stumble" || c === "push" || c === "getup") && r.y <= 0.05 && !falling;
         // far runners (small on screen) animate at half rate: every other frame with twice the step
         const far = r.id !== W.you && root.position.distanceToSquared(W.camera.position) > 28 * 28;
         mcAcc += dt;
         if (!far || (mcTick = !mcTick)) { mc.update(mcAcc, planted || (atLine && c === "start")); mcAcc = 0; }
         // lean into lane changes
         body.rotation.set(0, -ls * 0.18 * la, -ls * 0.3 * la);
-        body.position.y = 0;
+        // on a zipline: the trolley rides the cable over this runner and the body hangs so the palms are on its bar
+        const zg = race.zipping(r) ? zipAt(race.course.sections[r.sec], r.d) : undefined;
+        if (zg) {
+          const s = race.course.sections[r.sec], l = zg.len ?? 4, ya = roofY(s, zg.d), yb = ya + (zg.rise ?? 0);
+          const u = (r.d - (zg.d - 1.4)) / (l + 2.8);
+          const cp = race.course.pos(r.sec, r.d, Math.sign(r.lane) * LANE_W);
+          cableP.set(cp.x, ya + (yb - ya) * u + ZIP_H, cp.z);
+          root.worldToLocal(cableP);
+          trolley.position.copy(cableP);
+          trolley.rotation.set(Math.atan2(yb - ya, l + 2.8), 0, 0);
+          trolley.visible = true;
+          body.position.set(0, 0, 0);
+          root.worldToLocal(mc.grip(gripP));
+          zipWant.set(cableP.x - gripP.x, cableP.y - BAR_DROP - gripP.y, cableP.z - gripP.z);
+          zipOff.lerp(zipWant, zipOff.lengthSq() === 0 ? 1 : Math.min(1, dt * 18));
+        } else {
+          trolley.visible = false;
+          zipOff.multiplyScalar(Math.max(0, 1 - dt * 12));
+          if (zipOff.lengthSq() < 1e-6) zipOff.set(0, 0, 0);
+        }
+        body.position.copy(zipOff);
         return;
       }
       // the somersault turns more than once round: don't ease it, set it

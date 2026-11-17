@@ -774,7 +774,7 @@ Two characters (16 Nov 2026): the boy (`runner.glb`, purple key) and the girl (`
 `look.char`; online each seat's pick goes to the table with the look message (`ch` "b"/"g", `RoofMatch.ch`, snapshots carry `ch`, the world draws it from `World.chars`); Hops and older pages alternate by seat. The boy loads first, the girl alongside (waited for only if you play her);
 `checkChar` swaps a body when the wanted one is in. Speed-strip holes: the hole decal is hidden until the tile breaks (it used to sit
 under the shaking tile and flicker), the tile bursts into chunks (`chunks`) and dust; tiles and holes stay out of `freezeStatic`.
-Engine: no lane changes while knocked down (`hold`); an obstacle only hits you when your body is over its lane (`r.x`).
+Ziplines (17 Nov 2026, Shoaib: hands holding thin air): each runner carries its own trolley (pulley block, straps, handlebar `BAR_DROP` under the cable at `ZIP_H`) and while zipping the body is moved so the palms (`MocapBody.grip`) sit on the bar; the gantries no longer have a waiting handle. The `hit` clip is never used (it ends in a boxer's guard that looked like holding a rifle): caught/mobbed runners stagger (`stumble` looped), a bump is a short `stumble`. Engine: no lane changes while knocked down (`hold`); an obstacle only hits you when your body is over its lane (`r.x`).
 Phones (17 Nov 2026): the clips keep only bone rotations + the hips' position (the rest never change: 3× less mixer work), foot
 planting updates only the leg chains, runners farther than 28 m animate every other frame, and the hand-made pose maths
 (legIK, springs) is skipped for motion-captured bodies. Online snapshots are packed (`packRace`/`unpackRace`: runners as value lists
