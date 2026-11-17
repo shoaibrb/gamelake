@@ -607,7 +607,7 @@ measured off that model (`buildTable`; a ball whose centre is over a hole drops)
 Check with `/home/claude/tools/pool/fuzz/fuzz.ts` (no ball off the table) after any change.
 SEO (18 Nov 2026, Ahrefs via Chrome, Iftikhar profile; full list in the project doc gamelake-pool-seo; Shoaib: only terms of 1K+ are worth
 a guide): guides how-to-play-pool (8-ball rules; translated as de billard-regeln, tr bilardo-nasil-oynanir, pt como-jogar-sinuca,
-es reglas-bola-8, fr regles-billard-americain, pl bilard-zasady) and how-to-rack-pool-balls (en only, 6K). No ja guide yet (ビリヤード ルール
+es reglas-bola-8, fr regles-billard-americain, pl bilard-zasady) and how-to-rack-pool-balls (en only, 6K). Search titles/descriptions per locale in `gameSeo.pool` (src/lib/gameTitles.ts: en "Pool Game: Play 8-Ball Pool Online Free", each locale on its head term). Name stays "Pool" (Shoaib, 18 Nov). No ja guide yet (ビリヤード ルール
 3.4K KD0 is waiting for Japanese articles). Diagram kind `pool` (`PoolDiagram.tsx`: 100 × 50 table, `rack` order, triangle, kitchen,
 arrows, a circled pocket, `view: "rack"`). Cover: `burst` with `&hi=1` (higher camera, no dark room band) + `fx/fx.py` C at the contact
 point printed by shoot.py.

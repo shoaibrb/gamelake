@@ -632,6 +632,52 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "友だちとオンラインで海戦ゲーム。リンクを送って船を隠し、交代で砲撃しよう。カメのHopsとも対戦できます。スマホでもパソコンでも無料、アカウント不要。",
     },
   },
+  pool: {
+    en: {
+      title: "Pool Game: Play 8-Ball Pool Online Free",
+      description: "Play pool free online: 8-ball on a real 3D table with spin and true cushions. Beat Hops on three levels or play a friend online. No download.",
+    },
+    es: {
+      title: "Billar online gratis: juega al billar bola 8",
+      description: "Juega al billar gratis online: bola 8 en una mesa 3D real, con efecto y bandas de verdad. Gana a Hops en tres niveles o reta a un amigo. Sin descargas.",
+    },
+    pt: {
+      title: "Sinuca online grátis: jogo de sinuca bola 8",
+      description: "Jogue sinuca grátis online: bola 8 numa mesa 3D de verdade, com efeito e tabelas reais. Vença o Hops em três níveis ou desafie um amigo. Sem download.",
+    },
+    tr: {
+      title: "Bilardo Oyna: ücretsiz 8 top bilardo",
+      description: "Ücretsiz bilardo oyna: gerçek 3D masada 8 top, falso ve gerçek bantlarla. Hops'u üç seviyede yen ya da bir arkadaşınla online oyna. İndirme yok.",
+    },
+    fr: {
+      title: "Billard en ligne gratuit : billard américain",
+      description: "Jouez au billard américain gratuitement : le 8-ball sur une vraie table 3D, avec effets et bandes réalistes. Battez Hops ou défiez un ami en ligne.",
+    },
+    de: {
+      title: "Billard spielen: Pool Billard kostenlos online",
+      description: "Pool Billard kostenlos online spielen: 8-Ball auf einem echten 3D-Tisch mit Effet und echten Banden. Schlag Hops auf drei Stufen oder spiel online.",
+    },
+    it: {
+      title: "Biliardo online gratis: palla 8 in 3D",
+      description: "Gioca a biliardo gratis online: palla 8 su un vero tavolo 3D, con effetto e sponde reali. Batti Hops su tre livelli o sfida un amico online.",
+    },
+    pl: {
+      title: "Bilard online za darmo: gra w ósemkę",
+      description: "Graj w bilard za darmo online: ósemka na prawdziwym stole 3D, z podkręceniem i realnymi bandami. Pokonaj Hops na trzech poziomach lub zagraj online.",
+    },
+    nl: {
+      title: "Poolen online: gratis pool biljart spelen",
+      description: "Speel gratis pool online: 8-ball op een echte 3D-tafel, met effect en echte banden. Versla Hops op drie niveaus of speel online tegen een vriend.",
+    },
+    sv: {
+      title: "Biljard online gratis: spela 8-ball",
+      description: "Spela biljard gratis online: 8-ball på ett riktigt 3D-bord, med skruv och riktiga vallar. Slå Hops på tre nivåer eller möt en vän online.",
+    },
+    ja: {
+      title: "ビリヤード 無料ゲーム：8ボールをオンラインで",
+      description: "ビリヤード（8ボール）を無料で遊べます。回転もクッションもリアルな3Dテーブルで、Hopsと3段階で対戦、友だちとオンライン対戦もできます。",
+    },
+  },
   gomoku: {
     en: {
       title: "Gomoku: Play Five in a Row Free Online",
