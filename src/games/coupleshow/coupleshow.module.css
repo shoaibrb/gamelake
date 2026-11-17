@@ -44,13 +44,12 @@
   position: absolute;
   inset: 4px;
   border-radius: 10px;
-  /* the bulbs: dotted ring that twinkles */
+  /* the bulbs: a row of dots along each edge, twinkling (no mask: Safari drew the old masked ring as stray strips) */
   background:
-    radial-gradient(circle, #ffe9a8 0 4px, transparent 5px) 0 0 / 24px 100%,
-    radial-gradient(circle, #ffe9a8 0 4px, transparent 5px) 0 0 / 100% 24px;
-  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  padding: 8px;
+    radial-gradient(circle, #ffe9a8 0 3.5px, transparent 4.5px) left top / 22px 10px repeat-x,
+    radial-gradient(circle, #ffe9a8 0 3.5px, transparent 4.5px) left bottom / 22px 10px repeat-x,
+    radial-gradient(circle, #ffe9a8 0 3.5px, transparent 4.5px) left top / 10px 22px repeat-y,
+    radial-gradient(circle, #ffe9a8 0 3.5px, transparent 4.5px) right top / 10px 22px repeat-y;
   filter: drop-shadow(0 0 4px #ffc23c);
   animation: bulbs 1.2s steps(2) infinite;
 }
@@ -295,11 +294,12 @@
 }
 .names {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   width: 100%;
 }
 .nameBox {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -320,6 +320,8 @@
 }
 .nameBox input {
   min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
   padding: 8px 10px;
   border: 0;
   border-radius: 8px;
