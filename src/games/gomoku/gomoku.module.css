@@ -39,6 +39,20 @@
   align-items: center;
   gap: 8px;
   flex: none;
+  /* compact plates over the board on wide screens, never stretched across the whole frame (Shoaib, 18 Nov) */
+  width: min(100%, 580px);
+  margin-inline: auto;
+}
+.hud .plate {
+  max-width: 240px;
+}
+.hud .plate[data-side="0"] {
+  justify-self: end;
+  width: 100%;
+}
+.hud .plate[data-side="1"] {
+  justify-self: start;
+  width: 100%;
 }
 .plate {
   display: flex;
@@ -282,6 +296,9 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
+  /* the same width as the plates: one neat column over and under the board */
+  width: min(100%, 580px);
+  margin-inline: auto;
 }
 .barTeach {
   flex: 1 1 auto;
