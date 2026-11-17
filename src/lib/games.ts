@@ -107,7 +107,8 @@ export type GameArt =
   | "duet"
   | "fortune"
   | "coupleshow"
-  | "twotruths";
+  | "twotruths"
+  | "escaperoom";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
@@ -179,6 +180,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "fortune",
   "coupleshow",
   "twotruths",
+  "escaperoom",
   ...coupleIds,
 ]);
 
@@ -2020,6 +2022,26 @@ export const games: Game[] = [
       pl: "Klasyczna gra dla par i znajomych: napisz trzy rzeczy o sobie, dwie prawdziwe i jedno kłamstwo, i zobacz, kto je złapie. Na jednym telefonie albo online.",
       nl: "Het klassieke spel voor stellen en vrienden: schrijf drie dingen over jezelf, twee waar en één gelogen, en kijk wie de leugen vindt. Op één telefoon of online.",
       sv: "Klassikern för par och vänner: skriv tre saker om dig själv, två sanna och en lögn, och se vem som hittar den. På en telefon eller online.",
+    },
+  },
+  {
+    id: "escaperoom",
+    art: "escaperoom",
+    category: "puzzle",
+    original: true,
+    name: { en: "Online Escape Room", es: "Escape room online", pt: "Jogo de fuga", tr: "Kaçış Odası", fr: "Escape game en ligne", de: "Escape-Room-Spiel", it: "Escape room online", pl: "Escape room online", nl: "Online escape room", sv: "Escape room-spel" },
+    slug: { en: "online-escape-room", es: "escape-room-online", pt: "jogo-de-fuga", tr: "kacis-odasi", fr: "escape-game-en-ligne", de: "escape-room-spiel", it: "escape-room-online", pl: "escape-room-online", nl: "online-escape-room", sv: "escape-room-spel" },
+    blurb: {
+      en: "An escape room for two, played online: you're locked in the study, your friend in the workshop, and each of you holds the clues for the other's locks. Talk, pass things through the hatch, get out together.",
+      es: "Un escape room para dos, en línea: tú en el estudio, tu amigo en el taller, y cada uno tiene las pistas de los candados del otro. Hablad, pasaos cosas por la trampilla y salid juntos.",
+      pt: "Um jogo de fuga para dois, online: você no escritório, seu amigo na oficina, e cada um tem as pistas dos cadeados do outro. Conversem, passem coisas pela portinhola e saiam juntos.",
+      tr: "İki kişilik online kaçış odası: sen çalışma odasında, arkadaşın atölyede kilitli ve her biriniz diğerinin kilitlerinin ipuçlarını tutuyor. Konuşun, kapakçıktan eşya geçirin, birlikte çıkın.",
+      fr: "Un escape game à deux, en ligne : toi dans le bureau, ton ami dans l'atelier, et chacun détient les indices des cadenas de l'autre. Parlez-vous, passez-vous des objets par la trappe, sortez ensemble.",
+      de: "Ein Escape Room für zwei, online: Du sitzt im Arbeitszimmer fest, dein Freund in der Werkstatt, und jeder hat die Hinweise für die Schlösser des anderen. Redet, reicht Dinge durch die Klappe, kommt zusammen raus.",
+      it: "Un escape room per due, online: tu nello studio, il tuo amico nel laboratorio, e ognuno ha gli indizi per i lucchetti dell'altro. Parlate, passatevi oggetti dallo sportello e uscite insieme.",
+      pl: "Escape room dla dwojga, online: ty w gabinecie, twój przyjaciel w warsztacie, a każde z was ma wskazówki do kłódek drugiego. Rozmawiajcie, podawajcie rzeczy przez klapkę i wyjdźcie razem.",
+      nl: "Een escape room voor twee, online: jij zit opgesloten in de studeerkamer, je vriend in de werkplaats, en ieder heeft de aanwijzingen voor de sloten van de ander. Praat, geef dingen door het luikje en ontsnap samen.",
+      sv: "Ett escape room för två, online: du är inlåst i arbetsrummet, din vän i verkstaden, och var och en har ledtrådarna till den andras lås. Prata, skicka saker genom luckan och ta er ut tillsammans.",
     },
   },
   ...coupleGames,

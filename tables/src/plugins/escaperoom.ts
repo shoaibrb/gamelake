@@ -1,0 +1,38 @@
+import { input, newState, type ErState } from "../../../src/games/escaperoom/engine";
+import { CASES } from "../../../src/games/escaperoom/cases";
+import type { LivePlugin } from "./types";
+
+/**
+ * Escape room for two (src/games/escaperoom/engine.ts): two people, each locked in their own room, each holding the
+ * clues for the other's locks. The table keeps the shared state (what's open, who holds what, the hatch, the chat,
+ * hints) and checks every answer. It has no clock: it steps when a message comes in, saves, and sends everyone the
+ * state in the table view; an answer's right/wrong goes back to the one who tried it. Nobody wins: the pair escapes
+ * together, then either can start the case again ({k: "new"}).
+ */
+type S = ErState & { sv?: number };
+const caseId = (v: unknown) => (typeof v === "string" && CASES.some((c) => c.id === v) ? v : CASES[0].id);
+
+export const escaperoom: LivePlugin<S> = {
+  kind: "live",
+  hz: 0,
+  init: (_n, _rand, _round, now, ctx) => newState(caseId(ctx?.options?.case), now),
+  input: (s, seat, d, now) => {
+    const m = d as { k?: string; c?: unknown };
+    if (m && m.k === "new") {
+      Object.assign(s, newState(caseId(m.c ?? s.c), now), { v: s.v + 1 });
+      return null;
+    }
+    return input(s, seat, d, now);
+  },
+  tick: (s) => {
+    if (s.sv === s.v) return false;
+    s.sv = s.v;
+    return true;
+  },
+  snap: () => null,
+  result: () => null,
+  view: (s) => {
+    const { sv: _sv, ...rest } = s;
+    return rest;
+  },
+};

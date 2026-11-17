@@ -375,6 +375,26 @@ const tr: GuideSet = {
         ["İki telefonda oynayabilir miyiz?", "Evet. Çevrim içi'yi seçin, bir masa açın ve bağlantıyı partnerinize gönderin: herkes kendi telefonunda oynar."],
       ],
     },
+    escaperoom: {
+      intro:
+        "İki kişilik online kaçış odasını tarayıcında ücretsiz oyna: Saatçinin Evi. Sen çalışma odasında, arkadaşın yan taraftaki atölyede kilitli ve her oda diğerinin kilitlerinin ipuçlarını tutuyor. Saatlerini ona oku, o da kavanozlarını sana okusun, kapakçıktan bir dişli ve bir anahtar geçirin, çıkmak için kapı kollarını birlikte çevirin. Yaklaşık 20 dakika, indirme yok, her oda gerçek 3D.",
+      howTo: [
+        "Bir arkadaşla oyna'ya bas ve davet linkini gönder. Her birinize bir oda düşer: çalışma odası ya da atölye.",
+        "Oklarla dört duvar arasında dön, parlayan şeylere dokunarak yakından bak. Kilitler bu yakın görünümlerden açılır.",
+        "Senin ipuçların onun kilitlerini, onunkiler seninkileri açar; konuşun: konuşma borusuna yazın, hızlı mesaj gönderin ya da birbirinizi arayın.",
+        "Ortak duvardaki kapakçıktan eşya geçirin. İki kapı da açılınca kaçmak için kolları aynı anda çevirin.",
+      ],
+      tips: [
+        "Gördüğünü tam anlat: boyutlar, renkler, semboller ve sıralama önemli.",
+        "Takıldınız mı? Her kilidin dürtmeden cevaba kadar üç ipucu var. Her üç ipucu bir yıldız götürür.",
+        "Bir bilgisayar ve bir telefonla ya da aynı kanepede iki telefonla oynayın: herkesin kendi ekranı olmalı.",
+      ],
+      faq: [
+        ["İki kişilik online kaçış odası nasıl oynanır?", "Her oyuncu kendi odasını kendi cihazında açar. Bir odanın kilitlerinin ipuçları diğer odadadır; gördüklerinizi birbirinize anlatır, iki kapı da açılana kadar kapakçıktan eşya geçirirsiniz."],
+        ["Bu online kaçış odası ücretsiz mi?", "Evet. Ücretsiz, telefon ve bilgisayarda tarayıcıda çalışır, indirme ya da hesap gerekmez."],
+        ["Ne kadar sürer?", "Çoğu ikili Saatçinin Evi'nden 15-30 dakikada kaçar. Üç yıldız için 18 dakikanın altında ve az ipucuyla bitirin."],
+      ],
+    },
     twotruths: {
       intro:
         "İki Doğru Bir Yalan'ı online ve ücretsiz oyna: çiftler, arkadaşlar ve partiler için klasik tanışma oyunu. Kendin hakkında üç şey yaz, ikisi doğru biri yalan; diğerleri yalanı yakalamaya çalışsın. Fikir mi lazım? İkimiz'den Parti'ye beş paketten cümle başlangıçları için Bana fikir ver'e dokun. Tek telefonu dolaştırın ya da davet linkiyle herkes kendi telefonunda oynasın.",

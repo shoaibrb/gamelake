@@ -1,4 +1,4 @@
-import type { DuetDiagram, SeesawDiagram, TwoTruthsDiagram } from "@/content/articles/types";
+import type { DuetDiagram, EscapeDiagram, SeesawDiagram, TwoTruthsDiagram } from "@/content/articles/types";
 import { Arrow, Svg } from "./Diagram";
 
 /*
@@ -348,5 +348,196 @@ export function TwoTruths({ d, alt }: { d: TwoTruthsDiagram; alt: string }) {
         );
       })}
     </Svg>
+  );
+}
+
+/* ---------------- Escape room puzzles (the Clockmaker look) ---------------- */
+const ER = { bg0: "#16261d", bg1: "#08100c", paper: "#efe2c2", ink: "#1c140a", brass: "#d6a94e", brass2: "#b8862f", soft: "#bfb391", red: "#9b2c21", glow: "#ffd98a" };
+const ARR: Record<string, number> = { N: 0, E: 90, S: 180, W: 270 };
+const SYMS: Record<string, string> = { moon: "☾", star: "★", club: "♣", diamond: "♦" };
+function ErFrame({ W, H, title, alt, maxWidth, children }: { W: number; H: number; title?: string; alt: string; maxWidth?: number; children: React.ReactNode }) {
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={maxWidth ?? W}>
+      <defs>
+        <radialGradient id="er-bg" cx="50%" cy="0%" r="95%">
+          <stop offset="0" stopColor="#1d3326" />
+          <stop offset="0.6" stopColor={ER.bg0} />
+          <stop offset="1" stopColor={ER.bg1} />
+        </radialGradient>
+        <linearGradient id="er-brass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#e8c375" />
+          <stop offset="1" stopColor={ER.brass2} />
+        </linearGradient>
+      </defs>
+      <rect width={W} height={H} rx={18} fill="url(#er-bg)" />
+      {title && (
+        <text x={24} y={36} fontSize={14} fontWeight={800} letterSpacing="2.4" fill={ER.brass}>
+          {title.toUpperCase()}
+        </text>
+      )}
+      {children}
+    </Svg>
+  );
+}
+function ErArrow({ x, y, deg, s = 1, fill = ER.ink }: { x: number; y: number; deg: number; s?: number; fill?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${deg}) scale(${s})`}>
+      <path d="M0 -18 L12 -2 L4 -2 L4 16 L-4 16 L-4 -2 L-12 -2 Z" fill={fill} />
+    </g>
+  );
+}
+export function Escape({ d, alt }: { d: EscapeDiagram; alt: string }) {
+  const top = d.title ? 54 : 20;
+  if (d.view === "split") {
+    const W = 640;
+    const H = top + 250;
+    const [a, b] = d.labels ?? ["Room 1", "Room 2"];
+    const [clue, lock, hatch] = d.words ?? ["Clue", "Lock", "Hatch"];
+    const room = (x: number, label: string, clueY: number, lockY: number) => (
+      <g>
+        <rect x={x} y={top} width={270} height={226} rx={12} fill={ER.paper} />
+        <text x={x + 135} y={top + 30} textAnchor="middle" fontSize={20} fontWeight={700} fontFamily="Georgia, serif" fill={ER.ink}>
+          {label}
+        </text>
+        <rect x={x + 22} y={top + clueY} width={110} height={42} rx={8} fill="#fff8e6" stroke={ER.brass2} strokeWidth={2} />
+        <text x={x + 77} y={top + clueY + 27} textAnchor="middle" fontSize={15} fontWeight={800} fill={ER.ink}>
+          {clue}
+        </text>
+        <rect x={x + 140} y={top + lockY} width={110} height={42} rx={8} fill={ER.ink} />
+        <text x={x + 195} y={top + lockY + 27} textAnchor="middle" fontSize={15} fontWeight={800} fill={ER.glow}>
+          🔒 {lock}
+        </text>
+      </g>
+    );
+    return (
+      <ErFrame W={W} H={H} title={d.title} alt={alt} maxWidth={d.maxWidth}>
+        {room(24, a, 60, 140)}
+        {room(346, b, 140, 60)}
+        <rect x={300} y={top + 92} width={40} height={52} rx={6} fill="url(#er-brass)" />
+        <text x={320} y={top + 168} textAnchor="middle" fontSize={13} fontWeight={800} fill={ER.brass}>
+          {hatch}
+        </text>
+        <path d={`M ${24 + 132} ${top + 81} C 300 ${top + 40}, 430 ${top + 40}, ${346 + 140} ${top + 75}`} fill="none" stroke={ER.red} strokeWidth={3} strokeDasharray="7 6" />
+        <path d={`M ${346 + 22} ${top + 161} C 330 ${top + 216}, 230 ${top + 216}, ${24 + 250} ${top + 161}`} fill="none" stroke={ER.red} strokeWidth={3} strokeDasharray="7 6" />
+        <Arrow x1={470} y1={top + 66} x2={486} y2={top + 76} color={ER.red} />
+        <Arrow x1={290} y1={top + 175} x2={274} y2={top + 163} color={ER.red} />
+      </ErFrame>
+    );
+  }
+  if (d.view === "dials" || d.view === "order") {
+    const digits = (d.digits ?? "0000").split("");
+    const n = digits.length;
+    const W = 120 + n * 96;
+    const H = top + (d.view === "order" ? 190 : d.marks ? 200 : 160);
+    return (
+      <ErFrame W={W} H={H} title={d.title} alt={alt} maxWidth={d.maxWidth ?? 520}>
+        {digits.map((g, k) => {
+          const x = 60 + k * 96;
+          if (d.view === "order") {
+            const r = 46 - k * 9;
+            return (
+              <g key={k}>
+                <circle cx={x + 40} cy={top + 76} r={r + 6} fill="#6b4423" />
+                <circle cx={x + 40} cy={top + 76} r={r} fill={ER.paper} stroke={ER.brass} strokeWidth={3} />
+                <text x={x + 40} y={top + 76 + r * 0.32} textAnchor="middle" fontSize={r * 0.9} fontWeight={700} fontFamily="Georgia, serif" fill={ER.ink}>
+                  {g}
+                </text>
+                <text x={x + 40} y={top + 168} textAnchor="middle" fontSize={14} fontWeight={800} fill={ER.brass}>
+                  {k + 1}
+                </text>
+              </g>
+            );
+          }
+          const m = d.marks?.[k];
+          const y0 = top + (m ? 44 : 10);
+          return (
+            <g key={k}>
+              {m && (
+                <text x={x + 40} y={top + 32} textAnchor="middle" fontSize={30} fill={ER.glow}>
+                  {SYMS[m] ?? m}
+                </text>
+              )}
+              <rect x={x + 6} y={y0} width={68} height={130} rx={12} fill="url(#er-brass)" />
+              <rect x={x + 16} y={y0 + 34} width={48} height={62} rx={6} fill="#15110b" />
+              <text x={x + 40} y={y0 + 80} textAnchor="middle" fontSize={38} fontWeight={700} fontFamily="Georgia, serif" fill="#f6e2a8">
+                {g}
+              </text>
+              <path d={`M ${x + 30} ${y0 + 24} L ${x + 40} ${y0 + 12} L ${x + 50} ${y0 + 24} Z`} fill={ER.ink} opacity={0.6} />
+              <path d={`M ${x + 30} ${y0 + 106} L ${x + 40} ${y0 + 118} L ${x + 50} ${y0 + 106} Z`} fill={ER.ink} opacity={0.6} />
+            </g>
+          );
+        })}
+      </ErFrame>
+    );
+  }
+  if (d.view === "clock") {
+    const W = 300;
+    const H = top + 270;
+    const [h, m] = (d.time ?? "8:20").split(":").map(Number);
+    const cx = 150;
+    const cy = top + 130;
+    const ha = (((h % 12) + m / 60) * 30 * Math.PI) / 180;
+    const ma = (m * 6 * Math.PI) / 180;
+    const num = ["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
+    return (
+      <ErFrame W={W} H={H} title={d.title} alt={alt} maxWidth={d.maxWidth ?? 320}>
+        <circle cx={cx} cy={cy} r={118} fill="#6b4423" stroke={ER.brass} strokeWidth={5} />
+        <circle cx={cx} cy={cy} r={104} fill={ER.paper} />
+        {num.map((t, i) => {
+          const a = (i * 30 * Math.PI) / 180;
+          return (
+            <text key={i} x={cx + Math.sin(a) * 82} y={cy - Math.cos(a) * 82 + 7} textAnchor="middle" fontSize={18} fontWeight={700} fontFamily="Georgia, serif" fill={ER.ink}>
+              {t}
+            </text>
+          );
+        })}
+        <line x1={cx} y1={cy} x2={cx + Math.sin(ha) * 52} y2={cy - Math.cos(ha) * 52} stroke="#15110b" strokeWidth={8} strokeLinecap="round" />
+        <line x1={cx} y1={cy} x2={cx + Math.sin(ma) * 80} y2={cy - Math.cos(ma) * 80} stroke="#15110b" strokeWidth={4.5} strokeLinecap="round" />
+        <circle cx={cx} cy={cy} r={7} fill={ER.brass} />
+      </ErFrame>
+    );
+  }
+  if (d.view === "arrows") {
+    const seq = (d.seq ?? "NEESW").split("");
+    const W = 80 + seq.length * 76;
+    const H = top + 130;
+    return (
+      <ErFrame W={W} H={H} title={d.title} alt={alt} maxWidth={d.maxWidth ?? 520}>
+        {seq.map((c, k) => (
+          <g key={k}>
+            <rect x={40 + k * 76} y={top + 10} width={64} height={84} rx={10} fill={ER.paper} />
+            <ErArrow x={72 + k * 76} y={top + 52} deg={ARR[c] ?? 0} s={1.3} />
+            <text x={72 + k * 76} y={top + 116} textAnchor="middle" fontSize={14} fontWeight={800} fill={ER.brass}>
+              {d.words?.[k] ?? c}
+            </text>
+          </g>
+        ))}
+      </ErFrame>
+    );
+  }
+  // lamps over levers
+  const seq = (d.seq ?? "UDU").split("");
+  const W = 80 + seq.length * 110;
+  const H = top + 300;
+  return (
+    <ErFrame W={W} H={H} title={d.title} alt={alt} maxWidth={d.maxWidth ?? 420}>
+      {seq.map((c, k) => {
+        const x = 70 + k * 110;
+        const lit = c === "U";
+        return (
+          <g key={k}>
+            {lit && <circle cx={x + 25} cy={top + 46} r={38} fill={ER.glow} opacity={0.22} />}
+            <path d={`M ${x + 12} ${top + 70} Q ${x + 25} ${top + 10} ${x + 38} ${top + 70} Z`} fill={lit ? "#ffe3a3" : "#3a3a34"} stroke={ER.brass} strokeWidth={2} />
+            {lit && <ellipse cx={x + 25} cy={top + 52} rx={5} ry={10} fill="#ff9a3c" />}
+            <rect x={x + 6} y={top + 70} width={38} height={14} rx={4} fill="url(#er-brass)" />
+            <rect x={x + 10} y={top + 120} width={30} height={150} rx={8} fill="#1d1d1d" stroke="#3a3a34" strokeWidth={2} />
+            <circle cx={x + 25} cy={top + (lit ? 140 : 250)} r={17} fill="#a65f2a" stroke="#6b3a14" strokeWidth={3} />
+            <text x={x + 25} y={top + 295} textAnchor="middle" fontSize={14} fontWeight={800} fill={ER.brass}>
+              {d.words?.[k] ?? (lit ? "Up" : "Down")}
+            </text>
+          </g>
+        );
+      })}
+    </ErFrame>
   );
 }

@@ -375,6 +375,26 @@ const pl: GuideSet = {
         ["Czy możemy grać na dwóch telefonach?", "Tak. Wybierz Online, załóż stół i wyślij partnerowi link: każde gra na swoim telefonie."],
       ],
     },
+    escaperoom: {
+      intro:
+        "Zagraj za darmo w przeglądarce w escape room online dla dwojga: Dom zegarmistrza. Ty jesteś zamknięty w gabinecie, twój przyjaciel w warsztacie obok, a każdy pokój ma wskazówki do kłódek drugiego. Przeczytaj mu swoje zegary, niech on przeczyta ci swoje słoiki, podajcie sobie kółko zębate i klucz przez klapkę, a na koniec przekręćcie klamki razem. Około 20 minut, bez pobierania, każdy pokój w prawdziwym 3D.",
+      howTo: [
+        "Naciśnij Graj z przyjacielem i wyślij link z zaproszeniem. Każde z was dostaje pokój: gabinet albo warsztat.",
+        "Obracaj się między czterema ścianami strzałkami i dotykaj tego, co błyszczy, żeby zobaczyć z bliska. Kłódki otwierasz w tych widokach.",
+        "Twoje wskazówki otwierają jego kłódki, a jego twoje, więc rozmawiajcie: piszcie w tubie głosowej, wysyłajcie szybkie wiadomości albo zadzwońcie do siebie.",
+        "Podawajcie przedmioty przez klapkę w ścianie. Gdy oboje drzwi są otwarte, przekręćcie klamki w tej samej chwili, żeby uciec.",
+      ],
+      tips: [
+        "Opisuj dokładnie, co widzisz: liczą się rozmiary, kolory, symbole i kolejność.",
+        "Utknęliście? Każda kłódka ma trzy podpowiedzi, od szturchnięcia do odpowiedzi. Co trzy podpowiedzi tracicie gwiazdkę.",
+        "Grajcie na komputerze i telefonie albo na dwóch telefonach na jednej kanapie: każde potrzebuje własnego ekranu.",
+      ],
+      faq: [
+        ["Jak grać w escape room online we dwoje?", "Każdy gracz otwiera swój pokój na swoim urządzeniu. Wskazówki do kłódek jednego pokoju są w drugim, więc opisujecie sobie, co widzicie, i podajecie przedmioty przez klapkę, aż oboje drzwi się otworzą."],
+        ["Czy ten escape room online jest darmowy?", "Tak. Jest darmowy, działa w przeglądarce na telefonie i komputerze, bez pobierania i bez konta."],
+        ["Ile to trwa?", "Większość par ucieka z domu zegarmistrza w 15–30 minut. Skończcie w mniej niż 18 minut z niewieloma podpowiedziami, żeby zdobyć trzy gwiazdki."],
+      ],
+    },
     twotruths: {
       intro:
         "Zagraj za darmo online w Dwie prawdy i jedno kłamstwo: klasyczną grę na poznanie się dla par, znajomych i na imprezy. Napisz trzy rzeczy o sobie, dwie prawdziwe i jedno kłamstwo, a reszta spróbuje je złapać. Brak pomysłów? Dotknij Daj mi pomysł, by zobaczyć początki zdań z pięciu zestawów, od My dwoje po Impreza. Podawajcie sobie jeden telefon albo grajcie każde na swoim z linkiem zaproszenia.",

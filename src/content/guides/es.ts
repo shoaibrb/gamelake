@@ -375,6 +375,26 @@ const es: GuideSet = {
         ["¿Podemos jugar en dos móviles?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja: cada uno juega en su propio móvil."],
       ],
     },
+    escaperoom: {
+      intro:
+        "Juega gratis a un escape room online para dos en tu navegador: La casa del relojero. Tú estás encerrado en el estudio y tu amigo en el taller de al lado, y cada habitación guarda las pistas de los candados de la otra. Léele tus relojes, que te lea sus tarros, pasaos un engranaje y una llave por la trampilla y girad las manillas a la vez para salir. Unos 20 minutos, sin descargas, con cada habitación hecha en 3D real.",
+      howTo: [
+        "Pulsa Jugar con un amigo y envía el enlace de invitación. Cada uno tiene una habitación: el estudio o el taller.",
+        "Gira entre las cuatro paredes con las flechas y toca lo que brille para verlo de cerca. Los candados se abren desde esas vistas.",
+        "Tus pistas abren sus candados y las suyas los tuyos, así que hablad: escribid en el tubo acústico, mandad un mensaje rápido o llamaos.",
+        "Pasad objetos por la trampilla de la pared. Cuando las dos puertas estén abiertas, girad las manillas en el mismo momento para escapar.",
+      ],
+      tips: [
+        "Describe exactamente lo que ves: tamaños, colores, símbolos y el orden de las cosas importan.",
+        "¿Atascados? Cada candado tiene tres pistas, de un empujoncito a la solución. Cada tres pistas cuestan una estrella.",
+        "Jugad con un ordenador y un móvil, o con dos móviles en el mismo sofá: cada uno necesita su pantalla.",
+      ],
+      faq: [
+        ["¿Cómo se juega a un escape room online para dos?", "Cada jugador abre su habitación en su dispositivo. Las pistas de los candados de una habitación están en la otra, así que os contáis lo que veis y os pasáis objetos por una trampilla hasta abrir las dos puertas."],
+        ["¿Este escape room online es gratis?", "Sí. Es gratis, funciona en el navegador del móvil y del ordenador y no necesita descargas ni cuenta."],
+        ["¿Cuánto dura?", "La mayoría de las parejas escapan de La casa del relojero en 15 a 30 minutos. Termina en menos de 18 con pocas pistas para tres estrellas."],
+      ],
+    },
     twotruths: {
       intro:
         "Juega gratis a Dos verdades y una mentira online: el clásico para conocerse mejor, en pareja, con amigos o en una fiesta. Escribe tres cosas sobre ti, dos verdades y una mentira, y los demás intentan pillar la mentira. ¿Sin ideas? Toca Dame una idea para ver comienzos de frase de cinco packs, de Nosotros dos a Fiesta. Pasen un solo móvil o jueguen cada uno en el suyo con un enlace de invitación.",

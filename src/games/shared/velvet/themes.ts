@@ -302,6 +302,21 @@ export const VELVET: Record<string, VTheme> = {
     motif: "hearts",
     music: { key: 45, prog: [[0, "m9"], [8, "maj7"], [3, "maj7"], [10, "6"]], bpm: 78, comp: "bell", pad: true, lead: "hum", groove: "heart", minor: true, seed: 181 },
   },
+  // Escape room for two (The Clockmaker's House): candlelit walnut, brass and bottle green; a music box over ticking rims
+  escaperoom: {
+    arch: "candle",
+    bg: ["#16261d", "#0e1a14", "#08100c"],
+    glow: "rgba(232, 190, 110, 0.22)",
+    accent: "#d6a94e",
+    accentInk: "#1c140a",
+    accent2: "#7fb3a0",
+    ink: "#f2e6c9",
+    soft: "#bfb391",
+    card: "#efe2c2",
+    cardInk: "#1c140a",
+    motif: "sparks",
+    music: { key: 50, prog: [[0, "m7"], [8, "maj7"], [3, "maj7"], [10, "7"]], bpm: 72, comp: "box", lead: "bell", groove: "rim", minor: true, seed: 811 },
+  },
   twotruths: {
     arch: "film",
     bg: ["#2a2f4a", "#151827", "#0d0f1a"],

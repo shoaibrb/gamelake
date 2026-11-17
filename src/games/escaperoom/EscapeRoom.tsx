@@ -1,0 +1,802 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { GameShell } from "../shared/GameShell";
+import type { Mood } from "../shared/Mascot";
+import { Particles, type ParticlesHandle } from "../shared/Particles";
+import { loadProfile, recordGame, type Profile } from "../shared/profile";
+import { haptic, unlock } from "../shared/sfx";
+import { useEmbed } from "../shared/EmbedContext";
+import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
+import { CASES, type LockDef, type Spot, type View } from "./cases";
+import { caseOf, hintsUsed, open as isOpen, ready, starsOf, wrongTries, type ErReply, type ErState } from "./engine";
+import { erStrings } from "./strings";
+import e from "./escaperoom.module.css";
+
+/**
+ * Escape room for two (online, invite only). Each player sees their own room, rendered in Blender from CC0 models
+ * (public/escape/<case>/), turns between its walls and taps into close-ups. Locks open with clues from the other
+ * room, so the pair talks through the speaking tube and passes things through the hatch. The table keeps the state
+ * (src/games/escaperoom/engine.ts); this page draws the room, the locks and the cards.
+ */
+type Mode = "files" | "online";
+type Sheet = null | { k: "lock"; id: string } | { k: "hatch" } | { k: "chat" } | { k: "hints" } | { k: "note"; id: string } | { k: "final" };
+const SAVE = "gl-escape";
+const SEAT_COLORS = ["#e98aa8", "#7fb3d9"];
+const ARROW: Record<string, string> = { N: "↑", E: "→", S: "↓", W: "←" };
+const SYM: Record<string, string> = { moon: "☾", star: "★", club: "♣", diamond: "♦" };
+const COMPASS_LETTERS: Partial<Record<Locale, Record<string, string>>> = {
+  es: { N: "N", E: "E", S: "S", W: "O" },
+  pt: { N: "N", E: "L", S: "S", W: "O" },
+  fr: { N: "N", E: "E", S: "S", W: "O" },
+  it: { N: "N", E: "E", S: "S", W: "O" },
+  de: { N: "N", E: "O", S: "S", W: "W" },
+  nl: { N: "N", E: "O", S: "Z", W: "W" },
+  sv: { N: "N", E: "Ö", S: "S", W: "V" },
+  tr: { N: "K", E: "D", S: "G", W: "B" },
+  pl: { N: "N", E: "E", S: "S", W: "W" },
+};
+type Best = Record<string, { ms: number; stars: number }>;
+const readBest = (): Best => {
+  try {
+    return JSON.parse(localStorage.getItem(SAVE) || "{}") as Best;
+  } catch {
+    return {};
+  }
+};
+const fmt = (ms: number) => {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+};
+const visible = (sp: Spot | { when?: string; unless?: string }, flags: string[]) => (!sp.when || flags.includes(sp.when)) && (!sp.unless || !flags.includes(sp.unless));
+
+export function EscapeRoom({ locale }: { locale: Locale }) {
+  const x = erStrings(locale);
+  const o = onlineStrings[locale];
+  const vel = useVelvet("escaperoom");
+  const embedded = !!useEmbed();
+  const letters = COMPASS_LETTERS[locale] ?? { N: "N", E: "E", S: "S", W: "W" };
+  const [mode, setMode] = useState<Mode>("files");
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [mood, setMood] = useState<Mood>("happy");
+  const [quip, setQuip] = useState(x.tagline);
+  const say = (m: Mood, q: string) => {
+    setMood(m);
+    setQuip(q);
+  };
+  const particles = useRef<ParticlesHandle>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [best, setBest] = useState<Best>({});
+  useEffect(() => {
+    setProfile(loadProfile());
+    setBest(readBest());
+    if (!document.querySelector("link[data-er-fonts]")) {
+      const l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap";
+      l.dataset.erFonts = "1";
+      document.head.appendChild(l);
+    }
+  }, []);
+
+  /* ---------------- the table ---------------- */
+  const onReply = useRef<(d: ErReply) => void>(() => undefined);
+  const table = useTable({ game: "escaperoom", locale, onLive: (d) => onReply.current(d as ErReply) });
+  const online = mode === "online";
+  const round = useOnlineRound({ table, locale, game: "escaperoom", active: online, profile, setProfile: (p) => setProfile(p), setEnd: () => undefined, say, narrate: false, together: true });
+  const st = online ? (round.view?.g as ErState | undefined) : undefined;
+  const me = (round.view?.you ?? 0) as 0 | 1;
+  const other = (1 - me) as 0 | 1;
+  const c = st ? caseOf(st.c) : CASES[0];
+  const nameOf = (k: number) => round.nameOf(k) || (k === me ? x.you : x.partner);
+  const send = (d: unknown) => table.send({ t: "live", d });
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      setMode("online");
+      void table.join(code.toUpperCase());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /* ---------------- where I am ---------------- */
+  const myViews = useMemo(() => c.views.filter((v) => v.room === me), [c, me]);
+  const walls = useMemo(() => myViews.filter((v) => v.wall), [myViews]);
+  const [vid, setVid] = useState("");
+  useEffect(() => {
+    setVid(walls[0]?.id ?? "");
+  }, [walls]);
+  const view: View | undefined = myViews.find((v) => v.id === vid) ?? walls[0];
+  const flags = st?.f ?? [];
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const [held, setHeld] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ t: string; k: "ok" | "no" | "info"; n: number } | null>(null);
+  const toastN = useRef(0);
+  const flash = (t: string, k: "ok" | "no" | "info" = "info") => {
+    toastN.current++;
+    setToast({ t, k, n: toastN.current });
+  };
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(id);
+  }, [toast]);
+  const [shake, setShake] = useState(0);
+
+  // an answer came back
+  onReply.current = (d) => {
+    if (!d) return;
+    if (d.k === "yes") {
+      vel.sfx.match();
+      haptic(30);
+      flash(x.open, "ok");
+      setSheet(null);
+      setHeld(null);
+      say("happy", x.open);
+    } else if (d.k === "no") {
+      vel.sfx.miss();
+      haptic([20, 40, 20]);
+      setShake((n) => n + 1);
+      flash(x.wrong, "no");
+    }
+  };
+
+  // things arriving: through the hatch, over the speaking tube
+  const seenHatch = useRef<string>("");
+  const seenChat = useRef(0);
+  const [bubble, setBubble] = useState<{ t: string; n: number } | null>(null);
+  useEffect(() => {
+    if (!st) return;
+    const theirs = st.hatch.filter((h) => h.by === other).map((h) => h.i);
+    const key = theirs.join(",");
+    if (seenHatch.current && key !== seenHatch.current && theirs.length) {
+      const fresh = theirs.find((i) => !seenHatch.current.split(",").includes(i));
+      if (fresh) {
+        vel.sfx.reveal();
+        flash(x.arrived(x.itemNames[fresh] ?? fresh), "info");
+      }
+    }
+    seenHatch.current = key || "-";
+    const n = st.chat.length;
+    if (seenChat.current && n > seenChat.current) {
+      const m = st.chat[n - 1];
+      if (m.s === other) {
+        vel.sfx.tap();
+        setBubble({ t: "m" in m ? m.m : x.pings[m.p], n });
+      }
+    }
+    seenChat.current = n;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [st?.v]);
+  useEffect(() => {
+    if (!bubble) return;
+    const id = setTimeout(() => setBubble(null), 6500);
+    return () => clearTimeout(id);
+  }, [bubble]);
+
+  // the clock on the wall
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!st || st.done) return;
+    const id = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(id);
+  }, [st]);
+
+  // escaped: once per case run
+  const recorded = useRef(0);
+  useEffect(() => {
+    if (!st?.done || recorded.current === st.t0) return;
+    recorded.current = st.t0;
+    const ms = st.done - st.t0;
+    const stars = starsOf(st);
+    const b = readBest();
+    const prev = b[st.c];
+    if (!prev || ms < prev.ms || stars > prev.stars) {
+      b[st.c] = { ms: prev ? Math.min(ms, prev.ms) : ms, stars: Math.max(stars, prev?.stars ?? 0) };
+      try {
+        localStorage.setItem(SAVE, JSON.stringify(b));
+      } catch {
+        /* private mode */
+      }
+      setBest(b);
+    }
+    recordGame(profile ?? loadProfile(), { won: true, score: Math.max(100, 6000 - Math.floor(ms / 1000)), difficulty: "escaperoom-" + st.c, daily: null, practice: false });
+    setProfile(loadProfile());
+    particles.current?.fireworks();
+    vel.sfx.done();
+    say("win", x.escaped(fmt(ms)));
+    setSheet(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [st?.done]);
+
+  /* ---------------- acting ---------------- */
+  const lockOf = (id: string) => c.locks.find((l) => l.id === id) as LockDef;
+  const tapSpot = (sp: Spot) => {
+    unlock();
+    vel.sfx.pick();
+    if (sp.go) {
+      setVid(sp.go);
+      return;
+    }
+    if (sp.hatch) return setSheet({ k: "hatch" });
+    if (sp.note) return setSheet({ k: "note", id: sp.note });
+    if (sp.exit) return setSheet({ k: "final" });
+    if (sp.lock) {
+      const l = lockOf(sp.lock);
+      if (l.kind === "item") {
+        if (!held) return flash(x.needItem, "info");
+        send({ k: "use", i: held, on: l.id });
+        return;
+      }
+      setSheet({ k: "lock", id: l.id });
+    }
+  };
+  const turn = (d: 1 | -1) => {
+    if (!view?.wall) return;
+    const i = walls.findIndex((w) => w.id === view.id);
+    setVid(walls[(i + d + walls.length) % walls.length].id);
+    vel.sfx.next();
+  };
+
+  /* ---------------- pieces ---------------- */
+  const img = (name: string) => `/escape/${c.id}/${name}.webp`;
+  const scene = view && st && (
+    <div className={e.scene} key={view.id}>
+      <img className={e.pic} src={img(view.id)} alt={x.cases[c.id]?.rooms[me] ?? ""} draggable={false} />
+      {(() => {
+        // the last overlay whose flag is set (each one includes the ones before it)
+        const on = (view.layers ?? []).filter((L) => flags.includes(L.when));
+        const L = on[on.length - 1];
+        return L ? <img className={e.layer} src={img(L.img)} alt="" draggable={false} style={{ left: `${L.r[0]}%`, top: `${L.r[1]}%`, width: `${L.r[2]}%`, height: `${L.r[3]}%` }} /> : null;
+      })()}
+      {view.spots
+        .filter((sp) => visible(sp, flags))
+        .map((sp, k) => (
+          <button
+            key={k}
+            type="button"
+            className={`${e.spot} ${sp.lock && held && lockOf(sp.lock).kind === "item" ? e.spotHot : ""}`}
+            style={{ left: `${sp.r[0]}%`, top: `${sp.r[1]}%`, width: `${sp.r[2]}%`, height: `${sp.r[3]}%` }}
+            onClick={() => tapSpot(sp)}
+            data-spot={sp.go ?? sp.lock ?? (sp.hatch ? "hatch" : sp.exit ? "exit" : sp.note)}
+            aria-label={sp.lock ? x.lockNames[sp.lock] : sp.hatch ? x.hatch : sp.exit ? x.turnHandle : x.back}
+          >
+            <span className={e.glint} />
+          </button>
+        ))}
+      {view.wall ? (
+        <>
+          <button type="button" className={`${e.turn} ${e.turnL}`} onClick={() => turn(-1)} aria-label={x.turnLeft}>
+            ‹
+          </button>
+          <button type="button" className={`${e.turn} ${e.turnR}`} onClick={() => turn(1)} aria-label={x.turnRight}>
+            ›
+          </button>
+          <span className={e.dots} aria-hidden="true">
+            {walls.map((w) => (
+              <i key={w.id} className={w.id === view.id ? e.dotOn : ""} />
+            ))}
+          </span>
+        </>
+      ) : (
+        <button type="button" className={e.backBtn} onClick={() => setVid(view.back ?? walls[0].id)}>
+          ‹ {x.back}
+        </button>
+      )}
+      {bubble && (
+        <button type="button" className={e.bubble} key={bubble.n} onClick={() => setSheet({ k: "chat" })}>
+          <span className={e.av} style={{ background: SEAT_COLORS[other] }}>
+            {(nameOf(other).trim()[0] ?? "?").toUpperCase()}
+          </span>
+          <span>{bubble.t}</span>
+        </button>
+      )}
+      {toast && (
+        <span className={`${e.toast} ${toast.k === "ok" ? e.toastOk : toast.k === "no" ? e.toastNo : ""}`} key={toast.n} role="status">
+          {toast.t}
+        </span>
+      )}
+    </div>
+  );
+
+  const finalReady = !!st && c.final.needs.every((f) => flags.includes(f));
+  const hatchMine = st ? st.hatch.filter((h) => h.by === other) : [];
+  const inv = st ? st.inv[me] : [];
+  const bar = st && (
+    <div className={e.bottom}>
+      <div className={e.inv} aria-label={x.items}>
+        {Array.from({ length: 5 }, (_, k) => {
+          const it = inv[k];
+          return it ? (
+            <button key={k} type="button" className={`${e.slot} ${held === it ? e.slotOn : ""}`} onClick={() => setHeld(held === it ? null : it)} aria-pressed={held === it} title={x.itemNames[it]}>
+              <img src={`/escape/items/${it}.webp`} alt={x.itemNames[it] ?? it} />
+            </button>
+          ) : (
+            <span key={k} className={e.slot} />
+          );
+        })}
+      </div>
+      <p className={e.hint}>{held ? x.holding(x.itemNames[held] ?? held) : finalReady ? x.doorOpen : x.useHint}</p>
+      <div className={e.row}>
+        <button type="button" className={e.btn} onClick={() => setSheet({ k: "chat" })}>
+          {x.chat}
+        </button>
+        <button type="button" className={`${e.btn} ${e.btnAlt}`} onClick={() => setSheet({ k: "hatch" })}>
+          {x.hatch}
+          {hatchMine.length > 0 && <span className={e.badge}>{hatchMine.length}</span>}
+        </button>
+        <button type="button" className={`${e.btn} ${e.btnRound}`} onClick={() => setSheet({ k: "hints" })} aria-label={x.hints}>
+          ?
+        </button>
+      </div>
+    </div>
+  );
+
+  /* ---------------- sheets ---------------- */
+  const sheetBody = () => {
+    if (!st || !sheet) return null;
+    if (sheet.k === "lock") {
+      const l = lockOf(sheet.id);
+      return <LockPad key={l.id + shake} lock={l} x={x} letters={letters} onTry={(v) => send({ k: "try", l: l.id, v })} shake={shake} />;
+    }
+    if (sheet.k === "hatch") {
+      return (
+        <div className={e.col}>
+          <h3 className={e.h3}>{x.hatchTitle}</h3>
+          {st.hatch.length === 0 ? <p className={e.soft}>{x.hatchEmpty}</p> : null}
+          <div className={e.items}>
+            {st.hatch.map((h, k) => (
+              <div key={k} className={e.item}>
+                <img src={`/escape/items/${h.i}.webp`} alt="" />
+                <span>{x.itemNames[h.i]}</span>
+                {h.by === other ? (
+                  <button type="button" className={e.small} onClick={() => send({ k: "take", i: h.i })}>
+                    {x.take}
+                  </button>
+                ) : (
+                  <span className={e.soft}>→ {nameOf(other)}</span>
+                )}
+              </div>
+            ))}
+          </div>
+          {inv.length > 0 && (
+            <>
+              <span className={e.kick}>{x.items}</span>
+              <div className={e.items}>
+                {inv.map((it) => (
+                  <div key={it} className={e.item}>
+                    <img src={`/escape/items/${it}.webp`} alt="" />
+                    <span>{x.itemNames[it]}</span>
+                    <button
+                      type="button"
+                      className={e.small}
+                      disabled={st.hatch.length >= 4}
+                      onClick={() => {
+                        send({ k: "hatch", i: it });
+                        if (held === it) setHeld(null);
+                        flash(x.sent(x.itemNames[it] ?? it));
+                      }}
+                    >
+                      {x.putIn}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      );
+    }
+    if (sheet.k === "chat") return <Chat st={st} me={me} x={x} nameOf={nameOf} onSay={(m) => send({ k: "say", m })} onPing={(p) => send({ k: "ping", p })} />;
+    if (sheet.k === "hints") {
+      const mine = c.locks.filter((l) => l.room === me && !isOpen(st, l.id) && ready(st, l));
+      return (
+        <div className={e.col}>
+          <h3 className={e.h3}>{x.hintsTitle}</h3>
+          {mine.length === 0 && <p className={e.soft}>{x.hintsNone}</p>}
+          {mine.map((l) => {
+            const n = st.hints[l.id] ?? 0;
+            return (
+              <div key={l.id} className={e.hintCard}>
+                <strong>{x.lockNames[l.id]}</strong>
+                {(x.hintText[l.id] ?? []).slice(0, n).map((h, k) => (
+                  <p key={k}>
+                    <span className={e.kick}>{x.hintStep[k]}</span> {h}
+                  </p>
+                ))}
+                {n < 3 && (
+                  <button type="button" className={e.small} onClick={() => send({ k: "hint", l: l.id })}>
+                    {x.showHint} ({x.hintStep[n]})
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      );
+    }
+    if (sheet.k === "note" && sheet.id === "slide") {
+      const seq = lockOf("sdoor").answer.split("");
+      return (
+        <div className={e.col}>
+          <h3 className={e.h3}>{x.lockNames.scope}</h3>
+          <p className={e.soft}>{x.slideNote}</p>
+          <div className={e.lens}>
+            {seq.map((d, k) => (
+              <span key={k}>{ARROW[d]}</span>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    if (sheet.k === "final") {
+      const mineAt = st.pull[me];
+      const theirAt = st.pull[other];
+      const fresh = (t: number) => t && now - t < 5000;
+      return (
+        <div className={`${e.col} ${e.center}`}>
+          <h3 className={e.h3}>{x.finalTitle}</h3>
+          <p className={e.soft}>{finalReady ? x.finalBody : x.doorOpen}</p>
+          {fresh(theirAt) ? <p className={e.ok}>{x.partnerTurned(nameOf(other))}</p> : fresh(mineAt) ? <p className={e.soft}>{x.waitingFor(nameOf(other))}</p> : null}
+          <button
+            type="button"
+            className={e.go}
+            disabled={!finalReady}
+            onClick={() => {
+              send({ k: "pull" });
+              vel.sfx.reveal();
+              haptic(40);
+            }}
+          >
+            {x.turnHandle}
+          </button>
+        </div>
+      );
+    }
+    return null;
+  };
+
+  /* ---------------- cards ---------------- */
+  const files = (
+    <div className={e.files}>
+      <span className={e.kick}>{x.caseFiles}</span>
+      {CASES.map((cs) => {
+        const b = best[cs.id];
+        const s = x.cases[cs.id];
+        return (
+          <article key={cs.id} className={e.folder}>
+            <img className={e.folderPic} src="/covers/escaperoom.webp" alt={s?.rooms[0] ?? ""} />
+            <div className={e.folderBody}>
+              <span className={e.stamp}>No. 1</span>
+              <h2 className={e.h2}>{s?.name}</h2>
+              <p className={e.soft}>{s?.blurb}</p>
+              <p className={e.meta}>{x.meta(cs.par)}</p>
+              {b && <p className={e.best}>{x.best(fmt(b.ms), b.stars)}</p>}
+              <ol className={e.steps}>
+                {x.steps.map((t, k) => (
+                  <li key={k}>{t}</li>
+                ))}
+              </ol>
+              <button
+                type="button"
+                className={e.go}
+                onClick={() => {
+                  unlock();
+                  vel.sfx.pick();
+                  if (!onlineMode(table, embedded, "online", o.online).length) return flash(x.needOnline, "no");
+                  table.setProblem(null);
+                  setMode("online");
+                }}
+              >
+                {x.invite}
+              </button>
+            </div>
+          </article>
+        );
+      })}
+      {toast && !st && <p className={e.soft}>{toast.t}</p>}
+    </div>
+  );
+
+  const end = st?.done ? (
+    <div className={e.end}>
+      <span className={e.stamp}>{x.closed}</span>
+      <h2 className={e.h2}>{x.cases[c.id]?.name}</h2>
+      <p className={e.lead}>{x.escaped(fmt(st.done - st.t0))}</p>
+      <div className={e.stars} aria-label={`${starsOf(st)} / 3`}>
+        {[0, 1, 2].map((k) => (
+          <span key={k} className={k < starsOf(st) ? e.starOn : ""}>
+            ★
+          </span>
+        ))}
+      </div>
+      <div className={e.pair}>
+        {[0, 1].map((k) => (
+          <span key={k} className={e.who}>
+            <span className={e.av} style={{ background: SEAT_COLORS[k] }}>
+              {(nameOf(k).trim()[0] ?? "?").toUpperCase()}
+            </span>
+            {nameOf(k)}
+            <small>{x.cases[c.id]?.rooms[k]}</small>
+          </span>
+        ))}
+      </div>
+      <dl className={e.stats}>
+        <div>
+          <dt>{x.statTime}</dt>
+          <dd>{fmt(st.done - st.t0)}</dd>
+        </div>
+        <div>
+          <dt>{x.statHints}</dt>
+          <dd>{hintsUsed(st)}</dd>
+        </div>
+        <div>
+          <dt>{x.statTries}</dt>
+          <dd>{wrongTries(st)}</dd>
+        </div>
+      </dl>
+      <div className={e.row}>
+        <button type="button" className={e.go} onClick={() => send({ k: "new", c: st.c })}>
+          {x.again}
+        </button>
+        <button
+          type="button"
+          className={`${e.btn} ${e.btnAlt}`}
+          onClick={() => {
+            const text = x.shareText(fmt(st.done - st.t0));
+            if (navigator.share) void navigator.share({ text, url: location.href.split("?")[0] }).catch(() => undefined);
+            else void navigator.clipboard?.writeText(`${text} ${location.href.split("?")[0]}`);
+          }}
+        >
+          {x.share}
+        </button>
+      </div>
+    </div>
+  ) : null;
+
+  const top = st && (
+    <div className={e.top}>
+      <span className={e.timer}>{fmt((st.done || now) - st.t0)}</span>
+      <span className={e.room}>
+        <small>{x.youAreIn}</small>
+        <strong>{x.cases[c.id]?.rooms[me]}</strong>
+      </span>
+      <span className={e.partner} title={x.partnerIn(nameOf(other), x.cases[c.id]?.rooms[other] ?? "")}>
+        <span className={e.av} style={{ background: SEAT_COLORS[other] }}>
+          {(nameOf(other).trim()[0] ?? "?").toUpperCase()}
+          <span className={e.dot} />
+        </span>
+      </span>
+    </div>
+  );
+
+  const playing = online && st && !st.done;
+  return (
+    <GameShell
+      locale={locale}
+      scene="escaperoom"
+      modes={[{ id: "files", label: x.caseFiles }, ...(onlineMode(table, embedded, "online", o.online) as { id: string; label: string }[])]}
+      mode={mode}
+      onMode={(m) => {
+        if (online && m !== "online") table.leave();
+        if (m === "online") table.setProblem(null);
+        setMode(m as Mode);
+        setSheet(null);
+        setHeld(null);
+      }}
+      stats={<span className={e.stat}>{st ? fmt((st.done || now) - st.t0) : x.title}</span>}
+      mood={mood}
+      quip={quip}
+      profile={profile}
+      onProfile={setProfile}
+      stageRef={stage}
+      end={null}
+      help={x.tagline}
+      teach={null}
+      together
+      edge
+      noCoach
+      look={vel.look}
+      lookStyle={vel.style}
+      overlay={online && !st ? <OnlineOverlay table={table} locale={locale} game="escaperoom" intro={x.steps[0]} look={velvetCss.online} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={SEAT_COLORS} showTurn={false} /> : undefined}
+    >
+      <div className={e.root} ref={stage}>
+        {playing ? (
+          <div className={e.play}>
+            {top}
+            {scene}
+            {bar}
+            {finalReady && sheet?.k !== "final" && (
+              <button type="button" className={e.finalBar} onClick={() => setSheet({ k: "final" })}>
+                {x.finalTitle} · {x.turnHandle}
+              </button>
+            )}
+          </div>
+        ) : st?.done && online ? (
+          end
+        ) : (
+          files
+        )}
+        {playing && sheet && (
+          <div className={e.sheetWrap} onClick={() => setSheet(null)}>
+            <div className={e.sheet} onClick={(ev) => ev.stopPropagation()} role="dialog" aria-modal="true">
+              <button type="button" className={e.close} onClick={() => setSheet(null)} aria-label={x.back}>
+                ×
+              </button>
+              {sheetBody()}
+            </div>
+          </div>
+        )}
+      </div>
+      <Particles ref={particles} />
+    </GameShell>
+  );
+}
+
+/* ---------------- a lock ---------------- */
+function LockPad({ lock, x, letters, onTry, shake }: { lock: LockDef; x: ReturnType<typeof erStrings>; letters: Record<string, string>; onTry: (v: string) => void; shake: number }) {
+  const len = lock.answer.replace(":", "").length;
+  const [dig, setDig] = useState<number[]>(() => Array(lock.kind === "digits" || lock.kind === "symbols" ? len : 0).fill(0));
+  const [hh, setHh] = useState(12);
+  const [mm, setMm] = useState(0);
+  const [seq, setSeq] = useState<string[]>([]);
+  const [lev, setLev] = useState<boolean[]>(() => Array(lock.kind === "levers" ? len : 0).fill(false));
+  const spin = (k: number, d: number) => setDig(dig.map((v, i) => (i === k ? (v + d + 10) % 10 : v)));
+  let body: React.ReactNode = null;
+  let value = "";
+  if (lock.kind === "digits" || lock.kind === "symbols") {
+    value = dig.join("");
+    body = (
+      <div className={e.dials}>
+        {dig.map((v, k) => (
+          <div key={k} className={e.dial}>
+            {lock.kind === "symbols" && <span className={e.mark}>{SYM[lock.marks?.[k] ?? ""] ?? ""}</span>}
+            <button type="button" onClick={() => spin(k, 1)} aria-label="+1">
+              ▲
+            </button>
+            <span className={e.digit}>{v}</span>
+            <button type="button" onClick={() => spin(k, -1)} aria-label="−1">
+              ▼
+            </button>
+          </div>
+        ))}
+      </div>
+    );
+  } else if (lock.kind === "clock") {
+    value = `${hh}:${String(mm).padStart(2, "0")}`;
+    const ha = ((hh % 12) + mm / 60) * 30;
+    const ma = mm * 6;
+    body = (
+      <div className={e.clockWrap}>
+        <svg viewBox="-110 -110 220 220" className={e.clock} aria-label={value}>
+          <circle r="104" className={e.clockRim} />
+          <circle r="94" className={e.clockFace} />
+          {Array.from({ length: 12 }, (_, i) => {
+            const a = (i * 30 * Math.PI) / 180;
+            return (
+              <text key={i} x={Math.sin(a) * 74} y={-Math.cos(a) * 74 + 7} textAnchor="middle" className={e.clockNum}>
+                {["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"][i]}
+              </text>
+            );
+          })}
+          <line x1="0" y1="0" x2={Math.sin((ha * Math.PI) / 180) * 46} y2={-Math.cos((ha * Math.PI) / 180) * 46} className={e.handH} />
+          <line x1="0" y1="0" x2={Math.sin((ma * Math.PI) / 180) * 72} y2={-Math.cos((ma * Math.PI) / 180) * 72} className={e.handM} />
+          <circle r="6" className={e.pin} />
+        </svg>
+        <div className={e.clockBtns}>
+          <span>
+            <button type="button" onClick={() => setHh(((hh + 10) % 12) + 1)} aria-label="−1 h">
+              −
+            </button>
+            <b>h</b>
+            <button type="button" onClick={() => setHh((hh % 12) + 1)} aria-label="+1 h">
+              +
+            </button>
+          </span>
+          <span>
+            <button type="button" onClick={() => setMm((mm + 55) % 60)} aria-label="−5 min">
+              −
+            </button>
+            <b>min</b>
+            <button type="button" onClick={() => setMm((mm + 5) % 60)} aria-label="+5 min">
+              +
+            </button>
+          </span>
+        </div>
+      </div>
+    );
+  } else if (lock.kind === "compass") {
+    value = seq.join("");
+    body = (
+      <div className={e.compass}>
+        <div className={e.seq}>
+          {Array.from({ length: len }, (_, k) => (
+            <span key={k}>{seq[k] ? ARROW[seq[k]] : "·"}</span>
+          ))}
+        </div>
+        <div className={e.rose}>
+          {(["N", "E", "S", "W"] as const).map((d) => (
+            <button key={d} type="button" className={e[`r${d}`]} onClick={() => seq.length < len && setSeq([...seq, d])}>
+              {letters[d]} <small>{ARROW[d]}</small>
+            </button>
+          ))}
+        </div>
+        <button type="button" className={e.small} onClick={() => setSeq([])}>
+          {x.clear}
+        </button>
+      </div>
+    );
+  } else if (lock.kind === "levers") {
+    value = lev.map((u) => (u ? "U" : "D")).join("");
+    body = (
+      <div className={e.levers}>
+        {lev.map((u, k) => (
+          <button key={k} type="button" className={`${e.lever} ${u ? e.leverUp : ""}`} onClick={() => setLev(lev.map((v, i) => (i === k ? !v : v)))} aria-pressed={u}>
+            <span className={e.knob} />
+            <small>{u ? x.up : x.down}</small>
+          </button>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className={`${e.col} ${e.center} ${shake ? e.shake : ""}`}>
+      <span className={e.kick}>{x.lockNames[lock.id]}</span>
+      <h3 className={e.h3}>{x.lockTitle[lock.kind]}</h3>
+      {body}
+      <button type="button" className={e.go} onClick={() => onTry(value)} disabled={lock.kind === "compass" && seq.length < len}>
+        {x.tryIt}
+      </button>
+    </div>
+  );
+}
+
+/* ---------------- the speaking tube ---------------- */
+function Chat({ st, me, x, nameOf, onSay, onPing }: { st: ErState; me: number; x: ReturnType<typeof erStrings>; nameOf: (k: number) => string; onSay: (m: string) => void; onPing: (p: number) => void }) {
+  const [text, setText] = useState("");
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    list.current?.scrollTo({ top: 1e6 });
+  }, [st.chat.length]);
+  return (
+    <div className={e.col}>
+      <h3 className={e.h3}>{x.chatTitle}</h3>
+      <div className={e.chatList} ref={list}>
+        {st.chat.map((m, k) => (
+          <p key={k} className={m.s === me ? e.mine : e.theirs}>
+            <b>{nameOf(m.s)}</b> {"m" in m ? m.m : x.pings[m.p]}
+          </p>
+        ))}
+      </div>
+      <div className={e.pings}>
+        {x.pings.map((p, k) => (
+          <button key={k} type="button" className={e.ping} onClick={() => onPing(k)}>
+            {p}
+          </button>
+        ))}
+      </div>
+      <form
+        className={e.say}
+        onSubmit={(ev) => {
+          ev.preventDefault();
+          if (text.trim()) onSay(text);
+          setText("");
+        }}
+      >
+        <input value={text} maxLength={120} onChange={(ev) => setText(ev.target.value)} placeholder={x.chatPh} aria-label={x.chatPh} />
+        <button type="submit" className={e.small}>
+          {x.send}
+        </button>
+      </form>
+    </div>
+  );
+}

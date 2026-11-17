@@ -652,6 +652,15 @@ export const SCENES: Record<string, Scene> = {
       ["question", 97, 96, 100, 20],
     ],
   },
+  // Escape room for two: the clockmaker's bottle-green study, a lamp's warm pool, faint clock rings at the edges
+  escaperoom: {
+    c: ["#08100c", "#0e1a14", "#16261d"],
+    blobs: [[50, -6, 360, "rgba(232, 190, 110, 0.12)"]],
+    marks: [
+      ["rings", 3, 4, 110, 0, 0.5],
+      ["rings", 97, 96, 110, 0, 0.5],
+    ],
+  },
   twotruths: {
     c: ["#151827", "#1d2236", "#2a2f4a"],
     blobs: [[50, -6, 360, "rgba(255, 181, 71, 0.12)"]],

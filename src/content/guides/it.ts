@@ -374,6 +374,26 @@ const it: GuideSet = {
         ["Possiamo giocare su due telefoni?", "Sì. Scegli Online, crea un tavolo e manda il link al tuo compagno: ognuno gioca sul suo telefono."],
       ],
     },
+    escaperoom: {
+      intro:
+        "Gioca gratis a un escape room online per due nel browser: La casa dell'orologiaio. Tu sei chiuso nello studio, il tuo amico nel laboratorio accanto, e ogni stanza ha gli indizi per i lucchetti dell'altra. Leggigli i tuoi orologi, fatti leggere i suoi barattoli, passatevi un ingranaggio e una chiave dallo sportello e girate le maniglie insieme per uscire. Circa 20 minuti, senza download, ogni stanza in vero 3D.",
+      howTo: [
+        "Premi Gioca con un amico e manda il link d'invito. Ognuno ha una stanza: lo studio o il laboratorio.",
+        "Girati tra le quattro pareti con le frecce e tocca ciò che luccica per vederlo da vicino. I lucchetti si aprono da queste viste.",
+        "I tuoi indizi aprono i suoi lucchetti e i suoi i tuoi, quindi parlate: scrivete nel tubo acustico, mandate un messaggio veloce o chiamatevi.",
+        "Passatevi oggetti dallo sportello nella parete. Quando le due porte sono aperte, girate le maniglie nello stesso momento per fuggire.",
+      ],
+      tips: [
+        "Descrivi esattamente ciò che vedi: misure, colori, simboli e ordine delle cose contano.",
+        "Bloccati? Ogni lucchetto ha tre aiuti, dalla spintarella alla soluzione. Ogni tre aiuti si perde una stella.",
+        "Giocate su un computer e un telefono, o su due telefoni sullo stesso divano: ognuno ha bisogno del suo schermo.",
+      ],
+      faq: [
+        ["Come si gioca a un escape room online per due?", "Ogni giocatore apre la sua stanza sul proprio dispositivo. Gli indizi per i lucchetti di una stanza sono nell'altra: vi descrivete cosa vedete e vi passate oggetti da uno sportello finché entrambe le porte sono aperte."],
+        ["Questo escape room online è gratis?", "Sì. È gratis, funziona nel browser su telefono e computer e non serve né download né account."],
+        ["Quanto dura?", "La maggior parte delle coppie esce dalla casa dell'orologiaio in 15-30 minuti. Finite sotto i 18 minuti con pochi aiuti per tre stelle."],
+      ],
+    },
     twotruths: {
       intro:
         "Gioca gratis online a Due verità e una bugia: il classico per conoscersi meglio, in coppia, con gli amici o a una festa. Scrivi tre cose su di te, due vere e una bugia, e gli altri provano a scoprire la bugia. Ti mancano idee? Tocca Dammi un'idea per inizi di frase da cinque pacchetti, da Noi due a Festa. Passatevi un solo telefono o giocate ognuno sul suo con un link d'invito.",

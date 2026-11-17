@@ -375,6 +375,26 @@ const fr: GuideSet = {
         ["Peut-on jouer sur deux téléphones ?", "Oui. Choisis En ligne, crée une table et envoie le lien à ton partenaire : chacun joue sur son téléphone."],
       ],
     },
+    escaperoom: {
+      intro:
+        "Joue gratuitement à un escape game en ligne à deux dans ton navigateur : La maison de l'horloger. Tu es enfermé dans le bureau, ton ami dans l'atelier d'à côté, et chaque pièce détient les indices des cadenas de l'autre. Lis-lui tes horloges, qu'il te lise ses bocaux, passez-vous un engrenage et une clé par la trappe, puis tournez vos poignées ensemble pour sortir. Environ 20 minutes, sans téléchargement, chaque pièce en vraie 3D.",
+      howTo: [
+        "Appuie sur Jouer avec un ami et envoie le lien d'invitation. Vous avez chacun une pièce : le bureau ou l'atelier.",
+        "Tourne entre les quatre murs avec les flèches et touche ce qui brille pour voir de près. Les cadenas s'ouvrent depuis ces vues.",
+        "Tes indices ouvrent ses cadenas et les siens les tiens : parlez-vous dans le tube acoustique, envoyez un message rapide ou appelez-vous.",
+        "Passez-vous des objets par la trappe du mur. Quand les deux portes sont ouvertes, tournez vos poignées au même moment pour vous échapper.",
+      ],
+      tips: [
+        "Décris exactement ce que tu vois : tailles, couleurs, symboles et ordre des choses comptent.",
+        "Bloqués ? Chaque cadenas a trois indices, du coup de pouce à la réponse. Tous les trois indices, une étoile s'envole.",
+        "Jouez sur un ordinateur et un téléphone, ou deux téléphones sur le même canapé : chacun a besoin de son écran.",
+      ],
+      faq: [
+        ["Comment jouer à un escape game en ligne à deux ?", "Chaque joueur ouvre sa pièce sur son appareil. Les indices des cadenas d'une pièce sont dans l'autre : vous vous décrivez ce que vous voyez et vous passez des objets par une trappe jusqu'à ouvrir les deux portes."],
+        ["Cet escape game en ligne est-il gratuit ?", "Oui. Il est gratuit, tourne dans le navigateur sur téléphone et ordinateur, sans téléchargement ni compte."],
+        ["Combien de temps dure une partie ?", "La plupart des duos s'échappent de la maison de l'horloger en 15 à 30 minutes. Finissez en moins de 18 minutes avec peu d'indices pour trois étoiles."],
+      ],
+    },
     twotruths: {
       intro:
         "Jouez gratuitement à Deux vérités et un mensonge en ligne : le grand classique pour mieux se connaître, en couple, entre amis ou en soirée. Écrivez trois choses sur vous, deux vraies et une fausse, et les autres essaient de trouver le mensonge. En panne d'idées ? Touchez Donne-moi une idée pour des débuts de phrase tirés de cinq packs, de Nous deux à Soirée. Faites tourner un seul téléphone, ou jouez chacun sur le vôtre avec un lien d'invitation.",

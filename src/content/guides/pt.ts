@@ -375,6 +375,26 @@ const pt: GuideSet = {
         ["Dá para jogar em dois celulares?", "Dá. Escolha Online, crie uma mesa e mande o link para sua dupla: cada um joga no próprio celular."],
       ],
     },
+    escaperoom: {
+      intro:
+        "Jogue grátis um jogo de fuga online para dois no navegador: A casa do relojoeiro. Você está trancado no escritório e seu amigo na oficina ao lado, e cada sala guarda as pistas dos cadeados da outra. Leia seus relógios para ele, peça que leia os potes dele, passem uma engrenagem e uma chave pela portinhola e girem as maçanetas juntos para sair. Uns 20 minutos, sem download, cada sala feita em 3D de verdade.",
+      howTo: [
+        "Toque em Jogar com um amigo e mande o link do convite. Cada um fica numa sala: o escritório ou a oficina.",
+        "Gire entre as quatro paredes com as setas e toque no que brilhar para ver de perto. Os cadeados se abrem nessas vistas.",
+        "Suas pistas abrem os cadeados dele e as dele abrem os seus, então conversem: escrevam no tubo de voz, mandem uma mensagem rápida ou liguem um para o outro.",
+        "Passem itens pela portinhola na parede. Com as duas portas abertas, girem as maçanetas no mesmo instante para fugir.",
+      ],
+      tips: [
+        "Descreva exatamente o que você vê: tamanhos, cores, símbolos e a ordem das coisas importam.",
+        "Travou? Cada cadeado tem três dicas, de um empurrãozinho à resposta. A cada três dicas, perde-se uma estrela.",
+        "Joguem num computador e num celular, ou em dois celulares no mesmo sofá: cada um precisa da sua tela.",
+      ],
+      faq: [
+        ["Como se joga um jogo de fuga online para dois?", "Cada jogador abre a sua sala no próprio aparelho. As pistas dos cadeados de uma sala estão na outra, então vocês contam o que veem e passam itens por uma portinhola até abrir as duas portas."],
+        ["Este jogo de fuga online é grátis?", "Sim. É grátis, roda no navegador do celular e do computador e não precisa de download nem conta."],
+        ["Quanto tempo leva?", "A maioria das duplas escapa da casa do relojoeiro em 15 a 30 minutos. Termine em menos de 18 com poucas dicas para ganhar três estrelas."],
+      ],
+    },
     twotruths: {
       intro:
         "Jogue Duas verdades e uma mentira online grátis: o clássico para se conhecer melhor, a dois, com amigos ou numa festa. Escreva três coisas sobre você, duas verdades e uma mentira, e os outros tentam descobrir a mentira. Sem ideias? Toque em Me dá uma ideia para ver começos de frase de cinco pacotes, de Nós dois a Festa. Passem um celular só ou joguem cada um no seu com um link de convite.",

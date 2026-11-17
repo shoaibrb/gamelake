@@ -32,7 +32,7 @@ type Group = { id: "talk" | "quick" | "evening" | "active"; ids: string[] };
 export const couplesGroups: Group[] = [
   { id: "talk", ids: ["compatibility", "thisorthat", "twentyone","wouldyourather","knowme","hottakes","neverhaveiever","redgreen","lovelanguage","mostlikely","truthordare","fallinlove","deepquestions","firstdate","datenight","flirty","longdistance","memories"] },
   { id: "quick", ids: ["lovetester", "mash", "fortune", "connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
-  { id: "evening", ids: ["twotruths", "coupleshow", "minddial", "drawtogether", "mancala", "backgammon", "cribbage", "chess", "ludo"] },
+  { id: "evening", ids: ["escaperoom", "twotruths", "coupleshow", "minddial", "drawtogether", "mancala", "backgammon", "cribbage", "chess", "ludo"] },
   { id: "active", ids: ["heartstring", "seesaw", "duet", "minigolf", "pingpong", "airhockey"] },
 ];
 

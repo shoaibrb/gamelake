@@ -375,6 +375,26 @@ const de: GuideSet = {
         ["Können wir auf zwei Handys spielen?", "Ja. Wähl Online, erstell einen Tisch und schick deinem Partner den Link: Jeder spielt auf seinem eigenen Handy."],
       ],
     },
+    escaperoom: {
+      intro:
+        "Spiel kostenlos ein Escape-Room-Spiel für zwei im Browser: Das Haus des Uhrmachers. Du sitzt im Arbeitszimmer fest, dein Freund nebenan in der Werkstatt, und jeder Raum hat die Hinweise für die Schlösser des anderen. Lies ihm deine Uhren vor, lass dir seine Gläser vorlesen, reicht ein Zahnrad und einen Schlüssel durch die Klappe und dreht zum Schluss gemeinsam die Klinken. Etwa 20 Minuten, ohne Download, jeder Raum in echtem 3D.",
+      howTo: [
+        "Tippe auf Mit einem Freund spielen und schick den Einladungslink. Jeder bekommt einen Raum: Arbeitszimmer oder Werkstatt.",
+        "Dreh dich mit den Pfeilen zwischen den vier Wänden und tippe auf alles, was glänzt, um es aus der Nähe zu sehen. Schlösser öffnest du in diesen Ansichten.",
+        "Deine Hinweise öffnen seine Schlösser und seine deine, also redet: schreibt ins Sprachrohr, schickt eine kurze Nachricht oder telefoniert.",
+        "Reicht Gegenstände durch die Klappe in der Wand. Sind beide Türen offen, dreht eure Klinken im selben Moment, um zu entkommen.",
+      ],
+      tips: [
+        "Beschreib genau, was du siehst: Größen, Farben, Symbole und Reihenfolgen zählen.",
+        "Festgefahren? Jedes Schloss hat drei Tipps, vom Schubs bis zur Lösung. Je drei Tipps kosten einen Stern.",
+        "Spielt an einem Computer und einem Handy oder mit zwei Handys auf demselben Sofa: Jeder braucht seinen eigenen Bildschirm.",
+      ],
+      faq: [
+        ["Wie spielt man einen Escape Room zu zweit online?", "Jeder öffnet seinen Raum auf seinem eigenen Gerät. Die Hinweise für die Schlösser des einen Raums stecken im anderen, also beschreibt ihr euch, was ihr seht, und reicht Gegenstände durch eine Klappe, bis beide Türen offen sind."],
+        ["Ist dieses Escape-Room-Spiel kostenlos?", "Ja. Es ist kostenlos, läuft im Browser auf Handy und Computer und braucht weder Download noch Konto."],
+        ["Wie lange dauert es?", "Die meisten Paare entkommen dem Haus des Uhrmachers in 15 bis 30 Minuten. Unter 18 Minuten mit wenigen Tipps gibt es drei Sterne."],
+      ],
+    },
     twotruths: {
       intro:
         "Spiel Zwei Wahrheiten, eine Lüge kostenlos online: der Klassiker zum Kennenlernen für Paare, Freunde und Partys. Schreib drei Dinge über dich, zwei wahr und eins gelogen, und die anderen versuchen, die Lüge zu finden. Keine Idee? Tipp auf Gib mir eine Idee für Satzanfänge aus fünf Paketen, von Wir zwei bis Party. Gebt ein Handy herum oder spielt mit einem Einladungslink jeder auf seinem eigenen.",

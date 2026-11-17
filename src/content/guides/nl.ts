@@ -374,6 +374,26 @@ const nl: GuideSet = {
         ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je maatje de link: ieder speelt op zijn eigen telefoon."],
       ],
     },
+    escaperoom: {
+      intro:
+        "Speel gratis een online escape room voor twee in je browser: Het huis van de klokkenmaker. Jij zit opgesloten in de studeerkamer, je vriend in de werkplaats ernaast, en elke kamer heeft de aanwijzingen voor de sloten van de andere. Lees je klokken voor, laat je vriend zijn potten voorlezen, geef een tandwiel en een sleutel door het luikje en draai samen aan de klinken om eruit te komen. Ongeveer 20 minuten, zonder download, elke kamer in echt 3D.",
+      howTo: [
+        "Tik op Speel met een vriend en stuur de uitnodigingslink. Jullie krijgen ieder een kamer: de studeerkamer of de werkplaats.",
+        "Draai met de pijlen tussen de vier muren en tik op alles wat glinstert om het van dichtbij te zien. Sloten open je vanuit die beelden.",
+        "Jouw aanwijzingen openen zijn sloten en die van hem de jouwe, dus praat: typ in de spreekbuis, stuur een snel berichtje of bel elkaar.",
+        "Geef spullen door het luikje in de muur. Zijn beide deuren open, draai dan op hetzelfde moment aan de klinken om te ontsnappen.",
+      ],
+      tips: [
+        "Beschrijf precies wat je ziet: maten, kleuren, symbolen en de volgorde tellen.",
+        "Vast? Elk slot heeft drie hints, van een duwtje tot het antwoord. Elke drie hints kosten een ster.",
+        "Speel op een computer en een telefoon, of met twee telefoons op dezelfde bank: ieder heeft een eigen scherm nodig.",
+      ],
+      faq: [
+        ["Hoe speel je een online escape room met z'n tweeën?", "Ieder opent de eigen kamer op het eigen apparaat. De aanwijzingen voor de sloten van de ene kamer zitten in de andere, dus jullie vertellen elkaar wat je ziet en geven spullen door een luikje tot beide deuren open zijn."],
+        ["Is deze online escape room gratis?", "Ja. Hij is gratis, werkt in de browser op telefoon en computer en heeft geen download of account nodig."],
+        ["Hoe lang duurt het?", "De meeste duo's ontsnappen in 15 tot 30 minuten uit het huis van de klokkenmaker. Binnen 18 minuten met weinig hints levert drie sterren op."],
+      ],
+    },
     twotruths: {
       intro:
         "Speel Twee waarheden en een leugen gratis online: het klassieke kennismakingsspel voor stellen, vrienden en feestjes. Schrijf drie dingen over jezelf, twee waar en één gelogen, en de anderen proberen de leugen te vinden. Geen inspiratie? Tik op Geef me een idee voor zinsbeginnetjes uit vijf pakketten, van Wij tweeën tot Feestje. Geef één telefoon door of speel ieder op je eigen telefoon met een uitnodigingslink.",

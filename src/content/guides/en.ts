@@ -375,6 +375,26 @@ const en: GuideSet = {
         ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays on your own phone."],
       ],
     },
+    escaperoom: {
+      intro:
+        "Play an online escape room for two, free in your browser: The Clockmaker's House. You're locked in the study, your friend in the workshop next door, and each room holds the clues for the other's locks. Read your clocks to them, have them read their jars to you, pass a gear and a key through the hatch, and turn your door handles together to get out. About 20 minutes, no download, every room rendered in real 3D.",
+      howTo: [
+        "Press Play with a friend and send the invite link. You each get a room: the study or the workshop.",
+        "Turn between the four walls with the arrows and tap anything that glints for a close-up. Locks open from close-ups.",
+        "Your clues open their locks and theirs open yours, so talk: type in the speaking tube, send a quick message, or just call each other.",
+        "Pass items through the hatch in the shared wall. When both doors are open, turn your handles at the same moment to escape.",
+      ],
+      tips: [
+        "Describe what you see exactly: sizes, colours, symbols and the order things are in all matter.",
+        "Stuck? Each lock has three hints, from a nudge to the answer. Every three hints cost a star.",
+        "Play on a computer and a phone, or two phones on the same sofa: each person needs their own screen.",
+      ],
+      faq: [
+        ["How do you play an escape room for two online?", "Each player opens their own room on their own device. The clues for one room's locks are in the other room, so you describe what you see to each other and pass items through a hatch until both doors are open."],
+        ["Is this online escape room free?", "Yes. It's free, runs in your browser on phones and computers, and needs no download or account."],
+        ["How long does it take?", "Most pairs escape The Clockmaker's House in 15 to 30 minutes. Finish in under 18 minutes with few hints for three stars."],
+      ],
+    },
     twotruths: {
       intro:
         "Play Two Truths and a Lie online free: the classic getting-to-know-you game for couples, friends and parties. Write three things about yourself, two true and one a lie, and the others try to catch the lie. Stuck for ideas? Tap Give me an idea for sentence starters from five packs, from Us two to Party. Pass one phone around, or play on separate phones with an invite link.",

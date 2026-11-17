@@ -1,0 +1,136 @@
+import type { Article } from "../types";
+
+const article: Article = {
+  slug: "escape-room-puzzles",
+  game: "escaperoom",
+  title: "Escape Room Puzzles: 15 Types, Ideas and How They Work",
+  seoTitle: "Escape Room Puzzles: 15 Types and Ideas | GameLake",
+  description: "The 15 most common escape room puzzles with examples: codes, symbols, clocks, directions, lights, hidden items and split clues, plus puzzle ideas to make at home.",
+  published: "2026-11-17",
+  updated: "2026-11-17",
+  answer: "**Most escape room puzzles are a lock plus a clue somewhere else in the room.** The code comes from something you can see: things to count, symbols to match with digits, a clock's time, a row of lights, an order of sizes or a set of directions. Around them sit hidden objects, items that fit together and short ciphers. The best ones split the clue from the lock, so a team has to talk. Below are 15 puzzle types with examples, ideas you can make at home, and an [online escape room for two](/games/online-escape-room/) where you can try them.",
+  sections: [
+    {
+      heading: "15 escape room puzzle types (with examples)",
+      blocks: [
+        { type: "p", text: "Every puzzle below works with a simple padlock, a number lock or a box that needs one item. What changes is where the code hides." },
+        { type: "h3", text: "1. Count and convert" },
+        { type: "p", text: "Count something in the room and the counts become the code: candles on the shelf, books with red spines, panes in the window. Four things to count make a four-digit lock." },
+        { type: "h3", text: "2. Symbols to digits" },
+        { type: "p", text: "The lock has a symbol over each dial. Somewhere else, the same symbols sit next to digits: on jars, on a poster, on playing cards. Match them up and read the digits in the lock's order." },
+        {
+          type: "diagram",
+          diagram: { kind: "escape", view: "dials", marks: ["moon", "star", "club", "diamond"], digits: "1368", title: "Symbol lock" },
+          alt: "Four brass combination dials, each with a symbol above it: moon, star, club, diamond. The dials read 1, 3, 6, 8.",
+          caption: "Moon 1, star 3, club 6, diamond 8. The jars in another room gave the digits.",
+        },
+        { type: "h3", text: "3. Clock times" },
+        { type: "p", text: "Clocks are natural puzzles: stopped clocks give digits (4:00 is a 4), and a clock you can set opens when its hands show the right time. The time itself is often drawn somewhere else, on a blueprint or a note." },
+        {
+          type: "diagram",
+          diagram: { kind: "escape", view: "clock", time: "8:20", title: "Set the hands" },
+          alt: "An antique clock face with Roman numerals, its hands set to twenty past eight.",
+          caption: "A blueprint in one room shows 8:20; the clock in the other room opens at that time.",
+        },
+        { type: "h3", text: "4. Put it in order" },
+        { type: "p", text: "Several clues each give one digit, and a hint says in which order to read them: biggest to smallest, left to right on a map, the order of a rainbow, the order of the days of the week." },
+        {
+          type: "diagram",
+          diagram: { kind: "escape", view: "order", digits: "4729", title: "Biggest first" },
+          alt: "Four round clocks from biggest to smallest, showing 4, 7, 2 and 9.",
+          caption: "Read biggest to smallest: 4729.",
+        },
+        { type: "h3", text: "5. Directions" },
+        { type: "p", text: "A directional lock (or a compass dial) wants a series of moves: up, right, right, down, left. The sequence can hide in arrows on a slide, footprints on a floor plan or the way the pictures on a wall are tilted." },
+        {
+          type: "diagram",
+          diagram: { kind: "escape", view: "arrows", seq: "NEESW", words: ["N", "E", "E", "S", "W"], title: "Under the microscope" },
+          alt: "Five small cards with arrows: north, east, east, south, west.",
+          caption: "North, east, east, south, west: the moves for a compass dial.",
+        },
+        { type: "h3", text: "6. Lights and switches" },
+        { type: "p", text: "Lamps that are lit or dark become levers that are up or down, switches that are on or off, or a binary number. It's a puzzle that's easy to set up at home with a few string lights or candles." },
+        {
+          type: "diagram",
+          diagram: { kind: "escape", view: "lamps", seq: "UDU", title: "Lit lamp = lever up" },
+          alt: "Three oil lamps, lit, dark, lit, above three levers set up, down, up.",
+          caption: "Lit, dark, lit becomes up, down, up.",
+        },
+        { type: "h3", text: "7. Hidden in plain sight" },
+        { type: "p", text: "A key taped under a drawer, a number inside a book's cover, a note behind a frame. Hidden objects are the warm-up puzzle in most rooms: they teach players to search everything." },
+        { type: "h3", text: "8. Items that fit together" },
+        { type: "p", text: "A gear that makes a clock run, a handle that fits a door, a lens that turns a smudge into writing. One room's item is often the missing part of another room's machine." },
+        { type: "h3", text: "9. Split clues" },
+        { type: "p", text: "The clue is in one room and the lock in another, so players must describe what they see. It's the heart of every escape room for two: neither player can win alone." },
+        {
+          type: "diagram",
+          diagram: { kind: "escape", view: "split", labels: ["The Study", "The Workshop"], words: ["Clue", "Lock", "Hatch"], title: "Each room holds the other's clues" },
+          alt: "Two rooms side by side. A clue in the Study points to a lock in the Workshop, and a clue in the Workshop points to a lock in the Study. A hatch sits in the wall between them.",
+          caption: "Neither room can open its own locks: the pair has to talk.",
+        },
+        { type: "h3", text: "10. Simple ciphers" },
+        { type: "p", text: "A=1, B=2 (A1Z26), a Caesar shift of three letters, or a key that swaps symbols for letters. Keep them short: a three-letter word is plenty." },
+        { type: "h3", text: "11. Torn notes and jigsaws" },
+        { type: "p", text: "Half of a note in each room, or a photo torn into pieces. Put them together and the full message gives the code." },
+        { type: "h3", text: "12. Mirrors and reflections" },
+        { type: "p", text: "Writing that only reads in a mirror, or a code that appears when a picture is held up to the light. Players love the moment it clicks." },
+        { type: "h3", text: "13. Riddles" },
+        { type: "p", text: "A riddle whose answer is an object in the room: the object then holds the next clue. Keep riddles fair, with one clear answer." },
+        { type: "h3", text: "14. Sounds and rhythm" },
+        { type: "p", text: "A clock that chimes a number of times, a knock pattern on the wall, a tune where each note is a digit. Great for teams, because only one person can listen at a time." },
+        { type: "h3", text: "15. Colour sequences" },
+        { type: "p", text: "Coloured books on a shelf, coloured wires, coloured candles: the order of the colours somewhere else in the room gives the order of the code." },
+      ],
+    },
+    {
+      heading: "Escape room puzzle ideas you can make at home",
+      blocks: [
+        {
+          type: "ol",
+          items: [
+            "**The clock wall:** stop three or four clocks at different hours; a note says “biggest first”.",
+            "**The spice rack:** put a sticker with a symbol and a digit on each jar; a box has a lock with the same symbols.",
+            "**The lamp code:** leave some lamps on and some off; a switch board or a light lock opens with the same pattern.",
+            "**The book shelf:** write a digit inside the cover of four books with coloured spines; a note lists the colours in order.",
+            "**The torn letter:** tear a note in two and hide the halves in different rooms.",
+            "**The map:** draw arrows on a map of your home; they spell the moves on a directional lock.",
+            "**The mirror message:** write the last code backwards on a bathroom mirror with a dry-erase pen.",
+            "**The final key:** put the key to the exit box inside something the players opened earlier, so they look back.",
+          ],
+        },
+        { type: "tip", text: "Test your room with someone who didn't build it. If they're stuck for more than five minutes, add a hint or make the clue easier to spot." },
+      ],
+    },
+    {
+      heading: "Five escape room riddles (with answers)",
+      blocks: [
+        {
+          type: "table",
+          head: ["Riddle", "Answer"],
+          rows: [
+            ["I have hands but cannot clap.", "A clock"],
+            ["The more you take, the more you leave behind.", "Footsteps"],
+            ["I have keys but open no locks.", "A piano"],
+            ["I have a face and two hands, but no arms or legs.", "A clock"],
+            ["What has many pages but is not a tree?", "A book"],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Try them in an escape room for two",
+      blocks: [
+        { type: "p", text: "Our [Online Escape Room](/games/online-escape-room/) uses many of these puzzles in **The Clockmaker's House**: a wall of clocks, a symbol lock, a clock to set, a compass dial and three lamps. One of you is in the study, the other in the workshop, and every clue sits in the room that doesn't have the lock. Read our [escape room tips](/guides/escape-room-tips/) before you start, and find more games for two in [online games for couples](/guides/online-games-for-couples/)." },
+      ],
+    },
+  ],
+  faq: [
+    ["What are common escape room puzzles?", "The most common are combination locks with codes hidden in the room: things to count, symbols matched to digits, clock times, colour or size orders, directions and lights. Hidden objects, items that fit together and short ciphers fill the rest."],
+    ["How do you make an escape room puzzle?", "Pick a lock (number, word, direction or item), then hide its code in something players can see: a count, a time, a pattern or a note. Put the clue somewhere other than the lock so players have to connect the two."],
+    ["What makes a good escape room riddle?", "One clear answer that is an object in the room, so solving the riddle sends players to their next clue."],
+    ["Can you do an escape room for two online?", "Yes. In GameLake's Online Escape Room each player has their own room on their own device, and each room holds the clues for the other's locks."],
+  ],
+  related: ["escape-room-tips", "online-games-for-couples"],
+};
+
+export default article;

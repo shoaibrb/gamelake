@@ -374,6 +374,26 @@ const sv: GuideSet = {
         ["Kan vi spela på två mobiler?", "Ja. Välj Online, skapa ett bord och skicka länken till din kompis: ni spelar på var sin mobil."],
       ],
     },
+    escaperoom: {
+      intro:
+        "Spela ett escape room-spel för två gratis i webbläsaren: Urmakarens hus. Du är inlåst i arbetsrummet, din vän i verkstaden bredvid, och varje rum har ledtrådarna till det andra rummets lås. Läs upp dina klockor, låt din vän läsa upp sina burkar, skicka ett kugghjul och en nyckel genom luckan och vrid handtagen samtidigt för att komma ut. Cirka 20 minuter, ingen nedladdning, varje rum i äkta 3D.",
+      howTo: [
+        "Tryck på Spela med en vän och skicka inbjudningslänken. Ni får varsitt rum: arbetsrummet eller verkstaden.",
+        "Vänd mellan de fyra väggarna med pilarna och tryck på allt som glimmar för att se det på nära håll. Låsen öppnar du därifrån.",
+        "Dina ledtrådar öppnar den andras lås och tvärtom, så prata: skriv i talröret, skicka ett snabbmeddelande eller ring varandra.",
+        "Skicka saker genom luckan i väggen. När båda dörrarna är öppna vrider ni handtagen i samma ögonblick för att fly.",
+      ],
+      tips: [
+        "Beskriv exakt vad du ser: storlek, färg, symboler och ordning spelar roll.",
+        "Fastnat? Varje lås har tre tips, från en knuff till svaret. Var tredje tips kostar en stjärna.",
+        "Spela på en dator och en telefon, eller två telefoner i samma soffa: alla behöver en egen skärm.",
+      ],
+      faq: [
+        ["Hur spelar man escape room för två online?", "Var och en öppnar sitt rum på sin egen enhet. Ledtrådarna till ena rummets lås finns i det andra, så ni berättar vad ni ser och skickar saker genom en lucka tills båda dörrarna är öppna."],
+        ["Är det här escape room-spelet gratis?", "Ja. Det är gratis, körs i webbläsaren på telefon och dator och kräver varken nedladdning eller konto."],
+        ["Hur lång tid tar det?", "De flesta par tar sig ut ur Urmakarens hus på 15–30 minuter. Klara det på under 18 minuter med få tips för tre stjärnor."],
+      ],
+    },
     twotruths: {
       intro:
         "Spela Två sanningar och en lögn gratis online: klassikern för att lära känna varandra, för par, vänner och fester. Skriv tre saker om dig själv, två sanna och en lögn, och de andra försöker hitta lögnen. Har du ingen idé? Tryck på Ge mig en idé för meningsstarter från fem paket, från Vi två till Fest. Skicka runt en telefon eller spela på var sin med en inbjudningslänk.",

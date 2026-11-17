@@ -604,6 +604,7 @@ export type DiagramSpec =
   | SeesawDiagram
   | DuetDiagram
   | TwoTruthsDiagram
+  | EscapeDiagram
   | RuckusDiagram
   | MancalaDiagram
   | HeartsDiagram
@@ -788,6 +789,24 @@ export type SeesawDiagram = {
 
 /** Two Truths and a Lie: three case-file cards (the statements, in the page's language). `lie` stamps that card LIE and the
  *  others TRUE (with `words` [lie, truth] in the page's language); `picked` rings a guesser's pick; null lie = before the reveal. */
+/** Escape room puzzles in the Clockmaker look (green, brass, parchment). `view`:
+ *  split: two rooms, each room's clue pointing at the other room's lock, the hatch between (`labels` = the room names,
+ *         `words` = [clue, lock, hatch]); dials: combination dials with optional symbols above (`marks`) and `digits`;
+ *  clock: a clock face at `time` "8:20"; arrows: a row of directions (`seq` "NEESW"); lamps: lamps lit/dark over levers (`seq` "UDU");
+ *  order: circles big to small with a number in each (`digits`). */
+export type EscapeDiagram = {
+  kind: "escape";
+  view: "split" | "dials" | "clock" | "arrows" | "lamps" | "order";
+  labels?: [string, string];
+  words?: string[];
+  marks?: string[];
+  digits?: string;
+  time?: string;
+  seq?: string;
+  title?: string;
+  maxWidth?: number;
+};
+
 export type TwoTruthsDiagram = {
   kind: "twotruths";
   lines: [string, string, string];

@@ -289,6 +289,18 @@ const QUICK: Record<string, Quick> = {
     nl: ["Jullie leggen allebei een duim op je eigen vlak.", "Tik samen precies als de ring het hart bereikt.", "Hoe dichter jullie tikken bij elkaar liggen, hoe heter de liefdesmeter."],
     sv: ["Var och en lägger tummen på sin egen platta.", "Tryck när ringen når hjärtat, tillsammans.", "Ju närmare era tryck, desto hetare kärleksmätare."],
   },
+  escaperoom: {
+    en: ["Invite a friend: you're each locked in your own room.", "Your room holds the clues for their locks, so talk it through.", "Pass things through the hatch, then turn your door handles together."],
+    es: ["Invita a un amigo: cada uno está encerrado en su habitación.", "Tu habitación guarda las pistas de sus candados: habladlo.", "Pasad cosas por la trampilla y girad las manillas a la vez."],
+    pt: ["Convide um amigo: cada um fica trancado na sua sala.", "Sua sala tem as pistas dos cadeados dele, então conversem.", "Passem coisas pela portinhola e girem as maçanetas juntos."],
+    tr: ["Bir arkadaşını davet et: her biriniz kendi odasında kilitli.", "Senin odan onun kilitlerinin ipuçlarını tutuyor, konuşun.", "Kapakçıktan eşya geçirin, sonra kapı kollarını birlikte çevirin."],
+    fr: ["Invite un ami : chacun est enfermé dans sa pièce.", "Ta pièce cache les indices de ses cadenas : parlez-vous.", "Passez-vous des objets par la trappe, puis tournez vos poignées ensemble."],
+    de: ["Lade einen Freund ein: Jeder sitzt in seinem eigenen Raum fest.", "Dein Raum hat die Hinweise für seine Schlösser, also redet.", "Reicht Dinge durch die Klappe und dreht dann gemeinsam die Klinken."],
+    it: ["Invita un amico: ognuno è chiuso nella sua stanza.", "La tua stanza ha gli indizi per i suoi lucchetti: parlatene.", "Passatevi oggetti dallo sportello, poi girate le maniglie insieme."],
+    pl: ["Zaproś przyjaciela: każde z was jest zamknięte w swoim pokoju.", "Twój pokój ma wskazówki do jego kłódek, więc rozmawiajcie.", "Podawajcie rzeczy przez klapkę i przekręćcie klamki razem."],
+    nl: ["Nodig een vriend uit: jullie zitten ieder opgesloten in een eigen kamer.", "Jouw kamer heeft de aanwijzingen voor zijn sloten, dus praat erover.", "Geef dingen door het luikje en draai samen aan de klinken."],
+    sv: ["Bjud in en vän: ni är inlåsta i varsitt rum.", "Ditt rum har ledtrådarna till den andras lås, så prata.", "Skicka saker genom luckan och vrid handtagen samtidigt."],
+  },
   twotruths: {
     en: ["Write three things about yourself: two true, one a lie.", "Mark the lie, then hand the phone over (or send the link).", "Catch a lie for 10 points; fool someone for 10."],
     es: ["Escribe tres cosas sobre ti: dos verdades y una mentira.", "Marca la mentira y pasa el móvil (o manda el enlace).", "Pillar una mentira da 10 puntos; engañar a alguien, 10."],

@@ -223,6 +223,8 @@ import t_new_years_eve_party_games from "./new-years-eve-party-games";
 import t_new_year_trivia_questions from "./new-year-trivia-questions";
 import t_two_truths_and_a_lie_ideas from "./two-truths-and-a-lie-ideas";
 import t_how_to_play_two_truths_and_a_lie from "./how-to-play-two-truths-and-a-lie";
+import t_escape_room_puzzles from "./escape-room-puzzles";
+import t_escape_room_tips from "./escape-room-tips";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -453,4 +455,6 @@ export const translations: TranslatedArticle[] = [
   t_mini_golf_obstacles,
   t_two_truths_and_a_lie_ideas,
   t_how_to_play_two_truths_and_a_lie,
+  t_escape_room_puzzles,
+  t_escape_room_tips,
 ];

@@ -8,6 +8,7 @@ import { hsStrings } from "@/games/heartstring/strings";
 import { seesawStrings } from "@/games/seesaw/strings";
 import { duetStrings } from "@/games/duet/strings";
 import { ttStrings } from "@/games/twotruths/strings";
+import { erStrings } from "@/games/escaperoom/strings";
 
 /**
  * The couples question games (src/games/couples/decks) as entries for the site's registries, so adding a
@@ -67,6 +68,10 @@ export function couplePackNames(locale: Locale): Record<string, string> {
   for (const [id, nm] of Object.entries(tt.packs)) out[id] = nm;
   out.tt_label = tt.length;
   [1, 2, 3].forEach((v) => (out[`tt_tells_${v}`] = tt.tells(v)));
+  // Escape room for two: the case picked when inviting (option "case", er_label, er_<case>)
+  const er = erStrings(locale);
+  out.er_label = er.caseFiles;
+  for (const [id, cs] of Object.entries(er.cases)) out[`er_${id}`] = cs.name;
   for (const d of DECKS) for (const p of d.packs) out[p.id] = p.name[locale];
   return out;
 }
