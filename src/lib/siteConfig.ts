@@ -12,20 +12,22 @@ export type { BundleId, PublicReward };
 export type SponsorJigsawPic = { id: string; title: string; url: string; src: string; dates?: string[]; s?: string };
 /** Detailed logging (admin Health): `game` is a game id or "*" for every page; `until` unix seconds. */
 export type DebugLog = { game: string; until: number };
-type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null };
+/** `adv`: the Advertise page is switched on (Admin › Sponsors), so the footer links to it. */
+type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null; adv: boolean };
 
-const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], debug: null };
+const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], debug: null, adv: false };
 let pending: Promise<SiteConfig> | null = null;
 function load(): Promise<SiteConfig> {
   if (!pending)
     pending = fetch("/api/config")
       .then((r) => (r.ok ? r.json() : {}))
-      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null }) => ({
+      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null; adv?: boolean }) => ({
         games: j.sponsors?.games ?? {},
         bundles: j.sponsors?.bundles ?? {},
         jigsaw: j.sponsors?.jigsaw ?? [],
         off: Array.isArray(j.off) ? j.off : [],
         debug: j.debug ?? null,
+        adv: j.adv === true,
       }))
       .catch(() => EMPTY);
   return pending;
@@ -42,6 +44,11 @@ function useConfig(on: boolean): SiteConfig | null {
     };
   }, [on]);
   return c;
+}
+
+/** Is the Advertise page switched on? false until the settings are loaded. */
+export function useAdvertiseOn(on = true): boolean {
+  return useConfig(on)?.adv ?? false;
 }
 
 /** This game's sponsor settings, once loaded (undefined until then or when there are none). */

@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNo
 import { ApiError, api } from "@/lib/account";
 import { categoryNames, coverUrl, games } from "@/lib/games";
 import { byPopularity } from "@/lib/popular";
+import { AdvertiseBody, type AdvertiseData, type GameNames } from "../AdvertiseBody";
 import { Drop, Switch, SwitchRow } from "./Controls";
 import s from "../admin.module.css";
 
@@ -96,7 +97,7 @@ const loadImg = (url: string) =>
     i.src = url;
   });
 
-type Tab = "games" | "bundles" | "jigsaw" | "report";
+type Tab = "games" | "bundles" | "jigsaw" | "report" | "advertise";
 
 export function SponsorsPanel() {
   const [v, setV] = useState<State | null>(null);
@@ -117,6 +118,7 @@ export function SponsorsPanel() {
     ["bundles", "Bundles", nBundles],
     ["jigsaw", "Jigsaw puzzles", v.jigsaw.length],
     ["report", "Report", null],
+    ["advertise", "Advertise page", null],
   ];
   return (
     <div className={s.contrib}>
@@ -132,6 +134,7 @@ export function SponsorsPanel() {
       {tab === "bundles" && <Bundles v={v} onSaved={setV} onEditSponsor={setEdit} />}
       {tab === "jigsaw" && <Puzzles v={v} onSaved={setV} />}
       {tab === "report" && <Report v={v} />}
+      {tab === "advertise" && <AdvertiseAdmin />}
       {edit && <SponsorSheet v={v} sponsor={edit === "new" ? null : edit} onClose={() => setEdit(null)} onSaved={setV} />}
     </div>
   );
@@ -1048,5 +1051,68 @@ export function ReportView({ name, from, to, d, logo, reward, printHead }: { nam
         </table>
       </section>
     </div>
+  );
+}
+
+/* ---------------- the Advertise page ---------------- */
+
+type AdvState = { on: boolean; floor: number; raw: AdvertiseData & { players: number }; shown: AdvertiseData };
+const advNames: GameNames = Object.fromEntries(games.map((g) => [g.id, { n: g.name.en, c: coverUrl(g.art) }]));
+
+/** The public /advertise/ page: its switch, what its numbers are now and a preview of exactly what visitors would see. */
+function AdvertiseAdmin() {
+  const [d, setD] = useState<AdvState | null>(null);
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    api<AdvState>("admin/sponsors/advertise")
+      .then(setD)
+      .catch(() => setErr("Could not load the page's numbers. Check your connection and reload."));
+  }, []);
+  const flip = async (on: boolean) => {
+    setBusy(true);
+    try {
+      setD(await api<AdvState>("admin/sponsors/advertise", { method: "PUT", body: { on } }));
+    } catch {
+      setErr("Could not save. Try again.");
+    }
+    setBusy(false);
+  };
+  if (err) return <p className={s.hint}>{err}</p>;
+  if (!d) return <p className={s.hint}>Loading…</p>;
+  const short = d.floor - d.raw.players;
+  return (
+    <>
+      <section className={s.card} aria-label="Advertise page switch">
+        <SwitchRow
+          title="Show the Advertise page"
+          hint={
+            d.on
+              ? "On: gamelake.com/advertise/ is live and linked in the footer."
+              : "Off: the page answers \"not found\" and isn't linked anywhere. Only you see the preview below."
+          }
+          on={d.on}
+          onChange={flip}
+          disabled={busy}
+        />
+        <p className={s.hint} style={{ marginTop: 12 }}>
+          {d.raw.players >= d.floor
+            ? `Audience numbers are showing: ${d.raw.players.toLocaleString("en")} real players in the last 30 days (the page needs ${d.floor.toLocaleString("en")}). Big numbers are rounded down.`
+            : `Audience numbers stay hidden until ${d.floor.toLocaleString("en")} real players a month: ${d.raw.players.toLocaleString("en")} now, ${short.toLocaleString("en")} to go. Until then the page shows only the spots and the contact form.`}
+        </p>
+        {d.on && (
+          // eslint-disable-next-line @next/next/no-html-link-for-pages -- opens the live page in a new tab
+          <a className={s.btnGhost} href="/advertise/" target="_blank" rel="noopener" style={{ marginTop: 8 }}>
+            Open the live page
+          </a>
+        )}
+      </section>
+      <section className={s.card} aria-label="Preview">
+        <h3 className={s.cardTitle}>Preview: exactly what visitors {d.on ? "see" : "would see"}</h3>
+        <div className={s.advPreview}>
+          <AdvertiseBody data={d.shown} names={advNames} preview />
+        </div>
+      </section>
+    </>
   );
 }

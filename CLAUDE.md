@@ -732,6 +732,13 @@ sponsor (Admin › Sponsors › Report: periods, Download PDF = print CSS, Copy 
 `/sponsor-report/?t=` via `/api/sponsor-report`, rate-limited, outside Cloudflare Access on purpose). Pictures live in D1
 `sponsor_art`, served from `/api/sponsor-art/<key>?v=`. Embeds (`/embed/<id>/` and their options) are for other sites: don't change
 them without asking.
+Advertise page (18 Nov 2026, Shoaib: "ready but hidden until it has real numbers; I don't want to fake anything"): `/advertise/`
+(English only, `src/app/(en)/advertise/`, body `AdvertiseBody.tsx` + `advertise.module.css`), switched on in Admin › Sponsors › Advertise
+page (settings key `advertise`, `server/advertise.ts`; API `admin/sponsors/advertise` GET/PUT with a preview of exactly what visitors see).
+Off = `functions/advertise/_middleware.ts` serves the 404 page and `/api/advertise` 404s; on = the footer shows "Advertise"
+(`AdvertiseLink`, reads `adv` from /api/config only once the footer is near the screen). Numbers are the last 30 days of real players
+(`advertiseStats`), hidden entirely below `FLOOR` (1,000 players), big ones rounded DOWN (`floorTo2`); cached an hour. The contact form
+only builds a mailto to hello@gamelake.com, so nothing typed is stored. Not in the sitemap.
 
 ## Analytics
 Since 17 Nov 2026 the admin's Overview, Games and Players and returns read first-party visits (Shoaib approved the
@@ -765,7 +772,7 @@ Android names the app that opened the link), and the landing path (`visits.landi
 `KNOWN` list: add sites/apps there; the catch-all Google search line stays last) and paths into game names (`pageName`). Overview's
 "How people found us" shows channels with an "All sources" link to `#overview/sources` (`SourcesPage` in Detail.tsx, API
 `insights/sources`): one row per precise source, change vs the period before, played %, came back %, time, landing pages and the exact
-hosts/tags when opened. The privacy page names the source detail and the landing page in 10 languages.
+hosts/tags when opened. The privacy page names the source detail and the landing page in all 11 languages.
 The older counters still run: `server/analytics.ts` (`/api/event` daily totals by page/kind/locale/device/country in
 `traffic`, salted daily/monthly visitor ids in `visitor_days`/`visitor_months`, `server/visitors.ts`), used by
 `/api/popular` (the admin's "Older counts" page was removed 17 Nov 2026). No cookies, no stored IPs anywhere.

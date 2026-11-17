@@ -18,6 +18,7 @@ import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLa
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
 import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, insights, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
+import { FLOOR, advertiseOn, advertiseStats, publicStats, setAdvertise } from "../../server/advertise";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 
@@ -936,10 +937,10 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
 
     // ---- public site config (ad placements) ----------------------------------
     if (path === "config" && method === "GET") {
-      const [ads, sp, health] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db)]);
+      const [ads, sp, health, adv] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db)]);
       const sponsors = publicSponsors(sp, utcDay());
-      // games switched off for repairs and detailed logging (server/health.ts)
-      return json({ ads, sponsors, off: health.off, debug: health.debug }, 200, { "cache-control": "public, max-age=60" });
+      // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
+      return json({ ads, sponsors, off: health.off, debug: health.debug, adv }, 200, { "cache-control": "public, max-age=60" });
     }
     // This week's most played games, ranked by game starts (no counts are shared). Read before every build
     // (scripts/popular.mjs) to order category pages; cached for an hour.
@@ -973,6 +974,17 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       if (!sp) return fail(404, "not_found");
       const r = await sponsorReport(db, tok.sid, tok.from, tok.to);
       return json({ sponsor: sp.name, from: tok.from, to: tok.to, ...r }, 200, { "cache-control": "private, max-age=300" });
+    }
+    // the Advertise page's numbers (server/advertise.ts): only while it is switched on; counted once an hour per data centre
+    if (path === "advertise" && method === "GET") {
+      if (!(await advertiseOn(db))) return fail(404, "not_found");
+      const cache = (caches as unknown as { default: Cache }).default;
+      const key = new Request(new URL("/api/advertise", req.url).toString());
+      const hit = await cache.match(key);
+      if (hit) return hit;
+      const res = json(publicStats(await advertiseStats(db)), 200, { "cache-control": "public, max-age=3600" });
+      await cache.put(key, res.clone());
+      return res;
     }
     const art = /^sponsor-(?:art|back)\/([a-z0-9:]{2,40})$/.exec(path);
     if (art && method === "GET") return await serveArt(db, art[1]);
@@ -1235,6 +1247,16 @@ async function readAds(db: D1Database): Promise<AdSettings> {
 async function admin(db: D1Database, path: string, method: string, url: URL, req: Request, me: User, staff: Staff, env: Env): Promise<Response> {
   if (path === "me" && method === "GET") return json({ ok: true, username: me.username, role: staff.role, perms: staff.perms });
 
+  // ---- the Advertise page: its switch and a preview of exactly what it would show (perm sponsors) ----
+  if (path === "sponsors/advertise") {
+    if (method === "PUT") {
+      const b = (await req.json().catch(() => null)) as { on?: unknown } | null;
+      if (!b || typeof b.on !== "boolean") return fail(400, "bad_request");
+      await setAdvertise(db, b.on);
+    } else if (method !== "GET") return fail(405, "method");
+    const [on, s] = await Promise.all([advertiseOn(db), advertiseStats(db)]);
+    return json({ on, floor: FLOOR, raw: s, shown: publicStats(s) });
+  }
   // ---- sponsors: card backs and buttons ----
   if (path.startsWith("sponsors")) return await sponsorRoutes(db, path, method, req);
 

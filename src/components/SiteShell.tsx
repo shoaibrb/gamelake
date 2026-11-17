@@ -1,3 +1,4 @@
+import { AdvertiseLink } from "./AdvertiseLink";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
@@ -232,6 +233,7 @@ export function SiteShell({
               <Link href={localePath(locale, "about/")}>{t.footer.about}</Link>
               <Link href={developersPath(locale)}>{t.footer.developers}</Link>
               <Link href={contributePath(locale)}>{contributeStrings[locale].nav}</Link>
+              <AdvertiseLink />
               <a href="mailto:hello@gamelake.com">{t.footer.contact}</a>
               <Link href={localePath(locale, "privacy/")}>{t.footer.privacy}</Link>
               <CookieSettingsLink locale={locale} />

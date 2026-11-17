@@ -2132,3 +2132,12 @@ button.tr:hover {
     display: flex;
   }
 }
+/* Admin › Sponsors › Advertise page: the public page drawn at a smaller size */
+.advPreview {
+  max-height: 720px;
+  overflow: auto;
+  padding: 0 4px 16px;
+  border-radius: 12px;
+  background: #0d1420;
+  zoom: 0.8;
+}
