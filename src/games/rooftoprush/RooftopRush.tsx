@@ -31,7 +31,7 @@ import { applyAct, makeRace, RoofClient, type Act, type LiveOut, type LiveSnap }
 import s from "./rooftoprush.module.css";
 import { roofStrings, say } from "./strings";
 import { loadProfile, recordGame } from "../shared/profile";
-import { useSponsorLogoImage } from "../shared/SponsorContext";
+import { useSponsorSpotImage } from "../shared/SponsorContext";
 import { SponsorEndBrand } from "../shared/SponsorMark";
 import type { Locale } from "@/lib/i18n";
 
@@ -143,7 +143,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   }, [table.available]);
   /** Do something: at once on your screen; online it also goes to the table. */
   // the game's sponsor (gamelake.com only): its logo goes on the spinning billboards and the end card
-  const sponsorImg = useSponsorLogoImage();
+  const sponsorImg = useSponsorSpotImage();
   const sponsorRef = useRef<HTMLImageElement | null>(null);
   sponsorRef.current = sponsorImg;
   useEffect(() => { world.current?.setSponsor(sponsorImg); }, [sponsorImg]);

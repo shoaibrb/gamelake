@@ -13,8 +13,6 @@ import sh from "../shared/shell.module.css";
 import s from "./snake.module.css";
 import { snakeTeach } from "./strings";
 import { coach, type Coach } from "./teach";
-import { useSponsorLogoImage } from "../shared/SponsorContext";
-import { drawLogoBadge } from "../shared/sponsorDraw";
 import { sceneCanvas } from "../shared/scenes";
 
 type Mode = "easy" | "medium" | "hard";
@@ -101,10 +99,6 @@ export function Snake({ locale }: { locale: Locale }) {
     tipAt: 0,
   });
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
-  // the sponsor's logo as the bonus item (gamelake.com only)
-  const sponsorLogo = useSponsorLogoImage();
-  const logoRef = useRef<HTMLImageElement | null>(null);
-  logoRef.current = sponsorLogo;
   const fx = () => particles.current;
 
   const say = useCallback((m: Mood, text: string) => {
@@ -411,7 +405,7 @@ export function Snake({ locale }: { locale: Locale }) {
       }
 
       // food on little lily pads
-      for (const f of st.food) drawFood(ctx, f, cp, now, logoRef.current);
+      for (const f of st.food) drawFood(ctx, f, cp, now);
 
       // snake: interpolated centre points
       const pts = st.snake.map((p, i) => {
@@ -612,7 +606,7 @@ export function Snake({ locale }: { locale: Locale }) {
 
 /* ---------------- drawing ---------------- */
 
-function drawFood(ctx: CanvasRenderingContext2D, f: Food, cp: number, now: number, logo?: HTMLImageElement | null) {
+function drawFood(ctx: CanvasRenderingContext2D, f: Food, cp: number, now: number) {
   const cx = (f.x + 0.5) * cp;
   const cy = (f.y + 0.5) * cp;
   const bob = Math.sin(now / 400 + f.x) * cp * 0.03;
@@ -681,18 +675,6 @@ function drawFood(ctx: CanvasRenderingContext2D, f: Food, cp: number, now: numbe
       ctx.arc(bx, by, r, 0, Math.PI * 2);
       ctx.fill();
     }
-  } else if (logo) {
-    // sponsor's bonus: their logo badge in place of the golden lotus, pulsing and worth the same extra
-    const pulse = 1 + Math.sin(now / 160) * 0.08;
-    ctx.scale(pulse, pulse);
-    ctx.shadowColor = "rgba(255, 210, 90, 0.9)";
-    ctx.shadowBlur = cp * 0.5;
-    ctx.fillStyle = "#ffd75e";
-    ctx.beginPath();
-    ctx.arc(0, 0, cp * 0.36, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    drawLogoBadge(ctx, logo, 0, 0, cp * 0.31);
   } else {
     // golden lotus: pulses, worth extra
     const pulse = 1 + Math.sin(now / 160) * 0.08;

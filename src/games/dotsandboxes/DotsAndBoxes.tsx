@@ -11,7 +11,6 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -1031,7 +1030,6 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
           }}
         >
           {/* the sponsor's logo in the middle of the grid, under the lines */}
-          <SponsorBoardMark locale={locale} size={0.34} opacity={0.2} z={0} />
           {showBoard && (
             <Board
               n={bn}

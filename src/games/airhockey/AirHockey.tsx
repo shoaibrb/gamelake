@@ -46,7 +46,7 @@ import {
 import { airHockeyStrings } from "./strings";
 import { coach, type Tip } from "./teach";
 import s from "./airhockey.module.css";
-import { useSponsorLogoImage } from "../shared/SponsorContext";
+import { useSponsorSpotImage } from "../shared/SponsorContext";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -109,7 +109,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
     seat: 0 | 1;
     key: number;
   } | null>(null);
-  const logo = useSponsorLogoImage();
+  const logo = useSponsorSpotImage();
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [onlineEnd, setOnlineEnd] = useState<EndCard | null>(null);

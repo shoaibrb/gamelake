@@ -15,7 +15,6 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { takeDailyLink } from "../shared/dailies";
 import s from "./tripeaks.module.css";
 import {
@@ -610,7 +609,6 @@ export function TriPeaks({ locale }: { locale: Locale }) {
           <div className={s.table} style={{ width: geo.width, height: geo.height } as CSSProperties}>
             {/* a sponsor's logo, faint behind the peaks: it shows more as they clear */}
             <div className={s.mark} style={{ height: geo.pad + geo.peaksH }}>
-              <SponsorBoardMark locale={locale} size={0.5} opacity={0.2} />
             </div>
             <CardBoard
               locale={locale}

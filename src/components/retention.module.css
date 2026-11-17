@@ -876,3 +876,8 @@
 .stripRewards:hover {
   background: #2a2150;
 }
+
+/* the Daily puzzles bundle sponsor under the intro */
+.hubSponsor {
+  margin: 8px 0 4px;
+}

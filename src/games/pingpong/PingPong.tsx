@@ -50,7 +50,7 @@ import { LiveClient, type LiveOut } from "./live";
 import { pingStrings } from "./strings";
 import s from "./pingpong.module.css";
 import { STADIUM as LOOK, drawBall as drawBallA, drawPaddle as drawPaddleA, drawTable } from "./arena";
-import { useSponsorLogoImage } from "../shared/SponsorContext";
+import { useSponsorSpotImage } from "../shared/SponsorContext";
 import { drawLogoContain } from "../shared/sponsorDraw";
 
 type Mode = AnyVsMode;
@@ -126,7 +126,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
   } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // the sponsor's logo, printed on each half of the table (gamelake.com only)
-  const sponsorLogo = useSponsorLogoImage();
+  const sponsorLogo = useSponsorSpotImage();
   const logoRef = useRef<HTMLImageElement | null>(null);
   logoRef.current = sponsorLogo;
 

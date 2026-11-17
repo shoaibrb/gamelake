@@ -16,7 +16,7 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useTableSize } from "../cards/useTableSize";
-import { useSponsorBack } from "../shared/SponsorContext";
+import { useWornBack } from "../shared/SponsorContext";
 import { celebrate } from "../cards/Cascade";
 import { cardName } from "../cards/CardBoard";
 import { CardFace } from "../hearts/CardFace";
@@ -187,7 +187,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
   const vs = vsStrings[locale];
   const t = cribbageStrings[locale];
   const o = onlineStrings[locale];
-  const sponsorBack = useSponsorBack();
+  const sponsorBack = useWornBack();
   const embedded = !!useEmbed();
   const [mode, setModeState] = useState<Mode>("easy");
   const [game, setGameState] = useState<Game | null>(null);

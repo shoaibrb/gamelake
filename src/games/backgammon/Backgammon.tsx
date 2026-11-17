@@ -3,7 +3,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -1297,7 +1296,6 @@ export function Backgammon({ locale }: { locale: Locale }) {
       >
         <BoardArt persp={persp} />
         <div className={s.mark} style={box({ x: XL, y: F + 0.6, w: 6, h: H - 2 * F - 1.2 })}>
-          <SponsorBoardMark locale={locale} size={0.55} opacity={0.2} />
         </div>
 
         {/* last move, legal targets and Teach me highlights */}

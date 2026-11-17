@@ -14,6 +14,7 @@ import { OccasionClock } from "./OccasionClock";
 import { clockWords } from "@/lib/occasionClock";
 import x from "./newyear.module.css";
 import g from "./guides.module.css";
+import { BundleBrand } from "@/games/shared/SponsorMark";
 
 export function newYearMetadata(locale: Locale) {
   const w = newYearWords[locale];
@@ -126,6 +127,7 @@ export function NewYearView({ locale }: { locale: Locale }) {
                 <p className={x.lead}>{w.intro}</p>
               </div>
               <div className={x.card}>
+                <BundleBrand id="xmas" place="page" locale={locale} className={x.sponsor} />
                 <OccasionClock
                   targets={[{ m: 1, d: 1, name: clockWords[locale].ny, greet: w.happy, days: 7 }]}
                   units={w.units}

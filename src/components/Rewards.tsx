@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import { SP_TEXT } from "@/lib/sponsoredStrings";
 import { POOL_LIVE, REWARDS, levelTrack, owns, tierOf, type Reward, type RewardKind } from "@/lib/rewards";
 import { EVENTS, eventDays, eventOn } from "@/lib/events";
 import { eventStrings } from "@/lib/eventStrings";
@@ -12,10 +13,15 @@ import { equip, equippedOf, levelFromXp, type Profile } from "@/games/shared/pro
 import { FramedAvatar, RewardSwatch, nameClass, nameColour, titleClass } from "./Flair";
 import { Sheet } from "./Sheet";
 import { meStrings } from "@/lib/meStrings";
+import { games } from "@/lib/games";
+import { useSponsoredRewards } from "@/lib/siteConfig";
+import { sponsoredProgress } from "@/games/shared/sponsoredRewards";
 import me from "./me.module.css";
 import rw from "./rewards.module.css";
 
 const m = { ...me, ...rw };
+
+/** Sponsored rewards (admin › Sponsors): the tag, who offers it, and how to earn it. */
 
 const KINDS: RewardKind[] = ["avatar", "frame", "title", "back", "ball", ...(POOL_LIVE ? (["table"] as const) : [])];
 
@@ -46,6 +52,7 @@ export function RewardsSheet({
   const evt = live ?? ownedEvent;
   const es = evt ? eventStrings[evt.id]?.[locale] : undefined;
   const [kindState, setKind] = useState<RewardKind | "event" | null>(null);
+  const running = useSponsoredRewards(open);
   if (!profile) return null;
   const kind: RewardKind | "event" = kindState ?? (live && es ? "event" : "avatar");
   const lv = levelFromXp(profile.xp);
@@ -53,6 +60,19 @@ export function RewardsSheet({
   const eq = equippedOf(profile);
   const items = kind === "event" ? REWARDS.filter((r) => r.limited === evt?.id) : REWARDS.filter((r) => r.kind === kind && !(r.limited && !owns(r, e)));
   const evDays = evt ? eventDays(profile.ev, evt.id) : 0;
+  // sponsored backs and balls: the ones you earned, then the ones running now that you can still earn
+  const sponsored = (k: "back" | "ball") => {
+    const sp = SP_TEXT[locale];
+    const out: { id: string; kind: "back" | "ball"; name: string; sponsor: string; src?: string; color?: string; glow?: string; owned: boolean; how: string }[] = [];
+    for (const [id, r] of Object.entries(profile.spr ?? {})) if (r.kind === k) out.push({ id, ...r, owned: true, how: "" });
+    for (const { game, reward } of running) {
+      if (reward.kind !== k || profile.spr?.[reward.id]) continue;
+      const pr = sponsoredProgress(profile, reward);
+      const gname = game ? (games.find((g) => g.id === game)?.name[locale] ?? game) : "";
+      out.push({ ...reward, owned: false, how: `${reward.days ? sp.days(pr.of) : sp.rounds(pr.of, gname)} (${pr.done}/${pr.of})` });
+    }
+    return out;
+  };
   const how = (r: Reward) =>
     "level" in r.unlock
       ? t.level(r.unlock.level)
@@ -125,6 +145,38 @@ export function RewardsSheet({
             </li>
           );
         })}
+        {(kind === "back" || kind === "ball") &&
+          sponsored(kind).map((x) => {
+            const on = eq[kind] === x.id;
+            const sp = SP_TEXT[locale];
+            return (
+              <li key={x.id}>
+                <button
+                  type="button"
+                  className={`${m.rwItem} ${on ? m.rwOn : ""} ${x.owned ? "" : m.rwLocked}`}
+                  disabled={!x.owned}
+                  aria-pressed={on}
+                  onClick={() => onProfile(equip(kind, x.id))}
+                >
+                  {on && <span className={m.rwTag}>{t.on}</span>}
+                  <span className={m.limitedTag}>{sp.tag}</span>
+                  <span className={m.rwArt}>
+                    {x.kind === "back" ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- sponsor picture served by the API
+                      <img className={m.rwBack} src={x.src} alt="" width={46} height={64} loading="lazy" />
+                    ) : (
+                      <span
+                        className={m.rwBall}
+                        style={{ width: 40, height: 40, background: `radial-gradient(circle at 34% 30%, #fff 0 8%, ${x.color} 45%, color-mix(in srgb, ${x.color} 60%, #000) 100%)`, boxShadow: x.glow ? `0 0 14px ${x.glow}` : undefined }}
+                      />
+                    )}
+                  </span>
+                  <span className={m.rwName}>{x.name}</span>
+                  <span className={m.rwHow}>{x.owned ? sp.by(x.sponsor) : `🔒 ${x.how}`}</span>
+                </button>
+              </li>
+            );
+          })}
       </ul>
     </Sheet>
   );

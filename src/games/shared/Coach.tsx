@@ -16,7 +16,7 @@ import { useSwipeDown } from "@/lib/useSwipeDown";
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import type { Hat } from "./profile";
-import { useSponsorLogo } from "./SponsorContext";
+import { useGameDeal } from "./SponsorContext";
 import { PRESENTED, SPONSOR_LOGO_ALT } from "./SponsorMark";
 import s from "./shell.module.css";
 import { chrome } from "./gameStrings";
@@ -85,10 +85,11 @@ export function CoachProvider({
   return <Ctx.Provider value={{ coach, locale }}>{children}</Ctx.Provider>;
 }
 
-/** "Presented by [logo]" in one slim line at the foot of the card, when the game has a sponsor logo. */
+/** "Presented by [logo]" in one slim line at the foot of the card, when the game's deal has the chip on. */
 function CoachSponsor({ locale }: { locale: Locale }) {
-  const logo = useSponsorLogo();
-  if (!logo) return null;
+  const deal = useGameDeal();
+  const logo = deal?.chip ? deal.brand : undefined;
+  if (!logo?.src) return null;
   const inner = (
     <>
       <span>{logo.tag || PRESENTED[locale]}</span>

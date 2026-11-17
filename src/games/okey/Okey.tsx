@@ -20,7 +20,6 @@ import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -1223,7 +1222,6 @@ export function Okey({ locale }: { locale: Locale }) {
       >
         <div className={s.table} role="group" aria-label={`${x.middle}: ${x.stackLeft(model.stack)}`}>
           {/* a sponsor's logo, faint in the middle of the table */}
-          <SponsorBoardMark locale={locale} size={0.34} opacity={0.18} />
           {[1, 2, 3].map(seatBlock)}
 
           {/* the discard spots, one at each corner: the tile on your left is yours to take */}

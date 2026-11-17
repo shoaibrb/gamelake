@@ -11,7 +11,6 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -697,7 +696,6 @@ export function Checkers({ locale }: { locale: Locale }) {
           setDrag(null);
         }}
       >
-        <SponsorBoardMark locale={locale} size={0.42} opacity={0.18} z={1} />
         {Array.from({ length: 64 }, (_, d) => {
           const i = disp(d);
           if (!isDark(i))

@@ -12,7 +12,7 @@ import { onlineStrings } from "../../shared/onlineStrings";
 import { Particles, type ParticlesHandle } from "../../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../../shared/sfx";
-import { useSponsorLogoImage } from "../../shared/SponsorContext";
+import { useSponsorSpotImage } from "../../shared/SponsorContext";
 import { useEmbed } from "../../shared/EmbedContext";
 import { onlineMode, useOnlineRound } from "../../shared/useOnlineRound";
 import { useTable } from "../../shared/useTable";
@@ -101,7 +101,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
   const [ahead, setAhead] = useState(false);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const [holesOpt, setHolesOpt] = useState(9);
-  const sponsorImg = useSponsorLogoImage();
+  const sponsorImg = useSponsorSpotImage();
 
   const wrap = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);

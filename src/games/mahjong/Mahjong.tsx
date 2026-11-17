@@ -20,7 +20,6 @@ import {
   type EndCard,
 } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
@@ -474,7 +473,6 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
             aria-label="Mahjong"
           >
             {/* the sponsor's logo sits under the tiles and shows as the middle clears */}
-            <SponsorBoardMark locale={locale} size={0.5} opacity={0.55} />
             {xmas && (
               // the star on top of the tree (picture only)
               <svg className={s.treeStar} viewBox="0 0 40 40" aria-hidden="true" style={{ width: geo.tw * 1.3, left: geo.width / 2 - geo.tw * 0.65 - geo.dz * 2, top: -geo.tw * 1.05 }}>

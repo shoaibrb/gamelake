@@ -8,7 +8,8 @@ import { games } from "@/lib/games";
 import { ACH_EVENT, unlockAchievements, type AchCtx } from "./achievements";
 import { levelFromXp, xpForLevel } from "./level";
 import { mergeEventDays, type EventDays } from "@/lib/events";
-import { REWARDS, applyCardBack, cleanEquip, levelTrack, owns, type Equipped, type Reward, type RewardKind } from "@/lib/rewards";
+import { visitSponsor } from "@/lib/visit";
+import { REWARDS, applyCardBack, cleanEquip, cleanSponsored, type SponsoredReward, levelTrack, owns, type Equipped, type Reward, type RewardKind } from "@/lib/rewards";
 import { rewardsStrings } from "@/lib/rewardsStrings";
 import type { Locale } from "@/lib/i18n";
 import { DAILY_IDS, absorbLegacy, countsAsDaily, markDaily, splitDifficulty, todayKey } from "./dailies";
@@ -50,6 +51,10 @@ export type Profile = {
   eq?: Partial<Equipped>;
   /** Limited-time events: event id → days you finished a daily during it (src/lib/events.ts). */
   ev?: EventDays;
+  /** Sponsored rewards: rounds played towards each (reward id → count). */
+  spn?: Record<string, number>;
+  /** Sponsored rewards you earned, with their look, kept after the sponsorship ends (reward id → reward). */
+  spr?: Record<string, SponsoredReward>;
 };
 
 const KEY = "gl-profile";
@@ -119,6 +124,11 @@ export function absorbProgress(p: Profile, o: Partial<Profile> | null) {
   p.dailyCats = Array.from(new Set([...(p.dailyCats ?? []), ...(o.dailyCats ?? [])]));
   p.perfectDays = Math.max(p.perfectDays ?? 0, Number(o.perfectDays) || 0);
   if (o.ev || p.ev) p.ev = mergeEventDays(p.ev, o.ev);
+  if (o.spn || p.spn) {
+    p.spn = { ...(p.spn ?? {}) };
+    for (const [k, v] of Object.entries(o.spn ?? {})) p.spn[k] = Math.max(p.spn[k] ?? 0, Number(v) || 0);
+  }
+  if (o.spr || p.spr) p.spr = { ...cleanSponsored(o.spr), ...(p.spr ?? {}) };
   p.hats = Array.from(new Set<Hat>([...(p.hats ?? []), ...((o.hats ?? []) as Hat[])]));
   if ((o.dailyLast ?? "") > (p.dailyLast ?? "")) {
     p.dailyLast = o.dailyLast ?? null;
@@ -205,7 +215,7 @@ export function recentEventUnlocks(): Reward[] {
 }
 
 /** What this profile wears, limited to what it owns. */
-export const equippedOf = (p: Profile): Equipped => cleanEquip(p.eq, { level: levelFromXp(p.xp).level, ach: p.ach, ev: p.ev });
+export const equippedOf = (p: Profile): Equipped => cleanEquip(p.eq, { level: levelFromXp(p.xp).level, ach: p.ach, ev: p.ev, sp: p.spr });
 
 /** Put on a reward (Me → Rewards, the end card's "Use it now"). Returns the updated profile. */
 export function equip(kind: RewardKind, id: string): Profile {
@@ -213,7 +223,10 @@ export function equip(kind: RewardKind, id: string): Profile {
   p.eq = { ...equippedOf(p), [kind]: id };
   p.eq = equippedOf(p);
   saveProfile(p);
-  if (kind === "back") applyCardBack(p.eq.back ?? "classic");
+  if (kind === "back") applyCardBack(p.eq.back ?? "classic", p.spr?.[p.eq.back ?? ""]?.src);
+  // a sponsored reward put on counts for its sponsor's report
+  const m = /^sp-([a-z0-9]{2,24})-([a-z0-9]{6,12})$/.exec(p.eq[kind] ?? "");
+  if (m) visitSponsor("sw", m[2], "reward", m[1]);
   if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(REWARDS_EVENT));
   return p;
 }

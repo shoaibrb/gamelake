@@ -92,8 +92,6 @@ import {
 } from "./draw";
 import { bbSfx, brickMusic } from "./audio";
 import s from "./brickbreaker.module.css";
-import { useSponsorLogoImage } from "../shared/SponsorContext";
-import { drawLogoBadge } from "../shared/sponsorDraw";
 
 type Mode = "easy" | "medium" | "hard" | "daily" | "race";
 type Status = "ready" | "playing" | "paused" | "over";
@@ -170,10 +168,6 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
     key: number;
   } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // the sponsor's logo on the coin bricks (gamelake.com only); sprites redraw by key when it arrives
-  const sponsorLogo = useSponsorLogoImage();
-  const logoRef = useRef<HTMLImageElement | null>(null);
-  logoRef.current = sponsorLogo;
 
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
@@ -863,7 +857,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
           if (!b.alive) continue;
           if (b.kind === "boss") drawBoss(ctx, b, ball, now);
           else {
-            drawBrick(ctx, sp.map, b, k * dpr, logoRef.current);
+            drawBrick(ctx, sp.map, b, k * dpr);
             drawBrickExtras(ctx, b, now);
           }
         }
@@ -1380,11 +1374,8 @@ function drawBrick(
   map: Map<string, HTMLCanvasElement>,
   b: Brick,
   scale: number,
-  /** Sponsor logo: the coin brick carries it in place of its coin. */
-  logo?: HTMLImageElement | null,
 ) {
-  const withLogo = b.kind === "gold" && !!logo;
-  const key = `${b.kind}${b.color}${b.hp}${withLogo ? `|${logo!.src}` : ""}`;
+  const key = `${b.kind}${b.color}${b.hp}`;
   let spr = map.get(key);
   if (!spr) {
     spr = document.createElement("canvas");
@@ -1392,7 +1383,7 @@ function drawBrick(
     spr.height = Math.ceil(BH * scale);
     const c = spr.getContext("2d")!;
     c.setTransform(scale, 0, 0, scale, 0, 0);
-    paintBrick(c, b, withLogo ? logo : null, (cc, img, x, y, r) => drawLogoBadge(cc, img, x, y, r, { ring: "#fff3c4" }));
+    paintBrick(c, b);
     map.set(key, spr);
   }
   ctx.drawImage(spr, b.x, b.y, BW, BH);

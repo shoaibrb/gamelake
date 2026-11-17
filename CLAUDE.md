@@ -131,7 +131,7 @@ the mascot beside the games.
    doesn't apply, e.g. online); the shell draws the one shared button next to Hops. Hops says the hint (`say(...)` /
    quip) and the board highlights the move; also pass the text as `lesson` (counts for the achievement) but don't
    print it anywhere else. See Minesweeper's `teach()` for explaining the move in plain words.
-   Card games: use `src/games/cards/CardBoard` and the `cards` category; sponsor card backs then work automatically.
+   Card games: use `src/games/cards/CardBoard` and the `cards` category; sponsored card-back rewards then work automatically.
 6. Keyword research (Ahrefs, US + the other locales): question / "how to win" / rules / history searches,
    low difficulty first. Use Ahrefs through the browser first (Claude in Chrome, signed-in Keywords Explorer:
    paste comma-separated keywords, pick the country, read volume/KD from the list); the API runs out of units and is only a fallback. Write 2–4 strategy guides for the game under /guides, each with a direct answer in the
@@ -647,17 +647,25 @@ A new team member must be added to that policy as well as to Team, or they can't
 the D1 `staff` table with permissions (`server/staff.ts`: overview, players, scores, developers, ads, sponsors, staff);
 every admin API path maps to one permission (`permFor`) and is checked per request. New admin API routes must be added
 to `permFor`; new portal sections go in `NAV`/`TAB_INFO`/`TAB_PERM` in `AdminPortal.tsx`.
-Sponsors (`server/sponsors.ts`, public via `/api/config`, gamelake.com only, never in embeds): per game a button
-(own small text, label, link), a look (`src/lib/sponsorLook.ts`: "Presented by" chip `SponsorChip` in the top bar,
-branded table colours `useSponsorTable`, accent colour `useSponsorAccent` (≥ 3:1 against #16303b), a short end-card line),
-card backs for card games (CardBoard/`useSponsorBack`; Dominoes uses the same back as its tile back), and a logo (`useSponsorLogo`,
-or `useSponsorLogoImage` for canvas games with `src/games/shared/sponsorDraw.ts`). The logo shows on every end card
-(`SponsorEndBrand`, already in GameShell; own-frame games put it next to `EmbedEndBrand`) and in a spot in the game:
-`SponsorBoardMark` in the middle of DOM boards, the table centre (Air Hockey, Ping Pong), Pinball bumpers, a Mini Golf
-billboard on open water, the bonus item (Snake, Brick Breaker's coin bricks, Bubble Shooter). A new game with a natural spot for a
-logo should get one, and its admin hint goes in `LOGO_SPOTS` (AdminPortal). Sponsor jigsaw pictures can also be the
-Daily Jigsaw on chosen dates. Pictures live in D1 `sponsor_art`, served from `/api/sponsor-art/<key>?v=`. Embeds (`/embed/<id>/` and their options) are for other sites: don't change them
-without asking.
+Sponsors v2 (17 Nov 2026, Shoaib approved boards 9–12 of "GameLake admin redesign"; `server/sponsors.ts`, settings key `sponsors`
+`v: 2`, public via `/api/config` filtered to deals running that day, gamelake.com only, never in embeds). A sponsor (name, link, label,
+tag, end-card line, contact, logo) is kept once and picked per deal. Per game (`GameDeal`, dates from/to): End card (`SponsorEndBrand`
+in GameShell; own-frame games next to `EmbedEndBrand`), Sponsor button, top-bar chip (`SponsorChip`), and a natural spot only where a
+game has one (`SPOTS` in `admin/Sponsors.tsx`: Mini Golf billboard, Air Hockey / Ping Pong table centre, Pinball bumpers, Rooftop,
+Draw Together / Hangman boards; `useSponsorSpot`, canvas games `useSponsorSpotImage` + `sponsorDraw.ts`; a new game with a natural
+place for a logo gets an entry in `SPOTS`). Removed for good (Shoaib,
+17 Nov: nobody pays for them): table colours, accent colours, forced sponsor card backs, board marks, bonus-item logos. Instead a
+sponsored reward players earn and choose to wear: a card back (card games, Dominoes) or a Mini Golf ball, earned by N rounds
+(`countSponsoredRound` from `afterGame`; `Profile.spn` progress, `spr` owned with its look, ids `sp-<game|bundle>-<sponsor>`), shown in
+Rewards and with its own full-screen moment (`SponsoredUnlock.tsx`, gold, the sponsor's logo). Bundles (`BUNDLES`): daily (Daily hub,
+every daily's end card, the reminder push, Daily Jigsaw), event (event card + a card-back prize earned on event days), valentine (page
+hero, "14 days of love" box, couples end cards), xmas (Christmas/New Year pages, Christmas Quiz end card): `BundleBrand`. Jigsaw puzzles
+(sponsor pictures, optional Daily Jigsaw dates). Every view/click/unlock/wear is a visit act (`visitSponsor`: kinds sv/sc/sr/sw,
+`game` = `<sponsor>:<place>:<where>`, checked by `SPONSOR_SPOT` in insights.ts; a new place goes there and in `PLACE`). Report per
+sponsor (Admin › Sponsors › Report: periods, Download PDF = print CSS, Copy share link = HMAC token, settings `report_key`, public page
+`/sponsor-report/?t=` via `/api/sponsor-report`, rate-limited, outside Cloudflare Access on purpose). Pictures live in D1
+`sponsor_art`, served from `/api/sponsor-art/<key>?v=`. Embeds (`/embed/<id>/` and their options) are for other sites: don't change
+them without asking.
 
 ## Analytics
 Since 17 Nov 2026 the admin's Overview, Games and Players and returns read first-party visits (Shoaib approved the

@@ -243,6 +243,17 @@ export function visitFinish(g: string, mode: string) {
   };
 }
 
+/**
+ * A sponsor's spot was seen ("sv") or clicked ("sc"), or its reward unlocked ("sr") or worn ("sw"): counted for the
+ * sponsor's report (admin › Sponsors › Report). `where` is the game id or the bundle (daily, event, valentine, xmas).
+ */
+export function visitSponsor(k: "sv" | "sc" | "sr" | "sw", sponsor: string, place: string, where: string) {
+  if (!on || staff || !/^[a-z0-9]{6,12}$/.test(sponsor) || !/^[a-z0-9]{2,24}$/.test(where)) return;
+  acts.push({ k, g: `${sponsor}:${place}:${where}` });
+  dirty = true;
+  if (k !== "sv") send();
+}
+
 /** share · invite · join · quick · rematch */
 export function visitAct(k: "share" | "invite" | "join" | "quick" | "rematch", g = "") {
   if (!on || staff) return;

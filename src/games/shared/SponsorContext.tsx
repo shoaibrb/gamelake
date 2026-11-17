@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useGameSponsor } from "@/lib/siteConfig";
+import { visitSponsor } from "@/lib/visit";
+import { wornSponsoredBack } from "./sponsoredRewards";
 import { useEmbed } from "./EmbedContext";
 
 /** Which game is on the page (set by GameBody), so shared parts like the card table can find its sponsor. */
@@ -14,26 +16,34 @@ function useSiteSponsor() {
   return useGameSponsor(embed ? null : id);
 }
 
-/** The sponsor's card-back picture for this game. */
-export const useSponsorBack = (): string | undefined => useSiteSponsor()?.back;
+/** Which game this page is (null outside a game). */
+export const useGameId = () => useContext(GameIdContext);
 
-/** The sponsor's logo for this game: picture, link, small text ("Presented by"…) and the end-card line. */
-export const useSponsorLogo = (): { src: string; url?: string; tag?: string; line?: string } | undefined => useSiteSponsor()?.logo;
-
-/** The "Presented by" chip for the game's top bar: logo, link and small text (undefined when it's off). */
-export const useSponsorChipData = (): { src: string; url?: string; tag?: string } | undefined => useSiteSponsor()?.chip;
+/** This game's sponsor deal, on gamelake.com only (undefined when it has none running). */
+export const useGameDeal = useSiteSponsor;
 
 /**
- * The sponsor's branded table: the board's base colour (`from`) and a second colour for its gradient (`to`,
- * the same as `from` when only one is set). Null when the game has none (keep the normal board).
+ * The card back the player wears when it's a sponsored reward (a picture; undefined otherwise). Games that draw their
+ * own back art use it; the rest read `--gl-card-back`, which is set for every worn back.
  */
-export const useSponsorTable = (): { from: string; to: string } | null => useSiteSponsor()?.table ?? null;
+export function useWornBack(): string | undefined {
+  const embed = useEmbed();
+  const [src, setSrc] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    if (embed) return;
+    const read = () => setSrc(wornSponsoredBack());
+    read();
+    addEventListener("gl-reward-change", read);
+    return () => removeEventListener("gl-reward-change", read);
+  }, [embed]);
+  return src;
+}
 
-/**
- * The sponsor's accent colour for this game and the text colour to put on it (#10202a or #ffffff, whichever
- * contrasts better). Null when the game has none (keep the normal accent).
- */
-export const useSponsorAccent = (): { accent: string; onAccent: string } | null => useSiteSponsor()?.accent ?? null;
+/** The sponsor's logo for the game's own spot (Mini Golf billboard, Air Hockey and Ping Pong table centre, Pinball bumpers). */
+export const useSponsorSpot = (): { src: string; s: string } | undefined => {
+  const d = useSiteSponsor();
+  return d?.spot && d.brand.src ? { src: d.brand.src, s: d.brand.s } : undefined;
+};
 
 const logoImages = new Map<string, Promise<HTMLImageElement | null>>();
 function loadLogo(src: string): Promise<HTMLImageElement | null> {
@@ -51,9 +61,14 @@ function loadLogo(src: string): Promise<HTMLImageElement | null> {
   return p;
 }
 
-/** The sponsor's logo as a loaded picture, for games drawn on a canvas (null until loaded, or when there is none). */
-export function useSponsorLogoImage(): HTMLImageElement | null {
-  const src = useSponsorLogo()?.src;
+/** The sponsor's spot logo as a loaded picture, for games drawn on a canvas (null until loaded, or when there is none). */
+export function useSponsorSpotImage(): HTMLImageElement | null {
+  const spot = useSponsorSpot();
+  const src = spot?.src;
+  const game = useGameId();
+  useEffect(() => {
+    if (spot && game) visitSponsor("sv", spot.s, "spot", game);
+  }, [spot?.s, game]); // eslint-disable-line react-hooks/exhaustive-deps
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   useEffect(() => {
     if (!src) {

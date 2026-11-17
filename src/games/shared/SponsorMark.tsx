@@ -1,8 +1,13 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useSponsorChipData, useSponsorLogo } from "./SponsorContext";
+import { games } from "@/lib/games";
+import { useBundleSponsor, type BundleId } from "@/lib/siteConfig";
+import type { Brand } from "@/lib/sponsorTypes";
+import { visitSponsor } from "@/lib/visit";
+import { useEmbed } from "./EmbedContext";
+import { useGameDeal, useGameId } from "./SponsorContext";
 import s from "./shell.module.css";
 import m from "./sponsorMark.module.css";
 
@@ -44,22 +49,43 @@ export const SPONSOR_LOGO_ALT: Record<Locale, string> = {
   sv: "Sponsorlogotyp",
 };
 
+/** The sponsor for this game's end card: the game's own deal, else a bundle that covers this round. */
+function useEndBrand(mode?: string): { brand: Brand; where: string } | undefined {
+  const game = useGameId();
+  const deal = useGameDeal();
+  const embed = useEmbed();
+  const cat = game ? games.find((g) => g.id === game)?.category : undefined;
+  const daily = useBundleSponsor("daily", !embed && mode === "daily");
+  const val = useBundleSponsor("valentine", !embed && cat === "couples");
+  const xmas = useBundleSponsor("xmas", !embed && !!game?.startsWith("xmasquiz"));
+  if (!game) return undefined;
+  if (deal?.end) return { brand: deal.brand, where: game };
+  if (mode === "daily" && daily?.src) return { brand: daily, where: "daily" };
+  if (cat === "couples" && val?.src) return { brand: val, where: "valentine" };
+  if (xmas?.src) return { brand: xmas, where: "xmas" };
+  return undefined;
+}
+
 /**
- * The sponsor on the end card of every game, when the game has a sponsor logo (gamelake.com only): the small text
- * (the sponsor's own, or "Presented by" in the page's language), the logo, the sponsor's short line when set, and a
- * "Visit" link to the sponsor's link when there is one. The end card styles the slot (`.endSponsor`).
+ * The sponsor on the end card (gamelake.com only): the small text (the sponsor's own, or "Presented by" in the page's
+ * language), the logo, the sponsor's short line when set, and a "Visit" link. The end card styles the slot (`.endSponsor`).
+ * Each time it shows counts as a view for the sponsor's report, and the Visit link as a click.
  */
-export function SponsorEndBrand({ locale }: { locale: Locale }) {
-  const logo = useSponsorLogo();
-  if (!logo) return null;
+export function SponsorEndBrand({ locale, mode }: { locale: Locale; mode?: string }) {
+  const end = useEndBrand(mode);
+  useEffect(() => {
+    if (end) visitSponsor("sv", end.brand.s, "end", end.where);
+  }, [end?.brand.s, end?.where]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!end?.brand.src) return null;
+  const b = end.brand;
   return (
     <div className={s.endSponsor}>
-      <small>{logo.tag || PRESENTED[locale]}</small>
+      <small>{b.tag || PRESENTED[locale]}</small>
       {/* eslint-disable-next-line @next/next/no-img-element -- sponsor picture served by the API */}
-      <img src={logo.src} alt={SPONSOR_LOGO_ALT[locale]} />
-      {logo.line && <span className={m.endLine}>{logo.line}</span>}
-      {logo.url && (
-        <a className={m.endVisit} href={logo.url} target="_blank" rel="sponsored noopener">
+      <img src={b.src} alt={SPONSOR_LOGO_ALT[locale]} />
+      {b.line && <span className={m.endLine}>{b.line}</span>}
+      {b.url && (
+        <a className={m.endVisit} href={b.url} target="_blank" rel="sponsored noopener" onClick={() => visitSponsor("sc", b.s, "end", end.where)}>
           {VISIT[locale]}
         </a>
       )}
@@ -68,42 +94,42 @@ export function SponsorEndBrand({ locale }: { locale: Locale }) {
 }
 
 /**
- * "Presented by [logo]" chip for the game's top bar, when the sponsor has it switched on (and has a logo;
- * gamelake.com only, never in embeds). The small text is the sponsor's own (the button's small text) or
- * "Presented by" in the page's language; it links to the sponsor's link when there is one.
+ * "Presented by [logo]" chip for the game's top bar, when the deal has it on (gamelake.com only, never in embeds).
+ * The small text is the sponsor's own or "Presented by" in the page's language; it links to the sponsor.
  */
 export function SponsorChip({ locale, className }: { locale: Locale; className?: string }) {
-  const chip = useSponsorChipData();
-  if (!chip) return null;
+  const deal = useGameDeal();
+  const game = useGameId();
+  const chip = deal?.chip ? deal.brand : undefined;
+  useEffect(() => {
+    if (chip && game) visitSponsor("sv", chip.s, "chip", game);
+  }, [chip?.s, game]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!chip?.src || !game) return null;
   const cls = className ? `${m.chip} ${className}` : m.chip;
-  const inner = (
-    <>
+  return (
+    <a className={cls} href={chip.url} target="_blank" rel="sponsored noopener" onClick={() => visitSponsor("sc", chip.s, "chip", game)}>
       <span className={m.chipText}>{chip.tag || PRESENTED[locale]}</span>
       {/* eslint-disable-next-line @next/next/no-img-element -- sponsor picture served by the API */}
       <img className={m.chipLogo} src={chip.src} alt={SPONSOR_LOGO_ALT[locale]} />
-    </>
-  );
-  return chip.url ? (
-    <a className={cls} href={chip.url} target="_blank" rel="sponsored noopener">
-      {inner}
     </a>
-  ) : (
-    <span className={cls}>{inner}</span>
   );
 }
 
 /**
- * The sponsor's logo printed faintly in the middle of a board (Ludo, Mancala, Checkers, 4 in a Row, Reversi,
- * Tic-Tac-Toe, Mahjong). Put it as the first child of the board, which must be `position: relative`; it never
- * takes clicks. `size` is the share of the board's shorter side the logo may fill.
+ * A bundle's "Presented by" line for the pages it covers (Daily hub, event card, Valentine's, Christmas and New Year
+ * pages). Counts a view when it shows and a click on the logo.
  */
-export function SponsorBoardMark({ locale, size = 0.42, opacity = 0.22, z = 0 }: { locale: Locale; size?: number; opacity?: number; z?: number }) {
-  const logo = useSponsorLogo();
-  if (!logo) return null;
+export function BundleBrand({ id, place, locale, className }: { id: BundleId; place: "hub" | "card" | "page" | "box"; locale: Locale; className?: string }) {
+  const b = useBundleSponsor(id);
+  useEffect(() => {
+    if (b?.src) visitSponsor("sv", b.s, place, id);
+  }, [b?.s, b?.src, place, id]);
+  if (!b?.src) return null;
   return (
-    <span className={s.boardMark} style={{ "--mark-size": `${Math.round(size * 100)}%`, opacity, zIndex: z } as CSSProperties} aria-hidden="true">
+    <a className={className ? `${m.chip} ${className}` : m.chip} href={b.url} target="_blank" rel="sponsored noopener" onClick={() => visitSponsor("sc", b.s, place, id)}>
+      <span className={m.chipText}>{b.tag || PRESENTED[locale]}</span>
       {/* eslint-disable-next-line @next/next/no-img-element -- sponsor picture served by the API */}
-      <img src={logo.src} alt={SPONSOR_LOGO_ALT[locale]} />
-    </span>
+      <img className={m.chipLogo} src={b.src} alt={SPONSOR_LOGO_ALT[locale]} />
+    </a>
   );
 }

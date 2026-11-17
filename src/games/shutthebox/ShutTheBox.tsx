@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -1337,7 +1336,6 @@ export function ShutTheBox({ locale }: { locale: Locale }) {
           <div className={s.rack}>{Array.from({ length: D.tiles }, (_, i) => tileEl(i + 1, i))}</div>
           <div className={s.felt}>
             {/* the sponsor's logo printed inside the box, on the felt under the dice */}
-            <SponsorBoardMark locale={locale} size={0.34} opacity={0.3} />
             <span className={s.plate} aria-live="polite">
               {D.dice.length ? (
                 <>

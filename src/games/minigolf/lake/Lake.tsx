@@ -20,7 +20,7 @@ import { loadProfile, recordGame, type Profile } from "../../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../../shared/sfx";
 import { courseMusic, golfSfx } from "./audio";
 import { takeDailyLink } from "../../shared/dailies";
-import { useSponsorLogoImage } from "../../shared/SponsorContext";
+import { useSponsorSpotImage } from "../../shared/SponsorContext";
 import { onlineStrings } from "../../shared/onlineStrings";
 import { useEmbed } from "../../shared/EmbedContext";
 import { golfStrings, vsParText } from "../strings";
@@ -286,7 +286,7 @@ export function Lake({
   const [dailyDone, setDailyDone] = useState(false);
   const [best, setBest] = useState<number | null>(null);
   const [hint, setHint] = useState(false);
-  const sponsorImg = useSponsorLogoImage();
+  const sponsorImg = useSponsorSpotImage();
 
   const wrap = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);

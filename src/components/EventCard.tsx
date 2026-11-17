@@ -14,6 +14,7 @@ import { RewardSwatch } from "./Flair";
 import { rewardName, rewardsStrings } from "@/lib/rewardsStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import r from "./rewards.module.css";
+import { BundleBrand } from "@/games/shared/SponsorMark";
 
 /** Snowflakes for the card: fixed positions so the page and the browser draw the same. */
 const FLAKES = Array.from({ length: 14 }, (_, i) => ({ left: (i * 37) % 100, dur: 6 + (i % 5), delay: -i * 0.7, size: 8 + (i % 4) * 3 }));
@@ -75,6 +76,7 @@ export function EventCard({ locale, onRewards, compact }: { locale: Locale; onRe
         <span className={r.evKicker}>❄ {t.kicker}</span>
         <span className={r.evEnds}>{t.endsIn(daysLeft(e, today))}</span>
       </div>
+      <BundleBrand id="event" place="card" locale={locale} className={r.evSponsor} />
       <h2 className={r.evTitle}>{t.title(goal)}</h2>
       <p className={r.evSub}>{t.soFar(n)}</p>
 

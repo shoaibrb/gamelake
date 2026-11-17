@@ -4,7 +4,6 @@ import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -831,7 +830,6 @@ export function Morris({ locale }: { locale: Locale }) {
             setDrag(null);
           }}
         >
-          <SponsorBoardMark locale={locale} size={0.2} opacity={0.2} z={1} />
           <svg className={s.lines} viewBox="0 0 100 100" aria-hidden="true">
             <g className={s.grooves}>
               {[0, 1, 2].map((r) => {

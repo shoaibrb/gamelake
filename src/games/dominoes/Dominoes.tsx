@@ -20,7 +20,7 @@ import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
-import { useSponsorBack } from "../shared/SponsorContext";
+import { useWornBack } from "../shared/SponsorContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -1244,7 +1244,7 @@ export function Tile({
   const W = vert ? 50 : 100;
   const H = vert ? 100 : 50;
   // the sponsor's tile back (gamelake.com only), drawn inside the tile's border in place of the lily pad
-  const sponsorBack = useSponsorBack();
+  const sponsorBack = useWornBack();
   const clipId = `gl-dmb-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <svg

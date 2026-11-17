@@ -5,7 +5,6 @@ import type { Locale } from "@/lib/i18n";
 import { RANKS, isRed, mulberry32, suitOf, type Card } from "../cards/cards";
 import { celebrate } from "../cards/Cascade";
 import { useTableSize } from "../cards/useTableSize";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { TokenArt } from "../ludo/Board";
 import { useEmbed } from "../shared/EmbedContext";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -915,7 +914,6 @@ export function Toepen({ locale }: { locale: Locale }) {
               <div className={k.tableGrid}>
                 {[2, 1, 3].map((r) => seatBox((me + r) % 4))}
                 <div className={k.center}>
-                  <SponsorBoardMark locale={locale} size={0.55} opacity={0.2} />
                   <div className={`${s.stakeMat} ${stake > 1 ? s.raised : ""}`} aria-label={t.stakeIs(stake)}>
                     <b>{stake}</b>
                     <small>{t.stake}</small>

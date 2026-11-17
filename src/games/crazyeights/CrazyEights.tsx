@@ -16,8 +16,7 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useTableSize } from "../cards/useTableSize";
-import { useSponsorBack } from "../shared/SponsorContext";
-import { SponsorBoardMark } from "../shared/SponsorMark";
+import { useWornBack } from "../shared/SponsorContext";
 import { celebrate } from "../cards/Cascade";
 import { SuitIcon, cardName } from "../cards/CardBoard";
 import { Face } from "../cards/Face";
@@ -139,7 +138,7 @@ export function CrazyEights({ locale }: { locale: Locale }) {
   const v = vsStrings[locale];
   const t = crazyStrings[locale];
   const o = onlineStrings[locale];
-  const sponsorBack = useSponsorBack();
+  const sponsorBack = useWornBack();
   const embedded = !!useEmbed();
   const [mode, setModeState] = useState<Mode>("easy");
   const [rules, setRulesState] = useState<RuleId>(DEFAULT_RULES[locale]);
@@ -809,7 +808,6 @@ export function CrazyEights({ locale }: { locale: Locale }) {
           role="group"
           aria-label={t.rulesHelp[model.rules]}
         >
-          <SponsorBoardMark locale={locale} size={0.3} opacity={0.2} />
           {/* the three other players */}
           {[1, 2, 3].map((d) => {
             const at = seatXY(geo, d);

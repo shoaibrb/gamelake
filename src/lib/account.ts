@@ -206,6 +206,8 @@ export function afterGame(
   if (!embedded) {
     track(game, "finish");
     visitFinish(game, mode);
+    // one more round towards this game's sponsored reward, when it has one running
+    void import("@/games/shared/sponsoredRewards").then((m) => m.countSponsoredRound(game)).catch(() => {});
   }
   // online results are decided by the table server; they get their own board later
   if (embedded || !boardGames.has(game) || mode === "2p" || mode === "online") return;

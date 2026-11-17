@@ -12,7 +12,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
@@ -816,7 +815,6 @@ export function WordLadder({ locale }: { locale: Locale }) {
       <div ref={wrap} className={s.wrap} aria-hidden={hideBoard || undefined} style={hideBoard ? { filter: "blur(10px)" } : undefined}>
         {puzzle && size.w > 0 && (
           <div className={s.ladder} style={{ "--tile": `${tile}px`, "--gap": `${gap}px`, "--n": L } as CSSProperties}>
-            <SponsorBoardMark locale={locale} size={0.4} opacity={0.14} />
             <div className={s.rails} aria-hidden="true" />
             <div role="list" aria-label={t.ladder} className={s.list}>
               {rung(target, null, "target", -1)}

@@ -13,8 +13,6 @@ import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { useSponsorLogo } from "../shared/SponsorContext";
-import { SPONSOR_LOGO_ALT } from "../shared/SponsorMark";
 import { EmoteBubble, OnlineBar, OnlineOverlay, SEAT_COLORS } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -136,8 +134,6 @@ type CardProps = {
   theme: Theme;
   col: number;
   row: number;
-  logo: string | null;
-  logoAlt: string;
   onTap: (i: number) => void;
   setRef: (i: number, el: HTMLButtonElement | null) => void;
 };
@@ -158,16 +154,10 @@ const Card = memo(function Card(p: CardProps) {
     >
       <span className={s.inner}>
         <span className={`${s.face} ${s.back}`} aria-hidden="true">
-          {p.logo ? (
-            // the sponsor's logo in the middle of every card back (gamelake.com only)
-            // eslint-disable-next-line @next/next/no-img-element -- sponsor picture served by the API
-            <img className={s.backLogo} src={p.logo} alt={p.logoAlt} />
-          ) : (
-            <svg className={s.emblem} viewBox="0 0 40 40" aria-hidden="true">
-              <circle cx="20" cy="20" r="16" fill="none" stroke="#FFC93C" strokeWidth="2" />
-              <path d="M20 10 L23 17 L30 20 L23 23 L20 30 L17 23 L10 20 L17 17Z" fill="#FFC93C" />
-            </svg>
-          )}
+          <svg className={s.emblem} viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="16" fill="none" stroke="#FFC93C" strokeWidth="2" />
+            <path d="M20 10 L23 17 L30 20 L23 23 L20 30 L17 23 L10 20 L17 17Z" fill="#FFC93C" />
+          </svg>
         </span>
         <span className={`${s.face} ${s.front}`} aria-hidden="true">
           {p.up && p.pic >= 0 && <svg className={s.pic} viewBox="0 0 100 100" dangerouslySetInnerHTML={{ __html: ART[p.pic] ?? "" }} />}
@@ -183,7 +173,6 @@ export function Memory({ locale }: { locale: Locale }) {
   const t = memStrings[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
-  const logo = useSponsorLogo()?.src ?? null;
 
   const [mode, setModeState] = useState<Mode>("solo");
   const [setup, setSetupState] = useState<Setup>(DEFAULT_SETUP);
@@ -1186,8 +1175,6 @@ export function Memory({ locale }: { locale: Locale }) {
               theme={theme}
               col={cd.pos.col}
               row={cd.pos.row}
-              logo={logo}
-              logoAlt={SPONSOR_LOGO_ALT[locale]}
               onTap={stableTap}
               setRef={setRef}
             />

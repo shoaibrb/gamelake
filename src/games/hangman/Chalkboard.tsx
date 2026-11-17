@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { useSponsorLogo } from "../shared/SponsorContext";
+import { useSponsorSpot } from "../shared/SponsorContext";
 import s from "./hangman.module.css";
 
 export type BoardState = "play" | "won" | "lost";
@@ -32,7 +32,7 @@ export function Chalkboard({
 }) {
   const raw = useId();
   const id = raw.replace(/[^a-zA-Z0-9_-]/g, "");
-  const logo = useSponsorLogo();
+  const logo = useSponsorSpot();
   const won = state === "won";
   const lost = state === "lost";
   const part = (n: number) => strokes >= n;

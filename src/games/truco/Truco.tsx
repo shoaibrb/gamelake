@@ -15,7 +15,6 @@ import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import {
   actor,
   apply,
@@ -432,7 +431,6 @@ export function Truco({ locale }: { locale: Locale }) {
       <Particles ref={particles} />
       {view && (
         <div className={s.table} data-phase={view.phase} data-actor={actor(view) === me ? "me" : "them"}>
-          <SponsorBoardMark locale={locale} size={0.18} opacity={0.16} z={0} />
           <div className={s.top}>
             <div className={s.score} aria-label={`${x.you} ${view.score[me]}, ${theirName} ${view.score[them]}, ${x.to(view.target)}`}>
               <span>

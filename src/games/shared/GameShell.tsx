@@ -5,7 +5,6 @@ import { useAudioSync } from "./useAudioSync";
 import { useSwipeDown } from "@/lib/useSwipeDown";
 import { TeachButton, type TeachControl } from "./TeachButton";
 import { SponsorChip, SponsorEndBrand } from "./SponsorMark";
-import { useSponsorAccent } from "./SponsorContext";
 import { SceneBackdrop } from "./SceneBackdrop";
 import {
   useEffect,
@@ -147,8 +146,6 @@ const MIN_FIT = 0.6;
 
 export function GameShell(p: Props) {
   const t = chrome(p.locale);
-  // a sponsor's colour theme: the main buttons and highlights take the sponsor's accent (gamelake.com only)
-  const accent = useSponsorAccent();
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
   useAudioSync(setMutedState, setMusicState);
@@ -475,11 +472,7 @@ export function GameShell(p: Props) {
       data-gl-game
       className={`${ms.root} ${s.root}${p.look ? ` ${p.look}` : ""}`}
       data-hop-off={hopOff || undefined}
-      style={
-        accent || p.lookStyle
-          ? ({ ...p.lookStyle, ...(accent ? { "--splash": accent.accent, "--splash-text": accent.accent, "--on-splash": accent.onAccent } : {}) } as CSSProperties)
-          : undefined
-      }
+      style={p.lookStyle}
     >
       <div className={p.hideModes && !p.stats ? `${ms.top} ${s.topSlim}` : ms.top}>
         {p.hideModes ? <div ref={segRef} /> : <ModeSeg segRef={segRef} modes={p.modes} mode={p.mode} onMode={p.onMode} label={t.difficulty} />}
@@ -557,7 +550,7 @@ export function GameShell(p: Props) {
               foot: (
                 <div className={s.endFoot} data-skin-foot>
                   <SeeBoardButton locale={p.locale} onClick={() => setPeeking(true)} />
-                  <SponsorEndBrand locale={p.locale} />
+                  <SponsorEndBrand locale={p.locale} mode={p.mode} />
                   <EndReportLink locale={p.locale} />
                   <EmbedEndBrand locale={p.locale} />
                 </div>
@@ -646,7 +639,7 @@ export function GameShell(p: Props) {
               </div>
               <div className={s.endFoot}>
                 <SeeBoardButton locale={p.locale} onClick={() => setPeeking(true)} />
-                <SponsorEndBrand locale={p.locale} />
+                <SponsorEndBrand locale={p.locale} mode={p.mode} />
                 <EndReportLink locale={p.locale} />
                 <EmbedEndBrand locale={p.locale} />
               </div>

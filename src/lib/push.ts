@@ -2,6 +2,8 @@
  * Daily reminder opt-in: web push with the site's own key. Works on Android,
  * desktop browsers, and on iPhone once GameLake is added to the Home Screen.
  */
+import { loadSiteConfig } from "./siteConfig";
+
 export type PushState = "unsupported" | "ios-install" | "denied" | "off" | "on";
 
 const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -23,10 +25,14 @@ export async function pushState(): Promise<PushState> {
   return sub ? "on" : "off";
 }
 
-/** Remember the player's language and where a tap should open, for the service worker. */
+/**
+ * Remember the player's language and where a tap should open, for the service worker, and the Daily puzzles
+ * sponsor's name while that bundle runs (the reminder then says "presented by …"; admin › Sponsors › Bundles).
+ */
 async function rememberTarget(locale: string, url: string) {
+  const sponsor = (await loadSiteConfig()).bundles.daily?.name ?? "";
   const c = await caches.open("gl-push");
-  await c.put("/__gl_push", new Response(JSON.stringify({ locale, url }), { headers: { "content-type": "application/json" } }));
+  await c.put("/__gl_push", new Response(JSON.stringify({ locale, url, ...(sponsor ? { sponsor } : {}) }), { headers: { "content-type": "application/json" } }));
 }
 
 const sameKey = (a: ArrayBuffer | null | undefined, b: Uint8Array) => {

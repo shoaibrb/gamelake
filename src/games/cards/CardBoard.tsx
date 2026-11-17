@@ -5,7 +5,7 @@ import { RANKS, isRed, rankOf, suitOf, type Card } from "./cards";
 import { Face } from "./Face";
 import s from "./cards.module.css";
 import { SUIT_PATHS } from "./suits";
-import { useSponsorBack } from "../shared/SponsorContext";
+import { useWornBack } from "../shared/SponsorContext";
 import type { Locale } from "@/lib/i18n";
 
 export function SuitIcon({ suit, className }: { suit: number; className?: string }) {
@@ -121,7 +121,7 @@ function layout(piles: BoardPile[], ch: number) {
 export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel, marks, canDrop, locale = "en" }: Props) {
   const { pos, bottoms } = useMemo(() => layout(piles, ch), [piles, ch]);
   // a sponsor's picture on the card backs (set per game in the admin portal)
-  const sponsorBack = useSponsorBack();
+  const sponsorBack = useWornBack();
   const els = useRef(new Map<Card, HTMLDivElement>());
   const prevUp = useRef(new Map<Card, boolean>());
   const drag = useRef<{ pile: string; index: number; ids: Card[]; sx: number; sy: number; moved: boolean; pid: number } | null>(null);

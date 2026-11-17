@@ -7,7 +7,7 @@ import type { Mood } from "../shared/Mascot";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
-import { useSponsorLogo } from "../shared/SponsorContext";
+import { useSponsorSpot } from "../shared/SponsorContext";
 import { SPONSOR_LOGO_ALT } from "../shared/SponsorMark";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -154,7 +154,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   /** w: our width; avail: window height; room: the height the game area gives us in full screen (0 = not full screen); short: a phone on its side */
   const [box, setBox] = useState({ w: 0, avail: 800, room: 0, short: false });
   const [undoState, setUndoState] = useState({ undo: false, redo: false });
-  const sponsorLogo = useSponsorLogo();
+  const sponsorLogo = useSponsorSpot();
 
   const painting = useRef<Painting | null>(null);
   const viewRef = useRef<HTMLCanvasElement>(null);

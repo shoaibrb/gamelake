@@ -1001,3 +1001,25 @@
   white-space: normal;
   text-align: center;
 }
+
+/* the event bundle sponsor */
+.evSponsor {
+  margin: 2px 0 8px;
+}
+/* a sponsored reward's moment: gold, with the sponsor's logo in the kicker */
+.big_sp { background: radial-gradient(circle at 50% 38%, #4a3a12 0, var(--surface) 62%); }
+.big_sp .bigRays { background: repeating-conic-gradient(rgba(245, 196, 107, 0.1) 0 10deg, transparent 10deg 20deg); }
+.big_sp .bigKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5c46b;
+}
+.bigLogo {
+  border-radius: 7px;
+  object-fit: contain;
+  background: #fff;
+}
+.bigArt .rwBall {
+  display: block;
+}

@@ -9,7 +9,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
@@ -561,7 +560,6 @@ export function Groups({ locale }: { locale: Locale }) {
     >
       <div className={s.wrap} style={hideBoard ? { filter: "blur(10px)" } : undefined} aria-hidden={hideBoard || undefined}>
         <div className={s.slab} ref={boardRef}>
-          <SponsorBoardMark locale={locale} size={0.42} opacity={0.13} />
           {foundGroups.map((g) => (
             <div
               key={g.id}

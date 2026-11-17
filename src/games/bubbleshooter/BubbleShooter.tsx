@@ -76,8 +76,6 @@ import { bubbleStrings } from "./strings";
 import { teach, type BubbleLesson } from "./teach";
 import s from "./bubbleshooter.module.css";
 import { takeDailyLink } from "../shared/dailies";
-import { useSponsorLogoImage } from "../shared/SponsorContext";
-import { drawLogoBadge } from "../shared/sponsorDraw";
 
 const NEXT: Pt = { x: LAUNCH.x + 3.9, y: LAUNCH.y + 0.7 };
 const SPEED = 62; // units per second
@@ -145,10 +143,6 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   const [mode, setMode] = useState<Mode>("easy");
   const [hud, setHud] = useState<Hud | null>(null);
   const [boosts, setBoosts] = useState<Boosts>(START_BOOSTS);
-  // the sponsor's logo on a top-row bubble (gamelake.com only)
-  const sponsorLogo = useSponsorLogoImage();
-  const logoRef = useRef<HTMLImageElement | null>(null);
-  logoRef.current = sponsorLogo;
   const [best, setBest] = useState(0);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.hop.start[0]);
@@ -886,19 +880,6 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
           else if (m === CHAIN) drawChain(ctx, p.x, y);
         }
       }
-      // the sponsor's logo rides on the top-row bubble nearest the middle (gamelake.com only)
-      const logo = logoRef.current;
-      if (logo) {
-        const mid = (width(0) - 1) / 2;
-        let bestC = -1;
-        for (let cc = 0; cc < width(0); cc++)
-          if (st.grid[0][cc] >= 0 && (bestC < 0 || Math.abs(cc - mid) < Math.abs(bestC - mid))) bestC = cc;
-        if (bestC >= 0) {
-          const p = centre(0, bestC, 0);
-          drawLogoBadge(ctx, logo, p.x, p.y + top, 0.66, { ring: "rgba(255,255,255,0.85)" });
-        }
-      }
-
       // falling bubbles drop into the score pockets
       for (const f of gg.falls) {
         f.vy += GRAV * dt;

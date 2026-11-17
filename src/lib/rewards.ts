@@ -139,7 +139,35 @@ export const BALL_LOOK: Record<string, { color: string; glow?: string }> = {
 /** Card backs are pictures in public/cards/backs/ ("classic" is the old back). */
 export const backUrl = (id: string) => (id === "classic" || !REWARDS.some((r) => r.kind === "back" && r.id === id) ? "/cards/back.svg" : `/cards/backs/${id}.svg`);
 
-export type Earned = { level: number; ach: Record<string, unknown> | null | undefined; ev?: EventDays | null };
+/**
+ * A sponsored reward a player earned (admin › Sponsors): a card back (a picture) or a Mini Golf ball (colours). It is
+ * kept in the profile with its look, so it stays after the sponsorship ends. Ids start with "sp-".
+ */
+export type SponsoredReward = { kind: "back" | "ball"; name: string; sponsor: string; src?: string; color?: string; glow?: string };
+
+/** Sponsored rewards from a profile, keeping only well-formed ones (they come from other devices too). */
+export function cleanSponsored(raw: unknown): Record<string, SponsoredReward> {
+  const out: Record<string, SponsoredReward> = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const [id, r] of Object.entries(raw as Record<string, Partial<SponsoredReward>>)) {
+    if (!/^sp-[a-z0-9]{2,24}-[a-z0-9]{6,12}$/.test(id) || !r || (r.kind !== "back" && r.kind !== "ball")) continue;
+    const hex = (x: unknown) => (typeof x === "string" && /^#[0-9a-f]{6}$/.test(x) ? x : undefined);
+    const src = typeof r.src === "string" && /^\/api\/sponsor-art\/[a-z0-9:]+\?v=\d+$/.test(r.src) ? r.src : undefined;
+    if (r.kind === "back" && !src) continue;
+    if (r.kind === "ball" && !hex(r.color)) continue;
+    out[id] = {
+      kind: r.kind,
+      name: String(r.name ?? "").slice(0, 30),
+      sponsor: String(r.sponsor ?? "").slice(0, 40),
+      ...(src ? { src } : {}),
+      ...(hex(r.color) ? { color: hex(r.color) } : {}),
+      ...(hex(r.glow) ? { glow: hex(r.glow) } : {}),
+    };
+  }
+  return out;
+}
+
+export type Earned = { level: number; ach: Record<string, unknown> | null | undefined; ev?: EventDays | null; sp?: Record<string, SponsoredReward> | null };
 
 export function owns(r: Reward, e: Earned): boolean {
   const u = r.unlock;
@@ -156,6 +184,11 @@ export function cleanEquip(eq: Partial<Equipped> | null | undefined, e: Earned):
   const out = { ...NO_EQUIP };
   for (const k of ["avatar", "frame", "title", "back", "ball", "table"] as const) {
     const id = eq?.[k];
+    // a sponsored back or ball you earned
+    if (typeof id === "string" && (k === "back" || k === "ball") && e.sp?.[id]?.kind === k) {
+      out[k] = id;
+      continue;
+    }
     const r = typeof id === "string" ? rewardOf(k, id) : undefined;
     if (r && owns(r, e)) out[k] = r.id;
   }
@@ -198,12 +231,14 @@ const BACK_IDS = REWARDS.filter((r) => r.kind === "back" && r.id !== "classic").
  * Before paint: your card back as `--gl-card-back` on <html> (the card games' CSS reads it). Not on embeds
  * (other sites' pages keep the normal back).
  */
-export const rewardsScript = `(function(){try{if(location.pathname.indexOf("/embed/")===0)return;var p=JSON.parse(localStorage.getItem("gl-profile")||"{}");var b=p&&p.eq&&p.eq.back;if(${JSON.stringify(BACK_IDS)}.indexOf(b)>-1)document.documentElement.style.setProperty("--gl-card-back",'url("/cards/backs/'+b+'.svg")')}catch(e){}})();`;
+export const rewardsScript = `(function(){try{if(location.pathname.indexOf("/embed/")===0)return;var p=JSON.parse(localStorage.getItem("gl-profile")||"{}");var b=p&&p.eq&&p.eq.back;var sp=b&&p.spr&&p.spr[b];var u=${JSON.stringify(BACK_IDS)}.indexOf(b)>-1?"/cards/backs/"+b+".svg":sp&&sp.kind==="back"&&/^\\/api\\/sponsor-art\\/[a-z0-9:]+\\?v=\\d+$/.test(sp.src)?sp.src:"";if(u)document.documentElement.style.setProperty("--gl-card-back",'url("'+u+'")')}catch(e){}})();`;
 
-/** The same, live, after you pick a back. */
-export function applyCardBack(id: string) {
+/** The same, live, after you pick a back (`src` for a sponsored back's picture). */
+export function applyCardBack(id: string, src?: string) {
   if (typeof document === "undefined") return;
   const s = document.documentElement.style;
   if (BACK_IDS.includes(id)) s.setProperty("--gl-card-back", `url("/cards/backs/${id}.svg")`);
+  else if (src) s.setProperty("--gl-card-back", `url("${src}")`);
   else s.removeProperty("--gl-card-back");
+  dispatchEvent(new Event("gl-reward-change"));
 }

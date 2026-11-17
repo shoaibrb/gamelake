@@ -1,22 +1,19 @@
 "use client";
 
 import { useContext, type CSSProperties } from "react";
-import { GameIdContext, useSponsorTable } from "./SponsorContext";
+import { GameIdContext } from "./SponsorContext";
 import { SCENES, artFor, sceneId, type Scene } from "./scenes";
 import s from "./scenes.module.css";
 
 /**
  * The calm backdrop behind a board: the game's own colours with light from above and one faint motif at the edges.
  * Fills an absolutely positioned box (the stage's `inset: 0` layer). Each game gets its own scene by its id (from
- * the page); `scene` is the fallback for a game without one. A sponsor's branded table, when set, recolours it.
+ * the page); `scene` is the fallback for a game without one.
  */
 export function SceneBackdrop({ scene, game }: { scene: string; game?: string }) {
   const pageGame = useContext(GameIdContext);
-  // a sponsor's branded table: the game's own scene in the sponsor's two colours
-  const table = useSponsorTable();
   const id = sceneId(game ?? pageGame, scene);
-  const sc = table ? { ...SCENES[id], c: [table.from, table.from, table.to] as Scene["c"] } : SCENES[id];
-  return <SceneArt sc={sc} id={id} />;
+  return <SceneArt sc={SCENES[id]} id={id} />;
 }
 
 /** Light from above, the soft glows, a gentle vignette and the base gradient, as one background. */

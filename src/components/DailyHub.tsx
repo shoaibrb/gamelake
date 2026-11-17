@@ -23,6 +23,7 @@ import { DailyReminder } from "./DailyReminder";
 import { Ring } from "./Ring";
 import { PageTracker } from "./PageTracker";
 import s from "./retention.module.css";
+import { BundleBrand } from "@/games/shared/SponsorMark";
 
 
 type View = {
@@ -123,6 +124,7 @@ export function DailyHub({ locale, items }: { locale: Locale; items: DailyItem[]
             {t.title}
           </h1>
           <p className={s.hubIntro}>{t.intro}</p>
+          <BundleBrand id="daily" place="hub" locale={locale} className={s.hubSponsor} />
           <div className={s.todayRow}>
             <div className={s.hopCol}>
               <div className={all ? s.hopCheer : undefined}>

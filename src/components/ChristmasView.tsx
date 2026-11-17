@@ -14,6 +14,7 @@ import { OccasionClock } from "./OccasionClock";
 import { clockWords } from "@/lib/occasionClock";
 import x from "./christmas.module.css";
 import g from "./guides.module.css";
+import { BundleBrand } from "@/games/shared/SponsorMark";
 
 /** Ornament centres on the tree (viewBox 600 × 680), in ORNAMENTS order. */
 const ORN_AT: [number, number][] = [
@@ -260,6 +261,7 @@ export function ChristmasView({ locale }: { locale: Locale }) {
                   </Link>
                 )}
               </div>
+              <BundleBrand id="xmas" place="page" locale={locale} className={x.sponsor} />
               <OccasionClock
                 targets={[
                   ...(locale === "tr" ? [] : [{ m: 12, d: 25, name: clockWords[locale].xmas, greet: w.xm.merry, days: 1 }]),

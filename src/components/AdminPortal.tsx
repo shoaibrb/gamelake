@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ApiError, api, getAccount } from "@/lib/account";
 import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
-import { ACCENT_BASE, ACCENT_MIN, LOOK_LINE_MAX, cleanHex, cleanLook, contrast, onAccentFor, type SponsorLook } from "@/lib/sponsorLook";
 import { setIgnored } from "@/lib/consent";
 import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { GamesInsights, InsightsOverview, PeopleInsights, PersonDrawer } from "./admin/Insights";
 import { HealthPanel } from "./admin/Health";
+import { SwitchRow } from "./admin/Controls";
+import { SponsorsPanel } from "./admin/Sponsors";
 
 
 
@@ -77,7 +79,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   players: ["Accounts", "Find a player, rename, ban or delete."],
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
   contributions: ["Contributions", "Translation fixes, bug reports, game ideas and corrections sent from the Contribute page and game pages."],
-  sponsors: ["Sponsors", "Sponsor buttons, logos, chips, table colours, card backs and jigsaw puzzles, per game."],
+  sponsors: ["Sponsors", "Who sponsors what, where it shows, and what it earned them. Shown on gamelake.com only, never in embeds."],
   ads: ["Ads", "AdSense switch, publisher ID and placements."],
   developers: ["Developers", "Game submissions and the sites that embed our games."],
   team: ["Team", "Who can use this portal, and what each person may do."],
@@ -208,6 +210,7 @@ export function AdminPortal() {
             <h1>{TAB_INFO[tab][0]}</h1>
             <p>{TAB_INFO[tab][1]}</p>
           </div>
+          <div id={HEAD_ACTIONS} className={s.headActions} />
           {periods && (
             <>
               <div className={`${s.seg} ${s.periodSeg}`} role="group" aria-label="Period">
@@ -586,13 +589,7 @@ function AdsPanel() {
 
   return (
     <form className={s.card} onSubmit={save}>
-      <label className={s.master}>
-        <input type="checkbox" checked={ads.enabled} onChange={(e) => setAds({ ...ads, enabled: e.target.checked })} />
-        <span>
-          <b>Show ads on the site</b>
-          <small>Master switch. Off hides every placement below.</small>
-        </span>
-      </label>
+      <SwitchRow title="Show ads on the site" hint="Master switch. Off hides every placement below." on={ads.enabled} onChange={(on) => setAds({ ...ads, enabled: on })} />
       <label className={s.field}>
         AdSense publisher ID
         <input value={ads.client} placeholder="ca-pub-1234567890123456" onChange={(e) => setAds({ ...ads, client: e.target.value })} />
@@ -601,13 +598,12 @@ function AdsPanel() {
       <div className={s.slots}>
         {slots.map((k) => (
           <div key={k} className={s.slot}>
-            <label className={s.slotOn}>
-              <input type="checkbox" checked={ads.slots[k]?.on ?? false} onChange={(e) => setAds({ ...ads, slots: { ...ads.slots, [k]: { ...ads.slots[k], on: e.target.checked } } })} />
-              <span>
-                <b>{SLOT_INFO[k]?.[0] ?? k}</b>
-                <small>{SLOT_INFO[k]?.[1]}</small>
-              </span>
-            </label>
+            <SwitchRow
+              title={SLOT_INFO[k]?.[0] ?? k}
+              hint={SLOT_INFO[k]?.[1]}
+              on={ads.slots[k]?.on ?? false}
+              onChange={(on) => setAds({ ...ads, slots: { ...ads.slots, [k]: { ...ads.slots[k], on } } })}
+            />
             <input
               className={s.slotId}
               value={ads.slots[k]?.id ?? ""}
@@ -667,106 +663,159 @@ const C_STATUS: [string, string][] = [
   ["declined", "Won't do"],
 ];
 const C_MODES = ["Alone", "Online with a friend", "Online with anyone", "On one phone together"];
-const C_LANGS = ["es", "pt", "tr", "fr", "de", "en"];
+const C_LANGS: [string, string][] = [
+  ["en", "English"],
+  ["es", "Spanish"],
+  ["pt", "Portuguese"],
+  ["tr", "Turkish"],
+  ["fr", "French"],
+  ["de", "German"],
+  ["pl", "Polish"],
+  ["it", "Italian"],
+  ["nl", "Dutch"],
+  ["sv", "Swedish"],
+];
+
+/** Where in the admin header a section puts its own buttons (Contributions' Export). */
+const HEAD_ACTIONS = "admin-head-actions";
 
 function ContributionsPanel() {
   const [kind, setKind] = useState("translation");
   const [status, setStatus] = useState("new");
   const [lang, setLang] = useState("");
+  const [q, setQ] = useState("");
   const [rows, setRows] = useState<Contribution[] | null>(null);
   const [newBy, setNewBy] = useState<Record<string, number>>({});
   const [exportText, setExportText] = useState("");
   const [notes, setNotes] = useState<Record<number, string>>({});
+  const [openNote, setOpenNote] = useState<number | null>(null);
+  const [head, setHead] = useState<HTMLElement | null>(null);
+  useEffect(() => setHead(document.getElementById(HEAD_ACTIONS)), []);
   const load = useCallback(() => {
     api<{ rows: Contribution[]; newByKind: Record<string, number> }>(`admin/contributions?${new URLSearchParams({ kind, status, lang })}`)
       .then((r) => {
         setRows(r.rows);
         setNewBy(r.newByKind);
       })
-      .catch(() => {});
+      .catch(() => setRows([]));
   }, [kind, status, lang]);
   useEffect(load, [load]);
   const patch = (id: number, body: Record<string, unknown>) => void api(`admin/contributions/${id}`, { method: "PATCH", body }).then(load);
   const showExport = () =>
     void api<{ fixes: Record<string, Record<string, string>> }>("admin/contributions/export").then((r) => setExportText(JSON.stringify(r.fixes, null, 2)));
+  const needle = q.trim().toLowerCase();
+  const shown = (rows ?? []).filter(
+    (r) => !needle || [r.text, r.original, r.current, r.ref, r.page, r.target].some((x) => x && x.toLowerCase().includes(needle)),
+  );
+  const statusName = (k: string) => C_STATUS.find((x) => x[0] === k)?.[1] ?? k;
 
   return (
-    <section className={s.card}>
-      <h2>Inbox</h2>
-      <p className={s.muted}>
-        Sent from the Contribute page and the flag button on game pages. Approving a translation fix only adds it to the export list below; nothing on the live site changes until it is applied to the locale files and deployed.
-      </p>
-      <div className={s.toolbar}>
-        <div className={s.pills}>
-          {C_KINDS.map(([k, label]) => (
-            <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
-              {label}
-              {newBy[k] ? ` (${newBy[k]})` : ""}
-            </button>
-          ))}
-        </div>
+    <div className={s.contrib}>
+      {head &&
+        kind === "translation" &&
+        createPortal(
+          <button type="button" className={s.btnGhost} onClick={showExport}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 4v12M7 11l5 5 5-5M4 20h16" />
+            </svg>
+            Export approved fixes
+          </button>,
+          head,
+        )}
+      <div className={s.tabLine} role="tablist" aria-label="Kind">
+        {C_KINDS.map(([k, label]) => (
+          <button key={k} type="button" role="tab" aria-selected={kind === k} onClick={() => setKind(k)}>
+            {label}
+            {!!newBy[k] && <span className={s.count}>{newBy[k]}</span>}
+          </button>
+        ))}
       </div>
       <div className={s.toolbar}>
-        <div className={s.pills}>
+        <div className={`${s.pills} ${s.wide}`} role="group" aria-label="Status">
           {[["", "All"] as [string, string], ...C_STATUS].map(([k, label]) => (
             <button key={k || "all"} type="button" aria-pressed={status === k} onClick={() => setStatus(k)}>
               {label}
             </button>
           ))}
         </div>
-        <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language">
-          <option value="">All languages</option>
-          {C_LANGS.map((l) => (
-            <option key={l} value={l}>
-              {l}
+        <select className={s.narrow} value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Status">
+          {[["", "All"] as [string, string], ...C_STATUS].map(([k, label]) => (
+            <option key={k || "all"} value={k}>
+              {label}
             </option>
           ))}
         </select>
-        {kind === "translation" && (
-          <button type="button" onClick={showExport}>
-            Export approved fixes
-          </button>
+        <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language">
+          <option value="">All languages</option>
+          {C_LANGS.map(([l, name]) => (
+            <option key={l} value={l}>
+              {name}
+            </option>
+          ))}
+        </select>
+        <input type="search" className={s.wide} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search text or game" aria-label="Search contributions" style={{ flex: "0 1 260px" }} />
+        {rows && (
+          <span className={`${s.dim} ${s.wide}`} style={{ marginLeft: "auto", fontSize: 13 }}>
+            {shown.length} {status ? statusName(status).toLowerCase() : "in all"} · newest first
+          </span>
         )}
       </div>
       {exportText && (
-        <div>
-          <p className={s.muted}>Approved, not yet applied. Put these into the locale files by line id (ui:… is the dictionary, qs:game:n is a How-to-play card line), then mark each Done.</p>
-          <textarea readOnly value={exportText} rows={Math.min(14, exportText.split("\n").length + 1)} style={{ width: "100%", fontFamily: "ui-monospace, monospace" }} aria-label="Approved fixes" />
-          <div className={s.toolbar}>
-            <button type="button" onClick={() => void navigator.clipboard?.writeText(exportText)}>
+        <section className={s.card}>
+          <h3 style={{ marginTop: 0 }}>Approved fixes, not yet on the site</h3>
+          <p className={s.muted}>Put these into the locale files by line id (ui:… is the dictionary, qs:game:n is a How to play card line), then mark each Done.</p>
+          <textarea readOnly value={exportText} rows={Math.min(14, exportText.split("\n").length + 1)} style={{ width: "100%", marginTop: 12, fontFamily: "ui-monospace, monospace" }} aria-label="Approved fixes" />
+          <div className={s.actions}>
+            <button type="button" className={s.btn} onClick={() => void navigator.clipboard?.writeText(exportText)}>
               Copy
             </button>
-            <button type="button" onClick={() => setExportText("")}>
+            <button type="button" className={s.btnGhost} onClick={() => setExportText("")}>
               Close
             </button>
           </div>
-        </div>
+        </section>
       )}
       {!rows ? (
         <p className={s.muted}>Loading…</p>
-      ) : rows.length === 0 ? (
+      ) : shown.length === 0 ? (
         <p className={s.muted}>Nothing here.</p>
       ) : (
-        <div className={s.table}>
-          {rows.map((r) => (
-            <article key={r.id} className={s.card} style={{ margin: "8px 0" }}>
-              <h3>
-                {r.kind === "translation" ? `${r.target} · ${r.ref}` : r.kind === "game_idea" ? r.ref : r.ref ?? C_KINDS.find((k) => k[0] === r.kind)?.[1]}{" "}
-                <small className={s.muted}>
-                  · {r.kind === "translation" ? (r.vote === "ok" ? "looks good" : "fix") : r.kind.replace("_", " ")} · {ago(r.created_at)}
-                </small>
-              </h3>
-              {r.kind === "translation" && (
-                <>
-                  <p className={s.muted} style={{ margin: "4px 0" }}>Original: {r.original}</p>
-                  <p className={s.muted} style={{ margin: "4px 0" }}>Current: {r.current}</p>
-                  {r.vote === "fix" && <p style={{ whiteSpace: "pre-wrap", margin: "6px 0" }}><strong>Suggested:</strong> {r.text}</p>}
-                </>
-              )}
-              {r.kind !== "translation" && <p style={{ whiteSpace: "pre-wrap", margin: "6px 0" }}>{r.text}</p>}
-              {r.kind === "game_idea" && r.mode !== null && <p className={s.muted} style={{ margin: "4px 0" }}>Would play: {C_MODES[Number(r.mode)] ?? r.mode}</p>}
-              <p className={s.muted} style={{ margin: "6px 0" }}>
-                {r.username ? `${r.user_name} (@${r.username})` : "Anonymous"}
+        shown.map((r) => (
+          <article key={r.id} className={`${s.card} ${s.item}`}>
+            <div className={s.itemHead}>
+              {(r.target || r.locale) && <span className={s.langTag}>{(r.target || r.locale).toUpperCase()}</span>}
+              <strong>{r.kind === "game_idea" ? r.ref : r.page || C_KINDS.find((k) => k[0] === r.kind)?.[1]}</strong>
+              {r.kind === "translation" && r.ref && <span className={s.mono}>{r.ref}</span>}
+              {r.kind === "translation" && r.vote === "ok" && <span className={s.okTag}>Looks good</span>}
+              <span className={s.dim} style={{ marginLeft: "auto", fontSize: 13 }}>
+                {ago(r.created_at)}
+              </span>
+            </div>
+            {r.kind === "translation" ? (
+              <div className={s.compare}>
+                <div>
+                  <span>English</span>
+                  <span>{r.original}</span>
+                </div>
+                <div>
+                  <span>Now</span>
+                  <span className={r.vote === "fix" ? s.was : undefined}>{r.current}</span>
+                </div>
+                {r.vote === "fix" && (
+                  <div>
+                    <span>Suggested</span>
+                    <span className={s.fix}>{r.text}</span>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className={s.itemText}>{r.text}</p>
+            )}
+            {r.kind === "game_idea" && r.mode !== null && <p className={s.muted}>Would play: {C_MODES[Number(r.mode)] ?? r.mode}</p>}
+            {r.note && openNote !== r.id && <p className={s.note}>Note: {r.note}</p>}
+            <div className={s.itemFoot}>
+              <span className={s.dim} style={{ fontSize: 13 }}>
+                {r.username ? `${r.user_name} (@${r.username})` : "Guest"}
                 {r.email && (
                   <>
                     {" · "}
@@ -774,65 +823,85 @@ function ContributionsPanel() {
                   </>
                 )}
                 {r.device && ` · ${r.device}`}
-                {r.page && ` · ${r.page}`}
-                {r.assignee && ` · assigned to ${r.assignee}`}
-              </p>
-              <div className={s.toolbar}>
-                <select value={r.status} onChange={(e) => patch(r.id, { status: e.target.value })} aria-label="Status">
-                  {C_STATUS.map(([k, label]) => (
-                    <option key={k} value={k}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-                {r.status === "new" && (
-                  <button type="button" onClick={() => patch(r.id, { approve: true })}>
-                    {r.kind === "translation" && r.vote === "fix" ? "Approve and queue for site" : "Start"}
-                  </button>
-                )}
-                {r.status !== "done" && r.status !== "declined" && (
-                  <button type="button" onClick={() => patch(r.id, { status: "done" })}>
-                    Mark done
-                  </button>
-                )}
-                {r.status !== "declined" && (
-                  <button type="button" onClick={() => patch(r.id, { status: "declined" })}>
-                    Won&apos;t do
-                  </button>
-                )}
-                <button type="button" onClick={() => patch(r.id, { assign: true })}>
-                  Assign to me
+                {r.assignee && ` · ${r.assignee} on it`}
+              </span>
+              <span className={s.itemActions}>
+                <button type="button" className={s.iconBtn} aria-label="Internal note" title="Internal note" onClick={() => setOpenNote(openNote === r.id ? null : r.id)}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4" />
+                  </svg>
                 </button>
                 <button
                   type="button"
-                  className={s.del}
+                  className={s.iconBtn}
                   aria-label="Delete contribution"
                   title="Delete contribution"
                   onClick={() => {
                     if (window.confirm("Delete this contribution?")) void api(`admin/contributions/${r.id}`, { method: "DELETE" }).then(load);
                   }}
                 >
-                  🗑
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+                  </svg>
                 </button>
-              </div>
+                {r.status === "new" ? (
+                  <>
+                    <button type="button" className={s.btnGhost} onClick={() => patch(r.id, { status: "declined" })}>
+                      Won&apos;t do
+                    </button>
+                    <button type="button" className={s.btn} onClick={() => patch(r.id, { approve: true })}>
+                      {r.kind === "translation" && r.vote === "fix" ? "Approve fix" : "Start"}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <select value={r.status} onChange={(e) => patch(r.id, { status: e.target.value })} aria-label="Status">
+                      {C_STATUS.map(([k, label]) => (
+                        <option key={k} value={k}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                    {!r.assignee && (
+                      <button type="button" className={s.btnGhost} onClick={() => patch(r.id, { assign: true })}>
+                        Assign to me
+                      </button>
+                    )}
+                    {r.status === "progress" && (
+                      <button type="button" className={s.btn} onClick={() => patch(r.id, { status: "done" })}>
+                        Mark done
+                      </button>
+                    )}
+                  </>
+                )}
+              </span>
+            </div>
+            {openNote === r.id && (
               <div className={s.toolbar}>
                 <input
                   value={notes[r.id] ?? r.note ?? ""}
                   onChange={(e) => setNotes((n) => ({ ...n, [r.id]: e.target.value }))}
-                  placeholder="Internal note"
+                  placeholder="Internal note (only staff see it)"
                   aria-label="Internal note"
                   maxLength={600}
                   style={{ flex: 1, minWidth: 180 }}
                 />
-                <button type="button" onClick={() => patch(r.id, { note: notes[r.id] ?? r.note ?? "" })}>
+                <button
+                  type="button"
+                  className={s.btn}
+                  onClick={() => {
+                    patch(r.id, { note: notes[r.id] ?? r.note ?? "" });
+                    setOpenNote(null);
+                  }}
+                >
                   Save note
                 </button>
               </div>
-            </article>
-          ))}
-        </div>
+            )}
+          </article>
+        ))
       )}
-    </section>
+    </div>
   );
 }
 
@@ -1339,654 +1408,5 @@ function TeamRow({ m, all, mine, you, open, onOpen, onSaved }: { m: TeamMember; 
         </div>
       )}
     </li>
-  );
-}
-
-/* ---------------- Sponsors: buttons, logos, looks, card backs ---------------- */
-
-type SponsorJigsawRow = { id: string; title: string; url: string; on: boolean; v: number; dates?: string[] };
-type SponsorState = {
-  buttons: Record<string, { on: boolean; label: string; url: string; tag?: string }>;
-  backs: Record<string, number>;
-  /** Old backdrop pictures (no longer shown): only listed so they can be deleted. */
-  bgs?: Record<string, number>;
-  logos?: Record<string, number>;
-  looks?: Record<string, SponsorLook>;
-  jigsaw: SponsorJigsawRow[];
-};
-/** Where each game shows the sponsor logo besides the end card (shown in the editor so admins know what it does). */
-const LOGO_SPOTS: Record<string, string> = {
-  drawtogether: "faintly in the bottom corner of the paper, under the paint (not on saved pictures)",
-  ludo: "faintly in the middle of the board",
-  mancala: "faintly in the middle of the board",
-  checkers: "faintly in the middle of the board",
-  connect4: "faintly in the middle of the board",
-  reversi: "faintly in the middle of the board",
-  tictactoe: "faintly in the middle of the board",
-  mahjong: "in the middle of the board, under the tiles (it shows as the tiles clear)",
-  airhockey: "in the centre circle of the table",
-  pingpong: "on each half of the table",
-  minigolf: "on a billboard by the course",
-  rooftop: "on the spinning billboards beside the roofs",
-  rivercrossing: "on the water, between the two banks",
-  pinball: "on the bumpers",
-  snake: "as the bonus item",
-  brickbreaker: "on the golden bonus brick",
-  bubbleshooter: "on a bubble in the top row",
-  scramble: "faintly behind the letters",
-  groups: "faintly behind the word tiles",
-  hearts: "faintly in the middle of the table",
-  crazyeights: "faintly in the middle of the table, behind the stock and the pile",
-  spades: "faintly in the middle of the table",
-  belote: "faintly in the middle of the table, under the trick and the turned card",
-  batak: "faintly in the middle of the table",
-  pinochle: "faintly in the middle of the table, under the trick",
-  pyramid: "faintly behind the pyramid",
-  chinesecheckers: "faintly in the middle of the star",
-  farkle: "on the felt of the dice tray, under the dice",
-  okey: "faintly in the middle of the table, behind the stack and the indicator",
-  wordladder: "faintly behind the ladder",
-  memory: "in the middle of every card back (it takes the lily pad's place)",
-  shutthebox: "inside the wooden box, printed on the green felt under the dice",
-  hangman: "in a chalk frame in the top corner of the wooden chalkboard (it takes the chalk sun's place)",
-  golf: "faintly behind the seven columns",
-  tripeaks: "faintly behind the three peaks",
-  backgammon: "faintly in the middle of the left half of the board",
-  yatzy: "on the felt of the dice tray, under the dice",
-  dotsandboxes: "faintly in the middle of the grid, under the lines and boxes",
-  morris: "faintly in the middle square of the board, under the pieces",
-  truco: "faintly in the middle of the felt table",
-  burraco: "faintly in the middle of the felt table, under the melds",
-  scala40: "faintly in the middle of the felt table, under the melds",
-  machiavelli: "faintly in the middle of the felt table, under the melds",
-  briscola: "faintly in the middle of the felt, under the trick",
-  scopa: "faintly in the middle of the felt, under the table cards",
-  tressette: "faintly in the middle of the felt, under the trick",
-  klaverjassen: "faintly in the middle of the baize, under the trick",
-  toepen: "faintly in the middle of the bar table, under the beer-mat stake",
-  plump: "faintly in the middle of the table, under the trick",
-  cribbage: "faintly in the middle of the cribbage board, under the holes and pegs",
-};
-const SPONSOR_ERRORS: Record<string, string> = {
-  bad_url: "Links must start with https:// (or http://).",
-  need_label_and_url: "A button that's on needs a label and a link.",
-  bad_image: "Use a PNG, JPG or WebP picture.",
-  need_title: "Give the picture a caption (the sponsor's name works).",
-  too_many: "That's the limit of 40 sponsor puzzles. Remove one first.",
-  bad_dates: "Use dates like 2026-12-25 (up to 120).",
-  bad_color: "Colours are hex codes like #1f6f8b.",
-  need_table_base: "The table's second colour needs a base colour too.",
-  low_contrast: `The accent needs at least ${ACCENT_MIN}:1 contrast against the dark card colour (${ACCENT_BASE}), or buttons and highlights in it get hard to see. Pick a lighter or brighter colour.`,
-};
-const sponsorError = (x: unknown) => (x instanceof ApiError && SPONSOR_ERRORS[x.code]) || "Couldn't save.";
-
-/** Shrink a logo to fit inside max×max, keeping its shape and its transparency (no crop, no background). */
-async function fitLogo(file: File, max = 512): Promise<string> {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise<HTMLImageElement>((ok, no) => {
-      const i = new Image();
-      i.onload = () => ok(i);
-      i.onerror = no;
-      i.src = url;
-    });
-    const k = Math.min(1, max / Math.max(img.width, img.height));
-    const c = document.createElement("canvas");
-    c.width = Math.max(1, Math.round(img.width * k));
-    c.height = Math.max(1, Math.round(img.height * k));
-    c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
-    const webp = c.toDataURL("image/webp", 0.9);
-    return webp.startsWith("data:image/webp") ? webp : c.toDataURL("image/png");
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
-/** Crop a picture to W×H (cover) and shrink it, so it looks right in place and loads fast. */
-async function fitPicture(file: File, W: number, H: number): Promise<string> {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise<HTMLImageElement>((ok, no) => {
-      const i = new Image();
-      i.onload = () => ok(i);
-      i.onerror = no;
-      i.src = url;
-    });
-    const c = document.createElement("canvas");
-    c.width = W;
-    c.height = H;
-    const g = c.getContext("2d")!;
-    const k = Math.max(W / img.width, H / img.height);
-    const w = img.width * k;
-    const h = img.height * k;
-    g.fillStyle = "#fff";
-    g.fillRect(0, 0, W, H);
-    g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
-    const webp = c.toDataURL("image/webp", 0.86);
-    return webp.startsWith("data:image/webp") ? webp : c.toDataURL("image/jpeg", 0.86);
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
-function SponsorsPanel() {
-  const [v, setV] = useState<SponsorState | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
-  const [filter, setFilter] = useState("");
-  useEffect(() => {
-    api<SponsorState>("admin/sponsors").then(setV).catch(() => {});
-  }, []);
-  if (!v) return <p className={s.muted}>Loading…</p>;
-  const list = games.filter((g) => !filter || g.name.en.toLowerCase().includes(filter.toLowerCase()));
-  return (
-    <div className={s.teamWrap}>
-    <SponsorJigsaw v={v} onSaved={setV} />
-    <div className={s.card}>
-      <h3>Sponsors per game</h3>
-      <p className={s.muted}>
-        Per game: a sponsor button under the game; a logo (on the end card of every game with an optional short line and a Visit link, plus a spot in the game itself on many); a
-        &quot;Presented by&quot; chip with the logo in the game&apos;s top bar; a branded table (the board&apos;s colours); an accent colour for the game&apos;s buttons and highlights; and for card
-        games and Dominoes a sponsor picture on the card or tile backs. Shown on gamelake.com only (games embedded on other sites keep the normal look). Changes reach players within a
-        minute.
-      </p>
-      <div className={s.toolbar}>
-        <input placeholder="Find a game" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Find a game" />
-      </div>
-      <ul className={s.teamList}>
-        {list.map((g) => {
-          const b = v.buttons[g.id];
-          const look = v.looks?.[g.id];
-          const isCards = g.category === "cards" || g.id === "dominoes";
-          return (
-            <li key={g.id} className={s.teamRow}>
-              <div className={s.teamHead}>
-                <span>
-                  <b>{g.name.en}</b>{" "}
-                  {b?.on && <span className={s.roleTag}>Button on</span>} {v.logos?.[g.id] ? <span className={s.roleTag}>Logo</span> : null}{" "}
-                  {look?.chip && v.logos?.[g.id] ? <span className={s.roleTag}>Chip</span> : null} {look?.from ? <span className={s.roleTag}>Table</span> : null}{" "}
-                  {look?.accent ? <span className={s.roleTag}>Accent</span> : null} {look?.line ? <span className={s.roleTag}>End line</span> : null}{" "}
-                  {isCards && v.backs[g.id] ? <span className={s.roleTag}>{g.id === "dominoes" ? "Tile back" : "Card back"}</span> : null}
-                </span>
-                <button type="button" className={s.btnGhost} onClick={() => setOpen(open === g.id ? null : g.id)}>
-                  {open === g.id ? "Close" : "Edit"}
-                </button>
-              </div>
-              {open === g.id && <SponsorEditor gameId={g.id} cards={isCards} v={v} onSaved={setV} />}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-    </div>
-  );
-}
-
-function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: boolean; v: SponsorState; onSaved: (v: SponsorState) => void }) {
-  const cur = v.buttons[gameId] ?? { on: false, label: "", url: "" };
-  const [on, setOn] = useState(cur.on);
-  const [label, setLabel] = useState(cur.label);
-  const [tag, setTag] = useState(cur.tag ?? "");
-  const [url, setUrl] = useState(cur.url);
-  const [pic, setPic] = useState<string | null>(null);
-  const [msg, setMsg] = useState("");
-  const saveButton = async (e: FormEvent) => {
-    e.preventDefault();
-    try {
-      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}`, { method: "PUT", body: { on, label, url, tag } }));
-      setMsg("Saved.");
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  const upload = async () => {
-    if (!pic) return;
-    try {
-      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}/back`, { method: "PUT", body: { image: pic } }));
-      setPic(null);
-      setMsg(tile ? "Tile back saved." : "Card back saved.");
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  const removeBack = async () => {
-    try {
-      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}/back`, { method: "DELETE" }));
-      setMsg(tile ? "Tile back removed: the normal GameLake back is back." : "Card back removed: the normal GameLake back is back.");
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  const ver = v.backs[gameId];
-  const tile = gameId === "dominoes";
-  return (
-    <div className={s.teamEdit}>
-      <form onSubmit={saveButton} className={s.teamEdit}>
-        <label className={s.master}>
-          <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} />
-          <span>
-            <b>Show a sponsor button under this game</b>
-            <small>Opens the link in a new tab, marked as sponsored.</small>
-          </span>
-        </label>
-        <label className={s.field}>
-          Small text above the label (up to 30 characters, optional)
-          <input value={tag} maxLength={30} onChange={(e) => setTag(e.target.value)} placeholder="Sponsored by" />
-          <small className={s.muted}>Shown as typed, in every language. Left empty, it says &quot;Sponsored&quot; in the page&apos;s language.</small>
-        </label>
-        <label className={s.field}>
-          Button label (up to 40 characters)
-          <input value={label} maxLength={40} onChange={(e) => setLabel(e.target.value)} placeholder="Visit our sponsor" />
-        </label>
-        <label className={s.field}>
-          Link
-          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com" inputMode="url" />
-        </label>
-        <div className={s.actions}>
-          <button type="submit" className={s.btn}>
-            Save button
-          </button>
-        </div>
-      </form>
-      <PicturePart
-        title="Logo"
-        hint={`Shown on the end card of this game ("${tag || "Presented by"}" above it, then the end-card line and a Visit link to the button's link)${LOGO_SPOTS[gameId] ? `, ${LOGO_SPOTS[gameId]}` : ""}, and in the "Presented by" chip when that's on. A PNG or WebP with a transparent background works best; it keeps its shape.`}
-        w={512}
-        h={512}
-        logo
-        current={v.logos?.[gameId] ? `/api/sponsor-art/logo:${gameId}?v=${v.logos[gameId]}` : null}
-        path={`admin/sponsors/${gameId}/logo`}
-        onSaved={onSaved}
-      />
-      <LookPart gameId={gameId} tag={tag} hasLogo={!!v.logos?.[gameId]} v={v} onSaved={onSaved} />
-      {v.bgs?.[gameId] ? <OldBackdrop gameId={gameId} onSaved={onSaved} /> : null}
-      {cards && (
-        <div className={s.teamEdit}>
-          <b>{tile ? "Tile back" : "Card back"}</b>
-          <div className={s.backRow}>
-            {(pic || ver) && (
-              // eslint-disable-next-line @next/next/no-img-element -- preview of an upload
-              <img className={s.backPreview} src={pic ?? `/api/sponsor-back/${gameId}?v=${ver}`} alt={tile ? "Sponsor tile back" : "Sponsor card back"} width={90} height={126} />
-            )}
-            <div className={s.teamEdit}>
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                aria-label={tile ? "Choose a tile back picture" : "Choose a card back picture"}
-                onChange={async (e) => {
-                  const f = e.target.files?.[0];
-                  if (f) setPic(await (tile ? fitPicture(f, 252, 504) : fitPicture(f, 360, 504)).catch(() => null));
-                }}
-              />
-              <small className={s.muted}>
-                {tile
-                  ? "Cropped to tile shape (1:2, upright; lying tiles turn it). Shown on face-down dominoes (the boneyard and the other hand), inside the tile's border. A simple logo on a plain background reads best."
-                  : "Cropped to card shape (5:7). A simple logo on a plain background reads best on small cards."}
-              </small>
-              <div className={s.actions}>
-                <button type="button" className={s.btn} onClick={upload} disabled={!pic}>
-                  {tile ? "Use this tile back" : "Use this card back"}
-                </button>
-                {ver ? (
-                  <button type="button" className={s.btnDanger} onClick={removeBack}>
-                    {tile ? "Remove tile back" : "Remove card back"}
-                  </button>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-      {msg && <p className={s.msg}>{msg}</p>}
-    </div>
-  );
-}
-
-/** One colour of a sponsor look: a picker plus its hex code; empty means not used. */
-function ColorField({ label, hint, value, fallback, onChange }: { label: string; hint: string; value: string; fallback: string; onChange: (v: string) => void }) {
-  return (
-    <div className={s.field}>
-      <span>{label}</span>
-      <div className={s.colorRow}>
-        <input type="color" value={cleanHex(value) ?? fallback} onChange={(e) => onChange(e.target.value)} aria-label={`${label}: pick a colour`} />
-        <input value={value} onChange={(e) => onChange(e.target.value)} placeholder="not used" aria-label={`${label}: hex code`} maxLength={7} spellCheck={false} />
-        {value ? (
-          <button type="button" className={s.btnGhost} onClick={() => onChange("")}>
-            Clear
-          </button>
-        ) : null}
-      </div>
-      <small className={s.muted}>{hint}</small>
-    </div>
-  );
-}
-
-/** A game sponsor's look: "Presented by" chip, branded table colours, accent colour and the end-card line. */
-function LookPart({ gameId, tag, hasLogo, v, onSaved }: { gameId: string; tag: string; hasLogo: boolean; v: SponsorState; onSaved: (v: SponsorState) => void }) {
-  const cur = v.looks?.[gameId] ?? {};
-  const [chip, setChip] = useState(!!cur.chip);
-  const [from, setFrom] = useState(cur.from ?? "");
-  const [to, setTo] = useState(cur.to ?? "");
-  const [accent, setAccent] = useState(cur.accent ?? "");
-  const [line, setLine] = useState(cur.line ?? "");
-  const [msg, setMsg] = useState("");
-  const check = cleanLook({ chip, from, to, accent, line });
-  const acc = cleanHex(accent);
-  const ratio = acc ? contrast(acc, ACCENT_BASE) : null;
-  const tableFrom = cleanHex(from);
-  const save = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!check.ok) {
-      setMsg(SPONSOR_ERRORS[check.error]);
-      return;
-    }
-    try {
-      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}/look`, { method: "PUT", body: check.look }));
-      setMsg("Saved.");
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  return (
-    <form onSubmit={save} className={s.teamEdit}>
-      <b>Look</b>
-      <label className={s.master}>
-        <input type="checkbox" checked={chip} onChange={(e) => setChip(e.target.checked)} />
-        <span>
-          <b>Show a &quot;Presented by&quot; chip in the game&apos;s top bar</b>
-          <small>
-            {`A small chip with "${tag || "Presented by"}" (in the page's language when the button's small text is empty) and the logo, linked to the button's link.`}
-            {hasLogo ? "" : " Needs a logo: upload one above, or the chip stays hidden."}
-          </small>
-        </span>
-      </label>
-      <ColorField
-        label="Table colour"
-        hint="The board's base colour, in place of the usual table or water. Pick a calm, dark-to-mid colour so pieces and text stay easy to see."
-        value={from}
-        fallback="#1f4f5c"
-        onChange={setFrom}
-      />
-      <ColorField
-        label="Second table colour (optional)"
-        hint="The board fades from the table colour into this one. Left empty, the table is one flat colour."
-        value={to}
-        fallback={tableFrom ?? "#1b2a3f"}
-        onChange={setTo}
-      />
-      {tableFrom && (
-        <div className={s.lookPreview} style={{ background: `linear-gradient(135deg, ${tableFrom}, ${cleanHex(to) ?? tableFrom})` }} aria-hidden="true" />
-      )}
-      <ColorField
-        label="Accent colour"
-        hint={`For the game's buttons and highlights. Needs at least ${ACCENT_MIN}:1 contrast against the dark card colour (${ACCENT_BASE}); text on it is dark or white, whichever reads better.`}
-        value={accent}
-        fallback="#f2b86b"
-        onChange={setAccent}
-      />
-      {acc && ratio !== null && (
-        <p className={ratio >= ACCENT_MIN ? s.muted : s.lookWarn}>
-          <span className={s.accentSample} style={{ background: acc, color: onAccentFor(acc) }}>
-            Play
-          </span>{" "}
-          Contrast {ratio.toFixed(1)}:1 against {ACCENT_BASE}.{" "}
-          {ratio >= ACCENT_MIN ? "Fine." : `Too low: it needs at least ${ACCENT_MIN}:1, or it gets lost on the dark cards. Pick a lighter or brighter colour.`}
-        </p>
-      )}
-      <label className={s.field}>
-        End-card line (up to {LOOK_LINE_MAX} characters, optional)
-        <input value={line} maxLength={LOOK_LINE_MAX} onChange={(e) => setLine(e.target.value)} placeholder="Fresh coffee, every morning" />
-        <small className={s.muted}>Shown as typed, in every language, under the logo on the end card, above a Visit link to the button&apos;s link. Needs a logo.</small>
-      </label>
-      <div className={s.actions}>
-        <button type="submit" className={s.btn} disabled={!check.ok}>
-          Save look
-        </button>
-      </div>
-      {!check.ok && check.error !== "low_contrast" && <p className={s.lookWarn}>{SPONSOR_ERRORS[check.error]}</p>}
-      {msg && <p className={s.msg}>{msg}</p>}
-    </form>
-  );
-}
-
-/** An old backdrop picture (no longer offered or shown): only a way to delete it. */
-function OldBackdrop({ gameId, onSaved }: { gameId: string; onSaved: (v: SponsorState) => void }) {
-  const [msg, setMsg] = useState("");
-  const remove = async () => {
-    try {
-      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}/bg`, { method: "DELETE" }));
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  return (
-    <div className={s.teamEdit}>
-      <small className={s.muted}>This game still has an old backdrop picture stored. Backdrops are no longer shown to players; you can delete it.</small>
-      <div className={s.actions}>
-        <button type="button" className={s.btnDanger} onClick={remove}>
-          Delete old backdrop
-        </button>
-      </div>
-      {msg && <p className={s.msg}>{msg}</p>}
-    </div>
-  );
-}
-
-/** Upload / replace / remove one sponsor picture (logo). */
-function PicturePart({
-  title,
-  hint,
-  w,
-  h,
-  logo,
-  current,
-  path,
-  onSaved,
-}: {
-  title: string;
-  hint: string;
-  w: number;
-  h: number;
-  /** Logos keep their shape and transparency (no crop). */
-  logo?: boolean;
-  current: string | null;
-  path: string;
-  onSaved: (v: SponsorState) => void;
-}) {
-  const [pic, setPic] = useState<string | null>(null);
-  const [msg, setMsg] = useState("");
-  const upload = async () => {
-    if (!pic) return;
-    try {
-      onSaved(await api<SponsorState>(path, { method: "PUT", body: { image: pic } }));
-      setPic(null);
-      setMsg("Saved.");
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  const remove = async () => {
-    try {
-      onSaved(await api<SponsorState>(path, { method: "DELETE" }));
-      setMsg("Removed.");
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  return (
-    <div className={s.teamEdit}>
-      <b>{title}</b>
-      <div className={s.backRow}>
-        {(pic || current) && (
-          // eslint-disable-next-line @next/next/no-img-element -- preview of an upload
-          <img className={logo ? s.logoPreview : s.widePreview} src={pic ?? current!} alt={title} width={160} height={Math.round((160 * h) / w)} />
-        )}
-        <div className={s.teamEdit}>
-          <input
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            aria-label={`Choose a picture: ${title}`}
-            onChange={async (e) => {
-              const f = e.target.files?.[0];
-              if (f) setPic(await (logo ? fitLogo(f, Math.max(w, h)) : fitPicture(f, w, h)).catch(() => null));
-            }}
-          />
-          <small className={s.muted}>{hint}</small>
-          <div className={s.actions}>
-            <button type="button" className={s.btn} onClick={upload} disabled={!pic}>
-              Use this picture
-            </button>
-            {current ? (
-              <button type="button" className={s.btnDanger} onClick={remove}>
-                Remove
-              </button>
-            ) : null}
-          </div>
-        </div>
-      </div>
-      {msg && <p className={s.msg}>{msg}</p>}
-    </div>
-  );
-}
-
-/** The days a sponsor picture is the Daily Jigsaw: a date picker to add one, chips to remove. */
-function JigsawDates({ row, onSave }: { row: SponsorJigsawRow; onSave: (dates: string[]) => void }) {
-  const [add, setAdd] = useState("");
-  const dates = row.dates ?? [];
-  const today = new Date();
-  const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-  const upcoming = dates.filter((d) => d >= todayKey);
-  const past = dates.length - upcoming.length;
-  return (
-    <span className={s.dateRow}>
-      <small className={s.muted}>Daily Jigsaw on:</small>
-      {upcoming.length === 0 && <small className={s.muted}> no upcoming dates</small>}
-      {upcoming.map((d) => (
-        <button key={d} type="button" className={s.dateChip} onClick={() => onSave(dates.filter((x) => x !== d))} aria-label={`Remove ${d}`}>
-          {d} ×
-        </button>
-      ))}
-      {past > 0 && <small className={s.muted}> ({past} past)</small>}
-      <input type="date" value={add} min={todayKey} onChange={(e) => setAdd(e.target.value)} aria-label="Add a Daily Jigsaw date" />
-      <button
-        type="button"
-        className={s.btnGhost}
-        disabled={!add || dates.includes(add)}
-        onClick={() => {
-          onSave([...dates, add]);
-          setAdd("");
-        }}
-      >
-        Add date
-      </button>
-    </span>
-  );
-}
-
-/** Sponsor jigsaw puzzles: shown first in Jigsaw's picture picker and mixed into new puzzles (gamelake.com only). */
-function SponsorJigsaw({ v, onSaved }: { v: SponsorState; onSaved: (v: SponsorState) => void }) {
-  const [pic, setPic] = useState<string | null>(null);
-  const [title, setTitle] = useState("");
-  const [url, setUrl] = useState("");
-  const [msg, setMsg] = useState("");
-  const add = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!pic) return setMsg("Choose a picture first.");
-    try {
-      onSaved(await api<SponsorState>("admin/sponsors/jigsaw", { method: "POST", body: { image: pic, title, url } }));
-      setPic(null);
-      setTitle("");
-      setUrl("");
-      setMsg("Added. It's in Jigsaw's picture list within a minute.");
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  const patch = async (id: string, b: Partial<SponsorJigsawRow>) => {
-    try {
-      onSaved(await api<SponsorState>(`admin/sponsors/jigsaw/${id}`, { method: "PATCH", body: b }));
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  const remove = async (id: string) => {
-    if (!confirm("Remove this sponsor puzzle?")) return;
-    try {
-      onSaved(await api<SponsorState>(`admin/sponsors/jigsaw/${id}`, { method: "DELETE" }));
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  return (
-    <section className={s.card}>
-      <h3>Jigsaw: sponsor puzzles</h3>
-      <p className={s.muted}>
-        Sponsor pictures with their branding become puzzles: listed first in Jigsaw&apos;s picture picker (with a lime ring) and mixed into new random puzzles. While one is being
-        solved, its caption shows under the board, linked to the sponsor. Pictures are cropped to 4:3. Add dates to make a picture the Daily Jigsaw on those days (players&apos; own
-        date; one sponsor picture per day). Games embedded on other sites keep the normal daily picture.
-      </p>
-      {v.jigsaw.length > 0 && (
-        <ul className={s.teamList}>
-          {v.jigsaw.map((j) => (
-            <li key={j.id} className={s.teamRow}>
-              <div className={s.teamHead}>
-                <span className={s.backRow}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- admin preview */}
-                  <img className={s.thumbPreview} src={`/api/sponsor-art/jig:${j.id}?v=${j.v}`} alt={j.title} width={80} height={60} />
-                  <span>
-                    <b>{j.title}</b>
-                    <br />
-                    <small className={s.muted}>{j.url || "no link"}</small>
-                    <JigsawDates row={j} onSave={(dates) => patch(j.id, { dates })} />
-                  </span>
-                </span>
-                <span className={s.actions}>
-                  <label className={s.slotOn}>
-                    <input type="checkbox" checked={j.on} onChange={(e) => patch(j.id, { on: e.target.checked })} />
-                    <span>
-                      <b>Shown</b>
-                    </span>
-                  </label>
-                  <button type="button" className={s.btnDanger} onClick={() => remove(j.id)}>
-                    Remove
-                  </button>
-                </span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-      <form onSubmit={add} className={s.teamEdit}>
-        <b>Add a sponsor puzzle</b>
-        <div className={s.backRow}>
-          {pic && (
-            // eslint-disable-next-line @next/next/no-img-element -- preview of an upload
-            <img className={s.widePreview} src={pic} alt="New sponsor puzzle" width={160} height={120} />
-          )}
-          <input
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            aria-label="Choose a sponsor puzzle picture"
-            onChange={async (e) => {
-              const f = e.target.files?.[0];
-              if (f) setPic(await fitPicture(f, 1024, 768).catch(() => null));
-            }}
-          />
-        </div>
-        <label className={s.field}>
-          Caption (shown to players, e.g. the sponsor&apos;s name)
-          <input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} required />
-        </label>
-        <label className={s.field}>
-          Link (optional)
-          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com" inputMode="url" />
-        </label>
-        <div className={s.actions}>
-          <button type="submit" className={s.btn}>
-            Add puzzle
-          </button>
-        </div>
-      </form>
-      {msg && <p className={s.msg}>{msg}</p>}
-    </section>
   );
 }

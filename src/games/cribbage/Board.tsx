@@ -2,7 +2,6 @@
 
 import { memo, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import s from "./cribbage.module.css";
 
 /** One player's track on the board: its two pegs (holes 0–121, -1 = the second start hole) and colour. */
@@ -41,7 +40,6 @@ export const CribBoard = memo(function CribBoard({
   const ends = [g.xOf(0) - g.step * 0.9, g.xOf(39) + g.step * 0.9];
   return (
     <div className={`${s.board}`} style={{ width: W, height: H }} role="img" aria-label={`${label}. ${top.label}. ${bottom.label}.`}>
-      <SponsorBoardMark locale={locale} size={0.5} opacity={0.16} />
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" className={s.boardSvg}>
         <defs>
           <linearGradient id="cb-street" x1="0" y1="0" x2="0" y2="1">

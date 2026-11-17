@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, extra, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -346,7 +345,6 @@ export function Connect4({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div ref={board} className={s.frame} role="grid" aria-label="4 in a Row" onPointerLeave={() => setHover(null)}>
-          <SponsorBoardMark locale={locale} size={0.42} opacity={0.14} z={1} />
           {Array.from({ length: COLS }, (_, col) => (
             <button
               key={col}

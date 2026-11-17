@@ -12,9 +12,8 @@ import { isTableGame } from "../../src/games/shared/tableProtocol";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCounters, recordEvent } from "../../server/analytics";
-import { cleanLook } from "../../src/lib/sponsorLook";
 import { cleanEquip, flairCode } from "../../src/lib/rewards";
-import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
+import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLabel, cleanLink, deleteArt, isDay, isGameId, isSponsorId, parseImage, publicSponsors, randomId, readReportToken, readSponsors, reportToken, saveArt, serveArt, sponsorReport, writeSponsors, type Bundle, type Placement, type Sponsor } from "../../server/sponsors";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
 import { INSIGHTS_SCHEMA, countFiltered, insights, people, person, recordVisit } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
@@ -970,7 +969,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     // ---- public site config (ad placements) ----------------------------------
     if (path === "config" && method === "GET") {
       const [ads, sp, health] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db)]);
-      const sponsors = publicSponsors(sp);
+      const sponsors = publicSponsors(sp, utcDay());
       // games switched off for repairs and detailed logging (server/health.ts)
       return json({ ads, sponsors, off: health.off, debug: health.debug }, 200, { "cache-control": "public, max-age=60" });
     }
@@ -995,6 +994,17 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     // Where the law asks for an opt-in before analytics cookies. Nothing is stored; the country is not kept.
     if (path === "region" && method === "GET") {
       return json({ ask: CONSENT_REGIONS.has(countryOf(req)) || countryOf(req) === "XX" }, 200, { "cache-control": "no-store" });
+    }
+    // a sponsor's report from a share link (admin › Sponsors › Report › Copy share link); numbers only, no players
+    if (path === "sponsor-report" && method === "GET") {
+      if (!(await allow(db, `report:${ip}`, 60, 3600))) return fail(429, "slow_down");
+      const tok = await readReportToken(db, url.searchParams.get("t") ?? "");
+      if (!tok) return fail(404, "not_found");
+      const v = await readSponsors(db);
+      const sp = v.sponsors[tok.sid];
+      if (!sp) return fail(404, "not_found");
+      const r = await sponsorReport(db, tok.sid, tok.from, tok.to);
+      return json({ sponsor: sp.name, from: tok.from, to: tok.to, ...r }, 200, { "cache-control": "private, max-age=300" });
     }
     const art = /^sponsor-(?:art|back)\/([a-z0-9:]{2,40})$/.exec(path);
     if (art && method === "GET") return await serveArt(db, art[1]);
@@ -1692,7 +1702,7 @@ function safeParse(raw: string): unknown {
   }
 }
 
-/* ---------------- sponsors ---------------- */
+/* ---------------- sponsors (server/sponsors.ts) ---------------- */
 
 async function sponsorRoutes(db: D1Database, path: string, method: string, req: Request): Promise<Response> {
   const v = await readSponsors(db);
@@ -1701,68 +1711,127 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
     return json(v);
   };
   const image = async () => parseImage((await body<{ image: string }>(req, MAX_IMAGE_CHARS + 200)).image);
+  const dates = (b: { from?: unknown; to?: unknown }): { from?: string; to?: string } | null => {
+    const from = b.from ? (isDay(b.from) ? b.from : null) : undefined;
+    const to = b.to ? (isDay(b.to) ? b.to : null) : undefined;
+    if (from === null || to === null || (from && to && to < from)) return null;
+    return { ...(from ? { from } : {}), ...(to ? { to } : {}) };
+  };
   if (path === "sponsors" && method === "GET") return json(v);
 
-  // the button under a game: sponsor text, label, link, on/off
-  const bm = /^sponsors\/([a-z0-9]{2,24})$/.exec(path);
-  if (bm && method === "PUT") {
-    const game = bm[1];
-    if (!isGameId(game)) return fail(400, "bad_game");
-    const b = await body<{ on: boolean; label: string; url: string; tag: string }>(req);
-    const label = cleanLabel(b.label);
-    const tag = cleanLabel(b.tag, 30);
-    const url = b.url ? cleanLink(b.url) : "";
-    if (b.url && !url) return fail(400, "bad_url");
-    if (b.on && (!label || !url)) return fail(400, "need_label_and_url");
-    v.buttons[game] = { on: !!b.on, label, url: url ?? "", ...(tag ? { tag } : {}) };
+  // the sponsors themselves: name, link, button label, small text, end-card line, internal contact, logo
+  if (path === "sponsors/sponsor" && method === "POST") {
+    if (Object.keys(v.sponsors).length >= 200) return fail(400, "too_many");
+    const id = randomId();
+    v.sponsors[id] = { id, name: "", link: "", label: "" };
+    const r = await editSponsor(v.sponsors[id], req);
+    if (r) {
+      delete v.sponsors[id];
+      return r;
+    }
     return await save();
   }
-
-  // one game's look: "Presented by" chip, table colours, accent colour, end-card line
-  const lm = /^sponsors\/([a-z0-9]{2,24})\/look$/.exec(path);
-  if (lm && method === "PUT") {
-    const game = lm[1];
-    if (!isGameId(game)) return fail(400, "bad_game");
-    const r = cleanLook(await body<Record<string, unknown>>(req));
-    if (!r.ok) return fail(400, r.error);
-    if (Object.keys(r.look).length) v.looks[game] = r.look;
-    else delete v.looks[game];
-    return await save();
-  }
-
-  // pictures for one game: card/tile back ("back") or logo ("logo"); old backdrops ("bg") can only be deleted
-  const am = /^sponsors\/([a-z0-9]{2,24})\/(back|bg|logo)$/.exec(path);
-  if (am) {
-    const [, game, kind] = am;
-    const key = kind === "back" ? game : `${kind}:${game}`;
-    const map = kind === "back" ? v.backs : kind === "bg" ? v.bgs : v.logos;
-    if (method === "PUT" && kind !== "bg") {
-      const img = await image();
-      if (!img) return fail(400, "bad_image");
-      await saveArt(db, key, img, now());
-      map[game] = now();
+  const sm = /^sponsors\/sponsor\/([a-z0-9]{6,12})(\/logo)?$/.exec(path);
+  if (sm) {
+    const sp = v.sponsors[sm[1]];
+    if (!sp) return fail(404, "not_found");
+    if (!sm[2] && method === "PUT") return (await editSponsor(sp, req)) ?? (await save());
+    if (!sm[2] && method === "DELETE") {
+      if (sp.logo) await deleteArt(db, sp.logo.key);
+      delete v.sponsors[sp.id];
+      for (const [g, d] of Object.entries(v.games)) if (d.sponsor === sp.id) delete v.games[g];
+      for (const b of BUNDLES) if (v.bundles[b]?.sponsor === sp.id) delete v.bundles[b];
+      for (const j of v.jigsaw) if (j.sponsor === sp.id) delete j.sponsor;
       return await save();
     }
-    if (method === "DELETE") {
-      await deleteArt(db, key);
-      delete map[game];
+    if (sm[2] && method === "PUT") {
+      const img = await image();
+      if (!img) return fail(400, "bad_image");
+      if (sp.logo && sp.logo.key !== `slogo:${sp.id}`) await deleteArt(db, sp.logo.key);
+      await saveArt(db, `slogo:${sp.id}`, img, now());
+      sp.logo = { key: `slogo:${sp.id}`, v: now() };
+      return await save();
+    }
+    if (sm[2] && method === "DELETE") {
+      if (sp.logo) await deleteArt(db, sp.logo.key);
+      delete sp.logo;
+      return await save();
+    }
+  }
+
+  // a game's deal: sponsor, dates and placements; its reward; and the same for the bundles
+  const dm = /^sponsors\/(game|bundle)\/([a-z0-9]{2,24})(\/reward(?:\/pic)?)?$/.exec(path);
+  if (dm) {
+    const [, kind, id, sub] = dm;
+    if (kind === "game" ? !isGameId(id) : !(BUNDLES as readonly string[]).includes(id)) return fail(400, "bad_target");
+    const holder = kind === "game" ? v.games : (v.bundles as Record<string, Bundle>);
+    const rKind: "back" | "ball" = id === "minigolf" ? "ball" : "back";
+    if (!sub && method === "PUT") {
+      const b = await body<{ sponsor: string; from: string; to: string } & Record<Placement, boolean>>(req);
+      if (!isSponsorId(b.sponsor) || !v.sponsors[b.sponsor]) return fail(400, "bad_sponsor");
+      const d = dates(b);
+      if (!d) return fail(400, "bad_dates");
+      const old = holder[id];
+      const base = { sponsor: b.sponsor, ...d, ...(old?.reward ? { reward: old.reward } : {}) };
+      if (kind === "game") v.games[id] = { ...base, end: !!b.end, button: !!b.button, chip: !!b.chip, spot: !!b.spot };
+      else (v.bundles as Record<string, Bundle>)[id] = base;
+      return await save();
+    }
+    if (!sub && method === "DELETE") {
+      const pic = holder[id]?.reward?.pic;
+      if (pic) await deleteArt(db, pic.key);
+      delete holder[id];
+      return await save();
+    }
+    const deal = holder[id];
+    if (!deal) return fail(400, "no_deal");
+    if (sub === "/reward" && method === "PUT") {
+      const b = await body<{ on: boolean; name: string; plays: number; days: number; color: string; glow: string }>(req);
+      const name = cleanLabel(b.name, 30);
+      if (b.on && !name) return fail(400, "need_name");
+      const plays = kind === "game" ? Math.max(1, Math.min(50, Math.round(Number(b.plays) || 5))) : undefined;
+      const days = kind === "bundle" ? Math.max(1, Math.min(31, Math.round(Number(b.days) || 3))) : undefined;
+      const color = b.color ? cleanHex(b.color) : null;
+      const glow = b.glow ? cleanHex(b.glow) : null;
+      if ((b.color && !color) || (b.glow && !glow)) return fail(400, "bad_color");
+      if (b.on && rKind === "ball" && !color) return fail(400, "need_color");
+      if (b.on && rKind === "back" && !deal.reward?.pic) return fail(400, "need_picture");
+      deal.reward = {
+        on: !!b.on,
+        name,
+        kind: rKind,
+        ...(plays ? { plays } : {}),
+        ...(days ? { days } : {}),
+        ...(deal.reward?.pic ? { pic: deal.reward.pic } : {}),
+        ...(color ? { color } : {}),
+        ...(glow ? { glow } : {}),
+      };
+      return await save();
+    }
+    if (sub === "/reward/pic" && method === "PUT") {
+      const img = await image();
+      if (!img) return fail(400, "bad_image");
+      const key = `rback:${id}`;
+      await saveArt(db, key, img, now());
+      deal.reward = { on: false, name: "", kind: "back", ...deal.reward, pic: { key, v: now() } };
       return await save();
     }
   }
 
   // sponsor jigsaw pictures
   if (path === "sponsors/jigsaw" && method === "POST") {
-    const raw = await body<{ image: string; title: string; url: string }>(req, MAX_IMAGE_CHARS + 600);
+    const raw = await body<{ image: string; title: string; url: string; sponsor: string }>(req, MAX_IMAGE_CHARS + 600);
     const img = parseImage(raw.image);
     if (!img) return fail(400, "bad_image");
     const title = cleanLabel(raw.title, 60);
     if (!title) return fail(400, "need_title");
     const url = raw.url ? cleanLink(raw.url) : "";
     if (raw.url && !url) return fail(400, "bad_url");
+    if (raw.sponsor && !v.sponsors[raw.sponsor]) return fail(400, "bad_sponsor");
     if (v.jigsaw.length >= 40) return fail(400, "too_many");
-    const id = randomToken(6).toLowerCase().replace(/[^a-z0-9]/g, "").padEnd(6, "0").slice(0, 10);
+    const id = randomId();
     await saveArt(db, `jig:${id}`, img, now());
-    v.jigsaw.push({ id, title, url: url ?? "", on: true, v: now() });
+    v.jigsaw.push({ id, title, url: url ?? "", on: true, v: now(), ...(raw.sponsor ? { sponsor: raw.sponsor } : {}) });
     return await save();
   }
   const jm = /^sponsors\/jigsaw\/([a-z0-9]{6,16})$/.exec(path);
@@ -1770,7 +1839,7 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
     const j = v.jigsaw.find((x) => x.id === jm[1]);
     if (!j) return fail(404, "not_found");
     if (method === "PATCH") {
-      const b = await body<{ title: string; url: string; on: boolean; dates: string[] }>(req);
+      const b = await body<{ title: string; url: string; on: boolean; dates: string[]; sponsor: string }>(req);
       if (b.title !== undefined) {
         const t = cleanLabel(b.title, 60);
         if (!t) return fail(400, "need_title");
@@ -1780,6 +1849,11 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
         const u = b.url ? cleanLink(b.url) : "";
         if (b.url && !u) return fail(400, "bad_url");
         j.url = u ?? "";
+      }
+      if (b.sponsor !== undefined) {
+        if (b.sponsor && !v.sponsors[b.sponsor]) return fail(400, "bad_sponsor");
+        if (b.sponsor) j.sponsor = b.sponsor;
+        else delete j.sponsor;
       }
       if (typeof b.on === "boolean") j.on = b.on;
       if (b.dates !== undefined) {
@@ -1797,5 +1871,38 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
       return await save();
     }
   }
+
+  // what a sponsor got: views, people and clicks per placement between two days
+  if (path === "sponsors/report" && method === "GET") {
+    const u = new URL(req.url);
+    const sid = u.searchParams.get("s") ?? "";
+    const from = u.searchParams.get("from") ?? "";
+    const to = u.searchParams.get("to") ?? "";
+    if (!isSponsorId(sid) || !isDay(from) || !isDay(to) || to < from) return fail(400, "bad_report");
+    if (u.searchParams.get("link") === "1") return json({ token: await reportToken(db, sid, from, to) });
+    return json(await sponsorReport(db, sid, from, to));
+  }
   return fail(404, "not_found");
+}
+
+/** Fill a sponsor from a request; returns an error response, or null when it's fine. */
+async function editSponsor(sp: Sponsor, req: Request): Promise<Response | null> {
+  const b = await body<{ name: string; link: string; label: string; tag: string; line: string; contact: string }>(req);
+  const name = cleanLabel(b.name, 40);
+  if (!name) return fail(400, "need_name");
+  const link = b.link ? cleanLink(b.link) : "";
+  if (b.link && !link) return fail(400, "bad_url");
+  sp.name = name;
+  sp.link = link ?? "";
+  sp.label = cleanLabel(b.label, 40);
+  const tag = cleanLabel(b.tag, 30);
+  const line = cleanLabel(b.line, 60);
+  const contact = cleanLabel(b.contact, 120);
+  if (tag) sp.tag = tag;
+  else delete sp.tag;
+  if (line) sp.line = line;
+  else delete sp.line;
+  if (contact) sp.contact = contact;
+  else delete sp.contact;
+  return null;
 }

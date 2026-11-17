@@ -11,7 +11,6 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -978,7 +977,6 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
             <BoardArt rot={rot} owners={owners} />
           </div>
           {/* the sponsor's logo in the middle of the star, under the marbles */}
-          <SponsorBoardMark locale={locale} size={0.2} opacity={0.32} z={1} />
           <svg className={s.trails} viewBox={`${-BW / 2} ${-BH / 2} ${BW} ${BH}`} aria-hidden="true">
             {trail && (
               <g className={s.trail} key={`${trail.from}-${trail.path.join()}`}>

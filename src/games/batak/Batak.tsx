@@ -5,8 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { mulberry32, suitOf, type Card } from "../cards/cards";
 import { celebrate } from "../cards/Cascade";
 import { useTableSize } from "../cards/useTableSize";
-import { useSponsorBack } from "../shared/SponsorContext";
-import { SponsorBoardMark } from "../shared/SponsorMark";
+import { useWornBack } from "../shared/SponsorContext";
 import { TokenArt } from "../ludo/Board";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
@@ -176,7 +175,7 @@ export function Batak({ locale }: { locale: Locale }) {
   /** "Teach me" was asked for this position (the game state object); it goes once you act. */
   const [teachFor, setTeachFor] = useState<unknown>(null);
   // a sponsor's picture on the card backs (set per game in the admin portal)
-  const sponsorBack = useSponsorBack();
+  const sponsorBack = useWornBack();
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.setupBody);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -1151,7 +1150,6 @@ export function Batak({ locale }: { locale: Locale }) {
               {contractBadge}
               {[2, 3, 1].map((r) => seatBox((me + r) % 4))}
               <div ref={center} className={s.center}>
-                <SponsorBoardMark locale={locale} size={0.55} opacity={0.2} />
                 {tableTrick.map((p, k) => {
                   const r = rel(p.s);
                   const won = trickWinner !== null;

@@ -255,7 +255,7 @@ export function turtle(c: CanvasRenderingContext2D, x: number, y: number, s: num
 }
 
 /** Paint one brick into a sprite (0, 0 … b.w, b.h). The boss is drawn live (drawBoss). */
-export function paintBrick(c: CanvasRenderingContext2D, b: Brick, logo?: HTMLImageElement | null, drawLogo?: (c: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, r: number) => void) {
+export function paintBrick(c: CanvasRenderingContext2D, b: Brick) {
   const x = 0.4;
   const y = 0.4;
   const w = BW - 0.8;
@@ -318,18 +318,15 @@ export function paintBrick(c: CanvasRenderingContext2D, b: Brick, logo?: HTMLIma
     }
     case "gold": {
       chrome(c, x, y, w, h, ["#FFFBE0", "#FFE38A", "#FFC52E", "#8A5A00"]);
-      if (logo && drawLogo) drawLogo(c, logo, BW / 2, BH / 2, 3.4);
-      else {
-        c.fillStyle = "#FFF8DD";
-        c.strokeStyle = "#B87400";
-        c.lineWidth = 0.7;
-        c.beginPath();
-        c.arc(BW / 2, BH / 2 - 0.3, 2.9, 0, 7);
-        c.fill();
-        c.stroke();
-        c.fillStyle = "#D99100";
-        c.fillRect(BW / 2 - 0.4, BH / 2 - 1.9, 0.8, 3.2);
-      }
+      c.fillStyle = "#FFF8DD";
+      c.strokeStyle = "#B87400";
+      c.lineWidth = 0.7;
+      c.beginPath();
+      c.arc(BW / 2, BH / 2 - 0.3, 2.9, 0, 7);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#D99100";
+      c.fillRect(BW / 2 - 0.4, BH / 2 - 1.9, 0.8, 3.2);
       return;
     }
     case "tnt": {

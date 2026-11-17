@@ -10,7 +10,6 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -1032,7 +1031,6 @@ export function Ludo({ locale }: { locale: Locale }) {
         <div ref={boardRef} className={s.board}>
           <Board players={bPlayers} />
           {/* the sponsor's logo in the home square, under the tokens */}
-          <SponsorBoardMark locale={locale} size={0.15} opacity={0.75} />
           {hintTarget && (
             <span
               className={s.target}

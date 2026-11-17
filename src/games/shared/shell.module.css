@@ -428,21 +428,6 @@ a.endSponsor:focus-visible {
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* ---- Sponsor: logo printed faintly in the middle of a board ---- */
-.boardMark {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-.boardMark img {
-  display: block;
-  width: var(--mark-size, 42%);
-  height: var(--mark-size, 42%);
-  object-fit: contain;
-}
-
 /* ---- Calm refresh (Nov 2026): the compact end card's parts ---- */
 .endHead {
   display: flex;

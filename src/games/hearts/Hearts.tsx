@@ -26,8 +26,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { takeDailyLink, todayKey } from "../shared/dailies";
 import { dailyNumber } from "../minesweeper/engine";
 import { useTableSize } from "../cards/useTableSize";
-import { useSponsorBack } from "../shared/SponsorContext";
-import { SponsorBoardMark } from "../shared/SponsorMark";
+import { useWornBack } from "../shared/SponsorContext";
 import { celebrate } from "../cards/Cascade";
 import { cardName } from "../cards/CardBoard";
 import { CardFace } from "./CardFace";
@@ -188,7 +187,7 @@ export function Hearts({ locale }: { locale: Locale }) {
   const t = heartsStrings[locale];
   const o = onlineStrings[locale];
   // a sponsor's picture on the card backs (set per game in the admin portal)
-  const sponsorBack = useSponsorBack();
+  const sponsorBack = useWornBack();
   const embedded = !!useEmbed();
   const [mode, setModeState] = useState<Mode>("easy");
   const [game, setGameState] = useState<Game | null>(null);
@@ -1299,7 +1298,6 @@ export function Hearts({ locale }: { locale: Locale }) {
           aria-label={t.help}
         >
           {/* a sponsor's logo, faint in the middle of the table where the tricks land */}
-          <SponsorBoardMark locale={locale} size={0.3} opacity={0.2} />
           {/* the three other players */}
           {[1, 2, 3].map((d) => {
             const at = seatXY(geo, d);

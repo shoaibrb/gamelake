@@ -2,26 +2,19 @@
 
 import { useEffect, useState } from "react";
 
+import type { BundleId, PublicGameSponsor, PublicReward, PublicSponsors } from "./sponsorTypes";
+
 /** Sponsor settings from /api/config (cached a minute at the edge); see server/sponsors.ts. */
-export type GameSponsor = {
-  back?: string;
-  button?: { label: string; url: string; tag?: string };
-  /** Logo picture, with the sponsor's link and small text when the button has them, and the end-card line. */
-  logo?: { src: string; url?: string; tag?: string; line?: string };
-  /** "Presented by" chip for the game's top bar (same picture, link and small text as the logo). */
-  chip?: { src: string; url?: string; tag?: string };
-  /** Branded table: the board's base colour and a second colour for its gradient. */
-  table?: { from: string; to: string };
-  /** Accent colour, with the text colour that reads best on it. */
-  accent?: { accent: string; onAccent: string };
-};
+export type GameSponsor = PublicGameSponsor;
+export type SponsorBrand = PublicSponsors["bundles"][BundleId];
+export type { BundleId, PublicReward };
 /** `dates`: days ("YYYY-MM-DD", the player's local date) on which this picture is the Daily Jigsaw. */
-export type SponsorJigsawPic = { id: string; title: string; url: string; src: string; dates?: string[] };
+export type SponsorJigsawPic = { id: string; title: string; url: string; src: string; dates?: string[]; s?: string };
 /** Detailed logging (admin Health): `game` is a game id or "*" for every page; `until` unix seconds. */
 export type DebugLog = { game: string; until: number };
-type SiteConfig = { games: Record<string, GameSponsor>; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null };
+type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null };
 
-const EMPTY: SiteConfig = { games: {}, jigsaw: [], off: [], debug: null };
+const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], debug: null };
 let pending: Promise<SiteConfig> | null = null;
 function load(): Promise<SiteConfig> {
   if (!pending)
@@ -29,6 +22,7 @@ function load(): Promise<SiteConfig> {
       .then((r) => (r.ok ? r.json() : {}))
       .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null }) => ({
         games: j.sponsors?.games ?? {},
+        bundles: j.sponsors?.bundles ?? {},
         jigsaw: j.sponsors?.jigsaw ?? [],
         off: Array.isArray(j.off) ? j.off : [],
         debug: j.debug ?? null,
@@ -67,4 +61,21 @@ export function useSponsorJigsaw(on: boolean): SponsorJigsawPic[] {
 export function useGameOff(gameId: string): boolean | null {
   const c = useConfig(true);
   return c ? c.off.includes(gameId) : null;
+}
+
+/** A bundle's sponsor (Daily puzzles, the event, the Valentine's or Christmas pages) while it runs; off in embeds. */
+export function useBundleSponsor(id: BundleId | null, on = true): SponsorBrand | undefined {
+  return useConfig(on && !!id)?.bundles[id as BundleId];
+}
+
+/** Sponsored rewards running now (every game's and the bundles'), for the Rewards sheet and the counting after a round. */
+export function useSponsoredRewards(on = true): { game?: string; bundle?: BundleId; reward: PublicReward }[] {
+  const c = useConfig(on);
+  return c ? sponsoredRewards(c) : [];
+}
+export function sponsoredRewards(c: { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"] }) {
+  const out: { game?: string; bundle?: BundleId; reward: PublicReward }[] = [];
+  for (const [game, g] of Object.entries(c.games)) if (g.reward) out.push({ game, reward: g.reward });
+  for (const [b, x] of Object.entries(c.bundles)) if (x?.reward) out.push({ bundle: b as BundleId, reward: x.reward });
+  return out;
 }

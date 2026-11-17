@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, extra, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -322,7 +321,6 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       }
     >
       <div className={s.board} role="grid" aria-label="Tic-Tac-Toe">
-        <SponsorBoardMark locale={locale} size={0.5} opacity={0.14} />
         <div className={s.grid} aria-hidden="true">
           {[1, 2].map((k) => (
             <span key={`v${k}`} className={`${s.groove} ${s.v}`} style={{ left: `${(k * 100) / 3}%` }} />

@@ -10,7 +10,6 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -580,7 +579,6 @@ export function Reversi({ locale }: { locale: Locale }) {
           role="grid"
           aria-label="Reversi"
         >
-          <SponsorBoardMark locale={locale} size={0.4} opacity={0.16} z={1} />
           {shown.map((d, i) => {
             const legal = moves.has(i);
             const k = shownWave.order.indexOf(i);

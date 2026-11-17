@@ -299,3 +299,9 @@
     transition: none;
   }
 }
+
+/* the page's bundle sponsor ("Presented by" + logo, admin › Sponsors › Bundles) */
+.sponsor {
+  align-self: flex-start;
+  margin: 4px 0 12px;
+}

@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -1190,7 +1189,6 @@ export function Farkle({ locale }: { locale: Locale }) {
         <div ref={trayRef} className={`${s.tray} ${tray.dead ? s.trayDead : ""}`}>
           <span className={s.felt} aria-hidden="true" />
           {/* the sponsor's logo printed on the felt, under the dice */}
-          <SponsorBoardMark locale={locale} size={0.34} opacity={0.3} />
           {tray.faces.map((f, i) => {
             const sp = tray.spots[i];
             if (!sp) return null;

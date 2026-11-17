@@ -5,8 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { celebrate } from "../cards/Cascade";
 import { useTableSize } from "../cards/useTableSize";
 import { useEmbed } from "../shared/EmbedContext";
-import { useSponsorBack } from "../shared/SponsorContext";
-import { SponsorBoardMark } from "../shared/SponsorMark";
+import { useWornBack } from "../shared/SponsorContext";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -136,7 +135,7 @@ export function Scopa({ locale }: { locale: Locale }) {
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
   const full = useFullScreen(wrap);
-  const sponsorBack = useSponsorBack() ?? null;
+  const sponsorBack = useWornBack() ?? null;
 
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
   const later = (x: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms(x)));
@@ -621,7 +620,6 @@ export function Scopa({ locale }: { locale: Locale }) {
           )
         ) : (
           <div className={s.table} role="group" aria-label={t.help} data-phase={m.phase} style={{ "--ct": `${cwT}px` } as CSSProperties}>
-            <SponsorBoardMark locale={locale} size={0.28} opacity={0.12} />
             <div className={s.opps}>
               {opps.map((j) => (
                 <span key={j} className={s.opp} data-turn={(m.turn === j && m.phase === "play") || undefined}>

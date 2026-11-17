@@ -5,7 +5,6 @@ import type { Locale } from "@/lib/i18n";
 import { RANKS, isRed, mulberry32, suitOf, type Card } from "../cards/cards";
 import { celebrate } from "../cards/Cascade";
 import { useTableSize } from "../cards/useTableSize";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { TokenArt } from "../ludo/Board";
 import { useEmbed } from "../shared/EmbedContext";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -898,7 +897,6 @@ export function Plump({ locale }: { locale: Locale }) {
               <div className={k.tableGrid}>
                 {[2, 1, 3].map((r) => seatBox((me + r) % 4))}
                 <div className={k.center}>
-                  <SponsorBoardMark locale={locale} size={0.55} opacity={0.2} />
                   {cur?.turned !== null && cur?.turned !== undefined && !tableTrick.length && (
                     <div className={s.turned}>
                       <CardView c={cur.turned} className={s.turnedCard} />

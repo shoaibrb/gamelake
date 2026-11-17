@@ -8,8 +8,7 @@ import { Face } from "../cards/Face";
 import cs from "../cards/cards.module.css";
 import { useTableSize } from "../cards/useTableSize";
 import { useEmbed } from "../shared/EmbedContext";
-import { useSponsorBack } from "../shared/SponsorContext";
-import { SponsorBoardMark } from "../shared/SponsorMark";
+import { useWornBack } from "../shared/SponsorContext";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -182,7 +181,7 @@ export function Scala40({ locale }: { locale: Locale }) {
   const stage = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
-  const sponsorBack = useSponsorBack();
+  const sponsorBack = useWornBack();
 
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
   const later = (x: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms(x)));
@@ -751,7 +750,6 @@ export function Scala40({ locale }: { locale: Locale }) {
           )
         ) : (
           <div className={s.table} role="group" aria-label={t.help} data-phase={m.phase}>
-            <SponsorBoardMark locale={locale} size={0.28} opacity={0.12} />
             <div className={s.opps}>
               {Array.from({ length: N }, (_, j) => (
                 <span key={j} className={s.opp} data-turn={(m.turn === j && (m.phase === "draw" || m.phase === "play")) || undefined} data-out={m.out[j] || undefined}>

@@ -124,7 +124,13 @@ const REMINDER = {
   tr: ["Yeni günlük bulmacalar hazır", "Bugünün bulmacası, sudokusu ve fazlası seni bekliyor. Serini sürdür!"],
   fr: ["Nouveaux défis du jour prêts", "Les mots croisés, le sudoku et plus encore vous attendent. Gardez votre série !"],
   de: ["Neue Tagesrätsel sind da", "Das heutige Kreuzworträtsel, Sudoku und mehr warten auf dich. Halte deine Serie!"],
+  pl: ["Nowe codzienne łamigłówki gotowe", "Dzisiejsza krzyżówka, sudoku i inne czekają. Nie przerywaj serii!"],
+  it: ["Nuovi rompicapi del giorno pronti", "Il cruciverba, il sudoku e altro di oggi ti aspettano. Non perdere la serie!"],
+  nl: ["Nieuwe dagpuzzels staan klaar", "De kruiswoordpuzzel, sudoku en meer van vandaag wachten op je. Houd je reeks vast!"],
+  sv: ["Nya dagens pussel är klara", "Dagens korsord, sudoku och mer väntar. Håll din svit vid liv!"],
 };
+/* "presented by {sponsor}" when the Daily puzzles bundle has a sponsor (the page stores the name) */
+const BY = { en: "Presented by", es: "Presentado por", pt: "Apresentado por", tr: "Sponsor:", fr: "Présenté par", de: "Präsentiert von", pl: "Prezentuje", it: "Presentato da", nl: "Aangeboden door", sv: "Presenteras av" };
 
 self.addEventListener("push", (e) => {
   e.waitUntil(
@@ -134,7 +140,9 @@ self.addEventListener("push", (e) => {
       .then((r) => (r ? r.json() : {}))
       .catch(() => ({}))
       .then((cfg) => {
-        const [title, body] = REMINDER[cfg.locale] || REMINDER.en;
+        const [title, text] = REMINDER[cfg.locale] || REMINDER.en;
+        const by = typeof cfg.sponsor === "string" && cfg.sponsor ? `\n${BY[cfg.locale] || BY.en} ${cfg.sponsor.slice(0, 40)}` : "";
+        const body = text + by;
         return self.registration.showNotification(title, {
           body,
           icon: "/icon-192.png",

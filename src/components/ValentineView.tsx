@@ -14,6 +14,7 @@ import { OccasionClock } from "./OccasionClock";
 import { Chocolates } from "./ValentineLive";
 import v from "./valentine.module.css";
 import g from "./guides.module.css";
+import { BundleBrand } from "@/games/shared/SponsorMark";
 
 const H = "M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z";
 
@@ -228,6 +229,7 @@ export function ValentineView({ locale }: { locale: Locale }) {
                   </Link>
                 )}
               </div>
+              <BundleBrand id="valentine" place="page" locale={locale} className={v.sponsor} />
               <OccasionClock
                 targets={[{ m: vm, d: vd, name: clockWords[locale].val, greet: CHOCOLATES[13][1][locale].split(/[!！]/)[0] + "!", days: 1 }]}
                 units={clockWords[locale].units}
@@ -243,6 +245,7 @@ export function ValentineView({ locale }: { locale: Locale }) {
             <h2 id="vl-box">
               <span aria-hidden="true">🍫</span> {w.boxH2}
             </h2>
+            <BundleBrand id="valentine" place="box" locale={locale} className={v.boxSponsor} />
             <Chocolates
               day={[vm, vd]}
               labels={labels}

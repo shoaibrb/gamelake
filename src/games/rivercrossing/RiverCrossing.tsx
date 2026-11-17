@@ -10,7 +10,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import sh from "../shared/shell.module.css";
 import { Backdrop, FEET, H, Hull, RcDefs, SIZE, Sprite, W } from "./Art";
@@ -518,7 +517,6 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
       <RcDefs />
       <Backdrop warn={warn ? warn.bank : null} key={warn ? warn.n : "calm"} />
       <div className={s.mark}>
-        <SponsorBoardMark locale={locale} size={0.7} opacity={0.3} />
       </div>
       <span className={s.holds}>⛵ {t.boatHolds(cap)}</span>
       <span className={`${s.bankName} ${s.bankL}`} aria-hidden="true">

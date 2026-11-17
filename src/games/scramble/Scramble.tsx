@@ -10,7 +10,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { SponsorBoardMark } from "../shared/SponsorMark";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
@@ -630,7 +629,6 @@ export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: bool
     >
       <div className={`${s.wrap} ${xmas ? s.xmas : ""}`} style={hideBoard ? { filter: "blur(10px)" } : undefined} aria-hidden={hideBoard || undefined}>
         <div className={s.slab} style={{ "--n": Math.max(n, 5) } as CSSProperties}>
-          <SponsorBoardMark locale={locale} size={0.36} opacity={0.14} />
           <div className={s.head}>
             <p className={s.theme}>
               <span>{t.theme}</span> {puzzle.theme.name}
