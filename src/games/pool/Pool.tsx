@@ -37,6 +37,14 @@ const GUIDE: Record<string, number> = { easy: 0.7, medium: 0.4, hard: 0.2, two: 
 
 const speedOf = (p: number) => 0.35 + (MAX_SPEED - 0.35) * Math.pow(p, 1.6);
 
+/** The HUD's room on each side, so the top view fits the table between the bars. */
+function fitHud(sc: { setInsets: (t: number, r: number, b: number, l: number) => void }, el?: HTMLElement | null) {
+  const w = el?.clientWidth || window.innerWidth;
+  if (w <= 560) sc.setInsets(56, 50, 58, 28);
+  else if (w <= 820) sc.setInsets(76, 66, 60, 48);
+  else sc.setInsets(74, 68, 62, 46);
+}
+
 function remaining(m: Match): [number[], number[]] {
   const out: [number[], number[]] = [[], []];
   for (const who of [0, 1] as const) {
@@ -58,6 +66,7 @@ export default function Pool() {
   const [sound, setSound] = useState(true);
   const [spinOpen, setSpinOpen] = useState(false);
   const [full, setFull] = useState(false);
+  const [potted, setPotted] = useState<number[]>([]);
   const [hud, setHud] = useState<Hud>({
     phase: "menu",
     turn: 0,
@@ -115,6 +124,13 @@ export default function Pool() {
 
   const pushHud = useCallback((extra: Partial<Hud> = {}) => {
     const st = g.current;
+    // the ball return keeps the order balls dropped in (a re-spotted 8 comes back out)
+    const down = st.m.balls.filter((b) => b.id !== 0 && b.pocket >= 0).map((b) => b.id);
+    setPotted((p) => {
+      const kept = p.filter((id) => down.includes(id));
+      const add = down.filter((id) => !kept.includes(id));
+      return add.length || kept.length !== p.length ? [...kept, ...add] : p;
+    });
     setHud((h) => ({
       ...h,
       phase: st.phase,
@@ -356,6 +372,7 @@ export default function Pool() {
       sc = new PoolScene(canvasRef.current, { phone, cloth });
       sceneRef.current = sc;
       sc.resize();
+      fitHud(sc, canvasRef.current);
       sc.setBalls(g.current.m.balls, 0);
       sc.setCamera("top");
       sc.render(0, true);
@@ -417,6 +434,7 @@ export default function Pool() {
       const s2 = sceneRef.current;
       if (!s2) return;
       s2.resize();
+      fitHud(s2, canvasRef.current);
       const st = g.current;
       if (st.view === "top" || st.phase !== "aim") s2.setCamera("top");
       else drawAim();
@@ -751,23 +769,33 @@ export default function Pool() {
   }, [full]);
 
   const myTurn = hud.phase === "aim";
+  const COLORS = ["#f2b705", "#1647a8", "#cf1f2b", "#4a2a83", "#ee6416", "#0d6e3a", "#7c1c22"];
+  const ballStyle = (id: number) => ({ ["--c" as string]: id === 8 ? "#121212" : COLORS[(id > 8 ? id - 9 : id - 1) % 7] });
+  const Mini = ({ id, big }: { id: number; big?: boolean }) => (
+    <i className={`${s.mini} ${id > 8 ? s.miniStripe : ""} ${id === 8 ? s.miniEight : ""} ${big ? s.miniBig : ""}`} style={ballStyle(id)}>
+      <b>{id}</b>
+    </i>
+  );
   const plate = (who: 0 | 1) => {
     const grp = hud.groups[who];
-    const balls = grp ? hud.left[who] : [];
-    const on8 = grp && balls.length === 0;
+    const ids = grp === "solids" ? [1, 2, 3, 4, 5, 6, 7] : grp === "stripes" ? [9, 10, 11, 12, 13, 14, 15] : [];
+    const on8 = !!grp && hud.left[who].length === 0;
+    const active = hud.turn === who && hud.phase !== "over" && hud.phase !== "menu";
+    const name = names(who);
     return (
-      <div className={`${s.plate} ${hud.turn === who && hud.phase !== "over" && hud.phase !== "menu" ? s.plateOn : ""}`}>
-        <span className={s.plateName}>{names(who)}</span>
-        <span className={s.rack}>
-          {grp
-            ? on8
-              ? <i className={s.mini} style={{ background: "#121212" }}>8</i>
-              : balls.map((id) => (
-                  <i key={id} className={`${s.mini} ${groupOf(id) === "stripes" ? s.miniStripe : ""}`} style={{ ["--c" as string]: id > 8 ? ["#f2b705", "#1647a8", "#cf1f2b", "#4a2a83", "#ee6416", "#0d6e3a", "#7c1c22"][id - 9] : ["#f2b705", "#1647a8", "#cf1f2b", "#4a2a83", "#ee6416", "#0d6e3a", "#7c1c22"][id - 1] }}>
-                    {id}
-                  </i>
-                ))
-            : <span className={s.open}>{hud.phase === "menu" ? "" : "open table"}</span>}
+      <div className={`${s.plate} ${who === 1 ? s.plateR : ""} ${active ? s.plateOn : ""}`}>
+        <span className={`${s.avatar} ${who === 1 ? s.avatarB : ""}`}>{name.charAt(0)}</span>
+        <span className={s.plateBody}>
+          <span className={s.plateName}>{name}</span>
+          <span className={s.slots}>
+            {on8 ? (
+              <Mini id={8} />
+            ) : ids.length ? (
+              ids.map((id) => (hud.left[who].includes(id) ? <Mini key={id} id={id} /> : <i key={id} className={s.slot} />))
+            ) : (
+              Array.from({ length: 7 }, (_, k) => <i key={k} className={s.slot} />)
+            )}
+          </span>
         </span>
       </div>
     );
@@ -775,87 +803,93 @@ export default function Pool() {
 
   return (
     <div ref={wrapRef} className={`${s.wrap} ${full ? s.full : ""}`}>
-      <div className={s.bar}>
-        {hud.phase !== "menu" ? (
+      <canvas ref={canvasRef} className={s.canvas} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
+      {!ready && <div className={s.loading}>Racking the balls…</div>}
+
+      {/* top: the two players either side of the 8 */}
+      <div className={s.hud}>
+        {hud.phase !== "menu" && (
           <>
             {plate(0)}
-            <div className={s.vs}>8</div>
+            <div className={s.vs}>
+              <Mini id={8} big />
+            </div>
             {plate(1)}
           </>
-        ) : (
-          <span className={s.barTitle}>8-Ball Pool</span>
-        )}
-        {full && (
-          <button type="button" className={s.exitFull} onClick={toggleFull} aria-label="Exit full screen">
-            <FullIcon on /> <span className={s.exitLabel}>Exit</span>
-          </button>
         )}
       </div>
-      <div className={s.main}>
-        <div className={s.view}>
-          <canvas
-            ref={canvasRef}
-            className={s.canvas}
-            onPointerDown={onDown}
-            onPointerMove={onMove}
-            onPointerUp={onUp}
-            onPointerCancel={onUp}
-          />
-          {!ready && <div className={s.loading}>Racking the balls…</div>}
-          {hud.msg ? <div className={s.toast}>{hud.msg}</div> : hud.phase === "aim" && hud.call >= 0 ? <div className={s.toast}>Calling the 8: {POCKET_NAMES[hud.call]}</div> : null}
-          {spinOpen && myTurn && (
-            <div className={s.spinPad}>
-              <div className={s.spinBall} onPointerDown={setSpin} onPointerMove={(e) => e.buttons && setSpin(e)}>
-                <span className={s.spinDot} style={{ left: `${50 + (hud.side / 0.55) * 42}%`, top: `${50 - (hud.top / 0.55) * 42}%` }} />
-              </div>
-              <div className={s.spinRow}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    g.current.side = 0;
-                    g.current.top = 0;
-                    drawAim();
-                    pushHud();
-                  }}
-                >
-                  Centre
-                </button>
-                <button type="button" onClick={() => setSpinOpen(false)}>
-                  Done
-                </button>
-              </div>
-              <p className={s.spinHint}>Top = follow · Bottom = draw · Sides = english</p>
-            </div>
-          )}
-        </div>
-        <div className={s.side}>
-          <div className={`${s.power} ${myTurn ? "" : s.off}`} onPointerDown={onPowDown} onPointerMove={onPowMove} onPointerUp={onPowUp} onPointerCancel={onPowUp}>
-            <div className={s.powFill} style={{ height: `${hud.power * 100}%` }} />
-            <div className={s.powCue} style={{ transform: `translateY(${hud.power * 100}%)` }} />
-            <span className={s.powLabel}>{myTurn ? "Pull" : ""}</span>
-          </div>
-        </div>
-      </div>
-      <div className={s.bottom}>
-        <button type="button" className={s.spinBtn} onClick={() => setSpinOpen((v) => !v)} aria-label="Spin" disabled={!myTurn}>
-          <span className={s.spinDot} style={{ left: `${50 + (hud.side / 0.55) * 38}%`, top: `${50 - (hud.top / 0.55) * 38}%` }} />
+
+      {/* top corners: view, sound, full screen · spin */}
+      <div className={s.tools}>
+        <button type="button" className={s.tool} onClick={toggleView} aria-label={hud.view === "top" ? "3D view" : "Top view"} title={hud.view === "top" ? "3D view (V)" : "Top view (V)"}>
+          {hud.view === "top" ? "3D" : "2D"}
         </button>
-        <button type="button" className={s.tool} onClick={toggleView}>
-          {hud.view === "top" ? "3D" : "Top"}
+        <button type="button" className={s.tool} onClick={() => setSound((v) => !v)} aria-label="Sound" title="Sound">
+          <SoundIcon on={sound} />
         </button>
-        <div className={`${s.fine} ${myTurn ? "" : s.off}`} onPointerDown={onFineDown} onPointerMove={onFineMove} onPointerUp={onFineUp} onPointerCancel={onFineUp} aria-label="Fine aim" title="Fine aim: drag sideways" />
-        {hud.phase === "roll" && (
-          <button type="button" className={s.tool} onClick={() => (g.current.ff = true)} aria-label="Fast forward">
-            ⏩
-          </button>
-        )}
-        <button type="button" className={s.tool} onClick={() => setSound((v) => !v)} aria-label="Sound">
-          {sound ? "🔊" : "🔈"}
-        </button>
-        <button type="button" className={`${s.tool} ${s.fullBtn}`} onClick={toggleFull} aria-label={full ? "Exit full screen" : "Full screen"} title={full ? "Exit full screen (Esc)" : "Full screen"}>
+        <button type="button" className={s.tool} onClick={toggleFull} aria-label={full ? "Exit full screen" : "Full screen"} title={full ? "Exit full screen (Esc)" : "Full screen"}>
           <FullIcon on={full} />
         </button>
       </div>
+      <button type="button" className={s.spinBtn} onClick={() => setSpinOpen((v) => !v)} aria-label="Spin" title="Spin" disabled={!myTurn}>
+        <span className={s.spinDot} style={{ left: `${50 + (hud.side / 0.55) * 38}%`, top: `${50 - (hud.top / 0.55) * 38}%` }} />
+      </button>
+
+      {hud.msg ? <div className={s.toast}>{hud.msg}</div> : hud.phase === "aim" && hud.call >= 0 ? <div className={s.toast}>Calling the 8: {POCKET_NAMES[hud.call]}</div> : null}
+
+      {/* left: the ball return, potted balls in the order they dropped */}
+      <div className={s.chute} aria-label="Potted balls">
+        <div className={s.chuteIn}>
+          {potted.map((id) => (
+            <Mini key={id} id={id} />
+          ))}
+        </div>
+      </div>
+
+      {/* right: power */}
+      <div className={`${s.power} ${myTurn ? "" : s.off}`} onPointerDown={onPowDown} onPointerMove={onPowMove} onPointerUp={onPowUp} onPointerCancel={onPowUp} aria-label="Power: drag down and let go">
+        <div className={s.powTube}>
+          <div className={s.powFill} style={{ height: `${hud.power * 100}%` }} />
+          <div className={s.powTicks} />
+          <div className={s.powCue} style={{ transform: `translateY(${hud.power * 100}%)` }} />
+        </div>
+        <span className={s.powPct}>{hud.power > 0.01 ? `${Math.round(hud.power * 100)}` : "Pull"}</span>
+      </div>
+
+      {/* bottom: fine aim */}
+      <div className={s.bottom}>
+        <div className={`${s.fine} ${myTurn ? "" : s.off}`} onPointerDown={onFineDown} onPointerMove={onFineMove} onPointerUp={onFineUp} onPointerCancel={onFineUp} aria-label="Fine aim" title="Fine aim: drag sideways" />
+        {hud.phase === "roll" && (
+          <button type="button" className={s.ff} onClick={() => (g.current.ff = true)} aria-label="Fast forward">
+            ⏩
+          </button>
+        )}
+      </div>
+
+      {spinOpen && myTurn && (
+        <div className={s.spinPad}>
+          <div className={s.spinBall} onPointerDown={setSpin} onPointerMove={(e) => e.buttons && setSpin(e)}>
+            <span className={s.spinDot} style={{ left: `${50 + (hud.side / 0.55) * 42}%`, top: `${50 - (hud.top / 0.55) * 42}%` }} />
+          </div>
+          <div className={s.spinRow}>
+            <button
+              type="button"
+              onClick={() => {
+                g.current.side = 0;
+                g.current.top = 0;
+                drawAim();
+                pushHud();
+              }}
+            >
+              Centre
+            </button>
+            <button type="button" onClick={() => setSpinOpen(false)}>
+              Done
+            </button>
+          </div>
+          <p className={s.spinHint}>Top = follow · Bottom = draw · Sides = english</p>
+        </div>
+      )}
 
       {hud.phase === "menu" && ready && (
         <div className={s.menu}>
@@ -918,6 +952,15 @@ function FullIcon({ on }: { on: boolean }) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-4px" }}>
       {on ? <path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" /> : <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" />}
+    </svg>
+  );
+}
+
+function SoundIcon({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-4px" }}>
+      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+      {on ? <path d="M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12" /> : <path d="M17 9l5 6 M22 9l-5 6" />}
     </svg>
   );
 }

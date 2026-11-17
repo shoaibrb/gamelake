@@ -123,6 +123,16 @@ function circle(x: number, y: number, r: number, n = 40): Poly {
   }
   return out;
 }
+/** A rectangle with rounded corners, centred on the table. */
+function roundRect(hx: number, hy: number, r: number, n = 10): Poly {
+  const pts: [number, number][] = [];
+  const cs: [number, number, number][] = [[hx - r, hy - r, 0], [-(hx - r), hy - r, Math.PI / 2], [-(hx - r), -(hy - r), Math.PI], [hx - r, -(hy - r), Math.PI * 1.5]];
+  for (const [cx, cy, a0] of cs) for (let i = 0; i <= n; i++) {
+    const a = a0 + (i / n) * (Math.PI / 2);
+    pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+  }
+  return pts.map(([x, y]) => ({ X: Math.round(x * S), Y: Math.round(y * S) }));
+}
 function clip(subject: Poly[], clipPolys: Poly[], type: number): Poly[] {
   const c = new ClipperLib.Clipper();
   c.AddPaths(subject, ClipperLib.PolyType.ptSubject, true);
@@ -230,6 +240,12 @@ export class PoolScene {
   private camLook = new THREE.Vector3();
   private camWant = { pos: new THREE.Vector3(0, 3, 0.01), look: new THREE.Vector3() };
   mode: CamMode = "top";
+  /** the room around the table: hidden in the top view, where the page's own backdrop shows behind the table */
+  private roomGroup = new THREE.Group();
+  private bg = new THREE.Color(0x0b0a09);
+  private fog = new THREE.Fog(0x0b0a09, 6, 14);
+  /** room the HUD takes on each side of the canvas (px): the top view fits the table inside the rest */
+  private insets = { t: 0, r: 0, b: 0, l: 0 };
   /** the table is drawn along the screen's height (portrait phones) */
   portrait = false;
   private aim: AimView | null = null;
@@ -241,7 +257,7 @@ export class PoolScene {
 
   constructor(canvas: HTMLCanvasElement, opts: { phone: boolean; cloth?: ClothColor }) {
     this.phone = opts.phone;
-    const r = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     r.setPixelRatio(Math.min(window.devicePixelRatio, opts.phone ? 2 : 2));
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
@@ -250,9 +266,9 @@ export class PoolScene {
     r.localClippingEnabled = true;
     r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer = r;
-    this.camera = new THREE.PerspectiveCamera(40, 1, 0.02, 40);
-    this.scene.background = new THREE.Color(0x0b0a09);
-    this.scene.fog = new THREE.Fog(0x0b0a09, 6, 14);
+    this.camera = new THREE.PerspectiveCamera(40, 1, 0.02, 60);
+    this.scene.background = this.bg;
+    this.scene.fog = this.fog;
 
     new RGBELoader().load(`${A}hall.hdr`, (t) => {
       if (this.disposed) return;
@@ -268,6 +284,7 @@ export class PoolScene {
     this.table(opts.cloth ?? "green");
     this.lamp();
     this.room();
+    this.scene.add(this.roomGroup);
     this.makeCue();
     this.scene.add(this.cue, this.aimGroup);
     const ring = new THREE.RingGeometry(R * 0.92, R, 48);
@@ -288,7 +305,7 @@ export class PoolScene {
     s.add(panel);
     // shadows straight down from the lamp, framed to the table
     const sun = new THREE.DirectionalLight(0xfff3e0, 0.9);
-    sun.position.set(0.05, 2, 0.02);
+    sun.position.set(0.55, 2, 0.4); // a little off vertical: overhead, its glare on the lacquer would wash the rails out in the top view
     sun.target.position.set(0, 0, 0);
     sun.castShadow = true;
     const sh = sun.shadow;
@@ -467,14 +484,17 @@ export class PoolScene {
     const inner = toP([[-(HALF_L + CUSH_D - 0.002), -(HALF_W + CUSH_D - 0.002)], [HALF_L + CUSH_D - 0.002, -(HALF_W + CUSH_D - 0.002)], [HALF_L + CUSH_D - 0.002, HALF_W + CUSH_D - 0.002], [-(HALF_L + CUSH_D - 0.002), HALF_W + CUSH_D - 0.002]]);
     const pocketCuts = pockets.map((p) => circle(p.x, p.y, p.r + 0.006));
     const cut = clip([inner], pocketCuts, ClipperLib.ClipType.ctUnion);
-    const railPoly = clip([toP([[-rx, -ry], [rx, -ry], [rx, ry], [-rx, ry]])], cut, ClipperLib.ClipType.ctDifference);
+    const railPoly = clip([roundRect(rx, ry, 0.07)], cut, ClipperLib.ClipType.ctDifference);
     // four rails with mitred corners, each with the grain running along it (the veneer's grain runs up the picture)
     const railWood = (along: "x" | "y") => {
-      const m = pbr("rose", 1, { roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.06, color: 0xb98a6a });
-      for (const t of [m.map, m.normalMap, m.roughnessMap] as THREE.Texture[]) {
+      const m = pbr("rose", 1, { roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.18, color: 0xb07a5e, envMapIntensity: 0.45 });
+      // polished veneer under a deep lacquer: no bumps (the scan's normals also read grey when the grain runs up the screen)
+      m.normalMap = null;
+      m.roughnessMap = null;
+      for (const t of [m.map] as THREE.Texture[]) {
         t.center.set(0.5, 0.5);
         t.rotation = along === "x" ? Math.PI / 2 : 0;
-        t.repeat.set(1.1, 1.1);
+        t.repeat.set(3, 3);
       }
       return m;
     };
@@ -524,7 +544,7 @@ export class PoolScene {
     // diamonds (sights): mother of pearl inlays on the rail top
     const pearl = new THREE.MeshPhysicalMaterial({ color: 0xf4efe6, roughness: 0.25, iridescence: 1, iridescenceIOR: 1.6, clearcoat: 1 });
     const dia = new THREE.Shape([new THREE.Vector2(0, 0.011), new THREE.Vector2(0.006, 0), new THREE.Vector2(0, -0.011), new THREE.Vector2(-0.006, 0)]);
-    const diaGeo = flat(new THREE.ExtrudeGeometry(dia, { depth: 0.001, bevelEnabled: false }), RAIL_H + 0.0105);
+    const diaGeo = flat(new THREE.ExtrudeGeometry(dia, { depth: 0.001, bevelEnabled: false }), RAIL_H + 0.0012);
     const mid = HALF_W + CUSH_D + (RAIL_W - CUSH_D) * 0.55;
     const midX = HALF_L + CUSH_D + (RAIL_W - CUSH_D) * 0.55;
     const put = (x: number, z: number, rot: number) => {
@@ -545,10 +565,16 @@ export class PoolScene {
     apron.castShadow = true;
     apron.receiveShadow = true;
     s.add(apron);
-    // a moulding strip between rail and apron
-    const mould = new THREE.Mesh(new THREE.BoxGeometry(rx * 2 + 0.012, 0.022, ry * 2 + 0.012), pbr("ebony", 1, { roughness: 0.4, clearcoat: 0.8 }));
-    mould.position.y = RAIL_H - 0.07 - 0.02;
+    // a moulding strip between rail and apron, following the rail's rounded corners
+    const mouldGeo = new THREE.ExtrudeGeometry(shapes([roundRect(rx + 0.006, ry + 0.006, 0.076)]), { depth: 0.022, bevelEnabled: false, curveSegments: 12 });
+    const mould = new THREE.Mesh(flat(mouldGeo, RAIL_H - 0.07 - 0.009), pbr("ebony", 1, { roughness: 0.4, clearcoat: 0.8 }));
     s.add(mould);
+    // a fine brass inlay line round the rail top, stopping short of the pockets
+    const brass = new THREE.MeshPhysicalMaterial({ color: 0xd9b56a, metalness: 1, roughness: 0.28, clearcoat: 0.6 });
+    const band = clip([roundRect(rx - 0.026, ry - 0.026, 0.046)], [roundRect(rx - 0.0305, ry - 0.0305, 0.0415)], ClipperLib.ClipType.ctDifference);
+    const inlay = clip(band, pockets.map((p) => circle(p.x, p.y, p.r + 0.03)), ClipperLib.ClipType.ctDifference);
+    const inlayGeo = flat(new THREE.ExtrudeGeometry(shapes(inlay), { depth: 0.0008, bevelEnabled: false, curveSegments: 12 }), RAIL_H + 0.0009);
+    s.add(new THREE.Mesh(inlayGeo, brass));
     // legs: heavy turned legs at the corners and the middle
     const legPts: THREE.Vector2[] = [];
     const prof: [number, number][] = [[0.0, 0], [0.11, 0], [0.11, 0.05], [0.08, 0.08], [0.075, 0.2], [0.095, 0.26], [0.06, 0.34], [0.065, 0.46], [0.09, 0.5], [0.09, 0.52], [0, 0.52]];
@@ -612,7 +638,7 @@ export class PoolScene {
   }
 
   private room() {
-    const s = this.scene;
+    const s = this.roomGroup;
     const floor = pbr("floor", 1, { roughness: 0.85, clearcoat: 0, envMapIntensity: 0.2 });
     floor.roughnessMap = null;
     for (const t of [floor.map, floor.normalMap]) t?.repeat.set(5, 5);
@@ -896,6 +922,12 @@ export class PoolScene {
   /** Point the camera for the mode. `follow` is the cue ball while watching. */
   setCamera(mode: CamMode, focus?: { x: number; y: number; dx?: number; dy?: number }) {
     this.mode = mode;
+    // straight down a long lens keeps the pockets and rails square (a wide one shows the pocket throats off to the side)
+    const fov = mode === "top" || !focus ? 22 : 40;
+    if (this.camera.fov !== fov) {
+      this.camera.fov = fov;
+      this.camera.updateProjectionMatrix();
+    }
     const want = this.camWant;
     const w = this.renderer.domElement.clientWidth || 1;
     const h = this.renderer.domElement.clientHeight || 1;
@@ -904,11 +936,15 @@ export class PoolScene {
       // the whole table, long side along the screen's long side
       this.portrait = aspect < 1;
       const vfov = (this.camera.fov * Math.PI) / 180;
-      const tableL = (HALF_L + RAIL_W + 0.05) * 2;
-      const tableW = (HALF_W + RAIL_W + 0.05) * 2;
+      const tableL = (HALF_L + RAIL_W + 0.035) * 2;
+      const tableW = (HALF_W + RAIL_W + 0.035) * 2;
       const spanV = this.portrait ? tableL : tableW;
       const spanH = this.portrait ? tableW : tableL;
-      const dist = Math.max(spanV / 2 / Math.tan(vfov / 2), spanH / 2 / Math.tan(vfov / 2) / aspect);
+      const ins = this.insets;
+      const iw = Math.max(80, w - ins.l - ins.r);
+      const ih = Math.max(80, h - ins.t - ins.b);
+      const tan = Math.tan(vfov / 2);
+      const dist = Math.max((spanV * h) / (2 * tan * ih), (spanH * w) / (2 * tan * aspect * iw));
       want.pos.set(0, dist, this.portrait ? 0 : 0.0001);
       want.look.set(0, 0, 0);
       this.camera.up.set(this.portrait ? 1 : 0, 0, this.portrait ? 0 : -1);
@@ -932,6 +968,24 @@ export class PoolScene {
     }
   }
 
+  /** Room the HUD covers on each side (px). The picture's centre moves to the middle of what's left. */
+  setInsets(t: number, r: number, b: number, l: number) {
+    const i = this.insets;
+    if (i.t === t && i.r === r && i.b === b && i.l === l) return;
+    this.insets = { t, r, b, l };
+    this.offset();
+    if (this.mode === "top") this.setCamera("top");
+  }
+  private offset() {
+    const c = this.renderer.domElement;
+    const w = c.clientWidth;
+    const h = c.clientHeight;
+    if (!w || !h) return;
+    const i = this.insets;
+    this.camera.setViewOffset(w, h, (i.r - i.l) / 2, (i.b - i.t) / 2, w, h);
+    this.camera.updateProjectionMatrix();
+  }
+
   /** Swing the aim camera around (radians). */
   setOrbit(a: number) {
     this.orbit = a;
@@ -950,6 +1004,7 @@ export class PoolScene {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    this.offset();
   }
 
   render(dt: number, snap = false) {
@@ -960,6 +1015,13 @@ export class PoolScene {
     this.camera.lookAt(this.camLook);
     // the lamp is only drawn while the camera is well below it
     this.lampGroup.visible = this.mode !== "top" && this.camPos.y < 0.8;
+    // straight above the table the room drops away and the page's backdrop frames the table
+    const bare = this.mode === "top" && this.camPos.y > 1.5;
+    if (this.roomGroup.visible === bare) {
+      this.roomGroup.visible = !bare;
+      this.scene.background = bare ? null : this.bg;
+      this.scene.fog = bare ? null : this.fog;
+    }
     this.renderer.render(this.scene, this.camera);
   }
 
