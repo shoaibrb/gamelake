@@ -58,7 +58,7 @@ const COMP: Record<Style, Comp> = {
   tango: { kind: "keys", hits: () => [0, 1, 2, 3], len: 0.22, vol: 0.07 },
   jingle: { kind: "keys", hits: (n) => Array.from({ length: n }, (_, k) => k + 0.5), len: 0.25, vol: 0.065 },
 };
-/** Each style's output level, measured so every song plays about as loud (see /home/claude/tools/duet/levels.py). */
+/** Each style's output level, measured so every song plays about as loud (checked with a full-song loudness render). */
 const LEVEL: Record<Style, number> = { rock: 0.35, reggae: 0.36, tango: 0.45, jingle: 0.44, waltz: 0.35, disco: 0.41, synth: 0.49, island: 0.47, lofi: 0.43, swing: 0.43, chip: 0.47, bossa: 0.38, polka: 0.38, funk: 0.39, ballad: 0.44, pop: 0.47 };
 
 export type Band = {

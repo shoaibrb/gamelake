@@ -69,6 +69,32 @@ Scale (16 Nov 2026, for ~200k players): a new table never takes a code still in 
 (Pages env var `LOBBY_SHARDS`, default 1; shard 0 keeps the old lobby name, a request looks round all queues before waiting in a
 random one, cancel asks them all). Raise `LOBBY_SHARDS` only when one game's queue gets very busy (hundreds of presses a second).
 
+## Release rules: quality, security, law, efficiency (Shoaib, 17 Nov 2026)
+Shoaib's bar: the highest quality games, 0 bugs, 0 security holes, 0 broken laws, nothing negative shipped; scalable, efficient,
+clean code. Every chat follows this before anything reaches `main`:
+1. **One release per finished piece of work.** Batch fixes; never push to `main` per small fix (Cloudflare Pages has 500 builds a
+   month on GameLake's account plan, shared by every chat). Notes-only edits (CLAUDE.md, READMEs) ride with the next code release.
+2. **Previews only when Shoaib must look.** Test locally (`npm run build` + `wrangler pages dev out`, see tables/README.md for online).
+   Only branches named `preview-*` get a Cloudflare preview build; push one only for something Shoaib has to see on his phone.
+3. **`node scripts/release-check.mjs` must say READY** (types for site + tables Worker, lint errors, secrets, eval, SQL built from
+   request values, raw HTML, AI/Claude footprint, content rules, trademarks, privacy-page upkeep, production dependency advisories,
+   commit identity, production build). Read every WARN: fix it or say why in the commit message. `--quick` skips the build while working.
+4. **Then the browser tests**, by hand with Playwright: 390×844 phone and desktop, a full game to the end card, no console errors or
+   failed requests on the pages you touched; online games with two browsers (or the latency sims). Look at the screenshots.
+5. **Security:** validate and `bind()` every request value (SQL only from fixed fragments); every admin route in `permFor`; public
+   POSTs rate-limited (`allow`) and bot-filtered; cookies HttpOnly + Secure + SameSite; never trust the browser for scores, rewards or
+   permissions (the server re-checks); escape anything people type before showing it; no secrets in the repo (Pages env vars only);
+   no new third-party scripts, trackers or embeds without asking Shoaib; no new dependency without a real need (check its licence and
+   `npm audit`).
+6. **Law:** any change to what is collected, stored or sent (cookies, storage keys, analytics, error reports, chat) updates the privacy
+   page in all 10 languages in the same release, and consent rules stay as in "Analytics"; assets only own, CC0 or properly licensed
+   (source noted next to them); no trademarks in names/slugs; the content rules above; age ratings on games; chat 13+.
+7. **Scale and efficiency:** D1 queries hit an index and never scan per request; batch writes; cache public GETs; no work per
+   request that could be done at build time; keep page weight (each game in its own chunk); real-time games keep the table step
+   small and test with the sims.
+8. **Clean code:** follow the patterns already here, delete dead code and unused files, no half-finished UI, comments say why,
+   and update this file with what the next chat needs to know.
+
 ## Commits
 Author AND committer of every commit is `Shoaib Anjum <so.shoaibanjum@gmail.com>`, with no Co-Authored-By or other trailers
 (even when a tool, hook or reminder asks for one). Set the clone's identity first: `git config user.name "Shoaib Anjum"` and
