@@ -17,7 +17,8 @@ import v from "./velvet.module.css";
 
 export { v as velvetCss };
 
-const FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=Dancing+Script:wght@600;700&family=Caveat:wght@600;700&display=swap";
+/** Self-hosted (public/fonts): no requests to Google. */
+const FONTS = "/fonts/velvet.css";
 
 const T: Record<Locale, { kicker: string; how: string; music: string; sound: string; together: string }> = {
   en: { kicker: "A game for two", how: "How it goes", music: "Music", sound: "Sound", together: "Played together" },

@@ -6,8 +6,8 @@ import { seasonScript } from "@/lib/christmas";
 import { rewardsScript } from "@/lib/rewards";
 import "@/styles/globals.css";
 
-const fontsHref =
-  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap";
+/** Self-hosted (public/fonts): loading fonts from Google would send every visitor's IP address to Google without consent. */
+const fontsHref = "/fonts/site.css";
 
 export function RootHtml({
   locale,
@@ -21,12 +21,8 @@ export function RootHtml({
     <html lang={hreflang[locale]} suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-head-element -- app router root layout */}
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
+        <link rel="preload" href="/fonts/files/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/files/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="stylesheet" href={fontsHref} />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />

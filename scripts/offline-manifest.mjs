@@ -57,8 +57,8 @@ for (const f of allStatic) {
 }
 for (const css of [...common].filter((f) => f.endsWith(".css")))
   for (const r of staticRefs(read(css))) common.add(r.replace(/[?#].*$/, ""));
-// covers too (about 2 MB), so the home page and game lists still look right with no internet
-for (const dir of ["hop", "cards", "couples", "covers"]) for (const f of walk(dir)) common.add(`/${f}`);
+// covers too (about 2 MB), so the home page and game lists still look right with no internet; fonts (self-hosted)
+for (const dir of ["hop", "cards", "couples", "covers", "fonts"]) for (const f of walk(dir)) common.add(`/${f}`);
 for (const f of ["/icon.svg", "/icon-192.png", "/icon-512.png", "/manifest.webmanifest", ...pageFiles("/offline/")]) common.add(f);
 
 const known = [...common].filter((f) => exists(f.endsWith("/") ? `${f}index.html` : f));

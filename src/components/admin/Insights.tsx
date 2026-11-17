@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/account";
 import { categoryNames, coverUrl, games, type Category } from "@/lib/games";
+import { isTableGame } from "@/games/shared/tableProtocol";
 import s from "./insights.module.css";
 
 type N = number | null;
@@ -31,6 +32,7 @@ export type InsightsData = {
   sharedVisits: number;
   cohorts: { wk: string; n: number; w1: number; w2: number; w3: number; w4: number }[];
   newBack: { fresh: N; ret: N; median: N };
+  accounts: number;
 };
 type Health = { open: number; newToday: number; off: string[] };
 
@@ -87,18 +89,6 @@ export function sourceName(src: string) {
   return host || "Other";
 }
 
-function Period({ value, onChange, options = [1, 7, 30, 90] }: { value: number; onChange: (n: number) => void; options?: number[] }) {
-  return (
-    <div className={s.seg} role="group" aria-label="Period">
-      {options.map((o) => (
-        <button key={o} type="button" aria-pressed={value === o} onClick={() => onChange(o)}>
-          {o === 1 ? "Today" : `${o} days`}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function useInsights(range: number) {
   const [d, setD] = useState<InsightsData | null>(null);
   const [err, setErr] = useState(false);
@@ -115,25 +105,61 @@ function useInsights(range: number) {
   return { d, err };
 }
 
-function Filtered({ f }: { f: InsightsData["filtered"] }) {
+function Filtered({ f, range }: { f: InsightsData["filtered"]; range: number }) {
+  const [how, setHow] = useState(false);
+  const bots = n0(f.bots) + n0(f.idle);
   return (
     <div className={s.filtered}>
-      <strong>Left out of these numbers:</strong>
-      <span>{fmt(f.bots)} bot and crawler hits</span>·<span>{fmt(f.dc)} data-centre visits</span>·
-      <span>{fmt(f.idle)} visits with no sign of a person</span>·<span>{fmt(f.staff)} from you, staff and tests</span>
+      <div className={s.filteredWide}>
+        <strong>Filtered out {range === 1 ? "today" : range === 7 ? "this week" : `in ${range} days`}:</strong>
+        <span>{fmt(bots)} bot and crawler hits</span>
+        <i>·</i>
+        <span>{fmt(f.dc)} data-centre visits</span>
+        <i>·</i>
+        <span>{fmt(f.staff)} page loads from you, staff and tests</span>
+        <button type="button" className={s.link} style={{ marginLeft: "auto" }} aria-expanded={how} onClick={() => setHow(!how)}>
+          How we count
+        </button>
+      </div>
+      <div className={s.filteredPhone}>Real people only · {fmt(bots + n0(f.dc) + n0(f.staff))} bot, data-centre and test hits left out</div>
+      {how && (
+        <p className={s.how}>
+          A visit counts once someone taps, types, scrolls or moves the mouse on a page. Crawlers that say what they are, visits that
+          never show a sign of a person, visits from cloud servers (not home, office or mobile networks) and browsers marked as
+          staff or test are left out. A player is an account, else one browser (the gl_v cookie, where allowed), else one visit.
+        </p>
+      )}
     </div>
   );
 }
 
-function Kpi({ cap, value, sub, delta }: { cap: string; value: string; sub?: string; delta?: number | null }) {
+/** Every day of the period, oldest first, with 0 for days nobody came. */
+function fillDays(days: InsightsData["perDay"], today: string, range: number) {
+  const by = new Map(days.map((x) => [x.d, x]));
+  const end = Date.parse(`${today}T00:00:00Z`);
+  return Array.from({ length: range }, (_, i) => {
+    const d = new Date(end - (range - 1 - i) * 864e5).toISOString().slice(0, 10);
+    return by.get(d) ?? { d, visitors: 0, players: 0 };
+  });
+}
+export const when = (iso: string) => {
+  const t = Date.parse(iso);
+  if (!t) return "–";
+  const d = new Date(t);
+  const time = d.toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" }).toLowerCase();
+  const day = new Date().toDateString() === d.toDateString() ? "Today" : d.toLocaleDateString("en", { day: "numeric", month: "short" });
+  return `${day}, ${time}`;
+};
+
+function Kpi({ cap, value, sub, delta, phone = true, range1 = 0 }: { cap: string; value: string; sub?: string; delta?: number | null; phone?: boolean; range1?: number }) {
   return (
-    <div className={s.card}>
+    <div className={`${s.card} ${phone ? "" : s.notPhone}`}>
       <div className={s.cap}>{cap}</div>
       <div className={s.big}>{value}</div>
       {delta != null && Number.isFinite(delta) ? (
         <div className={delta >= 0 ? s.up : s.down}>
           {delta >= 0 ? "+" : "−"}
-          {Math.abs(delta)}% vs the period before
+          {Math.abs(delta)}% {range1 === 7 ? "vs last week" : range1 === 1 ? "vs yesterday" : `vs the ${range1} days before`}
         </div>
       ) : sub ? (
         <div className={s.sub}>{sub}</div>
@@ -146,8 +172,7 @@ const change = (now: N | undefined, before: N | undefined) => (n0(before) ? Math
 
 /* ---------------- Overview ---------------- */
 
-export function InsightsOverview({ onGo }: { onGo: (tab: "games" | "people" | "health", game?: string) => void }) {
-  const [range, setRange] = useState(7);
+export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "games" | "people" | "health", game?: string) => void }) {
   const { d, err } = useInsights(range);
   const [h, setH] = useState<Health | null>(null);
   useEffect(() => {
@@ -156,7 +181,7 @@ export function InsightsOverview({ onGo }: { onGo: (tab: "games" | "people" | "h
 
   if (err) return <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>;
   const k = d?.kpi;
-  const days = d?.perDay ?? [];
+  const days = d ? fillDays(d.perDay, d.today, Math.min(range, 90)) : [];
   const max = Math.max(1, ...days.map((x) => x.visitors));
   const f = d?.funnel;
   const quitTop = (d?.games ?? [])
@@ -167,29 +192,26 @@ export function InsightsOverview({ onGo }: { onGo: (tab: "games" | "people" | "h
   const srcTotals = new Map<string, number>();
   for (const x of d?.sources ?? []) srcTotals.set(sourceName(x.source), (srcTotals.get(sourceName(x.source)) ?? 0) + x.n);
   const srcAll = [...srcTotals.values()].reduce((a, b) => a + b, 0);
-  const srcRows = [...srcTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const srcRows = [...srcTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
 
   return (
     <div className={s.page}>
-      <div className={s.top} style={{ justifyContent: "flex-end", marginTop: -8 }}>
-        <Period value={range} onChange={setRange} />
-      </div>
-      {d && <Filtered f={d.filtered} />}
+      {d && <Filtered f={d.filtered} range={range} />}
       <section className={s.kpis} aria-label="Key numbers">
-        <Kpi cap="Real visitors" value={d ? fmt(k?.visitors) : "–"} delta={range > 1 && d ? change(k?.visitors, d.prev.visitors) : null} />
+        <Kpi cap="Real visitors" value={d ? fmt(k?.visitors) : "–"} range1={range} delta={range > 1 && d ? change(k?.visitors, d.prev.visitors) : null} />
         <Kpi cap="Played a game" value={d ? fmt(k?.players) : "–"} sub={d ? `${pct(k?.players, k?.visitors)}% of visitors` : undefined} />
-        <Kpi cap="Games played" value={d ? fmt(k?.rounds) : "–"} sub={d && n0(k?.players) ? `${(n0(k?.rounds) / n0(k?.players)).toFixed(1)} per player` : undefined} />
+        <Kpi phone={false} cap="Games played" value={d ? fmt(k?.rounds) : "–"} sub={d && n0(k?.players) ? `${(n0(k?.rounds) / n0(k?.players)).toFixed(1)} per player` : undefined} />
         <Kpi cap="Time playing" value={d ? dur(k?.active) : "–"} sub="per player, per visit" />
         <Kpi
           cap="Came back in 7 days"
           value={d && n0(d.came.cohort) ? `${pct(d.came.back, d.came.cohort)}%` : "–"}
-          sub={d ? (n0(d.came.cohort) ? `of ${fmt(d.came.cohort)} new people` : "Needs a week of data") : undefined}
+          sub={d ? (n0(d.came.cohort) ? `of ${fmt(d.came.cohort)} new players` : "Needs a week of data") : undefined}
         />
       </section>
 
-      <div className={s.cols}>
+      <div className={`${s.cols} ${s.flat}`}>
         <div className={s.main}>
-          <section className={s.card} aria-label="Visitors and players per day">
+          <section className={`${s.card} ${s.o3}`} aria-label="Visitors and players per day">
             <div className={s.top}>
               <h2>Visitors and players per day</h2>
               <div className={s.legend}>
@@ -227,9 +249,9 @@ export function InsightsOverview({ onGo }: { onGo: (tab: "games" | "people" | "h
             )}
           </section>
 
-          <section className={s.card} aria-label="From opening a game to finishing it">
+          <section className={`${s.card} ${s.o4}`} aria-label="From opening a game to finishing it">
             <h2>From opening a game to finishing it</h2>
-            <p className={s.muted}>Every game page, in this period.</p>
+            <p className={s.muted}>Every game page, {range === 1 ? "today" : range === 7 ? "this week" : `the last ${range} days`}.</p>
             <div className={s.funnel}>
               <div className={s.step}>
                 <span className={s.cap}>Opened a game</span>
@@ -256,7 +278,7 @@ export function InsightsOverview({ onGo }: { onGo: (tab: "games" | "people" | "h
                 <strong>
                   {fmt(f?.quit)} games abandoned ({pct(f?.quit, f?.started)}%).
                 </strong>
-                {quitTop.length > 0 && <span>Quit most often: {quitTop.join(" and ")}.</span>}
+                {quitTop.length > 0 && <span>Most quit {quitTop.join(" and ")}.</span>}
                 <button type="button" className={s.link} style={{ marginLeft: "auto" }} onClick={() => onGo("games")}>
                   See where
                 </button>
@@ -266,7 +288,14 @@ export function InsightsOverview({ onGo }: { onGo: (tab: "games" | "people" | "h
         </div>
 
         <div className={s.aside}>
-          <section className={s.card} aria-label="Health">
+          <button type="button" className={`${s.card} ${s.o1} ${s.phoneOnly} ${s.siteUp}`} onClick={() => onGo("health")}>
+            <span>
+              <span className={s.dot} />
+              Site up
+            </span>
+            {h && h.newToday > 0 ? <b className={s.hot}>{h.newToday} new errors ›</b> : <span className={s.muted}>No new errors ›</span>}
+          </button>
+          <section className={`${s.card} ${s.o1} ${s.notPhone}`} aria-label="Health">
             <div className={s.top}>
               <h2>Health</h2>
               <span style={{ fontSize: 13, fontWeight: 700, color: "#7ee2a8" }}>
@@ -275,29 +304,30 @@ export function InsightsOverview({ onGo }: { onGo: (tab: "games" | "people" | "h
               </span>
             </div>
             <div className={s.row}>
-              <span>New errors in 24 h</span>
+              <span>New errors today</span>
               <strong style={{ color: h?.newToday ? "#ff9a6e" : undefined }}>{h ? h.newToday : "–"}</strong>
-            </div>
-            <div className={s.row}>
-              <span>Open errors</span>
-              <strong>{h ? h.open : "–"}</strong>
             </div>
             <div className={s.row}>
               <span>Games switched off</span>
               <strong>{h ? h.off.length : "–"}</strong>
             </div>
             <div className={s.row}>
-              <span>Release</span>
-              <span className={s.muted}>{process.env.NEXT_PUBLIC_BUILD}</span>
+              <span>Last release</span>
+              <span className={s.ink2} title={process.env.NEXT_PUBLIC_BUILD}>{when(process.env.NEXT_PUBLIC_BUILD_AT ?? "")}</span>
             </div>
             <button type="button" className={s.link} onClick={() => onGo("health")}>
               Open Health
             </button>
           </section>
 
-          <section className={s.card} aria-label="Most played">
-            <h2>Most played</h2>
-            {(d?.games ?? []).slice(0, 6).map((g) => (
+          <section className={`${s.card} ${s.o2}`} aria-label="Most played">
+            <div className={s.top}>
+              <h2>Most played</h2>
+              <button type="button" className={`${s.link} ${s.phoneOnly}`} onClick={() => onGo("games")}>
+                All games
+              </button>
+            </div>
+            {(d?.games ?? []).slice(0, 5).map((g) => (
               <div key={g.game} className={s.row}>
                 <button type="button" className={s.link} style={{ color: "var(--ink)" }} onClick={() => onGo("games", g.game)}>
                   {gameName(g.game)}
@@ -310,7 +340,7 @@ export function InsightsOverview({ onGo }: { onGo: (tab: "games" | "people" | "h
             {d && !d.games.length && <p className={s.muted}>Nothing yet.</p>}
           </section>
 
-          <section className={s.card} aria-label="How people found us">
+          <section className={`${s.card} ${s.o5}`} aria-label="How people found us">
             <h2 style={{ marginBottom: 14 }}>How people found us</h2>
             {srcRows.map(([name, n]) => (
               <div key={name} className={s.barRow}>
@@ -335,21 +365,27 @@ export function InsightsOverview({ onGo }: { onGo: (tab: "games" | "people" | "h
 
 type SortKey = "started" | "opened" | "finished" | "quitPct" | "active" | "again" | "shares" | "name";
 
-export function GamesInsights({ initial, health }: { initial?: string | null; health: () => void }) {
-  const [range, setRange] = useState(7);
+export function GamesInsights({ range, initial, health }: { range: number; initial?: string | null; health: () => void }) {
   const { d, err } = useInsights(range);
   const [errs, setErrs] = useState<Record<string, number>>({});
+  const [errList, setErrList] = useState<Record<string, { msg: string; n: number }[]>>({});
   const [off, setOff] = useState<string[]>([]);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Category | "all" | "online">("all");
+  const [picked, setPick] = useState<string | null>(initial ?? null);
   const [sort, setSort] = useState<SortKey>("started");
-  const [pick, setPick] = useState<string | null>(initial ?? null);
   const load = useCallback(() => {
-    api<{ errors: { game: string; n: number }[]; off: string[] }>("admin/health")
+    api<{ errors: { game: string; n: number; msg: string; status: string }[]; off: string[] }>("admin/health")
       .then((r) => {
         const m: Record<string, number> = {};
-        for (const e of r.errors) if (e.game) m[e.game] = (m[e.game] ?? 0) + e.n;
+        const l: Record<string, { msg: string; n: number }[]> = {};
+        for (const e of r.errors) {
+          if (!e.game || e.status === "fixed") continue;
+          m[e.game] = (m[e.game] ?? 0) + e.n;
+          (l[e.game] ??= []).push({ msg: e.msg, n: e.n });
+        }
         setErrs(m);
+        setErrList(l);
         setOff(r.off);
       })
       .catch(() => {});
@@ -361,7 +397,7 @@ export function GamesInsights({ initial, health }: { initial?: string | null; he
     const byId = new Map((d?.games ?? []).map((g) => [g.game, g]));
     const list = games
       .filter((g) => !q || g.name.en.toLowerCase().includes(q.toLowerCase()))
-      .filter((g) => cat === "all" || g.category === cat)
+      .filter((g) => cat === "all" || (cat === "online" ? isTableGame(g.id) : g.category === cat))
       .map((g) => {
         const r = byId.get(g.id);
         return { id: g.id, name: g.name.en, art: g.art, r, quitPct: pct(r?.quit, r?.started) };
@@ -371,6 +407,10 @@ export function GamesInsights({ initial, health }: { initial?: string | null; he
       sort === "name" ? x.name : sort === "quitPct" ? x.quitPct : sort === "shares" ? (shares[x.id] ?? 0) : n0(x.r?.[sort as keyof GameRow] as N);
     return list.sort((a, b) => (sort === "name" ? String(v(a)).localeCompare(String(v(b))) : Number(v(b)) - Number(v(a))));
   }, [d, q, cat, sort, shares]);
+  // the details panel always shows a game: the one clicked, else the top row
+  const pick = picked ?? rows[0]?.id ?? null;
+  const pickArt = pick ? gameOf(pick)?.art : undefined;
+  const pickCover = pickArt ? coverUrl(pickArt) : null;
   const g = pick ? d?.games.find((x) => x.game === pick) : undefined;
   const dev = (d?.devices ?? []).filter((x) => x.game === pick);
   const devAll = dev.reduce((a, x) => a + n0(x.started), 0);
@@ -385,22 +425,21 @@ export function GamesInsights({ initial, health }: { initial?: string | null; he
     ["shares", "SHARES"],
   ];
   if (err) return <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>;
-  const cats: (Category | "all")[] = ["all", "board", "cards", "puzzle", "word", "arcade", "couples"];
+  const cats: (Category | "all" | "online")[] = ["all", "online", "cards", "board", "puzzle", "word", "arcade", "couples"];
+  const sortName = Object.fromEntries([["name", "name"], ...head.map(([k, l]) => [k, l === "PLAYED" ? "games played" : l === "QUIT" ? "quit rate" : l.toLowerCase()])]);
 
   return (
     <div className={s.page}>
-      <div className={s.top} style={{ justifyContent: "flex-end", marginTop: -8 }}>
-        <Period value={range} onChange={setRange} />
-      </div>
       <div className={s.tools}>
         <input className={s.search} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a game" aria-label="Find a game" />
         <div className={s.chips}>
           {cats.map((c) => (
             <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>
-              {c === "all" ? "All" : categoryNames[c].en}
+              {c === "all" ? `All ${games.length}` : c === "online" ? "Online" : categoryNames[c].en}
             </button>
           ))}
         </div>
+        <span className={s.sortNote}>Sorted by {sortName[sort]}</span>
       </div>
       <div className={s.cols}>
         <section className={`${s.card} ${s.tableBox}`} style={{ flex: "3 1 640px" }} aria-label="All games">
@@ -425,7 +464,7 @@ export function GamesInsights({ initial, health }: { initial?: string | null; he
               {rows.map((x) => {
                 const cover = coverUrl(x.art);
                 return (
-                  <tr key={x.id} aria-selected={pick === x.id} onClick={() => setPick(x.id)}>
+                  <tr key={x.id} aria-selected={pick === x.id} onClick={() => setPick(x.id)} onKeyDown={(e) => e.key === "Enter" && setPick(x.id)} tabIndex={0}>
                     <td>
                       <span className={s.gameCell}>
                         {cover ? <img src={cover} alt="" width={28} height={28} /> : <i />}
@@ -457,11 +496,16 @@ export function GamesInsights({ initial, health }: { initial?: string | null; he
 
         {pick && (
           <aside className={s.card} style={{ flex: "1 1 320px", display: "flex", flexDirection: "column", gap: 18 }} aria-label={`${gameName(pick)} details`}>
-            <div className={s.top}>
-              <h2 style={{ fontSize: 20 }}>{gameName(pick)}</h2>
-              <button type="button" className={s.link} onClick={() => setPick(null)}>
-                Close
-              </button>
+            <div className={s.pickHead}>
+              {pickCover ? <img src={pickCover} alt="" width={44} height={44} /> : <i />}
+              <div>
+                <h2>{gameName(pick)}</h2>
+                <div className={s.muted} style={{ fontSize: 13 }}>
+                  {[gameOf(pick) && categoryNames[gameOf(pick)!.category]?.en, isTableGame(pick) ? "online" : null, off.includes(pick) ? "switched off" : null]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </div>
+              </div>
             </div>
             {!g ? (
               <p className={s.muted}>No plays in this period.</p>
@@ -514,17 +558,30 @@ export function GamesInsights({ initial, health }: { initial?: string | null; he
               <div className={s.cap} style={{ marginBottom: 6 }}>
                 Errors
               </div>
-              <div className={s.row}>
-                <span>Error reports (open)</span>
-                <strong className={errs[pick] ? s.hot : undefined}>{errs[pick] ?? 0}</strong>
-              </div>
+              {(errList[pick] ?? []).slice(0, 4).map((e) => (
+                <div key={e.msg} className={s.row}>
+                  <span className={s.clip}>{e.msg}</span>
+                  <strong className={s.hot}>{e.n}</strong>
+                </div>
+              ))}
+              {!errList[pick]?.length && (
+                <div className={s.row}>
+                  <span>No open errors</span>
+                  <strong className={s.quiet}>0</strong>
+                </div>
+              )}
+              {!!errs[pick] && (
+                <button type="button" className={s.link} style={{ marginTop: 6 }} onClick={health}>
+                  See in Health
+                </button>
+              )}
             </div>
-            <div className={s.tools}>
-              <a className={s.link} href={`/games/${gameOf(pick)?.slug.en ?? ""}/`} target="_blank" rel="noopener">
+            <div className={s.actions}>
+              <a className={s.primary} href={`/games/${gameOf(pick)?.slug.en ?? ""}/`} target="_blank" rel="noopener">
                 Open game page
               </a>
-              <button type="button" className={s.link} onClick={health}>
-                {off.includes(pick) ? "Switched off: manage in Health" : "Switch off for repairs (Health)"}
+              <button type="button" className={s.outline} onClick={health}>
+                {off.includes(pick) ? "Switched off: open Health" : "Switch off for repairs"}
               </button>
             </div>
           </aside>
@@ -538,8 +595,7 @@ export function GamesInsights({ initial, health }: { initial?: string | null; he
 
 type PersonRow = { who: string; last_at: number; first_at: number; visits: number; days: number; active: number; country: string; device: string; uid: string | null; rounds: number; name: string | null; account: boolean };
 
-export function PeopleInsights({ openWho }: { openWho?: string | null }) {
-  const [range, setRange] = useState(30);
+export function PeopleInsights({ range, openWho }: { range: number; openWho?: string | null }) {
   const { d, err } = useInsights(range);
   const [q, setQ] = useState("");
   const [list, setList] = useState<PersonRow[] | null>(null);
@@ -572,27 +628,24 @@ export function PeopleInsights({ openWho }: { openWho?: string | null }) {
 
   return (
     <div className={s.page}>
-      <div className={s.top} style={{ justifyContent: "flex-end", marginTop: -8 }}>
-        <Period value={range} onChange={setRange} options={[7, 30, 90]} />
-      </div>
       <section className={s.kpis} aria-label="Key numbers">
-        <Kpi cap="New people" value={d ? fmt(d.newBack.fresh) : "–"} sub="first visit in this period" />
-        <Kpi cap="Returning people" value={d ? fmt(d.newBack.ret) : "–"} sub="here on 2 or more days" />
-        <Kpi cap="Typical visit" value={d ? dur(d.newBack.median) : "–"} sub="the middle visit, not the average" />
-        <Kpi cap="Visits from shared links" value={d ? fmt(d.sharedVisits) : "–"} sub="invites and shared games" />
+        <Kpi cap="New players" value={d ? fmt(d.newBack.fresh) : "–"} sub="first came in this period" />
+        <Kpi cap="Returning players" value={d ? fmt(d.newBack.ret) : "–"} sub="played on 2 or more days" />
+        <Kpi cap="Typical visit" value={d ? dur(d.newBack.median) : "–"} sub="middle visitor, not the average" />
+        <Kpi cap="Accounts made" value={d ? fmt(d.accounts) : "–"} sub={d && n0(d.newBack.fresh) ? `${((d.accounts / n0(d.newBack.fresh)) * 100).toFixed(1)}% of new players` : undefined} />
       </section>
 
       <div className={s.cols}>
         <section className={`${s.card} ${s.tableBox}`} style={{ flex: "3 1 560px", padding: 20 }} aria-label="Do they come back">
           <h2>Do they come back?</h2>
-          <p className={s.muted}>People grouped by the week they first came. Each cell: share who were back that many weeks later.</p>
+          <p className={s.muted}>Players grouped by the week they first played. Each cell: share who played again that many weeks later.</p>
           <table className={s.cohort}>
             <thead>
               <tr>
                 <th scope="col" style={{ textAlign: "left" }}>
-                  FIRST CAME
+                  FIRST PLAYED
                 </th>
-                <th scope="col">PEOPLE</th>
+                <th scope="col">PLAYERS</th>
                 <th scope="col">WEEK 1</th>
                 <th scope="col">WEEK 2</th>
                 <th scope="col">WEEK 3</th>
@@ -650,7 +703,7 @@ export function PeopleInsights({ openWho }: { openWho?: string | null }) {
         <section className={s.card} style={{ flex: "1 1 280px" }} aria-label="Playing with friends">
           <h2>Playing with friends</h2>
           <div className={s.row}>
-            <span>Invites made</span>
+            <span>Invites sent</span>
             <strong>{fmt(act.invite)}</strong>
           </div>
           <div className={s.row}>
@@ -660,33 +713,35 @@ export function PeopleInsights({ openWho }: { openWho?: string | null }) {
             </strong>
           </div>
           <div className={s.row}>
-            <span>Rematches asked</span>
+            <span>Rematches</span>
             <strong>{fmt(act.rematch)}</strong>
           </div>
           <div className={s.row}>
-            <span>Quick matches</span>
+            <span>Quick matches with people</span>
             <strong>{fmt(act.quick)}</strong>
           </div>
         </section>
         <section className={s.card} style={{ flex: "1 1 280px" }} aria-label="Shares">
           <h2>Shares</h2>
           <div className={s.row}>
-            <span>Shares</span>
+            <span>Scores, results and game links shared</span>
             <strong>{fmt(act.share)}</strong>
           </div>
-          {(d?.shareTop ?? []).map((x) => (
-            <div key={x.game} className={s.row}>
-              <span>{gameName(x.game)}</span>
-              <span className={s.muted}>{x.n}</span>
-            </div>
-          ))}
+          <div className={s.row}>
+            <span>Visits from shared links</span>
+            <strong>{fmt(d?.sharedVisits)}</strong>
+          </div>
+          <div className={s.row}>
+            <span>Most shared</span>
+            <strong>{d?.shareTop[0] ? gameName(d.shareTop[0].game) : "–"}</strong>
+          </div>
         </section>
         <section className={s.card} style={{ flex: "1 1 280px" }} aria-label="Countries">
           <h2>Countries</h2>
           {(d?.countries ?? []).slice(0, 8).map((c) => (
             <div key={c.country} className={s.row}>
               <span>{countryName(c.country)}</span>
-              <span className={s.muted}>{fmt(c.n)} people</span>
+              <span className={s.ink2}>{fmt(c.n)} players</span>
             </div>
           ))}
         </section>

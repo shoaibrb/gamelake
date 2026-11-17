@@ -52,9 +52,10 @@
   color: var(--on-splash);
 }
 .card {
-  background: var(--surface-raised);
-  border-radius: var(--radius-xl);
-  padding: var(--space-6);
+  background: #152031;
+  border: 1px solid #26364d;
+  border-radius: 16px;
+  padding: 20px;
   min-width: 0;
 }
 .card h2 {
@@ -701,13 +702,25 @@ button.tr:hover {
   object-fit: cover;
 }
 
-/* ---- Portal layout: grouped sidebar + content ---- */
+/* ---- Portal layout (approved design "GameLake admin redesign", 17 Nov 2026): a full-height sidebar and the
+   section on the right; on phones a tab bar at the bottom (Overview, Games, Health, More). The admin has no
+   site header or footer. ---- */
 .shell {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: var(--space-6);
-  align-items: start;
-  margin-top: var(--space-6);
+  --a-bg: #0d1420;
+  --a-side: #0a0f19;
+  --a-card: #152031;
+  --a-raised: #1d2b40;
+  --a-line: #26364d;
+  --a-ink: #eef3fa;
+  --a-ink2: #c4d0df;
+  --a-muted: #8fa1b8;
+  --a-lime: #c8f53b;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  background: var(--a-bg);
+  color: var(--a-ink);
+  font-family: var(--font-sans);
 }
 .shell .wrap {
   margin-top: 0;
@@ -715,90 +728,210 @@ button.tr:hover {
 }
 .side {
   position: sticky;
-  top: 88px;
-  display: grid;
-  gap: 14px;
-  padding: 16px;
-  border-radius: var(--radius-xl);
-  background: var(--surface-raised);
+  top: 0;
+  flex: none;
+  width: 248px;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 24px 14px;
+  background: var(--a-side);
+  border-right: 1px solid var(--a-line);
+  scrollbar-width: thin;
 }
-.sideHead {
+.brand {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+  padding: 0 12px 10px;
+  color: var(--a-ink);
+  text-decoration: none;
+}
+.brand b {
   font: 800 22px var(--font-display);
+  letter-spacing: -0.02em;
+}
+.brand span {
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--a-raised);
+  color: var(--a-muted);
+  padding: 3px 8px;
+  border-radius: 9999px;
+  text-transform: uppercase;
 }
 .nav {
-  display: grid;
-  gap: 14px;
+  display: block;
 }
 .navGroup {
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 .navLabel {
-  padding: 0 10px;
+  margin: 18px 12px 6px;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--a-muted);
 }
-.navGroup button {
-  min-height: 40px;
-  padding: 0 12px;
+.navGroup button,
+.moreList button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: transparent;
-  color: var(--ink);
-  font: 700 15px var(--font-sans);
+  color: var(--a-ink2);
+  font: 600 14px var(--font-sans);
   text-align: left;
   cursor: pointer;
 }
 .navGroup button:hover {
-  background: var(--surface-sunken);
+  background: var(--a-card);
+  color: var(--a-ink);
 }
 .navGroup button[aria-current="page"] {
-  background: var(--splash);
-  color: var(--on-splash);
+  background: var(--a-raised);
+  color: var(--a-ink);
+}
+.badge {
+  margin-left: auto;
+  background: #ff6b2c;
+  color: #0f1826;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+}
+.adminMain {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 32px 40px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
 }
 .sectionHead h1 {
   margin: 0;
-  font: 800 34px/1.1 var(--font-display);
+  font: 800 36px/40px var(--font-display);
+  letter-spacing: -0.02em;
 }
-.sectionHead .muted {
-  margin-top: 8px;
+.sectionHead p {
+  margin: 6px 0 0;
+  color: var(--a-muted);
+  font-size: 15px;
 }
-/* phones and small tablets: the groups become one scrolling strip above the content */
-@media (max-width: 860px) {
-  .shell {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.periodPick {
+  display: none;
+}
+.tabBar,
+.moreSheet {
+  display: none;
+}
+/* phones: no sidebar; the four tabs at the bottom, the period as a small menu next to the title */
+@media (max-width: 760px) {
   .side {
-    position: static;
-    padding: 10px;
-  }
-  .nav {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .navGroup {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex: none;
-  }
-  .navGroup button {
-    white-space: nowrap;
-  }
-  .navLabel {
     display: none;
   }
+  .adminMain {
+    padding: 18px 16px calc(96px + env(safe-area-inset-bottom));
+    gap: 12px;
+  }
+  .sectionHead {
+    align-items: center;
+    flex-wrap: nowrap;
+  }
   .sectionHead h1 {
-    font-size: 28px;
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .sectionHead p,
+  .sectionHead .periodSeg {
+    display: none;
+  }
+  .periodPick {
+    display: block;
+    appearance: none;
+    background: var(--a-card);
+    border: 1px solid var(--a-line);
+    color: var(--a-ink);
+    border-radius: 9999px;
+    padding: 8px 14px;
+    font: 600 14px var(--font-sans);
+  }
+  .tabBar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--a-line);
+    background: var(--a-side);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  }
+  .tabBar button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: var(--a-muted);
+    font: 600 12px var(--font-sans);
+    cursor: pointer;
+  }
+  .tabBar button[aria-current="page"] {
+    color: var(--a-lime);
+    font-weight: 700;
+  }
+  .tabBar .badge {
+    position: absolute;
+    top: 0;
+    left: calc(50% + 6px);
+    margin: 0;
+  }
+  .moreSheet {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: flex-end;
+    background: rgba(5, 8, 14, 0.6);
+  }
+  .moreList {
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 8px 14px calc(20px + env(safe-area-inset-bottom));
+    background: var(--a-side);
+    border-top: 1px solid var(--a-line);
+    border-radius: 20px 20px 0 0;
+  }
+  .moreList button {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .moreList button[aria-current="page"] {
+    background: var(--a-raised);
+    color: var(--a-ink);
   }
 }
 
@@ -1036,4 +1169,46 @@ button.tr:hover {
   .playerList li > :last-child {
     display: none;
   }
+}
+
+/* the period switch in a section's header (approved design) */
+.seg {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: #152031;
+  border: 1px solid #26364d;
+  border-radius: 9999px;
+}
+.seg button {
+  background: transparent;
+  border: 0;
+  color: #c4d0df;
+  font: 600 14px var(--font-sans);
+  padding: 8px 14px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] {
+  background: #c8f53b;
+  color: #0f1826;
+}
+
+/* any plain button in a section (no class of its own): the design's outline button, never the browser's grey one */
+:where(.adminMain) button:where(:not([class]):not([role])) {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #3a4d68;
+  border-radius: 12px;
+  background: transparent;
+  color: #eef3fa;
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+}
+:where(.adminMain) button:where(:not([class]):not([role])):hover {
+  background: #1d2b40;
+}
+:where(.adminMain) button:where(:disabled) {
+  opacity: 0.5;
+  cursor: default;
 }

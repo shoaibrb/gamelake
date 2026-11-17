@@ -6,6 +6,7 @@
  * and password, which lets the same progress load on any device.
  */
 
+import { nameAllowed } from "../../server/names";
 import { allowedEndpoint, sendDueReminders, vapidKeys } from "../../server/push";
 import { isTableGame } from "../../src/games/shared/tableProtocol";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
@@ -350,12 +351,12 @@ function cleanName(raw: unknown): string | null {
   if (name.length < 2 || name.length > 20) return null;
   // letters (any script), numbers, spaces and a few separators
   if (!/^[\p{L}\p{N} _.\-']+$/u.test(name)) return null;
-  return name;
+  return nameAllowed(name) ? name : null;
 }
 function cleanUsername(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const u = raw.trim();
-  return /^[A-Za-z0-9_]{3,20}$/.test(u) ? u : null;
+  return /^[A-Za-z0-9_]{3,20}$/.test(u) && nameAllowed(u) ? u : null;
 }
 
 /** Free text from a form: NFC, no control characters (newlines kept if `multiline`), trimmed, within limits. */
@@ -428,6 +429,8 @@ async function allow(
   max: number,
   windowSec: number,
 ) {
+  // Keys often hold an IP address: store only a hash of the key (kept 24 hours), never the address itself.
+  key = (await sha256hex(`rl|${key}`)).slice(0, 32);
   const since = now() - windowSec;
   const row = await db
     .prepare("SELECT COUNT(*) AS n FROM attempts WHERE key = ? AND at > ?")
@@ -439,6 +442,22 @@ async function allow(
     db.prepare("DELETE FROM attempts WHERE at < ?").bind(now() - 86_400),
   ]);
   return true;
+}
+
+/** Everything stored about one account, removed together (account deletion, admin delete). Contributions stay
+ *  (they are text people sent in for the site) but lose the link to the account. */
+function deleteUserRows(db: D1Database, id: string) {
+  return [
+    db.prepare("DELETE FROM scores WHERE user_id = ?").bind(id),
+    db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
+    db.prepare("DELETE FROM xp_weeks WHERE user_id = ?").bind(id),
+    db.prepare("DELETE FROM staff WHERE user_id = ?").bind(id),
+    db.prepare("UPDATE contributions SET user_id = NULL WHERE user_id = ?").bind(id),
+    db.prepare("DELETE FROM rounds WHERE sid IN (SELECT sid FROM visits WHERE uid = ?)").bind(id),
+    db.prepare("DELETE FROM visit_acts WHERE sid IN (SELECT sid FROM visits WHERE uid = ?)").bind(id),
+    db.prepare("DELETE FROM visits WHERE uid = ?").bind(id),
+    db.prepare("DELETE FROM users WHERE id = ?").bind(id),
+  ];
 }
 
 const publicUser = (u: User) => ({
@@ -578,6 +597,8 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       if (guest && !guest.username && !guest.banned && guest.id !== row.id) {
         await db.batch([
           db.prepare("UPDATE scores SET user_id = ? WHERE user_id = ?").bind(row.id, guest.id),
+          db.prepare("UPDATE visits SET uid = ? WHERE uid = ?").bind(row.id, guest.id),
+          db.prepare("DELETE FROM xp_weeks WHERE user_id = ?").bind(guest.id),
           db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(guest.id),
           db.prepare("DELETE FROM users WHERE id = ?").bind(guest.id),
         ]);
@@ -1021,11 +1042,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     }
 
     if (path === "me" && method === "DELETE") {
-      await db.batch([
-        db.prepare("DELETE FROM scores WHERE user_id = ?").bind(user.id),
-        db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id),
-        db.prepare("DELETE FROM users WHERE id = ?").bind(user.id),
-      ]);
+      await db.batch(deleteUserRows(db, user.id));
       return json({ ok: true });
     }
 
@@ -1339,11 +1356,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     }
     if (method === "DELETE") {
       if (id === me.id) return fail(400, "cannot_delete_self");
-      await db.batch([
-        db.prepare("DELETE FROM scores WHERE user_id = ?").bind(id),
-        db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
-        db.prepare("DELETE FROM users WHERE id = ?").bind(id),
-      ]);
+      await db.batch(deleteUserRows(db, id));
       return json({ ok: true });
     }
   }

@@ -19,7 +19,8 @@ import m from "./mash.module.css";
  */
 type Screen = "setup" | "spiral" | "count" | "result";
 
-const FONTS = "https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Permanent+Marker&display=swap";
+/** Self-hosted (public/fonts): no requests to Google. */
+const FONTS = "/fonts/mash.css";
 
 function spiralPath(rings: number, size: number) {
   const c = size / 2;

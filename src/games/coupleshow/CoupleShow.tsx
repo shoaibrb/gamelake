@@ -20,7 +20,8 @@ import c from "./coupleshow.module.css";
 type Step = "setup" | "round" | "secret" | "pass" | "guess" | "reveal" | "end";
 type Turn = { q: Q; about: 0 | 1 };
 
-const FONTS = "https://fonts.googleapis.com/css2?family=Monoton&display=swap";
+/** Self-hosted (public/fonts): no requests to Google. */
+const FONTS = "/fonts/coupleshow.css";
 const PTS = [10, 20, 30];
 const NAMES_KEY = "gl-coupleshow-names";
 

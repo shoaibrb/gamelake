@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
-  env: { NEXT_PUBLIC_BUILD: buildId() },
+  env: { NEXT_PUBLIC_BUILD: buildId(), NEXT_PUBLIC_BUILD_AT: new Date().toISOString() },
   // One script file per game (src/games/<id>/), so a game page loads only its own game and not
   // every game's code. Shared code (games/shared, games/cards ...) stays in the common files.
   webpack(config, { isServer }) {

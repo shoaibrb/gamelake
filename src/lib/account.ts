@@ -393,6 +393,8 @@ export function leaderboard(
   period: string,
   day: string,
 ) {
+  // games that keep no scores (write-your-own and talk games) have no board: don't ask the server for one
+  if (!boardGames.has(game) && mode !== "online") return Promise.resolve<Board>({ kind: "score", rows: [], me: null });
   const q = new URLSearchParams({ game, mode, period, day });
   return api<Board>(`leaderboard?${q}`);
 }

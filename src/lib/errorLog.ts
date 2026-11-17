@@ -32,7 +32,10 @@ function step(s: string) {
   if (trail.length > 30) trail.shift();
 }
 
-const IGNORE = /ResizeObserver loop|^Script error\.?$|Non-Error promise rejection captured|Load failed$|AbortError|The play\(\) request was interrupted|NotAllowedError: play\(\)/;
+const IGNORE = /ResizeObserver loop|^Script error\.?$|Non-Error promise rejection captured|Load failed$|AbortError|The play\(\) request was interrupted|NotAllowedError: play\(\)|ChunkLoadError|Loading (CSS )?chunk \S+ failed/;
+// Code files of an older release, asked for by a page opened before a new one went live: RootHtml reloads the page
+// when one fails, so these are not faults.
+const OLD_CHUNK = /^\/_next\/static\//;
 const EXTENSION = /(chrome|moz|safari(-web)?)-extension:|webkit-masked-url/;
 
 function send(level: "error" | "warn", msg: string, src: string, stack: string) {
@@ -119,7 +122,8 @@ export function installErrorLog() {
     if (!e.message && e.target && e.target !== window) {
       const el = e.target as HTMLElement & { src?: string; href?: string };
       const url = (el.src || el.href || "").replace(location.origin, "");
-      if (url && !EXTENSION.test(url)) send("error", `Failed to load ${el.tagName.toLowerCase()} ${url}`, url, "");
+      // other sites' files (analytics, ads) are mostly stopped by blockers on purpose: only our own files count
+      if (url.startsWith("/") && !OLD_CHUNK.test(url)) send("error", `Failed to load ${el.tagName.toLowerCase()} ${url}`, url, "");
       return;
     }
     send("error", textOf(e.error ?? e.message), srcOf(e.filename, e.lineno, e.colno), (e.error as Error | undefined)?.stack ?? "");
@@ -127,6 +131,12 @@ export function installErrorLog() {
   addEventListener("unhandledrejection", (e) => {
     const r = e.reason as Error | undefined;
     send("error", `Unhandled: ${textOf(r)}`, "", r?.stack ?? "");
+  });
+  // what the report-only Content-Security-Policy (public/_headers) would block: shows in Health as warnings,
+  // so the policy can be made strict once real pages show none. Only where it came from, never query strings.
+  document.addEventListener("securitypolicyviolation", (e) => {
+    const where = (u: string) => (u.startsWith("http") ? u.replace(/[?#].*$/, "") : u).slice(0, 120);
+    send("warn", `CSP would block ${e.effectiveDirective}: ${where(e.blockedURI) || "inline"}`, where(e.sourceFile || ""), "");
   });
   void checkVerbose();
 }

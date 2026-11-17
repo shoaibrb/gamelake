@@ -51,7 +51,8 @@ type OV = {
   done: boolean;
 };
 
-const FONTS = "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime&display=swap";
+/** Self-hosted (public/fonts): no requests to Google. */
+const FONTS = "/fonts/twotruths.css";
 const NAMES_KEY = "gl-tt-names";
 const SEAT_COLORS = ["#ff7aa8", "#6bb6ff", "#ffd166", "#7ee0b5", "#c9a8ff", "#ffb38a", "#8ff0e4", "#f0f0f0"];
 const EMPTY: [string, string, string] = ["", "", ""];

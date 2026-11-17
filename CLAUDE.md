@@ -629,7 +629,10 @@ Only people with an account show on any leaderboard (Shoaib, 14 Nov: `ON_BOARDS`
 has no row or flag (`HIDDEN_COUNTRIES`, `shownCountry`). Flags are `/flags/<cc>.svg`.
 
 ## Admin portal
-`/admin` is served only to owners and staff. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in
+`/admin` is served only to owners and staff. It is its own full-screen app (no SiteShell), built to Shoaib's approved design
+canvas "GameLake admin redesign" (17 Nov 2026): sidebar groups Insights / Live / Community / Partners / Settings, the period switch in the
+section header, a phone tab bar (Overview, Games, Health, More). Shoaib approves mockups as they are: build exactly what was approved,
+and compare screenshots with the mockup before shipping. Health lives in `src/components/admin/Health.tsx`. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in
 the D1 `staff` table with permissions (`server/staff.ts`: overview, players, scores, developers, ads, sponsors, staff);
 every admin API path maps to one permission (`permFor`) and is checked per request. New admin API routes must be added
 to `permFor`; new portal sections go in `NAV`/`TAB_INFO`/`TAB_PERM` in `AdminPortal.tsx`.
@@ -651,7 +654,7 @@ Since 17 Nov 2026 the admin's Overview, Games and Players and returns read first
 POST `/api/visit` → `server/insights.ts` (tables `visits`, `rounds`, `visit_acts`, `filtered`; 400-day cleanup).
 A visit = a tab session (`gl-sid` in sessionStorage). Nothing is sent until a real input (tap, key, scroll, mouse);
 staff/test browsers (`isIgnored`) send only a staff flag; data-centre networks are flagged by `cf.asOrganization`
-(`DC_ORG`); bot user agents are counted in `filtered`. Only `human = 1 AND dc = 0 AND staff = 0` visits count. A
+(`DC_ORG`; never Cloudflare, Akamai, Fastly or Google LLC: iCloud Private Relay and similar carry real people through those); bot user agents are counted in `filtered`. Only `human = 1 AND dc = 0 AND staff = 0` visits count. A
 person is the account (`uid`), else the random browser id in the first-party cookie `gl_v` (set by the server on
 `/api/visit`, path /api/ only, HttpOnly, 13 months rolling; only when the page sends `c: 1` = no opt-in needed or "yes",
 never with GPC; `c: 0` deletes it; Shoaib chose a cookie over page storage on 17 Nov because Safari cuts page-written
@@ -661,8 +664,8 @@ finish (`afterGame` → `visitFinish`), quit (left mid-round), again (a round af
 rematch / join (`useTable`). Admin API `insights?range=`, `people?q=`, `person?who=u:|v:|s:` (perm `overview`), UI in
 `src/components/admin/Insights.tsx`. The privacy page describes all of this in 10 locales: change it with the code.
 The older counters still run: `server/analytics.ts` (`/api/event` daily totals by page/kind/locale/device/country in
-`traffic`, salted daily/monthly visitor ids in `visitor_days`/`visitor_months`, `server/visitors.ts`), shown as
-admin "Older counts" and used by `/api/popular`. No cookies, no stored IPs anywhere.
+`traffic`, salted daily/monthly visitor ids in `visitor_days`/`visitor_months`, `server/visitors.ts`), used by
+`/api/popular` (the admin's "Older counts" page was removed 17 Nov 2026). No cookies, no stored IPs anywhere.
 
 ## In-game chat: privacy and moderation decisions (17 Nov 2026, chat not built yet)
 Decided with Shoaib before chat exists, so moderation works from day one without storing IPs:

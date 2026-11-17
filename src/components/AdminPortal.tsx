@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError, api, getAccount } from "@/lib/account";
 import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
@@ -10,57 +10,11 @@ import { setIgnored } from "@/lib/consent";
 import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { GamesInsights, InsightsOverview, PeopleInsights, PersonDrawer } from "./admin/Insights";
+import { HealthPanel } from "./admin/Health";
 
 
 
-const LOCALE_NAMES: Record<string, string> = { en: "English", es: "Español", pt: "Português", tr: "Türkçe", fr: "Français", de: "Deutsch", pl: "Polski", it: "Italiano", nl: "Engels", sv: "Engelska" };
-const PAGE_NAMES: Record<string, string> = {
-  home: "Home page",
-  me: "My games page",
-  "cat-board": "Board games page",
-  "cat-cards": "Card games page",
-  "cat-puzzle": "Puzzle games page",
-  "cat-word": "Word games page",
-  "cat-arcade": "Arcade games page",
-  daily: "Daily hub",
-  couples: "Couples hub",
-  guide: "Guide articles",
-  guides: "Guides index",
-  legal: "About, privacy and terms",
-  contribute: "Contribute page",
-  developers: "For Developers page",
-};
 
-/** 14 daily bars (UTC), one series, hover for the value. */
-function DayChart({ title, sub, days, label }: { title: string; sub: string; days: { d: string; n: number; extra?: string }[]; label: string }) {
-  const max = Math.max(1, ...days.map((d) => d.n));
-  return (
-    <section className={s.card}>
-      <h2>{title}</h2>
-      <p className={s.muted}>{sub}</p>
-      <div className={s.chart} role="img" aria-label={`${title}: ${days.map((d) => `${d.d} ${d.n}`).join(", ")}`}>
-        <div className={s.axis}>
-          <span>{max}</span>
-          <span>0</span>
-        </div>
-        <div className={s.bars} style={{ gridTemplateColumns: `repeat(${days.length}, 1fr)` }}>
-          {days.map((d, i) => (
-            <div key={d.d} className={s.barCol} tabIndex={0}>
-              <span className={s.tip}>
-                <b>{new Date(`${d.d}T12:00:00Z`).toLocaleDateString("en", { month: "short", day: "numeric" })}</b>
-                {d.n} {label}
-                {d.extra ? ` · ${d.extra}` : ""}
-              </span>
-              <span className={s.bar} style={{ height: `${(d.n / max) * 100}%` }} />
-              {/* long ranges: label every 7th day so the numbers don't collide */}
-              <span className={s.barLabel}>{days.length <= 31 || (days.length - 1 - i) % 7 === 0 ? Number(d.d.slice(8)) : ""}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 
 function HBars({ rows }: { rows: { label: string; n: number; sub?: string }[] }) {
@@ -101,24 +55,25 @@ const SLOT_INFO: Record<string, [string, string]> = {
   between_games: ["Between games", "Shown on the end card after a game, at most once every 3 minutes."],
 };
 
-type Tab = "overview" | "games" | "people" | "older" | "health" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
+type Tab = "overview" | "games" | "people" | "health" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", older: "overview", health: "health", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
-const TAB_ORDER: Tab[] = ["overview", "games", "people", "older", "health", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
+const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
-  { group: "Insights", tabs: ["overview", "games", "people", "older"] },
+  { group: "Insights", tabs: ["overview", "games", "people"] },
   { group: "Live", tabs: ["health"] },
   { group: "Community", tabs: ["players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "ads", "developers"] },
   { group: "Settings", tabs: ["team"] },
 ];
+/** Phones: these sit in the tab bar; everything else is under More. */
+const PHONE_TABS: Tab[] = ["overview", "games", "health"];
 const TAB_INFO: Record<Tab, [string, string]> = {
-  overview: ["Overview", "Real people only: bots, data-centre traffic, your own visits and test runs are left out."],
+  overview: ["Overview", "Real people only. Bots, data-centre traffic, your own visits and test runs are left out."],
   games: ["Games", "What people open, play, finish and quit. Click a game for the details."],
-  people: ["Players and returns", "Who comes back, how long they stay, what they share. Click a player for everything they did."],
-  older: ["Older counts", "The counters from before 18 Nov 2026 (they count pages, not people, and let some bots in). Kept for comparison."],
-  health: ["Health", "Errors players ran into, games switched off for repairs, and detailed logging when something needs a closer look."],
+  people: ["Players and returns", "Who comes back, how long they stay, and what they share with friends."],
+  health: ["Health", "Is anything broken, and what to do about it."],
   players: ["Accounts", "Find a player, rename, ban or delete."],
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
   contributions: ["Contributions", "Translation fixes, bug reports, game ideas and corrections sent from the Contribute page and game pages."],
@@ -127,6 +82,9 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   developers: ["Developers", "Game submissions and the sites that embed our games."],
   team: ["Team", "Who can use this portal, and what each person may do."],
 };
+/** The period choices on the insight pages (days; 1 = today). */
+const PERIODS: Partial<Record<Tab, number[]>> = { overview: [1, 7, 30, 90], games: [1, 7, 30, 90], people: [7, 30, 90] };
+const periodName = (n: number) => (n === 1 ? "Today" : `${n} days`);
 const isTab = (x: string): x is Tab => (TAB_ORDER as string[]).includes(x);
 const PERM_INFO: Record<string, [string, string]> = {
   overview: ["Overview", "Visitors, plays and per-game numbers"],
@@ -140,12 +98,39 @@ const PERM_INFO: Record<string, [string, string]> = {
   health: ["Health", "See errors, switch games off for repairs, turn on detailed logging"],
 };
 
+const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
+  overview: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  games: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="2" />
+      <rect x="14" y="3" width="7" height="7" rx="2" />
+      <rect x="3" y="14" width="7" height="7" rx="2" />
+      <rect x="14" y="14" width="7" height="7" rx="2" />
+    </>
+  ),
+  health: (
+    <>
+      <path d="M12 3v3M12 18v3M4 12H1M23 12h-3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1" />
+      <circle cx="12" cy="12" r="4" />
+    </>
+  ),
+  more: <path d="M4 6h16M4 12h16M4 18h16" />,
+};
+const Icon = ({ k }: { k: Tab | "more" }) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    {TAB_ICON[k]}
+  </svg>
+);
+
 export function AdminPortal() {
   const [access, setAccess] = useState<"loading" | "signin" | "denied" | "offline" | "ok">("loading");
   const [tab, setTab] = useState<Tab>("overview");
   const [openPlayer, setOpenPlayer] = useState<string | null>(null);
   const [gamePick, setGamePick] = useState<string | null>(null);
   const [me, setMe] = useState<{ role: string; perms: string[] } | null>(null);
+  const [ranges, setRanges] = useState<Partial<Record<Tab, number>>>({ overview: 7, games: 7, people: 30 });
+  const [newErrors, setNewErrors] = useState(0);
+  const [more, setMore] = useState(false);
 
   useEffect(() => {
     if (!getAccount()?.user.claimed) {
@@ -162,753 +147,130 @@ export function AdminPortal() {
         const first = isTab(fromHash) && allowed(fromHash) ? fromHash : TAB_ORDER.find(allowed);
         if (first) setTab(first);
         setAccess("ok");
+        if (allowed("health")) api<{ newToday: number }>("admin/health").then((h) => setNewErrors(h.newToday)).catch(() => {});
       })
       .catch((e) => setAccess(e instanceof ApiError && e.code === "not_admin" ? "denied" : e instanceof ApiError && e.status === 401 ? "signin" : "offline"));
   }, []);
 
   // Anyone who isn't a signed-in admin sees an ordinary "not found" page.
-  if (access === "loading") return <div style={{ minHeight: 400 }} />;
+  if (access === "loading") return <div className={s.shell} />;
   if (access !== "ok")
     return (
-      <div className={s.gate}>
+      <main className={s.gate}>
         <h1>Page not found</h1>
         <p className={s.muted}>This page doesn&apos;t exist.</p>
         <Link href="/" className={s.btn}>
           Back to games
         </Link>
-      </div>
+      </main>
     );
 
   const go = (t: Tab) => {
     setTab(t);
+    setMore(false);
     history.replaceState(null, "", `#${t}`);
     window.scrollTo({ top: 0 });
   };
-  const groups = NAV.map((g) => ({ ...g, tabs: g.tabs.filter((t) => me?.perms.includes(TAB_PERM[t])) })).filter((g) => g.tabs.length);
+  const can = (t: Tab) => !!me?.perms.includes(TAB_PERM[t]);
+  const groups = NAV.map((g) => ({ ...g, tabs: g.tabs.filter(can) })).filter((g) => g.tabs.length);
+  const periods = PERIODS[tab];
+  const range = ranges[tab] ?? 7;
+  const setRange = (n: number) => setRanges((r) => ({ ...r, [tab]: n }));
+  const label = (t: Tab) => (
+    <>
+      {TAB_INFO[t][0]}
+      {t === "health" && newErrors > 0 && <span className={s.badge}>{newErrors}</span>}
+    </>
+  );
+  const phoneTabs = PHONE_TABS.filter(can);
 
   return (
     <div className={s.shell}>
-      <aside className={s.side}>
-        <div className={s.sideHead}>
-          <b>Admin</b>
-          {me && <span className={s.roleTag}>{me.role}</span>}
-        </div>
-        <nav aria-label="Admin sections" className={s.nav}>
-          {groups.map((g) => (
-            <div key={g.group} className={s.navGroup}>
-              <span className={s.navLabel}>{g.group}</span>
-              {g.tabs.map((t) => (
-                <button key={t} type="button" aria-current={tab === t ? "page" : undefined} onClick={() => go(t)}>
-                  {TAB_INFO[t][0]}
-                </button>
-              ))}
-            </div>
-          ))}
-        </nav>
-      </aside>
-      <div className={s.wrap}>
-      <header className={s.sectionHead}>
-        <h1>{TAB_INFO[tab][0]}</h1>
-        <p className={s.muted}>{TAB_INFO[tab][1]}</p>
-      </header>
-      {tab === "overview" && <InsightsOverview onGo={(t, g) => (setGamePick(g ?? null), go(t))} />}
-      {tab === "games" && <GamesInsights initial={gamePick} health={() => go("health")} />}
-      {tab === "people" && <PeopleInsights />}
-      {tab === "older" && <Overview onPlayers={() => go("players")} />}
-      {tab === "health" && <HealthPanel />}
-      {tab === "players" && <Players onOpen={setOpenPlayer} />}
-      {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
-      {tab === "contributions" && <ContributionsPanel />}
-      {tab === "ads" && <AdsPanel />}
-      {tab === "developers" && <DevelopersPanel />}
-      {tab === "sponsors" && <SponsorsPanel />}
-      {tab === "team" && <TeamPanel />}
-      {me && !me.perms.length && <p className={s.muted}>Your account has no admin sections yet. Ask an owner to give you access.</p>}
-      {openPlayer && <PlayerDrawer id={openPlayer} onClose={() => setOpenPlayer(null)} />}
-      </div>
-    </div>
-  );
-}
-
-/* ---------------- Health ---------------- */
-
-type SiteError = {
-  sig: string; msg: string; src: string; stack: string; game: string; page: string; level: string; devices: string; trail: string;
-  ver: string; n: number; first_at: number; last_at: number; status: string;
-};
-type HealthData = { errors: SiteError[]; open: number; fixed: number; newToday: number; off: string[]; debug: { game: string; until: number } | null };
-
-function HealthPanel() {
-  const [status, setStatus] = useState<"open" | "fixed">("open");
-  const [data, setData] = useState<HealthData | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [openSig, setOpenSig] = useState<string | null>(null);
-  const [q, setQ] = useState("");
-  const [dbgGame, setDbgGame] = useState("*");
-  const [dbgMins, setDbgMins] = useState(60);
-  const [busy, setBusy] = useState(false);
-  const load = useCallback(() => {
-    api<HealthData>(`admin/health?status=${status}`)
-      .then((r) => {
-        setData(r);
-        setFailed(false);
-      })
-      .catch(() => setFailed(true));
-  }, [status]);
-  useEffect(load, [load]);
-  const post = (path: string, body: Record<string, unknown>) => {
-    setBusy(true);
-    void api(`admin/${path}`, { method: "POST", body })
-      .then(load)
-      .finally(() => setBusy(false));
-  };
-  const sorted = [...games].sort((a, b) => a.name.en.localeCompare(b.name.en));
-  const shown = sorted.filter((g) => !q || g.name.en.toLowerCase().includes(q.toLowerCase()) || g.id.includes(q.toLowerCase()));
-  const offSet = new Set(data?.off ?? []);
-  const devicesOf = (e: SiteError) => {
-    try {
-      return Object.entries(JSON.parse(e.devices) as Record<string, number>).map(([d, n]) => `${d} (${n})`).join(" · ");
-    } catch {
-      return "";
-    }
-  };
-  const until = data?.debug ? new Date(data.debug.until * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-
-  return (
-    <>
-      <section className={s.card}>
-        <h2>At a glance</h2>
-        {failed && <p className={s.muted}>Could not load Health. Check your connection and reload.</p>}
-        <div className={s.toolbar} style={{ gap: 24, flexWrap: "wrap" }}>
-          <p style={{ margin: 0 }}><strong style={{ fontSize: 28 }}>{data?.open ?? "–"}</strong> <span className={s.muted}>open errors</span></p>
-          <p style={{ margin: 0 }}><strong style={{ fontSize: 28 }}>{data?.newToday ?? "–"}</strong> <span className={s.muted}>new in the last 24 h</span></p>
-          <p style={{ margin: 0 }}><strong style={{ fontSize: 28 }}>{data ? data.off.length : "–"}</strong> <span className={s.muted}>games switched off</span></p>
-          <p style={{ margin: 0 }}><span className={s.muted}>Detailed logging: </span><strong>{data?.debug ? `${data.debug.game === "*" ? "every page" : gameName(data.debug.game)} until ${until}` : "off"}</strong></p>
-        </div>
-        <p className={s.muted}>
-          Something broke after a release? Roll the site back in Cloudflare (Workers &amp; Pages › gamelake › Deployments › the last good one › ⋯ › Rollback). The step-by-step guide is in the GameLake project docs (Rollback and recovery).
-        </p>
-      </section>
-
-      <section className={s.card}>
-        <h2>Errors players ran into</h2>
-        <p className={s.muted}>
-          Grouped: the same error on the same game is one row, with how many times it happened and on which devices. An error marked fixed that happens again comes back here. Kept 30 days.
-        </p>
-        <div className={s.toolbar}>
-          <div className={s.pills}>
-            <button type="button" aria-pressed={status === "open"} onClick={() => setStatus("open")}>Open ({data?.open ?? 0})</button>
-            <button type="button" aria-pressed={status === "fixed"} onClick={() => setStatus("fixed")}>Fixed ({data?.fixed ?? 0})</button>
+      <nav aria-label="Admin sections" className={s.side}>
+        <Link href="/" className={s.brand}>
+          <b>gamelake</b>
+          <span>Admin</span>
+        </Link>
+        {groups.map((g) => (
+          <div key={g.group} className={s.navGroup}>
+            <div className={s.navLabel}>{g.group}</div>
+            {g.tabs.map((t) => (
+              <button key={t} type="button" aria-current={tab === t ? "page" : undefined} onClick={() => go(t)}>
+                {label(t)}
+              </button>
+            ))}
           </div>
-          {status === "open" && !!data?.errors.length && (
-            <button type="button" disabled={busy} onClick={() => post("health/status", { sigs: data.errors.map((e) => e.sig), status: "fixed" })}>
-              Mark all fixed
-            </button>
-          )}
-          {status === "fixed" && !!data?.errors.length && (
-            <button type="button" disabled={busy} onClick={() => post("health/clear", {})}>
-              Delete fixed
-            </button>
-          )}
-        </div>
-        {!data ? (
-          <p className={s.muted}>Loading…</p>
-        ) : data.errors.length === 0 ? (
-          <p className={s.muted}>{status === "open" ? "No errors. All quiet." : "Nothing marked fixed."}</p>
-        ) : (
-          <div className={s.table}>
-            {data.errors.map((e) => (
-              <article key={e.sig} className={s.card} style={{ margin: "8px 0" }}>
-                <h3 style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
-                  {e.first_at > Date.now() / 1000 - 86400 && <span style={{ background: "#ff6b2c", color: "#0f1826", borderRadius: 999, padding: "1px 8px", fontSize: 11 }}>NEW</span>}
-                  {e.level === "warn" && <span style={{ background: "#f5c46b", color: "#0f1826", borderRadius: 999, padding: "1px 8px", fontSize: 11 }}>WARNING</span>}
-                  <span style={{ wordBreak: "break-word" }}>{e.msg}</span>
-                </h3>
-                <p className={s.muted} style={{ margin: "4px 0" }}>
-                  <strong>{e.n}×</strong> · {e.game ? gameName(e.game) : e.page || "site"} · last {ago(e.last_at)} · first {ago(e.first_at)} · release {e.ver || "?"}
-                </p>
-                <p className={s.muted} style={{ margin: "4px 0" }}>{devicesOf(e)}</p>
-                <div className={s.toolbar}>
-                  <button type="button" onClick={() => setOpenSig(openSig === e.sig ? null : e.sig)}>{openSig === e.sig ? "Hide details" : "Details"}</button>
-                  <button type="button" disabled={busy} onClick={() => post("health/status", { sigs: [e.sig], status: e.status === "fixed" ? "open" : "fixed" })}>
-                    {e.status === "fixed" ? "Reopen" : "Mark fixed"}
+        ))}
+      </nav>
+      <main className={s.adminMain}>
+        <header className={s.sectionHead}>
+          <div>
+            <h1>{TAB_INFO[tab][0]}</h1>
+            <p>{TAB_INFO[tab][1]}</p>
+          </div>
+          {periods && (
+            <>
+              <div className={`${s.seg} ${s.periodSeg}`} role="group" aria-label="Period">
+                {periods.map((o) => (
+                  <button key={o} type="button" aria-pressed={range === o} onClick={() => setRange(o)}>
+                    {periodName(o)}
                   </button>
-                  {e.game && !offSet.has(e.game) && (
-                    <button type="button" disabled={busy} onClick={() => post("health/off", { game: e.game, off: true })}>Switch {gameName(e.game)} off</button>
-                  )}
-                </div>
-                {openSig === e.sig && (
-                  <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "rgba(0,0,0,.25)", padding: 12, borderRadius: 8, overflowX: "auto" }}>
-                    {[`Page: ${e.page}`, e.src && `File: ${e.src}`, e.stack && `\n${e.stack}`, e.trail && `\nLast steps (detailed logging):\n${e.trail}`].filter(Boolean).join("\n")}
-                  </pre>
-                )}
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className={s.card}>
-        <h2>Detailed logging</h2>
-        <p className={s.muted}>
-          For a closer look at a problem: pages also send their last 30 steps (taps, warnings, the tab hidden or shown) with an error, and report warnings. Turns itself off when the time is up. Reaches players within about a minute.
-        </p>
-        <div className={s.toolbar}>
-          <select value={dbgGame} onChange={(e) => setDbgGame(e.target.value)} aria-label="Game for detailed logging">
-            <option value="*">Every page</option>
-            {sorted.map((g) => (
-              <option key={g.id} value={g.id}>{g.name.en}</option>
-            ))}
-          </select>
-          <select value={dbgMins} onChange={(e) => setDbgMins(Number(e.target.value))} aria-label="How long">
-            <option value={30}>30 minutes</option>
-            <option value={60}>1 hour</option>
-            <option value={240}>4 hours</option>
-            <option value={1440}>24 hours</option>
-          </select>
-          <button type="button" disabled={busy} onClick={() => post("health/debug", { game: dbgGame, minutes: dbgMins })}>Turn on</button>
-          {data?.debug && (
-            <button type="button" disabled={busy} onClick={() => post("health/debug", { minutes: 0 })}>Turn off now</button>
+                ))}
+              </div>
+              <select className={s.periodPick} aria-label="Period" value={range} onChange={(e) => setRange(Number(e.target.value))}>
+                {periods.map((o) => (
+                  <option key={o} value={o}>
+                    {periodName(o)}
+                  </option>
+                ))}
+              </select>
+            </>
           )}
-        </div>
-      </section>
-
-      <section className={s.card}>
-        <h2>Switch a game off</h2>
-        <p className={s.muted}>
-          A game that is off shows players “Back soon” and three other games to play; the rest of the site keeps running. Embeds on other sites are not affected. Takes about a minute to reach players.
-        </p>
-        <div className={s.toolbar}>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a game" aria-label="Find a game" />
-          {offSet.size > 0 && <span className={s.muted}>Off now: {[...offSet].map(gameName).join(", ")}</span>}
-        </div>
-        <div className={s.table} style={{ maxHeight: 420, overflowY: "auto" }}>
-          {shown.map((g) => {
-            const off = offSet.has(g.id);
-            return (
-              <label key={g.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "8px 4px", borderTop: "1px solid rgba(255,255,255,.08)" }}>
-                <span style={{ fontWeight: 600 }}>
-                  {g.name.en} {off && <small style={{ color: "#ff9a6e" }}>· off</small>}
-                </span>
-                <input
-                  type="checkbox"
-                  role="switch"
-                  checked={!off}
-                  disabled={busy || !data}
-                  onChange={() => post("health/off", { game: g.id, off: !off })}
-                  aria-label={`${g.name.en} live`}
-                />
-              </label>
-            );
-          })}
-        </div>
-      </section>
-    </>
-  );
-}
-
-/* ---------------- Overview ---------------- */
-
-type Analytics = {
-  range: number;
-  since: string;
-  today: string;
-  month: string;
-  lastMonth: string;
-  monthsSince: string | null;
-  today_: { visitors: number; players: number; games: number };
-  totals: { views: number; starts: number; finishes: number; avgDailyVisitors: number };
-  perDay: { people: { d: string; visitors: number; players: number }[]; traffic: { d: string; views: number; starts: number; finishes: number }[] };
-  months: { month: string; visitors: number; players: number; returning: number }[];
-  countries: { month: string; country: string; n: number }[];
-  devices: { month: string; device: string; n: number }[];
-  byLocale: { locale: string; n: number }[];
-  byGame: { page: string; views: number; starts: number; finishes: number }[];
-  accounts: number;
-  newAccounts: number;
-  reminders: number;
-  embedLoads: number;
-  topPlayers: PlayerRow[];
-  newPlayers: PlayerRow[];
-};
-type PlayerRow = { id: string; name: string; username: string; level: number; hat: string; country?: string | null; seen_at: number; plays: number };
-type Sub = "overview" | "audience" | "games" | "trends" | "sponsor";
-
-const regionNames = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
-const countryName = (c: string) => (c === "XX" ? "Unknown" : c === "T1" ? "Tor network" : (regionNames?.of(c) ?? c));
-const monthName = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("en", { month: "long", year: "numeric" });
-const pctOf = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "–");
-/** Started per opened can pass 100% (people replay): show that as "×2.0" instead of "200%". */
-const shareOrTimes = (a: number, b: number) => (!b ? "–" : a > b ? `×${(a / b).toFixed(1)}` : pctOf(a, b));
-const n0 = (x: number | null | undefined) => (x ?? 0).toLocaleString("en", { maximumFractionDigits: 1 });
-
-/** One value per day for the last `n` days (missing days are 0). */
-function lastDays<T extends { d: string }>(n: number, rows: T[], make: (d: string, row?: T) => { d: string; n: number; extra?: string }) {
-  const out: { d: string; n: number; extra?: string }[] = [];
-  for (let i = n - 1; i >= 0; i--) {
-    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
-    out.push(make(d, rows.find((x) => x.d === d)));
-  }
-  return out;
-}
-
-function Overview({ onPlayers }: { onPlayers: () => void }) {
-  const [range, setRange] = useState(30);
-  const [sub, setSub] = useState<Sub>("overview");
-  const [a, setA] = useState<Analytics | null>(null);
-  const [copied, setCopied] = useState(false);
-  useEffect(() => {
-    setA(null);
-    api<Analytics>(`admin/stats?range=${range}`).then(setA).catch(() => {});
-  }, [range]);
-
-  const rangeBar = (
-    <div className={s.pills} role="group" aria-label="Period">
-      {[7, 30, 90].map((r) => (
-        <button key={r} type="button" aria-pressed={range === r} onClick={() => setRange(r)}>
-          Last {r} days
+        </header>
+        {tab === "overview" && <InsightsOverview range={range} onGo={(t, g) => (setGamePick(g ?? null), go(t))} />}
+        {tab === "games" && <GamesInsights range={range} initial={gamePick} health={() => go("health")} />}
+        {tab === "people" && <PeopleInsights range={range} />}
+        {tab === "health" && <HealthPanel />}
+        {tab === "players" && <Players onOpen={setOpenPlayer} />}
+        {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
+        {tab === "contributions" && <ContributionsPanel />}
+        {tab === "ads" && <AdsPanel />}
+        {tab === "developers" && <DevelopersPanel />}
+        {tab === "sponsors" && <SponsorsPanel />}
+        {tab === "team" && <TeamPanel />}
+        {me && !me.perms.length && <p className={s.muted}>Your account has no admin sections yet. Ask an owner to give you access.</p>}
+        {openPlayer && <PlayerDrawer id={openPlayer} onClose={() => setOpenPlayer(null)} />}
+      </main>
+      <nav aria-label="Admin sections" className={s.tabBar}>
+        {phoneTabs.map((t) => (
+          <button key={t} type="button" aria-current={tab === t ? "page" : undefined} onClick={() => go(t)}>
+            <Icon k={t} />
+            {TAB_INFO[t][0]}
+            {t === "health" && newErrors > 0 && <span className={s.badge}>{newErrors}</span>}
+          </button>
+        ))}
+        <button type="button" aria-current={!phoneTabs.includes(tab) ? "page" : undefined} aria-expanded={more} onClick={() => setMore(true)}>
+          <Icon k="more" />
+          More
         </button>
-      ))}
-    </div>
-  );
-  if (!a)
-    return (
-      <>
-        {rangeBar}
-        <p className={s.muted}>Loading…</p>
-      </>
-    );
-
-  const thisM = a.months.find((m) => m.month === a.month) ?? { month: a.month, visitors: 0, players: 0, returning: 0 };
-  const lastM = a.months.find((m) => m.month === a.lastMonth);
-  const countries = a.countries.filter((c) => c.month === a.month);
-  const devices = a.devices.filter((c) => c.month === a.month);
-  const games = a.byGame.filter((g) => !PAGE_NAMES[g.page]);
-  const people = (d: string) => a.perDay.people.find((x) => x.d === d);
-  const traffic = (d: string) => a.perDay.traffic.find((x) => x.d === d);
-
-  const headline: [string, string, string][] = [
-    [`Unique visitors · ${monthName(a.month)}`, n0(thisM.visitors), lastM ? `${n0(lastM.visitors)} in ${monthName(a.lastMonth)}` : "Each browser counted once this month"],
-    [`Active players · ${monthName(a.month)}`, n0(thisM.players), `${pctOf(thisM.players, thisM.visitors)} of visitors started a game`],
-    [`Games played · last ${a.range} days`, n0(a.totals.starts), `${n0(a.totals.finishes)} finished (${pctOf(a.totals.finishes, a.totals.starts)})`],
-    [`Page views · last ${a.range} days`, n0(a.totals.views), `${n0(a.totals.avgDailyVisitors)} unique visitors a day on average`],
-  ];
-  const secondary: [string, string, string?][] = [
-    ["Visitors today", n0(a.today_.visitors)],
-    ["Players today", n0(a.today_.players)],
-    ["Games today", n0(a.today_.games)],
-    ["Returning this month", n0(thisM.returning), `${pctOf(thisM.returning, thisM.visitors)} came back on another day`],
-    ["Registered accounts", n0(a.accounts), `${n0(a.newAccounts)} new in ${a.range} days`],
-    ["Daily reminders on", n0(a.reminders)],
-    [`Embedded plays · ${a.range} days`, n0(a.embedLoads), "Games loaded on other sites"],
-  ];
-
-  /** Plain-text summary for a sponsor email or deck. */
-  const report = () => {
-    const top = (rows: { label: string; n: number }[], total: number) =>
-      rows
-        .slice(0, 5)
-        .map((r) => `${r.label} ${pctOf(r.n, total)}`)
-        .join(", ");
-    return [
-      `GameLake audience · ${monthName(a.month)} (so far)`,
-      `Unique visitors: ${n0(thisM.visitors)}${lastM ? ` (${monthName(a.lastMonth)}: ${n0(lastM.visitors)})` : ""}`,
-      `Active players: ${n0(thisM.players)} (${pctOf(thisM.players, thisM.visitors)} of visitors)`,
-      `Returning visitors: ${pctOf(thisM.returning, thisM.visitors)}`,
-      `Last ${a.range} days: ${n0(a.totals.starts)} games played, ${n0(a.totals.views)} page views, ${n0(a.totals.avgDailyVisitors)} unique visitors a day`,
-      `Top countries: ${top(countries.map((c) => ({ label: countryName(c.country), n: c.n })), thisM.visitors)}`,
-      `Devices: ${top(devices.map((d) => ({ label: d.device || "unknown", n: d.n })), thisM.visitors)}`,
-      `Top games: ${games.slice(0, 5).map((g) => gameName(g.page)).join(", ")}`,
-      `Languages: English, Spanish, Portuguese, Turkish, French, German`,
-      `Measured on gamelake.com without cookies; each browser counted once per day and once per month; bots filtered.`,
-    ].join("\n");
-  };
-  const csv = () => {
-    const rows = [["date", "unique_visitors", "active_players", "page_views", "games_started", "games_finished"]];
-    for (const d of lastDays(a.range, [], (d) => ({ d, n: 0 }))) {
-      const p = people(d.d);
-      const t = traffic(d.d);
-      rows.push([d.d, String(p?.visitors ?? 0), String(p?.players ?? 0), String(t?.views ?? 0), String(t?.starts ?? 0), String(t?.finishes ?? 0)]);
-    }
-    const blob = new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = `gamelake-analytics-${a.since}-to-${a.today}.csv`;
-    link.click();
-    URL.revokeObjectURL(link.href);
-  };
-
-  const subs: [Sub, string][] = [
-    ["overview", "Overview"],
-    ["audience", "Audience"],
-    ["games", "Games"],
-    ["trends", "Trends"],
-    ["sponsor", "Sponsor report"],
-  ];
-  const todayRows = secondary.filter(([label]) => label !== "Registered accounts" && label !== "Daily reminders on");
-  const topLink = (label: string, to: Sub) => (
-    <button type="button" className={s.linkBtn} onClick={() => setSub(to)}>
-      {label}
-    </button>
-  );
-  const deviceRows = devices.map((d) => ({ label: d.device ? d.device[0].toUpperCase() + d.device.slice(1) : "Unknown", n: d.n, sub: pctOf(d.n, thisM.visitors) }));
-  const languageRows = a.byLocale.map((r) => ({ label: LOCALE_NAMES[r.locale] ?? r.locale, n: r.n, sub: "page views" }));
-
-  return (
-    <>
-      {rangeBar}
-      <div className={s.tilesBig}>
-        {headline.map(([label, n, sub]) => (
-          <div key={label} className={s.tile}>
-            <span>{label}</span>
-            <b>{n}</b>
-            <small>{sub}</small>
-          </div>
-        ))}
-      </div>
-
-      <div className={s.subtabs} role="tablist" aria-label="Analytics sections">
-        {subs.map(([id, label]) => (
-          <button key={id} type="button" role="tab" aria-selected={sub === id} className={s.subtab} onClick={() => setSub(id)}>
-            {label}
-            {id === "games" && <span className={s.count}>{games.length}</span>}
-          </button>
-        ))}
-      </div>
-
-      {sub === "overview" && (
-        <>
-          <div className={s.twoCol}>
-            <DayChart
-              title="Unique visitors per day"
-              sub={`Last ${a.range} days (UTC). Hover a bar for active players and page views.`}
-              label="visitors"
-              days={lastDays(a.range, a.perDay.people, (d, r) => ({ d, n: r?.visitors ?? 0, extra: `${r?.players ?? 0} players · ${traffic(d)?.views ?? 0} page views` }))}
-            />
-            <section className={s.card}>
-              <h2>Today</h2>
-              <div className={s.todayList}>
-                {todayRows.map(([label, n, sub2]) => (
-                  <div key={label} className={s.todayRow}>
-                    <span>
-                      {label}
-                      {sub2 && <small>{sub2}</small>}
-                    </span>
-                    <b>{n}</b>
-                  </div>
+      </nav>
+      {more && (
+        <div className={s.moreSheet} onClick={() => setMore(false)}>
+          <div className={s.moreList} role="dialog" aria-label="More sections" onClick={(e) => e.stopPropagation()}>
+            {groups.map((g) => (
+              <div key={g.group} className={s.navGroup}>
+                <div className={s.navLabel}>{g.group}</div>
+                {g.tabs.map((t) => (
+                  <button key={t} type="button" aria-current={tab === t ? "page" : undefined} onClick={() => go(t)}>
+                    {label(t)}
+                  </button>
                 ))}
               </div>
-            </section>
-          </div>
-
-          <div className={s.threeCol}>
-            <section className={s.card}>
-              <div className={s.cardHead}>
-                <h2>Top 5 games</h2>
-                {topLink(`See all ${games.length}`, "games")}
-              </div>
-              {games.length ? <HBars rows={games.slice(0, 5).map((g) => ({ label: gameName(g.page), n: g.starts, sub: "games started" }))} /> : <p className={s.muted}>No games played in this period yet.</p>}
-            </section>
-            <section className={s.card}>
-              <div className={s.cardHead}>
-                <h2>Top countries</h2>
-                {topLink("Audience", "audience")}
-              </div>
-              {countries.length ? <HBars rows={countries.slice(0, 5).map((c) => ({ label: countryName(c.country), n: c.n, sub: pctOf(c.n, thisM.visitors) }))} /> : <p className={s.muted}>No visits counted yet this month.</p>}
-            </section>
-            <section className={s.card}>
-              <div className={s.cardHead}>
-                <h2>Devices and languages</h2>
-                {topLink("Audience", "audience")}
-              </div>
-              {deviceRows.length ? <HBars rows={deviceRows} /> : <p className={s.muted}>No visits counted yet this month.</p>}
-              <div className={s.chips}>
-                {a.byLocale.map((r) => (
-                  <span key={r.locale} className={s.chip}>
-                    {LOCALE_NAMES[r.locale] ?? r.locale} <small>{pctOf(r.n, a.byLocale.reduce((t, x) => t + x.n, 0))}</small>
-                  </span>
-                ))}
-              </div>
-            </section>
-          </div>
-
-          <section className={s.card}>
-            <div className={s.cardHead}>
-              <h2>Players</h2>
-              <button type="button" className={s.linkBtn} onClick={onPlayers}>
-                Search all players
-              </button>
-            </div>
-            <div className={s.tiles}>
-              <div className={s.tile}>
-                <span>Registered accounts</span>
-                <b>{n0(a.accounts)}</b>
-                <small>
-                  {n0(a.newAccounts)} new in {a.range} days
-                </small>
-              </div>
-              <div className={s.tile}>
-                <span>Players today</span>
-                <b>{n0(a.today_.players)}</b>
-                <small>browsers that started a game</small>
-              </div>
-              <div className={s.tile}>
-                <span>Daily reminders on</span>
-                <b>{n0(a.reminders)}</b>
-              </div>
-            </div>
-            <div className={s.split}>
-              <PlayerList title={`Most active · last ${a.range} days`} rows={a.topPlayers} empty="No account has played in this period yet." />
-              <PlayerList title="Newest accounts" rows={a.newPlayers} empty="No accounts yet." />
-            </div>
-            <p className={s.muted}>Only registered accounts are listed, so one person on two devices appears once. You and the team are left out.</p>
-          </section>
-        </>
-      )}
-
-      {sub === "audience" && (
-        <div className={s.split}>
-          <section className={s.card}>
-            <h2>Countries · {monthName(a.month)}</h2>
-            <p className={s.muted}>Unique visitors by country, from Cloudflare&apos;s location of each visit (no IP addresses stored).</p>
-            {countries.length ? (
-              <HBars rows={countries.slice(0, 30).map((c) => ({ label: countryName(c.country), n: c.n, sub: pctOf(c.n, thisM.visitors) }))} />
-            ) : (
-              <p className={s.muted}>No visits counted yet this month.</p>
-            )}
-          </section>
-          <div className={s.teamWrap}>
-            <section className={s.card}>
-              <h2>Devices · {monthName(a.month)}</h2>
-              {deviceRows.length ? <HBars rows={deviceRows} /> : <p className={s.muted}>No visits counted yet this month.</p>}
-            </section>
-            <section className={s.card}>
-              <h2>Languages · {a.range} days</h2>
-              {languageRows.length ? <HBars rows={languageRows} /> : <p className={s.muted}>No visits yet.</p>}
-            </section>
-          </div>
-        </div>
-      )}
-
-      {sub === "games" && <GamesFunnel rows={games} range={a.range} />}
-
-      {sub === "trends" && (
-        <>
-          <DayChart
-            title="Games played per day"
-            sub={`Games started, last ${a.range} days (UTC). Hover a bar for games finished.`}
-            label="games"
-            days={lastDays(a.range, a.perDay.traffic, (d, r) => ({ d, n: r?.starts ?? 0, extra: `${r?.finishes ?? 0} finished` }))}
-          />
-          <section className={s.card}>
-            <h2>Month by month</h2>
-            <p className={s.muted}>
-              True unique visitors per calendar month{a.monthsSince ? `, counted since ${new Date(`${a.monthsSince}T12:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" })}` : ""}.
-            </p>
-            {a.months.length ? (
-              <div className={s.table}>
-                <div className={`${s.tr} ${s.th} ${s.funnelRow}`}>
-                  <span>Month</span>
-                  <span>Unique visitors</span>
-                  <span>Active players</span>
-                  <span>Returning</span>
-                </div>
-                {a.months.map((m) => (
-                  <div key={m.month} className={`${s.tr} ${s.funnelRow}`}>
-                    <b>{monthName(m.month)}</b>
-                    <span>{n0(m.visitors)}</span>
-                    <span>
-                      {n0(m.players)} <small className={s.dim}>{pctOf(m.players, m.visitors)}</small>
-                    </span>
-                    <span>
-                      {n0(m.returning)} <small className={s.dim}>{pctOf(m.returning, m.visitors)}</small>
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className={s.muted}>Nothing counted yet.</p>
-            )}
-          </section>
-        </>
-      )}
-
-      {sub === "sponsor" && (
-        <>
-          <section className={s.card}>
-            <h2>Sponsor report</h2>
-            <p className={s.muted}>A ready summary of this month&apos;s audience to paste into an email or deck, and the daily numbers as a spreadsheet.</p>
-            <pre className={s.report}>{report()}</pre>
-            <div className={s.actions}>
-              <button
-                type="button"
-                className={s.btn}
-                onClick={() => {
-                  void navigator.clipboard.writeText(report()).then(() => {
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 1800);
-                  });
-                }}
-              >
-                {copied ? "Copied" : "Copy summary"}
-              </button>
-              <button type="button" className={s.btnGhost} onClick={csv}>
-                Download daily CSV
-              </button>
-            </div>
-          </section>
-          <section className={s.card}>
-            <h2>How these are counted</h2>
-            <ul className={s.defs}>
-              <li>
-                <b>Unique visitor</b>: one browser on one device. Counted once per day and once per calendar month with an anonymous id (a hash of the connection that changes every day and
-                every month and can&apos;t be traced back). No cookies, no IP addresses stored.
-              </li>
-              <li>
-                <b>Active player</b>: a unique visitor who started at least one game. Guest accounts don&apos;t count, so one person on two devices isn&apos;t two players twice over.
-              </li>
-              <li>
-                <b>Games played</b>: games started (and finished) on gamelake.com. Online games count once per player.
-              </li>
-              <li>
-                <b>Returning</b>: a visitor this month who came on two or more different days.
-              </li>
-              <li>Bots and crawlers are left out. Games embedded on other sites are counted separately (Embedded plays).</li>
-            </ul>
-          </section>
-        </>
-      )}
-    </>
-  );
-}
-
-type FunnelRow = { page: string; views: number; starts: number; finishes: number };
-const GAMES_PER_PAGE = 15;
-const catLabel = (c: string) => (c ? c[0].toUpperCase() + c.slice(1) : "Other");
-
-/** Games table: search, category chips, sort and pages, so it stays short however many games there are. */
-function GamesFunnel({ rows, range }: { rows: FunnelRow[]; range: number }) {
-  const [q, setQ] = useState("");
-  const [cat, setCat] = useState("all");
-  const [sort, setSort] = useState("opened");
-  const [page, setPage] = useState(0);
-  const catOf = (id: string) => games.find((g) => g.id === id)?.category ?? "other";
-  const cats = Array.from(new Set(rows.map((r) => catOf(r.page))));
-  const noteOf = (r: FunnelRow) => (r.views >= 20 && r.starts / r.views < 0.4 ? "Low start rate" : r.starts >= 20 && r.finishes / r.starts < 0.25 ? "Few finish" : "");
-
-  const needle = q.trim().toLowerCase();
-  const rate = (a: number, b: number) => (b ? a / b : Infinity);
-  const shown = rows
-    .filter((r) => (cat === "all" || catOf(r.page) === cat) && (!needle || gameName(r.page).toLowerCase().includes(needle)))
-    .sort((x, y) =>
-      sort === "started"
-        ? y.starts - x.starts
-        : sort === "startRate"
-          ? rate(x.starts, x.views) - rate(y.starts, y.views)
-          : sort === "finishRate"
-            ? rate(x.finishes, x.starts) - rate(y.finishes, y.starts)
-            : y.views - x.views,
-    );
-  const pages = Math.max(1, Math.ceil(shown.length / GAMES_PER_PAGE));
-  const at = Math.min(page, pages - 1);
-  const slice = shown.slice(at * GAMES_PER_PAGE, (at + 1) * GAMES_PER_PAGE);
-
-  return (
-    <section className={s.card}>
-      <h2>Games · last {range} days</h2>
-      <p className={s.muted}>Page opened → game started → game finished. A low “started” share means the page doesn&apos;t pull people in; a low “finished” share means the game loses them.</p>
-      <div className={s.toolbar}>
-        <input
-          type="search"
-          placeholder={`Search ${rows.length} games`}
-          aria-label="Search games"
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            setPage(0);
-          }}
-        />
-        <select
-          aria-label="Sort games"
-          value={sort}
-          onChange={(e) => {
-            setSort(e.target.value);
-            setPage(0);
-          }}
-        >
-          <option value="opened">Most opened</option>
-          <option value="started">Most started</option>
-          <option value="startRate">Lowest start rate</option>
-          <option value="finishRate">Lowest finish rate</option>
-        </select>
-      </div>
-      <div className={s.pills} role="group" aria-label="Category">
-        {["all", ...cats].map((c) => (
-          <button
-            key={c}
-            type="button"
-            aria-pressed={cat === c}
-            onClick={() => {
-              setCat(c);
-              setPage(0);
-            }}
-          >
-            {c === "all" ? "All" : catLabel(c)} <small>{c === "all" ? rows.length : rows.filter((r) => catOf(r.page) === c).length}</small>
-          </button>
-        ))}
-      </div>
-      {slice.length ? (
-        <div className={s.table}>
-          <div className={`${s.tr} ${s.th} ${s.gamesRow}`}>
-            <span>Game</span>
-            <span>Opened</span>
-            <span>Started</span>
-            <span>Finished</span>
-            <span>Note</span>
-          </div>
-          {slice.map((r) => {
-            const note = noteOf(r);
-            return (
-              <div key={r.page} className={`${s.tr} ${s.gamesRow}`}>
-                <span>
-                  <b>{gameName(r.page)}</b> <small className={s.dim}>{catLabel(catOf(r.page))}</small>
-                </span>
-                <span>{n0(r.views)}</span>
-                <span>
-                  {n0(r.starts)} <small className={s.dim}>{shareOrTimes(r.starts, r.views)}</small>
-                </span>
-                <span>
-                  {n0(r.finishes)} <small className={s.dim}>{shareOrTimes(r.finishes, r.starts)}</small>
-                </span>
-                <span>{note && <i className={s.noteTag}>{note}</i>}</span>
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <p className={s.muted}>No games match.</p>
-      )}
-      <div className={s.pager}>
-        <span className={s.muted}>
-          {shown.length ? `Showing ${at * GAMES_PER_PAGE + 1} to ${at * GAMES_PER_PAGE + slice.length} of ${shown.length}` : ""}
-        </span>
-        {pages > 1 && (
-          <div className={s.pills}>
-            <button type="button" aria-label="Previous page" disabled={at === 0} onClick={() => setPage(at - 1)}>
-              ‹
-            </button>
-            {Array.from({ length: pages }, (_, i) => (
-              <button key={i} type="button" aria-pressed={i === at} aria-label={`Page ${i + 1}`} onClick={() => setPage(i)}>
-                {i + 1}
-              </button>
             ))}
-            <button type="button" aria-label="Next page" disabled={at === pages - 1} onClick={() => setPage(at + 1)}>
-              ›
-            </button>
           </div>
-        )}
-      </div>
-    </section>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -924,30 +286,6 @@ function Flag({ code }: { code?: string | null }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={`/flags/${code.toLowerCase()}.svg`} alt={name} title={name} width={18} height={12} style={{ borderRadius: 2, verticalAlign: "-1px" }} />
-  );
-}
-
-function PlayerList({ title, rows, empty }: { title: string; rows: PlayerRow[]; empty: string }) {
-  return (
-    <div>
-      <h3 className={s.listTitle}>{title}</h3>
-      {rows.length ? (
-        <ul className={s.playerList}>
-          {rows.map((p) => (
-            <li key={p.id}>
-              <span className={s.who}>
-                {hatEmoji[p.hat] || <HopsBadge size={16} />} <b>{p.name}</b> <em>@{p.username}</em> <Flag code={p.country} />
-              </span>
-              <span>Level {p.level}</span>
-              <span>{n0(p.plays)} games</span>
-              <span className={s.dim}>{ago(p.seen_at)}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className={s.muted}>{empty}</p>
-      )}
-    </div>
   );
 }
 

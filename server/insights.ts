@@ -50,8 +50,11 @@ const isId = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9]{2,
 const ACT_KINDS = new Set(["share", "invite", "join", "quick", "rematch"]);
 
 /** Cloud and hosting networks: visits from these are machines (scrapers, link checkers, headless browsers), not players. */
+// Cloud and hosting networks: visits from these are scripts, not people at home, at work or on a phone.
+// Not Cloudflare, Akamai, Fastly or "Google LLC": iCloud Private Relay, Chrome's IP protection, Edge's Secure Network and
+// Google Fi send real people's traffic through those networks.
 const DC_ORG =
-  /amazon|aws|google cloud|google llc|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|vultr|choopa|oracle|alibaba|tencent|contabo|leaseweb|scaleway|m247|datacamp|cdn77|psychz|hostinger|ionos|hostwinds|colocrossing|quadranet|servers\.com|g-core|gcore|stark industries|aeza|pq hosting|hostroyale|zenlayer|cloudflare|fastly|kamatera|upcloud|netcup|ipxo|tzulo|serverion|hivelocity|datapacket|clouvider|frantech|buyvm|ponynet|internet utilities|packethub|nexeon|velia|worldstream|hetzner|tier\.net|interserver|dedipath|bl networks/i;
+  /amazon|aws|google cloud|microsoft|azure|digitalocean|ovh|hetzner|linode|vultr|choopa|oracle|alibaba|tencent|contabo|leaseweb|scaleway|m247|datacamp|cdn77|psychz|hostinger|ionos|hostwinds|colocrossing|quadranet|servers\.com|g-core|gcore|stark industries|aeza|pq hosting|hostroyale|zenlayer|kamatera|upcloud|netcup|ipxo|tzulo|serverion|hivelocity|datapacket|clouvider|frantech|buyvm|ponynet|internet utilities|packethub|nexeon|velia|worldstream|hetzner|tier\.net|interserver|dedipath|bl networks/i;
 
 export function isDataCentre(req: Request): boolean {
   const cf = (req as Request & { cf?: { asOrganization?: string } }).cf;
@@ -277,7 +280,10 @@ export async function insights(db: D1Database, range: number) {
     since,
   );
 
-  return { range, since, today, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, cohorts, newBack };
+  // accounts with a username whose player first came in the period (admin only, so a plain count is fine)
+  const accounts = await first<{ n: number }>("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL AND created_at >= ?", Math.floor(Date.parse(`${since}T00:00:00Z`) / 1000));
+
+  return { range, since, today, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, cohorts, newBack, accounts: accounts.n ?? 0 };
 }
 
 /** Recent people (accounts and anonymous browsers), newest first; `q` finds accounts by name. */
