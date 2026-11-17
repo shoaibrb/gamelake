@@ -1039,7 +1039,7 @@ export function Hangman({ locale }: { locale: Locale }) {
             ? icon(<path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />)
             : icon(<path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />)}
         </button>
-        <HopChip className={s.hop} quiet={full} />
+        <HopChip className={s.hop} quiet />
         <button type="button" className={s.tool} onClick={toggleFull} aria-label={full ? u.exitFull : u.full} title={full ? u.exitFull : u.full}>
           {full ? icon(<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />) : icon(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />)}
         </button>
