@@ -1408,7 +1408,13 @@ export class PoolScene {
         const m = o as THREE.Mesh;
         if (!m.isMesh) return;
         m.renderOrder = flat ? 10 : 0;
-        for (const mat of Array.isArray(m.material) ? m.material : [m.material]) mat.depthTest = !flat;
+        // From above the cue goes in the transparent pass, drawn last and without the depth test: WebGL writes no depth
+        // when the test is off, so as an opaque mesh the see-through shading over the bed (pocket shadows) painted over it.
+        for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+          mat.depthTest = !flat;
+          mat.transparent = flat;
+          mat.needsUpdate = true;
+        }
       });
     }
   }

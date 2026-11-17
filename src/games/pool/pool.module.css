@@ -233,7 +233,65 @@
   place-items: center;
 }
 
-/* top-left: tools · top-right: spin */
+/* top-left: Hops' chip and the tools (one row on wide frames; elsewhere each is placed on its own) · top-right: spin */
+.tl {
+  display: contents;
+}
+/* .tl in front: the chip's own module sets position: relative */
+.tl .hopChip {
+  position: absolute;
+  z-index: 4;
+}
+@container pool (min-width: 1101px) {
+  .tl {
+    position: absolute;
+    z-index: 4;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tl .tools,
+  .tl .hopChip {
+    position: static;
+  }
+  .full .tl {
+    margin-top: env(safe-area-inset-top);
+  }
+  .full .tl .tools {
+    margin-top: 0;
+  }
+}
+/* a desktop frame too narrow for a full top-left row: the chip waits beside spin, Teach me as its icon (label read aloud) */
+@container pool (min-width: 821px) and (max-width: 1100px) {
+  .hopChip {
+    top: 14px;
+    right: 74px;
+  }
+  .hopChip [data-teach] span {
+    display: none;
+  }
+  .full .hopChip {
+    margin-top: env(safe-area-inset-top);
+  }
+}
+@container pool (max-width: 820px) {
+  .hopChip {
+    top: 70px;
+    left: 10px;
+  }
+  .full .hopChip {
+    margin-top: env(safe-area-inset-top);
+  }
+}
+@container pool (max-width: 560px) {
+  .hopChip {
+    top: 56px;
+    left: 8px;
+  }
+}
+
 .tools {
   position: absolute;
   z-index: 3;
@@ -1106,6 +1164,16 @@
   bottom: auto;
   left: 10px;
   gap: 6px;
+}
+/* sideways: the chip, icon only, right after the tools */
+.land .hopChip {
+  top: 4px;
+  left: 142px;
+  right: auto;
+  margin-top: 0;
+}
+.land .hopChip [data-teach] span {
+  display: none;
 }
 .land .tool {
   width: 38px;

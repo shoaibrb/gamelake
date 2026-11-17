@@ -9,6 +9,7 @@ import { SceneBackdrop } from "./SceneBackdrop";
 import {
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -48,6 +49,7 @@ import { HopsBadge } from "@/components/HopsBadge";
 import { HopsBubble } from "./HopsBubble";
 import { RewardUnlock, newRewards } from "./RewardUnlock";
 import { HopHide, HopShow, useHopFold } from "./HopFold";
+import { HopChipContext } from "./HopChip";
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -107,6 +109,11 @@ type Props = {
   hideModes?: boolean;
   /** The game has its own sound and music switches: none under the game. */
   noAudio?: boolean;
+  /**
+   * The game draws Hops itself (`<HopChip />` in its HUD): no Hops line above the frame, and the top row only shows in
+   * the page's full screen (where the exit button lives) and the app.
+   */
+  hopInside?: boolean;
   /**
    * Draw the end card in the game's own look (the couples games): the shell still works out XP, badges,
    * rewards, share and the sponsor line and hands them over as ready-made parts.
@@ -391,6 +398,10 @@ export function GameShell(p: Props) {
 
   const lvl = levelFromXp(p.profile?.xp ?? 0);
   const hat = p.profile?.hat ?? "none";
+  const hopChip = useMemo(
+    () => ({ mood: p.mood, hat, quip: p.quip, teach: p.teach ?? null, teachLabel: t.teachBtn, levelLabel: t.level, level: lvl.level }),
+    [p.mood, hat, p.quip, p.teach, t.teachBtn, t.level, lvl.level],
+  );
   const goal = p.profile ? nextHatGoal(p.profile, p.locale, p.together) : null;
 
   // sound and music: under the game, and in full screen on wider screens in the top bar
@@ -472,12 +483,13 @@ export function GameShell(p: Props) {
       data-gl-game
       className={`${ms.root} ${s.root}${p.look ? ` ${p.look}` : ""}`}
       data-hop-off={hopOff || undefined}
+      data-hop-in={p.hopInside || undefined}
       style={p.lookStyle}
     >
-      <div className={p.hideModes && !p.stats ? `${ms.top} ${s.topSlim}` : ms.top}>
+      <div className={`${p.hideModes && !p.stats ? `${ms.top} ${s.topSlim}` : ms.top}${p.hopInside ? ` ${s.topIn}` : ""}`}>
         {p.hideModes ? <div ref={segRef} /> : <ModeSeg segRef={segRef} modes={p.modes} mode={p.mode} onMode={p.onMode} label={t.difficulty} />}
         <div className={ms.stats}>
-          <HopShow locale={p.locale} onClick={toggleHop} />
+          {!p.hopInside && <HopShow locale={p.locale} onClick={toggleHop} />}
           <SponsorChip locale={p.locale} />
           {p.stats}
         </div>
@@ -486,6 +498,7 @@ export function GameShell(p: Props) {
         <span data-player-tools />
       </div>
 
+{!p.hopInside && (
       <div className={`${ms.hopRow} ${s.hop}${p.hideModes && !p.stats ? ` ${s.hopSlim}` : ""}`} data-hop-row>
         <Mascot mood={p.mood} size={phone ? 34 : 42} hat={hat} />
         <HopsBubble text={p.quip} more={t.moreBtn} />
@@ -502,6 +515,7 @@ export function GameShell(p: Props) {
           <HopHide locale={p.locale} onClick={toggleHop} />
         </div>
       </div>
+      )}
 
       <div
         ref={p.stageRef}
@@ -517,7 +531,7 @@ export function GameShell(p: Props) {
           </div>
         )}
         <div ref={fitRef} className={s.fit} data-gl-fit>
-          {p.children}
+          {p.hopInside ? <HopChipContext.Provider value={hopChip}>{p.children}</HopChipContext.Provider> : p.children}
         </div>
         {p.overlay}
 

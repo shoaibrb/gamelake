@@ -1,0 +1,138 @@
+/* Hops' chip inside a game frame (HopChip.tsx). A game can tint it with --chip-accent. */
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 4px 0 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(30, 45, 70, 0.82), rgba(13, 20, 32, 0.88));
+  border: 1px solid color-mix(in srgb, var(--chip-accent, #e2b464) 35%, transparent);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #eef3fb;
+  pointer-events: auto;
+}
+.face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.face > :first-child {
+  margin-top: -2px;
+}
+.lv {
+  position: absolute;
+  right: -2px;
+  bottom: -3px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  border-radius: 999px;
+  border: 2px solid #0d1420;
+  background: var(--chip-accent, #e2b464);
+  color: #1b1406;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 13px;
+  text-align: center;
+}
+.sep {
+  width: 1px;
+  height: 22px;
+  margin: 0 6px 0 8px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.teach {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--chip-accent, #f1cd84);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.teach:hover:not(:disabled),
+.teach[data-on] {
+  background: color-mix(in srgb, var(--chip-accent, #e2b464) 16%, transparent);
+}
+.teach:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.teach[aria-busy="true"] svg {
+  animation: think 0.9s ease-in-out infinite alternate;
+}
+@keyframes think {
+  to {
+    opacity: 0.35;
+  }
+}
+.bubble {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 2px;
+  z-index: 6;
+  width: max-content;
+  max-width: min(320px, calc(100cqw - 32px), 80vw);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #f6f1e6;
+  color: #1d2433;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  animation: pop 0.22s ease-out;
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .teach[aria-busy="true"] svg {
+    animation: none;
+  }
+}
+@media (max-width: 560px) {
+  .chip {
+    height: 38px;
+  }
+  .teach {
+    font-size: 13px;
+  }
+  .bubble {
+    font-size: 13px;
+  }
+}

@@ -564,6 +564,13 @@ speed, spin, called pocket, `place` for a ball in hand, `at` = the table seq it 
 plays it with the same engine (`playShot`) and sends `{m, seq, last: {seat, shot, before}}`; the shooter keeps its own roll and takes `m`
 when it stops, the other browser replays `last.shot` from `last.before`, a gap in seq jumps straight to `m`. Test: `/home/claude/tools/pool/net/sim.ts`
 (node, plugin only) and `ws.py` (two browsers on `wrangler dev` + `pages dev`, small viewport at 0.5 scale or swiftshader is too slow).
+Hops inside the frame (18 Nov 2026, Shoaib approved the mockup): GameShell `hopInside` drops the Hops line and the top row above the
+frame (the row only shows in the page's full screen / the app, where PlayerFrame's exit button lives), hides PlayerFrame's own full-screen
+button (`.player:has([data-hop-in])`) so the game's button is the only one, and provides `HopChipContext`; the game places `<HopChip />`
+(`src/games/shared/HopChip.tsx`: Hops' face with the level badge, Teach me, Hops' line as a bubble for 6 s). Pool: chip first in the
+top-left row on frames over 1100 px, beside spin (icon-only Teach) from 821–1100, under the players on narrow frames (`.tl`, `fitHud`
+top insets 100/118). From above the cue is drawn in the transparent pass without the depth test (`placeCue`), in 3D it is lifted
+over the rail behind the ball (`cueLift`); pocket walls start at the cloth and only go down.
 Desktop: `fitFrame` sizes the frame to the table (no empty bands above/below; outside aspect 1.69).
 Table (17 Nov 2026): the playing table is DRAWN by `preciseTop()` in scene.ts from the engine's numbers (Shoaib: "precise and
 symmetric like 8 Ball Pool"): bed with pocket holes, six cushions from `LONG_JAW`/`SHORT_JAW`/`SIDE_JAW` (exported by engine.ts),

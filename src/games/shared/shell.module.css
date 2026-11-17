@@ -883,3 +883,9 @@ a.endSponsor:focus-visible {
 .hopSlim > :last-child {
   margin-bottom: 0;
 }
+
+/* a game that draws Hops in its own HUD (`hopInside`): no row above the frame on the page; in the page's full screen
+   (and the app) the row stays, since the exit button lives at its end */
+:global(html:not(.gl-full)) .topIn {
+  display: none;
+}

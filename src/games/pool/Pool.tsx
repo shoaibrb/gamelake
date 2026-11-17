@@ -12,6 +12,7 @@ import { decide, type Level } from "./ai";
 import type { PoolScene, CamMode, ClothColor, TableSkin } from "./scene";
 import type { Locale } from "@/lib/i18n";
 import { fill, poolStrings } from "./strings";
+import { HopChip } from "../shared/HopChip";
 import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
@@ -88,8 +89,9 @@ function fitHud(sc: { setInsets: (t: number, r: number, b: number, l: number) =>
   const w = el?.clientWidth || window.innerWidth;
   const h = el?.clientHeight || window.innerHeight;
   if (h <= 480 && w > h * 1.3) sc.setInsets(46, 60, 30, 42);
-  else if (w <= 560) sc.setInsets(56, 50, 58, 28);
-  else if (w <= 820) sc.setInsets(76, 66, 60, 48);
+  // narrow frames: Hops' chip sits under the players, so the table starts below it
+  else if (w <= 560) sc.setInsets(100, 50, 58, 28);
+  else if (w <= 820) sc.setInsets(118, 66, 60, 48);
   else sc.setInsets(74, 68, 62, 46);
 }
 
@@ -1170,6 +1172,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       edge
       noCoach
       noAudio
+      hopInside
     >
     <div ref={wrapRef} data-own-full={full || undefined} className={`${s.wrap} ${full ? s.full : ""} ${land ? s.land : ""}`} onContextMenu={(e) => e.preventDefault()}>
       <canvas ref={canvasRef} className={s.canvas} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
@@ -1188,7 +1191,9 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         )}
       </div>
 
-      {/* top corners: view, sound, full screen · spin */}
+      {/* top corners: Hops and Teach me, view, sound, full screen · spin */}
+      <div className={s.tl}>
+      <HopChip className={s.hopChip} />
       <div className={s.tools}>
         <button type="button" className={s.tool} onClick={toggleView} aria-label={hud.view === "top" ? t.view3d : t.viewTop} title={hud.view === "top" ? `${t.view3d} (V)` : `${t.viewTop} (V)`}>
           {hud.view === "top" ? "3D" : "2D"}
@@ -1199,6 +1204,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         <button type="button" className={s.tool} onClick={toggleFull} aria-label={full ? t.exitFull : t.fullScreen} title={full ? `${t.exitFull} (Esc)` : t.fullScreen}>
           <FullIcon on={full} />
         </button>
+      </div>
       </div>
       <button type="button" className={s.spinBtn} onClick={() => setSpinOpen((v) => !v)} aria-label={t.spin} title={t.spin} disabled={!myTurn}>
         <span className={s.spinDot} style={{ left: `${50 + (hud.side / 0.55) * 38}%`, top: `${50 - (hud.top / 0.55) * 38}%` }} />

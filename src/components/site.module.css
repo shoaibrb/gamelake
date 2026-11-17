@@ -808,6 +808,10 @@ span.navIcon {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+/* a game with its own full-screen button in its HUD (`hopInside`, Pool) keeps just that one */
+.player:not(.playerFull):has([data-hop-in]) > .fullBtn {
+  display: none;
+}
 .fullBtn:active {
   transform: scale(0.92);
 }
