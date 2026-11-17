@@ -20,6 +20,13 @@
   font-family: inherit;
   color: #eef3fb;
 }
+/* no text selection, Copy/Look Up bubbles or magnifier on long presses (iOS) */
+.wrap,
+.wrap * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 .wrap::before {
   content: "";
   position: absolute;

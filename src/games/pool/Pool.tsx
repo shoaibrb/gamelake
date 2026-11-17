@@ -37,6 +37,16 @@ const GUIDE: Record<string, number> = { easy: 0.7, medium: 0.4, hard: 0.2, two: 
 
 const speedOf = (p: number) => 0.35 + (MAX_SPEED - 0.35) * Math.pow(p, 1.6);
 
+const COLORS = ["#f2b705", "#1647a8", "#cf1f2b", "#4a2a83", "#ee6416", "#0d6e3a", "#7c1c22"];
+const ballStyle = (id: number) => ({ ["--c" as string]: id === 8 ? "#121212" : COLORS[(id > 8 ? id - 9 : id - 1) % 7] });
+function Mini({ id, big }: { id: number; big?: boolean }) {
+  return (
+    <i className={`${s.mini} ${id > 8 ? s.miniStripe : ""} ${id === 8 ? s.miniEight : ""} ${big ? s.miniBig : ""}`} style={ballStyle(id)}>
+      <b>{id}</b>
+    </i>
+  );
+}
+
 /** The HUD's room on each side, so the top view fits the table between the bars. */
 function fitHud(sc: { setInsets: (t: number, r: number, b: number, l: number) => void }, el?: HTMLElement | null) {
   const w = el?.clientWidth || window.innerWidth;
@@ -67,6 +77,7 @@ export default function Pool() {
   const [spinOpen, setSpinOpen] = useState(false);
   const [full, setFull] = useState(false);
   const [potted, setPotted] = useState<number[]>([]);
+  const turn = useRef<{ ang: number; p: { x: number; y: number }; moved: boolean } | null>(null);
   const [hud, setHud] = useState<Hud>({
     phase: "menu",
     turn: 0,
@@ -520,9 +531,9 @@ export default function Pool() {
         setHud((h) => ({ ...h, power: 0, pulling: true }));
         return;
       }
+      // aiming turns the cue by how far the finger travels round the ball: touching never snaps it
       st.dragging = "aim";
-      st.angle = Math.atan2(p.y - cue.y, p.x - cue.x);
-      drawAim();
+      turn.current = { ang: Math.atan2(p.y - cue.y, p.x - cue.x), p, moved: false };
       return;
     }
     // 3D: the first few pixels decide: down = pull the cue back, sideways = turn
@@ -575,7 +586,18 @@ export default function Pool() {
     }
     if (st.view === "top") {
       const p = sc.pick(n.x, n.y);
-      if (p && Math.hypot(p.x - cue.x, p.y - cue.y) > R * 1.5) st.angle = Math.atan2(p.y - cue.y, p.x - cue.x);
+      const t = turn.current;
+      if (p && t) {
+        if (Math.hypot(e.clientX - st.downX, e.clientY - st.downY) > 4) t.moved = true;
+        const d = Math.hypot(p.x - cue.x, p.y - cue.y);
+        const a = Math.atan2(p.y - cue.y, p.x - cue.x);
+        let da = a - t.ang;
+        if (da > Math.PI) da -= Math.PI * 2;
+        if (da < -Math.PI) da += Math.PI * 2;
+        t.ang = a;
+        // close to the ball a small move is a big angle: slow it down there
+        if (d > R * 1.5) st.angle += da * Math.min(1, Math.max(0.2, d / 0.6));
+      }
     } else {
       const dxp = e.clientX - st.lastX;
       st.angle -= dxp * 0.0035;
@@ -588,6 +610,17 @@ export default function Pool() {
     const st = g.current;
     const was = st.dragging;
     st.dragging = null;
+    const t = turn.current;
+    turn.current = null;
+    if (was === "aim" && t && !t.moved && st.view === "top") {
+      // a tap on a ball aims straight at it
+      const cue = cueBall();
+      const hit = st.m.balls.find((b) => b.id !== 0 && b.pocket < 0 && Math.hypot(b.x - t.p.x, b.y - t.p.y) < R * 1.6);
+      if (hit) {
+        st.angle = Math.atan2(hit.y - cue.y, hit.x - cue.x);
+        drawAim();
+      }
+    }
     if (was !== "pull") return;
     setHud((h) => ({ ...h, pulling: false }));
     if (st.phase === "aim" && st.power > 0.03) {
@@ -768,14 +801,18 @@ export default function Pool() {
     return () => window.removeEventListener("keydown", k);
   }, [full]);
 
+  // iOS: a held finger on the table or a bar must not start the magnifier or a selection (buttons still click)
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const stop = (e: TouchEvent) => {
+      if (!(e.target as Element).closest("button, a, input")) e.preventDefault();
+    };
+    el.addEventListener("touchstart", stop, { passive: false });
+    return () => el.removeEventListener("touchstart", stop);
+  }, []);
+
   const myTurn = hud.phase === "aim";
-  const COLORS = ["#f2b705", "#1647a8", "#cf1f2b", "#4a2a83", "#ee6416", "#0d6e3a", "#7c1c22"];
-  const ballStyle = (id: number) => ({ ["--c" as string]: id === 8 ? "#121212" : COLORS[(id > 8 ? id - 9 : id - 1) % 7] });
-  const Mini = ({ id, big }: { id: number; big?: boolean }) => (
-    <i className={`${s.mini} ${id > 8 ? s.miniStripe : ""} ${id === 8 ? s.miniEight : ""} ${big ? s.miniBig : ""}`} style={ballStyle(id)}>
-      <b>{id}</b>
-    </i>
-  );
   const plate = (who: 0 | 1) => {
     const grp = hud.groups[who];
     const ids = grp === "solids" ? [1, 2, 3, 4, 5, 6, 7] : grp === "stripes" ? [9, 10, 11, 12, 13, 14, 15] : [];
@@ -802,7 +839,7 @@ export default function Pool() {
   };
 
   return (
-    <div ref={wrapRef} className={`${s.wrap} ${full ? s.full : ""}`}>
+    <div ref={wrapRef} className={`${s.wrap} ${full ? s.full : ""}`} onContextMenu={(e) => e.preventDefault()}>
       <canvas ref={canvasRef} className={s.canvas} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
       {!ready && <div className={s.loading}>Racking the balls…</div>}
 
