@@ -900,3 +900,12 @@ The button sends `gl-want-full` / `gl-want-exit` (PlayerFrame listens to both, s
 app has no button). Leave is in the ? sheet; on a phone the Play button asks for full screen. Wide/sideways screens (`min-aspect-ratio: 6/5`) put
 the room left and a side column right. The doorways open onto 5.5 m corridors and the opened doors are rebuilt as centred slabs
 hinged on the left (the scene's box() bakes positions into the mesh, so moving or scaling those objects goes wrong: rebuild them).
+Case 2 The Night Sleeper (17 Nov 2026, id `sleeper`, cover `/escape/sleeper/cover.webp`): Compartment 7 (room 0) and 8 (room 1) of a night
+train, things pass under the connecting door. Chain: 8's trunk (label 3 = row 3 of 7's timetable, 2147) → bulb → 7's reading lamp, lit it
+throws 11:40 on the table → 8's pocket watch → key → 7's washstand (fuse, "8: 3906" under the lid); 7's strongbox (symbol dials, 8's suitcase
+tags: 4825) → blank ticket → 8's ticket punch (holes high low high = Door 7's levers UDU); fuse → 8's fuse box powers Door 8's keypad (3906;
+before that the keypad spot is the `nopower` note). Per-case wording lives in `cases[id].over` in strings.ts (hatch = "Under the door",
+chat = "Knock on the wall", steps, pings, notes), merged over the base strings while that case plays; the online option `case` offers both.
+Scene: `escape_room\train.py` (ROOM c7/c8, M mirrors), renders `sleeper_render.py` (globals WHAT pano/close/all, PONLY / CONLY to redo
+some), views by `/home/claude/tools/er/gencase_sleeper.py`; the corridor window seen through an open door is repainted by `nightwin.py`;
+door layers in `pano_limits.json` take a 6th value (the doorway is taken solid down to it). Test: `/home/claude/tools/er/net2.py`.
