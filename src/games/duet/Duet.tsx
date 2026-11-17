@@ -378,6 +378,7 @@ export function Duet({ locale }: { locale: Locale }) {
         fx.current.push({ p: e.p, j: e.j, at: wall, lane: e.lane });
         b.miss(e.p);
       }
+      if (dbl) b.duet(pl.dbl);
       if (dbl && !wasDbl) {
         say("win", x.hopsDuet);
         haptic([20, 40, 20]);
@@ -586,18 +587,18 @@ export function Duet({ locale }: { locale: Locale }) {
     const r = e.currentTarget.getBoundingClientRect();
     const L = layout(r.width, r.height, hudRef.current?.offsetHeight ?? 0);
     const x = e.clientX - r.left;
-    let k = 0;
-    let bestD = Infinity;
-    L.hw.forEach((g, i) => {
-      const d = Math.abs(x - g.cx);
-      if (d < bestD) {
-        bestD = d;
-        k = i;
-      }
-    });
-    const g = L.hw[k];
-    if (bestD > g.wb * 1.25) return;
-    const lane = Math.max(0, Math.min(2, Math.floor(((x - (g.cx - g.wb)) / (g.wb * 2)) * 3)));
+    let k: number;
+    let lane: number;
+    if (L.narrow) {
+      // phones: each player owns half the screen, and each lane is a full third of that half, top to bottom
+      k = x < r.width / 2 ? 0 : 1;
+      lane = Math.max(0, Math.min(2, Math.floor((x - k * (r.width / 2)) / (r.width / 6))));
+    } else {
+      k = Math.abs(x - L.hw[0].cx) < Math.abs(x - L.hw[1].cx) ? 0 : 1;
+      const g = L.hw[k];
+      if (Math.abs(x - g.cx) > g.wb * 1.6) return;
+      lane = Math.max(0, Math.min(2, Math.floor(((x - (g.cx - g.wb)) / (g.wb * 2)) * 3)));
+    }
     e.currentTarget.setPointerCapture?.(e.pointerId);
     touches.current.set(e.pointerId, [k as 0 | 1, lane]);
     hit(k as 0 | 1, lane);

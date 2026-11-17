@@ -39,9 +39,10 @@ export const SONGS: SongSpec[] = [
   { id: "pop", style: "pop", bpm: 128, root: 60, minor: false, prog: [0, 4, 5, 3], beats: 4, seed: 127, art: "🎆", col: "#ff5f9a" },
 ];
 
-export type Kind = "lead" | "bass" | "chord" | "kick" | "snare" | "hat" | "clap";
-/** One sound in the song: when (in beats), what, pitch (MIDI), length (beats), and for chords the notes. */
-export type Ev = { b: number; k: Kind; m: number; d: number; ch?: number[]; v?: number };
+export type Kind = "lead" | "bass" | "chord" | "pad" | "riser" | "kick" | "snare" | "hat" | "clap" | "tom" | "crash";
+/** One sound in the song: when (in beats), what, pitch (MIDI; for toms 0 high / 1 mid / 2 low), length (beats), for chords and
+ *  pads the notes, `v` its loudness, `h` the harmony a third under a melody note (sung in Duet mode). */
+export type Ev = { b: number; k: Kind; m: number; d: number; ch?: number[]; v?: number; h?: number };
 export type Section = { name: "intro" | "verse" | "chorus" | "bridge" | "outro"; bars: number };
 
 /** The song's form; slow songs (under 96 BPM) skip the second verse and chorus so no song runs past ~2 minutes. */
@@ -87,7 +88,7 @@ const deg = (sp: SongSpec, d: number) => {
   return sp.root + sc[((d % 7) + 7) % 7] + 12 * o;
 };
 
-/** Drum steps per bar for each style (16ths in 4/4, 8ths×2 = 12 in 3/4): K kick, S snare, H hat, C clap, . rest. */
+/** Drum steps per bar for each style (16ths in 4/4, 8ths×2 = 12 in 3/4): x hit, . rest. */
 const DRUMS: Record<Style, { k: string; s: string; h: string }> = {
   waltz: { k: "x...........", s: "....x...x...", h: "..x...x...x." },
   disco: { k: "x...x...x...x...", s: "....x.......x...", h: "..x...x...x...x." },
@@ -102,6 +103,9 @@ const DRUMS: Record<Style, { k: string; s: string; h: string }> = {
   ballad: { k: "x.........x.....", s: "........x.......", h: "x...x...x...x..." },
   pop: { k: "x.......x.x.....", s: "....x.......x...", h: "x.x.x.x.x.x.x.x." },
 };
+/** The fill in a section's last bar before a chorus or bridge: the second half of the bar, S snare, 0/1/2 toms high/mid/low. */
+const FILL4 = "SS00112S";
+const FILL3 = "S0012S";
 
 /** Melody rhythms (in steps of the bar's grid; 1 = a 16th in 4/4, an 8th-of-a-triplet in 3/4), per style. */
 const RHYTHMS: Record<Style, number[][]> = {
@@ -118,8 +122,26 @@ const RHYTHMS: Record<Style, number[][]> = {
   ballad: [[0, 8, 12], [0, 6, 8], [4, 8, 12], [0, 12]],
   pop: [[0, 4, 6, 8, 12], [0, 2, 4, 8, 10, 12], [0, 6, 8, 12, 14], [2, 4, 8, 12]],
 };
+/** Melody shapes, in scale steps from the phrase's home note: rises, falls, arches, waves and a call. */
+const SHAPES = [
+  [0, 1, 2, 3, 2, 1, 0],
+  [0, 2, 1, 3, 2, 4, 3],
+  [4, 3, 2, 1, 2, 0, -1],
+  [0, 0, 2, 1, 0, -1, 0],
+  [0, 4, 3, 2, 1, 0, 1],
+  [0, 1, 2, 4, 3, 2, 1],
+  [2, 1, 0, 1, 2, 3, 4],
+];
+/** Styles with a pad under the chords, and styles whose chords get a seventh. */
+const PADS = new Set<Style>(["synth", "pop", "ballad", "lofi", "chip", "disco"]);
+const SEVENTHS = new Set<Style>(["lofi", "bossa", "swing", "ballad", "funk"]);
 
-/** Every sound of a song, sorted by time. */
+/**
+ * Every sound of a song, sorted by time. The melody is written in phrases of eight bars like a real tune: a two-bar idea,
+ * its answer (the same idea ending on a question), the idea again a step higher, and a closing line home to the key note.
+ * The chorus idea is written once per song and comes back every chorus: that is the hook. The drums play a fill into every
+ * chorus and the bridge with a crash on the next downbeat; the intro builds in with a swell, and the song ends on one held chord.
+ */
 export function songEvents(sp: SongSpec): { ev: Ev[]; bars: number; sections: { name: Section["name"]; bar: number; bars: number }[] } {
   const r = rng(sp.seed);
   const steps = sp.beats === 3 ? 12 : 16;
@@ -128,63 +150,96 @@ export function songEvents(sp: SongSpec): { ev: Ev[]; bars: number; sections: { 
   const at = (bar: number, step: number) => bar * sp.beats + step * stepB + (swing && step % 4 === 2 ? stepB * swing * 2 : 0);
   const ev: Ev[] = [];
   const sections: { name: Section["name"]; bar: number; bars: number }[] = [];
-  // two motifs per section type, each two bars: rhythm picks and a contour
-  const motif = (hi: number) => {
-    const rh = [RHYTHMS[sp.style][Math.floor(r() * 4)], RHYTHMS[sp.style][Math.floor(r() * 4)]];
-    let d = hi + Math.floor(r() * 3) - 1;
-    const notes: number[][] = rh.map((bar) =>
-      bar.map(() => {
-        d += [-2, -1, -1, 0, 1, 1, 2, 3][Math.floor(r() * 8)];
-        d = Math.max(hi - 4, Math.min(hi + 5, d));
-        return d;
-      }),
-    );
-    return { rh, notes };
+  const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)];
+  /** A two-bar idea: rhythms (the second bar often repeats the first) and a shape. */
+  const idea = (home: number) => {
+    const r1 = pick(RHYTHMS[sp.style]);
+    const r2 = r() < 0.55 ? r1 : pick(RHYTHMS[sp.style]);
+    const sh = [pick(SHAPES), pick(SHAPES)];
+    return { rh: [r1, r2], notes: [r1, r2].map((bar, k) => bar.map((_, j) => home + sh[k][Math.min(sh[k].length - 1, Math.floor((j * sh[k].length) / bar.length))])) };
   };
-  const verseM = [motif(2), motif(3)];
-  const chorusM = [motif(5), motif(6)];
-  const bridgeM = [motif(4)];
+  const ideas = { verse: [idea(2), idea(3)], chorus: [idea(5), idea(4)], bridge: [idea(4), idea(3)] };
+  const form = formOf(sp);
   let bar = 0;
-  for (const sec of formOf(sp)) {
+  form.forEach((sec, si) => {
     sections.push({ name: sec.name, bar, bars: sec.bars });
+    const next = form[si + 1]?.name;
     for (let i = 0; i < sec.bars; i++, bar++) {
       const chord = sp.prog[bar % sp.prog.length];
-      const triad = [chord, chord + 2, chord + 4];
-      const vol = sec.name === "chorus" ? 1 : sec.name === "intro" || sec.name === "outro" ? 0.7 : 0.85;
-      // chords (pad or stabs) and bass
+      const lastBar = i === sec.bars - 1;
+      const outro = sec.name === "outro";
+      const triad = [chord, chord + 2, chord + 4, ...(SEVENTHS.has(sp.style) ? [chord + 6] : [])];
+      const vol = sec.name === "chorus" ? 1 : sec.name === "intro" ? 0.75 : sec.name === "bridge" ? 0.8 : 0.88;
+      // the ending: one held tonic chord, bass and melody on the key note, a crash; then silence
+      if (outro) {
+        if (i === 0) {
+          const home = [0, 2, 4].map((t) => deg(sp, t - 7));
+          const len = sec.bars * sp.beats;
+          ev.push({ b: bar * sp.beats, k: "chord", m: home[0], d: len, ch: home, v: 1 });
+          ev.push({ b: bar * sp.beats, k: "pad", m: home[0], d: len, ch: home, v: 0.9 });
+          ev.push({ b: bar * sp.beats, k: "bass", m: deg(sp, -14), d: len, v: 1 });
+          ev.push({ b: bar * sp.beats, k: "lead", m: deg(sp, 7), d: len, v: 1, h: deg(sp, 5) });
+          ev.push({ b: bar * sp.beats, k: "kick", m: 0, d: 0.25, v: 1 });
+          ev.push({ b: bar * sp.beats, k: "crash", m: 0, d: 2, v: 1 });
+        }
+        continue;
+      }
+      // chords, pad and bass
       ev.push({ b: bar * sp.beats, k: "chord", m: deg(sp, chord - 7), d: sp.beats, ch: triad.map((t) => deg(sp, t - 7)), v: vol });
-      const bassSteps = sp.style === "disco" || sp.style === "polka" ? [0, 4, 8, 12] : sp.style === "waltz" ? [0] : sp.style === "funk" ? [0, 3, 6, 10, 12] : sp.style === "bossa" ? [0, 6, 8, 14] : [0, 8, 10];
+      if (PADS.has(sp.style) || sec.name === "bridge" || sec.name === "intro") ev.push({ b: bar * sp.beats, k: "pad", m: deg(sp, chord - 7), d: sp.beats, ch: [chord, chord + 2, chord + 4].map((t) => deg(sp, t)), v: vol });
+      const bassSteps =
+        sec.name === "bridge" ? [0, 8] : sp.style === "disco" || sp.style === "polka" ? [0, 4, 8, 12] : sp.style === "waltz" ? [0, 4, 8] : sp.style === "funk" ? [0, 3, 6, 10, 12] : sp.style === "bossa" ? [0, 6, 8, 14] : sp.style === "chip" ? [0, 2, 4, 6, 8, 10, 12, 14] : [0, 8, 10];
       bassSteps.forEach((st, j) => {
-        const oct = (sp.style === "disco" && j % 2) || (sp.style === "polka" && j % 2) ? 12 : 0;
-        const fifth = sp.style === "bossa" && j % 2 ? 4 : sp.style === "polka" && j % 2 ? 4 : 0;
-        ev.push({ b: at(bar, st), k: "bass", m: deg(sp, chord + fifth - 14) + oct, d: stepB * 3, v: vol });
+        const oct = ((sp.style === "disco" || sp.style === "chip") && j % 2) || (sp.style === "polka" && j % 2) ? 12 : 0;
+        const fifth = (sp.style === "bossa" || sp.style === "polka") && j % 2 ? 4 : sp.style === "waltz" && j ? 2 + 2 * (j - 1) : 0;
+        // a walk up to the next chord on the last beat of a phrase
+        const walk = lastBar && j === bassSteps.length - 1 && sec.name !== "intro" ? 1 : 0;
+        ev.push({ b: at(bar, st), k: "bass", m: deg(sp, chord + fifth + walk - 14) + oct, d: stepB * (sp.style === "waltz" || sec.name === "bridge" ? 4 : 3), v: vol });
       });
-      // drums (none in the first intro bar: a calm start)
-      if (!(sec.name === "intro" && i === 0)) {
+      // a swell into the next section
+      if (lastBar && (next === "chorus" || sec.name === "intro")) ev.push({ b: bar * sp.beats, k: "riser", m: 0, d: sp.beats, v: vol });
+      // drums: the intro builds in (none in its first bar, hats only in the second), the bridge goes half time
+      const intro = sec.name === "intro";
+      if (!(intro && i === 0)) {
         const dr = DRUMS[sp.style];
+        const fill = lastBar && (next === "chorus" || next === "bridge" || (intro && sec.bars > 2)) ? (sp.beats === 3 ? FILL3 : FILL4) : null;
+        const fillFrom = steps / 2;
         for (let st = 0; st < steps; st++) {
-          if (dr.k[st] === "x") ev.push({ b: at(bar, st), k: "kick", m: 0, d: 0.25, v: vol });
-          if (dr.s[st] === "x") ev.push({ b: at(bar, st), k: sec.name === "chorus" && st % 8 === 4 && sp.style === "pop" ? "clap" : "snare", m: 0, d: 0.25, v: vol });
-          if (dr.h[st] === "x" && sec.name !== "outro") ev.push({ b: at(bar, st), k: "hat", m: 0, d: 0.1, v: vol * (st % 4 === 0 ? 1 : 0.7) });
+          if (fill && st >= fillFrom) {
+            const f = fill[st - fillFrom];
+            if (f === "S") ev.push({ b: at(bar, st), k: "snare", m: 0, d: 0.25, v: vol * (0.75 + (0.25 * (st - fillFrom)) / fill.length) });
+            else if (f !== ".") ev.push({ b: at(bar, st), k: "tom", m: Number(f), d: 0.25, v: vol });
+            continue;
+          }
+          const half = sec.name === "bridge";
+          const early = intro && i === 1 && sec.bars > 2;
+          if (dr.k[st] === "x" && !early && (!half || st === 0)) ev.push({ b: at(bar, st), k: "kick", m: 0, d: 0.25, v: vol });
+          if (dr.s[st] === "x" && !early && (!half || st === steps / 2))
+            ev.push({ b: at(bar, st), k: sec.name === "chorus" && st % 8 === 4 && (sp.style === "pop" || sp.style === "disco") ? "clap" : "snare", m: 0, d: 0.25, v: vol });
+          if (dr.h[st] === "x" && (!half || st % 4 === 0)) ev.push({ b: at(bar, st), k: "hat", m: 0, d: 0.1, v: vol * (st % 4 === 0 ? 1 : 0.65) });
         }
       }
-      // melody (not in the intro or outro)
+      if (i === 0 && (sec.name === "chorus" || sec.name === "bridge")) ev.push({ b: bar * sp.beats, k: "crash", m: 0, d: 2, v: vol });
+      // melody
       if (sec.name === "verse" || sec.name === "chorus" || sec.name === "bridge") {
-        const set = sec.name === "verse" ? verseM : sec.name === "chorus" ? chorusM : bridgeM;
-        const m = set[Math.floor(i / 4) % set.length];
+        const set = ideas[sec.name];
+        const ph = i % 8; // place in the eight-bar phrase
+        const m = ph < 4 ? set[0] : ph < 6 ? set[0] : set[1];
+        const lift = ph >= 4 && ph < 6 ? (sec.name === "chorus" ? 2 : 1) : 0; // the idea again, a step higher
         const half = i % 2;
-        // the 4th bar of each phrase ends on the chord's root, held
-        const last = i % 4 === 3;
+        const close = i % 4 === 3; // the 4th bar of each half-phrase ends on a held note
+        const home = ph === 7 || (sec.name === "bridge" && i === sec.bars - 1) ? 7 : 4; // the last bar goes home, the middle one asks
         m.rh[half].forEach((st, j) => {
-          if (last && j > 1) return;
-          let d = m.notes[half][j];
-          if (st === 0) d = triad.reduce((best, t) => (Math.abs(t + 7 * Math.round((d - t) / 7) - d) < Math.abs(best - d) ? t + 7 * Math.round((d - t) / 7) : best), d); // land on a chord tone
-          const next = last && j === 1 ? sp.beats - st * stepB : (m.rh[half][j + 1] ?? steps) * stepB - st * stepB;
-          ev.push({ b: at(bar, st), k: "lead", m: deg(sp, d), d: Math.max(stepB, next * 0.9), v: vol });
+          if (close && j > 1) return;
+          let d = m.notes[half][j] + lift;
+          if (close && j === 1) d = home + 7 * Math.round((d - home) / 7);
+          else if (st === 0) d = triad.slice(0, 3).reduce((best, t) => (Math.abs(t + 7 * Math.round((d - t) / 7) - d) < Math.abs(best - d) ? t + 7 * Math.round((d - t) / 7) : best), d); // land on a chord tone
+          const nextSt = close && j === 1 ? steps : (m.rh[half][j + 1] ?? steps);
+          ev.push({ b: at(bar, st), k: "lead", m: deg(sp, d), d: Math.max(stepB, (nextSt - st) * stepB * 0.9), v: vol, h: deg(sp, d - 2) });
         });
       }
     }
-  }
+  });
   ev.sort((a, b) => a.b - b.b);
   return { ev, bars: bar, sections };
 }
@@ -197,7 +252,7 @@ export type Diff = "easy" | "medium" | "hard";
  *  `tone`: a sound of its own for a note that falls where its part has none (some duet notes), so no hit is ever silent. */
 export type Note = { id: number; p: 0 | 1; lane: 0 | 1 | 2; t: number; duet: boolean; own: number[]; tone?: Ev };
 
-const KITS = new Set<Kind>(["kick", "snare", "clap", "hat"]);
+const KITS = new Set<Kind>(["kick", "snare", "clap", "hat", "tom", "crash"]);
 /** Whose part an event belongs to: 0 melody, 1 drums, null for the backing band (bass, chords). */
 export const partOf = (e: Ev): 0 | 1 | null => (e.k === "lead" ? 0 : KITS.has(e.k) ? 1 : null);
 
@@ -216,7 +271,7 @@ export function chartOf(sp: SongSpec, diff: Diff): { notes: Note[]; length: numb
   const pitches = ev.filter((e) => e.k === "lead").map((e) => e.m).sort((a, b) => a - b);
   const cut1 = pitches[Math.floor(pitches.length / 3)];
   const cut2 = pitches[Math.floor((pitches.length * 2) / 3)];
-  const prio: Record<Kind, number> = { lead: 0, snare: 1, clap: 1, kick: 2, hat: 3, bass: 4, chord: 5 };
+  const prio: Record<Kind, number> = { lead: 0, snare: 1, clap: 1, tom: 1, kick: 2, hat: 3, crash: 4, bass: 5, chord: 6, pad: 7, riser: 8 };
   const ordered = ev.slice().sort((a, b) => a.b - b.b || prio[a.k] - prio[b.k]);
   for (const e of ordered) {
     let p: 0 | 1;
@@ -224,9 +279,10 @@ export function chartOf(sp: SongSpec, diff: Diff): { notes: Note[]; length: numb
     if (e.k === "lead") {
       p = 0;
       lane = e.m < cut1 ? 0 : e.m < cut2 || cut2 === cut1 ? 1 : 2;
-    } else if (e.k === "kick" || e.k === "snare" || e.k === "clap" || e.k === "hat") {
+    } else if (e.k === "kick" || e.k === "snare" || e.k === "clap" || e.k === "hat" || e.k === "tom") {
       p = 1;
-      lane = e.k === "kick" ? 0 : e.k === "hat" ? 2 : 1;
+      // toms run across the kit, high to low, like a fill does: right, middle, left
+      lane = e.k === "tom" ? ((2 - e.m) as 0 | 1 | 2) : e.k === "kick" ? 0 : e.k === "hat" ? 2 : 1;
       // easy: kick and snare only; medium: hats only on the beat
       if (e.k === "hat" && (diff === "easy" || (diff === "medium" && !Number.isInteger(Math.round(e.b * 100) / 100)))) continue;
     } else continue;

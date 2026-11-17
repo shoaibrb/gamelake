@@ -363,7 +363,16 @@ Couples games have no solo modes (Shoaib, 17 Nov 2026: "online is better"): Hear
 ## Duet Rhythm (rhythm game for two, 17 Nov 2026)
 `src/games/duet/` (id `duet`, /games/duet-rhythm/; Shoaib picked turtles over penguins from the mockups). Player 1 (pink) plays the melody,
 player 2 (blue) the drums, three lanes each; gold duet notes fall on both highways on chorus downbeats: both hitting one fills Harmony +0.16,
-a full Harmony starts Duet mode (×2 for 8 beats). `songs.ts`: 12 original songs (`SONGS`: style, bpm, key, progression, seed) turned into
+a full Harmony starts Duet mode (×2 for 8 beats; the band adds the melody's harmony a third under and a crash, `band.duet`).
+Songwriting (17 Nov, Shoaib: "make them sound properly produced"): eight-bar phrases (idea, its answer ending on a question, the idea a
+step higher, a closing line home), the chorus idea written once per song so it comes back as the hook, melody shapes from `SHAPES`,
+drum fills (`FILL4`/`FILL3`, toms are the drummer's: lanes high→right, low→left) into every chorus and the bridge with a crash on the
+next downbeat, a swell (`riser`) into choruses, a half-time bridge, an intro that builds in, and an ending on one held chord. Instruments
+per style (`LEAD`, `COMP` in audio.ts: FM music box / steel pan / piano / vibes, detuned saws, pulse, reed, flute, accordion; comping
+rhythms per style; pad; plucked bass; kit with click kick, toms, crash), keys/pad wide, hats right, echo on synth leads, `LEVEL` per style
+(measure with `/home/claude/tools/duet/levels.py`: every song ~0.11 RMS full song, peaks < 0.6). One filter per chord strike, never
+per note (a moving filter per note made rendering heavy). Phones: tiles and pads are taller (`Lay.tile` 0.13 s vs 0.085) and each
+player's tap area is their whole half of the screen, a lane a full sixth of the width. `songs.ts`: 12 original songs (`SONGS`: style, bpm, key, progression, seed) turned into
 events (`songEvents`) and charts (`chartOf(sp, diff)`: melody lanes by pitch, drums kick/snare/hat → lanes 0/1/2, Easy no hats, Medium hats
 on the beat). `audio.ts` synthesizes the band (`playSong`, own master gain at the game's volume through `audioCtx()` from sfx.ts, so a song
 plays even with the site's music switched off: that is the game; `songTime` corrects for output latency). The players MAKE the music
@@ -387,7 +396,7 @@ Online (`live.ts` + plugin `tables/src/plugins/duet.ts`, options `song` 1–12 a
 each device plays the whole song, judges its own part and reports its last judged notes (id, judgement) and stats 8×/s; the other device
 applies them (`remote`), so both see the same notes, Harmony and in-sync count. Done when both report the end (or 20 s late);
 `{k:"go", song, diff, gen}` = next song / again. Tests: `/home/claude/tools/duet/netsim.ts <lag>` (two lagged clients, two songs),
-`/home/claude/tools/duet/full.py` (a key bot plays a whole song on desktop and phone), `/home/claude/tests/dunet.py` (two browsers on
+`/home/claude/tools/duet/full.py` (a key bot plays a whole song, timed off the page's audio clock read in the same task as the Play click: expect 100%), `/home/claude/tests/dunet.py` (two browsers on
 `wrangler dev` + `pages dev`; chart from `/home/claude/tools/duet/chart.ts <song> <diff>`).
 
 ## Couples games: Velvet look and music (16 Nov 2026)

@@ -22,24 +22,27 @@ export type Lay = {
   /** The band: centre and scale. */
   band: { x: number; y: number; s: number };
   narrow: boolean;
+  /** How long a tile is, in seconds of fall: taller tiles and pads on phones, for thumbs. */
+  tile: number;
 };
 
 /** `top`: the room the HTML bar takes at the top. */
 export function layout(w: number, h: number, top = 0): Lay {
   const narrow = w / h < 1.05;
   if (narrow) {
-    // upright phone: the band on a short riser at the top, the two highways side by side under it
-    const m = 8;
-    const gap = 10;
+    // upright phone: the band on a short riser at the top, the two highways side by side under it, as wide as they can be
+    const m = 4;
+    const gap = 6;
     const half = (w - m * 2 - gap) / 4;
-    const hTop = top + Math.min(h * 0.27, 210);
-    const hit = h - Math.max(66, h * 0.09);
+    const hTop = top + Math.min(h * 0.24, 190);
+    const hit = h - Math.max(84, h * 0.11);
     return {
       w,
       h,
       narrow,
+      tile: 0.13,
       band: { x: w / 2, y: hTop - 14, s: Math.min(1, (hTop - top) / 190, w / 360) },
-      hw: [0, 1].map((k) => ({ cx: k ? w - m - half : m + half, top: hTop, hit, wt: half * 0.62, wb: half })),
+      hw: [0, 1].map((k) => ({ cx: k ? w - m - half : m + half, top: hTop, hit, wt: half * 0.72, wb: half })),
     };
   }
   // wide: a centre column for the band, a highway each side, mirrored
@@ -52,6 +55,7 @@ export function layout(w: number, h: number, top = 0): Lay {
     w,
     h,
     narrow,
+    tile: 0.085,
     band: { x: w / 2, y: hit - Math.max(40, h * 0.1), s: Math.min(1.5, col / 250, (hit - hTop) / 300) },
     hw: [0, 1].map((k) => {
       const cx = k ? w / 2 + col / 2 + side * 0.5 : w / 2 - col / 2 - side * 0.5;
@@ -343,11 +347,9 @@ export function drawBand(c: CanvasRenderingContext2D, L: Lay, band: BandId, t: n
 /* ---------------------------------------------------------------- highways and notes */
 
 export type Fx = { p: 0 | 1; j: Judge; at: number; lane: number };
-/** How long a tile is, in seconds of fall (drawn in perspective, so tiles grow as they come). */
-const TILE = 0.085;
 
 function tile(c: CanvasRenderingContext2D, L: Lay, k: number, lane: number, f: number, look: number, col: string, deep: string, alpha: number, heart: boolean) {
-  const df = TILE / look;
+  const df = L.tile / look;
   const q = quad(L, k, lane, f - df, f, 0.09);
   const s = q[3].x - q[0].x; // unused width hint
   void s;
@@ -450,7 +452,7 @@ export function drawHighways(c: CanvasRenderingContext2D, L: Lay, pl: Play, now:
     c.globalAlpha = 0.45 + 0.4 * pulse;
     c.fillRect(bl.x, bl.y - 1.5, br.x - bl.x, 3);
     c.globalAlpha = 1;
-    const df = TILE / look;
+    const df = L.tile / look;
     for (let lane = 0; lane < 3; lane++) {
       const q = quad(L, k, lane, 1 - df * 0.5, 1 + df * 1.5, 0.09);
       const on = held[k][lane];
@@ -490,8 +492,8 @@ export function drawHighways(c: CanvasRenderingContext2D, L: Lay, pl: Play, now:
   for (const n of visible) {
     if (!n.duet || n.p !== 0) continue;
     const f = 1 - (n.t - now) / look;
-    const a = at(L, 0, 2.9, f - TILE / look / 2);
-    const b = at(L, 1, 0.1, f - TILE / look / 2);
+    const a = at(L, 0, 2.9, f - L.tile / look / 2);
+    const b = at(L, 1, 0.1, f - L.tile / look / 2);
     const gl = c.createLinearGradient(a.x, 0, b.x, 0);
     gl.addColorStop(0, "rgba(255,211,107,0.9)");
     gl.addColorStop(0.5, "rgba(255,240,200,0.5)");
@@ -513,7 +515,7 @@ export function drawHighways(c: CanvasRenderingContext2D, L: Lay, pl: Play, now:
     if (age > 0.6) continue;
     const g = L.hw[e.p];
     const col = e.p ? BLUE : PINK;
-    const df = TILE / look;
+    const df = L.tile / look;
     if (e.j !== "miss") {
       const a = 1 - age / 0.25;
       if (a > 0) {
