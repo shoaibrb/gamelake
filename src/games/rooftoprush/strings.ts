@@ -57,8 +57,6 @@ export type RoofStrings = {
   startRace: string;
   roundRunning: string;
   waitingHost: (name: string | null) => string;
-  run: string;
-  of: (n: number) => string;
   incoming: string;
   caught: string;
   watching: (name: string) => string;
@@ -75,8 +73,6 @@ export type RoofStrings = {
   pushing: (name: string) => string;
   boost: (name: string) => string;
   push: (name: string) => string;
-  flock: string;
-  drop: string;
   throwAt: (name: string) => string;
   throwAhead: string;
   free: (name: string) => string;
@@ -88,16 +84,32 @@ export type RoofStrings = {
   win: string;
   caughtTitle: string;
   over: string;
-  place: string;
   distance: string;
   coins: string;
   goodSport: string;
-  roundTime: string;
   backParty: string;
   runAgain: string;
   change: string;
-  looksCoins: (n: number) => string;
   ord: (n: number) => string;
+  /** HUD and end card (17 Nov 2026). */
+  flockBehind: (n: number) => string;
+  more: (n: number) => string;
+  moreCaught: (n: number) => string;
+  time: string;
+  duoBoosts: string;
+  newBest: string;
+  soClose: string;
+  outran: (time: string, mate: string | null) => string;
+  behind: (n: string, name: string) => string;
+  standings: string;
+  teamWith: (name: string) => string;
+  yourDuo: string;
+  level: (n: number) => string;
+  toNext: (xp: number, n: number) => string;
+  wallet: (n: string) => string;
+  share: string;
+  shareRun: (place: string, dist: string, map: string) => string;
+  yourRunner: (name: string) => string;
   /** Map picker: its label and the two maps. */
   map: string;
   maps: { day: string; harbour: string };
@@ -121,15 +133,19 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     lobbyA: (n) => `${n} of 8 here · tap a`, lobbyB: "to sit there · Hops runs the empty spots", shuffle: "Shuffle", leave: "Leave",
     waitingFriends: "WAITING FOR FRIENDS…", nextRound: "NEXT ROUND", startRace: "START RACE", roundRunning: "A round is running…",
     waitingHost: (x) => `Waiting for ${x ?? "the host"} to start`,
-    run: "RUN", of: (n) => ` of ${n}`, incoming: "Incoming! Change lane", caught: "CAUGHT BY THE FLOCK", watching: (x) => `Watching ${x}`, results: "Results",
+    incoming: "Incoming! Change lane", caught: "CAUGHT BY THE FLOCK", watching: (x) => `Watching ${x}`, results: "Results",
     turnLeft: "⬅ Turn left", turnRight: "Turn right ➡", turningLeft: "⬅ Turning ✓", turningRight: "✓ Turning ➡",
     trapped: "Trapped!", wriggle: "Tap or swipe fast to wriggle free, or wait for a friend", grabbedYou: (x) => `${x} grabbed you!`,
     breakFree: (x) => `Tap or swipe fast to break free. Break free in time and ${x} falls over.`, counter: "COUNTER!", pushing: (x) => `${x} is pushing you · tap or Q`,
-    boost: (x) => `Boost ${x}`, push: (x) => `Push ${x}`, flock: "Pigeon flock", drop: "Drop ⬇", throwAt: (x) => `Throw at ${x}`, throwAhead: "Throw ahead",
+    boost: (x) => `Boost ${x}`, push: (x) => `Push ${x}`, throwAt: (x) => `Throw at ${x}`, throwAhead: "Throw ahead",
     free: (x) => `Free ${x}`, give: (x) => `Give ${x}`, use: "Use", pickUp: "Run through a power-up",
     powers: { speed: "Speed Boost", shield: "Bubble Shield", sticky: "Sticky Grenade", ice: "Ice Rink", double: "Double Jump", bread: "Bread Bag", balloon: "Water Balloon" },
-    go: "Run!", win: "You win! 👑", caughtTitle: "Caught by the flock", over: "Run over", place: "place", distance: "distance", coins: "coins", goodSport: "good sport",
-    roundTime: "Round time", backParty: "Back to the party", runAgain: "Run again", change: "Change runners", looksCoins: (n) => `Looks · ${n} coins`, ord: enOrd,
+    go: "Run!", win: "You win! 👑", caughtTitle: "Caught by the flock", over: "Run over", distance: "distance", coins: "coins", goodSport: "good sport",
+    backParty: "Back to the party", runAgain: "Run again", change: "Change runners", ord: enOrd,
+    flockBehind: (n) => `Flock ${n} m behind`, more: (n) => `+${n} more`, moreCaught: (n) => `+${n} more caught`, time: "Time", duoBoosts: "Duo boosts", newBest: "New best", soClose: "So close!",
+    outran: (tm, x) => (x ? `Outran the flock for ${tm} with ${x}` : `Outran the flock for ${tm}`), behind: (n, x) => `${n} m behind ${x}`, standings: "Final standings",
+    teamWith: (x) => `Team with ${x}`, yourDuo: "Your duo", level: (n) => `Level ${n}`, toNext: (x, n) => `${x} XP to level ${n}`, wallet: (n) => `Wallet ${n} coins`,
+    share: "Share your result", shareRun: (p, d, mp) => `I came ${p} with ${d} m on ${mp} in Rooftop Scramble. Can you outrun the flock?`, yourRunner: (x) => `${x}, your runner`,
     items: {
       "h-lime": "Lime", "h-sky": "Sky", "h-tangerine": "Tangerine", "h-grape": "Grape", "h-rose": "Rose", "h-mint": "Mint", "h-snow": "Snow", "h-ink": "Ink", "h-gold": "Gold",
       "s-white": "Classic white", "s-black": "Black", "s-red": "Red", "s-blue": "Blue", "s-neon": "Neon", "s-gold": "Gold",
@@ -148,15 +164,19 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     lobbyA: (n) => `${n} de 8 aquí · toca un`, lobbyB: "para ponerte ahí · Hops corre en los sitios libres", shuffle: "Mezclar", leave: "Salir",
     waitingFriends: "ESPERANDO A TUS AMIGOS…", nextRound: "SIGUIENTE RONDA", startRace: "EMPEZAR CARRERA", roundRunning: "Hay una ronda en curso…",
     waitingHost: (x) => `Esperando a que ${x ?? "el anfitrión"} empiece`,
-    run: "CARRERA", of: (n) => ` de ${n}`, incoming: "¡Que viene! Cambia de carril", caught: "TE ATRAPÓ LA BANDADA", watching: (x) => `Mirando a ${x}`, results: "Resultados",
+    incoming: "¡Que viene! Cambia de carril", caught: "TE ATRAPÓ LA BANDADA", watching: (x) => `Mirando a ${x}`, results: "Resultados",
     turnLeft: "⬅ Gira a la izquierda", turnRight: "Gira a la derecha ➡", turningLeft: "⬅ Girando ✓", turningRight: "✓ Girando ➡",
     trapped: "¡Atrapado!", wriggle: "Toca o desliza rápido para soltarte, o espera a un amigo", grabbedYou: (x) => `¡${x} te ha agarrado!`,
     breakFree: (x) => `Toca o desliza rápido para soltarte. Si te sueltas a tiempo, ${x} se cae.`, counter: "¡CONTRAATACA!", pushing: (x) => `${x} te empuja · toca o Q`,
-    boost: (x) => `Impulsar a ${x}`, push: (x) => `Empujar a ${x}`, flock: "Bandada de palomas", drop: "Soltar ⬇", throwAt: (x) => `Lanzar a ${x}`, throwAhead: "Lanzar adelante",
+    boost: (x) => `Impulsar a ${x}`, push: (x) => `Empujar a ${x}`, throwAt: (x) => `Lanzar a ${x}`, throwAhead: "Lanzar adelante",
     free: (x) => `Liberar a ${x}`, give: (x) => `Dar a ${x}`, use: "Usar", pickUp: "Pasa por un potenciador",
     powers: { speed: "Turbo", shield: "Escudo burbuja", sticky: "Granada pegajosa", ice: "Pista de hielo", double: "Doble salto", bread: "Bolsa de pan", balloon: "Globo de agua" },
-    go: "¡Corre!", win: "¡Has ganado! 👑", caughtTitle: "Te atrapó la bandada", over: "Carrera terminada", place: "puesto", distance: "distancia", coins: "monedas", goodSport: "juego limpio",
-    roundTime: "Tiempo de ronda", backParty: "Volver al grupo", runAgain: "Correr otra vez", change: "Cambiar corredores", looksCoins: (n) => `Estilos · ${n} monedas`, ord: (n) => `${n}.º`,
+    go: "¡Corre!", win: "¡Has ganado! 👑", caughtTitle: "Te atrapó la bandada", over: "Carrera terminada", distance: "distancia", coins: "monedas", goodSport: "juego limpio",
+    backParty: "Volver al grupo", runAgain: "Correr otra vez", change: "Cambiar corredores", ord: (n) => `${n}.º`,
+    flockBehind: (n) => `Bandada a ${n} m`, more: (n) => `+${n} más`, moreCaught: (n) => `+${n} más atrapados`, time: "Tiempo", duoBoosts: "Impulsos al dúo", newBest: "Nuevo récord", soClose: "¡Casi!",
+    outran: (tm, x) => (x ? `Escapaste de la bandada durante ${tm} con ${x}` : `Escapaste de la bandada durante ${tm}`), behind: (n, x) => `A ${n} m de ${x}`, standings: "Clasificación final",
+    teamWith: (x) => `En equipo con ${x}`, yourDuo: "Tu dúo", level: (n) => `Nivel ${n}`, toNext: (x, n) => `${x} XP para el nivel ${n}`, wallet: (n) => `Monedero: ${n} monedas`,
+    share: "Compartir tu resultado", shareRun: (p, d, mp) => `Quedé ${p} con ${d} m en ${mp} en Rooftop Scramble. ¿Puedes escapar de la bandada?`, yourRunner: (x) => `${x}, tu corredor`,
     items: {
       "h-lime": "Lima", "h-sky": "Cielo", "h-tangerine": "Mandarina", "h-grape": "Uva", "h-rose": "Rosa", "h-mint": "Menta", "h-snow": "Nieve", "h-ink": "Tinta", "h-gold": "Oro",
       "s-white": "Blanco clásico", "s-black": "Negro", "s-red": "Rojo", "s-blue": "Azul", "s-neon": "Neón", "s-gold": "Oro",
@@ -175,15 +195,19 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     lobbyA: (n) => `${n} de 8 aqui · toque num`, lobbyB: "para ficar ali · o Hops corre nas vagas livres", shuffle: "Embaralhar", leave: "Sair",
     waitingFriends: "ESPERANDO OS AMIGOS…", nextRound: "PRÓXIMA RODADA", startRace: "COMEÇAR CORRIDA", roundRunning: "Tem uma rodada rolando…",
     waitingHost: (x) => `Esperando ${x ?? "o anfitrião"} começar`,
-    run: "CORRIDA", of: (n) => ` de ${n}`, incoming: "Vem aí! Troque de faixa", caught: "PEGO PELO BANDO", watching: (x) => `Assistindo ${x}`, results: "Resultados",
+    incoming: "Vem aí! Troque de faixa", caught: "PEGO PELO BANDO", watching: (x) => `Assistindo ${x}`, results: "Resultados",
     turnLeft: "⬅ Vire à esquerda", turnRight: "Vire à direita ➡", turningLeft: "⬅ Virando ✓", turningRight: "✓ Virando ➡",
     trapped: "Preso!", wriggle: "Toque ou deslize rápido para se soltar, ou espere um amigo", grabbedYou: (x) => `${x} agarrou você!`,
     breakFree: (x) => `Toque ou deslize rápido para se soltar. Se soltar a tempo, ${x} cai.`, counter: "CONTRA-ATAQUE!", pushing: (x) => `${x} está empurrando você · toque ou Q`,
-    boost: (x) => `Impulsionar ${x}`, push: (x) => `Empurrar ${x}`, flock: "Bando de pombos", drop: "Soltar ⬇", throwAt: (x) => `Jogar em ${x}`, throwAhead: "Jogar à frente",
+    boost: (x) => `Impulsionar ${x}`, push: (x) => `Empurrar ${x}`, throwAt: (x) => `Jogar em ${x}`, throwAhead: "Jogar à frente",
     free: (x) => `Soltar ${x}`, give: (x) => `Dar para ${x}`, use: "Usar", pickUp: "Passe por um poder",
     powers: { speed: "Turbo", shield: "Escudo de bolha", sticky: "Granada grudenta", ice: "Pista de gelo", double: "Pulo duplo", bread: "Saco de pão", balloon: "Balão de água" },
-    go: "Corra!", win: "Você venceu! 👑", caughtTitle: "Pego pelo bando", over: "Fim da corrida", place: "lugar", distance: "distância", coins: "moedas", goodSport: "espírito esportivo",
-    roundTime: "Tempo da rodada", backParty: "Voltar ao grupo", runAgain: "Correr de novo", change: "Mudar corredores", looksCoins: (n) => `Visual · ${n} moedas`, ord: (n) => `${n}º`,
+    go: "Corra!", win: "Você venceu! 👑", caughtTitle: "Pego pelo bando", over: "Fim da corrida", distance: "distância", coins: "moedas", goodSport: "espírito esportivo",
+    backParty: "Voltar ao grupo", runAgain: "Correr de novo", change: "Mudar corredores", ord: (n) => `${n}º`,
+    flockBehind: (n) => `Bando a ${n} m`, more: (n) => `+${n} outros`, moreCaught: (n) => `+${n} pegos`, time: "Tempo", duoBoosts: "Impulsos na dupla", newBest: "Novo recorde", soClose: "Quase!",
+    outran: (tm, x) => (x ? `Fugiu do bando por ${tm} com ${x}` : `Fugiu do bando por ${tm}`), behind: (n, x) => `${n} m atrás de ${x}`, standings: "Classificação final",
+    teamWith: (x) => `Dupla com ${x}`, yourDuo: "Sua dupla", level: (n) => `Nível ${n}`, toNext: (x, n) => `${x} XP para o nível ${n}`, wallet: (n) => `Carteira: ${n} moedas`,
+    share: "Compartilhar resultado", shareRun: (p, d, mp) => `Fiquei em ${p} com ${d} m em ${mp} no Rooftop Scramble. Você consegue fugir do bando?`, yourRunner: (x) => `${x}, seu corredor`,
     items: {
       "h-lime": "Limão", "h-sky": "Céu", "h-tangerine": "Tangerina", "h-grape": "Uva", "h-rose": "Rosa", "h-mint": "Menta", "h-snow": "Neve", "h-ink": "Tinta", "h-gold": "Ouro",
       "s-white": "Branco clássico", "s-black": "Preto", "s-red": "Vermelho", "s-blue": "Azul", "s-neon": "Neon", "s-gold": "Ouro",
@@ -202,15 +226,19 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     lobbyA: (n) => `8 kişiden ${n} burada · oturmak için bir`, lobbyB: "simgesine dokun · boş yerlerde Hops koşar", shuffle: "Karıştır", leave: "Ayrıl",
     waitingFriends: "ARKADAŞLAR BEKLENİYOR…", nextRound: "SONRAKİ TUR", startRace: "YARIŞI BAŞLAT", roundRunning: "Bir tur sürüyor…",
     waitingHost: (x) => `Başlatması bekleniyor: ${x ?? "kurucu"}`,
-    run: "KOŞU", of: (n) => ` / ${n}`, incoming: "Geliyor! Şerit değiştir", caught: "SÜRÜ SENİ YAKALADI", watching: (x) => `İzlenen: ${x}`, results: "Sonuçlar",
+    incoming: "Geliyor! Şerit değiştir", caught: "SÜRÜ SENİ YAKALADI", watching: (x) => `İzlenen: ${x}`, results: "Sonuçlar",
     turnLeft: "⬅ Sola dön", turnRight: "Sağa dön ➡", turningLeft: "⬅ Dönülüyor ✓", turningRight: "✓ Dönülüyor ➡",
     trapped: "Kapana kısıldın!", wriggle: "Kurtulmak için hızlı dokun ya da kaydır, ya da bir arkadaşı bekle", grabbedYou: (x) => `${x} seni yakaladı!`,
     breakFree: (x) => `Kurtulmak için hızlı dokun ya da kaydır. Zamanında kurtulursan ${x} düşer.`, counter: "KARŞILIK VER!", pushing: (x) => `${x} seni itiyor · dokun ya da Q`,
-    boost: (x) => `Fırlat: ${x}`, push: (x) => `İt: ${x}`, flock: "Güvercin sürüsü", drop: "Bırak ⬇", throwAt: (x) => `At: ${x}`, throwAhead: "İleri at",
+    boost: (x) => `Fırlat: ${x}`, push: (x) => `İt: ${x}`, throwAt: (x) => `At: ${x}`, throwAhead: "İleri at",
     free: (x) => `Kurtar: ${x}`, give: (x) => `Ver: ${x}`, use: "Kullan", pickUp: "Bir güçlendirmenin içinden koş",
     powers: { speed: "Hız Takviyesi", shield: "Baloncuk Kalkanı", sticky: "Yapışkan Bomba", ice: "Buz Pisti", double: "Çift Zıplama", bread: "Ekmek Torbası", balloon: "Su Balonu" },
-    go: "Koş!", win: "Kazandın! 👑", caughtTitle: "Sürü seni yakaladı", over: "Koşu bitti", place: "sıra", distance: "mesafe", coins: "altın", goodSport: "centilmenlik",
-    roundTime: "Tur süresi", backParty: "Partiye dön", runAgain: "Yeniden koş", change: "Koşucuları değiştir", looksCoins: (n) => `Görünüm · ${n} altın`, ord: (n) => `${n}.`,
+    go: "Koş!", win: "Kazandın! 👑", caughtTitle: "Sürü seni yakaladı", over: "Koşu bitti", distance: "mesafe", coins: "altın", goodSport: "centilmenlik",
+    backParty: "Partiye dön", runAgain: "Yeniden koş", change: "Koşucuları değiştir", ord: (n) => `${n}.`,
+    flockBehind: (n) => `Sürü ${n} m geride`, more: (n) => `+${n} kişi daha`, moreCaught: (n) => `+${n} kişi daha yakalandı`, time: "Süre", duoBoosts: "İkili fırlatma", newBest: "Yeni rekor", soClose: "Az kalsın!",
+    outran: (tm, x) => (x ? `${x} ile sürüden ${tm} boyunca kaçtın` : `Sürüden ${tm} boyunca kaçtın`), behind: (n, x) => `${x} koşucusunun ${n} m gerisinde`, standings: "Son sıralama",
+    teamWith: (x) => `Takım arkadaşı: ${x}`, yourDuo: "İkilin", level: (n) => `Seviye ${n}`, toNext: (x, n) => `Seviye ${n} için ${x} XP`, wallet: (n) => `Cüzdan: ${n} altın`,
+    share: "Sonucunu paylaş", shareRun: (p, d, mp) => `Rooftop Scramble'da ${mp} haritasında ${d} m ile ${p} oldum. Sen sürüden kaçabilir misin?`, yourRunner: (x) => `${x}, koşucun`,
     items: {
       "h-lime": "Misket limonu", "h-sky": "Gök", "h-tangerine": "Mandalina", "h-grape": "Üzüm", "h-rose": "Gül", "h-mint": "Nane", "h-snow": "Kar", "h-ink": "Mürekkep", "h-gold": "Altın",
       "s-white": "Klasik beyaz", "s-black": "Siyah", "s-red": "Kırmızı", "s-blue": "Mavi", "s-neon": "Neon", "s-gold": "Altın",
@@ -229,15 +257,19 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     lobbyA: (n) => `${n} sur 8 ici · touche un`, lobbyB: "pour t'y placer · Hops court aux places libres", shuffle: "Mélanger", leave: "Quitter",
     waitingFriends: "EN ATTENTE DES AMIS…", nextRound: "MANCHE SUIVANTE", startRace: "LANCER LA COURSE", roundRunning: "Une manche est en cours…",
     waitingHost: (x) => `En attente de ${x ?? "l'hôte"} pour démarrer`,
-    run: "COURSE", of: (n) => ` sur ${n}`, incoming: "Attention ! Change de couloir", caught: "RATTRAPÉ PAR LES PIGEONS", watching: (x) => `Tu regardes ${x}`, results: "Résultats",
+    incoming: "Attention ! Change de couloir", caught: "RATTRAPÉ PAR LES PIGEONS", watching: (x) => `Tu regardes ${x}`, results: "Résultats",
     turnLeft: "⬅ Tourne à gauche", turnRight: "Tourne à droite ➡", turningLeft: "⬅ Virage ✓", turningRight: "✓ Virage ➡",
     trapped: "Piégé !", wriggle: "Touche ou glisse vite pour te libérer, ou attends un ami", grabbedYou: (x) => `${x} t'a attrapé !`,
     breakFree: (x) => `Touche ou glisse vite pour te dégager. Libère-toi à temps et ${x} tombe.`, counter: "CONTRE !", pushing: (x) => `${x} te pousse · touche ou Q`,
-    boost: (x) => `Propulser ${x}`, push: (x) => `Pousser ${x}`, flock: "Nuée de pigeons", drop: "Lâcher ⬇", throwAt: (x) => `Lancer sur ${x}`, throwAhead: "Lancer devant",
+    boost: (x) => `Propulser ${x}`, push: (x) => `Pousser ${x}`, throwAt: (x) => `Lancer sur ${x}`, throwAhead: "Lancer devant",
     free: (x) => `Libérer ${x}`, give: (x) => `Donner à ${x}`, use: "Utiliser", pickUp: "Cours à travers un bonus",
     powers: { speed: "Turbo", shield: "Bouclier bulle", sticky: "Grenade gluante", ice: "Patinoire", double: "Double saut", bread: "Sac de pain", balloon: "Ballon d'eau" },
-    go: "Cours !", win: "Tu as gagné ! 👑", caughtTitle: "Rattrapé par les pigeons", over: "Course terminée", place: "place", distance: "distance", coins: "pièces", goodSport: "fair-play",
-    roundTime: "Temps de la manche", backParty: "Retour au groupe", runAgain: "Recourir", change: "Changer les coureurs", looksCoins: (n) => `Looks · ${n} pièces`, ord: (n) => (n === 1 ? "1er" : `${n}e`),
+    go: "Cours !", win: "Tu as gagné ! 👑", caughtTitle: "Rattrapé par les pigeons", over: "Course terminée", distance: "distance", coins: "pièces", goodSport: "fair-play",
+    backParty: "Retour au groupe", runAgain: "Recourir", change: "Changer les coureurs", ord: (n) => (n === 1 ? "1er" : `${n}e`),
+    flockBehind: (n) => `Pigeons à ${n} m`, more: (n) => `+${n} autres`, moreCaught: (n) => `+${n} autres rattrapés`, time: "Temps", duoBoosts: "Propulsions en duo", newBest: "Record", soClose: "Si près !",
+    outran: (tm, x) => (x ? `Tu as semé les pigeons pendant ${tm} avec ${x}` : `Tu as semé les pigeons pendant ${tm}`), behind: (n, x) => `À ${n} m de ${x}`, standings: "Classement final",
+    teamWith: (x) => `En équipe avec ${x}`, yourDuo: "Ton duo", level: (n) => `Niveau ${n}`, toNext: (x, n) => `${x} XP avant le niveau ${n}`, wallet: (n) => `Porte-monnaie : ${n} pièces`,
+    share: "Partager ton résultat", shareRun: (p, d, mp) => `J'ai fini ${p} avec ${d} m sur ${mp} dans Rooftop Scramble. Tu peux semer les pigeons ?`, yourRunner: (x) => `${x}, ton coureur`,
     items: {
       "h-lime": "Citron vert", "h-sky": "Ciel", "h-tangerine": "Mandarine", "h-grape": "Raisin", "h-rose": "Rose", "h-mint": "Menthe", "h-snow": "Neige", "h-ink": "Encre", "h-gold": "Or",
       "s-white": "Blanc classique", "s-black": "Noir", "s-red": "Rouge", "s-blue": "Bleu", "s-neon": "Néon", "s-gold": "Or",
@@ -256,15 +288,19 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     lobbyA: (n) => `${n} von 8 da · tipp auf ein`, lobbyB: "für deinen Platz · Hops läuft auf den freien Plätzen", shuffle: "Mischen", leave: "Verlassen",
     waitingFriends: "WARTE AUF FREUNDE…", nextRound: "NÄCHSTE RUNDE", startRace: "RENNEN STARTEN", roundRunning: "Eine Runde läuft…",
     waitingHost: (x) => `Warte, bis ${x ?? "der Gastgeber"} startet`,
-    run: "LAUF", of: (n) => ` von ${n}`, incoming: "Achtung! Spur wechseln", caught: "VOM SCHWARM ERWISCHT", watching: (x) => `Du schaust ${x} zu`, results: "Ergebnis",
+    incoming: "Achtung! Spur wechseln", caught: "VOM SCHWARM ERWISCHT", watching: (x) => `Du schaust ${x} zu`, results: "Ergebnis",
     turnLeft: "⬅ Links abbiegen", turnRight: "Rechts abbiegen ➡", turningLeft: "⬅ Biegt ab ✓", turningRight: "✓ Biegt ab ➡",
     trapped: "Gefangen!", wriggle: "Tipp oder wisch schnell, um dich zu befreien, oder warte auf einen Freund", grabbedYou: (x) => `${x} hat dich gepackt!`,
     breakFree: (x) => `Tipp oder wisch schnell, um dich loszureißen. Schaffst du es rechtzeitig, fällt ${x} hin.`, counter: "KONTER!", pushing: (x) => `${x} schubst dich · tippen oder Q`,
-    boost: (x) => `${x} boosten`, push: (x) => `${x} schubsen`, flock: "Taubenschwarm", drop: "Fallen lassen ⬇", throwAt: (x) => `Auf ${x} werfen`, throwAhead: "Nach vorn werfen",
+    boost: (x) => `${x} boosten`, push: (x) => `${x} schubsen`, throwAt: (x) => `Auf ${x} werfen`, throwAhead: "Nach vorn werfen",
     free: (x) => `${x} befreien`, give: (x) => `${x} geben`, use: "Benutzen", pickUp: "Lauf durch ein Power-up",
     powers: { speed: "Speed-Boost", shield: "Blasenschild", sticky: "Klebegranate", ice: "Eisbahn", double: "Doppelsprung", bread: "Brottüte", balloon: "Wasserbombe" },
-    go: "Lauf!", win: "Du gewinnst! 👑", caughtTitle: "Vom Schwarm erwischt", over: "Lauf vorbei", place: "Platz", distance: "Strecke", coins: "Münzen", goodSport: "Fairness",
-    roundTime: "Rundenzeit", backParty: "Zurück zur Party", runAgain: "Nochmal laufen", change: "Läufer ändern", looksCoins: (n) => `Looks · ${n} Münzen`, ord: (n) => `${n}.`,
+    go: "Lauf!", win: "Du gewinnst! 👑", caughtTitle: "Vom Schwarm erwischt", over: "Lauf vorbei", distance: "Strecke", coins: "Münzen", goodSport: "Fairness",
+    backParty: "Zurück zur Party", runAgain: "Nochmal laufen", change: "Läufer ändern", ord: (n) => `${n}.`,
+    flockBehind: (n) => `Schwarm ${n} m hinter dir`, more: (n) => `+${n} weitere`, moreCaught: (n) => `+${n} weitere erwischt`, time: "Zeit", duoBoosts: "Duo-Boosts", newBest: "Neuer Rekord", soClose: "So knapp!",
+    outran: (tm, x) => (x ? `${tm} lang mit ${x} dem Schwarm entkommen` : `${tm} lang dem Schwarm entkommen`), behind: (n, x) => `${n} m hinter ${x}`, standings: "Endstand",
+    teamWith: (x) => `Im Team mit ${x}`, yourDuo: "Dein Duo", level: (n) => `Level ${n}`, toNext: (x, n) => `Noch ${x} XP bis Level ${n}`, wallet: (n) => `Geldbeutel: ${n} Münzen`,
+    share: "Ergebnis teilen", shareRun: (p, d, mp) => `Ich bin in Rooftop Scramble mit ${d} m auf ${mp} ${p} geworden. Kannst du dem Schwarm entkommen?`, yourRunner: (x) => `${x}, dein Läufer`,
     items: {
       "h-lime": "Limette", "h-sky": "Himmel", "h-tangerine": "Mandarine", "h-grape": "Traube", "h-rose": "Rosé", "h-mint": "Minze", "h-snow": "Schnee", "h-ink": "Tinte", "h-gold": "Gold",
       "s-white": "Klassisch weiß", "s-black": "Schwarz", "s-red": "Rot", "s-blue": "Blau", "s-neon": "Neon", "s-gold": "Gold",
@@ -283,15 +319,19 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     lobbyA: (n) => `${n} su 8 qui · tocca un`, lobbyB: "per metterti lì · Hops corre nei posti liberi", shuffle: "Mescola", leave: "Esci",
     waitingFriends: "IN ATTESA DEGLI AMICI…", nextRound: "PROSSIMO ROUND", startRace: "INIZIA LA GARA", roundRunning: "C'è un round in corso…",
     waitingHost: (x) => `In attesa che ${x ?? "l'host"} inizi`,
-    run: "CORSA", of: (n) => ` su ${n}`, incoming: "In arrivo! Cambia corsia", caught: "PRESO DALLO STORMO", watching: (x) => `Guardi ${x}`, results: "Risultati",
+    incoming: "In arrivo! Cambia corsia", caught: "PRESO DALLO STORMO", watching: (x) => `Guardi ${x}`, results: "Risultati",
     turnLeft: "⬅ Gira a sinistra", turnRight: "Gira a destra ➡", turningLeft: "⬅ Svolta ✓", turningRight: "✓ Svolta ➡",
     trapped: "In trappola!", wriggle: "Tocca o scorri veloce per liberarti, o aspetta un amico", grabbedYou: (x) => `${x} ti ha afferrato!`,
     breakFree: (x) => `Tocca o scorri veloce per liberarti. Se ti liberi in tempo, ${x} cade.`, counter: "CONTRATTACCA!", pushing: (x) => `${x} ti spinge · tocca o Q`,
-    boost: (x) => `Lancia ${x}`, push: (x) => `Spingi ${x}`, flock: "Stormo di piccioni", drop: "Lascia ⬇", throwAt: (x) => `Tira a ${x}`, throwAhead: "Tira avanti",
+    boost: (x) => `Lancia ${x}`, push: (x) => `Spingi ${x}`, throwAt: (x) => `Tira a ${x}`, throwAhead: "Tira avanti",
     free: (x) => `Libera ${x}`, give: (x) => `Dai a ${x}`, use: "Usa", pickUp: "Passa su un potenziamento",
     powers: { speed: "Turbo", shield: "Scudo a bolla", sticky: "Granata appiccicosa", ice: "Pista di ghiaccio", double: "Doppio salto", bread: "Sacchetto di pane", balloon: "Gavettone" },
-    go: "Corri!", win: "Hai vinto! 👑", caughtTitle: "Preso dallo stormo", over: "Corsa finita", place: "posto", distance: "distanza", coins: "monete", goodSport: "fair play",
-    roundTime: "Tempo del round", backParty: "Torna al gruppo", runAgain: "Corri di nuovo", change: "Cambia corridori", looksCoins: (n) => `Look · ${n} monete`, ord: (n) => `${n}º`,
+    go: "Corri!", win: "Hai vinto! 👑", caughtTitle: "Preso dallo stormo", over: "Corsa finita", distance: "distanza", coins: "monete", goodSport: "fair play",
+    backParty: "Torna al gruppo", runAgain: "Corri di nuovo", change: "Cambia corridori", ord: (n) => `${n}º`,
+    flockBehind: (n) => `Stormo a ${n} m`, more: (n) => `+${n} altri`, moreCaught: (n) => `+${n} altri presi`, time: "Tempo", duoBoosts: "Lanci in coppia", newBest: "Nuovo record", soClose: "Per un pelo!",
+    outran: (tm, x) => (x ? `Hai seminato lo stormo per ${tm} con ${x}` : `Hai seminato lo stormo per ${tm}`), behind: (n, x) => `A ${n} m da ${x}`, standings: "Classifica finale",
+    teamWith: (x) => `In coppia con ${x}`, yourDuo: "La tua coppia", level: (n) => `Livello ${n}`, toNext: (x, n) => `${x} XP al livello ${n}`, wallet: (n) => `Portafoglio: ${n} monete`,
+    share: "Condividi il risultato", shareRun: (p, d, mp) => `Rooftop Scramble: ${p} posto con ${d} m su ${mp}. Riesci a seminare lo stormo?`, yourRunner: (x) => `${x}, il tuo corridore`,
     items: {
       "h-lime": "Lime", "h-sky": "Cielo", "h-tangerine": "Mandarino", "h-grape": "Uva", "h-rose": "Rosa", "h-mint": "Menta", "h-snow": "Neve", "h-ink": "Inchiostro", "h-gold": "Oro",
       "s-white": "Bianco classico", "s-black": "Nero", "s-red": "Rosso", "s-blue": "Blu", "s-neon": "Neon", "s-gold": "Oro",
@@ -310,15 +350,19 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     lobbyA: (n) => `Jest ${n} z 8 · dotknij`, lobbyB: ", żeby tam stanąć · na wolnych miejscach biegnie Hops", shuffle: "Wymieszaj", leave: "Wyjdź",
     waitingFriends: "CZEKAMY NA ZNAJOMYCH…", nextRound: "NASTĘPNA RUNDA", startRace: "START WYŚCIGU", roundRunning: "Trwa runda…",
     waitingHost: (x) => `Czekamy, aż ${x ?? "gospodarz"} wystartuje`,
-    run: "BIEG", of: (n) => ` z ${n}`, incoming: "Leci! Zmień tor", caught: "STADO CIĘ DOPADŁO", watching: (x) => `Oglądasz: ${x}`, results: "Wyniki",
+    incoming: "Leci! Zmień tor", caught: "STADO CIĘ DOPADŁO", watching: (x) => `Oglądasz: ${x}`, results: "Wyniki",
     turnLeft: "⬅ Skręć w lewo", turnRight: "Skręć w prawo ➡", turningLeft: "⬅ Skręcasz ✓", turningRight: "✓ Skręcasz ➡",
     trapped: "Złapany!", wriggle: "Szybko dotykaj lub przesuwaj, żeby się uwolnić, albo poczekaj na znajomego", grabbedYou: (x) => `${x} cię łapie!`,
     breakFree: (x) => `Szybko dotykaj lub przesuwaj, żeby się wyrwać. Zdążysz, a ${x} się przewróci.`, counter: "KONTRA!", pushing: (x) => `${x} cię pcha · dotknij lub Q`,
-    boost: (x) => `Wybij: ${x}`, push: (x) => `Pchnij: ${x}`, flock: "Stado gołębi", drop: "Upuść ⬇", throwAt: (x) => `Rzuć w: ${x}`, throwAhead: "Rzuć przed siebie",
+    boost: (x) => `Wybij: ${x}`, push: (x) => `Pchnij: ${x}`, throwAt: (x) => `Rzuć w: ${x}`, throwAhead: "Rzuć przed siebie",
     free: (x) => `Uwolnij: ${x}`, give: (x) => `Daj: ${x}`, use: "Użyj", pickUp: "Przebiegnij przez wzmocnienie",
     powers: { speed: "Przyspieszenie", shield: "Tarcza bańka", sticky: "Lepki granat", ice: "Lodowisko", double: "Podwójny skok", bread: "Torba chleba", balloon: "Balon z wodą" },
-    go: "Biegnij!", win: "Wygrywasz! 👑", caughtTitle: "Stado cię dopadło", over: "Koniec biegu", place: "miejsce", distance: "dystans", coins: "monety", goodSport: "fair play",
-    roundTime: "Czas rundy", backParty: "Wróć do drużyny", runAgain: "Biegnij jeszcze raz", change: "Zmień biegaczy", looksCoins: (n) => `Wygląd · monety: ${n}`, ord: (n) => `${n}.`,
+    go: "Biegnij!", win: "Wygrywasz! 👑", caughtTitle: "Stado cię dopadło", over: "Koniec biegu", distance: "dystans", coins: "monety", goodSport: "fair play",
+    backParty: "Wróć do drużyny", runAgain: "Biegnij jeszcze raz", change: "Zmień biegaczy", ord: (n) => `${n}.`,
+    flockBehind: (n) => `Stado ${n} m za tobą`, more: (n) => `+${n} więcej`, moreCaught: (n) => `+${n} złapanych`, time: "Czas", duoBoosts: "Wybicia w duecie", newBest: "Nowy rekord", soClose: "Tak blisko!",
+    outran: (tm, x) => (x ? `Ucieczka przed stadem: ${tm}, razem z: ${x}` : `Ucieczka przed stadem: ${tm}`), behind: (n, x) => `${n} m za: ${x}`, standings: "Wyniki końcowe",
+    teamWith: (x) => `W drużynie z: ${x}`, yourDuo: "Twój duet", level: (n) => `Poziom ${n}`, toNext: (x, n) => `${x} XP do poziomu ${n}`, wallet: (n) => `Portfel: ${n} monet`,
+    share: "Udostępnij wynik", shareRun: (p, d, mp) => `Mój wynik w Rooftop Scramble: ${p} miejsce, ${d} m na mapie ${mp}. Uciekniesz stadu?`, yourRunner: (x) => `${x}, twój biegacz`,
     items: {
       "h-lime": "Limonka", "h-sky": "Niebo", "h-tangerine": "Mandarynka", "h-grape": "Winogrono", "h-rose": "Róża", "h-mint": "Mięta", "h-snow": "Śnieg", "h-ink": "Atrament", "h-gold": "Złoto",
       "s-white": "Klasyczna biel", "s-black": "Czerń", "s-red": "Czerwień", "s-blue": "Błękit", "s-neon": "Neon", "s-gold": "Złoto",
@@ -337,15 +381,19 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     lobbyA: (n) => `${n} van 8 hier · tik op een`, lobbyB: "om daar te zitten · Hops speelt de lege plekken", shuffle: "Husselen", leave: "Verlaten",
     waitingFriends: "WACHTEN OP VRIENDEN…", nextRound: "VOLGENDE RONDE", startRace: "START DE RACE", roundRunning: "Er is een ronde bezig…",
     waitingHost: (x) => `Wachten tot ${x ?? "de host"} start`,
-    run: "RENNEN", of: (n) => ` van ${n}`, incoming: "Let op! Wissel van baan", caught: "GEPAKT DOOR DE ZWERM", watching: (x) => `Je kijkt naar ${x}`, results: "Uitslag",
+    incoming: "Let op! Wissel van baan", caught: "GEPAKT DOOR DE ZWERM", watching: (x) => `Je kijkt naar ${x}`, results: "Uitslag",
     turnLeft: "⬅ Links af", turnRight: "Rechts af ➡", turningLeft: "⬅ Draaien ✓", turningRight: "✓ Draaien ➡",
     trapped: "Vast!", wriggle: "Tik of swipe snel om los te komen, of wacht op een vriend", grabbedYou: (x) => `${x} heeft je te pakken!`,
     breakFree: (x) => `Tik of swipe snel om los te komen. Lukt dat op tijd, dan valt ${x} om.`, counter: "TEGENAANVAL!", pushing: (x) => `${x} duwt je · tik of Q`,
-    boost: (x) => `Boost ${x}`, push: (x) => `Duw ${x}`, flock: "Duivenzwerm", drop: "Laat vallen ⬇", throwAt: (x) => `Gooi naar ${x}`, throwAhead: "Gooi vooruit",
+    boost: (x) => `Boost ${x}`, push: (x) => `Duw ${x}`, throwAt: (x) => `Gooi naar ${x}`, throwAhead: "Gooi vooruit",
     free: (x) => `Bevrijd ${x}`, give: (x) => `Geef ${x}`, use: "Gebruik", pickUp: "Ren door een power-up",
     powers: { speed: "Snelheidsboost", shield: "Bellenschild", sticky: "Plakgranaat", ice: "IJsbaan", double: "Dubbele sprong", bread: "Broodzak", balloon: "Waterballon" },
-    go: "Rennen!", win: "Je hebt gewonnen! 👑", caughtTitle: "Gepakt door de zwerm", over: "Run voorbij", place: "plaats", distance: "afstand", coins: "munten", goodSport: "sportief",
-    roundTime: "Rondetijd", backParty: "Terug naar de party", runAgain: "Nog een keer", change: "Andere lopers", looksCoins: (n) => `Uiterlijk · ${n} munten`, ord: enOrd,
+    go: "Rennen!", win: "Je hebt gewonnen! 👑", caughtTitle: "Gepakt door de zwerm", over: "Run voorbij", distance: "afstand", coins: "munten", goodSport: "sportief",
+    backParty: "Terug naar de party", runAgain: "Nog een keer", change: "Andere lopers", ord: enOrd,
+    flockBehind: (n) => `Zwerm ${n} m achter je`, more: (n) => `+${n} meer`, moreCaught: (n) => `+${n} meer gepakt`, time: "Tijd", duoBoosts: "Duo-boosts", newBest: "Nieuw record", soClose: "Bijna!",
+    outran: (tm, x) => (x ? `${tm} lang de zwerm ontlopen met ${x}` : `${tm} lang de zwerm ontlopen`), behind: (n, x) => `${n} m achter ${x}`, standings: "Eindstand",
+    teamWith: (x) => `Team met ${x}`, yourDuo: "Je duo", level: (n) => `Level ${n}`, toNext: (x, n) => `Nog ${x} XP tot level ${n}`, wallet: (n) => `Portemonnee: ${n} munten`,
+    share: "Deel je resultaat", shareRun: (p, d, mp) => `Ik werd ${p} met ${d} m op ${mp} in Rooftop Scramble. Kun jij de zwerm ontlopen?`, yourRunner: (x) => `${x}, je loper`,
     items: {
       "h-lime": "Limoen", "h-sky": "Hemel", "h-tangerine": "Mandarijn", "h-grape": "Druif", "h-rose": "Roos", "h-mint": "Munt", "h-snow": "Sneeuw", "h-ink": "Inkt", "h-gold": "Goud",
       "s-white": "Klassiek wit", "s-black": "Zwart", "s-red": "Rood", "s-blue": "Blauw", "s-neon": "Neon", "s-gold": "Goud",
@@ -364,15 +412,19 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     lobbyA: (n) => `${n} av 8 här · tryck på`, lobbyB: "för att sitta där · Hops tar de tomma platserna", shuffle: "Blanda", leave: "Lämna",
     waitingFriends: "VÄNTAR PÅ VÄNNER…", nextRound: "NÄSTA RUNDA", startRace: "STARTA LOPPET", roundRunning: "En runda pågår…",
     waitingHost: (x) => `Väntar på att ${x ?? "värden"} ska starta`,
-    run: "SPRING", of: (n) => ` av ${n}`, incoming: "Något kommer! Byt fil", caught: "FÅNGAD AV FLOCKEN", watching: (x) => `Tittar på ${x}`, results: "Resultat",
+    incoming: "Något kommer! Byt fil", caught: "FÅNGAD AV FLOCKEN", watching: (x) => `Tittar på ${x}`, results: "Resultat",
     turnLeft: "⬅ Sväng vänster", turnRight: "Sväng höger ➡", turningLeft: "⬅ Svänger ✓", turningRight: "✓ Svänger ➡",
     trapped: "Fast!", wriggle: "Tryck eller svep snabbt för att slita dig loss, eller vänta på en vän", grabbedYou: (x) => `${x} tog tag i dig!`,
     breakFree: (x) => `Tryck eller svep snabbt för att ta dig loss. Lyckas du i tid ramlar ${x} omkull.`, counter: "MOTATTACK!", pushing: (x) => `${x} puttar på dig · tryck eller Q`,
-    boost: (x) => `Boosta ${x}`, push: (x) => `Putta ${x}`, flock: "Duvflock", drop: "Släpp ⬇", throwAt: (x) => `Kasta på ${x}`, throwAhead: "Kasta framåt",
+    boost: (x) => `Boosta ${x}`, push: (x) => `Putta ${x}`, throwAt: (x) => `Kasta på ${x}`, throwAhead: "Kasta framåt",
     free: (x) => `Befria ${x}`, give: (x) => `Ge ${x}`, use: "Använd", pickUp: "Spring genom en power-up",
     powers: { speed: "Fartboost", shield: "Bubbelsköld", sticky: "Klibbgranat", ice: "Isbana", double: "Dubbelhopp", bread: "Brödpåse", balloon: "Vattenballong" },
-    go: "Spring!", win: "Du vann! 👑", caughtTitle: "Fångad av flocken", over: "Loppet är slut", place: "plats", distance: "sträcka", coins: "mynt", goodSport: "fair play",
-    roundTime: "Rundtid", backParty: "Tillbaka till partyt", runAgain: "Spring igen", change: "Byt löpare", looksCoins: (n) => `Utseende · ${n} mynt`, ord: enOrd,
+    go: "Spring!", win: "Du vann! 👑", caughtTitle: "Fångad av flocken", over: "Loppet är slut", distance: "sträcka", coins: "mynt", goodSport: "fair play",
+    backParty: "Tillbaka till partyt", runAgain: "Spring igen", change: "Byt löpare", ord: enOrd,
+    flockBehind: (n) => `Flocken ${n} m bakom`, more: (n) => `+${n} till`, moreCaught: (n) => `+${n} till fångade`, time: "Tid", duoBoosts: "Duo-boostar", newBest: "Nytt rekord", soClose: "Så nära!",
+    outran: (tm, x) => (x ? `Sprang ifrån flocken i ${tm} med ${x}` : `Sprang ifrån flocken i ${tm}`), behind: (n, x) => `${n} m efter ${x}`, standings: "Slutställning",
+    teamWith: (x) => `Lag med ${x}`, yourDuo: "Din duo", level: (n) => `Nivå ${n}`, toNext: (x, n) => `${x} XP till nivå ${n}`, wallet: (n) => `Plånbok: ${n} mynt`,
+    share: "Dela ditt resultat", shareRun: (p, d, mp) => `Jag kom ${p} med ${d} m på ${mp} i Rooftop Scramble. Kan du springa ifrån flocken?`, yourRunner: (x) => `${x}, din löpare`,
     items: {
       "h-lime": "Lime", "h-sky": "Himmel", "h-tangerine": "Mandarin", "h-grape": "Druva", "h-rose": "Ros", "h-mint": "Mynta", "h-snow": "Snö", "h-ink": "Bläck", "h-gold": "Guld",
       "s-white": "Klassisk vit", "s-black": "Svart", "s-red": "Röd", "s-blue": "Blå", "s-neon": "Neon", "s-gold": "Guld",
