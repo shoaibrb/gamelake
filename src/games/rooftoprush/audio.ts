@@ -3,12 +3,14 @@
  * Effects: footwork (jump, double jump, landing, slide), coins and power-ups, pushes, counters and crashes,
  * the throwables (a bread bag's whoosh and the cooing scramble for the crumbs, a water balloon's splash), and
  * the pigeon flock itself: wing flaps and coos that get louder and busier the closer it gets.
- * Music: a sunny, bouncy rooftop chase (funky bass, bright plucked chords, a whistled hook) that speeds up
- * and adds a second drum layer as the flock closes in.
+ * Music (17 Nov 2026, Shoaib's picks): City Rooftops = "Skyline Funk" (disco-funk house: slap bass, electric piano, brass
+ * stabs, a synth hook), Harbour Docks = "Harbour Bounce" (tropical ska: steel pan, offbeat skank, marimba, horns, a gull).
+ * Both speed up and fill in (16th hats, the hook all the time) as the flock closes in (intensity).
  * Mute and the music switch are the shared ones (../shared/sfx).
  */
 import { type MusicTrack } from "../shared/sfx";
 import { hiss, osc } from "../shared/synth";
+import { bus, kick, snare, clap, hat, shaker, crash, note, fm, pump, mtof, type Dst } from "./musicKit";
 import type { Power } from "./engine";
 
 export const rrSfx = {
@@ -172,92 +174,75 @@ export const rrSfx = {
 };
 
 // I – vi – IV – V in D major, voiced bright
-const PROG = [
-  [73.42, [293.66, 369.99, 440]],
-  [61.74, [246.94, 293.66, 369.99]],
-  [98, [293.66, 392, 493.88]],
-  [110, [277.18, 329.63, 440]],
-] as const;
-// the whistled hook (eighths; 0 = rest)
-const HOOK = [880, 0, 987.77, 880, 739.99, 0, 659.25, 739.99, 880, 0, 1174.66, 987.77, 880, 739.99, 659.25, 0];
+/** The same note settings on every pitch of a chord (MIDI numbers). */
+const chordNotes = (d: Dst, t: number, ms: number[], o: Omit<Parameters<typeof note>[2], "f">) => ms.forEach((m) => note(d, t, { ...o, f: mtof(m) }));
 
+// City Rooftops: Skyline Funk (E dorian: Em9 A13 Dmaj9 Bm11)
+const A_PROG: [number, number[]][] = [[40, [55, 59, 62, 66]], [45, [55, 61, 64, 66]], [38, [57, 61, 64, 66]], [47, [54, 57, 62, 64]]];
+const A_HOOK = [76, 0, 79, 76, 74, 0, 71, 74, 0, 76, 0, 79, 81, 79, 76, 0, 74, 0, 71, 69, 71, 0, 74, 0, 71, 0, 69, 67, 69, 0, 0, 0];
 export const rooftopMusic: MusicTrack = {
-  gain: 0.5,
-  play(a, t, out, bar, intensity) {
-    const bpm = 124 + intensity * 16;
-    const beat = 60 / bpm;
-    const len = beat * 4;
-    const [root, chord] = PROG[bar % PROG.length];
-    const d = { a, out };
-    const at = (k: number) => t + k * beat - a.currentTime;
+  // (rendered RMS ~0.035, a touch fuller than the other games' music)
+  gain: 0.165,
+  play(a, t, out, bar, i) {
+    const beat = 60 / (118 + i * 14), b = bus(a, out, beat), d = { a, b };
+    const [root, ch] = A_PROG[bar % 4], s16 = beat / 4;
+    if (bar % 8 === 0) crash(d, t, 0.1);
     for (let k = 0; k < 4; k++) {
-      // kick on 1 and 3 (and the "and" of 4), snare on 2 and 4, sixteenth hats
-      if (k % 2 === 0) osc({ f: 120, to: 45, dur: 0.18, type: "sine", vol: 0.28, delay: at(k) }, d);
-      if (k % 2 === 1) { hiss({ dur: 0.14, f: 1800, q: 0.6, vol: 0.11, delay: at(k) }, d); osc({ f: 200, to: 140, dur: 0.08, type: "triangle", vol: 0.06, delay: at(k) }, d); }
-      for (let h = 0; h < 4; h++) hiss({ dur: 0.03, f: 9000, q: 1, type: "highpass", vol: h % 2 ? 0.018 : 0.03, delay: at(k + h / 4) }, d);
-      // the flock is close: a driving floor tom on every eighth
-      if (intensity > 0.45) for (const e of [0, 0.5]) osc({ f: 95, to: 70, dur: 0.12, type: "sine", vol: 0.08 * intensity, delay: at(k + e) }, d);
+      const tk = t + k * beat;
+      kick(d, tk, 0.85); pump(d, tk, 0.35);
+      if (k % 2) clap(d, tk, 0.4);
+      hat(d, tk + beat / 2, 0.09, true);
+      if (i > 0.25) for (const h of [0, 1, 3]) hat(d, tk + h * s16, 0.035, false, 0.4);
+      shaker(d, tk + s16 * 2, 0.04);
     }
-    osc({ f: 120, to: 45, dur: 0.18, type: "sine", vol: 0.2, delay: at(3.5) }, d);
-    // funky bass: root, octave pops and a walk-up
-    const bass = [0, 0, 12, 0, 0, 7, 12, 10];
-    bass.forEach((n, k) => {
-      if (k === 1 || k === 4) return;
-      osc({ f: root * Math.pow(2, n / 12), dur: beat * 0.38, type: "square", vol: 0.06, lp: 520 + intensity * 300, delay: at(k / 2) }, d);
-    });
-    // bright plucked chords on the offbeats
-    for (const k of [0.5, 1.5, 2.5, 3.5]) for (const f of chord) osc({ f, dur: beat * 0.3, type: "triangle", vol: 0.025, delay: at(k) }, d);
-    // the hook: every other 4-bar phrase, and always when it's tense
-    if (intensity > 0.6 || bar % 8 >= 4)
-      for (let k = 0; k < 8; k++) {
-        const f = HOOK[((bar % 2) * 8 + k) % HOOK.length];
-        if (f) osc({ f, dur: beat * 0.42, type: "sine", vol: 0.035, delay: at(k / 2), attack: 0.02 }, d);
-      }
-    return len;
+    if (bar % 8 === 7) for (let r = 0; r < 4; r++) snare(d, t + 3 * beat + r * s16, 0.18 + r * 0.06, 0.15);
+    // slap bass (16ths)
+    const BASS = [0, -1, 12, -1, 0, 0, -1, 7, -1, 12, 0, -1, 10, -1, 12, 7];
+    BASS.forEach((n, k) => { if (n >= 0) note(d, t + k * s16, { f: mtof(root + n), dur: s16 * 0.9, vol: 0.22, type: "sawtooth", det: [-6, 6], lp: 1800, lpTo: 300, lpTime: 0.12, q: 4 }); });
+    // electric piano chords, pushed
+    for (const k of [0, 0.75, 1.5, 2.5, 3.25]) ch.forEach((m) => fm(d, t + k * beat, mtof(m), beat * 0.5, 0.035, 1, 1.2, { room: 0.25, pan: 0.15 }, 2));
+    // brass stab every other bar
+    if (bar % 2 === 0) chordNotes(d, t, ch.map((m) => m + 12), { dur: beat * 0.35, vol: 0.05, type: "sawtooth", det: [-10, 0, 10], lp: 3500, lpTo: 700, lpTime: 0.25, room: 0.3 });
+    // the hook (second half of every 8 bars, always when the flock is close)
+    if (bar % 8 >= 4 || i > 0.6) for (let k = 0; k < 16; k++) {
+      const m = A_HOOK[(bar % 2) * 16 + k];
+      if (m) note(d, t + k * s16, { f: mtof(m), dur: s16 * 1.8, vol: 0.06, type: "square", lp: 3200, vib: 12, att: 0.01, echo: 0.25, room: 0.2, pan: -0.1 });
+    }
+    return beat * 4;
   },
 };
 
-// Harbour Docks: a bright sea-shanty jig in D major (D A Bm G): a stomp and shaker, a plucked bass, offbeat
-// "squeezebox" chords, a fiddle-ish tune on top; now and then a ship's horn far off and a gull overhead
-const HARB_PROG = [
-  [73.42, [293.66, 369.99, 440]],
-  [110, [277.18, 329.63, 440]],
-  [61.74, [246.94, 293.66, 369.99]],
-  [98, [293.66, 392, 493.88]],
-] as const;
-// the tune, two bars of eighths per phrase (0 = rest), in D major
-const HARB_TUNE = [
-  587.33, 0, 659.25, 739.99, 880, 739.99, 659.25, 587.33, 554.37, 659.25, 880, 0, 659.25, 554.37, 440, 0,
-  493.88, 587.33, 739.99, 0, 587.33, 493.88, 440, 493.88, 587.33, 0, 783.99, 739.99, 659.25, 0, 587.33, 0,
-];
+// Harbour Docks: Harbour Bounce (G major: G Em C D)
+const D_PROG: [number, number[]][] = [[43, [55, 59, 62]], [40, [55, 59, 64]], [48, [55, 60, 64]], [38, [54, 57, 62]]];
+const D_PAN = [79, 0, 81, 83, 0, 81, 79, 76, 74, 0, 76, 79, 0, 76, 74, 0, 79, 0, 83, 86, 0, 83, 81, 79, 81, 0, 79, 76, 74, 0, 0, 0];
 export const harbourMusic: MusicTrack = {
-  gain: 0.5,
-  play(a, t, out, bar, intensity) {
-    const bpm = 126 + intensity * 16;
-    const beat = 60 / bpm;
-    const [root, chord] = HARB_PROG[bar % HARB_PROG.length];
-    const d = { a, out };
-    const at = (k: number) => t + k * beat - a.currentTime;
+  gain: 0.16,
+  play(a, t, out, bar, i) {
+    const beat = 60 / (122 + i * 12), b = bus(a, out, beat), d = { a, b };
+    const [root, ch] = D_PROG[bar % 4], s16 = beat / 4;
+    if (bar % 8 === 0) crash(d, t, 0.08);
     for (let k = 0; k < 4; k++) {
-      // a boot stomp on every beat, a hand clap on 2 and 4, a shaker on the eighths
-      osc({ f: 100, to: 50, dur: 0.16, type: "sine", vol: k % 2 ? 0.2 : 0.28, delay: at(k) }, d);
-      if (k % 2 === 1) hiss({ dur: 0.1, f: 2200, q: 0.8, vol: 0.09, delay: at(k) }, d);
-      for (const e of [0, 0.5]) hiss({ dur: 0.05, f: 6500, q: 1.2, type: "highpass", vol: e ? 0.03 : 0.018, delay: at(k + e) }, d);
-      if (intensity > 0.45) for (const e of [0.25, 0.75]) hiss({ dur: 0.03, f: 7000, q: 1.2, type: "highpass", vol: 0.016, delay: at(k + e) }, d);
+      const tk = t + k * beat;
+      if (k % 2 === 0 || i > 0.5) kick(d, tk, 0.8, 0.95);
+      if (k % 2) snare(d, tk, 0.38, 0.35);
+      for (let s = 0; s < 4; s++) shaker(d, tk + s * s16, s % 2 ? 0.05 : 0.025);
+      hat(d, tk + beat / 2, 0.06);
+      // skank: short chords on the offbeat
+      chordNotes(d, tk + beat / 2, ch.map((m) => m + 12), { dur: beat * 0.18, vol: 0.035, type: "square", lp: 2600, pan: 0.35, room: 0.2 });
     }
-    // plucked bass: root and fifth, oom-pah
-    for (let k = 0; k < 4; k++) osc({ f: k % 2 ? root * 1.5 : root, dur: beat * 0.5, type: "triangle", vol: 0.11, lp: 600, delay: at(k) }, d);
-    // squeezebox chords on the offbeats (two detuned reeds)
-    for (const k of [0.5, 1.5, 2.5, 3.5]) for (const f of chord) for (const dt of [1, 1.006]) osc({ f: f * dt, dur: beat * 0.32, type: "square", vol: 0.008, lp: 1800, delay: at(k) }, d);
-    // the tune: from the second bar of every 4, and all the time when it's tense
-    if (intensity > 0.55 || bar % 4 >= 1)
-      for (let k = 0; k < 8; k++) {
-        const f = HARB_TUNE[((bar % 4) * 8 + k) % HARB_TUNE.length];
-        if (f) osc({ f, dur: beat * 0.44, type: "sawtooth", vol: 0.016, lp: 2400, delay: at(k / 2), attack: 0.015 }, d);
-      }
-    // a ship's horn far away now and then, a gull overhead
-    if (bar % 16 === 8) for (const f of [65.41, 98]) osc({ f, dur: beat * 3, type: "sawtooth", vol: 0.03, lp: 320, delay: at(0.5), attack: 0.25 }, d);
-    if (bar % 8 === 5) for (const k of [0, 0.4, 0.7]) osc({ f: 2100, to: 1300, dur: 0.18, type: "sine", vol: 0.012, delay: at(2 + k) }, d);
+    // bouncy bass: root, fifth, octave
+    [0, -1, 7, 0, 12, -1, 7, 5].forEach((n, k) => { if (n >= 0) note(d, t + k * beat / 2, { f: mtof(root + n), dur: beat * 0.4, vol: 0.22, type: "triangle", det: [0], lp: 900 }); });
+    // marimba ripples
+    for (let k = 0; k < 8; k++) fm(d, t + k * beat / 2, mtof(ch[k % 3] + 24), beat * 0.3, 0.025, 4, 0.8, { pan: -0.35 }, 6);
+    // horns on the turnaround
+    if (bar % 4 === 3) for (const k of [2, 2.5, 3.25]) chordNotes(d, t + k * beat, ch.map((m) => m + 12), { dur: beat * 0.32, vol: 0.05, type: "sawtooth", det: [-8, 8], lp: 2800, lpTo: 1200, lpTime: 0.2, room: 0.3 });
+    // steel pan tune
+    if (bar % 8 >= 2 || i > 0.5) for (let k = 0; k < 16; k++) {
+      const m = D_PAN[(bar % 2) * 16 + k];
+      if (m) fm(d, t + k * s16, mtof(m), s16 * 3, 0.07, 1.0, 1.6, { echo: 0.2, room: 0.3, pan: -0.1 }, 2.5);
+    }
+    // a gull now and then
+    if (bar % 8 === 5) for (const k of [0, 0.35, 0.6]) note(d, t + 2 * beat + k, { f: 2100, glide: 1500, dur: 0.18, vol: 0.012, type: "sine", room: 0.5 });
     return beat * 4;
   },
 };
