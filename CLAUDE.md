@@ -492,7 +492,6 @@ when it stops, the other browser replays `last.shot` from `last.before`, a gap i
 Desktop: `fitFrame` sizes the frame to the table (no empty bands above/below). Pockets: the rail cut is 0.012 wider than the rim
 (`railTop`) because ExtrudeGeometry's bevel bulges out by bevelSize; the liner is black MeshBasic (no lit crescent).
 Still to do: Ahrefs check of names and slugs (in Chrome only, profiles Paul Ai / wojciech workspace; never the API), strategy guides.
-units ran out on launch day), strategy guides, online 1v1.
 
 ## Hopsketch (Guess the Drawing, Nov 2026)
 `src/games/hopsketch/`: 2–8 players take turns drawing a word while the others guess. `engine.ts` is shared with the
