@@ -4,17 +4,18 @@ import { alphabet, letters, normalizeKey } from "../wordguess/engine";
 import { baseKana } from "../shared/kana";
 
 /**
- * Hangman: guess the hidden word letter by letter before the chalk figure is finished.
+ * Hangman: guess the hidden word letter by letter before the figure on the gallows is finished.
  * Words are written in each language's own alphabet, as in Word Guess: es keeps Ñ, de keeps Ä Ö Ü
  * (ß is written SS), tr uses the 29 Turkish letters, and fr / pt drop their accents (É → E, Ç → C).
  */
 
 export type Level = "easy" | "medium" | "hard";
 
-/** Misses allowed: the last one sends the little chalk figure into the lake. */
-export const MISSES: Record<Level, number> = { easy: 8, medium: 7, hard: 6 };
-/** Strokes of the whole drawing: post, plank, head, body, two arms, two legs. */
-export const PARTS = 8;
+/**
+ * Misses allowed (approved mockup, 18 Nov 2026): Easy draws the gallows too (base, post, beam, rope, then the figure),
+ * Normal draws the six parts of the figure and the 7th miss ends it, Hard draws arms and legs in pairs. See Gallows.tsx.
+ */
+export const MISSES: Record<Level, number> = { easy: 10, medium: 7, hard: 5 };
 /** The Daily and the words the game picks at online tables are Medium. */
 export const DAILY_LEVEL: Level = "medium";
 export const RACE_LEVEL: Level = "medium";
@@ -78,11 +79,6 @@ export function missesOf(word: string, guessed: readonly string[]): number {
 
 export function isSolved(word: string, guessed: readonly string[]): boolean {
   return letters(word).every((ch) => guessed.includes(guessKey(ch)));
-}
-
-/** How many strokes of the drawing show: harder levels start with the post (and plank) already drawn. */
-export function strokesShown(misses: number, max: number): number {
-  return Math.max(0, Math.min(PARTS, PARTS - max + misses));
 }
 
 /** Stars by misses: none or one = 3, up to half the allowance = 2, more = 1. */

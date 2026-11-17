@@ -36,6 +36,36 @@ export type HmStrings = {
   };
   /** "Teach me": the letter to try and why, in one sentence. */
   lesson: (s: Suggestion, cat: string | null) => string;
+  /** The gallows look (18 Nov 2026): menu, panel, captions and end card. */
+  ui: {
+    tagline: string;
+    howHard: string;
+    levels: { easy: string; medium: string; hard: string };
+    missesN: (n: number) => string;
+    wordsFrom: string;
+    mixed: string;
+    play: string;
+    dailyCard: (n: number) => string;
+    dailySub: string;
+    newBadge: string;
+    twoTitle: string;
+    twoSub: string;
+    onlineTitle: string;
+    onlineSub: string;
+    notIn: string;
+    hint: (n: number) => string;
+    hintNone: string;
+    caption: (misses: number, left: number) => string;
+    runLine: (n: number, streak: number) => string;
+    saved: string;
+    found: string;
+    xp: string;
+    nextWord: string;
+    changeDiff: string;
+    menu: string;
+    full: string;
+    exitFull: string;
+  };
   /** Two players on one device. */
   two: {
     player: (n: number) => string;
@@ -85,7 +115,7 @@ export type HmStrings = {
 
 export const hmStrings: Record<Locale, HmStrings> = {
   en: {
-    help: "Guess the hidden word one letter at a time. Every miss adds a chalk stroke; when the little figure is finished, he tumbles into the lake. The category is your hint.",
+    help: "Guess the hidden word one letter at a time. Every miss draws one more part of the figure on the gallows: find the word before he is complete. The category is your hint.",
     category: "Category",
     freeWord: "A friend's word",
     misses: "Misses",
@@ -96,10 +126,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "in the word",
     keyMiss: "not in the word",
     keyboard: "Letters",
-    board: (left) => `Chalk drawing on a wooden board. ${left} ${left === 1 ? "miss" : "misses"} left.`,
+    board: (left) => `A wooden gallows on a hill at dusk. ${left} ${left === 1 ? "miss" : "misses"} left.`,
     wonTitles: ["Flawless!", "Well guessed!", "Phew, made it!"],
     wonBody: (m, max) => `You found the word with ${m} of ${max} misses.`,
-    lostTitle: "Splash!",
+    lostTitle: "Out of rope",
     lostBody: (w) => `It was ${w}.`,
     practice: "Practice",
     dailyDone: (h, m) => `Today's word is done! A new one arrives in ${h} h ${m} min.`,
@@ -109,8 +139,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `Yes! ${ch} is in there.`, (ch) => `${ch} fits.`, (ch) => `Nice one, ${ch} it is!`],
       hitMany: (ch, n) => `${ch} shows up ${n} times!`,
       miss: [(ch) => `No ${ch}. Keep going!`, (ch) => `${ch} isn't there. Try another!`, (ch) => `Hmm, no ${ch} this time.`],
-      last: "Careful! One more miss and he's going for a swim!",
-      splash: (w) => `Splash! It was ${w}.`,
+      last: "Careful! One more miss and he’s done for!",
+      splash: (w) => `Out of rope! It was ${w}.`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -120,6 +150,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `Try ${s.letter}: it's in ${s.have} of the ${s.fit} “${cat}” words that still fit.`
             : `Try ${s.letter}: it's in ${s.have} of the ${s.fit} words I know that still fit.`,
+    ui: {
+      tagline: "Guess the word before he’s fully drawn.",
+      howHard: "How hard",
+      levels: { easy: "Easy", medium: "Normal", hard: "Hard" },
+      missesN: (n) => `${n} misses`,
+      wordsFrom: "Words from",
+      mixed: "Mixed",
+      play: "Play",
+      dailyCard: (n) => `Daily word #${n}`,
+      dailySub: "Same word for everyone today. Keep your streak.",
+      newBadge: "New",
+      twoTitle: "2 players, one screen",
+      twoSub: "One of you picks a secret word, the other guesses.",
+      onlineTitle: "Play friends online",
+      onlineSub: "One sets a word, the others take turns guessing.",
+      notIn: "Not in it",
+      hint: (n) => `Hint · ${n} left`,
+      hintNone: "No hints left",
+      caption: (m, left) => (m === 0 ? "Pick a letter to start." : left === 1 ? "One guess left!" : `${m} wrong. ${left} guesses left.`),
+      runLine: (n, st) => `Word ${n} of the run · streak ${st}`,
+      saved: "You saved him",
+      found: "Found",
+      xp: "XP",
+      nextWord: "Next word",
+      changeDiff: "Change difficulty",
+      menu: "Menu",
+      full: "Full screen",
+      exitFull: "Exit full screen",
+    },
     two: {
       player: (n) => `Player ${n}`,
       setupTitle: (a, b) => `Player ${a}, type a secret word. Player ${b}, look away!`,
@@ -164,7 +223,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     },
   },
   es: {
-    help: "Adivina la palabra oculta letra a letra. Cada fallo añade un trazo de tiza; cuando el muñequito está completo, se cae al lago. La categoría es tu pista.",
+    help: "Adivina la palabra oculta letra a letra. Cada fallo dibuja una parte más del muñeco en la horca: encuentra la palabra antes de que esté completo. La categoría es tu pista.",
     category: "Categoría",
     freeWord: "La palabra de un amigo",
     misses: "Fallos",
@@ -175,10 +234,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "está en la palabra",
     keyMiss: "no está en la palabra",
     keyboard: "Letras",
-    board: (left) => `Dibujo de tiza en una pizarra de madera. ${left === 1 ? "Queda 1 fallo" : `Quedan ${left} fallos`}.`,
+    board: (left) => `Una horca de madera en una colina al atardecer. ${left === 1 ? "Queda 1 fallo" : `Quedan ${left} fallos`}.`,
     wonTitles: ["¡Perfecto!", "¡Bien adivinado!", "¡Uf, por poco!"],
     wonBody: (m, max) => `Encontraste la palabra con ${m} de ${max} fallos.`,
-    lostTitle: "¡Chapuzón!",
+    lostTitle: "Sin cuerda",
     lostBody: (w) => `Era ${w}.`,
     practice: "Práctica",
     dailyDone: (h, m) => `¡Palabra de hoy completada! La siguiente llega en ${h} h ${m} min.`,
@@ -188,8 +247,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `¡Sí! La ${ch} está.`, (ch) => `La ${ch} encaja.`, (ch) => `¡Bien, la ${ch}!`],
       hitMany: (ch, n) => `¡La ${ch} aparece ${n} veces!`,
       miss: [(ch) => `No hay ${ch}. ¡Sigue!`, (ch) => `La ${ch} no está. ¡Prueba otra!`, (ch) => `Mmm, esta vez no hay ${ch}.`],
-      last: "¡Cuidado! Un fallo más y se va al agua.",
-      splash: (w) => `¡Chapuzón! Era ${w}.`,
+      last: "¡Cuidado! Un fallo más y se acabó.",
+      splash: (w) => `¡Se acabó la cuerda! Era ${w}.`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -199,6 +258,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `Prueba la ${s.letter}: está en ${s.have} de las ${s.fit} palabras de «${cat}» que aún encajan.`
             : `Prueba la ${s.letter}: está en ${s.have} de las ${s.fit} palabras que conozco y que aún encajan.`,
+    ui: {
+      tagline: "Adivina la palabra antes de que el muñeco esté completo.",
+      howHard: "Dificultad",
+      levels: { easy: "Fácil", medium: "Normal", hard: "Difícil" },
+      missesN: (n) => `${n} fallos`,
+      wordsFrom: "Palabras de",
+      mixed: "Variado",
+      play: "Jugar",
+      dailyCard: (n) => `Palabra del día n.º ${n}`,
+      dailySub: "La misma palabra para todos hoy. Mantén tu racha.",
+      newBadge: "Nuevo",
+      twoTitle: "2 jugadores, una pantalla",
+      twoSub: "Uno elige una palabra secreta y el otro la adivina.",
+      onlineTitle: "Juega online con amigos",
+      onlineSub: "Uno elige la palabra y los demás adivinan por turnos.",
+      notIn: "No está",
+      hint: (n) => `Pista · quedan ${n}`,
+      hintNone: "No quedan pistas",
+      caption: (m, left) => (m === 0 ? "Elige una letra para empezar." : left === 1 ? "¡Te queda un intento!" : `${m} fallos. Te quedan ${left} intentos.`),
+      runLine: (n, st) => `Palabra ${n} de la tanda · racha ${st}`,
+      saved: "¡Lo salvaste!",
+      found: "Acertadas",
+      xp: "XP",
+      nextWord: "Siguiente palabra",
+      changeDiff: "Cambiar dificultad",
+      menu: "Menú",
+      full: "Pantalla completa",
+      exitFull: "Salir de pantalla completa",
+    },
     two: {
       player: (n) => `Jugador ${n}`,
       setupTitle: (a, b) => `Jugador ${a}, escribe una palabra secreta. Jugador ${b}, ¡no mires!`,
@@ -243,7 +331,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     },
   },
   pt: {
-    help: "Adivinhe a palavra escondida letra por letra. Cada erro acrescenta um traço de giz; quando o bonequinho fica completo, ele cai no lago. A categoria é a sua dica.",
+    help: "Adivinhe a palavra escondida letra por letra. Cada erro desenha mais uma parte do boneco na forca: descubra a palavra antes de ele ficar completo. A categoria é a sua dica.",
     category: "Categoria",
     freeWord: "A palavra de um amigo",
     misses: "Erros",
@@ -254,10 +342,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "está na palavra",
     keyMiss: "não está na palavra",
     keyboard: "Letras",
-    board: (left) => `Desenho de giz num quadro de madeira. ${left === 1 ? "Resta 1 erro" : `Restam ${left} erros`}.`,
+    board: (left) => `Uma forca de madeira num morro ao entardecer. ${left === 1 ? "Resta 1 erro" : `Restam ${left} erros`}.`,
     wonTitles: ["Perfeito!", "Bem adivinhado!", "Ufa, por pouco!"],
     wonBody: (m, max) => `Você descobriu a palavra com ${m} de ${max} erros.`,
-    lostTitle: "Tchibum!",
+    lostTitle: "Acabou a corda",
     lostBody: (w) => `Era ${w}.`,
     practice: "Treino",
     dailyDone: (h, m) => `Palavra de hoje concluída! A próxima chega em ${h} h ${m} min.`,
@@ -267,8 +355,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `Isso! Tem ${ch}.`, (ch) => `O ${ch} encaixa.`, (ch) => `Boa, ${ch}!`],
       hitMany: (ch, n) => `O ${ch} aparece ${n} vezes!`,
       miss: [(ch) => `Não tem ${ch}. Continue!`, (ch) => `O ${ch} não está. Tente outra!`, (ch) => `Hmm, desta vez não tem ${ch}.`],
-      last: "Cuidado! Mais um erro e ele vai para a água!",
-      splash: (w) => `Tchibum! Era ${w}.`,
+      last: "Cuidado! Mais um erro e acabou!",
+      splash: (w) => `Acabou a corda! Era ${w}.`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -278,6 +366,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `Tente o ${s.letter}: está em ${s.have} das ${s.fit} palavras de “${cat}” que ainda servem.`
             : `Tente o ${s.letter}: está em ${s.have} das ${s.fit} palavras que eu conheço e que ainda servem.`,
+    ui: {
+      tagline: "Adivinhe a palavra antes de o boneco ficar completo.",
+      howHard: "Dificuldade",
+      levels: { easy: "Fácil", medium: "Normal", hard: "Difícil" },
+      missesN: (n) => `${n} erros`,
+      wordsFrom: "Palavras de",
+      mixed: "Variadas",
+      play: "Jogar",
+      dailyCard: (n) => `Palavra do dia nº ${n}`,
+      dailySub: "A mesma palavra para todos hoje. Mantenha sua sequência.",
+      newBadge: "Nova",
+      twoTitle: "2 jogadores, uma tela",
+      twoSub: "Um escolhe uma palavra secreta e o outro adivinha.",
+      onlineTitle: "Jogue online com amigos",
+      onlineSub: "Um escolhe a palavra e os outros adivinham na vez.",
+      notIn: "Não tem",
+      hint: (n) => `Dica · resta ${n}`,
+      hintNone: "Sem dicas",
+      caption: (m, left) => (m === 0 ? "Escolha uma letra para começar." : left === 1 ? "Só mais uma chance!" : `${m} erros. Restam ${left} chances.`),
+      runLine: (n, st) => `Palavra ${n} da rodada · sequência ${st}`,
+      saved: "Você o salvou!",
+      found: "Acertos",
+      xp: "XP",
+      nextWord: "Próxima palavra",
+      changeDiff: "Mudar dificuldade",
+      menu: "Menu",
+      full: "Tela cheia",
+      exitFull: "Sair da tela cheia",
+    },
     two: {
       player: (n) => `Jogador ${n}`,
       setupTitle: (a, b) => `Jogador ${a}, digite uma palavra secreta. Jogador ${b}, não olhe!`,
@@ -322,7 +439,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     },
   },
   tr: {
-    help: "Gizli kelimeyi harf harf tahmin et. Her yanlış tahmin tebeşir çizimine bir çizgi ekler; küçük adam tamamlanınca göle düşer. Kategori senin ipucun.",
+    help: "Gizli kelimeyi harf harf tahmin et. Her yanlış tahmin darağacındaki adamın bir parçasını daha çizer: adam tamamlanmadan kelimeyi bul. Kategori senin ipucun.",
     category: "Kategori",
     freeWord: "Bir arkadaşın kelimesi",
     misses: "Hatalar",
@@ -333,10 +450,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "kelimede var",
     keyMiss: "kelimede yok",
     keyboard: "Harfler",
-    board: (left) => `Ahşap tahtada tebeşir çizimi. ${left} hata hakkı kaldı.`,
+    board: (left) => `Alacakaranlıkta tepede ahşap bir darağacı. ${left} hata hakkı kaldı.`,
     wonTitles: ["Kusursuz!", "Güzel tahmin!", "Oh be, son anda!"],
     wonBody: (m, max) => `Kelimeyi ${max} hata hakkından ${m} tanesini kullanarak buldun.`,
-    lostTitle: "Şap!",
+    lostTitle: "İp bitti",
     lostBody: (w) => `Kelime ${w} idi.`,
     practice: "Alıştırma",
     dailyDone: (h, m) => `Bugünün kelimesi tamam! Yenisi ${h} sa ${m} dk sonra geliyor.`,
@@ -346,8 +463,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `Evet! ${ch} var.`, (ch) => `${ch} tuttu.`, (ch) => `Güzel, ${ch} doğru!`],
       hitMany: (ch, n) => `${ch} tam ${n} kez geçiyor!`,
       miss: [(ch) => `${ch} yok. Devam!`, (ch) => `${ch} kelimede yok. Başka bir harf dene!`, (ch) => `Hmm, bu sefer ${ch} yok.`],
-      last: "Dikkat! Bir hata daha yaparsan adam suya düşecek!",
-      splash: (w) => `Şap! Kelime ${w} idi.`,
+      last: "Dikkat! Bir hata daha yaparsan oyun biter!",
+      splash: (w) => `İp bitti! Kelime ${w} idi.`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -357,6 +474,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `${s.letter} harfini dene: “${cat}” kategorisinde hâlâ uyan ${s.fit} kelimenin ${s.have} tanesinde var.`
             : `${s.letter} harfini dene: bildiğim ve hâlâ uyan ${s.fit} kelimenin ${s.have} tanesinde var.`,
+    ui: {
+      tagline: "Adam tamamlanmadan kelimeyi bul.",
+      howHard: "Zorluk",
+      levels: { easy: "Kolay", medium: "Normal", hard: "Zor" },
+      missesN: (n) => `${n} hata`,
+      wordsFrom: "Kelimeler",
+      mixed: "Karışık",
+      play: "Oyna",
+      dailyCard: (n) => `Günün kelimesi #${n}`,
+      dailySub: "Bugün herkese aynı kelime. Serini koru.",
+      newBadge: "Yeni",
+      twoTitle: "2 oyuncu, tek ekran",
+      twoSub: "Biri gizli bir kelime seçer, diğeri tahmin eder.",
+      onlineTitle: "Arkadaşlarla online oyna",
+      onlineSub: "Biri kelimeyi seçer, diğerleri sırayla tahmin eder.",
+      notIn: "Yok",
+      hint: (n) => `İpucu · ${n} kaldı`,
+      hintNone: "İpucu kalmadı",
+      caption: (m, left) => (m === 0 ? "Başlamak için bir harf seç." : left === 1 ? "Son hakkın!" : `${m} hata. ${left} hakkın kaldı.`),
+      runLine: (n, st) => `Seride ${n}. kelime · seri ${st}`,
+      saved: "Onu kurtardın!",
+      found: "Bulunan",
+      xp: "XP",
+      nextWord: "Sonraki kelime",
+      changeDiff: "Zorluğu değiştir",
+      menu: "Menü",
+      full: "Tam ekran",
+      exitFull: "Tam ekrandan çık",
+    },
     two: {
       player: (n) => `${n}. oyuncu`,
       setupTitle: (a, b) => `${a}. oyuncu, gizli bir kelime yaz. ${b}. oyuncu, bakma!`,
@@ -401,7 +547,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     },
   },
   fr: {
-    help: "Devinez le mot caché lettre par lettre. Chaque erreur ajoute un trait de craie ; quand le petit bonhomme est complet, il tombe dans le lac. La catégorie est votre indice.",
+    help: "Devinez le mot caché lettre par lettre. Chaque erreur dessine une partie de plus du bonhomme sur la potence : trouvez le mot avant qu’il soit complet. La catégorie est votre indice.",
     category: "Catégorie",
     freeWord: "Le mot d'un ami",
     misses: "Erreurs",
@@ -412,10 +558,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "dans le mot",
     keyMiss: "pas dans le mot",
     keyboard: "Lettres",
-    board: (left) => `Dessin à la craie sur un tableau en bois. ${left === 1 ? "Il reste 1 erreur" : `Il reste ${left} erreurs`}.`,
+    board: (left) => `Une potence en bois sur une colline au crépuscule. ${left === 1 ? "Il reste 1 erreur" : `Il reste ${left} erreurs`}.`,
     wonTitles: ["Sans faute !", "Bien deviné !", "Ouf, de justesse !"],
     wonBody: (m, max) => `Vous avez trouvé le mot avec ${m} erreur${m > 1 ? "s" : ""} sur ${max}.`,
-    lostTitle: "Plouf !",
+    lostTitle: "Pendu !",
     lostBody: (w) => `C'était ${w}.`,
     practice: "Entraînement",
     dailyDone: (h, m) => `Le mot du jour est fait ! Le prochain arrive dans ${h} h ${m} min.`,
@@ -425,8 +571,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `Oui ! Il y a un ${ch}.`, (ch) => `Le ${ch} y est.`, (ch) => `Bien vu, le ${ch} !`],
       hitMany: (ch, n) => `Le ${ch} apparaît ${n} fois !`,
       miss: [(ch) => `Pas de ${ch}. Continuez !`, (ch) => `Le ${ch} n'y est pas. Essayez-en une autre !`, (ch) => `Hmm, pas de ${ch} cette fois.`],
-      last: "Attention ! Encore une erreur et il fait plouf !",
-      splash: (w) => `Plouf ! C'était ${w}.`,
+      last: "Attention ! Encore une erreur et c’est fini !",
+      splash: (w) => `Pendu ! C’était ${w}.`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -436,6 +582,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `Essayez le ${s.letter} : il est dans ${s.have} des ${s.fit} mots de « ${cat} » encore possibles.`
             : `Essayez le ${s.letter} : il est dans ${s.have} des ${s.fit} mots que je connais encore possibles.`,
+    ui: {
+      tagline: "Trouvez le mot avant que le bonhomme soit complet.",
+      howHard: "Difficulté",
+      levels: { easy: "Facile", medium: "Normal", hard: "Difficile" },
+      missesN: (n) => `${n} erreurs`,
+      wordsFrom: "Mots de",
+      mixed: "Mélange",
+      play: "Jouer",
+      dailyCard: (n) => `Mot du jour n° ${n}`,
+      dailySub: "Le même mot pour tout le monde aujourd’hui. Gardez votre série.",
+      newBadge: "Nouveau",
+      twoTitle: "2 joueurs, un écran",
+      twoSub: "L’un choisit un mot secret, l’autre le devine.",
+      onlineTitle: "Jouer en ligne entre amis",
+      onlineSub: "L’un choisit le mot, les autres devinent chacun leur tour.",
+      notIn: "Absentes",
+      hint: (n) => `Indice · il en reste ${n}`,
+      hintNone: "Plus d’indice",
+      caption: (m, left) => (m === 0 ? "Choisissez une lettre pour commencer." : left === 1 ? "Plus qu’un essai !" : `${m} erreurs. Encore ${left} essais.`),
+      runLine: (n, st) => `Mot ${n} de la série · série ${st}`,
+      saved: "Vous l’avez sauvé !",
+      found: "Trouvées",
+      xp: "XP",
+      nextWord: "Mot suivant",
+      changeDiff: "Changer la difficulté",
+      menu: "Menu",
+      full: "Plein écran",
+      exitFull: "Quitter le plein écran",
+    },
     two: {
       player: (n) => `Joueur ${n}`,
       setupTitle: (a, b) => `Joueur ${a}, tapez un mot secret. Joueur ${b}, ne regardez pas !`,
@@ -480,7 +655,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     },
   },
   de: {
-    help: "Errate das versteckte Wort Buchstabe für Buchstabe. Jeder Fehler malt einen Kreidestrich dazu; ist das Männchen fertig, plumpst es in den See. Die Kategorie ist dein Tipp.",
+    help: "Errate das versteckte Wort Buchstabe für Buchstabe. Jeder Fehler zeichnet ein Teil mehr vom Männchen am Galgen: Finde das Wort, bevor es fertig ist. Die Kategorie ist dein Tipp.",
     category: "Kategorie",
     freeWord: "Das Wort eines Freundes",
     misses: "Fehler",
@@ -491,10 +666,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "im Wort",
     keyMiss: "nicht im Wort",
     keyboard: "Buchstaben",
-    board: (left) => `Kreidezeichnung auf einer Holztafel. Noch ${left} Fehler frei.`,
+    board: (left) => `Ein hölzerner Galgen auf einem Hügel in der Dämmerung. Noch ${left} Fehler frei.`,
     wonTitles: ["Fehlerlos!", "Gut geraten!", "Puh, knapp geschafft!"],
     wonBody: (m, max) => `Du hast das Wort mit ${m} von ${max} Fehlern gefunden.`,
-    lostTitle: "Platsch!",
+    lostTitle: "Am Galgen",
     lostBody: (w) => `Es war ${w}.`,
     practice: "Üben",
     dailyDone: (h, m) => `Das Wort des Tages ist geschafft! Das nächste kommt in ${h} Std. ${m} Min.`,
@@ -504,8 +679,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `Ja! ${ch} ist drin.`, (ch) => `${ch} passt.`, (ch) => `Gut so, ${ch}!`],
       hitMany: (ch, n) => `${ch} kommt ${n}-mal vor!`,
       miss: [(ch) => `Kein ${ch}. Weiter!`, (ch) => `${ch} ist nicht drin. Probier einen anderen!`, (ch) => `Hm, diesmal kein ${ch}.`],
-      last: "Vorsicht! Noch ein Fehler und es geht baden!",
-      splash: (w) => `Platsch! Es war ${w}.`,
+      last: "Vorsicht! Noch ein Fehler und es ist vorbei!",
+      splash: (w) => `Zu spät! Es war ${w}.`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -515,6 +690,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `Probier ${s.letter}: Er steckt in ${s.have} von ${s.fit} Wörtern aus „${cat}“, die noch passen.`
             : `Probier ${s.letter}: Er steckt in ${s.have} von ${s.fit} Wörtern, die ich kenne und die noch passen.`,
+    ui: {
+      tagline: "Errate das Wort, bevor das Männchen fertig ist.",
+      howHard: "Schwierigkeit",
+      levels: { easy: "Leicht", medium: "Normal", hard: "Schwer" },
+      missesN: (n) => `${n} Fehler`,
+      wordsFrom: "Wörter aus",
+      mixed: "Gemischt",
+      play: "Spielen",
+      dailyCard: (n) => `Wort des Tages Nr. ${n}`,
+      dailySub: "Heute für alle dasselbe Wort. Halte deine Serie.",
+      newBadge: "Neu",
+      twoTitle: "2 Spieler, ein Bildschirm",
+      twoSub: "Einer wählt ein geheimes Wort, der andere rät.",
+      onlineTitle: "Online mit Freunden",
+      onlineSub: "Einer wählt das Wort, die anderen raten reihum.",
+      notIn: "Nicht drin",
+      hint: (n) => `Tipp · noch ${n}`,
+      hintNone: "Keine Tipps mehr",
+      caption: (m, left) => (m === 0 ? "Wähle einen Buchstaben." : left === 1 ? "Nur noch ein Versuch!" : `${m} Fehler. Noch ${left} Versuche.`),
+      runLine: (n, st) => `Wort ${n} der Runde · Serie ${st}`,
+      saved: "Gerettet!",
+      found: "Gefunden",
+      xp: "XP",
+      nextWord: "Nächstes Wort",
+      changeDiff: "Schwierigkeit ändern",
+      menu: "Menü",
+      full: "Vollbild",
+      exitFull: "Vollbild beenden",
+    },
     two: {
       player: (n) => `Spieler ${n}`,
       setupTitle: (a, b) => `Spieler ${a}, schreib ein geheimes Wort. Spieler ${b}, nicht hinschauen!`,
@@ -559,7 +763,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     },
   },
   it: {
-    help: "Indovina la parola nascosta una lettera alla volta. Ogni errore aggiunge un tratto di gesso; quando il omino è completo, finisce dritto nel lago. La categoria è il tuo suggerimento.",
+    help: "Indovina la parola nascosta una lettera alla volta. Ogni errore disegna un pezzo in più dell’omino sulla forca: trova la parola prima che sia completo. La categoria è il tuo suggerimento.",
     category: "Categoria",
     freeWord: "La parola di un amico",
     misses: "Errori",
@@ -570,10 +774,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "nella parola",
     keyMiss: "non è nella parola",
     keyboard: "Lettere",
-    board: (left) => `Disegno col gesso su una lavagna di legno. ${left === 1 ? `Ti resta ${left} errore` : `Ti restano ${left} errori`}.`,
+    board: (left) => `Una forca di legno su una collina al tramonto. ${left === 1 ? `Ti resta ${left} errore` : `Ti restano ${left} errori`}.`,
     wonTitles: ["Perfetto!", "Ben indovinata!", "Uff, ce l’hai fatta!"],
     wonBody: (m, max) => `Hai trovato la parola con ${m} errori su ${max}.`,
-    lostTitle: "Splash!",
+    lostTitle: "Impiccato",
     lostBody: (w) => `Era ${w}.`,
     practice: "Allenamento",
     dailyDone: (h, m) => `La parola di oggi è fatta! Ne arriva una nuova tra ${h} h ${m} min.`,
@@ -583,8 +787,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `Sì! C’è la ${ch}.`, (ch) => `La ${ch} ci sta.`, (ch) => `Bel colpo, ${ch} è giusta!`],
       hitMany: (ch, n) => `La ${ch} compare ${n} volte!`,
       miss: [(ch) => `Niente ${ch}. Avanti così!`, (ch) => `La ${ch} non c’è. Prova un’altra!`, (ch) => `Mmh, stavolta niente ${ch}.`],
-      last: "Attenzione! Un altro errore e si fa un bel bagno!",
-      splash: (w) => `Splash! Era ${w}.`,
+      last: "Attenzione! Un altro errore ed è finita!",
+      splash: (w) => `Impiccato! Era ${w}.`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -594,6 +798,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `Prova la ${s.letter}: è presente in ${s.have} delle ${s.fit} parole di «${cat}» ancora possibili.`
             : `Prova la ${s.letter}: è presente in ${s.have} delle ${s.fit} parole che conosco e che ancora vanno bene.`,
+    ui: {
+      tagline: "Indovina la parola prima che l’omino sia completo.",
+      howHard: "Difficoltà",
+      levels: { easy: "Facile", medium: "Normale", hard: "Difficile" },
+      missesN: (n) => `${n} errori`,
+      wordsFrom: "Parole da",
+      mixed: "Misto",
+      play: "Gioca",
+      dailyCard: (n) => `Parola del giorno n. ${n}`,
+      dailySub: "La stessa parola per tutti oggi. Tieni viva la serie.",
+      newBadge: "Nuova",
+      twoTitle: "2 giocatori, uno schermo",
+      twoSub: "Uno sceglie una parola segreta, l’altro indovina.",
+      onlineTitle: "Gioca online con amici",
+      onlineSub: "Uno sceglie la parola, gli altri indovinano a turno.",
+      notIn: "Non c’è",
+      hint: (n) => `Aiuto · ne resta ${n}`,
+      hintNone: "Niente più aiuti",
+      caption: (m, left) => (m === 0 ? "Scegli una lettera per iniziare." : left === 1 ? "Ultimo tentativo!" : `${m} errori. Ti restano ${left} tentativi.`),
+      runLine: (n, st) => `Parola ${n} della serie · serie ${st}`,
+      saved: "L’hai salvato!",
+      found: "Trovate",
+      xp: "XP",
+      nextWord: "Parola successiva",
+      changeDiff: "Cambia difficoltà",
+      menu: "Menu",
+      full: "Schermo intero",
+      exitFull: "Esci da schermo intero",
+    },
     two: {
       player: (n) => `Giocatore ${n}`,
       setupTitle: (a, b) => `Giocatore ${a}, scrivi una parola segreta. Giocatore ${b}, non guardare!`,
@@ -638,7 +871,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     },
   },
   pl: {
-    help: "Zgadnij ukryte słowo, litera po literze. Każda pomyłka dodaje kreskę kredą; gdy ludzik jest gotowy, wpada do jeziora. Kategoria to twoja podpowiedź.",
+    help: "Zgadnij ukryte słowo, litera po literze. Każda pomyłka dorysowuje kolejną część ludzika na szubienicy: odgadnij słowo, zanim będzie gotowy. Kategoria to twoja podpowiedź.",
     category: "Kategoria",
     freeWord: "Słowo znajomego",
     misses: "Pomyłki",
@@ -649,10 +882,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "jest w słowie",
     keyMiss: "nie ma w słowie",
     keyboard: "Litery",
-    board: (left) => `Rysunek kredą na drewnianej tablicy. Pozostało pomyłek: ${left}.`,
+    board: (left) => `Drewniana szubienica na wzgórzu o zmierzchu. Pozostało pomyłek: ${left}.`,
     wonTitles: ["Bezbłędnie!", "Dobrze zgadnięte!", "Uff, udało się!"],
     wonBody: (m, max) => `Słowo odgadnięte! Pomyłki: ${m} z ${max}.`,
-    lostTitle: "Plusk!",
+    lostTitle: "Wisielec",
     lostBody: (w) => `Szukane słowo: ${w}.`,
     practice: "Trening",
     dailyDone: (h, m) => `Dzisiejsze słowo zaliczone! Nowe za ${h} h ${m} min.`,
@@ -662,8 +895,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `Tak! ${ch} jest w słowie.`, (ch) => `${ch} pasuje.`, (ch) => `Dobry strzał, ${ch}!`],
       hitMany: (ch, n) => `${ch} pojawia się tu ${n}×!`,
       miss: [(ch) => `Nie ma ${ch}. Dalej!`, (ch) => `${ch} tu nie ma. Spróbuj innej!`, (ch) => `Hmm, tym razem bez ${ch}.`],
-      last: "Uwaga! Jeszcze jedna pomyłka i idzie na kąpiel!",
-      splash: (w) => `Plusk! Szukane słowo: ${w}.`,
+      last: "Uwaga! Jeszcze jedna pomyłka i po nim!",
+      splash: (w) => `Za późno! Szukane słowo: ${w}.`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -673,6 +906,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `Spróbuj ${s.letter}: jest w ${s.have} z ${s.fit} pasujących słów z kategorii „${cat}”.`
             : `Spróbuj ${s.letter}: jest w ${s.have} z ${s.fit} pasujących słów, które znam.`,
+    ui: {
+      tagline: "Odgadnij słowo, zanim ludzik będzie gotowy.",
+      howHard: "Poziom",
+      levels: { easy: "Łatwy", medium: "Normalny", hard: "Trudny" },
+      missesN: (n) => `pomyłek: ${n}`,
+      wordsFrom: "Słowa z",
+      mixed: "Mieszane",
+      play: "Graj",
+      dailyCard: (n) => `Słowo dnia nr ${n}`,
+      dailySub: "Dziś to samo słowo dla wszystkich. Utrzymaj serię.",
+      newBadge: "Nowe",
+      twoTitle: "2 graczy, jeden ekran",
+      twoSub: "Jeden wybiera tajne słowo, drugi zgaduje.",
+      onlineTitle: "Graj online ze znajomymi",
+      onlineSub: "Jedna osoba wybiera słowo, reszta zgaduje po kolei.",
+      notIn: "Nie ma",
+      hint: (n) => `Podpowiedź · zostało ${n}`,
+      hintNone: "Brak podpowiedzi",
+      caption: (m, left) => (m === 0 ? "Wybierz literę, aby zacząć." : left === 1 ? "Ostatnia szansa!" : `Pomyłki: ${m}. Zostało prób: ${left}.`),
+      runLine: (n, st) => `Słowo ${n} w serii · seria ${st}`,
+      saved: "Uratowany!",
+      found: "Trafione",
+      xp: "XP",
+      nextWord: "Następne słowo",
+      changeDiff: "Zmień poziom",
+      menu: "Menu",
+      full: "Pełny ekran",
+      exitFull: "Zamknij pełny ekran",
+    },
     two: {
       player: (n) => `Gracz ${n}`,
       setupTitle: (a, b) => `Gracz ${a}, wpisz tajne słowo. Gracz ${b}, odwróć wzrok!`,
@@ -717,7 +979,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     },
   },
   nl: {
-    help: "Raad het verborgen woord letter voor letter. Elke fout voegt een krijtstreepje toe; als het mannetje af is, tuimelt hij in het meer. De categorie is je hint.",
+    help: "Raad het verborgen woord letter voor letter. Elke fout tekent een stukje meer van het mannetje aan de galg: vind het woord voordat hij af is. De categorie is je hint.",
     category: "Categorie",
     freeWord: "Woord van een vriend",
     misses: "Fouten",
@@ -728,10 +990,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "zit in het woord",
     keyMiss: "zit niet in het woord",
     keyboard: "Letters",
-    board: (left) => `Krijttekening op een houten bord. Nog ${left} ${left === 1 ? "fout" : "fouten"} over.`,
+    board: (left) => `Een houten galg op een heuvel in de schemering. Nog ${left} ${left === 1 ? "fout" : "fouten"} over.`,
     wonTitles: ["Foutloos!", "Goed geraden!", "Pfoe, gelukt!"],
     wonBody: (m, max) => `Je hebt het woord geraden met ${m} van de ${max} fouten.`,
-    lostTitle: "Plons!",
+    lostTitle: "Opgehangen",
     lostBody: (w) => `Het was ${w}.`,
     practice: "Oefenen",
     dailyDone: (h, m) => `Het woord van vandaag zit erop! Een nieuw woord volgt over ${h} u ${m} min.`,
@@ -741,8 +1003,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `Ja! ${ch} zit erin.`, (ch) => `${ch} past.`, (ch) => `Mooi, ${ch} is het!`],
       hitMany: (ch, n) => `${ch} komt ${n} keer voor!`,
       miss: [(ch) => `Geen ${ch}. Ga door!`, (ch) => `${ch} zit er niet in. Probeer een andere!`, (ch) => `Hm, deze keer geen ${ch}.`],
-      last: "Pas op! Nog één fout en hij gaat zwemmen!",
-      splash: (w) => `Plons! Het was ${w}.`,
+      last: "Pas op! Nog één fout en het is voorbij!",
+      splash: (w) => `Te laat! Het was ${w}.`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -752,6 +1014,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `Probeer ${s.letter}: die zit in ${s.have} van de ${s.fit} “${cat}”-woorden die nog passen.`
             : `Probeer ${s.letter}: die zit in ${s.have} van de ${s.fit} woorden die ik ken en die nog passen.`,
+    ui: {
+      tagline: "Raad het woord voordat het mannetje af is.",
+      howHard: "Moeilijkheid",
+      levels: { easy: "Makkelijk", medium: "Normaal", hard: "Moeilijk" },
+      missesN: (n) => `${n} fouten`,
+      wordsFrom: "Woorden uit",
+      mixed: "Gemengd",
+      play: "Spelen",
+      dailyCard: (n) => `Woord van de dag #${n}`,
+      dailySub: "Vandaag voor iedereen hetzelfde woord. Hou je reeks vast.",
+      newBadge: "Nieuw",
+      twoTitle: "2 spelers, één scherm",
+      twoSub: "De een kiest een geheim woord, de ander raadt.",
+      onlineTitle: "Online met vrienden",
+      onlineSub: "Eén kiest het woord, de anderen raden om de beurt.",
+      notIn: "Zit er niet in",
+      hint: (n) => `Hint · nog ${n}`,
+      hintNone: "Geen hints meer",
+      caption: (m, left) => (m === 0 ? "Kies een letter om te beginnen." : left === 1 ? "Nog één poging!" : `${m} fout. Nog ${left} pogingen.`),
+      runLine: (n, st) => `Woord ${n} van de reeks · reeks ${st}`,
+      saved: "Je hebt hem gered!",
+      found: "Gevonden",
+      xp: "XP",
+      nextWord: "Volgend woord",
+      changeDiff: "Moeilijkheid wijzigen",
+      menu: "Menu",
+      full: "Volledig scherm",
+      exitFull: "Volledig scherm sluiten",
+    },
     two: {
       player: (n) => `Speler ${n}`,
       setupTitle: (a, b) => `Speler ${a}, typ een geheim woord. Speler ${b}, kijk weg!`,
@@ -796,7 +1087,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     },
   },
   sv: {
-    help: "Gissa det dolda ordet en bokstav i taget. Varje fel ger ett kritstreck, och när gubben är färdigritad ramlar han i sjön. Kategorin är din ledtråd.",
+    help: "Gissa det dolda ordet en bokstav i taget. Varje fel ritar en del till av gubben i galgen: hitta ordet innan han är färdig. Kategorin är din ledtråd.",
     category: "Kategori",
     freeWord: "En väns ord",
     misses: "Fel",
@@ -807,10 +1098,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "finns i ordet",
     keyMiss: "finns inte i ordet",
     keyboard: "Bokstäver",
-    board: (left) => `Kritteckning på en trätavla. ${left} fel kvar.`,
+    board: (left) => `En galge av trä på en kulle i skymningen. ${left} fel kvar.`,
     wonTitles: ["Felfritt!", "Bra gissat!", "Puh, det gick!"],
     wonBody: (m, max) => `Du hittade ordet med ${m} av ${max} fel.`,
-    lostTitle: "Plask!",
+    lostTitle: "Hängd",
     lostBody: (w) => `Ordet var ${w}.`,
     practice: "Träning",
     dailyDone: (h, m) => `Dagens ord är klart! Ett nytt kommer om ${h} h ${m} min.`,
@@ -820,8 +1111,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `Ja! ${ch} finns med.`, (ch) => `${ch} passar.`, (ch) => `Bra där, ${ch} stämmer!`],
       hitMany: (ch, n) => `${ch} finns ${n} gånger!`,
       miss: [(ch) => `Ingen ${ch}. Fortsätt!`, (ch) => `${ch} finns inte. Prova en annan!`, (ch) => `Hmm, ingen ${ch} den här gången.`],
-      last: "Se upp! Ett fel till och han ramlar i sjön!",
-      splash: (w) => `Plask! Ordet var ${w}.`,
+      last: "Se upp! Ett fel till och det är kört!",
+      splash: (w) => `För sent! Ordet var ${w}.`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -831,6 +1122,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `Prova ${s.letter}: den finns i ${s.have} av de ${s.fit} ord i ”${cat}” som fortfarande passar.`
             : `Prova ${s.letter}: den finns i ${s.have} av de ${s.fit} ord jag känner till som fortfarande passar.`,
+    ui: {
+      tagline: "Gissa ordet innan gubben är färdigritad.",
+      howHard: "Svårighet",
+      levels: { easy: "Lätt", medium: "Normal", hard: "Svår" },
+      missesN: (n) => `${n} fel`,
+      wordsFrom: "Ord från",
+      mixed: "Blandat",
+      play: "Spela",
+      dailyCard: (n) => `Dagens ord nr ${n}`,
+      dailySub: "Samma ord för alla i dag. Håll din svit.",
+      newBadge: "Ny",
+      twoTitle: "2 spelare, en skärm",
+      twoSub: "En väljer ett hemligt ord, den andra gissar.",
+      onlineTitle: "Spela online med vänner",
+      onlineSub: "En väljer ordet, de andra gissar i tur och ordning.",
+      notIn: "Finns inte",
+      hint: (n) => `Ledtråd · ${n} kvar`,
+      hintNone: "Inga ledtrådar kvar",
+      caption: (m, left) => (m === 0 ? "Välj en bokstav för att börja." : left === 1 ? "Ett försök kvar!" : `${m} fel. ${left} försök kvar.`),
+      runLine: (n, st) => `Ord ${n} i omgången · svit ${st}`,
+      saved: "Du räddade honom!",
+      found: "Hittade",
+      xp: "XP",
+      nextWord: "Nästa ord",
+      changeDiff: "Byt svårighet",
+      menu: "Meny",
+      full: "Helskärm",
+      exitFull: "Avsluta helskärm",
+    },
     two: {
       player: (n) => `Spelare ${n}`,
       setupTitle: (a, b) => `Spelare ${a}, skriv ett hemligt ord. Spelare ${b}, titta bort!`,
@@ -875,7 +1195,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     },
   },
   ja: {
-    help: "かくれた言葉を1文字ずつ当てていきましょう。ミスするたびにチョークの線が増え、人形が完成すると湖にドボン！カテゴリがヒントです。",
+    help: "かくれた言葉を1文字ずつ当てていきましょう。ミスするたびに、絞首台の人形が1パーツずつ描かれます。完成する前に言葉を当てましょう。カテゴリがヒントです。",
     category: "カテゴリ",
     freeWord: "友だちの言葉",
     misses: "ミス",
@@ -886,10 +1206,10 @@ export const hmStrings: Record<Locale, HmStrings> = {
     keyHit: "言葉に含まれる",
     keyMiss: "言葉に含まれない",
     keyboard: "文字",
-    board: (left) => `木の板にチョークで描いた絵。残りミスは${left}回です。`,
+    board: (left) => `夕暮れの丘に立つ木の絞首台。残りミスは${left}回です。`,
     wonTitles: ["完璧！", "お見事！", "ふう、セーフ！"],
     wonBody: (m, max) => `${max}回中${m}回のミスで言葉を当てました。`,
-    lostTitle: "ざぶん！",
+    lostTitle: "ロープ切れ",
     lostBody: (w) => `答えは「${w}」でした。`,
     practice: "練習",
     dailyDone: (h, m) => `今日の言葉はクリア！次の言葉は${h}時間${m}分後に登場します。`,
@@ -899,8 +1219,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       hit: [(ch) => `当たり！「${ch}」が入っています。`, (ch) => `「${ch}」はぴったり！`, (ch) => `いいね、「${ch}」です！`],
       hitMany: (ch, n) => `「${ch}」が${n}個あります！`,
       miss: [(ch) => `「${ch}」はありません。続けましょう！`, (ch) => `「${ch}」は入っていません。ほかの文字を選んでね！`, (ch) => `うーん、今回は「${ch}」なしです。`],
-      last: "気をつけて！あと1回ミスすると湖にドボン！",
-      splash: (w) => `ざぶん！答えは「${w}」でした。`,
+      last: "気をつけて！あと1回ミスすると終わりです！",
+      splash: (w) => `時間切れ！答えは「${w}」でした。`,
     },
     lesson: (s, cat) =>
       s.from === "freq"
@@ -910,6 +1230,35 @@ export const hmStrings: Record<Locale, HmStrings> = {
           : s.from === "cat" && cat
             ? `「${s.letter}」を試してみましょう。まだ当てはまる「${cat}」の言葉${s.fit}個のうち${s.have}個に入っています。`
             : `「${s.letter}」を試してみましょう。まだ当てはまる言葉${s.fit}個のうち${s.have}個に入っています。`,
+    ui: {
+      tagline: "人形が完成する前に言葉を当てましょう。",
+      howHard: "むずかしさ",
+      levels: { easy: "やさしい", medium: "ふつう", hard: "むずかしい" },
+      missesN: (n) => `ミス${n}回まで`,
+      wordsFrom: "カテゴリ",
+      mixed: "ミックス",
+      play: "プレイ",
+      dailyCard: (n) => `今日の言葉 #${n}`,
+      dailySub: "今日はみんな同じ言葉です。連続記録をのばしましょう。",
+      newBadge: "NEW",
+      twoTitle: "2人で1画面",
+      twoSub: "1人が秘密の言葉を決めて、もう1人が当てます。",
+      onlineTitle: "友だちとオンライン",
+      onlineSub: "1人が言葉を決めて、ほかの人が順番に当てます。",
+      notIn: "ハズレ",
+      hint: (n) => `ヒント · のこり${n}`,
+      hintNone: "ヒントはもうありません",
+      caption: (m, left) => (m === 0 ? "文字を選んでスタート。" : left === 1 ? "あと1回です！" : `ミス${m}回。のこり${left}回です。`),
+      runLine: (n, st) => `${n}問目 · 連続${st}`,
+      saved: "助かりました！",
+      found: "正解",
+      xp: "XP",
+      nextWord: "次の言葉",
+      changeDiff: "むずかしさを変える",
+      menu: "メニュー",
+      full: "全画面",
+      exitFull: "全画面を終了",
+    },
     two: {
       player: (n) => `プレイヤー${n}`,
       setupTitle: (a, b) => `プレイヤー${a}は、ひみつの言葉を入力してください。プレイヤー${b}は見ないでくださいね！`,

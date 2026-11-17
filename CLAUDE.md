@@ -37,6 +37,22 @@ Word lists: `scripts/japanese/words.py` (wordfreq + UniDic readings, LDNOOBW and
 xmasBank/valBank. Hopsketch and Flag/Map Quiz typing compare katakana as hiragana (`norm`). Map Quiz has the Japan pack
 `jp-prefectures` (都道府県クイズ, variant page /ja/games/todofuken-quiz/; Okinawa in a box at the bottom right).
 
+## Hangman: gallows look (18 Nov 2026)
+`src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"
+(https://claude.ai/artifact/NrKLLVaEH2PALcnC5HgH1Y): its own standing like Gomoku/Pool (GameShell `edge noCoach hideModes stats={null}
+hopInside noAudio noMusic endSkin`), no music at all (GameShell's new `noMusic` prop never asks for the lake music; own sound button only).
+`Gallows.tsx` = the SVG scene (gallows on a hill at dusk, moon, stars, lantern, crow): every miss draws a part (`stagesFor(max)`: Easy 10 =
+base, post, beam, rope, then the figure; Normal 7 = six parts, the 7th miss ends it; Hard 5 = arms and legs in pairs), parts still to come
+are dashed outlines; lost = X eyes + cawing crow, won = the rope snaps and the figure cheers. `MISSES` are now 10/7/5 (online tables keep 7).
+Screens: menu first (How hard Easy/Normal/Hard, Words from = Mixed + the 7 biggest categories, saved in `gl-hm-menu-<locale>`; Play; cards
+Daily word / 2 players / online), so new players never land in the Daily; a `#daily` link, `?table=` or a Together `?play=` link skips it.
+Playing: scene left, panel right (category, parchment tiles, "Not in it", one Hint a round that turns over a letter and costs like Teach
+me, the keyboard); narrow frames stack with the knots in the scene's corner. The mode pill goes back to the menu. End card: "You saved him" /
+"Out of rope", the word with its meaning (`meanings/<locale>.json`, ~300 theme words per language, written for GameLake; everyday
+words show their category instead), Next word, Change difficulty. Fonts Rye + Lilita One self-hosted (`/fonts/hangman.css`).
+Cover `hangman` in covers.js is the gallows scene. Test: `/home/claude/tests/hm/play.py` (desktop + phone, a loss, a win with the hint,
+Daily, 2 players; checks fast typing loses no letters).
+
 ## Gomoku (五目並べ, 17 Nov 2026)
 `src/games/gomoku/` (id `gomoku`, /games/gomoku/; nl vijf-op-een-rij, sv luffarschack, ja gomoku-narabe; Ahrefs JP 五目並べ 14K KD 4,
 US gomoku 8.5K, five in a row 2.1K KD 0; SE/TR/BR not checked yet: Ahrefs credits ran out). Freestyle rules: 15×15, five OR MORE wins,

@@ -674,12 +674,12 @@ const pt: GuideSet = {
     },
     hangman: {
       intro:
-        "Jogue o Jogo da Forca grátis online: adivinhe a palavra escondida letra por letra antes que o desenho de giz fique completo. Cada palavra vem com uma categoria como dica, como Frutas ou Aves. No Fácil você tem 8 erros, no Médio 7 e no Difícil 6, com uma palavra do dia nova todo dia, 2 jogadores no mesmo aparelho e mesas online para 2 a 6 amigos.",
+        "Jogue o Jogo da Forca grátis online: adivinhe a palavra escondida letra por letra antes que o boneco da forca fique completo. Cada palavra vem com uma categoria como dica, como Frutas ou Aves. No Fácil você tem 10 erros, no Normal 7 e no Difícil 5, com uma palavra do dia nova todo dia, 2 jogadores no mesmo aparelho e mesas online para 2 a 6 amigos.",
       howTo: [
-        "Embaixo do quadro há uma palavra escondida, com um espaço para cada letra. A categoria acima diz que tipo de palavra é.",
+        "Ao lado da forca há uma palavra escondida, com uma peça para cada letra. A categoria acima diz que tipo de palavra é.",
         "Toque numa letra do teclado ou digite. Se ela estiver na palavra, aparece em todos os espaços onde está.",
-        "Se não estiver, um traço de giz é acrescentado: o poste, o trampolim e depois a cabeça, o corpo, os braços e as pernas do boneco.",
-        "Descubra a palavra inteira antes de os erros acabarem. No último erro, o boneco cai do trampolim no lago: tchibum!",
+        "Se não estiver, mais uma parte é desenhada: a cabeça, o corpo, os braços e as pernas do boneco (no Fácil a forca é montada primeiro).",
+        "Descubra a palavra inteira antes de os erros acabarem. Uma dica por rodada revela uma letra, e os contornos tracejados mostram quantas chances restam.",
         "Menos erros valem mais estrelas. A palavra do dia é a mesma para todos naquele dia; com 2 jogadores, um digita uma palavra secreta e o outro adivinha.",
       ],
       tips: [
@@ -691,7 +691,7 @@ const pt: GuideSet = {
       faq: [
         ["Como se joga o jogo da forca?", "Um jogador pensa numa palavra e marca um espaço para cada letra; o outro vai chutando letras. Uma letra certa preenche os seus espaços e uma errada acrescenta um traço ao desenho. Vence quem descobrir a palavra antes de o desenho ficar completo."],
         ["Qual a melhor letra para começar?", "As vogais: A, E e O são as letras mais frequentes em português. Elas mostram rápido o formato da palavra."],
-        ["Quantos erros eu tenho?", "Aqui você tem 8 erros no Fácil, 7 no Médio e na palavra do dia, e 6 no Difícil. Os níveis mais difíceis começam com o poste já desenhado."],
+        ["Quantos erros eu tenho?", "Aqui você tem 10 erros no Fácil (a forca também é desenhada), 7 no Normal e na palavra do dia, e 5 no Difícil, em que braços e pernas vêm aos pares."],
         ["Posso jogar a forca com um amigo?", "Sim. Escolha 2 jogadores para se revezarem digitando palavras secretas no mesmo aparelho, ou Online e depois Jogar com um amigo para jogar com 2 a 6 pessoas: uma digita uma palavra secreta, as outras revezam tentando letras e a vez de escolher a palavra passa para a próxima pessoa a cada rodada."],
       ],
     },

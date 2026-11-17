@@ -674,12 +674,12 @@ const de: GuideSet = {
     },
     hangman: {
       intro:
-        "Spiel Galgenmännchen kostenlos online: Errate das versteckte Wort Buchstabe für Buchstabe, bevor die Kreidezeichnung fertig ist. Jedes Wort kommt mit einer Kategorie als Tipp, etwa Obst oder Vögel. Leicht erlaubt 8 Fehler, Mittel 7 und Schwer 6, dazu jeden Tag ein neues Wort des Tages, ein Modus zu zweit auf einem Gerät und Online-Tische für 2 bis 6 Freunde.",
+        "Spiel Galgenmännchen kostenlos online: Errate das versteckte Wort Buchstabe für Buchstabe, bevor das Männchen am Galgen fertig ist. Jedes Wort kommt mit einer Kategorie als Tipp, etwa Obst oder Vögel. Leicht erlaubt 10 Fehler, Normal 7 und Schwer 5, dazu jeden Tag ein neues Wort des Tages, ein Modus zu zweit auf einem Gerät und Online-Tische für 2 bis 6 Freunde.",
       howTo: [
-        "Unter der Tafel wartet ein verstecktes Wort, ein Feld pro Buchstabe. Die Kategorie darüber verrät, was für ein Wort es ist.",
+        "Neben dem Galgen wartet ein verstecktes Wort, ein Feld pro Buchstabe. Die Kategorie darüber verrät, was für ein Wort es ist.",
         "Tippe einen Buchstaben auf der Tastatur an oder schreib ihn. Steckt er im Wort, erscheint er in jedem Feld, an das er gehört.",
-        "Wenn nicht, kommt ein Kreidestrich dazu: der Pfosten, das Sprungbrett, dann Kopf, Körper, Arme und Beine des Männchens.",
-        "Finde das ganze Wort, bevor deine Fehler aufgebraucht sind. Beim letzten Fehler kippt das Männchen vom Brett in den See: Platsch!",
+        "Wenn nicht, wird ein Teil mehr gezeichnet: Kopf, Körper, Arme und Beine des Männchens am Galgen (auf Leicht wird zuerst der Galgen gebaut).",
+        "Finde das ganze Wort, bevor deine Fehler aufgebraucht sind. Ein Tipp pro Runde deckt einen Buchstaben auf, und die gestrichelten Umrisse zeigen, wie viele Versuche bleiben.",
         "Weniger Fehler bringen mehr Sterne. Das Wort des Tages ist an dem Tag für alle gleich; zu zweit schreibt einer ein geheimes Wort, und der andere rät.",
       ],
       tips: [
@@ -691,7 +691,7 @@ const de: GuideSet = {
       faq: [
         ["Wie spielt man Galgenmännchen?", "Ein Spieler denkt sich ein Wort aus und malt für jeden Buchstaben einen Strich; der andere rät Buchstaben. Ein richtiger Buchstabe füllt seine Felder, ein falscher malt einen Strich an die Zeichnung. Wer das Wort findet, bevor die Zeichnung fertig ist, gewinnt."],
         ["Mit welchem Buchstaben fängt man am besten an?", "Mit E, dem häufigsten Buchstaben im Deutschen, danach N, I, S und R. Vokale zeigen am schnellsten die Form des Worts."],
-        ["Wie viele Fehler habe ich?", "Hier sind es 8 Fehler auf Leicht, 7 auf Mittel und beim Wort des Tages und 6 auf Schwer. Die schweren Stufen beginnen mit dem schon gemalten Pfosten."],
+        ["Wie viele Fehler habe ich?", "Hier sind es 10 Fehler auf Leicht (auch der Galgen wird gezeichnet), 7 auf Normal und beim Wort des Tages und 5 auf Schwer, wo Arme und Beine paarweise kommen."],
         ["Kann ich Galgenmännchen mit Freunden spielen?", "Ja. Wähle 2 Spieler, um euch auf einem Gerät mit geheimen Wörtern abzuwechseln, oder Online und dann Mit Freund spielen für 2 bis 6 Personen: Eine Person schreibt ein geheimes Wort, die anderen raten abwechselnd Buchstaben, und das Wortwählen geht jede Runde an die nächste Person weiter."],
       ],
     },

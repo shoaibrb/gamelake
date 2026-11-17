@@ -109,7 +109,7 @@ type Props = {
   hideModes?: boolean;
   /** The game has its own sound and music switches: none under the game. */
   noAudio?: boolean;
-  /** No background music at all for this game (Gomoku: Shoaib, 18 Nov 2026). */
+  /** No background music at all for this game (Gomoku, Hangman: Shoaib, 18 Nov 2026): the lake music is never asked for. */
   noMusic?: boolean;
   /**
    * The game draws Hops itself (`<HopChip />` in its HUD): no Hops line above the frame, and the top row only shows in
@@ -155,6 +155,7 @@ const MIN_FIT = 0.6;
 
 export function GameShell(p: Props) {
   const t = chrome(p.locale);
+  const noMusic = !!p.noMusic;
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
   useAudioSync(setMutedState, setMusicState);
@@ -166,14 +167,12 @@ export function GameShell(p: Props) {
     setPhone(mq.matches);
     const on = () => setPhone(mq.matches);
     mq.addEventListener("change", on);
-    if (!p.noMusic) requestMusic();
+    if (!noMusic) requestMusic();
     return () => {
       mq.removeEventListener("change", on);
-      releaseMusic();
+      if (!noMusic) releaseMusic();
     };
-    // once per mount: whether a game has music never changes while it is open
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [noMusic]);
 
   // achievements unlocked this round, shown as chips on the end card
   const [roundAch, setRoundAch] = useState<string[]>([]);

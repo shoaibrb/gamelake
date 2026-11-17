@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dipende da quanto è dettagliato il disegno. La figura classica ammette **6 errori** (testa, corpo, due braccia, due gambe); se aggiungi anche la forca (base, palo, trave, corda) diventano 10. In [Impiccato di GameLake](/it/giochi/impiccato/) hai **8 errori a Facile, 7 a Medio e 6 a Difficile**.",
+          text: "Dipende da quanto è dettagliato il disegno. La figura classica ammette **6 errori** (testa, corpo, due braccia, due gambe); se aggiungi anche la forca (base, palo, trave, corda) diventano 10. In [Impiccato di GameLake](/it/giochi/impiccato/) hai **10 errori a Facile, 7 a Normale e 5 a Difficile**.",
         },
       ],
     },
@@ -99,7 +99,7 @@ const article: TranslatedArticle = {
   ],
   faq: [
     ["Come si gioca a Impiccato?", "Un giocatore sceglie una parola segreta e disegna un trattino per ogni lettera. L'altro prova le lettere: quelle giuste riempiono i trattini, quelle sbagliate aggiungono una parte al disegno dell'impiccato. Devi trovare la parola prima che il disegno sia completo."],
-    ["Quanti tentativi hai a Impiccato?", "Di solito 6 errori per testa, corpo, due braccia e due gambe, o di più se disegni anche la forca. GameLake ne dà 8 a Facile, 7 a Medio e 6 a Difficile. Le lettere giuste non contano mai come errori."],
+    ["Quanti tentativi hai a Impiccato?", "Di solito 6 errori per testa, corpo, due braccia e due gambe, o di più se disegni anche la forca. GameLake ne dà 10 a Facile, 7 a Normale e 5 a Difficile. Le lettere giuste non contano mai come errori."],
     ["Qual è la migliore prima lettera a Impiccato?", "La E, una delle lettere più frequenti in italiano. Poi prova A, I, O e le consonanti R, N, T, S e L."],
     ["Qual è la parola più difficile a Impiccato?", "Le parole corte con lettere rare, come ZAINO, QUIZ, WHISKY o ZEBRA. Guarda il nostro elenco di parole difficili per Impiccato."],
     ["Si può tentare la parola intera a Impiccato?", "Sì, in qualsiasi momento. Quasi tutti contano una parola sbagliata come un errore."],

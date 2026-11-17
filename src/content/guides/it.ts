@@ -673,12 +673,12 @@ const it: GuideSet = {
     },
     hangman: {
       intro:
-        "Gioca a impiccato online gratis: indovina la parola nascosta una lettera alla volta, prima che il omino di gesso sia completo. Ogni parola ha una categoria come indizio, per esempio Frutta o Uccelli. Facile ti dà 8 errori, Medio 7 e Difficile 6, con una nuova parola del giorno ogni giorno, 2 giocatori sullo stesso dispositivo e tavoli online da 2 a 6 amici.",
+        "Gioca a impiccato online gratis: indovina la parola nascosta una lettera alla volta, prima che l’omino sulla forca sia completo. Ogni parola ha una categoria come indizio, per esempio Frutta o Uccelli. Facile ti dà 10 errori, Normale 7 e Difficile 5, con una nuova parola del giorno ogni giorno, 2 giocatori sullo stesso dispositivo e tavoli online da 2 a 6 amici.",
       howTo: [
-        "Sotto la lavagna ti aspetta una parola nascosta, con una casella per ogni lettera. La categoria sopra ti dice che tipo di parola è.",
+        "Accanto alla forca ti aspetta una parola nascosta, con una tessera per ogni lettera. La categoria sopra ti dice che tipo di parola è.",
         "Tocca una lettera sulla tastiera oppure scrivila. Se è nella parola, compare in ogni casella in cui si trova.",
-        "Se non c’è, si aggiunge un tratto di gesso: il palo, l’asse, poi la testa dell’omino, il corpo, le braccia e le gambe.",
-        "Trova tutta la parola prima di finire gli errori. All’ultimo errore l’omino cade dall’asse nel lago, splash!",
+        "Se non c’è, si disegna un pezzo in più: la testa, il corpo, le braccia e le gambe dell’omino (a Facile prima si costruisce la forca).",
+        "Trova tutta la parola prima di finire gli errori. Un aiuto per partita ti scopre una lettera, e le sagome tratteggiate mostrano quanti tentativi restano.",
         "Meno errori fai, più stelle ottieni. La parola del giorno è la stessa per tutti; con 2 giocatori uno scrive una parola segreta e l’altro la deve indovinare.",
       ],
       tips: [
@@ -690,7 +690,7 @@ const it: GuideSet = {
       faq: [
         ["Come si gioca a impiccato?", "Un giocatore pensa a una parola e disegna una casella per ogni lettera; l’altro prova a indovinare le lettere. Una lettera giusta riempie le sue caselle, una sbagliata aggiunge un tratto al disegno. Indovina la parola prima che il disegno sia completo per vincere."],
         ["Qual è la prima lettera migliore all’impiccato?", "In italiano le lettere più frequenti sono le vocali, soprattutto E, A, I e O, seguite da R e N. Partire dalle vocali ti mostra più in fretta la forma della parola."],
-        ["Quanti errori hai a disposizione?", "Qui hai 8 errori a Facile, 7 a Medio e nella parola del giorno, e 6 a Difficile. I livelli più difficili partono con il palo già disegnato."],
+        ["Quanti errori hai a disposizione?", "Qui hai 10 errori a Facile (si disegna anche la forca), 7 a Normale e nella parola del giorno, e 5 a Difficile, dove braccia e gambe arrivano in coppia."],
         ["Posso giocare a impiccato con un amico?", "Sì. Scegli 2 giocatori per scrivere a turno una parola segreta sullo stesso dispositivo, oppure Online e poi Sfida un amico, per giocare in 2-6 persone: uno scrive una parola segreta, gli altri indovinano le lettere a turno, e il compito di scegliere la parola passa a ogni round a un giocatore diverso."],
       ],
     },

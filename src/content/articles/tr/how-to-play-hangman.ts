@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "Kaç hata hakkın var?",
-      blocks: [{ type: "p", text: "Çizimin ne kadar ayrıntılı olduğuna bağlı. Klasik figür **6 hata** sürer (baş, gövde, iki kol, iki bacak); darağacını da çizersen (taban, direk, kiriş, ip) 10 olur. [GameLake Adam Asmaca](/tr/oyunlar/adam-asmaca/)'da **Kolay'da 8, Orta'da 7, Zor'da 6 hata** hakkın var." }],
+      blocks: [{ type: "p", text: "Çizimin ne kadar ayrıntılı olduğuna bağlı. Klasik figür **6 hata** sürer (baş, gövde, iki kol, iki bacak); darağacını da çizersen (taban, direk, kiriş, ip) 10 olur. [GameLake Adam Asmaca](/tr/oyunlar/adam-asmaca/)'da **Kolay'da 10, Normal'de 7, Zor'da 5 hata** hakkın var." }],
     },
     {
       heading: "İlk denenecek en iyi harfler",
@@ -87,7 +87,7 @@ const article: TranslatedArticle = {
   ],
   faq: [
     ["Adam asmaca nasıl oynanır?", "Bir oyuncu gizli bir kelime seçer ve her harf için bir çizgi çizer. Diğeri harf söyler: doğru harfler yerlerine yazılır, yanlışlar çizime bir parça ekler. Çizim bitmeden kelimeyi bulmak gerekir."],
-    ["Adam asmacada kaç tahmin hakkı var?", "Genelde 6 yanlış: baş, gövde, iki kol ve iki bacak; darağacı da çiziliyorsa daha fazla. GameLake'te Kolay'da 8, Orta'da 7, Zor'da 6. Doğru tahminler hakkından düşmez."],
+    ["Adam asmacada kaç tahmin hakkı var?", "Genelde 6 yanlış: baş, gövde, iki kol ve iki bacak; darağacı da çiziliyorsa daha fazla. GameLake'te Kolay'da 10, Normal'de 7, Zor'da 5. Doğru tahminler hakkından düşmez."],
     ["Adam asmacada ilk hangi harf söylenmeli?", "Türkçede A ya da E: en sık harfler bunlar. Sonra İ'yi ve N, R, L, K ünsüzlerini dene."],
     ["Adam asmacada en zor kelime hangisi?", "A, E ve İ içermeyen, nadir harfli kısa kelimeler; BUZ, GÜÇ, ÖKÜZ ya da KIRMIZI gibi. Zor adam asmaca kelimeleri listemize bak."],
     ["Adam asmacada kelimenin tamamı tahmin edilebilir mi?", "Evet, istediğin an. Çoğu kişi yanlış kelimeyi bir hata sayar."],

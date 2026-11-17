@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "Quantos erros você tem?",
-      blocks: [{ type: "p", text: "Depende do detalhe do desenho. O boneco clássico permite **6 erros** (cabeça, corpo, dois braços e duas pernas); desenhando também a forca (base, poste, trave e corda), são 10. No [Jogo da Forca do GameLake](/pt/jogos/jogo-da-forca/) você tem **8 erros no Fácil, 7 no Médio e 6 no Difícil**." }],
+      blocks: [{ type: "p", text: "Depende do detalhe do desenho. O boneco clássico permite **6 erros** (cabeça, corpo, dois braços e duas pernas); desenhando também a forca (base, poste, trave e corda), são 10. No [Jogo da Forca do GameLake](/pt/jogos/jogo-da-forca/) você tem **10 erros no Fácil, 7 no Normal e 5 no Difícil**." }],
     },
     {
       heading: "As melhores letras para começar",
@@ -87,7 +87,7 @@ const article: TranslatedArticle = {
   ],
   faq: [
     ["Como se joga forca?", "Um jogador escolhe uma palavra secreta e desenha um traço para cada letra. O outro chuta letras: as certas preenchem seus espaços e as erradas acrescentam uma parte ao desenho. É preciso descobrir a palavra antes de o desenho terminar."],
-    ["Quantas chances você tem na forca?", "Normalmente 6 erros: cabeça, corpo, dois braços e duas pernas, ou mais se a forca também for desenhada. No GameLake são 8 no Fácil, 7 no Médio e 6 no Difícil. Acertos nunca contam contra você."],
+    ["Quantas chances você tem na forca?", "Normalmente 6 erros: cabeça, corpo, dois braços e duas pernas, ou mais se a forca também for desenhada. No GameLake são 10 no Fácil, 7 no Normal e 5 no Difícil. Acertos nunca contam contra você."],
     ["Qual é a melhor primeira letra na forca?", "Em português, A ou E: são as letras mais comuns. Depois tente O e I, e as consoantes S, R, M e N."],
     ["Qual é a palavra mais difícil na forca?", "Palavras curtas com letras raras e sem A nem E, como LUZ, KIWI, JUIZ ou CUSCUZ. Veja nossa lista de palavras difíceis para a forca."],
     ["Dá para chutar a palavra inteira na forca?", "Sim, a qualquer momento. Quase sempre uma palavra errada conta como um erro."],

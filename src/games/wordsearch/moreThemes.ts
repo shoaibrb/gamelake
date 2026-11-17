@@ -161,7 +161,7 @@ export const moreThemes: Record<Locale, Theme[]> = {
     { id: "clothes", name: "Kleding", words: ["OVERHEMD", "ROK", "JURK", "VEST", "SJAAL", "HANDSCHOEN", "LAARZEN", "SOKKEN", "MUTS", "TRUI", "JEANS", "SHORT", "MANTEL", "RIEM"] },
     { id: "music", name: "Muziek", words: ["PIANO", "GITAAR", "DRUM", "FLUIT", "VIOOL", "TROMPET", "HARP", "CELLO", "BANJO", "LIED", "KOOR", "MELODIE", "RITME", "BAND"] },
     { id: "school", name: "Op school", words: ["POTLOOD", "GUM", "LINEAAL", "BOEK", "BANK", "LERAAR", "LES", "HUISWERK", "PAPIER", "KRIJT", "REKENEN", "ATLAS", "RUGZAK", "KLAS"] },
-    { id: "kitchen", name: "In de keuken", words: ["LEPEL", "VORK", "MES", "BORD", "KOM", "KOP", "PAN", "POT", "OVEN", "KOELKAST", "SPOELBAK", "FORNUIS", "SOPLEPEL", "GARDE"] },
+    { id: "kitchen", name: "In de keuken", words: ["LEPEL", "VORK", "MES", "BORD", "KOM", "KOP", "PAN", "POT", "OVEN", "KOELKAST", "SPOELBAK", "FORNUIS", "SOEPLEPEL", "GARDE"] },
     { id: "garden", name: "In de tuin", words: ["ROOS", "TULP", "MADELIEF", "SERING", "HAAG", "SCHEP", "HARK", "ZAAD", "AARDE", "GRAS", "SCHUUR", "BANK", "FONTEIN", "ORCHIDEE"] },
     { id: "space", name: "Ruimte", words: ["PLANEET", "STER", "MAAN", "KOMEET", "RAKET", "MELKWEG", "BAAN", "METEOOR", "ALIEN", "SATURNUS", "MARS", "VENUS", "ASTRONAUT", "NEVEL"] },
     { id: "jobs", name: "Beroepen", words: ["DOKTER", "AGENT", "LERAAR", "PILOOT", "KOK", "BOER", "BAKKER", "SCHILDER", "TANDARTS", "SCHRIJVER", "ZANGER", "MATROOS", "LOODGIETER", "RECHTER"] },

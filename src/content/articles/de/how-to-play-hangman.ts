@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "Wie viele Fehler hast du?",
-      blocks: [{ type: "p", text: "Das hängt davon ab, wie genau gezeichnet wird. Das klassische Männchen erlaubt **6 Fehler** (Kopf, Körper, zwei Arme, zwei Beine); mit dem Galgen (Sockel, Pfahl, Balken, Seil) sind es 10. Beim [Galgenmännchen von GameLake](/de/spiele/galgenmaennchen/) hast du **8 Fehler auf Leicht, 7 auf Mittel und 6 auf Schwer**." }],
+      blocks: [{ type: "p", text: "Das hängt davon ab, wie genau gezeichnet wird. Das klassische Männchen erlaubt **6 Fehler** (Kopf, Körper, zwei Arme, zwei Beine); mit dem Galgen (Sockel, Pfahl, Balken, Seil) sind es 10. Beim [Galgenmännchen von GameLake](/de/spiele/galgenmaennchen/) hast du **10 Fehler auf Leicht, 7 auf Normal und 5 auf Schwer**." }],
     },
     {
       heading: "Die besten Buchstaben für den Anfang",
@@ -87,7 +87,7 @@ const article: TranslatedArticle = {
   ],
   faq: [
     ["Wie spielt man Galgenmännchen?", "Ein Spieler wählt ein geheimes Wort und zeichnet einen Strich pro Buchstabe. Der andere rät Buchstaben: richtige füllen ihre Lücken, falsche fügen der Zeichnung einen Teil hinzu. Das Wort muss gefunden sein, bevor die Zeichnung fertig ist."],
-    ["Wie viele Versuche hat man beim Galgenmännchen?", "Meist 6 Fehler für Kopf, Körper, zwei Arme und zwei Beine, oder mehr, wenn auch der Galgen gezeichnet wird. GameLake gibt dir 8 auf Leicht, 7 auf Mittel und 6 auf Schwer. Richtige Buchstaben zählen nie gegen dich."],
+    ["Wie viele Versuche hat man beim Galgenmännchen?", "Meist 6 Fehler für Kopf, Körper, zwei Arme und zwei Beine, oder mehr, wenn auch der Galgen gezeichnet wird. GameLake gibt dir 10 auf Leicht, 7 auf Normal und 5 auf Schwer. Richtige Buchstaben zählen nie gegen dich."],
     ["Welcher Buchstabe ist beim Galgenmännchen der beste Anfang?", "E. Es ist der häufigste Buchstabe im Deutschen. Danach N, I, R und S, dann A, T und H."],
     ["Was ist das schwerste Wort beim Galgenmännchen?", "Kurze Wörter mit seltenen Buchstaben und ohne E, etwa QUIZ, JUX, UHU oder JUDO. Siehe unsere Liste schwerer Wörter für Galgenmännchen."],
     ["Darf man beim Galgenmännchen das ganze Wort raten?", "Ja, jederzeit. Meist zählt ein falsches Wort als ein Fehler."],

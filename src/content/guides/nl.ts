@@ -673,12 +673,12 @@ const nl: GuideSet = {
     },
     hangman: {
       intro:
-        "Speel Galgje gratis online: raad het verborgen woord letter voor letter voordat het krijtmannetje af is. Bij elk woord krijg je een categorie als hint, zoals Fruit of Vogels. Bij Makkelijk mag je 8 keer missen, bij Gemiddeld 7 en bij Moeilijk 6. Elke dag is er een nieuw Dagelijks woord, je kunt met 2 spelers op één apparaat spelen en er zijn online tafels voor 2 tot 6 vrienden.",
+        "Speel Galgje gratis online: raad het verborgen woord letter voor letter voordat het mannetje aan de galg af is. Bij elk woord krijg je een categorie als hint, zoals Fruit of Vogels. Bij Makkelijk mag je 10 keer missen, bij Normaal 7 en bij Moeilijk 5. Elke dag is er een nieuw Dagelijks woord, je kunt met 2 spelers op één apparaat spelen en er zijn online tafels voor 2 tot 6 vrienden.",
       howTo: [
-        "Onder het schoolbord wacht een verborgen woord, met één vakje per letter. De categorie erboven vertelt je wat voor soort woord het is.",
+        "Naast de galg wacht een verborgen woord, met één tegel per letter. De categorie erboven vertelt je wat voor soort woord het is.",
         "Tik op een letter op het toetsenbord of typ hem. Zit hij in het woord, dan verschijnt hij in elk vakje waar hij hoort.",
-        "Zit hij er niet in, dan komt er een krijtstreep bij: de paal, de plank en dan het hoofd, het lijf, de armen en de benen van het mannetje.",
-        "Vind het hele woord voordat je fouten op zijn. Bij de laatste fout valt het mannetje van de plank in het meer, plons!",
+        "Zit hij er niet in, dan wordt er een stukje bijgetekend: het hoofd, het lijf, de armen en de benen van het mannetje (bij Makkelijk wordt eerst de galg gebouwd).",
+        "Vind het hele woord voordat je fouten op zijn. Eén hint per ronde draait een letter voor je om, en de gestippelde omtrekken laten zien hoeveel pogingen je nog hebt.",
         "Minder fouten levert meer sterren op. Het Dagelijkse woord is die dag voor iedereen hetzelfde; bij 2 spelers typt de een een geheim woord dat de ander moet raden.",
       ],
       tips: [
@@ -690,7 +690,7 @@ const nl: GuideSet = {
       faq: [
         ["Hoe speel je Galgje?", "Eén speler bedenkt een woord en laat voor elke letter een streepje zien; de ander raadt letters. Een goede letter vult zijn vakjes in, een foute voegt een streep toe aan de tekening. Raad het woord voordat de tekening af is en je wint."],
         ["Wat is de beste eerste letter bij Galgje?", "De E is de meest voorkomende letter in Nederlandse woorden, gevolgd door de N, A, T en I. Beginnen met klinkers laat het snelst de vorm van het woord zien."],
-        ["Hoeveel fouten mag je maken?", "Hier mag je 8 keer missen bij Makkelijk, 7 keer bij Gemiddeld en bij het Dagelijkse woord, en 6 keer bij Moeilijk. Bij de moeilijkere levels is de paal al getekend."],
+        ["Hoeveel fouten mag je maken?", "Hier mag je 10 keer missen bij Makkelijk (ook de galg wordt getekend), 7 keer bij Normaal en bij het Dagelijkse woord, en 5 keer bij Moeilijk, waar armen en benen per twee komen."],
         ["Kan ik Galgje met een vriend spelen?", "Ja. Kies 2 spelers om om de beurt een geheim woord te typen op één apparaat, of kies Online en dan Speel tegen een vriend om met 2 tot 6 mensen te spelen: één persoon typt een geheim woord, de anderen raden om de beurt letters en de taak om het woord te kiezen gaat elke ronde langs de tafel."],
       ],
     },

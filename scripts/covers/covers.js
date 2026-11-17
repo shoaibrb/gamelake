@@ -2924,50 +2924,61 @@ function backgammon() {
 }
 
 /* ---------- Hangman: the chalkboard by the lake, a cheerful chalk figure on the diving plank, the word on tiles ---------- */
+/* Hangman (18 Nov 2026, gallows look, own scene): a wooden gallows on a hill at dusk, moon, stars and a glowing lantern;
+ * three parts of the figure drawn, the rest waiting as dashed outlines; a crow on the beam; the word on parchment tiles. */
 function hangman() {
-  const CH = "#F4F1E6";
-  let o = sh(200, 360, 150, 14);
-  // the wooden board with its chalk ledge
-  o += `<rect x="40" y="40" width="320" height="214" rx="22" fill="#4A2E14"/>`;
-  o += `<rect x="40" y="34" width="320" height="212" rx="22" fill="#A8743F"/>`;
-  for (const y of [60, 140, 214]) o += `<path d="M48 ${y} q70 -6 150 1 t156 -2" stroke="#7B4F27" stroke-width="2" fill="none" opacity=".5"/>`;
-  o += `<rect x="56" y="48" width="288" height="176" rx="12" fill="#1E3D37"/>`;
-  o += `<rect x="232" y="230" width="34" height="9" rx="4.5" fill="${CH}"/><rect x="274" y="231" width="22" height="8" rx="4" fill="#FFC9A8"/>`;
-  const st = `fill="none" stroke="${CH}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`;
-  // the lake in chalk
-  let wave = "M66 204";
-  for (let x = 66; x < 330; x += 22) wave += ` q11 -8 22 0`;
-  o += `<path d="${wave}" fill="none" stroke="#9FE3F0" stroke-width="4" stroke-linecap="round"/>`;
-  // the post with a pennant, the diving plank and its brace
-  o += `<path d="M112 210 V72 M112 72 L138 81 L112 90 M112 146 H232 M112 170 L140 146" ${st}/>`;
-  // the little figure, cheering on the end of the plank
-  const fx = 206;
-  o += `<circle cx="${fx}" cy="88" r="15" ${st}/>`;
-  o += `<circle cx="${fx - 5}" cy="85" r="2" fill="${CH}"/><circle cx="${fx + 5}" cy="85" r="2" fill="${CH}"/>`;
-  o += `<path d="M${fx - 7} 93 Q${fx} 100 ${fx + 7} 93" fill="none" stroke="${CH}" stroke-width="3" stroke-linecap="round"/>`;
-  o += `<path d="M${fx} 103 V126 M${fx} 112 L${fx - 22} 100 M${fx} 112 L${fx + 22} 100 M${fx} 126 L${fx - 9} 145 M${fx} 126 L${fx + 9} 145" ${st}/>`;
-  // chalk sun and two missed letters
-  o += `<circle cx="300" cy="80" r="13" fill="none" stroke="${CH}" stroke-width="3.5" opacity=".8"/>`;
-  for (let k = 0; k < 8; k++) {
-    const a = (k * Math.PI) / 4;
-    o += `<path d="M${f(300 + Math.cos(a) * 19)} ${f(80 + Math.sin(a) * 19)} L${f(300 + Math.cos(a) * 25)} ${f(80 + Math.sin(a) * 25)}" stroke="${CH}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
-  }
-  o += T(158, 70, "S", 22, CH, 'opacity=".85"') + T(180, 70, "T", 22, CH, 'opacity=".85"');
-  // the word on cream tiles: L A _ E
-  const S = 58, g = 12, x0 = 200 - (4 * S + 3 * g) / 2, y = 272;
-  ["L", "A", "", "E"].forEach((ch, i) => {
-    const x = x0 + i * (S + g);
-    if (ch) {
-      o += slab(x, y, S, S + 6, 12, CREAM, CREAM_D, 6);
-      o += `<rect x="${f(x + 7)}" y="${y + 6}" width="${f(S * 0.4)}" height="6" rx="3" fill="#fff" opacity=".7"/>`;
-      o += T(x + S / 2, y + (S + 6) / 2 + 1, ch, 34, INK);
-    } else {
-      o += `<rect x="${f(x)}" y="${y}" width="${S}" height="${S + 6}" rx="12" fill="#06212B" opacity=".75"/>`;
-      o += `<rect x="${f(x + 10)}" y="${y + S - 6}" width="${S - 20}" height="5" rx="2.5" fill="${CH}" opacity=".8"/>`;
-    }
+  let n = 0;
+  const id = (p) => `hm${p}${++n}`;
+  const INKH = "#2A2340", CHALK = "#F4E9D0", WD = "#9A6B3F", WDD = "#5E3B1F", WDL = "#C08A55", ROPE = "#D9B47A", ROPED = "#A88246";
+  const sky = id("s"), glow = id("g"), moon = id("m");
+  let o = `<defs>
+<linearGradient id="${sky}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a3c"/><stop offset=".55" stop-color="#2a2c5c"/><stop offset=".8" stop-color="#5a3f6e"/><stop offset="1" stop-color="#7a4d6e"/></linearGradient>
+<radialGradient id="${glow}"><stop offset="0" stop-color="#FFD27A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+<radialGradient id="${moon}"><stop offset=".6" stop-color="#FFF1C8" stop-opacity=".35"/><stop offset="1" stop-color="#FFF1C8" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="400" fill="url(#${sky})"/>`;
+  const rnd = rng(7);
+  for (let k = 0; k < 26; k++) o += `<circle cx="${f(rnd() * 400)}" cy="${f(rnd() * 190)}" r="${f(0.6 + rnd() * 1.4)}" fill="${CHALK}" opacity="${f(0.4 + rnd() * 0.5)}"/>`;
+  o += `<circle cx="318" cy="82" r="58" fill="url(#${moon})"/><circle cx="318" cy="82" r="34" fill="#F4E6C1"/><circle cx="306" cy="74" r="7" fill="#E3D2A8"/><circle cx="328" cy="94" r="5" fill="#E3D2A8"/><circle cx="330" cy="68" r="3" fill="#E3D2A8"/>`;
+  o += `<path d="M0 238 Q70 200 150 222 T300 214 T400 226 V400 H0Z" fill="#2A2C58"/>`;
+  o += `<path d="M0 262 Q100 232 210 248 T400 240 V400 H0Z" fill="#1F3A40"/>`;
+  o += `<path d="M0 290 Q120 266 240 278 T400 284 V400 H0Z" fill="#2C4A3B"/>`;
+  for (let gx = 10; gx < 400; gx += 34) o += `<path d="M${gx} ${300 + (gx % 3) * 6} l3 -10 l2 10 l3 -7 l1 7" stroke="#457055" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  // platform
+  const plank = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${WD}" stroke="${WDD}" stroke-width="2.5"/><rect x="${x + 2}" y="${y + 2}" width="${Math.max(w * 0.3, 3)}" height="${h - 4}" fill="${WDL}" opacity=".35"/>`;
+  o += plank(84, 266, 12, 34) + plank(302, 266, 12, 34);
+  o += `<rect x="66" y="252" width="268" height="17" rx="3" fill="${WD}" stroke="${WDD}" stroke-width="2.5"/>`;
+  for (let px = 100; px < 330; px += 34) o += `<line x1="${px}" y1="253" x2="${px}" y2="268" stroke="${WDD}" stroke-width="1.6"/>`;
+  // post, beam, brace
+  o += plank(104, 36, 20, 218);
+  for (let yy = 54; yy < 244; yy += 34) o += `<path d="M110 ${yy} q4 10 0 22" stroke="${WDD}" stroke-width="1.4" fill="none" opacity=".55"/>`;
+  o += plank(94, 28, 190, 18);
+  o += `<line x1="122" y1="112" x2="176" y2="48" stroke="${WDD}" stroke-width="15" stroke-linecap="round"/><line x1="122" y1="112" x2="176" y2="48" stroke="${WD}" stroke-width="10" stroke-linecap="round"/>`;
+  for (const [nx, ny] of [[114, 37], [274, 37], [128, 108], [170, 52], [114, 244]]) o += `<circle cx="${nx}" cy="${ny}" r="2.6" fill="#3A2412"/>`;
+  // lantern
+  o += `<circle cx="146" cy="164" r="44" fill="url(#${glow})"/><path d="M124 140 h22 v8" stroke="#3A2412" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  o += `<path d="M137 150 h18 l-3 -4 h-12z" fill="#3A2412"/><rect x="138" y="150" width="16" height="24" rx="3" fill="#FFD27A" stroke="#3A2412" stroke-width="2.5"/><path d="M146 158 q3 4 0 9 q-3 -5 0 -9z" fill="#F2853D"/><rect x="136" y="173" width="20" height="4" rx="1.5" fill="#3A2412"/>`;
+  // crow on the beam
+  o += `<g fill="#12142A"><ellipse cx="262" cy="18" rx="13" ry="9"/><circle cx="273" cy="11" r="6.5"/><path d="M278 10 l8 2 l-8 2z" fill="#D9A33A"/><path d="M250 16 l-10 6 l10 1z"/></g><circle cx="275" cy="10" r="1.6" fill="${CHALK}"/>`;
+  // rope and the figure: head, body, left arm drawn, the rest dashed
+  const cx = 236;
+  o += `<rect x="${cx - 9}" y="42" width="18" height="10" rx="3" fill="${ROPED}"/><line x1="${cx}" y1="50" x2="${cx}" y2="104" stroke="${ROPE}" stroke-width="6" stroke-linecap="round"/>`;
+  for (let yy = 54; yy < 102; yy += 6) o += `<line x1="${cx - 3}" y1="${yy}" x2="${cx + 3}" y2="${yy + 4}" stroke="${ROPED}" stroke-width="1.6"/>`;
+  const limb = (a, b, c, d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${INKH}" stroke-width="11" stroke-linecap="round"/><line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${CHALK}" stroke-width="6" stroke-linecap="round"/>`;
+  const ghost = (a, b, c, d) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${CHALK}" stroke-width="3" stroke-dasharray="4 7" stroke-linecap="round" opacity=".45"/>`;
+  const hy = 104, neck = 124, hip = 184;
+  o += limb(cx, neck, cx, hip) + limb(cx, neck + 14, cx - 26, neck + 50) + ghost(cx, neck + 14, cx + 26, neck + 50) + ghost(cx, hip, cx - 20, hip + 50) + ghost(cx, hip, cx + 20, hip + 50);
+  o += `<circle cx="${cx}" cy="${hy}" r="20" fill="${CHALK}" stroke="${INKH}" stroke-width="3"/>`;
+  o += `<circle cx="${cx - 7}" cy="${hy - 2}" r="2.6" fill="${INKH}"/><circle cx="${cx + 7}" cy="${hy - 2}" r="2.6" fill="${INKH}"/><path d="M${cx - 10} ${hy - 7} l5 -2.5 M${cx + 10} ${hy - 7} l-5 -2.5" stroke="${INKH}" stroke-width="2" stroke-linecap="round"/><path d="M${cx - 5} ${hy + 9} q5 -4 10 0" stroke="${INKH}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${cx + 17} ${hy - 14} q3 6 0 9 q-3 -3 0 -9z" fill="#9FD3F0"/>`;
+  o += `<ellipse cx="${cx}" cy="${hy + 23}" rx="9" ry="3.5" fill="none" stroke="${ROPE}" stroke-width="4"/>`;
+  // the word on parchment tiles: L A _ T _ R _
+  const word = ["L", "A", "", "T", "", "R", ""];
+  const tw = 42, gap = 7, x0 = (400 - (tw * 7 + gap * 6)) / 2;
+  o += `<rect x="${f(x0 - 12)}" y="318" width="${f(tw * 7 + gap * 6 + 24)}" height="66" rx="14" fill="#121733" opacity=".82"/>`;
+  word.forEach((ch, k) => {
+    const x = x0 + k * (tw + gap);
+    if (ch) o += slab(x, 326, tw, 46, 8, CHALK, WDL, 5) + T(x + tw / 2, 349, ch, 28, "#1A1530");
+    else o += `<rect x="${f(x + 1)}" y="327" width="${tw - 2}" height="44" rx="8" fill="none" stroke="${CHALK}" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 5"/><rect x="${f(x + 1)}" y="368" width="${tw - 2}" height="5" rx="2.5" fill="${CHALK}" opacity=".55"/>`;
   });
-  // a little lime sparkle by the word
-  o += `<path d="M352 270 L355 279 L364 282 L355 285 L352 294 L349 285 L340 282 L349 279Z" fill="${LIME}"/>`;
   return o;
 }
 

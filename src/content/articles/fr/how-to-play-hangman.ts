@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "Combien d'erreurs a-t-on droit ?",
-      blocks: [{ type: "p", text: "Tout dépend du dessin. Le bonhomme classique accorde **6 erreurs** (tête, corps, deux bras, deux jambes) ; avec la potence (socle, poteau, poutre, corde), on monte à 10. Au [Pendu de GameLake](/fr/jeux/jeu-du-pendu/), vous avez droit à **8 erreurs en Facile, 7 en Moyen et 6 en Difficile**." }],
+      blocks: [{ type: "p", text: "Tout dépend du dessin. Le bonhomme classique accorde **6 erreurs** (tête, corps, deux bras, deux jambes) ; avec la potence (socle, poteau, poutre, corde), on monte à 10. Au [Pendu de GameLake](/fr/jeux/jeu-du-pendu/), vous avez droit à **10 erreurs en Facile, 7 en Normal et 5 en Difficile**." }],
     },
     {
       heading: "Les meilleures lettres pour commencer",
@@ -87,7 +87,7 @@ const article: TranslatedArticle = {
   ],
   faq: [
     ["Comment joue-t-on au pendu ?", "Un joueur choisit un mot secret et trace un tiret par lettre. L'autre propose des lettres : les bonnes remplissent leurs cases, les mauvaises ajoutent un élément au dessin. Il faut trouver le mot avant que le dessin soit terminé."],
-    ["Combien d'essais a-t-on au pendu ?", "En général 6 erreurs : tête, corps, deux bras et deux jambes, ou plus si l'on dessine aussi la potence. GameLake en donne 8 en Facile, 7 en Moyen et 6 en Difficile. Les bonnes lettres ne comptent jamais contre vous."],
+    ["Combien d'essais a-t-on au pendu ?", "En général 6 erreurs : tête, corps, deux bras et deux jambes, ou plus si l'on dessine aussi la potence. GameLake en donne 10 en Facile, 7 en Normal et 5 en Difficile. Les bonnes lettres ne comptent jamais contre vous."],
     ["Quelle est la meilleure première lettre au pendu ?", "Le E : c'est la lettre la plus fréquente en français, accents compris. Essayez ensuite A, I et S, puis N, R et T."],
     ["Quel est le mot le plus difficile au pendu ?", "Les mots courts avec des lettres rares et sans E, comme LYNX, KIWI, JUDO ou QUIZ. Voir notre liste de mots difficiles pour le pendu."],
     ["Peut-on proposer le mot entier au pendu ?", "Oui, à tout moment. La plupart des joueurs comptent un mauvais mot comme une erreur."],

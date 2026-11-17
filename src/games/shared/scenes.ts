@@ -978,22 +978,16 @@ export const SCENES: Record<string, Scene> = {
       ["capsule", 97, 96, 140, 22],
     ],
   },
-  // the game draws its own chalkboard: behind it a quiet classroom wall, chalk dust and ghost letters, no second frame
+  // the game draws its own dusk scene edge to edge (gallows look, 18 Nov 2026): the backdrop only shows round the frame
   hangman: {
-    c: ["#22383a", "#192b2c", "#132122"],
-    ink: "#e8f0e8",
+    c: ["#262a5a", "#1b2147", "#121633"],
+    ink: "#f4e9d0",
     a: 0.05,
     blobs: [
-      [16, 44, 150, "rgba(255, 255, 255, 0.035)", 0.32],
-      [84, 58, 170, "rgba(255, 255, 255, 0.03)", 0.3],
-      [70, 14, 120, "rgba(255, 255, 255, 0.025)", 0.35],
+      [80, 16, 140, "rgba(255, 241, 200, 0.05)", 0.3],
+      [14, 70, 170, "rgba(255, 201, 102, 0.035)", 0.32],
     ],
-    marks: [
-      ["ltr:A", 4, 6, 90, -12],
-      ["ltr:g", 96, 10, 80, 10],
-      ["ltr:R", 3, 88, 80, 8],
-      ["ltr:e", 97, 86, 90, -6],
-    ],
+    marks: [],
   },
   scramble: {
     c: ["#2c4038", "#1e2d27", "#16221d"],

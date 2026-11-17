@@ -1,24 +1,25 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../cards/useTableSize";
 import { keyboards } from "../wordguess/engine";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
-import { chrome, vsStrings } from "../shared/gameStrings";
+import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
+import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
-import sh from "../shared/shell.module.css";
+import { haptic, isMuted, noise, setMuted, sfx, tone, unlock } from "../shared/sfx";
+import { useAudioSync } from "../shared/useAudioSync";
 import { dayBefore, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { Chalkboard, type BoardState } from "./Chalkboard";
+import { peekPlayLink } from "../shared/playLink";
+import { HopChip } from "../shared/HopChip";
+import { Gallows, type SceneState } from "./Gallows";
 import {
   DAILY_LEVEL,
   MISSES,
@@ -35,7 +36,6 @@ import {
   pattern,
   randomPick,
   starsFor,
-  strokesShown,
   suggest,
   typedWord,
   type Level,
@@ -44,18 +44,21 @@ import {
 import { hmStrings } from "./strings";
 import KanaPad from "../shared/KanaPad";
 import { GOJUON, romaji } from "../shared/kana";
+import { allWords, categoryWords, dailyList, playCategories, type Category } from "./words";
+import s from "./hangman.module.css";
 
 /** Japanese keys: the plain kana of the gojūon table (voiced and small kana are guessed with them). */
 const HIRAGANA_KEYS = GOJUON.flat().filter(Boolean);
-import { allWords, categoryWords, dailyList, playCategories } from "./words";
-import s from "./hangman.module.css";
 
 type Mode = Level | "daily" | "2p" | "online";
+type Phase = "menu" | "play";
 type Status = "playing" | "won" | "lost";
-/** Practice game in progress (one slot per language). */
-type Save = { mode: Level; catId: string; cat: string; word: string; g: string[]; teaches: number };
+/** Practice game in progress (one slot per language). `h` = hints used. */
+type Save = { mode: Level; catId: string; cat: string; word: string; g: string[]; teaches: number; h?: number };
 /** Today's daily, per language: letters tried and, once finished, the result. */
 type DailySave = { g: string[]; done?: boolean; won?: boolean; xp?: number };
+/** The menu's last picks, per language: level and category ("" = mixed). */
+type MenuPrefs = { lv: Level; cat: string };
 /** Two players on one device: who sets the word this round, and the score. */
 type Two = { setter: 1 | 2; score: [number, number]; phase: "setup" | "play" };
 /** Online: the table's round as this seat sees it (tables/src/plugins/hangman.ts). The word itself comes
@@ -80,8 +83,29 @@ type PartyView = {
 
 const BONUS: Record<Level | "daily", number> = { easy: 0, medium: 60, hard: 150, daily: 100 };
 const TWO_MISSES = MISSES.medium;
+/** One hint a round (reveals a letter); it costs the same score as a Teach me. */
+const HINTS = 1;
+const HELP_COST = 40;
+/** The menu's category chips: Mixed plus the biggest categories of the level. */
+const CHIPS = 7;
+const FONTS = "/fonts/hangman.css";
 
-/** Word Guess's everyday words, loaded with the game (Medium's "Everyday words" and Teach me). */
+/** The game's name in its own title font (same names as the game page). */
+const TITLE: Record<Locale, string> = {
+  en: "Hangman",
+  es: "Ahorcado",
+  pt: "Jogo da Forca",
+  tr: "Adam Asmaca",
+  fr: "Pendu",
+  de: "Galgenmännchen",
+  it: "Impiccato",
+  pl: "Wisielec",
+  nl: "Galgje",
+  sv: "Hänga gubbe",
+  ja: "ハングマン",
+};
+
+/** Word Guess's everyday words, loaded with the game (Normal's "Everyday words" and Teach me). */
 const loadEveryday: Record<Locale, () => Promise<{ default: string[] }>> = {
   en: () => import("../wordguess/words/en.answers.json"),
   es: () => import("../wordguess/words/es.answers.json"),
@@ -94,6 +118,21 @@ const loadEveryday: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("../wordguess/words/nl.answers.json"),
   sv: () => import("../wordguess/words/sv.answers.json"),
   ja: () => import("../wordguess/words/ja.answers.json"),
+};
+
+/** Short meanings of the theme words, shown on the end card (written for GameLake, 18 Nov 2026). */
+const loadMeanings: Record<Locale, () => Promise<{ default: Record<string, string> }>> = {
+  en: () => import("./meanings/en.json"),
+  es: () => import("./meanings/es.json"),
+  pt: () => import("./meanings/pt.json"),
+  tr: () => import("./meanings/tr.json"),
+  fr: () => import("./meanings/fr.json"),
+  de: () => import("./meanings/de.json"),
+  it: () => import("./meanings/it.json"),
+  pl: () => import("./meanings/pl.json"),
+  nl: () => import("./meanings/nl.json"),
+  sv: () => import("./meanings/sv.json"),
+  ja: () => import("./meanings/ja.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -113,6 +152,7 @@ function store<T>(k: string, v?: T | null): T | null {
 const saveKey = (l: Locale) => `gl-hm-save-${l}`;
 const dailyKey = (l: Locale) => `gl-hm-daily-${l}-${todayKey()}`;
 const recentKey = (l: Locale) => `gl-hm-recent-${l}`;
+const menuKey = (l: Locale) => `gl-hm-menu-${l}`;
 /** Hangman's own daily streak (days in a row with the Daily word found), across languages. */
 const STREAK_KEY = "gl-hm-dstreak";
 type DailyStreak = { last: string; n: number };
@@ -131,32 +171,56 @@ function noteDaily(won: boolean): number {
 
 const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 const levelOf = (m: Mode): Level => (m === "easy" || m === "medium" || m === "hard" ? m : DAILY_LEVEL);
+const isLevel = (x: unknown): x is Level => x === "easy" || x === "medium" || x === "hard";
 
-/** A gentle splash for the last miss. */
-function splashSound() {
-  noise(0.55, { from: 2600, to: 380, vol: 0.32, delay: 0.95 });
-  tone(240, 0.25, { type: "sine", vol: 0.12, slide: 0.45, delay: 0.95 });
-  tone(700, 0.08, { type: "sine", vol: 0.08, slide: 1.6, delay: 1.25 });
+/** The last miss: a creak of the rope and a low thud. */
+function lostSound() {
+  noise(0.35, { from: 900, to: 220, vol: 0.18, delay: 0.5 });
+  tone(150, 0.4, { type: "triangle", vol: 0.16, slide: 0.55, delay: 0.75 });
+  tone(95, 0.35, { type: "sine", vol: 0.14, slide: 0.7, delay: 0.9 });
+}
+
+/** Whether the page's full screen is on (PlayerFrame puts `gl-full` on <html>). */
+function useFull(): boolean {
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const html = document.documentElement;
+    const on = () => setFull(html.classList.contains("gl-full"));
+    on();
+    const mo = new MutationObserver(on);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, []);
+  return full;
 }
 
 export function Hangman({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = hmStrings[locale];
+  const u = t.ui;
   const o = onlineStrings[locale];
 
   const [everyday, setEveryday] = useState<string[] | null>(null);
-  const [mode, setMode] = useState<Mode>("daily");
+  const [meanings, setMeanings] = useState<Record<string, string> | null>(null);
+  const [phase, setPhase] = useState<Phase>("menu");
+  const [prefs, setPrefs] = useState<MenuPrefs>({ lv: "medium", cat: "" });
+  const [mode, setMode] = useState<Mode>("medium");
   const [word, setWord] = useState("");
   const [cat, setCat] = useState<string | null>(null);
   const [catId, setCatId] = useState<string | null>(null);
   const [guessed, setGuessed] = useState<string[]>([]);
   const [status, setStatus] = useState<Status>("playing");
   const [teaches, setTeaches] = useState(0);
+  const [hints, setHints] = useState(0);
+  /** Words played since the menu's Play (the "run"). */
+  const [run, setRun] = useState(0);
   const [lesson, setLesson] = useState<{ text: string; letter: string } | null>(null);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
   const [end, setEnd] = useState<EndCard | null>(null);
+  /** The end card's extra line (the Daily's "new word in …"). */
+  const [endNote, setEndNote] = useState<string | null>(null);
   const [dailyDone, setDailyDone] = useState(false);
   const [two, setTwo] = useState<Two>({ setter: 1, score: [0, 0], phase: "setup" });
   const twoRef = useRef(two);
@@ -165,9 +229,11 @@ export function Hangman({ locale }: { locale: Locale }) {
   const [hint, setHint] = useState("");
   const [showSecret, setShowSecret] = useState(false);
   const [setupErr, setSetupErr] = useState(false);
-  /** Slots just turned over (for the splash under each). */
+  /** Slots just turned over (they flip in). */
   const [fresh, setFresh] = useState<number[]>([]);
-  const wrap = useRef<HTMLDivElement>(null);
+  const [muted, setMutedState] = useState(true);
+  useAudioSync(setMutedState, () => {});
+  const full = useFull();
   const stage = useRef<HTMLDivElement>(null);
   const slots = useRef<(HTMLSpanElement | null)[]>([]);
   const particles = useRef<ParticlesHandle>(null);
@@ -214,6 +280,7 @@ export function Hangman({ locale }: { locale: Locale }) {
   /** The online end card says who found the word (or whose word won) and shows the word. */
   const setPartyEnd = useCallback(
     (e: EndCard | null) => {
+      setEndNote(null);
       if (!e) return setEnd(null);
       const v = viewRef.current;
       const g = v?.g as PartyView | undefined;
@@ -271,6 +338,11 @@ export function Hangman({ locale }: { locale: Locale }) {
   // ---- words ---------------------------------------------------------------------------------
   const dict = useMemo(() => allWords(locale, everyday), [locale, everyday]);
   const order = useMemo(() => letterOrder(dict, locale), [dict, locale]);
+  /** The menu's chips for the chosen level: the biggest categories, by name. */
+  const chips = useMemo<Category[]>(() => {
+    if (!everyday) return [];
+    return [...playCategories(locale, prefs.lv, everyday)].sort((a, b) => b.words.length - a.words.length).slice(0, CHIPS);
+  }, [locale, prefs.lv, everyday]);
 
   const untilTomorrow = () => {
     const now = new Date();
@@ -279,54 +351,76 @@ export function Hangman({ locale }: { locale: Locale }) {
     return t.dailyDone(Math.floor(mins / 60), mins % 60);
   };
 
-  /** Spoiler-free result: one square per letter tried, lime for a hit, dark for a miss. */
+  /** Spoiler-free result: one square per letter tried, green for a hit, dark for a miss. */
   const shareOf = (w: string, g: string[], won: boolean, max: number, m: Mode) => {
-    const ws = new Set(letters(w));
+    const ws = new Set(letters(w).map(guessKey));
     const row = g.map((ch) => (ws.has(ch) ? "🟩" : "⬛")).join("");
     const head = m === "daily" ? `${c.dailyTitle(dailyNumber())} · ` : "";
-    return `${head}${letters(w).length} 🔤 · ${missesOf(w, g)}/${max} ✖️\n${row}${won ? " 🎉" : " 💦"}`;
+    return `${head}${letters(w).length} 🔤 · ${missesOf(w, g)}/${max} ✖️\n${row}${won ? " 🎉" : ""}`;
   };
 
+  /** The word and its meaning (or its category, for words without one). */
+  const wordLine = (w: string, catName: string | null) => {
+    const mean = meanings?.[w];
+    return mean ? `${w}: ${mean}` : catName ? `${w} · ${catName}` : w;
+  };
+
+  const toMenu = useCallback(() => {
+    clearTimers();
+    if (mode === "online") table.leave();
+    setEnd(null);
+    setEndNote(null);
+    setLesson(null);
+    setPhase("menu");
+    say("idle", "");
+     
+  }, [mode, table, say]);
+
   const endCard = useCallback(
-    (m: Mode, w: string, g: string[], won: boolean, xp: number, hats: Profile["hats"], leveled: boolean, p: Profile | null): EndCard => {
+    (m: Mode, w: string, catName: string | null, g: string[], won: boolean, xp: number, hats: Profile["hats"], leveled: boolean): EndCard => {
       const max = MISSES[levelOf(m)];
       const miss = missesOf(w, g);
       const st = starsFor(miss, max);
+      const ls = letters(w);
+      const found = ls.filter((ch) => g.includes(guessKey(ch))).length;
       return {
         result: won ? "won" : "lost",
-        title: won ? t.wonTitles[3 - st] : t.lostTitle,
-        body: won ? t.wonBody(miss, max) : t.lostBody(w),
+        title: won ? u.saved : t.lostTitle,
+        body: wordLine(w, catName),
         stars: won ? st : undefined,
         cells: [
-          { label: t.word, value: w },
           { label: t.misses, value: `${miss}/${max}` },
-          m === "daily"
-            ? { label: t.dailyStreak, value: String(dailyStreakNow()) }
-            : { label: t.streak, value: String(p?.streak ?? 0) },
+          won ? { label: m === "daily" ? t.dailyStreak : t.streak, value: String(m === "daily" ? dailyStreakNow() : (loadProfile().streak ?? 0)) } : { label: u.found, value: `${found}/${ls.length}` },
+          { label: u.xp, value: `+${xp}` },
         ],
         share: shareOf(w, g, won, max, m),
         xp,
         hats,
         leveled,
-        primary:
-          m === "daily"
-            ? { label: t.practice, onClick: () => beginRef.current("medium", true) }
-            : { label: c.playAgain, onClick: () => beginRef.current(m, true) },
+        primary: { label: u.nextWord, onClick: () => beginRef.current(m === "daily" ? prefsRef.current.lv : m, true) },
+        secondary: { label: u.changeDiff, onClick: () => toMenuRef.current() },
       };
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [t, c],
+    [t, u, c, meanings],
   );
+  const prefsRef = useRef(prefs);
+  prefsRef.current = prefs;
+  const toMenuRef = useRef(toMenu);
+  toMenuRef.current = toMenu;
 
   const begin = useCallback(
     (m: Mode, freshGame = false) => {
       if (!everyday) return;
       clearTimers();
       setMode(m);
+      setPhase("play");
       setLesson(null);
       setEnd(null);
+      setEndNote(null);
       setFresh([]);
       setTeaches(0);
+      setHints(0);
       setStatus("playing");
       if (m === "online") {
         setWord("");
@@ -366,15 +460,20 @@ export function Hangman({ locale }: { locale: Locale }) {
         setCat(p.cat);
         setCatId(p.catId);
         setGuessed(g);
+        setRun(1);
         if (d?.done) {
           const won = !!d.won;
           setStatus(won ? "won" : "lost");
           say(won ? "win" : "idle", untilTomorrow());
-          setEnd(endCard("daily", p.word, g, won, d.xp ?? 0, [], false, loadProfile()));
+          setEnd(endCard("daily", p.word, p.cat, g, won, d.xp ?? 0, [], false));
+          setEndNote(untilTomorrow());
         } else say("idle", `${c.dailyTitle(dailyNumber())}: ${t.hop.start(p.cat, letters(p.word).length)}`);
         return;
       }
-      const cats = playCategories(locale, m, everyday);
+      const all = playCategories(locale, m, everyday);
+      const want = prefsRef.current.cat;
+      const only = want ? all.filter((x) => x.id === want) : [];
+      const cats = only.length ? only : all;
       const sv = store<Save>(saveKey(locale));
       if (
         !freshGame &&
@@ -390,6 +489,8 @@ export function Hangman({ locale }: { locale: Locale }) {
         setCatId(sv.catId);
         setGuessed(sv.g);
         setTeaches(sv.teaches ?? 0);
+        setHints(sv.h ?? 0);
+        setRun((n) => Math.max(1, n));
         say("idle", t.hop.start(sv.cat, letters(sv.word).length));
         return;
       }
@@ -400,7 +501,8 @@ export function Hangman({ locale }: { locale: Locale }) {
       setCat(p.cat);
       setCatId(p.catId);
       setGuessed([]);
-      store<Save>(saveKey(locale), { mode: m, catId: p.catId, cat: p.cat, word: p.word, g: [], teaches: 0 });
+      setRun((n) => n + 1);
+      store<Save>(saveKey(locale), { mode: m, catId: p.catId, cat: p.cat, word: p.word, g: [], teaches: 0, h: 0 });
       say("idle", t.hop.start(p.cat, letters(p.word).length));
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -409,43 +511,73 @@ export function Hangman({ locale }: { locale: Locale }) {
   beginRef.current = begin;
   const deepLink = useRef<boolean | null>(null);
 
-  // load the everyday words, then open today's daily (or practice once it's done)
+  // load the everyday words and the meanings; the title and tile fonts (self-hosted, no requests to Google)
   useEffect(() => {
     let live = true;
     deepLink.current ??= takeDailyLink();
     setProfile(loadProfile());
+    setMutedState(isMuted());
+    const mp = store<MenuPrefs>(menuKey(locale));
+    if (mp && isLevel(mp.lv)) setPrefs({ lv: mp.lv, cat: typeof mp.cat === "string" ? mp.cat : "" });
     loadEveryday[locale]()
       .then((m) => live && setEveryday(m.default))
       .catch(() => live && setEveryday([]));
+    loadMeanings[locale]()
+      .then((m) => live && setMeanings(m.default))
+      .catch(() => live && setMeanings({}));
+    if (!document.querySelector("link[data-hm-fonts]")) {
+      const l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = FONTS;
+      l.dataset.hmFonts = "1";
+      document.head.appendChild(l);
+    }
     return () => {
       live = false;
     };
   }, [locale]);
 
+  // first screen: the menu, unless a link asks for the Daily or an online table
   useEffect(() => {
     if (!everyday) return;
-    const done = !!store<DailySave>(dailyKey(locale))?.done;
-    setDailyDone(done);
+    setDailyDone(!!store<DailySave>(dailyKey(locale))?.done);
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
       begin("online");
       void table.join(code.toUpperCase());
       return;
     }
-    const sv = store<Save>(saveKey(locale));
-    if (!deepLink.current && done && sv && sv.g?.length) begin(sv.mode);
-    else begin(deepLink.current || !done ? "daily" : "medium");
+    if (deepLink.current) begin("daily");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [everyday]);
+
+  // a link from Together (`?play=online|match|invite`) opens the online card, which then starts that step
+  useEffect(() => {
+    if (!everyday || phase !== "menu" || !table.available || embedded) return;
+    if (peekPlayLink()) begin("online");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [everyday, table.available]);
+
+  const choose = (next: Partial<MenuPrefs>) => {
+    const p = { ...prefs, ...next };
+    if (next.lv && next.lv !== prefs.lv && !next.cat) {
+      // a category that the new level doesn't have falls back to Mixed
+      const has = everyday ? playCategories(locale, next.lv, everyday).some((x) => x.id === p.cat) : false;
+      if (!has) p.cat = "";
+    }
+    setPrefs(p);
+    store<MenuPrefs>(menuKey(locale), p);
+    sfx.tap();
+  };
 
   // ---- playing -------------------------------------------------------------------------------
   const max = online ? (pv?.max ?? PARTY.misses) : mode === "2p" ? TWO_MISSES : MISSES[levelOf(mode)];
   const pat: (string | null)[] = online ? (pv?.p ?? []) : pattern(word, guessed);
   const tried = online ? (pv?.g ?? []) : guessed;
   const misses = online ? (pv?.m ?? 0) : missesOf(word, guessed);
-  const missed = tried.filter((ch) => !pat.includes(ch));
+  const missed = tried.filter((ch) => !pat.some((p) => p !== null && guessKey(p) === ch));
 
-  /** Splashes under the slots that just turned over, and Hops' word on it (unless `talk` is false). */
+  /** The slots that just turned over flip in, and a little burst over each. */
   const react = (ch: string, positions: number[], missesNow: number, maxNow: number, talk = true) => {
     if (positions.length) {
       positions.forEach((_, k) => later(() => sfx.pop(k + 2), k * 70));
@@ -456,16 +588,14 @@ export function Hangman({ locale }: { locale: Locale }) {
         if (!st) return;
         for (const i of positions) {
           const r = slots.current[i]?.getBoundingClientRect();
-          if (r) particles.current?.splash(r.left - st.left + r.width / 2, r.top - st.top + r.height / 2, 0.55);
+          if (r) particles.current?.splash(r.left - st.left + r.width / 2, r.top - st.top + r.height / 2, 0.45);
         }
       }, 160);
-      if (talk) say("happy", positions.length > 1 ? t.hop.hitMany(ch, positions.length) : pick(t.hop.hit)(ch));
+      if (talk && positions.length > 1) say("happy", t.hop.hitMany(ch, positions.length));
     } else {
       sfx.unflag();
       haptic([14, 40, 14]);
-      if (!talk) return;
-      if (missesNow === maxNow - 1) say("nervous", t.hop.last);
-      else if (missesNow < maxNow) say("think", pick(t.hop.miss)(ch));
+      if (talk && missesNow === maxNow - 1) say("nervous", t.hop.last);
     }
   };
 
@@ -478,7 +608,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       sfx.win();
       haptic([10, 30, 10, 30, 20]);
     } else {
-      splashSound();
+      lostSound();
       haptic([30, 60, 30]);
     }
     if (m === "2p") {
@@ -496,11 +626,11 @@ export function Hangman({ locale }: { locale: Locale }) {
           setEnd({
             result: "won",
             title: won ? t.two.found(guesser) : t.two.survived(two.setter),
-            body: t.lostBody(word),
+            body: wordLine(word, cat),
             cells: [
               { label: t.two.player(1), value: String(score[0]) },
               { label: t.two.player(2), value: String(score[1]) },
-              { label: t.word, value: word },
+              { label: u.xp, value: `+${r.xpGained}` },
             ],
             xp: r.xpGained,
             hats: r.newHats,
@@ -513,8 +643,9 @@ export function Hangman({ locale }: { locale: Locale }) {
                 beginRef.current("2p");
               },
             },
+            secondary: { label: u.menu, onClick: () => toMenuRef.current() },
           }),
-        won ? 1300 : 2300,
+        won ? 1300 : 1800,
       );
       return;
     }
@@ -522,7 +653,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     const mx = MISSES[lv];
     const miss = missesOf(word, g);
     const sc = won
-      ? Math.max(50, (mx - miss) * 80 + letters(word).length * 12 + BONUS[m === "daily" ? "daily" : lv] - teaches * (m === "easy" ? 0 : 40))
+      ? Math.max(50, (mx - miss) * 80 + letters(word).length * 12 + BONUS[m === "daily" ? "daily" : lv] - (teaches + hints) * (m === "easy" ? 0 : HELP_COST))
       : 0;
     const p = profile ?? loadProfile();
     const r = recordGame(p, { won, score: sc, difficulty: `hangman-${lv}`, daily: m === "daily" ? todayKey() : null });
@@ -532,14 +663,37 @@ export function Hangman({ locale }: { locale: Locale }) {
       noteDaily(won);
       setDailyDone(true);
     } else store(saveKey(locale), null);
-    say(won ? "win" : "lost", won ? t.wonTitles[3 - starsFor(miss, mx)] : m === "daily" ? `${t.hop.splash(word)} ${untilTomorrow()}` : t.hop.splash(word));
-    later(() => setEnd({ ...endCard(m, word, g, won, r.xpGained, r.newHats, r.leveledUp, p), newBest: r.newBestScore }), won ? 1400 : 2400);
+    say(won ? "win" : "lost", won ? t.wonTitles[3 - starsFor(miss, mx)] : t.hop.splash(word));
+    later(() => {
+      setEnd({ ...endCard(m, word, cat, g, won, r.xpGained, r.newHats, r.leveledUp), newBest: r.newBestScore });
+      setEndNote(m === "daily" ? untilTomorrow() : null);
+    }, won ? 1400 : 1700);
+  };
+
+  /** A guess, typed, tapped or from a hint. */
+  const apply = (ch: string, fromHint = false) => {
+    if (!word) return;
+    const g = guess(guessed, ch, locale);
+    if (!g) return;
+    const nh = hints + (fromHint ? 1 : 0);
+    setGuessed(g);
+    setLesson(null);
+    if (fromHint) setHints(nh);
+    if (mode === "daily") store<DailySave>(dailyKey(locale), { g });
+    else if (mode !== "2p" && catId && cat) store<Save>(saveKey(locale), { mode: levelOf(mode), catId, cat, word, g, teaches, h: nh });
+    const positions = letters(word)
+      .map((x, i) => (guessKey(x) === g[g.length - 1] ? i : -1))
+      .filter((i) => i >= 0);
+    const missNow = missesOf(word, g);
+    react(ch, positions, missNow, max);
+    if (isSolved(word, g)) finish(g, true);
+    else if (missNow >= max) finish(g, false);
   };
 
   const onLetter = (raw: string) => {
     // Japanese: a kana is guessed by its plain form (が is guessed with か, っ with つ)
     const ch = guessKey(normalizeKey(raw, locale));
-    if (!ch || end || status !== "playing") return;
+    if (!ch || end || phase !== "play" || status !== "playing") return;
     if (mode === "2p" && two.phase !== "play") return;
     unlock();
     if (online) {
@@ -549,26 +703,24 @@ export function Hangman({ locale }: { locale: Locale }) {
       table.send({ t: "move", m: { letter: ch } });
       return;
     }
-    if (!word) return;
-    const g = guess(guessed, ch, locale);
-    if (!g) return;
-    setGuessed(g);
-    setLesson(null);
-    if (mode === "daily") store<DailySave>(dailyKey(locale), { g });
-    else if (mode !== "2p" && catId && cat)
-      store<Save>(saveKey(locale), { mode: levelOf(mode), catId, cat, word, g, teaches });
-    const positions = letters(word)
-      .map((x, i) => (x === ch ? i : -1))
-      .filter((i) => i >= 0);
-    const missNow = missesOf(word, g);
-    react(ch, positions, missNow, max);
-    if (isSolved(word, g)) finish(g, true);
-    else if (missNow >= max) finish(g, false);
+    apply(ch);
   };
   const onLetterRef = useRef(onLetter);
   onLetterRef.current = onLetter;
 
-  // online: every new letter at the table gets its splash, and Hops says what it was and who's next
+  /** Hint: turns over one letter of the word that isn't showing yet (one a round, solo modes). */
+  const hintsLeft = HINTS - hints;
+  const canHint = !online && mode !== "2p" && phase === "play" && status === "playing" && !end && hintsLeft > 0;
+  const useHint = () => {
+    if (!canHint) return;
+    const hidden = [...new Set(letters(word).filter((ch) => !guessed.includes(guessKey(ch))).map(guessKey))];
+    if (!hidden.length) return;
+    unlock();
+    sfx.flag();
+    apply(pick(hidden), true);
+  };
+
+  // online: every new letter at the table flips in, and Hops says what it was and who's next
   const seen = useRef<{ key: string; p: (string | null)[] }>({ key: "", p: [] });
   useEffect(() => {
     if (!online || !pv || !view) return;
@@ -580,7 +732,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     const positions = pv.p.map((x, i) => (x && !before.p[i] ? i : -1)).filter((i) => i >= 0);
     const talk = pv.phase === "guess";
     react(pv.last.l, positions, pv.m, pv.max, false);
-    if (pv.phase === "end" && pv.solver === null) splashSound();
+    if (pv.phase === "end" && pv.solver === null) lostSound();
     if (!talk) return;
     const what = pv.last.auto ? t.party.auto(nameOf(pv.last.seat)) : positions.length ? t.party.hit(pv.last.l, positions.length) : t.party.miss(pv.last.l);
     const next = pv.turn === me ? t.party.yourGuess : t.party.theirGuess(nameOf(pv.turn));
@@ -615,14 +767,23 @@ export function Hangman({ locale }: { locale: Locale }) {
     if (online && wasLive.current && table.phase !== "live") beginRef.current("online");
     wasLive.current = table.phase === "live";
   }, [online, table.phase]);
+  // the online card's × goes back to the menu
+  useEffect(() => {
+    const back = () => toMenuRef.current();
+    window.addEventListener("gl-online-close", back);
+    return () => window.removeEventListener("gl-online-close", back);
+  }, []);
 
   // physical keyboard (Japanese: romaji, ka → か)
   const roma = useRef("");
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.key.length < 1) return;
-      const tag = (e.target as HTMLElement)?.tagName;
+      const el = e.target as HTMLElement;
+      const tag = el?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      // a focused button keeps Enter and Space for itself
+      if (tag === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
       if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
         e.preventDefault();
         const r = romaji(roma.current, e.key);
@@ -642,7 +803,7 @@ export function Hangman({ locale }: { locale: Locale }) {
 
   // "Teach me": the letter in the most words that still fit, with one line on why
   const teach = () => {
-    if (status !== "playing" || !word || online) return;
+    if (status !== "playing" || !word || online || phase !== "play") return;
     const cw = catId ? categoryWords(locale, catId, everyday) : [];
     const sg = suggest(pat, guessed, cw, dict, order);
     if (!sg) return;
@@ -693,145 +854,422 @@ export function Hangman({ locale }: { locale: Locale }) {
     sfx.flag();
   };
 
-  const size = useTableSize(wrap, !!everyday);
+  const toggleSound = () => {
+    unlock();
+    setMuted(!muted);
+    setMutedState(!muted);
+  };
+  const toggleFull = () => window.dispatchEvent(new Event(full ? "gl-want-exit" : "gl-want-full"));
+
+  /** The themed end card (GameShell still supplies XP, rewards, share, See the board and the sponsor line). */
+  const skin = (p: EndParts) => {
+    const e = p.end;
+    return (
+      <div className={s.endCard} data-result={e.result}>
+        <h2 className={s.endTitle}>{e.title}</h2>
+        {e.stars !== undefined && e.result === "won" && (
+          <div className={s.endStars} aria-label={`${c.stars}: ${e.stars}`}>
+            {[1, 2, 3].map((k) => (
+              <svg key={k} width="22" height="22" viewBox="0 0 24 24" data-on={k <= (e.stars ?? 0) || undefined} aria-hidden="true">
+                <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" fill="currentColor" />
+              </svg>
+            ))}
+          </div>
+        )}
+        {e.body && <p className={s.endBody}>{e.body}</p>}
+        <div className={s.endStats}>
+          {e.cells.slice(0, 3).map((x) => (
+            <span key={x.label}>
+              <small>{x.label}</small>
+              <b>{x.value}</b>
+            </span>
+          ))}
+        </div>
+        {endNote && <p className={s.endNote}>{endNote}</p>}
+        {p.badges}
+        <div className={s.endRewards}>{p.rewards}</div>
+        {p.goal && <p className={s.endNote}>{p.goal}</p>}
+        <button type="button" className={s.primary} onClick={e.primary.onClick} autoFocus>
+          {e.primary.label}
+        </button>
+        <div className={s.endRow}>
+          {p.share}
+          {e.secondary && (
+            <button type="button" className={s.ghostBtn} onClick={e.secondary.onClick}>
+              {e.secondary.label}
+            </button>
+          )}
+        </div>
+        {p.foot}
+      </div>
+    );
+  };
+
   if (!everyday) return <div style={{ minHeight: 640 }} />;
 
-  const W = Math.max(280, size.w);
-  const phone = W < 520;
-  const boardW = Math.round(Math.min(W - 8, phone ? 380 : 470, Math.max(220, (size.avail - (phone ? 690 : 560) - (online ? 90 : 0) - (locale === "ja" ? 110 : 0)) * 1.6)));
   const n = pat.length;
-  const gap = n > 10 ? 3 : phone ? 5 : 7;
-  const tile = Math.max(18, Math.min(phone ? 38 : 48, Math.floor((W - 8 - gap * Math.max(0, n - 1)) / Math.max(1, n))));
   const twoSetup = mode === "2p" && two.phase === "setup";
   /** Online, while the word is being chosen: the form for the setter, a note for everyone else. */
   const partySet = !!pv && pv.phase === "set";
   const setup = twoSetup || partySet;
   const playing = online ? myTurn && !pending : status === "playing" && !twoSetup;
   const partyOver = !!pv && pv.phase === "end";
-  // the figure goes for a swim only when the misses run out
-  const boardState: BoardState = online
-    ? partyOver
-      ? pv.solver !== null
-        ? "won"
-        : "lost"
-      : "play"
-    : status === "won"
-      ? "won"
-      : misses >= max
-        ? "lost"
-        : "play";
+  const sceneState: SceneState =
+    phase === "menu"
+      ? "menu"
+      : online
+        ? partyOver
+          ? pv.solver !== null
+            ? "won"
+            : "lost"
+          : "play"
+        : status === "won"
+          ? "won"
+          : misses >= max
+            ? "lost"
+            : "play";
   const won = online ? partyOver && pv.solver !== null : status === "won";
   const showWord = online ? (partyOver && pv.solver === null ? (pv.word ?? null) : null) : status === "lost" ? word : null;
   const showLetters = showWord ? letters(showWord) : null;
-  const keyMark = (ch: string) => (tried.includes(ch) ? (pat.includes(ch) ? "hit" : "miss") : undefined);
-  const canTeach = !online && !twoSetup && (mode !== "2p" || two.phase === "play");
+  const keyMark = (ch: string) => (tried.includes(ch) ? (missed.includes(ch) ? "miss" : "hit") : undefined);
+  const canTeach = !online && !twoSetup && phase === "play" && (mode !== "2p" || two.phase === "play");
   const hideBoard = online && table.phase !== "live";
   const shownCat = online ? (pv?.cat ?? null) : cat;
   const kb = keyboards[locale];
+  const left = Math.max(0, max - misses);
+  const levelLabel = u.levels[levelOf(mode)];
+  const modeLabel =
+    mode === "daily"
+      ? `${c.dailyTitle(dailyNumber())} · ${levelLabel}`
+      : mode === "2p"
+        ? u.twoTitle
+        : mode === "online"
+          ? o.online
+          : `${t.practice} · ${levelLabel}`;
+  const onlineOk = onlineMode(table, embedded, "online", "").length > 0;
+  const streakNow = mode === "daily" ? dailyStreakNow() : (profile?.streak ?? 0);
 
-  const modes = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    { id: "daily", label: c.daily, daily: true, done: dailyDone },
-    { id: "2p", label: vsStrings[locale].twoPlayer },
-    ...onlineMode(table, embedded, "online", o.online),
-  ];
+  const icon = (d: ReactNode) => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {d}
+    </svg>
+  );
+
+  /** The rope knots: one per miss allowed, filled as they're used. */
+  const knots = (
+    <div className={s.knots} role="img" aria-label={t.board(left)}>
+      <span className={s.knotsLabel} aria-hidden="true">
+        {t.misses}
+      </span>
+      <span className={s.knotRow} aria-hidden="true">
+        {Array.from({ length: max }, (_, i) => (
+          <span key={i} className={s.knot} data-on={i < misses || undefined} />
+        ))}
+      </span>
+    </div>
+  );
+
+  const bar = (
+    <header className={s.bar}>
+      <div className={s.brand}>
+        <span className={s.title}>{TITLE[locale]}</span>
+        {phase === "play" && (
+          <button type="button" className={s.modePill} onClick={toMenu} aria-label={`${u.menu}: ${modeLabel}`}>
+            <span>{modeLabel}</span>
+            {icon(<path d="M6 9l6 6 6-6" />)}
+          </button>
+        )}
+      </div>
+      {phase === "play" && !setup && n > 0 && <div className={s.barMid}>{knots}</div>}
+      <div className={s.tools}>
+        <button type="button" className={s.tool} onClick={toggleSound} aria-pressed={!muted} aria-label={c.sound} title={c.sound}>
+          {muted
+            ? icon(<path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />)
+            : icon(<path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />)}
+        </button>
+        <HopChip className={s.hop} />
+        <button type="button" className={s.tool} onClick={toggleFull} aria-label={full ? u.exitFull : u.full} title={full ? u.exitFull : u.full}>
+          {full ? icon(<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />) : icon(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />)}
+        </button>
+      </div>
+    </header>
+  );
 
   /** The secret word form: 2 players on this device, or the setter at an online table. */
   const wordForm = (
     <form className={s.setup} onSubmit={online ? sendWord : startTwo}>
-      <div className={s.setupCard}>
-        <h2>{online ? t.party.setTitle : t.two.setupTitle(two.setter, two.setter === 1 ? 2 : 1)}</h2>
-        {online && <p className={s.setupBody}>{t.party.setBody}</p>}
-        <label className={s.field}>
-          {t.two.secret}
-          <span className={s.inputRow}>
-            <input
-              className={s.input}
-              type={showSecret ? "text" : "password"}
-              value={secret}
-              onChange={(e) => {
-                setSecret(e.target.value.slice(0, 20));
-                setSetupErr(false);
-              }}
-              autoComplete="off"
-              autoCapitalize="characters"
-              autoCorrect="off"
-              spellCheck={false}
-              maxLength={20}
-              lang={locale}
-            />
-            <button
-              type="button"
-              className={s.eye}
-              onClick={() => setShowSecret((x) => !x)}
-              aria-label={showSecret ? t.two.hide : t.two.show}
-              aria-pressed={showSecret}
-            >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <h2>{online ? t.party.setTitle : t.two.setupTitle(two.setter, two.setter === 1 ? 2 : 1)}</h2>
+      {online && <p className={s.setupBody}>{t.party.setBody}</p>}
+      <label className={s.field}>
+        {t.two.secret}
+        <span className={s.inputRow}>
+          <input
+            className={s.input}
+            type={showSecret ? "text" : "password"}
+            value={secret}
+            onChange={(e) => {
+              setSecret(e.target.value.slice(0, 20));
+              setSetupErr(false);
+            }}
+            autoComplete="off"
+            autoCapitalize="characters"
+            autoCorrect="off"
+            spellCheck={false}
+            maxLength={20}
+            lang={locale}
+          />
+          <button type="button" className={s.eye} onClick={() => setShowSecret((x) => !x)} aria-label={showSecret ? t.two.hide : t.two.show} aria-pressed={showSecret}>
+            {icon(
+              <>
                 <path d="M2 12 C5 6.5 8.5 5 12 5 C15.5 5 19 6.5 22 12 C19 17.5 15.5 19 12 19 C8.5 19 5 17.5 2 12 Z" />
                 <circle cx="12" cy="12" r="3" />
                 {showSecret && <path d="M4 4 L20 20" />}
-              </svg>
-            </button>
-          </span>
-        </label>
-        <label className={s.field}>
-          {t.two.catHint}
-          <input
-            className={s.input}
-            type="text"
-            value={hint}
-            onChange={(e) => setHint(e.target.value.slice(0, TYPED.clue))}
-            maxLength={TYPED.clue}
-            autoComplete="off"
-          />
-        </label>
-        {setupErr && (
-          <p className={s.err} role="alert">
-            {t.two.bad}
-          </p>
-        )}
-        <button type="submit" className={s.go}>
-          {online ? t.party.useWord : t.two.start}
-        </button>
-        {online && (
-          <div className={s.setupMore}>
-            <button type="button" className={s.alt} onClick={() => table.send({ t: "move", m: { random: true } })}>
-              {t.party.pickForMe}
-            </button>
-            {setters.length > 0 && (
-              <button type="button" className={s.alt} onClick={() => table.send({ t: "move", m: { pass: true } })}>
-                {t.party.passOn}
-              </button>
+              </>,
             )}
-          </div>
-        )}
-        {online && <p className={s.setupRules}>{t.party.rules}</p>}
-      </div>
+          </button>
+        </span>
+      </label>
+      <label className={s.field}>
+        {t.two.catHint}
+        <input className={s.input} type="text" value={hint} onChange={(e) => setHint(e.target.value.slice(0, TYPED.clue))} maxLength={TYPED.clue} autoComplete="off" />
+      </label>
+      {setupErr && (
+        <p className={s.err} role="alert">
+          {t.two.bad}
+        </p>
+      )}
+      <button type="submit" className={s.primary}>
+        {online ? t.party.useWord : t.two.start}
+      </button>
+      {online && (
+        <div className={s.setupMore}>
+          <button type="button" className={s.ghostBtn} onClick={() => table.send({ t: "move", m: { random: true } })}>
+            {t.party.pickForMe}
+          </button>
+          {setters.length > 0 && (
+            <button type="button" className={s.ghostBtn} onClick={() => table.send({ t: "move", m: { pass: true } })}>
+              {t.party.passOn}
+            </button>
+          )}
+        </div>
+      )}
+      {online && <p className={s.setupRules}>{t.party.rules}</p>}
     </form>
   );
 
   /** Online, someone else is choosing the word; the host may hand the job to another person. */
   const waitCard = pv && (
-    <div className={s.setup}>
-      <div className={s.setupCard} role="status">
-        <h2>{t.party.choosing(nameOf(pv.setter))}</h2>
-        <p className={s.setupBody}>{t.party.waitBody}</p>
-        {isHost && setters.length > 0 && (
-          <div className={s.handTo}>
-            <span>{t.party.handTo}</span>
-            <div className={s.handPills}>
-              {setters.map((i) => (
-                <button key={i} type="button" className={s.alt} onClick={() => table.send({ t: "act", d: { setter: i } })}>
-                  {i === me ? o.you : nameOf(i)}
-                </button>
-              ))}
-            </div>
+    <div className={s.setup} role="status">
+      <h2>{t.party.choosing(nameOf(pv.setter))}</h2>
+      <p className={s.setupBody}>{t.party.waitBody}</p>
+      {isHost && setters.length > 0 && (
+        <div className={s.handTo}>
+          <span>{t.party.handTo}</span>
+          <div className={s.setupMore}>
+            {setters.map((i) => (
+              <button key={i} type="button" className={s.ghostBtn} onClick={() => table.send({ t: "act", d: { setter: i } })}>
+                {i === me ? o.you : nameOf(i)}
+              </button>
+            ))}
           </div>
-        )}
-        <p className={s.setupRules}>{t.party.rules}</p>
+        </div>
+      )}
+      <p className={s.setupRules}>{t.party.rules}</p>
+    </div>
+  );
+
+  const keyboard =
+    locale === "ja" ? (
+      <div className={s.kana} role="group" aria-label={t.keyboard} data-wait={(online && !playing) || undefined}>
+        <KanaPad
+          keyClass={s.key}
+          freshClass={s.keyTeach}
+          fresh={lesson ? new Set([lesson.letter]) : undefined}
+          marks={Object.fromEntries(HIRAGANA_KEYS.map((ch) => [ch, keyMark(ch)]))}
+          used={(ch) => !!keyMark(ch) || !playing}
+          onKey={onLetter}
+        />
+      </div>
+    ) : (
+      <div className={s.kb} role="group" aria-label={t.keyboard} data-wait={(online && !playing) || undefined}>
+        {kb.map((row, r) => (
+          <div key={r} className={s.kbRow} style={{ "--n": Math.max(10, Array.from(row).length) } as CSSProperties}>
+            {Array.from(row).map((ch) => {
+              const mk = keyMark(ch);
+              return (
+                <button
+                  key={ch}
+                  type="button"
+                  className={`${s.key} ${lesson?.letter === ch ? s.keyTeach : ""}`}
+                  data-mark={mk}
+                  data-pending={pending === ch || undefined}
+                  disabled={!!mk || !playing}
+                  onPointerDown={(e) => e.preventDefault()}
+                  onClick={() => onLetter(ch)}
+                  aria-label={mk ? `${ch}, ${mk === "hit" ? t.keyHit : t.keyMiss}` : ch}
+                >
+                  {ch}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    );
+
+  const tiles = n > 0 && (
+    <div className={`${s.word} ${won ? s.won : ""}`} style={{ "--n": n } as CSSProperties} role="group" aria-label={t.word}>
+      {pat.map((ch, i) => {
+        const miss = !ch && showLetters ? showLetters[i] : null;
+        return (
+          <span
+            key={`${i}-${ch ?? miss ?? ""}`}
+            ref={(el) => {
+              slots.current[i] = el;
+            }}
+            className={s.slot}
+            data-on={ch ? true : undefined}
+            data-missing={miss ? true : undefined}
+            style={{
+              animationDelay: won && ch ? `${i * 70}ms` : miss ? `${900 + i * 60}ms` : fresh.includes(i) ? `${fresh.indexOf(i) * 70}ms` : undefined,
+            }}
+            aria-label={ch ?? miss ?? t.hidden}
+          >
+            {ch ?? miss ?? ""}
+          </span>
+        );
+      })}
+    </div>
+  );
+
+  /** The playing panel: category, the word, letters not in it, the hint and the keyboard. */
+  const panel = (
+    <div className={s.panel} aria-hidden={hideBoard || undefined}>
+      {(twoSetup || iSet) && wordForm}
+      {partySet && !iSet && waitCard}
+      {!setup && (
+        <>
+          <div className={s.catRow}>
+            <div className={s.catBox}>
+              <small>{t.category}</small>
+              <b>{shownCat ?? (mode === "2p" || online ? t.freeWord : "")}</b>
+            </div>
+            {!online && mode !== "2p" && <span className={s.run}>{u.runLine(run, streakNow)}</span>}
+          </div>
+          {tiles}
+          <div className={s.missRow}>
+            <span className={s.notIn}>
+              {u.notIn}:
+              <b>{missed.length ? missed.join(" ") : "–"}</b>
+            </span>
+            {!online && mode !== "2p" && (
+              <button type="button" className={s.hintBtn} onClick={useHint} disabled={!canHint} aria-label={hintsLeft > 0 ? u.hint(hintsLeft) : u.hintNone}>
+                {icon(
+                  <>
+                    <path d="M9 18h6M10 21h4" />
+                    <path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" />
+                  </>,
+                )}
+                <span>{hintsLeft > 0 ? u.hint(hintsLeft) : u.hintNone}</span>
+              </button>
+            )}
+            {online && pv?.phase === "guess" && pv.word && (
+              <span className={s.yourWord}>
+                {t.party.yourWord}: <b>{pv.word}</b>
+              </span>
+            )}
+          </div>
+          <div className={s.keys}>{keyboard}</div>
+        </>
+      )}
+      {online && <OnlineBar table={table} locale={locale} />}
+    </div>
+  );
+
+  const card = (icn: ReactNode, title: string, sub: string, onClick: () => void, badge?: string, done?: boolean) => (
+    <button type="button" className={s.modeCard} onClick={onClick} data-done={done || undefined}>
+      <span className={s.modeIcon}>{icn}</span>
+      <span className={s.modeText}>
+        <b>{title}</b>
+        <small>{sub}</small>
+      </span>
+      {badge && <span className={s.newBadge}>{badge}</span>}
+    </button>
+  );
+
+  const play = () => begin(prefs.lv, true);
+
+  /** The menu (approved mockup screen 1): how hard, words from, Play, then the Daily, 2 players and online. */
+  const menu = (
+    <div className={s.panel}>
+      <div className={s.menu}>
+        <div className={s.group} role="radiogroup" aria-label={u.howHard}>
+          <span className={s.label}>{u.howHard}</span>
+          <div className={s.seg}>
+            {(["easy", "medium", "hard"] as const).map((lv) => (
+              <button key={lv} type="button" role="radio" aria-checked={prefs.lv === lv} className={s.segBtn} onClick={() => choose({ lv })}>
+                <b>{u.levels[lv]}</b>
+                <small>{u.missesN(MISSES[lv])}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className={s.group} role="radiogroup" aria-label={u.wordsFrom}>
+          <span className={s.label}>{u.wordsFrom}</span>
+          <div className={s.chips}>
+            {[{ id: "", name: u.mixed }, ...chips].map((x) => (
+              <button key={x.id || "mixed"} type="button" role="radio" aria-checked={prefs.cat === x.id} className={s.chip} onClick={() => choose({ cat: x.id })}>
+                {x.name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <button type="button" className={`${s.primary} ${s.playBtn}`} onClick={play}>
+          {u.play}
+        </button>
+        <div className={s.modeCards}>
+          {card(
+            icon(
+              <>
+                <rect x="4" y="5" width="16" height="15" rx="2" />
+                <path d="M4 10h16M9 3v4M15 3v4" />
+              </>,
+            ),
+            u.dailyCard(dailyNumber()),
+            dailyDone ? untilTomorrow() : u.dailySub,
+            () => begin("daily"),
+            dailyDone ? undefined : u.newBadge,
+            dailyDone,
+          )}
+          {card(
+            icon(
+              <>
+                <circle cx="9" cy="8" r="3" />
+                <path d="M3 20c0-3 3-5 6-5s6 2 6 5" />
+                <circle cx="17" cy="9" r="2.5" />
+                <path d="M16 15c3 0 5 2 5 5" />
+              </>,
+            ),
+            u.twoTitle,
+            u.twoSub,
+            () => begin("2p", true),
+          )}
+          {onlineOk &&
+            card(
+              icon(
+                <>
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+                </>,
+              ),
+              u.onlineTitle,
+              u.onlineSub,
+              () => {
+                table.setProblem(null);
+                begin("online");
+              },
+            )}
+        </div>
       </div>
     </div>
   );
@@ -839,164 +1277,66 @@ export function Hangman({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      scene="wordsearch"
-      modes={modes}
+      scene="hangman"
+      modes={[{ id: mode, label: modeLabel }]}
       mode={mode}
-      onMode={(m) => {
-        if (online && m !== "online") table.leave();
-        if (m === "online") table.setProblem(null);
-        begin(m as Mode, m === "2p");
-      }}
-      stats={
-        <>
-          <Stat label={t.misses}>
-            <span aria-hidden="true">✖️</span>
-            <b>
-              {misses}/{max}
-            </b>
-          </Stat>
-          {mode === "2p" ? (
-            <Stat label={`${t.two.player(1)} · ${t.two.player(2)}`}>
-              <span aria-hidden="true">🏅</span>
-              <b>
-                {two.score[0]}–{two.score[1]}
-              </b>
-            </Stat>
-          ) : online ? (
-            <Stat label={t.party.points}>
-              <span aria-hidden="true">🏅</span>
-              <b>{view && me >= 0 ? (view.score[me] ?? 0) : 0}</b>
-            </Stat>
-          ) : (
-            <Stat label={mode === "daily" ? t.dailyStreak : t.streak} hot={(mode === "daily" ? dailyStreakNow() : (profile?.streak ?? 0)) >= 3}>
-              <span aria-hidden="true">🔥</span>
-              <b>{mode === "daily" ? dailyStreakNow() : (profile?.streak ?? 0)}</b>
-            </Stat>
-          )}
-        </>
-      }
+      onMode={() => {}}
+      hideModes
+      stats={null}
+      edge
+      noCoach
+      noAudio
+      noMusic
+      hopInside
+      look={s.look}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      progress={n ? Math.round((pat.filter(Boolean).length / n) * 100) : 0}
       end={end}
+      endSkin={skin}
       help={t.help}
       lesson={lesson?.text ?? null}
       teach={canTeach ? { onClick: teach, disabled: !playing } : null}
-      overlay={online && !end && table.phase !== "live" ? <OnlineOverlay table={table} locale={locale} game="hangman" intro={t.party.intro} /> : undefined}
-      below={
-        <div className={s.below}>
-          {!setup && locale === "ja" && (
-            <div role="group" aria-label={t.keyboard} data-wait={(online && !playing) || undefined}>
-              <KanaPad
-                keyClass={s.key}
-                freshClass={s.keyTeach}
-                fresh={lesson ? new Set([lesson.letter]) : undefined}
-                marks={Object.fromEntries(HIRAGANA_KEYS.map((ch) => [ch, keyMark(ch)]))}
-                used={(ch) => !!keyMark(ch) || !playing}
-                onKey={onLetter}
-              />
-            </div>
-          )}
-          {!setup && locale !== "ja" && (
-            <div className={s.kb} role="group" aria-label={t.keyboard} data-wait={(online && !playing) || undefined}>
-              {kb.map((row, r) => (
-                <div key={r} className={s.kbRow} style={{ "--n": Math.max(10, Array.from(row).length) } as CSSProperties}>
-                  {Array.from(row).map((ch) => {
-                    const mk = keyMark(ch);
-                    return (
-                      <button
-                        key={ch}
-                        type="button"
-                        className={`${s.key} ${lesson?.letter === ch ? s.keyTeach : ""}`}
-                        data-mark={mk}
-                        data-pending={pending === ch || undefined}
-                        disabled={!!mk || !playing}
-                        onPointerDown={(e) => e.preventDefault()}
-                        onClick={() => onLetter(ch)}
-                        aria-label={mk ? `${ch}, ${mk === "hit" ? t.keyHit : t.keyMiss}` : ch}
-                      >
-                        {ch}
-                      </button>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
-          )}
-          {online && <OnlineBar table={table} locale={locale} />}
-          {!online && (
-            <div className={sh.controls}>
-              <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode === "daily" ? "medium" : mode, mode !== "2p")}>
-                {mode === "daily" ? t.practice : c.newGame}
-              </button>
-            </div>
-          )}
-        </div>
+      overlay={
+        online && phase === "play" && !end && table.phase !== "live" ? (
+          <div className={s.onlineWrap}>
+            <OnlineOverlay table={table} locale={locale} game="hangman" intro={t.party.intro} />
+          </div>
+        ) : undefined
       }
     >
-      <div ref={wrap} className={s.wrap} aria-hidden={hideBoard || undefined}>
-        {size.w > 0 && !setup && (
-          <>
-            <Chalkboard
-              strokes={strokesShown(Math.min(misses, max), max)}
-              missed={missed}
-              state={boardState}
-              worried={(online ? !!pv && pv.phase === "guess" : playing) && misses === max - 1}
-              label={t.board(Math.max(0, max - misses))}
-              width={boardW}
-            />
-            {(shownCat || mode === "2p" || (online && n > 0)) && (
-              <div className={s.cat}>
-                {shownCat ? (
-                  <>
-                    {t.category}: <b>{shownCat}</b>
-                  </>
-                ) : (
-                  t.freeWord
-                )}
-              </div>
+      <div className={s.root} data-phase={phase}>
+        {bar}
+        <div className={s.body}>
+          <div className={s.sceneBox}>
+            <Gallows misses={misses} max={max} state={sceneState} label={t.board(left)} />
+            {phase === "play" && !setup && n > 0 && <div className={s.sceneKnots}>{knots}</div>}
+            {phase === "play" && (
+              <button type="button" className={`${s.modePill} ${s.scenePill}`} onClick={toMenu} aria-label={`${u.menu}: ${modeLabel}`}>
+                <span>{modeLabel}</span>
+                {icon(<path d="M6 9l6 6 6-6" />)}
+              </button>
             )}
-            {n > 0 && (
-              <div
-                className={`${s.word} ${won ? s.won : ""}`}
-                style={{ "--tile": `${tile}px`, "--gap": `${gap}px` } as CSSProperties}
-                role="group"
-                aria-label={t.word}
-              >
-                {pat.map((ch, i) => {
-                  const miss = !ch && showLetters ? showLetters[i] : null;
-                  return (
-                    <span
-                      key={`${i}-${ch ?? miss ?? ""}`}
-                      ref={(el) => {
-                        slots.current[i] = el;
-                      }}
-                      className={s.slot}
-                      data-on={ch ? true : undefined}
-                      data-missing={miss ? true : undefined}
-                      style={{
-                        animationDelay: won && ch ? `${i * 70}ms` : miss ? `${1200 + i * 60}ms` : fresh.includes(i) ? `${fresh.indexOf(i) * 70}ms` : undefined,
-                      }}
-                      aria-label={ch ?? miss ?? t.hidden}
-                    >
-                      {ch ?? miss ?? ""}
-                    </span>
-                  );
-                })}
+            {phase === "menu" ? (
+              <div className={s.hero}>
+                <h2 className={s.heroTitle}>{TITLE[locale]}</h2>
+                <p className={s.heroTag}>{u.tagline}</p>
               </div>
+            ) : (
+              !setup &&
+              n > 0 &&
+              sceneState === "play" &&
+              !online && (
+                <p className={s.caption} aria-live="polite">
+                  {u.caption(misses, left)}
+                </p>
+              )
             )}
-            {online && pv?.phase === "guess" && pv.word && (
-              <div className={s.yourWord}>
-                {t.party.yourWord}: <b>{pv.word}</b>
-              </div>
-            )}
-          </>
-        )}
-        {(twoSetup || iSet) && wordForm}
-        {partySet && !iSet && waitCard}
+          </div>
+          {phase === "menu" ? menu : panel}
+        </div>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

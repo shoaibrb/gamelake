@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "To zależy od tego, jak szczegółowy jest rysunek. Klasyczny ludzik to **6 pudeł** (głowa, tułów, dwie ręce, dwie nogi). Jeśli dodasz szubienicę (podstawa, słup, belka, sznur), wychodzi 10. W [Wisielcu na GameLake](/pl/gry/wisielec/) masz **8 pudeł na poziomie łatwym, 7 na średnim i 6 na trudnym**.",
+          text: "To zależy od tego, jak szczegółowy jest rysunek. Klasyczny ludzik to **6 pudeł** (głowa, tułów, dwie ręce, dwie nogi). Jeśli dodasz szubienicę (podstawa, słup, belka, sznur), wychodzi 10. W [Wisielcu na GameLake](/pl/gry/wisielec/) masz **10 pudeł na poziomie łatwym, 7 na normalnym i 5 na trudnym**.",
         },
       ],
     },
@@ -99,7 +99,7 @@ const article: TranslatedArticle = {
   ],
   faq: [
     ["Jak grać w wisielca?", "Jedna osoba wymyśla tajne hasło i rysuje kreskę na każdą literę. Druga zgaduje litery: trafione wpisuje się w puste miejsca, a pudła dodają kolejną część rysunku wisielca. Odgadnij hasło, zanim rysunek będzie gotowy."],
-    ["Ile pudeł masz w wisielcu?", "Zwykle 6 błędnych liter: głowa, tułów, dwie ręce i dwie nogi, a więcej, jeśli rysujesz też szubienicę. GameLake daje 8 pudeł na poziomie łatwym, 7 na średnim i 6 na trudnym. Trafione litery nigdy nie liczą się jako błąd."],
+    ["Ile pudeł masz w wisielcu?", "Zwykle 6 błędnych liter: głowa, tułów, dwie ręce i dwie nogi, a więcej, jeśli rysujesz też szubienicę. GameLake daje 10 pudeł na poziomie łatwym, 7 na normalnym i 5 na trudnym. Trafione litery nigdy nie liczą się jako błąd."],
     ["Od jakiej litery zacząć w wisielcu?", "Od samogłosek: A, E, I, O to jedne z najczęstszych liter w polskich słowach. Potem sprawdzaj spółgłoski Z, N, R, S i W."],
     ["Jakie hasło jest najtrudniejsze w wisielcu?", "Krótkie słowa z rzadkimi literami i polskimi znakami, jak ŹDŹBŁO, ŻÓŁW albo ŚŁÓJ. Zobacz naszą listę trudnych haseł do wisielca."],
     ["Czy w wisielcu można podać całe hasło?", "Tak, w każdej chwili. Większość osób liczy błędne hasło jako jedno pudło."],

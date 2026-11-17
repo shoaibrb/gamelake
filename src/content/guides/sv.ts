@@ -673,12 +673,12 @@ const sv: GuideSet = {
     },
     hangman: {
       intro:
-        "Spela Hänga gubbe gratis online i webbläsaren: gissa det dolda ordet en bokstav i taget innan kritgubben är färdigritad. Varje ord har en kategori som ledtråd, till exempel Frukt eller Fåglar. På Lätt får du 8 missar, på Medel 7 och på Svår 6, och du får ett nytt Dagens ord varje dag, 2 spelare på samma enhet och onlinebord för 2 till 6 vänner.",
+        "Spela Hänga gubbe gratis online i webbläsaren: gissa det dolda ordet en bokstav i taget innan gubben i galgen är färdigritad. Varje ord har en kategori som ledtråd, till exempel Frukt eller Fåglar. På Lätt får du 10 missar, på Normal 7 och på Svår 5, och du får ett nytt Dagens ord varje dag, 2 spelare på samma enhet och onlinebord för 2 till 6 vänner.",
       howTo: [
-        "Ett dolt ord väntar under svarta tavlan, med en ruta för varje bokstav. Kategorin ovanför visar vad det är för slags ord.",
+        "Ett dolt ord väntar bredvid galgen, med en bricka för varje bokstav. Kategorin ovanför visar vad det är för slags ord.",
         "Tryck på en bokstav på tangentbordet eller skriv den. Finns den i ordet dyker den upp i varje ruta där den hör hemma.",
-        "Finns den inte läggs ett kritstreck till: stolpen, plankan och sedan gubbens huvud, kropp, armar och ben.",
-        "Hitta hela ordet innan missarna tar slut. Vid sista missen tippar gubben av plankan ner i sjön, plask!",
+        "Finns den inte ritas en del till: gubbens huvud, kropp, armar och ben (på Lätt byggs galgen först).",
+        "Hitta hela ordet innan missarna tar slut. En ledtråd per omgång vänder en bokstav åt dig, och de streckade konturerna visar hur många försök som är kvar.",
         "Färre missar ger fler stjärnor. Dagens ord är detsamma för alla den dagen, och med 2 spelare skriver en person in ett hemligt ord som den andra ska gissa.",
       ],
       tips: [
@@ -690,7 +690,7 @@ const sv: GuideSet = {
       faq: [
         ["Hur spelar man Hänga gubbe?", "En spelare tänker ut ett ord och ritar en ruta för varje bokstav, och den andra gissar bokstäver. En rätt bokstav fyller i sina rutor, en fel lägger till ett streck i teckningen. Gissa ordet innan teckningen är färdig för att vinna."],
         ["Vilken är den bästa första bokstaven i Hänga gubbe?", "E är den vanligaste bokstaven i svenska ord, följd av A, N, R och T. Börjar du med vokaler ser du ordets form snabbast."],
-        ["Hur många missar får man?", "Här får du 8 missar på Lätt, 7 på Medel och i Dagens ord, och 6 på Svår. Svårare nivåer börjar med att stolpen redan är ritad."],
+        ["Hur många missar får man?", "Här får du 10 missar på Lätt (galgen ritas också), 7 på Normal och i Dagens ord, och 5 på Svår, där armar och ben kommer två och två."],
         ["Kan jag spela Hänga gubbe med en vän?", "Ja. Välj 2 spelare för att turas om att skriva in ett hemligt ord på en enhet, eller Online och sedan Spela mot en vän för att spela med 2 till 6 personer: en person skriver in ett hemligt ord, de andra gissar bokstäver i tur och ordning, och jobbet att välja ord går runt bordet varje runda."],
       ],
     },

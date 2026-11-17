@@ -38,7 +38,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "It depends on how detailed the drawing is. The classic figure takes **6 misses** (head, body, two arms, two legs); add the gallows (base, post, beam, rope) and it's 10. In [GameLake Hangman](/games/hangman/) you get **8 misses on Easy, 7 on Medium and 6 on Hard**.",
+          text: "It depends on how detailed the drawing is. The classic figure takes **6 misses** (head, body, two arms, two legs); add the gallows (base, post, beam, rope) and it's 10. In [GameLake Hangman](/games/hangman/) you get **10 misses on Easy, 7 on Normal and 5 on Hard**.",
         },
       ],
     },
@@ -98,7 +98,7 @@ const article: Article = {
   ],
   faq: [
     ["How do you play hangman?", "One player picks a secret word and draws a blank for each letter. The other guesses letters: right letters fill in their blanks, wrong ones add a part to the hangman drawing. Find the word before the drawing is finished."],
-    ["How many guesses do you get in hangman?", "Usually 6 wrong guesses for head, body, two arms and two legs, or more if the gallows is drawn too. GameLake gives 8 on Easy, 7 on Medium and 6 on Hard. Right guesses never count against you."],
+    ["How many guesses do you get in hangman?", "Usually 6 wrong guesses for head, body, two arms and two legs, or more if the gallows is drawn too. GameLake gives 10 on Easy, 7 on Normal and 5 on Hard. Right guesses never count against you."],
     ["What is the best first letter in hangman?", "E. It's the most common letter in English. Then try A, I, O and the consonants S, T, R, N and L."],
     ["What is the hardest word in hangman?", "Short words with rare letters, like JAZZ, JINX, LYNX and FUZZ. See our list of hard hangman words."],
     ["Can you guess the whole word in hangman?", "Yes, at any time. Most people count a wrong word as one miss."],

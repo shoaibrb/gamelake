@@ -674,12 +674,12 @@ const tr: GuideSet = {
     },
     hangman: {
       intro:
-        "Adam Asmaca'yı ücretsiz online oyna: tebeşir çizimi tamamlanmadan gizli kelimeyi harf harf tahmin et. Her kelime, Meyveler ya da Kuşlar gibi bir kategori ipucuyla gelir. Kolay seviyede 8, Orta'da 7, Zor'da 6 hata hakkın var; her gün yeni bir günlük kelime, aynı cihazda iki kişilik mod ve 2 ila 6 arkadaş için çevrimiçi masalar seni bekliyor.",
+        "Adam Asmaca'yı ücretsiz online oyna: darağacındaki adam tamamlanmadan gizli kelimeyi harf harf tahmin et. Her kelime, Meyveler ya da Kuşlar gibi bir kategori ipucuyla gelir. Kolay seviyede 10, Normal'de 7, Zor'da 5 hata hakkın var; her gün yeni bir günlük kelime, aynı cihazda iki kişilik mod ve 2 ila 6 arkadaş için çevrimiçi masalar seni bekliyor.",
       howTo: [
-        "Tahtanın altında her harf için bir boşluğu olan gizli bir kelime var. Üstteki kategori, kelimenin ne tür bir kelime olduğunu söyler.",
+        "Darağacının yanında her harf için bir taşı olan gizli bir kelime var. Üstteki kategori, kelimenin ne tür bir kelime olduğunu söyler.",
         "Klavyeden bir harfe dokun ya da yaz. Harf kelimede varsa, bulunduğu her boşlukta görünür.",
-        "Yoksa tebeşir çizimine bir çizgi eklenir: direk, tahta iskele, sonra küçük adamın başı, gövdesi, kolları ve bacakları.",
-        "Hata hakkın bitmeden kelimenin tamamını bul. Son hatada adam iskeleden göle düşer: şap!",
+        "Yoksa bir parça daha çizilir: darağacındaki adamın başı, gövdesi, kolları ve bacakları (Kolay'da önce darağacı kurulur).",
+        "Hata hakkın bitmeden kelimenin tamamını bul. Her turda bir ipucu senin için bir harfi açar; kesikli çizgiler kaç hakkın kaldığını gösterir.",
         "Daha az hata daha çok yıldız getirir. Günlük kelime o gün herkes için aynıdır; iki kişilik modda biri gizli bir kelime yazar, diğeri tahmin eder.",
       ],
       tips: [
@@ -691,7 +691,7 @@ const tr: GuideSet = {
       faq: [
         ["Adam asmaca nasıl oynanır?", "Bir oyuncu bir kelime düşünür ve her harf için bir boşluk çizer; diğeri harf tahmin eder. Doğru harf boşluklarına yazılır, yanlış harf çizime bir çizgi ekler. Çizim tamamlanmadan kelimeyi bulan kazanır."],
         ["Hangi harfle başlamak en iyisi?", "Sesli harflerle: A ve E, Türkçede en sık geçen harflerdir. Kelimenin şeklini en hızlı onlar gösterir."],
-        ["Kaç hata hakkım var?", "Burada Kolay seviyede 8, Orta'da ve günlük kelimede 7, Zor'da 6 hata hakkın var. Zor seviyeler direk çizilmiş olarak başlar."],
+        ["Kaç hata hakkım var?", "Burada Kolay seviyede 10 (darağacı da çizilir), Normal'de ve günlük kelimede 7, Zor'da 5 hata hakkın var; Zor'da kollar ve bacaklar ikişer ikişer gelir."],
         ["Adam asmacayı arkadaşımla oynayabilir miyim?", "Evet. Aynı cihazda sırayla gizli kelime yazmak için 2 oyuncu'yu, 2 ila 6 kişiyle çevrimiçi oynamak için Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç: biri gizli bir kelime yazar, diğerleri sırayla harf tahmin eder ve kelime seçme sırası her turda bir sonraki kişiye geçer."],
       ],
     },

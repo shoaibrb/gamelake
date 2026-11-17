@@ -674,12 +674,12 @@ const es: GuideSet = {
     },
     hangman: {
       intro:
-        "Juega al ahorcado gratis online: adivina la palabra oculta letra a letra antes de que el dibujo de tiza esté completo. Cada palabra trae una categoría como pista, como Frutas o Aves. En Fácil tienes 8 fallos, en Medio 7 y en Difícil 6, con una palabra diaria nueva cada día, 2 jugadores en el mismo dispositivo y mesas online para 2 a 6 amigos.",
+        "Juega al ahorcado gratis online: adivina la palabra oculta letra a letra antes de que el muñeco de la horca esté completo. Cada palabra trae una categoría como pista, como Frutas o Aves. En Fácil tienes 10 fallos, en Normal 7 y en Difícil 5, con una palabra diaria nueva cada día, 2 jugadores en el mismo dispositivo y mesas online para 2 a 6 amigos.",
       howTo: [
-        "Bajo la pizarra hay una palabra oculta, con un hueco por letra. La categoría de arriba te dice de qué tipo de palabra se trata.",
+        "Junto a la horca hay una palabra oculta, con una ficha por letra. La categoría de arriba te dice de qué tipo de palabra se trata.",
         "Toca una letra del teclado o escríbela. Si está en la palabra, aparece en todos los huecos donde va.",
-        "Si no está, se añade un trazo de tiza: el poste, el trampolín y luego la cabeza, el cuerpo, los brazos y las piernas del muñeco.",
-        "Encuentra la palabra entera antes de quedarte sin fallos. Con el último fallo, el muñeco se cae del trampolín al lago: ¡chapuzón!",
+        "Si no está, se dibuja una parte más: la cabeza, el cuerpo, los brazos y las piernas del muñeco (en Fácil primero se construye la horca).",
+        "Encuentra la palabra entera antes de quedarte sin fallos. Una pista por ronda te descubre una letra, y las siluetas punteadas muestran cuántos intentos te quedan.",
         "Menos fallos dan más estrellas. La palabra diaria es la misma para todos ese día; con 2 jugadores, uno escribe una palabra secreta y el otro la adivina.",
       ],
       tips: [
@@ -691,7 +691,7 @@ const es: GuideSet = {
       faq: [
         ["¿Cómo se juega al ahorcado?", "Un jugador piensa una palabra y marca un hueco por cada letra; el otro va diciendo letras. Una letra correcta rellena sus huecos y una incorrecta añade un trazo al dibujo. Gana quien adivina la palabra antes de que el dibujo esté completo."],
         ["¿Con qué letra conviene empezar?", "Con las vocales: la E y la A son las letras más frecuentes en español, seguidas de la O. Muestran rápido la forma de la palabra."],
-        ["¿Cuántos fallos tengo?", "Aquí tienes 8 fallos en Fácil, 7 en Medio y en la palabra diaria, y 6 en Difícil. Los niveles difíciles empiezan con el poste ya dibujado."],
+        ["¿Cuántos fallos tengo?", "Aquí tienes 10 fallos en Fácil (también se dibuja la horca), 7 en Normal y en la palabra diaria, y 5 en Difícil, donde brazos y piernas van de dos en dos."],
         ["¿Puedo jugar al ahorcado con un amigo?", "Sí. Elige 2 jugadores para turnarse escribiendo palabras secretas en el mismo dispositivo, o En línea y luego Jugar con un amigo para jugar de 2 a 6 personas: una escribe una palabra secreta, las demás adivinan letras por turnos y la tarea de elegir la palabra pasa a la siguiente persona en cada ronda."],
       ],
     },

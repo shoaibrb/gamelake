@@ -674,12 +674,12 @@ const en: GuideSet = {
     },
     hangman: {
       intro:
-        "Play Hangman free online: guess the hidden word one letter at a time before the chalk figure is finished. Every word comes with a category as your hint, like Fruit or Birds. Easy gives you 8 misses, Medium 7 and Hard 6, with a new Daily word every day, 2 players on one device and online tables for 2 to 6 friends.",
+        "Play Hangman free online: guess the hidden word one letter at a time before the figure on the gallows is complete. Every word comes with a category as your hint, like Fruit or Birds. Easy gives you 10 misses, Normal 7 and Hard 5, with a new Daily word every day, 2 players on one device and online tables for 2 to 6 friends.",
       howTo: [
-        "A hidden word waits under the chalkboard, one slot per letter. The category above it tells you what kind of word it is.",
+        "A hidden word waits beside the gallows, one tile per letter. The category above it tells you what kind of word it is.",
         "Tap a letter on the keyboard or type it. If it's in the word, it appears in every slot where it belongs.",
-        "If it isn't, a chalk stroke is added: the post, the plank, then the little figure's head, body, arms and legs.",
-        "Find the whole word before your misses run out. On the last miss the figure tips off the plank into the lake, splash!",
+        "If it isn't, one more part is drawn: the head, body, arms and legs of the figure on the gallows (on Easy the gallows is built first).",
+        "Find the whole word before your misses run out. One hint a round turns over a letter for you, and dashed outlines show how many guesses are left.",
         "Fewer misses earn more stars. The Daily word is the same for everyone that day; 2 players lets one person type a secret word for the other to guess.",
       ],
       tips: [
@@ -691,7 +691,7 @@ const en: GuideSet = {
       faq: [
         ["How do you play Hangman?", "One player thinks of a word and shows a blank for each letter; the other guesses letters. A right letter fills in its blanks, a wrong one adds a stroke to the drawing. Guess the word before the drawing is finished to win."],
         ["What is the best first letter in Hangman?", "E is the most common letter in English words, followed by A, R, I and O. Starting with vowels shows the shape of the word fastest."],
-        ["How many misses do you get?", "Here you get 8 misses on Easy, 7 on Medium and in the Daily, and 6 on Hard. Harder levels start with the post already drawn."],
+        ["How many misses do you get?", "Here you get 10 misses on Easy (the gallows is drawn too), 7 on Normal and in the Daily, and 5 on Hard, where arms and legs come in pairs."],
         ["Can I play Hangman with a friend?", "Yes. Choose 2 players to take turns typing a secret word on one device, or Online, then Play a friend, to play with 2 to 6 people: one person types a secret word, the others take turns guessing letters, and the job of choosing the word moves round the table every round."],
       ],
     },

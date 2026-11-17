@@ -674,12 +674,12 @@ const pl: GuideSet = {
     },
     hangman: {
       intro:
-        "Zagraj w Wisielca online za darmo: odgadnij ukryte słowo litera po literze, zanim kredowa postać będzie gotowa. Do każdego słowa dostajesz kategorię jako podpowiedź, na przykład Owoce albo Ptaki. Na poziomie łatwym masz 8 pomyłek, na średnim 7, a na trudnym 6. Do tego nowe słowo Codziennie, gra dla 2 osób na jednym urządzeniu i stoły online dla 2 do 6 znajomych.",
+        "Zagraj w Wisielca online za darmo: odgadnij ukryte słowo litera po literze, zanim ludzik na szubienicy będzie gotowy. Do każdego słowa dostajesz kategorię jako podpowiedź, na przykład Owoce albo Ptaki. Na poziomie łatwym masz 10 pomyłek, na normalnym 7, a na trudnym 5. Do tego nowe słowo Codziennie, gra dla 2 osób na jednym urządzeniu i stoły online dla 2 do 6 znajomych.",
       howTo: [
-        "Pod tablicą czeka ukryte słowo, jedno pole na każdą literę. Kategoria nad nim mówi, jakiego rodzaju to słowo.",
+        "Obok szubienicy czeka ukryte słowo, jeden kafelek na każdą literę. Kategoria nad nim mówi, jakiego rodzaju to słowo.",
         "Dotknij litery na klawiaturze albo wpisz ją. Jeśli jest w słowie, pojawi się we wszystkich polach, w których występuje.",
-        "Jeśli jej nie ma, do rysunku dochodzi kreska kredą: słup, belka, a potem głowa, tułów, ręce i nogi ludzika.",
-        "Odgadnij całe słowo, zanim skończą ci się pomyłki. Przy ostatniej pomyłce ludzik spada z belki do jeziora, chlup!",
+        "Jeśli jej nie ma, dorysowuje się kolejna część: głowa, tułów, ręce i nogi ludzika (na poziomie łatwym najpierw powstaje szubienica).",
+        "Odgadnij całe słowo, zanim skończą ci się pomyłki. Jedna podpowiedź na rundę odkrywa literę, a przerywane kontury pokazują, ile prób zostało.",
         "Im mniej pomyłek, tym więcej gwiazdek. Słowo Codziennie jest tego dnia takie samo dla wszystkich; w grze dla 2 osób jedna wpisuje tajne słowo, a druga je zgaduje.",
       ],
       tips: [
@@ -691,7 +691,7 @@ const pl: GuideSet = {
       faq: [
         ["Jak grać w Wisielca?", "Jedna osoba wymyśla słowo i pokazuje puste pole za każdą literę, a druga zgaduje litery. Trafiona litera wypełnia swoje pola, a pudło dorysowuje kreskę. Odgadnij słowo, zanim rysunek będzie gotowy, żeby wygrać."],
         ["Od jakiej litery najlepiej zacząć w Wisielcu?", "Najlepiej od samogłoski. W polskich słowach najczęściej pojawiają się A, I, O i E, więc to one najszybciej pokazują kształt słowa."],
-        ["Ile mam pomyłek?", "Tutaj masz 8 pomyłek na poziomie łatwym, 7 na średnim i w słowie Codziennie oraz 6 na trudnym. Trudniejsze poziomy zaczynają się z już narysowanym słupem."],
+        ["Ile mam pomyłek?", "Tutaj masz 10 pomyłek na poziomie łatwym (rysuje się też szubienica), 7 na normalnym i w słowie Codziennie oraz 5 na trudnym, gdzie ręce i nogi dochodzą parami."],
         ["Czy mogę zagrać w Wisielca ze znajomym?", "Tak. Wybierz grę dla 2 osób, żeby na zmianę wpisywać tajne słowo na jednym urządzeniu, albo Graj online, a potem Zagraj ze znajomym, żeby grać w 2 do 6 osób: jedna osoba wpisuje tajne słowo, reszta na zmianę zgaduje litery, a wymyślanie słowa przechodzi przy stole w każdej rundzie dalej."],
       ],
     },

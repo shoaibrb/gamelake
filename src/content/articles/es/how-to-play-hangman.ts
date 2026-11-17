@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "¿Cuántos fallos tienes?",
-      blocks: [{ type: "p", text: "Depende de lo detallado que sea el dibujo. La figura clásica admite **6 fallos** (cabeza, cuerpo, dos brazos y dos piernas); si se dibuja también la horca (base, poste, travesaño y cuerda), son 10. En el [Ahorcado de GameLake](/es/juegos/ahorcado/) tienes **8 fallos en Fácil, 7 en Medio y 6 en Difícil**." }],
+      blocks: [{ type: "p", text: "Depende de lo detallado que sea el dibujo. La figura clásica admite **6 fallos** (cabeza, cuerpo, dos brazos y dos piernas); si se dibuja también la horca (base, poste, travesaño y cuerda), son 10. En el [Ahorcado de GameLake](/es/juegos/ahorcado/) tienes **10 fallos en Fácil, 7 en Normal y 5 en Difícil**." }],
     },
     {
       heading: "Las mejores letras para empezar",
@@ -87,7 +87,7 @@ const article: TranslatedArticle = {
   ],
   faq: [
     ["¿Cómo se juega al ahorcado?", "Un jugador elige una palabra secreta y dibuja un guion por cada letra. El otro dice letras: las correctas rellenan sus huecos y las incorrectas añaden una parte al dibujo. Hay que encontrar la palabra antes de que el dibujo esté terminado."],
-    ["¿Cuántos intentos hay en el ahorcado?", "Normalmente 6 fallos: cabeza, cuerpo, dos brazos y dos piernas, o más si también se dibuja la horca. En GameLake tienes 8 en Fácil, 7 en Medio y 6 en Difícil. Los aciertos nunca cuentan en tu contra."],
+    ["¿Cuántos intentos hay en el ahorcado?", "Normalmente 6 fallos: cabeza, cuerpo, dos brazos y dos piernas, o más si también se dibuja la horca. En GameLake tienes 10 en Fácil, 7 en Normal y 5 en Difícil. Los aciertos nunca cuentan en tu contra."],
     ["¿Cuál es la mejor primera letra en el ahorcado?", "En español, la A o la E: son las letras más frecuentes. Después prueba la O y la I, y las consonantes S, R, N y L."],
     ["¿Cuál es la palabra más difícil en el ahorcado?", "Las palabras cortas con letras raras y sin A ni E, como JUEZ, LUZ, KIWI o BÚHO. Mira nuestra lista de palabras difíciles para el ahorcado."],
     ["¿Se puede decir la palabra entera en el ahorcado?", "Sí, en cualquier momento. Casi siempre una palabra equivocada cuenta como un fallo."],
