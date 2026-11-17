@@ -10,6 +10,8 @@ import checkersWin from "./en/how-to-win-checkers";
 import chessBoardSetup from "./en/how-to-set-up-a-chess-board";
 import chessPieces from "./en/how-chess-pieces-move";
 import connect4Win from "./en/how-to-win-connect-4";
+import gomokuHowToPlay from "./en/how-to-play-gomoku";
+import gomokuWin from "./en/how-to-win-gomoku";
 import dominoesHowToPlay from "./en/how-to-play-dominoes";
 import jigsawBeginners from "./en/how-to-do-a-jigsaw-puzzle";
 import jigsawFaster from "./en/how-to-do-a-jigsaw-puzzle-faster";
@@ -260,6 +262,8 @@ export const articles: Article[] = [
   sudokuBrain,
   fourInARowHowToPlay,
   connect4Win,
+  gomokuHowToPlay,
+  gomokuWin,
   fourInARowOnline,
   seaBattleStrategy,
   seaBattleOnline,

@@ -889,6 +889,31 @@ const fr: GuideSet = {
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
+    gomoku: {
+      intro:
+        "Jouez au gomoku gratuitement en ligne, le jeu japonais du cinq en ligne (五目並べ). Chacun à son tour pose une pierre sur un plateau de 15×15, et le premier à en aligner cinq gagne. Affrontez Hops en Facile, Moyen ou Difficile, un ami sur le même appareil, ou quelqu'un en ligne grâce à un lien.",
+      howTo: [
+        "Le plateau compte 15 × 15 points. Un camp joue les noirs, l'autre les blancs, et les noirs commencent.",
+        "Chacun à son tour pose une pierre sur un point libre. Les pierres ne bougent jamais et ne sont jamais prises.",
+        "Le premier à aligner cinq pierres sans trou gagne : en ligne, en colonne ou en diagonale. Ici, six ou plus gagnent aussi (règles libres).",
+        "Si le plateau se remplit sans alignement de cinq, la partie est nulle.",
+        "Sur mobile, la première touche montre votre pierre et la seconde la pose : un doigt qui glisse ne vous coûte pas la partie. À la souris, un clic suffit.",
+      ],
+      tips: [
+        "Commencez près du centre : une pierre là peut devenir un cinq dans toutes les directions.",
+        "Surveillez le trois ouvert adverse (trois alignés avec les deux bouts libres). Fermez un bout tout de suite, sinon il devient un quatre ouvert impossible à arrêter.",
+        "Un quatre ouvert gagne : il y a deux points pour le finir et un seul peut être bloqué.",
+        "L'attaque la plus forte est la double menace, comme un quatre et un trois ouvert créés par une seule pierre. Cherchez les points où deux de vos lignes se croisent.",
+        "Bloqué ? Touchez Apprends-moi : Hops montre un bon point et explique pourquoi, comme fermer un trois ou faire un quatre.",
+      ],
+      faq: [
+        ["Comment gagner au gomoku ?", "En étant le premier à aligner cinq pierres sans trou, en ligne, en colonne ou en diagonale. Ici, six ou plus gagnent aussi."],
+        ["Qui commence au gomoku ?", "Les noirs commencent toujours. Contre Hops, les couleurs s'échangent après chaque partie : vous jouez le premier coup une fois sur deux."],
+        ["Qu'est-ce qu'un trois ouvert ?", "Trois de vos pierres alignées avec les deux bouts libres. Une pierre de plus fait un quatre ouvert, imparable : il faut donc répondre tout de suite."],
+        ["Le gomoku, c'est le morpion à cinq ?", "Oui. Gomoku veut dire cinq pièces alignées en japonais. On l'appelle aussi morpion à cinq, gobang ou renju (le renju ajoute des règles pour les noirs)."],
+        ["Puis-je jouer au gomoku avec un ami ?", "Oui. Choisissez 2 joueurs pour jouer sur le même téléphone ou ordinateur, ou En ligne pour envoyer un lien à un ami."],
+      ],
+    },
     connect4: {
       intro:
         "Jouez au 4 en ligne gratuitement en ligne contre Hops la tortue ou contre un ami. Lâchez vos jetons, bloquez votre adversaire et soyez le premier à en aligner quatre. C'est le jeu classique que beaucoup connaissent sous le nom de Puissance 4. Vous pouvez aussi jouer au 4 en ligne sur Internet avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",

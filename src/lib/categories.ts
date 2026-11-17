@@ -367,7 +367,7 @@ export type Genre = { id: string; category: Category; name: L; games: string[] }
  * developers pages.
  */
 export const GENRES: Genre[] = [
-  { id: "strategy", category: "board", games: ["chess", "checkers", "reversi", "morris", "connect4", "tictactoe", "dotsandboxes", "battleship", "mancala"],
+  { id: "strategy", category: "board", games: ["chess", "checkers", "reversi", "morris", "connect4", "gomoku", "tictactoe", "dotsandboxes", "battleship", "mancala"],
     name: { en: "Strategy classics", es: "Clásicos de estrategia", pt: "Clássicos de estratégia", tr: "Klasik strateji oyunları", fr: "Classiques de stratégie", de: "Strategie-Klassiker", it: "Classici di strategia", pl: "Klasyki strategiczne", nl: "Strategieklassiekers", sv: "Strategiklassiker", ja: "定番の戦略ゲーム" } },
   { id: "race", category: "board", games: ["ludo", "backgammon", "chinesecheckers"],
     name: { en: "Race games", es: "Juegos de recorrido", pt: "Jogos de percurso", tr: "Yarış oyunları", fr: "Jeux de parcours", de: "Laufspiele", it: "Giochi di corsa", pl: "Gry wyścigowe", nl: "Renspellen", sv: "Kapplöpningsspel", ja: "すごろく系ゲーム" } },

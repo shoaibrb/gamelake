@@ -37,6 +37,22 @@ Word lists: `scripts/japanese/words.py` (wordfreq + UniDic readings, LDNOOBW and
 xmasBank/valBank. Hopsketch and Flag/Map Quiz typing compare katakana as hiragana (`norm`). Map Quiz has the Japan pack
 `jp-prefectures` (都道府県クイズ, variant page /ja/games/todofuken-quiz/; Okinawa in a box at the bottom right).
 
+## Gomoku (五目並べ, 17 Nov 2026)
+`src/games/gomoku/` (id `gomoku`, /games/gomoku/; nl vijf-op-een-rij, sv luffarschack, ja gomoku-narabe; Ahrefs JP 五目並べ 14K KD 4,
+US gomoku 8.5K, five in a row 2.1K KD 0; SE/TR/BR not checked yet: Ahrefs credits ran out). Freestyle rules: 15×15, five OR MORE wins,
+Black first, colours swap every game (`blackIs`). `engine.ts` (shared with the table): `shapeAt` (five / open four / four / open three /
+two per direction), `scoreMoves`, `botMove` easy/medium/hard (hard = forced moves, then negamax depth 3 over the 10 best; ≤0.6 s, in
+`bot.worker.ts`), `teach` (kinds first/win/block/four/double/blockThree/three/build, lines in strings.ts). Check strength with
+`npx tsx /home/claude/tools/gomoku/sim.ts` (hard beat medium 15–3–2) and the plugin with `plugsim.ts`. Look "Sumi Ink" (Shoaib picked B
+of three, canvas https://claude.ai/artifact/BvSRAxt3tJ93NgARD5rCh8): ink desk, washi board, ink vs vermilion stones, dotted seal line.
+Shoaib, 17 Nov: "this game covers the entire container, responsive, its own pre and post game cards": GameShell `edge noCoach hideModes
+stats={null} endSkin`; own start card (`StartCard`: rules, opponent tiles Easy/Medium/Hard/2 players/Online, Play) and end card (`sumiEnd`:
+seal 勝/負/和, recolours the shell's pills and foot for paper); on the page the board is sized from the screen height, in full screen it
+fills the room left (`container-type: size`); short wide screens put the plates beside the board. Phones: first tap shows the stone,
+second places it (`pending`). Online: plugin `tables/src/plugins/gomoku.ts` (first mover plays Black, `bot` = Medium for missed turns);
+tests `/home/claude/tests/gomoku/play.py` (phone, desktop, sideways, full screen) and `net.py` (two browsers on wrangler dev + pages dev).
+Guides how-to-play-gomoku and how-to-win-gomoku (en + es pt tr fr de it pl), diagram kind `gomoku` (`GomokuDiagram.tsx`).
+
 ## Klaverjassen (16 Nov 2026)
 `src/games/klaverjassen/` (id `klaverjassen`, /nl/spelletjes/klaverjassen/; Ahrefs NL: klaverjassen 37K, online 8K, rotterdams 4.9K, amsterdams 2.9K,
 regels 1.2K). `engine.ts` is its own (Belote's was the base): play goes to the LEFT (seat 1 = Pip on your left, `POS` in the component), trump

@@ -889,6 +889,31 @@ const pt: GuideSet = {
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
+    gomoku: {
+      intro:
+        "Jogue gomoku grátis online, o jogo japonês de cinco em linha (五目並べ). Em turnos, coloquem pedras num tabuleiro de 15×15 e quem alinhar cinco primeiro vence. Jogue contra o Hops no Fácil, Médio ou Difícil, com um amigo no mesmo aparelho ou com alguém online por um link.",
+      howTo: [
+        "O tabuleiro tem 15 × 15 pontos. Um lado joga de pretas e o outro de brancas; as pretas começam.",
+        "Em turnos, coloque uma pedra em qualquer ponto vazio. As pedras não se movem nem são capturadas.",
+        "Vence quem fizer primeiro cinco pedras seguidas: na horizontal, vertical ou diagonal. Aqui seis ou mais seguidas também vencem (regras livres).",
+        "Se o tabuleiro encher sem nenhum cinco, dá empate.",
+        "No celular, o primeiro toque mostra sua pedra e o segundo a coloca, assim um toque errado não custa a partida. Com mouse, um clique coloca.",
+      ],
+      tips: [
+        "Comece perto do centro: uma pedra ali pode virar um cinco em todas as direções.",
+        "Fique de olho no três aberto do adversário (três seguidas com as duas pontas livres). Bloqueie uma ponta logo, ou vira um quatro aberto impossível de parar.",
+        "Um quatro aberto vence: há dois lugares para completá-lo e só dá para bloquear um.",
+        "O ataque mais forte é a ameaça dupla, como um quatro e um três aberto feitos com uma só pedra. Procure pontos onde duas linhas suas se cruzam.",
+        "Travou? Toque em Me ensina: o Hops mostra um bom ponto e explica por quê, como bloquear um três ou fazer um quatro.",
+      ],
+      faq: [
+        ["Como se vence no gomoku?", "Sendo o primeiro a pôr cinco pedras seguidas, na horizontal, vertical ou diagonal. Aqui seis ou mais seguidas também vencem."],
+        ["Quem começa no gomoku?", "As pretas sempre começam. Contra o Hops as cores trocam a cada partida, então vocês revezam a primeira jogada."],
+        ["O que é um três aberto?", "Três pedras suas seguidas com as duas pontas vazias. Mais uma pedra faz um quatro aberto, que não dá para bloquear, então é preciso responder na hora."],
+        ["Gomoku é o mesmo que cinco em linha?", "Sim. Gomoku quer dizer cinco peças em fila em japonês. Também é chamado de cinco em linha, gobang ou renju (o renju acrescenta regras para as pretas)."],
+        ["Posso jogar gomoku com um amigo?", "Sim. Escolha 2 jogadores para jogar no mesmo celular ou computador, ou Online para mandar um link a um amigo."],
+      ],
+    },
     connect4: {
       intro:
         "4 em Linha online grátis contra o Hops ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha. É o clássico jogo que muita gente conhece como Lig 4. Você também pode jogar 4 em Linha online com um amigo: mande um link e ele entra pelo celular ou computador.",

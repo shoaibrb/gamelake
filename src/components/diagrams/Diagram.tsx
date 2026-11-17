@@ -43,6 +43,7 @@ import { Drift } from "./DriftDiagram";
 import { Rooftop } from "./RooftopDiagram";
 import { Ruckus } from "./RuckusDiagram";
 import { Mancala } from "./MancalaDiagram";
+import { Gomoku } from "./GomokuDiagram";
 import { DotsBoxes } from "./DotsBoxesDiagram";
 import { Memory } from "./MemoryDiagram";
 import { Crossing } from "./CrossingDiagram";
@@ -3720,6 +3721,8 @@ export function Diagram({
       return <Sudoku d={spec} alt={alt} />;
     case "connect4":
       return <Connect4 d={spec} alt={alt} />;
+    case "gomoku":
+      return <Gomoku d={spec} alt={alt} />;
     case "checkers":
       return <Checkers d={spec} alt={alt} t={t.checkers} />;
     case "bubble":

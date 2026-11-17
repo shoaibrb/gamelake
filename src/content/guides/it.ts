@@ -888,6 +888,31 @@ const it: GuideSet = {
         ["Serve un account per giocare online?", "No. È gratis e non devi registrarti: GameLake dà a ogni giocatore un nome ospite in automatico. Non c’è una chat libera, solo qualche simpatica emote. Puoi creare un account più avanti per tenere i tuoi progressi su un altro dispositivo."],
       ],
     },
+    gomoku: {
+      intro:
+        "Gioca a gomoku gratis online, il gioco giapponese del cinque in fila (五目並べ). A turno posate pietre su un tavoliere 15×15: vince chi allinea per primo cinque pietre. Sfida Hops a livello Facile, Medio o Difficile, un amico sullo stesso dispositivo o qualcuno online con un link.",
+      howTo: [
+        "Il tavoliere ha 15 × 15 punti. Un giocatore usa il nero, l'altro il bianco, e il nero inizia.",
+        "A turno posa una pietra su un punto libero. Le pietre non si spostano e non si catturano mai.",
+        "Vince chi mette per primo cinque pietre in fila senza buchi: in orizzontale, verticale o diagonale. Qui vincono anche sei o più (regole libere).",
+        "Se il tavoliere si riempie senza un cinque, la partita è patta.",
+        "Sul telefono il primo tocco mostra la pietra e il secondo la posa, così un dito che scivola non ti costa la partita. Col mouse basta un clic.",
+      ],
+      tips: [
+        "Inizia vicino al centro: una pietra lì può diventare un cinque in ogni direzione.",
+        "Attento al tre aperto avversario (tre in fila con entrambi gli estremi liberi). Chiudi subito un estremo, o diventerà un quattro aperto impossibile da fermare.",
+        "Un quattro aperto vince: ci sono due punti per completarlo e se ne può bloccare solo uno.",
+        "L'attacco più forte è la doppia minaccia, come un quattro e un tre aperto fatti con una sola pietra. Cerca i punti dove si incrociano due tue linee.",
+        "Bloccato? Tocca Insegnami: Hops mostra un buon punto e spiega perché, come bloccare un tre o fare un quattro.",
+      ],
+      faq: [
+        ["Come si vince a gomoku?", "Mettendo per primo cinque pietre in fila senza buchi, in orizzontale, verticale o diagonale. Qui vincono anche sei o più."],
+        ["Chi inizia a gomoku?", "Inizia sempre il nero. Contro Hops i colori si scambiano dopo ogni partita, così la prima mossa tocca a turno."],
+        ["Che cos'è un tre aperto?", "Tre tue pietre in fila con entrambi gli estremi liberi. Una pietra in più fa un quattro aperto, che non si può bloccare: bisogna rispondere subito."],
+        ["Il gomoku è uguale al cinque in fila?", "Sì. Gomoku in giapponese significa cinque pezzi in fila. Si chiama anche gobang o renju (il renju aggiunge regole per il nero)."],
+        ["Posso giocare a gomoku con un amico?", "Sì. Scegli 2 giocatori per giocare sullo stesso telefono o computer, oppure Online per mandare un link a un amico."],
+      ],
+    },
     connect4: {
       intro:
         "Gioca a Forza 4 online gratis contro Hops la tartaruga o contro un amico. Fai cadere i tuoi dischi, blocca l’avversario e allinea quattro dischi per primo. È il classico gioco che molti conoscono anche come Connect 4. Puoi anche giocare a Forza 4 online con un amico: mandagli un link e si unisce da qualsiasi telefono o computer.",

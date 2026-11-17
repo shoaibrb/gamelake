@@ -16,6 +16,7 @@ const Sudoku = dynamic(() => import("@/games/sudoku/Sudoku").then((m) => m.Sudok
 const WordSearch = dynamic(() => import("@/games/wordsearch/WordSearch").then((m) => m.WordSearch));
 const TicTacToe = dynamic(() => import("@/games/tictactoe/TicTacToe").then((m) => m.TicTacToe));
 const Connect4 = dynamic(() => import("@/games/connect4/Connect4").then((m) => m.Connect4));
+const Gomoku = dynamic(() => import("@/games/gomoku/Gomoku").then((m) => m.Gomoku));
 const Snake = dynamic(() => import("@/games/snake/Snake").then((m) => m.Snake));
 const Chess = dynamic(() => import("@/games/chess/Chess").then((m) => m.Chess));
 const Checkers = dynamic(() => import("@/games/checkers/Checkers").then((m) => m.Checkers));
@@ -116,6 +117,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <TicTacToe locale={locale} />
       ) : id === "connect4" ? (
         <Connect4 locale={locale} />
+      ) : id === "gomoku" ? (
+        <Gomoku locale={locale} />
       ) : id === "snake" ? (
         <Snake locale={locale} />
       ) : id === "reversi" ? (

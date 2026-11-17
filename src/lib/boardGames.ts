@@ -43,7 +43,7 @@ export const scoreGames = [
   "seesaw",
   "escaperoom",
 ] as const;
-export const vsGames = ["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "tabletennis", "pool", "stickragdoll", "mancala", "hearts", "crazyeights", "spades", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "hopsketch", "xmasquiz", "bingo"] as const;
+export const vsGames = ["tictactoe", "connect4", "gomoku", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "tabletennis", "pool", "stickragdoll", "mancala", "hearts", "crazyeights", "spades", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "hopsketch", "xmasquiz", "bingo"] as const;
 export const boardGames = new Set<string>([...scoreGames, ...vsGames]);
 /** Does this game have leaderboards at all? Games that never send a score show none (no empty Easy/Medium/Hard boards). */
 export const hasBoards = (game: string) => boardGames.has(game);

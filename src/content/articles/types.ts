@@ -79,6 +79,23 @@ export type SudokuDiagram = {
 };
 
 /**
+ * A corner of the Gomoku board (Sumi Ink look), strings of equal length, top row first:
+ * "X" ink stone (Black), "O" vermilion stone (White), "." empty point. Points are 0-based "r,c" from the top left.
+ */
+export type GomokuDiagram = {
+  kind: "gomoku";
+  rows: string[];
+  /** Points to ring in red: where to play. */
+  play?: string[];
+  /** Points to cross out: where the other side must not get to (or a blocked end). */
+  block?: string[];
+  /** A dotted seal line from one point to another (a five, or the line of a threat). */
+  line?: [string, string];
+  /** Small labels on points ("1", "A" …). */
+  labels?: Record<string, string>;
+};
+
+/**
  * Connect 4 board, 6 strings of 7 characters, top row first:
  * "." empty, "G" green disc (you / first player), "O" orange disc,
  * "g" / "o" an empty square where green / orange would complete four.
@@ -607,6 +624,7 @@ export type DiagramSpec =
   | EscapeDiagram
   | RuckusDiagram
   | MancalaDiagram
+  | GomokuDiagram
   | HeartsDiagram
   | PyramidDiagram
   | LettersDiagram

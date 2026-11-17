@@ -5644,7 +5644,84 @@ function minigolfCourses() {
   return o;
 }
 
+/* Gomoku, Sumi Ink (17 Nov 2026): a washi sheet on a dark ink desk, brush-ink grid, ink and vermilion stones,
+   a winning five on the slant with a dotted seal line, a red seal and a resting brush. */
+function gomokuSumi() {
+  const bg = U("gbg"), pap = U("gpa"), ink = U("gin"), red = U("gre"), bam = U("gba"), fib = U("gfi"), blur = U("gbl"), cl = U("gcl");
+  let o = `<defs>
+<radialGradient id="${bg}" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="#3a322b"/><stop offset=".6" stop-color="#211c18"/><stop offset="1" stop-color="#110e0c"/></radialGradient>
+<linearGradient id="${pap}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset=".55" stop-color="#f3ead7"/><stop offset="1" stop-color="#e6d9bf"/></linearGradient>
+<radialGradient id="${ink}" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#5a524a"/><stop offset=".4" stop-color="#1d1a16"/><stop offset="1" stop-color="#070605"/></radialGradient>
+<radialGradient id="${red}" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#f08070"/><stop offset=".42" stop-color="#c8392d"/><stop offset="1" stop-color="#7d221b"/></radialGradient>
+<linearGradient id="${bam}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c98a"/><stop offset=".5" stop-color="#c79a52"/><stop offset="1" stop-color="#8a6230"/></linearGradient>
+<filter id="${fib}"><feTurbulence type="fractalNoise" baseFrequency=".9 .04" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .28  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="${blur}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+<clipPath id="${cl}"><path d="M40 52 L362 38 L366 362 L36 368 Z"/></clipPath>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
+  // ink splashes on the desk
+  const R = rng(17);
+  for (let k = 0; k < 26; k++) {
+    const a = R() * Math.PI * 2, d = 175 + R() * 40;
+    o += `<circle cx="${f(200 + Math.cos(a) * d)}" cy="${f(200 + Math.sin(a) * d)}" r="${f(0.8 + R() * 3.4)}" fill="#0a0807" opacity="${f(0.4 + R() * 0.5)}"/>`;
+  }
+  // the sheet: soft shadow, paper, fibres, a deckled edge
+  o += `<path d="M46 66 L370 50 L374 374 L42 380 Z" fill="#000" opacity=".55" filter="url(#${blur})"/>`;
+  o += `<path d="M40 52 L362 38 L366 362 L36 368 Z" fill="url(#${pap})"/>`;
+  o += `<path d="M40 52 L362 38 L366 362 L36 368 Z" fill="#fff" filter="url(#${fib})" opacity=".9"/>`;
+  // board: 9 lines a side on the sheet, drawn as a slightly skewed grid (the sheet lies a little turned)
+  const P = (u, v) => {
+    // bilinear map of the sheet's inner square
+    const x0 = 72 + (330 - 72) * u, y0 = 82 + (70 - 82) * u;
+    const x1 = 68 + (334 - 68) * u, y1 = 340 + (330 - 340) * u;
+    return [x0 + (x1 - x0) * v, y0 + (y1 - y0) * v];
+  };
+  let g = "";
+  for (let k = 0; k <= 8; k++) {
+    const t = k / 8;
+    const [a1, b1] = P(t, 0), [a2, b2] = P(t, 1), [c1, d1] = P(0, t), [c2, d2] = P(1, t);
+    g += `<path d="M${f(a1)} ${f(b1)} L${f(a2)} ${f(b2)}M${f(c1)} ${f(d1)} L${f(c2)} ${f(d2)}"/>`;
+  }
+  o += `<g clip-path="url(#${cl})" stroke="#2a251f" stroke-width="2.1" stroke-linecap="round" opacity=".88">${g}</g>`;
+  for (const [u, v] of [[2, 2], [6, 2], [4, 4], [2, 6], [6, 6]]) {
+    const [x, y] = P(u / 8, v / 8);
+    o += `<circle cx="${f(x)}" cy="${f(y)}" r="3.6" fill="#2a251f"/>`;
+  }
+  const stone = (u, v, isInk, glow) => {
+    const [x, y] = P(u / 8, v / 8);
+    let s = `<ellipse cx="${f(x + 2)}" cy="${f(y + 5)}" rx="15.5" ry="12" fill="#2b1d10" opacity=".28"/>`;
+    if (glow) s += glowAt(x, y, 22, "#ffcf9a", 0.35, 8);
+    s += `<path d="M${f(x - 15.2)} ${f(y)} C${f(x - 15.4)} ${f(y - 9)} ${f(x - 8)} ${f(y - 15.6)} ${f(x + 0.6)} ${f(y - 15.3)} C${f(x + 9.6)} ${f(y - 15)} ${f(x + 15.6)} ${f(y - 8)} ${f(x + 15.2)} ${f(y + 0.6)} C${f(x + 14.8)} ${f(y + 9.4)} ${f(x + 8)} ${f(y + 15.4)} ${f(x - 0.4)} ${f(y + 15.2)} C${f(x - 9)} ${f(y + 15)} ${f(x - 15)} ${f(y + 8.6)} ${f(x - 15.2)} ${f(y)}Z" fill="url(#${isInk ? ink : red})"/>`;
+    s += `<ellipse cx="${f(x - 5)}" cy="${f(y - 6)}" rx="5" ry="3" fill="#fff" opacity="${isInk ? 0.22 : 0.3}" transform="rotate(-30 ${f(x - 5)} ${f(y - 6)})"/>`;
+    return s;
+  };
+  const five = [[1, 6], [2, 5], [3, 4], [4, 3], [5, 2]];
+  const reds = [[2, 4], [3, 5], [4, 4], [5, 3], [3, 3], [6, 4], [2, 3]];
+  const inks = [[4, 5], [5, 5], [6, 3], [1, 4]];
+  // a vermilion brush band under the winning five
+  const [sx, sy] = P(0.55 / 8, 6.45 / 8), [ex, ey] = P(5.45 / 8, 1.55 / 8);
+  o += `<path d="M${f(sx)} ${f(sy)} L${f(ex)} ${f(ey)}" stroke="#d23b2e" stroke-width="40" stroke-linecap="round" opacity=".2"/>`;
+  o += `<path d="M${f(sx)} ${f(sy)} L${f(ex)} ${f(ey)}" stroke="#d23b2e" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 12" opacity=".8"/>`;
+  for (const [u, v] of reds) o += stone(u, v, false, false);
+  for (const [u, v] of inks) o += stone(u, v, true, false);
+  for (const [u, v] of five) o += stone(u, v, true, true);
+  // the seal: a vermilion square with five carved dots
+  o += `<g transform="rotate(-6 318 92)"><rect x="292" y="66" width="52" height="52" rx="5" fill="#c2352b" opacity=".93"/>`;
+  o += `<rect x="297" y="71" width="42" height="42" rx="3" fill="none" stroke="#f6dccf" stroke-width="2.4" opacity=".85"/>`;
+  o += `<path d="M304 79 H332 M318 79 L313 101 M309 90 H327 L325 104 M302 105 H335" stroke="#f6dccf" stroke-width="4" fill="none" stroke-linecap="square" opacity=".92"/>`;
+  o += `</g>`;
+  // the brush resting across the bottom right corner
+  o += `<g transform="rotate(-38 290 300) translate(-10 -38)"><ellipse cx="292" cy="345" rx="96" ry="9" fill="#000" opacity=".35" filter="url(#${blur})"/>`;
+  o += `<rect x="214" y="320" width="150" height="15" rx="7" fill="url(#${bam})"/>`;
+  for (const x of [250, 300, 340]) o += `<rect x="${x}" y="320" width="3" height="15" fill="#7a5426" opacity=".6"/>`;
+  o += `<rect x="358" y="318" width="20" height="19" rx="4" fill="#2b2420"/>`;
+  o += `<path d="M214 320 C196 318 168 322 150 327.5 C168 333 196 337 214 335 Z" fill="#0d0b09"/><path d="M202 323 C186 323 168 325 156 327.5" stroke="#4a423b" stroke-width="1.5" fill="none" opacity=".7"/></g>`;
+  o += sparkle(108, 288, 7, "#fff1d6", 0.7);
+  return o;
+}
+
 const COVERS = {
+  gomoku: gomokuSumi,
   mapquiz,
   scopa,
   tressette,

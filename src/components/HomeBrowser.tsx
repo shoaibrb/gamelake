@@ -42,7 +42,7 @@ const EMPTY: F = { occ: null, players: null, online: false, local: false, cat: n
 const SHELVES: { key: "friends" | "cards" | "two" | "solo" | "couples"; ids: string[]; to: Partial<F> }[] = [
   { key: "friends", ids: ["drift", "minigolf", "hopsketch", "hangman", "chinesecheckers", "ludo", "crazyeights", "memory"], to: { players: 3, online: true } },
   { key: "cards", ids: ["solitaire", "crazyeights", "hearts", "spades", "freecell", "spider", "belote", "scopa"], to: { cat: "cards" } },
-  { key: "two", ids: ["chess", "checkers", "connect4", "battleship", "backgammon", "airhockey", "pingpong", "reversi"], to: { players: 2 } },
+  { key: "two", ids: ["chess", "checkers", "connect4", "battleship", "backgammon", "airhockey", "pingpong", "reversi", "gomoku"], to: { players: 2 } },
   { key: "solo", ids: ["snake", "bubbleshooter", "2048", "sudoku", "minesweeper", "wordsearch", "blockpuzzle", "watersort"], to: { players: 1 } },
   { key: "couples", ids: ["thisorthat", "wouldyourather", "truthordare", "deepquestions", "neverhaveiever", "mostlikely", "drawtogether", "knowme"], to: { cat: "couples" } },
 ];

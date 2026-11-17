@@ -1,0 +1,758 @@
+/* Sumi Ink (Shoaib picked it from the mockups, 17 Nov 2026; 17 Nov: "covers the entire container, responsive,
+   its own pre and post game cards"). A dark ink desk fills the frame; the washi board is as big as the room left
+   under the plates (a size container); the start and end cards are washi sheets with a vermilion seal. */
+.look {
+  --gm-ink: #1d1a16;
+  --gm-paper: #f4eddd;
+  --gm-red: #c2352b;
+}
+
+.root {
+  --gm-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", Georgia, "Times New Roman", serif;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px clamp(8px, 2vw, 18px) 8px;
+  gap: 8px;
+  overflow: hidden;
+  color: #f2e8d5;
+  background:
+    radial-gradient(70% 55% at 18% 8%, rgba(255, 236, 205, 0.07), transparent 70%),
+    radial-gradient(60% 50% at 88% 92%, rgba(194, 53, 43, 0.08), transparent 70%),
+    radial-gradient(120% 90% at 50% 40%, #2b2621 0%, #1b1815 60%, #110f0d 100%);
+}
+/* the start card needs room of its own before the board is there */
+.root[data-phase="menu"] {
+  min-height: 600px;
+}
+:global(html.gl-full) .root {
+  height: var(--gl-avail-h, 100dvh);
+  min-height: 0;
+}
+
+/* ---- the two plates ------------------------------------------------------------------------- */
+.hud {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.plate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(244, 237, 221, 0.05);
+  border: 1px solid rgba(244, 237, 221, 0.1);
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.plate[data-side="1"] {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.plateOn {
+  background: rgba(244, 237, 221, 0.1);
+  border-color: rgba(194, 53, 43, 0.65);
+  box-shadow: inset 0 -3px 0 #c2352b;
+}
+.plateText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.plateText b {
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plateText small {
+  font-size: 12px;
+  color: #c9bea8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chip {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+.mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  color: #c9bea8;
+  white-space: nowrap;
+}
+.level {
+  font-family: var(--gm-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: #f2e8d5;
+  letter-spacing: 0.04em;
+}
+.moves b {
+  color: #f2e8d5;
+}
+
+/* ---- the board: on the page as tall as the screen allows; in full screen as big as the room left ------ */
+.area {
+  display: grid;
+  place-items: center;
+}
+.paper {
+  width: min(100%, max(300px, calc(100dvh - 400px)), 860px);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  padding: 3%;
+  border-radius: 6px;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(circle at 80% 85%, rgba(120, 96, 60, 0.1), transparent 45%),
+    repeating-linear-gradient(97deg, rgba(120, 100, 70, 0.035) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(8deg, rgba(120, 100, 70, 0.03) 0 1px, transparent 1px 11px),
+    #f4eddd;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 0 0 1px #d6cbb6,
+    0 14px 34px rgba(0, 0, 0, 0.55);
+}
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: manipulation;
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.lines line {
+  stroke: #2b2722;
+  stroke-width: 0.045;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.lines line.seal {
+  stroke: #c2352b;
+  stroke-width: 0.13;
+  stroke-dasharray: 0.02 0.22;
+  opacity: 0.95;
+  animation: fadeIn 0.7s ease-out both;
+}
+.star {
+  fill: #2b2722;
+}
+.teachRing {
+  fill: rgba(194, 53, 43, 0.12);
+  stroke: #c2352b;
+  stroke-width: 0.07;
+  stroke-dasharray: 0.12 0.1;
+  animation: teach 1.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes teach {
+  50% {
+    transform: scale(1.12);
+  }
+}
+.pt {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pt:disabled {
+  cursor: default;
+}
+.pt:focus-visible {
+  outline: 2px solid #c2352b;
+  outline-offset: -2px;
+}
+.stone {
+  position: relative;
+  width: 88%;
+  aspect-ratio: 1;
+  /* a brush dab is never a perfect circle */
+  border-radius: 50% 47% 52% 49% / 49% 52% 47% 51%;
+}
+.ink {
+  background: radial-gradient(circle at 36% 32%, #4a443d 0%, #1d1a16 42%, #0d0b09 100%);
+  box-shadow:
+    0 0 0 0.6px rgba(29, 26, 22, 0.55),
+    0 1.5px 2px rgba(40, 30, 20, 0.35);
+}
+.red {
+  background: radial-gradient(circle at 36% 32%, #e2604f 0%, #c2352b 45%, #8f2a22 100%);
+  box-shadow:
+    0 0 0 0.6px rgba(143, 42, 34, 0.55),
+    0 1.5px 2px rgba(60, 20, 10, 0.3);
+}
+.chip.ink {
+  box-shadow: 0 0 0 1.5px rgba(244, 237, 221, 0.55);
+}
+.fresh {
+  animation: dab 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+@keyframes dab {
+  from {
+    transform: scale(0.4);
+    opacity: 0.3;
+  }
+}
+.lastMark {
+  position: absolute;
+  inset: 37%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(248, 243, 232, 0.85);
+}
+.ghost {
+  opacity: 0.38;
+}
+.pending {
+  opacity: 0.72;
+  outline: 1.5px dashed #c2352b;
+  outline-offset: 2px;
+}
+.win {
+  animation: win 1.1s ease-in-out 0.3s infinite;
+}
+@keyframes win {
+  50% {
+    transform: scale(1.1);
+    filter: brightness(1.25);
+  }
+}
+.src {
+  outline: 2px solid rgba(194, 53, 43, 0.75);
+  outline-offset: 1px;
+}
+
+:global(html.gl-full) .area {
+  flex: 1 1 auto;
+  min-height: 0;
+  container-type: size;
+}
+:global(html.gl-full) .paper {
+  width: min(100cqw, 100cqh);
+}
+
+/* ---- the bar under the board ------------------------------------------------------------------ */
+.bar {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.barBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 237, 221, 0.18);
+  background: rgba(244, 237, 221, 0.06);
+  color: #f2e8d5;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.barBtn:hover {
+  background: rgba(244, 237, 221, 0.12);
+}
+.barBtn:focus-visible {
+  outline: 2px solid #c2352b;
+  outline-offset: 2px;
+}
+.hint {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: #d9cdb6;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---- start card --------------------------------------------------------------------------------- */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  overflow-y: auto;
+  background: rgba(14, 12, 10, 0.6);
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.25s ease-out both;
+}
+.card,
+.endCard {
+  position: relative;
+  width: min(460px, 100%);
+  box-sizing: border-box;
+  margin: auto;
+  padding: 26px 22px 20px;
+  border-radius: 10px;
+  color: #1d1a16;
+  background:
+    radial-gradient(120% 70% at 20% 0%, rgba(255, 255, 255, 0.6), transparent 60%),
+    repeating-linear-gradient(97deg, rgba(120, 100, 70, 0.04) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(8deg, rgba(120, 100, 70, 0.035) 0 1px, transparent 1px 11px),
+    #f4eddd;
+  box-shadow:
+    0 0 0 1px #d6cbb6,
+    0 30px 70px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: rise 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+.seal,
+.endSeal {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 5px;
+  background: #c2352b;
+  color: #f6dccf;
+  font-family: var(--gm-serif);
+  font-size: 28px;
+  font-weight: 700;
+  box-shadow:
+    inset 0 0 0 3px #c2352b,
+    inset 0 0 0 5px rgba(246, 220, 207, 0.85);
+  transform: rotate(-5deg);
+}
+.title {
+  margin: 0;
+  padding-right: 56px;
+  font-family: var(--gm-serif);
+  font-size: clamp(28px, 7vw, 36px);
+  line-height: 1.1;
+  font-weight: 800;
+}
+.tag {
+  margin: -4px 0 0;
+  color: #5b5348;
+  font-size: 15px;
+}
+.rules {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.rules li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ruleStone {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.label {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b5348;
+}
+.opps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.opp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-height: 64px;
+  padding: 10px 10px 9px;
+  border-radius: 10px;
+  border: 1px solid #c9bda6;
+  background: rgba(255, 255, 255, 0.45);
+  color: #1d1a16;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.opp b {
+  font-size: 15px;
+  padding-right: 26px;
+}
+.opp small {
+  font-size: 12px;
+  line-height: 1.25;
+  color: #5b5348;
+}
+.opp:hover {
+  border-color: #8f8270;
+}
+.oppOn {
+  border-color: #1d1a16;
+  background: #1d1a16;
+  color: #f4eddd;
+}
+.oppOn small {
+  color: #d6cbb6;
+}
+.opp:focus-visible {
+  outline: 2px solid #c2352b;
+  outline-offset: 2px;
+}
+.dots {
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  display: flex;
+  gap: 3px;
+}
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(29, 26, 22, 0.2);
+}
+.dots i[data-on] {
+  background: #c2352b;
+}
+.oppOn .dots i:not([data-on]) {
+  background: rgba(244, 237, 221, 0.25);
+}
+.go {
+  height: 52px;
+  border: 0;
+  border-radius: 10px;
+  background: #1d1a16;
+  color: #f8f3e8;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #8f2a22;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+.go:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #8f2a22;
+}
+.go:focus-visible {
+  outline: 3px solid #c2352b;
+  outline-offset: 3px;
+}
+
+/* ---- end card (GameShell's endSkin) --------------------------------------------------------------- */
+.endCard {
+  max-height: 100%;
+  overflow-y: auto;
+  text-align: center;
+}
+.endSeal {
+  position: relative;
+  top: auto;
+  right: auto;
+  flex: none;
+  align-self: center;
+  width: 64px;
+  height: 64px;
+  font-size: 40px;
+  animation: stamp 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s both;
+}
+.endCard[data-result="lost"] .endSeal {
+  background: #1d1a16;
+  box-shadow:
+    inset 0 0 0 3px #1d1a16,
+    inset 0 0 0 5px rgba(244, 237, 221, 0.7);
+}
+@keyframes stamp {
+  from {
+    transform: rotate(-5deg) scale(2.2);
+    opacity: 0;
+  }
+}
+.endTitle {
+  margin: 0;
+  font-family: var(--gm-serif);
+  font-size: clamp(26px, 6.5vw, 32px);
+  font-weight: 800;
+}
+.endBody {
+  margin: -4px 0 0;
+  color: #5b5348;
+}
+.endCells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.endCells div {
+  padding: 8px 6px;
+  border-radius: 8px;
+  background: rgba(29, 26, 22, 0.06);
+  border: 1px solid rgba(29, 26, 22, 0.1);
+}
+.endCells dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5b5348;
+}
+.endCells dd {
+  margin: 2px 0 0;
+  font-family: var(--gm-serif);
+  font-size: 22px;
+  font-weight: 800;
+}
+.endBadges {
+  display: flex;
+  justify-content: center;
+}
+.endGoal {
+  margin: 0;
+  font-size: 13px;
+  color: #5b5348;
+}
+.endActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.endRow {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.ghostBtn {
+  flex: 1;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #c9bda6;
+  background: transparent;
+  color: #1d1a16;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ghostBtn:hover {
+  border-color: #1d1a16;
+}
+.share {
+  flex: none;
+}
+.endFoot {
+  font-size: 13px;
+  color: #5b5348;
+}
+/* the shell's parts (XP and badge pills, see the board, report) were made for dark cards: ink and vermilion here */
+.endCard {
+  --ripple: #1d1a16;
+  --on-ripple: #f4eddd;
+  --buoy: #c2352b;
+  --on-buoy: #fff7ee;
+  --splash-text: #8f2a22;
+}
+.endCard .endBadges :global([data-skin-badges]) > * {
+  background: #1d1a16;
+  color: #f4eddd;
+}
+.endCard .endBadges :global([data-skin-badges]) > :first-child {
+  background: #c2352b;
+  color: #fff7ee;
+}
+.endCard .endFoot :global(a),
+.endCard .endFoot :global(button) {
+  color: #8f2a22;
+}
+/* the new-reward block keeps its own dark panel: light text on it */
+.endRewards {
+  color: #f2e8d5;
+  text-align: left;
+}
+
+.onlineWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+/* tablets and computers: room for the end card over the board */
+@media (min-width: 521px) {
+  .root {
+    min-height: 600px;
+  }
+}
+
+/* ---- narrow screens ------------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .root {
+    padding: 8px 6px 6px;
+    gap: 6px;
+  }
+  .plate {
+    padding: 6px 8px;
+    gap: 8px;
+  }
+  .plateText b {
+    font-size: 14px;
+  }
+  .chip {
+    width: 22px;
+    height: 22px;
+  }
+  .level {
+    display: none;
+  }
+  .paper {
+    padding: 2.2%;
+  }
+  .barBtn span {
+    display: none;
+  }
+  .barBtn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .opps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card {
+    padding: 20px 16px 16px;
+    gap: 10px;
+  }
+  .rules {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .opp {
+    min-height: 56px;
+  }
+}
+/* short and wide (phones on their side, small laptops): the plates and the bar beside the board */
+@media (min-aspect-ratio: 4/3) and (max-height: 560px) {
+  .root {
+    display: grid;
+    grid-template-columns: minmax(130px, 1fr) auto minmax(130px, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+  .hud {
+    display: contents;
+  }
+  .hud > .plate[data-side="0"] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hud > .plate[data-side="1"] {
+    grid-column: 3;
+    grid-row: 1;
+    flex-direction: row;
+    text-align: left;
+  }
+  .mid {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    align-items: flex-start;
+  }
+  .area {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+  .paper {
+    width: min(calc(100dvh - 24px), 58vw);
+  }
+  :global(html.gl-full) .area {
+    width: min(calc(var(--gl-avail-h, 100dvh) - 20px), 60vw);
+    height: 100%;
+  }
+  :global(html.gl-full) .paper {
+    width: min(100cqw, 100cqh);
+  }
+  .bar {
+    grid-column: 3;
+    grid-row: 3;
+    grid-template-columns: auto auto;
+  }
+  .bar .hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fresh,
+  .win,
+  .teachRing,
+  .lines line.seal,
+  .card,
+  .endCard,
+  .endSeal,
+  .cover {
+    animation: none;
+  }
+}

@@ -3,6 +3,7 @@ import type { TableGame } from "../../../src/games/shared/tableProtocol";
 import { checkers } from "./checkers";
 import { chess } from "./chess";
 import { connect4 } from "./connect4";
+import { gomoku } from "./gomoku";
 import { crossword } from "./crossword";
 import { g2048 } from "./g2048";
 import { minesweeper } from "./minesweeper";
@@ -78,6 +79,7 @@ import { bingo } from "./bingo";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
+  gomoku,
   checkers,
   chess,
   crossword,

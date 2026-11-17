@@ -889,6 +889,31 @@ const en: GuideSet = {
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
+    gomoku: {
+      intro:
+        "Play Gomoku free online, the Japanese game of five in a row (五目並べ). Take turns placing stones on a 15×15 board and be the first to line up five. Play Hops at Easy, Medium or Hard, a friend on the same device, or someone online with a link.",
+      howTo: [
+        "The board has 15 × 15 points. One side plays Black, the other White, and Black moves first.",
+        "Take turns placing one stone on any empty point. Stones never move and are never taken.",
+        "The first to get five stones in an unbroken row wins: across, down or diagonally. Six or more in a row also wins here (freestyle rules).",
+        "If the board fills up with no five, the game is a draw.",
+        "On a phone, the first tap shows your stone and the second places it, so a slip of the finger never costs you the game. With a mouse one click places it.",
+      ],
+      tips: [
+        "Start near the middle: a stone there can grow into a five in every direction.",
+        "Watch for the other side's open three (three in a row with both ends empty). Block one end straight away, or it becomes an open four that can't be stopped.",
+        "An open four wins: there are two places to finish it and only one can be blocked.",
+        "The strongest attack is a double threat, such as a four and an open three made by one stone. Look for points where two of your lines cross.",
+        "Stuck? Tap Teach me: Hops shows a good point and says why, such as blocking a three or making a four.",
+      ],
+      faq: [
+        ["How do you win Gomoku?", "Be the first to place five of your stones in an unbroken row, across, down or diagonally. Here six or more in a row also wins."],
+        ["Who goes first in Gomoku?", "Black always moves first. Against Hops the colours swap after every game, so you take turns having the first move."],
+        ["What is an open three?", "Three of your stones in a row with both ends empty. One more stone makes an open four, which can't be blocked, so an open three must be answered at once."],
+        ["Is Gomoku the same as five in a row?", "Yes. Gomoku means five pieces in a row in Japanese. It is also called five in a row, Gobang or Renju (Renju adds extra rules for Black)."],
+        ["Can I play Gomoku with a friend?", "Yes. Choose 2 players to play on one phone or computer, or Online to send a link to a friend."],
+      ],
+    },
     connect4: {
       intro:
         "Free online 4 in a Row against Hops the turtle or a friend. Drop your discs, block your opponent and be first to line up four in a row. It's the classic game many people know as Connect 4. You can also play 4 in a Row online with a friend: send a link and they join from any phone or computer.",

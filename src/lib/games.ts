@@ -14,6 +14,7 @@ export type GameArt =
   | "tictactoe"
   | "wordsearch"
   | "connect4"
+  | "gomoku"
   | "solitaire"
   | "spider"
   | "freecell"
@@ -114,7 +115,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -1031,6 +1032,26 @@ export const games: Game[] = [
       nl: "Vier op een rij wint. Bot of vriend.",
       sv: "Fyra i rad vinner. Bot eller vän.",
       ja: "4つ並べたら勝ち。ボットや友だちと。",
+    },
+  },
+  {
+    id: "gomoku",
+    art: "gomoku",
+    category: "board",
+    name: { en: "Gomoku", es: "Gomoku", pt: "Gomoku", tr: "Gomoku", fr: "Gomoku", de: "Gomoku", it: "Gomoku", pl: "Gomoku", nl: "Vijf op een rij", sv: "Luffarschack", ja: "五目並べ" },
+    slug: { en: "gomoku", es: "gomoku", pt: "gomoku", tr: "gomoku", fr: "gomoku", de: "gomoku", it: "gomoku", pl: "gomoku", nl: "vijf-op-een-rij", sv: "luffarschack", ja: "gomoku-narabe" },
+    blurb: {
+      en: "Five in a row wins. Hops, a friend or online.",
+      es: "Cinco en línea gana. Contra Hops, un amigo u online.",
+      pt: "Cinco em linha vence. Contra o Hops, um amigo ou online.",
+      tr: "Beş taşı yan yana getiren kazanır. Hops'a, arkadaşına ya da online.",
+      fr: "Cinq alignés pour gagner. Contre Hops, un ami ou en ligne.",
+      de: "Fünf in einer Reihe gewinnt. Gegen Hops, Freunde oder online.",
+      it: "Cinque in fila e vinci. Contro Hops, un amico o online.",
+      pl: "Pięć w rzędzie wygrywa. Z Hops, znajomym lub online.",
+      nl: "Vijf op een rij wint. Tegen Hops, een vriend of online.",
+      sv: "Fem i rad vinner. Mot Hops, en vän eller online.",
+      ja: "5つ並べたら勝ち。Hopsや友だちと、オンラインでも。",
     },
   },
   {

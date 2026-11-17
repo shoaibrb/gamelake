@@ -888,6 +888,31 @@ const sv: GuideSet = {
         ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emotes. Du kan skapa ett konto senare för att ha kvar dina framsteg på en annan enhet."],
       ],
     },
+    gomoku: {
+      intro:
+        "Spela luffarschack gratis online, fem i rad som i det japanska spelet gomoku (五目並べ). Ni lägger stenar i tur och ordning på en bräda med 15×15 punkter, och den som först får fem i rad vinner. Spela mot Hops på Lätt, Medel eller Svår, mot en vän på samma enhet eller online med en länk.",
+      howTo: [
+        "Brädan har 15 × 15 punkter. Ena sidan spelar svart, den andra vit, och svart börjar.",
+        "Lägg i tur och ordning en sten på valfri tom punkt. Stenarna flyttas aldrig och tas aldrig.",
+        "Den som först får fem stenar i obruten rad vinner: vågrätt, lodrätt eller diagonalt. Här vinner även sex eller fler (fria regler).",
+        "Blir brädan full utan fem i rad slutar det oavgjort.",
+        "På mobilen visar första trycket din sten och det andra lägger den, så att ett felslag med fingret inte kostar dig partiet. Med mus räcker ett klick.",
+      ],
+      tips: [
+        "Börja nära mitten: en sten där kan växa till fem åt alla håll.",
+        "Håll koll på motståndarens öppna trea (tre i rad med båda ändarna fria). Stäng ena änden direkt, annars blir det en öppen fyra som inte går att stoppa.",
+        "En öppen fyra vinner: det finns två ställen att fylla och bara ett kan blockeras.",
+        "Den starkaste attacken är ett dubbelhot, till exempel en fyra och en öppen trea med en enda sten. Leta efter punkter där två av dina linjer korsas.",
+        "Kört fast? Tryck på Lär mig: Hops visar en bra punkt och berättar varför, till exempel att blockera en trea eller göra en fyra.",
+      ],
+      faq: [
+        ["Hur vinner man i luffarschack?", "Genom att först lägga fem egna stenar i obruten rad, vågrätt, lodrätt eller diagonalt. Här vinner även sex eller fler."],
+        ["Vem börjar i luffarschack?", "Svart börjar alltid. Mot Hops byter ni färg efter varje parti, så ni turas om att göra första draget."],
+        ["Vad är en öppen trea?", "Tre av dina stenar i rad med båda ändarna tomma. En sten till ger en öppen fyra, som inte går att blockera, så den måste besvaras direkt."],
+        ["Är luffarschack samma sak som gomoku?", "I stort sett ja. Gomoku betyder fem stenar i rad på japanska. Spelet kallas också gobang eller renju (renju har extra regler för svart)."],
+        ["Kan jag spela luffarschack med en vän?", "Ja. Välj 2 spelare för att spela på samma mobil eller dator, eller Online för att skicka en länk till en vän."],
+      ],
+    },
     connect4: {
       intro:
         "Fyra i rad är ett gratis onlinespel där du spelar mot sköldpaddan Hops eller en vän. Släpp dina brickor, blockera motståndaren och bli först med att få fyra på rad. Det är klassikern som många också känner som Connect 4. Du kan också spela Fyra i rad online med en vän: skicka en länk så hänger de på från vilken mobil eller dator som helst.",

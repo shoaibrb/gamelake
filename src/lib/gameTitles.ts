@@ -632,6 +632,52 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "友だちとオンラインで海戦ゲーム。リンクを送って船を隠し、交代で砲撃しよう。カメのHopsとも対戦できます。スマホでもパソコンでも無料、アカウント不要。",
     },
   },
+  gomoku: {
+    en: {
+      title: "Gomoku: Play Five in a Row Free Online",
+      description: "Play Gomoku free online: get five in a row before Hops at three levels, play a friend on one device or send a link to play online. No download.",
+    },
+    es: {
+      title: "Gomoku online gratis: cinco en línea",
+      description: "Juega al gomoku gratis: haz cinco en línea antes que Hops en tres niveles, o juega con un amigo en el mismo móvil u online. Sin descargas.",
+    },
+    pt: {
+      title: "Gomoku online grátis: cinco em linha",
+      description: "Jogue gomoku grátis: faça cinco em linha antes do Hops em três níveis, ou jogue com um amigo no mesmo celular ou online. Sem download.",
+    },
+    tr: {
+      title: "Gomoku oyna: ücretsiz online beşli",
+      description: "Gomoku'yu ücretsiz oyna: üç seviyede Hops'tan önce beş taşı diz; aynı telefonda ya da online bir arkadaşınla oyna. İndirme yok.",
+    },
+    fr: {
+      title: "Gomoku en ligne gratuit : cinq alignés",
+      description: "Jouez au gomoku gratuitement : alignez cinq pierres avant Hops en trois niveaux, ou jouez avec un ami sur le même écran ou en ligne.",
+    },
+    de: {
+      title: "Gomoku online spielen: kostenlos",
+      description: "Gomoku kostenlos online spielen: fünf in einer Reihe vor Hops in drei Stufen, oder mit Freunden am Handy oder online. Ohne Download.",
+    },
+    it: {
+      title: "Gomoku online gratis: cinque in fila",
+      description: "Gioca a gomoku gratis online: fai cinque in fila prima di Hops a tre livelli, o sfida un amico sullo stesso telefono o online. Senza download.",
+    },
+    pl: {
+      title: "Gomoku online za darmo: pięć w rzędzie",
+      description: "Graj w gomoku za darmo: ułóż pięć w rzędzie przed Hops na trzech poziomach albo zagraj ze znajomym na jednym telefonie lub online.",
+    },
+    nl: {
+      title: "Vijf op een rij online: gratis gomoku",
+      description: "Speel vijf op een rij (gomoku) gratis online: krijg vijf op een rij vóór Hops op drie niveaus, of speel met een vriend op één scherm of online.",
+    },
+    sv: {
+      title: "Luffarschack online: spela gratis",
+      description: "Spela luffarschack (gomoku) gratis online: få fem i rad före Hops på tre nivåer, eller spela mot en vän på samma skärm eller online.",
+    },
+    ja: {
+      title: "五目並べ：無料でオンライン対戦",
+      description: "五目並べを無料でプレイ。3つのレベルのHopsより先に5つ並べよう。同じ端末で友だちと、リンクを送ってオンラインでも対戦できます。ダウンロード不要。",
+    },
+  },
   connect4: {
     en: {
       title: "4 in a Row: Play Online with Friends, Free",

@@ -70,6 +70,7 @@ export type GameMeta = {
 export const TABLE_GAMES = {
   ...coupleTableGames,
   connect4: { kind: "turn", seats: { min: 2, max: 2 } },
+  gomoku: { kind: "turn", seats: { min: 2, max: 2 } },
   checkers: { kind: "turn", seats: { min: 2, max: 2 } },
   // time control "minutes+seconds per move"; quick match keeps 10+5
   chess: {

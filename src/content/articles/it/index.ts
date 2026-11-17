@@ -1,4 +1,6 @@
 import type { TranslatedArticle } from "../types";
+import t_how_to_play_gomoku from "./how-to-play-gomoku";
+import t_how_to_win_gomoku from "./how-to-win-gomoku";
 import t_how_to_get_better_at_rhythm_games from "./how-to-get-better-at-rhythm-games";
 import t_balance_games from "./balance-games";
 import t_seesaw_game_tips from "./seesaw-game-tips";
@@ -226,6 +228,8 @@ import t_escape_room_tips from "./escape-room-tips";
 
 /** Italian guides, written for the Italian market (slugs from the Italian searches). */
 export const translations: TranslatedArticle[] = [
+  t_how_to_play_gomoku,
+  t_how_to_win_gomoku,
   t_how_to_get_better_at_rhythm_games,
   t_balance_games,
   t_seesaw_game_tips,

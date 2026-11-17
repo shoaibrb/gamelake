@@ -889,6 +889,31 @@ const tr: GuideSet = {
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
+    gomoku: {
+      intro:
+        "Japonların beşli oyunu Gomoku'yu (五目並べ) ücretsiz online oyna. Sırayla 15×15'lik tahtaya taş koyun; beş taşı ilk yan yana getiren kazanır. Hops'a karşı Kolay, Orta ya da Zor oyna, aynı cihazda bir arkadaşınla ya da bağlantı gönderip online oyna.",
+      howTo: [
+        "Tahtada 15 × 15 nokta var. Bir taraf siyahla, diğeri beyazla oynar; siyah başlar.",
+        "Sırayla boş bir noktaya bir taş koyun. Taşlar yer değiştirmez ve alınmaz.",
+        "Beş taşı kesintisiz bir sıraya ilk dizen kazanır: yatay, dikey ya da çapraz. Burada altı ya da daha fazlası da kazandırır (serbest kurallar).",
+        "Tahta beşli olmadan dolarsa oyun berabere biter.",
+        "Telefonda ilk dokunuş taşını gösterir, ikincisi yerleştirir; böylece parmağın kayarsa oyunu kaybetmezsin. Fareyle tek tık yeter.",
+      ],
+      tips: [
+        "Ortaya yakın başla: oradaki taş her yöne beşliye uzanabilir.",
+        "Rakibin açık üçlüsüne dikkat et (iki ucu boş üç taş). Bir ucunu hemen kapat, yoksa durdurulamayan açık dörtlüye döner.",
+        "Açık dörtlü kazanır: tamamlamak için iki yer vardır ve yalnızca biri kapatılabilir.",
+        "En güçlü saldırı çifte tehdittir; örneğin tek taşla bir dörtlü ve bir açık üçlü. İki çizginin kesiştiği noktaları ara.",
+        "Takıldın mı? Öğret'e dokun: Hops iyi bir nokta gösterir ve nedenini söyler, örneğin bir üçlüyü kapatmak ya da dörtlü yapmak.",
+      ],
+      faq: [
+        ["Gomoku nasıl kazanılır?", "Beş taşını kesintisiz bir sıraya ilk dizen kazanır: yatay, dikey ya da çapraz. Burada altı ya da fazlası da kazandırır."],
+        ["Gomoku'da kim başlar?", "Her zaman siyah başlar. Hops'a karşı renkler her oyundan sonra değişir, böylece ilk hamle sırayla size düşer."],
+        ["Açık üçlü nedir?", "İki ucu boş, yan yana üç taşın. Bir taş daha engellenemeyen açık dörtlü yapar, bu yüzden açık üçlüye hemen cevap vermek gerekir."],
+        ["Gomoku beşli oyunuyla aynı mı?", "Evet. Gomoku Japoncada 'beş taş sırada' demektir. Gobang ya da renju diye de bilinir (renju siyaha ek kurallar getirir)."],
+        ["Gomoku'yu arkadaşımla oynayabilir miyim?", "Evet. Aynı telefon ya da bilgisayarda oynamak için 2 oyuncu'yu, bir arkadaşına bağlantı göndermek için Çevrimiçi'ni seç."],
+      ],
+    },
     connect4: {
       intro:
         "Kaplumbağa Hops'a ya da bir arkadaşına karşı ücretsiz online 4 Taş. Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol. Birçok kişinin Connect 4 olarak bildiği klasik oyun. 4 Taş'ı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",

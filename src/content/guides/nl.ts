@@ -888,6 +888,31 @@ const nl: GuideSet = {
         ["Heb ik een account nodig om online te spelen?", "Nee. Het is gratis en je hoeft je nergens voor aan te melden: GameLake geeft elke speler automatisch een gastnaam. Er is geen open chat, alleen een paar vriendelijke emoji-reacties. Later kun je een account maken om je voortgang op een ander apparaat te bewaren."],
       ],
     },
+    gomoku: {
+      intro:
+        "Speel vijf op een rij gratis online, het Japanse spel gomoku (五目並べ). Om de beurt zet je een steen op een bord van 15×15, en wie als eerste vijf op een rij heeft, wint. Speel tegen Hops op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op hetzelfde apparaat of online met een link.",
+      howTo: [
+        "Het bord heeft 15 × 15 punten. De ene kant speelt zwart, de andere wit, en zwart begint.",
+        "Zet om de beurt één steen op een leeg punt. Stenen worden nooit verschoven of geslagen.",
+        "Wie als eerste vijf stenen zonder gat op een rij heeft, wint: horizontaal, verticaal of diagonaal. Hier winnen zes of meer ook (vrije regels).",
+        "Is het bord vol zonder vijf op een rij, dan is het gelijkspel.",
+        "Op je telefoon laat de eerste tik je steen zien en zet de tweede hem neer, zodat een uitgeschoten vinger je de partij niet kost. Met een muis is één klik genoeg.",
+      ],
+      tips: [
+        "Begin in de buurt van het midden: een steen daar kan in elke richting tot vijf groeien.",
+        "Let op de open drie van de ander (drie op een rij met beide kanten vrij). Sluit meteen één kant af, anders wordt het een open vier die niet meer te stoppen is.",
+        "Een open vier wint: er zijn twee plekken om hem af te maken en er kan er maar één geblokt worden.",
+        "De sterkste aanval is een dubbele dreiging, zoals een vier en een open drie met één steen. Zoek punten waar twee van je lijnen elkaar kruisen.",
+        "Vast? Tik op Leer het me: Hops wijst een goed punt aan en zegt waarom, zoals een drie blokkeren of een vier maken.",
+      ],
+      faq: [
+        ["Hoe win je vijf op een rij?", "Door als eerste vijf eigen stenen zonder gat op een rij te zetten, horizontaal, verticaal of diagonaal. Hier winnen zes of meer ook."],
+        ["Wie begint bij gomoku?", "Zwart begint altijd. Tegen Hops wisselen de kleuren na elke partij, zodat jullie om de beurt de eerste zet hebben."],
+        ["Wat is een open drie?", "Drie van je stenen op een rij met beide uiteinden leeg. Nog één steen maakt een open vier, die niet te blokken is, dus je moet er meteen op reageren."],
+        ["Is vijf op een rij hetzelfde als gomoku?", "Ja. Gomoku betekent in het Japans vijf stenen op een rij. Het heet ook gobang of renju (renju heeft extra regels voor zwart)."],
+        ["Kan ik vijf op een rij met een vriend spelen?", "Ja. Kies 2 spelers om op één telefoon of computer te spelen, of Online om een vriend een link te sturen."],
+      ],
+    },
     connect4: {
       intro:
         "Vier op een rij is gratis online te spelen in je browser, tegen Hops de schildpad of een vriend. Laat je schijven vallen, blokkeer je tegenstander en zet als eerste vier op een rij. Het is het klassieke spel dat veel mensen kennen als Connect 4. Je kunt ook online vier op een rij spelen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",

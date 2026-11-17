@@ -889,6 +889,31 @@ const pl: GuideSet = {
         ["Czy do gry online potrzebne jest konto?", "Nie. Jest za darmo i nie trzeba się rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka miłych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
       ],
     },
+    gomoku: {
+      intro:
+        "Graj w gomoku za darmo online, japońską grę w pięć w rzędzie (五目並べ). Na zmianę stawiacie kamienie na planszy 15×15, a wygrywa ten, kto pierwszy ułoży pięć w linii. Zagraj z Hops na poziomie Łatwy, Średni lub Trudny, ze znajomym na tym samym urządzeniu albo online przez link.",
+      howTo: [
+        "Plansza ma 15 × 15 punktów. Jedna strona gra czarnymi, druga białymi, a czarne zaczynają.",
+        "Na zmianę stawiacie po jednym kamieniu na dowolnym wolnym punkcie. Kamienie się nie ruszają i nie są zbijane.",
+        "Wygrywa ten, kto pierwszy ułoży pięć kamieni bez przerwy: poziomo, pionowo lub po skosie. Tutaj sześć i więcej też wygrywa (zasady wolne).",
+        "Jeśli plansza się zapełni bez piątki, jest remis.",
+        "Na telefonie pierwsze dotknięcie pokazuje kamień, a drugie go stawia, więc omsknięty palec nie kosztuje cię partii. Myszką wystarczy jedno kliknięcie.",
+      ],
+      tips: [
+        "Zacznij blisko środka: kamień tam może urosnąć do piątki w każdą stronę.",
+        "Pilnuj otwartej trójki przeciwnika (trzy w rzędzie z wolnymi końcami). Od razu zamknij jeden koniec, bo zrobi się z niej otwarta czwórka nie do zatrzymania.",
+        "Otwarta czwórka wygrywa: są dwa miejsca, by ją dokończyć, a zablokować można tylko jedno.",
+        "Najsilniejszy atak to podwójna groźba, np. czwórka i otwarta trójka jednym kamieniem. Szukaj punktów, gdzie krzyżują się dwie twoje linie.",
+        "Utknąłeś? Dotknij Naucz mnie: Hops pokaże dobry punkt i powie dlaczego, np. zablokować trójkę albo zrobić czwórkę.",
+      ],
+      faq: [
+        ["Jak wygrać w gomoku?", "Ułóż pierwszy pięć kamieni w rzędzie bez przerwy: poziomo, pionowo lub po skosie. Tutaj sześć i więcej też wygrywa."],
+        ["Kto zaczyna w gomoku?", "Zawsze zaczynają czarne. Z Hops kolory zmieniają się po każdej partii, więc pierwszy ruch macie na zmianę."],
+        ["Co to jest otwarta trójka?", "Trzy twoje kamienie w rzędzie z wolnymi oboma końcami. Jeszcze jeden kamień daje otwartą czwórkę, której nie da się zablokować, więc trzeba od razu odpowiedzieć."],
+        ["Czy gomoku to to samo co pięć w rzędzie?", "Tak. Gomoku po japońsku znaczy pięć kamieni w rzędzie. Nazywa się też gobang albo renju (renju dodaje zasady dla czarnych)."],
+        ["Czy mogę grać w gomoku ze znajomym?", "Tak. Wybierz 2 graczy, by grać na jednym telefonie lub komputerze, albo Online, by wysłać znajomemu link."],
+      ],
+    },
     connect4: {
       intro:
         "Zagraj w Cztery w rzędzie online za darmo przeciwko żółwiowi Hops albo znajomemu. Wrzucaj krążki, blokuj rywala i jako pierwszy ułóż cztery w jednej linii. To klasyczna gra, którą wiele osób zna jako Connect 4. W Cztery w rzędzie możesz też zagrać online ze znajomym: wyślij link, a on dołączy z dowolnego telefonu albo komputera.",

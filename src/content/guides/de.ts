@@ -889,6 +889,31 @@ const de: GuideSet = {
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
+    gomoku: {
+      intro:
+        "Spiel Gomoku kostenlos online, das japanische Fünf-in-einer-Reihe (五目並べ). Abwechselnd setzt ihr Steine auf ein 15×15-Brett, und wer zuerst fünf in eine Reihe bringt, gewinnt. Spiel gegen Hops auf Leicht, Mittel oder Schwer, gegen Freunde am selben Gerät oder online per Link.",
+      howTo: [
+        "Das Brett hat 15 × 15 Punkte. Eine Seite spielt Schwarz, die andere Weiß, und Schwarz fängt an.",
+        "Abwechselnd setzt ihr einen Stein auf einen freien Punkt. Steine werden nie bewegt und nie geschlagen.",
+        "Wer zuerst fünf Steine ohne Lücke in eine Reihe bringt, gewinnt: waagerecht, senkrecht oder diagonal. Hier gewinnen auch sechs oder mehr (freie Regeln).",
+        "Ist das Brett voll und niemand hat fünf, endet das Spiel unentschieden.",
+        "Am Handy zeigt das erste Tippen deinen Stein, das zweite setzt ihn, damit ein verrutschter Finger dich nicht das Spiel kostet. Mit der Maus reicht ein Klick.",
+      ],
+      tips: [
+        "Fang nahe der Mitte an: Ein Stein dort kann in jede Richtung zu fünf wachsen.",
+        "Achte auf die offene Drei der anderen Seite (drei in einer Reihe, beide Enden frei). Schließ sofort ein Ende, sonst wird daraus eine offene Vier, die niemand mehr stoppt.",
+        "Eine offene Vier gewinnt: Es gibt zwei Punkte zum Vollenden, und nur einer kann blockiert werden.",
+        "Der stärkste Angriff ist eine Doppeldrohung, etwa eine Vier und eine offene Drei mit einem Stein. Such Punkte, an denen sich zwei deiner Linien kreuzen.",
+        "Nicht weiter? Tippe auf Zeig's mir: Hops zeigt einen guten Punkt und sagt warum, etwa eine Drei blockieren oder eine Vier bauen.",
+      ],
+      faq: [
+        ["Wie gewinnt man Gomoku?", "Wer zuerst fünf eigene Steine ohne Lücke in eine Reihe bringt, waagerecht, senkrecht oder diagonal, gewinnt. Hier zählen auch sechs oder mehr."],
+        ["Wer fängt bei Gomoku an?", "Schwarz fängt immer an. Gegen Hops wechseln die Farben nach jedem Spiel, so habt ihr abwechselnd den ersten Zug."],
+        ["Was ist eine offene Drei?", "Drei deiner Steine in einer Reihe mit zwei freien Enden. Ein Stein mehr ergibt eine offene Vier, die nicht zu blockieren ist, also muss man sofort reagieren."],
+        ["Ist Gomoku dasselbe wie Fünf gewinnt?", "Ja. Gomoku heißt auf Japanisch fünf Steine in einer Reihe. Es heißt auch Fünf gewinnt, Gobang oder Renju (Renju hat Zusatzregeln für Schwarz)."],
+        ["Kann ich Gomoku mit Freunden spielen?", "Ja. Wähle 2 Spieler für ein Handy oder einen Computer, oder Online, um einem Freund einen Link zu schicken."],
+      ],
+    },
     connect4: {
       intro:
         "Vier in einer Reihe kostenlos online spielen, gegen Hops, die Schildkröte, oder gegen einen Freund. Lass deine Steine fallen, blocke deinen Gegner und bring als Erster vier in eine Reihe. Es ist das klassische Spiel, das viele als „Vier gewinnt“ kennen. Vier in einer Reihe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",

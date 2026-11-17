@@ -20,7 +20,7 @@ import { variantById } from "@/lib/variants";
 import s from "./site.module.css";
 
 /** Games with a same-device mode (two or more people on one screen). */
-const LOCAL_PLAY = new Set(["heartstring", "seesaw", "duet", "airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "coupleshow", "twotruths", "dotsandboxes", "drawtogether", "farkle", "fortune", "hangman", "hopsketch", "lovetester", "ludo", "mash", "minddial", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
+const LOCAL_PLAY = new Set(["heartstring", "seesaw", "duet", "airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "gomoku", "coupleshow", "twotruths", "dotsandboxes", "drawtogether", "farkle", "fortune", "hangman", "hopsketch", "lovetester", "ludo", "mash", "minddial", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
 /** Games that need at least two people. */
 /** Games that need at least two people (couples games count as two already). Escape Room is two players online only. */
 const TWO_PLUS = new Set(["twotruths", "minddial", "hopsketch", "drawtogether", "thisorthat", "escaperoom"]);

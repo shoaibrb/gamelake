@@ -818,6 +818,17 @@ export const SCENES: Record<string, Scene> = {
       ["discs", 97, 96, 110, 180],
     ],
   },
+  // Gomoku: sumi ink stone room, five stones on a slant in two corners
+  gomoku: {
+    c: ["#2d2823", "#211d1a", "#161311"],
+    tex: "grain",
+    ink: "#f2e4cb",
+    a: 0.055,
+    marks: [
+      ["holes", 6, 12, 150, -45],
+      ["holes", 94, 90, 150, -45, 0.04],
+    ],
+  },
   connect4: {
     c: ["#1d3260", "#142344", "#0e1830"],
     marks: [
