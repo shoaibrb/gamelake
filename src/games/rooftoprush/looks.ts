@@ -1,8 +1,8 @@
 /**
- * Rooftop Rush looks: hoodie colours, shoe colours and trails, bought with the coins you collect on runs.
+ * Rooftop Rush looks: the runner, hoodie colours and shoe colours, bought with the coins you collect on runs.
  * Everything is kept in this browser (localStorage): the wallet, what you own, and what you're wearing.
  */
-export type LookKind = "char" | "hoodie" | "shoes" | "trail";
+export type LookKind = "char" | "hoodie" | "shoes";
 export type LookItem = { id: string; kind: LookKind; name: string; price: number; color: string; colors?: string[] };
 
 export const LOOKS: LookItem[] = [
@@ -24,25 +24,32 @@ export const LOOKS: LookItem[] = [
   { id: "s-blue", kind: "shoes", name: "Blue", price: 120, color: "#2f6fe0" },
   { id: "s-neon", kind: "shoes", name: "Neon", price: 200, color: "#b6ff2e" },
   { id: "s-gold", kind: "shoes", name: "Gold", price: 450, color: "#f2c230" },
-  { id: "t-none", kind: "trail", name: "No trail", price: 0, color: "transparent" },
-  { id: "t-dust", kind: "trail", name: "Chalk dust", price: 150, color: "#ffffff" },
-  { id: "t-sparks", kind: "trail", name: "Sparks", price: 300, color: "#ffd23a" },
-  { id: "t-bubbles", kind: "trail", name: "Bubbles", price: 300, color: "#7cd2ff" },
-  { id: "t-hearts", kind: "trail", name: "Pink puffs", price: 350, color: "#ff7aa8" },
-  { id: "t-rainbow", kind: "trail", name: "Rainbow", price: 800, color: "#ff6b6b", colors: ["#ff6b6b", "#ffb84d", "#ffe14d", "#5be37a", "#4dc3ff", "#9b6dff"] },
 ];
 
-export type Look = { char: string; hoodie: string; shoes: string; trail: string };
+export type Look = { char: string; hoodie: string; shoes: string };
 const K_WALLET = "gl-rooftop-coins", K_OWNED = "gl-rooftop-owned", K_LOOK = "gl-rooftop-look";
-const DEFAULT: Look = { char: "c-boy", hoodie: "h-lime", shoes: "s-white", trail: "t-none" };
+const DEFAULT: Look = { char: "c-boy", hoodie: "h-lime", shoes: "s-white" };
 
 const read = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : d; } catch { return d; } };
 const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage off */ } };
 
+// Trails were taken out of the shop (Shoaib, 17 Nov 2026): anyone who bought some gets those coins back, once
+const TRAIL_PRICES: Record<string, number> = { "t-dust": 150, "t-sparks": 300, "t-bubbles": 300, "t-hearts": 350, "t-rainbow": 800 };
+(() => {
+  try {
+    if (typeof localStorage === "undefined") return;
+    const had = read<string[]>(K_OWNED, []), back = had.reduce((n, id) => n + (TRAIL_PRICES[id] ?? 0), 0);
+    if (had.some((id) => id.startsWith("t-"))) write(K_OWNED, had.filter((id) => !id.startsWith("t-")));
+    if (back > 0) write(K_WALLET, read<number>(K_WALLET, 0) + back);
+    const lk = read<Record<string, unknown>>(K_LOOK, {});
+    if ("trail" in lk) { delete lk.trail; write(K_LOOK, lk); }
+  } catch { /* storage off */ }
+})();
+
 export const wallet = () => read<number>(K_WALLET, 0);
 export const addCoins = (n: number) => { const w = wallet() + Math.max(0, Math.floor(n)); write(K_WALLET, w); return w; };
 export const owned = () => new Set(read<string[]>(K_OWNED, []).concat(LOOKS.filter((l) => l.price === 0).map((l) => l.id)));
-export const currentLook = (): Look => ({ ...DEFAULT, ...read<Partial<Look>>(K_LOOK, {}) });
+export const currentLook = (): Look => { const r = read<Partial<Look>>(K_LOOK, {}); return { char: r.char ?? DEFAULT.char, hoodie: r.hoodie ?? DEFAULT.hoodie, shoes: r.shoes ?? DEFAULT.shoes }; };
 export const item = (id: string) => LOOKS.find((l) => l.id === id) ?? LOOKS[0];
 
 /** Buy (if you can afford it and don't own it yet) and wear. Returns false if you can't afford it. */

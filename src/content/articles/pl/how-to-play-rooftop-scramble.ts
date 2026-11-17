@@ -23,7 +23,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Trzy tory.** Każdy dach ma tor lewy, środkowy i prawy. Większość przeszkód zamyka jeden lub dwa, więc zawsze jest przejście.",
             "**Rogi.** Każdy dach kończy się rogiem w lewo albo w prawo. Musisz tam skręcić, inaczej wbiegasz w ścianę.",
-            "**Monety i skrzynki.** Za monety kupisz bluzy, buty i smugi w zakładce Wygląd. Żółta skrzynka daje wzmocnienie."
+            "**Monety i skrzynki.** Za monety kupisz bluzy i buty w zakładce Wygląd. Żółta skrzynka daje wzmocnienie."
           ]
         },
         {

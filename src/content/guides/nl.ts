@@ -1318,7 +1318,7 @@ const nl: GuideSet = {
         ["Met hoeveel mensen kun je Rooftop Scramble tegelijk spelen?", "Met maximaal 8 in één party, online. Lege stoelen worden overgenomen door Hops, dus je kunt al met twee mensen beginnen."],
         ["Wat is Duos?", "Teams van twee: jij en je teamgenoot lopen dwars door elkaar heen, jullie duwen elkaar nooit om en jullie kunnen elkaar vooruit lanceren. Het laatste team dat nog rent, wint."],
         ["Kan ik Rooftop Scramble op een telefoon spelen?", "Ja. Het is gemaakt om te vegen: links en rechts om van baan te wisselen en te draaien, omhoog om te springen, omlaag om te glijden, met knoppen voor duwen en power-ups. Op een computer speel je ook met het toetsenbord."],
-        ["Is Rooftop Scramble gratis?", "Ja. Speel gratis in je browser, zonder download en zonder account. Met de munten uit je runs koop je hoodies, schoenen en sporen bij Looks."],
+        ["Is Rooftop Scramble gratis?", "Ja. Speel gratis in je browser, zonder download en zonder account. Met de munten uit je runs koop je hoodies en schoenen bij Looks."],
       ],
     },
     drift: {

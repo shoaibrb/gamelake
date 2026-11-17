@@ -9,7 +9,8 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-export type Body = "gt" | "hatch" | "muscle";
+import type { Body } from "./carPick";
+export type { Body };
 
 export type Shape = {
   /** Half length, half width. */

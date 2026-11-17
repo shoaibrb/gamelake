@@ -1321,7 +1321,7 @@ const es: GuideSet = {
         ["¿Cuántas personas pueden jugar juntas a Rooftop Scramble?", "Hasta 8 en un grupo, online. Hops corre en los sitios libres, así que podéis empezar solo dos."],
         ["¿Qué es Dúos?", "Equipos de dos: tú y tu compañero os atravesáis, tus empujones nunca le afectan y podéis impulsaros hacia delante. Gana el último equipo que siga corriendo."],
         ["¿Puedo jugar a Rooftop Scramble en el móvil?", "Sí. Está hecho para deslizar: izquierda y derecha para cambiar de carril y girar, arriba para saltar y abajo para deslizarte, con botones para empujar y usar potenciadores. En el ordenador se juega con el teclado."],
-        ["¿Rooftop Scramble es gratis?", "Sí. Juega gratis en el navegador, sin descargas ni cuenta. Con las monedas de tus carreras compras sudaderas, zapatillas y estelas en Estilos."],
+        ["¿Rooftop Scramble es gratis?", "Sí. Juega gratis en el navegador, sin descargas ni cuenta. Con las monedas de tus carreras compras sudaderas y zapatillas en Estilos."],
       ],
     },
     drift: {

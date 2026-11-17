@@ -7,7 +7,7 @@ function shade(hex: string, k: number) {
   return `#${m.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }
 
-/** The piece of outfit itself (a hoodie, a pair of shoes, a trail), in the item's colour. */
+/** The piece of outfit itself (the runner, a hoodie, a pair of shoes), in the item's colour. */
 export function LookIcon({ it, size = 64 }: { it: LookItem; size?: number }) {
   const id = it.id;
   if (it.kind === "char") {
@@ -65,25 +65,5 @@ export function LookIcon({ it, size = 64 }: { it: LookItem; size?: number }) {
       </svg>
     );
   }
-  // trails: puffs streaming off behind a little foot mark
-  if (it.id === "t-none") {
-    return (
-      <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
-        <circle cx="32" cy="32" r="16" fill="none" stroke="rgba(255,255,255,.45)" strokeWidth="2.5" strokeDasharray="5 4" />
-        <path d="M22 42 L42 22" stroke="rgba(255,255,255,.45)" strokeWidth="2.5" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  const cols = it.colors ?? [it.color, shade(it.color, 0.4), it.color];
-  const puffs: [number, number, number][] = [[50, 22, 7], [41, 28, 6.5], [33, 33, 5.5], [25, 38, 4.6], [18, 42, 3.8], [12, 45, 3], [7, 47, 2.2]];
-  return (
-    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
-      {puffs.map(([x, y, r], i) => (
-        <circle key={i} cx={x} cy={y} r={r} fill={cols[i % cols.length]} opacity={1 - i * 0.09} />
-      ))}
-      {it.id === "t-sparks" && <g stroke="#fff3b0" strokeWidth="1.6" strokeLinecap="round"><path d="M52 12 L54 16 M58 20 L55 21 M46 14 L47 18" /></g>}
-      {it.id === "t-hearts" && <path d="M51 14 Q51 10 54.5 10 Q57 10 57 13 Q57 10 59.5 10 Q63 10 63 14 Q63 18 57 22 Q51 18 51 14 Z" fill="#ffd0e0" transform="translate(-6 -2) scale(.9)" />}
-      {it.id === "t-bubbles" && <circle cx="56" cy="14" r="3" fill="none" stroke="#e6f7ff" strokeWidth="1.5" />}
-    </svg>
-  );
+  return null;
 }

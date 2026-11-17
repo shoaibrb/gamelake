@@ -23,7 +23,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Tre corsie.** Ogni tetto ha una corsia sinistra, centrale e destra. Quasi tutti gli ostacoli ne chiudono una o due, quindi c'è sempre un passaggio.",
             "**Angoli.** Ogni tetto finisce con un angolo a sinistra o a destra. Lì devi girare, altrimenti finisci contro il muro.",
-            "**Monete e casse.** Le monete comprano felpe, scarpe e scie in Look. Una cassa gialla ti dà un potenziamento."
+            "**Monete e casse.** Le monete comprano felpe e scarpe in Look. Una cassa gialla ti dà un potenziamento."
           ]
         },
         {

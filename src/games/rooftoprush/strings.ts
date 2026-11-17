@@ -32,7 +32,7 @@ export type RoofStrings = {
   musicOff: string;
   back: string;
   spin: string;
-  tabs: { char: string; hoodie: string; shoes: string; trail: string };
+  tabs: { char: string; hoodie: string; shoes: string };
   wearing: string;
   owned: string;
   tapTry: string;
@@ -114,7 +114,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     nRunners: (n) => `${n} runners`, play: "▶ PLAY", friends: "Friends", playFriends: "Play with friends", haveCode: "Have a party code?", join: "Join",
     partyCode: "Party code", full: "That party is full or already running.", gone: "That party has ended.", offline: "Online play isn't available right now.",
     sfxOn: "Sound effects on", sfxOff: "Sound effects off", musicOn: "Music on", musicOff: "Music off", back: "Back", spin: "↻ drag to spin",
-    tabs: { char: "Runner", hoodie: "Hoodies", shoes: "Shoes", trail: "Trails" }, wearing: "WEARING", owned: "OWNED", tapTry: "Tap something to try it on. Coins come from your runs.",
+    tabs: { char: "Runner", hoodie: "Hoodies", shoes: "Shoes" }, wearing: "WEARING", owned: "OWNED", tapTry: "Tap something to try it on. Coins come from your runs.",
     wear: (x) => `WEAR ${x.toUpperCase()}`, need: (n) => `${n} MORE COINS NEEDED`, buy: (x, p) => `BUY ${x.toUpperCase()} · ${p}`,
     making: "Making your party…", joining: "Joining the party…", sitIn: (n) => `Sit in seat ${n}`, team: (n) => `TEAM ${n}`,
     copyCode: (c) => `Copy party code ${c}`, copied: "Copied!", invite: "Invite", shareText: (c) => `Join my Rooftop Scramble party (code ${c})`,
@@ -133,7 +133,6 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     items: {
       "h-lime": "Lime", "h-sky": "Sky", "h-tangerine": "Tangerine", "h-grape": "Grape", "h-rose": "Rose", "h-mint": "Mint", "h-snow": "Snow", "h-ink": "Ink", "h-gold": "Gold",
       "s-white": "Classic white", "s-black": "Black", "s-red": "Red", "s-blue": "Blue", "s-neon": "Neon", "s-gold": "Gold",
-      "t-none": "No trail", "t-dust": "Chalk dust", "t-sparks": "Sparks", "t-bubbles": "Bubbles", "t-hearts": "Pink puffs", "t-rainbow": "Rainbow",
     },
   },
   es: {
@@ -142,7 +141,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     nRunners: (n) => `${n} corredores`, play: "▶ JUGAR", friends: "Amigos", playFriends: "Jugar con amigos", haveCode: "¿Tienes un código de grupo?", join: "Unirse",
     partyCode: "Código de grupo", full: "Ese grupo está lleno o ya está jugando.", gone: "Ese grupo ya terminó.", offline: "El juego online no está disponible ahora.",
     sfxOn: "Efectos activados", sfxOff: "Efectos desactivados", musicOn: "Música activada", musicOff: "Música desactivada", back: "Volver", spin: "↻ arrastra para girar",
-    tabs: { char: "Corredor", hoodie: "Sudaderas", shoes: "Zapatillas", trail: "Estelas" }, wearing: "PUESTO", owned: "TUYO", tapTry: "Toca algo para probártelo. Las monedas salen de tus carreras.",
+    tabs: { char: "Corredor", hoodie: "Sudaderas", shoes: "Zapatillas" }, wearing: "PUESTO", owned: "TUYO", tapTry: "Toca algo para probártelo. Las monedas salen de tus carreras.",
     wear: (x) => `PONERTE ${x.toUpperCase()}`, need: (n) => `TE FALTAN ${n} MONEDAS`, buy: (x, p) => `COMPRAR ${x.toUpperCase()} · ${p}`,
     making: "Creando tu grupo…", joining: "Entrando al grupo…", sitIn: (n) => `Sentarte en el sitio ${n}`, team: (n) => `EQUIPO ${n}`,
     copyCode: (c) => `Copiar el código ${c}`, copied: "¡Copiado!", invite: "Invitar", shareText: (c) => `Únete a mi grupo de Rooftop Scramble (código ${c})`,
@@ -161,7 +160,6 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     items: {
       "h-lime": "Lima", "h-sky": "Cielo", "h-tangerine": "Mandarina", "h-grape": "Uva", "h-rose": "Rosa", "h-mint": "Menta", "h-snow": "Nieve", "h-ink": "Tinta", "h-gold": "Oro",
       "s-white": "Blanco clásico", "s-black": "Negro", "s-red": "Rojo", "s-blue": "Azul", "s-neon": "Neón", "s-gold": "Oro",
-      "t-none": "Sin estela", "t-dust": "Polvo de tiza", "t-sparks": "Chispas", "t-bubbles": "Burbujas", "t-hearts": "Nubes rosas", "t-rainbow": "Arcoíris",
     },
   },
   pt: {
@@ -170,7 +168,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     nRunners: (n) => `${n} corredores`, play: "▶ JOGAR", friends: "Amigos", playFriends: "Jogar com amigos", haveCode: "Tem um código de grupo?", join: "Entrar",
     partyCode: "Código do grupo", full: "Esse grupo está cheio ou já começou.", gone: "Esse grupo já acabou.", offline: "O jogo online não está disponível agora.",
     sfxOn: "Efeitos ligados", sfxOff: "Efeitos desligados", musicOn: "Música ligada", musicOff: "Música desligada", back: "Voltar", spin: "↻ arraste para girar",
-    tabs: { char: "Corredor", hoodie: "Moletons", shoes: "Tênis", trail: "Rastros" }, wearing: "USANDO", owned: "SEU", tapTry: "Toque em algo para experimentar. As moedas vêm das suas corridas.",
+    tabs: { char: "Corredor", hoodie: "Moletons", shoes: "Tênis" }, wearing: "USANDO", owned: "SEU", tapTry: "Toque em algo para experimentar. As moedas vêm das suas corridas.",
     wear: (x) => `USAR ${x.toUpperCase()}`, need: (n) => `FALTAM ${n} MOEDAS`, buy: (x, p) => `COMPRAR ${x.toUpperCase()} · ${p}`,
     making: "Criando seu grupo…", joining: "Entrando no grupo…", sitIn: (n) => `Ficar na vaga ${n}`, team: (n) => `TIME ${n}`,
     copyCode: (c) => `Copiar o código ${c}`, copied: "Copiado!", invite: "Convidar", shareText: (c) => `Entre no meu grupo de Rooftop Scramble (código ${c})`,
@@ -189,7 +187,6 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     items: {
       "h-lime": "Limão", "h-sky": "Céu", "h-tangerine": "Tangerina", "h-grape": "Uva", "h-rose": "Rosa", "h-mint": "Menta", "h-snow": "Neve", "h-ink": "Tinta", "h-gold": "Ouro",
       "s-white": "Branco clássico", "s-black": "Preto", "s-red": "Vermelho", "s-blue": "Azul", "s-neon": "Neon", "s-gold": "Ouro",
-      "t-none": "Sem rastro", "t-dust": "Pó de giz", "t-sparks": "Faíscas", "t-bubbles": "Bolhas", "t-hearts": "Nuvens rosa", "t-rainbow": "Arco-íris",
     },
   },
   tr: {
@@ -198,7 +195,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     nRunners: (n) => `${n} koşucu`, play: "▶ OYNA", friends: "Arkadaşlar", playFriends: "Arkadaşlarla oyna", haveCode: "Parti kodun mu var?", join: "Katıl",
     partyCode: "Parti kodu", full: "Bu parti dolu ya da başladı.", gone: "Bu parti bitti.", offline: "Çevrimiçi oyun şu an kullanılamıyor.",
     sfxOn: "Ses efektleri açık", sfxOff: "Ses efektleri kapalı", musicOn: "Müzik açık", musicOff: "Müzik kapalı", back: "Geri", spin: "↻ çevirmek için sürükle",
-    tabs: { char: "Koşucu", hoodie: "Kapüşonlular", shoes: "Ayakkabılar", trail: "İzler" }, wearing: "GİYİLİ", owned: "SENİN", tapTry: "Denemek için bir şeye dokun. Altınlar koşularından gelir.",
+    tabs: { char: "Koşucu", hoodie: "Kapüşonlular", shoes: "Ayakkabılar" }, wearing: "GİYİLİ", owned: "SENİN", tapTry: "Denemek için bir şeye dokun. Altınlar koşularından gelir.",
     wear: (x) => `GİY: ${x.toLocaleUpperCase("tr")}`, need: (n) => `${n} ALTIN DAHA LAZIM`, buy: (x, p) => `SATIN AL: ${x.toLocaleUpperCase("tr")} · ${p}`,
     making: "Partin kuruluyor…", joining: "Partiye katılıyorsun…", sitIn: (n) => `${n}. yere geç`, team: (n) => `TAKIM ${n}`,
     copyCode: (c) => `Parti kodunu kopyala: ${c}`, copied: "Kopyalandı!", invite: "Davet et", shareText: (c) => `Rooftop Scramble partime katıl (kod ${c})`,
@@ -217,7 +214,6 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     items: {
       "h-lime": "Misket limonu", "h-sky": "Gök", "h-tangerine": "Mandalina", "h-grape": "Üzüm", "h-rose": "Gül", "h-mint": "Nane", "h-snow": "Kar", "h-ink": "Mürekkep", "h-gold": "Altın",
       "s-white": "Klasik beyaz", "s-black": "Siyah", "s-red": "Kırmızı", "s-blue": "Mavi", "s-neon": "Neon", "s-gold": "Altın",
-      "t-none": "İz yok", "t-dust": "Tebeşir tozu", "t-sparks": "Kıvılcımlar", "t-bubbles": "Baloncuklar", "t-hearts": "Pembe bulutlar", "t-rainbow": "Gökkuşağı",
     },
   },
   fr: {
@@ -226,7 +222,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     nRunners: (n) => `${n} coureurs`, play: "▶ JOUER", friends: "Amis", playFriends: "Jouer avec des amis", haveCode: "Tu as un code de groupe ?", join: "Rejoindre",
     partyCode: "Code du groupe", full: "Ce groupe est complet ou déjà en course.", gone: "Ce groupe est terminé.", offline: "Le jeu en ligne n'est pas disponible pour l'instant.",
     sfxOn: "Effets sonores activés", sfxOff: "Effets sonores coupés", musicOn: "Musique activée", musicOff: "Musique coupée", back: "Retour", spin: "↻ fais glisser pour tourner",
-    tabs: { char: "Coureur", hoodie: "Sweats", shoes: "Baskets", trail: "Traînées" }, wearing: "PORTÉ", owned: "À TOI", tapTry: "Touche un article pour l'essayer. Les pièces viennent de tes courses.",
+    tabs: { char: "Coureur", hoodie: "Sweats", shoes: "Baskets" }, wearing: "PORTÉ", owned: "À TOI", tapTry: "Touche un article pour l'essayer. Les pièces viennent de tes courses.",
     wear: (x) => `PORTER ${x.toUpperCase()}`, need: (n) => `ENCORE ${n} PIÈCES`, buy: (x, p) => `ACHETER ${x.toUpperCase()} · ${p}`,
     making: "Création de ton groupe…", joining: "Tu rejoins le groupe…", sitIn: (n) => `Prendre la place ${n}`, team: (n) => `ÉQUIPE ${n}`,
     copyCode: (c) => `Copier le code ${c}`, copied: "Copié !", invite: "Inviter", shareText: (c) => `Rejoins mon groupe Rooftop Scramble (code ${c})`,
@@ -245,7 +241,6 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     items: {
       "h-lime": "Citron vert", "h-sky": "Ciel", "h-tangerine": "Mandarine", "h-grape": "Raisin", "h-rose": "Rose", "h-mint": "Menthe", "h-snow": "Neige", "h-ink": "Encre", "h-gold": "Or",
       "s-white": "Blanc classique", "s-black": "Noir", "s-red": "Rouge", "s-blue": "Bleu", "s-neon": "Néon", "s-gold": "Or",
-      "t-none": "Sans traînée", "t-dust": "Poussière de craie", "t-sparks": "Étincelles", "t-bubbles": "Bulles", "t-hearts": "Nuages roses", "t-rainbow": "Arc-en-ciel",
     },
   },
   de: {
@@ -254,7 +249,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     nRunners: (n) => `${n} Läufer`, play: "▶ SPIELEN", friends: "Freunde", playFriends: "Mit Freunden spielen", haveCode: "Hast du einen Partycode?", join: "Beitreten",
     partyCode: "Partycode", full: "Diese Party ist voll oder läuft schon.", gone: "Diese Party ist vorbei.", offline: "Online-Spiel ist gerade nicht verfügbar.",
     sfxOn: "Soundeffekte an", sfxOff: "Soundeffekte aus", musicOn: "Musik an", musicOff: "Musik aus", back: "Zurück", spin: "↻ ziehen zum Drehen",
-    tabs: { char: "Läufer", hoodie: "Hoodies", shoes: "Schuhe", trail: "Spuren" }, wearing: "AN", owned: "GEHÖRT DIR", tapTry: "Tipp etwas an, um es anzuprobieren. Münzen bekommst du beim Laufen.",
+    tabs: { char: "Läufer", hoodie: "Hoodies", shoes: "Schuhe" }, wearing: "AN", owned: "GEHÖRT DIR", tapTry: "Tipp etwas an, um es anzuprobieren. Münzen bekommst du beim Laufen.",
     wear: (x) => `${x.toUpperCase()} ANZIEHEN`, need: (n) => `NOCH ${n} MÜNZEN NÖTIG`, buy: (x, p) => `${x.toUpperCase()} KAUFEN · ${p}`,
     making: "Deine Party wird erstellt…", joining: "Du trittst der Party bei…", sitIn: (n) => `Auf Platz ${n} setzen`, team: (n) => `TEAM ${n}`,
     copyCode: (c) => `Partycode ${c} kopieren`, copied: "Kopiert!", invite: "Einladen", shareText: (c) => `Komm in meine Rooftop-Scramble-Party (Code ${c})`,
@@ -273,7 +268,6 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     items: {
       "h-lime": "Limette", "h-sky": "Himmel", "h-tangerine": "Mandarine", "h-grape": "Traube", "h-rose": "Rosé", "h-mint": "Minze", "h-snow": "Schnee", "h-ink": "Tinte", "h-gold": "Gold",
       "s-white": "Klassisch weiß", "s-black": "Schwarz", "s-red": "Rot", "s-blue": "Blau", "s-neon": "Neon", "s-gold": "Gold",
-      "t-none": "Keine Spur", "t-dust": "Kreidestaub", "t-sparks": "Funken", "t-bubbles": "Blasen", "t-hearts": "Rosa Wölkchen", "t-rainbow": "Regenbogen",
     },
   },
   it: {
@@ -282,7 +276,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     nRunners: (n) => `${n} corridori`, play: "▶ GIOCA", friends: "Amici", playFriends: "Gioca con gli amici", haveCode: "Hai un codice del gruppo?", join: "Entra",
     partyCode: "Codice del gruppo", full: "Quel gruppo è pieno o sta già giocando.", gone: "Quel gruppo è finito.", offline: "Il gioco online non è disponibile ora.",
     sfxOn: "Effetti sonori attivi", sfxOff: "Effetti sonori spenti", musicOn: "Musica attiva", musicOff: "Musica spenta", back: "Indietro", spin: "↻ trascina per girare",
-    tabs: { char: "Corridore", hoodie: "Felpe", shoes: "Scarpe", trail: "Scie" }, wearing: "INDOSSATO", owned: "TUO", tapTry: "Tocca qualcosa per provarlo. Le monete arrivano dalle tue corse.",
+    tabs: { char: "Corridore", hoodie: "Felpe", shoes: "Scarpe" }, wearing: "INDOSSATO", owned: "TUO", tapTry: "Tocca qualcosa per provarlo. Le monete arrivano dalle tue corse.",
     wear: (x) => `INDOSSA ${x.toUpperCase()}`, need: (n) => `SERVONO ALTRE ${n} MONETE`, buy: (x, p) => `COMPRA ${x.toUpperCase()} · ${p}`,
     making: "Creo il tuo gruppo…", joining: "Entri nel gruppo…", sitIn: (n) => `Prendi il posto ${n}`, team: (n) => `SQUADRA ${n}`,
     copyCode: (c) => `Copia il codice ${c}`, copied: "Copiato!", invite: "Invita", shareText: (c) => `Entra nel mio gruppo di Rooftop Scramble (codice ${c})`,
@@ -301,7 +295,6 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     items: {
       "h-lime": "Lime", "h-sky": "Cielo", "h-tangerine": "Mandarino", "h-grape": "Uva", "h-rose": "Rosa", "h-mint": "Menta", "h-snow": "Neve", "h-ink": "Inchiostro", "h-gold": "Oro",
       "s-white": "Bianco classico", "s-black": "Nero", "s-red": "Rosso", "s-blue": "Blu", "s-neon": "Neon", "s-gold": "Oro",
-      "t-none": "Nessuna scia", "t-dust": "Polvere di gesso", "t-sparks": "Scintille", "t-bubbles": "Bolle", "t-hearts": "Nuvolette rosa", "t-rainbow": "Arcobaleno",
     },
   },
   pl: {
@@ -310,7 +303,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     nRunners: (n) => `Biegacze: ${n}`, play: "▶ GRAJ", friends: "Znajomi", playFriends: "Graj ze znajomymi", haveCode: "Masz kod drużyny?", join: "Dołącz",
     partyCode: "Kod drużyny", full: "Ta drużyna jest pełna albo już gra.", gone: "Ta drużyna już się skończyła.", offline: "Gra online jest teraz niedostępna.",
     sfxOn: "Efekty dźwiękowe włączone", sfxOff: "Efekty dźwiękowe wyłączone", musicOn: "Muzyka włączona", musicOff: "Muzyka wyłączona", back: "Wstecz", spin: "↻ przeciągnij, by obrócić",
-    tabs: { char: "Biegacz", hoodie: "Bluzy", shoes: "Buty", trail: "Smugi" }, wearing: "NA TOBIE", owned: "TWOJE", tapTry: "Dotknij czegoś, żeby przymierzyć. Monety zdobywasz w biegach.",
+    tabs: { char: "Biegacz", hoodie: "Bluzy", shoes: "Buty" }, wearing: "NA TOBIE", owned: "TWOJE", tapTry: "Dotknij czegoś, żeby przymierzyć. Monety zdobywasz w biegach.",
     wear: (x) => `ZAŁÓŻ: ${x.toUpperCase()}`, need: (n) => `BRAKUJE ${n} MONET`, buy: (x, p) => `KUP: ${x.toUpperCase()} · ${p}`,
     making: "Tworzę twoją drużynę…", joining: "Dołączasz do drużyny…", sitIn: (n) => `Zajmij miejsce ${n}`, team: (n) => `DRUŻYNA ${n}`,
     copyCode: (c) => `Skopiuj kod ${c}`, copied: "Skopiowano!", invite: "Zaproś", shareText: (c) => `Dołącz do mojej drużyny w Rooftop Scramble (kod ${c})`,
@@ -329,7 +322,6 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     items: {
       "h-lime": "Limonka", "h-sky": "Niebo", "h-tangerine": "Mandarynka", "h-grape": "Winogrono", "h-rose": "Róża", "h-mint": "Mięta", "h-snow": "Śnieg", "h-ink": "Atrament", "h-gold": "Złoto",
       "s-white": "Klasyczna biel", "s-black": "Czerń", "s-red": "Czerwień", "s-blue": "Błękit", "s-neon": "Neon", "s-gold": "Złoto",
-      "t-none": "Bez smugi", "t-dust": "Pył kredy", "t-sparks": "Iskry", "t-bubbles": "Bańki", "t-hearts": "Różowe chmurki", "t-rainbow": "Tęcza",
     },
   },
   nl: {
@@ -338,7 +330,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     nRunners: (n) => `${n} ${n === 1 ? "loper" : "lopers"}`, play: "▶ SPELEN", friends: "Vrienden", playFriends: "Speel met vrienden", haveCode: "Heb je een partycode?", join: "Meedoen",
     partyCode: "Partycode", full: "Die party zit vol of is al bezig.", gone: "Die party is afgelopen.", offline: "Online spelen kan nu even niet.",
     sfxOn: "Geluidseffecten aan", sfxOff: "Geluidseffecten uit", musicOn: "Muziek aan", musicOff: "Muziek uit", back: "Terug", spin: "↻ sleep om te draaien",
-    tabs: { char: "Loper", hoodie: "Hoodies", shoes: "Schoenen", trail: "Sporen" }, wearing: "AAN", owned: "IN BEZIT", tapTry: "Tik op iets om het te passen. Munten verdien je met je runs.",
+    tabs: { char: "Loper", hoodie: "Hoodies", shoes: "Schoenen" }, wearing: "AAN", owned: "IN BEZIT", tapTry: "Tik op iets om het te passen. Munten verdien je met je runs.",
     wear: (x) => `DRAAG ${x.toUpperCase()}`, need: (n) => `NOG ${n} ${n === 1 ? "MUNT" : "MUNTEN"} NODIG`, buy: (x, p) => `KOOP ${x.toUpperCase()} · ${p}`,
     making: "Je party wordt gemaakt…", joining: "Je sluit aan bij de party…", sitIn: (n) => `Ga op plek ${n} zitten`, team: (n) => `TEAM ${n}`,
     copyCode: (c) => `Kopieer partycode ${c}`, copied: "Gekopieerd!", invite: "Uitnodigen", shareText: (c) => `Doe mee met mijn Rooftop Scramble-party (code ${c})`,
@@ -357,7 +349,6 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     items: {
       "h-lime": "Limoen", "h-sky": "Hemel", "h-tangerine": "Mandarijn", "h-grape": "Druif", "h-rose": "Roos", "h-mint": "Munt", "h-snow": "Sneeuw", "h-ink": "Inkt", "h-gold": "Goud",
       "s-white": "Klassiek wit", "s-black": "Zwart", "s-red": "Rood", "s-blue": "Blauw", "s-neon": "Neon", "s-gold": "Goud",
-      "t-none": "Geen spoor", "t-dust": "Krijtstof", "t-sparks": "Vonken", "t-bubbles": "Bellen", "t-hearts": "Roze wolkjes", "t-rainbow": "Regenboog",
     },
   },
   sv: {
@@ -366,7 +357,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     nRunners: (n) => `${n} löpare`, play: "▶ SPELA", friends: "Vänner", playFriends: "Spela med vänner", haveCode: "Har du en partykod?", join: "Gå med",
     partyCode: "Partykod", full: "Partyt är fullt eller har redan startat.", gone: "Partyt har tagit slut.", offline: "Onlinespel är inte tillgängligt just nu.",
     sfxOn: "Ljudeffekter på", sfxOff: "Ljudeffekter av", musicOn: "Musik på", musicOff: "Musik av", back: "Tillbaka", spin: "↻ dra för att snurra",
-    tabs: { char: "Löpare", hoodie: "Luvtröjor", shoes: "Skor", trail: "Spår" }, wearing: "PÅ DIG", owned: "DU HAR", tapTry: "Tryck på något för att prova det. Mynt får du av dina lopp.",
+    tabs: { char: "Löpare", hoodie: "Luvtröjor", shoes: "Skor" }, wearing: "PÅ DIG", owned: "DU HAR", tapTry: "Tryck på något för att prova det. Mynt får du av dina lopp.",
     wear: (x) => `TA PÅ ${x.toUpperCase()}`, need: (n) => `${n} MYNT TILL BEHÖVS`, buy: (x, p) => `KÖP ${x.toUpperCase()} · ${p}`,
     making: "Skapar ditt party…", joining: "Går med i partyt…", sitIn: (n) => `Sätt dig på plats ${n}`, team: (n) => `LAG ${n}`,
     copyCode: (c) => `Kopiera partykod ${c}`, copied: "Kopierat!", invite: "Bjud in", shareText: (c) => `Hänger du med i mitt Rooftop Scramble-party? (kod ${c})`,
@@ -385,7 +376,6 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     items: {
       "h-lime": "Lime", "h-sky": "Himmel", "h-tangerine": "Mandarin", "h-grape": "Druva", "h-rose": "Ros", "h-mint": "Mynta", "h-snow": "Snö", "h-ink": "Bläck", "h-gold": "Guld",
       "s-white": "Klassisk vit", "s-black": "Svart", "s-red": "Röd", "s-blue": "Blå", "s-neon": "Neon", "s-gold": "Guld",
-      "t-none": "Inget spår", "t-dust": "Krittdamm", "t-sparks": "Gnistor", "t-bubbles": "Bubblor", "t-hearts": "Rosa puffar", "t-rainbow": "Regnbåge",
     },
   },
 };

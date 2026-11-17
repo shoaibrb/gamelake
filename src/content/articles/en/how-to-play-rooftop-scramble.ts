@@ -22,7 +22,7 @@ const article: Article = {
           "items": [
             "**Three lanes.** Each roof has a left, middle and right lane. Most obstacles block one or two lanes, so there is always a way through.",
             "**Corners.** Every roof ends in a corner that turns left or right. You have to turn there or you run into the wall.",
-            "**Coins and boxes.** Coins buy hoodies, shoes and trails in Looks. A yellow box gives you a power-up."
+            "**Coins and boxes.** Coins buy hoodies and shoes in Looks. A yellow box gives you a power-up."
           ]
         },
         {

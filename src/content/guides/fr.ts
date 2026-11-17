@@ -1320,7 +1320,7 @@ const fr: GuideSet = {
         ["Combien de personnes peuvent jouer ensemble à Rooftop Scramble ?", "Jusqu'à 8 dans un groupe, en ligne. Hops court aux places libres, donc vous pouvez commencer à deux."],
         ["C'est quoi, Duos ?", "Des équipes de deux : ton coéquipier et toi passez l'un à travers l'autre, tes poussées ne le touchent jamais et vous pouvez vous propulser en avant. La dernière équipe encore en course gagne."],
         ["Peut-on jouer à Rooftop Scramble sur téléphone ?", "Oui. Le jeu est fait pour les glissements : gauche et droite pour changer de couloir et tourner, haut pour sauter, bas pour glisser, avec des boutons pour pousser et utiliser les bonus. Sur ordinateur, il se joue au clavier."],
-        ["Rooftop Scramble est-il gratuit ?", "Oui. Joue gratuitement dans ton navigateur, sans téléchargement ni compte. Les pièces de tes courses achètent sweats, baskets et traînées dans Looks."],
+        ["Rooftop Scramble est-il gratuit ?", "Oui. Joue gratuitement dans ton navigateur, sans téléchargement ni compte. Les pièces de tes courses achètent sweats et baskets dans Looks."],
       ],
     },
     drift: {

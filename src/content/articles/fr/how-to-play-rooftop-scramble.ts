@@ -23,7 +23,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Trois couloirs.** Chaque toit a un couloir de gauche, du milieu et de droite. La plupart des obstacles en bloquent un ou deux : il y a toujours un passage.",
             "**Les angles.** Chaque toit se termine par un angle vers la gauche ou la droite. Il faut tourner là, sinon tu fonces dans le mur.",
-            "**Pièces et caisses.** Les pièces achètent sweats, baskets et traînées dans Looks. Une caisse jaune te donne un bonus."
+            "**Pièces et caisses.** Les pièces achètent sweats et baskets dans Looks. Une caisse jaune te donne un bonus."
           ]
         },
         {

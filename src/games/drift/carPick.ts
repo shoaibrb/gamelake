@@ -2,7 +2,8 @@
  * The garage: the three car bodies and the paints a driver can pick. A pick is one small number
  * (body × 8 + paint), saved as `gl-drift-car` and sent to online tables so everyone sees your car.
  */
-import type { Body } from "./car";
+/** Car body styles (defined here, not in car.ts, so the tables Worker can use the picks without the three.js car). */
+export type Body = "gt" | "hatch" | "muscle";
 
 export const CAR_BODIES: Body[] = ["gt", "hatch", "muscle"];
 export const CAR_PAINTS = [0xff2d6f, 0x3ef0ff, 0xffc21a, 0x9b6bff, 0xf2f2f2, 0x22c58b, 0xff7a1a, 0x1e6bff];
@@ -24,16 +25,19 @@ export const lookOf = (c: CarPick) => ({
   caliper: c.p === 2 ? 0xff2d6f : 0xffc21a,
 });
 
+/** The browser's storage (absent on the tables Worker, which also builds this file). */
+const store = () => (globalThis as { localStorage?: { getItem(k: string): string | null; setItem(k: string, v: string): void } }).localStorage;
+
 export function loadPick(): CarPick {
   try {
-    return unpackPick(Number(localStorage.getItem("gl-drift-car"))) ?? DEFAULT_PICK;
+    return unpackPick(Number(store()?.getItem("gl-drift-car"))) ?? DEFAULT_PICK;
   } catch {
     return DEFAULT_PICK;
   }
 }
 export function savePick(c: CarPick) {
   try {
-    localStorage.setItem("gl-drift-car", String(packPick(c)));
+    store()?.setItem("gl-drift-car", String(packPick(c)));
   } catch {
     /* private mode */
   }

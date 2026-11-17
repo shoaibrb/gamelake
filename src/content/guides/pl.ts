@@ -1319,7 +1319,7 @@ const pl: GuideSet = {
         ["Ile osób może grać razem w Rooftop Scramble?", "Do 8 w jednej drużynie, online. Wolne miejsca zajmuje Hops, więc możecie zacząć we dwoje."],
         ["Czym są Duety?", "To drużyny dwuosobowe: ty i partner przenikacie przez siebie, twoje pchnięcia nigdy go nie trafiają i możecie wybijać się nawzajem do przodu. Wygrywa ostatnia drużyna, która wciąż biegnie."],
         ["Czy w Rooftop Scramble można grać na telefonie?", "Tak. Gra jest zrobiona pod przesuwanie palcem: w lewo i w prawo, żeby zmieniać tor i skręcać, w górę do skoku, w dół do ślizgu, a do pchania i wzmocnień są przyciski. Na komputerze grasz klawiaturą."],
-        ["Czy Rooftop Scramble jest darmowe?", "Tak. Graj za darmo w przeglądarce, bez pobierania i bez konta. Za monety z biegów kupisz bluzy, buty i smugi w zakładce Wygląd."],
+        ["Czy Rooftop Scramble jest darmowe?", "Tak. Graj za darmo w przeglądarce, bez pobierania i bez konta. Za monety z biegów kupisz bluzy i buty w zakładce Wygląd."],
       ],
     },
     drift: {

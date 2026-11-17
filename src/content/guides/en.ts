@@ -1319,7 +1319,7 @@ const en: GuideSet = {
         ["How many people can play Rooftop Scramble together?", "Up to 8 in one party, online. Empty seats are run by Hops, so you can start with just two people."],
         ["What is Duos?", "Teams of two: you and your teammate pass through each other, your pushes never hit them, and you can launch each other ahead. The last team still running wins."],
         ["Can I play Rooftop Scramble on a phone?", "Yes. It is made for swiping: left and right to change lane and turn, up to jump, down to slide, with buttons for pushes and power-ups. It also plays with a keyboard on a computer."],
-        ["Is Rooftop Scramble free?", "Yes. Play free in your browser with no download and no account. Coins from your runs buy hoodies, shoes and trails in Looks."],
+        ["Is Rooftop Scramble free?", "Yes. Play free in your browser with no download and no account. Coins from your runs buy hoodies and shoes in Looks."],
       ],
     },
     drift: {

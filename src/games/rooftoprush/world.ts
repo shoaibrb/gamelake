@@ -825,8 +825,8 @@ export class World {
   private coinMeshes = new Map<string, THREE.Object3D>();
   t = 0;
 
-  /** Your own shoe colour and trail (from the Looks shop). */
-  look: { shoes: string; trail: string[]; char?: Char } = { shoes: "#f4f4f4", trail: [] };
+  /** Your own runner and shoe colour (from the Looks shop). */
+  look: { shoes: string; char?: Char } = { shoes: "#f4f4f4" };
   /**
    * Show room (menu, shop, party lobby): the race doesn't run; the runners stand idle near the start of the first
    * roof, facing a camera placed ahead of them. `seats` says which runners stand there (lobby), `spin` turns your
@@ -890,13 +890,15 @@ export class World {
   private sizeH = 0;
   private sizeR = 0;
   private warmed = false;
+  /** Online: each seat's runner as its player picked it ("b" Rio, "g" Nova, "" unknown: by seat). */
+  chars: readonly string[] = [];
   /** Kept so its materials (and their compiled shaders) stay alive. */
   warmKit: THREE.Group | null = null;
   private showPos = new THREE.Vector3();
   /** Which map's look (the course itself is the same on every map). */
   map: MapId = "day";
   private get harbour() { return this.map === "harbour"; }
-  constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; trail: string[]; char?: Char }, map: MapId = "day") {
+  constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; char?: Char }, map: MapId = "day") {
     if (look) this.look = look;
     this.map = map;
     // edge smoothing always on (on phones' tiled GPUs it costs little; without it everything shimmers like sand)
@@ -2682,8 +2684,24 @@ export class World {
       const kit = new THREE.Group();
       for (const p of ["speed", "shield", "sticky", "ice", "double", "bread", "balloon"] as Power[]) kit.add(this.itemMesh(p));
       this.puff(0, -50, 0, "#ffffff", true); this.puff(0, -50, 0, "#ffffff");
-      kit.position.y = -50; this.scene.add(kit);
-      try { this.renderer.compile(this.scene, this.camera); } catch { /* not supported */ }
+      // plus the shadow pass's own shaders (compile() leaves those out): one box per face side, plain and instanced,
+      // all casting shadows; the kit sits 2 m under the roof where the sun's shadow camera is aimed (out of sight)
+      // for one extra countdown frame
+      const box = new THREE.BoxGeometry(0.2, 0.2, 0.2), one = new THREE.Matrix4();
+      const px = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); px.needsUpdate = true;
+      for (const side of [THREE.FrontSide, THREE.BackSide, THREE.DoubleSide])
+        for (const cut of [0, 1, 2]) {
+          // (1: a cut-out texture, whose shadow shader reads the texture too; 2: a see-through textured one)
+          const m = new THREE.MeshStandardMaterial(cut === 1 ? { side, map: px, alphaTest: 0.5 } : cut === 2 ? { side, map: px, transparent: true, opacity: 0.8 } : { side });
+          const a = new THREE.Mesh(box, m), b = new THREE.InstancedMesh(box, m, 1);
+          b.setMatrixAt(0, one);
+          for (const o of [a, b]) { o.castShadow = true; kit.add(o); }
+        }
+      // and sprites (smoke, glows) with and without a picture
+      kit.add(new THREE.Sprite(new THREE.SpriteMaterial({ map: px })), new THREE.Sprite(new THREE.SpriteMaterial({ map: px, transparent: true, depthWrite: false })));
+      kit.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.castShadow = true; });
+      kit.position.copy(this.sun.target.position); kit.position.y -= 2; this.scene.add(kit);
+      try { this.renderer.compile(this.scene, this.camera); this.renderer.render(this.scene, this.camera); } catch { /* not supported */ }
       this.scene.remove(kit); this.warmKit = kit;
     }
   }
@@ -3305,8 +3323,8 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   let fade = 0;
   // the motion-captured runner when its file has loaded (the procedural body below is the fallback)
   const shoeOf = () => (r.id === w.you ? w.look.shoes : "#f4f4f4");
-  // which character: yours from Looks; everyone else alternates boy / girl
-  const charOf = (): Char => (r.id === w.you ? w.look.char ?? "boy" : r.id % 2 ? "girl" : "boy");
+  // which character: yours from Looks; online the one each person picked (`chars`), otherwise boy / girl by seat
+  const charOf = (): Char => (r.id === w.you ? w.look.char ?? "boy" : w.chars[r.id] === "g" ? "girl" : w.chars[r.id] === "b" ? "boy" : r.id % 2 ? "girl" : "boy");
   const buildMc = () => {
     const b = makeMocapBody(r.color, shoeOf(), (m) => fadeable(m), charOf());
     if (b) {
@@ -3389,7 +3407,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   /** Joint speeds: every joint is a spring toward its pose, so bodies react, overshoot and flop (a light ragdoll). */
   const Vj = Object.fromEntries(Object.keys(J).map((k) => [k, 0])) as Record<keyof typeof J, number>;
   let runT = 0;
-  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false, wasAir = false, landT = 0, dustT = 0, trailT = 0, lc = 0, laneWas = r.lane;
+  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false, wasAir = false, landT = 0, dustT = 0, lc = 0, laneWas = r.lane;
   return {
     root,
     update(dt, W) {
@@ -3419,12 +3437,6 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
           lL: 0.02, lR: -0.02, kL: 0, kR: 0, fL: 0, fR: 0, lzL: 0.06 + sway * 0.02, lzR: -0.06 + sway * 0.02,
           aL: 0.08 + br * 0.03, aR: 0.08 - br * 0.03, eL: 0.35, eR: 0.35, azL: -0.16, azR: 0.16,
         });
-        // your trail, puffing gently round your feet (so the shop shows it)
-        if (r.id === W.you && W.look.trail.length && (trailT -= dt) < 0) {
-          trailT = 0.12;
-          const a = Math.random() * Math.PI * 2, tc = W.look.trail[Math.floor(W.t * 4) % W.look.trail.length];
-          W.puff(pl.x + Math.cos(a) * 0.45, pl.y + 0.05 + Math.random() * 0.25, pl.z + Math.sin(a) * 0.45, tc, true);
-        }
         if (mc) {
           body.rotation.set(0, 0, 0); body.position.y = 0;
           mc.play("idle");
@@ -3694,12 +3706,6 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         T.by -= 0.16 * q; T.kL -= 0.7 * q; T.kR -= 0.7 * q; T.lL += 0.35 * q; T.lR += 0.35 * q; T.tx -= 0.2 * q; T.aL += 0.3 * q; T.aR += 0.3 * q;
       }
       // dust kicked up while sliding
-      // your trail: little puffs left behind your feet while you run
-      if (r.id === W.you && W.look.trail.length && !r.out && r.fall <= 0 && (trailT -= dt) < 0) {
-        trailT = 0.05;
-        const tc = W.look.trail[Math.floor(W.t * 8) % W.look.trail.length];
-        W.puff(p.x + (Math.random() - 0.5) * 0.35, p.y + fallY + 0.15 + Math.random() * 0.3, p.z + (Math.random() - 0.5) * 0.35, tc, true);
-      }
       if (sliding && (dustT -= dt) < 0) { dustT = 0.09; W.puff(p.x + (Math.random() - 0.5) * 0.4, p.y + 0.12, p.z + (Math.random() - 0.5) * 0.4, "#cbbba5", true); }
       if (!running) { T.fL = -0.15; T.fR = -0.15; }
       runT = running ? runT + dt : 0;

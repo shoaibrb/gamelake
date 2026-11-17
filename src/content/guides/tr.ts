@@ -1320,7 +1320,7 @@ const tr: GuideSet = {
         ["Rooftop Scramble'ı kaç kişi birlikte oynayabilir?", "Bir partide çevrimiçi 8 kişiye kadar. Boş yerlerde Hops koşar, yani iki kişiyle başlayabilirsiniz."],
         ["İkili nedir?", "İki kişilik takımlar: sen ve takım arkadaşın birbirinizin içinden geçersiniz, itişlerin ona dokunmaz ve birbirinizi ileri fırlatabilirsiniz. Hâlâ koşan son takım kazanır."],
         ["Rooftop Scramble telefonda oynanır mı?", "Evet. Kaydırmak için yapıldı: şerit değiştirip dönmek için sola ve sağa, zıplamak için yukarı, kaymak için aşağı; itmek ve güçlendirmeler için düğmeler var. Bilgisayarda klavyeyle de oynanır."],
-        ["Rooftop Scramble ücretsiz mi?", "Evet. İndirme ve hesap olmadan tarayıcında ücretsiz oyna. Koşulardan kazandığın altınlarla Görünüm'de kapüşonlu, ayakkabı ve iz alırsın."],
+        ["Rooftop Scramble ücretsiz mi?", "Evet. İndirme ve hesap olmadan tarayıcında ücretsiz oyna. Koşulardan kazandığın altınlarla Görünüm'de kapüşonlu ve ayakkabı alırsın."],
       ],
     },
     drift: {

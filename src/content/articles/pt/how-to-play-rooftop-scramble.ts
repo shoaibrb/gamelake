@@ -23,7 +23,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Três faixas.** Cada telhado tem faixa da esquerda, do meio e da direita. Quase todo obstáculo fecha uma ou duas, então sempre tem passagem.",
             "**Esquinas.** Todo telhado termina numa esquina para a esquerda ou para a direita. Você precisa virar ali ou bate na parede.",
-            "**Moedas e caixas.** As moedas compram moletons, tênis e rastros em Visual. Uma caixa amarela dá um poder."
+            "**Moedas e caixas.** As moedas compram moletons e tênis em Visual. Uma caixa amarela dá um poder."
           ]
         },
         {

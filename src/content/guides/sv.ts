@@ -1318,7 +1318,7 @@ const sv: GuideSet = {
         ["Hur många kan spela Rooftop Scramble tillsammans?", "Upp till 8 i ett parti, online. Tomma platser styrs av Hops, så ni kan starta med bara två personer."],
         ["Vad är Duos?", "Lag om två: du och din lagkamrat går igenom varandra, era knuffar träffar aldrig varandra och ni kan skjuta iväg varandra framåt. Det sista laget som fortfarande springer vinner."],
         ["Kan jag spela Rooftop Scramble på mobilen?", "Ja. Spelet är gjort för att svepa: åt vänster och höger för att byta fil och svänga, uppåt för att hoppa och nedåt för att glida, med knappar för knuffar och power-ups. Det går också att spela med tangentbord på datorn."],
-        ["Är Rooftop Scramble gratis?", "Ja. Spela gratis i webbläsaren, utan nedladdning och utan konto. Mynten du tjänar på dina race kan du köpa munkjackor, skor och spår för i Looks."],
+        ["Är Rooftop Scramble gratis?", "Ja. Spela gratis i webbläsaren, utan nedladdning och utan konto. Mynten du tjänar på dina race kan du köpa munkjackor och skor för i Looks."],
       ],
     },
     drift: {

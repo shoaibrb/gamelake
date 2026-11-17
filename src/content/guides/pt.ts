@@ -1320,7 +1320,7 @@ const pt: GuideSet = {
         ["Quantas pessoas podem jogar Rooftop Scramble juntas?", "Até 8 num grupo, online. O Hops corre nas vagas livres, então dá para começar com só duas pessoas."],
         ["O que são as Duplas?", "Times de dois: você e o parceiro passam um pelo outro, seus empurrões nunca o atingem e vocês podem se lançar para a frente. Vence o último time que continuar correndo."],
         ["Dá para jogar Rooftop Scramble no celular?", "Sim. Ele foi feito para deslizar: esquerda e direita para trocar de faixa e virar, para cima para pular e para baixo para deslizar, com botões para empurrar e usar poderes. No computador dá para jogar com o teclado."],
-        ["Rooftop Scramble é grátis?", "Sim. Jogue grátis no navegador, sem download e sem conta. As moedas das corridas compram moletons, tênis e rastros em Visual."],
+        ["Rooftop Scramble é grátis?", "Sim. Jogue grátis no navegador, sem download e sem conta. As moedas das corridas compram moletons e tênis em Visual."],
       ],
     },
     drift: {

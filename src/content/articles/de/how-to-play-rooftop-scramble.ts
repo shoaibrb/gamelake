@@ -23,7 +23,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Drei Spuren.** Jedes Dach hat eine linke, mittlere und rechte Spur. Die meisten Hindernisse sperren ein oder zwei davon, ein Weg ist also immer frei.",
             "**Ecken.** Jedes Dach endet an einer Ecke nach links oder rechts. Dort musst du abbiegen, sonst läufst du gegen die Wand.",
-            "**Münzen und Kisten.** Mit Münzen kaufst du unter Looks Hoodies, Schuhe und Spuren. Eine gelbe Kiste gibt dir ein Power-up."
+            "**Münzen und Kisten.** Mit Münzen kaufst du unter Looks Hoodies und Schuhe. Eine gelbe Kiste gibt dir ein Power-up."
           ]
         },
         {

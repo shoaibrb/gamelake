@@ -46,7 +46,7 @@ export function applyAct(race: Race, r: Runner, a: Act) {
   else if (a === "G") race.usePower(r, race.giveTarget(r));
 }
 
-export type LiveIn = { k: "sync"; c: number } | { k: "in"; a: Act; n: number } | { k: "look"; c: string };
+export type LiveIn = { k: "sync"; c: number } | { k: "in"; a: Act; n: number } | { k: "look"; c: string; /** your runner: "b" Rio, "g" Nova */ ch?: string };
 type Ph = "grid" | "race" | "over";
 
 /** The whole race as it travels (and as the table saves it): everything that changes while running. */
@@ -57,7 +57,7 @@ export type RaceState = {
   /** Tile states near the runners: [section, index, state, at]. */
   tl: [number, number, 0 | 1 | 2, number][];
 };
-export type LiveSnap = { k: "s"; now: number; ph: Ph; t0: number; ack: number; st: RaceState | null; cols: string[]; bots: boolean[]; duos: boolean; seed: number; n: number; id: string; /** the map (its course): "harbour" or absent */ map?: string };
+export type LiveSnap = { k: "s"; now: number; ph: Ph; t0: number; ack: number; st: RaceState | null; cols: string[]; bots: boolean[]; duos: boolean; seed: number; n: number; id: string; /** the map (its course): "harbour" or absent */ map?: string; /** each seat's runner ("b" / "g", "" = not picked) */ ch?: string[] };
 export type LiveOut = { k: "sync"; c: number; s: number } | LiveSnap;
 
 export type RoofMatch = {
@@ -69,6 +69,8 @@ export type RoofMatch = {
   duos: boolean;
   names: string[];
   cols: string[];
+  /** Each seat's runner: "b" Rio, "g" Nova, "" not sent (older pages: drawn by seat). */
+  ch?: string[];
   bots: boolean[];
   ph: Ph;
   t0: number;
@@ -183,6 +185,11 @@ export function liveInput(m: RoofMatch, seat: number, d: unknown, now: number): 
   if (msg.k === "sync") return typeof msg.c === "number" && Number.isFinite(msg.c) ? { k: "sync", c: msg.c, s: now } : null;
   if (m.bots[seat] || m.ph === "over" || seat < 0 || seat >= m.n) return null;
   if (msg.k === "look") {
+    // your runner (Rio or Nova), so the others see the one you picked
+    if (m.ph === "grid" && (msg.ch === "b" || msg.ch === "g")) {
+      const ch = m.ch ?? (m.ch = new Array(m.n).fill(""));
+      if (ch[seat] !== msg.ch) { ch[seat] = msg.ch; m.dirty = true; }
+    }
     // your hoodie colour from the Looks shop, before the start
     // (first come: a colour someone else already wears stays theirs)
     if (m.ph === "grid" && typeof msg.c === "string" && HEX.test(msg.c) && m.cols[seat] !== msg.c && !m.cols.some((c, k) => k !== seat && !m.bots[k] && c.toLowerCase() === msg.c!.toString().toLowerCase())) {
@@ -275,7 +282,7 @@ export function liveSnap(m: RoofMatch, seat: number, now: number): LiveSnap {
   const race = m.ph === "over" ? null : raceOf(m);
   let c = packed.get(m);
   if (!c || c.now !== now) { c = { now, st: packRace(race ? saveRace(race) : m.st) }; packed.set(m, c); }
-  return { k: "s", now, ph: m.ph, t0: m.t0, ack: m.ack[seat] ?? 0, st: c.st, cols: [...m.cols], bots: [...m.bots], duos: m.duos, seed: m.seed, n: m.n, id: m.id, map: m.map };
+  return { k: "s", now, ph: m.ph, t0: m.t0, ack: m.ack[seat] ?? 0, st: c.st, cols: [...m.cols], bots: [...m.bots], duos: m.duos, seed: m.seed, n: m.n, id: m.id, map: m.map, ch: m.ch ? [...m.ch] : undefined };
 }
 
 /** Finishing order for the table view (the runner in front, then the others by distance; caught last). */
@@ -304,6 +311,8 @@ export class RoofClient {
   out: LiveIn[] = [];
   private lookSent = "";
   look: string;
+  /** Your runner, sent with your look: "b" Rio, "g" Nova. */
+  ch: string;
   /** The table's last snapshots of the race (server time, race time, runners), for drawing the others. */
   private hist: { now: number; t: number; rs: Runner[] }[] = [];
   /** How far in the past the others are drawn (ms), eased; snapshot age and its spread, measured. */
@@ -311,10 +320,11 @@ export class RoofClient {
   private age = 80;
   private ageDev = 15;
   private lead: number[] = [];
-  constructor(seat: number, race: Race, look: string) {
+  constructor(seat: number, race: Race, look: string, ch = "b") {
     this.seat = seat;
     this.race = race;
     this.look = look;
+    this.ch = ch;
   }
   serverNow(local: number) {
     return local + this.offset;
@@ -364,9 +374,10 @@ export class RoofClient {
       this.out.push({ k: "sync", c: local });
     }
     const sn = this.snap;
-    if (sn?.ph === "grid" && this.lookSent !== this.look && sn.cols[this.seat] !== this.look) {
-      this.lookSent = this.look;
-      this.out.push({ k: "look", c: this.look });
+    const lookKey = this.look + this.ch;
+    if (sn?.ph === "grid" && this.lookSent !== lookKey && (sn.cols[this.seat] !== this.look || (sn.ch?.[this.seat] ?? "") !== this.ch)) {
+      this.lookSent = lookKey;
+      this.out.push({ k: "look", c: this.look, ch: this.ch });
     }
     if (!sn || !sn.st) return;
     sn.cols.forEach((c, k) => { if (this.race.runners[k]) this.race.runners[k].color = c; });

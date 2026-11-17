@@ -23,7 +23,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Üç şerit.** Her çatıda sol, orta ve sağ şerit var. Çoğu engel bir ya da iki şeridi kapatır, yani her zaman bir geçit vardır.",
             "**Köşeler.** Her çatı sola ya da sağa dönen bir köşede biter. Orada dönmezsen duvara çarparsın.",
-            "**Altınlar ve kutular.** Altınlarla Görünüm'de kapüşonlu, ayakkabı ve iz alırsın. Sarı kutu sana bir güçlendirme verir."
+            "**Altınlar ve kutular.** Altınlarla Görünüm'de kapüşonlu ve ayakkabı alırsın. Sarı kutu sana bir güçlendirme verir."
           ]
         },
         {

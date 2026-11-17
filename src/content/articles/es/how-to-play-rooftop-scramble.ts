@@ -23,7 +23,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Tres carriles.** Cada tejado tiene carril izquierdo, central y derecho. Casi todos los obstáculos tapan uno o dos, así que siempre hay paso.",
             "**Esquinas.** Cada tejado acaba en una esquina hacia la izquierda o la derecha. Tienes que girar ahí o chocas con la pared.",
-            "**Monedas y cajas.** Las monedas compran sudaderas, zapatillas y estelas en Estilos. Una caja amarilla te da un potenciador."
+            "**Monedas y cajas.** Las monedas compran sudaderas y zapatillas en Estilos. Una caja amarilla te da un potenciador."
           ]
         },
         {

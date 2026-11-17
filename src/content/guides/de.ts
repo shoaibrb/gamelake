@@ -1320,7 +1320,7 @@ const de: GuideSet = {
         ["Wie viele Leute können Rooftop Scramble zusammen spielen?", "Bis zu 8 in einer Party, online. Freie Plätze übernimmt Hops, ihr könnt also schon zu zweit loslegen."],
         ["Was ist Duos?", "Zweierteams: Du und dein Partner lauft durcheinander hindurch, deine Schubser treffen ihn nie und ihr könnt euch gegenseitig nach vorn schleudern. Das letzte Team, das noch läuft, gewinnt."],
         ["Kann ich Rooftop Scramble am Handy spielen?", "Ja. Es ist zum Wischen gemacht: links und rechts zum Spurwechsel und Abbiegen, hoch zum Springen, runter zum Rutschen, dazu Tasten für Schubser und Power-ups. Am Computer spielst du mit der Tastatur."],
-        ["Ist Rooftop Scramble kostenlos?", "Ja. Spiel kostenlos im Browser, ohne Download und ohne Konto. Mit den Münzen aus deinen Läufen kaufst du unter Looks Hoodies, Schuhe und Spuren."],
+        ["Ist Rooftop Scramble kostenlos?", "Ja. Spiel kostenlos im Browser, ohne Download und ohne Konto. Mit den Münzen aus deinen Läufen kaufst du unter Looks Hoodies und Schuhe."],
       ],
     },
     drift: {

@@ -122,7 +122,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const seatTags = useRef<(HTMLElement | null)[]>([]);
   const teamLbls = useRef<(HTMLElement | null)[]>([]);
   /** What the room shows this frame (kept in a ref so the loop reads the latest without restarting). */
-  const showRef = useRef({ mode: "menu" as "menu" | "shop" | "lobby", seats: [] as boolean[], teams: true, you: 0, hoodie: "#c8f53b", look: { shoes: "#f4f4f4", trail: [] as string[], char: "boy" as Char } });
+  const showRef = useRef({ mode: "menu" as "menu" | "shop" | "lobby", seats: [] as boolean[], teams: true, you: 0, hoodie: "#c8f53b", look: { shoes: "#f4f4f4", char: "boy" as Char } });
   const sendRef = useRef(table.send);
   const distEl = useRef<HTMLElement | null>(null);
   const flockEl = useRef<HTMLElement | null>(null);
@@ -189,7 +189,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     names.forEach((n, k) => { if (n === "Hops" && sn.bots[k]) names[k] = h++ ? `Hops ${h}` : "Hops"; });
     const r = makeRace(sn.seed, sn.n, names, sn.cols, sn.duos, sn.bots, seat, sn.map);
     const lk = currentLook();
-    const c = new RoofClient(seat, r, item(lk.hoodie).color);
+    const c = new RoofClient(seat, r, item(lk.hoodie).color, lk.char === "c-girl" ? "g" : "b");
     c.matchId = sn.id;
     client.current = c;
     race.current = r;
@@ -360,6 +360,8 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
       if (c) {
         // online: the table's race, with your own presses on top; messages out to the table
         c.frame(now, dt);
+        // everyone's runner as they picked it (the table passes each seat's pick on)
+        if (c.snap?.ch) w.chars = c.snap.ch;
         for (const d of c.drain()) sendRef.current({ t: "live", d });
         if (phase === "count" && c.snap) {
           const left = Math.ceil((c.snap.t0 - c.serverNow(now)) / 1000);
@@ -756,7 +758,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
               <div className={m.spinHint}>{t.spin}</div>
               <div className={m.shopPanel} key={lookV}>
                 <div className={m.seg}>
-                  {(["hoodie", "shoes", "trail"] as const).map((k) => (
+                  {(["hoodie", "shoes"] as const).map((k) => (
                     <button type="button" key={k} className={tab === k ? m.on : ""} onClick={() => setTab(k)}>{t.tabs[k]}</button>
                   ))}
                 </div>
@@ -894,9 +896,8 @@ function quality() {
   return /iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || !/Mobi|Android/.test(ua) ? 1 : 0;
 }
 const TEAM_COLORS = ["#c8f53b", "#ff8a2c", "#5bc8ff", "#ff5c8a"];
-/** The shoe colour and trail colours a World needs from a look. */
+/** The runner and shoe colour a World needs from a look. */
 function lookOf(lk: Look) {
-  const tr = item(lk.trail);
-  return { char: (lk.char === "c-girl" ? "girl" : "boy") as Char, shoes: item(lk.shoes).color, trail: tr.kind === "trail" && tr.id !== "t-none" ? tr.colors ?? [tr.color] : [] };
+  return { char: (lk.char === "c-girl" ? "girl" : "boy") as Char, shoes: item(lk.shoes).color };
 }
 

@@ -1318,7 +1318,7 @@ const it: GuideSet = {
         ["Quante persone possono giocare insieme a Rooftop Scramble?", "Fino a 8 in un gruppo, online. Hops corre nei posti liberi, quindi potete iniziare anche in due."],
         ["Cos'è la modalità Coppie?", "Squadre di due: tu e il tuo compagno vi attraversate, le tue spinte non lo colpiscono mai e potete lanciarvi in avanti a vicenda. Vince l'ultima squadra ancora in corsa."],
         ["Si può giocare a Rooftop Scramble sul telefono?", "Sì. È fatto per scorrere: sinistra e destra per cambiare corsia e girare, su per saltare, giù per scivolare, con pulsanti per spingere e usare i potenziamenti. Sul computer si gioca con la tastiera."],
-        ["Rooftop Scramble è gratis?", "Sì. Gioca gratis nel browser, senza download e senza account. Con le monete delle tue corse compri felpe, scarpe e scie in Look."],
+        ["Rooftop Scramble è gratis?", "Sì. Gioca gratis nel browser, senza download e senza account. Con le monete delle tue corse compri felpe e scarpe in Look."],
       ],
     },
     drift: {
