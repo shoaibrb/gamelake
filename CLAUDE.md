@@ -55,7 +55,8 @@ Daily, 2 players; checks fast typing loses no letters).
 
 ## Gomoku (五目並べ, 17 Nov 2026)
 `src/games/gomoku/` (id `gomoku`, /games/gomoku/; nl vijf-op-een-rij, sv luffarschack, ja gomoku-narabe; Ahrefs JP 五目並べ 14K KD 4,
-US gomoku 8.5K, five in a row 2.1K KD 0; SE/TR/BR not checked yet: Ahrefs credits ran out). Freestyle rules: 15×15, five OR MORE wins,
+US gomoku 8.5K, five in a row 2.1K KD 0; checked 18 Nov: SE luffarschack 2.0K KD 0, BR gomoku 700 KD 1, TR gomoku 90 ("5 taş oyunu" is
+the jacks game): names stay). Freestyle rules: 15×15, five OR MORE wins,
 Black first, colours swap every game (`blackIs`). `engine.ts` (shared with the table): `shapeAt` (five / open four / four / open three /
 two per direction), `scoreMoves`, `botMove` easy/medium/hard (hard = forced moves, then negamax depth 3 over the 10 best; ≤0.6 s, in
 `bot.worker.ts`), `teach` (kinds first/win/block/four/double/blockThree/three/build, lines in strings.ts). Check strength with
