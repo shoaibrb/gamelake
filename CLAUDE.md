@@ -154,6 +154,11 @@ clean code. Every chat follows this before anything reaches `main`:
    commit identity, production build). Read every WARN: fix it or say why in the commit message. `--quick` skips the build while working.
 4. **Then the browser tests**, by hand with Playwright: 390×844 phone and desktop, a full game to the end card, no console errors or
    failed requests on the pages you touched; online games with two browsers (or the latency sims). Look at the screenshots.
+4b. **After the push, don't sit watching the deploy** (Shoaib, 18 Nov 2026: four chats were stuck on "checking deploy" at once).
+   Cloudflare Pages builds ONE deploy at a time (~4–5 min each), so pushes from several chats queue behind each other. Push, tell
+   Shoaib it's pushed, and hand back. Check the build at most once (`gh api repos/{owner}/{repo}/commits/<sha>/check-runs`), and
+   only report it if it FAILED; never loop or poll in the background waiting for it. A notes-only commit that has to reach main
+   now (CLAUDE.md, READMEs) puts `[skip ci]` in its message so it uses no build at all.
 5. **Security:** validate and `bind()` every request value (SQL only from fixed fragments); every admin route in `permFor`; public
    POSTs rate-limited (`allow`) and bot-filtered; cookies HttpOnly + Secure + SameSite; never trust the browser for scores, rewards or
    permissions (the server re-checks); escape anything people type before showing it; no secrets in the repo (Pages env vars only);
