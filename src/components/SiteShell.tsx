@@ -13,6 +13,7 @@ import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
 import { HeaderMe } from "./HeaderMe";
 import { RematchInbox } from "./RematchInbox";
+import { TableNotices } from "./TableNotices";
 import { ErrorLogger } from "./ErrorLogger";
 import { OfflineWatcher } from "./Offline";
 import { AppLinks } from "./AppMode";
@@ -243,6 +244,7 @@ export function SiteShell({
       </footer>
       <AchievementToast locale={locale} />
       <RematchInbox locale={locale} />
+      <TableNotices locale={locale} />
       <ErrorLogger />
       <ConsentBanner locale={locale} />
       <TabBar locale={locale} />

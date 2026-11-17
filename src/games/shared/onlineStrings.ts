@@ -35,8 +35,6 @@ export type OnlineStrings = {
   /** Your time ran out once (2-player game): Hops played that turn; another miss ends the game. */
   missedOnce: string;
   left: (name: string) => string;
-  /** Couples games: the partner left before the end (nobody wins). */
-  partnerLeftBody: string;
   timedOut: (name: string) => string;
   youTimedOut: string;
   youWin: string;
@@ -47,6 +45,14 @@ export type OnlineStrings = {
   leave: string;
   tableFull: string;
   tableGone: string;
+  /** The same account typed its own table's code on another device. */
+  selfJoin: string;
+  /** Page-wide note when someone leaves the table (TableNotices). */
+  leftNote: (name: string) => string;
+  /** …and, for the host when the code still brings them back. */
+  leftBack: string;
+  /** Someone who left is back in their seat. */
+  backNote: (name: string) => string;
   unavailable: string;
   tableScore: string;
   emotes: string[];
@@ -180,7 +186,6 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Connection lost. Reconnecting…",
     missedOnce: "Time ran out, so Hops played that turn for you. Miss another turn and the game ends.",
     left: (n) => `${n} left the table.`,
-    partnerLeftBody: "Open a new table and send them the link to pick up where you left off.",
     timedOut: (n) => `${n} ran out of time.`,
     youTimedOut: "You ran out of time.",
     youWin: "You win!",
@@ -191,6 +196,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Leave table",
     tableFull: "That table is already full.",
     tableGone: "That table has closed.",
+    selfJoin: "You can't play with yourself! This code is for your friend: you're already at this table on another device.",
+    leftNote: (n) => `Uh oh, ${n} has left the table.`,
+    leftBack: "Send them the link to bring them back to their seat.",
+    backNote: (n) => `${n} is back!`,
     unavailable: "Online play isn't available right now. Try Hops instead!",
     tableScore: "Table",
     emotes: ["👋 Hi!", "👍 Nice move!", "😮 Wow!", "😅 Oops!", "🤝 Good game!", "⏳ Take your time!", "😂 Haha!", "🎉 Woohoo!", "😎 Cool!", "🔥 On fire!"],
@@ -306,7 +315,6 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Se perdió la conexión. Reconectando…",
     missedOnce: "Se acabó el tiempo, así que Hops jugó ese turno por ti. Si pierdes otro turno, la partida termina.",
     left: (n) => `${n} dejó la mesa.`,
-    partnerLeftBody: "Abran una mesa nueva y envíenle el enlace para seguir donde lo dejaron.",
     timedOut: (n) => `A ${n} se le acabó el tiempo.`,
     youTimedOut: "Se te acabó el tiempo.",
     youWin: "¡Ganaste!",
@@ -317,6 +325,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Salir de la mesa",
     tableFull: "Esa mesa ya está completa.",
     tableGone: "Esa mesa ya se cerró.",
+    selfJoin: "¡No puedes jugar contra ti mismo! Este código es para tu amigo: ya estás en esta mesa en otro dispositivo.",
+    leftNote: (n) => `¡Vaya! ${n} ha dejado la mesa.`,
+    leftBack: "Envíale el enlace para que vuelva a su sitio.",
+    backNote: (n) => `¡${n} ha vuelto!`,
     unavailable: "El juego en línea no está disponible ahora. ¡Prueba contra Hops!",
     tableScore: "Mesa",
     emotes: ["👋 ¡Hola!", "👍 ¡Buena jugada!", "😮 ¡Guau!", "😅 ¡Ups!", "🤝 ¡Buena partida!", "⏳ ¡Tómate tu tiempo!", "😂 ¡Jaja!", "🎉 ¡Bien!", "😎 ¡Genial!", "🔥 ¡Imparable!"],
@@ -432,7 +444,6 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Conexão perdida. Reconectando…",
     missedOnce: "O tempo acabou, então o Hops jogou essa vez por você. Se perder outra vez, a partida termina.",
     left: (n) => `${n} saiu da mesa.`,
-    partnerLeftBody: "Abram uma nova mesa e mandem o link para continuar de onde pararam.",
     timedOut: (n) => `O tempo de ${n} acabou.`,
     youTimedOut: "Seu tempo acabou.",
     youWin: "Você venceu!",
@@ -443,6 +454,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Sair da mesa",
     tableFull: "Essa mesa já está cheia.",
     tableGone: "Essa mesa já fechou.",
+    selfJoin: "Você não pode jogar contra você mesmo! Este código é para o seu amigo: você já está nesta mesa em outro aparelho.",
+    leftNote: (n) => `Ih, ${n} saiu da mesa.`,
+    leftBack: "Mande o link para trazer essa pessoa de volta ao lugar dela.",
+    backNote: (n) => `${n} voltou!`,
     unavailable: "O jogo online não está disponível agora. Jogue contra o Hops!",
     tableScore: "Mesa",
     emotes: ["👋 Oi!", "👍 Boa jogada!", "😮 Uau!", "😅 Ops!", "🤝 Boa partida!", "⏳ Sem pressa!", "😂 Haha!", "🎉 Uhul!", "😎 Show!", "🔥 Pegando fogo!"],
@@ -558,7 +573,6 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Bağlantı koptu. Yeniden bağlanılıyor…",
     missedOnce: "Süre doldu, bu yüzden o turu Hops senin yerine oynadı. Bir tur daha kaçırırsan oyun biter.",
     left: (n) => `${n} masadan ayrıldı.`,
-    partnerLeftBody: "Yeni bir masa açın ve kaldığınız yerden devam etmek için bağlantıyı gönderin.",
     timedOut: (n) => `${n} adlı oyuncunun süresi doldu.`,
     youTimedOut: "Süren doldu.",
     youWin: "Kazandın!",
@@ -569,6 +583,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Masadan ayrıl",
     tableFull: "O masa zaten dolu.",
     tableGone: "O masa kapandı.",
+    selfJoin: "Kendinle oynayamazsın! Bu kod arkadaşın için: bu masada zaten başka bir cihazda oturuyorsun.",
+    leftNote: (n) => `Eyvah, ${n} masadan ayrıldı.`,
+    leftBack: "Yerine dönmesi için bağlantıyı gönder.",
+    backNote: (n) => `${n} geri döndü!`,
     unavailable: "Çevrimiçi oyun şu an kullanılamıyor. Hops'a karşı oyna!",
     tableScore: "Masa",
     emotes: ["👋 Selam!", "👍 Güzel hamle!", "😮 Vay!", "😅 Eyvah!", "🤝 İyi oyundu!", "⏳ Acele yok!", "😂 Haha!", "🎉 Yaşasın!", "😎 Harika!", "🔥 Durdurulamaz!"],
@@ -684,7 +702,6 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Connexion perdue. Reconnexion…",
     missedOnce: "Le temps est écoulé, alors Hops a joué ce tour pour vous. Ratez un autre tour et la partie s'arrête.",
     left: (n) => `${n} a quitté la table.`,
-    partnerLeftBody: "Ouvrez une nouvelle table et envoyez-lui le lien pour reprendre là où vous en étiez.",
     timedOut: (n) => `${n} n'a plus de temps.`,
     youTimedOut: "Vous n'avez plus de temps.",
     youWin: "Vous gagnez !",
@@ -695,6 +712,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Quitter la table",
     tableFull: "Cette table est déjà complète.",
     tableGone: "Cette table est fermée.",
+    selfJoin: "Vous ne pouvez pas jouer contre vous-même ! Ce code est pour votre ami : vous êtes déjà à cette table sur un autre appareil.",
+    leftNote: (n) => `Oh non, ${n} a quitté la table.`,
+    leftBack: "Envoyez-lui le lien pour qu'il retrouve sa place.",
+    backNote: (n) => `${n} est de retour !`,
     unavailable: "Le jeu en ligne n'est pas disponible pour l'instant. Essayez contre Hops !",
     tableScore: "Table",
     emotes: ["👋 Salut !", "👍 Bien joué !", "😮 Waouh !", "😅 Oups !", "🤝 Belle partie !", "⏳ Prenez votre temps !", "😂 Haha !", "🎉 Youpi !", "😎 Trop cool !", "🔥 En feu !"],
@@ -810,7 +831,6 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Verbindung verloren. Neuer Versuch…",
     missedOnce: "Die Zeit ist abgelaufen, also hat Hops diesen Zug für dich gemacht. Verpasst du noch einen, endet das Spiel.",
     left: (n) => `${n} hat den Tisch verlassen.`,
-    partnerLeftBody: "Öffnet einen neuen Tisch und schickt den Link, um dort weiterzumachen, wo ihr aufgehört habt.",
     timedOut: (n) => `${n} ist die Zeit ausgegangen.`,
     youTimedOut: "Deine Zeit ist abgelaufen.",
     youWin: "Du gewinnst!",
@@ -821,6 +841,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Tisch verlassen",
     tableFull: "Dieser Tisch ist schon voll.",
     tableGone: "Dieser Tisch ist geschlossen.",
+    selfJoin: "Du kannst nicht gegen dich selbst spielen! Dieser Code ist für deinen Freund: Du sitzt schon auf einem anderen Gerät an diesem Tisch.",
+    leftNote: (n) => `Oh nein, ${n} hat den Tisch verlassen.`,
+    leftBack: "Schick den Link, damit die Person an ihren Platz zurückkommt.",
+    backNote: (n) => `${n} ist wieder da!`,
     unavailable: "Online-Spiele sind gerade nicht verfügbar. Spiel gegen Hops!",
     tableScore: "Tisch",
     emotes: ["👋 Hallo!", "👍 Guter Zug!", "😮 Wow!", "😅 Hoppla!", "🤝 Gutes Spiel!", "⏳ Lass dir Zeit!", "😂 Haha!", "🎉 Juhu!", "😎 Cool!", "🔥 Läuft!"],
@@ -936,7 +960,6 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Connessione persa. Riconnessione in corso…",
     missedOnce: "Il tempo è scaduto, quindi Hops ha giocato il turno per te. Se salti un altro turno, la partita finisce.",
     left: (n) => `${n} ha lasciato il tavolo.`,
-    partnerLeftBody: "Apri un nuovo tavolo e mandagli il link per riprendere da dove eravate rimasti.",
     timedOut: (n) => `${n} ha finito il tempo.`,
     youTimedOut: "Hai finito il tempo.",
     youWin: "Hai vinto!",
@@ -947,6 +970,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Lascia il tavolo",
     tableFull: "Questo tavolo è già pieno.",
     tableGone: "Questo tavolo è stato chiuso.",
+    selfJoin: "Non puoi giocare contro te stesso! Questo codice è per il tuo amico: sei già a questo tavolo su un altro dispositivo.",
+    leftNote: (n) => `Oh no, ${n} ha lasciato il tavolo.`,
+    leftBack: "Mandagli il link per farlo tornare al suo posto.",
+    backNote: (n) => `${n} è tornato!`,
     unavailable: "Il gioco online non è disponibile al momento. Prova a giocare con Hops!",
     tableScore: "Tavolo",
     emotes: ["👋 Ciao!", "👍 Bella mossa!", "😮 Wow!", "😅 Ops!", "🤝 Bella partita!", "⏳ Con calma!", "😂 Ahah!", "🎉 Evviva!", "😎 Fico!", "🔥 Inarrestabile!"],
@@ -1062,7 +1089,6 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Utracono połączenie. Łączę ponownie…",
     missedOnce: "Czas minął, więc Hops zagrał za ciebie ten ruch. Kolejna pominięta tura i gra się kończy.",
     left: (n) => `${n} opuszcza stół.`,
-    partnerLeftBody: "Otwórz nowy stół i wyślij znajomemu link, żeby wrócić do gry.",
     timedOut: (n) => `${n}: czas minął.`,
     youTimedOut: "Czas minął.",
     youWin: "Wygrywasz!",
@@ -1073,6 +1099,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Opuść stół",
     tableFull: "Ten stół jest już pełny.",
     tableGone: "Ten stół został zamknięty.",
+    selfJoin: "Nie możesz grać sam ze sobą! Ten kod jest dla znajomego: siedzisz już przy tym stole na innym urządzeniu.",
+    leftNote: (n) => `Ojej, ${n} opuszcza stół.`,
+    leftBack: "Wyślij link, żeby ta osoba mogła wrócić na swoje miejsce.",
+    backNote: (n) => `${n} wraca do gry!`,
     unavailable: "Gra online jest teraz niedostępna. Zagraj z Hopsem!",
     tableScore: "Stół",
     emotes: ["👋 Cześć!", "👍 Dobry ruch!", "😮 Wow!", "😅 Ups!", "🤝 Dobra gra!", "⏳ Nie spiesz się!", "😂 Haha!", "🎉 Hura!", "😎 Super!", "🔥 W formie!"],
@@ -1188,7 +1218,6 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Verbinding verbroken. Opnieuw verbinden…",
     missedOnce: "De tijd was om, dus Hops heeft die beurt voor je gespeeld. Mis je nog een beurt, dan stopt het spel.",
     left: (n) => `${n} heeft de tafel verlaten.`,
-    partnerLeftBody: "Open een nieuwe tafel en stuur de link om verder te gaan waar je gebleven was.",
     timedOut: (n) => `${n} had geen tijd meer.`,
     youTimedOut: "Je tijd was om.",
     youWin: "Je hebt gewonnen!",
@@ -1199,6 +1228,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Tafel verlaten",
     tableFull: "Die tafel zit al vol.",
     tableGone: "Die tafel is gesloten.",
+    selfJoin: "Je kunt niet tegen jezelf spelen! Deze code is voor je vriend: je zit al aan deze tafel op een ander apparaat.",
+    leftNote: (n) => `Oeps, ${n} heeft de tafel verlaten.`,
+    leftBack: "Stuur de link, zodat die persoon weer kan aanschuiven.",
+    backNote: (n) => `${n} is terug!`,
     unavailable: "Online spelen is nu niet beschikbaar. Speel tegen Hops!",
     tableScore: "Tafel",
     emotes: ["👋 Hoi!", "👍 Mooie zet!", "😮 Wow!", "😅 Oeps!", "🤝 Goed gespeeld!", "⏳ Neem de tijd!", "😂 Haha!", "🎉 Joepie!", "😎 Cool!", "🔥 Op dreef!"],
@@ -1314,7 +1347,6 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Anslutningen bröts. Återansluter…",
     missedOnce: "Tiden tog slut, så Hops spelade den omgången åt dig. Missar du en tur till avslutas spelet.",
     left: (n) => `${n} lämnade bordet.`,
-    partnerLeftBody: "Öppna ett nytt bord och skicka länken så kan ni fortsätta där ni slutade.",
     timedOut: (n) => `${n} fick slut på tid.`,
     youTimedOut: "Du fick slut på tid.",
     youWin: "Du vann!",
@@ -1325,6 +1357,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Lämna bordet",
     tableFull: "Det bordet är redan fullt.",
     tableGone: "Det bordet har stängts.",
+    selfJoin: "Du kan inte spela mot dig själv! Koden är till din vän: du sitter redan vid det här bordet på en annan enhet.",
+    leftNote: (n) => `Oj, ${n} har lämnat bordet.`,
+    leftBack: "Skicka länken så att personen kan komma tillbaka till sin plats.",
+    backNote: (n) => `${n} är tillbaka!`,
     unavailable: "Onlinespel är inte tillgängligt just nu. Spela mot Hops i stället!",
     tableScore: "Bord",
     emotes: ["👋 Hej!", "👍 Bra drag!", "😮 Wow!", "😅 Oj!", "🤝 Bra spelat!", "⏳ Ta det lugnt!", "😂 Haha!", "🎉 Jippie!", "😎 Coolt!", "🔥 Du brinner!"],

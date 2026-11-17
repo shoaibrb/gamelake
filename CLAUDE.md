@@ -71,6 +71,17 @@ Quick match that finds nobody with Hops on: games with an offline game against H
 Christmas Quiz) start the quick table itself with Hops in the empty seat (`useTable` sends `start`, the table allows it for the one
 person at a quick table). Home cards show "2" (not "2–2") and the count in words on hover (`seatText`/`seatWords` in HomeView);
 games that need two people are in `TWO_PLUS` (or the couples category).
+Leaving and coming back (17 Nov 2026, Shoaib): when someone leaves (Leave, closing the tab, or dropping off past `AWAY_S`) the table sends
+`{t:"left", name, back}` to the others; `useTable` turns it into the `gl-table-note` window event and `TableNotices` (SiteShell, cards in
+`TableNoticeCards`, loaded only when a note arrives) shows "Uh oh, {name} has left the table." to everyone, and to the host of a private
+table "Send them the link…" with Copy link / Share (the same /t/<code>). The one who left comes back with that link into their own seat
+(join: `comeback`, any game, mid-round too: Hops gives the seat back, `seatBack` restarts their clock if it's their move; between rounds
+the end card switches back to Rematch, `useOnlineRound` `here` effect), and everyone gets "{name} is back!". A private table's seat is
+kept when its socket drops while waiting (phones sleep while the host sends the link; that used to close the table and kill the code):
+it closes when everyone has been away `WAIT_AWAY_MS` (15 min) or after the hour; quick-match tables still free the seat at once.
+`useTable` reconnects as soon as the page is visible again. Same account, second device: every page sends a random id (`?d=`, header
+`x-dev`, `Player.dev`); opening your own waiting table from another page while the first is still connected is refused with error
+`self` ("You can't play with yourself! This code is for your friend…", `selfJoin`), so the first device keeps the table.
 Scale (16 Nov 2026, for ~200k players): a new table never takes a code still in use (`create` in `functions/rt` draws again when
 `/init` answers `existed`); sessions are cached 30 s in memory (`meCache`); quick match can run several queues per game
 (Pages env var `LOBBY_SHARDS`, default 1; shard 0 keeps the old lobby name, a request looks round all queues before waiting in a

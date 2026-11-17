@@ -6,7 +6,7 @@ import type { EndCard } from "./GameShell";
 import type { Mood } from "./Mascot";
 import { vsStrings } from "./gameStrings";
 import { fmtTime, onlineStrings } from "./onlineStrings";
-import { wonBy } from "./tableProtocol";
+import { wonBy, type TableView } from "./tableProtocol";
 import type { Profile } from "./profile";
 import { haptic, sfx } from "./sfx";
 import type { TableApi } from "./useTable";
@@ -36,10 +36,26 @@ type Opts = {
  * recorded once and gets an end card with Rematch / Leave, a rematch request is announced, and a new
  * round clears the card. Returns who's who at the table.
  */
+/** What the end card is built from, kept so it can be shown again when someone comes back. */
+type EndData = {
+  result: "won" | "lost" | "draw";
+  why: string;
+  wname: string;
+  race: boolean;
+  cells: EndCard["cells"];
+  xp: EndCard["xp"];
+  hats: EndCard["hats"];
+  leveled: EndCard["leveled"];
+};
+
+/** Every other seat at the table has its person back (not left, not played by Hops). */
+const othersHere = (v: TableView) => v.seats.every((p, i) => i === v.you || (!!p && p.here && !p.bot));
+
 export function useOnlineRound({ table, locale, game, active, profile, setProfile, setEnd, say, fireworks, narrate = true, together = false }: Opts) {
   const o = onlineStrings[locale];
   const v = active ? table.view : null;
   const recorded = useRef(0);
+  const ended = useRef<{ round: number; card: EndData } | null>(null);
   const nameOf = (i: number | null | undefined) => {
     if (i === null || i === undefined || !v) return "";
     const p = v.seats[i];
@@ -76,8 +92,10 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
     const winScore = typeof w === "number" ? (race?.scores?.[w] ?? null) : null;
     const leaver = v.seats.findIndex((p, i) => i !== v.you && p && !p.here && !p.bot);
     let why = "";
-    if (together) why = v.reason === "left" ? o.left(nameOf(leaver >= 0 ? leaver : others[0])) : "";
-    else if (v.reason === "left") why = result === "won" ? o.left(nameOf(leaver >= 0 ? leaver : others[0])) : "";
+    // nobody missing any more (this page is the one who came back with the link): no "left" line
+    const missing = !othersHere(v);
+    if (together) why = v.reason === "left" && missing ? o.left(nameOf(leaver >= 0 ? leaver : others[0])) : "";
+    else if (v.reason === "left") why = result === "won" && missing ? o.left(nameOf(leaver >= 0 ? leaver : others[0])) : "";
     else if (v.reason === "timeout") why = result === "won" ? o.timedOut(nameOf(others[0])) : result === "lost" ? o.youTimedOut : "";
     else if (v.reason === "solved" && solveTime != null) why = result === "won" ? o.youSolved(fmtTime(solveTime)) : o.theySolved(wname, fmtTime(solveTime));
     else if (v.reason === "score" && winScore != null) why = result === "won" ? o.youWinScore(winScore) : result === "lost" ? o.theyWinScore(wname, winScore) : "";
@@ -105,56 +123,70 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
     ];
     if (race?.mode === "score" && myScore !== null) cells.push({ label: o.yourScore, value: myScore.toLocaleString(locale) });
     if (race?.mode === "first" && solveTime != null) cells.push({ label: "⏱", value: fmtTime(solveTime) });
-    const gone = v.reason === "left" && v.size === 2;
-    setTimeout(
-      () =>
-        setEnd({
-          result,
-          title: together ? why : result === "won" ? o.youWin : result === "lost" ? o.theyWin(wname) : why || vsStrings[locale].draw,
-          body: together ? (why ? o.partnerLeftBody : "") : why || (race ? o.raceBody : o.playBody),
-          cells,
-          xp: r.xp,
-          hats: r.hats,
-          leveled: r.leveled,
-          primary: gone && together
-            ? {
-                label: o.playFriend,
-                onClick: () => {
-                  setEnd(null);
-                  table.leave();
-                  say("happy", o.pickTitle);
-                },
-              }
-            : gone
-            ? {
-                label: o.quickMatch,
-                onClick: () => {
-                  setEnd(null);
-                  table.leave();
-                  void table.quickMatch();
-                },
-              }
-            : {
-                label: o.rematch,
-                onClick: () => {
-                  setEnd(null);
-                  table.send({ t: "rematch" });
-                  say("think", o.rematchWaiting(nameOf(others[0])));
-                },
-              },
-          secondary: {
-            label: o.leave,
+    const card = { result, why, wname, race: !!race, cells, xp: r.xp, hats: r.hats, leveled: r.leveled };
+    ended.current = { round: v.round, card };
+    setTimeout(() => showEnd(card, v.reason === "left" && v.size === 2 && !othersHere(v)), v.reason === "win" ? 1500 : 900);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, v?.status, v?.round]);
+
+  // someone who left came back with the table's link (or a dropped player reconnected): the card offers Rematch again
+  const here = v ? v.seats.map((p) => (p && p.here && !p.bot ? 1 : 0)).join("") : "";
+  useEffect(() => {
+    const e = ended.current;
+    if (!v || v.status !== "over" || v.reason !== "left" || v.size !== 2 || !e || e.round !== v.round || !othersHere(v)) return;
+    showEnd(e.card, false);
+    if (e.card.why) say("happy", o.backNote(nameOf(others[0])));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [here]);
+
+  function showEnd(c: EndData, gone: boolean) {
+    const { result, wname, race, cells } = c;
+    // the one who left is back at the table: say so instead of "left"
+    const why = !gone && c.why && v?.reason === "left" ? o.backNote(nameOf(others[0])) : c.why;
+    setEnd({
+      result,
+      title: together ? why : result === "won" ? o.youWin : result === "lost" ? o.theyWin(wname) : why || vsStrings[locale].draw,
+      body: together ? (gone && why ? o.leftBack : "") : why || (race ? o.raceBody : o.playBody),
+      cells,
+      xp: c.xp,
+      hats: c.hats,
+      leveled: c.leveled,
+      primary: gone && together
+        ? {
+            label: o.playFriend,
             onClick: () => {
               setEnd(null);
               table.leave();
-              say("idle", race ? o.raceIntro : o.pickTitle);
+              say("happy", o.pickTitle);
+            },
+          }
+        : gone
+        ? {
+            label: o.quickMatch,
+            onClick: () => {
+              setEnd(null);
+              table.leave();
+              void table.quickMatch();
+            },
+          }
+        : {
+            label: o.rematch,
+            onClick: () => {
+              setEnd(null);
+              table.send({ t: "rematch" });
+              say("think", o.rematchWaiting(nameOf(others[0])));
             },
           },
-        }),
-      v.reason === "win" ? 1500 : 900,
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, v?.status, v?.round]);
+      secondary: {
+        label: o.leave,
+        onClick: () => {
+          setEnd(null);
+          table.leave();
+          say("idle", race ? o.raceIntro : o.pickTitle);
+        },
+      },
+    });
+  }
 
   // a new round started (rematch): clear the end card
   useEffect(() => {

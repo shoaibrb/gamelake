@@ -290,6 +290,8 @@ export const TABLE_GAMES = {
 export type TableGame = keyof typeof TABLE_GAMES;
 export const isTableGame = (g: string): g is TableGame => Object.prototype.hasOwnProperty.call(TABLE_GAMES, g);
 export const metaOf = (g: TableGame): GameMeta => TABLE_GAMES[g];
+/** The host's seat in a view (older tables without `host`: the first person). */
+export const hostOf = (v: TableView) => (typeof v.host === "number" ? v.host : v.seats.findIndex((p) => p && !p.bot));
 /**
  * Can Hops take an empty seat in this game? Not in two-seat invite-only games (the table only starts once the friend
  * is in, so there is never a seat for him) and not where the game says so (`noHops`).
@@ -449,7 +451,12 @@ export type ServerMsg =
   | { t: "emote"; seat: number; id: number }
   /** A reply meant only for this player (e.g. "3 letters are wrong", Word Guess marks). */
   | { t: "reply"; d: unknown }
-  | { t: "error"; error: "full" | "gone" | "bad" }
+  /** `self`: the same account is already at this waiting table on another device or tab (the code is for a friend). */
+  | { t: "error"; error: "full" | "gone" | "bad" | "self" }
+  /** Someone left the table. `back: "code"`: the table's code still brings them back (private tables). */
+  | { t: "left"; name: string; back: "code" | null }
+  /** Someone who left (or dropped off) is back in their seat. */
+  | { t: "back"; name: string }
   /** Live games: the game's state at this tick (or a clock-sync answer). */
   | { t: "live"; d: unknown };
 

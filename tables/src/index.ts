@@ -55,7 +55,13 @@ type Player = {
   bot?: boolean;
   /** Turns in a row this player let run out (2-player games: Hops covers the first, the second loses). */
   missed?: number;
+  /** The page (one per tab and load) holding this seat, so the same account opening its own invite on another device is told
+   *  the code is for a friend instead of taking the seat over. */
+  dev?: string;
 };
+
+/** A waiting private table whose people have all dropped off (phones asleep while sharing the link) closes after this long. */
+const WAIT_AWAY_MS = 15 * 60 * 1000;
 
 type Race = {
   pub: unknown;
@@ -288,14 +294,32 @@ export class Table extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const [client, server] = [pair[0], pair[1]];
     const ok = () => new Response(null, { status: 101, webSocket: client, headers: { "sec-websocket-protocol": "gl" } });
-    const reject = (error: "full" | "gone") => {
+    const reject = (error: "full" | "gone" | "self") => {
       this.ctx.acceptWebSocket(server, ["reject"]);
       server.send(JSON.stringify({ t: "error", error } satisfies ServerMsg));
-      server.close(4000 + (error === "full" ? 1 : 2), error);
+      server.close(4000 + (error === "full" ? 1 : error === "gone" ? 2 : 4), error);
       return ok();
     };
+    const dev = /^[a-z0-9]{8,24}$/.test(req.headers.get("x-dev") ?? "") ? req.headers.get("x-dev")! : undefined;
     if (!s || s.status === "closed" || !uid) return reject("gone");
     let seat = s.seats.findIndex((p) => p?.uid === uid);
+    const mine = seat >= 0 ? s.seats[seat]! : null;
+    // the same account opening its own invite on another device (or tab) while still at the table there: the code is for
+    // a friend. Taking the seat over would cut off the first device and leave the friend nothing to join.
+    if (
+      mine &&
+      s.status === "waiting" &&
+      dev &&
+      mine.dev &&
+      mine.dev !== dev &&
+      this.ctx.getWebSockets(uid).some((w) => w.readyState === WebSocket.OPEN)
+    )
+      return reject("self");
+    // someone who left (or refreshed the page, which leaves too) comes back with the code and takes their seat back from Hops,
+    // the same way a dropped connection does
+    const comeback = !!mine?.gone && (s.status === "over" || s.status === "playing");
+    // a dropped player Hops stood in for, back mid-round
+    const returned = !!mine && !mine.gone && !!mine.bot && s.status === "playing";
     if (seat === -1) {
       if (s.status !== "waiting") return reject("full");
       seat = s.seats.findIndex((p) => !p);
@@ -306,6 +330,7 @@ export class Table extends DurableObject<Env> {
         hat: (req.headers.get("x-hat") ?? "none").slice(0, 64),
         level: Number(req.headers.get("x-level")) || 1,
         awaySince: null,
+        dev,
       };
     }
     // one live connection per player: a new tab replaces the old one
@@ -319,7 +344,15 @@ export class Table extends DurableObject<Env> {
     this.ctx.acceptWebSocket(server, [uid]);
     const p = s.seats[seat]!;
     p.awaySince = null;
+    if (dev) p.dev = dev;
+    if (comeback) {
+      p.gone = false;
+      p.missed = 0;
+      if (s.status === "over") s.rematch = new Array(s.size).fill(false);
+    }
+    if (comeback || returned) this.notice({ t: "back", name: p.name }, uid);
     if (!p.gone) p.bot = false;
+    if ((comeback || returned) && s.status === "playing") this.seatBack(s, seat);
     if (s.status === "waiting" && s.seats.every((x) => x)) this.start(s);
     await this.save();
     this.broadcast();
@@ -659,17 +692,58 @@ export class Table extends DurableObject<Env> {
   }
 
   private leave(s: State, seat: number) {
+    const p = s.seats[seat]!;
     if (s.status === "waiting") {
       s.seats[seat] = null;
-      if (s.seats.every((p) => !p || p.bot)) s.status = "closed";
+      if (s.seats.every((x) => !x || x.bot)) s.status = "closed";
+      else this.noticeLeft(s, p, "code");
       return;
     }
-    const p = s.seats[seat]!;
     p.gone = true;
     p.awaySince = null;
     if (s.status === "playing") this.seatLost(s, seat, "left");
     s.rematch = new Array(s.size).fill(false);
     if (s.status === "over" && s.seats.every((x) => !x || x.gone || x.bot)) s.status = "closed";
+    else this.noticeLeft(s, p, "code");
+  }
+
+  /** "Uh oh, Sam has left the table": to everyone still there. `back`: the host may send the code to bring them back
+   *  (private tables only: at a quick-match table the one who left is a stranger). */
+  private noticeLeft(s: State, p: Player, back: "code" | null) {
+    if (s.status === "closed") return;
+    this.notice({ t: "left", name: p.name, back: s.invite ? back : null }, p.uid);
+  }
+
+  /** A one-off message to everyone at the table except `but`. */
+  private notice(m: ServerMsg, but?: string) {
+    for (const ws of this.ctx.getWebSockets()) {
+      const tag = this.ctx.getTags(ws)[0];
+      if (tag === "reject" || tag === but) continue;
+      try {
+        ws.send(JSON.stringify(m));
+      } catch {
+        /* socket went away */
+      }
+    }
+  }
+
+  /** A player took their seat back mid-round from Hops: if it's their move, Hops stops and their clock runs. */
+  private seatBack(s: State, seat: number) {
+    if (metaOf(s.game).kind !== "turn" || s.g === null) return;
+    const plug = this.turnPlugin(s);
+    const turn = plug.turn(s.g);
+    const acting = turn === null ? (plug.pending?.(s.g) ?? []) : [turn];
+    if (!acting.includes(seat)) return;
+    if (!acting.some((i) => s.seats[i]?.bot)) s.botAt = null;
+    const turnS = metaOf(s.game).turnS ?? TURN_S;
+    s.turnEnds = plug.deadline?.(s.g) ?? Date.now() + turnS * 1000 * (turn === null ? 2 : 1);
+  }
+
+  /** A waiting table where every person has dropped off: when it gives up on them (Infinity while anyone is here). */
+  private allAwayUntil(s: State): number {
+    const people = s.seats.filter((p): p is Player => !!p && !p.bot);
+    if (!people.length || people.some((p) => !p.awaySince)) return Infinity;
+    return Math.max(...people.map((p) => p.awaySince!)) + WAIT_AWAY_MS;
   }
 
   private seatOf(ws: WebSocket): number {
@@ -687,10 +761,15 @@ export class Table extends DurableObject<Env> {
     if (seat === -1) return;
     const p = s.seats[seat]!;
     if (p.gone) return;
-    if (s.status === "waiting") {
+    if (s.status === "waiting" && !s.invite) {
+      // quick match: a stranger who drops off frees the seat at once, so nobody is matched with an empty chair
       s.seats[seat] = null;
       if (s.seats.every((x) => !x || x.bot)) s.status = "closed";
-    } else p.awaySince = Date.now();
+    } else {
+      // a private table keeps the seat: phones drop the connection while the host goes off to send the link, and closing
+      // the table then made the code stop working. It closes when everyone has been gone for WAIT_AWAY_MS (or after an hour).
+      p.awaySince = Date.now();
+    }
     await this.save();
     this.broadcast();
   }
@@ -716,7 +795,7 @@ export class Table extends DurableObject<Env> {
         if (at != null) t.push(Math.max(Date.now() + 200, at));
       }
     }
-    if (s.status === "waiting") t.push(s.createdAt + 60 * 60 * 1000);
+    if (s.status === "waiting") t.push(Math.min(s.createdAt + 60 * 60 * 1000, this.allAwayUntil(s)));
     if (s.status === "over" || s.status === "closed") t.push(Date.now() + 30 * 60 * 1000);
     if (t.length) await this.ctx.storage.setAlarm(Math.min(...t));
   }
@@ -729,8 +808,10 @@ export class Table extends DurableObject<Env> {
       const meta = metaOf(s.game);
       const away = s.seats.findIndex((p) => p && !p.bot && !p.gone && p.awaySince && now >= p.awaySince + AWAY_S * 1000);
       if (away >= 0) {
-        s.seats[away]!.awaySince = null;
+        const p = s.seats[away]!;
+        p.awaySince = null;
         this.seatLost(s, away, "left");
+        this.noticeLeft(s, p, "code");
       } else if (meta.kind === "turn") {
         const plug = this.turnPlugin(s);
         const turn = plug.turn(s.g);
@@ -776,7 +857,7 @@ export class Table extends DurableObject<Env> {
       this.broadcast();
       return;
     }
-    if (s.status === "waiting" && now >= s.createdAt + 60 * 60 * 1000) s.status = "closed";
+    if (s.status === "waiting" && (now >= s.createdAt + 60 * 60 * 1000 || this.allAwayUntil(s) <= now)) s.status = "closed";
     if ((s.status === "over" || s.status === "closed") && this.ctx.getWebSockets().length === 0) {
       // nobody's here any more: forget the table entirely
       await this.ctx.storage.deleteAll();

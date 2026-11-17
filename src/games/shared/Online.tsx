@@ -9,6 +9,7 @@ import {
   cleanCode,
   defaultOptions,
   hopsCanFill,
+  hostOf,
   metaOf,
   showCode,
   validCode,
@@ -51,7 +52,6 @@ export function useTick(on: boolean, ms = 250) {
 }
 
 /** The host's seat (a table server from before hosts existed: the first person at the table). */
-const hostOf = (v: TableView) => (typeof v.host === "number" ? v.host : v.seats.findIndex((p) => p && !p.bot));
 
 /** The seat sizes a host can pick for a game. */
 /** The seat count and options of the last table you opened per game, so a Together Invite can skip asking again. */
@@ -275,6 +275,8 @@ export function OnlineOverlay({
                 ? t.badCode
                 : problem === "full"
                   ? t.tableFull
+                  : problem === "self"
+                    ? t.selfJoin
                   : problem === "gone"
                     ? entering
                       ? t.codeGone

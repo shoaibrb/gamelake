@@ -5,6 +5,7 @@ import { ensureSession, getAccount } from "@/lib/account";
 import { visitAct } from "@/lib/visit";
 import type { Locale } from "@/lib/i18n";
 import {
+  hostOf,
   validCode,
   WAIT_FOR_PLAYER_S,
   LONG_WAIT_S,
@@ -21,7 +22,17 @@ import { noteTable, takeRematch } from "./recentTables";
  * joining: opening a table from an invite link · live: both seats filled (playing or between rounds)
  */
 export type TablePhase = "idle" | "searching" | "waiting" | "joining" | "live";
-export type TableProblem = "full" | "gone" | "unavailable" | null;
+export type TableProblem = "full" | "gone" | "self" | "unavailable" | null;
+
+/** What `useTable` tells the page-wide notices (`TableNotices` in SiteShell) through the `gl-table-note` window event. */
+export type TableNote = { kind: "left" | "back"; name: string; code: string; game: string; host: boolean; back: boolean };
+
+let devId: string | null = null;
+/** This page load's id (sent with every table connection): the same account opening its own invite elsewhere is told so. */
+function dev(): string {
+  if (!devId) devId = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join("");
+  return devId;
+}
 
 let statusPromise: Promise<boolean> | null = null;
 /** Whether the table server is set up on this site (checked once per page load). */
@@ -78,6 +89,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const skew = useRef(0);
 
   const ws = useRef<WebSocket | null>(null);
+  const viewRef = useRef<TableView | null>(null);
   const codeRef = useRef<string | null>(null);
   const wanted = useRef(false); // true while we mean to stay at the table
   const retries = useRef(0);
@@ -142,7 +154,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       setCode(c);
       wanted.current = true;
       const proto = location.protocol === "https:" ? "wss" : "ws";
-      const s = new WebSocket(`${proto}://${location.host}/rt/table/${c}`, ["gl", acc.token]);
+      const s = new WebSocket(`${proto}://${location.host}/rt/table/${c}?d=${dev()}`, ["gl", acc.token]);
       ws.current = s;
       let ping: ReturnType<typeof setInterval> | null = null;
       s.onopen = () => {
@@ -164,6 +176,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         }
         if (m.t === "state") {
           skew.current = Date.now() - m.view.now;
+          viewRef.current = m.view;
           setView(m.view);
           if (m.view.status !== "waiting") noteTable(m.view);
           if (m.view.status !== "waiting") {
@@ -172,14 +185,27 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           } else setPhase("waiting");
         } else if (m.t === "emote") cb.current.onEmote?.(m.seat, m.id);
         else if (m.t === "reply") cb.current.onReply?.(m.d);
-        else if (m.t === "error") {
+        else if (m.t === "left" || m.t === "back") {
+          const v = viewRef.current;
+          const note: TableNote = {
+            kind: m.t,
+            name: m.name,
+            code: c,
+            game,
+            host: !!v && hostOf(v) === v.you,
+            back: m.t === "left" && m.back === "code",
+          };
+          window.dispatchEvent(new CustomEvent<TableNote>("gl-table-note", { detail: note }));
+        } else if (m.t === "error") {
           wanted.current = false;
-          setProblem(m.error === "full" ? "full" : "gone");
+          setProblem(m.error === "full" ? "full" : m.error === "self" ? "self" : "gone");
           reset();
         }
       };
       s.onclose = (e) => {
         if (ping) clearInterval(ping);
+        // 4003: the seat moved to another tab or device; this page stops trying to get it back
+        if (e.code === 4003 && ws.current === s) wanted.current = false;
         if (ws.current !== s || !wanted.current || e.code === 1000 || e.code >= 4000) return;
         // dropped: try again with back-off while the table holds the seat
         setConnected(false);
@@ -189,7 +215,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         }, delay);
       };
     },
-    [reset, stopWaitTimer],
+    [game, reset, stopWaitTimer],
   );
 
   const sitDown = useCallback(
@@ -332,6 +358,20 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       if (waitTimer.current) clearInterval(waitTimer.current);
     };
   }, [close]);
+
+  // back on the page (a phone woke up, or the host came back from sending the link): reconnect now, not after the back-off
+  useEffect(() => {
+    const onVis = () => {
+      if (document.visibilityState !== "visible" || !wanted.current || !codeRef.current) return;
+      const s = ws.current;
+      if (s && s.readyState <= WebSocket.OPEN) return;
+      if (retryTimer.current) clearTimeout(retryTimer.current);
+      retries.current = 0;
+      connect(codeRef.current);
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, [connect]);
 
   // invites go through /t/<code>, whose link preview names the host and the game
   const inviteUrl = code ? `${window.location.origin}/t/${code}` : null;

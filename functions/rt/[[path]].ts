@@ -107,6 +107,9 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
       "x-hat": user.hat,
       "x-level": String(user.level),
     });
+    // which page holds the seat (random per page load): the table tells the same account on a second device that the code is for a friend
+    const dev = url.searchParams.get("d");
+    if (dev && /^[a-z0-9]{8,24}$/.test(dev)) headers.set("x-dev", dev);
     return tableStub(ws[1]).fetch("https://table/ws", { headers });
   }
 

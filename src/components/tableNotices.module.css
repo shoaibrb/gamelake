@@ -1,0 +1,9 @@
+/* Table notices sit over everything, full-screen game stages included (Escape Room's stage is at 2147483000). */
+.stack {
+  composes: stack from "./rematch.module.css";
+  z-index: 2147483600;
+}
+.icon {
+  font-size: 24px;
+  line-height: 1;
+}
