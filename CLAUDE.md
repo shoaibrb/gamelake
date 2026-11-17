@@ -523,15 +523,16 @@ plays it with the same engine (`playShot`) and sends `{m, seq, last: {seat, shot
 when it stops, the other browser replays `last.shot` from `last.before`, a gap in seq jumps straight to `m`. Test: `/home/claude/tools/pool/net/sim.ts`
 (node, plugin only) and `ws.py` (two browsers on `wrangler dev` + `pages dev`, small viewport at 0.5 scale or swiftshader is too slow).
 Desktop: `fitFrame` sizes the frame to the table (no empty bands above/below; outside aspect 1.69).
-Table model (17 Nov 2026, Shoaib bought it: CGTrader "Billiard table Low-poly" by Mher3D, royalty-free; zip + extracted files in
-`Documents\GameLake\models\pool\`): `public/pool/table.glb` (meshopt) + `table_<skin>.webp` base colours, `table_normal.webp`,
-`table_orm.webp`, made by `/home/claude/tools/pool/model/prep.py` (drops the balls/rack/cues, turns and scales it so the cushion noses
-sit on ±HALF_L × ±HALF_W, legs shortened to the floor at −0.78, cushions 1.5× taller so the nose is near ball height, meshes bed /
-cushion / lip / pit / body; bed cut into small triangles, no seam) and the skin/wear clean-up in the same folder. `modelTable()` in
-scene.ts loads it (bed and cushions wear our cloth, pit is flat black, body one material whose map swaps per skin); the old drawn
-table is only the fallback if the model fails. The engine's cushion ends, jaws and pockets are measured off the model (`LONG_JAW`,
-`SHORT_JAW`, `SIDE_JAW`, pocket holes in `buildTable`; a ball whose centre is over a hole drops): the pockets are a bar table's, a
-little more generous than WPA. Check with `/home/claude/tools/pool/fuzz/fuzz.ts` (no ball off the table) after any change.
+Table (17 Nov 2026): the playing table is DRAWN by `preciseTop()` in scene.ts from the engine's numbers (Shoaib: "precise and
+symmetric like 8 Ball Pool"): bed with pocket holes, six cushions from `LONG_JAW`/`SHORT_JAW`/`SIDE_JAW` (exported by engine.ts),
+rounded rails (`TOP_RAIL` 0.21 from the nose, `TOP_CORNER` radius) in four mitred pieces so the grain runs along each rail, round black
+pockets with no rim (Shoaib's pick), pearl diamonds. Every bevelled outline is offset inward by its bevel first (`slab`), so edges land
+exactly on the line (the old bleed). Textures are Poly Haven CC0 fetched on Shoaib's PC (`Documents\GameLake\models\pool\ph\`):
+rails `rail_walnut_*` (dark_wood), `rail_ebony_*` (lacquered_cherry_wood), `rail_navy_*` (dark_wood recoloured), cloth and cushions
+`felt_*` (velour_velvet). The bought CGTrader model (Mher3D, royalty-free) is only the cabinet and legs (`public/pool/table.glb`, made by
+`/home/claude/tools/pool/model/prep.py`, which drops everything above −0.035). The engine's cushion ends, jaws and pockets were
+measured off that model (`buildTable`; a ball whose centre is over a hole drops): bar-table pockets, a little more generous than WPA.
+Check with `/home/claude/tools/pool/fuzz/fuzz.ts` (no ball off the table) after any change.
 Still to do: Ahrefs check of names and slugs (in Chrome only, profiles Paul Ai / wojciech workspace; never the API), strategy guides.
 
 ## Hopsketch (Guess the Drawing, Nov 2026)

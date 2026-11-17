@@ -64,9 +64,9 @@ const CORNER_END = 1.1634; // where a long cushion's nose stops at a corner pock
 const CORNER_END_Y = 0.5308; // where a short cushion's nose stops at a corner pocket (y)
 const SIDE_END = 0.0843; // where a long cushion's nose stops at a side pocket (|x|)
 /** a cushion end, in the (+,+) corner's frame: nose end → rounded edge → jaw end at the rail */
-const LONG_JAW: [number, number][] = [[CORNER_END, HALF_W], [1.1738, 0.6393], [1.2041, 0.6718]];
-const SHORT_JAW: [number, number][] = [[HALF_L, CORNER_END_Y], [1.2744, 0.5409], [1.3067, 0.5704]];
-const SIDE_JAW: [number, number][] = [[SIDE_END, HALF_W], [0.0758, 0.641], [0.0673, 0.6712]];
+export const LONG_JAW: [number, number][] = [[CORNER_END, HALF_W], [1.1738, 0.6393], [1.2041, 0.6718]];
+export const SHORT_JAW: [number, number][] = [[HALF_L, CORNER_END_Y], [1.2744, 0.5409], [1.3067, 0.5704]];
+export const SIDE_JAW: [number, number][] = [[SIDE_END, HALF_W], [0.0758, 0.641], [0.0673, 0.6712]];
 
 function seg(ax: number, ay: number, bx: number, by: number, into: Vec): Seg {
   // the normal points into the playing area (towards `into`)

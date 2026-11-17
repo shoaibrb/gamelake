@@ -12,7 +12,7 @@ import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 import ClipperLib from "clipper-lib";
-import { R, HALF_L, HALF_W, TABLE, FOOT_X, type Ball } from "./engine";
+import { R, HALF_L, HALF_W, TABLE, FOOT_X, LONG_JAW, SHORT_JAW, SIDE_JAW, type Ball } from "./engine";
 
 const A = "/pool/";
 const RAIL_H = 0.044; // rail top above the cloth
@@ -21,6 +21,12 @@ const CUSH_D = 0.05; // cushion depth from nose to rail
 const RAIL_W = 0.15; // from the cushion nose to the outside of the rail
 const APRON = 0.2; // apron depth below the rail
 const FLOOR = -0.78;
+/** the drawn table top: cushion depth (matches the engine's jaws), rail width from the nose, corner radius, heights */
+const TOP_CUSH = 0.0368;
+const TOP_RAIL = 0.21;
+const TOP_CORNER = 0.1;
+const TOP_NOSE = 0.04;
+const TOP_RAIL_H = 0.05;
 
 export const BALL_COLORS: Record<number, string> = {
   0: "#f6f1e3",
@@ -53,7 +59,8 @@ function pbr(name: string, repeat: number, opts: Partial<THREE.MeshPhysicalMater
   return new THREE.MeshPhysicalMaterial({
     map: base ? tex(`${A}${name}_base.webp`, true, repeat) : null,
     normalMap: tex(`${A}${name}_normal.webp`, false, repeat),
-    roughnessMap: tex(`${A}${name}_rough.webp`, false, repeat),
+    // the cue's linen wrap has no roughness scan: its flat roughness is set by the caller
+    roughnessMap: name === "wrap" ? null : tex(`${A}${name}_rough.webp`, false, repeat),
     ...opts,
   });
 }
@@ -383,9 +390,38 @@ export class PoolScene {
 
   /** the table model's wood/trim material and its three base colours, one per skin (loaded when first worn) */
   private bodyModel: THREE.MeshPhysicalMaterial | null = null;
+  /** the model's rails and apron (Poly Haven veneer per skin, tiled in metres) and its corner caps and trim (metal per skin) */
+  private woodModel: THREE.MeshPhysicalMaterial | null = null;
+  private trimModel: THREE.MeshPhysicalMaterial | null = null;
+  /** the drawn rails: grain along the long rails, and turned for the short ones */
+  private railTops: THREE.MeshPhysicalMaterial[] = [];
+  private veneers = new Map<string, { map: THREE.Texture; normalMap: THREE.Texture; roughnessMap: THREE.Texture }>();
   private skinMaps = new Map<TableSkin, THREE.Texture>();
   /** cushion nose to the outside of the frame, for fitting the top view */
   private frameW = RAIL_W;
+
+  private veneer(name: string, turned = false) {
+    const key = name + (turned ? "|t" : "");
+    let v = this.veneers.get(key);
+    if (!v) {
+      // UVs are metres along each rail: one tile covers 0.6 m of rail; `turned` runs the grain across (the short rails)
+      const r = 1 / 0.6;
+      const t = (url: string, srgb: boolean) => {
+        const x = tex(url, srgb, r);
+        if (turned) x.rotation = Math.PI / 2;
+        return x;
+      };
+      v = { map: t(`${A}${name}_base.webp`, true), normalMap: t(`${A}${name}_normal.webp`, false), roughnessMap: t(`${A}${name}_rough.webp`, false) };
+      this.veneers.set(key, v);
+    }
+    return v;
+  }
+
+  private static MODEL_LOOK: Record<TableSkin, { wood: string; tint: number; rough: number; trim: number; trimRough: number }> = {
+    walnut: { wood: "rail_walnut", tint: 0xffffff, rough: 0.5, trim: 0x9a6c26, trimRough: 0.68 },
+    tournament: { wood: "rail_ebony", tint: 0xb0b0b0, rough: 0.5, trim: 0x8d959e, trimRough: 0.6 },
+    navy: { wood: "rail_navy", tint: 0xffffff, rough: 0.45, trim: 0xa67a2c, trimRough: 0.68 },
+  };
 
   private skinMap(k: TableSkin): THREE.Texture {
     let t = this.skinMaps.get(k);
@@ -416,8 +452,10 @@ export class PoolScene {
     this.clothMat = new THREE.MeshPhysicalMaterial({
       map: clothMap,
       roughness: 1,
-      normalMap: tex(`${A}cloth_normal.webp`, false, 22),
-      normalScale: new THREE.Vector2(0.3, 0.3),
+      // Poly Haven velour: a fine nap under the cloth's own colour (UVs are metres: one tile every 25 cm)
+      normalMap: tex(`${A}felt_normal.webp`, false, 4),
+      normalScale: new THREE.Vector2(0.55, 0.55),
+      roughnessMap: tex(`${A}felt_rough.webp`, false, 4),
       sheen: 0.35,
       sheenRoughness: 0.8,
       sheenColor: new THREE.Color(CLOTH[cloth]).lerp(new THREE.Color(0xffffff), 0.15),
@@ -426,8 +464,11 @@ export class PoolScene {
     this.cushMat = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(CLOTH[cloth]).multiplyScalar(0.85),
       roughness: 1,
+      // the same velour as the bed: its nap as a light/dark pattern under the cloth colour
+      map: tex(`${A}felt_base.webp`, true, 4),
       normalMap: this.clothMat.normalMap,
-      normalScale: new THREE.Vector2(0.3, 0.3),
+      roughnessMap: this.clothMat.roughnessMap,
+      normalScale: new THREE.Vector2(0.55, 0.55),
       sheen: 0.4,
       sheenRoughness: 0.8,
       sheenColor: new THREE.Color(CLOTH[cloth]).lerp(new THREE.Color(0xffffff), 0.2),
@@ -455,40 +496,151 @@ export class PoolScene {
       envMapIntensity: 0.5,
     });
     this.bodyModel = body;
+    // lacquered veneer: the scan's grain, a deep clear coat on top
+    const wood = new THREE.MeshPhysicalMaterial({ clearcoat: 0.3, clearcoatRoughness: 0.35, envMapIntensity: 0.35, normalScale: new THREE.Vector2(0.5, 0.5) });
+    this.woodModel = wood;
+    const trim = new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.5, envMapIntensity: 0.55 });
+    this.trimModel = trim;
     const ld = new GLTFLoader();
     ld.setMeshoptDecoder(MeshoptDecoder);
     ld.load(
       `${A}table.glb`,
       (g) => {
         if (this.disposed) return;
+        // the bought model is only the cabinet and legs under the table: everything you play on is drawn by preciseTop()
+        const drop: THREE.Object3D[] = [];
         g.scene.traverse((o) => {
           const m = o as THREE.Mesh;
           if (!m.isMesh) return;
-          if (m.name.startsWith("bed")) {
-            m.material = this.clothMat;
-            m.receiveShadow = true;
-          } else if (m.name.startsWith("pit")) {
-            // inside the pocket: one dark hole, never a lit grey cup
-            m.material = new THREE.MeshBasicMaterial({ color: 0x030303 });
-          } else if (m.name.startsWith("cushion") || m.name.startsWith("lip")) {
-            m.material = this.cushMat;
-            m.receiveShadow = true;
-          } else {
-            m.material = body;
-            m.castShadow = true;
-            m.receiveShadow = true;
+          if (m.name.startsWith("wood")) m.material = wood;
+          else if (m.name.startsWith("trim")) m.material = trim;
+          else if (m.name.startsWith("body")) m.material = body;
+          else {
+            drop.push(m);
+            return;
           }
+          m.castShadow = true;
+          m.receiveShadow = true;
         });
+        for (const m of drop) m.removeFromParent();
         s.add(g.scene);
-        this.frameW = 0.25;
-        this.setSkin(this.skin);
-        if (this.mode === "top") this.setCamera("top");
       },
       undefined,
-      () => {
-        if (!this.disposed) this.table(cloth);
-      },
+      () => {},
     );
+    this.preciseTop();
+    this.frameW = TOP_RAIL;
+    this.setSkin(this.skin);
+  }
+
+  /**
+   * The playing table, drawn to the engine's own numbers so it is exactly symmetric and every cushion sits where the ball
+   * bounces: the bed with the pocket holes, six cushions (nose lines and jaws from engine.ts), rounded rails with mitred
+   * veneer, a metal rim round each pocket, black pocket liners and pearl diamonds. Bevels bulge out by their size, so every
+   * bevelled outline is drawn that much smaller first and the finished edge lands exactly on the line.
+   */
+  private preciseTop() {
+    const s = this.scene;
+    const CD = TOP_CUSH; // cushion depth, nose to rail
+    const ix = HALF_L + CD;
+    const iy = HALF_W + CD;
+    const rx = HALF_L + TOP_RAIL;
+    const ry = HALF_W + TOP_RAIL;
+    const holeR = (p: (typeof TABLE.pockets)[number]) => (p.side ? 0.075 : 0.078);
+    const holes = TABLE.pockets.map((p) => circle(p.x, p.y, holeR(p), 72));
+    const offset = (polys: Poly[], d: number): Poly[] => {
+      const co = new ClipperLib.ClipperOffset(2, 0.25 * S);
+      co.AddPaths(polys, ClipperLib.JoinType.jtRound, ClipperLib.EndType.etClosedPolygon);
+      const out = new ClipperLib.Paths();
+      co.Execute(out, d * S);
+      return out;
+    };
+    const slab = (polys: Poly[], top: number, depth: number, bevel: number, curve = 64) => {
+      const g = new THREE.ExtrudeGeometry(shapes(bevel ? offset(polys, -bevel) : polys), {
+        depth: Math.max(0.001, depth - 2 * bevel),
+        bevelEnabled: bevel > 0,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: 5,
+        curveSegments: curve,
+      });
+      g.rotateX(Math.PI / 2);
+      g.translate(0, top - bevel, 0);
+      g.computeVertexNormals();
+      return g;
+    };
+
+    // the bed, holes the size of the drop
+    const bed = clip([toP([[-ix, -iy], [ix, -iy], [ix, iy], [-ix, iy]])], TABLE.pockets.map((p) => circle(p.x, p.y, holeR(p) - 0.006, 72)), ClipperLib.ClipType.ctDifference);
+    const bedMesh = new THREE.Mesh(flat(new THREE.ShapeGeometry(shapes(bed), 24), 0), this.clothMat);
+    bedMesh.receiveShadow = true;
+    s.add(bedMesh);
+
+    // cushions: nose line + both jaws, out to the rail; the part inside a pocket's hole is cut away
+    const quads: [number, number][] = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+    const cush: Poly[] = [];
+    const m = (pts: [number, number][], sx: number, sy: number): [number, number][] => pts.map(([x, y]) => [x * sx, y * sy]);
+    for (const [sx, sy] of quads) {
+      // a long cushion half: from the side pocket's jaw to the corner pocket's jaw
+      const side = [...SIDE_JAW].reverse();
+      const long: [number, number][] = [[side[0][0], iy], ...side, ...LONG_JAW, [LONG_JAW[LONG_JAW.length - 1][0], iy]];
+      cush.push(toP(m(long, sx, sy)));
+    }
+    for (const sx of [1, -1]) {
+      const end: [number, number][] = [[ix, -SHORT_JAW[2][1]], [SHORT_JAW[1][0], -SHORT_JAW[1][1]], [HALF_L, -SHORT_JAW[0][1]], ...SHORT_JAW, [ix, SHORT_JAW[2][1]]];
+      cush.push(toP(m(end, sx, 1)));
+    }
+    const cushCut = clip(cush, holes, ClipperLib.ClipType.ctDifference);
+    const cushMesh = new THREE.Mesh(slab(cushCut, TOP_NOSE, TOP_NOSE, 0.004, 24), this.cushMat);
+    cushMesh.receiveShadow = true;
+    s.add(cushMesh);
+
+    // rails: rounded outside, cushion line and pocket holes inside; four mitred pieces so the grain runs along each rail
+    const outer = roundRect(rx, ry, TOP_CORNER, 24);
+    const inner = clip([toP([[-ix, -iy], [ix, -iy], [ix, iy], [-ix, iy]])], holes, ClipperLib.ClipType.ctUnion);
+    const rail = clip([outer], inner, ClipperLib.ClipType.ctDifference);
+    const K = 3;
+    const wedges: [Poly, number][] = [
+      [toP([[0, 0], [rx * K, ry * K], [-rx * K, ry * K]]), 0],
+      [toP([[0, 0], [-rx * K, -ry * K], [rx * K, -ry * K]]), 0],
+      [toP([[0, 0], [rx * K, -ry * K], [rx * K, ry * K]]), 1],
+      [toP([[0, 0], [-rx * K, ry * K], [-rx * K, -ry * K]]), 1],
+    ];
+    const along = [new THREE.MeshPhysicalMaterial(), new THREE.MeshPhysicalMaterial()];
+    this.railTops = along;
+    for (const [w, k] of wedges) {
+      const piece = clip(rail, [w], ClipperLib.ClipType.ctIntersection);
+      const mesh = new THREE.Mesh(slab(piece, TOP_RAIL_H, TOP_RAIL_H + 0.07, 0.008, 48), along[k]);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      s.add(mesh);
+    }
+
+    // pockets: a clean round hole in the wood, black all the way down (no rim: Shoaib, 17 Nov)
+    for (const p of TABLE.pockets) {
+      const r = holeR(p);
+      const liner = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.92, TOP_RAIL_H + 0.12, 72, 1, true), new THREE.MeshBasicMaterial({ color: 0x030303, side: THREE.DoubleSide }));
+      liner.position.set(p.x, (TOP_RAIL_H - 0.12) / 2, p.y);
+      s.add(liner);
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(r, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x020202 }));
+      floor.position.set(p.x, -0.11, p.y);
+      s.add(floor);
+    }
+
+    // mother-of-pearl diamonds in the middle of each rail
+    const pearl = new THREE.MeshPhysicalMaterial({ color: 0xf4efe6, roughness: 0.25, iridescence: 1, iridescenceIOR: 1.6, clearcoat: 1 });
+    this.sightMat = pearl;
+    const dia = new THREE.Shape([new THREE.Vector2(0, 0.013), new THREE.Vector2(0.007, 0), new THREE.Vector2(0, -0.013), new THREE.Vector2(-0.007, 0)]);
+    const geo = flat(new THREE.ShapeGeometry(dia), TOP_RAIL_H + 0.0006);
+    const mid = (TOP_RAIL + CD) / 2;
+    const put = (x: number, z: number, rot: number) => {
+      const d = new THREE.Mesh(geo, pearl);
+      d.position.set(x, 0, z);
+      d.rotation.y = rot;
+      s.add(d);
+    };
+    for (const k of [1, 2, 3, 5, 6, 7]) for (const sz of [-1, 1]) put(-HALF_L + (k * HALF_L * 2) / 8, sz * (HALF_W + mid), Math.PI / 2);
+    for (const k of [1, 2, 3]) for (const sx of [-1, 1]) put(sx * (HALF_L + mid), -HALF_W + (k * HALF_W * 2) / 4, 0);
   }
 
   private table(cloth: ClothColor) {
@@ -947,6 +1099,29 @@ export class PoolScene {
     if (this.bodyModel) {
       this.bodyModel.map = this.skinMap(k);
       this.bodyModel.needsUpdate = true;
+    }
+    if (this.woodModel && this.trimModel) {
+      const look = PoolScene.MODEL_LOOK[k];
+      Object.assign(this.woodModel, this.veneer(look.wood));
+      this.woodModel.color.setHex(look.tint);
+      this.woodModel.roughness = look.rough;
+      this.woodModel.needsUpdate = true;
+      this.railTops.forEach((m, i) => {
+        const v = this.veneer(look.wood, i === 1);
+        m.map = v.map;
+        m.normalMap = v.normalMap;
+        m.roughnessMap = v.roughnessMap;
+        m.normalScale.set(0.4, 0.4);
+        m.color.setHex(look.tint);
+        m.roughness = look.rough;
+        // French polish: a deep, near-mirror clear coat over the veneer
+        m.clearcoat = 0.85;
+        m.clearcoatRoughness = 0.12;
+        m.envMapIntensity = 0.5;
+        m.needsUpdate = true;
+      });
+      this.trimModel.color.setHex(look.trim);
+      this.trimModel.roughness = look.trimRough;
     }
     if (!this.railMats.length) return;
     const [mx, my] = this.railMats;
