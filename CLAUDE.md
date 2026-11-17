@@ -823,7 +823,13 @@ automatic side is strict:
   cron runs `cleanChat`. The privacy page and terms have a chat section in all 11 languages (written by `/home/claude/tools/chat/legal.py`).
 - Protocol: `{t:"chat",text}`, `{t:"report",seat,reason}` → `{t:"chat",m}`, `{t:"chatlog",items}` on sitting down, `{t:"chatnote",n}`
   to the sender only; the seat's gate is `view.chat` (`ChatGate`, stored on the Player). The table keeps the last 30 lines in its state.
-- UI `TableChat.tsx` (lazy, inside `OnlineBar`, strings `chatStrings.ts`): lines, tap a name to hide their lines (your screen only) or
+- Layout (Shoaib, 18 Nov 2026: "quick chat doesn't need to be a row"): under the seats ONE row, `.actions` in OnlineBar: a smiley
+  button (`EmotePicker`) that opens the quick emotes as a small grid over the game (every online table), the Chat button with an
+  unread badge (private tables), Leave. Chat opens as a panel over the game's right corner on a computer and a bottom sheet on a
+  phone (≤640 px, swipe down / scrim / Escape close), so the page never grows; talk games (`docks`: friendsOnly + Hopsketch, Two
+  Truths) on screens ≥1100 px dock it open in GameView's side column above Trending (`#gl-chat-dock`, sticky; full screen falls back
+  to the panel). While shut, a new line pops up over the button for 3.5 s (`toast`).
+- UI `TableChat.tsx` (lazy, inside `OnlineBar`, strings `chatStrings.ts`): lines as bubbles, tap a name to hide their lines (your screen only) or
   report; guests get Sign up (SignUpSheet; same account → `table.rejoin()` with `fresh=1` so the 30 s session cache is skipped; a
   login to another account waits for the next table), new accounts see n/3, muted players see until/why and can appeal once
   (POST `/api/chat/appeal`). Games without OnlineBar (Rooftop Scramble) have no typed chat.

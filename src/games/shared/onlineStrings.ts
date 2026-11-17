@@ -43,6 +43,8 @@ export type OnlineStrings = {
   rematchWaiting: (name: string) => string;
   wantsRematch: (name: string) => string;
   leave: string;
+  /** The one button that opens the quick emotes. */
+  quickChat: string;
   tableFull: string;
   tableGone: string;
   /** The same account typed its own table's code on another device. */
@@ -194,6 +196,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `Waiting for ${n}…`,
     wantsRematch: (n) => `${n} wants a rematch!`,
     leave: "Leave table",
+    quickChat: "Quick chat",
     tableFull: "That table is already full.",
     tableGone: "That table has closed.",
     selfJoin: "You can't play with yourself! This code is for your friend: you're already at this table on another device.",
@@ -323,6 +326,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `Esperando a ${n}…`,
     wantsRematch: (n) => `¡${n} quiere la revancha!`,
     leave: "Salir de la mesa",
+    quickChat: "Chat rápido",
     tableFull: "Esa mesa ya está completa.",
     tableGone: "Esa mesa ya se cerró.",
     selfJoin: "¡No puedes jugar contra ti mismo! Este código es para tu amigo: ya estás en esta mesa en otro dispositivo.",
@@ -452,6 +456,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `Esperando ${n}…`,
     wantsRematch: (n) => `${n} quer revanche!`,
     leave: "Sair da mesa",
+    quickChat: "Chat rápido",
     tableFull: "Essa mesa já está cheia.",
     tableGone: "Essa mesa já fechou.",
     selfJoin: "Você não pode jogar contra você mesmo! Este código é para o seu amigo: você já está nesta mesa em outro aparelho.",
@@ -581,6 +586,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `${n} bekleniyor…`,
     wantsRematch: (n) => `${n} rövanş istiyor!`,
     leave: "Masadan ayrıl",
+    quickChat: "Hızlı sohbet",
     tableFull: "O masa zaten dolu.",
     tableGone: "O masa kapandı.",
     selfJoin: "Kendinle oynayamazsın! Bu kod arkadaşın için: bu masada zaten başka bir cihazda oturuyorsun.",
@@ -710,6 +716,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `En attente de ${n}…`,
     wantsRematch: (n) => `${n} veut une revanche !`,
     leave: "Quitter la table",
+    quickChat: "Messages rapides",
     tableFull: "Cette table est déjà complète.",
     tableGone: "Cette table est fermée.",
     selfJoin: "Vous ne pouvez pas jouer contre vous-même ! Ce code est pour votre ami : vous êtes déjà à cette table sur un autre appareil.",
@@ -839,6 +846,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `Warte auf ${n}…`,
     wantsRematch: (n) => `${n} will eine Revanche!`,
     leave: "Tisch verlassen",
+    quickChat: "Schnellchat",
     tableFull: "Dieser Tisch ist schon voll.",
     tableGone: "Dieser Tisch ist geschlossen.",
     selfJoin: "Du kannst nicht gegen dich selbst spielen! Dieser Code ist für deinen Freund: Du sitzt schon auf einem anderen Gerät an diesem Tisch.",
@@ -968,6 +976,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `Aspetto ${n}…`,
     wantsRematch: (n) => `${n} vuole la rivincita!`,
     leave: "Lascia il tavolo",
+    quickChat: "Chat rapida",
     tableFull: "Questo tavolo è già pieno.",
     tableGone: "Questo tavolo è stato chiuso.",
     selfJoin: "Non puoi giocare contro te stesso! Questo codice è per il tuo amico: sei già a questo tavolo su un altro dispositivo.",
@@ -1097,6 +1106,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `Czekamy na: ${n}…`,
     wantsRematch: (n) => `${n} chce rewanż!`,
     leave: "Opuść stół",
+    quickChat: "Szybki czat",
     tableFull: "Ten stół jest już pełny.",
     tableGone: "Ten stół został zamknięty.",
     selfJoin: "Nie możesz grać sam ze sobą! Ten kod jest dla znajomego: siedzisz już przy tym stole na innym urządzeniu.",
@@ -1226,6 +1236,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `Wachten op ${n}…`,
     wantsRematch: (n) => `${n} wil revanche!`,
     leave: "Tafel verlaten",
+    quickChat: "Snelle chat",
     tableFull: "Die tafel zit al vol.",
     tableGone: "Die tafel is gesloten.",
     selfJoin: "Je kunt niet tegen jezelf spelen! Deze code is voor je vriend: je zit al aan deze tafel op een ander apparaat.",
@@ -1355,6 +1366,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `Väntar på ${n}…`,
     wantsRematch: (n) => `${n} vill ha revansch!`,
     leave: "Lämna bordet",
+    quickChat: "Snabbchatt",
     tableFull: "Det bordet är redan fullt.",
     tableGone: "Det bordet har stängts.",
     selfJoin: "Du kan inte spela mot dig själv! Koden är till din vän: du sitter redan vid det här bordet på en annan enhet.",
@@ -1484,6 +1496,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     rematchWaiting: (n) => `${n}を待っています…`,
     wantsRematch: (n) => `${n}がもう一度遊びたいそうです！`,
     leave: "退出",
+    quickChat: "クイックチャット",
     tableFull: "そのテーブルはすでに満席です。",
     tableGone: "そのテーブルは終了しました。",
     selfJoin: "ひとり二役はできません！このコードは友だち用です。すでに別の端末でこのテーブルに参加しています。",

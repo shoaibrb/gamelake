@@ -1028,6 +1028,14 @@ span.navIcon {
   color: var(--ink-muted);
   line-height: 1.55;
 }
+.chatDock:empty {
+  display: none;
+}
+.chatDock {
+  position: sticky;
+  top: 16px;
+  z-index: 2;
+}
 .aside {
   flex: 1 1 300px;
   display: flex;

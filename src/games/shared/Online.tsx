@@ -784,29 +784,72 @@ export function OnlineBar({
           )}
         </div>
       )}
-      <div className={o.emotes} role="group" aria-label="Emotes">
-        {t.emotes.map((e, i) => {
-          // the last few unlock with levels (Me → Rewards); the table checks the level too
-          const need = EMOTE_LEVELS[i] ?? 0;
-          const locked = (v.seats[v.you]?.level ?? 1) < need;
-          return (
-            <button
-              key={i}
-              type="button"
-              className={`${o.emote} ${locked ? o.emoteLocked : ""}`}
-              disabled={locked}
-              title={locked ? rewardsStrings[locale].level(need) : undefined}
-              onClick={() => table.send({ t: "emote", id: i })}
-            >
-              {locked ? `🔒 ${e.split(" ")[0]} · ${need}` : e}
-            </button>
-          );
-        })}
+      {/* one row: the quick emotes behind one button, typed chat (private tables), Leave (Shoaib, 18 Nov 2026: no rows) */}
+      <div className={o.actions}>
+        <EmotePicker table={table} locale={locale} />
+        {v.chat && <TableChat table={table} locale={locale} colors={colors} />}
+        <button type="button" className={o.leave} onClick={table.leave}>
+          {t.leave}
+        </button>
       </div>
-      {v.chat && <TableChat table={table} locale={locale} colors={colors} />}
-      <button type="button" className={o.leave} onClick={table.leave}>
-        {t.leave}
+    </div>
+  );
+}
+
+/** The quick emotes: one smiley button that opens them as a small grid over the game (like chess.com). */
+function EmotePicker({ table, locale }: { table: TableApi; locale: Locale }) {
+  const t = onlineStrings[locale];
+  const v = table.view;
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e: PointerEvent) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", off);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("pointerdown", off);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open]);
+  if (!v) return null;
+  const level = v.seats[v.you]?.level ?? 1;
+  return (
+    <div className={o.emoteBox} ref={box}>
+      <button type="button" className={o.roundBtn} aria-label={t.quickChat} title={t.quickChat} aria-expanded={open} onClick={() => setOpen((x) => !x)}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" />
+          <path d="M9 9.5h.01M15 9.5h.01" />
+        </svg>
       </button>
+      {open && (
+        <div className={o.emoteGrid} role="group" aria-label={t.quickChat}>
+          {t.emotes.map((e, i) => {
+            // the last few unlock with levels (Me → Rewards); the table checks the level too
+            const need = EMOTE_LEVELS[i] ?? 0;
+            const locked = level < need;
+            return (
+              <button
+                key={i}
+                type="button"
+                className={`${o.emote} ${locked ? o.emoteLocked : ""}`}
+                disabled={locked}
+                title={locked ? rewardsStrings[locale].level(need) : undefined}
+                onClick={() => {
+                  table.send({ t: "emote", id: i });
+                  setOpen(false);
+                }}
+              >
+                {locked ? `🔒 ${e.split(" ")[0]} · ${need}` : e}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

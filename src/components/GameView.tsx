@@ -151,7 +151,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
   return (
     <SiteShell locale={locale} alternates={alternates} compact>
       <main className={s.main}>
-        <div className={s.gameLayout}>
+        <div className={s.gameLayout} data-game-layout>
           <div className={s.gameMain}>
             <Link href={localePath(locale)} className={s.back}>
               <svg
@@ -307,6 +307,8 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             />
           </div>
           <aside className={s.aside} aria-label={t.trending}>
+            {/* talk games dock their table chat here, above Trending, on wide screens (TableChat) */}
+            <div id="gl-chat-dock" className={s.chatDock} />
             <h2 className={s.sectionTitle} style={{ fontSize: 22 }}>
               {t.trending}
             </h2>

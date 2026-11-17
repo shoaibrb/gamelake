@@ -1,27 +1,81 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
+import { useSwipeDown } from "@/lib/useSwipeDown";
 import type { Locale } from "@/lib/i18n";
 import { getAccount, api } from "@/lib/account";
 import { SignUpSheet } from "@/components/SignUpSheet";
 import { chatStrings, muteReason } from "./chatStrings";
-import { CHAT_MAX, type ChatNote } from "./tableProtocol";
+import { CHAT_MAX, metaOf, type ChatNote, type TableGame } from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import c from "./tableChat.module.css";
 
 const REASONS = ["rude", "sexual", "personal", "spam", "other"] as const;
 /** A mute this long is a ban (lifted only by a moderator). */
 const BAN_S = 50 * 365 * 86400;
+/** Games where talking is the game: on a wide screen their chat docks open beside the game, above Trending. */
+const TALK_GAMES = new Set<string>(["hopsketch", "twotruths"]);
+const docks = (g: TableGame) => TALK_GAMES.has(g) || !!metaOf(g).friendsOnly;
+
+/** The page's dock (GameView's side column) when it sits beside the game and the page isn't in full screen. */
+function useDock(on: boolean): HTMLElement | null {
+  const [el, setEl] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!on) return;
+    const check = () => {
+      const d = document.getElementById("gl-chat-dock");
+      const main = d?.closest("[data-game-layout]")?.firstElementChild as HTMLElement | null;
+      // measure the side column itself: the dock is display:none while it's empty
+      const col = d?.parentElement;
+      const beside = !!col && !!main && col.getBoundingClientRect().left >= main.getBoundingClientRect().right;
+      setEl(beside && !document.documentElement.classList.contains("gl-full") && window.innerWidth >= 1100 ? d : null);
+    };
+    check();
+    window.addEventListener("resize", check);
+    window.addEventListener("gl-relayout", check);
+    const mo = new MutationObserver(check);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => {
+      window.removeEventListener("resize", check);
+      window.removeEventListener("gl-relayout", check);
+      mo.disconnect();
+    };
+  }, [on]);
+  return on ? el : null;
+}
+
+/** A phone: the chat opens as a bottom sheet instead of a panel over the game's corner. */
+function usePhone(): boolean {
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(max-width: 640px)");
+    const f = () => setPhone(q.matches);
+    f();
+    q.addEventListener("change", f);
+    return () => q.removeEventListener("change", f);
+  }, []);
+  return phone;
+}
 
 /**
  * Typed chat at a private table (Shoaib, 18 Nov 2026): signed-up players with 3 online games may type; guests see a
  * sign-up prompt; quick-match tables never show this (emotes only). The table filters every line; anyone can hide
  * someone's lines on their own screen or report them (a copy of the chat goes to Admin › Moderation).
+ * Layout (Shoaib picked it, 18 Nov): one Chat button with an unread count beside the emote button; it opens a panel over
+ * the game's corner on a computer and a bottom sheet on a phone, so the page never grows. Talk games (`docks`) open it
+ * docked beside the game on wide screens. While it's shut, a new line pops up over the button for a few seconds.
  */
 export function TableChat({ table, locale, colors }: { table: TableApi; locale: Locale; colors: string[] }) {
   const t = chatStrings[locale];
   const v = table.view;
-  const [open, setOpen] = useState(true);
+  const dockGame = !!v && docks(v.game);
+  const dock = useDock(dockGame);
+  const phone = usePhone();
+  const [open, setOpen] = useState(false);
+  const [toast, setToast] = useState<{ id: number; name: string; text: string } | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  useSwipeDown(panel, () => setOpen(false), open && phone && !dock);
   const [text, setText] = useState("");
   const [hidden, setHidden] = useState<Set<number>>(() => new Set());
   const [menu, setMenu] = useState<number | null>(null);
@@ -33,14 +87,35 @@ export function TableChat({ table, locale, colors }: { table: TableApi; locale: 
   const [appeal, setAppeal] = useState("");
   const [appealMsg, setAppealMsg] = useState("");
   const [seen, setSeen] = useState(0);
+  const [closedDock, setClosedDock] = useState(false);
   const list = useRef<HTMLDivElement>(null);
   const items = table.chat;
+  /** Docked, the chat is open unless you shut it. */
+  const shown = dock ? !closedDock : open;
 
   useEffect(() => {
     const el = list.current;
-    if (el && open) el.scrollTop = el.scrollHeight;
-    if (open) setSeen(items.length);
-  }, [items.length, open]);
+    if (el && shown) el.scrollTop = el.scrollHeight;
+    if (shown) setSeen(items.length);
+  }, [items.length, shown]);
+
+  // a line from someone else while the chat is shut: show it over the button for a few seconds
+  const last = items[items.length - 1];
+  const you = v?.you;
+  useEffect(() => {
+    if (!last || shown || last.seat === you || Date.now() - last.at > 10_000) return;
+    setToast({ id: last.id, name: last.name, text: last.text });
+    const id = setTimeout(() => setToast(null), 3500);
+    return () => clearTimeout(id);
+  }, [last, shown, you]);
+
+  // a phone sheet: Escape closes, the page under it stays put
+  useEffect(() => {
+    if (!open || dock) return;
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, [open, dock]);
 
   // a note about your own message fades after a few seconds
   const note = table.chatNote;
@@ -160,18 +235,30 @@ export function TableChat({ table, locale, colors }: { table: TableApi; locale: 
 
   const n = note && note.n.k !== "muted" ? noteText(note.n) : null;
 
-  return (
-    <section className={c.box} aria-label={t.title}>
-      <button type="button" className={c.head} aria-expanded={open} onClick={() => setOpen((x) => !x)}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z" />
-        </svg>
+  const toggle = () => {
+    if (dock) setClosedDock((x) => !x);
+    else setOpen((x) => !x);
+    setToast(null);
+  };
+  const close = () => (dock ? setClosedDock(true) : setOpen(false));
+
+  /** Who else is at the table, for the panel's title line. */
+  const others = v.seats
+    .map((p, i) => (p && i !== v.you && !p.bot ? p.name : null))
+    .filter(Boolean)
+    .join(", ");
+  const box = (
+    <section ref={panel} className={`${c.panel} ${dock ? c.docked : ""}`} aria-label={t.title} role={dock ? undefined : "dialog"}>
+      {phone && !dock && <span className={c.grab} aria-hidden="true" />}
+      <div className={c.head}>
         <b>{t.title}</b>
-        {!open && unread > 0 && <span className={c.badge}>{unread}</span>}
-        <span className={c.toggle}>{open ? t.hide : t.show}</span>
-      </button>
-      {open && (
-        <>
+        <span className={c.who}>{others}</span>
+        <button type="button" className={c.x} aria-label={t.hide} onClick={close}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
           <div className={c.list} ref={list} role="log" aria-live="polite">
             {items.length === 0 && <p className={c.empty}>{t.empty}</p>}
             {items.map((m) => {
@@ -262,6 +349,32 @@ export function TableChat({ table, locale, colors }: { table: TableApi; locale: 
           )}
           {foot}
           <p className={c.rules}>{t.rules}</p>
+    </section>
+  );
+
+  return (
+    <>
+      <button type="button" className={`${c.btn} ${shown ? c.on : ""}`} aria-label={t.title} aria-expanded={shown} onClick={toggle}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z" />
+        </svg>
+        <span>{t.title}</span>
+        {!shown && unread > 0 && (
+          <span className={c.badge} aria-hidden="true">
+            {unread}
+          </span>
+        )}
+      </button>
+      {toast && !shown && (
+        <p key={toast.id} className={c.toast} role="status">
+          <b>{toast.name}</b> {hidden.has(items[items.length - 1]?.seat ?? -1) ? t.hidden : toast.text}
+        </p>
+      )}
+      {shown && dock && createPortal(box, dock)}
+      {shown && !dock && (
+        <>
+          {phone && <div className={c.scrim} onClick={() => setOpen(false)} aria-hidden="true" />}
+          {box}
         </>
       )}
       {signing && (
@@ -279,6 +392,6 @@ export function TableChat({ table, locale, colors }: { table: TableApi; locale: 
           }}
         />
       )}
-    </section>
+    </>
   );
 }
