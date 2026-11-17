@@ -455,7 +455,7 @@ const fr: GuideSet = {
     },
     duet: {
       intro:
-        "Rythme en Duo est un jeu de rythme gratuit à deux, dans ton navigateur. L'un joue la mélodie au keytar, l'autre la batterie, et les notes descendent deux pistes en rythme avec la musique. Les notes dorées de duo descendent les deux pistes en même temps : jouez-les ensemble pour remplir l'Harmonie et lancer le mode Duo, qui double les points. Douze morceaux originaux, de la valse au disco, trois difficultés et un groupe de tortues. Jouez sur un clavier, sur un téléphone avec trois touches chacun, ou en ligne sur deux téléphones avec un lien d'invitation.",
+        "Rythme en Duo est un jeu de rythme gratuit à deux, dans ton navigateur. L'un joue la mélodie au keytar, l'autre la batterie, et les notes descendent deux pistes en rythme avec la musique. Les notes dorées de duo descendent les deux pistes en même temps : jouez-les ensemble pour remplir l'Harmonie et lancer le mode Duo, qui double les points. 24 morceaux originaux, de la valse au disco, trois difficultés et un groupe de tortues. Jouez sur un clavier, sur un téléphone avec trois touches chacun, ou en ligne sur deux téléphones avec un lien d'invitation.",
       howTo: [
         "Le joueur 1 (rose, la mélodie) joue avec Q, S et D. Le joueur 2 (bleu, la batterie) joue avec J, K et L ou les flèches. Sur téléphone, chacun a trois touches en bas.",
         "Appuie sur la touche de la piste au moment où la note touche la ligne du bas. Parfait, Super et Bien rapportent des points ; une note qui passe est Raté.",

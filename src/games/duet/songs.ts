@@ -6,7 +6,7 @@
  * Deterministic: the same song is the same for everyone (online both devices build it themselves).
  */
 
-export type Style = "waltz" | "disco" | "synth" | "swing" | "lofi" | "pop" | "island" | "chip" | "bossa" | "funk" | "polka" | "ballad";
+export type Style = "waltz" | "disco" | "synth" | "swing" | "lofi" | "pop" | "island" | "chip" | "bossa" | "funk" | "polka" | "ballad" | "rock" | "reggae" | "tango" | "jingle";
 export type SongSpec = {
   id: string;
   style: Style;
@@ -37,6 +37,19 @@ export const SONGS: SongSpec[] = [
   { id: "funk", style: "funk", bpm: 108, root: 64, minor: true, prog: [0, 0, 3, 3], beats: 4, seed: 101, art: "🐚", col: "#ff7ad9" },
   { id: "ballad", style: "ballad", bpm: 76, root: 60, minor: false, prog: [0, 4, 5, 3], beats: 4, seed: 113, art: "✨", col: "#c9b8ff" },
   { id: "pop", style: "pop", bpm: 128, root: 60, minor: false, prog: [0, 4, 5, 3], beats: 4, seed: 127, art: "🎆", col: "#ff5f9a" },
+  // the second setlist (17 Nov 2026): four new styles, a Christmas song and a Valentine's waltz among them
+  { id: "rock", style: "rock", bpm: 132, root: 64, minor: true, prog: [0, 5, 2, 6], beats: 4, seed: 131, art: "🎸", col: "#ff5a4f" },
+  { id: "reggae", style: "reggae", bpm: 84, root: 67, minor: false, prog: [0, 3, 4, 3], beats: 4, seed: 137, art: "🌊", col: "#47d18c" },
+  { id: "tango", style: "tango", bpm: 118, root: 62, minor: true, prog: [0, 3, 4, 0, 5, 3, 4, 4], beats: 4, seed: 139, art: "🌹", col: "#e8364f" },
+  { id: "sleigh", style: "jingle", bpm: 150, root: 65, minor: false, prog: [0, 0, 3, 0, 4, 4, 0, 0], beats: 4, seed: 149, art: "🛷", col: "#4fd0ff" },
+  { id: "letter", style: "waltz", bpm: 120, root: 70, minor: false, prog: [0, 5, 3, 4, 0, 1, 4, 0], beats: 3, seed: 151, art: "💌", col: "#ff8fbb" },
+  { id: "rink", style: "disco", bpm: 124, root: 64, minor: false, prog: [0, 3, 5, 4], beats: 4, seed: 157, art: "🛼", col: "#c77dff" },
+  { id: "skyline", style: "synth", bpm: 112, root: 61, minor: true, prog: [0, 3, 5, 4], beats: 4, seed: 163, art: "🌃", col: "#5ce1ff" },
+  { id: "boss", style: "chip", bpm: 156, root: 69, minor: true, prog: [0, 0, 5, 4, 0, 0, 3, 4], beats: 4, seed: 167, art: "🐉", col: "#ffb347" },
+  { id: "cocoa", style: "swing", bpm: 132, root: 65, minor: false, prog: [0, 5, 1, 4, 2, 5, 1, 4], beats: 4, seed: 173, art: "☕", col: "#d9a066" },
+  { id: "study", style: "lofi", bpm: 78, root: 60, minor: false, prog: [3, 2, 1, 0], beats: 4, seed: 179, art: "📚", col: "#8ab4ff" },
+  { id: "groove", style: "funk", bpm: 104, root: 67, minor: true, prog: [0, 0, 5, 4], beats: 4, seed: 181, art: "🤖", col: "#ff6fd8" },
+  { id: "lastdance", style: "pop", bpm: 126, root: 69, minor: false, prog: [5, 3, 0, 4], beats: 4, seed: 191, art: "🌟", col: "#ffd36b" },
 ];
 
 export type Kind = "lead" | "bass" | "chord" | "pad" | "riser" | "kick" | "snare" | "hat" | "clap" | "tom" | "crash";
@@ -102,6 +115,10 @@ const DRUMS: Record<Style, { k: string; s: string; h: string }> = {
   funk: { k: "x.....x.x.......", s: "....x..x....x...", h: "x.xxx.x.x.xxx.x." },
   ballad: { k: "x.........x.....", s: "........x.......", h: "x...x...x...x..." },
   pop: { k: "x.......x.x.....", s: "....x.......x...", h: "x.x.x.x.x.x.x.x." },
+  rock: { k: "x.......x.x.....", s: "....x.......x...", h: "x.x.x.x.x.x.x.x." },
+  reggae: { k: "........x.......", s: "........x.......", h: "x.x.x.x.x.x.x.x." },
+  tango: { k: "x.....x.x.......", s: "............x...", h: "x...x...x...x..." },
+  jingle: { k: "x.......x.......", s: "....x.......x...", h: "x.x.x.x.x.x.x.x." },
 };
 /** The fill in a section's last bar before a chorus or bridge: the second half of the bar, S snare, 0/1/2 toms high/mid/low. */
 const FILL4 = "SS00112S";
@@ -121,6 +138,10 @@ const RHYTHMS: Record<Style, number[][]> = {
   funk: [[0, 3, 6, 10, 12, 14], [2, 6, 8, 11, 14], [0, 3, 4, 7, 10, 12], [0, 6, 8, 14]],
   ballad: [[0, 8, 12], [0, 6, 8], [4, 8, 12], [0, 12]],
   pop: [[0, 4, 6, 8, 12], [0, 2, 4, 8, 10, 12], [0, 6, 8, 12, 14], [2, 4, 8, 12]],
+  rock: [[0, 4, 8, 12], [0, 2, 4, 8, 10], [0, 6, 8, 12], [0, 4, 6, 10, 12]],
+  reggae: [[2, 6, 10, 14], [0, 4, 6, 10], [2, 4, 8, 12], [0, 6, 10]],
+  tango: [[0, 3, 6, 8, 12], [0, 4, 6, 8], [0, 3, 6, 10, 12, 14], [0, 8, 12]],
+  jingle: [[0, 2, 4, 8], [0, 2, 4, 6, 8, 12], [0, 4, 8, 12], [0, 2, 4, 8, 10, 12]],
 };
 /** Melody shapes, in scale steps from the phrase's home note: rises, falls, arches, waves and a call. */
 const SHAPES = [
@@ -188,10 +209,24 @@ export function songEvents(sp: SongSpec): { ev: Ev[]; bars: number; sections: { 
       ev.push({ b: bar * sp.beats, k: "chord", m: deg(sp, chord - 7), d: sp.beats, ch: triad.map((t) => deg(sp, t - 7)), v: vol });
       if (PADS.has(sp.style) || sec.name === "bridge" || sec.name === "intro") ev.push({ b: bar * sp.beats, k: "pad", m: deg(sp, chord - 7), d: sp.beats, ch: [chord, chord + 2, chord + 4].map((t) => deg(sp, t)), v: vol });
       const bassSteps =
-        sec.name === "bridge" ? [0, 8] : sp.style === "disco" || sp.style === "polka" ? [0, 4, 8, 12] : sp.style === "waltz" ? [0, 4, 8] : sp.style === "funk" ? [0, 3, 6, 10, 12] : sp.style === "bossa" ? [0, 6, 8, 14] : sp.style === "chip" ? [0, 2, 4, 6, 8, 10, 12, 14] : [0, 8, 10];
+        sec.name === "bridge"
+          ? [0, 8]
+          : sp.style === "disco" || sp.style === "polka" || sp.style === "jingle"
+            ? [0, 4, 8, 12]
+            : sp.style === "waltz"
+              ? [0, 4, 8]
+              : sp.style === "funk"
+                ? [0, 3, 6, 10, 12]
+                : sp.style === "bossa" || sp.style === "tango"
+                  ? [0, 6, 8, 14]
+                  : sp.style === "chip" || sp.style === "rock"
+                    ? [0, 2, 4, 6, 8, 10, 12, 14]
+                    : sp.style === "reggae"
+                      ? [0, 3, 6, 10]
+                      : [0, 8, 10];
       bassSteps.forEach((st, j) => {
         const oct = ((sp.style === "disco" || sp.style === "chip") && j % 2) || (sp.style === "polka" && j % 2) ? 12 : 0;
-        const fifth = (sp.style === "bossa" || sp.style === "polka") && j % 2 ? 4 : sp.style === "waltz" && j ? 2 + 2 * (j - 1) : 0;
+        const fifth = (sp.style === "bossa" || sp.style === "polka" || sp.style === "jingle" || sp.style === "tango") && j % 2 ? 4 : sp.style === "waltz" && j ? 2 + 2 * (j - 1) : 0;
         // a walk up to the next chord on the last beat of a phrase
         const walk = lastBar && j === bassSteps.length - 1 && sec.name !== "intro" ? 1 : 0;
         ev.push({ b: at(bar, st), k: "bass", m: deg(sp, chord + fifth + walk - 14) + oct, d: stepB * (sp.style === "waltz" || sec.name === "bridge" ? 4 : 3), v: vol });

@@ -372,7 +372,14 @@ per style (`LEAD`, `COMP` in audio.ts: FM music box / steel pan / piano / vibes,
 rhythms per style; pad; plucked bass; kit with click kick, toms, crash), keys/pad wide, hats right, echo on synth leads, `LEVEL` per style
 (measure with `/home/claude/tools/duet/levels.py`: every song ~0.11 RMS full song, peaks < 0.6). One filter per chord strike, never
 per note (a moving filter per note made rendering heavy). Phones: tiles and pads are taller (`Lay.tile` 0.13 s vs 0.085) and each
-player's tap area is their whole half of the screen, a lane a full sixth of the width. `songs.ts`: 12 original songs (`SONGS`: style, bpm, key, progression, seed) turned into
+player's tap area is their whole half of the screen, a lane a full sixth of the width. 24 songs since 17 Nov (second setlist with styles rock, reggae, tango, jingle = sleigh bells; a Christmas song `sleigh` and a
+Valentine's waltz `letter`; online song option 1–24, names come from `songNames`). Stages (`STAGES`, `STAGE_AT` in draw.ts): Night Club and
+Sunset Pier (opens at 20 ★; striped sun over the sea, string lights, palms, wooden pier), picked on the setlist card, saved as
+`gl-duet-stage`. Smoothness (17 Nov, Shoaib: "if there are input delays or lags the game loses its purpose"): everything still on
+stage (sky, washes, riser, highway glass, lanes, rails) is painted once per size into a cached layer (`staticLayer`) and copied each
+frame; phones keep the spotlights still in that layer and paint at ≤1.75×; a tap is judged and sounded on the device in under 1 ms, never
+over the network; online start times use the smallest server-clock gap seen in snapshots (`skewMin`). Check with
+`/home/claude/tools/duet/perf.py` (390×844 at 3×, CPU ×4: was ~96 ms a frame, now ~18). `songs.ts`: original songs (`SONGS`: style, bpm, key, progression, seed) turned into
 events (`songEvents`) and charts (`chartOf(sp, diff)`: melody lanes by pitch, drums kick/snare/hat → lanes 0/1/2, Easy no hats, Medium hats
 on the beat). `audio.ts` synthesizes the band (`playSong`, own master gain at the game's volume through `audioCtx()` from sfx.ts, so a song
 plays even with the site's music switched off: that is the game; `songTime` corrects for output latency). The players MAKE the music

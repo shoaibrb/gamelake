@@ -91,29 +91,13 @@ function poly(c: CanvasRenderingContext2D, pts: { x: number; y: number }[]) {
 
 /* ---------------------------------------------------------------- the stage */
 
-export function drawStage(c: CanvasRenderingContext2D, L: Lay, t: number, beat: number, dbl: boolean) {
-  const { w, h } = L;
-  const g = c.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, "#0e0820");
-  g.addColorStop(0.55, "#1d0d38");
-  g.addColorStop(1, "#0b0619");
-  c.fillStyle = g;
-  c.fillRect(0, 0, w, h);
-  // two soft washes, one per side, in the players' colours
-  for (const k of [0, 1]) {
-    const x = k ? w * 0.82 : w * 0.18;
-    const r = c.createRadialGradient(x, h * 0.9, 0, x, h * 0.9, Math.max(w, h) * 0.55);
-    r.addColorStop(0, k ? "rgba(79,176,255,0.16)" : "rgba(255,111,163,0.16)");
-    r.addColorStop(1, "rgba(0,0,0,0)");
-    c.fillStyle = r;
-    c.fillRect(0, 0, w, h);
-  }
-  // spotlight beams from the top, mirrored pairs swaying to the music
-  const pulse = 0.5 + 0.5 * Math.cos(beat * Math.PI * 2);
+/** Beams from the top, mirrored pairs; `t` sways them (still when t is null). */
+function beams(c: CanvasRenderingContext2D, w: number, h: number, t: number | null, beat: number, dbl: boolean) {
+  const pulse = t === null ? 0.5 : 0.5 + 0.5 * Math.cos(beat * Math.PI * 2);
   for (const k of [-1, 1]) {
     for (const [fx, ph] of [[0.5 - 0.06, 0], [0.5 - 0.3, 1.2]] as const) {
       const x0 = w / 2 + (fx - 0.5) * w * k;
-      const sway = Math.sin(t * 0.6 + ph) * 0.18 * k;
+      const sway = t === null ? 0 : Math.sin(t * 0.6 + ph) * 0.18 * k;
       c.save();
       c.translate(x0, -6);
       c.rotate(sway + 0.12 * k * (ph ? 1 : -0.3));
@@ -132,19 +116,220 @@ export function drawStage(c: CanvasRenderingContext2D, L: Lay, t: number, beat: 
       c.restore();
     }
   }
-  // the band's riser: a lit platform with a row of bulbs keeping the beat
+}
+
+/** Everything on stage that doesn't move: sky, washes, the riser, the highways' glass, lanes and rails. Painted once into
+ *  an image per size and copied every frame, so a phone fills the screen once a frame instead of a dozen times. */
+/** The stages: 0 the Night Club (spotlights), 1 the Sunset Pier (a striped sun over the sea, string lights, palms, a wooden pier). */
+export const STAGES = 2;
+/** Stars needed to open each stage. */
+export const STAGE_AT = [0, 20];
+
+function sunset(c: CanvasRenderingContext2D, L: Lay) {
+  const { w, h } = L;
+  const hz = L.narrow ? Math.max(L.band.y + 24, L.hw[0].top + 10) : h * 0.46;
+  const sky = c.createLinearGradient(0, 0, 0, hz);
+  sky.addColorStop(0, "#1c0b3f");
+  sky.addColorStop(0.45, "#6b1f6e");
+  sky.addColorStop(0.8, "#d8436f");
+  sky.addColorStop(1, "#ff9f5a");
+  c.fillStyle = sky;
+  c.fillRect(0, 0, w, hz);
+  // the sun, striped as it sinks
+  const r = Math.min(w, h) * (L.narrow ? 0.2 : 0.15);
+  const sx = w / 2;
+  const sg = c.createLinearGradient(0, hz - r, 0, hz);
+  sg.addColorStop(0, "#ffe27a");
+  sg.addColorStop(1, "#ff5f8f");
+  c.save();
+  c.beginPath();
+  c.rect(0, 0, w, hz);
+  c.clip();
+  c.fillStyle = sg;
+  c.beginPath();
+  c.arc(sx, hz, r, Math.PI, 0);
+  c.fill();
+  c.clip(); // the stripes stay inside the sun
+  c.fillStyle = "#e0507a";
+  for (let i = 0; i < 6; i++) {
+    const y = hz - r * 0.5 + i * r * 0.1;
+    c.fillRect(sx - r, y, r * 2, Math.max(1.5, r * 0.025 * (i + 1)));
+  }
+  c.restore();
+  // the sea, and the sun's path on it
+  const sea = c.createLinearGradient(0, hz, 0, h);
+  sea.addColorStop(0, "#5b2a7a");
+  sea.addColorStop(0.3, "#2a1150");
+  sea.addColorStop(1, "#0f0624");
+  c.fillStyle = sea;
+  c.fillRect(0, hz, w, h - hz);
+  c.fillStyle = "rgba(255,190,120,0.35)";
+  for (let i = 0; i < 9; i++) {
+    const y = hz + 6 + i * i * 3.2;
+    const half = r * (1 - i * 0.08) * (0.6 + 0.4 * ((i * 7) % 3) / 2);
+    c.fillRect(sx - half, y, half * 2, 2);
+  }
+  // palms at the edges
+  const palm = (x: number, base: number, size: number, flip: number) => {
+    c.save();
+    c.translate(x, base);
+    c.scale(flip, 1);
+    c.fillStyle = "#1a0a2e";
+    c.beginPath();
+    c.moveTo(-size * 0.04, 0);
+    c.quadraticCurveTo(size * 0.12, -size * 0.5, size * 0.05, -size);
+    c.lineTo(size * 0.09, -size);
+    c.quadraticCurveTo(size * 0.18, -size * 0.5, size * 0.04, 0);
+    c.fill();
+    for (const a of [-2.6, -2.1, -1.5, -0.9, -0.4]) {
+      c.beginPath();
+      c.moveTo(size * 0.07, -size);
+      c.quadraticCurveTo(size * 0.07 + Math.cos(a) * size * 0.3, -size + Math.sin(a) * size * 0.25 - size * 0.08, size * 0.07 + Math.cos(a) * size * 0.45, -size + Math.sin(a) * size * 0.1 + size * 0.12);
+      c.quadraticCurveTo(size * 0.07 + Math.cos(a) * size * 0.25, -size + Math.sin(a) * size * 0.2, size * 0.07, -size + 4);
+      c.fill();
+    }
+    c.restore();
+  };
+  const ps = L.narrow ? Math.min(h * 0.16, w * 0.32) : Math.min(h * 0.42, 320);
+  palm(w * 0.03, hz + ps * 0.12, ps, 1);
+  palm(w * 0.97, hz + ps * 0.12, ps * 0.9, -1);
+  // string lights across the top
+  c.strokeStyle = "rgba(40,20,60,0.9)";
+  c.lineWidth = 1.5;
+  c.beginPath();
+  const top = L.narrow ? L.hw[0].top - (L.hw[0].top - 0) * 0.86 : h * 0.06;
+  for (let i = 0; i <= 40; i++) {
+    const x = (i / 40) * w;
+    const y = top + Math.sin((i / 40) * Math.PI) * h * 0.05;
+    if (i) c.lineTo(x, y);
+    else c.moveTo(x, y);
+  }
+  c.stroke();
+  for (let i = 1; i < 16; i++) {
+    const x = (i / 16) * w;
+    const y = top + Math.sin((i / 16) * Math.PI) * h * 0.05 + 5;
+    const gl = c.createRadialGradient(x, y, 0, x, y, 12);
+    gl.addColorStop(0, "rgba(255,214,140,0.7)");
+    gl.addColorStop(1, "rgba(255,214,140,0)");
+    c.fillStyle = gl;
+    c.fillRect(x - 12, y - 12, 24, 24);
+    c.fillStyle = "#ffe6a8";
+    c.beginPath();
+    c.arc(x, y, 2.6, 0, Math.PI * 2);
+    c.fill();
+  }
+}
+
+function staticLayer(L: Lay, dpr: number, dbl: boolean, still: boolean, stage: number) {
+  const { w, h } = L;
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(w * dpr));
+  cv.height = Math.max(1, Math.round(h * dpr));
+  const c = cv.getContext("2d")!;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (stage === 1) sunset(c, L);
+  else {
+    const g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#0e0820");
+    g.addColorStop(0.55, "#1d0d38");
+    g.addColorStop(1, "#0b0619");
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+  }
+  // two soft washes, one per side, in the players' colours
+  for (const k of [0, 1]) {
+    const x = k ? w * 0.82 : w * 0.18;
+    const r = c.createRadialGradient(x, h * 0.9, 0, x, h * 0.9, Math.max(w, h) * 0.55);
+    r.addColorStop(0, k ? "rgba(79,176,255,0.16)" : "rgba(255,111,163,0.16)");
+    r.addColorStop(1, "rgba(0,0,0,0)");
+    c.fillStyle = r;
+    c.fillRect(0, 0, w, h);
+  }
+  if (still && stage === 0) beams(c, w, h, null, 0, dbl);
+  // the band's riser: a lit platform (its bulbs keep the beat, drawn each frame); on the pier, planks on posts
   const { x, y, s } = L.band;
   const rw = (L.narrow ? 130 : 150) * s;
   const rh = 12 * s;
+  if (stage === 1) {
+    c.fillStyle = "#3a2216";
+    for (const px of [-0.85, -0.3, 0.3, 0.85]) c.fillRect(x + px * rw - 4 * s, y + 6 * s, 8 * s, rh * 4);
+  }
   const rg = c.createLinearGradient(0, y, 0, y + rh * 2.4);
-  rg.addColorStop(0, "#4a2475");
-  rg.addColorStop(1, "#22103e");
+  rg.addColorStop(0, stage === 1 ? "#a8724a" : "#4a2475");
+  rg.addColorStop(1, stage === 1 ? "#5e3a24" : "#22103e");
   c.fillStyle = rg;
   c.beginPath();
   c.roundRect(x - rw, y + 2 * s, rw * 2, rh * 2.4, 6 * s);
   c.fill();
   c.fillStyle = "rgba(255,255,255,0.12)";
   c.fillRect(x - rw + 6 * s, y + 3 * s, rw * 2 - 12 * s, 2 * s);
+  if (stage === 1) {
+    c.fillStyle = "rgba(0,0,0,0.18)";
+    for (let i = 1; i < 8; i++) c.fillRect(x - rw + (i * rw * 2) / 8, y + 2 * s, 1.2, rh * 2.4);
+  }
+  const sp = c.createRadialGradient(x, y - 30 * s, 0, x, y - 30 * s, 170 * s);
+  sp.addColorStop(0, "rgba(255,240,210,0.18)");
+  sp.addColorStop(1, "rgba(255,240,210,0)");
+  c.fillStyle = sp;
+  c.fillRect(x - 180 * s, y - 210 * s, 360 * s, 240 * s);
+  // the highways' glass, lanes, dividers and rails (gold in Duet mode)
+  for (const k of [0, 1] as const) {
+    const hw = L.hw[k];
+    const col = k ? BLUE : PINK;
+    const rail = dbl ? GOLD : col.core;
+    const outline = [at(L, k, 0, 0), at(L, k, 3, 0), at(L, k, 3, 1.12), at(L, k, 0, 1.12)];
+    const gr = c.createLinearGradient(0, hw.top, 0, hw.hit);
+    gr.addColorStop(0, "rgba(12,6,28,0)");
+    gr.addColorStop(0.25, "rgba(12,6,28,0.72)");
+    gr.addColorStop(1, "rgba(12,6,28,0.9)");
+    c.fillStyle = gr;
+    poly(c, outline);
+    c.fill();
+    for (let lane = 0; lane < 3; lane++) {
+      const q = quad(L, k, lane, 0, 1.12, 0.02);
+      const lg = c.createLinearGradient(0, hw.top, 0, hw.hit);
+      lg.addColorStop(0, "rgba(255,255,255,0)");
+      lg.addColorStop(1, lane === 1 ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.025)");
+      c.fillStyle = lg;
+      poly(c, q);
+      c.fill();
+    }
+    for (let u = 0; u <= 3; u++) {
+      const a = at(L, k, u, 0);
+      const e = at(L, k, u, 1.12);
+      const edge = u === 0 || u === 3;
+      const lg = c.createLinearGradient(0, a.y, 0, e.y);
+      lg.addColorStop(0, "rgba(255,255,255,0)");
+      lg.addColorStop(1, edge ? rail : "rgba(255,255,255,0.18)");
+      c.strokeStyle = lg;
+      c.lineWidth = edge ? 3 : 1.2;
+      c.beginPath();
+      c.moveTo(a.x, a.y);
+      c.lineTo(e.x, e.y);
+      c.stroke();
+    }
+  }
+  return cv;
+}
+const layers = new Map<string, HTMLCanvasElement>();
+
+/** The stage under the notes. `sway`: swaying spotlights drawn live (desktop); phones keep them still in the cached layer. */
+export function drawStage(c: CanvasRenderingContext2D, L: Lay, t: number, beat: number, dbl: boolean, sway = true, stage = 0) {
+  const { w, h } = L;
+  const dpr = c.getTransform().a || 1;
+  const key = `${Math.round(w)}x${Math.round(h)}x${dpr}x${dbl ? 1 : 0}x${sway ? 1 : 0}x${L.hw[0].top}x${stage}`;
+  let layer = layers.get(key);
+  if (!layer) {
+    if (layers.size > 6) layers.clear();
+    layer = staticLayer(L, dpr, dbl, !sway, stage);
+    layers.set(key, layer);
+  }
+  c.drawImage(layer, 0, 0, w, h);
+  if (sway && stage === 0) beams(c, w, h, t, beat, dbl);
+  // the riser's bulbs keep the beat
+  const { x, y, s } = L.band;
+  const rw = (L.narrow ? 130 : 150) * s;
+  const rh = 12 * s;
   const bulbs = 9;
   for (let i = 0; i < bulbs; i++) {
     const on = (Math.floor(beat) + i) % 2 === 0;
@@ -153,11 +338,6 @@ export function drawStage(c: CanvasRenderingContext2D, L: Lay, t: number, beat: 
     c.arc(x - rw + 14 * s + (i * (rw * 2 - 28 * s)) / (bulbs - 1), y + 2 * s + rh * 1.6, 2.6 * s, 0, Math.PI * 2);
     c.fill();
   }
-  const sp = c.createRadialGradient(x, y - 30 * s, 0, x, y - 30 * s, 170 * s);
-  sp.addColorStop(0, "rgba(255,240,210,0.18)");
-  sp.addColorStop(1, "rgba(255,240,210,0)");
-  c.fillStyle = sp;
-  c.fillRect(x - 180 * s, y - 210 * s, 360 * s, 240 * s);
 }
 
 /* ---------------------------------------------------------------- the band */
@@ -396,21 +576,13 @@ export function drawHighways(c: CanvasRenderingContext2D, L: Lay, pl: Play, now:
     const g = L.hw[k];
     const col = k ? BLUE : PINK;
     const rail = dbl ? GOLD : col.core;
-    // the floor: dark glass fading in from the top
-    const outline = [at(L, k, 0, 0), at(L, k, 3, 0), at(L, k, 3, 1.12), at(L, k, 0, 1.12)];
-    const gr = c.createLinearGradient(0, g.top, 0, g.hit);
-    gr.addColorStop(0, "rgba(12,6,28,0)");
-    gr.addColorStop(0.25, "rgba(12,6,28,0.72)");
-    gr.addColorStop(1, "rgba(12,6,28,0.9)");
-    c.fillStyle = gr;
-    poly(c, outline);
-    c.fill();
-    // lanes: alternate a faint tint so three clear columns read at a glance
+    // a held lane glows (the glass, lanes and rails are in the stage's cached layer)
     for (let lane = 0; lane < 3; lane++) {
-      const q = quad(L, k, lane, 0, 1.12, 0.02);
-      const lg = c.createLinearGradient(0, g.top, 0, g.hit);
+      if (!held[k][lane]) continue;
+      const q = quad(L, k, lane, 0.45, 1.12, 0.02);
+      const lg = c.createLinearGradient(0, q[0].y, 0, g.hit);
       lg.addColorStop(0, "rgba(255,255,255,0)");
-      lg.addColorStop(1, held[k][lane] ? (k ? "rgba(79,176,255,0.28)" : "rgba(255,111,163,0.28)") : lane === 1 ? "rgba(255,255,255,0.05)" : "rgba(255,255,255,0.025)");
+      lg.addColorStop(1, k ? "rgba(79,176,255,0.28)" : "rgba(255,111,163,0.28)");
       c.fillStyle = lg;
       poly(c, q);
       c.fill();
@@ -430,21 +602,6 @@ export function drawHighways(c: CanvasRenderingContext2D, L: Lay, pl: Play, now:
       c.stroke();
     }
     c.globalAlpha = 1;
-    // lane dividers and the two neon rails
-    for (let u = 0; u <= 3; u++) {
-      const a = at(L, k, u, 0);
-      const e = at(L, k, u, 1.12);
-      const edge = u === 0 || u === 3;
-      const lg = c.createLinearGradient(0, a.y, 0, e.y);
-      lg.addColorStop(0, "rgba(255,255,255,0)");
-      lg.addColorStop(1, edge ? rail : "rgba(255,255,255,0.18)");
-      c.strokeStyle = lg;
-      c.lineWidth = edge ? 3 : 1.2;
-      c.beginPath();
-      c.moveTo(a.x, a.y);
-      c.lineTo(e.x, e.y);
-      c.stroke();
-    }
     // the hit bar and the pads: square tiles, outlined, lit while pressed
     const bl = at(L, k, 0, 1);
     const br = at(L, k, 3, 1);

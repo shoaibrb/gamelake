@@ -16,7 +16,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useVelvet, velvetCss, velvetTrackOf } from "../shared/velvet/Velvet";
 import { playSong, songTime, type Band } from "./audio";
 import { accuracy, grade, newPlay, press, remote, starsOf, tick, type Grade, type Judge, type Play, type Stats } from "./engine";
-import { BANDS, BLUE, drawBand, drawBandThumb, drawHighways, drawStage, GOLD, layout, PINK, setWords, type BandId, type Fx } from "./draw";
+import { BANDS, BLUE, drawBand, drawBandThumb, drawHighways, drawStage, GOLD, layout, PINK, setWords, STAGE_AT, type BandId, type Fx } from "./draw";
 import { DIFFS, J_CODE, J_OF, LIVE_HZ, type DuSnap } from "./live";
 import { chartOf, SONGS, type Diff } from "./songs";
 import { duetStrings } from "./strings";
@@ -76,6 +76,8 @@ export function Duet({ locale }: { locale: Locale }) {
   const [songIdx, setSongIdx] = useState(0);
   const [diff, setDiff] = useState<Diff>("medium");
   const [band, setBand] = useState<BandId>("turtles");
+  // the stage you play on (0 Night Club, 1 Sunset Pier: opens at STAGE_AT stars), kept apart from the song saves
+  const [stageId, setStageId] = useState(0);
   const [recs, setRecs] = useState<Record<string, Rec>>({});
   const [result, setResult] = useState<Result | null>(null);
   const [hud, setHud] = useState({ s0: 0, s1: 0, c0: 0, c1: 0, harm: 0, dbl: false, prog: 0, left: 0, ready: -1 });
@@ -115,6 +117,12 @@ export function Duet({ locale }: { locale: Locale }) {
     const sv = loadSave();
     setRecs(sv.songs);
     setBand(sv.band);
+    try {
+      const st = Number(localStorage.getItem("gl-duet-stage") || 0);
+      if (st > 0 && st < STAGE_AT.length) setStageId(st);
+    } catch {
+      /* storage unavailable */
+    }
     setDiff(sv.diff);
     const mq = window.matchMedia("(pointer: coarse)");
     const on = () => setCoarse(mq.matches);
@@ -129,6 +137,18 @@ export function Duet({ locale }: { locale: Locale }) {
   useEffect(() => () => bandRef.current?.stop(), []);
 
   const totalStars = useMemo(() => Object.values(recs).reduce((a, r) => a + r.stars, 0), [recs]);
+  /** The stage actually played: a picked stage that isn't open yet falls back to the Night Club. */
+  const stageOk = totalStars >= (STAGE_AT[stageId] ?? 0) ? stageId : 0;
+  const pickStage = (i: number) => {
+    if (totalStars < STAGE_AT[i]) return;
+    setStageId(i);
+    vel.sfx.pick();
+    try {
+      localStorage.setItem("gl-duet-stage", String(i));
+    } catch {
+      /* storage unavailable */
+    }
+  };
   const open = (i: number) => i < OPEN || !!recs[SONGS[i - 1].id];
   const sp = SONGS[songIdx];
 
@@ -203,6 +223,7 @@ export function Duet({ locale }: { locale: Locale }) {
 
   /* ---------------- online ---------------- */
   const onSnap = useRef<(d: DuSnap) => void>(() => undefined);
+  const skewMin = useRef(Infinity);
   const table = useTable({ game: "duet", locale, onLive: (d) => onSnap.current(d as DuSnap) });
   const sendRef = useRef(table.send);
   sendRef.current = table.send;
@@ -225,11 +246,14 @@ export function Duet({ locale }: { locale: Locale }) {
     if (!d || d.k !== "s" || modeRef.current !== "online") return;
     const n = net.current;
     const seat = table.view?.you ?? 0;
+    // the server's clock against ours: the fastest update so far carries the least delay, so the smallest gap is the best guess
+    const gap = Date.now() - d.now;
+    if (gap < skewMin.current) skewMin.current = gap;
     if (d.gen !== n.gen) {
       net.current = { me: seat, gen: d.gen, sentAt: 0, seen: new Set(), finished: false };
       // the table's start time (server clock) → this device's audio clock
       const ac = audioCtx();
-      const at = ac ? ac.currentTime + Math.max(0.3, (table.local(d.t0) - Date.now()) / 1000) : undefined;
+      const at = ac ? ac.currentTime + Math.max(0.3, ((Number.isFinite(skewMin.current) ? d.t0 + skewMin.current : table.local(d.t0)) - Date.now()) / 1000) : undefined;
       begin(d.song, DIFFS[d.diff], at, seat);
       return;
     }
@@ -343,7 +367,8 @@ export function Duet({ locale }: { locale: Locale }) {
     let dpr = 1;
     let hudAt = 0;
     const size = () => {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      // phones paint at 1.75× at most: a quarter fewer pixels, the tiles still sharp
+      dpr = Math.min(coarse ? 1.75 : 2, window.devicePixelRatio || 1);
       const r = stage.getBoundingClientRect();
       cv.width = Math.max(1, Math.round(r.width * dpr));
       cv.height = Math.max(1, Math.round(r.height * dpr));
@@ -368,7 +393,7 @@ export function Duet({ locale }: { locale: Locale }) {
       const t = b && pl ? songTime(b) : -9;
       const beat = pl ? t / pl.spb : 0;
       const dbl = !!pl && t < pl.dbl;
-      drawStage(c, L, wall / 1000, beat, dbl);
+      drawStage(c, L, wall / 1000, beat, dbl, !coarse, stageOk);
       act.current[0] = Math.max(0, act.current[0] - 0.08);
       act.current[1] = Math.max(0, act.current[1] - 0.08);
       drawBand(c, L, band, wall / 1000, Math.max(0, beat), act.current);
@@ -422,7 +447,7 @@ export function Duet({ locale }: { locale: Locale }) {
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [screen, band, diff, coarse, say, x]);
+  }, [screen, band, diff, coarse, say, x, stageOk]);
 
   const pickBand = (b: BandId) => {
     setBand(b);
@@ -476,7 +501,7 @@ export function Duet({ locale }: { locale: Locale }) {
         </div>
         <div className={s.heroText}>
           <span className={s.kick}>
-            {x.original} · {songIdx + 1}/12
+            {x.original} · {songIdx + 1}/{SONGS.length}
           </span>
           <h2 className={s.big}>{x.songNames[songIdx]}</h2>
           <div className={s.meta}>
@@ -520,6 +545,21 @@ export function Duet({ locale }: { locale: Locale }) {
               ))}
             </div>
           </div>
+          <div className={s.optRow}>
+            <span className={s.kick}>{x.stage}</span>
+            <div className={s.stages} role="group" aria-label={x.stage}>
+              {STAGE_AT.map((need, i) => {
+                const locked = totalStars < need;
+                return (
+                  <button key={i} type="button" aria-pressed={stageOk === i} disabled={locked} onClick={() => pickStage(i)} data-stage={i}>
+                    <span className={s.stageArt} aria-hidden="true" />
+                    <span className={s.stageName}>{x.stageNames[i]}</span>
+                    {locked && <span className={s.stageLock}>🔒 {x.stageLock(need)}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
           <div className={s.parts}>
             {[0, 1].map((k) => (
               <div key={k} className={s.part} style={{ ["--pc" as string]: k ? BLUE.core : PINK.core } as CSSProperties}>
@@ -543,7 +583,7 @@ export function Duet({ locale }: { locale: Locale }) {
       <section className={s.list} aria-label={x.setlist}>
         <div className={s.listHead}>
           <span className={s.kick}>{x.setlist}</span>
-          <span className={s.total}>★ {totalStars}/36</span>
+          <span className={s.total}>★ {totalStars}/{SONGS.length * 3}</span>
         </div>
         <ol className={s.tracks}>
           {SONGS.map((so, i) => {
@@ -814,7 +854,7 @@ export function Duet({ locale }: { locale: Locale }) {
       modes={[{ id: "duo", label: x.duo }, ...onlineMode(table, embedded, "online", o.online)]}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
-      stats={<span className={s.stat}>★ {totalStars}/36</span>}
+      stats={<span className={s.stat}>★ {totalStars}/{SONGS.length * 3}</span>}
       mood={mood}
       quip={quip}
       profile={profile}

@@ -454,7 +454,7 @@ const nl: GuideSet = {
     },
     duet: {
       intro:
-        "Duet Ritme is een gratis ritmespel voor twee in je browser. De één speelt de melodie op de keytar, de ander de drums, en de noten vallen in de maat van de muziek over twee banen naar beneden. Gouden duetnoten komen op beide banen tegelijk: raak ze samen, dan loopt Harmonie vol en gaat de Duetstand met dubbele punten aan. Twaalf eigen nummers van wals tot disco, drie niveaus en een schildpaddenband. Speel op één toetsenbord, op één telefoon met drie knoppen elk, of online op twee telefoons met een uitnodigingslink.",
+        "Duet Ritme is een gratis ritmespel voor twee in je browser. De één speelt de melodie op de keytar, de ander de drums, en de noten vallen in de maat van de muziek over twee banen naar beneden. Gouden duetnoten komen op beide banen tegelijk: raak ze samen, dan loopt Harmonie vol en gaat de Duetstand met dubbele punten aan. 24 eigen nummers van wals tot disco, drie niveaus en een schildpaddenband. Speel op één toetsenbord, op één telefoon met drie knoppen elk, of online op twee telefoons met een uitnodigingslink.",
       howTo: [
         "Speler 1 (roze, de melodie) speelt met A, S en D. Speler 2 (blauw, de drums) speelt met J, K en L of de pijltjes. Op een telefoon krijgt ieder onderaan drie knoppen.",
         "Druk op de toets van de baan precies als de noot de lijn onderaan raakt. Perfect, Super en Goed leveren punten op; een noot die erdoor glipt is Mis.",

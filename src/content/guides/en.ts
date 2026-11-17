@@ -455,7 +455,7 @@ const en: GuideSet = {
     },
     duet: {
       intro:
-        "Duet Rhythm is a free rhythm game for two in your browser. One of you plays the melody on the keytar, the other plays the drums, and notes fall down two highways in time with the music. Gold duet notes come down both highways at once: hit them together to fill Harmony and switch on Duet mode for double points. Twelve original songs from waltz to disco, three difficulties and a turtle band. Play on one keyboard, on one phone with three pads each, or online on two phones with an invite link.",
+        "Duet Rhythm is a free rhythm game for two in your browser. One of you plays the melody on the keytar, the other plays the drums, and notes fall down two highways in time with the music. Gold duet notes come down both highways at once: hit them together to fill Harmony and switch on Duet mode for double points. 24 original songs from waltz to disco, three difficulties and a turtle band. Play on one keyboard, on one phone with three pads each, or online on two phones with an invite link.",
       howTo: [
         "Player 1 (pink, the melody) plays with A, S and D. Player 2 (blue, the drums) plays with J, K and L or the arrow keys. On a phone, each of you gets three pads at the bottom.",
         "Press the lane's key just as a note reaches the line at the bottom of your highway. Perfect, Great and Good score points; a note that slips past is a Miss.",

@@ -454,7 +454,7 @@ const sv: GuideSet = {
     },
     duet: {
       intro:
-        "Duettrytm är ett gratis rytmspel för två i webbläsaren. En spelar melodin på keytaren, den andra trummorna, och tonerna faller ner längs två banor i takt med musiken. Gyllene duettoner kommer på båda banorna samtidigt: träffa dem tillsammans så fylls Harmoni och Duettläget med dubbla poäng slås på. Tolv egna låtar från vals till disco, tre svårighetsgrader och ett sköldpaddsband. Spela på ett tangentbord, på en mobil med tre knappar var, eller online på två mobiler med en inbjudningslänk.",
+        "Duettrytm är ett gratis rytmspel för två i webbläsaren. En spelar melodin på keytaren, den andra trummorna, och tonerna faller ner längs två banor i takt med musiken. Gyllene duettoner kommer på båda banorna samtidigt: träffa dem tillsammans så fylls Harmoni och Duettläget med dubbla poäng slås på. 24 egna låtar från vals till disco, tre svårighetsgrader och ett sköldpaddsband. Spela på ett tangentbord, på en mobil med tre knappar var, eller online på två mobiler med en inbjudningslänk.",
       howTo: [
         "Spelare 1 (rosa, melodin) spelar med A, S och D. Spelare 2 (blå, trummorna) spelar med J, K och L eller piltangenterna. På mobilen får ni tre knappar var längst ner.",
         "Tryck på banans tangent precis när tonen når linjen längst ner. Perfekt, Toppen och Bra ger poäng; en ton som glider förbi är Miss.",

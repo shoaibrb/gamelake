@@ -455,7 +455,7 @@ const tr: GuideSet = {
     },
     duet: {
       intro:
-        "Düet Ritmi, tarayıcıda oynanan ücretsiz, iki kişilik bir ritim oyunu. Biriniz keytarla melodiyi, diğeriniz davulu çalar; notalar müziğin temposunda iki şeritten aşağı iner. Altın düet notaları iki şeritten aynı anda gelir: birlikte vurun, Uyum dolsun ve çift puanlı Düet modu açılsın. Valsten diskoya on iki özgün şarkı, üç zorluk ve bir kaplumbağa grubu. Tek klavyede, her birinize üç tuş düşen tek telefonda ya da davet bağlantısıyla iki telefonda çevrimiçi oynayın.",
+        "Düet Ritmi, tarayıcıda oynanan ücretsiz, iki kişilik bir ritim oyunu. Biriniz keytarla melodiyi, diğeriniz davulu çalar; notalar müziğin temposunda iki şeritten aşağı iner. Altın düet notaları iki şeritten aynı anda gelir: birlikte vurun, Uyum dolsun ve çift puanlı Düet modu açılsın. Valsten diskoya 24 özgün şarkı, üç zorluk ve bir kaplumbağa grubu. Tek klavyede, her birinize üç tuş düşen tek telefonda ya da davet bağlantısıyla iki telefonda çevrimiçi oynayın.",
       howTo: [
         "1. oyuncu (pembe, melodi) A, S ve D ile çalar. 2. oyuncu (mavi, davul) J, K ve L ya da ok tuşlarıyla çalar. Telefonda her birinizin altta üç tuşu olur.",
         "Nota şeridin altındaki çizgiye geldiği anda o şeridin tuşuna bas. Mükemmel, Harika ve İyi puan verir; kaçan nota Iska sayılır.",

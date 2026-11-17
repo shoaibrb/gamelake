@@ -455,7 +455,7 @@ const de: GuideSet = {
     },
     duet: {
       intro:
-        "Duett-Rhythmus ist ein kostenloses Rhythmusspiel für zwei im Browser. Einer spielt die Melodie auf dem Keytar, der andere Schlagzeug, und die Noten fallen im Takt der Musik über zwei Bahnen herab. Goldene Duett-Noten kommen auf beiden Bahnen gleichzeitig: Trefft sie zusammen, dann füllt sich die Harmonie und der Duett-Modus mit doppelten Punkten startet. Zwölf eigene Songs vom Walzer bis Disco, drei Schwierigkeitsstufen und eine Schildkrötenband. Spielt an einer Tastatur, an einem Handy mit drei Tasten für jeden oder online auf zwei Handys mit einem Einladungslink.",
+        "Duett-Rhythmus ist ein kostenloses Rhythmusspiel für zwei im Browser. Einer spielt die Melodie auf dem Keytar, der andere Schlagzeug, und die Noten fallen im Takt der Musik über zwei Bahnen herab. Goldene Duett-Noten kommen auf beiden Bahnen gleichzeitig: Trefft sie zusammen, dann füllt sich die Harmonie und der Duett-Modus mit doppelten Punkten startet. 24 eigene Songs vom Walzer bis Disco, drei Schwierigkeitsstufen und eine Schildkrötenband. Spielt an einer Tastatur, an einem Handy mit drei Tasten für jeden oder online auf zwei Handys mit einem Einladungslink.",
       howTo: [
         "Spieler 1 (pink, die Melodie) spielt mit A, S und D. Spieler 2 (blau, das Schlagzeug) mit J, K und L oder den Pfeiltasten. Am Handy hat jeder unten drei Tasten.",
         "Drück die Taste der Bahn genau dann, wenn die Note die Linie unten erreicht. Perfekt, Super und Gut bringen Punkte; eine durchgerutschte Note ist ein Verpasst.",

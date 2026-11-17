@@ -10,7 +10,7 @@
  * starts the next song, or the same one again (`go`). Nobody wins: the round goes on until someone leaves.
  */
 export const LIVE_HZ = 8;
-export const SONG_COUNT = 12;
+export const SONG_COUNT = 24;
 export const LEAD_MS = 4500;
 export const DIFFS = ["easy", "medium", "hard"] as const;
 

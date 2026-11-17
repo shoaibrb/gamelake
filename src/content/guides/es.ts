@@ -455,7 +455,7 @@ const es: GuideSet = {
     },
     duet: {
       intro:
-        "Ritmo a Dúo es un juego de ritmo gratis para dos en el navegador. Uno toca la melodía en el keytar, el otro la batería, y las notas bajan por dos pistas al compás de la música. Las notas doradas de dúo bajan por las dos pistas a la vez: tocadlas juntos para llenar la Armonía y activar el modo Dúo con puntos dobles. Doce canciones originales, del vals a la disco, tres dificultades y una banda de tortugas. Jugad en un teclado, en un móvil con tres botones cada uno, o en línea en dos móviles con un enlace de invitación.",
+        "Ritmo a Dúo es un juego de ritmo gratis para dos en el navegador. Uno toca la melodía en el keytar, el otro la batería, y las notas bajan por dos pistas al compás de la música. Las notas doradas de dúo bajan por las dos pistas a la vez: tocadlas juntos para llenar la Armonía y activar el modo Dúo con puntos dobles. 24 canciones originales, del vals a la disco, tres dificultades y una banda de tortugas. Jugad en un teclado, en un móvil con tres botones cada uno, o en línea en dos móviles con un enlace de invitación.",
       howTo: [
         "El jugador 1 (rosa, la melodía) toca con A, S y D. El jugador 2 (azul, la batería) toca con J, K y L o las flechas. En el móvil, cada uno tiene tres botones abajo.",
         "Pulsa la tecla del carril justo cuando la nota llega a la línea de abajo. Perfecto, Genial y Bien dan puntos; si una nota pasa de largo, es Fallo.",

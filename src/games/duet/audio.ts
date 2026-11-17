@@ -33,6 +33,10 @@ const LEAD: Record<Style, LeadVoice> = {
   funk: { kind: "saw", vol: 0.15, vib: 8 },
   ballad: { kind: "piano", vol: 0.34, echo: 0.1 },
   pop: { kind: "saw", vol: 0.15, vib: 10, echo: 0.2 },
+  rock: { kind: "saw", vol: 0.16, vib: 16, echo: 0.1 },
+  reggae: { kind: "reed", vol: 0.2, vib: 10, echo: 0.18 },
+  tango: { kind: "accordion", vol: 0.13 },
+  jingle: { kind: "bell", vol: 0.3 },
 };
 /** How each style comps its chords: the instrument and the beats (within a bar) it strikes. */
 type Comp = { kind: "ep" | "brass" | "pluck" | "accordion" | "arp" | "keys"; hits: (beats: number) => number[]; len: number; vol: number };
@@ -49,9 +53,13 @@ const COMP: Record<Style, Comp> = {
   funk: { kind: "brass", hits: () => [0.5, 1.75, 2.5, 3.75], len: 0.18, vol: 0.05 },
   ballad: { kind: "arp", hits: () => [0], len: 0.9, vol: 0.06 },
   pop: { kind: "pluck", hits: () => [0, 0.75, 1.5, 2, 2.75, 3.5], len: 0.3, vol: 0.05 },
+  rock: { kind: "brass", hits: () => [0, 0.5, 1.5, 2, 2.5, 3.5], len: 0.35, vol: 0.045 },
+  reggae: { kind: "keys", hits: (n) => Array.from({ length: n }, (_, k) => k + 0.5), len: 0.16, vol: 0.075 },
+  tango: { kind: "keys", hits: () => [0, 1, 2, 3], len: 0.22, vol: 0.07 },
+  jingle: { kind: "keys", hits: (n) => Array.from({ length: n }, (_, k) => k + 0.5), len: 0.25, vol: 0.065 },
 };
 /** Each style's output level, measured so every song plays about as loud (see /home/claude/tools/duet/levels.py). */
-const LEVEL: Record<Style, number> = { waltz: 0.35, disco: 0.41, synth: 0.49, island: 0.47, lofi: 0.43, swing: 0.43, chip: 0.47, bossa: 0.38, polka: 0.38, funk: 0.39, ballad: 0.44, pop: 0.47 };
+const LEVEL: Record<Style, number> = { rock: 0.35, reggae: 0.36, tango: 0.45, jingle: 0.44, waltz: 0.35, disco: 0.41, synth: 0.49, island: 0.47, lofi: 0.43, swing: 0.43, chip: 0.47, bossa: 0.38, polka: 0.38, funk: 0.39, ballad: 0.44, pop: 0.47 };
 
 export type Band = {
   ctx: AudioContext;
@@ -355,7 +363,7 @@ export function playSong(sp: SongSpec, lead = 2.4, volume = 1, startAt?: number,
     o.frequency.exponentialRampToValueAtTime(f1, t + fall);
     env(g, t, vol, 0.002, 0.004, decay);
   };
-  const soft = sp.style === "lofi" || sp.style === "ballad" || sp.style === "bossa";
+  const soft = sp.style === "lofi" || sp.style === "ballad" || sp.style === "bossa" || sp.style === "reggae";
   let duetUntil = -1;
   const play = (e: Ev, at?: number) => {
     const t = at ?? t0 + e.b * spb;
@@ -374,7 +382,7 @@ export function playSong(sp: SongSpec, lead = 2.4, volume = 1, startAt?: number,
         fl.type = "lowpass";
         fl.connect(g).connect(parts.band);
         const end = t + dur + 0.3;
-        const bright = sp.style === "funk" ? 2600 : sp.style === "disco" || sp.style === "synth" || sp.style === "pop" ? 1500 : 900;
+        const bright = sp.style === "funk" ? 2600 : sp.style === "disco" || sp.style === "synth" || sp.style === "pop" || sp.style === "rock" ? 1500 : 900;
         fl.frequency.setValueAtTime(bright, t);
         fl.frequency.setTargetAtTime(soft ? 300 : 420, t, 0.07);
         fl.Q.value = sp.style === "funk" ? 4 : 1;
@@ -464,8 +472,13 @@ export function playSong(sp: SongSpec, lead = 2.4, volume = 1, startAt?: number,
         noise(parts.drums, t + 0.03, 1300, "bandpass", 0.18, 0.3 * v, 1.2);
         return;
       case "hat": {
-        const f = noise(hatBus, t, sp.style === "chip" ? 9000 : 7800, "highpass", sp.style === "chip" ? 0.03 : 0.05, 0.22 * v);
-        void f;
+        if (sp.style === "jingle") {
+          // sleigh bells: two bright rattles a hair apart
+          noise(hatBus, t, 8200, "bandpass", 0.16, 0.26 * v, 1.6);
+          noise(hatBus, t + 0.018, 5600, "bandpass", 0.12, 0.14 * v, 2);
+          return;
+        }
+        noise(hatBus, t, sp.style === "chip" ? 9000 : 7800, "highpass", sp.style === "chip" ? 0.03 : 0.05, 0.22 * v);
         return;
       }
       case "tom": {

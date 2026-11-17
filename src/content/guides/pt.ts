@@ -455,7 +455,7 @@ const pt: GuideSet = {
     },
     duet: {
       intro:
-        "Ritmo a Dois é um jogo de ritmo grátis para dois no navegador. Um toca a melodia no keytar, o outro a bateria, e as notas descem por duas pistas no compasso da música. As notas douradas de dueto descem nas duas pistas ao mesmo tempo: acertem juntos para encher a Harmonia e ligar o modo Dueto com pontos em dobro. Doze músicas originais, da valsa à disco, três dificuldades e uma banda de tartarugas. Joguem num teclado, num celular com três botões para cada um, ou online em dois celulares com um link de convite.",
+        "Ritmo a Dois é um jogo de ritmo grátis para dois no navegador. Um toca a melodia no keytar, o outro a bateria, e as notas descem por duas pistas no compasso da música. As notas douradas de dueto descem nas duas pistas ao mesmo tempo: acertem juntos para encher a Harmonia e ligar o modo Dueto com pontos em dobro. 24 músicas originais, da valsa à disco, três dificuldades e uma banda de tartarugas. Joguem num teclado, num celular com três botões para cada um, ou online em dois celulares com um link de convite.",
       howTo: [
         "O jogador 1 (rosa, a melodia) toca com A, S e D. O jogador 2 (azul, a bateria) toca com J, K e L ou as setas. No celular, cada um tem três botões embaixo.",
         "Aperte a tecla da faixa bem quando a nota chega à linha de baixo. Perfeito, Ótimo e Bom dão pontos; nota que passa direto é Erro.",

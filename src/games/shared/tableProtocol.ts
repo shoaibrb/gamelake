@@ -258,7 +258,7 @@ export const TABLE_GAMES = {
     seats: { min: 2, max: 2 },
     friendsOnly: true,
     options: {
-      song: { values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], default: "1" },
+      song: { values: Array.from({ length: 24 }, (_, i) => String(i + 1)), default: "1" },
       diff: { values: ["easy", "medium", "hard"], default: "medium" },
     },
   },

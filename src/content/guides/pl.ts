@@ -455,7 +455,7 @@ const pl: GuideSet = {
     },
     duet: {
       intro:
-        "Rytm w Duecie to darmowa gra rytmiczna dla dwojga w przeglądarce. Jedno gra melodię na keytarze, drugie na perkusji, a nuty spadają dwiema ścieżkami w rytm muzyki. Złote nuty duetu spadają na obu ścieżkach naraz: trafcie je razem, żeby napełnić Harmonię i włączyć tryb Duetu z podwójnymi punktami. Dwanaście autorskich piosenek, od walca po disco, trzy poziomy trudności i żółwi zespół. Grajcie na jednej klawiaturze, na jednym telefonie z trzema przyciskami dla każdego albo online na dwóch telefonach z linkiem zaproszenia.",
+        "Rytm w Duecie to darmowa gra rytmiczna dla dwojga w przeglądarce. Jedno gra melodię na keytarze, drugie na perkusji, a nuty spadają dwiema ścieżkami w rytm muzyki. Złote nuty duetu spadają na obu ścieżkach naraz: trafcie je razem, żeby napełnić Harmonię i włączyć tryb Duetu z podwójnymi punktami. 24 autorskie piosenki, od walca po disco, trzy poziomy trudności i żółwi zespół. Grajcie na jednej klawiaturze, na jednym telefonie z trzema przyciskami dla każdego albo online na dwóch telefonach z linkiem zaproszenia.",
       howTo: [
         "Gracz 1 (różowy, melodia) gra klawiszami A, S i D. Gracz 2 (niebieski, perkusja) klawiszami J, K i L albo strzałkami. Na telefonie każde ma na dole trzy przyciski.",
         "Naciśnij klawisz ścieżki dokładnie wtedy, gdy nuta dotyka linii na dole. Idealnie, Świetnie i Dobrze dają punkty; nuta, która przeleci, to Pudło.",

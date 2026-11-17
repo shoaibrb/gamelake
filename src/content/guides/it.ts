@@ -454,7 +454,7 @@ const it: GuideSet = {
     },
     duet: {
       intro:
-        "Ritmo in Duo è un gioco ritmico gratuito per due nel browser. Uno suona la melodia sulla keytar, l'altro la batteria, e le note scendono su due piste a tempo di musica. Le note dorate del duetto scendono su entrambe le piste insieme: prendetele insieme per riempire l'Armonia e attivare la modalità Duetto con punti doppi. Dodici brani originali, dal valzer alla disco, tre difficoltà e una band di tartarughe. Giocate su una tastiera, su un telefono con tre tasti a testa o online su due telefoni con un link d'invito.",
+        "Ritmo in Duo è un gioco ritmico gratuito per due nel browser. Uno suona la melodia sulla keytar, l'altro la batteria, e le note scendono su due piste a tempo di musica. Le note dorate del duetto scendono su entrambe le piste insieme: prendetele insieme per riempire l'Armonia e attivare la modalità Duetto con punti doppi. 24 brani originali, dal valzer alla disco, tre difficoltà e una band di tartarughe. Giocate su una tastiera, su un telefono con tre tasti a testa o online su due telefoni con un link d'invito.",
       howTo: [
         "Il giocatore 1 (rosa, la melodia) suona con A, S e D. Il giocatore 2 (blu, la batteria) con J, K e L o le frecce. Sul telefono ognuno ha tre tasti in basso.",
         "Premi il tasto della corsia proprio quando la nota tocca la linea in fondo. Perfetto, Ottimo e Buono danno punti; una nota che scappa è Mancata.",
