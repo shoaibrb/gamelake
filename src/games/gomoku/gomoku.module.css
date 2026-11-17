@@ -149,12 +149,26 @@
   stroke-linecap: round;
   opacity: 0.85;
 }
-.lines line.seal {
+/* above the stones: a dotted seal line through the five (vermilion over ink, ink over vermilion) */
+.over {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.winLine {
   stroke: #c2352b;
-  stroke-width: 0.13;
-  stroke-dasharray: 0.02 0.22;
-  opacity: 0.95;
-  animation: fadeIn 0.7s ease-out both;
+  stroke-width: 0.14;
+  stroke-linecap: round;
+  stroke-dasharray: 0.001 0.22;
+  filter: drop-shadow(0 0 0.04px rgba(244, 237, 221, 0.9));
+  animation: fadeIn 0.7s ease-out 0.15s both;
+}
+.winInk {
+  stroke: #1d1a16;
 }
 .star {
   fill: #2b2722;
@@ -264,11 +278,28 @@
 /* ---- the bar under the board ------------------------------------------------------------------ */
 .bar {
   flex: none;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
+}
+.barTeach {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+/* the shared Teach me button, in the game's vermilion */
+.barTeach {
+  /* the shared Teach me button reads these: vermilion on the ink desk instead of the site's lime */
+  --splash: #c2352b;
+  --splash-text: #f2e8d5;
+  --on-splash: #fff7ee;
+  --surface-raised: rgba(194, 53, 43, 0.14);
+  --surface-sunken: #0d0b09;
+}
+.barTeach :global(button) {
+  min-height: 40px;
 }
 .barBtn {
   display: inline-flex;
@@ -294,13 +325,18 @@
   outline-offset: 2px;
 }
 .hint {
+  flex: none;
   margin: 0;
+  min-height: 1.35em;
   text-align: center;
   font-size: 14px;
+  line-height: 1.35;
   color: #d9cdb6;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+}
+/* full screen: the frame's own bar and Hops' line go away, the game holds every button */
+:global(html.gl-full) .look > :first-child,
+:global(html.gl-full) .look [data-hop-row] {
+  display: none;
 }
 
 /* ---- start card --------------------------------------------------------------------------------- */
@@ -589,6 +625,21 @@
 }
 .share {
   flex: none;
+  display: flex;
+}
+/* the shell's share button, in the card's own outline style */
+.share :global(button) {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #c9bda6;
+  background: transparent;
+  color: #1d1a16;
+  box-shadow: none;
+}
+.share :global(button:hover) {
+  border-color: #1d1a16;
+  background: rgba(29, 26, 22, 0.05);
 }
 .endFoot {
   font-size: 13px;
@@ -602,13 +653,30 @@
   --on-buoy: #fff7ee;
   --splash-text: #8f2a22;
 }
+.endCard .endBadges :global([data-skin-badges]) {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
 .endCard .endBadges :global([data-skin-badges]) > * {
-  background: #1d1a16;
-  color: #f4eddd;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid #c9bda6;
+  background: rgba(29, 26, 22, 0.05);
+  color: #1d1a16;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
 }
 .endCard .endBadges :global([data-skin-badges]) > :first-child {
-  background: #c2352b;
-  color: #fff7ee;
+  border-color: #c2352b;
+  background: rgba(194, 53, 43, 0.1);
+  color: #8f2a22;
 }
 .endCard .endFoot :global(a),
 .endCard .endFoot :global(button) {
@@ -694,12 +762,12 @@
     min-height: 56px;
   }
 }
-/* short and wide (phones on their side, small laptops): the plates and the bar beside the board */
+/* short and wide (phones on their side, small laptops): the plates, hint and buttons beside the board */
 @media (min-aspect-ratio: 4/3) and (max-height: 560px) {
   .root {
     display: grid;
-    grid-template-columns: minmax(130px, 1fr) auto minmax(130px, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(150px, 1fr) auto minmax(150px, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: 12px;
   }
   .hud {
@@ -718,18 +786,23 @@
   .mid {
     grid-column: 1;
     grid-row: 2;
-    align-self: start;
     align-items: flex-start;
+  }
+  .hint {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    text-align: left;
   }
   .area {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 4;
   }
   .paper {
-    width: min(calc(100dvh - 24px), 58vw);
+    width: min(calc(100dvh - 24px), 56vw);
   }
   :global(html.gl-full) .area {
-    width: min(calc(var(--gl-avail-h, 100dvh) - 20px), 60vw);
+    width: min(calc(var(--gl-avail-h, 100dvh) - 20px), 56vw);
     height: 100%;
   }
   :global(html.gl-full) .paper {
@@ -737,18 +810,20 @@
   }
   .bar {
     grid-column: 3;
-    grid-row: 3;
-    grid-template-columns: auto auto;
+    grid-row: 4;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
-  .bar .hint {
-    display: none;
+  .barTeach {
+    flex: 1 1 100%;
+    justify-content: flex-end;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .fresh,
   .win,
   .teachRing,
-  .lines line.seal,
+  .winLine,
   .card,
   .endCard,
   .endSeal,

@@ -49,7 +49,11 @@ Shoaib, 17 Nov: "this game covers the entire container, responsive, its own pre 
 stats={null} endSkin`; own start card (`StartCard`: rules, opponent tiles Easy/Medium/Hard/2 players/Online, Play) and end card (`sumiEnd`:
 seal 勝/負/和, recolours the shell's pills and foot for paper); on the page the board is sized from the screen height, in full screen it
 fills the room left (`container-type: size`); short wide screens put the plates beside the board. Phones: first tap shows the stone,
-second places it (`pending`). Online: plugin `tables/src/plugins/gomoku.ts` (first mover plays Black, `bot` = Medium for missed turns);
+second places it (`pending`). 18 Nov (Shoaib): no music at all (GameShell `noMusic` skips `requestMusic`; `noAudio` drops the
+shell's switches); the game's own bar holds Menu, the shared Teach me (recoloured through `--splash` etc. in `.barTeach`; the lesson
+shows in the hint line), sound, New game and, in full screen, exit (`gl-want-exit`); full screen hides the shell's top bar and Hops'
+line and sizes the root from its top edge to the screen's bottom (`fullH`). The win line is drawn OVER the stones in the other
+colour (`.over`/`.winLine`; never reuse the class name `seal`: the start card's stamp rotates it). Online: plugin `tables/src/plugins/gomoku.ts` (first mover plays Black, `bot` = Medium for missed turns);
 tests `/home/claude/tests/gomoku/play.py` (phone, desktop, sideways, full screen) and `net.py` (two browsers on wrangler dev + pages dev).
 Guides how-to-play-gomoku and how-to-win-gomoku (en + es pt tr fr de it pl), diagram kind `gomoku` (`GomokuDiagram.tsx`).
 

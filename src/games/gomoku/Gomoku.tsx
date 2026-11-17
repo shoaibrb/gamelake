@@ -7,7 +7,9 @@ import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, isMuted, setMuted, sfx, unlock } from "../shared/sfx";
+import { TeachButton } from "../shared/TeachButton";
+import { useAudioSync } from "../shared/useAudioSync";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
@@ -36,6 +38,12 @@ export function Gomoku({ locale }: { locale: Locale }) {
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<AnyVsMode>("medium");
+  const [muted, setMutedState] = useState(true);
+  useAudioSync(setMutedState, () => {});
+  /** Full screen (the frame puts gl-full on <html>): the game then fills the screen and holds its own buttons. */
+  const [fullScreen, setFullScreen] = useState(false);
+  const [fullH, setFullH] = useState<number | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   /** The start card ("menu") or the board ("play"). */
   const [phase, setPhase] = useState<"menu" | "play">("menu");
   const [grid, setGrid] = useState<Grid>(empty);
@@ -87,7 +95,29 @@ export function Gomoku({ locale }: { locale: Locale }) {
   });
   const online = mode === "online";
 
+  // full screen: watch the frame's class and fill from our top edge to the bottom of the screen
   useEffect(() => {
+    const html = document.documentElement;
+    const measure = () => {
+      const on = html.classList.contains("gl-full");
+      setFullScreen(on);
+      const top = rootRef.current?.getBoundingClientRect().top ?? 0;
+      setFullH(on ? Math.max(320, Math.floor((window.visualViewport?.height ?? window.innerHeight) - Math.max(0, top))) : null);
+    };
+    measure();
+    const mo = new MutationObserver(() => requestAnimationFrame(measure));
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", measure);
+    window.addEventListener("gl-relayout", measure);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("gl-relayout", measure);
+    };
+  }, []);
+
+  useEffect(() => {
+    setMutedState(isMuted());
     setProfile(loadProfile());
     setTally(readTally("gomoku-medium"));
     // opened from an invite link: go straight to that table
@@ -412,6 +442,8 @@ export function Gomoku({ locale }: { locale: Locale }) {
       stats={null}
       edge
       noCoach
+      noAudio
+      noMusic
       look={s.look}
       mood={mood}
       quip={phase === "menu" ? g.tagline : quip}
@@ -422,7 +454,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
       endSkin={sumiEnd}
       help={g.help}
       lesson={canTeach ? (lesson?.text ?? null) : null}
-      teach={canTeach && phase === "play" ? { onClick: useTeach, disabled: !canPlay } : null}
+      teach={null}
       overlay={
         online && phase === "play" && !end && view?.status !== "playing" ? (
           <div className={s.onlineWrap}>
@@ -432,7 +464,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
       }
       below={online && phase === "play" ? <OnlineBar table={table} locale={locale} colors={[INK, VERMILION]} /> : undefined}
     >
-      <div className={s.root} data-phase={phase}>
+      <div ref={rootRef} className={s.root} data-phase={phase} data-full={fullScreen || undefined} style={fullScreen && fullH ? { height: fullH } : undefined}>
         <header className={s.hud}>
           {plate(plates[0], 0)}
           <div className={s.mid} aria-live="polite">
@@ -458,7 +490,6 @@ export function Gomoku({ locale }: { locale: Locale }) {
                   <circle key={i} className={s.star} cx={xy(i).x} cy={xy(i).y} r={0.09} />
                 ))}
                 {canTeach && lesson && <circle className={s.teachRing} cx={xy(lesson.cell).x} cy={xy(lesson.cell).y} r={0.46} />}
-                {winA && winB && <line className={s.seal} x1={winA.x} y1={winA.y} x2={winB.x} y2={winB.y} />}
               </svg>
               {Array.from({ length: CELLS }, (_, i) => {
                 const st = shown[i];
@@ -484,22 +515,53 @@ export function Gomoku({ locale }: { locale: Locale }) {
                   </button>
                 );
               })}
+              {/* the seal line goes OVER the winning stones, in the other side's colour so it reads on them */}
+              {winA && winB && (
+                <svg className={s.over} viewBox={`0 0 ${N} ${N}`} aria-hidden="true">
+                  <line
+                    className={`${s.winLine} ${shownLine && shown[shownLine[0]] === 2 ? s.winInk : ""}`}
+                    x1={winA.x}
+                    y1={winA.y}
+                    x2={winB.x}
+                    y2={winB.y}
+                  />
+                </svg>
+              )}
             </div>
           </div>
         </div>
 
+        <p className={s.hint} aria-live="polite">
+          {pending !== null && canPlay ? g.tapAgain : canTeach && lesson ? lesson.text : online ? "\u00a0" : turnLabel || "\u00a0"}
+        </p>
         <footer className={s.bar}>
-          <button type="button" className={s.barBtn} onClick={toMenu}>
+          <button type="button" className={s.barBtn} onClick={toMenu} aria-label={g.menu}>
             <MenuIcon />
             <span>{g.menu}</span>
           </button>
-          <p className={s.hint} aria-live="polite">
-            {pending !== null && canPlay ? g.tapAgain : (online ? "" : turnLabel)}
-          </p>
+          <span className={s.barTeach}>{canTeach && phase === "play" && <TeachButton label={c.teachBtn} teach={{ onClick: useTeach, disabled: !canPlay }} />}</span>
+          <button
+            type="button"
+            className={s.barBtn}
+            onClick={() => {
+              unlock();
+              setMuted(!muted);
+              setMutedState(!muted);
+            }}
+            aria-pressed={!muted}
+            aria-label={c.sound}
+            title={c.sound}
+          >
+            <SoundIcon off={muted} />
+          </button>
           {!online && (
-            <button type="button" className={s.barBtn} onClick={() => reset(mode, blackIs === 1 ? 2 : 1)} aria-label={c.newGame}>
+            <button type="button" className={s.barBtn} onClick={() => reset(mode, blackIs === 1 ? 2 : 1)} aria-label={c.newGame} title={c.newGame}>
               <RestartIcon />
-              <span>{c.newGame}</span>
+            </button>
+          )}
+          {fullScreen && (
+            <button type="button" className={s.barBtn} onClick={() => window.dispatchEvent(new Event("gl-want-exit"))} aria-label={exitLabel(locale)} title={exitLabel(locale)}>
+              <ExitIcon />
             </button>
           )}
         </footer>
@@ -527,6 +589,30 @@ function MenuIcon() {
       <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" />
     </svg>
   );
+}
+function SoundIcon({ off }: { off: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" />
+      {off ? <path d="M16 9.5l5 5M21 9.5l-5 5" /> : <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" />}
+    </svg>
+  );
+}
+function ExitIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+    </svg>
+  );
+}
+/** The frame's own wording for leaving full screen. */
+function exitLabel(locale: Locale): string {
+  return (
+    {
+      en: "Exit full screen", es: "Salir de pantalla completa", pt: "Sair da tela cheia", tr: "Tam ekrandan çık", fr: "Quitter le plein écran",
+      de: "Vollbild beenden", it: "Esci da schermo intero", pl: "Zamknij pełny ekran", nl: "Volledig scherm sluiten", sv: "Avsluta helskärm", ja: "全画面を終了",
+    } as Record<Locale, string>
+  )[locale];
 }
 function RestartIcon() {
   return (

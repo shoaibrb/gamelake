@@ -109,6 +109,8 @@ type Props = {
   hideModes?: boolean;
   /** The game has its own sound and music switches: none under the game. */
   noAudio?: boolean;
+  /** No background music at all for this game (Gomoku: Shoaib, 18 Nov 2026). */
+  noMusic?: boolean;
   /**
    * The game draws Hops itself (`<HopChip />` in its HUD): no Hops line above the frame, and the top row only shows in
    * the page's full screen (where the exit button lives) and the app.
@@ -164,11 +166,13 @@ export function GameShell(p: Props) {
     setPhone(mq.matches);
     const on = () => setPhone(mq.matches);
     mq.addEventListener("change", on);
-    requestMusic();
+    if (!p.noMusic) requestMusic();
     return () => {
       mq.removeEventListener("change", on);
       releaseMusic();
     };
+    // once per mount: whether a game has music never changes while it is open
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // achievements unlocked this round, shown as chips on the end card
