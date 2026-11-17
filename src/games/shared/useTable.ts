@@ -231,6 +231,19 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
               // say so before the game starts against Hops, so it doesn't look like nothing happened
               setWaitLeft(null);
               setHopsTook(true);
+              if (!cb.current.onNoOpponent) {
+                // no offline game against Hops (Bingo, Christmas Quiz): start this table with Hops in the empty seat
+                const sock = ws.current;
+                if (sock?.readyState === WebSocket.OPEN) {
+                  sock.send(JSON.stringify({ t: "start" } satisfies ClientMsg));
+                  setTimeout(() => setHopsTook(false), 2200);
+                } else {
+                  setHopsTook(false);
+                  reset();
+                  setProblem("unavailable");
+                }
+                return;
+              }
               setTimeout(() => {
                 setHopsTook(false);
                 reset();

@@ -8,6 +8,7 @@ import { fmtTime, onlineStrings, optionLabel, optionText, type OnlineStrings } f
 import {
   cleanCode,
   defaultOptions,
+  hopsCanFill,
   metaOf,
   showCode,
   validCode,
@@ -196,7 +197,9 @@ export function OnlineOverlay({
       }
       return !v;
     });
-  const realOnly = peopleOnly || realOnlySaved;
+  /** Hops can never take a seat here (two-seat invite games, Mind Dial, Two Truths): no switch, tables start with the people in them. */
+  const hopsless = !hopsCanFill(game);
+  const realOnly = peopleOnly || hopsless || realOnlySaved;
   const netOnline = useOnline();
   const { phase, problem, view } = table;
   // opened from Together (?play=match / invite): start that step at once
@@ -429,7 +432,7 @@ export function OnlineOverlay({
                   <small>{t.haveCodeBody}</small>
                 </span>
               </button>
-              {!noHops && !peopleOnly && (
+              {!noHops && !peopleOnly && !hopsless && (
                 <button type="button" role="switch" aria-checked={!realOnly} className={o.hopsSwitch} onClick={flipHops}>
                   <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
                   <span>
@@ -568,7 +571,7 @@ export function OnlineOverlay({
                 </span>
               </button>
             )}
-            {big && isHost && seated >= 2 && (
+            {big && isHost && seated >= 2 && !hopsless && (
               <button type="button" className={o.choice} data-ol="choice" onClick={() => table.start()}>
                 <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
                 <span>

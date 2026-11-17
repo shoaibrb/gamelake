@@ -14,6 +14,7 @@ import { HomeBrowser, type BrowseItem } from "./HomeBrowser";
 import { homeStrings } from "@/lib/homeStrings";
 import { GENRES } from "@/lib/categories";
 import { TABLE_GAMES } from "@/games/shared/tableProtocol";
+import { togetherStrings } from "@/lib/togetherStrings";
 import { OCCASIONS } from "@/lib/occasions";
 import { variantById } from "@/lib/variants";
 import s from "./site.module.css";
@@ -21,7 +22,8 @@ import s from "./site.module.css";
 /** Games with a same-device mode (two or more people on one screen). */
 const LOCAL_PLAY = new Set(["heartstring", "seesaw", "duet", "airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "coupleshow", "twotruths", "dotsandboxes", "drawtogether", "farkle", "fortune", "hangman", "hopsketch", "lovetester", "ludo", "mash", "minddial", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
 /** Games that need at least two people. */
-const TWO_PLUS = new Set(["twotruths", "minddial", "hopsketch", "drawtogether", "thisorthat"]);
+/** Games that need at least two people (couples games count as two already). Escape Room is two players online only. */
+const TWO_PLUS = new Set(["twotruths", "minddial", "hopsketch", "drawtogether", "thisorthat", "escaperoom"]);
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
@@ -35,6 +37,9 @@ export function HomeView({ locale }: { locale: Locale }) {
   const occOf = (id: string) => occIds.filter((o) => o.ids.has(id)).map((o) => o.id);
   // seasonal games: in filtered views only under their occasion (picking Word games shouldn't show a Christmas quiz)
   const SEASONAL = new Set(["xmasquiz"]);
+  // "2" when only two can play (not "2–2"), "2–8" when two to eight can; the full words show on hover and to screen readers
+  const seatText = (min: number, max: number) => (max > 1 ? (min === max ? `${min}` : `${min}–${max}`) : undefined);
+  const seatWords = (min: number, max: number) => (max > 1 ? togetherStrings[locale].players(min, max) : undefined);
   const items: BrowseItem[] = games.map((g) => {
     const online = !!tables[g.id];
     const local = g.category === "couples" || LOCAL_PLAY.has(g.id);
@@ -51,7 +56,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       local,
       occ: occOf(g.id),
       season: SEASONAL.has(g.id),
-      card: <GameCard game={g} locale={locale} badge={g.daily ? t.nav.daily.toUpperCase() : undefined} players={max > 1 ? `${min}–${max}` : undefined} />,
+      card: <GameCard game={g} locale={locale} badge={g.daily ? t.nav.daily.toUpperCase() : undefined} players={seatText(min, max)} playersLabel={seatWords(min, max)} />,
     };
   });
   // variation pages of an occasion (Christmas Word Search …): only in the grid while that occasion is picked
@@ -63,7 +68,7 @@ export function HomeView({ locale }: { locale: Locale }) {
       const game = v && games.find((g) => g.id === v.parent);
       if (!v || !parent || !game || seen.has(id)) continue;
       seen.add(id);
-      items.push({ ...parent, id, occ: occOf(id), only: true, card: <GameCard game={game} variant={v} locale={locale} players={parent.max > 1 ? `${parent.min}–${parent.max}` : undefined} /> });
+      items.push({ ...parent, id, occ: occOf(id), only: true, card: <GameCard game={game} variant={v} locale={locale} players={seatText(parent.min, parent.max)} playersLabel={seatWords(parent.min, parent.max)} /> });
     }
   }
   const occasions = OCCASIONS.map((o) => ({ id: o.id, label: `${o.emoji} ${o.name[locale]}`, window: o.windows?.[locale] ?? o.window, hub: o.hub?.(locale), order: o.ids() }));

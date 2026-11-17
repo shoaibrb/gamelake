@@ -551,11 +551,17 @@ export class Table extends DurableObject<Env> {
       case "start": {
         if (seat !== s.host) return;
         if (s.status === "waiting") {
-          // the host can start a bigger table early; Hops fills the empty seats…
-          // …once at least one friend has sat down
-          if (s.seats.filter(Boolean).length < Math.max(2, meta.seats.min - 1)) return;
-          // …or, with "Hops fills empty seats" switched off, the table shrinks to the people sitting at it
-          if (m.fill === false && !this.shrinkToPeople(s)) return;
+          const seated = s.seats.filter(Boolean).length;
+          // a quick match that found nobody, in a game with no offline game against Hops (Bingo, Christmas Quiz):
+          // the one waiting starts here with Hops in the empty seats (results between fewer than two people aren't recorded)
+          const alone = !s.invite && !meta.friendsOnly && !meta.noHops && seated === 1 && m.fill !== false;
+          if (!alone) {
+            // the host can start a bigger table early; Hops fills the empty seats…
+            // …once at least one friend has sat down
+            if (seated < Math.max(2, meta.seats.min - 1)) return;
+            // …or, with "Hops fills empty seats" switched off (or a game Hops never sits in), the table shrinks to the people at it
+            if ((m.fill === false || meta.noHops) && !this.shrinkToPeople(s)) return;
+          }
         } else if (s.status !== "over" || s.size <= 2) return;
         // between rounds at a bigger table the host may start the next one without waiting for everyone
         this.start(s);

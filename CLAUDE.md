@@ -64,6 +64,13 @@ Online play (57 games in `TABLE_GAMES`, Nov 14 2026: turn games, races, score ra
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
 (every 15 min, `tables/wrangler.toml`) sends the daily-puzzle push reminders (`server/push.ts` → `sendDueReminders`; there is no GitHub job any more; the last run is in D1 `settings` key `push_last`). A failed send never uses up the day (`fails` column), the page re-registers its subscription on every visit (`syncPush`) and the service worker handles `pushsubscriptionchange`. Shared messages: `src/games/shared/tableProtocol.ts`;
 client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
+Hops in seats (17 Nov 2026, Shoaib): the "Hops fills empty seats" switch shows only where Hops can really play (`hopsCanFill`):
+never in two-seat invite-only games (couples decks, Draw Together, Heartstring, Seesaw, Duet, Escape Room …) and never in games with
+`noHops` in their meta (Mind Dial, Two Truths and a Lie: bigger tables start with just the people at them; the table enforces it).
+Quick match that finds nobody with Hops on: games with an offline game against Hops pass `onNoOpponent`; games without one (Bingo,
+Christmas Quiz) start the quick table itself with Hops in the empty seat (`useTable` sends `start`, the table allows it for the one
+person at a quick table). Home cards show "2" (not "2–2") and the count in words on hover (`seatText`/`seatWords` in HomeView);
+games that need two people are in `TWO_PLUS` (or the couples category).
 Scale (16 Nov 2026, for ~200k players): a new table never takes a code still in use (`create` in `functions/rt` draws again when
 `/init` answers `existed`); sessions are cached 30 s in memory (`meCache`); quick match can run several queues per game
 (Pages env var `LOBBY_SHARDS`, default 1; shard 0 keeps the old lobby name, a request looks round all queues before waiting in a

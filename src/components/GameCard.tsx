@@ -14,6 +14,7 @@ export function GameCard({
   locale,
   badge,
   players,
+  playersLabel,
   variant,
 }: {
   game: Game;
@@ -21,8 +22,10 @@ export function GameCard({
   /** show one of the game's variation pages (own name, link and cover when it has one) */
   variant?: Variant;
   badge?: string;
-  /** "1–8": how many can play, shown on the cover (home page) */
+  /** "1–8" or "2": how many can play, shown on the cover (home page) */
   players?: string;
+  /** The same in words ("2 players"), for the tooltip and screen readers */
+  playersLabel?: string;
 }) {
   return (
     <Link href={variant ? variantHref(locale, variant) : gameHref(locale, game)} className={s.card}>
@@ -35,7 +38,7 @@ export function GameCard({
         )}
         {(badge ?? (game.playtest ? playtestLabel[locale] : undefined)) && <span className={s.cardBadge}>{badge ?? playtestLabel[locale]}</span>}
         {players && (
-          <span className={s.cardPlayers}>
+          <span className={s.cardPlayers} title={playersLabel} aria-label={playersLabel}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
               <circle cx="9" cy="8" r="3.5" />
               <path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6" />

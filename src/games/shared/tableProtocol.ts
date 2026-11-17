@@ -62,6 +62,8 @@ export type GameMeta = {
   pairsWhen?: { key: string; value: string };
   /** People pick their own seat while the table waits, and the host can shuffle the seats (party games). */
   pickSeats?: boolean;
+  /** Hops never takes an empty seat at the start: the table plays with the people at it (Mind Dial, Two Truths and a Lie). */
+  noHops?: boolean;
 };
 
 /** Every game that can be played at an online table. */
@@ -215,6 +217,7 @@ export const TABLE_GAMES = {
     seats: { min: 2, max: 8 },
     turnS: 150,
     friendsOnly: true,
+    noHops: true,
     options: { cards: { values: ["6", "10"], default: "10" } },
   },
   // Two Truths and a Lie: 2 to 8 friends by invite (players write about themselves, so never with strangers)
@@ -225,6 +228,7 @@ export const TABLE_GAMES = {
     seats: { min: 2, max: 8 },
     turnS: 240,
     friendsOnly: true,
+    noHops: true,
     options: { pack: { values: ["tt_us", "tt_know", "tt_child", "tt_travel", "tt_party"], default: "tt_us" }, tells: { values: ["1", "2", "3"], default: "2" } },
   },
   // Love Tester: two people tap to the same beat on their own phones; the table only sets the start time
@@ -286,6 +290,14 @@ export const TABLE_GAMES = {
 export type TableGame = keyof typeof TABLE_GAMES;
 export const isTableGame = (g: string): g is TableGame => Object.prototype.hasOwnProperty.call(TABLE_GAMES, g);
 export const metaOf = (g: TableGame): GameMeta => TABLE_GAMES[g];
+/**
+ * Can Hops take an empty seat in this game? Not in two-seat invite-only games (the table only starts once the friend
+ * is in, so there is never a seat for him) and not where the game says so (`noHops`).
+ */
+export const hopsCanFill = (g: TableGame): boolean => {
+  const m = metaOf(g);
+  return !m.noHops && !(m.friendsOnly && m.seats.max <= 2);
+};
 /** Does a round won by `winner` count as won for `seat`? (Partners across the table win together.) */
 export const wonBy = (g: TableGame, winner: number | "draw" | null, seat: number, options?: TableOptions) => {
   if (typeof winner !== "number") return false;
