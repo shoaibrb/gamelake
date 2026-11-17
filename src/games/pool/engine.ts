@@ -55,12 +55,18 @@ export type Pocket = {
   side: boolean;
 };
 
-/** Corner pocket mouth (cushion nose to cushion nose) and side pocket mouth, as on a WPA 9-foot table. */
-const CORNER_MOUTH = 0.116;
-const SIDE_MOUTH = 0.133;
-const C = CORNER_MOUTH / Math.SQRT2; // how far each cushion stops short of the corner
-const S = SIDE_MOUTH / 2;
-const JAW = 0.05; // jaw length into the pocket
+/**
+ * The cushions and pockets are measured off the table model the page draws (public/pool/table.glb, scaled so its
+ * cushion noses sit on ±HALF_L, ±HALF_W), so a ball bounces exactly where the cushion is seen. Every cushion is its
+ * nose line plus a short rounded end and a straight jaw into the pocket.
+ */
+const CORNER_END = 1.1634; // where a long cushion's nose stops at a corner pocket (x)
+const CORNER_END_Y = 0.5308; // where a short cushion's nose stops at a corner pocket (y)
+const SIDE_END = 0.0843; // where a long cushion's nose stops at a side pocket (|x|)
+/** a cushion end, in the (+,+) corner's frame: nose end → rounded edge → jaw end at the rail */
+const LONG_JAW: [number, number][] = [[CORNER_END, HALF_W], [1.1738, 0.6393], [1.2041, 0.6718]];
+const SHORT_JAW: [number, number][] = [[HALF_L, CORNER_END_Y], [1.2744, 0.5409], [1.3067, 0.5704]];
+const SIDE_JAW: [number, number][] = [[SIDE_END, HALF_W], [0.0758, 0.641], [0.0673, 0.6712]];
 
 function seg(ax: number, ay: number, bx: number, by: number, into: Vec): Seg {
   // the normal points into the playing area (towards `into`)
@@ -81,44 +87,34 @@ export function buildTable(): { segs: Seg[]; pockets: Pocket[] } {
   const segs: Seg[] = [];
   const pockets: Pocket[] = [];
   const centre = { x: 0, y: 0 };
-  const k = Math.SQRT1_2;
+  const line = (pts: [number, number][], sx: number, sy: number, into: Vec) => {
+    for (let i = 0; i + 1 < pts.length; i++) segs.push(seg(sx * pts[i][0], sy * pts[i][1], sx * pts[i + 1][0], sy * pts[i + 1][1], into));
+  };
   for (const sx of [-1, 1]) {
     for (const sy of [-1, 1]) {
-      // corner (sx*L, sy*W): the long cushion ends at x = sx(L−C), the short one at y = sy(W−C)
-      const lx = sx * (HALF_L - C);
-      const sy2 = sy * (HALF_W - C);
-      // jaws run outwards, parallel to the pocket's diagonal, with a little opening
-      const jdx = sx * k;
-      const jdy = sy * k;
-      // long-rail jaw from the end of the long cushion
-      segs.push(seg(lx, sy * HALF_W, lx + jdx * JAW + sx * 0.006, sy * HALF_W + jdy * JAW, { x: sx * HALF_L - jdx * 0.2, y: sy * HALF_W - jdy * 0.2 }));
-      // short-rail jaw
-      segs.push(seg(sx * HALF_L, sy2, sx * HALF_L + jdx * JAW, sy2 + jdy * JAW + sy * 0.006, { x: sx * HALF_L - jdx * 0.2, y: sy * HALF_W - jdy * 0.2 }));
-      pockets.push({
-        x: sx * (HALF_L + 0.018),
-        y: sy * (HALF_W + 0.018),
-        r: 0.064,
-        mx: (lx + sx * HALF_L) / 2,
-        my: (sy * HALF_W + sy2) / 2,
-        dx: jdx,
-        dy: jdy,
-        half: CORNER_MOUTH / 2 + 0.004,
-        side: false,
-      });
+      // the jaws face the pocket's mouth: their normals point back towards the middle of the mouth
+      const mx = (sx * CORNER_END + sx * HALF_L) / 2;
+      const my = (sy * HALF_W + sy * CORNER_END_Y) / 2;
+      line(LONG_JAW, sx, sy, { x: mx - sx * 0.05, y: my - sy * 0.05 });
+      line(SHORT_JAW, sx, sy, { x: mx - sx * 0.05, y: my - sy * 0.05 });
+      // the mouth runs from one cushion's end to the other's; the ball drops past it, across the diagonal
+      const ax = HALF_L - CORNER_END;
+      const ay = HALF_W - CORNER_END_Y;
+      const l = Math.sqrt(ax * ax + ay * ay);
+      pockets.push({ x: sx * 1.2524, y: sy * 0.6199, r: 0.066, mx, my, dx: (sx * ay) / l, dy: (sy * ax) / l, half: l / 2, side: false });
     }
   }
   for (const sy of [-1, 1]) {
-    // side pocket at (0, sy*W): jaws open slightly outwards
-    segs.push(seg(-S, sy * HALF_W, -S - 0.012, sy * (HALF_W + JAW * 0.8), { x: 0, y: sy * HALF_W }));
-    segs.push(seg(S, sy * HALF_W, S + 0.012, sy * (HALF_W + JAW * 0.8), { x: 0, y: sy * HALF_W }));
-    pockets.push({ x: 0, y: sy * (HALF_W + 0.04), r: 0.068, mx: 0, my: sy * HALF_W, dx: 0, dy: sy, half: SIDE_MOUTH / 2 + 0.006, side: true });
+    line(SIDE_JAW, 1, sy, { x: 0, y: sy * HALF_W });
+    line(SIDE_JAW, -1, sy, { x: 0, y: sy * HALF_W });
+    pockets.push({ x: 0, y: sy * 0.6732, r: 0.0667, mx: 0, my: sy * HALF_W, dx: 0, dy: sy, half: SIDE_END, side: true });
   }
   // the cushions themselves: two halves of each long rail, and the two short rails
   for (const sy of [-1, 1]) {
-    segs.push(seg(-(HALF_L - C), sy * HALF_W, -S, sy * HALF_W, centre));
-    segs.push(seg(S, sy * HALF_W, HALF_L - C, sy * HALF_W, centre));
+    segs.push(seg(-CORNER_END, sy * HALF_W, -SIDE_END, sy * HALF_W, centre));
+    segs.push(seg(SIDE_END, sy * HALF_W, CORNER_END, sy * HALF_W, centre));
   }
-  for (const sx of [-1, 1]) segs.push(seg(sx * HALF_L, -(HALF_W - C), sx * HALF_L, HALF_W - C, centre));
+  for (const sx of [-1, 1]) segs.push(seg(sx * HALF_L, -CORNER_END_Y, sx * HALF_L, CORNER_END_Y, centre));
   return { segs, pockets };
 }
 
@@ -381,6 +377,11 @@ function potted(b: Ball): number {
   const ps = TABLE.pockets;
   for (let i = 0; i < ps.length; i++) {
     const p = ps[i];
+    // over the hole itself (the side holes reach a little into the bed): it drops
+    const hx = b.x - p.x;
+    const hy = b.y - p.y;
+    const hr = p.r - 0.003;
+    if (hx * hx + hy * hy < hr * hr) return i;
     const rx = b.x - p.mx;
     const ry = b.y - p.my;
     const along = rx * p.dx + ry * p.dy;

@@ -296,7 +296,7 @@ export class PoolScene {
     });
 
     this.lights();
-    this.table(opts.cloth ?? "green");
+    this.modelTable(opts.cloth ?? "green");
     this.lamp();
     this.room();
     this.scene.add(this.roomGroup);
@@ -379,6 +379,116 @@ export class PoolScene {
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
     return t;
+  }
+
+  /** the table model's wood/trim material and its three base colours, one per skin (loaded when first worn) */
+  private bodyModel: THREE.MeshPhysicalMaterial | null = null;
+  private skinMaps = new Map<TableSkin, THREE.Texture>();
+  /** cushion nose to the outside of the frame, for fitting the top view */
+  private frameW = RAIL_W;
+
+  private skinMap(k: TableSkin): THREE.Texture {
+    let t = this.skinMaps.get(k);
+    if (!t) {
+      t = new THREE.TextureLoader().load(`${A}table_${k}.webp`);
+      t.flipY = false;
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      this.skinMaps.set(k, t);
+    }
+    return t;
+  }
+
+  /**
+   * The table: a bought low-poly model (public/pool/table.glb, prepared by tools/pool/model/prep.py: balls, rack and
+   * cues taken out, scaled so its cushion noses sit on the engine's ±HALF_L × ±HALF_W, the engine's jaws and pockets
+   * measured off it). Bed, cushions and the cloth-covered lips wear our cloth; the rest one textured material
+   * whose base colour is swapped per skin. Falls back to the drawn table if the model can't load.
+   */
+  private modelTable(cloth: ClothColor) {
+    const s = this.scene;
+    const clothMap = this.clothTexture(CLOTH[cloth]);
+    const outerX = HALF_L + CUSH_D;
+    const outerY = HALF_W + CUSH_D;
+    clothMap.repeat.set(1 / (2 * outerX), 1 / (2 * outerY));
+    clothMap.offset.set(0.5, 0.5);
+    this.clothMap = clothMap;
+    this.clothMat = new THREE.MeshPhysicalMaterial({
+      map: clothMap,
+      roughness: 1,
+      normalMap: tex(`${A}cloth_normal.webp`, false, 22),
+      normalScale: new THREE.Vector2(0.3, 0.3),
+      sheen: 0.35,
+      sheenRoughness: 0.8,
+      sheenColor: new THREE.Color(CLOTH[cloth]).lerp(new THREE.Color(0xffffff), 0.15),
+      envMapIntensity: 0.25,
+    });
+    this.cushMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(CLOTH[cloth]).multiplyScalar(0.85),
+      roughness: 1,
+      normalMap: this.clothMat.normalMap,
+      normalScale: new THREE.Vector2(0.3, 0.3),
+      sheen: 0.4,
+      sheenRoughness: 0.8,
+      sheenColor: new THREE.Color(CLOTH[cloth]).lerp(new THREE.Color(0xffffff), 0.2),
+      envMapIntensity: 0.25,
+    });
+    const spot = new THREE.Mesh(new THREE.CircleGeometry(0.006, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 }));
+    spot.position.set(FOOT_X, 0.0005, 0);
+    s.add(spot);
+    const flatTex = (name: string) => {
+      const t = new THREE.TextureLoader().load(`${A}${name}`);
+      t.flipY = false;
+      t.anisotropy = 8;
+      return t;
+    };
+    const orm = flatTex("table_orm.webp");
+    const body = new THREE.MeshPhysicalMaterial({
+      map: this.skinMap(this.skin),
+      normalMap: flatTex("table_normal.webp"),
+      roughnessMap: orm,
+      metalnessMap: orm,
+      aoMap: orm,
+      aoMapIntensity: 0.8,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.3,
+      envMapIntensity: 0.5,
+    });
+    this.bodyModel = body;
+    const ld = new GLTFLoader();
+    ld.setMeshoptDecoder(MeshoptDecoder);
+    ld.load(
+      `${A}table.glb`,
+      (g) => {
+        if (this.disposed) return;
+        g.scene.traverse((o) => {
+          const m = o as THREE.Mesh;
+          if (!m.isMesh) return;
+          if (m.name.startsWith("bed")) {
+            m.material = this.clothMat;
+            m.receiveShadow = true;
+          } else if (m.name.startsWith("pit")) {
+            // inside the pocket: one dark hole, never a lit grey cup
+            m.material = new THREE.MeshBasicMaterial({ color: 0x030303 });
+          } else if (m.name.startsWith("cushion") || m.name.startsWith("lip")) {
+            m.material = this.cushMat;
+            m.receiveShadow = true;
+          } else {
+            m.material = body;
+            m.castShadow = true;
+            m.receiveShadow = true;
+          }
+        });
+        s.add(g.scene);
+        this.frameW = 0.25;
+        this.setSkin(this.skin);
+        if (this.mode === "top") this.setCamera("top");
+      },
+      undefined,
+      () => {
+        if (!this.disposed) this.table(cloth);
+      },
+    );
   }
 
   private table(cloth: ClothColor) {
@@ -834,6 +944,10 @@ export class PoolScene {
   /** Swap the table's finish: the rails, apron, metal caps, inlay lines, pocket rims and sights. */
   setSkin(k: TableSkin) {
     this.skin = k;
+    if (this.bodyModel) {
+      this.bodyModel.map = this.skinMap(k);
+      this.bodyModel.needsUpdate = true;
+    }
     if (!this.railMats.length) return;
     const [mx, my] = this.railMats;
     const look = {
@@ -1037,8 +1151,8 @@ export class PoolScene {
       // the whole table, long side along the screen's long side
       this.portrait = aspect < 1;
       const vfov = (this.camera.fov * Math.PI) / 180;
-      const tableL = (HALF_L + RAIL_W + 0.035) * 2;
-      const tableW = (HALF_W + RAIL_W + 0.035) * 2;
+      const tableL = (HALF_L + this.frameW + 0.035) * 2;
+      const tableW = (HALF_W + this.frameW + 0.035) * 2;
       const spanV = this.portrait ? tableL : tableW;
       const spanH = this.portrait ? tableW : tableL;
       const ins = this.insets;

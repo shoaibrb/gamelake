@@ -105,7 +105,7 @@ function fitFrame(wrap: HTMLElement | null) {
     wrap.style.height = "";
     return;
   }
-  const table = 1.774; // the table's outside, long side over short side
+  const table = 1.69; // the table's outside, long side over short side
   const ideal = (w - 46 - 68) / table + 74 + 62;
   wrap.style.height = `${Math.round(Math.max(420, Math.min(window.innerHeight - 150, ideal)))}px`;
 }
