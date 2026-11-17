@@ -710,7 +710,13 @@ promises and failed file loads to POST `/api/err` (≤8 per load, 20 with detail
 `site_errors`, grouped by level + game + message shape + file (kept 30 days, a fixed error that recurs reopens).
 D1 `settings` `games_off` (game ids → `GameOff` shows "Back soon" + three games, 10 locales; embeds untouched) and
 `debug_log` ({game|"*", until}: pages keep their last 30 steps and report warnings); both go out in `/api/config`.
-Admin › Health (perm `health`). `RUNBOOK.md` = rollback / restore guide for Shoaib (also the project doc
+Admin › Health (perm `health`): each error gets a severity and a Check / Ignore advice from `assess()` in Health.tsx (rules of thumb:
+browser extensions, dropped connections, analytics blocked by ad blockers, ResizeObserver notices = ignore; content-policy reports = low,
+check; errors on several devices or 20+ times = high). Statuses open / ignored / fixed: a fixed error that comes back reopens, an
+ignored one stays ignored. The content policy is report-only (`Content-Security-Policy-Report-Only` in `public/_headers`); its reports
+arrive here as "CSP would block …": add what's ours to the policy, change code that loads anything else. Fonts and files are
+self-hosted (release-check fails on Google Fonts and CDNs; Escape Room's Cormorant Garamond is `public/fonts/escaperoom.css`).
+`RUNBOOK.md` = rollback / restore guide for Shoaib (also the project doc
 gamelake-rollback-runbook).
 
 ## Rewards (15 Nov 2026, replacing Hops' hats)

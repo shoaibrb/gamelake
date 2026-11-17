@@ -113,10 +113,10 @@ export async function recordError(db: D1Database, req: Request, b: ErrorReport) 
       .bind(sig, msg, src, stack, game, page, level, devJson, trail, ver, t, t)
       .run();
   } else {
-    // a "fixed" error that comes back is open again; the latest stack/trail replace the old ones
+    // a "fixed" error that comes back is open again (an ignored one stays ignored); the latest stack/trail replace the old ones
     await db
       .prepare(
-        `UPDATE site_errors SET n = n + 1, last_at = ?, devices = ?, ver = ?, page = ?, status = 'open',
+        `UPDATE site_errors SET n = n + 1, last_at = ?, devices = ?, ver = ?, page = ?, status = CASE WHEN status = 'ignored' THEN 'ignored' ELSE 'open' END,
            stack = CASE WHEN ? <> '' THEN ? ELSE stack END, trail = CASE WHEN ? <> '' THEN ? ELSE trail END WHERE sig = ?`,
       )
       .bind(t, devJson, ver, page, stack, stack, trail, trail, sig)
@@ -135,7 +135,7 @@ export async function healthOverview(db: D1Database, status: string) {
         `SELECT sig, msg, src, stack, game, page, level, devices, trail, ver, n, first_at, last_at, status FROM site_errors
          WHERE status = ? ORDER BY last_at DESC LIMIT 200`,
       )
-      .bind(status === "fixed" ? "fixed" : "open")
+      .bind(status === "fixed" || status === "ignored" ? status : "open")
       .all(),
     db.prepare("SELECT status, COUNT(*) AS n FROM site_errors GROUP BY status").all<{ status: string; n: number }>(),
     readSwitches(db),
@@ -146,6 +146,7 @@ export async function healthOverview(db: D1Database, status: string) {
     errors: rows.results ?? [],
     open: c.open ?? 0,
     fixed: c.fixed ?? 0,
+    ignored: c.ignored ?? 0,
     newToday: today?.n ?? 0,
     ...sw,
   };
@@ -178,13 +179,13 @@ export async function healthRoutes(db: D1Database, path: string, method: string,
   }
   if (path === "health/status" && method === "POST") {
     const sigs = Array.isArray(b.sigs) ? b.sigs.filter((s): s is string => typeof s === "string" && /^[0-9a-f]{20}$/.test(s)).slice(0, 200) : [];
-    const status = b.status === "fixed" ? "fixed" : "open";
+    const status = b.status === "fixed" || b.status === "ignored" ? b.status : "open";
     if (!sigs.length) return json({ ok: false, error: "bad_request" }, 400);
     await db.batch(sigs.map((s) => db.prepare("UPDATE site_errors SET status = ? WHERE sig = ?").bind(status, s)));
     return json({ ok: true });
   }
   if (path === "health/clear" && method === "POST") {
-    await db.prepare("DELETE FROM site_errors WHERE status = 'fixed'").run();
+    await db.prepare("DELETE FROM site_errors WHERE status = ?").bind(b.status === "ignored" ? "ignored" : "fixed").run();
     return json({ ok: true });
   }
   return json({ ok: false, error: "not_found" }, 404);

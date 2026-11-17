@@ -15,7 +15,8 @@ type SiteError = {
   sig: string; msg: string; src: string; stack: string; game: string; page: string; level: string; devices: string; trail: string;
   ver: string; n: number; first_at: number; last_at: number; status: string;
 };
-type HealthData = { errors: SiteError[]; open: number; fixed: number; newToday: number; off: string[]; debug: { game: string; until: number } | null };
+type HealthData = { errors: SiteError[]; open: number; fixed: number; ignored?: number; newToday: number; off: string[]; debug: { game: string; until: number } | null };
+type Status = "open" | "ignored" | "fixed";
 
 const gameName = (id: string) => games.find((g) => g.id === id)?.name.en ?? id;
 const ago = (t: number) => {
@@ -42,8 +43,51 @@ const whereOf = (e: SiteError) => {
   return (e.src || e.page || "").replace(/^https?:\/\/[^/]+/, "").replace(/:\d+(:\d+)?$/, "");
 };
 
+type Verdict = { sev: "high" | "medium" | "low"; act: "check" | "ignore"; why: string };
+const SEV_ORDER = { high: 0, medium: 1, low: 2 };
+const EXTENSION = /(?:chrome|moz|safari-web|ms-browser)-extension:|webkit-masked-url|extension\//i;
+const NETWORK = /Failed to fetch|Load failed|NetworkError|network error|AbortError|operation was aborted|Fetch is aborted|ERR_NETWORK|ERR_INTERNET_DISCONNECTED/i;
+
+/**
+ * How serious an error looks and whether it needs a look, from what it is (a rule of thumb for Shoaib, not a verdict):
+ * content-policy reports and dropped connections can't hurt players; errors that keep coming on many devices can.
+ */
+function assess(e: SiteError): Verdict {
+  const all = `${e.msg} ${e.src} ${e.stack}`;
+  const many = devicesOf(e) === "Several";
+  if (EXTENSION.test(all)) return { sev: "low", act: "ignore", why: "Comes from a browser extension on the player's device, not from GameLake. Nothing to fix." };
+  if (/^CSP would block/.test(e.msg)) {
+    const what = e.msg.replace(/^CSP would block [\w-]+: ?/, "") || "inline";
+    return {
+      sev: "low",
+      act: "check",
+      why: `Report only: nothing was blocked and players saw no difference. The site's content policy doesn't list ${what}. If it's ours or a service we chose, it needs adding to public/_headers; if not, the code that loads it should change. Worth a look before the policy is switched on.`,
+    };
+  }
+  if (/ResizeObserver loop/.test(e.msg)) return { sev: "low", act: "ignore", why: "A harmless browser notice about page layout. Nothing breaks for players." };
+  if (/^(Uncaught )?Script error\.?$/.test(e.msg)) return { sev: "low", act: "ignore", why: "An error inside another site's script (the browser hides the details). GameLake can't fix it." };
+  if (NETWORK.test(e.msg))
+    return e.n >= 50 && many
+      ? { sev: "medium", act: "check", why: `Requests failing on many devices (${e.n} times). Usually weak connections, but this many may mean a server or API problem.` }
+      : { sev: "low", act: "ignore", why: "The player's connection dropped mid-request. Normal on phones; only worth a look if it keeps climbing fast." };
+  if (/^Failed to load .*(googletagmanager|google-analytics|cloudflareinsights)/.test(e.msg))
+    return { sev: "low", act: "ignore", why: "The visit counter script was blocked by the player's ad blocker or privacy setting. Normal; the game still works." };
+  if (/^Failed to load /.test(e.msg))
+    return e.n >= 5 || many
+      ? { sev: "medium", act: "check", why: `A file the page needs didn't load ${e.n} times. Check the file exists on the live site and the page links the right name.` }
+      : { sev: "low", act: "ignore", why: "A file didn't load once or twice, usually a weak connection or a tab left open over a release." };
+  if (e.level === "warn") return { sev: "low", act: "ignore", why: "A warning caught by detailed logging. Useful while you're looking into a game, otherwise safe to ignore." };
+  if (e.n >= 20 || many)
+    return {
+      sev: "high",
+      act: "check",
+      why: `Players ran into this ${e.n} times${many ? " on several kinds of device" : ""}. Open the file and steps below; if it stops the game working, switch the game off while it's fixed.`,
+    };
+  return { sev: "medium", act: "check", why: `Happened ${e.n} time${e.n === 1 ? "" : "s"} so far, on one kind of device. Check it when you can; it may be one browser's quirk.` };
+}
+
 export function HealthPanel() {
-  const [status, setStatus] = useState<"open" | "fixed">("open");
+  const [status, setStatus] = useState<Status>("open");
   const [data, setData] = useState<HealthData | null>(null);
   const [failed, setFailed] = useState(false);
   const [openSig, setOpenSig] = useState<string | null>(null);
@@ -131,6 +175,9 @@ export function HealthPanel() {
               <button type="button" aria-pressed={status === "open"} onClick={() => setStatus("open")}>
                 Open {data?.open ?? ""}
               </button>
+              <button type="button" aria-pressed={status === "ignored"} onClick={() => setStatus("ignored")}>
+                Ignored {data?.ignored ?? ""}
+              </button>
               <button type="button" aria-pressed={status === "fixed"} onClick={() => setStatus("fixed")}>
                 Fixed {data?.fixed ?? ""}
               </button>
@@ -147,10 +194,14 @@ export function HealthPanel() {
               </tr>
             </thead>
             <tbody>
-              {(data?.errors ?? []).map((e) => (
+              {(data?.errors ?? [])
+                .map((e) => ({ e, v: assess(e) }))
+                .sort((a, b) => SEV_ORDER[a.v.sev] - SEV_ORDER[b.v.sev] || b.e.last_at - a.e.last_at)
+                .map(({ e, v }) => (
                 <ErrorRow
                   key={e.sig}
                   e={e}
+                  v={v}
                   open={openSig === e.sig}
                   onToggle={() => setOpenSig(openSig === e.sig ? null : e.sig)}
                   busy={busy}
@@ -161,7 +212,7 @@ export function HealthPanel() {
               {data && !data.errors.length && (
                 <tr>
                   <td colSpan={5} className={s.empty}>
-                    {status === "open" ? "No errors. All quiet." : "Nothing marked fixed."}
+                    {status === "open" ? "No errors. All quiet." : status === "ignored" ? "Nothing ignored." : "Nothing marked fixed."}
                   </td>
                 </tr>
               )}
@@ -181,10 +232,10 @@ export function HealthPanel() {
               </button>
             </div>
           )}
-          {status === "fixed" && !!data?.errors.length && (
+          {status !== "open" && !!data?.errors.length && (
             <div className={s.tableFoot}>
-              <button type="button" className={s.link} disabled={busy} onClick={() => post("health/clear", {})}>
-                Delete fixed errors
+              <button type="button" className={s.link} disabled={busy} onClick={() => post("health/clear", { status })}>
+                Delete {status} errors
               </button>
             </div>
           )}
@@ -273,6 +324,7 @@ export function HealthPanel() {
 
 function ErrorRow({
   e,
+  v,
   open,
   onToggle,
   busy,
@@ -280,6 +332,7 @@ function ErrorRow({
   post,
 }: {
   e: SiteError;
+  v: Verdict;
   open: boolean;
   onToggle: () => void;
   busy: boolean;
@@ -293,7 +346,9 @@ function ErrorRow({
         <td style={{ textAlign: "left", paddingLeft: 20 }}>
           <div className={s.errMsg}>
             {isNew && <span className={s.newPill}>NEW</span>}
-            {e.level === "warn" && <span className={s.warnPill}>WARNING</span>}
+            <span className={`${s.sevPill} ${s[`sev_${v.sev}`]}`} title={v.why}>
+              {v.sev === "high" ? "HIGH" : v.sev === "medium" ? "MEDIUM" : "LOW"} · {v.act === "check" ? "CHECK" : "IGNORE"}
+            </span>
             <span className={s.errText} title={e.msg}>
               {e.msg}
             </span>
@@ -312,6 +367,10 @@ function ErrorRow({
       {open && (
         <tr className={s.detailRow}>
           <td colSpan={5}>
+            <p className={`${s.verdict} ${v.act === "check" ? s.verdictCheck : ""}`}>
+              <b>{v.act === "check" ? "Check" : "Safe to ignore"}</b> · {v.why}
+            </p>
+            <p className={s.errFull}>{e.msg}</p>
             <p className={s.muted13}>
               First seen {ago(e.first_at)} · version {e.ver || "?"} · page {e.page || "?"}
             </p>
@@ -319,9 +378,14 @@ function ErrorRow({
               {[e.src && `File: ${e.src}`, e.stack, e.trail && `\nLast steps (detailed logging):\n${e.trail}`].filter(Boolean).join("\n")}
             </pre>
             <div className={s.actions}>
-              <button type="button" className={s.primary} disabled={busy} onClick={() => post("health/status", { sigs: [e.sig], status: e.status === "fixed" ? "open" : "fixed" })}>
-                {e.status === "fixed" ? "Reopen" : "Mark fixed"}
+              <button type="button" className={s.primary} disabled={busy} onClick={() => post("health/status", { sigs: [e.sig], status: e.status === "open" ? "fixed" : "open" })}>
+                {e.status === "fixed" ? "Reopen" : e.status === "ignored" ? "Stop ignoring" : "Mark fixed"}
               </button>
+              {e.status === "open" && (
+                <button type="button" className={s.outline} disabled={busy} onClick={() => post("health/status", { sigs: [e.sig], status: "ignored" })}>
+                  Ignore (stays hidden if it comes back)
+                </button>
+              )}
               {e.game && !off && (
                 <button type="button" className={s.outline} disabled={busy} onClick={() => post("health/off", { game: e.game, off: true })}>
                   Switch {gameName(e.game)} off

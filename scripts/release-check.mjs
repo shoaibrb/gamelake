@@ -137,6 +137,12 @@ add("INFO", "Changes", `${files.length} files since ${base.slice(0, 7)}`);
   }
 }
 
+// ---- third parties: fonts and files come from GameLake itself (privacy; and the content policy) ----
+{
+  const third = grepAdded(/fonts\.googleapis\.com|fonts\.gstatic\.com|use\.typekit\.net|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com/i, (f) => shipped(f) && codeFile(f));
+  add(third.length ? "FAIL" : "PASS", "No third-party fonts or CDN files (self-host them in public/)", third.slice(0, 6).join("\n"));
+}
+
 // ---- content and legal rules ---------------------------------------------------------------------
 {
   // the admin's traffic-source names (chatgpt.com → "AI assistants") are data, not a footprint

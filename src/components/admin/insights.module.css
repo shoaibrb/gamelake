@@ -850,3 +850,55 @@
 .people td {
   white-space: nowrap;
 }
+
+/* Health: severity and what to do (rule of thumb from assess() in Health.tsx) */
+.sevPill {
+  flex: none;
+  display: inline-block;
+  padding: 2px 8px;
+  white-space: nowrap;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f1826;
+}
+.sev_high {
+  background: #ff6b2c;
+}
+.sev_medium {
+  background: #f5c46b;
+}
+.sev_low {
+  background: #3a4d68;
+  color: #eef3fa;
+}
+.verdict {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-left: 3px solid #3a4d68;
+  border-radius: 8px;
+  background: #0a0f19;
+  color: #c4d0df;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: normal;
+}
+.verdictCheck {
+  border-left-color: #c8f53b;
+}
+.errFull {
+  margin: 0 0 6px;
+  color: #eef3fa;
+  font-size: 13px;
+  word-break: break-all;
+}
+/* the error list fits a laptop: long messages shorten, the device list wraps */
+.errTable .errMsg,
+.errTable .mono {
+  max-width: 300px;
+}
+.errTable tbody td:nth-child(2),
+.errTable tbody td:nth-child(3) {
+  min-width: 90px;
+  white-space: normal;
+}

@@ -81,7 +81,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     if (!document.querySelector("link[data-er-fonts]")) {
       const l = document.createElement("link");
       l.rel = "stylesheet";
-      l.href = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap";
+      l.href = "/fonts/escaperoom.css"; // self-hosted (public/fonts): no requests to Google
       l.dataset.erFonts = "1";
       document.head.appendChild(l);
     }
