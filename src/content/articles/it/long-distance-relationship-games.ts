@@ -4,15 +4,15 @@ const article: TranslatedArticle = {
   source: "long-distance-relationship-games",
   slug: "giochi-per-coppie-a-distanza",
   game: "longdistance",
-  title: "Giochi online per coppie a distanza: 18 giochi gratis da fare insieme",
+  title: "Giochi online per coppie a distanza: 21 giochi gratis da fare insieme",
   seoTitle: "Giochi online per coppie a distanza | GameLake",
-  description: "18 giochi online gratis per coppie a distanza: domande e classici da aprire con un link, una serata di giochi in videochiamata e giochi da fare in chat.",
+  description: "21 giochi online gratis per coppie a distanza: domande e classici da aprire con un link, una serata di giochi in videochiamata e giochi da fare in chat.",
   published: "2026-11-08",
-  updated: "2026-11-08",
-  answer: "I migliori **giochi online per coppie a distanza** ti fanno giocare alla stessa partita nello stesso momento da due posti diversi, con un solo link e senza scaricare nulla. Parti da [Domande per relazione a distanza](/it/giochi/relazione-a-distanza-domande/), un gioco di carte gratuito pensato per chi è lontano, poi aggiungi un giro veloce di Meglio questo o quello? e un classico come Forza 4. Qui sotto trovi 18 proposte gratuite, come organizzarle in videochiamata e qualche gioco da fare in chat.",
+  updated: "2026-11-17",
+  answer: "I migliori **giochi online per coppie a distanza** ti fanno giocare alla stessa partita nello stesso momento da due posti diversi, con un solo link e senza scaricare nulla. Parti da [Domande per relazione a distanza](/it/giochi/relazione-a-distanza-domande/), un gioco di carte gratuito pensato per chi è lontano, poi aggiungi un giro veloce di Meglio questo o quello? e un classico come Forza 4. Qui sotto trovi 21 proposte gratuite, come organizzarle in videochiamata e qualche gioco da fare in chat.",
   sections: [
     {
-      heading: "I 18 migliori giochi per coppie a distanza",
+      heading: "I 21 migliori giochi per coppie a distanza",
       blocks: [
         {
           type: "p",
@@ -34,6 +34,18 @@ const article: TranslatedArticle = {
             "**[Chi è più probabile che...](/it/giochi/chi-di-noi-e-piu-probabile/)**: contate fino a tre e indicate la camera. Veloce, sciocco e ideale per una chiamata breve.",
             "**[Opinioni forti per coppie](/it/giochi/opinioni-scomode-per-coppie/)**: siete d'accordo o no su piccole opinioni di cibo, amore e abitudini, poi indovinate cosa ha risposto l'altro.",
             "**[Obbligo o verità per coppie](/it/giochi/obbligo-o-verita/)**: verità dolci e obblighi giocosi, con un mazzo «Sciocco» per quando serve una risata."
+          ]
+        },
+        {
+          type: "h3",
+          text: "Giochi cooperativi per due"
+        },
+        {
+          type: "ol",
+          items: [
+            "**[Ritmo in Duo](/it/giochi/ritmo-in-duo/)**: uno suona la melodia, l'altro la batteria, e la canzone suona bene solo se entrambi prendete le vostre note. Ognuno viene giudicato sul proprio telefono, quindi la distanza non vi fa mai andare fuori tempo.",
+            "**[Altalena](/it/giochi/altalena/)**: due pinguini su un'altalena a bilico. Atterra forte su un'estremità e il partner vola verso i pesci. 36 livelli da superare insieme.",
+            "**[Heartstring](/it/giochi/heartstring/)**: un platform in cui siete legati dallo stesso filo: vi arrampicate, oscillate e vi tirate a vicenda per 36 livelli."
           ]
         },
         {
@@ -232,7 +244,7 @@ const article: TranslatedArticle = {
       "Tieni un gioco breve per le ore in cui siete entrambi svegli, come un giro di Meglio questo o quello?, e lascia quelli più lunghi, come il Backgammon o le carte «Il nostro futuro», per il weekend."
     ]
   ],
-  related: ["long-distance-relationship-questions","card-games-for-couples","this-or-that-questions-for-couples"],
+  related: ["long-distance-relationship-questions","online-games-for-couples","card-games-for-couples"],
 };
 
 export default article;

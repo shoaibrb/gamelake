@@ -4,15 +4,15 @@ const article: TranslatedArticle = {
   source: "long-distance-relationship-games",
   slug: "juegos-para-parejas-a-distancia",
   game: "longdistance",
-  title: "Juegos para parejas a distancia: 18 juegos online gratis para jugar juntos",
+  title: "Juegos para parejas a distancia: 21 juegos online gratis para jugar juntos",
   seoTitle: "Juegos para parejas a distancia online | GameLake",
-  description: "18 juegos gratis para parejas a distancia: preguntas y clásicos con un solo enlace, un plan de noche de juegos por videollamada y juegos por mensaje.",
+  description: "21 juegos gratis para parejas a distancia: preguntas y clásicos con un solo enlace, un plan de noche de juegos por videollamada y juegos por mensaje.",
   published: "2026-11-07",
-  updated: "2026-11-07",
-  answer: "Los mejores **juegos para parejas a distancia** son los que pueden jugar a la vez desde dos lugares distintos, con un solo enlace y sin descargar nada. Empieza por [Preguntas para parejas a distancia](/es/juegos/preguntas-para-parejas-a-distancia/), un juego de cartas gratis pensado para parejas que están lejos, y añade una ronda rápida de Esto o Aquello y un clásico como 4 en raya. Aquí tienes 18 juegos gratis, cómo prepararlos durante una llamada y unos cuantos para jugar por mensaje.",
+  updated: "2026-11-17",
+  answer: "Los mejores **juegos para parejas a distancia** son los que pueden jugar a la vez desde dos lugares distintos, con un solo enlace y sin descargar nada. Empieza por [Preguntas para parejas a distancia](/es/juegos/preguntas-para-parejas-a-distancia/), un juego de cartas gratis pensado para parejas que están lejos, y añade una ronda rápida de Esto o Aquello y un clásico como 4 en raya. Aquí tienes 21 juegos gratis, cómo prepararlos durante una llamada y unos cuantos para jugar por mensaje.",
   sections: [
     {
-      "heading": "Los 18 mejores juegos para parejas a distancia",
+      "heading": "Los 21 mejores juegos para parejas a distancia",
       "blocks": [
         {
           "type": "p",
@@ -34,6 +34,18 @@ const article: TranslatedArticle = {
             "**[Quién es más probable que](/es/juegos/quien-es-mas-probable-que-preguntas-para-parejas/)**: cuenten hasta tres y señalen a la cámara. Rápido, divertido y perfecto para una llamada corta.",
             "**[Opiniones picantes para parejas](/es/juegos/opiniones-picantes-para-parejas/)**: dices si estás de acuerdo o no con pequeñas opiniones sobre comida, amor y hábitos, y después adivinas qué dijo tu pareja.",
             "**[Verdad o reto para parejas](/es/juegos/verdad-o-reto-para-parejas/)**: verdades suaves y retos juguetones, con un pack de «Tonterías» para cuando los dos necesiten reírse."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Juegos cooperativos para dos"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**[Ritmo a Dúo](/es/juegos/ritmo-a-duo/)**: uno toca la melodía y el otro la batería, y la canción solo suena bien si los dos aciertan sus notas. Cada uno evalúa sus toques en su propio móvil, así que la distancia nunca los retrasa.",
+            "**[Balancín](/es/juegos/balancin/)**: dos pingüinos en un balancín. Cae con fuerza en un extremo y tu pareja sale volando hacia los peces. 36 niveles para superar juntos.",
+            "**[Heartstring](/es/juegos/heartstring/)**: un juego de plataformas en el que van atados por un mismo hilo, así que trepan, se balancean y tiran el uno del otro durante 36 niveles."
           ]
         },
         {
@@ -232,7 +244,7 @@ const article: TranslatedArticle = {
       "Dejen un juego corto para las horas en que coinciden, como una ronda de Esto o Aquello, y reserven los más largos, como el backgammon o las cartas de «Nuestro futuro», para el fin de semana."
     ]
   ],
-  related: ["long-distance-relationship-questions","card-games-for-couples","this-or-that-questions-for-couples"],
+  related: ["long-distance-relationship-questions","online-games-for-couples","card-games-for-couples"],
 };
 
 export default article;

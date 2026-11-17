@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import t_online_games_for_couples from "./online-games-for-couples";
 import t_best_starting_words from "./best-starting-words";
 import t_castling_en_passant_stalemate from "./castling-en-passant-stalemate";
 import t_central_american_countries from "./central-american-countries";
@@ -28,6 +29,7 @@ import t_how_to_win_chess_in_4_moves from "./how-to-win-chess-in-4-moves";
 import t_sudoku_when_stuck from "./sudoku-when-stuck";
 
 export const translations: TranslatedArticle[] = [
+  t_online_games_for_couples,
   t_best_starting_words,
   t_castling_en_passant_stalemate,
   t_central_american_countries,

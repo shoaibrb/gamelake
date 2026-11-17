@@ -225,6 +225,10 @@ import a_questionsToAskYourBoyfriend from "./en/questions-to-ask-your-boyfriend"
 import a_questionsToAskYourCrush from "./en/questions-to-ask-your-crush";
 import a_questionsToAskYourGirlfriend from "./en/questions-to-ask-your-girlfriend";
 import a_relationshipQuestionsForCouples from "./en/relationship-questions-for-couples";
+import a_onlineGamesForCouples from "./en/online-games-for-couples";
+import a_seesawGameTips from "./en/seesaw-game-tips";
+import a_balanceGames from "./en/balance-games";
+import a_rhythmGamesBetter from "./en/how-to-get-better-at-rhythm-games";
 
 /** English strategy guides, in the order they're listed on /guides/. */
 export const articles: Article[] = [
@@ -452,6 +456,10 @@ export const articles: Article[] = [
   a_whosMostLikelyToQuestions,
   a_flirtyQuestionsToAskAGirl,
   a_flirtyQuestionsToAskAGuy,
+  a_onlineGamesForCouples,
+  a_seesawGameTips,
+  a_balanceGames,
+  a_rhythmGamesBetter,
 ];
 
 export const guidesPath = "/guides/";

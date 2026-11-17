@@ -4,15 +4,15 @@ const article: TranslatedArticle = {
   source: "long-distance-relationship-games",
   slug: "jeux-pour-couple-a-distance",
   game: "longdistance",
-  title: "Jeux pour couple à distance : 18 jeux en ligne gratuits à faire ensemble",
-  seoTitle: "Jeux pour couple à distance : 18 jeux gratuits | GameLake",
-  description: "18 jeux gratuits pour couple à distance : jeux de questions et classiques avec un seul lien, un programme de soirée jeux en visio et des jeux par message.",
+  title: "Jeux pour couple à distance : 21 jeux en ligne gratuits à faire ensemble",
+  seoTitle: "Jeux pour couple à distance : 21 jeux gratuits | GameLake",
+  description: "21 jeux gratuits pour couple à distance : jeux de questions et classiques avec un seul lien, un programme de soirée jeux en visio et des jeux par message.",
   published: "2026-11-07",
-  updated: "2026-11-07",
-  answer: "Les meilleurs **jeux pour couple à distance** sont ceux auxquels vous jouez en même temps depuis deux endroits, avec un seul lien et sans rien télécharger. Commencez par [Questions pour couple à distance](/fr/jeux/questions-couple-a-distance/), un jeu de cartes gratuit conçu pour les couples séparés, puis ajoutez une manche rapide de Ceci ou Cela et un classique comme 4 en ligne. Voici 18 jeux gratuits, comment les installer pendant un appel et quelques jeux à faire par message.",
+  updated: "2026-11-17",
+  answer: "Les meilleurs **jeux pour couple à distance** sont ceux auxquels vous jouez en même temps depuis deux endroits, avec un seul lien et sans rien télécharger. Commencez par [Questions pour couple à distance](/fr/jeux/questions-couple-a-distance/), un jeu de cartes gratuit conçu pour les couples séparés, puis ajoutez une manche rapide de Ceci ou Cela et un classique comme 4 en ligne. Voici 21 jeux gratuits, comment les installer pendant un appel et quelques jeux à faire par message.",
   sections: [
     {
-      "heading": "Les 18 meilleurs jeux pour couple à distance",
+      "heading": "Les 21 meilleurs jeux pour couple à distance",
       "blocks": [
         {
           "type": "p",
@@ -34,6 +34,18 @@ const article: TranslatedArticle = {
             "**[Qui est le plus susceptible de](/fr/jeux/qui-est-le-plus-susceptible-de-questions-couple/)** : comptez jusqu'à trois et pointez la caméra du doigt. Rapide, drôle et parfait pour un appel court.",
             "**[Avis tranchés pour couples](/fr/jeux/avis-tranches-pour-couples/)** : d'accord ou pas d'accord avec de petits avis sur la cuisine, l'amour et les habitudes, puis devinez la réponse de l'autre.",
             "**[Action ou vérité pour couples](/fr/jeux/action-ou-verite-pour-couples/)** : des vérités douces et des défis amusants, avec un pack « Délire » pour les soirs où vous avez besoin de rire."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Jeux coop pensés pour deux"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**[Rythme en Duo](/fr/jeux/rythme-en-duo/)** : l'un joue la mélodie, l'autre la batterie, et le morceau ne sonne juste que si vous touchez tous les deux vos notes. Chacun est jugé sur son propre téléphone, donc la distance ne vous met jamais en retard.",
+            "**[Bascule](/fr/jeux/jeu-de-bascule/)** : deux pingouins sur une bascule. Atterrissez fort sur un bout et votre partenaire s'envole vers les poissons. 36 niveaux à réussir ensemble.",
+            "**[Heartstring](/fr/jeux/heartstring/)** : un jeu de plateforme où vous êtes reliés par un même fil : vous grimpez, vous vous balancez et vous vous tirez l'un l'autre sur 36 niveaux."
           ]
         },
         {
@@ -232,7 +244,7 @@ const article: TranslatedArticle = {
       "Gardez un jeu court pour les heures où vous êtes tous les deux disponibles, comme une manche de Ceci ou Cela, et réservez les plus longs, comme le backgammon ou les cartes du pack « Notre avenir », au week-end."
     ]
   ],
-  related: ["long-distance-relationship-questions","card-games-for-couples","this-or-that-questions-for-couples"],
+  related: ["long-distance-relationship-questions","online-games-for-couples","card-games-for-couples"],
 };
 
 export default article;

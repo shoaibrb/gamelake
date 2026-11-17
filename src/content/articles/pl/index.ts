@@ -1,4 +1,8 @@
 import type { TranslatedArticle } from "../types";
+import t_how_to_get_better_at_rhythm_games from "./how-to-get-better-at-rhythm-games";
+import t_balance_games from "./balance-games";
+import t_seesaw_game_tips from "./seesaw-game-tips";
+import t_online_games_for_couples from "./online-games-for-couples";
 import t_christmas_word_scramble from "./christmas-word-scramble";
 import t_christmas_party_games from "./christmas-party-games";
 import t_christmas_riddles_with_answers from "./christmas-riddles-with-answers";
@@ -157,6 +161,10 @@ import t_new_years_eve_party_games from "./new-years-eve-party-games";
 import t_new_year_trivia_questions from "./new-year-trivia-questions";
 
 export const translations: TranslatedArticle[] = [
+  t_how_to_get_better_at_rhythm_games,
+  t_balance_games,
+  t_seesaw_game_tips,
+  t_online_games_for_couples,
   t_christmas_party_games,
   t_new_year_trivia_questions,
   t_new_years_eve_party_games,

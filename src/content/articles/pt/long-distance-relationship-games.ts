@@ -4,15 +4,15 @@ const article: TranslatedArticle = {
   source: "long-distance-relationship-games",
   slug: "jogos-para-casais-a-distancia",
   game: "longdistance",
-  title: "Jogos para casais à distância: 18 jogos online grátis para jogar juntos",
-  seoTitle: "Jogos online para casais à distância: 18 grátis | GameLake",
-  description: "18 jogos grátis para casais à distância: perguntas e clássicos com um só link, um roteiro de noite de jogos por vídeo e jogos para brincar por mensagem.",
+  title: "Jogos para casais à distância: 21 jogos online grátis para jogar juntos",
+  seoTitle: "Jogos online para casais à distância: 21 grátis | GameLake",
+  description: "21 jogos grátis para casais à distância: perguntas e clássicos com um só link, um roteiro de noite de jogos por vídeo e jogos para brincar por mensagem.",
   published: "2026-11-07",
-  updated: "2026-11-07",
-  answer: "Os melhores **jogos para casais à distância** são os que vocês jogam ao mesmo tempo, de dois lugares diferentes, com um só link e sem baixar nada. Comece por [Perguntas para namoro à distância](/pt/jogos/perguntas-para-namoro-a-distancia/), um jogo de cartas grátis feito para casais que estão longe, e some uma rodada rápida de Isto ou Aquilo e um clássico como 4 em Linha. Abaixo estão 18 jogos grátis, como montar tudo durante uma chamada e alguns jogos para brincar por mensagem.",
+  updated: "2026-11-17",
+  answer: "Os melhores **jogos para casais à distância** são os que vocês jogam ao mesmo tempo, de dois lugares diferentes, com um só link e sem baixar nada. Comece por [Perguntas para namoro à distância](/pt/jogos/perguntas-para-namoro-a-distancia/), um jogo de cartas grátis feito para casais que estão longe, e some uma rodada rápida de Isto ou Aquilo e um clássico como 4 em Linha. Abaixo estão 21 jogos grátis, como montar tudo durante uma chamada e alguns jogos para brincar por mensagem.",
   sections: [
     {
-      "heading": "Os 18 melhores jogos para casais à distância",
+      "heading": "Os 21 melhores jogos para casais à distância",
       "blocks": [
         {
           "type": "p",
@@ -34,6 +34,18 @@ const article: TranslatedArticle = {
             "**[Quem é mais provável](/pt/jogos/quem-e-mais-provavel-perguntas-para-casais/)**: contem até três e apontem para a câmera. Rápido, bobo e perfeito para uma chamada curta.",
             "**[Opiniões polêmicas para casais](/pt/jogos/opinioes-polemicas-para-casais/)**: diga se concorda ou discorda de opiniões brincalhonas sobre comida, amor e hábitos, e depois adivinhe o que o seu par respondeu.",
             "**[Verdade ou desafio para casais](/pt/jogos/verdade-ou-desafio-para-casais/)**: verdades leves e desafios divertidos, com um pacote Bobeira para quando os dois precisarem rir."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Jogos cooperativos para dois"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**[Ritmo a Dois](/pt/jogos/ritmo-a-dois/)**: um toca a melodia e o outro a bateria, e a música só soa certa quando os dois acertam suas notas. Cada um tem seus toques avaliados no próprio celular, então a distância nunca atrasa vocês.",
+            "**[Gangorra](/pt/jogos/gangorra/)**: dois pinguins numa gangorra. Caia com força numa ponta e seu par voa até os peixes. 36 fases para vencer juntos.",
+            "**[Heartstring](/pt/jogos/heartstring/)**: um jogo de plataforma em que vocês ficam amarrados pelo mesmo fio, então escalam, balançam e puxam um ao outro por 36 fases."
           ]
         },
         {
@@ -232,7 +244,7 @@ const article: TranslatedArticle = {
       "Reservem um jogo curto para as horas em que os dois estão disponíveis, como uma rodada de Isto ou Aquilo, e deixem os mais longos, como o Gamão ou as cartas de Nosso futuro, para o fim de semana."
     ]
   ],
-  related: ["long-distance-relationship-questions","card-games-for-couples","this-or-that-questions-for-couples"],
+  related: ["long-distance-relationship-questions","online-games-for-couples","card-games-for-couples"],
 };
 
 export default article;

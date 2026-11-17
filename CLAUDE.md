@@ -359,6 +359,12 @@ the table is done when the joined treat mask is full; `{k:"go", lv, gen}` = next
 Test: `/home/claude/tools/seesaw/netsim.ts` (two lagged clients, both throw directions) and `/home/claude/tests/ssnet.py` (two browsers
 on `wrangler dev` + `pages dev`, see tables/README.md).
 Couples games have no solo modes (Shoaib, 17 Nov 2026: "online is better"): Heartstring and Seesaw lost Solo, Love Tester lost With Hops.
+Guides (17 Nov 2026, Ahrefs US): online-games-for-couples (online games for couples 9K KD 5, games for couples 7.1K; game `duet`; also in nl
+online-spelletjes-voor-koppels and sv spel-for-par-online, since the couples hubs already use spelletjes-voor-koppels / spel-for-par),
+seesaw-game-tips, balance-games (balance game 350 KD 0, balance games for kids 300) and how-to-get-better-at-rhythm-games (game `duet`;
+best rhythm games 500 KD 0, what is a rhythm game 60): en + es pt tr fr de pl it. Diagram kinds `seesaw` (panels: tilt, riders, arc, slam, fish) and
+`duet` (highways or `view: "timing"`, with the in-game judgement words in `words`) in `src/components/diagrams/CoupleDiagrams.tsx`. Translations were
+written as line files and spliced by `/home/claude/tools/arttr/build.ts <locale> <slug> <txt>` (keeps diagram specs, rewrites links).
 
 ## Duet Rhythm (rhythm game for two, 17 Nov 2026)
 `src/games/duet/` (id `duet`, /games/duet-rhythm/; Shoaib picked turtles over penguins from the mockups). Player 1 (pink) plays the melody,

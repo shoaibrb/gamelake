@@ -4,15 +4,15 @@ const article: TranslatedArticle = {
   source: "long-distance-relationship-games",
   slug: "uzak-mesafe-cift-oyunlari",
   game: "longdistance",
-  title: "Uzak Mesafe Çift Oyunları: Birlikte Oynayabileceğiniz 18 Ücretsiz Oyun",
-  seoTitle: "Uzak Mesafe Çift Oyunları: 18 Ücretsiz Oyun | GameLake",
-  description: "Uzak mesafe çiftleri için 18 ücretsiz oyun: tek bağlantıyla açılan soru oyunları ve klasikler, görüntülü görüşme oyun gecesi planı ve mesajla oyunlar.",
+  title: "Uzak Mesafe Çift Oyunları: Birlikte Oynayabileceğiniz 21 Ücretsiz Oyun",
+  seoTitle: "Uzak Mesafe Çift Oyunları: 21 Ücretsiz Oyun | GameLake",
+  description: "Uzak mesafe çiftleri için 21 ücretsiz oyun: tek bağlantıyla açılan soru oyunları ve klasikler, görüntülü görüşme oyun gecesi planı ve mesajla oyunlar.",
   published: "2026-11-07",
-  updated: "2026-11-07",
-  answer: "En iyi **uzak mesafe çift oyunları**, aynı oyunu aynı anda iki ayrı yerden, tek bir bağlantıyla ve hiçbir şey indirmeden oynayabildiğiniz oyunlardır. [Uzak Mesafe İlişki Soruları](/tr/oyunlar/uzak-mesafe-iliski-sorulari/) ile başlayın; birbirinden uzak çiftler için hazırlanmış ücretsiz bir kart oyunu. Ardından hızlı bir Bu mu Şu mu turu ve 4 Taş gibi bir klasik ekleyin. Aşağıda 18 ücretsiz seçenek, görüşmede nasıl kuracağınız ve mesajla oynayabileceğiniz birkaç oyun var.",
+  updated: "2026-11-17",
+  answer: "En iyi **uzak mesafe çift oyunları**, aynı oyunu aynı anda iki ayrı yerden, tek bir bağlantıyla ve hiçbir şey indirmeden oynayabildiğiniz oyunlardır. [Uzak Mesafe İlişki Soruları](/tr/oyunlar/uzak-mesafe-iliski-sorulari/) ile başlayın; birbirinden uzak çiftler için hazırlanmış ücretsiz bir kart oyunu. Ardından hızlı bir Bu mu Şu mu turu ve 4 Taş gibi bir klasik ekleyin. Aşağıda 21 ücretsiz seçenek, görüşmede nasıl kuracağınız ve mesajla oynayabileceğiniz birkaç oyun var.",
   sections: [
     {
-      "heading": "Uzak mesafe çiftleri için en iyi 18 oyun",
+      "heading": "Uzak mesafe çiftleri için en iyi 21 oyun",
       "blocks": [
         {
           "type": "p",
@@ -34,6 +34,18 @@ const article: TranslatedArticle = {
             "**[Hangimiz Daha Olası?](/tr/oyunlar/hangimiz-daha-olasi-sorular/)**: üçe kadar sayın ve kameraya doğru işaret edin. Hızlı, komik ve kısa bir görüşme için birebir.",
             "**[Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/)**: yemek, aşk ve alışkanlıklarla ilgili küçük fikirlere katıl ya da katılma, sonra partnerinin ne dediğini tahmin et.",
             "**[Çiftler İçin Doğruluk mu Cesaret mi](/tr/oyunlar/ciftler-icin-dogruluk-mu-cesaret-mi/)**: yumuşak doğruluk soruları ve eğlenceli cesaret görevleri; ikinizin de gülmeye ihtiyacı olduğu anlar için Komik paketi de var."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "İki kişi için ortak oyunlar"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**[Düet Ritmi](/tr/oyunlar/duet-ritmi/)**: biriniz melodiyi, diğeriniz davulu çalar ve şarkı ancak ikiniz de notalarınızı vurunca doğru çalar. Herkesin vuruşları kendi telefonunda değerlendirilir, yani mesafe sizi asla geciktirmez.",
+            "**[Tahterevalli](/tr/oyunlar/tahterevalli/)**: bir tahterevallide iki penguen. Bir uca sertçe in, partnerin balıklara uçsun. Birlikte geçilecek 36 bölüm.",
+            "**[Heartstring](/tr/oyunlar/heartstring/)**: aynı ipe bağlı olduğunuz bir platform oyunu; 36 bölüm boyunca tırmanır, sallanır ve birbirinizi çekersiniz."
           ]
         },
         {
@@ -232,7 +244,7 @@ const article: TranslatedArticle = {
       "Ortak saatleriniz için Bu mu Şu mu turu gibi kısa bir oyun seçin; Tavla ya da Geleceğimiz kartları gibi uzun olanları hafta sonuna bırakın."
     ]
   ],
-  related: ["long-distance-relationship-questions","card-games-for-couples","this-or-that-questions-for-couples"],
+  related: ["long-distance-relationship-questions","online-games-for-couples","card-games-for-couples"],
 };
 
 export default article;

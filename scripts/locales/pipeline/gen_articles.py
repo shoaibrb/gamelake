@@ -45,6 +45,7 @@ PLAN = {
     "countries-of-africa": "landen-van-afrika",           # 100
     "christmas-trivia-questions": "kerstquiz-vragen",     # 200
     "how-to-win-chess-in-4-moves": "herdersmat",          # 200
+    # 17 Nov (hand-written): online-games-for-couples -> online-spelletjes-voor-koppels (spelletjes voor koppels 150, voor 2 personen online 100)
   },
   "sv": {
     "how-to-play-oh-hell": "plump-regler",                # plump regler 1K, regler plump 100, hur spelar man plump 100 (hand-written)
@@ -77,6 +78,7 @@ PLAN = {
     "best-starting-words": "basta-startord",              # wordle tips 150
     "how-to-play-reversi": "reversi-regler",              # 150
     "how-to-play-spider-solitaire": "harpan-regler",      # 100
+    # 17 Nov (hand-written): online-games-for-couples -> spel-for-par-online (spel för par 300, parspel 150, online 70)
   },
 }[lang]
 

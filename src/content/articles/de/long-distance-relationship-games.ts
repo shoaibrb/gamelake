@@ -4,15 +4,15 @@ const article: TranslatedArticle = {
   source: "long-distance-relationship-games",
   slug: "spiele-fuer-fernbeziehungen",
   game: "longdistance",
-  title: "Spiele für Fernbeziehungen: 18 kostenlose Online-Spiele für Paare",
+  title: "Spiele für Fernbeziehungen: 21 kostenlose Online-Spiele für Paare",
   seoTitle: "Spiele für Fernbeziehungen online | GameLake",
-  description: "18 kostenlose Spiele für Fernbeziehungen: Fragespiele und Klassiker mit nur einem Link, ein Plan für den Spieleabend im Videocall und Spiele per Nachricht.",
+  description: "21 kostenlose Spiele für Fernbeziehungen: Fragespiele und Klassiker mit nur einem Link, ein Plan für den Spieleabend im Videocall und Spiele per Nachricht.",
   published: "2026-11-07",
-  updated: "2026-11-07",
-  answer: "Die besten **Spiele für Fernbeziehungen** spielt ihr zur selben Zeit von zwei Orten aus, mit nur einem Link und ohne Download. Fangt mit [Fernbeziehung: Fragen für Paare](/de/spiele/fernbeziehung-fragen/) an, einem kostenlosen Kartenspiel für Paare auf Distanz, und ergänzt es um eine schnelle Runde Dies oder Das und einen Klassiker wie Vier in einer Reihe. Unten findet ihr alle 18 kostenlosen Spiele, eine Anleitung für den gemeinsamen Call und ein paar Spiele für den Chat.",
+  updated: "2026-11-17",
+  answer: "Die besten **Spiele für Fernbeziehungen** spielt ihr zur selben Zeit von zwei Orten aus, mit nur einem Link und ohne Download. Fangt mit [Fernbeziehung: Fragen für Paare](/de/spiele/fernbeziehung-fragen/) an, einem kostenlosen Kartenspiel für Paare auf Distanz, und ergänzt es um eine schnelle Runde Dies oder Das und einen Klassiker wie Vier in einer Reihe. Unten findet ihr alle 21 kostenlosen Spiele, eine Anleitung für den gemeinsamen Call und ein paar Spiele für den Chat.",
   sections: [
     {
-      "heading": "Die 18 besten Spiele für Fernbeziehungen",
+      "heading": "Die 21 besten Spiele für Fernbeziehungen",
       "blocks": [
         {
           "type": "p",
@@ -34,6 +34,18 @@ const article: TranslatedArticle = {
             "**[Wer würde eher?](/de/spiele/wer-wuerde-eher-fragen-fuer-paare/)**: Zählt bis drei und zeigt in die Kamera. Schnell, albern und perfekt für einen kurzen Call.",
             "**[Hot Takes für Paare](/de/spiele/hot-takes-fuer-paare/)**: Stimmst du kleinen Meinungen zu Essen, Liebe und Gewohnheiten zu oder nicht? Dann rate, was dein Schatz gesagt hat.",
             "**[Wahrheit oder Pflicht für Paare](/de/spiele/wahrheit-oder-pflicht-fuer-paare/)**: sanfte Wahrheiten und spielerische Aufgaben, mit einem Paket „Albern“ für die Abende, an denen ihr beide lachen wollt."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Koop-Spiele für zwei"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**[Duett-Rhythmus](/de/spiele/duett-rhythmus/)**: Einer spielt die Melodie, der andere das Schlagzeug, und der Song klingt nur richtig, wenn ihr beide eure Noten trefft. Jeder wird auf dem eigenen Handy gewertet, also macht die Entfernung euch nie zu spät.",
+            "**[Wippe](/de/spiele/wippe-spiel/)**: zwei Pinguine auf einer Wippe. Lande hart auf einem Ende und dein Partner fliegt hoch zu den Fischen. 36 Level, die ihr zusammen schafft.",
+            "**[Heartstring](/de/spiele/heartstring/)**: ein Jump 'n' Run, in dem ihr an einer Schnur hängt: Ihr klettert, schwingt und zieht euch gegenseitig durch 36 Level."
           ]
         },
         {
@@ -232,7 +244,7 @@ const article: TranslatedArticle = {
       "Nehmt für die Stunden, in denen ihr beide Zeit habt, ein kurzes Spiel wie eine Runde Dies oder Das und hebt euch längere wie Backgammon oder das Paket „Unsere Zukunft“ fürs Wochenende auf."
     ]
   ],
-  related: ["long-distance-relationship-questions","card-games-for-couples","this-or-that-questions-for-couples"],
+  related: ["long-distance-relationship-questions","online-games-for-couples","card-games-for-couples"],
 };
 
 export default article;

@@ -601,6 +601,8 @@ export type DiagramSpec =
   | TableTennisDiagram
   | DriftDiagram
   | RooftopDiagram
+  | SeesawDiagram
+  | DuetDiagram
   | RuckusDiagram
   | MancalaDiagram
   | HeartsDiagram
@@ -764,6 +766,38 @@ export type RuckusDiagram = {
   stage?: "dusk" | "street" | "garden" | "moon";
   panels: RuckusPanel[];
   cols?: number;
+  maxWidth?: number;
+};
+
+/** Seesaw (Ice Floes): one picture per moment. `tilt` −1…1 (+ = right end down); riders stand `at` 0…1 out along their half, `air` lifts
+ *  them (0…1); `arc` draws the launch from that side; `slam` an arrow down at the one in the air; `fish` are treats (0…1 of the panel). */
+export type SeesawDiagram = {
+  kind: "seesaw";
+  panels: {
+    tilt: number;
+    riders: { p: 0 | 1; side: "l" | "r"; at?: number; air?: number }[];
+    arc?: { side: "l" | "r"; h: number; to?: number };
+    slam?: boolean;
+    fish?: { x: number; y: number }[];
+    /** A short label in the corner (numbers, a step: "1", "2"). */
+    label?: string;
+  }[];
+  maxWidth?: number;
+};
+
+/** Duet Rhythm: the two mirrored highways (notes at `f` 0 top … 1 the pad line, held pads, tags) or the timing window (`view: "timing"`,
+ *  with the four judgement words and the labels in the page's language). */
+export type DuetDiagram = {
+  kind: "duet";
+  view?: "highways" | "timing";
+  notes?: { p: 0 | 1; lane: 0 | 1 | 2; f: number; duet?: boolean }[];
+  held?: [0 | 1, number][];
+  keys?: boolean;
+  tags?: { p: 0 | 1; lane: number; f: number; text: string; gold?: boolean }[];
+  words?: [string, string, string, string];
+  line?: string;
+  early?: string;
+  late?: string;
   maxWidth?: number;
 };
 

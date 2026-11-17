@@ -3,15 +3,15 @@ import type { Article } from "../types";
 const article: Article = {
   slug: "long-distance-relationship-games",
   game: "longdistance",
-  title: "Online Games for Long Distance Couples: 18 Free Games to Play Together",
+  title: "Online Games for Long Distance Couples: 21 Free Games to Play Together",
   seoTitle: "Online Games for Long Distance Couples | GameLake",
-  description: "18 free online games for long distance couples: question games and classics you open with one link, a video-call game night plan and games for texting.",
+  description: "21 free online games for long distance couples: co-op games, question games and classics you open with one link, a video-call game night plan and games for texting.",
   published: "2026-11-07",
-  updated: "2026-11-10",
-  answer: "The best **online games for long distance couples** let you play the same game at the same moment from two places, with one link and nothing to download. Start with [Long Distance Relationship Questions](/games/long-distance-relationship-questions/), a free card game made for couples who are apart, then add a quick round of This or That and a classic like 4 in a Row. Below are 18 free picks, how to set them up on a call, and a few games you can play over text.",
+  updated: "2026-11-17",
+  answer: "The best **online games for long distance couples** let you play the same game at the same moment from two places, with one link and nothing to download. Start with [Long Distance Relationship Questions](/games/long-distance-relationship-questions/), a free card game made for couples who are apart, then add a quick round of This or That and a classic like 4 in a Row. Below are 21 free picks, how to set them up on a call, and a few games you can play over text.",
   sections: [
     {
-      "heading": "The 18 best games for long distance couples",
+      "heading": "The 21 best games for long distance couples",
       "blocks": [
         {
           "type": "p",
@@ -33,6 +33,18 @@ const article: Article = {
             "**[Who's More Likely To](/games/whos-more-likely-to-questions/)**: count to three and point at the camera. Quick, silly and perfect for a short call.",
             "**[Hot Takes for Couples](/games/hot-takes-questions/)**: agree or disagree with small opinions about food, love and habits, then guess what your partner said.",
             "**[Truth or Dare for Couples](/games/truth-or-dare-for-couples/)**: gentle truths and playful dares, with a Silly pack for when you both need a laugh."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Co-op games made for two"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "**[Duet Rhythm](/games/duet-rhythm/)**: one of you plays the melody, the other the drums, and the song only sounds right when you both hit your notes. Each of you judges your own taps on your own phone, so distance never makes you late.",
+            "**[Seesaw](/games/seesaw-game/)**: two penguins on a seesaw. Land hard on one end and your partner flies up to the fish. 36 levels to clear together.",
+            "**[Heartstring](/games/heartstring/)**: a platformer where you're tied by one string, so you climb, swing and pull each other through 36 levels."
           ]
         },
         {
@@ -235,7 +247,7 @@ const article: Article = {
       "Keep a short game for the hours you overlap, like a round of This or That, and save longer ones such as Backgammon or the Our future cards for the weekend."
     ]
   ],
-  related: ["long-distance-relationship-questions","card-games-for-couples","this-or-that-questions-for-couples"],
+  related: ["long-distance-relationship-questions","online-games-for-couples","card-games-for-couples"],
 };
 
 export default article;
