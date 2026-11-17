@@ -93,6 +93,44 @@ function Meter({ wild, seed, labels }: { wild: boolean; seed: number; labels?: [
   );
 }
 
+/** The polygraph's verdict at the reveal: one stretch per statement, calm for the truths, a red burst for the lie. */
+function Readout({ lie, truth, lieWord }: { lie: number; truth: string; lieWord: string }) {
+  const segs = useMemo(() => {
+    let s = 7 + lie * 31;
+    const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+    return [0, 1, 2].map((n) => {
+      const pts: string[] = [];
+      const x0 = (n * 400) / 3;
+      for (let i = 0; i <= 44; i++) {
+        const x = x0 + (i / 44) * (400 / 3);
+        const edge = Math.min(i, 44 - i) / 6;
+        const amp = n === lie ? (10 + 24 * Math.abs(Math.sin(i / 4))) * Math.min(1, edge) : 3.2;
+        const y = 37 + (n === lie ? (i % 2 ? 1 : -1) * amp * (0.55 + 0.45 * r()) : Math.sin(i / 2.6) * amp + (r() - 0.5) * 2);
+        pts.push(`${x.toFixed(1)} ${Math.max(4, Math.min(70, y)).toFixed(1)}`);
+      }
+      return `M${pts.join(" L")}`;
+    });
+  }, [lie]);
+  return (
+    <div className={t.readout}>
+      <div className={`${t.meter} ${t.verdict}`} aria-hidden="true">
+        <svg className={t.still} viewBox="0 0 400 74" preserveAspectRatio="none">
+          {segs.map((d, n) => (
+            <path key={n} d={d} pathLength={1} className={n === lie ? t.segLie : t.segTrue} style={{ animationDelay: `${n * 0.35}s` }} />
+          ))}
+        </svg>
+      </div>
+      <div className={t.readLabels} aria-hidden="true">
+        {[0, 1, 2].map((n) => (
+          <span key={n} className={n === lie ? t.red : t.green}>
+            {n + 1} · {n === lie ? lieWord : truth}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const Eye = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
     <path d="M3 3l18 18M10.6 6.2A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-3.2 3.7M6.3 7.9C4.1 9.6 3 12 3 12s4 6 9 6a8.7 8.7 0 0 0 4-.9" />
@@ -391,6 +429,7 @@ export function TwoTruths({ locale }: { locale: Locale }) {
         <h2 className={t.h1} style={{ fontSize: "clamp(26px, 6.6cqi, 36px)" }}>
           {all ? x.caughtTitle(caught.length === 1 ? label(caught[0].k) : caught.map((c) => label(c.k)).join(" & "), label(teller)) : none ? x.fooledTitle(label(teller)) : x.splitTitle(label(teller))}
         </h2>
+        <Readout lie={lieAt} truth={x.truth} lieWord={x.lie} />
         <div className={t.gains}>
           {gain.map((p, k) =>
             p > 0 ? (
