@@ -12,6 +12,8 @@ import chessPieces from "./en/how-chess-pieces-move";
 import connect4Win from "./en/how-to-win-connect-4";
 import gomokuHowToPlay from "./en/how-to-play-gomoku";
 import gomokuWin from "./en/how-to-win-gomoku";
+import poolHowToPlay from "./en/how-to-play-pool";
+import poolRack from "./en/how-to-rack-pool-balls";
 import dominoesHowToPlay from "./en/how-to-play-dominoes";
 import jigsawBeginners from "./en/how-to-do-a-jigsaw-puzzle";
 import jigsawFaster from "./en/how-to-do-a-jigsaw-puzzle-faster";
@@ -264,6 +266,8 @@ export const articles: Article[] = [
   connect4Win,
   gomokuHowToPlay,
   gomokuWin,
+  poolHowToPlay,
+  poolRack,
   fourInARowOnline,
   seaBattleStrategy,
   seaBattleOnline,

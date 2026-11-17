@@ -577,7 +577,32 @@ export type MemoryDiagram = {
   warn?: string[];
 };
 
+/**
+ * Pool (8-ball) in the game's look: walnut rails, green cloth, brass diamonds. The playing area is 100 × 50 units
+ * (head string at x 25, foot spot at 75, 25). `rack` draws the 15 balls racked on the foot spot in the order given
+ * (5 rows, apex first); `view: "rack"` zooms to the foot end.
+ */
+export type PoolDiagram = {
+  kind: "pool";
+  view?: "table" | "rack";
+  /** [ball number (0 = cue ball), x, y] */
+  balls?: [number, number, number][];
+  rack?: number[];
+  /** The wooden triangle round the rack. */
+  triangle?: boolean;
+  /** Shade the kitchen behind the head string. */
+  kitchen?: boolean;
+  /** Mark the head spot and foot spot. */
+  spots?: boolean;
+  /** Brass arrows: ball paths, aim lines. */
+  lines?: { from: [number, number]; to: [number, number]; ghost?: boolean }[];
+  /** A pocket to circle (0 top left, 1 top middle, 2 top right, 3 bottom left, 4 bottom middle, 5 bottom right). */
+  pocket?: number;
+  labels?: { x: number; y: number; text: string }[];
+};
+
 export type DiagramSpec =
+  | PoolDiagram
   | CrossingDiagram
   | DotsBoxesDiagram
   | MemoryDiagram

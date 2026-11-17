@@ -568,8 +568,8 @@ box, like category pages): night sky, pink and blue lanterns tied by a glowing s
 four, `byPopularity`), polaroids of games on fairy lights.
 
 ## Pool (8-ball, Nov 2026)
-`src/games/pool/` (id `pool`, /games/pool-game/; es billar, pt sinuca, tr bilardo, fr billard, de billard-spiel, it biliardo, pl bilard,
-nl pool-biljart, sv biljard; Shoaib: beat 8 Ball Pool). Public since 17 Nov 2026 (the old /playtest/pool/ 301s here). `engine.ts`
+`src/games/pool/` (id `pool`, /games/pool-game/; es billar, pt sinuca, tr bilardo, fr billard, de billard-spielen, it biliardo, pl bilard,
+nl poolen, sv biljard (Ahrefs 18 Nov, old de/nl slugs 301); Shoaib: beat 8 Ball Pool). Public since 17 Nov 2026 (the old /playtest/pool/ 301s here). `engine.ts`
 (deterministic 1 ms physics, spin, throw, segment cushions and jaws), `rules.ts` (8-ball: groups, fouls, called 8), `ai.ts` (Hops
 easy/medium/hard simulate candidate shots; Teach me shows the hard bot's line), `scene.ts` (three.js table, room, real Poly Haven
 textures, `setSkin`), `audio.ts` (CC0 recordings), `strings.ts` (11 locales, `fill`), `Pool.tsx` (inside GameShell: `edge noCoach noAudio
@@ -605,7 +605,12 @@ rails `rail_walnut_*` (dark_wood), `rail_ebony_*` (lacquered_cherry_wood), `rail
 `/home/claude/tools/pool/model/prep.py`, which drops everything above −0.035). The engine's cushion ends, jaws and pockets were
 measured off that model (`buildTable`; a ball whose centre is over a hole drops): bar-table pockets, a little more generous than WPA.
 Check with `/home/claude/tools/pool/fuzz/fuzz.ts` (no ball off the table) after any change.
-Still to do: Ahrefs check of names and slugs (in Chrome only, profiles Paul Ai / wojciech workspace; never the API), strategy guides.
+SEO (18 Nov 2026, Ahrefs via Chrome, Iftikhar profile; full list in the project doc gamelake-pool-seo; Shoaib: only terms of 1K+ are worth
+a guide): guides how-to-play-pool (8-ball rules; translated as de billard-regeln, tr bilardo-nasil-oynanir, pt como-jogar-sinuca,
+es reglas-bola-8, fr regles-billard-americain, pl bilard-zasady) and how-to-rack-pool-balls (en only, 6K). No ja guide yet (ビリヤード ルール
+3.4K KD0 is waiting for Japanese articles). Diagram kind `pool` (`PoolDiagram.tsx`: 100 × 50 table, `rack` order, triangle, kitchen,
+arrows, a circled pocket, `view: "rack"`). Cover: `burst` with `&hi=1` (higher camera, no dark room band) + `fx/fx.py` C at the contact
+point printed by shoot.py.
 
 ## Hopsketch (Guess the Drawing, Nov 2026)
 `src/games/hopsketch/`: 2–8 players take turns drawing a word while the others guess. `engine.ts` is shared with the

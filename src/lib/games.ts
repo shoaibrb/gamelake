@@ -1123,7 +1123,7 @@ export const games: Game[] = [
     category: "arcade",
     original: true,
     name: { en: "Pool", es: "Billar", pt: "Sinuca", tr: "Bilardo", fr: "Billard", de: "Billard", it: "Biliardo", pl: "Bilard", nl: "Pool", sv: "Biljard", ja: "ビリヤード" },
-    slug: { en: "pool-game", es: "billar", pt: "sinuca", tr: "bilardo", fr: "billard", de: "billard-spiel", it: "biliardo", pl: "bilard", nl: "pool-biljart", sv: "biljard", ja: "billiards" },
+    slug: { en: "pool-game", es: "billar", pt: "sinuca", tr: "bilardo", fr: "billard", de: "billard-spielen", it: "biliardo", pl: "bilard", nl: "poolen", sv: "biljard", ja: "billiards" },
     blurb: {
       en: "Sink your group, then call the 8. Real spin, real cushions.",
       es: "Embocha tus bolas y canta la 8. Efectos y bandas de verdad.",
