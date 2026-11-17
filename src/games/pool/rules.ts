@@ -3,7 +3,7 @@
  * legally pots a ball after the break, then solids (1–7) and stripes (9–15); a foul gives the other player ball in
  * hand anywhere; the 8 goes last into a pocket you call. Pure: the page, the bots and the online table share it.
  */
-import { type Ball, type Event, clone, HEAD_X, R, rack8, respot, newBall } from "./engine";
+import { type Ball, type Event, clone, HEAD_X, R, TABLE, rack8, respot, newBall } from "./engine";
 
 export type Group = "solids" | "stripes";
 export type Foul = "scratch" | "nohit" | "wrongfirst" | "norail" | "offtable";
@@ -169,6 +169,12 @@ export function placeOk(m: Match, x: number, y: number): boolean {
   const kitchen = m.inHand === "kitchen";
   if (Math.abs(x) > 1.27 - R || Math.abs(y) > 0.635 - R) return false;
   if (kitchen && x > HEAD_X) return false;
+  // never over or in a pocket: the whole ball must sit on cloth, clear of the hole and its jaws
+  for (const p of TABLE.pockets) {
+    const px = p.x - x;
+    const py = p.y - y;
+    if (px * px + py * py < (p.r + R) * (p.r + R)) return false;
+  }
   for (const b of m.balls) {
     if (b.id === 0 || b.pocket >= 0) continue;
     const dx = b.x - x;

@@ -521,8 +521,9 @@ export function castAim(balls: Ball[], x: number, y: number, dx: number, dy: num
   for (const w of lim) {
     const den = dx * w.n.x + dy * w.n.y;
     if (den >= 0) continue;
-    const t = (w.c - (x * w.n.x + y * w.n.y)) / den;
-    if (t > 0 && t < wall) {
+    // a ball resting against a cushion and aimed into it hits at once (t is 0 or a hair below): never skip that cushion
+    const t = Math.max(0, (w.c - (x * w.n.x + y * w.n.y)) / den);
+    if (t < wall) {
       wall = t;
       wn = w.n;
     }
