@@ -62,17 +62,10 @@ type Hud = {
 
 export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const t = roofStrings[locale];
-  // Harbour Docks is in playtest: offered only after opening the page with ?playtest=harbour (remembered for the tab)
-  const [playtest] = useState(() => {
-    try {
-      if (new URLSearchParams(location.search).get("playtest") === "harbour") sessionStorage.setItem("gl-rooftop-playtest", "1");
-      return sessionStorage.getItem("gl-rooftop-playtest") === "1";
-    } catch { return false; }
-  });
-  const MAPS: readonly MapId[] = playtest ? ["day", "harbour"] : ["day"];
+  const MAPS: readonly MapId[] = ["day", "harbour"];
   // the map (the look; the course and rules are the same): the last one picked
   const [map, setMapState] = useState<MapId>(() => {
-    try { return playtest && localStorage.getItem("gl-rooftop-map") === "harbour" ? "harbour" : "day"; } catch { return "day"; }
+    try { return localStorage.getItem("gl-rooftop-map") === "harbour" ? "harbour" : "day"; } catch { return "day"; }
   });
   const setMap = (m: MapId) => { setMapState(m); try { localStorage.setItem("gl-rooftop-map", m); } catch { /* storage off */ } };
   /** A runner's name as shown: the engine calls you "You". */
@@ -635,7 +628,8 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
               <button type="button" onClick={() => setPhase("done")}>{t.results}</button>
             </div>
           )}
-          {hud.turn && !hud.out && <div className={`${s.turn} ${hud.turnSet ? s.turnSet : ""}`}>{hud.turnSet ? (hud.turn === "L" ? t.turningLeft : t.turningRight) : hud.turn === "L" ? t.turnLeft : t.turnRight}</div>}
+          {/* the turn prompt only until you've swiped: an early swipe is remembered quietly (no "turning" check card) */}
+          {hud.turn && !hud.turnSet && !hud.out && <div className={s.turn}>{hud.turn === "L" ? t.turnLeft : t.turnRight}</div>}
           {hud.ev && !hud.trapped && !hud.out && <div className={s.ev}>{hud.ev}</div>}
           {hud.trapped && !hud.out && (
             <div className={s.trapBox}>

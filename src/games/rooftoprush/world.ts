@@ -199,13 +199,18 @@ function paintMat(t: { map: THREE.Texture; normalMap: THREE.Texture; roughnessMa
   m.customProgramCacheKey = () => "hbpaint";
   return m;
 }
-/** paintMat projected in world space (tile `tile` metres) like texMat, for big painted steel that has no UVs of its own
- *  worth using: crane girders at any angle, ship hulls, machinery houses. Not for instanced meshes. */
-function paintTri(t: { map: THREE.Texture; normalMap: THREE.Texture; roughnessMap: THREE.Texture }, c: string, ref: number, rough: number, metal: number, tile: number) {
-  const m = paintMat(t, c, ref, rough, metal), base = m.onBeforeCompile;
-  m.onBeforeCompile = (sh, r) => {
-    base.call(m, sh, r);
-    sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
+/** A scanned material (map, normal, roughness) projected in world space at `tile` metres, tinted by `color`: for the
+ *  harbour's cargo and steel that has no UVs worth using (wood, galvanised steel, rope reels). Not for instanced or
+ *  moving meshes (the projection is in world space). */
+function scanTri(t: { map: THREE.Texture; normalMap: THREE.Texture; roughnessMap: THREE.Texture }, color: string, rough: number, metal: number, tile: number) {
+  const m = new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, color, roughness: rough / 0.6, metalness: metal });
+  m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", triUv(tile)); };
+  m.customProgramCacheKey = () => "scanTri";
+  return m;
+}
+/** The vertex code both world-projected materials use: picks the plane by the normal and sets every map's uv. */
+function triUv(tile: number) {
+  return `#include <uv_vertex>
       vec3 bpN = normalize(mat3(modelMatrix) * normal);
       vec3 bpP = (modelMatrix * vec4(position, 1.0)).xyz;
       vec3 bpA = abs(bpN);
@@ -219,7 +224,15 @@ function paintTri(t: { map: THREE.Texture; normalMap: THREE.Texture; roughnessMa
       #endif
       #ifdef USE_ROUGHNESSMAP
         vRoughnessMapUv = wuv;
-      #endif`);
+      #endif`;
+}
+/** paintMat projected in world space (tile `tile` metres) like texMat, for big painted steel that has no UVs of its own
+ *  worth using: crane girders at any angle, ship hulls, machinery houses. Not for instanced meshes. */
+function paintTri(t: { map: THREE.Texture; normalMap: THREE.Texture; roughnessMap: THREE.Texture }, c: string, ref: number, rough: number, metal: number, tile: number) {
+  const m = paintMat(t, c, ref, rough, metal), base = m.onBeforeCompile;
+  m.onBeforeCompile = (sh, r) => {
+    base.call(m, sh, r);
+    sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", triUv(tile));
   };
   m.customProgramCacheKey = () => "hbpaintTri";
   return m;
@@ -1536,6 +1549,7 @@ export class World {
   /** Instanced container boxes for the section being built: per box geometry, the matrices (in the section group's
    *  space) and paints; `flushInst` turns them into one InstancedMesh each at the end of the build. */
   private inst = new Map<THREE.BufferGeometry, { m: THREE.Matrix4[]; c: THREE.Color[] }>();
+  private gantries = new Set<string>();
   private instBox(P: THREE.Object3D, g: THREE.BufferGeometry, x: number, y: number, z: number, paint: string) {
     let ox = 0, oy = 0, oz = 0;
     for (let o: THREE.Object3D | null = P; o && o !== this.secG; o = o.parent) { ox += o.position.x; oy += o.position.y; oz += o.position.z; }
@@ -1714,9 +1728,22 @@ export class World {
   }
   /** Harbour Docks' crane container: a gantry straddling the track from the quay, a trolley on its beam and a 40 ft
    *  container hung across all three lanes at chest height (the obstacle's "high": slide under it). */
+  /** The harbour's obstacle materials, all from the scans (17 Nov 2026, Shoaib: the new obstacles looked flat and
+   *  lazy): painted steel plate in safety yellow, dark steel, galvanised grey and crane red, rusty cable black, and the
+   *  weathered planks for timber; plain colours only if the scans didn't load. */
+  private hb(kind: "yellow" | "dark" | "galv" | "red" | "cable" | "wood") {
+    const plate = harbourTex("roof"), wood = harbourTex("wood");
+    const col = { yellow: "#e2ad2c", dark: "#3a3f45", galv: "#a7adb3", red: "#a8392a", cable: "#1d1f22", wood: "#c49a6c" }[kind];
+    return this.mat(`hb_${kind}`, () => {
+      if (kind === "wood") return wood ? scanTri(wood, "#f3e2c8", 0.65, 0, 1.4) : new THREE.MeshStandardMaterial({ color: col, roughness: 0.85 });
+      if (!plate) return new THREE.MeshStandardMaterial({ color: col, roughness: 0.5, metalness: kind === "galv" ? 0.85 : 0.4 });
+      const [rough, metal, tile] = kind === "galv" ? [0.4, 0.8, 1.2] : kind === "cable" ? [0.5, 0.5, 0.6] : kind === "dark" ? [0.5, 0.6, 1.5] : [0.5, 0.35, 1.8];
+      return paintTri(plate, col, 0.046, rough, metal, tile);
+    });
+  }
   private craneBox(G: THREE.Group, s: Section, ob: Section["obs"][number]) {
     const z = -ob.d, y0 = roofY(s, ob.d), floor = FLOOR - y0, half = ROOF_W / 2;
-    const paint = this.metal("#a8392a", 0.42, 0.3), dark = this.metal("#33373c", 0.4, 0.85);
+    const paint = this.hb("red"), dark = this.hb("dark");
     const top = 8.4;
     for (const sx of [-1, 1]) {
       this.box(G, 0.7, top - floor, 0.7, paint, sx * (half + 3.6), (top + floor) / 2, z - 1.6);
@@ -1728,7 +1755,7 @@ export class World {
     this.box(G, 2.2, 1.0, 3.4, dark, 0, top - 0.8, z);
     for (const sx of [-1.6, 1.6]) this.box(G, 0.05, top - 4.3, 0.05, dark, sx, (top - 0.8 + 3.75) / 2, z);
     // the spreader and the container: bottom 1.15 m above the roof (the same clearance as the barrier boards)
-    this.box(G, 12.6, 0.3, 2.6, this.metal("#e2ad2c", 0.35, 0.55), 0, 1.15 + STACK_H + 0.15, z);
+    this.box(G, 12.6, 0.3, 2.6, this.hb("yellow"), 0, 1.15 + STACK_H + 0.15, z);
     const m = this.boxMats(Math.floor(ob.d * 3));
     const c = new THREE.Mesh(tiledBox(12.2, STACK_H, 2.44, [12.2, STACK_H], [6.1, 2.44], [2.44, STACK_H]), [m.end, m.end, m.top, m.top, m.side, m.side]);
     c.position.set(0, 1.15 + STACK_H / 2, z);
@@ -1855,22 +1882,21 @@ export class World {
       const B = new THREE.Group(); B.position.set(x + (ob.skin === 3 ? LANE_W / 2 : 0), 0, z); G.add(B);
       if (ob.skin === 3) {
         // a wide load across two lanes: a long crate on timber dunnage, strapped down
-        const ws = envTex("wood");
-        const wood = this.mat("crate", () => ws ? texMat(ws, 1.1, "#e8cfa6") : new THREE.MeshStandardMaterial({ color: "#b08350", roughness: 0.8 }));
-        for (const o of [-1.4, 0, 1.4]) this.box(B, 0.25, 0.15, 1.3, this.std("#7a5a3c", 0.8), o, 0.075, 0);
+        const wood = this.hb("wood");
+        for (const o of [-1.4, 0, 1.4]) this.box(B, 0.25, 0.15, 1.3, this.hb("wood"), o, 0.075, 0);
         this.box(B, 3.9, 1.25, 1.3, wood, 0, 0.78, 0);
-        for (const o of [-1.2, 1.2]) this.box(B, 0.06, 1.3, 1.34, this.metal("#c9a227", 0.4, 0.4), o, 0.8, 0, false);
+        for (const o of [-1.2, 1.2]) this.box(B, 0.06, 1.3, 1.34, this.hb("yellow"), o, 0.8, 0, false);
       } else if (ob.skin === 1) {
         // oil drums in scanned rusty paint (blue, red or green by the spot) when the harbour scans are in
         const sc = harbourTex("rpaint"), dc = ["#2f6f9a", "#9a3a2c", "#3b6a47"][Math.floor(ob.d) % 3];
-        const drum = sc ? this.mat(`hbdrum${dc}`, () => paintMat(sc, dc, 0.079, 0.5, 0.45)) : this.std("#2f6f9a", 0.5, 0.5), ring = this.std("#1f4f6e", 0.5, 0.5);
-        this.box(B, 1.3, 0.14, 1.1, this.std("#a8743f", 0.8), 0, 0.07, 0);
+        const drum = sc ? this.mat(`hbdrum${dc}`, () => paintMat(sc, dc, 0.079, 0.5, 0.45)) : this.std("#2f6f9a", 0.5, 0.5), ring = this.hb("dark");
+        this.box(B, 1.3, 0.14, 1.1, this.hb("wood"), 0, 0.07, 0);
         for (const ox of [-0.32, 0.32]) for (const k of [0, 1]) { this.cyl(B, 0.3, 0.3, 0.88, 14, drum, ox, 0.6 + k * 0.9, 0); this.cyl(B, 0.31, 0.31, 0.05, 14, ring, ox, 0.6 + k * 0.9 + 0.25, 0); }
       } else if (ob.skin === 2) {
         const m = this.boxMats(Math.floor(ob.d));
         const c = new THREE.Mesh(tiledBox(1.9, 1.3, 1.5, [6.1, STACK_H], [2.44, 6.1], [2.44, STACK_H]), [m.side, m.side, m.top, m.top, m.end, m.end]);
         c.position.set(0, 0.65, 0); c.castShadow = true; B.add(c);
-        this.cyl(B, 0.32, 0.32, 0.06, 16, this.std("#2a2d31", 0.6), 0, 1.0, 0.76).rotation.x = Math.PI / 2;
+        this.cyl(B, 0.32, 0.32, 0.06, 16, this.hb("dark"), 0, 1.0, 0.76).rotation.x = Math.PI / 2;
       } else {
         // the one-lane cargo, picked by the spot so neighbouring blocks differ: a wooden crate, a cable drum standing
         // on its rim in chocks, or a yellow cage of gas cylinders (all the same 1.3 m block for the game)
@@ -1881,11 +1907,11 @@ export class World {
           // cable drum: two wooden flanges with a black cable wound round the core, in two timber chocks
           const D = new THREE.Group(); D.rotation.y = Math.PI / 2; D.position.y = 0.68; B.add(D);
           for (const o of [-0.5, 0.5]) { const f = this.cyl(D, 0.68, 0.68, 0.1, 22, wood, 0, 0, o); f.rotation.x = Math.PI / 2; }
-          const core = this.cyl(D, 0.46, 0.46, 0.92, 22, this.std("#1d1f22", 0.55, 0.1), 0, 0, 0); core.rotation.x = Math.PI / 2;
-          for (const o of [-0.6, 0.6]) this.box(B, 1.0, 0.22, 0.24, this.std("#7a5a3c", 0.85), 0, 0.11, o);
+          const core = this.cyl(D, 0.46, 0.46, 0.92, 22, this.hb("cable"), 0, 0, 0); core.rotation.x = Math.PI / 2;
+          for (const o of [-0.6, 0.6]) this.box(B, 1.0, 0.22, 0.24, this.hb("wood"), 0, 0.11, o);
         } else if (v === 2) {
           // gas cylinder cage: a yellow steel frame round six tall grey cylinders with coloured shoulders
-          const yel = this.metal("#e2ad2c", 0.4, 0.5), gas = this.metal("#8d949a", 0.4, 0.6);
+          const yel = this.hb("yellow"), gas = this.hb("galv");
           for (const ox of [-0.62, 0.62]) for (const oz of [-0.62, 0.62]) this.box(B, 0.07, 1.36, 0.07, yel, ox, 0.68, oz);
           for (const y of [0.05, 0.7, 1.33]) { this.box(B, 1.3, 0.06, 0.06, yel, 0, y, -0.62, false); this.box(B, 1.3, 0.06, 0.06, yel, 0, y, 0.62, false); this.box(B, 0.06, 0.06, 1.3, yel, -0.62, y, 0, false); this.box(B, 0.06, 0.06, 1.3, yel, 0.62, y, 0, false); }
           for (let i = 0; i < 6; i++) {
@@ -1895,8 +1921,8 @@ export class World {
           }
         } else {
           this.box(B, 1.3, 1.3, 1.3, wood, 0, 0.65, 0);
-          for (const y of [0.15, 1.15]) this.box(B, 1.34, 0.12, 1.34, this.std("#7a5a3c", 0.8), 0, y, 0, false);
-          for (const o of [-0.4, 0.4]) this.box(B, 0.05, 1.32, 1.34, this.metal("#3d434b", 0.5, 0.6), o, 0.65, 0, false);
+          for (const y of [0.15, 1.15]) this.box(B, 1.34, 0.12, 1.34, this.hb("wood"), 0, y, 0, false);
+          for (const o of [-0.4, 0.4]) this.box(B, 0.05, 1.32, 1.34, this.hb("dark"), o, 0.65, 0, false);
         }
       }
     } else if (ob.kind === "block") {
@@ -1953,13 +1979,13 @@ export class World {
     } else if (ob.kind === "low" && this.harbour) {
       // Harbour Docks: a bundle of galvanised lashing rods lying across the lane on two timber dunnage blocks (jump it)
       const L = new THREE.Group(); L.position.set(x, 0, z); G.add(L);
-      const galv = this.metal("#a7adb3", 0.32, 0.9), timber = this.mat("dunnage", () => { const ws = envTex("wood"); return ws ? texMat(ws, 0.8, "#cfa878") : new THREE.MeshStandardMaterial({ color: "#a07648", roughness: 0.85 }); });
+      const galv = this.hb("galv"), timber = this.hb("wood");
       for (const o of [-0.7, 0.7]) this.box(L, 0.22, 0.16, 0.5, timber, o, 0.08, 0);
       for (let k = 0; k < 9; k++) {
         const rod = this.cyl(L, 0.045, 0.045, 2.15, 8, galv, 0, 0.2 + Math.floor(k / 3) * 0.09, (k % 3 - 1) * 0.095 + (Math.floor(k / 3) % 2) * 0.045);
         rod.rotation.z = Math.PI / 2;
       }
-      for (const o of [-0.4, 0.4]) { const band = this.cyl(L, 0.2, 0.2, 0.04, 12, this.metal("#2b2f33", 0.5, 0.6), o, 0.29, 0); band.rotation.z = Math.PI / 2; }
+      for (const o of [-0.4, 0.4]) { const band = this.cyl(L, 0.2, 0.2, 0.04, 12, this.hb("dark"), o, 0.29, 0); band.rotation.z = Math.PI / 2; }
     } else if (ob.kind === "low" && ob.skin === 1) {
       // a pile of black garbage bags, knotted at the top (jump it)
       const L = turnWith(new THREE.Group()); L.position.set(x, 0, z); G.add(L);
@@ -1979,12 +2005,40 @@ export class World {
     } else if (ob.kind === "high" && ob.crane) {
       if (ob.lane === 0) this.craneBox(G, s, ob);
     } else if (ob.kind === "high" && this.harbour) {
-      // Harbour Docks: a container spreader bar hanging on its wires across the lane (slide under it)
+      // Harbour Docks: a container spreader bar hanging across the lane (slide under it), on four wire ropes from the
+      // trolley of a gantry that straddles the stack: its legs stand down on the quay either side, like the crane
+      // container's (17 Nov 2026, Shoaib: the wires used to come out of thin air)
       const H = new THREE.Group(); H.position.set(x, 0, z); G.add(H);
-      const yel = this.metal("#e2ad2c", 0.38, 0.5), dark = this.metal("#33373c", 0.4, 0.85);
+      const yel = this.hb("yellow"), dark = this.hb("dark"), cable = this.hb("cable");
       this.box(H, 2.3, 0.38, 0.5, yel, 0, 1.36, 0);
-      for (const o of [-1.05, 1.05]) { this.box(H, 0.22, 0.22, 0.6, dark, o, 1.2, 0); this.box(H, 0.06, 6, 0.06, dark, o * 0.7, 4.55, 0, false); }
+      for (const o of [-1.05, 1.05]) this.box(H, 0.22, 0.22, 0.6, dark, o, 1.2, 0);
       this.box(H, 0.5, 0.3, 0.3, dark, 0, 1.68, 0);
+      // the gantry (drawn once per obstacle, across the whole stack): two legs a side on the quay, the top girders,
+      // the trolley over this lane and its wire ropes down to the bar
+      const y0 = roofY(s, ob.d), floor = FLOOR - y0, half = ROOF_W / 2, top = 9.2;
+      const P = new THREE.Group(); P.position.set(0, 0, z); G.add(P);
+      // (two bars side by side at the same spot share one gantry: only the first draws its frame)
+      const key = `${s.i}:${ob.d}`, frame = !this.gantries.has(key);
+      this.gantries.add(key);
+      if (frame) for (const sx of [-1, 1]) {
+        for (const dz of [-1.4, 1.4]) this.box(P, 0.6, top - floor, 0.6, yel, sx * (half + 3.2), (top + floor) / 2, dz);
+        this.box(P, 0.45, 0.45, 3.4, yel, sx * (half + 3.2), top - 0.5, 0);
+        // a diagonal brace in each leg pair, and a small cab on one side
+        const br = this.box(P, 0.22, Math.hypot(top - 2 - floor, 2.8) * 0.5, 0.22, yel, sx * (half + 3.2), (top + floor) / 2 + 1, 0, false);
+        br.rotation.x = Math.atan2(2.8, top - 2 - floor);
+      }
+      if (frame) {
+        this.box(P, ROOF_W + 7.6, 0.8, 0.9, yel, 0, top, -0.9);
+        this.box(P, ROOF_W + 7.6, 0.8, 0.9, yel, 0, top, 0.9);
+      }
+      this.box(P, 2.0, 0.9, 2.6, dark, x, top - 0.75, 0);
+      if (frame) this.box(P, 1.6, 1.4, 1.6, this.mat("cabGlass", () => new THREE.MeshStandardMaterial({ color: "#1d2a35", roughness: 0.08, metalness: 0.9 })), half + 3.2, top - 1.7, 1.9);
+      for (const [wx, wz] of [[-0.75, -0.18], [0.75, -0.18], [-0.75, 0.18], [0.75, 0.18]]) {
+        const len = top - 1.2 - 1.75;
+        this.box(P, 0.05, len, 0.05, cable, x + wx, 1.75 + len / 2, wz, false);
+      }
+      const red = this.mat("warnLight", () => new THREE.MeshStandardMaterial({ color: "#ff3b2a", emissive: "#ff2a1a", emissiveIntensity: 1.6 }));
+      if (frame) for (const sx of [-1, 1]) this.cyl(P, 0.18, 0.18, 0.25, 8, red, sx * (half + 3.2), top + 0.55, 0);
     } else if (ob.kind === "high") {
       const H = turnWith(new THREE.Group()); H.position.set(x, 0, z); G.add(H);
       // a painted steel board, red and white stripes with rust coming through the paint
@@ -1995,8 +2049,8 @@ export class World {
     } else if (ob.kind === "net" && this.harbour) {
       // Harbour Docks: a rope cargo net slung between two steel stanchions (run in and you're tangled)
       const N = new THREE.Group(); N.position.set(x, 0, z); G.add(N);
-      const post = this.metal("#e2ad2c", 0.38, 0.5), rope = this.mat("rope", () => new THREE.MeshStandardMaterial({ color: "#6b5a43", roughness: 0.95 }));
-      for (const o of [-1.0, 1.0]) { this.cyl(N, 0.06, 0.06, 2.2, 10, post, o, 1.1, 0); this.box(N, 0.4, 0.06, 0.4, this.metal("#33373c", 0.45, 0.8), o, 0.03, 0); }
+      const post = this.hb("yellow"), rope = this.mat("rope", () => new THREE.MeshStandardMaterial({ color: "#6b5a43", roughness: 0.95 }));
+      for (const o of [-1.0, 1.0]) { this.cyl(N, 0.06, 0.06, 2.2, 10, post, o, 1.1, 0); this.box(N, 0.4, 0.06, 0.4, this.hb("dark"), o, 0.03, 0); }
       const pts: THREE.Vector3[] = [];
       const sag = (u: number) => 0.18 * Math.sin(u * Math.PI);
       for (let i = 0; i <= 8; i++) { const u = i / 8, xx = -0.95 + u * 1.9; pts.push(new THREE.Vector3(xx, 2.05 - sag(u), 0), new THREE.Vector3(xx, 0.25, 0.05 * Math.sin(i))); }
@@ -2447,13 +2501,9 @@ export class World {
     // the roof height under the runner (eased, so drops and climbs glide)
     const ease = (k: number) => 1 - Math.exp(-k * dt);
     this.camY += (p0.y - this.camY) * ease(4);
-    // a turn pressed before the corner: the camera starts swinging that way at once, so the press shows
-    const fsec = c.sections[follow.sec];
-    // it leans further into the turn the closer you get to the swing point, so the view is already going round
-    const toSwing = fsec.turn ? W_turnAt(this.race, follow, fsec) - follow.d : 99;
-    const preK = 0.3 + 0.35 * Math.max(0, Math.min(1, 1 - toSwing / 8));
-    const preTurn = follow.turned && fsec.turn && follow.fall <= 0 && follow.hold <= 0 ? (fsec.turn === "R" ? -preK : preK) : 0;
-    let dy = p.yaw + preTurn - this.camYaw;
+    // (no lean for a turn pressed early any more, 17 Nov 2026, Shoaib: the view swung before the corner; an early swipe is
+    // still remembered by the engine and the camera goes round when you do)
+    let dy = p.yaw - this.camYaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
     while (dy < -Math.PI) dy += Math.PI * 2;
     this.camYaw += dy * ease(6.5);
@@ -3088,7 +3138,6 @@ export class World {
   }
 }
 
-const W_turnAt = (race: Race, r: Runner, s: Section) => race.turnAt(r, s);
 /** Where a runner is drawn: falling ones stay where they fell until they climb back up. */
 export function drawPos(race: Race, r: Runner) {
   if (r.fall > 0 && r.fallFrom && 2.0 - r.fall < 1.0) return race.course.pos(r.fallFrom.sec, r.fallFrom.d, r.fallFrom.x);
@@ -3433,14 +3482,6 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       T.bz = -ls * 0.42 * la; T.byaw = -ls * 0.22 * la; T.ty += -ls * 0.12 * la;
       T.by += 0.05 * la; T.kL -= 0.45 * la; T.kR -= 0.45 * la; T.lL += 0.15 * la; T.lR += 0.15 * la;
       T.azL -= 0.32 * la + (ls > 0 ? 0.18 * la : 0); T.azR += 0.32 * la + (ls < 0 ? 0.18 * la : 0);
-      // turn pressed before the corner: a glance that way (shoulders and head); the path bends at the corner
-      {
-        const sc = W.race.course.sections[r.sec];
-        if (r.turned && sc.turn && r.hold <= 0) {
-          const sg = sc.turn === "R" ? 1 : -1;
-          T.ty -= sg * 0.16; T.byaw -= sg * 0.05;
-        }
-      }
       if (caught || r.mob > 0) {
         // pigeons all over you: hunched over, arms flapping over your head (still shuffling on when mobbed)
         const w = Math.sin(W.t * 16);
