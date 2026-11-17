@@ -222,17 +222,16 @@
 .hop {
   flex: none;
 }
-/* Hops' bubble hangs under the bar, right-aligned, and never runs off the frame */
-.hop {
-  position: static;
+/* Hops' bubble hangs under the chip, lined up with its right edge, and never wider than the screen */
+.hop.hop {
+  position: relative;
 }
 .hop > p {
-  left: 12px;
-  right: 12px;
-  top: calc(100% - 2px);
-  width: fit-content;
-  max-width: 360px;
-  margin-left: auto;
+  left: auto;
+  right: 0;
+  top: calc(100% + 6px);
+  width: max-content;
+  max-width: min(300px, 66vw);
 }
 .hop > p::before {
   display: none;

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Mascot, type Mood } from "./Mascot";
 import type { TeachControl } from "./TeachButton";
 import type { Hat } from "./profile";
@@ -26,24 +26,37 @@ export const HopChipContext = createContext<HopChipInfo | null>(null);
 
 const SHOW_MS = 6000;
 
-export function HopChip({ className }: { className?: string }) {
+/**
+ * `quiet` (Hangman in full screen, Shoaib 18 Nov: "the icon is enough"): Hops' face without the level badge, Teach me as an icon
+ * only, and Hops' lines don't pop out by themselves: only after a tap on Teach me (or on Hops, to see the last line).
+ */
+export function HopChip({ className, quiet }: { className?: string; quiet?: boolean }) {
   const h = useContext(HopChipContext);
   const [open, setOpen] = useState(false);
+  const asked = useRef(false);
   const quip = h?.quip ?? "";
   useEffect(() => {
     if (!quip) return;
-    setOpen(true);
+    const show = !quiet || asked.current;
+    asked.current = false;
+    setOpen(show);
+  }, [quip, quiet]);
+  // whatever opened it, the bubble closes by itself after a few seconds
+  useEffect(() => {
+    if (!open) return;
     const id = window.setTimeout(() => setOpen(false), SHOW_MS);
     return () => window.clearTimeout(id);
-  }, [quip]);
+  }, [open, quip]);
   if (!h) return null;
   return (
-    <div className={`${c.chip}${className ? ` ${className}` : ""}`}>
+    <div className={`${c.chip}${quiet ? ` ${c.quiet}` : ""}${className ? ` ${className}` : ""}`}>
       <button type="button" className={c.face} onClick={() => setOpen((v) => !v)} aria-label={`Hops · ${h.levelLabel} ${h.level}`} aria-expanded={open}>
         <Mascot mood={h.mood} size={34} hat={h.hat} />
-        <span className={c.lv} aria-hidden="true">
-          {h.level}
-        </span>
+        {!quiet && (
+          <span className={c.lv} aria-hidden="true">
+            {h.level}
+          </span>
+        )}
       </button>
       {h.teach && (
         <>
@@ -52,7 +65,12 @@ export function HopChip({ className }: { className?: string }) {
             type="button"
             className={c.teach}
             data-teach
-            onClick={h.teach.onClick}
+            onClick={() => {
+              asked.current = true;
+              h.teach?.onClick();
+              if (quiet) setOpen(true);
+            }}
+            title={quiet ? h.teachLabel : undefined}
             disabled={h.teach.disabled}
             aria-label={h.teachLabel}
             aria-pressed={h.teach.on === undefined ? undefined : h.teach.on}
@@ -64,7 +82,7 @@ export function HopChip({ className }: { className?: string }) {
               <path d="M6.5 11.6 V16 C6.5 17.6 9 19 12 19 C15 19 17.5 17.6 17.5 16 V11.6" />
               <path d="M22 9.5 V14.5" />
             </svg>
-            <span>{h.teachLabel}</span>
+            {!quiet && <span>{h.teachLabel}</span>}
           </button>
         </>
       )}

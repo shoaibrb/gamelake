@@ -136,3 +136,13 @@
     font-size: 13px;
   }
 }
+
+/* quiet chip (HopChip `quiet`): Teach me is just its icon */
+.quiet .teach {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+}
+.quiet .sep {
+  margin: 0 2px 0 4px;
+}
