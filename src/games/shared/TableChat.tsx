@@ -1,0 +1,284 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import type { Locale } from "@/lib/i18n";
+import { getAccount, api } from "@/lib/account";
+import { SignUpSheet } from "@/components/SignUpSheet";
+import { chatStrings, muteReason } from "./chatStrings";
+import { CHAT_MAX, type ChatNote } from "./tableProtocol";
+import type { TableApi } from "./useTable";
+import c from "./tableChat.module.css";
+
+const REASONS = ["rude", "sexual", "personal", "spam", "other"] as const;
+/** A mute this long is a ban (lifted only by a moderator). */
+const BAN_S = 50 * 365 * 86400;
+
+/**
+ * Typed chat at a private table (Shoaib, 18 Nov 2026): signed-up players with 3 online games may type; guests see a
+ * sign-up prompt; quick-match tables never show this (emotes only). The table filters every line; anyone can hide
+ * someone's lines on their own screen or report them (a copy of the chat goes to Admin › Moderation).
+ */
+export function TableChat({ table, locale, colors }: { table: TableApi; locale: Locale; colors: string[] }) {
+  const t = chatStrings[locale];
+  const v = table.view;
+  const [open, setOpen] = useState(true);
+  const [text, setText] = useState("");
+  const [hidden, setHidden] = useState<Set<number>>(() => new Set());
+  const [menu, setMenu] = useState<number | null>(null);
+  const [reporting, setReporting] = useState<number | null>(null);
+  const [reason, setReason] = useState<(typeof REASONS)[number]>("rude");
+  const [signing, setSigning] = useState(false);
+  const [other, setOther] = useState(false);
+  const [appealing, setAppealing] = useState(false);
+  const [appeal, setAppeal] = useState("");
+  const [appealMsg, setAppealMsg] = useState("");
+  const [seen, setSeen] = useState(0);
+  const list = useRef<HTMLDivElement>(null);
+  const items = table.chat;
+
+  useEffect(() => {
+    const el = list.current;
+    if (el && open) el.scrollTop = el.scrollHeight;
+    if (open) setSeen(items.length);
+  }, [items.length, open]);
+
+  // a note about your own message fades after a few seconds
+  const note = table.chatNote;
+  const { clearChatNote } = table;
+  useEffect(() => {
+    if (!note || note.n.k === "muted") return;
+    const id = setTimeout(clearChatNote, 5000);
+    return () => clearTimeout(id);
+  }, [note, clearChatNote]);
+
+  if (!v?.chat) return null;
+  const gate = v.chat;
+  const unread = Math.max(0, items.length - seen);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const s = text.trim();
+    if (!s) return;
+    table.sendChat(s.slice(0, CHAT_MAX));
+    setText("");
+  };
+
+  const noteText = (n: ChatNote) =>
+    n.k === "blocked" ? (n.why === "rude" ? t.notSentRude : t.notSentSafety) : n.k === "muted" ? null : t[n.k];
+
+  const when = (s: number) =>
+    new Date(s * 1000).toLocaleString(locale, { weekday: "short", hour: "2-digit", minute: "2-digit", ...(s - Date.now() / 1000 > 6 * 86400 ? { day: "numeric", month: "short" } : {}) });
+
+  const sendAppeal = async () => {
+    const s = appeal.trim();
+    if (!s || !gate.action) return;
+    try {
+      await api("chat/appeal", { method: "POST", body: { action: gate.action, text: s.slice(0, 500) } });
+      setAppealMsg(t.appealSent);
+      setAppealing(false);
+    } catch (x) {
+      setAppealMsg((x as { code?: string }).code === "already" ? t.appealDone : t.appealFail);
+    }
+  };
+
+  const nameOf = (seat: number) => (seat === v.you ? t.you : (v.seats[seat]?.name ?? "…"));
+
+  let foot: React.ReactNode;
+  if (gate.can === "ok")
+    foot = (
+      <form className={c.form} onSubmit={submit}>
+        <input
+          className={c.input}
+          value={text}
+          maxLength={CHAT_MAX}
+          placeholder={t.placeholder}
+          aria-label={t.placeholder}
+          enterKeyHint="send"
+          autoComplete="off"
+          onChange={(e) => setText(e.target.value)}
+          // keys typed here belong to the chat, not the game under it
+          onKeyDown={(e) => e.stopPropagation()}
+          onKeyUp={(e) => e.stopPropagation()}
+        />
+        <button type="submit" className={c.send} disabled={!text.trim()}>
+          {t.send}
+        </button>
+      </form>
+    );
+  else if (gate.can === "guest")
+    foot = (
+      <div className={c.gate}>
+        <span>{other ? t.otherAccount : t.guest}</span>
+        {!other && (
+          <button type="button" className={c.send} onClick={() => setSigning(true)}>
+            {t.signUp}
+          </button>
+        )}
+      </div>
+    );
+  else if (gate.can === "new") foot = <div className={c.gate}>{t.newbie(gate.games ?? 0, 3)}</div>;
+  else {
+    const until = gate.until ?? 0;
+    const held = gate.reason === "auto:reports" && until - Date.now() / 1000 > BAN_S;
+    const banned = !held && until - Date.now() / 1000 > BAN_S;
+    foot = (
+      <div className={c.muted}>
+        <p>
+          <b>{held ? t.heldMute : banned ? t.banned : t.mutedUntil(when(until))}</b>
+          {gate.reason && (
+            <span>
+              {" "}
+              {t.why} {muteReason(t, gate.reason)}
+            </span>
+          )}
+        </p>
+        {appealMsg && <p role="status">{appealMsg}</p>}
+        {!appealMsg && gate.action && !appealing && (
+          <button type="button" className={c.link} onClick={() => setAppealing(true)}>
+            {t.appeal}
+          </button>
+        )}
+        {appealing && (
+          <div className={c.appeal}>
+            <label>
+              <span>{t.appealHint}</span>
+              <textarea value={appeal} maxLength={500} rows={3} onChange={(e) => setAppeal(e.target.value)} onKeyDown={(e) => e.stopPropagation()} />
+            </label>
+            <div className={c.row}>
+              <button type="button" className={c.send} disabled={!appeal.trim()} onClick={() => void sendAppeal()}>
+                {t.appealSend}
+              </button>
+              <button type="button" className={c.link} onClick={() => setAppealing(false)}>
+                {t.cancel}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const n = note && note.n.k !== "muted" ? noteText(note.n) : null;
+
+  return (
+    <section className={c.box} aria-label={t.title}>
+      <button type="button" className={c.head} aria-expanded={open} onClick={() => setOpen((x) => !x)}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z" />
+        </svg>
+        <b>{t.title}</b>
+        {!open && unread > 0 && <span className={c.badge}>{unread}</span>}
+        <span className={c.toggle}>{open ? t.hide : t.show}</span>
+      </button>
+      {open && (
+        <>
+          <div className={c.list} ref={list} role="log" aria-live="polite">
+            {items.length === 0 && <p className={c.empty}>{t.empty}</p>}
+            {items.map((m) => {
+              const mine = m.seat === v.you;
+              const hide = hidden.has(m.seat) && !mine;
+              return (
+                <p key={m.id} className={`${c.line} ${mine ? c.mine : ""}`}>
+                  {mine ? (
+                    <b style={{ color: colors[m.seat % colors.length] }}>{t.you}</b>
+                  ) : (
+                    <button type="button" className={c.name} style={{ color: colors[m.seat % colors.length] }} aria-expanded={menu === m.seat} onClick={() => setMenu(menu === m.seat ? null : m.seat)}>
+                      {m.name}
+                    </button>
+                  )}
+                  <span className={hide ? c.hiddenText : undefined}>{hide ? t.hidden : m.text}</span>
+                </p>
+              );
+            })}
+          </div>
+          {menu !== null && reporting === null && (
+            <div className={c.menu}>
+              <b>{nameOf(menu)}</b>
+              <button
+                type="button"
+                className={c.pill}
+                onClick={() => {
+                  setHidden((h) => {
+                    const x = new Set(h);
+                    if (x.has(menu)) x.delete(menu);
+                    else x.add(menu);
+                    return x;
+                  });
+                  setMenu(null);
+                }}
+              >
+                {hidden.has(menu) ? t.showThem : t.hideThem}
+              </button>
+              {gate.can !== "guest" && (
+                <button type="button" className={`${c.pill} ${c.warn}`} onClick={() => setReporting(menu)}>
+                  {t.report}
+                </button>
+              )}
+              <button type="button" className={c.link} onClick={() => setMenu(null)}>
+                {t.cancel}
+              </button>
+            </div>
+          )}
+          {reporting !== null && (
+            <div className={c.report}>
+              <b>{t.reportWho(nameOf(reporting))}</b>
+              <div className={c.reasons} role="radiogroup">
+                {REASONS.map((r) => (
+                  <label key={r} className={c.reason}>
+                    <input type="radio" name="gl-chat-reason" checked={reason === r} onChange={() => setReason(r)} />
+                    <span>{t.reasons[r]}</span>
+                  </label>
+                ))}
+              </div>
+              <div className={c.row}>
+                <button
+                  type="button"
+                  className={`${c.send} ${c.warnBtn}`}
+                  onClick={() => {
+                    table.report(reporting, reason);
+                    setReporting(null);
+                    setMenu(null);
+                  }}
+                >
+                  {t.reportSend}
+                </button>
+                <button
+                  type="button"
+                  className={c.link}
+                  onClick={() => {
+                    setReporting(null);
+                    setMenu(null);
+                  }}
+                >
+                  {t.cancel}
+                </button>
+              </div>
+            </div>
+          )}
+          {n && (
+            <p className={c.note} role="status">
+              {n}
+            </p>
+          )}
+          {foot}
+          <p className={c.rules}>{t.rules}</p>
+        </>
+      )}
+      {signing && (
+        <SignUpSheet
+          locale={locale}
+          open={signing}
+          onClose={() => setSigning(false)}
+          onDone={() => {
+            setSigning(false);
+            const me = getAccount();
+            const at = v.seats[v.you]?.id;
+            // signing up keeps the same account: sit down again as it. Signing in to another one can't take this seat.
+            if (me && (!at || me.user.id === at)) table.rejoin();
+            else setOther(true);
+          }}
+        />
+      )}
+    </section>
+  );
+}

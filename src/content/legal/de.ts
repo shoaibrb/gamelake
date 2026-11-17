@@ -45,7 +45,7 @@ const de: LegalSet = {
   privacy: {
     title: "Datenschutzerklärung",
     description: "Was GameLake auf deinem Gerät und unseren Servern speichert, warum, wie lange, welche Wahl und Rechte du hast und wie du alles löschen kannst.",
-    updated: "2026-11-17",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "Kurz gesagt",
@@ -74,6 +74,15 @@ const de: LegalSet = {
           "Besuchs- und Spielaktivität: Während eines Besuchs speichern wir, welche Spiele du öffnest, startest, beendest oder abbrichst, wie lange du aktiv spielst (nur solange die Seite offen ist und du sie benutzt) und ob du ein Spiel teilst, jemanden einlädst oder eine Revanche willst, zusammen mit Ländercode, Geräteart, Sprache und woher du kamst (zum Beispiel von einer Suchmaschine, aus der App, die den Link geöffnet hat, oder über die Kampagnen-Kennzeichnung eines Links) und die Seite, auf der du angekommen bist. Wenn du ein Konto oder ein Gastprofil hast, wird das damit verknüpft, damit unser Team die Aktivität eines Spielers sehen kann. Um wiederkehrende Besucher zu zählen, setzen wir ein Cookie, gl_v, mit einem zufälligen Code. Es wird nur an unsere Zähladresse gesendet, gilt 13 Monate und wird erneuert, wenn du wiederkommst. Wo das Gesetz eine Einwilligung verlangt (EU/EWR, Vereinigtes Königreich, Schweiz, Türkei und Brasilien), wird es erst gesetzt, nachdem du im Cookie-Hinweis zugestimmt hast, und nie, wenn dein Browser das Signal Global Privacy Control sendet; lehnst du später ab, wird es bei deinem nächsten Besuch gelöscht. Um Bots herauszufiltern, prüfen wir außerdem, ob ein Besuch aus dem Netz eines Rechenzentrums kommt. Diese Daten werden nach 13 Monaten gelöscht. Außerdem zählen wir, wann das Logo oder die Schaltfläche eines Sponsors angezeigt oder angetippt wird und wann eine gesponserte Belohnung verdient oder getragen wird, um Sponsoren Gesamtzahlen zu nennen; Sponsoren erfahren nie, wer du bist.",
           "Fehlerberichte: Wenn auf einer Seite etwas schiefgeht, schickt sie uns die Fehlermeldung, die Seite und das Spiel, die Version der Website und eine kurze Gerätebeschreibung (zum Beispiel \"iOS, Safari, Handy\"), damit wir es beheben können. Nichts davon identifiziert dich, und die Berichte werden nach 30 Tagen gelöscht.",
           "Sicherheitsprotokolle: Um zu verhindern, dass jemand Passwörter errät oder die Website mit Anfragen überflutet, speichern wir kurzzeitig die IP-Adresse, die für Anmelde-, Registrierungs- und Gasterstellungsversuche verwendet wird. Diese Protokolle werden nach 24 Stunden gelöscht.",
+        ],
+      },
+      {
+        heading: "Chat an privaten Tischen",
+        body: [
+          "An Tischen, die über den Link eines Freundes geöffnet werden, können Spieler mit Konto, die 3 Online-Spiele beendet haben, Nachrichten schreiben; an Tischen aus der Schnellsuche gibt es nur vorgefertigte Emotes. Der Chat ist ab 13 Jahren.",
+          "Jede geschriebene Nachricht wird mit deiner Spieler-ID, deinem Benutzernamen, dem Tischcode, dem Spiel und der Uhrzeit gespeichert, auch Nachrichten, die unser automatischer Filter gestoppt hat (sie werden niemandem gezeigt). Wir speichern sie 30 Tage, um Meldungen prüfen und Spieler schützen zu können, und löschen sie dann.",
+          "Meldet jemand einen Spieler, enthält die Meldung eine Kopie der letzten Nachrichten am Tisch. Meldungen, Stummschaltungen und Sperren sowie deine Einsprüche speichern wir 1 Jahr als Nachweis, wie wir sie behandelt haben; wenn das Gesetz es verlangt, können sie an Behörden weitergegeben werden. Wenn du die Nachrichten von jemandem ausblendest, ändert das nur deinen Bildschirm und wird nicht gespeichert.",
+          "Der Filter und die automatischen Stummschaltungen laufen auf unseren Servern; ein Mensch aus unserem Team prüft Meldungen und Einsprüche. Gegen eine Stummschaltung oder Sperre kannst du einmal im Chat Einspruch erheben.",
         ],
       },
       {
@@ -129,7 +138,7 @@ const de: LegalSet = {
   terms: {
     title: "Nutzungsbedingungen",
     description: "Die einfachen Regeln für die Nutzung von GameLake: Konten und Spitznamen, fair spielen, unsere Inhalte, Spiele einbetten, Einsendungen und Änderungen.",
-    updated: "2026-11-01",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "GameLake nutzen",
@@ -147,6 +156,13 @@ const de: LegalSet = {
         heading: "Fair spielen",
         body: [
           "Schummle nicht, verwende keine Bots oder Skripte, reiche keine gefälschten Punktzahlen ein und versuche nicht, die Website lahmzulegen, zu überlasten oder dir unbefugten Zugriff darauf zu verschaffen. Wir können Punkte entfernen und Spieler sperren, die das tun.",
+        ],
+      },
+      {
+        heading: "Chat",
+        body: [
+          "Sei freundlich. Keine Beleidigungen, kein Hass, keine sexuellen Inhalte, Drohungen, Spam oder Werbung, und frag nie nach persönlichen Daten und gib keine weiter (echte Namen, Adressen, Telefonnummern, soziale Netzwerke oder andere Apps). Versuch nicht, den Filter zu umgehen.",
+          "Nachrichten, die gegen diese Regeln verstoßen, werden automatisch gestoppt; wer sie wiederholt, wird stummgeschaltet: 2 in 10 Minuten für eine Stunde, eine dritte am selben Tag für 24 Stunden. Meldungen von 2 Personen schalten dich stumm, bis wir nachgesehen haben. Wir können jeden verwarnen, stummschalten, aus dem Chat sperren oder sein Konto schließen; 3 bestätigte Verwarnungen oder Stummschaltungen in einem Jahr führen zu 7 Tagen Chatsperre. Du kannst einmal im Chat Einspruch erheben.",
         ],
       },
       {

@@ -33,6 +33,10 @@ import { retentionStrings } from "@/lib/retentionStrings";
 import { useOnline } from "@/lib/offline";
 import { offlineStrings } from "@/lib/offlineStrings";
 import { OfflineOnlineNotice } from "@/components/Offline";
+import dynamic from "next/dynamic";
+
+/** Typed chat, only at private tables: loaded when one has it. */
+const TableChat = dynamic(() => import("./TableChat").then((x) => x.TableChat), { ssr: false });
 
 /** Asks the game to leave Online/Race mode for its normal mode (GameShell and the games with their own frame listen). */
 export const ONLINE_CLOSE_EVENT = "gl-online-close";
@@ -792,6 +796,7 @@ export function OnlineBar({
           );
         })}
       </div>
+      {v.chat && <TableChat table={table} locale={locale} colors={colors} />}
       <button type="button" className={o.leave} onClick={table.leave}>
         {t.leave}
       </button>

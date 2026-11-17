@@ -45,7 +45,7 @@ const it: LegalSet = {
   privacy: {
     title: "Informativa sulla privacy",
     description: "Cosa conserva GameLake sul tuo dispositivo e sui nostri server, perché e per quanto tempo, le tue scelte e i tuoi diritti, e come cancellarlo.",
-    updated: "2026-11-17",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "In breve",
@@ -74,6 +74,15 @@ const it: LegalSet = {
           "Attività di visite e partite: durante una visita registriamo quali giochi apri, inizi, finisci o abbandoni, quanto tempo giochi attivamente (solo mentre la pagina è aperta e la stai usando) e se condividi un gioco, inviti qualcuno o chiedi la rivincita, insieme al codice del paese, al tipo di dispositivo, alla lingua e a da dove sei arrivato (per esempio un motore di ricerca, l'app che ha aperto il link o i tag di campagna del link) e alla pagina da cui sei entrato. Se hai un account o un profilo ospite, questi dati sono collegati a esso, così il nostro team può vedere l'attività di un giocatore. Per contare chi torna usiamo un cookie, gl_v, con un codice casuale. Viene inviato solo al nostro indirizzo di conteggio, dura 13 mesi e si rinnova quando torni. Dove la legge richiede il consenso (UE/SEE, Regno Unito, Svizzera, Turchia e Brasile), viene creato solo dopo che accetti nell'avviso sui cookie, e mai se il tuo browser invia il segnale Global Privacy Control; se poi rifiuti, viene cancellato alla visita successiva. Per escludere i bot controlliamo anche se una visita arriva dalla rete di un data center. Questi dati vengono cancellati dopo 13 mesi. Contiamo anche quando il logo o il pulsante di uno sponsor viene mostrato o toccato, e quando una ricompensa sponsorizzata viene ottenuta o usata, per dare agli sponsor dei totali; gli sponsor non sanno mai chi sei.",
           "Segnalazioni di errore: se qualcosa si rompe in una pagina, ci invia il messaggio di errore, la pagina e il gioco, la versione del sito e una breve descrizione del dispositivo (come \"iOS, Safari, telefono\"), così possiamo sistemarlo. Non contiene nulla che ti identifichi, e le segnalazioni vengono cancellate dopo 30 giorni.",
           "Registri di sicurezza: per impedire che qualcuno indovini le password o inondi il sito di richieste, registriamo per breve tempo l’indirizzo IP usato nei tentativi di accesso, di registrazione e di creazione di profili ospite. Questi registri vengono eliminati dopo 24 ore.",
+        ],
+      },
+      {
+        heading: "Chat ai tavoli privati",
+        body: [
+          "Ai tavoli aperti con il link di un amico, i giocatori con un account che hanno finito 3 partite online possono scrivere messaggi; ai tavoli della partita rapida ci sono solo emote già pronte. La chat è per chi ha almeno 13 anni.",
+          "Ogni messaggio scritto viene conservato con il tuo ID giocatore, il nome utente, il codice del tavolo, il gioco e l'ora, compresi i messaggi fermati dal nostro filtro automatico (mai mostrati a nessuno). Li conserviamo 30 giorni per poter verificare le segnalazioni e proteggere i giocatori, poi li cancelliamo.",
+          "Se qualcuno segnala un giocatore, la segnalazione conserva una copia degli ultimi messaggi del tavolo. Segnalazioni, silenziamenti e ban, e gli eventuali ricorsi che invii, sono conservati 1 anno come registro di come li abbiamo gestiti e possono essere condivisi con le autorità se la legge lo richiede. Nascondere i messaggi di qualcuno cambia solo il tuo schermo e non viene salvato.",
+          "Il filtro e i silenziamenti automatici funzionano sui nostri server; una persona del nostro team esamina segnalazioni e ricorsi. Puoi fare ricorso contro un silenziamento o un ban una volta dalla chat.",
         ],
       },
       {
@@ -129,7 +138,7 @@ const it: LegalSet = {
   terms: {
     title: "Termini di utilizzo",
     description: "Le semplici regole per usare GameLake: account e soprannomi, gioco corretto, i nostri contenuti, incorporare i giochi, proposte di giochi e modifiche.",
-    updated: "2026-11-01",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "Usare GameLake",
@@ -147,6 +156,13 @@ const it: LegalSet = {
         heading: "Gioca pulito",
         body: [
           "Non barare, non usare bot o script, non inviare punteggi falsi e non cercare di rompere, sovraccaricare o accedere senza autorizzazione al sito. Possiamo rimuovere i punteggi e sospendere i giocatori che lo fanno.",
+        ],
+      },
+      {
+        heading: "Chat",
+        body: [
+          "Sii gentile. Niente insulti, odio, contenuti sessuali, minacce, spam o pubblicità, e non chiedere né condividere mai dati personali (nomi veri, indirizzi, numeri di telefono, social o altre app). Non cercare di aggirare il filtro.",
+          "I messaggi che violano queste regole vengono fermati automaticamente, e ripeterli ti silenzia: 2 in 10 minuti per un'ora, un terzo nello stesso giorno per 24 ore. Le segnalazioni di 2 persone ti silenziano finché non controlliamo. Possiamo avvisare, silenziare o bannare chiunque dalla chat, o chiuderne l'account; 3 avvisi o silenziamenti confermati in un anno comportano un ban dalla chat di 7 giorni. Puoi fare ricorso una volta dalla chat.",
         ],
       },
       {

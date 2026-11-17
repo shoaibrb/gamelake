@@ -45,7 +45,7 @@ const tr: LegalSet = {
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake cihazınızda ve sunucularında neleri, neden ve ne kadar süre saklar; seçimleriniz, haklarınız ve bunları nasıl silebileceğiniz.",
-    updated: "2026-11-17",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "Kısaca",
@@ -74,6 +74,15 @@ const tr: LegalSet = {
           "Ziyaret ve oyun etkinliği: bir ziyaret sırasında hangi oyunları açtığını, başlattığını, bitirdiğini ya da yarıda bıraktığını, ne kadar süre etkin oynadığını (yalnızca sayfa açıkken ve onu kullanırken), bir oyunu paylaşıp paylaşmadığını, arkadaşını davet edip etmediğini veya rövanş isteyip istemediğini; ülke kodun, cihaz türün, dilin ve nereden geldiğin (örneğin bir arama motoru, bağlantıyı açan uygulama ya da bağlantının kampanya etiketleri) ve girdiğin sayfayla birlikte kaydederiz. Bir hesabın ya da misafir profilin varsa, ekibimiz bir oyuncunun etkinliğini görebilsin diye bu bilgiler ona bağlanır. Geri dönen ziyaretçileri saymak için rastgele bir kod taşıyan gl_v adlı bir çerez kullanırız. Yalnızca sayım adresimize gönderilir, 13 ay saklanır ve geri döndüğünde yenilenir. Yasanın onay istediği yerlerde (AB/AEA, Birleşik Krallık, İsviçre, Türkiye ve Brezilya) yalnızca çerez bildiriminde kabul ettikten sonra oluşturulur; tarayıcın Global Privacy Control sinyali gönderiyorsa hiç oluşturulmaz; sonradan reddedersen bir sonraki ziyaretinde silinir. Botları dışarıda bırakmak için bir ziyaretin veri merkezi ağından gelip gelmediğini de kontrol ederiz. Bu kayıtlar 13 ay sonra silinir. Ayrıca bir sponsorun logosu ya da düğmesi gösterildiğinde veya dokunulduğunda ve sponsorlu bir ödül kazanıldığında ya da kullanıldığında bunu sayarız; sponsorlara yalnızca toplamları bildiririz, kim olduğunu asla öğrenmezler.",
           "Hata raporları: bir sayfada bir şey bozulursa, düzeltebilmemiz için sayfa bize hata mesajını, sayfayı ve oyunu, sitenin sürümünü ve kısa bir cihaz tanımını (örneğin \"iOS, Safari, telefon\") gönderir. Seni tanımlayan hiçbir şey eklenmez ve raporlar 30 gün sonra silinir.",
           "Güvenlik kayıtları: şifre tahmin edilmesini veya sitenin isteklerle boğulmasını önlemek için giriş, kayıt ve misafir oluşturma denemelerinde kullanılan IP adresini kısa süreliğine kaydederiz. Bu kayıtlar 24 saat sonra silinir.",
+        ],
+      },
+      {
+        heading: "Özel masalarda sohbet",
+        body: [
+          "Bir arkadaşınızın bağlantısıyla açılan masalarda, hesabı olan ve 3 çevrim içi oyunu bitirmiş oyuncular mesaj yazabilir; hızlı eşleşme masalarında yalnızca hazır ifadeler vardır. Sohbet 13 yaş ve üzeri içindir.",
+          "Yazılan her mesajı oyuncu kimliğiniz, kullanıcı adınız, masa kodu, oyun ve saatle birlikte saklarız; otomatik filtremizin durdurduğu mesajlar da buna dahildir (bunlar kimseye gösterilmez). Şikâyetleri inceleyebilmek ve oyuncuları korumak için 30 gün saklar, sonra sileriz.",
+          "Biri bir oyuncuyu şikâyet ederse, şikâyet masadaki son mesajların bir kopyasını saklar. Şikâyetler, susturmalar, yasaklar ve gönderdiğiniz itirazlar, nasıl ele aldığımızın kaydı olarak 1 yıl saklanır ve yasa gerektirirse yetkililerle paylaşılabilir. Birinin mesajlarını gizlemek yalnızca sizin ekranınızı değiştirir ve saklanmaz.",
+          "Filtre ve otomatik susturmalar sunucularımızda çalışır; şikâyetleri ve itirazları ekibimizden bir kişi inceler. Bir susturmaya veya yasağa sohbet kutusundan bir kez itiraz edebilirsiniz.",
         ],
       },
       {
@@ -129,7 +138,7 @@ const tr: LegalSet = {
   terms: {
     title: "Kullanım Koşulları",
     description: "GameLake'i kullanmanın basit kuralları: hesaplar ve takma adlar, adil oyun, içeriğimiz, oyunlarımızı gömme, oyun gönderimleri ve değişiklikler.",
-    updated: "2026-11-01",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "GameLake'i kullanmak",
@@ -147,6 +156,13 @@ const tr: LegalSet = {
         heading: "Adil oyna",
         body: [
           "Hile yapmayın, bot veya betik kullanmayın, sahte skor göndermeyin ve siteyi bozmaya, aşırı yüklemeye ya da siteye yetkisiz erişim sağlamaya çalışmayın. Bunu yapan oyuncuların skorlarını kaldırabilir ve onları askıya alabiliriz.",
+        ],
+      },
+      {
+        heading: "Sohbet",
+        body: [
+          "Nazik olun. Hakaret, nefret, cinsel konuşma, tehdit, spam veya reklam yasaktır; kişisel bilgi (gerçek ad, adres, telefon, sosyal medya veya başka uygulamalar) asla istemeyin ve paylaşmayın. Filtreyi atlatmaya çalışmayın.",
+          "Bu kuralları çiğneyen mesajlar otomatik olarak durdurulur ve tekrarlamak sizi susturur: 10 dakikada 2 tane bir saat, aynı gün üçüncüsü 24 saat. 2 kişinin şikâyeti, biz bakana kadar sizi susturur. Herkesi uyarabilir, susturabilir, sohbetten yasaklayabilir veya hesabını kapatabiliriz; bir yılda onaylanmış 3 uyarı veya susturma 7 günlük sohbet yasağı demektir. Sohbet kutusundan bir kez itiraz edebilirsiniz.",
         ],
       },
       {

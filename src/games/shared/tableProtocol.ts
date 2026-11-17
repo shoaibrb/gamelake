@@ -423,6 +423,8 @@ export type TableView = {
   /** Turn games: the game as this seat may see it (the plug-in's view). */
   g?: unknown;
   race?: RaceView;
+  /** Private tables: whether you may type (absent at quick-match tables: emotes only). */
+  chat?: ChatGate;
 };
 
 export type ClientMsg =
@@ -445,7 +447,30 @@ export type ClientMsg =
   /** Party tables (pickSeats), before a round: move to another seat (an empty one, or swap with Hops'). */
   | { t: "seat"; seat: number }
   /** Party tables, host, before a round: shuffle who sits where (and so the teams). */
-  | { t: "shuffle" };
+  | { t: "shuffle" }
+  /** Private tables: a typed message (signed-up players with 3 online games; see TableView.chat). */
+  | { t: "chat"; text: string }
+  /** Report a person at the table to the moderators (a copy of the chat goes with it). */
+  | { t: "report"; seat: number; reason: string };
+
+/** One chat line at a private table. */
+export type ChatItem = { id: number; seat: number; name: string; text: string; at: number };
+
+/** Longest chat message (characters). */
+export const CHAT_MAX = 200;
+
+/**
+ * Whether this seat may type at a private table (quick-match tables have no typed chat, only emotes).
+ * `guest`: no account yet (sign up to chat); `new`: fewer than 3 online games finished (`games` so far);
+ * `muted`: a mute or ban until `until` (s; a held mute waits for a moderator), with the step's `action` id for an appeal.
+ */
+export type ChatGate = { can: "ok" | "guest" | "new" | "muted"; games?: number; until?: number; reason?: string; action?: number };
+
+/** Why a message or report didn't go through, or that a report did. */
+export type ChatNote =
+  | { k: "blocked"; why: "rude" | "safety" }
+  | { k: "slow" | "again" | "long" | "reported" | "dupe" | "limit" }
+  | { k: "muted"; until: number; reason: string; action: number };
 
 export type ServerMsg =
   | { t: "state"; view: TableView }
@@ -459,7 +484,12 @@ export type ServerMsg =
   /** Someone who left (or dropped off) is back in their seat. */
   | { t: "back"; name: string }
   /** Live games: the game's state at this tick (or a clock-sync answer). */
-  | { t: "live"; d: unknown };
+  | { t: "live"; d: unknown }
+  /** A chat line at a private table, and the last lines when you sit down. */
+  | { t: "chat"; m: ChatItem }
+  | { t: "chatlog"; items: ChatItem[] }
+  /** Only to the sender: a message that wasn't sent, a mute, or a report received. */
+  | { t: "chatnote"; n: ChatNote };
 
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export function newCode(): string {

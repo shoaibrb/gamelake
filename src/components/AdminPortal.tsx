@@ -14,6 +14,7 @@ import { GamesInsights, InsightsOverview, PeopleInsights, PersonDrawer } from ".
 import { HealthPanel } from "./admin/Health";
 import { SwitchRow } from "./admin/Controls";
 import { SponsorsPanel } from "./admin/Sponsors";
+import { ModerationPanel } from "./admin/Moderation";
 
 
 
@@ -58,15 +59,15 @@ const SLOT_INFO: Record<string, [string, string]> = {
   between_games: ["Between games", "Shown on the end card after a game, at most once every 3 minutes."],
 };
 
-type Tab = "overview" | "games" | "people" | "health" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
+type Tab = "overview" | "games" | "people" | "health" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
-const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
+const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "moderation", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
   { group: "Insights", tabs: ["overview", "games", "people"] },
   { group: "Live", tabs: ["health"] },
-  { group: "Community", tabs: ["players", "scores", "contributions"] },
+  { group: "Community", tabs: ["moderation", "players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "ads", "developers"] },
   { group: "Settings", tabs: ["team"] },
 ];
@@ -77,6 +78,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   games: ["Games", "What people open, play, finish and quit. Click a game for the details."],
   people: ["Players and returns", "Who comes back, how long they stay, and what they share with friends."],
   health: ["Health", "Is anything broken, and what to do about it."],
+  moderation: ["Moderation", "Chat at private tables: reports, lines the filter stopped, mutes and appeals. Open a player for their case file."],
   players: ["Accounts", "Find a player, rename, ban or delete."],
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
   contributions: ["Contributions", "Translation fixes, bug reports, game ideas and corrections sent from the Contribute page and game pages."],
@@ -102,6 +104,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   sponsors: ["Sponsors", "Sponsor buttons, logos, looks and card backs on games"],
   staff: ["Team", "Add, change and remove admins and moderators"],
   health: ["Health", "See errors, switch games off for repairs, turn on detailed logging"],
+  moderation: ["Moderation", "Read chat reports and logs, mute, ban and answer appeals"],
 };
 
 const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
@@ -140,6 +143,7 @@ export function AdminPortal() {
   const [me, setMe] = useState<{ role: string; perms: string[] } | null>(null);
   const [ranges, setRanges] = useState<Partial<Record<Tab, number>>>({ overview: 7, games: 7, people: 30 });
   const [newErrors, setNewErrors] = useState(0);
+  const [toModerate, setToModerate] = useState(0);
   const [more, setMore] = useState(false);
 
   useEffect(() => {
@@ -159,6 +163,10 @@ export function AdminPortal() {
         if (first === fromHash) setSub(cleanSub(first, rest.join("/")));
         setAccess("ok");
         if (allowed("health")) api<{ newToday: number }>("admin/health").then((h) => setNewErrors(h.newToday)).catch(() => {});
+        if (allowed("moderation"))
+          api<{ reports: unknown[]; held: unknown[]; appeals: unknown[] }>("admin/moderation")
+            .then((q) => setToModerate(q.reports.length + q.held.length + q.appeals.length))
+            .catch(() => {});
       })
       .catch((e) => setAccess(e instanceof ApiError && e.code === "not_admin" ? "denied" : e instanceof ApiError && e.status === 401 ? "signin" : "offline"));
   }, []);
@@ -206,6 +214,7 @@ export function AdminPortal() {
     <>
       {TAB_INFO[t][0]}
       {t === "health" && newErrors > 0 && <span className={s.badge}>{newErrors}</span>}
+      {t === "moderation" && toModerate > 0 && <span className={s.badge}>{toModerate}</span>}
     </>
   );
   const phoneTabs = PHONE_TABS.filter(can);
@@ -291,6 +300,7 @@ export function AdminPortal() {
         )}
         {personWho && <PersonDrawer who={personWho} onClose={() => setPersonWho(null)} />}
         {tab === "health" && <HealthPanel />}
+        {tab === "moderation" && <ModerationPanel />}
         {tab === "players" && <Players onOpen={setOpenPlayer} />}
         {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
         {tab === "contributions" && <ContributionsPanel />}

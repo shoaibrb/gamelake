@@ -18,6 +18,7 @@ import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLa
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
 import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, insights, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
+import { chatAppeal, moderationRoutes } from "../../server/moderation";
 import { FLOOR, advertiseOn, advertiseStats, publicStats, setAdvertise } from "../../server/advertise";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
@@ -1036,6 +1037,13 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       return json({ ok: true });
     }
 
+    // a player appeals a chat mute or ban (once per step; Admin › Moderation reads it)
+    if (path === "chat/appeal" && method === "POST") {
+      if (!user.username) return fail(403, "no_account");
+      if (!(await allow(db, `appeal:${user.id}`, 5, 3600))) return fail(429, "slow_down");
+      return await chatAppeal(db, user.id, await body<{ action?: unknown; text?: unknown }>(req));
+    }
+
     if (path === "register" && method === "POST") {
       if (user.username) return fail(409, "already_claimed");
       const b = await body<{ username: string; password: string }>(req);
@@ -1259,6 +1267,9 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   }
   // ---- sponsors: card backs and buttons ----
   if (path.startsWith("sponsors")) return await sponsorRoutes(db, path, method, req);
+
+  // ---- moderation: chat reports, stopped lines, mutes, appeals (server/moderation.ts) ----
+  if (path === "moderation" || path.startsWith("moderation/")) return await moderationRoutes(db, path, method, url, req, me.username ?? me.id);
 
   // ---- health: errors, games switched off, detailed logging ----
   if (path === "health" || path.startsWith("health/")) return await healthRoutes(db, path, method, url, req);

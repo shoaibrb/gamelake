@@ -18,6 +18,10 @@ import {
   metaOf,
   TURN_S,
   WAIT_FOR_PLAYER_S,
+  CHAT_MAX,
+  type ChatGate,
+  type ChatItem,
+  type ChatNote,
   LONG_WAIT_S,
   type ClientMsg,
   type SeatInfo,
@@ -29,6 +33,8 @@ import {
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
 import { indexNow } from "../../server/indexnow";
+import { addAction, AUTO_FILTER, AUTO_REPORTS, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, REPORT_REASONS } from "../../server/chat";
+import { checkChat } from "../../server/chatFilter";
 import { sendDueReminders } from "../../server/push";
 import { PLUGINS } from "./plugins";
 import type { LivePlugin, RacePlugin, TableCtx, TurnPlugin } from "./plugins/types";
@@ -58,7 +64,16 @@ type Player = {
   /** The page (one per tab and load) holding this seat, so the same account opening its own invite on another device is told
    *  the code is for a friend instead of taking the seat over. */
   dev?: string;
+  /** A signed-up account (guests can't type). */
+  acct?: boolean;
+  /** The page's language (the chat filter also checks its local words). */
+  loc?: Locale;
+  /** May this person type here (private tables), worked out when they sit down and on every message. */
+  chat?: ChatGate;
 };
+
+/** Chat lines a table keeps (sent to whoever sits down, and copied into a report). */
+const CHAT_KEEP = 30;
 
 /** A waiting private table whose people have all dropped off (phones asleep while sharing the link) closes after this long. */
 const WAIT_AWAY_MS = 15 * 60 * 1000;
@@ -99,6 +114,9 @@ type State = {
   options: TableOptions;
   /** Made with "Play a friend" (the host may change the options), not by quick match. */
   invite: boolean;
+  /** Private tables: the last chat lines, and the next line's number. */
+  chat?: ChatItem[];
+  chatN?: number;
 };
 
 const json = (data: unknown, status = 200) =>
@@ -108,6 +126,9 @@ const rand = () => Math.random();
 export class Table extends DurableObject<Env> {
   private s: State | null = null;
   private lastEmote = new Map<string, number>();
+  /** Per account: when its last chat lines were sent (rate limit) and the last text (no repeats). */
+  private chatTimes = new Map<string, number[]>();
+  private chatLast = new Map<string, string>();
   /** Live games: the game clock, running while a round is on. */
   private liveTimer: ReturnType<typeof setInterval> | null = null;
   private lastLiveStep = 0;
@@ -333,6 +354,17 @@ export class Table extends DurableObject<Env> {
         dev,
       };
     }
+    {
+      const p = s.seats[seat]!;
+      // the same account again (a new tab, or back after signing up to chat): its current name and frame
+      p.name = (req.headers.get("x-name") ?? p.name).slice(0, 24);
+      p.hat = (req.headers.get("x-hat") ?? p.hat).slice(0, 64);
+      p.level = Number(req.headers.get("x-level")) || p.level;
+      p.acct = req.headers.get("x-acct") === "1";
+      const loc = req.headers.get("x-loc");
+      if (loc) p.loc = loc as Locale;
+      if (s.invite) await this.gate(p).catch(() => undefined);
+    }
     // one live connection per player: a new tab replaces the old one
     for (const old of this.ctx.getWebSockets(uid)) {
       try {
@@ -356,6 +388,7 @@ export class Table extends DurableObject<Env> {
     if (s.status === "waiting" && s.seats.every((x) => x)) this.start(s);
     await this.save();
     this.broadcast();
+    if (s.invite && s.chat?.length) server.send(JSON.stringify({ t: "chatlog", items: s.chat } satisfies ServerMsg));
     return ok();
   }
 
@@ -628,6 +661,14 @@ export class Table extends DurableObject<Env> {
         for (const w of this.ctx.getWebSockets()) w.send(JSON.stringify({ t: "emote", seat, id } satisfies ServerMsg));
         return;
       }
+      case "chat": {
+        await this.chat(s, seat, ws, String(m.text ?? ""));
+        return;
+      }
+      case "report": {
+        await this.report(s, seat, ws, Math.floor(Number(m.seat)), String(m.reason ?? ""));
+        return;
+      }
       case "rematch": {
         if (s.status !== "over") return;
         s.rematch[seat] = true;
@@ -744,6 +785,123 @@ export class Table extends DurableObject<Env> {
     const people = s.seats.filter((p): p is Player => !!p && !p.bot);
     if (!people.length || people.some((p) => !p.awaySince)) return Infinity;
     return Math.max(...people.map((p) => p.awaySince!)) + WAIT_AWAY_MS;
+  }
+
+  // ---- chat (private tables) ----------------------------------------------------------------------
+
+  /** Works out whether `p` may type: an account, 3 online games finished, and no mute. Stored with the seat. */
+  private async gate(p: Player): Promise<ChatGate> {
+    const db = this.env.DB;
+    if (!p.acct || p.bot || p.uid.startsWith("hop-")) return (p.chat = { can: "guest" });
+    if (!db) return (p.chat = { can: "new", games: 0 });
+    await ensureChat(db);
+    const mute = await muteOf(db, p.uid);
+    if (mute) return (p.chat = { can: "muted", until: mute.until, reason: mute.reason, action: mute.action });
+    if (p.chat?.can !== "ok") {
+      const r = await db.prepare("SELECT COUNT(*) AS n FROM scores WHERE user_id = ? AND mode = 'online'").bind(p.uid).first<{ n: number }>();
+      const games = r?.n ?? 0;
+      if (games < CHAT_MIN_GAMES) return (p.chat = { can: "new", games });
+    }
+    return (p.chat = { can: "ok" });
+  }
+
+  /** A typed line: rate limit, the strict filter, then everyone at the table. Every line (stopped ones too) is logged 30 days. */
+  private async chat(s: State, seat: number, ws: WebSocket, raw: string) {
+    const note = (n: ChatNote) => ws.send(JSON.stringify({ t: "chatnote", n } satisfies ServerMsg));
+    const p = s.seats[seat];
+    const db = this.env.DB;
+    if (!s.invite || !p || p.bot || !db) return;
+    const text = raw.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, " ").replace(/\s+/g, " ").trim();
+    if (!text) return;
+    if (text.length > CHAT_MAX) return note({ k: "long" });
+    const before = p.chat?.can;
+    const g = await this.gate(p);
+    if (g.can !== "ok") {
+      if (g.can !== before) {
+        await this.save();
+        this.broadcast();
+      }
+      if (g.can === "muted") note({ k: "muted", until: g.until!, reason: g.reason ?? "", action: g.action ?? 0 });
+      return;
+    }
+    const now = Date.now();
+    const times = (this.chatTimes.get(p.uid) ?? []).filter((t) => now - t < 20_000);
+    if ((times.length && now - times[times.length - 1] < 1200) || times.length >= 6) return note({ k: "slow" });
+    if (this.chatLast.get(p.uid) === text.toLowerCase()) return note({ k: "again" });
+    times.push(now);
+    this.chatTimes.set(p.uid, times);
+    this.chatLast.set(p.uid, text.toLowerCase());
+    // the filter checks the writer's language and the table's (and, inside, English and every long word everywhere)
+    const a = checkChat(text, p.loc ?? s.locale);
+    const verdict = a.ok && p.loc && p.loc !== s.locale ? checkChat(text, s.locale) : a;
+    const at = Math.floor(now / 1000);
+    const log = (flag: string, shown: number) =>
+      db.prepare("INSERT INTO chat_log (at, tbl, game, uid, name, text, flag, shown) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(at, s.code, s.game, p.uid, p.name, text, flag, shown);
+    if (!verdict.ok) {
+      const why = verdict.why === "words" || verdict.why === "insult" || verdict.why === "rule" ? "rude" : "safety";
+      note({ k: "blocked", why });
+      await log(verdict.why, 0).run();
+      // strict auto-mutes: 2 stopped lines in 10 minutes = an hour; a 3rd in a day = a day
+      const r = await db
+        .prepare("SELECT SUM(at >= ?) AS m10, COUNT(*) AS d FROM chat_log WHERE uid = ? AND shown = 0 AND at >= ?")
+        .bind(at - 600, p.uid, at - 86400)
+        .first<{ m10: number; d: number }>();
+      const hours = (r?.d ?? 0) >= 3 ? 24 : (r?.m10 ?? 0) >= 2 ? 1 : 0;
+      if (hours) {
+        const until = at + hours * 3600;
+        const action = await addAction(db, { uid: p.uid, name: p.name, kind: "auto", until, reason: AUTO_FILTER, by: "auto" });
+        p.chat = { can: "muted", until, reason: AUTO_FILTER, action };
+        note({ k: "muted", until, reason: AUTO_FILTER, action });
+        await this.save();
+        this.broadcast();
+      }
+      return;
+    }
+    const item: ChatItem = { id: (s.chatN = (s.chatN ?? 0) + 1), seat, name: p.name, text, at: now };
+    s.chat = [...(s.chat ?? []), item].slice(-CHAT_KEEP);
+    this.notice({ t: "chat", m: item });
+    this.ctx.waitUntil(log("", 1).run().then(() => undefined, () => undefined));
+    await this.ctx.storage.put("s", s);
+  }
+
+  /** A report: a copy of the table's chat goes to Admin › Moderation. Two people reporting the same account within
+   *  a week mute it until a moderator has looked (`held`). */
+  private async report(s: State, seat: number, ws: WebSocket, to: number, reason: string) {
+    const note = (n: ChatNote) => ws.send(JSON.stringify({ t: "chatnote", n } satisfies ServerMsg));
+    const db = this.env.DB;
+    const by = s.seats[seat];
+    const them = s.seats[to];
+    // only accounts report (guest accounts cost nothing to make, and two reports hold someone's chat)
+    if (!s.invite || !db || !by?.acct || !them || to === seat || them.bot || them.uid.startsWith("hop-")) return;
+    if (!(REPORT_REASONS as readonly string[]).includes(reason)) return;
+    await ensureChat(db);
+    const at = Math.floor(Date.now() / 1000);
+    const r = await db
+      .prepare("SELECT SUM(uid = ? AND tbl = ?) AS same, COUNT(*) AS hour FROM chat_reports WHERE by_uid = ? AND at >= ?")
+      .bind(them.uid, s.code, by.uid, at - 3600)
+      .first<{ same: number; hour: number }>();
+    if ((r?.same ?? 0) > 0) return note({ k: "dupe" });
+    if ((r?.hour ?? 0) >= 5) return note({ k: "limit" });
+    const snapshot = JSON.stringify({
+      seats: s.seats.map((p) => (p ? { name: p.name, ...(p.bot ? { bot: true } : { id: p.uid }) } : null)),
+      lines: (s.chat ?? []).map((c) => ({ ...c, uid: s.seats[c.seat]?.uid ?? "" })),
+    });
+    await db
+      .prepare("INSERT INTO chat_reports (at, tbl, game, by_uid, by_name, uid, name, reason, snapshot) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(at, s.code, s.game, by.uid, by.name, them.uid, them.name, reason, snapshot)
+      .run();
+    note({ k: "reported" });
+    const n = await db
+      .prepare("SELECT COUNT(DISTINCT by_uid) AS n FROM chat_reports WHERE uid = ? AND status = 'open' AND at >= ?")
+      .bind(them.uid, at - 7 * 86400)
+      .first<{ n: number }>();
+    if ((n?.n ?? 0) >= 2 && !(await muteOf(db, them.uid))) {
+      const until = at + FOREVER_S;
+      const action = await addAction(db, { uid: them.uid, name: them.name, kind: "held", until, reason: AUTO_REPORTS, by: "auto" });
+      them.chat = { can: "muted", until, reason: AUTO_REPORTS, action };
+      await this.save();
+      this.broadcast();
+    }
   }
 
   private seatOf(ws: WebSocket): number {
@@ -888,6 +1046,7 @@ export class Table extends DurableObject<Env> {
       invite: s.invite,
       now: Date.now(),
     };
+    if (s.invite) v.chat = s.seats[you]?.chat ?? { can: "guest" };
     if (meta.kind === "turn" && s.round > 0 && s.g !== null) {
       const plug = this.turnPlugin(s);
       v.turn = plug.turn(s.g);
@@ -1042,6 +1201,8 @@ export default {
           .run();
         // new pages after a release → IndexNow (server/indexnow.ts); a no-op when the sitemap hasn't changed
         await indexNow(db).catch((e) => console.error("indexnow", e));
+        // chat: lines after 30 days, reports and moderation steps after a year (server/chat.ts)
+        await cleanChat(db).catch((e) => console.error("chat clean", e));
       })(),
     );
   },

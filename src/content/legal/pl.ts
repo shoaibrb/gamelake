@@ -45,7 +45,7 @@ const pl: LegalSet = {
   privacy: {
     title: "Polityka prywatności",
     description: "Jakie dane GameLake przechowuje na twoim urządzeniu i naszych serwerach, po co i jak długo, jakie masz wybory i prawa oraz jak je usunąć.",
-    updated: "2026-11-17",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "W skrócie",
@@ -74,6 +74,15 @@ const pl: LegalSet = {
           "Aktywność podczas wizyt i gier: podczas wizyty zapisujemy, które gry otwierasz, zaczynasz, kończysz lub porzucasz, jak długo aktywnie grasz (tylko gdy strona jest otwarta i z niej korzystasz) oraz czy udostępniasz grę, zapraszasz kogoś lub prosisz o rewanż, razem z kodem kraju, rodzajem urządzenia, językiem i tym, skąd przyszedłeś (na przykład z wyszukiwarki, z aplikacji, która otworzyła link, lub z linku z oznaczeniami kampanii) oraz stroną, na którą trafiłeś. Jeśli masz konto albo profil gościa, te dane są z nim powiązane, żeby nasz zespół mógł zobaczyć aktywność gracza. Aby liczyć powracających odwiedzających, ustawiamy plik cookie gl_v z losowym kodem. Jest wysyłany tylko na nasz adres zliczania, działa 13 miesięcy i odnawia się, gdy wracasz. Tam, gdzie prawo wymaga zgody (UE/EOG, Wielka Brytania, Szwajcaria, Turcja i Brazylia), powstaje dopiero po Twojej zgodzie w informacji o cookies, a nigdy, gdy przeglądarka wysyła sygnał Global Privacy Control; jeśli później odmówisz, usuniemy go przy następnej wizycie. Żeby odsiać boty, sprawdzamy też, czy wizyta pochodzi z sieci centrum danych. Te dane usuwamy po 13 miesiącach. Liczymy też, kiedy logo lub przycisk sponsora zostaje pokazany lub kliknięty oraz kiedy sponsorowana nagroda zostaje zdobyta lub użyta, aby przekazywać sponsorom sumy; sponsorzy nigdy nie wiedzą, kim jesteś.",
           "Raporty o błędach: gdy coś się zepsuje na stronie, wysyła nam ona komunikat o błędzie, stronę i grę, wersję serwisu i krótki opis urządzenia (na przykład \"iOS, Safari, telefon\"), żebyśmy mogli to naprawić. Nie ma w nich nic, co Cię identyfikuje, a raporty usuwamy po 30 dniach.",
           "Zapisy bezpieczeństwa: żeby uniemożliwić zgadywanie haseł lub zalewanie serwisu zapytaniami, krótko zapisujemy adres IP użyty przy próbach logowania, rejestracji i tworzenia konta gościa. Te zapisy są usuwane po 24 godzinach.",
+        ],
+      },
+      {
+        heading: "Czat przy prywatnych stołach",
+        body: [
+          "Przy stołach otwartych z linku od znajomego gracze z kontem, którzy ukończyli 3 gry online, mogą pisać wiadomości; przy stołach z szybkiego dobierania są tylko gotowe emotki. Czat jest dla osób w wieku 13+.",
+          "Każdą napisaną wiadomość przechowujemy z twoim identyfikatorem gracza, nazwą użytkownika, kodem stołu, grą i godziną, także te zatrzymane przez nasz automatyczny filtr (nikt ich nie widzi). Trzymamy je 30 dni, żeby móc sprawdzać zgłoszenia i chronić graczy, a potem usuwamy.",
+          "Gdy ktoś zgłosi gracza, zgłoszenie zachowuje kopię ostatnich wiadomości przy stole. Zgłoszenia, wyciszenia i blokady oraz twoje odwołania przechowujemy przez 1 rok jako zapis tego, jak je rozpatrzyliśmy; jeśli wymaga tego prawo, możemy je przekazać władzom. Ukrycie czyichś wiadomości zmienia tylko twój ekran i nie jest zapisywane.",
+          "Filtr i automatyczne wyciszenia działają na naszych serwerach; zgłoszenia i odwołania sprawdza człowiek z naszego zespołu. Od wyciszenia lub blokady możesz raz odwołać się z okna czatu.",
         ],
       },
       {
@@ -129,7 +138,7 @@ const pl: LegalSet = {
   terms: {
     title: "Regulamin",
     description: "Proste zasady korzystania z GameLake: konta i pseudonimy, uczciwa gra, nasze treści, osadzanie gier, zgłaszanie gier oraz zmiany.",
-    updated: "2026-11-01",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "Korzystanie z GameLake",
@@ -147,6 +156,13 @@ const pl: LegalSet = {
         heading: "Graj fair",
         body: [
           "Nie oszukuj, nie używaj botów ani skryptów, nie wysyłaj fałszywych wyników i nie próbuj zepsuć, przeciążyć ani uzyskać nieautoryzowanego dostępu do serwisu. Możemy usuwać wyniki i zawieszać graczy, którzy to robią.",
+        ],
+      },
+      {
+        heading: "Czat",
+        body: [
+          "Bądź miły. Żadnych obelg, nienawiści, treści seksualnych, gróźb, spamu ani reklam i nigdy nie pytaj o dane osobowe ani ich nie podawaj (prawdziwe imiona, adresy, telefony, media społecznościowe czy inne aplikacje). Nie próbuj obchodzić filtra.",
+          "Wiadomości łamiące te zasady są zatrzymywane automatycznie, a powtarzanie ich cię wycisza: 2 w 10 minut na godzinę, trzecia tego samego dnia na 24 godziny. Zgłoszenia od 2 osób wyciszają cię do czasu, aż to sprawdzimy. Możemy każdego ostrzec, wyciszyć, zablokować na czacie lub zamknąć jego konto; 3 potwierdzone ostrzeżenia lub wyciszenia w ciągu roku oznaczają 7 dni blokady czatu. Możesz raz odwołać się z okna czatu.",
         ],
       },
       {

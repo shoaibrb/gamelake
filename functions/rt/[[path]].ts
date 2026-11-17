@@ -26,7 +26,7 @@ interface Env {
   LOBBY_SHARDS?: string;
 }
 
-type Me = { id: string; name: string; hat: string; level: number; banned: number };
+type Me = { id: string; name: string; hat: string; level: number; banned: number; username: string | null };
 
 /** Per-account rate limit on D1's `attempts` table (the same one the API uses; rows older than a day are cleared there). */
 async function allowUser(db: D1Database, key: string, max: number, windowSec: number) {
@@ -58,15 +58,15 @@ async function sha256(text: string) {
  */
 const meCache = new Map<string, { at: number; me: Me | null }>();
 const ME_TTL = 30_000;
-async function me(db: D1Database, token: string | null): Promise<Me | null> {
+async function me(db: D1Database, token: string | null, fresh = false): Promise<Me | null> {
   if (!token || !/^[A-Za-z0-9_-]{20,100}$/.test(token)) return null;
   const key = await sha256(token);
   const now = Date.now();
   const hit = meCache.get(key);
-  if (hit && now - hit.at < ME_TTL) return hit.me;
+  if (hit && !fresh && now - hit.at < ME_TTL) return hit.me;
   const found =
     (await db
-      .prepare("SELECT u.id, u.name, u.hat, u.level, u.banned FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?")
+      .prepare("SELECT u.id, u.name, u.hat, u.level, u.banned, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?")
       .bind(key)
       .first<Me>()) ?? null;
   if (meCache.size > 20_000) meCache.clear();
@@ -97,7 +97,8 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     // Browsers can't add headers to a WebSocket, so the session token rides along as a subprotocol.
     const protos = (req.headers.get("sec-websocket-protocol") ?? "").split(",").map((x) => x.trim());
     if (protos[0] !== "gl") return json({ error: "bad_protocol" }, 400);
-    const user = await me(env.DB, protos[1] ?? null);
+    // fresh=1: rejoining right after signing up (to chat), so the table sees the new account at once
+    const user = await me(env.DB, protos[1] ?? null, url.searchParams.get("fresh") === "1");
     if (!user || user.banned) return json({ error: "no_session" }, 401);
     if (!validCode(ws[1])) return json({ error: "bad_code" }, 400);
     const headers = new Headers({
@@ -106,7 +107,12 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
       "x-name": user.name,
       "x-hat": user.hat,
       "x-level": String(user.level),
+      // a signed-up account (not a guest): only they may type at private tables (moderation needs an account)
+      "x-acct": user.username ? "1" : "0",
     });
+    // the page's language, for the chat filter's local word lists
+    const loc = url.searchParams.get("l");
+    if (loc && LOCALES.has(loc)) headers.set("x-loc", loc);
     // which page holds the seat (random per page load): the table tells the same account on a second device that the code is for a friend
     const dev = url.searchParams.get("d");
     if (dev && /^[a-z0-9]{8,24}$/.test(dev)) headers.set("x-dev", dev);

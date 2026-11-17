@@ -45,7 +45,7 @@ const fr: LegalSet = {
   privacy: {
     title: "Politique de confidentialité",
     description: "Ce que GameLake enregistre sur votre appareil et nos serveurs, pourquoi, combien de temps, vos choix et vos droits, et comment le supprimer.",
-    updated: "2026-11-17",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "En bref",
@@ -74,6 +74,15 @@ const fr: LegalSet = {
           "Activité des visites et des parties : pendant une visite, nous enregistrons les jeux que tu ouvres, commences, termines ou abandonnes, le temps pendant lequel tu joues activement (seulement quand la page est ouverte et que tu l'utilises), et si tu partages un jeu, invites quelqu'un ou demandes une revanche, avec ton code pays, le type d'appareil, la langue et d'où tu viens (par exemple un moteur de recherche, l'appli qui a ouvert le lien ou les balises de campagne du lien) et la page par laquelle tu es arrivé. Si tu as un compte ou un profil invité, ces données y sont liées pour que notre équipe puisse voir l'activité d'un joueur. Pour compter les visiteurs qui reviennent, nous utilisons un cookie, gl_v, qui contient un code aléatoire. Il n'est envoyé qu'à notre adresse de comptage, dure 13 mois et se renouvelle quand tu reviens. Là où la loi exige un consentement (UE/EEE, Royaume-Uni, Suisse, Turquie et Brésil), il n'est créé qu'après ton accord dans l'avis sur les cookies, et jamais si ton navigateur envoie le signal Global Privacy Control ; si tu refuses plus tard, il est supprimé à ta visite suivante. Pour écarter les robots, nous vérifions aussi si une visite vient du réseau d'un centre de données. Ces données sont supprimées au bout de 13 mois. Nous comptons aussi quand le logo ou le bouton d'un sponsor est affiché ou touché, et quand une récompense sponsorisée est gagnée ou portée, pour donner des totaux aux sponsors ; ils ne savent jamais qui tu es.",
           "Rapports d'erreur : si quelque chose plante sur une page, elle nous envoie le message d'erreur, la page et le jeu, la version du site et une courte description de l'appareil (comme \"iOS, Safari, téléphone\"), pour que nous puissions corriger le problème. Rien ne permet de t'identifier, et les rapports sont supprimés au bout de 30 jours.",
           "Journaux de sécurité : pour empêcher que des personnes devinent des mots de passe ou saturent le site, nous enregistrons brièvement l'adresse IP utilisée lors des tentatives de connexion, d'inscription et de création de joueur invité. Ces journaux sont supprimés au bout de 24 heures.",
+        ],
+      },
+      {
+        heading: "Chat aux tables privées",
+        body: [
+          "Aux tables ouvertes avec le lien d'un ami, les joueurs qui ont un compte et ont terminé 3 parties en ligne peuvent écrire ; les tables de partie rapide n'ont que des émotes toutes prêtes. Le chat est réservé aux 13 ans et plus.",
+          "Chaque message écrit est conservé avec votre identifiant de joueur, votre nom d'utilisateur, le code de la table, le jeu et l'heure, y compris les messages bloqués par notre filtre automatique (jamais montrés à personne). Nous les gardons 30 jours pour pouvoir vérifier les signalements et protéger les joueurs, puis nous les supprimons.",
+          "Quand quelqu'un signale un joueur, le signalement garde une copie des derniers messages de la table. Les signalements, mises en sourdine et bannissements, ainsi que vos éventuels appels, sont conservés 1 an pour garder trace de leur traitement, et peuvent être transmis aux autorités si la loi l'exige. Masquer les messages de quelqu'un ne change que votre écran et n'est pas conservé.",
+          "Le filtre et les mises en sourdine automatiques fonctionnent sur nos serveurs ; une personne de notre équipe examine les signalements et les appels. Vous pouvez faire appel d'une mise en sourdine ou d'un bannissement une fois depuis le chat.",
         ],
       },
       {
@@ -129,7 +138,7 @@ const fr: LegalSet = {
   terms: {
     title: "Conditions d'utilisation",
     description: "Les règles simples pour utiliser GameLake : comptes et pseudos, fair-play, notre contenu, intégration de nos jeux, jeux proposés et modifications.",
-    updated: "2026-11-01",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "Utiliser GameLake",
@@ -147,6 +156,13 @@ const fr: LegalSet = {
         heading: "Jouez fair-play",
         body: [
           "Ne trichez pas, n'utilisez pas de bots ni de scripts, ne soumettez pas de faux scores et n'essayez pas de casser ou de surcharger le site, ni d'y accéder sans autorisation. Nous pouvons supprimer les scores et suspendre les joueurs qui le font.",
+        ],
+      },
+      {
+        heading: "Chat",
+        body: [
+          "Restez courtois. Pas d'insultes, de haine, de propos sexuels, de menaces, de spam ni de publicité, et ne demandez ni ne partagez jamais d'informations personnelles (vrais noms, adresses, numéros, réseaux sociaux ou autres applications). N'essayez pas de contourner le filtre.",
+          "Les messages qui enfreignent ces règles sont bloqués automatiquement, et les répéter vous met en sourdine : 2 en 10 minutes, une heure ; un troisième dans la journée, 24 heures. Les signalements de 2 personnes vous mettent en sourdine jusqu'à notre vérification. Nous pouvons avertir, mettre en sourdine ou bannir quiconque du chat, ou fermer son compte ; 3 avertissements ou mises en sourdine confirmés en un an entraînent un bannissement du chat de 7 jours. Vous pouvez faire appel une fois depuis le chat.",
         ],
       },
       {

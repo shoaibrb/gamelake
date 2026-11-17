@@ -9,6 +9,8 @@ import {
   validCode,
   WAIT_FOR_PLAYER_S,
   LONG_WAIT_S,
+  type ChatItem,
+  type ChatNote,
   type ClientMsg,
   type ServerMsg,
   type TableGame,
@@ -85,6 +87,11 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const [hopsTook, setHopsTook] = useState(false);
   /** Together › Rematch: the people a pop-up went to for this table (shown while waiting for them). */
   const [asked, setAsked] = useState<{ name: string; hat: string }[] | null>(null);
+  /** Private tables: the chat lines so far, and the last note about your own message (stopped, muted, reported). */
+  const [chat, setChat] = useState<ChatItem[]>([]);
+  const [chatNote, setChatNote] = useState<{ n: ChatNote; at: number } | null>(null);
+  /** Next connect asks the server not to use its 30 s cache of who you are (just signed up, to chat). */
+  const fresh = useRef(false);
   /** Local clock minus server clock, so countdowns line up. */
   const skew = useRef(0);
 
@@ -136,6 +143,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     setCode(null);
     setView(null);
     setAsked(null);
+    setChat([]);
+    setChatNote(null);
     setPhase("idle");
     setConnected(true);
     // drop ?table= from the address so a refresh doesn't rejoin
@@ -154,7 +163,9 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       setCode(c);
       wanted.current = true;
       const proto = location.protocol === "https:" ? "wss" : "ws";
-      const s = new WebSocket(`${proto}://${location.host}/rt/table/${c}?d=${dev()}`, ["gl", acc.token]);
+      const extra = fresh.current ? "&fresh=1" : "";
+      fresh.current = false;
+      const s = new WebSocket(`${proto}://${location.host}/rt/table/${c}?d=${dev()}&l=${locale}${extra}`, ["gl", acc.token]);
       ws.current = s;
       let ping: ReturnType<typeof setInterval> | null = null;
       s.onopen = () => {
@@ -185,6 +196,12 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           } else setPhase("waiting");
         } else if (m.t === "emote") cb.current.onEmote?.(m.seat, m.id);
         else if (m.t === "reply") cb.current.onReply?.(m.d);
+        else if (m.t === "chat") setChat((x) => (x.some((y) => y.id === m.m.id) ? x : [...x, m.m].slice(-60)));
+        else if (m.t === "chatlog") setChat((x) => {
+          const seen = new Set(x.map((y) => y.id));
+          return [...x, ...m.items.filter((y) => !seen.has(y.id))].sort((a, b) => a.id - b.id).slice(-60);
+        });
+        else if (m.t === "chatnote") setChatNote({ n: m.n, at: Date.now() });
         else if (m.t === "left" || m.t === "back") {
           const v = viewRef.current;
           const note: TableNote = {
@@ -215,7 +232,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         }, delay);
       };
     },
-    [game, reset, stopWaitTimer],
+    [game, locale, reset, stopWaitTimer],
   );
 
   const sitDown = useCallback(
@@ -373,6 +390,21 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     return () => document.removeEventListener("visibilitychange", onVis);
   }, [connect]);
 
+  /** After signing up at the table: sit down again as the account (the table only lets accounts type). */
+  const rejoin = useCallback(() => {
+    const c = codeRef.current;
+    if (!c) return;
+    fresh.current = true;
+    const old = ws.current;
+    ws.current = null;
+    try {
+      old?.close(1000, "rejoin");
+    } catch {
+      /* gone already */
+    }
+    connect(c);
+  }, [connect]);
+
   // invites go through /t/<code>, whose link preview names the host and the game
   const inviteUrl = code ? `${window.location.origin}/t/${code}` : null;
 
@@ -409,6 +441,13 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     /** The options of the table being joined (before its first state arrives). */
     joinOptions,
     local,
+    /** Private tables: chat lines, the note about your last message, and sending / reporting. */
+    chat,
+    chatNote,
+    clearChatNote: () => setChatNote(null),
+    sendChat: (text: string) => send({ t: "chat", text }),
+    report: (seat: number, reason: string) => send({ t: "report", seat, reason }),
+    rejoin,
   };
 }
 

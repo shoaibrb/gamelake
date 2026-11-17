@@ -1,0 +1,235 @@
+/* Table chat at private tables (TableChat.tsx): sits in the online bar under the emotes. */
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 700 14px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.toggle {
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent, #c8f53b);
+  color: #0d1420;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 168px;
+  min-height: 48px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.empty {
+  margin: auto 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+  text-align: center;
+}
+.line {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.line b,
+.name {
+  margin-right: 6px;
+  font-weight: 800;
+}
+.name {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.hiddenText {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+.mine {
+  opacity: 0.92;
+}
+.menu,
+.report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-size: 13px;
+}
+.report {
+  flex-direction: column;
+  align-items: stretch;
+}
+.reasons {
+  display: grid;
+  gap: 4px;
+}
+.reason {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 14px;
+}
+.pill {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.16));
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--ink);
+  font: 700 13px var(--font-sans);
+  cursor: pointer;
+}
+.warn {
+  border-color: #ff8a57;
+  color: #ff8a57;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form {
+  display: flex;
+  gap: 8px;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.16));
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink);
+  /* 16 px stops iPhones zooming in on focus */
+  font: 500 16px var(--font-sans);
+}
+.input:focus-visible {
+  outline: 2px solid var(--accent, #c8f53b);
+  outline-offset: 1px;
+}
+.send {
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--accent, #c8f53b);
+  color: #0d1420;
+  font: 800 14px var(--font-sans);
+  cursor: pointer;
+}
+.send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.warnBtn {
+  background: #ff8a57;
+}
+.link {
+  min-height: 32px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: 700 13px var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.muted {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+}
+.muted p {
+  margin: 0;
+}
+.muted span {
+  color: var(--ink-muted);
+}
+.appeal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.appeal label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.appeal textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.16));
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 16px var(--font-sans);
+  resize: vertical;
+}
+.note {
+  margin: 0;
+  color: #ff8a57;
+  font-size: 13px;
+  font-weight: 700;
+}
+.rules {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}

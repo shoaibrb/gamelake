@@ -45,7 +45,7 @@ const en: LegalSet = {
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores on your device and our servers, why, how long we keep it, your choices and rights, and how to delete it.",
-    updated: "2026-11-17",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "The short version",
@@ -74,6 +74,15 @@ const en: LegalSet = {
           "Visit and game activity: during a visit we record which games you open, start, finish or leave, how long you actively play (only while the page is open and you are using it), and whether you share a game, invite a friend or ask for a rematch, with your country code, type of device, language and where you came from (for example a search engine, the app that opened the link, or a link's campaign tags) and the page you arrived on. If you have an account or a guest profile, this is linked to it so our team can see a player's activity. To count returning visitors we set a cookie, gl_v, holding a random code. It is only sent to our counting address, lasts 13 months and is renewed when you come back. Where the law requires consent (the EU/EEA, the UK, Switzerland, Türkiye and Brazil) it is only set after you accept in the cookie notice, and never if your browser sends Global Privacy Control; if you decline later, it is deleted on your next visit. To leave out bots we also check whether a visit comes from a data-centre network. These records are deleted after 13 months. We also count when a sponsor's logo or button is shown or tapped, and when a sponsored reward is earned or worn, so we can tell sponsors totals; sponsors never learn who you are.",
           "Error reports: if something breaks on a page, it sends us the error message, the page and game, the version of the site and a short device description (such as \"iOS, Safari, phone\"), so we can fix it. Nothing that identifies you is included, and reports are deleted after 30 days.",
           "Security records: to stop people guessing passwords or flooding the site, we briefly record the IP address used for sign-in, sign-up and guest-creation attempts. These records are deleted after 24 hours.",
+        ],
+      },
+      {
+        heading: "Chat at private tables",
+        body: [
+          "At tables you open with a friend's link, players with an account who have finished 3 online games can type messages; quick-match tables only have preset emotes. Chat is for people aged 13 and over.",
+          "Every typed message is kept with your player ID, username, the table code, the game and the time, including messages our automatic filter stopped (never shown to anyone). We keep them for 30 days so we can check reports and keep players safe, then delete them.",
+          "If someone reports a player, the report keeps a copy of the table's recent messages. Reports, mutes and bans, and any appeal you send, are kept for 1 year, as a record of how we handled them, and may be shared with the authorities if the law requires it. Hiding someone's messages only changes your own screen and isn't stored.",
+          "The filter and the automatic mutes run on our servers; a person on our team reviews reports and appeals. You can appeal a mute or ban from the chat box once.",
         ],
       },
       {
@@ -129,7 +138,7 @@ const en: LegalSet = {
   terms: {
     title: "Terms of Use",
     description: "The simple rules for using GameLake: accounts and nicknames, playing fair, our content, embedding our games, game submissions and changes.",
-    updated: "2026-11-01",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "Using GameLake",
@@ -147,6 +156,13 @@ const en: LegalSet = {
         heading: "Play fair",
         body: [
           "Don't cheat, use bots or scripts, submit fake scores, or try to break, overload or get unauthorised access to the site. We may remove scores and suspend players who do.",
+        ],
+      },
+      {
+        heading: "Chat",
+        body: [
+          "Be kind. No insults, hate, sexual talk, threats, spam or ads, and never ask for or share personal details (real names, addresses, phone numbers, social media or other apps). Don't try to get around the filter.",
+          "Messages that break these rules are stopped automatically, and repeating them mutes you: 2 in 10 minutes for an hour, a third in a day for 24 hours. Reports from 2 people mute you until we have looked. We may warn, mute or ban anyone from chat, or close their account; 3 confirmed warnings or mutes in a year mean a 7-day chat ban. You can appeal once from the chat box.",
         ],
       },
       {

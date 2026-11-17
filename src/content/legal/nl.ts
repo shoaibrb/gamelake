@@ -45,7 +45,7 @@ const nl: LegalSet = {
   privacy: {
     title: "Privacybeleid",
     description: "Wat GameLake opslaat op je apparaat en onze servers, waarom, hoe lang we het bewaren, je keuzes en rechten, en hoe je alles verwijdert.",
-    updated: "2026-11-17",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "De korte versie",
@@ -74,6 +74,15 @@ const nl: LegalSet = {
           "Bezoek- en spelactiviteit: tijdens een bezoek houden we bij welke spellen je opent, start, uitspeelt of verlaat, hoe lang je actief speelt (alleen terwijl de pagina open is en je hem gebruikt) en of je een spel deelt, iemand uitnodigt of om een revanche vraagt, samen met je landcode, het soort apparaat, de taal en waar je vandaan kwam (bijvoorbeeld een zoekmachine, de app die de link opende of de campagnelabels van een link) en de pagina waarop je binnenkwam. Heb je een account of een gastprofiel, dan wordt dit daaraan gekoppeld, zodat ons team de activiteit van een speler kan zien. Om terugkerende bezoekers te tellen zetten we een cookie, gl_v, met een willekeurige code. Die wordt alleen naar ons teladres gestuurd, blijft 13 maanden en wordt vernieuwd als je terugkomt. Waar de wet toestemming vraagt (EU/EER, het VK, Zwitserland, Turkije en Brazilië) wordt die pas gezet nadat je in de cookiemelding akkoord geeft, en nooit als je browser het signaal Global Privacy Control stuurt; weiger je later, dan wordt hij bij je volgende bezoek verwijderd. Om bots buiten te houden kijken we ook of een bezoek uit het netwerk van een datacenter komt. Deze gegevens worden na 13 maanden verwijderd. We tellen ook wanneer het logo of de knop van een sponsor wordt getoond of aangetikt, en wanneer een gesponsorde beloning wordt verdiend of gedragen, om sponsors totalen te geven; sponsors weten nooit wie je bent.",
           "Foutmeldingen: als er iets misgaat op een pagina, stuurt die ons de foutmelding, de pagina en het spel, de versie van de site en een korte beschrijving van het apparaat (zoals \"iOS, Safari, telefoon\"), zodat we het kunnen oplossen. Er zit niets in dat jou identificeert, en meldingen worden na 30 dagen verwijderd.",
           "Beveiligingsgegevens: om te voorkomen dat mensen wachtwoorden proberen te raden of de site overspoelen, leggen we kort het IP-adres vast dat is gebruikt bij pogingen om in te loggen, een account aan te maken of een gast aan te maken. Deze gegevens worden na 24 uur verwijderd.",
+        ],
+      },
+      {
+        heading: "Chatten aan privétafels",
+        body: [
+          "Aan tafels die je opent met de link van een vriend kunnen spelers met een account die 3 online spellen hebben uitgespeeld berichten typen; aan snel-spelen-tafels zijn er alleen vaste emotes. De chat is voor 13 jaar en ouder.",
+          "Elk getypt bericht bewaren we met je speler-ID, gebruikersnaam, de tafelcode, het spel en het tijdstip, ook berichten die ons automatische filter tegenhield (die ziet niemand). We bewaren ze 30 dagen om meldingen te kunnen bekijken en spelers te beschermen, en verwijderen ze daarna.",
+          "Als iemand een speler meldt, bewaart de melding een kopie van de laatste berichten aan de tafel. Meldingen, dempingen en blokkades, en een bezwaar dat je stuurt, bewaren we 1 jaar als verslag van hoe we ze hebben afgehandeld; als de wet dat eist, kunnen ze met de autoriteiten worden gedeeld. Iemands berichten verbergen verandert alleen je eigen scherm en wordt niet bewaard.",
+          "Het filter en de automatische dempingen draaien op onze servers; een mens uit ons team bekijkt meldingen en bezwaren. Je kunt één keer vanuit de chat bezwaar maken tegen een demping of blokkade.",
         ],
       },
       {
@@ -129,7 +138,7 @@ const nl: LegalSet = {
   terms: {
     title: "Gebruiksvoorwaarden",
     description: "De simpele regels voor het gebruik van GameLake: accounts en bijnamen, eerlijk spelen, onze content, onze spellen insluiten, ingezonden spellen en wijzigingen.",
-    updated: "2026-11-01",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "GameLake gebruiken",
@@ -147,6 +156,13 @@ const nl: LegalSet = {
         heading: "Speel eerlijk",
         body: [
           "Vals spelen, bots of scripts gebruiken, valse scores insturen en proberen de site te laten crashen, te overbelasten of er onbevoegd toegang toe te krijgen is niet toegestaan. We mogen scores verwijderen en spelers schorsen die dat toch doen.",
+        ],
+      },
+      {
+        heading: "Chat",
+        body: [
+          "Wees aardig. Geen beledigingen, haat, seksuele praat, bedreigingen, spam of reclame, en vraag of deel nooit persoonlijke gegevens (echte namen, adressen, telefoonnummers, social media of andere apps). Probeer het filter niet te omzeilen.",
+          "Berichten die deze regels breken worden automatisch tegengehouden, en wie ze herhaalt wordt gedempt: 2 binnen 10 minuten voor een uur, een derde op dezelfde dag voor 24 uur. Meldingen van 2 mensen dempen je tot wij ernaar hebben gekeken. We kunnen iedereen waarschuwen, dempen, uit de chat weren of het account sluiten; 3 bevestigde waarschuwingen of dempingen in een jaar betekenen een chatblokkade van 7 dagen. Je kunt één keer vanuit de chat bezwaar maken.",
         ],
       },
       {

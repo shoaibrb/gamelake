@@ -45,7 +45,7 @@ const sv: LegalSet = {
   privacy: {
     title: "Integritetspolicy",
     description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",
-    updated: "2026-11-17",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "Kort version",
@@ -74,6 +74,15 @@ const sv: LegalSet = {
           "Besöks- och spelaktivitet: under ett besök sparar vi vilka spel du öppnar, startar, spelar klart eller lämnar, hur länge du spelar aktivt (bara medan sidan är öppen och du använder den) och om du delar ett spel, bjuder in någon eller ber om returmatch, tillsammans med landskod, typ av enhet, språk och varifrån du kom (till exempel en sökmotor, appen som öppnade länken eller länkens kampanjtaggar) och sidan du kom in på. Om du har ett konto eller en gästprofil kopplas detta till den, så att vårt team kan se en spelares aktivitet. För att räkna återkommande besökare sätter vi en cookie, gl_v, med en slumpmässig kod. Den skickas bara till vår räkneadress, gäller i 13 månader och förnyas när du kommer tillbaka. Där lagen kräver samtycke (EU/EES, Storbritannien, Schweiz, Turkiet och Brasilien) sätts den först när du godkänner i cookiemeddelandet, och aldrig om din webbläsare skickar signalen Global Privacy Control; om du senare tackar nej raderas den vid ditt nästa besök. För att hålla bottar utanför kontrollerar vi också om ett besök kommer från ett datacenters nätverk. Uppgifterna raderas efter 13 månader. Vi räknar också när en sponsors logotyp eller knapp visas eller trycks på, och när en sponsrad belöning tjänas in eller används, så att vi kan ge sponsorer totalsiffror; sponsorer får aldrig veta vem du är.",
           "Felrapporter: om något går sönder på en sida skickar den oss felmeddelandet, sidan och spelet, sajtens version och en kort beskrivning av enheten (som \"iOS, Safari, telefon\"), så att vi kan rätta det. Inget som identifierar dig följer med, och rapporterna raderas efter 30 dagar.",
           "Säkerhetsloggar: för att hindra att någon gissar lösenord eller översvämmar sajten sparar vi under kort tid den IP-adress som används vid inloggning, registrering och försök att skapa gäster. De här loggarna raderas efter 24 timmar.",
+        ],
+      },
+      {
+        heading: "Chatt vid privata bord",
+        body: [
+          "Vid bord som öppnas med en väns länk kan spelare med konto som har spelat klart 3 onlinespel skriva meddelanden; vid snabbmatchningsbord finns bara färdiga emotes. Chatten är för dig som är 13 år eller äldre.",
+          "Varje skrivet meddelande sparas med ditt spelar-id, ditt användarnamn, bordets kod, spelet och tiden, även meddelanden som vårt automatiska filter stoppade (de visas aldrig för någon). Vi sparar dem i 30 dagar så att vi kan granska anmälningar och skydda spelarna, och raderar dem sedan.",
+          "Om någon anmäler en spelare sparas en kopia av bordets senaste meddelanden med anmälan. Anmälningar, tystningar och avstängningar, och överklaganden du skickar, sparas i 1 år som underlag för hur vi hanterade dem och kan lämnas till myndigheter om lagen kräver det. Att dölja någons meddelanden ändrar bara din egen skärm och sparas inte.",
+          "Filtret och de automatiska tystningarna körs på våra servrar; en person i vårt team granskar anmälningar och överklaganden. Du kan överklaga en tystning eller avstängning en gång från chatten.",
         ],
       },
       {
@@ -129,7 +138,7 @@ const sv: LegalSet = {
   terms: {
     title: "Användarvillkor",
     description: "De enkla reglerna för GameLake: konton och smeknamn, fair play, vårt innehåll, inbäddning av våra spel, spelinskick och ändringar.",
-    updated: "2026-11-01",
+    updated: "2026-11-18",
     sections: [
       {
         heading: "Så använder du GameLake",
@@ -147,6 +156,13 @@ const sv: LegalSet = {
         heading: "Spela schysst",
         body: [
           "Fuska inte, använd inte bottar eller skript, skicka inte in falska poäng och försök inte förstöra, överbelasta eller få obehörig åtkomst till sajten. Vi kan ta bort poäng och stänga av spelare som gör det.",
+        ],
+      },
+      {
+        heading: "Chatt",
+        body: [
+          "Var snäll. Inga förolämpningar, inget hat, inget sexuellt prat, inga hot, ingen spam eller reklam, och fråga aldrig efter eller dela personuppgifter (riktiga namn, adresser, telefonnummer, sociala medier eller andra appar). Försök inte ta dig runt filtret.",
+          "Meddelanden som bryter mot reglerna stoppas automatiskt, och upprepar du dem blir du tystad: 2 på 10 minuter i en timme, ett tredje samma dag i 24 timmar. Anmälningar från 2 personer tystar dig tills vi har tittat. Vi kan varna, tysta eller stänga av vem som helst från chatten, eller stänga kontot; 3 bekräftade varningar eller tystningar på ett år ger 7 dagars avstängning från chatten. Du kan överklaga en gång från chatten.",
         ],
       },
       {
