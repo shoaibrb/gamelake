@@ -187,6 +187,24 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     return () => clearTimeout(id);
   }, [bubble]);
 
+  // flags that were just set: a container stays open in its close-up for a moment (to show what was inside), then closes
+  const seenFlags = useRef<string[] | null>(null);
+  const [justSet, setJustSet] = useState<string[]>([]);
+  useEffect(() => {
+    if (!st) {
+      seenFlags.current = null;
+      return;
+    }
+    const prev = seenFlags.current;
+    seenFlags.current = st.f.slice();
+    if (!prev) return;
+    const fresh = st.f.filter((f) => !prev.includes(f));
+    if (!fresh.length) return;
+    setJustSet((j) => [...j, ...fresh]);
+    // not cleared when the state moves on (it changes every few moments); the page leaving ends the timer harmlessly
+    setTimeout(() => setJustSet((j) => j.filter((f) => !fresh.includes(f))), 2600);
+  }, [st]);
+
   // the clock on the wall
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -251,7 +269,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   const spotLabel = (sp: Spot) => (sp.lock ? x.lockNames[sp.lock] : sp.hatch ? x.hatch : sp.exit ? x.turnHandle : sp.go ? x.look : x.back) ?? "";
   const hot = (sp: Spot) => !!(sp.lock && held && lockOf(sp.lock).kind === "item");
   const spots = view ? view.spots.filter((sp) => visible(sp, flags)) : [];
-  const onLayers = (view?.layers ?? []).filter((L) => flags.includes(L.when));
+  const onLayers = (view?.layers ?? []).filter((L) => flags.includes(L.when) && (!L.brief || justSet.includes(L.when)));
   const overlays = (
     <>
       {bubble && (
@@ -520,9 +538,8 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
                   if (!onlineMode(table, embedded, "online", o.online).length) return flash(x.needOnline, "no");
                   table.setProblem(null);
                   setMode("online");
-                  // the room plays full screen; ask now, while we have the click
-                  if (document.fullscreenEnabled && !document.fullscreenElement && window.matchMedia("(pointer: coarse)").matches)
-                    void document.documentElement.requestFullscreen?.({ navigationUI: "hide" }).catch(() => undefined);
+                  // phones play the room full screen; ask now, while we have the click (the page frame does the rest)
+                  if (window.matchMedia("(pointer: coarse)").matches) window.dispatchEvent(new Event("gl-want-full"));
                 }}
               >
                 {x.invite}
@@ -593,20 +610,21 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  // while playing, the room takes the whole screen (portalled over the page); the browser's full screen is ours to toggle
+  // the page's full screen (PlayerFrame puts `gl-full` on <html>): then the room covers everything, with only its own exit button;
+  // otherwise it plays inside the page like any other game. The same button enters and leaves (also on iPhones, which have no
+  // browser full screen); the app is always full screen, so it gets no button.
   const [isFull, setIsFull] = useState(false);
-  const [canFull, setCanFull] = useState(false);
+  const [inApp, setInApp] = useState(false);
   useEffect(() => {
-    setCanFull(!!document.fullscreenEnabled);
-    const on = () => setIsFull(!!document.fullscreenElement);
+    const html = document.documentElement;
+    const on = () => setIsFull(html.classList.contains("gl-full"));
     on();
-    document.addEventListener("fullscreenchange", on);
-    return () => document.removeEventListener("fullscreenchange", on);
+    setInApp(html.hasAttribute("data-app"));
+    const mo = new MutationObserver(on);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
   }, []);
-  const toggleFull = () => {
-    if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
-    else void document.documentElement.requestFullscreen?.({ navigationUI: "hide" }).catch(() => undefined);
-  };
+  const toggleFull = () => window.dispatchEvent(new Event(isFull ? "gl-want-exit" : "gl-want-full"));
   const top = st && (
     <div className={e.top}>
       <span className={e.timer}>{fmt((st.done || now) - st.t0)}</span>
@@ -620,7 +638,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
           <span className={e.dot} />
         </span>
       </span>
-      {canFull && (
+      {!inApp && (
         <button type="button" className={e.fsBtn} onClick={toggleFull} aria-label={isFull ? x.fullOff : x.fullOn} title={isFull ? x.fullOff : x.fullOn}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path
@@ -638,25 +656,26 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   );
 
   const playing = !!(online && st && !st.done);
+  const covering = playing && isFull;
   useEffect(() => {
-    if (!playing) return;
+    if (!covering) return;
     const b = document.body.style;
     const was = b.overflow;
     b.overflow = "hidden";
     return () => {
       b.overflow = was;
     };
-  }, [playing]);
+  }, [covering]);
   const leave = () => {
     if (!window.confirm(x.leaveSure)) return;
     table.leave();
     setMode("files");
     setSheet(null);
     setHeld(null);
-    if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+    if (isFull) window.dispatchEvent(new Event("gl-want-exit"));
   };
   const stageEl = playing && (
-    <div className={`${e.vars} ${e.stage}`} style={vel.style as CSSProperties}>
+    <div className={`${e.vars} ${e.stage} ${covering ? e.cover : e.inline}`} style={vel.style as CSSProperties}>
       {top}
       <div className={e.stageMain}>{scene}</div>
       <div className={e.side}>
@@ -710,9 +729,9 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       below={online ? <OnlineBar table={table} locale={locale} colors={SEAT_COLORS} showTurn={false} /> : undefined}
     >
       <div className={`${e.vars} ${e.root}`} ref={stage}>
-        {playing ? <div className={e.playing} /> : st?.done && online ? end : files}
+        {playing ? (covering ? <div className={e.playing} /> : stageEl) : st?.done && online ? end : files}
       </div>
-      {mounted && stageEl && createPortal(stageEl, document.body)}
+      {mounted && covering && stageEl && createPortal(stageEl, document.body)}
       <Particles ref={particles} />
     </GameShell>
   );

@@ -838,8 +838,12 @@ keys, draws only when something moved, spots = rects in % of the picture: x = lo
 the camera to a close-up). State layers are pixel diffs of whole-pano renders (`/home/claude/tools/er/layers_pano.py`, each state limited
 to a box in `pano_limits.json`) and ALL set layers are painted in order. Renders and spot rects: `/home/claude/tools/er/pano.py` (run in
 Blender after the room script; light objects are hidden from the camera and the big fill/bounce lights from glossy, or the floor mirrors
-them); `gencase_pano.py` writes the views into cases.ts. Close-ups stay 3:4 stills (`Still`, as big as fits over a blurred copy). While
-playing, the game is a stage portalled to <body> (`.stage`, fixed, body scroll locked) with only its own full-screen toggle (`fsBtn`);
-Leave is in the ? sheet; on a phone the Play button asks for browser full screen. Wide/sideways screens (`min-aspect-ratio: 6/5`) put
+them); `gencase_pano.py` writes the views into cases.ts. Close-ups stay 3:4 stills (`Still`, as big as fits over a blurred copy).
+Containers (drawer, tool chest, cabinet; `BRIEF` in gencase_pano.py) never show open in the 360° room (it looked broken from the middle
+of the room); in their close-up the open layer is `brief`: shown for 2.6 s after the flag is set here (`justSet`), then it closes.
+Full screen follows the page frame's (`gl-full` on <html>, watched with a MutationObserver): in full screen the stage is portalled to
+<body> (`.cover`, fixed, body scroll locked) with only its own button; otherwise it plays inside the page (`.inline`) and the page scrolls.
+The button sends `gl-want-full` / `gl-want-exit` (PlayerFrame listens to both, so iPhones without browser full screen can leave too; the
+app has no button). Leave is in the ? sheet; on a phone the Play button asks for full screen. Wide/sideways screens (`min-aspect-ratio: 6/5`) put
 the room left and a side column right. The doorways open onto 5.5 m corridors and the opened doors are rebuilt as centred slabs
 hinged on the left (the scene's box() bakes positions into the mesh, so moving or scaling those objects goes wrong: rebuild them).

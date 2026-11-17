@@ -88,13 +88,23 @@ export function PlayerFrame({
   // from a click, so the browser's own full screen is allowed too
   const enterRef = useRef(enter);
   enterRef.current = enter;
+  const exitRef = useRef(exit);
+  exitRef.current = exit;
   useEffect(() => {
     const want = () => {
       if (!document.documentElement.classList.contains("gl-full")) enterRef.current();
     };
+    // and leave it from its own exit button (Escape Room: the game covers the frame, so the frame's button is hidden)
+    const unwant = () => {
+      if (!app) exitRef.current();
+    };
     window.addEventListener("gl-want-full", want);
-    return () => window.removeEventListener("gl-want-full", want);
-  }, []);
+    window.addEventListener("gl-want-exit", unwant);
+    return () => {
+      window.removeEventListener("gl-want-full", want);
+      window.removeEventListener("gl-want-exit", unwant);
+    };
+  }, [app]);
 
   // the app: straight into full screen (the app window already has no browser bars)
   useEffect(() => {

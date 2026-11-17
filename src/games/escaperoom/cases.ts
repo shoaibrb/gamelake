@@ -50,7 +50,13 @@ export type View = {
   yaw?: number;
   /** where Back goes from a close-up */
   back?: string;
-  layers?: { img: string; when: string; r: [number, number, number, number] }[];
+  /** `brief`: only for a moment after the flag is set here (a container opening to show what was inside, then closing) */
+  layers?: {
+    img: string;
+    when: string;
+    r: [number, number, number, number];
+    brief?: true;
+  }[];
   spots: Spot[];
 };
 export type CaseDef = {
@@ -113,9 +119,8 @@ const clockmaker: CaseDef = {
       pano: true,
       yaw: -45,
       layers: [
-        { img: "study_drawer", when: "drawer", r: [30.61, 64.13, 13.79, 16.6] },
         { img: "study_gearIn", when: "gearIn", r: [56.67, 46.13, 1.45, 2.96] },
-        { img: "study_grand", when: "grand", r: [52.65, 34.31, 10.68, 40.01] },
+        { img: "study_grand", when: "grand", r: [52.65, 34.31, 10.68, 23.37] },
         { img: "study_sdoor", when: "sdoor", r: [82.29, 37.73, 10.73, 41.37] },
       ],
       spots: [
@@ -134,12 +139,6 @@ const clockmaker: CaseDef = {
       pano: true,
       yaw: -45,
       layers: [
-        {
-          img: "workshop_cabinet",
-          when: "cabinet",
-          r: [18.54, 53.74, 5.84, 8.69],
-        },
-        { img: "workshop_chest", when: "chest", r: [41.23, 55.6, 5.73, 5.83] },
         {
           img: "workshop_leverIn",
           when: "leverIn",
@@ -168,7 +167,12 @@ const clockmaker: CaseDef = {
       room: 0,
       back: "study",
       layers: [
-        { img: "s1desk_drawer", when: "drawer", r: [0.0, 0.0, 100.0, 100.0] },
+        {
+          img: "s1desk_drawer",
+          when: "drawer",
+          r: [0.0, 0.0, 100.0, 100.0],
+          brief: true,
+        },
       ],
       spots: [{ r: [9.9, 47.1, 80.2, 18.8], lock: "drawer", unless: "drawer" }],
     },
@@ -206,7 +210,12 @@ const clockmaker: CaseDef = {
       room: 1,
       back: "workshop",
       layers: [
-        { img: "w1chest_chest", when: "chest", r: [0.0, 0.0, 100.0, 100.0] },
+        {
+          img: "w1chest_chest",
+          when: "chest",
+          r: [0.0, 0.0, 100.0, 100.0],
+          brief: true,
+        },
       ],
       spots: [{ r: [11.5, 31.2, 76.9, 28.3], lock: "chest", unless: "chest" }],
     },
@@ -255,6 +264,7 @@ const clockmaker: CaseDef = {
           img: "w4cab_cabinet",
           when: "cabinet",
           r: [10.67, 53.58, 89.33, 46.42],
+          brief: true,
         },
       ],
       spots: [

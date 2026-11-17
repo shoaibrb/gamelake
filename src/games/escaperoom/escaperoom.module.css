@@ -172,19 +172,28 @@
   min-height: 320px;
 }
 .stage {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas: "top" "main" "side";
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   color: var(--ink);
   background: radial-gradient(120% 80% at 50% 0%, #1d3326 0%, #0e1a14 55%, #08100c 100%);
   font: 500 15px/1.45 var(--font-sans, Figtree, sans-serif);
   overflow: hidden;
-  overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
+}
+/* full screen: over everything (portalled to <body>) */
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overscroll-behavior: none;
+}
+/* in the page: as tall as the screen allows, the page scrolls as usual round it */
+.inline {
+  position: relative;
+  width: 100%;
+  height: clamp(540px, calc(100svh - 150px), 880px);
 }
 .stage .top {
   grid-area: top;
