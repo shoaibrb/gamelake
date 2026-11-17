@@ -45,7 +45,7 @@ const tr: LegalSet = {
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake cihazınızda ve sunucularında neleri, neden ve ne kadar süre saklar; seçimleriniz, haklarınız ve bunları nasıl silebileceğiniz.",
-    updated: "2026-11-07",
+    updated: "2026-11-17",
     sections: [
       {
         heading: "Kısaca",
@@ -71,6 +71,8 @@ const tr: LegalSet = {
           "Hesap (yalnızca oluşturursanız): kullanıcı adınız ve güvenli şekilde hash'lenmiş şifreniz. Şifrenizin kendisini asla saklamayız ve e-posta adresi istemeyiz.",
           "Skorlar: liderlik tablolarının ve geçmişinizin çalışması için oyun, mod, skor, kazanıp kazanmadığınız ve ne zaman oynadığınız. Takma adınız, seviyeniz, çerçeveniz ve unvanınız liderlik tablolarında herkese açık olarak gösterilir.",
           "Anonim kullanım sayıları: her gün sayfaların kaç kez açıldığını ve oyunların kaç kez başlatılıp bitirildiğini dile ve cihaz türüne (telefon, tablet veya masaüstü) göre sayarız. Bu sayılar size, cihazınıza veya IP adresinize bağlı değildir. Ziyaretçileri sayfa görüntülemelerinden ayırmak için her ziyarete ayrıca günlük bir ziyaretçi kodu verilir: IP adresiniz ve tarayıcı türünüz, her gün değişen ve sonra silinen rastgele bir anahtarla karıştırılarak oluşturulan tek yönlü bir kod. IP adresini asla saklamayız; kod sizi tanımlamaya yaramaz, günden güne değişir ve 35 gün sonra silinir.",
+          "Ziyaret ve oyun etkinliği: bir ziyaret sırasında hangi oyunları açtığını, başlattığını, bitirdiğini ya da yarıda bıraktığını, ne kadar süre etkin oynadığını (yalnızca sayfa açıkken ve onu kullanırken), bir oyunu paylaşıp paylaşmadığını, arkadaşını davet edip etmediğini veya rövanş isteyip istemediğini; ülke kodun, cihaz türün, dilin ve nereden geldiğinle (örneğin bir arama motoru) birlikte kaydederiz. Bir hesabın ya da misafir profilin varsa, ekibimiz bir oyuncunun etkinliğini görebilsin diye bu bilgiler ona bağlanır. Geri dönen ziyaretçileri saymak için cihazında rastgele bir tarayıcı kodu tutarız (çerez değil, yerel depolamada). Yasanın onay istediği yerlerde (AB/AEA, Birleşik Krallık, İsviçre, Türkiye ve Brezilya) bu kod yalnızca çerez bildiriminde kabul ettikten sonra oluşturulur; tarayıcın Global Privacy Control sinyali gönderiyorsa hiç oluşturulmaz. Botları dışarıda bırakmak için bir ziyaretin veri merkezi ağından gelip gelmediğini de kontrol ederiz. Bu kayıtlar 13 ay sonra silinir.",
+          "Hata raporları: bir sayfada bir şey bozulursa, düzeltebilmemiz için sayfa bize hata mesajını, sayfayı ve oyunu, sitenin sürümünü ve kısa bir cihaz tanımını (örneğin \"iOS, Safari, telefon\") gönderir. Seni tanımlayan hiçbir şey eklenmez ve raporlar 30 gün sonra silinir.",
           "Güvenlik kayıtları: şifre tahmin edilmesini veya sitenin isteklerle boğulmasını önlemek için giriş, kayıt ve misafir oluşturma denemelerinde kullanılan IP adresini kısa süreliğine kaydederiz. Bu kayıtlar 24 saat sonra silinir.",
         ],
       },

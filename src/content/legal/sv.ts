@@ -45,7 +45,7 @@ const sv: LegalSet = {
   privacy: {
     title: "Integritetspolicy",
     description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",
-    updated: "2026-11-07",
+    updated: "2026-11-17",
     sections: [
       {
         heading: "Kort version",
@@ -71,6 +71,8 @@ const sv: LegalSet = {
           "Konto (bara om du skapar ett): ditt användarnamn och ett lösenord som sparas säkert som hash. Vi lagrar aldrig själva lösenordet och vi frågar inte efter någon e-postadress.",
           "Poäng: spelet, läget, poängen, om du vann och när du spelade, så att topplistorna och din historik fungerar. Ditt smeknamn, din nivå, din ram och din titel visas öppet på topplistorna.",
           "Anonym användningsstatistik: varje dag räknar vi hur många gånger sidor öppnas och spel startas och avslutas, fördelat på språk och typ av enhet (mobil, surfplatta eller dator). Statistiken är inte kopplad till dig, din enhet eller din IP-adress. För att kunna skilja besökare från sidvisningar får varje besök också en daglig besökskod: en enkelriktad kod som skapas av din IP-adress och webbläsartyp blandat med en slumpmässig nyckel som byts varje dag och sedan raderas. Vi sparar aldrig IP-adressen. Koden kan inte spåras tillbaka till dig, är olika varje dag och raderas efter 35 dagar.",
+          "Besöks- och spelaktivitet: under ett besök sparar vi vilka spel du öppnar, startar, spelar klart eller lämnar, hur länge du spelar aktivt (bara medan sidan är öppen och du använder den) och om du delar ett spel, bjuder in någon eller ber om returmatch, tillsammans med landskod, typ av enhet, språk och varifrån du kom (till exempel en sökmotor). Om du har ett konto eller en gästprofil kopplas detta till den, så att vårt team kan se en spelares aktivitet. För att räkna återkommande besökare sparar vi en slumpmässig webbläsarkod på din enhet (i lokal lagring, inte en cookie). Där lagen kräver samtycke (EU/EES, Storbritannien, Schweiz, Turkiet och Brasilien) skapas koden först när du godkänner i cookiemeddelandet, och aldrig om din webbläsare skickar signalen Global Privacy Control. För att hålla bottar utanför kontrollerar vi också om ett besök kommer från ett datacenters nätverk. Uppgifterna raderas efter 13 månader.",
+          "Felrapporter: om något går sönder på en sida skickar den oss felmeddelandet, sidan och spelet, sajtens version och en kort beskrivning av enheten (som \"iOS, Safari, telefon\"), så att vi kan rätta det. Inget som identifierar dig följer med, och rapporterna raderas efter 30 dagar.",
           "Säkerhetsloggar: för att hindra att någon gissar lösenord eller översvämmar sajten sparar vi under kort tid den IP-adress som används vid inloggning, registrering och försök att skapa gäster. De här loggarna raderas efter 24 timmar.",
         ],
       },

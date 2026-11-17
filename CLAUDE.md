@@ -620,10 +620,30 @@ Daily Jigsaw on chosen dates. Pictures live in D1 `sponsor_art`, served from `/a
 without asking.
 
 ## Analytics
-`server/analytics.ts`: `/api/event` writes daily totals by page/kind/locale/device/country (`traffic`) and anonymous
-daily and monthly visitor ids (`visitor_days`, `visitor_months`; salts in `server/visitors.ts`). No cookies, no stored
-IPs (country comes from Cloudflare per request). "Active player" = visitor who started a game. Don't count people from
-the `users` table (guests duplicate across devices).
+Since 17 Nov 2026 the admin's Overview, Games and Players and returns read first-party visits (Shoaib approved the
+"GameLake admin redesign" canvas): `src/lib/visit.ts` (client, started by `PageTracker`; gamelake.com only) →
+POST `/api/visit` → `server/insights.ts` (tables `visits`, `rounds`, `visit_acts`, `filtered`; 400-day cleanup).
+A visit = a tab session (`gl-sid` in sessionStorage). Nothing is sent until a real input (tap, key, scroll, mouse);
+staff/test browsers (`isIgnored`) send only a staff flag; data-centre networks are flagged by `cf.asOrganization`
+(`DC_ORG`); bot user agents are counted in `filtered`. Only `human = 1 AND dc = 0 AND staff = 0` visits count. A
+person is the account (`uid`), else the random browser id `gl-vid` (localStorage; only where no opt-in is needed or
+after "yes", never with GPC), else the visit. Rounds: opened (page open), started (first tap in `[data-player]`),
+finish (`afterGame` → `visitFinish`), quit (left mid-round), again (a round after a finished one), active seconds
+(tab visible + input in the last 60 s). Acts: share (navigator.share or copying a gamelake.com link), invite / quick /
+rematch / join (`useTable`). Admin API `insights?range=`, `people?q=`, `person?who=u:|v:|s:` (perm `overview`), UI in
+`src/components/admin/Insights.tsx`. The privacy page describes all of this in 10 locales: change it with the code.
+The older counters still run: `server/analytics.ts` (`/api/event` daily totals by page/kind/locale/device/country in
+`traffic`, salted daily/monthly visitor ids in `visitor_days`/`visitor_months`, `server/visitors.ts`), shown as
+admin "Older counts" and used by `/api/popular`. No cookies, no stored IPs anywhere.
+
+## Health (17 Nov 2026)
+`src/lib/errorLog.ts` (started by `ErrorLogger` in SiteShell, gamelake.com only) reports uncaught errors, failed
+promises and failed file loads to POST `/api/err` (≤8 per load, 20 with detailed logging) → `server/health.ts`
+`site_errors`, grouped by level + game + message shape + file (kept 30 days, a fixed error that recurs reopens).
+D1 `settings` `games_off` (game ids → `GameOff` shows "Back soon" + three games, 10 locales; embeds untouched) and
+`debug_log` ({game|"*", until}: pages keep their last 30 steps and report warnings); both go out in `/api/config`.
+Admin › Health (perm `health`). `RUNBOOK.md` = rollback / restore guide for Shoaib (also the project doc
+gamelake-rollback-runbook).
 
 ## Rewards (15 Nov 2026, replacing Hops' hats)
 `src/lib/rewards.ts` is the catalogue (card backs, Mini Golf balls, avatar frames, titles = badge names) with unlock rules (level or a

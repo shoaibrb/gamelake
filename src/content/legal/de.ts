@@ -45,7 +45,7 @@ const de: LegalSet = {
   privacy: {
     title: "Datenschutzerklärung",
     description: "Was GameLake auf deinem Gerät und unseren Servern speichert, warum, wie lange, welche Wahl und Rechte du hast und wie du alles löschen kannst.",
-    updated: "2026-11-07",
+    updated: "2026-11-17",
     sections: [
       {
         heading: "Kurz gesagt",
@@ -71,6 +71,8 @@ const de: LegalSet = {
           "Konto (nur wenn du eines erstellst): dein Benutzername und ein sicher gehashtes Passwort. Wir speichern niemals dein Passwort selbst, und wir fragen nicht nach einer E-Mail-Adresse.",
           "Punkte: das Spiel, der Modus, die Punktzahl, ob du gewonnen hast und wann du gespielt hast, damit die Bestenlisten und dein Verlauf funktionieren. Dein Spitzname, dein Level, dein Rahmen und dein Titel werden in den Bestenlisten öffentlich angezeigt.",
           "Anonyme Nutzungszahlen: Jeden Tag zählen wir, wie oft Seiten aufgerufen und Spiele gestartet und beendet werden, nach Sprache und Geräteart (Handy, Tablet oder Desktop). Diese Zahlen sind nicht mit dir, deinem Gerät oder deiner IP-Adresse verknüpft. Um Besucher von Seitenaufrufen zu unterscheiden, bekommt jeder Besuch zusätzlich einen Tages-Besuchercode: einen Einweg-Code aus deiner IP-Adresse und deinem Browsertyp, gemischt mit einem Zufallsschlüssel, der sich jeden Tag ändert und danach gelöscht wird. Die IP-Adresse speichern wir nie; der Code lässt keinen Rückschluss auf dich zu, ist jeden Tag ein anderer und wird nach 35 Tagen gelöscht.",
+          "Besuchs- und Spielaktivität: Während eines Besuchs speichern wir, welche Spiele du öffnest, startest, beendest oder abbrichst, wie lange du aktiv spielst (nur solange die Seite offen ist und du sie benutzt) und ob du ein Spiel teilst, jemanden einlädst oder eine Revanche willst, zusammen mit Ländercode, Geräteart, Sprache und woher du kamst (zum Beispiel von einer Suchmaschine). Wenn du ein Konto oder ein Gastprofil hast, wird das damit verknüpft, damit unser Team die Aktivität eines Spielers sehen kann. Um wiederkehrende Besucher zu zählen, speichern wir einen zufälligen Browser-Code auf deinem Gerät (im lokalen Speicher, kein Cookie). Wo das Gesetz eine Einwilligung verlangt (EU/EWR, Vereinigtes Königreich, Schweiz, Türkei und Brasilien), wird dieser Code erst angelegt, nachdem du im Cookie-Hinweis zugestimmt hast, und nie, wenn dein Browser das Signal Global Privacy Control sendet. Um Bots herauszufiltern, prüfen wir außerdem, ob ein Besuch aus dem Netz eines Rechenzentrums kommt. Diese Daten werden nach 13 Monaten gelöscht.",
+          "Fehlerberichte: Wenn auf einer Seite etwas schiefgeht, schickt sie uns die Fehlermeldung, die Seite und das Spiel, die Version der Website und eine kurze Gerätebeschreibung (zum Beispiel \"iOS, Safari, Handy\"), damit wir es beheben können. Nichts davon identifiziert dich, und die Berichte werden nach 30 Tagen gelöscht.",
           "Sicherheitsprotokolle: Um zu verhindern, dass jemand Passwörter errät oder die Website mit Anfragen überflutet, speichern wir kurzzeitig die IP-Adresse, die für Anmelde-, Registrierungs- und Gasterstellungsversuche verwendet wird. Diese Protokolle werden nach 24 Stunden gelöscht.",
         ],
       },

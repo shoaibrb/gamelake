@@ -45,7 +45,7 @@ const es: LegalSet = {
   privacy: {
     title: "Política de privacidad",
     description: "Qué guarda GameLake en tu dispositivo y en nuestros servidores, por qué, cuánto tiempo, tus opciones y derechos, y cómo eliminarlo.",
-    updated: "2026-11-07",
+    updated: "2026-11-17",
     sections: [
       {
         heading: "En resumen",
@@ -71,6 +71,8 @@ const es: LegalSet = {
           "Cuenta (solo si creas una): tu nombre de usuario y una contraseña cifrada de forma segura mediante hash. Nunca guardamos tu contraseña en sí y no pedimos ninguna dirección de correo electrónico.",
           "Puntuaciones: el juego, el modo, la puntuación, si ganaste y cuándo jugaste, para que funcionen las clasificaciones y tu historial. Tu apodo, tu nivel, tu marco y tu título se muestran públicamente en las clasificaciones.",
           "Recuentos de uso anónimos: cada día contamos cuántas veces se abren las páginas y cuántas partidas se empiezan y se terminan, por idioma y tipo de dispositivo (teléfono, tableta o computadora). Estos recuentos no están vinculados a ti, a tu dispositivo ni a tu dirección IP. Para distinguir visitantes de páginas vistas, cada visita recibe además un código diario: un código de un solo sentido creado a partir de tu dirección IP y tu tipo de navegador, mezclados con una clave aleatoria que cambia cada día y luego se borra. Nunca guardamos la dirección IP; el código no permite identificarte, cambia de un día a otro y se borra a los 35 días.",
+          "Actividad de visitas y partidas: durante una visita registramos qué juegos abres, empiezas, terminas o dejas, cuánto tiempo juegas de forma activa (solo mientras la página está abierta y la estás usando) y si compartes un juego, invitas a alguien o pides la revancha, junto con el código de país, el tipo de dispositivo, el idioma y de dónde llegaste (por ejemplo, un buscador). Si tienes una cuenta o un perfil de invitado, esto se vincula a él para que nuestro equipo pueda ver la actividad de un jugador. Para contar a quienes vuelven guardamos un código aleatorio del navegador en tu dispositivo (en el almacenamiento local, no una cookie). Donde la ley exige consentimiento (UE/EEE, Reino Unido, Suiza, Turquía y Brasil), este código solo se crea si aceptas en el aviso de cookies, y nunca si tu navegador envía la señal Global Privacy Control. Para dejar fuera a los bots también comprobamos si una visita llega desde la red de un centro de datos. Estos registros se borran a los 13 meses.",
+          "Informes de errores: si algo falla en una página, nos envía el mensaje de error, la página y el juego, la versión del sitio y una breve descripción del dispositivo (como \"iOS, Safari, móvil\"), para que podamos arreglarlo. No incluye nada que te identifique y los informes se borran a los 30 días.",
           "Registros de seguridad: para evitar que alguien intente adivinar contraseñas o saturar el sitio, registramos brevemente la dirección IP usada en los intentos de inicio de sesión, de registro y de creación de invitados. Estos registros se eliminan pasadas 24 horas.",
         ],
       },

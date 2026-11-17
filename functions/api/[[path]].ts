@@ -15,6 +15,7 @@ import { cleanLook } from "../../src/lib/sponsorLook";
 import { cleanEquip, flairCode } from "../../src/lib/rewards";
 import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
+import { INSIGHTS_SCHEMA, countFiltered, insights, people, person, recordVisit } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
@@ -480,7 +481,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const db = env.DB;
   if (!db) return fail(503, "accounts_offline");
   if (!ready) {
-    await db.batch([...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA].map((s) => db.prepare(s)));
+    await db.batch([...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA].map((s) => db.prepare(s)));
     for (const m of MIGRATIONS) {
       try {
         await db.prepare(m).run();
@@ -734,11 +735,26 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       if (!PAGES.has(page) || !EVENT_KINDS.has(kind) || !LOCALES.has(locale)) return fail(400, "bad_event");
       // skip obvious bots
       const ua = req.headers.get("user-agent") ?? "";
-      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return json({ ok: true });
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) {
+        await countFiltered(db, "bot");
+        return json({ ok: true });
+      }
       const device = /Mobi|Android|iPhone|iPod/i.test(ua) ? "phone" : /iPad|Tablet/i.test(ua) ? "tablet" : "desktop";
       // daily totals by page/language/device/country, plus today's and this month's anonymous visitor ids
       // (server/analytics.ts), so reloads and return visits within the month aren't new visitors
       await recordEvent(db, req, utcDay(), { page, kind, locale, device });
+      return json({ ok: true });
+    }
+
+    // ---- first-party visits for the admin (server/insights.ts, src/lib/visit.ts) ----------
+    if (path === "visit" && method === "POST") {
+      const ua = req.headers.get("user-agent") ?? "";
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) {
+        await countFiltered(db, "bot");
+        return json({ ok: true });
+      }
+      const b = await body<Parameters<typeof recordVisit>[3]>(req, 32768);
+      await recordVisit(db, req, countryOf(req), b as Parameters<typeof recordVisit>[3]);
       return json({ ok: true });
     }
 
@@ -1230,6 +1246,18 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
 
   // ---- team: admins and moderators ----
   if (path.startsWith("staff")) return await staffRoutes(db, path, method, req, me, staff, env);
+
+  if (path === "insights" && method === "GET") {
+    const n = Number(url.searchParams.get("range") ?? 7);
+    return json(await insights(db, [1, 7, 30, 90].includes(n) ? n : 7));
+  }
+  if (path === "people" && method === "GET") {
+    return json({ rows: await people(db, (url.searchParams.get("q") ?? "").trim().slice(0, 40), Math.max(0, Number(url.searchParams.get("page") ?? 0) | 0)) });
+  }
+  if (path === "person" && method === "GET") {
+    const p = await person(db, url.searchParams.get("who") ?? "");
+    return p ? json(p) : fail(404, "not_found");
+  }
 
   if (path === "stats" && method === "GET") {
     const n = Number(url.searchParams.get("range") ?? 30);

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ensureSession, getAccount } from "@/lib/account";
+import { visitAct } from "@/lib/visit";
 import type { Locale } from "@/lib/i18n";
 import {
   validCode,
@@ -199,10 +200,12 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       try {
         const r = await rt<{ code: string; host?: boolean }>(path, { game, locale, size, ...(options ? { options } : {}), ...(realOnly ? { wait: LONG_WAIT_S } : {}) });
         quick.current = path === "match";
+        visitAct(path === "match" ? "quick" : "invite", game);
         connect(r.code);
         if (path === "new") {
           const ask = takeRematch(game);
           if (ask) {
+            visitAct("rematch", game);
             setAsked(ask.names.map((name, i) => ({ name, hat: ask.hats?.[i] ?? "" })));
             void rt("ping", { kind: "rematch", code: r.code, to: ask.to, many: ask.to.length > 1 }).catch(() => setAsked(null));
           }
@@ -283,6 +286,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         setJoinOptions(info.options && typeof info.options === "object" ? info.options : null);
         await ensureSession();
         quick.current = false;
+        visitAct("join", game);
         connect(c);
         // a typed code: keep it in the address too, so a refresh comes back to the same table
         const u = new URL(window.location.href);

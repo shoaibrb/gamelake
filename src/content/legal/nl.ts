@@ -45,7 +45,7 @@ const nl: LegalSet = {
   privacy: {
     title: "Privacybeleid",
     description: "Wat GameLake opslaat op je apparaat en onze servers, waarom, hoe lang we het bewaren, je keuzes en rechten, en hoe je alles verwijdert.",
-    updated: "2026-11-07",
+    updated: "2026-11-17",
     sections: [
       {
         heading: "De korte versie",
@@ -71,6 +71,8 @@ const nl: LegalSet = {
           "Account (alleen als je er een aanmaakt): je gebruikersnaam en een veilig gehasht wachtwoord. We slaan je wachtwoord zelf nooit op en vragen niet om een e-mailadres.",
           "Scores: het spel, de modus, je score, of je hebt gewonnen en wanneer je speelde, zodat ranglijsten en je geschiedenis werken. Je bijnaam, level, lijst en titel zijn openbaar zichtbaar op ranglijsten.",
           "Anonieme gebruikscijfers: elke dag tellen we hoe vaak pagina’s worden geopend en spellen worden gestart en afgerond, per taal en type apparaat (telefoon, tablet of computer). Deze cijfers zijn niet gekoppeld aan jou, je apparaat of je IP-adres. Om bezoekers van paginaweergaven te kunnen onderscheiden, krijgt elk bezoek ook een dagelijkse bezoekerscode: een eenrichtingscode die is gemaakt van je IP-adres en browsertype, gemengd met een willekeurige sleutel die elke dag verandert en daarna wordt verwijderd. We slaan het IP-adres nooit op; de code is niet naar jou terug te herleiden, is elke dag anders en wordt na 35 dagen verwijderd.",
+          "Bezoek- en spelactiviteit: tijdens een bezoek houden we bij welke spellen je opent, start, uitspeelt of verlaat, hoe lang je actief speelt (alleen terwijl de pagina open is en je hem gebruikt) en of je een spel deelt, iemand uitnodigt of om een revanche vraagt, samen met je landcode, het soort apparaat, de taal en waar je vandaan kwam (bijvoorbeeld een zoekmachine). Heb je een account of een gastprofiel, dan wordt dit daaraan gekoppeld, zodat ons team de activiteit van een speler kan zien. Om terugkerende bezoekers te tellen bewaren we een willekeurige browsercode op je apparaat (in de lokale opslag, geen cookie). Waar de wet toestemming vraagt (EU/EER, het VK, Zwitserland, Turkije en Brazilië) wordt die code pas aangemaakt nadat je in de cookiemelding akkoord geeft, en nooit als je browser het signaal Global Privacy Control stuurt. Om bots buiten te houden kijken we ook of een bezoek uit het netwerk van een datacenter komt. Deze gegevens worden na 13 maanden verwijderd.",
+          "Foutmeldingen: als er iets misgaat op een pagina, stuurt die ons de foutmelding, de pagina en het spel, de versie van de site en een korte beschrijving van het apparaat (zoals \"iOS, Safari, telefoon\"), zodat we het kunnen oplossen. Er zit niets in dat jou identificeert, en meldingen worden na 30 dagen verwijderd.",
           "Beveiligingsgegevens: om te voorkomen dat mensen wachtwoorden proberen te raden of de site overspoelen, leggen we kort het IP-adres vast dat is gebruikt bij pogingen om in te loggen, een account aan te maken of een gast aan te maken. Deze gegevens worden na 24 uur verwijderd.",
         ],
       },

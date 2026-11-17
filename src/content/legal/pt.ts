@@ -45,7 +45,7 @@ const pt: LegalSet = {
   privacy: {
     title: "Política de Privacidade",
     description: "O que o GameLake armazena no seu dispositivo e nos servidores, por quê, por quanto tempo, suas opções e direitos, e como apagar.",
-    updated: "2026-11-07",
+    updated: "2026-11-17",
     sections: [
       {
         heading: "Resumindo",
@@ -71,6 +71,8 @@ const pt: LegalSet = {
           "Conta (só se você criar uma): seu nome de usuário e uma senha protegida por hash seguro. Nunca armazenamos a sua senha em si, e não pedimos endereço de e-mail.",
           "Pontuações: o jogo, o modo, a pontuação, se você venceu e quando jogou, para que os rankings e o seu histórico funcionem. Seu apelido, nível, moldura e título aparecem publicamente nos rankings.",
           "Contagens de uso anônimas: todo dia contamos quantas vezes as páginas são abertas e os jogos são iniciados e terminados, por idioma e tipo de dispositivo (celular, tablet ou computador). Essas contagens não são vinculadas a você, ao seu dispositivo nem ao seu endereço IP. Para distinguir visitantes de páginas vistas, cada visita também recebe um código diário: um código de mão única criado a partir do seu endereço IP e do tipo de navegador, misturados com uma chave aleatória que muda todo dia e depois é apagada. Nunca guardamos o endereço IP; o código não permite identificar você, muda de um dia para o outro e é apagado após 35 dias.",
+          "Atividade de visitas e partidas: durante uma visita registramos quais jogos você abre, começa, termina ou abandona, quanto tempo joga ativamente (só enquanto a página está aberta e você a está usando) e se você compartilha um jogo, convida alguém ou pede revanche, junto com o código do país, o tipo de dispositivo, o idioma e de onde você veio (por exemplo, um buscador). Se você tem uma conta ou um perfil de convidado, isso fica ligado a ele para que nossa equipe possa ver a atividade de um jogador. Para contar quem volta, guardamos um código aleatório do navegador no seu dispositivo (no armazenamento local, não um cookie). Onde a lei exige consentimento (UE/EEE, Reino Unido, Suíça, Turquia e Brasil), esse código só é criado depois que você aceita no aviso de cookies, e nunca se o seu navegador enviar o sinal Global Privacy Control. Para deixar os robôs de fora, também verificamos se uma visita vem da rede de um data center. Esses registros são apagados após 13 meses.",
+          "Relatórios de erro: se algo der errado em uma página, ela nos envia a mensagem de erro, a página e o jogo, a versão do site e uma breve descrição do dispositivo (como \"iOS, Safari, celular\"), para que possamos corrigir. Nada que identifique você é incluído, e os relatórios são apagados após 30 dias.",
           "Registros de segurança: para impedir que alguém tente adivinhar senhas ou sobrecarregar o site, registramos por um curto período o endereço IP usado nas tentativas de login, cadastro e criação de convidado. Esses registros são apagados após 24 horas.",
         ],
       },

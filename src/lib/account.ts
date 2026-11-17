@@ -2,6 +2,7 @@
  * Cloud side of the player's profile. Everything here is best-effort: if the
  * API is unreachable the games keep working exactly as before on the device.
  */
+import { visitFinish } from "./visit";
 import { track } from "./track";
 import {
   absorbProgress,
@@ -202,7 +203,10 @@ export function afterGame(
     : ["minesweeper", difficulty];
   // embeds count their own loads (POST /api/embed); a "finish" here would show up in the
   // site's funnel without the matching view and start
-  if (!embedded) track(game, "finish");
+  if (!embedded) {
+    track(game, "finish");
+    visitFinish(game, mode);
+  }
   // online results are decided by the table server; they get their own board later
   if (embedded || !boardGames.has(game) || mode === "2p" || mode === "online") return;
   // a game coached by "Teach me" is practice: it stays off the leaderboards

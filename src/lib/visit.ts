@@ -1,0 +1,239 @@
+/**
+ * First-party visit tracking for the admin (server/insights.ts, POST /api/visit). No cookies.
+ *
+ * A visit (session) lasts as long as the tab: its id lives in sessionStorage. It records pages seen, active
+ * time (tab visible and someone touched, clicked, typed or scrolled in the last minute), and every game round:
+ * opened, started, finished or quit, active time, and whether it was a "play again". Shares, invites, joins,
+ * quick matches and rematches are counted too.
+ *
+ * Nothing is sent until a real person shows up (a tap, click, key, scroll or mouse move), so bots that only
+ * load the page count as "no sign of a person". The owner, staff and test browsers send one flag and nothing
+ * else (src/lib/consent.ts isIgnored).
+ *
+ * Return visits: a random browser id (localStorage `gl-vid`) only where no opt-in is needed or after "yes" on
+ * the cookie banner, and never with Global Privacy Control. Signed-in players are counted by their account.
+ */
+import { getConsent, globalPrivacyControl, isIgnored, mustAsk } from "./consent";
+
+type Play = { seq: number; g: string; m: string; op: 0 | 1; st: 0 | 1; r: "" | "finish" | "quit"; ag: 0 | 1; act: number; at: number; dirty: boolean };
+type Act = { k: string; g: string };
+
+let on = false;
+let sid = "";
+let vid: string | null = null;
+let human = false;
+let staff = false;
+let views = 0;
+let active = 0;
+let lastInput = 0;
+let dirty = false;
+let seq = 0;
+let src = "";
+let locale = "en";
+const plays: Play[] = [];
+const acts: Act[] = [];
+let cur: Play | null = null;
+let armed: (() => void) | null = null;
+
+const rand = (n: number) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+function store(kind: "s" | "l", key: string, val?: string): string | null {
+  try {
+    const s = kind === "s" ? sessionStorage : localStorage;
+    if (val !== undefined) s.setItem(key, val);
+    return s.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function account(): string {
+  try {
+    const a = JSON.parse(localStorage.getItem("gl-account") || "null") as { user?: { id?: string } } | null;
+    return a?.user?.id ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function source(): string {
+  const q = new URLSearchParams(location.search);
+  if (q.get("app") === "android") return "app";
+  if (q.get("table") || location.pathname.startsWith("/t/")) return "shared";
+  const utm = q.get("utm_source");
+  if (utm) return `utm:${utm.slice(0, 40)}`;
+  let host = "";
+  try {
+    host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+  } catch {
+    host = "";
+  }
+  if (!host || host.endsWith("gamelake.com")) return "direct";
+  return `ref:${host.slice(0, 60)}`;
+}
+
+function send(final = false) {
+  if (!on) return;
+  if (staff) {
+    if (!dirty) return;
+    dirty = false;
+    beacon({ sid, staff: 1 });
+    return;
+  }
+  if (!human && !final) return;
+  const changed = plays.filter((p) => p.dirty);
+  if (!dirty && !changed.length && !acts.length && !final) return;
+  const body = {
+    sid,
+    vid,
+    uid: account(),
+    h: human ? 1 : 0,
+    src,
+    loc: locale,
+    views,
+    act: Math.round(active),
+    plays: changed.map((p) => ({ seq: p.seq, g: p.g, m: p.m, op: p.op, st: p.st, r: p.r, ag: p.ag, act: Math.round(p.act), at: p.at })),
+    acts: acts.splice(0, 50),
+  };
+  changed.forEach((p) => (p.dirty = false));
+  dirty = false;
+  beacon(body);
+}
+
+function beacon(body: unknown) {
+  const s = JSON.stringify(body);
+  try {
+    if (navigator.sendBeacon?.("/api/visit", new Blob([s], { type: "application/json" }))) return;
+  } catch {
+    /* fall through */
+  }
+  fetch("/api/visit", { method: "POST", headers: { "content-type": "application/json" }, body: s, keepalive: true }).catch(() => {});
+}
+
+function touch() {
+  lastInput = Date.now();
+  if (!human) {
+    human = true;
+    dirty = true;
+  }
+}
+
+/** Start once per page load (gamelake.com only; not embeds, previews or local runs). */
+export function startVisit(loc: string) {
+  if (on || typeof window === "undefined") return;
+  const h = location.hostname;
+  if ((h !== "gamelake.com" && h !== "www.gamelake.com") || document.documentElement.hasAttribute("data-embed")) return;
+  on = true;
+  locale = loc;
+  staff = isIgnored();
+  sid = store("s", "gl-sid") || store("s", "gl-sid", rand(8)) || rand(8);
+  src = store("s", "gl-src") || store("s", "gl-src", source()) || "direct";
+  dirty = true;
+  if (staff) {
+    send();
+    return;
+  }
+  void (async () => {
+    if (globalPrivacyControl() || getConsent() === "no") return;
+    if (getConsent() !== "yes" && (await mustAsk())) return;
+    vid = store("l", "gl-vid") || store("l", "gl-vid", rand(8));
+    dirty = true;
+  })();
+  for (const ev of ["pointerdown", "keydown", "scroll", "touchstart", "mousemove", "wheel"]) addEventListener(ev, touch, { passive: true, capture: true });
+  setInterval(() => {
+    if (document.visibilityState !== "visible" || Date.now() - lastInput > 60_000) return;
+    active += 5;
+    if (cur && cur.st && !cur.r) cur.act += 5;
+    if (cur) cur.dirty = true;
+    dirty = true;
+  }, 5000);
+  setInterval(() => send(), 30_000);
+  // shares: the system share sheet, or copying a gamelake.com link
+  const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
+  if (nav.share) {
+    const orig = nav.share.bind(nav);
+    nav.share = (d: ShareData) => orig(d).then(() => visitAct("share"));
+  }
+  const clip = navigator.clipboard;
+  if (clip?.writeText) {
+    const orig = clip.writeText.bind(clip);
+    clip.writeText = (t: string) => {
+      if (/gamelake\.com/.test(t)) visitAct("share");
+      return orig(t);
+    };
+  }
+  document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && send(true));
+  addEventListener("pagehide", () => {
+    for (const p of plays) if (p.st && !p.r) {
+      p.r = "quit";
+      p.dirty = true;
+    }
+    send(true);
+  });
+}
+
+/** A page was seen. */
+export function visitView() {
+  if (!on || staff) return;
+  views++;
+  dirty = true;
+}
+
+function newPlay(g: string, op: 0 | 1, ag: 0 | 1): Play {
+  const p: Play = { seq: ++seq, g, m: "", op, st: 0, r: "", ag, act: 0, at: Math.floor(Date.now() / 1000), dirty: true };
+  plays.push(p);
+  if (plays.length > 60) plays.shift();
+  cur = p;
+  return p;
+}
+
+/** A game page opened. */
+export function visitOpen(g: string) {
+  if (!on || staff) return;
+  newPlay(g, 1, 0);
+}
+
+/** First tap or key in the game: the round started (a round after a finished one is a "play again"). */
+export function visitStart(g: string) {
+  if (!on || staff) return;
+  if (!cur || cur.g !== g) newPlay(g, 0, 0);
+  else if (cur.r) newPlay(g, 0, 1);
+  if (cur && !cur.st) {
+    cur.st = 1;
+    cur.dirty = true;
+  }
+}
+
+/** A round ended with a result (won or lost: the player saw it through). */
+export function visitFinish(g: string, mode: string) {
+  if (!on || staff) return;
+  if (!cur || cur.g !== g) newPlay(g, 0, 0);
+  const p = cur!;
+  p.st = 1;
+  p.r = "finish";
+  p.m = mode.slice(0, 16);
+  p.dirty = true;
+  // the next tap in the game starts another round
+  armed?.();
+  const el = document.querySelector("[data-player]");
+  if (!el) return;
+  const again = () => {
+    armed?.();
+    visitStart(g);
+  };
+  el.addEventListener("pointerdown", again, true);
+  addEventListener("keydown", again, true);
+  armed = () => {
+    el.removeEventListener("pointerdown", again, true);
+    removeEventListener("keydown", again, true);
+    armed = null;
+  };
+}
+
+/** share · invite · join · quick · rematch */
+export function visitAct(k: "share" | "invite" | "join" | "quick" | "rematch", g = "") {
+  if (!on || staff) return;
+  acts.push({ k, g: g || cur?.g || "" });
+  dirty = true;
+  send();
+}

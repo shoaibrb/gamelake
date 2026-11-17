@@ -45,7 +45,7 @@ const fr: LegalSet = {
   privacy: {
     title: "Politique de confidentialité",
     description: "Ce que GameLake enregistre sur votre appareil et nos serveurs, pourquoi, combien de temps, vos choix et vos droits, et comment le supprimer.",
-    updated: "2026-11-07",
+    updated: "2026-11-17",
     sections: [
       {
         heading: "En bref",
@@ -71,6 +71,8 @@ const fr: LegalSet = {
           "Compte (uniquement si vous en créez un) : votre nom d'utilisateur et un mot de passe haché de manière sécurisée. Nous n'enregistrons jamais votre mot de passe lui-même, et nous ne demandons pas d'adresse e-mail.",
           "Scores : le jeu, le mode, le score, si vous avez gagné et quand vous avez joué, pour que les classements et votre historique fonctionnent. Votre pseudo, votre niveau, votre cadre et votre titre sont affichés publiquement dans les classements.",
           "Statistiques d'utilisation anonymes : chaque jour, nous comptons combien de fois les pages sont ouvertes et combien de parties sont commencées et terminées, par langue et par type d'appareil (téléphone, tablette ou ordinateur). Ces comptages ne sont liés ni à vous, ni à votre appareil, ni à votre adresse IP. Pour distinguer les visiteurs des pages vues, chaque visite reçoit aussi un code visiteur du jour : un code à sens unique calculé à partir de votre adresse IP et de votre type de navigateur, mélangés à une clé aléatoire qui change chaque jour puis est supprimée. Nous ne conservons jamais l'adresse IP ; le code ne permet pas de vous identifier, change d'un jour à l'autre et est supprimé au bout de 35 jours.",
+          "Activité des visites et des parties : pendant une visite, nous enregistrons les jeux que tu ouvres, commences, termines ou abandonnes, le temps pendant lequel tu joues activement (seulement quand la page est ouverte et que tu l'utilises), et si tu partages un jeu, invites quelqu'un ou demandes une revanche, avec ton code pays, le type d'appareil, la langue et d'où tu viens (par exemple un moteur de recherche). Si tu as un compte ou un profil invité, ces données y sont liées pour que notre équipe puisse voir l'activité d'un joueur. Pour compter les visiteurs qui reviennent, nous gardons un code de navigateur aléatoire sur ton appareil (dans le stockage local, pas un cookie). Là où la loi exige un consentement (UE/EEE, Royaume-Uni, Suisse, Turquie et Brésil), ce code n'est créé qu'après ton accord dans l'avis sur les cookies, et jamais si ton navigateur envoie le signal Global Privacy Control. Pour écarter les robots, nous vérifions aussi si une visite vient du réseau d'un centre de données. Ces données sont supprimées au bout de 13 mois.",
+          "Rapports d'erreur : si quelque chose plante sur une page, elle nous envoie le message d'erreur, la page et le jeu, la version du site et une courte description de l'appareil (comme \"iOS, Safari, téléphone\"), pour que nous puissions corriger le problème. Rien ne permet de t'identifier, et les rapports sont supprimés au bout de 30 jours.",
           "Journaux de sécurité : pour empêcher que des personnes devinent des mots de passe ou saturent le site, nous enregistrons brièvement l'adresse IP utilisée lors des tentatives de connexion, d'inscription et de création de joueur invité. Ces journaux sont supprimés au bout de 24 heures.",
         ],
       },

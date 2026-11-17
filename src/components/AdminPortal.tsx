@@ -9,6 +9,7 @@ import { ACCENT_BASE, ACCENT_MIN, LOOK_LINE_MAX, cleanHex, cleanLook, contrast, 
 import { setIgnored } from "@/lib/consent";
 import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
+import { GamesInsights, InsightsOverview, PeopleInsights, PersonDrawer } from "./admin/Insights";
 
 
 
@@ -100,22 +101,25 @@ const SLOT_INFO: Record<string, [string, string]> = {
   between_games: ["Between games", "Shown on the end card after a game, at most once every 3 minutes."],
 };
 
-type Tab = "overview" | "health" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
+type Tab = "overview" | "games" | "people" | "older" | "health" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", health: "health", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
-const TAB_ORDER: Tab[] = ["overview", "health", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", older: "overview", health: "health", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
+const TAB_ORDER: Tab[] = ["overview", "games", "people", "older", "health", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
-  { group: "Insights", tabs: ["overview"] },
+  { group: "Insights", tabs: ["overview", "games", "people", "older"] },
   { group: "Live", tabs: ["health"] },
   { group: "Community", tabs: ["players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "ads", "developers"] },
   { group: "Settings", tabs: ["team"] },
 ];
 const TAB_INFO: Record<Tab, [string, string]> = {
-  overview: ["Analytics", "Visitors, players and games played, with countries and devices. Numbers you can show sponsors."],
+  overview: ["Overview", "Real people only: bots, data-centre traffic, your own visits and test runs are left out."],
+  games: ["Games", "What people open, play, finish and quit. Click a game for the details."],
+  people: ["Players and returns", "Who comes back, how long they stay, what they share. Click a player for everything they did."],
+  older: ["Older counts", "The counters from before 18 Nov 2026 (they count pages, not people, and let some bots in). Kept for comparison."],
   health: ["Health", "Errors players ran into, games switched off for repairs, and detailed logging when something needs a closer look."],
-  players: ["Players", "Find a player, rename, ban or delete."],
+  players: ["Accounts", "Find a player, rename, ban or delete."],
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
   contributions: ["Contributions", "Translation fixes, bug reports, game ideas and corrections sent from the Contribute page and game pages."],
   sponsors: ["Sponsors", "Sponsor buttons, logos, chips, table colours, card backs and jigsaw puzzles, per game."],
@@ -140,6 +144,7 @@ export function AdminPortal() {
   const [access, setAccess] = useState<"loading" | "signin" | "denied" | "offline" | "ok">("loading");
   const [tab, setTab] = useState<Tab>("overview");
   const [openPlayer, setOpenPlayer] = useState<string | null>(null);
+  const [gamePick, setGamePick] = useState<string | null>(null);
   const [me, setMe] = useState<{ role: string; perms: string[] } | null>(null);
 
   useEffect(() => {
@@ -206,7 +211,10 @@ export function AdminPortal() {
         <h1>{TAB_INFO[tab][0]}</h1>
         <p className={s.muted}>{TAB_INFO[tab][1]}</p>
       </header>
-      {tab === "overview" && <Overview onPlayers={() => go("players")} />}
+      {tab === "overview" && <InsightsOverview onGo={(t, g) => (setGamePick(g ?? null), go(t))} />}
+      {tab === "games" && <GamesInsights initial={gamePick} health={() => go("health")} />}
+      {tab === "people" && <PeopleInsights />}
+      {tab === "older" && <Overview onPlayers={() => go("players")} />}
       {tab === "health" && <HealthPanel />}
       {tab === "players" && <Players onOpen={setOpenPlayer} />}
       {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
@@ -1024,6 +1032,7 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
 
 function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
   const [d, setD] = useState<{ user: Player; scores: Score[] } | null>(null);
+  const [activity, setActivity] = useState(false);
   const [name, setName] = useState("");
   const [msg, setMsg] = useState("");
 
@@ -1053,6 +1062,9 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
   };
 
   return (
+    activity ? (
+      <PersonDrawer who={`u:${id}`} onClose={() => setActivity(false)} />
+    ) : (
     <div className={s.scrim} onClick={onClose}>
       <aside className={s.drawer} onClick={(e) => e.stopPropagation()} aria-label="Player">
         <button type="button" className={s.close} onClick={onClose} aria-label="Close">
@@ -1087,6 +1099,9 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
               </button>
             </form>
             <div className={s.actions}>
+              <button type="button" className={s.btnGhost} onClick={() => setActivity(true)}>
+                See activity
+              </button>
               <button type="button" className={s.btnGhost} onClick={() => void patch({ resetName: true }, "Name reset.")}>
                 Reset name
               </button>
@@ -1119,6 +1134,7 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
         )}
       </aside>
     </div>
+    )
   );
 }
 

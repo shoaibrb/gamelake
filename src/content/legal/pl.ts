@@ -45,7 +45,7 @@ const pl: LegalSet = {
   privacy: {
     title: "Polityka prywatności",
     description: "Jakie dane GameLake przechowuje na twoim urządzeniu i naszych serwerach, po co i jak długo, jakie masz wybory i prawa oraz jak je usunąć.",
-    updated: "2026-11-07",
+    updated: "2026-11-17",
     sections: [
       {
         heading: "W skrócie",
@@ -71,6 +71,8 @@ const pl: LegalSet = {
           "Konto (tylko jeśli je założysz): twoja nazwa użytkownika i bezpiecznie zahaszowane hasło. Nigdy nie przechowujemy samego hasła i nie prosimy o adres e-mail.",
           "Wyniki: gra, tryb, wynik, informacja, czy wygrałeś, i kiedy grałeś, żeby działały rankingi i twoja historia. Twój pseudonim, kapelusz i poziom są publicznie widoczne w rankingach.",
           "Anonimowe statystyki użycia: codziennie liczymy, ile razy otwarto strony oraz ile razy rozpoczęto i ukończono gry, z podziałem na język i typ urządzenia (telefon, tablet lub komputer). Te liczby nie są powiązane z tobą, twoim urządzeniem ani adresem IP. Żeby odróżnić odwiedzających od odsłon stron, każda wizyta dostaje też dzienny kod odwiedzającego: jednokierunkowy kod utworzony z twojego adresu IP i typu przeglądarki, zmieszanych z losowym kluczem, który zmienia się codziennie, a potem jest usuwany. Nigdy nie przechowujemy adresu IP; kodu nie da się powiązać z tobą, jest inny każdego dnia i jest usuwany po 35 dniach.",
+          "Aktywność podczas wizyt i gier: podczas wizyty zapisujemy, które gry otwierasz, zaczynasz, kończysz lub porzucasz, jak długo aktywnie grasz (tylko gdy strona jest otwarta i z niej korzystasz) oraz czy udostępniasz grę, zapraszasz kogoś lub prosisz o rewanż, razem z kodem kraju, rodzajem urządzenia, językiem i tym, skąd przyszedłeś (na przykład z wyszukiwarki). Jeśli masz konto albo profil gościa, te dane są z nim powiązane, żeby nasz zespół mógł zobaczyć aktywność gracza. Aby liczyć powracających odwiedzających, przechowujemy na Twoim urządzeniu losowy kod przeglądarki (w pamięci lokalnej, nie w pliku cookie). Tam, gdzie prawo wymaga zgody (UE/EOG, Wielka Brytania, Szwajcaria, Turcja i Brazylia), ten kod powstaje dopiero po Twojej zgodzie w informacji o cookies, a nigdy, gdy przeglądarka wysyła sygnał Global Privacy Control. Żeby odsiać boty, sprawdzamy też, czy wizyta pochodzi z sieci centrum danych. Te dane usuwamy po 13 miesiącach.",
+          "Raporty o błędach: gdy coś się zepsuje na stronie, wysyła nam ona komunikat o błędzie, stronę i grę, wersję serwisu i krótki opis urządzenia (na przykład \"iOS, Safari, telefon\"), żebyśmy mogli to naprawić. Nie ma w nich nic, co Cię identyfikuje, a raporty usuwamy po 30 dniach.",
           "Zapisy bezpieczeństwa: żeby uniemożliwić zgadywanie haseł lub zalewanie serwisu zapytaniami, krótko zapisujemy adres IP użyty przy próbach logowania, rejestracji i tworzenia konta gościa. Te zapisy są usuwane po 24 godzinach.",
         ],
       },
