@@ -28,6 +28,7 @@ import {
   wonBy,
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
+import { indexNow } from "../../server/indexnow";
 import { sendDueReminders } from "../../server/push";
 import { PLUGINS } from "./plugins";
 import type { LivePlugin, RacePlugin, TableCtx, TurnPlugin } from "./plugins/types";
@@ -952,6 +953,8 @@ export default {
           .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('push_last', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
           .bind(JSON.stringify({ at, sent, gone, failed, subscribers }), at)
           .run();
+        // new pages after a release → IndexNow (server/indexnow.ts); a no-op when the sitemap hasn't changed
+        await indexNow(db).catch((e) => console.error("indexnow", e));
       })(),
     );
   },

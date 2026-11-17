@@ -650,6 +650,12 @@ Decided with Shoaib before chat exists, so moderation works from day one without
   short-lived (frequentplay-style hourly deletion is fine). Word filter + report button + mute/ban in admin.
 - Privacy page and terms get a chat section (all 10 locales) when chat ships.
 
+## IndexNow (17 Nov 2026)
+No GitHub Actions any more (Shoaib's account ran out of its 3,000 monthly Actions minutes: the old `indexnow.yml` polled for every
+deploy, ~7 min a push). The tables Worker's cron (every 15 min) calls `indexNow` (`server/indexnow.ts`): a HEAD on the live sitemap,
+nothing more when its ETag is unchanged, else submits the URLs not yet in D1 `indexnow_seen` (the first run only records them).
+Last run in D1 `settings` key `indexnow_last`. Don't add GitHub workflows without asking Shoaib.
+
 ## Health (17 Nov 2026)
 `src/lib/errorLog.ts` (started by `ErrorLogger` in SiteShell, gamelake.com only) reports uncaught errors, failed
 promises and failed file loads to POST `/api/err` (≤8 per load, 20 with detailed logging) → `server/health.ts`
