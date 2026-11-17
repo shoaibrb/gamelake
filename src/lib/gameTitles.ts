@@ -632,6 +632,13 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "友だちとオンラインで海戦ゲーム。リンクを送って船を隠し、交代で砲撃しよう。カメのHopsとも対戦できます。スマホでもパソコンでも無料、アカウント不要。",
     },
   },
+  // ja only: Japan searches 脱出ゲーム 27K (KD 45), 脱出ゲーム 無料 2.6K (KD 7), 脱出ゲーム ブラウザ 500 (KD 0) (Ahrefs JP, 18 Nov 2026)
+  escaperoom: {
+    ja: {
+      title: "無料の脱出ゲーム：ふたりで協力するオンライン脱出",
+      description: "ブラウザで遊べる無料の脱出ゲーム。ふたりが別々の部屋に入り、相手の鍵のヒントを伝え合って脱出します。事件は3つ、ダウンロード不要。友だちを招待するか、クイックマッチで相手を探せます。",
+    },
+  },
   pool: {
     en: {
       title: "Pool Game: Play 8-Ball Pool Online Free",

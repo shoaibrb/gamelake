@@ -28,9 +28,12 @@ import {
   open as isOpen,
   ready,
   starsOf,
+  TELL,
+  TELL_MAX,
   wrongTries,
   type ErReply,
   type ErState,
+  type Msg,
 } from "./engine";
 import { erStrings, type ErStrings } from "./strings";
 import { Pano } from "./Pano";
@@ -74,6 +77,12 @@ const COMPASS_LETTERS: Partial<Record<Locale, Record<string, string>>> = {
   pl: { N: "N", E: "E", S: "S", W: "W" },
   ja: { N: "北", E: "東", S: "南", W: "西" },
 };
+/** A code-pad key as shown: dial symbols, lever arrows, compass points in the page's letters. */
+const LEVER: Record<string, string> = { U: "↑", D: "↓" };
+const tokenOf = (k: string, loc: Locale) => SYM[k] ?? LEVER[k] ?? COMPASS_LETTERS[loc]?.[k] ?? k;
+/** A chat line as text: typed, a quick ping, or code-pad tokens. */
+const msgText = (m: Msg, pings: string[], loc: Locale) =>
+  "m" in m ? m.m : "p" in m ? pings[m.p] : m.d.map((k) => tokenOf(k, loc)).join(" ");
 type Best = Record<string, { ms: number; stars: number }>;
 const readBest = (): Best => {
   try {
@@ -147,6 +156,19 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   });
   const st = online ? (round.view?.g as ErState | undefined) : undefined;
   const me = (round.view?.you ?? 0) as 0 | 1;
+  // a quick match always opens on the first case; the one who was waiting (seat 0) moves the pair to the case they
+  // picked, once, before anything has happened in it
+  const casePicked = useRef(false);
+  useEffect(() => {
+    if (!st) {
+      casePicked.current = false;
+      return;
+    }
+    if (!st.q || me !== 0 || casePicked.current) return;
+    casePicked.current = true;
+    if (st.v === 1 && st.c !== picked && !st.f.length) table.send({ t: "live", d: { k: "new", c: picked } });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [st?.v]);
   const other = (1 - me) as 0 | 1;
   const [picked, setPicked] = useState(CASES[0].id);
   const c = st ? caseOf(st.c) : caseOf(picked);
@@ -239,7 +261,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       const m = st.chat[n - 1];
       if (m.s === other) {
         vel.sfx.tap();
-        setBubble({ t: "m" in m ? m.m : x.pings[m.p], n });
+        setBubble({ t: msgText(m, x.pings, locale), n });
       }
     }
     seenChat.current = n;
@@ -622,8 +644,10 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
           me={me}
           x={x}
           nameOf={nameOf}
-          onSay={(m) => send({ k: "say", m })}
+          onSay={st.q ? null : (m) => send({ k: "say", m })}
           onPing={(p) => send({ k: "ping", p })}
+          onTell={(d) => send({ k: "tell", d })}
+          loc={locale}
         />
       );
     if (sheet.k === "hints") {
@@ -1254,15 +1278,21 @@ function Chat({
   nameOf,
   onSay,
   onPing,
+  onTell,
+  loc,
 }: {
   st: ErState;
   me: number;
   x: ReturnType<typeof erStrings>;
   nameOf: (k: number) => string;
-  onSay: (m: string) => void;
+  /** null at a quick-match table: strangers get no free text */
+  onSay: ((m: string) => void) | null;
   onPing: (p: number) => void;
+  onTell: (d: string[]) => void;
+  loc: Locale;
 }) {
   const [text, setText] = useState("");
+  const [code, setCode] = useState<string[]>([]);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
     list.current?.scrollTo({ top: 1e6 });
@@ -1273,7 +1303,7 @@ function Chat({
       <div className={e.chatList} ref={list}>
         {st.chat.map((m, k) => (
           <p key={k} className={m.s === me ? e.mine : e.theirs}>
-            <b>{nameOf(m.s)}</b> {"m" in m ? m.m : x.pings[m.p]}
+            <b>{nameOf(m.s)}</b> {"d" in m ? <span className={e.tellLine}>{msgText(m, x.pings, loc)}</span> : msgText(m, x.pings, loc)}
           </p>
         ))}
       </div>
@@ -1289,6 +1319,41 @@ function Chat({
           </button>
         ))}
       </div>
+      <div className={e.tell} role="group" aria-label={x.tellTitle}>
+        <div className={e.tellOut} aria-live="polite">
+          <span>{code.length ? code.map((k) => tokenOf(k, loc)).join(" ") : x.tellTitle}</span>
+          {code.length > 0 && (
+            <button type="button" className={e.tellDel} aria-label={x.tellBack} onClick={() => setCode((c) => c.slice(0, -1))}>
+              ⌫
+            </button>
+          )}
+          <button
+            type="button"
+            className={e.small}
+            disabled={!code.length}
+            onClick={() => {
+              onTell(code);
+              setCode([]);
+            }}
+          >
+            {x.send}
+          </button>
+        </div>
+        <div className={e.tellKeys}>
+          {TELL.map((k) => (
+            <button
+              key={k}
+              type="button"
+              className={e.tellKey}
+              disabled={code.length >= TELL_MAX}
+              onClick={() => setCode((c) => [...c, k])}
+            >
+              {tokenOf(k, loc)}
+            </button>
+          ))}
+        </div>
+      </div>
+      {onSay ? (
       <form
         className={e.say}
         onSubmit={(ev) => {
@@ -1308,6 +1373,9 @@ function Chat({
           {x.send}
         </button>
       </form>
+      ) : (
+        <p className={e.soft}>{x.strangerNote}</p>
+      )}
     </div>
   );
 }

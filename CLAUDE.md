@@ -960,7 +960,7 @@ City Rooftops look (16 Nov 2026, Shoaib: "grab the materials for the track … s
 ## Escape room for two (17 Nov 2026)
 `src/games/escaperoom/` (id `escaperoom`, /games/online-escape-room/; es/it/pl escape-room-online, pt jogo-de-fuga, tr kacis-odasi, fr
 escape-game-en-ligne, de escape-room-spiel, nl online-escape-room, sv escape-room-spel; Ahrefs via Chrome). Two players, two rooms, online
-only (friends, invite): each sees only their own room; clues for one room sit in the other, so you talk (speaking tube = 12 quick pings),
+only (friends by invite, or strangers by quick match since 18 Nov): each sees only their own room; clues for one room sit in the other, so you talk (speaking tube = 12 quick pings),
 pass items through the hatch (`HATCH_MAX` 4) and some locks need both at once (`TOGETHER_MS` 5 s, `pull`). Shoaib approved three looks:
 Case 1 The Clockmaker's House (shipped), Case 2 The Night Sleeper, Case 3 Suite 214 (to build on the same engine: a new `CaseDef` in
 `cases.ts` + renders). `engine.ts` (state, `input`, `starsOf` by par and hints), `cases.ts` (locks digits/symbols/clock/compass/levers/item,
@@ -1011,3 +1011,11 @@ End card (18 Nov 2026, Shoaib): each case closes on its own paper (`.end_<case i
 Sleeper a railway ticket with notches and a tear line, Suite black lacquer and gold); Next case leads the row and moves both
 players to the next case in `CASES` (`{k:"new", c}`). Co-op games pass `coop` to OnlineBar ("&" between the seats, no 0–0):
 Escape Room, Heartstring, Seesaw, Duet, Draw Together.
+Quick match with strangers (18 Nov 2026, Shoaib): escaperoom is no longer `friendsOnly` (`noHops: true` instead, so Hops never sits in and
+it shows in People looking now); the files card's button is "Play online" (Quick match or Play with a friend). The table passes
+`ctx.invite` to plugins (`TableCtx.invite`); a quick-match table's state has `q: 1`, where the engine refuses free text (`say`): strangers
+talk with the pings and the code pad (`{k:"tell", d}`: tokens from `TELL` = digits, `:`, N E S W, U D, the dial symbols; ≤ `TELL_MAX` 8;
+shown via `tokenOf` with the page's compass letters). Every code in a case must be sayable with that pad. A quick match opens on Case 1,
+then the one who waited (seat 0) moves the pair to the case they picked (`casePicked`). Friends' tables keep the free-text box too.
+Japanese: gameSeo ja title on 脱出ゲーム 無料 (2.6K KD 7); guide ja `nazotoki-mondai` (謎解き 問題 2.0K KD 31, from escape-room-puzzles,
+with example puzzles + answers). Case 4 plan: project doc gamelake-escape-room-case4.

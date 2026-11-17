@@ -18,6 +18,8 @@ export type TableCtx = {
   /** The table's options (see GameMeta.options). */
   options: TableOptions;
   locale: Locale;
+  /** A private table (made by inviting someone), not a quick match with a stranger. */
+  invite?: boolean;
   /** The players' names, per seat ("Hops" for his seats). */
   names?: string[];
 };

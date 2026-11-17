@@ -1250,3 +1250,59 @@ button.slot {
 .end_suite .go {
   color: #14110a;
 }
+
+/* The code pad in the talk sheet: digits, a colon, compass points, lever arrows and the dial symbols */
+.tell {
+  display: grid;
+  gap: 8px;
+}
+.tellOut {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px 0 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 0 0 1px var(--brass2);
+}
+.tellOut > span {
+  flex: 1;
+  font: 700 20px var(--serif);
+  letter-spacing: 0.08em;
+  font-variant-numeric: lining-nums;
+  color: var(--paper);
+}
+.tellDel {
+  min-width: 40px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 18px;
+  cursor: pointer;
+}
+.tellKeys {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 6px;
+}
+.tellKey {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--paperInk);
+  font: 800 17px var(--font-sans, Figtree, sans-serif);
+  cursor: pointer;
+}
+.tellKey:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tellLine {
+  font: 700 18px var(--serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.08em;
+}

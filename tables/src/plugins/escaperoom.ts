@@ -15,11 +15,15 @@ const caseId = (v: unknown) => (typeof v === "string" && CASES.some((c) => c.id 
 export const escaperoom: LivePlugin<S> = {
   kind: "live",
   hz: 0,
-  init: (_n, _rand, _round, now, ctx) => newState(caseId(ctx?.options?.case), now),
+  init: (_n, _rand, _round, now, ctx) => {
+    const s: S = newState(caseId(ctx?.options?.case), now);
+    if (ctx && !ctx.invite) s.q = 1;
+    return s;
+  },
   input: (s, seat, d, now) => {
     const m = d as { k?: string; c?: unknown };
     if (m && m.k === "new") {
-      Object.assign(s, newState(caseId(m.c ?? s.c), now), { v: s.v + 1 });
+      Object.assign(s, newState(caseId(m.c ?? s.c), now), { v: s.v + 1, q: s.q });
       return null;
     }
     return input(s, seat, d, now);

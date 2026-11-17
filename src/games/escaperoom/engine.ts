@@ -16,7 +16,10 @@ export const CHAT_MAX = 40;
 export const SAY_MAX = 120;
 export const TOGETHER_MS = 5000;
 
-export type Msg = { s: number; t: number; m: string } | { s: number; t: number; p: number };
+/** What the code pad can send: digits, a clock's colon, compass points, lever arrows and the dial symbols. */
+export const TELL = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", "N", "E", "S", "W", "U", "D", "moon", "star", "club", "diamond", "heart", "spade"] as const;
+export const TELL_MAX = 8;
+export type Msg = { s: number; t: number; m: string } | { s: number; t: number; p: number } | { s: number; t: number; d: string[] };
 export type ErState = {
   c: string;
   /** opened locks / set flags */
@@ -39,6 +42,8 @@ export type ErState = {
   done: number;
   /** bumps on every change, so pages can tell a fresh state */
   v: number;
+  /** a quick-match table (two strangers): no free text, only pings and the code pad */
+  q?: 1;
 };
 
 export type ErIn =
@@ -48,6 +53,7 @@ export type ErIn =
   | { k: "take"; i: string }
   | { k: "say"; m: string }
   | { k: "ping"; p: number }
+  | { k: "tell"; d: string[] }
   | { k: "hint"; l: string }
   | { k: "pull" };
 
@@ -84,6 +90,18 @@ export function input(s: ErState, seat: number, d: unknown, now: number): ErRepl
   const bump = () => {
     s.v++;
   };
+  const said = (msg: Msg) => {
+    s.chat.push(msg);
+    if (s.chat.length > CHAT_MAX) s.chat.splice(0, s.chat.length - CHAT_MAX);
+    bump();
+  };
+  if (m.k === "tell" && Array.isArray(m.d)) {
+    const d = (m.d as unknown[]).slice(0, TELL_MAX).filter((x): x is string => typeof x === "string" && (TELL as readonly string[]).includes(x));
+    if (d.length) said({ s: me, t: now, d });
+    return null;
+  }
+  // strangers never get free text to each other (nothing typed is shown at a quick-match table)
+  if (m.k === "say" && s.q) return null;
   if (m.k === "say" && typeof m.m === "string") {
     const text = m.m.replace(/\s+/g, " ").trim().slice(0, SAY_MAX);
     if (!text) return null;

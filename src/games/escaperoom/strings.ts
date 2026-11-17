@@ -59,6 +59,11 @@ export type ErStrings = {
   chatTitle: string;
   chatPh: string;
   send: string;
+  /** the code pad: what its empty display says, and its delete key */
+  tellTitle: string;
+  tellBack: string;
+  /** at a quick-match table, under the code pad (no free text with strangers) */
+  strangerNote: string;
   pings: string[];
   hintsTitle: string;
   hintsNone: string;
@@ -188,7 +193,7 @@ const en: ErStrings = {
     "Tell each other what you see. Your clues open their locks.",
     "Pass things through the hatch, then open both doors together.",
   ],
-  invite: "Play with a friend",
+  invite: "Play online",
   needOnline: "Online play isn't available right now. Try again in a moment.",
   best: (t, s) => `Best: ${t} · ${"★".repeat(s)}`,
   youAreIn: "You are in",
@@ -234,6 +239,9 @@ const en: ErStrings = {
   chatTitle: "Speaking tube",
   chatPh: "Say something…",
   send: "Send",
+  tellTitle: "Tap a code to send",
+  tellBack: "Delete",
+  strangerNote: "You're playing with someone new: send codes and quick messages. Typing is only at tables with friends.",
   pings: [
     "I found a code",
     "What do you see?",
@@ -550,7 +558,7 @@ const es: ErStrings = {
     "Contaos lo que veis. Tus pistas abren sus candados.",
     "Pasad cosas por la trampilla y abrid las dos puertas a la vez.",
   ],
-  invite: "Jugar con un amigo",
+  invite: "Jugar en línea",
   needOnline:
     "El juego en línea no está disponible ahora. Inténtalo de nuevo en un momento.",
   best: (t, s) => `Mejor: ${t} · ${"★".repeat(s)}`,
@@ -597,6 +605,9 @@ const es: ErStrings = {
   chatTitle: "Tubo acústico",
   chatPh: "Di algo…",
   send: "Enviar",
+  tellTitle: "Toca un código para enviarlo",
+  tellBack: "Borrar",
+  strangerNote: "Estás jugando con alguien nuevo: envía códigos y mensajes rápidos. Solo se escribe en mesas con amigos.",
   pings: [
     "He encontrado un código",
     "¿Qué ves?",
@@ -914,7 +925,7 @@ const pt: ErStrings = {
     "Contem um ao outro o que veem. Suas pistas abrem os cadeados dele.",
     "Passem coisas pela portinhola e abram as duas portas juntos.",
   ],
-  invite: "Jogar com um amigo",
+  invite: "Jogar online",
   needOnline:
     "O jogo online não está disponível agora. Tente de novo em instantes.",
   best: (t, s) => `Melhor: ${t} · ${"★".repeat(s)}`,
@@ -963,6 +974,9 @@ const pt: ErStrings = {
   chatTitle: "Tubo de voz",
   chatPh: "Diga algo…",
   send: "Enviar",
+  tellTitle: "Toque num código para enviar",
+  tellBack: "Apagar",
+  strangerNote: "Você está jogando com alguém novo: envie códigos e mensagens rápidas. Só dá para escrever em mesas com amigos.",
   pings: [
     "Achei um código",
     "O que você vê?",
@@ -1280,7 +1294,7 @@ const tr: ErStrings = {
     "Gördüklerinizi birbirinize anlatın. Senin ipuçların onun kilitlerini açar.",
     "Kapakçıktan eşya geçirin, iki kapıyı birlikte açın.",
   ],
-  invite: "Bir arkadaşla oyna",
+  invite: "Çevrimiçi oyna",
   needOnline: "Online oyun şu an kullanılamıyor. Birazdan tekrar dene.",
   best: (t, s) => `En iyi: ${t} · ${"★".repeat(s)}`,
   youAreIn: "Odan",
@@ -1326,6 +1340,9 @@ const tr: ErStrings = {
   chatTitle: "Konuşma borusu",
   chatPh: "Bir şey söyle…",
   send: "Gönder",
+  tellTitle: "Göndermek için bir kod dokun",
+  tellBack: "Sil",
+  strangerNote: "Yeni biriyle oynuyorsun: kod ve hızlı mesaj gönder. Yazmak sadece arkadaş masalarında var.",
   pings: [
     "Bir şifre buldum",
     "Ne görüyorsun?",
@@ -1646,7 +1663,7 @@ const fr: ErStrings = {
     "Dites-vous ce que vous voyez. Tes indices ouvrent ses cadenas.",
     "Passez-vous des objets par la trappe, puis ouvrez les deux portes ensemble.",
   ],
-  invite: "Jouer avec un ami",
+  invite: "Jouer en ligne",
   needOnline:
     "Le jeu en ligne n'est pas disponible pour le moment. Réessaie dans un instant.",
   best: (t, s) => `Record : ${t} · ${"★".repeat(s)}`,
@@ -1693,6 +1710,9 @@ const fr: ErStrings = {
   chatTitle: "Tube acoustique",
   chatPh: "Dis quelque chose…",
   send: "Envoyer",
+  tellTitle: "Touche un code à envoyer",
+  tellBack: "Effacer",
+  strangerNote: "Tu joues avec quelqu'un de nouveau : envoie des codes et des messages rapides. On ne peut écrire qu'aux tables entre amis.",
   pings: [
     "J'ai trouvé un code",
     "Tu vois quoi ?",
@@ -2014,7 +2034,7 @@ const de: ErStrings = {
     "Erzählt euch, was ihr seht. Deine Hinweise öffnen seine Schlösser.",
     "Reicht Dinge durch die Klappe und öffnet beide Türen gemeinsam.",
   ],
-  invite: "Mit einem Freund spielen",
+  invite: "Online spielen",
   needOnline:
     "Online-Spiele sind gerade nicht erreichbar. Versuch es gleich noch einmal.",
   best: (t, s) => `Bestzeit: ${t} · ${"★".repeat(s)}`,
@@ -2062,6 +2082,9 @@ const de: ErStrings = {
   chatTitle: "Sprachrohr",
   chatPh: "Sag etwas…",
   send: "Senden",
+  tellTitle: "Tippe einen Code zum Senden",
+  tellBack: "Löschen",
+  strangerNote: "Du spielst mit jemand Neuem: Schick Codes und Schnellnachrichten. Schreiben geht nur an Tischen mit Freunden.",
   pings: [
     "Ich hab einen Code",
     "Was siehst du?",
@@ -2381,7 +2404,7 @@ const it: ErStrings = {
     "Raccontatevi cosa vedete. I tuoi indizi aprono i suoi lucchetti.",
     "Passatevi oggetti dallo sportello e aprite le due porte insieme.",
   ],
-  invite: "Gioca con un amico",
+  invite: "Gioca online",
   needOnline: "Il gioco online non è disponibile ora. Riprova tra un attimo.",
   best: (t, s) => `Record: ${t} · ${"★".repeat(s)}`,
   youAreIn: "La tua stanza",
@@ -2428,6 +2451,9 @@ const it: ErStrings = {
   chatTitle: "Tubo acustico",
   chatPh: "Di' qualcosa…",
   send: "Invia",
+  tellTitle: "Tocca un codice da inviare",
+  tellBack: "Cancella",
+  strangerNote: "Stai giocando con qualcuno di nuovo: invia codici e messaggi rapidi. Si scrive solo ai tavoli con gli amici.",
   pings: [
     "Ho trovato un codice",
     "Cosa vedi?",
@@ -2745,7 +2771,7 @@ const ja: ErStrings = {
     "見えているものを伝え合いましょう。あなたのヒントが相手の鍵を開けます。",
     "荷物受け渡し口でアイテムを渡し、最後は2つの扉をいっしょに開けます。",
   ],
-  invite: "友だちと遊ぶ",
+  invite: "オンラインで遊ぶ",
   needOnline:
     "現在オンラインプレイは利用できません。しばらくしてからもう一度お試しください。",
   best: (t, s) => `ベスト：${t} · ${"★".repeat(s)}`,
@@ -2792,6 +2818,9 @@ const ja: ErStrings = {
   chatTitle: "伝声管",
   chatPh: "話しかけよう…",
   send: "送信",
+  tellTitle: "コードをタップして送る",
+  tellBack: "消す",
+  strangerNote: "はじめての相手と遊んでいます。コードと簡単なメッセージを送れます。文字の入力は友だちとのテーブルだけです。",
   pings: [
     "暗証番号を見つけたよ",
     "何が見える？",
@@ -3108,7 +3137,7 @@ const pl: ErStrings = {
     "Mówcie sobie, co widzicie. Twoje wskazówki otwierają jego kłódki.",
     "Podawajcie rzeczy przez klapkę i otwórzcie obie drzwi razem.",
   ],
-  invite: "Graj z przyjacielem",
+  invite: "Graj online",
   needOnline: "Gra online jest teraz niedostępna. Spróbuj za chwilę.",
   best: (t, s) => `Rekord: ${t} · ${"★".repeat(s)}`,
   youAreIn: "Twój pokój",
@@ -3154,6 +3183,9 @@ const pl: ErStrings = {
   chatTitle: "Tuba głosowa",
   chatPh: "Powiedz coś…",
   send: "Wyślij",
+  tellTitle: "Stuknij kod, aby wysłać",
+  tellBack: "Usuń",
+  strangerNote: "Grasz z kimś nowym: wysyłaj kody i szybkie wiadomości. Pisać można tylko przy stołach ze znajomymi.",
   pings: [
     "Mam szyfr",
     "Co widzisz?",
@@ -3474,7 +3506,7 @@ const nl: ErStrings = {
     "Vertel elkaar wat je ziet. Jouw aanwijzingen openen zijn sloten.",
     "Geef dingen door het luikje en open samen beide deuren.",
   ],
-  invite: "Speel met een vriend",
+  invite: "Online spelen",
   needOnline: "Online spelen lukt nu even niet. Probeer het zo nog eens.",
   best: (t, s) => `Beste: ${t} · ${"★".repeat(s)}`,
   youAreIn: "Jouw kamer",
@@ -3521,6 +3553,9 @@ const nl: ErStrings = {
   chatTitle: "Spreekbuis",
   chatPh: "Zeg iets…",
   send: "Stuur",
+  tellTitle: "Tik een code om te sturen",
+  tellBack: "Wissen",
+  strangerNote: "Je speelt met iemand nieuws: stuur codes en snelle berichten. Typen kan alleen aan tafels met vrienden.",
   pings: [
     "Ik heb een code",
     "Wat zie jij?",
@@ -3838,7 +3873,7 @@ const sv: ErStrings = {
     "Berätta för varandra vad ni ser. Dina ledtrådar öppnar den andras lås.",
     "Skicka saker genom luckan och öppna båda dörrarna tillsammans.",
   ],
-  invite: "Spela med en vän",
+  invite: "Spela online",
   needOnline: "Onlinespel går inte just nu. Försök igen om en stund.",
   best: (t, s) => `Bästa: ${t} · ${"★".repeat(s)}`,
   youAreIn: "Ditt rum",
@@ -3884,6 +3919,9 @@ const sv: ErStrings = {
   chatTitle: "Talrör",
   chatPh: "Säg något…",
   send: "Skicka",
+  tellTitle: "Tryck på en kod att skicka",
+  tellBack: "Radera",
+  strangerNote: "Du spelar med någon ny: skicka koder och snabbmeddelanden. Skriva går bara vid bord med vänner.",
   pings: [
     "Jag hittade en kod",
     "Vad ser du?",

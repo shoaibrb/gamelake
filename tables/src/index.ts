@@ -184,7 +184,7 @@ export class Table extends DurableObject<Env> {
 
   /** What a turn game is told about the table. */
   private ctxOf(s: State): TableCtx {
-    return { bots: s.seats.map((p) => !!p?.bot), rand, host: s.host, options: s.options, locale: s.locale, names: s.seats.map((p) => p?.name ?? "Hops") };
+    return { bots: s.seats.map((p) => !!p?.bot), rand, host: s.host, options: s.options, invite: !!s.invite, locale: s.locale, names: s.seats.map((p) => p?.name ?? "Hops") };
   }
 
   private turnPlugin(s: State) {

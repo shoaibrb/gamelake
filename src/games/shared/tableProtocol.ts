@@ -223,7 +223,8 @@ export const TABLE_GAMES = {
   },
   // Two Truths and a Lie: 2 to 8 friends by invite (players write about themselves, so never with strangers)
   // Escape room for two: two people, two rooms, one shared case; invite only. The host picks the case.
-  escaperoom: { kind: "live", seats: { min: 2, max: 2 }, friendsOnly: true, options: { case: { values: ["clockmaker", "sleeper", "suite"], default: "clockmaker" } } },
+  // quick match pairs strangers too (18 Nov 2026): they talk with pings and the code pad only, never free text (engine `q`)
+  escaperoom: { kind: "live", seats: { min: 2, max: 2 }, noHops: true, options: { case: { values: ["clockmaker", "sleeper", "suite"], default: "clockmaker" } } },
   twotruths: {
     kind: "turn",
     seats: { min: 2, max: 8 },
