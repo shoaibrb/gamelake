@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
@@ -16,11 +17,12 @@ import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
 import { CASES, type LockDef, type Spot, type View } from "./cases";
 import { caseOf, hintsUsed, open as isOpen, ready, starsOf, wrongTries, type ErReply, type ErState } from "./engine";
 import { erStrings } from "./strings";
+import { Pano } from "./Pano";
 import e from "./escaperoom.module.css";
 
 /**
  * Escape room for two (online, invite only). Each player sees their own room, rendered in Blender from CC0 models
- * (public/escape/<case>/), turns between its walls and taps into close-ups. Locks open with clues from the other
+ * (public/escape/<case>/): a 360° picture of the room to look round, and close-ups to tap into. Locks open with clues from the other
  * room, so the pair talks through the speaking tube and passes things through the hatch. The table keeps the state
  * (src/games/escaperoom/engine.ts); this page draws the room, the locks and the cards.
  */
@@ -109,12 +111,15 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
 
   /* ---------------- where I am ---------------- */
   const myViews = useMemo(() => c.views.filter((v) => v.room === me), [c, me]);
-  const walls = useMemo(() => myViews.filter((v) => v.wall), [myViews]);
+  const pano = useMemo(() => myViews.find((v) => v.pano), [myViews]);
+  const home = pano;
   const [vid, setVid] = useState("");
   useEffect(() => {
-    setVid(walls[0]?.id ?? "");
-  }, [walls]);
-  const view: View | undefined = myViews.find((v) => v.id === vid) ?? walls[0];
+    setVid(home?.id ?? "");
+  }, [home]);
+  const view: View | undefined = myViews.find((v) => v.id === vid) ?? home;
+  // where you were looking in the 360° room, kept while you're in a close-up
+  const look = useMemo(() => ({ current: { yaw: home?.yaw ?? 0, pitch: -4, fov: 92 } }), [home]);
   const flags = st?.f ?? [];
   const [sheet, setSheet] = useState<Sheet>(null);
   const [held, setHeld] = useState<string | null>(null);
@@ -239,58 +244,16 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       setSheet({ k: "lock", id: l.id });
     }
   };
-  const turn = (d: 1 | -1) => {
-    if (!view?.wall) return;
-    const i = walls.findIndex((w) => w.id === view.id);
-    setVid(walls[(i + d + walls.length) % walls.length].id);
-    vel.sfx.next();
-  };
 
   /* ---------------- pieces ---------------- */
   const img = (name: string) => `/escape/${c.id}/${name}.webp`;
-  const scene = view && st && (
-    <div className={e.scene} key={view.id}>
-      <img className={e.pic} src={img(view.id)} alt={x.cases[c.id]?.rooms[me] ?? ""} draggable={false} />
-      {(() => {
-        // the last overlay whose flag is set (each one includes the ones before it)
-        const on = (view.layers ?? []).filter((L) => flags.includes(L.when));
-        const L = on[on.length - 1];
-        return L ? <img className={e.layer} src={img(L.img)} alt="" draggable={false} style={{ left: `${L.r[0]}%`, top: `${L.r[1]}%`, width: `${L.r[2]}%`, height: `${L.r[3]}%` }} /> : null;
-      })()}
-      {view.spots
-        .filter((sp) => visible(sp, flags))
-        .map((sp, k) => (
-          <button
-            key={k}
-            type="button"
-            className={`${e.spot} ${sp.lock && held && lockOf(sp.lock).kind === "item" ? e.spotHot : ""}`}
-            style={{ left: `${sp.r[0]}%`, top: `${sp.r[1]}%`, width: `${sp.r[2]}%`, height: `${sp.r[3]}%` }}
-            onClick={() => tapSpot(sp)}
-            data-spot={sp.go ?? sp.lock ?? (sp.hatch ? "hatch" : sp.exit ? "exit" : sp.note)}
-            aria-label={sp.lock ? x.lockNames[sp.lock] : sp.hatch ? x.hatch : sp.exit ? x.turnHandle : x.back}
-          >
-            <span className={e.glint} />
-          </button>
-        ))}
-      {view.wall ? (
-        <>
-          <button type="button" className={`${e.turn} ${e.turnL}`} onClick={() => turn(-1)} aria-label={x.turnLeft}>
-            ‹
-          </button>
-          <button type="button" className={`${e.turn} ${e.turnR}`} onClick={() => turn(1)} aria-label={x.turnRight}>
-            ›
-          </button>
-          <span className={e.dots} aria-hidden="true">
-            {walls.map((w) => (
-              <i key={w.id} className={w.id === view.id ? e.dotOn : ""} />
-            ))}
-          </span>
-        </>
-      ) : (
-        <button type="button" className={e.backBtn} onClick={() => setVid(view.back ?? walls[0].id)}>
-          ‹ {x.back}
-        </button>
-      )}
+  const spotKey = (sp: Spot) => sp.go ?? sp.lock ?? (sp.hatch ? "hatch" : sp.exit ? "exit" : (sp.note ?? ""));
+  const spotLabel = (sp: Spot) => (sp.lock ? x.lockNames[sp.lock] : sp.hatch ? x.hatch : sp.exit ? x.turnHandle : sp.go ? x.look : x.back) ?? "";
+  const hot = (sp: Spot) => !!(sp.lock && held && lockOf(sp.lock).kind === "item");
+  const spots = view ? view.spots.filter((sp) => visible(sp, flags)) : [];
+  const onLayers = (view?.layers ?? []).filter((L) => flags.includes(L.when));
+  const overlays = (
+    <>
       {bubble && (
         <button type="button" className={e.bubble} key={bubble.n} onClick={() => setSheet({ k: "chat" })}>
           <span className={e.av} style={{ background: SEAT_COLORS[other] }}>
@@ -304,8 +267,68 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
           {toast.t}
         </span>
       )}
-    </div>
+    </>
   );
+  const scene =
+    view && st ? (
+      view.pano ? (
+        <div className={e.scene} key={view.id}>
+          <Pano
+            className={e.pano}
+            glintClass={e.glint}
+            hotClass={e.glintHot}
+            src={img(view.id)}
+            // every state that has happened is painted in, in order (a later one may cover an earlier one)
+            layers={onLayers.map((L) => ({ img: img(L.img), r: L.r }))}
+            spots={spots.map((sp) => ({ r: sp.r, key: spotKey(sp), hot: hot(sp), label: spotLabel(sp) }))}
+            onSpot={(k, fly) => {
+              const sp = spots.find((q) => spotKey(q) === k);
+              if (!sp) return;
+              if (sp.go) {
+                unlock();
+                vel.sfx.pick();
+                fly(() => setVid(sp.go as string));
+              } else tapSpot(sp);
+            }}
+            look={look.current}
+            onLook={(l) => (look.current = l)}
+          />
+          <span className={e.dragHint} aria-hidden="true">
+            {x.dragToLook}
+          </span>
+          {overlays}
+        </div>
+      ) : (
+        <div className={e.scene} key={view.id}>
+          <img className={e.blur} src={img(view.id)} alt="" draggable={false} />
+          <Still>
+            <img className={e.pic} src={img(view.id)} alt={x.cases[c.id]?.rooms[me] ?? ""} draggable={false} />
+            {onLayers.length > 0 &&
+              (() => {
+                const L = onLayers[onLayers.length - 1];
+                return <img className={e.layer} src={img(L.img)} alt="" draggable={false} style={{ left: `${L.r[0]}%`, top: `${L.r[1]}%`, width: `${L.r[2]}%`, height: `${L.r[3]}%` }} />;
+              })()}
+            {spots.map((sp, k) => (
+              <button
+                key={k}
+                type="button"
+                className={`${e.spot} ${hot(sp) ? e.spotHot : ""}`}
+                style={{ left: `${sp.r[0]}%`, top: `${sp.r[1]}%`, width: `${sp.r[2]}%`, height: `${sp.r[3]}%` }}
+                onClick={() => tapSpot(sp)}
+                data-spot={spotKey(sp)}
+                aria-label={spotLabel(sp)}
+              >
+                <span className={e.glint} />
+              </button>
+            ))}
+          </Still>
+          <button type="button" className={e.backBtn} onClick={() => setVid(view.back ?? home?.id ?? "")}>
+            ‹ {x.back}
+          </button>
+          {overlays}
+        </div>
+      )
+    ) : null;
 
   const finalReady = !!st && c.final.needs.every((f) => flags.includes(f));
   const hatchMine = st ? st.hatch.filter((h) => h.by === other) : [];
@@ -420,6 +443,9 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
               </div>
             );
           })}
+          <button type="button" className={e.leave} onClick={leave}>
+            {x.leave}
+          </button>
         </div>
       );
     }
@@ -494,6 +520,9 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
                   if (!onlineMode(table, embedded, "online", o.online).length) return flash(x.needOnline, "no");
                   table.setProblem(null);
                   setMode("online");
+                  // the room plays full screen; ask now, while we have the click
+                  if (document.fullscreenEnabled && !document.fullscreenElement && window.matchMedia("(pointer: coarse)").matches)
+                    void document.documentElement.requestFullscreen?.({ navigationUI: "hide" }).catch(() => undefined);
                 }}
               >
                 {x.invite}
@@ -562,6 +591,22 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     </div>
   ) : null;
 
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  // while playing, the room takes the whole screen (portalled over the page); the browser's full screen is ours to toggle
+  const [isFull, setIsFull] = useState(false);
+  const [canFull, setCanFull] = useState(false);
+  useEffect(() => {
+    setCanFull(!!document.fullscreenEnabled);
+    const on = () => setIsFull(!!document.fullscreenElement);
+    on();
+    document.addEventListener("fullscreenchange", on);
+    return () => document.removeEventListener("fullscreenchange", on);
+  }, []);
+  const toggleFull = () => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+    else void document.documentElement.requestFullscreen?.({ navigationUI: "hide" }).catch(() => undefined);
+  };
   const top = st && (
     <div className={e.top}>
       <span className={e.timer}>{fmt((st.done || now) - st.t0)}</span>
@@ -575,10 +620,65 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
           <span className={e.dot} />
         </span>
       </span>
+      {canFull && (
+        <button type="button" className={e.fsBtn} onClick={toggleFull} aria-label={isFull ? x.fullOff : x.fullOn} title={isFull ? x.fullOff : x.fullOn}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path
+              d={isFull ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      )}
     </div>
   );
 
-  const playing = online && st && !st.done;
+  const playing = !!(online && st && !st.done);
+  useEffect(() => {
+    if (!playing) return;
+    const b = document.body.style;
+    const was = b.overflow;
+    b.overflow = "hidden";
+    return () => {
+      b.overflow = was;
+    };
+  }, [playing]);
+  const leave = () => {
+    if (!window.confirm(x.leaveSure)) return;
+    table.leave();
+    setMode("files");
+    setSheet(null);
+    setHeld(null);
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+  };
+  const stageEl = playing && (
+    <div className={`${e.vars} ${e.stage}`} style={vel.style as CSSProperties}>
+      {top}
+      <div className={e.stageMain}>{scene}</div>
+      <div className={e.side}>
+        {bar}
+        {finalReady && sheet?.k !== "final" && (
+          <button type="button" className={e.finalBar} onClick={() => setSheet({ k: "final" })}>
+            {x.finalTitle} · {x.turnHandle}
+          </button>
+        )}
+      </div>
+      {sheet && (
+        <div className={e.sheetWrap} onClick={() => setSheet(null)}>
+          <div className={e.sheet} onClick={(ev) => ev.stopPropagation()} role="dialog" aria-modal="true">
+            <button type="button" className={e.close} onClick={() => setSheet(null)} aria-label={x.back}>
+              ×
+            </button>
+            {sheetBody()}
+          </div>
+        </div>
+      )}
+    </div>
+  );
   return (
     <GameShell
       locale={locale}
@@ -609,34 +709,10 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       overlay={online && !st ? <OnlineOverlay table={table} locale={locale} game="escaperoom" intro={x.steps[0]} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={SEAT_COLORS} showTurn={false} /> : undefined}
     >
-      <div className={e.root} ref={stage}>
-        {playing ? (
-          <div className={e.play}>
-            {top}
-            {scene}
-            {bar}
-            {finalReady && sheet?.k !== "final" && (
-              <button type="button" className={e.finalBar} onClick={() => setSheet({ k: "final" })}>
-                {x.finalTitle} · {x.turnHandle}
-              </button>
-            )}
-          </div>
-        ) : st?.done && online ? (
-          end
-        ) : (
-          files
-        )}
-        {playing && sheet && (
-          <div className={e.sheetWrap} onClick={() => setSheet(null)}>
-            <div className={e.sheet} onClick={(ev) => ev.stopPropagation()} role="dialog" aria-modal="true">
-              <button type="button" className={e.close} onClick={() => setSheet(null)} aria-label={x.back}>
-                ×
-              </button>
-              {sheetBody()}
-            </div>
-          </div>
-        )}
+      <div className={`${e.vars} ${e.root}`} ref={stage}>
+        {playing ? <div className={e.playing} /> : st?.done && online ? end : files}
       </div>
+      {mounted && stageEl && createPortal(stageEl, document.body)}
       <Particles ref={particles} />
     </GameShell>
   );
@@ -797,6 +873,29 @@ function Chat({ st, me, x, nameOf, onSay, onPing }: { st: ErState; me: number; x
           {x.send}
         </button>
       </form>
+    </div>
+  );
+}
+
+/* ---------------- a still picture (close-ups), as big as fits, 3:4 ---------------- */
+function Still({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [sz, setSz] = useState<{ w: number; h: number } | null>(null);
+  useEffect(() => {
+    const el = box.current?.parentElement;
+    if (!el) return;
+    const fit = () => {
+      const w = Math.min(el.clientWidth, (el.clientHeight * 3) / 4);
+      setSz({ w, h: (w * 4) / 3 });
+    };
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    fit();
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={box} className={e.still} style={sz ? { width: sz.w, height: sz.h } : undefined}>
+      {children}
     </div>
   );
 }

@@ -822,3 +822,15 @@ produce.py → renders\clockmaker\final), webp in `public/escape/<case>/` + `ite
 (`/home/claude/tools/er/layers.py`), tap rects come from the camera projection. Test: `/home/claude/tools/er/net.py` (two browsers through
 wrangler dev 8788 + pages dev 8790, plays the whole case). Guides escape-room-puzzles and escape-room-tips (en + es pt tr fr de it pl, no
 nl/sv), diagram kind `escape` in CoupleDiagrams. Stop the wrangler servers before `next build` (the build gets OOM-killed otherwise).
+360° rooms and full screen (17 Nov 2026, Shoaib: "full screen with only its own exit button", "not 3d?"): each room is ONE
+equirectangular Cycles render (6144×3072, camera at the room's middle 1.5 m up, facing north-east so the seam falls in the quiet
+south-west corner; `View.pano`, `View.yaw` -45 starts on the north wall) shown by `Pano.tsx` (three.js sphere, drag/pinch/wheel/arrow
+keys, draws only when something moved, spots = rects in % of the picture: x = longitude 50 = forward, y = latitude 0 = up; a tap flies
+the camera to a close-up). State layers are pixel diffs of whole-pano renders (`/home/claude/tools/er/layers_pano.py`, each state limited
+to a box in `pano_limits.json`) and ALL set layers are painted in order. Renders and spot rects: `/home/claude/tools/er/pano.py` (run in
+Blender after the room script; light objects are hidden from the camera and the big fill/bounce lights from glossy, or the floor mirrors
+them); `gencase_pano.py` writes the views into cases.ts. Close-ups stay 3:4 stills (`Still`, as big as fits over a blurred copy). While
+playing, the game is a stage portalled to <body> (`.stage`, fixed, body scroll locked) with only its own full-screen toggle (`fsBtn`);
+Leave is in the ? sheet; on a phone the Play button asks for browser full screen. Wide/sideways screens (`min-aspect-ratio: 6/5`) put
+the room left and a side column right. The doorways open onto 5.5 m corridors and the opened doors are rebuilt as centred slabs
+hinged on the left (the scene's box() bakes positions into the mesh, so moving or scaling those objects goes wrong: rebuild them).
