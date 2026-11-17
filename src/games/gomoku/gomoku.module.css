@@ -355,7 +355,8 @@
   border-radius: 0;
 }
 :global(html.gl-full) .root {
-  padding-top: max(10px, env(safe-area-inset-top));
+  /* like every other game's full screen: a clear gap under the iPhone's clock and island, not touching them */
+  padding-top: calc(env(safe-area-inset-top) + 12px);
   padding-bottom: max(8px, env(safe-area-inset-bottom));
   padding-left: max(8px, env(safe-area-inset-left));
   padding-right: max(8px, env(safe-area-inset-right));
