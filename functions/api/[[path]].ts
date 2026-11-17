@@ -16,7 +16,7 @@ import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCo
 import { cleanEquip, flairCode } from "../../src/lib/rewards";
 import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLabel, cleanLink, deleteArt, isDay, isGameId, isSponsorId, parseImage, publicSponsors, randomId, readReportToken, readSponsors, reportToken, saveArt, serveArt, sponsorReport, writeSponsors, type Bundle, type Placement, type Sponsor } from "../../server/sponsors";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
-import { INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, insights, people, person, recordVisit } from "../../server/insights";
+import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, insights, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
@@ -182,7 +182,7 @@ const PAGES = new Set(["home", "duet", "me", "leaderboard", "cat-board", "cat-ca
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS];
+const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
 const AD_SLOTS = ["home_top", "home_mid", "game_below", "game_side", "between_games"] as const;
@@ -1257,6 +1257,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       return json(await gameInsights(db, id, range));
     }
     if (path === "insights/countries") return json(await countryList(db, range));
+    if (path === "insights/sources") return json(await sourceList(db, range));
     if (path === "insights/country") {
       const cc = (url.searchParams.get("cc") ?? "").toUpperCase();
       // the hidden country (content rule) has no page

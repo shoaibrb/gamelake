@@ -13,6 +13,9 @@
  */
 import { deviceSummary } from "./contributions";
 
+/** Columns added after the first release (each ALTER fails harmlessly once it has run). */
+export const INSIGHTS_MIGRATIONS = [`ALTER TABLE visits ADD COLUMN landing TEXT NOT NULL DEFAULT ''`];
+
 export const INSIGHTS_SCHEMA = [
   `CREATE TABLE IF NOT EXISTS visits (
     sid TEXT PRIMARY KEY,
@@ -21,7 +24,7 @@ export const INSIGHTS_SCHEMA = [
     started_at INTEGER NOT NULL, last_at INTEGER NOT NULL,
     active_s INTEGER NOT NULL DEFAULT 0, views INTEGER NOT NULL DEFAULT 0,
     country TEXT NOT NULL DEFAULT 'XX', device TEXT NOT NULL DEFAULT '', os TEXT NOT NULL DEFAULT '',
-    locale TEXT NOT NULL DEFAULT 'en', source TEXT NOT NULL DEFAULT 'direct',
+    locale TEXT NOT NULL DEFAULT 'en', source TEXT NOT NULL DEFAULT 'direct', landing TEXT NOT NULL DEFAULT '',
     human INTEGER NOT NULL DEFAULT 0, dc INTEGER NOT NULL DEFAULT 0, staff INTEGER NOT NULL DEFAULT 0
   )`,
   `CREATE INDEX IF NOT EXISTS visits_day ON visits (day)`,
@@ -72,7 +75,7 @@ export async function countFiltered(db: D1Database, kind: string) {
 }
 
 type VisitBody = {
-  sid?: string; c?: number; uid?: string; h?: number; staff?: number; src?: string; loc?: string; views?: number; act?: number;
+  sid?: string; c?: number; uid?: string; h?: number; staff?: number; src?: string; lp?: string; loc?: string; views?: number; act?: number;
   plays?: { seq: number; g: string; m: string; op: number; st: number; r: string; ag: number; act: number; at: number }[];
   acts?: { k: string; g: string }[];
 };
@@ -114,7 +117,8 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
   const uid = typeof b.uid === "string" && /^[0-9a-f-]{36}$/.test(b.uid) ? b.uid : null;
   const ua = req.headers.get("user-agent") ?? "";
   const [os, , device] = deviceSummary(ua).split(", ");
-  const src = typeof b.src === "string" ? b.src.slice(0, 70) : "direct";
+  const src = typeof b.src === "string" && /^[\w.:|+\- ]{1,120}$/.test(b.src) ? b.src : "direct";
+  const landing = typeof b.lp === "string" && /^\/[\w\-.~%/]{0,99}$/.test(b.lp) ? (b.lp.startsWith("/t/") ? "/t/" : b.lp) : "";
   const loc = typeof b.loc === "string" && /^[a-z]{2}$/.test(b.loc) ? b.loc : "en";
   const views = Math.max(0, Math.min(10000, Number(b.views) | 0));
   const act = Math.max(0, Math.min(86400, Number(b.act) | 0));
@@ -123,12 +127,12 @@ export async function recordVisit(db: D1Database, req: Request, country: string,
   const stmts: D1PreparedStatement[] = [
     db
       .prepare(
-        `INSERT INTO visits (sid, vid, uid, day, started_at, last_at, active_s, views, country, device, os, locale, source, human, dc)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `INSERT INTO visits (sid, vid, uid, day, started_at, last_at, active_s, views, country, device, os, locale, source, landing, human, dc)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(sid) DO UPDATE SET vid = COALESCE(excluded.vid, vid), uid = COALESCE(excluded.uid, uid), last_at = excluded.last_at,
            active_s = MAX(active_s, excluded.active_s), views = MAX(views, excluded.views), human = MAX(human, excluded.human), dc = MAX(dc, excluded.dc)`,
       )
-      .bind(sid, vid, uid, dayOf(t), t, t, act, views, country, device ?? "", os ?? "", loc, src, human, dc),
+      .bind(sid, vid, uid, dayOf(t), t, t, act, views, country, device ?? "", os ?? "", loc, src, landing, human, dc),
   ];
   for (const p of (Array.isArray(b.plays) ? b.plays : []).slice(0, 60)) {
     if (!isId(p?.g)) continue;
@@ -522,10 +526,10 @@ export async function person(db: D1Database, who: string) {
   const visits = (
     await db
       .prepare(
-        `SELECT sid, vid, uid, day, started_at, last_at, active_s, views, country, device, os, locale, source, human, dc FROM visits WHERE ${col} = ? ORDER BY started_at DESC LIMIT 200`,
+        `SELECT sid, vid, uid, day, started_at, last_at, active_s, views, country, device, os, locale, source, landing, human, dc FROM visits WHERE ${col} = ? ORDER BY started_at DESC LIMIT 200`,
       )
       .bind(m[2])
-      .all<{ sid: string; day: string; started_at: number; last_at: number; active_s: number; views: number; country: string; device: string; os: string; locale: string; source: string; uid: string | null }>()
+      .all<{ sid: string; day: string; started_at: number; last_at: number; active_s: number; views: number; country: string; device: string; os: string; locale: string; source: string; landing: string; uid: string | null }>()
   ).results ?? [];
   if (!visits.length) return { who, visits: [], rounds: [], acts: [], user: null };
   const sids = visits.map((v) => v.sid);
@@ -539,4 +543,40 @@ export async function person(db: D1Database, who: string) {
     ? await db.prepare("SELECT id, name, username, level, country, created_at, seen_at FROM users WHERE id = ?").bind(uid).first()
     : null;
   return { who, visits, rounds: rounds.results ?? [], acts: acts.results ?? [], user };
+}
+
+/** Every source over the period (Admin › Overview › All sources): people, players, returns, time and the pages they landed on. */
+export async function sourceList(db: D1Database, range: number) {
+  const { since, prevSince } = sinceOf(range);
+  const { all } = runner(db);
+  const [rows, played, prev, landings, total] = await Promise.all([
+    all<{ source: string; visitors: number; visits: number; back: number; active: number }>(
+      `WITH p AS (SELECT ${WHO} AS who, v.source, v.active_s FROM visits v WHERE ${REAL} AND v.day >= ?1),
+            f AS (SELECT ${WHO} AS who, COUNT(DISTINCT v.day) AS days FROM visits v WHERE ${REAL} GROUP BY who)
+       SELECT p.source, COUNT(DISTINCT p.who) AS visitors, COUNT(*) AS visits,
+              COUNT(DISTINCT CASE WHEN f.days >= 2 THEN p.who END) AS back, CAST(AVG(p.active_s) AS INTEGER) AS active
+       FROM p JOIN f ON f.who = p.who GROUP BY p.source ORDER BY visitors DESC LIMIT 300`,
+      since,
+    ),
+    all<{ source: string; n: number; rounds: number }>(`SELECT v.source, COUNT(DISTINCT ${WHO}) AS n, SUM(r.started) AS rounds ${RV} AND r.started = 1 GROUP BY v.source`, since),
+    all<{ source: string; n: number }>(`SELECT v.source, COUNT(DISTINCT ${WHO}) AS n FROM visits v WHERE ${REAL} AND v.day >= ? AND v.day < ? GROUP BY v.source`, prevSince, since),
+    all<{ source: string; landing: string; n: number }>(
+      `SELECT v.source, v.landing, COUNT(*) AS n FROM visits v WHERE ${REAL} AND v.day >= ? AND v.landing <> '' GROUP BY v.source, v.landing ORDER BY n DESC LIMIT 2000`,
+      since,
+    ),
+    all<{ n: number }>(`SELECT COUNT(DISTINCT ${WHO}) AS n FROM visits v WHERE ${REAL} AND v.day >= ?`, since),
+  ]);
+  const pl = new Map(played.map((x) => [x.source, x]));
+  const pv = new Map(prev.map((x) => [x.source, x.n]));
+  const lands = new Map<string, { path: string; n: number }[]>();
+  for (const l of landings) {
+    const list = lands.get(l.source) ?? [];
+    if (list.length < 8) list.push({ path: l.landing, n: l.n });
+    lands.set(l.source, list);
+  }
+  return {
+    range,
+    total: total[0]?.n ?? 0,
+    rows: rows.map((r) => ({ ...r, players: pl.get(r.source)?.n ?? 0, rounds: pl.get(r.source)?.rounds ?? 0, prev: pv.get(r.source) ?? 0, landings: lands.get(r.source) ?? [] })),
+  };
 }

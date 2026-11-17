@@ -1271,3 +1271,55 @@
 .days span {
   white-space: nowrap;
 }
+
+/* Sources page */
+.chanGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 32px;
+}
+.chanGrid button[aria-pressed="true"] {
+  color: var(--splash);
+}
+.chanDot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.srcSub {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.more {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.srcOpen td {
+  background: #101a29;
+  text-align: left !important;
+}
+.srcDetail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px 32px;
+  padding: 6px 0 10px;
+}
+.srcDetail h3 {
+  margin: 4px 0 6px;
+  font: 700 14px var(--font-sans);
+  color: var(--ink-muted);
+}
+.mono {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+@media print {
+  .srcOpen td {
+    background: #f6f7f9;
+  }
+}

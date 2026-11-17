@@ -5,12 +5,13 @@
  * one game (Games › a game), every country (Players and returns › Countries) and one country.
  * Data from server/insights.ts (`insights/game`, `insights/countries`, `insights/country`), real people only.
  */
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "@/lib/account";
 import { categoryNames, coverUrl, games } from "@/lib/games";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import { assess, type SiteError } from "./Health";
 import { useReport, type CsvRow } from "./Report";
+import { CHANNELS, CHANNEL_COLOR, classify, pageName, type Channel } from "./sources";
 import { Flag, Kpi, ago, change, countryName, dur, fmt, gameName, gameOf, knownCountry, n0, pct, sourceName, type N } from "./Insights";
 import s from "./insights.module.css";
 
@@ -719,6 +720,269 @@ export function GameDetail({
 }
 const ordinal = (n: number) =>
   `${n}${n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"}`;
+
+/* ---------------- every source ---------------- */
+
+type SourceRow = { source: string; visitors: number; visits: number; back: number; active: number; players: number; rounds: number; prev: number; landings: { path: string; n: number }[] };
+type SourceGroup = {
+  key: string;
+  channel: Channel;
+  name: string;
+  visitors: number;
+  visits: number;
+  players: number;
+  rounds: number;
+  back: number;
+  active: number;
+  prev: number;
+  raw: { source: string; detail: string; visitors: number }[];
+  landings: { path: string; n: number }[];
+};
+type SourceSort = "visitors" | "change" | "played" | "back" | "active";
+
+/** One row per precise source (google.com and google.co.uk are both Google; a tagged and an untagged ChatGPT link both ChatGPT). */
+function groupSources(rows: SourceRow[]): SourceGroup[] {
+  const by = new Map<string, SourceGroup>();
+  for (const r of rows) {
+    const c = classify(r.source);
+    const key = `${c.channel}|${c.name}`;
+    const g = by.get(key) ?? { key, channel: c.channel, name: c.name, visitors: 0, visits: 0, players: 0, rounds: 0, back: 0, active: 0, prev: 0, raw: [], landings: [] };
+    // time a visit: weighted by visits, so the groups' averages stay true
+    g.active = Math.round((g.active * g.visits + r.active * r.visits) / Math.max(1, g.visits + r.visits));
+    g.visitors += r.visitors;
+    g.visits += r.visits;
+    g.players += r.players;
+    g.rounds += r.rounds;
+    g.back += r.back;
+    g.prev += r.prev;
+    g.raw.push({ source: r.source, detail: c.detail, visitors: r.visitors });
+    for (const l of r.landings) {
+      const have = g.landings.find((x) => x.path === l.path);
+      if (have) have.n += l.n;
+      else g.landings.push({ ...l });
+    }
+    by.set(key, g);
+  }
+  for (const g of by.values()) g.landings.sort((a, b) => b.n - a.n);
+  return [...by.values()];
+}
+
+export function SourcesPage({ period, back }: { period: Period; back: () => void }) {
+  const [rows, setRows] = useState<SourceRow[] | null>(null);
+  const [total, setTotal] = useState(0);
+  const [err, setErr] = useState(false);
+  const [q, setQ] = useState("");
+  const [chan, setChan] = useState<Channel | "">("");
+  const [sort, setSort] = useState<SourceSort>("visitors");
+  const [open, setOpen] = useState<string | null>(null);
+  const [shown, setShown] = useState(30);
+  useEffect(() => {
+    let live = true;
+    setRows(null);
+    api<{ rows: SourceRow[]; total: number }>(`admin/insights/sources?range=${period.range}`)
+      .then((r) => live && (setRows(r.rows), setTotal(r.total), setErr(false)))
+      .catch(() => live && setErr(true));
+    return () => {
+      live = false;
+    };
+  }, [period.range]);
+  const groups = useMemo(() => groupSources(rows ?? []), [rows]);
+  const all = total || groups.reduce((a, g) => a + g.visitors, 0);
+  const byChan = CHANNELS.map((c) => ({ c, n: groups.filter((g) => g.channel === c).reduce((a, g) => a + g.visitors, 0) })).filter((x) => x.n > 0);
+  const chanN = (c: Channel) => byChan.find((x) => x.c === c)?.n ?? 0;
+  const named = groups.filter((g) => g.channel !== "Direct / apps (no link info)").length;
+  const val = (g: SourceGroup) =>
+    sort === "change" ? (change(g.visitors, g.prev) ?? -1e9) : sort === "played" ? pct(g.players, g.visitors) : sort === "back" ? pct(g.back, g.visitors) : g[sort];
+  const list = groups
+    .filter((g) => (!chan || g.channel === chan) && (!q || `${g.name} ${g.raw.map((r) => r.source).join(" ")}`.toLowerCase().includes(q.toLowerCase())))
+    .sort((a, b) => val(b) - val(a));
+  const head: [SourceSort, string][] = [
+    ["visitors", "PEOPLE"],
+    ["change", "CHANGE"],
+    ["played", "PLAYED"],
+    ["back", "CAME BACK"],
+    ["active", "TIME A VISIT"],
+  ];
+  const rep = useReport({
+    title: "How people find GameLake",
+    range: period.range,
+    file: "sources",
+    sections: [
+      { id: "kpi", label: "Key numbers" },
+      { id: "channels", label: "Channels" },
+      { id: "table", label: "All sources" },
+    ],
+    csv: () => [
+      ["Key numbers", "People", all],
+      ["Key numbers", "Named sources", named],
+      ...byChan.map((x): CsvRow => ["Channels", x.c, `${pct(x.n, all)}%`]),
+      ...list.flatMap((g): CsvRow[] => [
+        ["All sources", `${g.name} (${g.channel}) people`, g.visitors],
+        ["All sources", `${g.name} played %`, pct(g.players, g.visitors)],
+        ["All sources", `${g.name} came back %`, pct(g.back, g.visitors)],
+        ["All sources", `${g.name} time a visit (s)`, g.active],
+        ["All sources", `${g.name} top landing page`, g.landings[0] ? pageName(g.landings[0].path) : ""],
+      ]),
+    ],
+  });
+  return (
+    <div className={s.page}>
+      {rep.head}
+      {rep.sheet}
+      <DetailHead
+        crumbs={[
+          ["Overview", back],
+          ["Sources", null],
+        ]}
+        art={null}
+        title="Sources"
+        sub="Every site, app and tagged link that sent people here, and the page they landed on. Click a source for its details."
+        period={period}
+        actions={rep.button}
+      />
+      {err && <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>}
+      <section className={`${s.kpis} ${rep.sec("kpi")}`} aria-label="Key numbers">
+        <Kpi cap="Named sources" value={rows ? fmt(named) : "–"} sub="sites, apps and tagged links" />
+        <Kpi cap="Search" value={rows ? `${pct(chanN("Search"), all)}%` : "–"} sub="Google, Bing and others" />
+        <Kpi cap="AI assistants" value={rows ? `${pct(chanN("AI assistants"), all)}%` : "–"} sub="ChatGPT, Perplexity, Gemini …" />
+        <Kpi cap="No link info" value={rows ? `${pct(chanN("Direct / apps (no link info)"), all)}%` : "–"} sub="typed, bookmarks, chat apps" />
+      </section>
+
+      <section className={`${s.card} ${rep.sec("channels")}`} aria-label="Channels">
+        <h2 style={{ marginBottom: 14 }}>Channels</h2>
+        <div className={s.chanGrid}>
+          {byChan.map((x) => (
+            <Share
+              key={x.c}
+              label={
+                <button type="button" className={s.textLink} aria-pressed={chan === x.c} onClick={() => setChan(chan === x.c ? "" : x.c)}>
+                  {x.c}
+                </button>
+              }
+              value={`${pct(x.n, all)}% · ${fmt(x.n)}`}
+              share={pct(x.n, all)}
+              color={CHANNEL_COLOR[x.c]}
+            />
+          ))}
+        </div>
+        {rows && !byChan.length && <p className={s.muted13}>No visits in this period yet.</p>}
+        <p className={s.muted13} style={{ marginTop: 12 }}>
+          &quot;No link info&quot; is when the browser doesn&apos;t say where someone came from: they typed the address, used a bookmark, or tapped a link in an app
+          that hides it (WhatsApp, Telegram, Discord, email apps …). On Android the app is often named, so those show under Chat and email apps.
+        </p>
+      </section>
+
+      <div className={s.tools}>
+        <input className={s.search} type="search" value={q} onChange={(e) => (setQ(e.target.value), setShown(30))} placeholder="Find a source" aria-label="Find a source" />
+        <div className={s.chips} role="group" aria-label="Channel">
+          <button type="button" aria-pressed={!chan} onClick={() => setChan("")}>
+            All
+          </button>
+          {byChan.map((x) => (
+            <button key={x.c} type="button" aria-pressed={chan === x.c} onClick={() => setChan(x.c)}>
+              {x.c}
+            </button>
+          ))}
+        </div>
+      </div>
+      <section className={`${s.card} ${s.tableBox} ${rep.sec("table")}`} aria-label="All sources">
+        <table className={s.table}>
+          <thead>
+            <tr>
+              <th scope="col">SOURCE</th>
+              {head.map(([k, label]) => (
+                <th key={k} scope="col" aria-sort={sort === k ? "descending" : undefined}>
+                  <button type="button" onClick={() => setSort(k)}>
+                    {label}
+                    {sort === k ? " ↓" : ""}
+                  </button>
+                </th>
+              ))}
+              <th scope="col" style={{ textAlign: "left" }}>
+                LANDED ON
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {list.slice(0, shown).map((g) => {
+              const delta = change(g.visitors, g.prev);
+              const isOpen = open === g.key;
+              return (
+                <Fragment key={g.key}>
+                  <tr onClick={() => setOpen(isOpen ? null : g.key)} onKeyDown={(e) => e.key === "Enter" && setOpen(isOpen ? null : g.key)} tabIndex={0} aria-expanded={isOpen}>
+                    <td>
+                      <span className={s.country}>
+                        <i className={s.chanDot} style={{ background: CHANNEL_COLOR[g.channel] }} aria-hidden="true" />
+                        <span>
+                          <b>{g.name}</b>
+                          <small className={s.srcSub}>{g.channel}</small>
+                        </span>
+                      </span>
+                    </td>
+                    <td>{fmt(g.visitors)}</td>
+                    <td className={delta == null ? s.muted : delta >= 0 ? s.up : s.down}>{period.range === 1 || delta == null ? (g.prev ? "–" : "new") : `${delta >= 0 ? "+" : ""}${delta}%`}</td>
+                    <td className={s.muted}>{pct(g.players, g.visitors)}%</td>
+                    <td className={s.muted}>{pct(g.back, g.visitors)}%</td>
+                    <td className={s.muted}>{dur(g.active)}</td>
+                    <td className={s.muted} style={{ textAlign: "left" }}>
+                      {g.landings[0] ? pageName(g.landings[0].path) : "–"}
+                      {g.landings.length > 1 && <span className={s.more}> +{g.landings.length - 1}</span>}
+                    </td>
+                  </tr>
+                  {isOpen && (
+                    <tr className={s.srcOpen}>
+                      <td colSpan={7}>
+                        <div className={s.srcDetail}>
+                          <div>
+                            <h3>Landed on</h3>
+                            {g.landings.map((l) => (
+                              <Row key={l.path} l={<span title={l.path}>{pageName(l.path)}</span>} r={`${fmt(l.n)} ${l.n === 1 ? "visit" : "visits"}`} />
+                            ))}
+                            {!g.landings.length && <p className={s.muted13}>Not recorded for these visits (landing pages are counted from 17 Nov 2026).</p>}
+                          </div>
+                          <div>
+                            <h3>Exactly</h3>
+                            {g.raw.map((r) => (
+                              <Row key={r.source} l={<span className={s.mono}>{r.detail || r.source.replace(/^ref:|^utm:/, "")}</span>} r={`${fmt(r.visitors)} people`} />
+                            ))}
+                            <Row l="Games played" r={fmt(g.rounds)} />
+                            <Row l="Visits" r={fmt(g.visits)} />
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
+            {rows && !list.length && (
+              <tr>
+                <td colSpan={7} className={s.empty}>
+                  {q || chan ? "No source matches." : "No visits in this period yet."}
+                </td>
+              </tr>
+            )}
+            {!rows && !err && (
+              <tr>
+                <td colSpan={7} className={s.empty}>
+                  Loading…
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+        {list.length > shown && (
+          <div className={s.tableFoot}>
+            <button type="button" className={s.link} onClick={() => setShown(list.length)}>
+              Show all {list.length}
+            </button>
+          </div>
+        )}
+      </section>
+      {rep.foot}
+    </div>
+  );
+}
 
 /* ---------------- every country ---------------- */
 

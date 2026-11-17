@@ -3,7 +3,8 @@
  *
  * A visit (session) lasts as long as the tab: its id lives in sessionStorage. It records pages seen, active
  * time (tab visible and someone touched, clicked, typed or scrolled in the last minute), and every game round:
- * opened, started, finished or quit, active time, and whether it was a "play again". Shares, invites, joins,
+ * opened, started, finished or quit, active time, and whether it was a "play again"; where it came from (the linking
+ * site, the Android app that opened the link, or a link's utm tags) and the page it started on. Shares, invites, joins,
  * quick matches and rematches are counted too.
  *
  * Nothing is sent until a real person shows up (a tap, click, key, scroll or mouse move), so bots that only
@@ -32,6 +33,7 @@ let lastInput = 0;
 let dirty = false;
 let seq = 0;
 let src = "";
+let landing = "";
 let locale = "en";
 const plays: Play[] = [];
 const acts: Act[] = [];
@@ -64,15 +66,18 @@ function source(): string {
   if (q.get("app") === "android") return "app";
   if (q.get("table") || location.pathname.startsWith("/t/")) return "shared";
   const utm = q.get("utm_source");
-  if (utm) return `utm:${utm.slice(0, 40)}`;
+  // a tagged link: source, medium and campaign (some sites and assistants tag the links they show)
+  if (utm) return `utm:${[utm, q.get("utm_medium") ?? "", q.get("utm_campaign") ?? ""].map((x) => x.replace(/[^\w.\-+ ]/g, "").slice(0, 32)).join("|")}`;
   let host = "";
   try {
-    host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+    const r = document.referrer ? new URL(document.referrer) : null;
+    // Chrome on Android names the app that opened the link (android-app://com.whatsapp/)
+    host = !r ? "" : r.protocol === "android-app:" ? `android:${r.hostname}` : r.hostname.replace(/^www\./, "");
   } catch {
     host = "";
   }
   if (!host || host.endsWith("gamelake.com")) return "direct";
-  return `ref:${host.slice(0, 60)}`;
+  return `ref:${host.slice(0, 80)}`;
 }
 
 function send(final = false) {
@@ -92,6 +97,7 @@ function send(final = false) {
     uid: account(),
     h: human ? 1 : 0,
     src,
+    lp: landing,
     loc: locale,
     views,
     act: Math.round(active),
@@ -131,6 +137,9 @@ export function startVisit(loc: string) {
   staff = isIgnored();
   sid = store("s", "gl-sid") || store("s", "gl-sid", rand(8)) || rand(8);
   src = store("s", "gl-src") || store("s", "gl-src", source()) || "direct";
+  // the page the visit started on, without its query (invite codes in /t/<code> are left out)
+  const path = location.pathname.startsWith("/t/") ? "/t/" : location.pathname;
+  landing = store("s", "gl-lp") || store("s", "gl-lp", path.slice(0, 100)) || path.slice(0, 100);
   dirty = true;
   if (staff) {
     send();

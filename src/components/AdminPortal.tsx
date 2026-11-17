@@ -9,7 +9,7 @@ import { games } from "@/lib/games";
 import { setIgnored } from "@/lib/consent";
 import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
-import { CountriesPage, CountryDetail, GameDetail, isGameId } from "./admin/Detail";
+import { CountriesPage, CountryDetail, GameDetail, SourcesPage, isGameId } from "./admin/Detail";
 import { GamesInsights, InsightsOverview, PeopleInsights, PersonDrawer } from "./admin/Insights";
 import { HealthPanel } from "./admin/Health";
 import { SwitchRow } from "./admin/Controls";
@@ -91,7 +91,7 @@ const periodName = (n: number) => (n === 1 ? "Today" : `${n} days`);
 const isTab = (x: string): x is Tab => (TAB_ORDER as string[]).includes(x);
 /** Only detail pages that exist: a known game under Games, the country list or one country under Players and returns. */
 const cleanSub = (t: Tab, x: string) =>
-  t === "games" && isGameId(x) ? x : t === "people" && (x === "countries" || /^countries\/[A-Z]{2}$/.test(x)) && x !== "countries/IL" ? x : "";
+  t === "games" && isGameId(x) ? x : t === "overview" && x === "sources" ? x : t === "people" && (x === "countries" || /^countries\/[A-Z]{2}$/.test(x)) && x !== "countries/IL" ? x : "";
 const PERM_INFO: Record<string, [string, string]> = {
   overview: ["Overview", "Visitors, plays and per-game numbers"],
   players: ["Players", "Find, rename, ban and delete players"],
@@ -254,7 +254,8 @@ export function AdminPortal() {
             </>
           )}
         </header>}
-        {tab === "overview" && <InsightsOverview range={range} onGo={(t, g) => (setGamePick(g ?? null), go(t))} />}
+        {tab === "overview" && !sub && <InsightsOverview range={range} onGo={(t, g) => (setGamePick(g ?? null), go(t))} openSources={() => go("overview", "sources")} />}
+        {tab === "overview" && sub === "sources" && <SourcesPage period={{ range, setRange, options: periods }} back={() => go("overview")} />}
         {tab === "games" && !sub && <GamesInsights range={range} initial={gamePick} health={() => go("health")} open={(id) => (setGamePick(id), go("games", id))} />}
         {tab === "games" && sub && (
           <GameDetail

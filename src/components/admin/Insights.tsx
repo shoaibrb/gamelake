@@ -10,6 +10,7 @@ import { categoryNames, coverUrl, games, type Category } from "@/lib/games";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import { createPortal } from "react-dom";
 import { useReport, type CsvRow } from "./Report";
+import { CHANNELS, CHANNEL_COLOR, classify, pageName, sourceName, type Channel } from "./sources";
 import s from "./insights.module.css";
 
 export type N = number | null;
@@ -76,28 +77,7 @@ export const ago = (t: number) => {
   return `${Math.round(d / 86400)} d ago`;
 };
 
-const SEARCH: [RegExp, string][] = [
-  [/(^|\.)google\./, "Google search"],
-  [/(^|\.)bing\.com$/, "Bing"],
-  [/duckduckgo\.com$/, "DuckDuckGo"],
-  [/(^|\.)yahoo\./, "Yahoo"],
-  [/yandex\./, "Yandex"],
-  [/ecosia\.org$/, "Ecosia"],
-  [/(^|\.)pinterest\./, "Pinterest"],
-  [/(facebook|instagram|fb)\.com$|^l\.facebook|^lm\.facebook/, "Facebook and Instagram"],
-  [/(^|\.)(t\.co|x\.com|twitter\.com)$/, "X (Twitter)"],
-  [/reddit\.com$/, "Reddit"],
-  [/(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google|copilot\.microsoft)/, "AI assistants"],
-];
-export function sourceName(src: string) {
-  if (src === "direct") return "Typed or bookmarked";
-  if (src === "app") return "Android app";
-  if (src === "shared") return "Shared links and invites";
-  if (src.startsWith("utm:")) return `Campaign: ${src.slice(4)}`;
-  const host = src.replace(/^ref:/, "");
-  for (const [re, name] of SEARCH) if (re.test(host)) return name;
-  return host || "Other";
-}
+export { sourceName };
 
 function useInsights(range: number) {
   const [d, setD] = useState<InsightsData | null>(null);
@@ -182,7 +162,7 @@ export const change = (now: N | undefined, before: N | undefined) => (n0(before)
 
 /* ---------------- Overview ---------------- */
 
-export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "games" | "people" | "health", game?: string) => void }) {
+export function InsightsOverview({ range, onGo, openSources }: { range: number; onGo: (tab: "games" | "people" | "health", game?: string) => void; openSources: () => void }) {
   const { d, err } = useInsights(range);
   const [h, setH] = useState<Health | null>(null);
   useEffect(() => {
@@ -226,10 +206,14 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
     .sort((a, b) => pct(b.quit, b.started) - pct(a.quit, a.started))
     .slice(0, 2)
     .map((g) => gameName(g.game));
-  const srcTotals = new Map<string, number>();
-  for (const x of d?.sources ?? []) srcTotals.set(sourceName(x.source), (srcTotals.get(sourceName(x.source)) ?? 0) + x.n);
+  // "How people found us" by channel; the precise sources are on the Sources page
+  const srcTotals = new Map<Channel, number>();
+  for (const x of d?.sources ?? []) {
+    const c = classify(x.source).channel;
+    srcTotals.set(c, (srcTotals.get(c) ?? 0) + x.n);
+  }
   const srcAll = [...srcTotals.values()].reduce((a, b) => a + b, 0);
-  const srcRows = [...srcTotals.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const srcRows = [...srcTotals.entries()].sort((a, b) => b[1] - a[1] || CHANNELS.indexOf(a[0]) - CHANNELS.indexOf(b[0])).slice(0, 6);
 
   return (
     <div className={s.page}>
@@ -381,7 +365,12 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
           </section>
 
           <section className={`${s.card} ${s.o5} ${rep.sec("sources")}`} aria-label="How people found us">
-            <h2 style={{ marginBottom: 14 }}>How people found us</h2>
+            <div className={s.top} style={{ marginBottom: 14 }}>
+              <h2>How people found us</h2>
+              <button type="button" className={s.link} onClick={openSources}>
+                All sources
+              </button>
+            </div>
             {srcRows.map(([name, n]) => (
               <div key={name} className={s.barRow}>
                 <div>
@@ -389,7 +378,7 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
                   <span className={s.muted}>{pct(n, srcAll)}%</span>
                 </div>
                 <div className={s.bar}>
-                  <span style={{ width: `${pct(n, srcAll)}%` }} />
+                  <span style={{ width: `${pct(n, srcAll)}%`, background: CHANNEL_COLOR[name] }} />
                 </div>
               </div>
             ))}
@@ -888,7 +877,7 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
 type PersonData = {
   who: string;
   user: { id: string; name: string; username: string | null; level: number; country: string | null; created_at: number; seen_at: number } | null;
-  visits: { sid: string; day: string; started_at: number; last_at: number; active_s: number; views: number; country: string; device: string; os: string; locale: string; source: string }[];
+  visits: { sid: string; day: string; started_at: number; last_at: number; active_s: number; views: number; country: string; device: string; os: string; locale: string; source: string; landing?: string }[];
   rounds: { sid: string; seq: number; game: string; mode: string; opened: number; started: number; result: string; again: number; active_s: number; at: number }[];
   acts: { sid: string; at: number; kind: string; game: string }[];
 };
@@ -970,7 +959,8 @@ export function PersonDrawer({ who, onClose }: { who: string; onClose: () => voi
                   <div className={s.top}>
                     <strong>{new Date(v.started_at * 1000).toLocaleString("en", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</strong>
                     <span className={s.muted}>
-                      {dur(v.active_s)} active · {v.views} {v.views === 1 ? "page" : "pages"} · {sourceName(v.source)}
+                      {dur(v.active_s)} active · {v.views} {v.views === 1 ? "page" : "pages"} · from {sourceName(v.source)}
+                      {v.landing ? ` to ${pageName(v.landing)}` : ""}
                     </span>
                   </div>
                   {(rs.length > 0 || as.length > 0) && (

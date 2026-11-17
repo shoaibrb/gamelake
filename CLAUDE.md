@@ -734,6 +734,15 @@ header slot), the game, countries and country pages: title, "prepared for", a no
 points and usernames start unticked), Download PDF = the browser's print of the page on white (`.skip` / `.noReport` / print rules in
 insights.module.css) and Download CSV of the ticked sections. A new section = an entry in the page's `sections`, `rep.sec(id)` on it and
 its rows in `csv`.
+Sources (17 Nov 2026, Shoaib: "detail out the referrals with precise sources"): `visit.ts` `source()` stores `direct` (no referrer:
+typed, bookmarks and apps that hide links, labelled "Direct / apps (no link info)"), `app`, `shared`, `utm:<source>|<medium>|<campaign>`
+(ChatGPT tags its links utm_source=chatgpt.com: that is ChatGPT, not a campaign of ours), `ref:<host>` or `ref:android:<package>` (Chrome on
+Android names the app that opened the link), and the landing path (`visits.landing`, session key `gl-lp`, `/t/<code>` kept as `/t/`).
+`admin/sources.ts` turns them into a channel (Search, AI assistants, Social, Chat and email apps …) and a precise name (`classify`,
+`KNOWN` list: add sites/apps there; the catch-all Google search line stays last) and paths into game names (`pageName`). Overview's
+"How people found us" shows channels with an "All sources" link to `#overview/sources` (`SourcesPage` in Detail.tsx, API
+`insights/sources`): one row per precise source, change vs the period before, played %, came back %, time, landing pages and the exact
+hosts/tags when opened. The privacy page names the source detail and the landing page in 10 languages.
 The older counters still run: `server/analytics.ts` (`/api/event` daily totals by page/kind/locale/device/country in
 `traffic`, salted daily/monthly visitor ids in `visitor_days`/`visitor_months`, `server/visitors.ts`), used by
 `/api/popular` (the admin's "Older counts" page was removed 17 Nov 2026). No cookies, no stored IPs anywhere.
