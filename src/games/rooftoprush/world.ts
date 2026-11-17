@@ -890,6 +890,8 @@ export class World {
   private sizeH = 0;
   private sizeR = 0;
   private warmed = false;
+  /** Kept so its materials (and their compiled shaders) stay alive. */
+  warmKit: THREE.Group | null = null;
   private showPos = new THREE.Vector3();
   /** Which map's look (the course itself is the same on every map). */
   map: MapId = "day";
@@ -905,7 +907,9 @@ export class World {
     // look flat and dim: Shoaib on an iPhone 13 Pro Max, 17 Nov 2026); other phones still skip them
     const apple = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     this.maxRatio = Math.min(window.devicePixelRatio, phone ? (quality > 0 ? 2 : 1.25) : 2);
-    this.startLite = phone && quality === 0;
+    let wasSlow = false;
+    try { wasSlow = localStorage.getItem("gl-rooftop-lite") === "1"; } catch { /* storage off */ }
+    this.startLite = (phone && quality === 0) || wasSlow;
     r.setPixelRatio(this.maxRatio);
     r.shadowMap.enabled = quality > 0;
     r.shadowMap.type = phoneish() ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
@@ -989,6 +993,9 @@ export class World {
    */
   lite = false;
   private startLite = false;
+  /** Too slow even at 1×: the next race starts lite (switching mid-run recompiled every shader at once, a freeze of
+   *  seconds on phones; Shoaib, 17 Nov 2026). This run only goes down in resolution. */
+  private liteNext = false;
   goLite() {
     if (this.lite) return;
     this.lite = true;
@@ -1456,6 +1463,7 @@ export class World {
     freezeStatic(G, dyn);
     this.scene.add(G);
     this.built.set(s.i, G);
+    return G;
   }
 
   /** A smooth strip between two lines of points (roofs, walls, parapet tops), UVs along its length. */
@@ -2375,11 +2383,18 @@ export class World {
   /** Speed lines in front of the camera while boosting. */
   private speedLines: THREE.Group | null = null;
   private puffs: { m: THREE.Mesh; t: number }[] = [];
+  private dustMats: THREE.MeshLambertMaterial[] = [];
+  private ringMats: THREE.MeshBasicMaterial[] = [];
   /** A ring of air (jumps, boosts), or a soft little cloud of dust (`dust`). */
   puff(x: number, y: number, z: number, color: string, dust = false) {
+    // materials come from a pool and go back to it (never disposed): disposing the last one released its shader
+    // program, so every new puff compiled it again (a hitch each time, 17 Nov 2026)
+    const pool = dust ? this.dustMats : this.ringMats;
+    const mat = pool.pop() ?? (dust ? new THREE.MeshLambertMaterial({ transparent: true, depthWrite: false }) : new THREE.MeshBasicMaterial({ transparent: true }));
+    mat.color.set(color); mat.opacity = dust ? 0.55 : 0.9;
     const m = dust
-      ? new THREE.Mesh(this.geo.dust ?? (this.geo.dust = new THREE.IcosahedronGeometry(0.09, 1)), new THREE.MeshLambertMaterial({ color, transparent: true, opacity: 0.55, depthWrite: false }))
-      : new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.06, 6, 24), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+      ? new THREE.Mesh(this.geo.dust ?? (this.geo.dust = new THREE.IcosahedronGeometry(0.09, 1)), mat)
+      : new THREE.Mesh(this.geo.ring ?? (this.geo.ring = new THREE.TorusGeometry(0.4, 0.06, 6, 24)), mat);
     if (!dust) m.rotation.x = Math.PI / 2;
     m.position.set(x, y, z);
     this.scene.add(m);
@@ -2401,7 +2416,10 @@ export class World {
     for (let i = Math.max(0, minSec - 1); i <= Math.min(c.sections.length - 1, maxSec + 3); i++) {
       if (this.built.has(i)) continue;
       if (i > maxSec + 1 && ahead++ > 0) break;
-      this.buildSection(c.sections[i]);
+      const G = this.buildSection(c.sections[i]);
+      // a stretch built ahead of the runners: have its shaders compiled now, in the background where the browser can
+      // (it's still out of sight), rather than in the frame it first comes into view
+      if (this.warmed && G) this.renderer.compileAsync(G, this.camera, this.scene).catch(() => { /* not supported */ });
     }
     for (const [i, G] of this.built) if (i < minSec - 1) { this.scene.remove(G); G.traverse((o) => { if (o.userData.merged) (o as THREE.Mesh).geometry.dispose(); }); this.built.delete(i); this.foot.delete(i - 6); }
     // coins and boxes picked up by the player disappear
@@ -2483,7 +2501,7 @@ export class World {
     this.chunks = this.chunks.filter((c) => { if (c.t > 1.1) { this.scene.remove(c.m); return false; } return true; });
     // ring puffs (double jump)
     for (const p of this.puffs) { p.t += dt; p.m.scale.setScalar(1 + p.t * 5); p.m.position.y += dt * 0.25; (p.m.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 0.9 - p.t * 2.2) * (p.m.geometry === this.geo.dust ? 0.6 : 1); }
-    this.puffs = this.puffs.filter((p) => { if (p.t > 0.45) { this.scene.remove(p.m); (p.m.material as THREE.Material).dispose(); if (p.m.geometry !== this.geo.dust) p.m.geometry.dispose(); return false; } return true; });
+    this.puffs = this.puffs.filter((p) => { if (p.t > 0.45) { this.scene.remove(p.m); (p.m.geometry === this.geo.dust ? this.dustMats : this.ringMats).push(p.m.material as never); return false; } return true; });
     // camera behind the followed runner
     const caughtView = me.out && race.t - me.outAt < 1.9;
     const mate = me.team >= 0 ? live.find((o) => o.team === me.team) : undefined;
@@ -2648,15 +2666,26 @@ export class World {
     this.fastFor = this.frameMs < 15.5 ? this.fastFor + dt : 0;
     const pr0 = this.renderer.getPixelRatio();
     if (this.slowFor > 1 && pr0 > 1.01) { this.renderer.setPixelRatio(Math.max(1, pr0 - 0.15)); this.slowFor = 0; this.fastFor = 0; }
-    else if (this.slowFor > 1.5 && !this.lite) { this.goLite(); this.slowFor = -1; this.fastFor = 0; }
-    else if (this.slowFor > 2 && this.lite && pr0 > 0.8) { this.renderer.setPixelRatio(Math.max(0.8, pr0 - 0.1)); this.slowFor = 0; this.fastFor = 0; }
+    else if (this.slowFor > 1.5 && !this.lite && !this.liteNext) { this.liteNext = true; try { localStorage.setItem("gl-rooftop-lite", "1"); } catch { /* storage off */ } }
+    else if (this.slowFor > 2 && pr0 > 0.8) { this.renderer.setPixelRatio(Math.max(0.8, pr0 - 0.1)); this.slowFor = 0; this.fastFor = 0; }
     else if (this.fastFor > 8 && pr0 < this.maxRatio - 0.01) { this.renderer.setPixelRatio(Math.min(this.maxRatio, pr0 + 0.15)); this.fastFor = 0; }
     const pr = this.renderer.getPixelRatio();
     if (w !== this.sizeW || h !== this.sizeH || pr !== this.sizeR) { this.sizeW = w; this.sizeH = h; this.sizeR = pr; this.renderer.setSize(w, h, false); }
     this.renderer.render(this.scene, this.camera);
     // the first frames: compile every shader in the scene now (during the countdown) rather than the moment each
     // kind of object first comes into view
-    if (!this.warmed && this.built.size >= 3) { this.warmed = true; try { this.renderer.compile(this.scene, this.camera); } catch { /* not supported */ } }
+    if (!this.warmed && this.built.size >= 3) {
+      this.warmed = true;
+      // also every power-up item and both puffs, which first appear mid-run (each used to compile a new shader the
+      // moment it showed up: a freeze on phones). The kit leaves the scene but its materials stay alive, so the
+      // compiled programs are kept.
+      const kit = new THREE.Group();
+      for (const p of ["speed", "shield", "sticky", "ice", "double", "bread", "balloon"] as Power[]) kit.add(this.itemMesh(p));
+      this.puff(0, -50, 0, "#ffffff", true); this.puff(0, -50, 0, "#ffffff");
+      kit.position.y = -50; this.scene.add(kit);
+      try { this.renderer.compile(this.scene, this.camera); } catch { /* not supported */ }
+      this.scene.remove(kit); this.warmKit = kit;
+    }
   }
   /** The drawing resolution right now (device pixels per CSS pixel). */
   pixelRatio() { return this.renderer.getPixelRatio(); }
