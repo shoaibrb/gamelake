@@ -484,7 +484,14 @@ where allowed); a short wide frame on a computer keeps the `land` edge layout. A
 Start screen = opponent tiles + difficulty + cloth + Break over the real table; end screen = winner, both racks, Shots/Potted/Fouls/
 Best run, Rematch. Table skins are rewards (`TABLE_SKINS` in rewards.ts: walnut start, tournament level 6, navy level 14, `POOL_LIVE`);
 `?skin=` previews one. Stick designs will be rewards later too (no picker in the game). Cover `public/covers/pool.webp` is a render of
-the real scene (`/home/claude/tools/pool/cover/`, shots break / corner / corner2). Still to do: Ahrefs check of names and slugs (API
+the real scene with effects composited (Shoaib picked F, 17 Nov: the cue ball hitting the rack; `/home/claude/tools/pool/cover/` shot `burst` + `fx/fx.py`). Online 1v1 (17 Nov 2026, plugin `tables/src/plugins/pool.ts`, turn game, 60 s a shot): a move is one shot (exact unit vector dx/dy,
+speed, spin, called pocket, `place` for a ball in hand, `at` = the table seq it was played from; a stale `at` is ignored). The table
+plays it with the same engine (`playShot`) and sends `{m, seq, last: {seat, shot, before}}`; the shooter keeps its own roll and takes `m`
+when it stops, the other browser replays `last.shot` from `last.before`, a gap in seq jumps straight to `m`. Test: `/home/claude/tools/pool/net/sim.ts`
+(node, plugin only) and `ws.py` (two browsers on `wrangler dev` + `pages dev`, small viewport at 0.5 scale or swiftshader is too slow).
+Desktop: `fitFrame` sizes the frame to the table (no empty bands above/below). Pockets: the rail cut is 0.012 wider than the rim
+(`railTop`) because ExtrudeGeometry's bevel bulges out by bevelSize; the liner is black MeshBasic (no lit crescent).
+Still to do: Ahrefs check of names and slugs (in Chrome only, profiles Paul Ai / wojciech workspace; never the API), strategy guides.
 units ran out on launch day), strategy guides, online 1v1.
 
 ## Hopsketch (Guess the Drawing, Nov 2026)

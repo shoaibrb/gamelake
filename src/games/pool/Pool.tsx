@@ -15,11 +15,20 @@ import { fill, poolStrings } from "./strings";
 import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
+import type { EndCard } from "../shared/GameShell";
+import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { useOnlineRound } from "../shared/useOnlineRound";
+import { useEmbed } from "../shared/EmbedContext";
+import type { PoolShot } from "../../../tables/src/plugins/pool";
 import { clack, cueHit, pocketDrop, poolSound, thump, unlockAudio } from "./audio";
 import s from "./pool.module.css";
 
-type Mode = { kind: "bot"; level: Level } | { kind: "two" };
-type Phase = "menu" | "aim" | "roll" | "bot" | "over";
+type Mode = { kind: "bot"; level: Level } | { kind: "two" } | { kind: "online" };
+/** What the table sends (tables/src/plugins/pool.ts): the match, a shot counter and the last shot with the match before it. */
+type PoolView = { m: Match; seq: number; last: null | { seat: number; shot: PoolShot; before: Match } };
+type Phase = "menu" | "aim" | "roll" | "bot" | "wait" | "over";
 type Hud = {
   phase: Phase;
   turn: 0 | 1;
@@ -84,6 +93,29 @@ function fitHud(sc: { setInsets: (t: number, r: number, b: number, l: number) =>
   else sc.setInsets(74, 68, 62, 46);
 }
 
+/**
+ * A wide frame on a computer: as tall as the table needs at this width (plus the HUD), never taller, so there are no empty
+ * bands above and below the table (Shoaib, 17 Nov). Phones, full screen and our own full screen keep the CSS height.
+ */
+function fitFrame(wrap: HTMLElement | null) {
+  if (!wrap) return;
+  const w = wrap.clientWidth;
+  const free = document.documentElement.classList.contains("gl-full") || wrap.matches("[data-own-full]");
+  if (free || w < 640 || window.innerHeight < 500) {
+    wrap.style.height = "";
+    return;
+  }
+  const table = 1.774; // the table's outside, long side over short side
+  const ideal = (w - 46 - 68) / table + 74 + 62;
+  wrap.style.height = `${Math.round(Math.max(420, Math.min(window.innerHeight - 150, ideal)))}px`;
+}
+
+/** The ball in hand has been put down: remember where (an online shot carries it) and play on. */
+function dropHand(st: { m: Match; placed: null | { x: number; y: number } }) {
+  const c = st.m.balls.find((b) => b.id === 0)!;
+  st.placed = { x: c.x, y: c.y };
+  st.m = { ...st.m, inHand: null };
+}
 function remaining(m: Match): [number[], number[]] {
   const out: [number[], number[]] = [[], []];
   for (const who of [0, 1] as const) {
@@ -122,8 +154,10 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
   const [spinOpen, setSpinOpen] = useState(false);
   const [full, setFull] = useState(false);
   const [potted, setPotted] = useState<number[]>([]);
+  const tableRef = useRef<ReturnType<typeof useTable> | null>(null);
   /** a phone on its side (or any short, wide frame): the HUD moves to the edges so the table keeps its height */
   const [land, setLand] = useState(false);
+  const fitHeight = () => fitFrame(wrapRef.current);
   const turn = useRef<{ ang: number; p: { x: number; y: number }; moved: boolean } | null>(null);
   const [hud, setHud] = useState<Hud>({
     phase: "menu",
@@ -173,13 +207,30 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     games: 0,
     ff: false,
     stats: freshStats(),
+    /** online: the seat this browser holds, the table's shot counter we've played up to, the names round the table */
+    you: 0,
+    seq: -1,
+    names: ["", ""] as string[],
+    /** online: the table's match after the shot that is rolling now (taken as the truth when it stops) */
+    truth: null as Match | null,
+    /** online: the seq our shot in flight was played from (-1 = none) */
+    at: -1,
+    /** online: where the ball in hand was put before this shot (sent with it) */
+    placed: null as null | { x: number; y: number },
   });
 
   const cueBall = () => g.current.m.balls.find((b) => b.id === 0)!;
 
-  const human = useCallback(() => g.current.mode.kind === "two" || g.current.m.turn === 0, []);
+  const human = useCallback(() => {
+    const st = g.current;
+    return st.mode.kind === "two" || (st.mode.kind === "online" ? st.m.turn === st.you && st.at < 0 : st.m.turn === 0);
+  }, []);
 
-  const names = useCallback((who: 0 | 1) => (g.current.mode.kind === "two" ? fill(t.player, { n: who + 1 }) : who === 0 ? t.you : fill(t.hops, { level: t[(g.current.mode as { level: Level }).level] })), []);
+  const names = useCallback((who: 0 | 1) => {
+    const st = g.current;
+    if (st.mode.kind === "online") return who === st.you ? t.you : st.names[who] || fill(t.player, { n: who + 1 });
+    return st.mode.kind === "two" ? fill(t.player, { n: who + 1 }) : who === 0 ? t.you : fill(t.hops, { level: t[st.mode.level] });
+  }, []);
 
   const pushHud = useCallback((extra: Partial<Hud> = {}) => {
     const st = g.current;
@@ -243,7 +294,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     }
     const cue = cueBall();
     const a = aimInfo();
-    const guide = st.mode.kind === "two" ? GUIDE.two : GUIDE[st.mode.level];
+    const guide = st.mode.kind === "bot" ? GUIDE[st.mode.level] : GUIDE.two;
     const showGuide = st.phase === "aim";
     sc.setAim({
       x: cue.x,
@@ -330,6 +381,12 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       pushHud();
       if (st.m.inHand) say(st.m.inHand === "kitchen" ? t.inHandKitchen : t.inHand);
       else if (st.m.breakShot) say(t.breakTip);
+    } else if (st.mode.kind === "online") {
+      // the other player's turn: their shot arrives from the table and is replayed here
+      st.phase = "wait";
+      pushHud();
+      sceneRef.current?.setCamera("top");
+      drawAim();
     } else {
       st.phase = "bot";
       pushHud();
@@ -361,11 +418,23 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
 
   /** Fire the shot: run the physics to the end, keep frames to play back. */
   const shoot = useCallback(
-    (v: number, side: number, top: number, call: number) => {
+    (v: number, side: number, top: number, call: number, dir?: { dx: number; dy: number }) => {
       const st = g.current;
+      // the exact unit vector struck with: online it is also what the table strikes with, so both rolls match
+      const dx = dir ? dir.dx : Math.cos(st.angle);
+      const dy = dir ? dir.dy : Math.sin(st.angle);
+      if (st.mode.kind === "online" && !dir) {
+        const c0 = st.m.balls.find((b) => b.id === 0)!;
+        const place = st.m.inHand ? { x: c0.x, y: c0.y } : st.placed;
+        const shot: PoolShot = { dx, dy, v, side, top, call, at: st.seq, ...(place ? { place } : {}) };
+        tableRef.current?.send({ t: "move", m: shot });
+        st.truth = null;
+        st.at = st.seq;
+      }
+      if (!dir) st.placed = null;
       const balls = clone(st.m.balls);
       const cue = balls.find((b) => b.id === 0)!;
-      strike(cue, { dx: Math.cos(st.angle), dy: Math.sin(st.angle), v, side, top });
+      strike(cue, { dx, dy, v, side, top });
       const frames: Float32Array[] = [];
       const snap = () => {
         const f = new Float32Array(16 * 6);
@@ -393,7 +462,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       st.power = 0;
       cueHit(Math.min(1, v / MAX_SPEED));
       sceneRef.current?.hideCue();
-      if (st.view === "aim") sceneRef.current?.setCamera("watch", { x: cue.x, y: cue.y, dx: Math.cos(st.angle), dy: Math.sin(st.angle) });
+      if (st.view === "aim") sceneRef.current?.setCamera("watch", { x: cue.x, y: cue.y, dx, dy });
       pushHud({ msg: "" });
     },
     [pushHud],
@@ -404,6 +473,10 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     const o = st.outcome!;
     const before = st.m;
     st.m = apply(before, st.after, o);
+    if (st.mode.kind === "online" && st.truth) {
+      st.m = st.truth;
+      st.truth = null;
+    }
     sceneRef.current?.setBalls(st.m.balls, 0);
     // the end card's numbers
     const me = st.stats[before.turn];
@@ -515,6 +588,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       raf = requestAnimationFrame(loop);
     });
     const ro = new ResizeObserver(() => {
+      fitHeight();
       const s2 = sceneRef.current;
       if (!s2) return;
       s2.resize();
@@ -700,7 +774,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     if (was !== "pull") return;
     setHud((h) => ({ ...h, pulling: false }));
     if (st.phase === "aim" && st.power > 0.03) {
-      if (st.m.inHand) st.m = { ...st.m, inHand: null };
+      if (st.m.inHand) dropHand(st);
       shoot(speedOf(st.power), st.side, st.top, st.call);
     } else {
       st.power = 0;
@@ -754,7 +828,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     if (!powRef.current) return;
     powRef.current = null;
     if (st.phase === "aim" && st.power > 0.02) {
-      if (st.m.inHand) st.m = { ...st.m, inHand: null };
+      if (st.m.inHand) dropHand(st);
       shoot(speedOf(st.power), st.side, st.top, st.call);
     } else {
       st.power = 0;
@@ -797,7 +871,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       if (t) cancelAnimationFrame(t);
       const st = g.current;
       if (st.phase === "aim" && st.power > 0.02) {
-        if (st.m.inHand) st.m = { ...st.m, inHand: null };
+        if (st.m.inHand) dropHand(st);
         shoot(speedOf(st.power), st.side, st.top, st.call);
       }
     };
@@ -910,6 +984,121 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     }
   };
 
+  // ---- online 1v1: the table owns the match (tables/src/plugins/pool.ts) ------------------------------------------------
+  const embedded = !!useEmbed();
+  const o = onlineStrings[locale];
+  const [end, setEnd] = useState<EndCard | null>(null);
+  const table = useTable({
+    game: "pool",
+    locale,
+    onNoOpponent: () => {
+      // nobody came: Hops plays (the table seats him), nothing to do here
+    },
+  });
+  tableRef.current = table;
+  const online = mode.kind === "online";
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "pool",
+    active: online,
+    profile,
+    setProfile: (p) => setProfile(p),
+    setEnd,
+    say: (md, text) => {
+      setMood(md);
+      setQuip(text);
+    },
+  });
+  const tv = online ? round.view : null;
+  const gv = tv?.g as PoolView | undefined;
+  useEffect(() => {
+    const st = g.current;
+    if (!online || !tv) return;
+    st.you = tv.you;
+    st.names = [0, 1].map((i) => round.nameOf(i));
+  });
+  useEffect(() => {
+    if (!online || !gv || !tv) return;
+    const st = g.current;
+    st.you = tv.you;
+    st.names = [0, 1].map((i) => round.nameOf(i));
+    const sc = sceneRef.current;
+    if (gv.seq === 0 || gv.seq < st.seq || st.seq < 0 || gv.seq > st.seq + 1 || (gv.seq === st.seq + 1 && !gv.last)) {
+      // a new game at the table, we just sat down, or we missed a step: take the table's match as it is
+      st.m = gv.m;
+      st.seq = gv.seq;
+      st.at = -1;
+      st.placed = null;
+      st.truth = null;
+      st.stats = freshStats();
+      setEnd(null);
+      sc?.resetBalls();
+      sc?.setBalls(st.m.balls, 0);
+      pushHud({ winner: null, why: "", msg: "" });
+      startTurn();
+      return;
+    }
+    if (gv.seq === st.seq) return;
+    const last = gv.last!;
+    if (st.at >= 0 && st.at === st.seq && last.seat === st.you && last.shot.at === st.at) {
+      // our own shot came back: take the table's match when it stops rolling
+      st.seq = gv.seq;
+      st.at = -1;
+      if (st.phase === "roll") st.truth = gv.m;
+      else {
+        st.m = gv.m;
+        sc?.setBalls(st.m.balls, 0);
+        startTurn();
+      }
+      return;
+    }
+    // a shot we didn't play here (the other player's, or one the table played for a seat that ran out of time,
+    // which also voids a shot of ours still on its way): replay it from the match before it
+    st.at = -1;
+    const { shot, before } = last;
+    st.m = { ...before, balls: clone(before.balls) };
+    if (before.inHand && shot.place) {
+      const c = st.m.balls.find((b) => b.id === 0)!;
+      c.x = shot.place.x;
+      c.y = shot.place.y;
+      c.pocket = -1;
+    }
+    st.seq = gv.seq;
+    st.angle = Math.atan2(shot.dy, shot.dx);
+    sc?.setBalls(st.m.balls, 0);
+    shoot(shot.v, shot.side, shot.top, shot.call, { dx: shot.dx, dy: shot.dy });
+    st.truth = gv.m;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, gv?.seq, tv?.round]);
+  // opened from an invite link: straight to that table
+  useEffect(() => {
+    const code = new URLSearchParams(location.search).get("table");
+    if (!code) return;
+    goOnline();
+    void table.join(code.toUpperCase());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const goOnline = () => {
+    const st = g.current;
+    clearTimeout(st.botTimer);
+    st.botPlan = null;
+    st.mode = { kind: "online" };
+    st.seq = -1;
+    st.phase = "wait";
+    setMode({ kind: "online" });
+    pushHud({ phase: "wait", winner: null, why: "", msg: "" });
+  };
+  const leaveOnline = () => {
+    table.leave();
+    setEnd(null);
+    const st = g.current;
+    st.mode = { kind: "bot", level: "medium" };
+    st.phase = "menu";
+    setMode({ kind: "bot", level: "medium" });
+    pushHud({ phase: "menu" });
+  };
+
   const teach = () => {
     const st = g.current;
     if (st.phase !== "aim" || st.m.inHand) return;
@@ -963,15 +1152,26 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       quip={quip}
       profile={profile}
       onProfile={setProfile}
-      end={null}
+      end={online ? end : null}
       help={t.help}
-      lesson={lesson}
-      teach={hud.phase === "aim" && !hud.inHand ? { onClick: teach } : null}
+      lesson={online ? null : lesson}
+      teach={!online && hud.phase === "aim" && !hud.inHand ? { onClick: teach } : null}
+      overlay={
+        online && !end && (!tv || tv.status !== "playing") ? (
+          <div className={s.onlineWrap}>
+            <button type="button" className={s.back} onClick={leaveOnline} aria-label={t.changeMode}>
+              <BackIcon />
+            </button>
+            <OnlineOverlay table={table} locale={locale} game="pool" />
+          </div>
+        ) : undefined
+      }
+      below={online && tv ? <OnlineBar table={table} locale={locale} colors={["#e2b464", "#6fb7ff"]} /> : undefined}
       edge
       noCoach
       noAudio
     >
-    <div ref={wrapRef} className={`${s.wrap} ${full ? s.full : ""} ${land ? s.land : ""}`} onContextMenu={(e) => e.preventDefault()}>
+    <div ref={wrapRef} data-own-full={full || undefined} className={`${s.wrap} ${full ? s.full : ""} ${land ? s.land : ""}`} onContextMenu={(e) => e.preventDefault()}>
       <canvas ref={canvasRef} className={s.canvas} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
       {!ready && <div className={s.loading}>{t.loading}</div>}
 
@@ -1097,6 +1297,13 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
                   <span className={s.tileSub}>{t.passSub}</span>
                 </button>
               </div>
+              {table.available && !embedded && (
+                <button type="button" className={`${s.tile} ${s.tileWide} ${mode.kind === "online" ? s.tileOn : ""}`} aria-pressed={mode.kind === "online"} onClick={() => setMode({ kind: "online" })}>
+                  <span className={s.tileIcon}><GlobeIcon /></span>
+                  <span className={s.tileName}>{o.online}</span>
+                  <span className={s.tileSub}>{t.onlineSub}</span>
+                </button>
+              )}
               {mode.kind === "bot" && (
                 <div className={s.seg} role="group" aria-label={t.difficulty}>
                   {(["easy", "medium", "hard"] as Level[]).map((l) => (
@@ -1115,8 +1322,8 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
                 ))}
               </div>
             </div>
-            <button type="button" className={s.play} onClick={() => newGame(mode)}>
-              {t.break}
+            <button type="button" className={s.play} onClick={() => (mode.kind === "online" ? goOnline() : newGame(mode))}>
+              {mode.kind === "online" ? t.findGame : t.break}
             </button>
             <div className={s.lobbyTools}>
               <button type="button" className={s.ghost} onClick={() => setSound((v) => { try { localStorage.setItem("gl-sound-on", v ? "0" : "1"); } catch { /* private mode */ } return !v; })} aria-pressed={sound}>
@@ -1130,7 +1337,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         </div>
       )}
 
-      {hud.phase === "over" && hud.winner !== null && (
+      {hud.phase === "over" && hud.winner !== null && !online && (
         <div className={`${s.lobby} ${s.end}`}>
           <div className={s.lobbyIn}>
             <div className={s.endHead}>
@@ -1255,6 +1462,22 @@ function CrownIcon() {
   return (
     <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" className={s.crown}>
       <path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <svg {...svgProps} width="22" height="22">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18 M12 3c3 3.5 3 14.5 0 18 M12 3c-3 3.5-3 14.5 0 18" />
+    </svg>
+  );
+}
+function BackIcon() {
+  return (
+    <svg {...svgProps} width="20" height="20">
+      <path d="M15 5l-7 7 7 7" />
     </svg>
   );
 }

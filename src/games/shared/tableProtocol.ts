@@ -166,6 +166,8 @@ export const TABLE_GAMES = {
   okey: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 35 },
   // one round is a match to 3 points; a turn is the roll and the whole move
   backgammon: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
+  // one shot per move; the table plays it with the browsers' engine (tables/src/plugins/pool.ts)
+  pool: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
   // 2–4 people; a turn is up to three rolls and a score
   yatzy: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   // 2–4 people on the 5×5 grid; Hops' pond friends play the seats nobody sits at. A turn is one line.

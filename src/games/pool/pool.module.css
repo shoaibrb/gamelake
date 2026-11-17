@@ -4,21 +4,24 @@
   position: relative;
   width: 100%;
   /* from the window's height only: a width-based height flips the page scrollbar on and off, which re-sizes the table in a loop */
-  height: clamp(460px, 78vh, 820px);
+  height: clamp(560px, calc(100svh - 200px), 900px);
   min-height: 460px;
-  border-radius: 18px;
+  border-radius: inherit;
   overflow: hidden;
   /* the hall behind the table: deep navy, a soft pool of light and a faint woven lattice */
   background:
     radial-gradient(ellipse 62% 58% at 50% 54%, rgba(0, 0, 0, 0.55), transparent 70%),
     radial-gradient(ellipse 90% 80% at 50% 45%, #1b2b45 0%, #111c2e 55%, #0a111c 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   font-family: inherit;
   color: #eef3fb;
+}
+:global(html.gl-full) .wrap {
+  height: var(--gl-avail-h, calc(100dvh - 64px));
+  min-height: 0;
 }
 /* no text selection, Copy/Look Up bubbles or magnifier on long presses (iOS) */
 .wrap,
@@ -632,6 +635,39 @@
   height: 18px;
   border-radius: 50%;
   background: #e2b464 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1206' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.tileWide {
+  flex: 1 1 100%;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+.tileWide .tileSub {
+  margin-left: auto;
+  text-align: right;
+}
+.tiles {
+  flex-wrap: wrap;
+}
+.onlineWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+}
+.back {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  top: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(243, 212, 143, 0.28);
+  background: rgba(13, 20, 32, 0.85);
+  color: #f4eedf;
+  cursor: pointer;
 }
 .tileIcon {
   width: 40px;

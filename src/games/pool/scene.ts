@@ -497,9 +497,13 @@ export class PoolScene {
     const rx = HALF_L + RAIL_W;
     const ry = HALF_W + RAIL_W;
     const inner = toP([[-(HALF_L + CUSH_D - 0.002), -(HALF_W + CUSH_D - 0.002)], [HALF_L + CUSH_D - 0.002, -(HALF_W + CUSH_D - 0.002)], [HALF_L + CUSH_D - 0.002, HALF_W + CUSH_D - 0.002], [-(HALF_L + CUSH_D - 0.002), HALF_W + CUSH_D - 0.002]]);
-    const pocketCuts = pockets.map((p) => circle(p.x, p.y, p.r + 0.006));
+    // the rail's bevel bulges 0.012 into every hole it is cut with, so the pockets are cut that much wider: the wood then
+    // stops right at the pocket's edge instead of showing as a lit crescent inside the rim
+    const pocketCuts = pockets.map((p) => circle(p.x, p.y, p.r + 0.006 + 0.012));
     const cut = clip([inner], pocketCuts, ClipperLib.ClipType.ctUnion);
     const railPoly = clip([roundRect(rx, ry, 0.07)], cut, ClipperLib.ClipType.ctDifference);
+    // the rail top as the eye sees it (the hole at the pocket's real edge), for the rims and inlays set into it
+    const railTop = clip([roundRect(rx, ry, 0.07)], clip([inner], pockets.map((p) => circle(p.x, p.y, p.r + 0.006)), ClipperLib.ClipType.ctUnion), ClipperLib.ClipType.ctDifference);
     // four rails with mitred corners, each with the grain running along it (the veneer's grain runs up the picture)
     const railWood = (along: "x" | "y") => {
       const m = pbr("rose", 1, { roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.18, color: 0xb07a5e, envMapIntensity: 0.45 });
@@ -537,8 +541,8 @@ export class PoolScene {
     }
 
     // pockets: a leather drop lining the hole in the rail, dark down the throat
-    const leather = pbr("leather", 2, { roughness: 0.6, color: 0x24160d, clearcoat: 0.3, clearcoatRoughness: 0.4 });
-    leather.side = THREE.DoubleSide;
+    // the pocket's walls read as one dark hole inside the metal rim: near-black and matt, so no lit leather shows round the throat
+    const leather = new THREE.MeshBasicMaterial({ color: 0x050403, side: THREE.DoubleSide });
     const dark = new THREE.MeshBasicMaterial({ color: 0x030202 });
     for (const p of pockets) {
       const rr = p.r + 0.0055;
@@ -608,7 +612,7 @@ export class PoolScene {
     const capMat = new THREE.MeshPhysicalMaterial({ color: 0xd9a54c, metalness: 1, roughness: 0.3, clearcoat: 0.5 });
     for (const p of pockets) {
       const rim = clip([circle(p.x, p.y, p.r + 0.006 + 0.026)], [circle(p.x, p.y, p.r + 0.006)], ClipperLib.ClipType.ctDifference);
-      const area = clip(clip(rim, railPoly, ClipperLib.ClipType.ctIntersection), top, ClipperLib.ClipType.ctIntersection);
+      const area = clip(clip(rim, railTop, ClipperLib.ClipType.ctIntersection), top, ClipperLib.ClipType.ctIntersection);
       if (!area.length) continue;
       const geo = new THREE.ExtrudeGeometry(shapes(area), { depth: 0.002, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.0012, bevelSegments: 2, curveSegments: 32 });
       const m = new THREE.Mesh(flat(geo, RAIL_H + 0.0012), capMat);

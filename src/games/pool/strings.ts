@@ -1,12 +1,14 @@
 /** Pool's words in the ten languages. {name}, {n}, {level}, {why}, {group}, {pocket} are filled in with `fill`. */
 import type { Locale } from "@/lib/i18n";
 
-export type PoolStrings = Record<"loading" | "kicker" | "title" | "sub" | "opponent" | "vsHops" | "vsHopsSub" | "pass" | "passSub" | "difficulty" | "easy" | "medium" | "hard" | "cloth" | "clothGreen" | "clothBlue" | "clothRed" | "clothCharcoal" | "break" | "soundOn" | "soundOff" | "sound" | "fullScreen" | "exitFull" | "view3d" | "viewTop" | "spin" | "spinCentre" | "spinDone" | "spinHint" | "potted" | "power" | "pull" | "fine" | "ff" | "turnTitle" | "turnSub" | "you" | "player" | "hops" | "youWin" | "wins" | "winWhy" | "early8" | "foul8" | "wrong8" | "solids" | "stripes" | "shots" | "pottedStat" | "fouls" | "bestRun" | "rematch" | "changeMode" | "share" | "shareWin" | "shareText" | "copied" | "inHandKitchen" | "inHand" | "breakTip" | "foul" | "foulScratch" | "foulNoHit" | "foulWrong" | "foulNoRail" | "foulOff" | "youAre" | "isGroup" | "spot8" | "great" | "nice" | "turnOf" | "calling" | "pocket0" | "pocket1" | "pocket2" | "pocket3" | "pocket4" | "pocket5" | "teach" | "help", string>;
+export type PoolStrings = Record<"onlineSub" | "findGame" | "loading" | "kicker" | "title" | "sub" | "opponent" | "vsHops" | "vsHopsSub" | "pass" | "passSub" | "difficulty" | "easy" | "medium" | "hard" | "cloth" | "clothGreen" | "clothBlue" | "clothRed" | "clothCharcoal" | "break" | "soundOn" | "soundOff" | "sound" | "fullScreen" | "exitFull" | "view3d" | "viewTop" | "spin" | "spinCentre" | "spinDone" | "spinHint" | "potted" | "power" | "pull" | "fine" | "ff" | "turnTitle" | "turnSub" | "you" | "player" | "hops" | "youWin" | "wins" | "winWhy" | "early8" | "foul8" | "wrong8" | "solids" | "stripes" | "shots" | "pottedStat" | "fouls" | "bestRun" | "rematch" | "changeMode" | "share" | "shareWin" | "shareText" | "copied" | "inHandKitchen" | "inHand" | "breakTip" | "foul" | "foulScratch" | "foulNoHit" | "foulWrong" | "foulNoRail" | "foulOff" | "youAre" | "isGroup" | "spot8" | "great" | "nice" | "turnOf" | "calling" | "pocket0" | "pocket1" | "pocket2" | "pocket3" | "pocket4" | "pocket5" | "teach" | "help", string>;
 
 export const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m));
 
 export const poolStrings: Record<Locale, PoolStrings> = {
   en: {
+    onlineSub: "Quick match or invite a friend",
+    findGame: "Play online",
     loading: "Racking the balls…",
     kicker: "8-ball",
     title: "Pool",
@@ -91,6 +93,8 @@ export const poolStrings: Record<Locale, PoolStrings> = {
     help: "Drag on the table to turn the cue, fine-tune with the strip, then pull the power bar down and let go.",
   },
   es: {
+    onlineSub: "Partida rápida o invita a un amigo",
+    findGame: "Jugar online",
     loading: "Colocando las bolas…",
     kicker: "Bola 8",
     title: "Billar",
@@ -175,6 +179,8 @@ export const poolStrings: Record<Locale, PoolStrings> = {
     help: "Arrastra por la mesa para girar el taco, afina con la barra y luego tira de la barra de fuerza hacia abajo y suelta.",
   },
   pt: {
+    onlineSub: "Partida rápida ou convide um amigo",
+    findGame: "Jogar online",
     loading: "Arrumando as bolas…",
     kicker: "Bola 8",
     title: "Sinuca",
@@ -259,6 +265,8 @@ export const poolStrings: Record<Locale, PoolStrings> = {
     help: "Arraste na mesa para girar o taco, ajuste a mira na faixa, depois puxe a barra de força para baixo e solte.",
   },
   tr: {
+    onlineSub: "Hızlı maç ya da arkadaşını davet et",
+    findGame: "Çevrimiçi oyna",
     loading: "Toplar diziliyor…",
     kicker: "8 top",
     title: "Bilardo",
@@ -343,6 +351,8 @@ export const poolStrings: Record<Locale, PoolStrings> = {
     help: "Istakayı çevirmek için masada sürükle, şeritle ince ayar yap, sonra güç çubuğunu aşağı çekip bırak.",
   },
   fr: {
+    onlineSub: "Partie rapide ou invite un ami",
+    findGame: "Jouer en ligne",
     loading: "On place les billes…",
     kicker: "Américain",
     title: "Billard",
@@ -427,6 +437,8 @@ export const poolStrings: Record<Locale, PoolStrings> = {
     help: "Glisse sur la table pour orienter la queue, affine avec la bande, puis tire la jauge de puissance vers le bas et relâche.",
   },
   de: {
+    onlineSub: "Schnelles Spiel oder lade jemanden ein",
+    findGame: "Online spielen",
     loading: "Kugeln werden aufgebaut…",
     kicker: "8-Ball",
     title: "Billard",
@@ -511,6 +523,8 @@ export const poolStrings: Record<Locale, PoolStrings> = {
     help: "Zieh auf dem Tisch, um das Queue zu drehen, stell mit dem Streifen fein ein, dann zieh die Stärkeleiste nach unten und lass los.",
   },
   pl: {
+    onlineSub: "Szybka gra lub zaproś znajomego",
+    findGame: "Graj online",
     loading: "Ustawiam bile…",
     kicker: "Ósemka",
     title: "Bilard",
@@ -595,6 +609,8 @@ export const poolStrings: Record<Locale, PoolStrings> = {
     help: "Przeciągnij po stole, żeby obrócić kij, dostrój celowanie paskiem, potem pociągnij pasek siły w dół i puść.",
   },
   it: {
+    onlineSub: "Partita rapida o invita un amico",
+    findGame: "Gioca online",
     loading: "Preparo il triangolo…",
     kicker: "Palla 8",
     title: "Biliardo",
@@ -679,6 +695,8 @@ export const poolStrings: Record<Locale, PoolStrings> = {
     help: "Trascina sul tavolo per ruotare la stecca, rifinisci con la barra, poi tira giù la barra della potenza e rilascia.",
   },
   nl: {
+    onlineSub: "Snel spel of nodig iemand uit",
+    findGame: "Online spelen",
     loading: "Ballen opstellen…",
     kicker: "8-ball",
     title: "Pool",
@@ -763,6 +781,8 @@ export const poolStrings: Record<Locale, PoolStrings> = {
     help: "Sleep over de tafel om de keu te draaien, stel bij met de strook, trek dan de krachtbalk omlaag en laat los.",
   },
   sv: {
+    onlineSub: "Snabbmatch eller bjud in en vän",
+    findGame: "Spela online",
     loading: "Radar upp bollarna…",
     kicker: "Åttaboll",
     title: "Biljard",

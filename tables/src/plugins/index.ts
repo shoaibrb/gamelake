@@ -47,6 +47,7 @@ import { farkle } from "./farkle";
 import { okey } from "./okey";
 import { wordladder } from "./wordladder";
 import { backgammon } from "./backgammon";
+import { pool } from "./pool";
 import { hangman } from "./hangman";
 import { yatzy } from "./yatzy";
 import { dotsandboxes } from "./dotsandboxes";
@@ -120,6 +121,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   okey,
   wordladder,
   backgammon,
+  pool,
   hangman,
   yatzy,
   dotsandboxes,
