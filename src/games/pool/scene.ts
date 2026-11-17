@@ -621,10 +621,12 @@ export class PoolScene {
     // pockets: a clean round hole in the wood, black all the way down (no rim: Shoaib, 17 Nov)
     for (const p of TABLE.pockets) {
       const r = holeR(p);
-      const liner = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.92, TOP_RAIL_H + 0.12, 72, 1, true), new THREE.MeshBasicMaterial({ color: 0x030303, side: THREE.DoubleSide }));
-      liner.position.set(p.x, (TOP_RAIL_H - 0.12) / 2, p.y);
+      // The hole only goes down: its wall starts at the cloth's cut edge, never above the bed.
+      const hr = r - 0.006;
+      const liner = new THREE.Mesh(new THREE.CylinderGeometry(hr, hr * 0.92, 0.11, 72, 1, true), new THREE.MeshBasicMaterial({ color: 0x030303, side: THREE.DoubleSide }));
+      liner.position.set(p.x, -0.055, p.y);
       s.add(liner);
-      const floor = new THREE.Mesh(new THREE.CircleGeometry(r, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x020202 }));
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(hr, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x020202 }));
       floor.position.set(p.x, -0.11, p.y);
       s.add(floor);
     }
@@ -1372,15 +1374,58 @@ export class PoolScene {
     // the tip sits where the player's english is
     const tipSide = a.side * R * 0.9;
     const tipUp = a.top * R * 0.9;
-    this.cue.position.set(a.x - a.dx * back - a.dy * -tipSide * 0, R + tipUp, a.y - a.dy * back);
-    this.cue.position.x += -a.dy * tipSide;
-    this.cue.position.z += a.dx * tipSide;
-    this.cue.rotation.set(0, 0, 0);
-    // the cue's local +z runs from the tip to the butt: point it away from the shot, raised a little
-    this.cue.rotation.order = "YXZ";
-    this.cue.rotation.y = Math.atan2(-a.dx, -a.dy);
-    this.cue.rotation.x = -0.09;
+    // the cue lies on a line through the point it strikes, lifted enough to pass over the cushions and rail behind
+    // (like a player jacking up near a cushion); pulling back slides the tip along that line, so it never sinks into the wood
+    const px = a.x - a.dx * R - a.dy * tipSide;
+    const pz = a.y - a.dy * R + a.dx * tipSide;
+    const py = R + tipUp;
+    this.cueAt = { px, py, pz, dx: a.dx, dy: a.dy, g: back - R };
+    this.placeCue(this.mode === "top" && this.camPos.y > 1.5);
     void ang;
+  }
+
+  private cueAt: { px: number; py: number; pz: number; dx: number; dy: number; g: number } | null = null;
+  private cueFlat: boolean | null = null;
+
+  /**
+   * Lay the cue on its line. From straight above (`flat`) it stays nearly level and is drawn over the rails, the way
+   * a 2D pool game shows it; in 3D it is lifted to pass over the cushion and rail behind the ball.
+   */
+  private placeCue(flat: boolean) {
+    const c = this.cueAt;
+    if (!c) return;
+    const lift = flat ? 0.09 : this.cueLift(c.px, c.pz, -c.dx, -c.dy, c.py);
+    const k = Math.cos(lift);
+    this.cue.position.set(c.px - c.dx * c.g * k, c.py + c.g * Math.sin(lift), c.pz - c.dy * c.g * k);
+    this.cue.rotation.set(0, 0, 0);
+    // the cue's local +z runs from the tip to the butt: point it away from the shot, raised by the lift
+    this.cue.rotation.order = "YXZ";
+    this.cue.rotation.y = Math.atan2(-c.dx, -c.dy);
+    this.cue.rotation.x = -lift;
+    if (this.cueFlat !== flat) {
+      this.cueFlat = flat;
+      this.cue.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh) return;
+        m.renderOrder = flat ? 10 : 0;
+        for (const mat of Array.isArray(m.material) ? m.material : [m.material]) mat.depthTest = !flat;
+      });
+    }
+  }
+
+  /** The cue's lift so that it passes over the cushions and rail: from the tip (x, y) running back along (bx, by). */
+  private cueLift(x: number, y: number, bx: number, by: number, tipY: number): number {
+    // distance from the tip to the cushion noses along the cue
+    let d = Infinity;
+    if (bx > 1e-6) d = Math.min(d, (HALF_L - x) / bx);
+    if (bx < -1e-6) d = Math.min(d, (-HALF_L - x) / bx);
+    if (by > 1e-6) d = Math.min(d, (HALF_W - y) / by);
+    if (by < -1e-6) d = Math.min(d, (-HALF_W - y) / by);
+    d = Math.max(0.02, d);
+    // the cue's underside (radius ≈ 0.013 there) must clear the rail top with a little air
+    const need = TOP_RAIL_H + 0.006 + 0.013 - tipY;
+    const lift = Math.atan2(need, d);
+    return Math.min(0.9, Math.max(0.09, lift));
   }
 
   hideCue() {
@@ -1494,6 +1539,7 @@ export class PoolScene {
     this.lampGroup.visible = this.mode !== "top" && this.camPos.y < 0.8;
     // straight above the table the room drops away and the page's backdrop frames the table
     const bare = this.mode === "top" && this.camPos.y > 1.5;
+    if (this.cue.visible && this.cueFlat !== bare) this.placeCue(bare);
     if (this.roomGroup.visible === bare) {
       this.roomGroup.visible = !bare;
       if (this.dropShadow) this.dropShadow.visible = bare;
