@@ -8,9 +8,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/account";
 import { categoryNames, coverUrl, games, type Category } from "@/lib/games";
 import { isTableGame } from "@/games/shared/tableProtocol";
+import { createPortal } from "react-dom";
+import { useReport, type CsvRow } from "./Report";
 import s from "./insights.module.css";
 
-type N = number | null;
+export type N = number | null;
 type GameRow = { game: string; opened: N; started: N; finished: N; quit: N; left: N; again: N; active: N; q1: N; q5: N; qlong: N };
 export type InsightsData = {
   range: number;
@@ -36,28 +38,28 @@ export type InsightsData = {
 };
 type Health = { open: number; newToday: number; off: string[] };
 
-const n0 = (x: N | undefined) => Number(x ?? 0);
-const fmt = (x: N | undefined) => n0(x).toLocaleString("en");
-const pct = (a: N | undefined, b: N | undefined) => (n0(b) ? Math.round((n0(a) / n0(b)) * 100) : 0);
-const dur = (sec: N | undefined) => {
+export const n0 = (x: N | undefined) => Number(x ?? 0);
+export const fmt = (x: N | undefined) => n0(x).toLocaleString("en");
+export const pct = (a: N | undefined, b: N | undefined) => (n0(b) ? Math.round((n0(a) / n0(b)) * 100) : 0);
+export const dur = (sec: N | undefined) => {
   const t = Math.round(n0(sec));
   if (t < 60) return `${t}s`;
   const m = Math.floor(t / 60);
   if (m < 60) return `${m}m ${String(t % 60).padStart(2, "0")}s`;
   return `${Math.floor(m / 60)}h ${m % 60}m`;
 };
-const gameOf = (id: string) => games.find((g) => g.id === id);
-const gameName = (id: string) => gameOf(id)?.name.en ?? id;
+export const gameOf = (id: string) => games.find((g) => g.id === id);
+export const gameName = (id: string) => gameOf(id)?.name.en ?? id;
 let regionNames: Intl.DisplayNames | null = null;
 /** The country's flag from /flags (the same files the leaderboard uses), or a blank globe for unknown. */
-function Flag({ cc }: { cc: string }) {
-  if (!knownCountry(cc)) return <span className={s.flagNone} aria-hidden="true" />;
+export function Flag({ cc, big }: { cc: string; big?: boolean }) {
+  if (!knownCountry(cc)) return <span className={big ? `${s.flagNone} ${s.flagBig}` : s.flagNone} aria-hidden="true" />;
   // eslint-disable-next-line @next/next/no-img-element -- small static svg
-  return <img className={s.flag} src={`/flags/${cc.toLowerCase()}.svg`} alt="" width={22} height={16} loading="lazy" />;
+  return <img className={big ? `${s.flag} ${s.flagBig}` : s.flag} src={`/flags/${cc.toLowerCase()}.svg`} alt="" width={big ? 72 : 22} height={big ? 52 : 16} loading="lazy" />;
 }
 // "XX"/"T1" = no country (Tor, unknown); the hidden country (content rule) is shown as unknown too, with no flag
-const knownCountry = (cc: string) => !!cc && /^[A-Z]{2}$/.test(cc) && cc !== "XX" && cc !== "T1" && cc !== "IL";
-const countryName = (cc: string) => {
+export const knownCountry = (cc: string) => !!cc && /^[A-Z]{2}$/.test(cc) && cc !== "XX" && cc !== "T1" && cc !== "IL";
+export const countryName = (cc: string) => {
   if (!knownCountry(cc)) return "Unknown";
   try {
     regionNames ??= new Intl.DisplayNames(["en"], { type: "region" });
@@ -66,7 +68,7 @@ const countryName = (cc: string) => {
     return cc;
   }
 };
-const ago = (t: number) => {
+export const ago = (t: number) => {
   const d = Date.now() / 1000 - t;
   if (d < 90) return "just now";
   if (d < 3600) return `${Math.round(d / 60)} min ago`;
@@ -159,7 +161,7 @@ export const when = (iso: string) => {
   return `${day}, ${time}`;
 };
 
-function Kpi({ cap, value, sub, delta, phone = true, range1 = 0 }: { cap: string; value: string; sub?: string; delta?: number | null; phone?: boolean; range1?: number }) {
+export function Kpi({ cap, value, sub, delta, phone = true, range1 = 0 }: { cap: string; value: string; sub?: string; delta?: number | null; phone?: boolean; range1?: number }) {
   return (
     <div className={`${s.card} ${phone ? "" : s.notPhone}`}>
       <div className={s.cap}>{cap}</div>
@@ -176,7 +178,7 @@ function Kpi({ cap, value, sub, delta, phone = true, range1 = 0 }: { cap: string
   );
 }
 
-const change = (now: N | undefined, before: N | undefined) => (n0(before) ? Math.round(((n0(now) - n0(before)) / n0(before)) * 100) : null);
+export const change = (now: N | undefined, before: N | undefined) => (n0(before) ? Math.round(((n0(now) - n0(before)) / n0(before)) * 100) : null);
 
 /* ---------------- Overview ---------------- */
 
@@ -186,6 +188,33 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
   useEffect(() => {
     api<Health>("admin/health").then(setH).catch(() => {});
   }, []);
+  // the Export button sits in the section header, next to the period
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setSlot(document.getElementById("admin-head-actions")), []);
+  const rep = useReport({
+    title: "GameLake audience",
+    range,
+    file: "audience",
+    sections: [
+      { id: "kpi", label: "Key numbers" },
+      { id: "days", label: "Visitors and players per day" },
+      { id: "funnel", label: "From opening a game to finishing it" },
+      { id: "top", label: "Most played" },
+      { id: "sources", label: "How people found us" },
+    ],
+    csv: () => {
+      const r: CsvRow[] = [];
+      if (!d) return r;
+      const kk = d.kpi;
+      r.push(["Key numbers", "Real visitors", n0(kk.visitors)], ["Key numbers", "Real visitors, previous period", n0(d.prev.visitors)], ["Key numbers", "Played a game", n0(kk.players)], ["Key numbers", "Games played", n0(kk.rounds)], ["Key numbers", "Time playing per visit (s)", n0(kk.active)], ["Key numbers", "Came back in 7 days %", pct(d.came.back, d.came.cohort)]);
+      for (const x of d.perDay) r.push(["Visitors and players per day", `${x.d} visitors`, n0(x.visitors)], ["Visitors and players per day", `${x.d} played`, n0(x.players)]);
+      const ff = d.funnel;
+      r.push(["From opening a game to finishing it", "Opened a game", n0(ff.opened)], ["From opening a game to finishing it", "Started playing", n0(ff.started)], ["From opening a game to finishing it", "Finished", n0(ff.finished)], ["From opening a game to finishing it", "Played again", n0(ff.again)]);
+      for (const g of d.games.slice(0, 20)) r.push(["Most played", gameName(g.game), n0(g.started)]);
+      for (const [n, v] of srcTotals) r.push(["How people found us", n, `${pct(v, srcAll)}%`]);
+      return r;
+    },
+  });
 
   if (err) return <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>;
   const k = d?.kpi;
@@ -204,8 +233,11 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
 
   return (
     <div className={s.page}>
+      {slot && createPortal(rep.button, slot)}
+      {rep.head}
+      {rep.sheet}
       {d && <Filtered f={d.filtered} range={range} />}
-      <section className={s.kpis} aria-label="Key numbers">
+      <section className={`${s.kpis} ${rep.sec("kpi")}`} aria-label="Key numbers">
         <Kpi cap="Real visitors" value={d ? fmt(k?.visitors) : "–"} range1={range} delta={range > 1 && d ? change(k?.visitors, d.prev.visitors) : null} />
         <Kpi cap="Played a game" value={d ? fmt(k?.players) : "–"} sub={d ? `${pct(k?.players, k?.visitors)}% of visitors` : undefined} />
         <Kpi phone={false} cap="Games played" value={d ? fmt(k?.rounds) : "–"} sub={d && n0(k?.players) ? `${(n0(k?.rounds) / n0(k?.players)).toFixed(1)} per player` : undefined} />
@@ -219,7 +251,7 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
 
       <div className={`${s.cols} ${s.flat}`}>
         <div className={s.main}>
-          <section className={`${s.card} ${s.o3}`} aria-label="Visitors and players per day">
+          <section className={`${s.card} ${s.o3} ${rep.sec("days")}`} aria-label="Visitors and players per day">
             <div className={s.top}>
               <h2>Visitors and players per day</h2>
               <div className={s.legend}>
@@ -257,7 +289,7 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
             )}
           </section>
 
-          <section className={`${s.card} ${s.o4}`} aria-label="From opening a game to finishing it">
+          <section className={`${s.card} ${s.o4} ${rep.sec("funnel")}`} aria-label="From opening a game to finishing it">
             <h2>From opening a game to finishing it</h2>
             <p className={s.muted}>Every game page, {range === 1 ? "today" : range === 7 ? "this week" : `the last ${range} days`}.</p>
             <div className={s.funnel}>
@@ -296,14 +328,14 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
         </div>
 
         <div className={s.aside}>
-          <button type="button" className={`${s.card} ${s.o1} ${s.phoneOnly} ${s.siteUp}`} onClick={() => onGo("health")}>
+          <button type="button" className={`${s.card} ${s.o1} ${s.phoneOnly} ${s.siteUp} ${s.skip}`} onClick={() => onGo("health")}>
             <span>
               <span className={s.dot} />
               Site up
             </span>
             {h && h.newToday > 0 ? <b className={s.hot}>{h.newToday} new errors ›</b> : <span className={s.muted}>No new errors ›</span>}
           </button>
-          <section className={`${s.card} ${s.o1} ${s.notPhone}`} aria-label="Health">
+          <section className={`${s.card} ${s.o1} ${s.notPhone} ${s.skip}`} aria-label="Health">
             <div className={s.top}>
               <h2>Health</h2>
               <span style={{ fontSize: 13, fontWeight: 700, color: "#7ee2a8" }}>
@@ -328,7 +360,7 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
             </button>
           </section>
 
-          <section className={`${s.card} ${s.o2}`} aria-label="Most played">
+          <section className={`${s.card} ${s.o2} ${rep.sec("top")}`} aria-label="Most played">
             <div className={s.top}>
               <h2>Most played</h2>
               <button type="button" className={`${s.link} ${s.phoneOnly}`} onClick={() => onGo("games")}>
@@ -337,7 +369,7 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
             </div>
             {(d?.games ?? []).slice(0, 5).map((g) => (
               <div key={g.game} className={s.row}>
-                <button type="button" className={s.link} style={{ color: "var(--ink)" }} onClick={() => onGo("games", g.game)}>
+                <button type="button" className={s.textLink} onClick={() => onGo("games", g.game)}>
                   {gameName(g.game)}
                 </button>
                 <span>
@@ -348,7 +380,7 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
             {d && !d.games.length && <p className={s.muted}>Nothing yet.</p>}
           </section>
 
-          <section className={`${s.card} ${s.o5}`} aria-label="How people found us">
+          <section className={`${s.card} ${s.o5} ${rep.sec("sources")}`} aria-label="How people found us">
             <h2 style={{ marginBottom: 14 }}>How people found us</h2>
             {srcRows.map(([name, n]) => (
               <div key={name} className={s.barRow}>
@@ -365,6 +397,7 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
           </section>
         </div>
       </div>
+      {rep.foot}
     </div>
   );
 }
@@ -373,7 +406,7 @@ export function InsightsOverview({ range, onGo }: { range: number; onGo: (tab: "
 
 type SortKey = "started" | "opened" | "finished" | "quitPct" | "active" | "again" | "shares" | "name";
 
-export function GamesInsights({ range, initial, health }: { range: number; initial?: string | null; health: () => void }) {
+export function GamesInsights({ range, initial, health, open }: { range: number; initial?: string | null; health: () => void; open: (id: string) => void }) {
   const { d, err } = useInsights(range);
   const [errs, setErrs] = useState<Record<string, number>>({});
   const [errList, setErrList] = useState<Record<string, { msg: string; n: number }[]>>({});
@@ -585,7 +618,10 @@ export function GamesInsights({ range, initial, health }: { range: number; initi
               )}
             </div>
             <div className={s.actions}>
-              <a className={s.primary} href={`/games/${gameOf(pick)?.slug.en ?? ""}/`} target="_blank" rel="noopener">
+              <button type="button" className={s.primary} onClick={() => open(pick)}>
+                All details
+              </button>
+              <a className={s.outline} href={`/games/${gameOf(pick)?.slug.en ?? ""}/`} target="_blank" rel="noopener">
                 Open game page
               </a>
               <button type="button" className={s.outline} onClick={health}>
@@ -603,7 +639,7 @@ export function GamesInsights({ range, initial, health }: { range: number; initi
 
 type PersonRow = { who: string; last_at: number; first_at: number; visits: number; days: number; active: number; country: string; device: string; uid: string | null; rounds: number; name: string | null; account: boolean };
 
-export function PeopleInsights({ range, openWho }: { range: number; openWho?: string | null }) {
+export function PeopleInsights({ range, openWho, country, setCountry, openCountries, openCountry }: { range: number; openWho?: string | null; country: string; setCountry: (cc: string) => void; openCountries: () => void; openCountry: (cc: string) => void }) {
   const { d, err } = useInsights(range);
   const [q, setQ] = useState("");
   const [shown, setShown] = useState(25);
@@ -612,7 +648,7 @@ export function PeopleInsights({ range, openWho }: { range: number; openWho?: st
   useEffect(() => {
     let live = true;
     const t = setTimeout(() => {
-      api<{ rows: PersonRow[] }>(`admin/people?q=${encodeURIComponent(q)}`)
+      api<{ rows: PersonRow[] }>(`admin/people?${new URLSearchParams({ q, country })}`)
         .then((r) => live && setList(r.rows))
         .catch(() => live && setList([]));
     }, 250);
@@ -620,7 +656,7 @@ export function PeopleInsights({ range, openWho }: { range: number; openWho?: st
       live = false;
       clearTimeout(t);
     };
-  }, [q]);
+  }, [q, country]);
 
   if (err) return <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>;
   const L = d?.lengths;
@@ -746,26 +782,49 @@ export function PeopleInsights({ range, openWho }: { range: number; openWho?: st
           </div>
         </section>
         <section className={s.card} style={{ flex: "1 1 280px" }} aria-label="Countries">
-          <h2>Countries</h2>
+          <div className={s.top}>
+            <h2>Countries</h2>
+            <button type="button" className={s.link} onClick={openCountries}>
+              All countries
+            </button>
+          </div>
           {(d?.countries ?? []).slice(0, 8).map((c) => (
             <div key={c.country} className={s.row}>
               <span className={s.country}>
                 <Flag cc={c.country} />
-                {countryName(c.country)}
+                {knownCountry(c.country) ? (
+                  <button type="button" className={s.textLink} onClick={() => openCountry(c.country)}>
+                    {countryName(c.country)}
+                  </button>
+                ) : (
+                  countryName(c.country)
+                )}
               </span>
               <span className={s.ink2}>
                 {fmt(c.n)} {c.n === 1 ? "player" : "players"}
               </span>
             </div>
           ))}
-          {(d?.countries.length ?? 0) > 8 && <p className={s.muted13} style={{ margin: "10px 0 0" }}>+ {d!.countries.length - 8} more countries</p>}
+          {(d?.countries.length ?? 0) > 8 && (
+            <button type="button" className={s.link} style={{ marginTop: 10 }} onClick={openCountries}>
+              + {d!.countries.length - 8} more countries
+            </button>
+          )}
           {d && !d.countries.length && <p className={s.muted13}>No players yet in this period.</p>}
         </section>
       </div>
 
       <section className={s.card} aria-label="Players">
         <div className={s.top} style={{ marginBottom: 12 }}>
-          <h2>Players</h2>
+          <h2>
+            Players
+            {country && (
+              <button type="button" className={s.chip} onClick={() => setCountry("")} aria-label={`Showing ${countryName(country)} only. Show everyone`}>
+                <Flag cc={country} />
+                {countryName(country)} ✕
+              </button>
+            )}
+          </h2>
           <input className={s.search} type="search" value={q} onChange={(e) => (setQ(e.target.value), setShown(25))} placeholder="Find an account by name" aria-label="Find an account" />
         </div>
         <p className={s.muted} style={{ marginBottom: 12 }}>

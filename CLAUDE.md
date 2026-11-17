@@ -710,6 +710,15 @@ finish (`afterGame` → `visitFinish`), quit (left mid-round), again (a round af
 (tab visible + input in the last 60 s). Acts: share (navigator.share or copying a gamelake.com link), invite / quick /
 rematch / join (`useTable`). Admin API `insights?range=`, `people?q=`, `person?who=u:|v:|s:` (perm `overview`), UI in
 `src/components/admin/Insights.tsx`. The privacy page describes all of this in 10 locales: change it with the code.
+Detail pages (17 Nov 2026, boards 13–16 of the admin canvas): `src/components/admin/Detail.tsx` = one game (`#games/<id>`, from the Games
+side panel's "All details"), every country (`#people/countries`) and one country (`#people/countries/<CC>`); API `insights/game`,
+`insights/countries`, `insights/country` (perm `overview`, the hidden country refused), `people?country=` filters the Players list (chip).
+Sub-routes are pushed to history (`go(tab, sub)`, `cleanSub` in AdminPortal.tsx) so Back returns to the list.
+Export report (Shoaib, 17 Nov: to pitch sponsors, pick what goes in): `useReport` in `admin/Report.tsx` on Overview (button in the section
+header slot), the game, countries and country pages: title, "prepared for", a note, section checkboxes (internal ones like errors, quit
+points and usernames start unticked), Download PDF = the browser's print of the page on white (`.skip` / `.noReport` / print rules in
+insights.module.css) and Download CSV of the ticked sections. A new section = an entry in the page's `sections`, `rep.sec(id)` on it and
+its rows in `csv`.
 The older counters still run: `server/analytics.ts` (`/api/event` daily totals by page/kind/locale/device/country in
 `traffic`, salted daily/monthly visitor ids in `visitor_days`/`visitor_months`, `server/visitors.ts`), used by
 `/api/popular` (the admin's "Older counts" page was removed 17 Nov 2026). No cookies, no stored IPs anywhere.

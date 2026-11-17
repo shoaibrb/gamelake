@@ -9,6 +9,7 @@ import { games } from "@/lib/games";
 import { setIgnored } from "@/lib/consent";
 import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
+import { CountriesPage, CountryDetail, GameDetail, isGameId } from "./admin/Detail";
 import { GamesInsights, InsightsOverview, PeopleInsights, PersonDrawer } from "./admin/Insights";
 import { HealthPanel } from "./admin/Health";
 import { SwitchRow } from "./admin/Controls";
@@ -88,6 +89,9 @@ const TAB_INFO: Record<Tab, [string, string]> = {
 const PERIODS: Partial<Record<Tab, number[]>> = { overview: [1, 7, 30, 90], games: [1, 7, 30, 90], people: [7, 30, 90] };
 const periodName = (n: number) => (n === 1 ? "Today" : `${n} days`);
 const isTab = (x: string): x is Tab => (TAB_ORDER as string[]).includes(x);
+/** Only detail pages that exist: a known game under Games, the country list or one country under Players and returns. */
+const cleanSub = (t: Tab, x: string) =>
+  t === "games" && isGameId(x) ? x : t === "people" && (x === "countries" || /^countries\/[A-Z]{2}$/.test(x)) && x !== "countries/IL" ? x : "";
 const PERM_INFO: Record<string, [string, string]> = {
   overview: ["Overview", "Visitors, plays and per-game numbers"],
   players: ["Players", "Find, rename, ban and delete players"],
@@ -129,6 +133,10 @@ export function AdminPortal() {
   const [tab, setTab] = useState<Tab>("overview");
   const [openPlayer, setOpenPlayer] = useState<string | null>(null);
   const [gamePick, setGamePick] = useState<string | null>(null);
+  // a detail page under a section: "games/<id>", "people/countries", "people/countries/<CC>" (in the address after #)
+  const [sub, setSub] = useState("");
+  const [peopleCountry, setPeopleCountry] = useState("");
+  const [personWho, setPersonWho] = useState<string | null>(null);
   const [me, setMe] = useState<{ role: string; perms: string[] } | null>(null);
   const [ranges, setRanges] = useState<Partial<Record<Tab, number>>>({ overview: 7, games: 7, people: 30 });
   const [newErrors, setNewErrors] = useState(0);
@@ -145,13 +153,26 @@ export function AdminPortal() {
         // owners and staff are never counted in analytics from this browser
         setIgnored(true);
         const allowed = (t: Tab) => (r.perms ?? []).includes(TAB_PERM[t]);
-        const fromHash = location.hash.slice(1);
+        const [fromHash, ...rest] = location.hash.slice(1).split("/");
         const first = isTab(fromHash) && allowed(fromHash) ? fromHash : TAB_ORDER.find(allowed);
         if (first) setTab(first);
+        if (first === fromHash) setSub(cleanSub(first, rest.join("/")));
         setAccess("ok");
         if (allowed("health")) api<{ newToday: number }>("admin/health").then((h) => setNewErrors(h.newToday)).catch(() => {});
       })
       .catch((e) => setAccess(e instanceof ApiError && e.code === "not_admin" ? "denied" : e instanceof ApiError && e.status === 401 ? "signin" : "offline"));
+  }, []);
+
+  // Back and forward move between a section and its detail pages.
+  useEffect(() => {
+    const pop = () => {
+      const [h, ...rest] = location.hash.slice(1).split("/");
+      if (!isTab(h)) return;
+      setTab(h);
+      setSub(cleanSub(h, rest.join("/")));
+    };
+    window.addEventListener("popstate", pop);
+    return () => window.removeEventListener("popstate", pop);
   }, []);
 
   // Anyone who isn't a signed-in admin sees an ordinary "not found" page.
@@ -167,10 +188,13 @@ export function AdminPortal() {
       </main>
     );
 
-  const go = (t: Tab) => {
+  const go = (t: Tab, to = "") => {
     setTab(t);
+    setSub(to);
     setMore(false);
-    history.replaceState(null, "", `#${t}`);
+    // detail pages get their own history entry so the browser's Back returns to the list
+    if (to || sub) history.pushState(null, "", `#${t}${to ? `/${to}` : ""}`);
+    else history.replaceState(null, "", `#${t}`);
     window.scrollTo({ top: 0 });
   };
   const can = (t: Tab) => !!me?.perms.includes(TAB_PERM[t]);
@@ -205,7 +229,7 @@ export function AdminPortal() {
         ))}
       </nav>
       <main className={s.adminMain}>
-        <header className={s.sectionHead}>
+        {!sub && <header className={s.sectionHead}>
           <div>
             <h1>{TAB_INFO[tab][0]}</h1>
             <p>{TAB_INFO[tab][1]}</p>
@@ -229,10 +253,42 @@ export function AdminPortal() {
               </select>
             </>
           )}
-        </header>
+        </header>}
         {tab === "overview" && <InsightsOverview range={range} onGo={(t, g) => (setGamePick(g ?? null), go(t))} />}
-        {tab === "games" && <GamesInsights range={range} initial={gamePick} health={() => go("health")} />}
-        {tab === "people" && <PeopleInsights range={range} />}
+        {tab === "games" && !sub && <GamesInsights range={range} initial={gamePick} health={() => go("health")} open={(id) => (setGamePick(id), go("games", id))} />}
+        {tab === "games" && sub && (
+          <GameDetail
+            id={sub}
+            period={{ range, setRange, options: periods }}
+            back={() => go("games")}
+            health={() => go("health")}
+            sponsors={can("sponsors") ? () => go("sponsors") : null}
+            openCountries={() => go("people", "countries")}
+            openCountry={(cc) => go("people", `countries/${cc}`)}
+          />
+        )}
+        {tab === "people" && !sub && (
+          <PeopleInsights
+            range={range}
+            country={peopleCountry}
+            setCountry={setPeopleCountry}
+            openCountries={() => go("people", "countries")}
+            openCountry={(cc) => go("people", `countries/${cc}`)}
+          />
+        )}
+        {tab === "people" && sub === "countries" && <CountriesPage period={{ range, setRange, options: periods }} back={() => go("people")} open={(cc) => go("people", `countries/${cc}`)} />}
+        {tab === "people" && sub.startsWith("countries/") && (
+          <CountryDetail
+            cc={sub.slice(10)}
+            period={{ range, setRange, options: periods }}
+            home={() => go("people")}
+            list={() => go("people", "countries")}
+            openGame={(id) => (can("overview") ? go("games", id) : undefined)}
+            openPerson={setPersonWho}
+            openPlayers={() => (setPeopleCountry(sub.slice(10)), go("people"))}
+          />
+        )}
+        {personWho && <PersonDrawer who={personWho} onClose={() => setPersonWho(null)} />}
         {tab === "health" && <HealthPanel />}
         {tab === "players" && <Players onOpen={setOpenPlayer} />}
         {tab === "scores" && <Scores onOpen={setOpenPlayer} />}

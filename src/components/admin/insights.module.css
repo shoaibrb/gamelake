@@ -925,3 +925,349 @@
 .flagNone {
   background: #26364d;
 }
+
+/* Detail pages: one game, every country, one country (boards 13–16) */
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.crumb > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.crumb button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+}
+.crumb button:hover {
+  color: var(--ink);
+}
+.crumb b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.detailHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.detailTitle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.detailTitle h1 {
+  margin: 0;
+  font: 800 34px/38px var(--font-display);
+  letter-spacing: -0.02em;
+}
+.detailTitle p {
+  margin: 4px 0 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.detailArt {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: #26364d;
+}
+.detailTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.warnOutline {
+  border-color: #5a3424;
+  color: #ff9a6e;
+}
+.live {
+  color: #7ee2a8;
+  font-weight: 700;
+}
+.off {
+  color: #ff9a6e;
+  font-weight: 700;
+}
+.flagBig {
+  width: 72px;
+  height: 52px;
+  border-radius: 8px;
+}
+.textLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.textLink:hover {
+  color: var(--splash);
+  text-decoration: underline;
+}
+.miniCover {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #26364d;
+}
+.plain {
+  min-width: 0;
+}
+.openPill {
+  padding: 3px 9px;
+  border: 1px solid #5a3424;
+  border-radius: 9999px;
+  color: #ff9a6e;
+  font-size: 12px;
+  font-weight: 700;
+}
+.heat {
+  display: flex;
+  gap: 3px;
+}
+.heat span {
+  flex: 1;
+  height: 34px;
+  border-radius: 5px;
+}
+.heatAxis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.sortNote {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.table th button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .detailTitle h1 {
+    font-size: 26px;
+    line-height: 30px;
+  }
+  .detailArt {
+    width: 52px;
+    height: 52px;
+  }
+  .detailTools {
+    width: 100%;
+  }
+}
+
+/* Export report sheet (Report.tsx) */
+.exportSheet {
+  width: min(480px, 100%);
+}
+.field {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.field input,
+.field textarea {
+  padding: 10px 12px;
+  border: 1px solid #3a4d68;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: 400 15px var(--font-sans);
+  resize: vertical;
+}
+.pickAll {
+  display: flex;
+  gap: 14px;
+}
+.checks {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+}
+.checks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 4px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  cursor: pointer;
+}
+.checks input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: #c8f53b;
+}
+.checks small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.printHead,
+.printFoot {
+  display: none;
+}
+
+/* The report: what's ticked, on white (the admin's own print rules hide the sidebar and the header) */
+@media print {
+  .skip,
+  .noReport,
+  .crumb,
+  .detailTools,
+  .tools,
+  .tableFoot,
+  .filtered,
+  .warn,
+  .link,
+  .tip,
+  .scrim {
+    display: none !important;
+  }
+  .page {
+    gap: 14px;
+    color: #111;
+  }
+  .page * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .page .card {
+    border: 1px solid #d6dbe3;
+    background: #fff;
+    box-shadow: none;
+    color: #111;
+    break-inside: avoid;
+  }
+  .page h1,
+  .page h2,
+  .big,
+  .page b,
+  .page strong {
+    color: #111;
+  }
+  .muted,
+  .muted13,
+  .cap,
+  .sub,
+  .days,
+  .heatAxis,
+  .detailTitle p,
+  .table th {
+    color: #5b6576 !important;
+  }
+  .bar {
+    background: #e6e9ee;
+  }
+  .step {
+    background: #f3f5f8 !important;
+    color: #111;
+  }
+  .table td,
+  .page .row,
+  .page h2 + .row {
+    border-color: #e1e5eb;
+  }
+  .tag {
+    color: #333;
+  }
+  .printHead {
+    display: block;
+    padding-bottom: 14px;
+    border-bottom: 3px solid #c8f53b;
+  }
+  .printHead h1 {
+    margin: 10px 0 4px;
+    font: 800 30px/34px var(--font-display);
+    color: #111;
+  }
+  .printHead p {
+    margin: 0;
+    color: #5b6576;
+    font-size: 13px;
+  }
+  .printBrand {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .printBrand b {
+    font: 800 22px var(--font-display);
+    letter-spacing: -0.02em;
+    color: #111;
+  }
+  .printBrand span {
+    color: #5b6576;
+    font-size: 13px;
+  }
+  .printNote {
+    margin-top: 10px !important;
+    color: #222 !important;
+    font-size: 14px !important;
+  }
+  .printFoot {
+    display: block;
+    margin: 4px 0 0;
+    color: #5b6576;
+    font-size: 11px;
+  }
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  padding: 4px 10px;
+  border: 1px solid #3a4d68;
+  border-radius: 9999px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: 600 13px var(--font-sans);
+  vertical-align: middle;
+  cursor: pointer;
+}
+.rowL {
+  display: flex;
+  min-width: 0;
+}
+.rowL > .country {
+  min-width: 0;
+}
+.rowR {
+  flex: none;
+  white-space: nowrap;
+}
+.days span {
+  white-space: nowrap;
+}

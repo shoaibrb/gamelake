@@ -61,7 +61,7 @@ export async function staffFor(
 
 /** The admin API path (after "admin/") → the permission it needs; null for paths every staff member may use. */
 export function permFor(path: string): Perm | null {
-  if (path === "stats" || path === "insights" || path === "people" || path === "person") return "overview";
+  if (path === "stats" || path === "insights" || path.startsWith("insights/") || path === "people" || path === "person") return "overview";
   if (path.startsWith("players")) return "players";
   if (path.startsWith("scores")) return "scores";
   if (path.startsWith("submissions") || path.startsWith("embeds")) return "developers";

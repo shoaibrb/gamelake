@@ -293,10 +293,205 @@ export async function insights(db: D1Database, range: number) {
   return { range, since, today, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, cohorts, newBack, accounts: accounts.n ?? 0 };
 }
 
+/* ---------------------------------------------------- one game, countries, one country (approved boards 13–16) */
+
+const sinceOf = (range: number) => {
+  const t = now();
+  return { since: dayOf(t - (range - 1) * 86400), prevSince: dayOf(t - (2 * range - 1) * 86400), today: dayOf(t) };
+};
+const runner = (db: D1Database) => ({
+  all: async <T>(sql: string, ...a: (string | number)[]) => (await db.prepare(sql).bind(...a).all<T>()).results ?? [],
+  first: async <T>(sql: string, ...a: (string | number)[]) => (await db.prepare(sql).bind(...a).first<T>()) ?? ({} as T),
+});
+/** Rounds of real visits from `since` on (r = rounds, v = their visit). */
+const RV = `FROM rounds r JOIN visits v ON v.sid = r.sid WHERE ${REAL} AND r.day >= ?`;
+
+/** Everything about one game over the period (Admin › Games › a game). */
+export async function gameInsights(db: D1Database, game: string, range: number) {
+  const { since, prevSince } = sinceOf(range);
+  const { all, first } = runner(db);
+  const g = `${RV} AND r.game = ?`;
+  const [kpi, prev, perDay, modes, wins, hours, countries, devices, locales, sources, acts, errors, top, rank, median] = await Promise.all([
+    first<{ players: number; rounds: number; finished: number; opened: number; again: number; left: number; q1: number; q5: number; qlong: number; back: number; countries: number }>(
+      `SELECT COUNT(DISTINCT CASE WHEN r.started = 1 THEN ${WHO} END) AS players, SUM(r.started) AS rounds, SUM(r.result = 'finish') AS finished,
+              SUM(r.opened) AS opened, SUM(r.again) AS again, SUM(r.opened = 1 AND r.started = 0) AS left,
+              SUM(r.started = 1 AND r.result <> 'finish' AND r.active_s < 60) AS q1,
+              SUM(r.started = 1 AND r.result <> 'finish' AND r.active_s >= 60 AND r.active_s < 300) AS q5,
+              SUM(r.started = 1 AND r.result <> 'finish' AND r.active_s >= 300) AS qlong,
+              COUNT(DISTINCT CASE WHEN r.started = 1 THEN v.country END) AS countries,
+              (SELECT COUNT(*) FROM (SELECT ${WHO} AS who FROM rounds r JOIN visits v ON v.sid = r.sid WHERE ${REAL} AND r.day >= ?1 AND r.game = ?2 AND r.started = 1
+                 GROUP BY who HAVING COUNT(DISTINCT r.day) >= 2)) AS back
+       ${g.replace("r.day >= ?", "r.day >= ?1").replace("r.game = ?", "r.game = ?2")}`,
+      since,
+      game,
+    ),
+    first<{ players: number }>(`SELECT COUNT(DISTINCT CASE WHEN r.started = 1 THEN ${WHO} END) AS players ${RV} AND r.day < ? AND r.game = ?`, prevSince, since, game),
+    all<{ d: string; opened: number; started: number }>(`SELECT r.day AS d, SUM(r.opened) AS opened, SUM(r.started) AS started ${g} GROUP BY r.day ORDER BY r.day`, since, game),
+    all<{ mode: string; started: number; finished: number }>(
+      `SELECT r.mode, SUM(r.started) AS started, SUM(r.result = 'finish') AS finished ${g} GROUP BY r.mode ORDER BY started DESC`,
+      since,
+      game,
+    ),
+    // wins against Hops come from the score records (games that keep wins)
+    all<{ mode: string; n: number; won: number }>("SELECT mode, COUNT(*) AS n, SUM(won) AS won FROM scores WHERE game = ? AND day >= ? GROUP BY mode", game, since),
+    all<{ h: number; n: number }>(`SELECT CAST(strftime('%H', r.at, 'unixepoch') AS INTEGER) AS h, SUM(r.started) AS n ${g} GROUP BY h`, since, game),
+    all<{ country: string; n: number }>(
+      `SELECT v.country, COUNT(DISTINCT ${WHO}) AS n ${g} AND r.started = 1 AND v.country <> 'IL' GROUP BY v.country ORDER BY n DESC LIMIT 6`,
+      since,
+      game,
+    ),
+    all<{ device: string; started: number; quit: number }>(
+      `SELECT v.device, SUM(r.started) AS started, SUM(r.started = 1 AND r.result <> 'finish') AS quit ${g} GROUP BY v.device ORDER BY started DESC`,
+      since,
+      game,
+    ),
+    all<{ locale: string; n: number }>(`SELECT v.locale, COUNT(DISTINCT ${WHO}) AS n ${g} AND r.started = 1 GROUP BY v.locale ORDER BY n DESC`, since, game),
+    all<{ source: string; n: number }>(`SELECT v.source, COUNT(DISTINCT ${WHO}) AS n ${g} AND r.started = 1 GROUP BY v.source ORDER BY n DESC`, since, game),
+    all<{ kind: string; n: number }>(
+      `SELECT a.kind, COUNT(*) AS n FROM visit_acts a JOIN visits v ON v.sid = a.sid WHERE ${REAL} AND a.day >= ? AND a.game = ? GROUP BY a.kind`,
+      since,
+      game,
+    ),
+    all<Record<string, unknown>>(
+      "SELECT sig, msg, src, stack, game, page, level, devices, trail, ver, n, first_at, last_at, status FROM site_errors WHERE game = ? AND status = 'open' ORDER BY n DESC LIMIT 4",
+      game,
+    ).catch(() => []),
+    all<{ name: string; wins: number; best: number; n: number }>(
+      `SELECT u.username AS name, SUM(s.won) AS wins, MAX(s.score) AS best, COUNT(*) AS n FROM scores s JOIN users u ON u.id = s.user_id
+       WHERE s.game = ? AND s.day >= ? AND u.username IS NOT NULL AND u.banned = 0 GROUP BY s.user_id ORDER BY wins DESC, best DESC LIMIT 3`,
+      game,
+      since,
+    ),
+    // where this game ranks by players among all games
+    first<{ rank: number }>(
+      `SELECT 1 + COUNT(*) AS rank FROM (SELECT r.game, COUNT(DISTINCT ${WHO}) AS n ${RV} AND r.started = 1 GROUP BY r.game)
+       WHERE n > (SELECT COUNT(DISTINCT ${WHO}) ${RV} AND r.started = 1 AND r.game = ?)`,
+      since,
+      since,
+      game,
+    ),
+    first<{ s: number }>(
+      `SELECT r.active_s AS s ${g} AND r.started = 1 ORDER BY r.active_s LIMIT 1 OFFSET (SELECT COUNT(*) / 2 ${g} AND r.started = 1)`,
+      since,
+      game,
+      since,
+      game,
+    ),
+  ]);
+  return { game, range, since, kpi, prev: prev.players ?? 0, perDay, modes, wins, hours, countries, devices, locales, sources, acts, errors, top, rank: rank.rank ?? 0, median: median.s ?? 0 };
+}
+
+/** Every country over the period (Admin › Players and returns › Countries). */
+export async function countryList(db: D1Database, range: number) {
+  const { since } = sinceOf(range);
+  const { all } = runner(db);
+  const [rows, games, langs, medians, total] = await Promise.all([
+    all<{ country: string; visitors: number; players: number; fresh: number; back: number }>(
+      `WITH p AS (SELECT ${WHO} AS who, v.country, v.sid FROM visits v WHERE ${REAL} AND v.day >= ?1),
+            f AS (SELECT ${WHO} AS who, MIN(v.day) AS d0, COUNT(DISTINCT v.day) AS days FROM visits v WHERE ${REAL} GROUP BY who)
+       SELECT p.country, COUNT(DISTINCT p.who) AS visitors,
+              COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM rounds r WHERE r.sid = p.sid AND r.started = 1) THEN p.who END) AS players,
+              COUNT(DISTINCT CASE WHEN f.d0 >= ?1 THEN p.who END) AS fresh,
+              COUNT(DISTINCT CASE WHEN f.days >= 2 THEN p.who END) AS back
+       FROM p JOIN f ON f.who = p.who WHERE p.country <> 'IL' GROUP BY p.country ORDER BY visitors DESC LIMIT 250`,
+      since,
+    ),
+    all<{ country: string; game: string; n: number }>(`SELECT v.country, r.game, SUM(r.started) AS n ${RV} GROUP BY v.country, r.game`, since),
+    all<{ country: string; locale: string; n: number }>(`SELECT v.country, v.locale, COUNT(*) AS n FROM visits v WHERE ${REAL} AND v.day >= ? GROUP BY v.country, v.locale`, since),
+    // the middle visit's active time per country, in one pass
+    all<{ country: string; s: number }>(
+      `SELECT country, active_s AS s FROM (SELECT v.country, v.active_s, ROW_NUMBER() OVER (PARTITION BY v.country ORDER BY v.active_s) AS i,
+              COUNT(*) OVER (PARTITION BY v.country) AS c FROM visits v WHERE ${REAL} AND v.day >= ?) WHERE i = (c + 1) / 2`,
+      since,
+    ),
+    // everyone once (a person seen in two countries counts once), for each country's share
+    all<{ n: number }>(`SELECT COUNT(DISTINCT ${WHO}) AS n FROM visits v WHERE ${REAL} AND v.day >= ?`, since),
+  ]);
+  const mid = new Map(medians.map((m) => [m.country, m.s]));
+  const topOf = <T extends { country: string; n: number }>(list: T[], key: (x: T) => string) => {
+    const out = new Map<string, { k: string; n: number; total: number }>();
+    for (const x of list) {
+      const o = out.get(x.country) ?? { k: "", n: 0, total: 0 };
+      o.total += x.n;
+      if (x.n > o.n) (o.k = key(x)), (o.n = x.n);
+      out.set(x.country, o);
+    }
+    return out;
+  };
+  const tg = topOf(games, (x) => x.game);
+  const tl = topOf(langs, (x) => x.locale);
+  return {
+    range,
+    total: total[0]?.n ?? 0,
+    rows: rows.map((r) => ({
+      ...r,
+      active: mid.get(r.country) ?? 0,
+      rounds: tg.get(r.country)?.total ?? 0,
+      topGame: tg.get(r.country)?.k ?? "",
+      lang: tl.get(r.country)?.k ?? "",
+      langShare: tl.get(r.country)?.total ? Math.round(((tl.get(r.country)?.n ?? 0) / (tl.get(r.country)?.total ?? 1)) * 100) : 0,
+    })),
+  };
+}
+
+/** Everything about one country over the period (Admin › Players and returns › Countries › a country). */
+export async function countryInsights(db: D1Database, cc: string, range: number) {
+  const { since, prevSince } = sinceOf(range);
+  const { all, first } = runner(db);
+  const cv = `FROM visits v WHERE ${REAL} AND v.day >= ? AND v.country = ?`;
+  const [kpi, site, prev, perDay, games, devices, locales, sources, acts, hours, median, accounts] = await Promise.all([
+    first<{ visitors: number; players: number; fresh: number; back: number }>(
+      `WITH f AS (SELECT ${WHO} AS who, MIN(v.day) AS d0, COUNT(DISTINCT v.day) AS days FROM visits v WHERE ${REAL} GROUP BY who)
+       SELECT COUNT(DISTINCT ${WHO}) AS visitors,
+              COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM rounds r WHERE r.sid = v.sid AND r.started = 1) THEN ${WHO} END) AS players,
+              COUNT(DISTINCT CASE WHEN f.d0 >= ?1 THEN ${WHO} END) AS fresh,
+              COUNT(DISTINCT CASE WHEN f.days >= 2 THEN ${WHO} END) AS back
+       FROM visits v JOIN f ON f.who = ${WHO} WHERE ${REAL} AND v.day >= ?1 AND v.country = ?2`,
+      since,
+      cc,
+    ),
+    // the whole site's return rate, to compare with
+    first<{ visitors: number; back: number }>(
+      `WITH f AS (SELECT ${WHO} AS who, COUNT(DISTINCT v.day) AS days FROM visits v WHERE ${REAL} GROUP BY who)
+       SELECT COUNT(DISTINCT ${WHO}) AS visitors, COUNT(DISTINCT CASE WHEN f.days >= 2 THEN ${WHO} END) AS back
+       FROM visits v JOIN f ON f.who = ${WHO} WHERE ${REAL} AND v.day >= ?`,
+      since,
+    ),
+    first<{ visitors: number }>(`SELECT COUNT(DISTINCT ${WHO}) AS visitors FROM visits v WHERE ${REAL} AND v.day >= ? AND v.day < ? AND v.country = ?`, prevSince, since, cc),
+    all<{ d: string; visitors: number }>(`SELECT v.day AS d, COUNT(DISTINCT ${WHO}) AS visitors ${cv} GROUP BY v.day ORDER BY v.day`, since, cc),
+    all<{ game: string; n: number }>(`SELECT r.game, SUM(r.started) AS n ${RV} AND v.country = ? AND r.started = 1 GROUP BY r.game ORDER BY n DESC`, since, cc),
+    all<{ device: string; n: number }>(`SELECT v.device, COUNT(DISTINCT ${WHO}) AS n ${cv} GROUP BY v.device ORDER BY n DESC`, since, cc),
+    all<{ locale: string; n: number }>(`SELECT v.locale, COUNT(DISTINCT ${WHO}) AS n ${cv} GROUP BY v.locale ORDER BY n DESC`, since, cc),
+    all<{ source: string; n: number }>(`SELECT v.source, COUNT(DISTINCT ${WHO}) AS n ${cv} GROUP BY v.source ORDER BY n DESC`, since, cc),
+    all<{ kind: string; n: number }>(
+      `SELECT a.kind, COUNT(*) AS n FROM visit_acts a JOIN visits v ON v.sid = a.sid WHERE ${REAL} AND a.day >= ? AND v.country = ? GROUP BY a.kind`,
+      since,
+      cc,
+    ),
+    all<{ h: number; n: number }>(
+      `SELECT CAST(strftime('%H', r.at, 'unixepoch') AS INTEGER) AS h, SUM(r.started) AS n ${RV} AND v.country = ? GROUP BY h`,
+      since,
+      cc,
+    ),
+    first<{ s: number }>(`SELECT v.active_s AS s ${cv} ORDER BY v.active_s LIMIT 1 OFFSET (SELECT COUNT(*) / 2 ${cv})`, since, cc, since, cc),
+    first<{ n: number }>(
+      "SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL AND country = ? AND created_at >= ?",
+      cc,
+      Math.floor(Date.parse(`${since}T00:00:00Z`) / 1000),
+    ),
+  ]);
+  const online = await first<{ n: number }>(`SELECT SUM(r.started) AS n ${RV} AND v.country = ? AND r.mode = 'online'`, since, cc);
+  return { cc, range, since, kpi, site, prev: prev.visitors ?? 0, perDay, games, devices, locales, sources, acts, hours, median: median.s ?? 0, accounts: accounts.n ?? 0, online: online.n ?? 0, people: await people(db, "", 0, cc) };
+}
+
 /** Recent people (accounts and anonymous browsers), newest first; `q` finds accounts by name. */
-export async function people(db: D1Database, q: string, page: number) {
+export async function people(db: D1Database, q: string, page: number, country = "") {
   const args: (string | number)[] = [];
   let where = REAL;
+  if (/^[A-Z]{2}$/.test(country)) {
+    where += " AND v.country = ?";
+    args.push(country);
+  }
   if (q) {
     where += " AND v.uid IN (SELECT id FROM users WHERE username LIKE ? OR name LIKE ?)";
     args.push(`%${q}%`, `%${q}%`);

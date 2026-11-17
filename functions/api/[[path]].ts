@@ -16,7 +16,7 @@ import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCo
 import { cleanEquip, flairCode } from "../../src/lib/rewards";
 import { BUNDLES, MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanHex, cleanLabel, cleanLink, deleteArt, isDay, isGameId, isSponsorId, parseImage, publicSponsors, randomId, readReportToken, readSponsors, reportToken, saveArt, serveArt, sponsorReport, writeSponsors, type Bundle, type Placement, type Sponsor } from "../../server/sponsors";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
-import { INSIGHTS_SCHEMA, countFiltered, insights, people, person, recordVisit } from "../../server/insights";
+import { INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, insights, people, person, recordVisit } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
@@ -1248,8 +1248,26 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     const n = Number(url.searchParams.get("range") ?? 7);
     return json(await insights(db, [1, 7, 30, 90].includes(n) ? n : 7));
   }
+  if (path.startsWith("insights/") && method === "GET") {
+    const n = Number(url.searchParams.get("range") ?? 30);
+    const range = [1, 7, 30, 90].includes(n) ? n : 30;
+    if (path === "insights/game") {
+      const id = url.searchParams.get("id") ?? "";
+      if (!/^[a-z0-9-]{2,40}$/.test(id)) return fail(400, "bad_game");
+      return json(await gameInsights(db, id, range));
+    }
+    if (path === "insights/countries") return json(await countryList(db, range));
+    if (path === "insights/country") {
+      const cc = (url.searchParams.get("cc") ?? "").toUpperCase();
+      // the hidden country (content rule) has no page
+      if (!/^[A-Z]{2}$/.test(cc) || cc === "IL") return fail(400, "bad_country");
+      return json(await countryInsights(db, cc, range));
+    }
+    return fail(404, "not_found");
+  }
   if (path === "people" && method === "GET") {
-    return json({ rows: await people(db, (url.searchParams.get("q") ?? "").trim().slice(0, 40), Math.max(0, Number(url.searchParams.get("page") ?? 0) | 0)) });
+    const cc = (url.searchParams.get("country") ?? "").toUpperCase();
+    return json({ rows: await people(db, (url.searchParams.get("q") ?? "").trim().slice(0, 40), Math.max(0, Number(url.searchParams.get("page") ?? 0) | 0), /^[A-Z]{2}$/.test(cc) ? cc : "") });
   }
   if (path === "person" && method === "GET") {
     const p = await person(db, url.searchParams.get("who") ?? "");

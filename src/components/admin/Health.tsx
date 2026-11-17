@@ -11,7 +11,7 @@ import { games } from "@/lib/games";
 import { when } from "./Insights";
 import s from "./insights.module.css";
 
-type SiteError = {
+export type SiteError = {
   sig: string; msg: string; src: string; stack: string; game: string; page: string; level: string; devices: string; trail: string;
   ver: string; n: number; first_at: number; last_at: number; status: string;
 };
@@ -43,7 +43,7 @@ const whereOf = (e: SiteError) => {
   return (e.src || e.page || "").replace(/^https?:\/\/[^/]+/, "").replace(/:\d+(:\d+)?$/, "");
 };
 
-type Verdict = { sev: "high" | "medium" | "low"; act: "check" | "ignore"; why: string };
+export type Verdict = { sev: "high" | "medium" | "low"; act: "check" | "ignore"; why: string };
 const SEV_ORDER = { high: 0, medium: 1, low: 2 };
 const EXTENSION = /(?:chrome|moz|safari-web|ms-browser)-extension:|webkit-masked-url|extension\//i;
 const NETWORK = /Failed to fetch|Load failed|NetworkError|network error|AbortError|operation was aborted|Fetch is aborted|ERR_NETWORK|ERR_INTERNET_DISCONNECTED/i;
@@ -52,7 +52,7 @@ const NETWORK = /Failed to fetch|Load failed|NetworkError|network error|AbortErr
  * How serious an error looks and whether it needs a look, from what it is (a rule of thumb for Shoaib, not a verdict):
  * content-policy reports and dropped connections can't hurt players; errors that keep coming on many devices can.
  */
-function assess(e: SiteError): Verdict {
+export function assess(e: SiteError): Verdict {
   const all = `${e.msg} ${e.src} ${e.stack}`;
   const many = devicesOf(e) === "Several";
   if (EXTENSION.test(all)) return { sev: "low", act: "ignore", why: "Comes from a browser extension on the player's device, not from GameLake. Nothing to fix." };
