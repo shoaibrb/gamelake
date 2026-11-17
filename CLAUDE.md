@@ -640,7 +640,10 @@ has no row or flag (`HIDDEN_COUNTRIES`, `shownCountry`). Flags are `/flags/<cc>.
 `/admin` is served only to owners and staff. It is its own full-screen app (no SiteShell), built to Shoaib's approved design
 canvas "GameLake admin redesign" (17 Nov 2026): sidebar groups Insights / Live / Community / Partners / Settings, the period switch in the
 section header, a phone tab bar (Overview, Games, Health, More). Shoaib approves mockups as they are: build exactly what was approved,
-and compare screenshots with the mockup before shipping. Health lives in `src/components/admin/Health.tsx`. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in
+and compare screenshots with the mockup before shipping. Health lives in `src/components/admin/Health.tsx`.
+Cloudflare Access (17 Nov 2026, Zero Trust app "GameLake admin", policy "GameLake owner"): /admin and /api/admin on gamelake.com,
+www, gamelake.pages.dev and *.gamelake.pages.dev ask for a one-time email code first (24 h session); only the policy's emails get one.
+A new team member must be added to that policy as well as to Team, or they can't reach the admin. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in
 the D1 `staff` table with permissions (`server/staff.ts`: overview, players, scores, developers, ads, sponsors, staff);
 every admin API path maps to one permission (`permFor`) and is checked per request. New admin API routes must be added
 to `permFor`; new portal sections go in `NAV`/`TAB_INFO`/`TAB_PERM` in `AdminPortal.tsx`.
