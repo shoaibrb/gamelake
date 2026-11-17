@@ -88,11 +88,24 @@ function Mini({ id, big }: { id: number; big?: boolean }) {
 function fitHud(sc: { setInsets: (t: number, r: number, b: number, l: number) => void }, el?: HTMLElement | null) {
   const w = el?.clientWidth || window.innerWidth;
   const h = el?.clientHeight || window.innerHeight;
-  if (h <= 480 && w > h * 1.3) sc.setInsets(46, 60, 30, 42);
-  // narrow frames: Hops' chip sits under the players, so the table starts below it
-  else if (w <= 560) sc.setInsets(100, 50, 58, 28);
-  else if (w <= 820) sc.setInsets(118, 66, 60, 48);
-  else sc.setInsets(74, 68, 62, 46);
+  const ins =
+    h <= 480 && w > h * 1.3 ? [46, 60, 30, 42]
+    // narrow frames: Hops' chip sits above the tools at the bottom left
+    : w <= 560 ? [56, 50, 104, 28]
+    : w <= 820 ? [76, 66, 108, 48]
+    : [74, 68, 62, 46];
+  let [t, , b] = ins;
+  const [, r, , l] = ins;
+  // full screen on a phone pushes the players and the bottom row in from the notch and the home bar: keep the table clear of them
+  const box = el?.getBoundingClientRect();
+  const wrap = el?.parentElement;
+  if (box && box.height && wrap) {
+    const hud = wrap.querySelector<HTMLElement>("[data-pool-hud]")?.getBoundingClientRect();
+    if (hud && hud.height) t = Math.max(t, hud.bottom - box.top + 8);
+    const low = wrap.querySelector<HTMLElement>(`.${s.hopChip}`)?.getBoundingClientRect();
+    if (low && low.height && w <= 820) b = Math.max(b, box.bottom - low.top + 8);
+  }
+  sc.setInsets(t, r, b, l);
 }
 
 /**
@@ -612,6 +625,19 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // the players' row and Hops' chip come and go with the menu and move with full screen: fit the table between them again
+  const inMenu = hud.phase === "menu";
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const sc = sceneRef.current;
+      if (!sc) return;
+      fitHud(sc, canvasRef.current);
+      const st = g.current;
+      if (st.view === "top" || st.phase !== "aim") sc.setCamera("top");
+    });
+    return () => cancelAnimationFrame(id);
+  }, [inMenu, full, land]);
 
   useEffect(() => sceneRef.current?.setCloth(cloth), [cloth]);
   useEffect(() => poolSound(sound), [sound]);
@@ -1147,7 +1173,10 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       scene="pool"
       modes={[{ id: "play", label: t.title }]}
       mode="play"
-      onMode={() => {}}
+      onMode={() => {
+        // the online card's ×: back to the start screen
+        if (g.current.mode.kind === "online") leaveOnline();
+      }}
       hideModes
       stats={null}
       mood={mood}
@@ -1164,7 +1193,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
             <button type="button" className={s.back} onClick={leaveOnline} aria-label={t.changeMode}>
               <BackIcon />
             </button>
-            <OnlineOverlay table={table} locale={locale} game="pool" />
+            <OnlineOverlay table={table} locale={locale} game="pool" look={s.olLook} />
           </div>
         ) : undefined
       }
@@ -1174,12 +1203,12 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       noAudio
       hopInside
     >
-    <div ref={wrapRef} data-own-full={full || undefined} className={`${s.wrap} ${full ? s.full : ""} ${land ? s.land : ""}`} onContextMenu={(e) => e.preventDefault()}>
+    <div ref={wrapRef} data-own-full={full || undefined} className={`${s.wrap} ${full ? s.full : ""} ${land ? s.land : ""} ${hud.phase === "menu" || hud.phase === "over" ? s.menuOn : ""}`} onContextMenu={(e) => e.preventDefault()}>
       <canvas ref={canvasRef} className={s.canvas} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
       {!ready && <div className={s.loading}>{t.loading}</div>}
 
       {/* top: the two players either side of the 8 */}
-      <div className={s.hud}>
+      <div className={s.hud} data-pool-hud>
         {hud.phase !== "menu" && (
           <>
             {plate(0)}
@@ -1198,7 +1227,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         <button type="button" className={s.tool} onClick={toggleView} aria-label={hud.view === "top" ? t.view3d : t.viewTop} title={hud.view === "top" ? `${t.view3d} (V)` : `${t.viewTop} (V)`}>
           {hud.view === "top" ? "3D" : "2D"}
         </button>
-        <button type="button" className={s.tool} onClick={() => setSound((v) => { try { localStorage.setItem("gl-sound-on", v ? "0" : "1"); } catch { /* private mode */ } return !v; })} aria-label={t.sound} title={t.sound}>
+        <button type="button" className={s.tool} onClick={() => setSound((v) => { try { localStorage.setItem("gl-sound-on", v ? "0" : "1"); } catch { /* private mode */ } return !v; })} aria-label={sound ? t.soundOn : t.soundOff} aria-pressed={sound} title={sound ? t.soundOn : t.soundOff}>
           <SoundIcon on={sound} />
         </button>
         <button type="button" className={s.tool} onClick={toggleFull} aria-label={full ? t.exitFull : t.fullScreen} title={full ? `${t.exitFull} (Esc)` : t.fullScreen}>
@@ -1331,14 +1360,6 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
             <button type="button" className={s.play} onClick={() => (mode.kind === "online" ? goOnline() : newGame(mode))}>
               {mode.kind === "online" ? t.findGame : t.break}
             </button>
-            <div className={s.lobbyTools}>
-              <button type="button" className={s.ghost} onClick={() => setSound((v) => { try { localStorage.setItem("gl-sound-on", v ? "0" : "1"); } catch { /* private mode */ } return !v; })} aria-pressed={sound}>
-                <SoundIcon on={sound} /> {sound ? t.soundOn : t.soundOff}
-              </button>
-              <button type="button" className={s.ghost} onClick={toggleFull}>
-                <FullIcon on={full} /> {full ? t.exitFull : t.fullScreen}
-              </button>
-            </div>
           </div>
         </div>
       )}

@@ -199,7 +199,9 @@ export function OnlineOverlay({
     });
   /** Hops can never take a seat here (two-seat invite games, Mind Dial, Two Truths): no switch, tables start with the people in them. */
   const hopsless = !hopsCanFill(game);
-  const realOnly = peopleOnly || hopsless || realOnlySaved;
+  /** A one-on-one game: quick match falls back to Hops after the wait (the wait card also offers him), no switch to explain. */
+  const duel = meta.seats.max <= 2;
+  const realOnly = peopleOnly || hopsless || (!duel && realOnlySaved);
   const netOnline = useOnline();
   const { phase, problem, view } = table;
   // opened from Together (?play=match / invite): start that step at once
@@ -434,7 +436,7 @@ export function OnlineOverlay({
                   <small>{t.haveCodeBody}</small>
                 </span>
               </button>
-              {!noHops && !peopleOnly && !hopsless && (
+              {!noHops && !peopleOnly && !hopsless && !duel && (
                 <button type="button" role="switch" aria-checked={!realOnly} className={o.hopsSwitch} onClick={flipHops}>
                   <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
                   <span>
