@@ -648,6 +648,14 @@ reminder, Hops' hats, nickname, export progress, account) live in a sheet behind
 Leaderboard (`/leaderboard/`, `LeaderboardPage.tsx`, noindex like Me): Everyone (points = XP, This week / All time), Games (each
 game's board, `Leaderboard` with `bare`), Daily (`fixedMode="daily"`), Countries; Your best spots; Badges.
 Game boards (17 Nov 2026, Shoaib: "Easy/Medium/Hard boards for modes that don't exist"): each game shows only the boards it really has: `BOARD_TABS` in `src/lib/boardModes.ts` (own tabs with labels in 10 locales: Rooftop by runners, Word Quad 4/8 words, Bingo paces, Christmas Quiz solo/party/daily, Memory and Shut the Box + solo, Mini Golf + party, Hopsketch online only), otherwise Easy/Medium/Hard + Daily if the game is in `DAILY_BITS`, + Online for table games. The API's `MODES` also takes `solo` and `party` (those scores were refused before). A new mode a game records needs a tab there and, if new, a place in `MODES`.
+Boards audit (17 Nov 2026, Shoaib: games without difficulties still showed Easy/Medium/Hard): which games keep boards is ONE list,
+`src/lib/boardGames.ts` (`scoreGames`, `vsGames`, `hasBoards`), read by the site AND the API (`SCORE_GAMES`/`VS_GAMES` in functions/api:
+the API's own copy had drifted, so Pool and Tressette scores were refused). A game page shows a leaderboard only when `hasBoards`
+(the talk/write-your-own couples games have none). A recorded difficulty must be `<game>-<mode>` (a bare "easy" is read as Minesweeper:
+Pool's wins went to Minesweeper's boards, and MASH/Fortune Teller/Couple Show counted as Minesweeper in stats). Co-op boards: Duet
+(song score by difficulty), Heartstring and Seesaw (mode `stars`: stars collected over all levels, `GameResult.board`), Escape Room
+(mode `time`: seconds, `MIN` and smallest first; `Board.kind` "time" shows m:ss); none has an Online board (`NO_ONLINE_BOARD`).
+River Crossing's tabs are its level groups (1–2, 3–4, 5+); Shut the Box has no Solo tab (solo rounds stay off the boards).
 Only people with an account show on any leaderboard (Shoaib, 14 Nov: `ON_BOARDS` in the API); guests get the sign-up sheet
 (`SignUpSheet.tsx`, username + password, no email) on Me and Leaderboard, "Not now" holds for the browser session
 (`useSignupPrompt`, sessionStorage `gl-signup-later`). API `ranks?board=players|countries&period=week|all`: total XP in

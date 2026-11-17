@@ -6,6 +6,7 @@ import {
   ACCOUNT_EVENT,
   SCORE_EVENT,
   countryRanks,
+  hasBoards,
   history,
   leaderboard,
   ranks,
@@ -40,7 +41,6 @@ import rw from "./rewards.module.css";
 type Tab = "everyone" | "games" | "daily" | "countries";
 type Period = "week" | "all";
 
-const ON_BOARDS = new Set<string>([...scoreGames, ...vsGames]);
 const DAILY_BOARDS = DAILY_IDS.filter((id) => (scoreGames as readonly string[]).includes(id) && !(vsGames as readonly string[]).includes(id));
 
 function Flag({ cc, name }: { cc: string | null; name?: string }) {
@@ -77,13 +77,13 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
   const [allBadges, setAllBadges] = useState(false);
 
   // the game picked on the Games tab: the one played most recently that has a board
-  const recentBoardGame = hist?.recent.find((r) => ON_BOARDS.has(r.game))?.game;
+  const recentBoardGame = hist?.recent.find((r) => hasBoards(r.game))?.game;
   const [game, setGame] = useState<string | null>(null);
   const [daily, setDaily] = useState<string>(DAILY_BOARDS[0] ?? "wordguess");
-  const recentLocal = useRecent().find((id) => ON_BOARDS.has(id));
+  const recentLocal = useRecent().find((id) => hasBoards(id));
   const shownGame = game ?? recentBoardGame ?? recentLocal ?? "2048";
   const boardGames = useMemo(
-    () => games.filter((g) => ON_BOARDS.has(g.id)).sort((x, y) => x.name[locale].localeCompare(y.name[locale], hreflang[locale])),
+    () => games.filter((g) => hasBoards(g.id)).sort((x, y) => x.name[locale].localeCompare(y.name[locale], hreflang[locale])),
     [locale],
   );
 
@@ -124,7 +124,7 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
     const seen = new Set<string>();
     const picks: { game: string; mode: string }[] = [];
     for (const r of hist.recent) {
-      if (!ON_BOARDS.has(r.game) || seen.has(r.game) || r.mode === "online") continue;
+      if (!hasBoards(r.game) || seen.has(r.game) || r.mode === "online") continue;
       seen.add(r.game);
       picks.push({ game: r.game, mode: r.mode });
       if (picks.length === 4) break;

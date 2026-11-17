@@ -155,7 +155,7 @@ export function CoupleShow({ locale }: { locale: Locale }) {
       setStep("round");
     } else {
       setStep("end");
-      recordGame(profile ?? loadProfile(), { won: true, score: score[0] + score[1] + 50, difficulty: "coupleshow", daily: null, practice: false });
+      recordGame(profile ?? loadProfile(), { won: true, score: score[0] + score[1] + 50, difficulty: "coupleshow-same", daily: null, practice: false });
       setProfile(loadProfile());
       particles.current?.fireworks();
       vel.sfx.done();

@@ -273,7 +273,7 @@ export function Fortune({ locale }: { locale: Locale }) {
       vel.sfx.reveal();
       setPicked(n);
       setPhase("reveal");
-      recordGame(profile ?? loadProfile(), { won: true, score: 100, difficulty: "fortune", daily: null, practice: false });
+      recordGame(profile ?? loadProfile(), { won: true, score: 100, difficulty: "fortune-same", daily: null, practice: false });
       setProfile(loadProfile());
       particles.current?.fireworks();
       setTimeout(() => vel.sfx.done(), 250);

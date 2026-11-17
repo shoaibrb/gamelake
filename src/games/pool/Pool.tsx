@@ -366,7 +366,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         const won = w === 0;
         const me = st.stats[0];
         const p = loadProfile();
-        recordGame(p, { won, score: won ? Math.max(100, 1000 - me.shots * 15 + me.best * 40 - me.fouls * 50) : 0, difficulty: (st.mode as { level: Level }).level, daily: null, practice: false });
+        recordGame(p, { won, score: won ? Math.max(100, 1000 - me.shots * 15 + me.best * 40 - me.fouls * 50) : 0, difficulty: `pool-${(st.mode as { level: Level }).level}`, daily: null, practice: false });
         setProfile({ ...p });
         setMood(won ? "lost" : "win");
         setQuip(won ? t.youWin : fill(t.wins, { name: "Hops" }));

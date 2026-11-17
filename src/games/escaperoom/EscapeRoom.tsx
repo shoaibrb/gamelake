@@ -231,7 +231,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       }
       setBest(b);
     }
-    recordGame(profile ?? loadProfile(), { won: true, score: Math.max(100, 6000 - Math.floor(ms / 1000)), difficulty: "escaperoom-" + st.c, daily: null, practice: false });
+    recordGame(profile ?? loadProfile(), { won: true, score: Math.max(100, 6000 - Math.floor(ms / 1000)), difficulty: "escaperoom-time", board: Math.max(1, Math.round(ms / 1000)), daily: null, practice: false });
     setProfile(loadProfile());
     particles.current?.fireworks();
     vel.sfx.done();

@@ -9,6 +9,7 @@
 import { nameAllowed } from "../../server/names";
 import { allowedEndpoint, sendDueReminders, vapidKeys } from "../../server/push";
 import { isTableGame } from "../../src/games/shared/tableProtocol";
+import { scoreGames, vsGames } from "../../src/lib/boardGames";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCounters, recordEvent } from "../../server/analytics";
@@ -189,48 +190,13 @@ type AdSettings = { enabled: boolean; client: string; slots: Record<string, { on
 const defaultAds = (): AdSettings => ({ enabled: false, client: "", slots: Object.fromEntries(AD_SLOTS.map((s) => [s, { on: false, id: "" }])) });
 
 /** Games whose leaderboard ranks by best score; the rest rank by wins against Hops. */
-const SCORE_GAMES = new Set([
-  "minesweeper",
-  "sudoku",
-  "wordsearch",
-  "crossword",
-  "snake",
-  "solitaire",
-  "spider",
-  "freecell",
-  "mahjong",
-  "2048",
-  "bubbleshooter",
-  "blockpuzzle",
-  "jigsaw",
-  "wordguess",
-  "wordquad",
-  "flags",
-  "mapquiz",
-  "watersort",
-  "nonograms",
-  "spacerocks",
-  "minigolf",
-  "brickbreaker",
-  "drift",
-  "rooftop",
-  "pinball",
-  "whackamole",
-  "fireworks",
-  "dinorun",
-  "scramble",
-  "groups",
-  "pyramid",
-  "wordladder",
-  "rivercrossing",
-  "golf",
-  "tripeaks",
-  "hangman",
-]);
-const VS_GAMES = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "tabletennis", "stickragdoll", "mancala", "hearts", "crazyeights", "spades", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "hopsketch", "xmasquiz", "bingo"]);
+// the same lists the site uses (src/lib/boardGames.ts), so a game can't have a board here and not there (Pool and Tressette did, 17 Nov 2026)
+const SCORE_GAMES = new Set<string>(scoreGames);
+const VS_GAMES = new Set<string>(vsGames);
 // solo and party: Memory / Shut the Box solo games, the Christmas Quiz solo and party, Mini Golf's party (17 Nov 2026: their
-// scores used to be refused, so their boards were always empty)
-const MODES = new Set(["easy", "medium", "hard", "daily", "solo", "party"]);
+// scores used to be refused, so their boards were always empty); stars: Heartstring and Seesaw (stars collected); time: Escape Room
+// (seconds, the fewest first)
+const MODES = new Set(["easy", "medium", "hard", "daily", "solo", "party", "stars", "time"]);
 const MAX_SCORE = 1_000_000;
 const GUEST_WORDS = [
   "Lily",
@@ -683,7 +649,9 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       if (!online && (!(SCORE_GAMES.has(game) || VS_GAMES.has(game)) || !MODES.has(mode)))
         return fail(400, "bad_board");
       const vs = VS_GAMES.has(game) || online;
-      const agg = vs ? "SUM(won)" : "MAX(score)";
+      // a time board keeps each player's fastest (fewest seconds) and ranks the smallest first
+      const time = !vs && mode === "time";
+      const agg = vs ? "SUM(won)" : time ? "MIN(score)" : "MAX(score)";
       let where = "game = ? AND mode = ?";
       const args: (string | number)[] = [game, mode];
       if (mode === "daily" || period === "today") {
@@ -700,7 +668,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const top = await db
         .prepare(
           `SELECT b.user_id, b.v, u.name, u.hat, u.level FROM (SELECT user_id, ${agg} AS v, MIN(created_at) AS t FROM scores WHERE ${where} GROUP BY user_id) b
-           JOIN users u ON u.id = b.user_id WHERE b.v > 0 ORDER BY b.v DESC, b.t ASC LIMIT 20`,
+           JOIN users u ON u.id = b.user_id WHERE b.v > 0 ORDER BY b.v ${time ? "ASC" : "DESC"}, b.t ASC LIMIT 20`,
         )
         .bind(...args)
         .all<{
@@ -722,7 +690,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         if (my?.v) {
           const above = await db
             .prepare(
-              `SELECT COUNT(*) AS n FROM (SELECT user_id, ${agg} AS v FROM scores WHERE ${where} GROUP BY user_id) WHERE v > ?`,
+              `SELECT COUNT(*) AS n FROM (SELECT user_id, ${agg} AS v FROM scores WHERE ${where} GROUP BY user_id) WHERE ${time ? "v > 0 AND v < ?" : "v > ?"}`,
             )
             .bind(...args, my.v)
             .first<{ n: number }>();
@@ -731,7 +699,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       }
       return json(
         {
-          kind: vs ? "wins" : "score",
+          kind: vs ? "wins" : time ? "time" : mode === "stars" ? "stars" : "score",
           rows: (top.results ?? []).map((r, i) => ({
             rank: i + 1,
             name: r.name,

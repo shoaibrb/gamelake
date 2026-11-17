@@ -213,7 +213,7 @@ export function Seesaw({ locale }: { locale: Locale }) {
     writeSave(next, pairPick);
     setDone({ stars: st, time: g.t, falls: g.falls, best: prev !== undefined && st > prev });
     const p = profile ?? loadProfile();
-    recordGame(p, { won: true, score: 100 + st * 50 + Math.max(0, Math.round(120 - g.t)), difficulty: `seesaw-${modeRef.current}`, daily: null, practice: false });
+    recordGame(p, { won: true, score: 100 + st * 50 + Math.max(0, Math.round(120 - g.t)), difficulty: "seesaw-stars", board: Object.values(next).reduce((a, n) => a + n, 0), daily: null, practice: false });
     setProfile(loadProfile());
     vel.sfx.done();
     haptic(30);

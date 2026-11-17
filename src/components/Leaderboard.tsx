@@ -18,7 +18,7 @@ import { localePath, type Locale } from "@/lib/i18n";
 import { todayKey } from "@/games/minesweeper/engine";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import { DAILY_BITS } from "@/games/shared/dailies";
-import { BOARD_TABS, type BoardTab } from "@/lib/boardModes";
+import { BOARD_TABS, NO_ONLINE_BOARD, type BoardTab } from "@/lib/boardModes";
 import s from "./account.module.css";
 
 type Period = "today" | "week" | "all";
@@ -43,7 +43,7 @@ export function Leaderboard({
   // only the boards this game really has (lib/boardModes.ts): a game's own tabs, or Easy/Medium/Hard plus its Daily
   const tabs: BoardTab[] = [
     ...(BOARD_TABS[game] ?? [{ id: "easy" }, { id: "medium" }, { id: "hard" }, ...((DAILY_BITS as readonly string[]).includes(game) ? [{ id: "daily" }] : [])]),
-    ...(isTableGame(game) ? [{ id: "online" }] : []),
+    ...(isTableGame(game) && !NO_ONLINE_BOARD.has(game) ? [{ id: "online" }] : []),
   ];
   const ids = tabs.map((b) => b.id);
   const first = vs && ids.includes("hard") ? "hard" : ids.includes("medium") ? "medium" : ids[0] ?? "medium";
@@ -73,6 +73,17 @@ export function Leaderboard({
   }, [load]);
 
   const unit = (n: number) => (board?.kind === "wins" ? (n === 1 ? t.win : t.wins) : t.points);
+  /** A board's value as shown: a time (Escape Room) as m:ss, stars with a star, the rest with their unit. */
+  const shown = (n: number) =>
+    board?.kind === "time" ? (
+      `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`
+    ) : board?.kind === "stars" ? (
+      `${n.toLocaleString(locale)} ★`
+    ) : (
+      <>
+        {n.toLocaleString(locale)} <small>{unit(n)}</small>
+      </>
+    );
   const meOnBoard = board?.rows.some((r) => r.me);
 
   return (
@@ -130,7 +141,7 @@ export function Leaderboard({
                 {t.level} {r.level}
               </span>
               <b className={s.value}>
-                {r.value.toLocaleString(locale)} <small>{unit(r.value)}</small>
+                {shown(r.value)}
               </b>
             </li>
           ))}
@@ -141,7 +152,7 @@ export function Leaderboard({
           {board?.me ? (
             <>
               {t.you}: <b>#{board.me.rank}</b> ·{" "}
-              {board.me.value.toLocaleString(locale)} {unit(board.me.value)}
+              {shown(board.me.value)}
             </>
           ) : guest ? (
             <Link href={localePath(locale, "me/")} rel="nofollow">

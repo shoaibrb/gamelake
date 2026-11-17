@@ -18,6 +18,13 @@ const WORDS8: L = { en: "8 words", es: "8 palabras", pt: "8 palavras", tr: "8 ke
 const SLOW: L = { en: "Slow", es: "Lenta", pt: "Lenta", tr: "Yavaş", fr: "Lente", de: "Langsam", pl: "Wolno", it: "Lenta", nl: "Langzaam", sv: "Långsamt" };
 const NORMAL: L = { en: "Normal", es: "Normal", pt: "Normal", tr: "Normal", fr: "Normale", de: "Normal", pl: "Normalnie", it: "Normale", nl: "Normaal", sv: "Normalt" };
 const FAST: L = { en: "Fast", es: "Rápida", pt: "Rápida", tr: "Hızlı", fr: "Rapide", de: "Schnell", pl: "Szybko", it: "Veloce", nl: "Snel", sv: "Snabbt" };
+const STARS: L = { en: "★ Stars", es: "★ Estrellas", pt: "★ Estrelas", tr: "★ Yıldız", fr: "★ Étoiles", de: "★ Sterne", pl: "★ Gwiazdki", it: "★ Stelle", nl: "★ Sterren", sv: "★ Stjärnor" };
+const FASTEST: L = { en: "⏱ Fastest escape", es: "⏱ Fuga más rápida", pt: "⏱ Fuga mais rápida", tr: "⏱ En hızlı kaçış", fr: "⏱ Évasion la plus rapide", de: "⏱ Schnellste Flucht", pl: "⏱ Najszybsza ucieczka", it: "⏱ Fuga più veloce", nl: "⏱ Snelste ontsnapping", sv: "⏱ Snabbaste flykten" };
+/** River Crossing has no difficulty to pick: its boards are its level groups (tierOf: 1–2, 3–4, 5 and up). */
+const LEVELS = (from: number, to?: number): L => {
+  const r = to ? `${from}–${to}` : `${from}+`;
+  return { en: `Levels ${r}`, es: `Niveles ${r}`, pt: `Níveis ${r}`, tr: `Seviye ${r}`, fr: `Niveaux ${r}`, de: `Level ${r}`, pl: `Poziomy ${r}`, it: `Livelli ${r}`, nl: `Levels ${r}`, sv: `Nivåer ${r}` };
+};
 const EMH: BoardTab[] = [{ id: "easy" }, { id: "medium" }, { id: "hard" }];
 
 export const BOARD_TABS: Record<string, BoardTab[]> = {
@@ -31,9 +38,18 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   xmasquiz: [{ id: "solo", label: SOLO }, { id: "party", label: PARTY }, { id: "daily" }],
   // versus games that also have a solo game and a Daily
   memory: [...EMH, { id: "solo", label: SOLO }, { id: "daily" }],
-  shutthebox: [...EMH, { id: "solo", label: SOLO }, { id: "daily" }],
+  // Shut the Box's solo rounds stay off the boards on purpose (wins against Hops and the Daily only)
+  shutthebox: [...EMH, { id: "daily" }],
+  rivercrossing: [{ id: "easy", label: LEVELS(1, 2) }, { id: "medium", label: LEVELS(3, 4) }, { id: "hard", label: LEVELS(5) }, { id: "daily" }],
+  // co-op games for two (17 Nov 2026): stars collected over all levels, the fastest escape (seconds, fewest first)
+  heartstring: [{ id: "stars", label: STARS }],
+  seesaw: [{ id: "stars", label: STARS }],
+  escaperoom: [{ id: "time", label: FASTEST }],
   // Mini Golf: the three difficulties, the party with Hops and the Daily
   minigolf: [...EMH, { id: "party", label: PARTY }, { id: "daily" }],
   // Hopsketch has no bots: only the online board
   hopsketch: [],
 };
+
+/** Co-op games: the table names no winner, so there is no Online board of wins. */
+export const NO_ONLINE_BOARD = new Set(["duet", "heartstring", "seesaw", "escaperoom"]);

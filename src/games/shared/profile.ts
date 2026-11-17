@@ -302,6 +302,8 @@ export type GameResult = {
   secs?: number;
   /** Played with "Teach me" coaching (Snake): counts for XP and stats, but not for best scores or leaderboards. */
   practice?: boolean;
+  /** What the leaderboard gets when it isn't `score` (Escape Room: seconds taken; Heartstring, Seesaw: stars collected so far). */
+  board?: number;
 };
 
 const VS = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "tabletennis", "mancala", "hearts", "spades", "belote", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco"]);

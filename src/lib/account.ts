@@ -34,46 +34,8 @@ const QUEUE = "gl-score-queue";
 export const ACCOUNT_EVENT = "gl-account";
 export const SCORE_EVENT = "gl-score";
 
-/** Games that have leaderboards: best score, or wins against Hops. */
-export const scoreGames = [
-  "minesweeper",
-  "sudoku",
-  "wordsearch",
-  "crossword",
-  "snake",
-  "solitaire",
-  "spider",
-  "freecell",
-  "mahjong",
-  "2048",
-  "bubbleshooter",
-  "blockpuzzle",
-  "jigsaw",
-  "wordguess",
-  "wordquad",
-  "flags",
-  "mapquiz",
-  "watersort",
-  "nonograms",
-  "spacerocks",
-  "minigolf",
-  "brickbreaker",
-  "drift",
-  "rooftop",
-  "pinball",
-  "whackamole",
-  "dinorun",
-  "scramble",
-  "groups",
-  "pyramid",
-  "wordladder",
-  "rivercrossing",
-  "golf",
-  "tripeaks",
-  "hangman",
-] as const;
-export const vsGames = ["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "tabletennis", "pool", "stickragdoll", "mancala", "hearts", "crazyeights", "spades", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "hopsketch", "xmasquiz", "bingo"] as const;
-const boardGames = new Set<string>([...scoreGames, ...vsGames]);
+import { boardGames } from "./boardGames";
+export { hasBoards, scoreGames, vsGames } from "./boardGames";
 
 let offline = false;
 let guestPromise: Promise<Stored | null> | null = null;
@@ -194,7 +156,7 @@ export async function ensureSession(): Promise<Stored | null> {
 /** Called by recordGame: queue the result and send it. */
 export function afterGame(
   difficulty: string,
-  r: { won: boolean; score: number; daily?: string | null; practice?: boolean },
+  r: { won: boolean; score: number; daily?: string | null; practice?: boolean; board?: number },
 ) {
   if (typeof window === "undefined") return;
   // minesweeper predates the "game-mode" naming
@@ -216,7 +178,7 @@ export function afterGame(
   const item: Pending = {
     game,
     mode: r.daily ? "daily" : mode,
-    score: Math.max(0, Math.round(r.score)),
+    score: Math.max(0, Math.round(r.board ?? r.score)),
     won: r.won,
     day: r.daily ?? null,
   };
@@ -384,7 +346,8 @@ export type BoardRow = {
   me: boolean;
 };
 export type Board = {
-  kind: "score" | "wins";
+  /** `time`: seconds, fewest first (Escape Room); `stars`: stars collected (Heartstring, Seesaw). */
+  kind: "score" | "wins" | "time" | "stars";
   rows: BoardRow[];
   me: { rank: number; value: number } | null;
 };

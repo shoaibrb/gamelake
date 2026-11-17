@@ -198,7 +198,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
     setDone({ stars: st, time: g.t, restarts: g.deaths, best: isBest && prev !== undefined });
     g.done = true;
     const p = profile ?? loadProfile();
-    recordGame(p, { won: true, score: 100 + st * 50 + Math.max(0, Math.round(120 - g.t)), difficulty: `heartstring-${modeRef.current}`, daily: null, practice: false });
+    recordGame(p, { won: true, score: 100 + st * 50 + Math.max(0, Math.round(120 - g.t)), difficulty: "heartstring-stars", board: Object.values(next).reduce((a, n) => a + n, 0), daily: null, practice: false });
     setProfile(loadProfile());
     vel.sfx.done();
     haptic(30);

@@ -152,7 +152,7 @@ export function Mash({ locale }: { locale: Locale }) {
     setHl(-1);
     setLeft(lf);
     setScreen("result");
-    recordGame(profile ?? loadProfile(), { won: true, score: 120, difficulty: "mash", daily: null, practice: false });
+    recordGame(profile ?? loadProfile(), { won: true, score: 120, difficulty: "mash-same", daily: null, practice: false });
     setProfile(loadProfile());
     vel.sfx.done();
     particles.current?.fireworks();
