@@ -15,6 +15,7 @@ import { cleanLook } from "../../src/lib/sponsorLook";
 import { cleanEquip, flairCode } from "../../src/lib/rewards";
 import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
+import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 
@@ -479,7 +480,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const db = env.DB;
   if (!db) return fail(503, "accounts_offline");
   if (!ready) {
-    await db.batch([...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA].map((s) => db.prepare(s)));
+    await db.batch([...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA].map((s) => db.prepare(s)));
     for (const m of MIGRATIONS) {
       try {
         await db.prepare(m).run();
@@ -741,6 +742,16 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       return json({ ok: true });
     }
 
+    // ---- browser errors for the admin Health section (server/health.ts) ------------
+    if (path === "err" && method === "POST") {
+      const ua = req.headers.get("user-agent") ?? "";
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return json({ ok: true });
+      const b = await body<{ msg: string; src: string; stack: string; game: string; page: string; level: string; ver: string; trail: string[] }>(req, 8192);
+      if (!(await allow(db, `err:${ip}`, 30, 3600)) || !(await allow(db, "err:all", 3000, 3600))) return json({ ok: true });
+      await recordError(db, req, b);
+      return json({ ok: true });
+    }
+
     // ---- developers: game submissions ---------------------------------------
     if (path === "submissions" && method === "POST") {
       const b = await body<{
@@ -921,9 +932,10 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
 
     // ---- public site config (ad placements) ----------------------------------
     if (path === "config" && method === "GET") {
-      const ads = await readAds(db);
-      const sponsors = publicSponsors(await readSponsors(db));
-      return json({ ads, sponsors }, 200, { "cache-control": "public, max-age=60" });
+      const [ads, sp, health] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db)]);
+      const sponsors = publicSponsors(sp);
+      // games switched off for repairs and detailed logging (server/health.ts)
+      return json({ ads, sponsors, off: health.off, debug: health.debug }, 200, { "cache-control": "public, max-age=60" });
     }
     // This week's most played games, ranked by game starts (no counts are shared). Read before every build
     // (scripts/popular.mjs) to order category pages; cached for an hour.
@@ -1212,6 +1224,9 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
 
   // ---- sponsors: card backs and buttons ----
   if (path.startsWith("sponsors")) return await sponsorRoutes(db, path, method, req);
+
+  // ---- health: errors, games switched off, detailed logging ----
+  if (path === "health" || path.startsWith("health/")) return await healthRoutes(db, path, method, url, req);
 
   // ---- team: admins and moderators ----
   if (path.startsWith("staff")) return await staffRoutes(db, path, method, req, me, staff, env);

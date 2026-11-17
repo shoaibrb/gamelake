@@ -17,15 +17,22 @@ export type GameSponsor = {
 };
 /** `dates`: days ("YYYY-MM-DD", the player's local date) on which this picture is the Daily Jigsaw. */
 export type SponsorJigsawPic = { id: string; title: string; url: string; src: string; dates?: string[] };
-type SiteConfig = { games: Record<string, GameSponsor>; jigsaw: SponsorJigsawPic[] };
+/** Detailed logging (admin Health): `game` is a game id or "*" for every page; `until` unix seconds. */
+export type DebugLog = { game: string; until: number };
+type SiteConfig = { games: Record<string, GameSponsor>; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null };
 
-const EMPTY: SiteConfig = { games: {}, jigsaw: [] };
+const EMPTY: SiteConfig = { games: {}, jigsaw: [], off: [], debug: null };
 let pending: Promise<SiteConfig> | null = null;
 function load(): Promise<SiteConfig> {
   if (!pending)
     pending = fetch("/api/config")
       .then((r) => (r.ok ? r.json() : {}))
-      .then((j: { sponsors?: Partial<SiteConfig> }) => ({ games: j.sponsors?.games ?? {}, jigsaw: j.sponsors?.jigsaw ?? [] }))
+      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null }) => ({
+        games: j.sponsors?.games ?? {},
+        jigsaw: j.sponsors?.jigsaw ?? [],
+        off: Array.isArray(j.off) ? j.off : [],
+        debug: j.debug ?? null,
+      }))
       .catch(() => EMPTY);
   return pending;
 }
@@ -54,4 +61,10 @@ export const loadSiteConfig = load;
 /** Sponsor pictures for Jigsaw (empty until loaded, or when `on` is false, e.g. in embeds). */
 export function useSponsorJigsaw(on: boolean): SponsorJigsawPic[] {
   return useConfig(on)?.jigsaw ?? [];
+}
+
+/** Is this game switched off for repairs (admin Health)? null until the settings are loaded. */
+export function useGameOff(gameId: string): boolean | null {
+  const c = useConfig(true);
+  return c ? c.off.includes(gameId) : null;
 }

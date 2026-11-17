@@ -100,19 +100,21 @@ const SLOT_INFO: Record<string, [string, string]> = {
   between_games: ["Between games", "Shown on the end card after a game, at most once every 3 minutes."],
 };
 
-type Tab = "overview" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
+type Tab = "overview" | "health" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
-const TAB_ORDER: Tab[] = ["overview", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", health: "health", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
+const TAB_ORDER: Tab[] = ["overview", "health", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
   { group: "Insights", tabs: ["overview"] },
+  { group: "Live", tabs: ["health"] },
   { group: "Community", tabs: ["players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "ads", "developers"] },
   { group: "Settings", tabs: ["team"] },
 ];
 const TAB_INFO: Record<Tab, [string, string]> = {
   overview: ["Analytics", "Visitors, players and games played, with countries and devices. Numbers you can show sponsors."],
+  health: ["Health", "Errors players ran into, games switched off for repairs, and detailed logging when something needs a closer look."],
   players: ["Players", "Find a player, rename, ban or delete."],
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
   contributions: ["Contributions", "Translation fixes, bug reports, game ideas and corrections sent from the Contribute page and game pages."],
@@ -131,6 +133,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   ads: ["Ads", "AdSense settings and placements"],
   sponsors: ["Sponsors", "Sponsor buttons, logos, looks and card backs on games"],
   staff: ["Team", "Add, change and remove admins and moderators"],
+  health: ["Health", "See errors, switch games off for repairs, turn on detailed logging"],
 };
 
 export function AdminPortal() {
@@ -204,6 +207,7 @@ export function AdminPortal() {
         <p className={s.muted}>{TAB_INFO[tab][1]}</p>
       </header>
       {tab === "overview" && <Overview onPlayers={() => go("players")} />}
+      {tab === "health" && <HealthPanel />}
       {tab === "players" && <Players onOpen={setOpenPlayer} />}
       {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
       {tab === "contributions" && <ContributionsPanel />}
@@ -215,6 +219,183 @@ export function AdminPortal() {
       {openPlayer && <PlayerDrawer id={openPlayer} onClose={() => setOpenPlayer(null)} />}
       </div>
     </div>
+  );
+}
+
+/* ---------------- Health ---------------- */
+
+type SiteError = {
+  sig: string; msg: string; src: string; stack: string; game: string; page: string; level: string; devices: string; trail: string;
+  ver: string; n: number; first_at: number; last_at: number; status: string;
+};
+type HealthData = { errors: SiteError[]; open: number; fixed: number; newToday: number; off: string[]; debug: { game: string; until: number } | null };
+
+function HealthPanel() {
+  const [status, setStatus] = useState<"open" | "fixed">("open");
+  const [data, setData] = useState<HealthData | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [openSig, setOpenSig] = useState<string | null>(null);
+  const [q, setQ] = useState("");
+  const [dbgGame, setDbgGame] = useState("*");
+  const [dbgMins, setDbgMins] = useState(60);
+  const [busy, setBusy] = useState(false);
+  const load = useCallback(() => {
+    api<HealthData>(`admin/health?status=${status}`)
+      .then((r) => {
+        setData(r);
+        setFailed(false);
+      })
+      .catch(() => setFailed(true));
+  }, [status]);
+  useEffect(load, [load]);
+  const post = (path: string, body: Record<string, unknown>) => {
+    setBusy(true);
+    void api(`admin/${path}`, { method: "POST", body })
+      .then(load)
+      .finally(() => setBusy(false));
+  };
+  const sorted = [...games].sort((a, b) => a.name.en.localeCompare(b.name.en));
+  const shown = sorted.filter((g) => !q || g.name.en.toLowerCase().includes(q.toLowerCase()) || g.id.includes(q.toLowerCase()));
+  const offSet = new Set(data?.off ?? []);
+  const devicesOf = (e: SiteError) => {
+    try {
+      return Object.entries(JSON.parse(e.devices) as Record<string, number>).map(([d, n]) => `${d} (${n})`).join(" · ");
+    } catch {
+      return "";
+    }
+  };
+  const until = data?.debug ? new Date(data.debug.until * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+
+  return (
+    <>
+      <section className={s.card}>
+        <h2>At a glance</h2>
+        {failed && <p className={s.muted}>Could not load Health. Check your connection and reload.</p>}
+        <div className={s.toolbar} style={{ gap: 24, flexWrap: "wrap" }}>
+          <p style={{ margin: 0 }}><strong style={{ fontSize: 28 }}>{data?.open ?? "–"}</strong> <span className={s.muted}>open errors</span></p>
+          <p style={{ margin: 0 }}><strong style={{ fontSize: 28 }}>{data?.newToday ?? "–"}</strong> <span className={s.muted}>new in the last 24 h</span></p>
+          <p style={{ margin: 0 }}><strong style={{ fontSize: 28 }}>{data ? data.off.length : "–"}</strong> <span className={s.muted}>games switched off</span></p>
+          <p style={{ margin: 0 }}><span className={s.muted}>Detailed logging: </span><strong>{data?.debug ? `${data.debug.game === "*" ? "every page" : gameName(data.debug.game)} until ${until}` : "off"}</strong></p>
+        </div>
+        <p className={s.muted}>
+          Something broke after a release? Roll the site back in Cloudflare (Workers &amp; Pages › gamelake › Deployments › the last good one › ⋯ › Rollback). The step-by-step guide is in the GameLake project docs (Rollback and recovery).
+        </p>
+      </section>
+
+      <section className={s.card}>
+        <h2>Errors players ran into</h2>
+        <p className={s.muted}>
+          Grouped: the same error on the same game is one row, with how many times it happened and on which devices. An error marked fixed that happens again comes back here. Kept 30 days.
+        </p>
+        <div className={s.toolbar}>
+          <div className={s.pills}>
+            <button type="button" aria-pressed={status === "open"} onClick={() => setStatus("open")}>Open ({data?.open ?? 0})</button>
+            <button type="button" aria-pressed={status === "fixed"} onClick={() => setStatus("fixed")}>Fixed ({data?.fixed ?? 0})</button>
+          </div>
+          {status === "open" && !!data?.errors.length && (
+            <button type="button" disabled={busy} onClick={() => post("health/status", { sigs: data.errors.map((e) => e.sig), status: "fixed" })}>
+              Mark all fixed
+            </button>
+          )}
+          {status === "fixed" && !!data?.errors.length && (
+            <button type="button" disabled={busy} onClick={() => post("health/clear", {})}>
+              Delete fixed
+            </button>
+          )}
+        </div>
+        {!data ? (
+          <p className={s.muted}>Loading…</p>
+        ) : data.errors.length === 0 ? (
+          <p className={s.muted}>{status === "open" ? "No errors. All quiet." : "Nothing marked fixed."}</p>
+        ) : (
+          <div className={s.table}>
+            {data.errors.map((e) => (
+              <article key={e.sig} className={s.card} style={{ margin: "8px 0" }}>
+                <h3 style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
+                  {e.first_at > Date.now() / 1000 - 86400 && <span style={{ background: "#ff6b2c", color: "#0f1826", borderRadius: 999, padding: "1px 8px", fontSize: 11 }}>NEW</span>}
+                  {e.level === "warn" && <span style={{ background: "#f5c46b", color: "#0f1826", borderRadius: 999, padding: "1px 8px", fontSize: 11 }}>WARNING</span>}
+                  <span style={{ wordBreak: "break-word" }}>{e.msg}</span>
+                </h3>
+                <p className={s.muted} style={{ margin: "4px 0" }}>
+                  <strong>{e.n}×</strong> · {e.game ? gameName(e.game) : e.page || "site"} · last {ago(e.last_at)} · first {ago(e.first_at)} · release {e.ver || "?"}
+                </p>
+                <p className={s.muted} style={{ margin: "4px 0" }}>{devicesOf(e)}</p>
+                <div className={s.toolbar}>
+                  <button type="button" onClick={() => setOpenSig(openSig === e.sig ? null : e.sig)}>{openSig === e.sig ? "Hide details" : "Details"}</button>
+                  <button type="button" disabled={busy} onClick={() => post("health/status", { sigs: [e.sig], status: e.status === "fixed" ? "open" : "fixed" })}>
+                    {e.status === "fixed" ? "Reopen" : "Mark fixed"}
+                  </button>
+                  {e.game && !offSet.has(e.game) && (
+                    <button type="button" disabled={busy} onClick={() => post("health/off", { game: e.game, off: true })}>Switch {gameName(e.game)} off</button>
+                  )}
+                </div>
+                {openSig === e.sig && (
+                  <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "rgba(0,0,0,.25)", padding: 12, borderRadius: 8, overflowX: "auto" }}>
+                    {[`Page: ${e.page}`, e.src && `File: ${e.src}`, e.stack && `\n${e.stack}`, e.trail && `\nLast steps (detailed logging):\n${e.trail}`].filter(Boolean).join("\n")}
+                  </pre>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className={s.card}>
+        <h2>Detailed logging</h2>
+        <p className={s.muted}>
+          For a closer look at a problem: pages also send their last 30 steps (taps, warnings, the tab hidden or shown) with an error, and report warnings. Turns itself off when the time is up. Reaches players within about a minute.
+        </p>
+        <div className={s.toolbar}>
+          <select value={dbgGame} onChange={(e) => setDbgGame(e.target.value)} aria-label="Game for detailed logging">
+            <option value="*">Every page</option>
+            {sorted.map((g) => (
+              <option key={g.id} value={g.id}>{g.name.en}</option>
+            ))}
+          </select>
+          <select value={dbgMins} onChange={(e) => setDbgMins(Number(e.target.value))} aria-label="How long">
+            <option value={30}>30 minutes</option>
+            <option value={60}>1 hour</option>
+            <option value={240}>4 hours</option>
+            <option value={1440}>24 hours</option>
+          </select>
+          <button type="button" disabled={busy} onClick={() => post("health/debug", { game: dbgGame, minutes: dbgMins })}>Turn on</button>
+          {data?.debug && (
+            <button type="button" disabled={busy} onClick={() => post("health/debug", { minutes: 0 })}>Turn off now</button>
+          )}
+        </div>
+      </section>
+
+      <section className={s.card}>
+        <h2>Switch a game off</h2>
+        <p className={s.muted}>
+          A game that is off shows players “Back soon” and three other games to play; the rest of the site keeps running. Embeds on other sites are not affected. Takes about a minute to reach players.
+        </p>
+        <div className={s.toolbar}>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a game" aria-label="Find a game" />
+          {offSet.size > 0 && <span className={s.muted}>Off now: {[...offSet].map(gameName).join(", ")}</span>}
+        </div>
+        <div className={s.table} style={{ maxHeight: 420, overflowY: "auto" }}>
+          {shown.map((g) => {
+            const off = offSet.has(g.id);
+            return (
+              <label key={g.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "8px 4px", borderTop: "1px solid rgba(255,255,255,.08)" }}>
+                <span style={{ fontWeight: 600 }}>
+                  {g.name.en} {off && <small style={{ color: "#ff9a6e" }}>· off</small>}
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={!off}
+                  disabled={busy || !data}
+                  onChange={() => post("health/off", { game: g.id, off: !off })}
+                  aria-label={`${g.name.en} live`}
+                />
+              </label>
+            );
+          })}
+        </div>
+      </section>
+    </>
   );
 }
 

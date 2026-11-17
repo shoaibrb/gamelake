@@ -1,8 +1,10 @@
 import { GameIdProvider } from "@/games/shared/SponsorContext";
 import { CoachProvider } from "@/games/shared/Coach";
 import type { Game } from "@/lib/games";
-import { coverAlt } from "@/lib/games";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { coverAlt, coverUrl, games, gamesSegment } from "@/lib/games";
+import { byPopularity } from "@/lib/popular";
+import { GameOff, type OffPick } from "./GameOff";
+import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { guideSet } from "@/content/guides";
 import { quickStart } from "@/content/quickstart";
 import { GameArt } from "./GameArt";
@@ -21,6 +23,17 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
   const gs = guideSet(locale);
   const guide = gs.games[variant ? variant.id : game.id] ?? gs.games[game.id];
   const v = variant?.id;
+  // three games to offer if this one is switched off for repairs (admin › Health): same category first
+  const picks: OffPick[] = byPopularity(games.filter((g) => g.id !== game.id && !g.playtest))
+    .sort((a, b) => Number(b.category === game.category) - Number(a.category === game.category))
+    .slice(0, 3)
+    .map((g) => ({
+      id: g.id,
+      name: g.name[locale],
+      href: localePath(locale, `${gamesSegment[locale]}/${g.slug[locale]}/`),
+      cover: coverUrl(g.art),
+      alt: coverAlt(locale, g.name[locale]),
+    }));
   return (
     <GameIdProvider id={game.id}>
     <CoachProvider
@@ -37,6 +50,7 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
           : null
       }
     >
+      <GameOff id={game.id} locale={locale} picks={picks}>
       <GameSwitch
         id={game.id}
         locale={locale}
@@ -58,6 +72,7 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         </div>
         }
       />
+      </GameOff>
     </CoachProvider>
     </GameIdProvider>
   );
