@@ -11,6 +11,7 @@ const EXTRA_FOLDERS: Record<string, string[]> = {
   thisorthat: ["/tot/"],
   flags: ["/flags/"],
   rooftop: ["/rooftop/"],
+  pool: ["/pool/"],
 };
 
 /**

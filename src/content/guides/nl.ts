@@ -472,6 +472,28 @@ const nl: GuideSet = {
         ["Hoe halen we een S?", "Raak samen zo'n 94% van de noten. Perfecte tikken tellen het zwaarst, en een volle Harmonie verdubbelt je score."],
       ],
     },
+    pool: {
+      intro:
+        "Pool is een gratis potje 8-ball pool in je browser. Breek de driehoek, kies hele of halve ballen, werk je groep weg en pot de 8 in het gat dat je aanwijst. De tafel speelt als een echte: de witte bal krijgt rolleffect, trekeffect en zij-effect, ballen nemen elkaar mee bij het raken en kaatsen netjes van de banden. Speel tegen Hops op Makkelijk, Gemiddeld of Moeilijk, of geef één telefoon door aan een tweede speler. Geen download, geen account nodig.",
+      howTo: [
+        "Sleep ergens op de tafel om de keu rond de witte bal te draaien. De keu springt niet naar je vinger toe, maar draait mee met hoe ver je beweegt. Tik op een bal om er recht op te richten en gebruik de balk onder de tafel om heel precies bij te stellen.",
+        "Trek de krachtbalk rechts naar beneden en laat los om te stoten. Hoe verder je trekt, hoe harder de stoot. In de bovenaanzicht kun je de keu ook achter de bal vastpakken en naar achteren trekken.",
+        "Tik op de witte bal in de hoek om effect mee te geven: raak je hem laag, dan trekt de witte bal terug (trekbal). Raak je hem hoog, dan rolt hij door (rolbal). Links of rechts geeft zij-effect.",
+        "De eerste bal die je na de break pot, bepaalt je groep: hele ballen (1–7) of halve ballen (9–15). Pot ze alle zeven en dan pas de 8. Voor de 8 wijs je het gat aan. Pot je hem in een ander gat, dan verlies je het spel.",
+        "Bij een fout krijgt je tegenstander bal in hand. Dat is zo als je de witte bal pot, eerst een bal van de verkeerde groep raakt, niets raakt, of als er na de aanstoot geen bal een band raakt.",
+      ],
+      tips: [
+        "Denk altijd een stoot vooruit: waar komt de witte bal na je pot te liggen? Met een beetje trek- of rolbal heb je meteen een makkelijke volgende pot.",
+        "Raak bij de break de voorste bal vol en hard. Een zachte break laat de driehoek te dicht liggen en geeft je tegenstander een open tafel.",
+        "Heb je geen goede pot, speel dan safe: laat de witte bal achter je eigen ballen stoppen, zodat je tegenstander geen vrij schot heeft.",
+      ],
+      faq: [
+        ["Kan ik pool spelen met een vriend?", "Ja. Kies Pass & play en geef de telefoon na elke beurt door, of speel samen op één computer."],
+        ["Wat gebeurt er als ik de 8 te vroeg pot?", "Dan verlies je het spel, net als bij echte 8-ball. De enige uitzondering is de 8 potten bij de break: die wordt dan teruggezet op de stip."],
+        ["Hoe geef ik effect aan de witte bal?", "Tik op de witte bal in de hoek en sleep het rode puntje: laag voor trekeffect, hoog voor rolbal, links of rechts voor zij-effect. De keu beweegt mee."],
+        ["Kan ik op mijn telefoon spelen?", "Ja. Pool speelt rechtop op een telefoon, met de tafel langs het scherm en de bediening onder je duimen."],
+      ],
+    },
     seesaw: {
       intro:
         "Wipwap is een gratis coöp-balansspel voor twee in je browser. Twee vrienden delen een plank op een steunpunt: spring op het ene uiteinde en het andere lanceert je maatje de lucht in. Gebruik die worpen om alle lekkernijen op het scherm te pakken. Speel op één toetsenbord, op één telefoon met knoppen voor ieder, of online op twee telefoons met een uitnodigingslink. 36 levels in drie werelden, met pinguïns, konijntjes of zout en peper.",

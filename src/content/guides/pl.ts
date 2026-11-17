@@ -473,6 +473,28 @@ const pl: GuideSet = {
         ["Jak zdobyć S?", "Trafcie razem około 94% nut. Idealne trafienia liczą się najbardziej, a pełna Harmonia podwaja wynik."],
       ],
     },
+    pool: {
+      intro:
+        "Bilard to darmowa gra w ósemkę w przeglądarce. Rozbij trójkąt, weź bile całe albo połówki, wyczyść stół ze swojej grupy i wbij czarną do zapowiedzianej łuzy. Stół zachowuje się jak prawdziwy: biała łapie nakrętkę, dociąg i boczną rotację, bile reagują na siebie przy zetknięciu, a od band odbijają się tak, jak powinny. Zagraj z Hopsem na poziomie łatwym, średnim lub trudnym albo podaj telefon drugiemu graczowi. Bez pobierania i bez rejestracji.",
+      howTo: [
+        "Przeciągnij palcem w dowolnym miejscu stołu, żeby obracać kij wokół białej. Kij nie skacze pod palec, tylko obraca się o tyle, o ile przesuniesz. Dotknij bili, żeby wycelować prosto w nią, a paskiem pod stołem dopracuj ustawienie.",
+        "Pociągnij suwak mocy po prawej stronie w dół i puść, żeby uderzyć. Im dalej pociągniesz, tym mocniejsze uderzenie. W widoku z góry możesz też złapać kij za białą i cofnąć go ręką.",
+        "Dotknij białej w rogu ekranu, żeby nadać jej rotację. Uderzenie nisko daje dociąg, wysoko nakrętkę, a w lewo lub w prawo boczną rotację.",
+        "Pierwsza bila wbita po rozbiciu wyznacza twoją grupę: bile całe (1–7) albo połówki (9–15). Wbij wszystkie siedem, a potem ósemkę. Przed jej uderzeniem wybierasz łuzę, a wbicie czarnej do innej oznacza przegraną.",
+        "Faul daje przeciwnikowi bilę z ręki. Faulem jest wbicie białej, trafienie najpierw bili z niewłaściwej grupy, niedotknięcie żadnej bili albo sytuacja, w której po zetknięciu żadna bila nie dojdzie do bandy.",
+      ],
+      tips: [
+        "Myśl o jedno uderzenie do przodu. Po wbiciu bili zastanów się, gdzie zatrzyma się biała. Odrobina dociągu albo nakrętki ustawi ci łatwą następną bilę.",
+        "Na rozbiciu uderz pełno w pierwszą bilę trójkąta i mocno. Słabe rozbicie zostawia ciasny trójkąt i otwiera przeciwnikowi stół.",
+        "Gdy nie masz dobrej bili do wbicia, zagraj obronnie: zostaw białą za swoimi bilami, żeby przeciwnik nie miał czystego ruchu.",
+      ],
+      faq: [
+        ["Czy mogę zagrać w bilard ze znajomym?", "Tak. Wybierz tryb na zmianę i po każdej kolejce podawaj telefon dalej albo grajcie na jednym komputerze."],
+        ["Co się stanie, jeśli wbiję ósemkę za wcześnie?", "Przegrywasz, tak jak w prawdziwej ósemce. Jedyny wyjątek to wbicie czarnej na rozbiciu: wtedy wraca ona na punkt."],
+        ["Jak nadać białej rotację?", "Dotknij białej bili w rogu ekranu i przeciągnij czerwoną kropkę: nisko dla dociągu, wysoko dla nakrętki, w bok dla rotacji bocznej. Czubek kija ustawi się odpowiednio."],
+        ["Czy da się grać na telefonie?", "Tak. Bilard na telefonie działa w pionie: stół biegnie wzdłuż ekranu, a sterowanie masz pod kciukami."],
+      ],
+    },
     seesaw: {
       intro:
         "Huśtawka to darmowa kooperacyjna gra zręcznościowa dla dwojga w przeglądarce. Dwoje przyjaciół dzieli deskę na podporze: wskocz na jeden koniec, a drugi wyrzuci twojego partnera w powietrze. Tymi rzutami zbierzcie wszystkie smakołyki na ekranie. Grajcie na jednej klawiaturze, na jednym telefonie z przyciskami dla każdego albo online na dwóch telefonach z linkiem. 36 poziomów w trzech światach, z pingwinami, króliczkami albo solą i pieprzem.",

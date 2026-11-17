@@ -473,6 +473,28 @@ const tr: GuideSet = {
         ["S nasıl alınır?", "Notaların yaklaşık %94'ünü birlikte vurun. Mükemmel vuruşlar daha çok sayılır, Uyum'u dolu tutmak puanı ikiye katlar."],
       ],
     },
+    pool: {
+      intro:
+        "Bilardo, tarayıcında oynayabileceğin ücretsiz bir 8 top bilardo oyunu. Üçgeni kır, düz ya da çizgili grubunu seç, kendi toplarını temizle ve 8 numarayı söylediğin cebe at. Masa gerçeğine çok yakın: beyaz top ileri efekt, geri efekt ve yan efekt alır, toplar birbirine çarpınca sapar, bantlardan doğru açıyla seker. Hops'a karşı Kolay, Orta ya da Zor seviyede oyna, istersen tek telefonu iki kişi sırayla kullan. İndirmek ya da üye olmak yok.",
+      howTo: [
+        "Istakayı beyaz topun etrafında döndürmek için masada herhangi bir yerde parmağını sürükle. Istaka parmağına yapışmaz, parmağını ne kadar kaydırırsan o kadar döner. Bir topa dokunursan direkt ona nişan alır, çok küçük ayarlar için masanın altındaki şeridi kullan.",
+        "Sağdaki güç çubuğunu aşağı çekip bırakınca vuruş yapılır. Ne kadar çok çekersen vuruş o kadar sert olur. Üstten görünümde ıstakayı topun arkasından tutup geri de çekebilirsin.",
+        "Efekt vermek için köşedeki beyaz topa dokun: topun altına vurursan beyaz top geri gelir (çekme), üstüne vurursan ileri gitmeye devam eder, sola ya da sağa vurursan yan efekt almış olur.",
+        "Kırıştan sonra attığın ilk top grubunu belirler: düz (1–7) ya da çizgili (9–15). Yedisini de attıktan sonra sıra 8'e gelir. 8'i atmadan önce cebini seçersin; başka cebe girerse oyunu kaybedersin.",
+        "Faul yaparsan rakip elde top hakkı kazanır. Faul sayılanlar: beyaz topu cebe atmak, önce rakibin grubuna vurmak, hiçbir topa değmemek ya da temastan sonra hiçbir topun banta gitmemesi.",
+      ],
+      tips: [
+        "Bir vuruş sonrasını düşün: topu attıktan sonra beyaz top nerede duracak? Biraz çekme ya da takip efekti bir sonraki atışı kolaylaştırır.",
+        "Kırışta öndeki topa tam ve sert vur. Yumuşak kırış üçgeni sıkı bırakır, masayı da rakibe açık verir.",
+        "Atacak düzgün bir top yoksa savunma oyna: beyaz topu kendi toplarının arkasına yatır ki rakibin net bir açısı kalmasın.",
+      ],
+      faq: [
+        ["Arkadaşımla bilardo oynayabilir miyim?", "Evet. Sırayla Oyna modunu seç, her turdan sonra telefonu arkadaşına uzat. Aynı bilgisayarı paylaşarak da oynayabilirsiniz."],
+        ["8 numarayı erken atarsam ne olur?", "Gerçek 8 top bilardoda olduğu gibi oyunu kaybedersin. Tek istisna kırıştır: kırışta 8 cebe girerse topu yerine geri koyarız."],
+        ["Beyaz topa nasıl efekt veririm?", "Köşedeki beyaz topa dokun, kırmızı noktayı sürükle: aşağısı çekme, yukarısı takip, sol ya da sağ yan efekt. Istakanın ucu da buna göre kayar."],
+        ["Telefondan oynayabilir miyim?", "Evet. Bilardo telefonda dikey oynanır; masa ekran boyunca uzanır, kontroller de başparmaklarının altında olur."],
+      ],
+    },
     seesaw: {
       intro:
         "Tahterevalli, tarayıcıda ücretsiz oynanan iki kişilik ortak bir denge oyunu. İki arkadaş bir destek üstündeki tahtayı paylaşır: bir uca atla, öbür uç arkadaşını havaya fırlatsın. Bu fırlatmalarla ekrandaki bütün ödülleri topla. Tek klavyede, tek telefonda herkes kendi tuşlarıyla ya da davet bağlantısıyla iki telefonda çevrim içi. Üç dünyada 36 bölüm; penguenler, tavşancıklar ya da tuz ve biber.",

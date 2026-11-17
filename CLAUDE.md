@@ -444,17 +444,23 @@ Couples page banner (16 Nov 2026, Shoaib picked mockup A "Starlit date night"): 
 box, like category pages): night sky, pink and blue lanterns tied by a glowing string round this week's most played couples game (+ next
 four, `byPopularity`), polaroids of games on fairy lights.
 
-## Pool (8-ball, hidden playtest, Nov 2026)
-`src/games/pool/` at /playtest/pool/ (noindex; Shoaib: beat 8 Ball Pool). `engine.ts` (deterministic 1 ms physics, spin, throw, segment
-cushions and jaws), `rules.ts` (8-ball: groups, fouls, called 8), `ai.ts` (Hops easy/medium/hard simulate candidate shots), `scene.ts`
-(three.js table, room, real Poly Haven textures, `setSkin`), `audio.ts` (CC0 recordings), `Pool.tsx`. Approved designs 17 Nov 2026 (canvas
-"Pool: landscape, 2D frames, start and end cards"): brass is the game's own accent (no lime); the table fills the frame and the HUD floats
-over it (players with ball slots, ball return left, power tube right, fine-aim strip bottom, tools and spin in corners; `fitHud` insets
-keep the top view clear of them); a phone on its side (`land`) keeps the HUD on the edges so the table keeps its height, and offers full
-screen once; aiming turns by the finger's travel round the cue ball (never snaps; a tap on a ball aims at it). Start screen = opponent
-tiles + difficulty + cloth + Break over the real table; end screen = winner, both racks, Shots/Potted/Fouls/Best run, Rematch. Table skins
-are rewards (`TABLE_SKINS` in rewards.ts: walnut start, tournament level 6, navy level 14), hidden from the catalogue until `POOL_LIVE`;
-the playtest reads `?skin=` or `eq.table`. Stick designs will be rewards later too (no picker in the game).
+## Pool (8-ball, Nov 2026)
+`src/games/pool/` (id `pool`, /games/pool-game/; es billar, pt sinuca, tr bilardo, fr billard, de billard-spiel, it biliardo, pl bilard,
+nl pool-biljart, sv biljard; Shoaib: beat 8 Ball Pool). Public since 17 Nov 2026 (the old /playtest/pool/ 301s here). `engine.ts`
+(deterministic 1 ms physics, spin, throw, segment cushions and jaws), `rules.ts` (8-ball: groups, fouls, called 8), `ai.ts` (Hops
+easy/medium/hard simulate candidate shots; Teach me shows the hard bot's line), `scene.ts` (three.js table, room, real Poly Haven
+textures, `setSkin`), `audio.ts` (CC0 recordings), `strings.ts` (10 locales, `fill`), `Pool.tsx` (inside GameShell: `edge noCoach noAudio
+hideModes`, wins vs Hops go through `recordGame`). Approved designs 17 Nov 2026 (canvas "Pool: landscape, 2D frames, start and end
+cards"): brass is the game's own accent (no lime); the table fills the frame and the HUD floats over it (players with ball slots, ball
+return left, power tube right, fine-aim strip bottom, tools and spin in corners; `fitHud` insets keep the top view clear of them).
+Phones play upright only (Shoaib, 17 Nov): a touch screen on its side shows "Turn your phone upright" (full screen also locks portrait
+where allowed); a short wide frame on a computer keeps the `land` edge layout. Aiming turns by the finger's travel round the cue ball
+(never snaps; a tap on a ball aims at it). Every pocket has the same metal rim (brass/chrome/gold by skin) and a black pit under the bed.
+Start screen = opponent tiles + difficulty + cloth + Break over the real table; end screen = winner, both racks, Shots/Potted/Fouls/
+Best run, Rematch. Table skins are rewards (`TABLE_SKINS` in rewards.ts: walnut start, tournament level 6, navy level 14, `POOL_LIVE`);
+`?skin=` previews one. Stick designs will be rewards later too (no picker in the game). Cover `public/covers/pool.webp` is a render of
+the real scene (`/home/claude/tools/pool/cover/`, shots break / corner / corner2). Still to do: Ahrefs check of names and slugs (API
+units ran out on launch day), strategy guides, online 1v1.
 
 ## Hopsketch (Guess the Drawing, Nov 2026)
 `src/games/hopsketch/`: 2–8 players take turns drawing a word while the others guess. `engine.ts` is shared with the

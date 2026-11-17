@@ -473,6 +473,28 @@ const es: GuideSet = {
         ["¿Cómo se saca una S?", "Acertad cerca del 94 % de las notas entre los dos. Los perfectos cuentan más, y mantener la Armonía llena dobla la puntuación."],
       ],
     },
+    pool: {
+      intro:
+        "Billar es un juego de billar americano (bola 8) gratis y en tu navegador. Rompe el triángulo, quédate con lisas o rayadas, limpia tu grupo y emboca la 8 en la tronera que cantes. La mesa se comporta como una de verdad: la blanca admite efecto natural, retro y lateral, las bolas se arrastran un poco al chocar entre sí y rebotan con precisión en las bandas. Juega contra Hops en nivel Fácil, Medio o Difícil, o pasa el móvil a un amigo para jugar a dobles... perdón, uno contra uno. Sin descargas y sin registro.",
+      howTo: [
+        "Arrastra por cualquier parte de la mesa para girar el taco alrededor de la blanca. El dedo no «salta» a una posición: el taco gira según lo que muevas. Toca una bola para apuntar directo a ella y usa la barra de debajo de la mesa para los ajustes finos.",
+        "Tira hacia abajo de la barra de potencia de la derecha y suelta para golpear. Cuanto más la bajes, más fuerte sale el tiro. En la vista cenital también puedes agarrar el taco por detrás de la bola y echarlo hacia atrás.",
+        "Toca la blanca en la esquina para darle efecto: golpea abajo para que retroceda (retro), arriba para que siga (seguido), y a izquierda o derecha para efecto lateral.",
+        "La primera bola que embocas después de la salida define tu grupo: lisas (1–7) o rayadas (9–15). Emboca las siete y después la 8. Antes de tirar a la 8 eliges la tronera, y si cae en otra, pierdes la partida.",
+        "Las faltas dan bola en mano al rival: meter la blanca, tocar primero una bola del grupo contrario, no tocar ninguna bola, o que ninguna bola llegue a banda después del contacto.",
+      ],
+      tips: [
+        "Piensa siempre en la siguiente jugada: al embocar una bola, ¿dónde se va a quedar la blanca? Un poco de retro o de seguido te deja la siguiente bola fácil.",
+        "En la salida, pega de lleno a la bola de cabeza y con fuerza. Una rotura floja deja el triángulo apretado y le regala la mesa abierta al rival.",
+        "Si no tienes un tiro claro, juega una defensiva: deja la blanca escondida detrás de tus bolas para que el rival no tenga línea de tiro.",
+      ],
+      faq: [
+        ["¿Puedo jugar al billar con un amigo?", "Sí. Elige «Pasar y jugar» y pásale el móvil después de cada turno, o compartid el mismo ordenador."],
+        ["¿Qué pasa si meto la 8 antes de tiempo?", "Pierdes la partida, como en el billar americano de verdad. La única excepción es meterla en la salida: en ese caso la 8 vuelve a colocarse en el punto de cabeza."],
+        ["¿Cómo le doy efecto a la bola blanca?", "Toca la bola blanca de la esquina y arrastra el punto rojo: abajo para retro, arriba para seguido, y a los lados para efecto lateral. La punta del taco se mueve en consecuencia."],
+        ["¿Puedo jugar desde el móvil?", "Sí. Billar se juega en vertical en el móvil, con la mesa ocupando la pantalla de arriba abajo y los controles al alcance de tus pulgares."],
+      ],
+    },
     seesaw: {
       intro:
         "Balancín es un juego cooperativo de equilibrio para dos, gratis en tu navegador. Dos amigos comparten una tabla sobre un apoyo: salta sobre un extremo y el otro lanza a tu pareja por los aires. Usa esos lanzamientos para recoger todos los premios de la pantalla. Juega en un teclado, en un móvil con un mando para cada uno, o en línea en dos móviles con un enlace. 36 niveles en tres mundos, con pingüinos, conejitos o sal y pimienta.",

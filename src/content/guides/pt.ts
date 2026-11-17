@@ -473,6 +473,28 @@ const pt: GuideSet = {
         ["Como tirar S?", "Acertem cerca de 94% das notas juntos. Os perfeitos contam mais, e manter a Harmonia cheia dobra a pontuação."],
       ],
     },
+    pool: {
+      intro:
+        "Sinuca é um jogo de sinuca bola 8 grátis, direto no navegador. Quebre o triângulo, escolha lisas ou listradas, limpe o seu grupo e enterre a bola 8 na caçapa que você cantar. A mesa joga como uma de verdade: a branca aceita bola rolada, puxada e efeito lateral, as bolas se arrastam no contato e voltam certinho nas tabelas. Enfrente o Hops no Fácil, Médio ou Difícil, ou passe o mesmo celular entre dois jogadores. Sem baixar nada, sem cadastro.",
+      howTo: [
+        "Arraste em qualquer ponto da mesa para girar o taco em volta da bola branca. O dedo não faz o taco \"pular\": ele gira conforme a distância que você arrasta. Toque numa bola para mirar direto nela e use a barrinha embaixo da mesa para os ajustes finos.",
+        "Puxe a barra de força, à direita, para baixo e solte para tacar. Quanto mais você puxa, mais forte é a tacada. Na vista de cima, também dá para pegar o taco atrás da bola e puxar para trás.",
+        "Toque na branca, no canto da tela, para dar efeito: bata embaixo para puxar a branca de volta, em cima para ela seguir em frente, e dos lados para efeito lateral.",
+        "A primeira bola que você embolsa depois da quebra define o seu grupo: lisas (1–7) ou listradas (9–15). Embolse as sete e depois vá na 8. Antes da 8, você escolhe a caçapa, e se ela cair em outra, você perde o jogo.",
+        "Falta dá bola na mão para o adversário: embolsar a branca, tocar primeiro numa bola do grupo errado, não tocar em nada, ou nenhuma bola encostar na tabela depois do contato.",
+      ],
+      tips: [
+        "Pense sempre na jogada seguinte: depois de embolsar, onde a branca vai parar? Um pouco de puxada ou de rolada deixa a próxima bola fácil.",
+        "Na quebra, bata na bola da frente em cheio e com força. Quebra mansa deixa o triângulo fechado e entrega a mesa aberta para o adversário.",
+        "Sem bola boa para embolsar, jogue de defesa: leve a branca para trás das suas bolas e deixe o adversário sem caminho livre.",
+      ],
+      faq: [
+        ["Dá para jogar sinuca com um amigo?", "Dá sim. Escolha Passa e Joga e entregue o celular depois de cada jogada, ou dividam o mesmo computador."],
+        ["O que acontece se eu embolsar a 8 antes da hora?", "Você perde a partida, igualzinho na sinuca de verdade. A única exceção é embolsar a 8 na quebra: ela volta para a marca."],
+        ["Como dou efeito na bola branca?", "Toque na bolinha branca no canto e arraste o ponto vermelho: embaixo para puxar, em cima para seguir, nos lados para efeito lateral. A ponta do taco acompanha."],
+        ["Dá para jogar no celular?", "Dá. No celular a mesa fica na vertical, ocupando a tela de cima a baixo, com os controles ao alcance dos polegares."],
+      ],
+    },
     seesaw: {
       intro:
         "Gangorra é um jogo cooperativo de equilíbrio para dois, grátis no navegador. Dois amigos dividem uma tábua sobre um apoio: pule numa ponta e a outra joga sua dupla para o alto. Use esses lançamentos para pegar todos os petiscos da tela. Jogue num teclado, num celular com controles para cada um, ou online em dois celulares com um link. São 36 fases em três mundos, com pinguins, coelhinhos ou sal e pimenta.",

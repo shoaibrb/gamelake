@@ -858,6 +858,48 @@
   text-transform: uppercase;
   color: #a9b4c4;
 }
+.turn {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #1b2a42, #0a111c 70%);
+  color: #f4eedf;
+}
+.turn b {
+  font-family: "Bricolage Grotesque", var(--font-display, system-ui), sans-serif;
+  font-size: 24px;
+}
+.turn span {
+  font-size: 14px;
+  color: #c9d2df;
+  max-width: 320px;
+}
+.turnIcon {
+  color: #f4eedf;
+  animation: tilt 1.8s ease-in-out infinite;
+}
+@keyframes tilt {
+  0%,
+  30% {
+    transform: rotate(-90deg);
+  }
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turnIcon {
+    animation: none;
+  }
+}
 .fsHint {
   position: absolute;
   z-index: 5;

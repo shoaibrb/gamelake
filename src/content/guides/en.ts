@@ -473,6 +473,28 @@ const en: GuideSet = {
         ["How do we get an S?", "Hit about 94% of the notes between you. Perfect hits count most, and keeping Harmony full doubles your score."],
       ],
     },
+    pool: {
+      intro:
+        "Pool is a free 8-ball pool game in your browser. Break the rack, claim solids or stripes, clear your group and sink the 8 in the pocket you call. The table plays like a real one: the cue ball takes topspin, backspin and side spin, balls throw off each other and bounce true off the cushions. Play Hops on Easy, Medium or Hard, or pass one phone between two players. No download, no sign-up.",
+      howTo: [
+        "Drag anywhere on the table to turn the cue round the cue ball. The finger never snaps the cue: it turns by how far you move. Tap a ball to aim straight at it, and use the strip under the table for tiny adjustments.",
+        "Pull the power bar on the right down and let go to shoot. The further you pull, the harder the shot. In the top view you can also grab the cue behind the ball and pull it back.",
+        "Tap the cue ball in the corner to add spin: hit low to draw the cue ball back, high to follow through, left or right for side spin.",
+        "The first ball you pot after the break makes your group: solids (1–7) or stripes (9–15). Pot all seven, then the 8. Before the 8 you choose its pocket, and potting it anywhere else loses the game.",
+        "Fouls give your opponent ball in hand: potting the cue ball, hitting the wrong group first, hitting nothing, or no ball reaching a cushion after contact.",
+      ],
+      tips: [
+        "Think one shot ahead: after you pot a ball, where will the cue ball stop? A little draw or follow leaves you the next easy pot.",
+        "On the break, hit the front ball full and hard. A soft break leaves the rack tight and hands your opponent an open table.",
+        "When you have no good pot, play safe: roll the cue ball behind your own balls so your opponent has no clear shot.",
+      ],
+      faq: [
+        ["Can I play pool with a friend?", "Yes. Pick Pass & play and hand the phone over after each turn, or share one computer."],
+        ["What happens if I pot the 8 early?", "You lose the game, just like in real 8-ball. Potting the 8 on the break is the only exception: it goes back on the spot."],
+        ["How do I put spin on the cue ball?", "Tap the white ball in the corner and drag the red dot: low for draw, high for follow, left or right for side spin. The cue tip moves to match."],
+        ["Can I play on my phone?", "Yes. Pool plays upright on phones, with the table running up the screen and the controls under your thumbs."],
+      ],
+    },
     seesaw: {
       intro:
         "Seesaw is a free co-op balancing game for two in your browser. Two friends share a plank on a pivot: jump down onto one end and the other end flings your partner into the air. Use those throws to collect every treat on the screen. Play on one keyboard, on one phone with a pad set each, or online on two phones with an invite link. 36 levels in three worlds, with penguins, bunnies or salt and pepper.",

@@ -349,6 +349,18 @@ const QUICK: Record<string, Quick> = {
     nl: ["Roze speelt de melodie, blauw de drums.", "Druk de toets als de noot de lijn raakt.", "Gouden noten: samen raken voor Duetstand ×2."],
     sv: ["Rosa spelar melodin, blå trummorna.", "Tryck tangenten när tonen når linjen.", "Gyllene toner: träffa tillsammans för Duettläge ×2."],
   },
+  pool: {
+    en: ["Drag on the table to turn the cue; fine-tune with the strip below.", "Pull the power bar down and let go to shoot. Tap the cue ball for spin.", "Pot all your solids or stripes, then the 8 in the pocket you call."],
+    es: ["Arrastra por la mesa para girar el taco; afina con la barra de abajo.", "Baja la barra de potencia y suelta para tirar. Toca la blanca para dar efecto.", "Emboca todas tus lisas o rayadas y luego la 8 en la tronera que cantes."],
+    pt: ["Arraste na mesa para girar o taco; ajuste fino na barrinha embaixo.", "Puxe a barra de força para baixo e solte para tacar. Toque na branca para dar efeito.", "Embolse todas as lisas ou listradas, depois a 8 na caçapa que você cantar."],
+    tr: ["Istakayı çevirmek için masada sürükle; hassas ayar için alttaki şeridi kullan.", "Güç çubuğunu aşağı çekip bırak, vuruş gelsin. Efekt için beyaz topa dokun.", "Önce düz ya da çizgili topların hepsini at, sonra söylediğin cebe 8'i."],
+    fr: ["Glisse sur la table pour orienter la queue ; affine avec la barre en dessous.", "Tire la jauge de puissance vers le bas et relâche pour jouer. Touche la blanche pour l'effet.", "Empoche toutes tes pleines ou rayées, puis la noire dans la blouse annoncée."],
+    de: ["Zieh über den Tisch, um das Queue zu drehen; feinjustieren kannst du mit dem Regler darunter.", "Zieh die Kraftleiste nach unten und lass los, um zu stoßen. Tipp auf die Weiße für Effet.", "Versenke alle Vollen oder Halben, dann die 8 in der angesagten Tasche."],
+    it: ["Trascina sul tavolo per ruotare la stecca; rifinisci con la barra qui sotto.", "Tira giù la barra della potenza e rilascia per tirare. Tocca la bianca per l'effetto.", "Imbuca tutte le piene o tutte le rigate, poi l'8 nella buca che dichiari."],
+    pl: ["Przeciągnij palcem po stole, żeby obrócić kij. Dokładnie ustawisz go paskiem pod spodem.", "Pociągnij suwak mocy w dół i puść, żeby uderzyć. Dotknij białej, żeby nadać rotację.", "Wbij wszystkie bile całe lub połówki, a potem ósemkę do zapowiedzianej łuzy."],
+    nl: ["Sleep over de tafel om de keu te draaien; stel bij met de balk eronder.", "Trek de krachtbalk naar beneden en laat los om te stoten. Tik op de witte bal voor effect.", "Pot al je hele of halve ballen en daarna de 8 in het gat dat je aanwijst."],
+    sv: ["Dra på bordet för att vrida kön, finjustera med remsan under.", "Dra ner kraftmätaren och släpp för att stöta. Tryck på vita för skruv.", "Sänk alla hela eller halva, sedan åttan i det hål du anropar."],
+  },
   seesaw: {
     en: ["Stand on one end; your partner jumps on the other.", "The end you're on flies up and throws you.", "Collect every treat. Press down in the air to slam."],
     es: ["Ponte en un extremo; tu pareja salta en el otro.", "Tu extremo sube y te lanza por los aires.", "Recoge todos los premios. Abajo en el aire: pisotón."],

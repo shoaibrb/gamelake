@@ -473,6 +473,28 @@ const de: GuideSet = {
         ["Wie bekommen wir ein S?", "Trefft zusammen etwa 94 % der Noten. Perfekte Treffer zählen am meisten, und eine volle Harmonie verdoppelt die Punkte."],
       ],
     },
+    pool: {
+      intro:
+        "Billard ist ein kostenloses 8-Ball-Spiel direkt im Browser. Brich das Dreieck auf, sichere dir Volle oder Halbe, spiel deine Gruppe leer und versenke die 8 in der Tasche, die du angesagt hast. Der Tisch spielt sich wie ein echter: Die weiße Kugel nimmt Nachläufer, Rückläufer und Seiteneffet an, Kugeln werfen sich beim Kontakt leicht ab und die Banden geben realistisch zurück. Du spielst gegen Hops in den Stufen Leicht, Mittel oder Schwer oder zu zweit an einem Gerät. Ohne Download, ohne Anmeldung.",
+      howTo: [
+        "Zieh irgendwo auf dem Tisch, um das Queue um die weiße Kugel zu drehen. Das Queue springt dabei nicht zu deinem Finger, sondern dreht sich danach, wie weit du wischst. Tipp auf eine Kugel, um direkt darauf zu zielen, und nutze den Regler unter dem Tisch für kleinste Korrekturen.",
+        "Zieh die Kraftleiste rechts nach unten und lass los, um zu stoßen. Je weiter du ziehst, desto härter der Stoß. In der Draufsicht kannst du das Queue auch hinter der Kugel greifen und zurückziehen.",
+        "Tipp auf die weiße Kugel in der Ecke, um Effet zu geben: unten treffen für Rückläufer (Zug), oben für Nachläufer, links oder rechts für Seitendrall.",
+        "Die erste Kugel, die du nach dem Anstoß versenkst, legt deine Gruppe fest: Volle (1–7) oder Halbe (9–15). Versenke alle sieben, danach die 8. Vor der 8 wählst du die Tasche; fällt sie in eine andere, hast du verloren.",
+        "Bei einem Foul bekommt dein Gegner „Ball in Hand“: Weiße versenkt, zuerst die falsche Gruppe getroffen, gar nichts getroffen oder nach dem Kontakt keine Kugel an die Bande gespielt.",
+      ],
+      tips: [
+        "Denk immer einen Stoß voraus: Wo bleibt die Weiße liegen, nachdem du die Kugel versenkt hast? Ein bisschen Zug oder Nachläufer bringt dich in eine gute Position für die nächste Kugel.",
+        "Beim Anstoß triffst du die vorderste Kugel voll und kräftig. Ein zu weicher Anstoß lässt das Dreieck eng zusammen und der Gegner bekommt einen offenen Tisch.",
+        "Hast du keine gute Kugel, spiel ein Safety: Leg die Weiße hinter deine eigenen Kugeln, sodass dein Gegner keine freie Bahn hat.",
+      ],
+      faq: [
+        ["Kann ich Billard mit einem Freund spielen?", "Ja. Wähle den Modus für zwei Spieler (Pass & Play) und gib das Handy nach jedem Zug weiter, oder spielt zusammen an einem Rechner."],
+        ["Was passiert, wenn ich die 8 zu früh versenke?", "Dann hast du verloren, genau wie beim echten 8-Ball. Die einzige Ausnahme ist die 8 beim Anstoß: Sie wird einfach wieder auf den Punkt gelegt."],
+        ["Wie gebe ich der Weißen Effet?", "Tipp auf die weiße Kugel in der Ecke und zieh den roten Punkt: unten für Rückläufer, oben für Nachläufer, links oder rechts für Seitendrall. Die Queuespitze bewegt sich entsprechend mit."],
+        ["Kann ich auf dem Handy spielen?", "Ja. Billard läuft im Hochformat: Der Tisch zieht sich über den Bildschirm nach oben und die Bedienelemente liegen direkt unter deinen Daumen."],
+      ],
+    },
     seesaw: {
       intro:
         "Wippe ist ein kostenloses Koop-Balancespiel für zwei im Browser. Zwei Freunde teilen sich ein Brett auf einem Drehpunkt: Spring auf ein Ende, und das andere Ende schleudert deinen Partner in die Luft. Mit diesen Würfen sammelt ihr alle Leckereien auf dem Bildschirm. Spielt an einer Tastatur, auf einem Handy mit eigenen Tasten für jeden oder online auf zwei Handys per Einladungslink. 36 Level in drei Welten, mit Pinguinen, Häschen oder Salz und Pfeffer.",

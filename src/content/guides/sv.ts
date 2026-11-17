@@ -472,6 +472,28 @@ const sv: GuideSet = {
         ["Hur får vi ett S?", "Träffa runt 94 % av tonerna tillsammans. Perfekta träffar räknas mest, och en full Harmoni dubblar poängen."],
       ],
     },
+    pool: {
+      intro:
+        "Biljard är ett gratis 8-ball pool-spel direkt i webbläsaren. Spräng triangeln, ta hela eller halva bollar, rensa bordet på din grupp och sänk åttan i det hål du anropar. Bordet beter sig som ett riktigt poolbord: vita kan få följ, back och sidoskruv, bollarna drar med varandra vid träff och studsar korrekt mot banden. Spela mot Hops på Lätt, Medel eller Svår, eller lämna över mobilen och möt en kompis. Ingen nedladdning och ingen registrering.",
+      howTo: [
+        "Dra var som helst på bordet för att svänga kön runt vita bollen. Kön hoppar aldrig till fingret utan vrids efter hur långt du drar. Tryck på en boll för att sikta rakt mot den, och använd remsan under bordet för riktigt små justeringar.",
+        "Dra ner kraftmätaren till höger och släpp för att stöta. Ju längre du drar, desto hårdare stöt. I vyn uppifrån kan du också ta tag i kön bakom bollen och dra tillbaka den.",
+        "Tryck på vita bollen i hörnet för att lägga på skruv: träffa lågt för att dra tillbaka vita (back), högt för att den ska rulla vidare (följ), och åt vänster eller höger för sidoskruv.",
+        "Första bollen du sänker efter öppningsstöten avgör din grupp: hela (1–7) eller halva (9–15). Sänk alla sju och sedan åttan. Innan åttan väljer du hål, och sänks den i något annat hål förlorar du matchen.",
+        "Foul ger motståndaren vit i hand: om du sänker vita, träffar fel grupp först, missar alla bollar eller om ingen boll når ett band efter träffen.",
+      ],
+      tips: [
+        "Tänk ett steg framåt: var stannar vita när du sänkt bollen? Lite back eller följ gör att du får en enkel boll nästa gång.",
+        "Vid öppningsstöten ska du träffa främsta bollen fullt och hårt. En mjuk break lämnar triangeln tät och ger motståndaren ett öppet bord.",
+        "Har du ingen bra boll att sänka, spela safe: lägg vita bakom dina egna bollar så att motståndaren inte får någon fri stöt.",
+      ],
+      faq: [
+        ["Kan jag spela biljard med en kompis?", "Ja. Välj läget för två spelare på samma enhet och lämna över mobilen efter varje tur, eller dela en dator."],
+        ["Vad händer om jag sänker åttan för tidigt?", "Då förlorar du matchen, precis som i riktig 8-ball. Enda undantaget är om åttan går i på öppningsstöten: då läggs den tillbaka på sin plats."],
+        ["Hur lägger jag skruv på vita bollen?", "Tryck på den vita bollen i hörnet och dra den röda pricken: lågt för back, högt för följ, åt sidan för sidoskruv. Köspetsen flyttar sig efter det."],
+        ["Går det att spela på mobilen?", "Ja. Biljard spelas stående på mobilen, med bordet längs skärmen och reglagen inom räckhåll för tummarna."],
+      ],
+    },
     seesaw: {
       intro:
         "Gungbräda är ett gratis kooperativt balansspel för två i webbläsaren. Två kompisar delar en planka på ett stöd: hoppa ner på ena änden så slungar den andra änden upp din kompis i luften. Använd kasten för att ta alla godbitar på skärmen. Spela på ett tangentbord, på en mobil med egna knappar för var och en, eller online på två mobiler med en inbjudningslänk. 36 banor i tre världar, med pingviner, kaniner eller salt och peppar.",

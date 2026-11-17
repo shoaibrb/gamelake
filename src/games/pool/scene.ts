@@ -549,7 +549,7 @@ export class PoolScene {
       const liner = new THREE.Mesh(new THREE.CylinderGeometry(rr, rr * 0.93, RAIL_H + 0.03, 40, 1, true), lm);
       liner.position.set(p.x, (RAIL_H - 0.03) / 2, p.y);
       s.add(liner);
-      const throat = new THREE.Mesh(new THREE.CircleGeometry(rr * 0.95, 32).rotateX(-Math.PI / 2), dark);
+      const throat = new THREE.Mesh(new THREE.CircleGeometry(rr * 1.02, 32).rotateX(-Math.PI / 2), dark);
       throat.position.set(p.x, -0.028, p.y);
       s.add(throat);
       // a rolled leather edge where the liner meets the rail top
@@ -603,22 +603,23 @@ export class PoolScene {
     this.inlays.push(new THREE.Mesh(flat(new THREE.ExtrudeGeometry(shapes(inlay2), { depth: 0.0008, bevelEnabled: false, curveSegments: 12 }), RAIL_H + 0.0009), brass));
     for (const m of this.inlays) s.add(m);
     this.inlayMat = brass;
-    // metal caps round the pockets: corner fans and side half-rings, set into the rail top
+    // a metal rim round every pocket, the same width all round, set into the rail top (brass, chrome or gold by skin)
     const top = [roundRect(rx - 0.013, ry - 0.013, 0.058)];
-    const capPolys = [
-      ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => circle(sx * rx, sy * ry, 0.2)),
-      ...pockets.filter((p) => p.side).map((p) => circle(p.x, p.y, p.r + 0.045)),
-    ];
     const capMat = new THREE.MeshPhysicalMaterial({ color: 0xd9a54c, metalness: 1, roughness: 0.3, clearcoat: 0.5 });
-    for (const c of capPolys) {
-      const area = clip(clip([c], railPoly, ClipperLib.ClipType.ctIntersection), top, ClipperLib.ClipType.ctIntersection);
+    for (const p of pockets) {
+      const rim = clip([circle(p.x, p.y, p.r + 0.006 + 0.026)], [circle(p.x, p.y, p.r + 0.006)], ClipperLib.ClipType.ctDifference);
+      const area = clip(clip(rim, railPoly, ClipperLib.ClipType.ctIntersection), top, ClipperLib.ClipType.ctIntersection);
       if (!area.length) continue;
-      const geo = new THREE.ExtrudeGeometry(shapes(area), { depth: 0.002, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.0015, bevelSegments: 2, curveSegments: 24 });
+      const geo = new THREE.ExtrudeGeometry(shapes(area), { depth: 0.002, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.0012, bevelSegments: 2, curveSegments: 32 });
       const m = new THREE.Mesh(flat(geo, RAIL_H + 0.0012), capMat);
       m.receiveShadow = true;
       this.caps.push(m);
       s.add(m);
     }
+    // under the bed: nothing but black, so a pocket never shows the page or the floor through its throat
+    const pit = new THREE.Mesh(new THREE.PlaneGeometry(rx * 2, ry * 2).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x020202 }));
+    pit.position.y = -0.045;
+    s.add(pit);
     this.capMat = capMat;
     this.setSkin(this.skin);
     // legs: heavy turned legs at the corners and the middle
@@ -834,7 +835,7 @@ export class PoolScene {
     const look = {
       walnut: { rail: 0xb07a5e, map: true, rough: 0.42, coat: 0.6, coatR: 0.18, env: 0.45, body: 0x9a6a4a, bodyMap: true, cap: 0xd9a54c, caps: true, lines: 1, gold: false, sight: 0xf4efe6, irid: 1 },
       tournament: { rail: 0x0b0c0e, map: false, rough: 0.62, coat: 0.12, coatR: 0.45, env: 0.2, body: 0x101114, bodyMap: false, cap: 0xbfcad6, caps: true, lines: 0, gold: false, sight: 0xffffff, irid: 0 },
-      navy: { rail: 0x05205e, map: false, rough: 0.6, coat: 0.15, coatR: 0.3, env: 0.2, body: 0x0f1a30, bodyMap: false, cap: 0xe2b464, caps: false, lines: 2, gold: true, sight: 0xe2b464, irid: 0 },
+      navy: { rail: 0x05205e, map: false, rough: 0.6, coat: 0.15, coatR: 0.3, env: 0.2, body: 0x0f1a30, bodyMap: false, cap: 0xe2b464, caps: true, lines: 2, gold: false, sight: 0xe2b464, irid: 0 },
     }[k];
     for (const [m, map] of [[mx, this.railMap], [my, this.railMapY]] as const) {
       m.map = look.map ? map : null;

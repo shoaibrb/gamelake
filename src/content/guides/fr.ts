@@ -473,6 +473,28 @@ const fr: GuideSet = {
         ["Comment avoir un S ?", "Réussissez environ 94 % des notes à vous deux. Les coups parfaits comptent le plus, et garder l'Harmonie pleine double le score."],
       ],
     },
+    pool: {
+      intro:
+        "Billard est un jeu de billard américain (8-ball) gratuit, directement dans ton navigateur. Casse le triangle, choisis les pleines ou les rayées, dégage ta série et envoie la noire dans la blouse que tu as annoncée. La table se comporte comme une vraie : la bille blanche accepte l'effet rétro, l'effet coulé et l'effet latéral, les billes se transmettent un léger entraînement au contact et rebondissent franchement sur les bandes. Affronte Hops en Facile, Moyen ou Difficile, ou joue à deux sur le même téléphone. Sans téléchargement ni inscription.",
+      howTo: [
+        "Glisse n'importe où sur la table pour faire tourner la queue autour de la blanche. Ton doigt ne fait jamais sauter la queue : elle pivote selon la distance de ton glissement. Touche une bille pour viser droit dessus, et utilise la barre sous la table pour les micro-ajustements.",
+        "Tire vers le bas la jauge de puissance à droite, puis relâche pour jouer. Plus tu tires, plus le coup part fort. En vue de dessus, tu peux aussi attraper la queue derrière la bille et la reculer.",
+        "Touche la blanche dans le coin de l'écran pour donner de l'effet : frappe en bas pour un effet rétro (la blanche revient), en haut pour un effet coulé (elle suit), à gauche ou à droite pour un effet latéral.",
+        "La première bille que tu empoches après la casse détermine ta série : pleines (1 à 7) ou rayées (9 à 15). Empoche les sept, puis la noire. Avant de jouer la noire, tu choisis sa blouse : si elle tombe ailleurs, tu perds la partie.",
+        "Une faute donne la bille en main à ton adversaire : blanche empochée, mauvaise série touchée en premier, aucune bille touchée, ou aucune bille qui atteint une bande après le contact.",
+      ],
+      tips: [
+        "Pense toujours au coup d'après : une fois la bille empochée, où va s'arrêter la blanche ? Un peu de rétro ou de coulé te laisse la bille suivante bien placée.",
+        "À la casse, tape la bille de tête en plein et fort. Une casse molle laisse le triangle serré et offre une table ouverte à ton adversaire.",
+        "Quand tu n'as aucune bonne bille à jouer, fais un coup défensif : cache la blanche derrière tes propres billes pour que ton adversaire n'ait aucun angle de tir.",
+      ],
+      faq: [
+        ["Peut-on jouer au billard à deux ?", "Oui. Choisis le mode 2 joueurs et passe le téléphone à ton adversaire après chaque tour, ou partagez le même ordinateur."],
+        ["Que se passe-t-il si j'empoche la noire trop tôt ?", "Tu perds la partie, comme au vrai billard américain. Seule exception : si la noire tombe à la casse, elle est remise sur la mouche."],
+        ["Comment donner de l'effet à la bille blanche ?", "Touche la bille blanche dans le coin et déplace le point rouge : en bas pour le rétro, en haut pour le coulé, à gauche ou à droite pour l'effet latéral. La queue se place en conséquence."],
+        ["Peut-on jouer sur mobile ?", "Oui. Billard se joue en mode portrait sur téléphone, avec la table à la verticale et les commandes sous tes pouces."],
+      ],
+    },
     seesaw: {
       intro:
         "Bascule est un jeu d'équilibre coopératif à deux, gratuit dans ton navigateur. Deux amis partagent une planche posée sur un appui : saute sur un bout et l'autre bout envoie ton partenaire en l'air. Sers-toi de ces lancers pour ramasser toutes les friandises de l'écran. Joue sur un clavier, sur un téléphone avec des boutons pour chacun, ou en ligne sur deux téléphones avec un lien. 36 niveaux dans trois mondes, avec des pingouins, des lapins ou le sel et le poivre.",

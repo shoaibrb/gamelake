@@ -472,6 +472,28 @@ const it: GuideSet = {
         ["Come si prende una S?", "Prendete circa il 94% delle note in due. I perfetti contano di più, e tenere piena l'Armonia raddoppia il punteggio."],
       ],
     },
+    pool: {
+      intro:
+        "Biliardo è un gioco di biliardo americano a 8 palle, gratis, direttamente nel browser. Spacca il triangolo, scegli tra piene e rigate, ripulisci il tuo gruppo e imbuca l'8 nella buca che hai dichiarato. Il tavolo si comporta come uno vero: la bianca prende effetto a seguire, retro e laterale, le biglie si trasmettono il movimento negli urti e rimbalzano in modo realistico sulle sponde. Sfida Hops in modalità Facile, Media o Difficile, oppure passa lo stesso telefono a un amico per una partita in due. Nessun download, nessuna registrazione.",
+      howTo: [
+        "Trascina in un punto qualsiasi del tavolo per far ruotare la stecca attorno alla bianca. Il dito non fa scattare la stecca: la direzione cambia in base a quanto ti sposti. Tocca una biglia per mirare dritto su di lei e usa la barra sotto il tavolo per le regolazioni di precisione.",
+        "Tira giù la barra della potenza a destra e rilascia per tirare: più la porti in basso, più il colpo sarà forte. Nella vista dall'alto puoi anche afferrare la stecca dietro la bianca e tirarla indietro.",
+        "Tocca la bianca nell'angolo per dare effetto: colpisci in basso per il retro (la bianca torna indietro), in alto per l'effetto a seguire, a sinistra o a destra per l'effetto laterale.",
+        "La prima biglia che imbuchi dopo la spaccata decide il tuo gruppo: piene (1–7) o rigate (9–15). Imbuca tutte e sette, poi l'8. Prima del colpo decisivo scegli la buca: se l'8 finisce in un'altra, perdi la partita.",
+        "I falli regalano all'avversario la bilia in mano: bianca in buca, prima biglia toccata del gruppo sbagliato, bianca che non tocca nulla, oppure nessuna biglia che raggiunge una sponda dopo il contatto.",
+      ],
+      tips: [
+        "Pensa sempre al tiro successivo: dopo aver imbucato, dove si fermerà la bianca? Un po' di retro o di seguire ti lascia una buca facile.",
+        "Alla spaccata colpisci la biglia in testa al triangolo in pieno e con forza. Una spaccata debole lascia il triangolo compatto e regala il tavolo aperto all'avversario.",
+        "Se non hai un tiro buono, gioca di sicurezza: porta la bianca dietro le tue biglie in modo che l'avversario non abbia un tiro pulito.",
+      ],
+      faq: [
+        ["Posso giocare a biliardo con un amico?", "Sì. Scegli Passa e gioca e passa il telefono dopo ogni turno, oppure giocate sullo stesso computer."],
+        ["Cosa succede se imbuco l'8 in anticipo?", "Perdi la partita, come nel vero 8-ball. L'unica eccezione è l'8 imbucato alla spaccata: in quel caso viene rimesso sul punto di partenza."],
+        ["Come do l'effetto alla bianca?", "Tocca la bianca nell'angolo e trascina il puntino rosso: in basso per il retro, in alto per l'effetto a seguire, a sinistra o a destra per l'effetto laterale. Il puntale della stecca si sposta di conseguenza."],
+        ["Posso giocare dal telefono?", "Sì. Biliardo si gioca in verticale sullo smartphone, con il tavolo che si sviluppa lungo lo schermo e i comandi a portata di pollice."],
+      ],
+    },
     seesaw: {
       intro:
         "Altalena è un gioco cooperativo di equilibrio per due, gratis nel browser. Due amici condividono un'asse su un perno: salta su un'estremità e l'altra lancia in aria il tuo compagno. Usa questi lanci per raccogliere tutte le leccornie sullo schermo. Gioca su una tastiera, su un telefono con i comandi per ciascuno, o online su due telefoni con un link. 36 livelli in tre mondi, con pinguini, coniglietti o sale e pepe.",

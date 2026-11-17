@@ -15,8 +15,8 @@
 
 export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table";
 
-/** Pool is a hidden playtest: its table skins join the catalogue (and the Rewards sheet) when it goes live. */
-export const POOL_LIVE = false;
+/** Pool's table skins are in the catalogue (and the Rewards sheet) since Pool went live (17 Nov 2026). */
+export const POOL_LIVE = true;
 
 /** Pool table skins, in unlock order. */
 export const TABLE_SKINS: Reward[] = [

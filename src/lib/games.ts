@@ -36,6 +36,7 @@ export type GameArt =
   | "dominoes"
   | "spacerocks"
   | "minigolf"
+  | "pool"
   | "brickbreaker"
   | "pinball"
   | "whackamole"
@@ -117,6 +118,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "spacerocks",
   "rivercrossing",
   "minigolf",
+  "pool",
   "tabletennis",
   "drift",
   "rooftop",
@@ -1048,6 +1050,26 @@ export const games: Game[] = [
       pl: "Uderzaj wśród żywopłotów, neonów, kanionów i śniegu.",
       nl: "Putt door heggenlabyrinten, neon, canyons en sneeuw.",
       sv: "Spela dig genom häcklabyrinter, neonbanor, kanjoner och snö.",
+    },
+  },
+  {
+    id: "pool",
+    art: "pool",
+    category: "arcade",
+    original: true,
+    name: { en: "Pool", es: "Billar", pt: "Sinuca", tr: "Bilardo", fr: "Billard", de: "Billard", it: "Biliardo", pl: "Bilard", nl: "Pool", sv: "Biljard" },
+    slug: { en: "pool-game", es: "billar", pt: "sinuca", tr: "bilardo", fr: "billard", de: "billard-spiel", it: "biliardo", pl: "bilard", nl: "pool-biljart", sv: "biljard" },
+    blurb: {
+      en: "Sink your group, then call the 8. Real spin, real cushions.",
+      es: "Embocha tus bolas y canta la 8. Efectos y bandas de verdad.",
+      pt: "Embolsa suas bolas, depois cante a 8. Efeito e tabelas de verdade.",
+      tr: "Önce grubunu cebe at, sonra 8'i söyleyerek bitir. Gerçek efekt, gerçek bantlar.",
+      fr: "Empoche ta série, puis annonce la noire. Vrais effets, vraies bandes.",
+      de: "Spiel deine Gruppe leer, dann sag die 8 an. Echter Effet, echte Banden.",
+      it: "Imbuca il tuo gruppo, poi dichiara l'8. Effetti veri, sponde vere.",
+      pl: "Wbij swoje bile, potem zapowiedz ósemkę. Prawdziwa rotacja, prawdziwe bandy.",
+      nl: "Pot eerst je eigen groep en maak dan de 8 af. Echt effect, echte banden.",
+      sv: "Sänk dina bollar och anropa åttan. Äkta skruv, äkta band.",
     },
   },
   {
