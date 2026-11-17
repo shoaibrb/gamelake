@@ -716,7 +716,7 @@ export function Seesaw({ locale }: { locale: Locale }) {
       help={x.hints.seesaw}
       lesson={lesson}
       overlay={online ? <OnlineOverlay table={table} locale={locale} game="seesaw" intro={x.onlineIntro} look={velvetCss.online} /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} colors={[PINK.core, BLUE.core]} showTurn={false} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={[PINK.core, BLUE.core]} showTurn={false} coop /> : undefined}
       teach={
         !online && screen === "play" && !done
           ? {

@@ -742,7 +742,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
       help={x.help}
       lesson={lesson}
       overlay={online ? <OnlineOverlay table={table} locale={locale} game="heartstring" intro={x.onlineIntro} look={velvetCss.online} /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} colors={[ROSA.core, BLU.core]} showTurn={false} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={[ROSA.core, BLU.core]} showTurn={false} coop /> : undefined}
       teach={
         !online && screen === "play" && !done
           ? {

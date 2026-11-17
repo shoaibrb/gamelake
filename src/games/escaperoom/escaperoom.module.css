@@ -1107,3 +1107,146 @@ button.slot {
     line-height: 1.15;
   }
 }
+
+/* End card: Next case leads the row; the row wraps on phones */
+.end .row {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.nextGo {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+  padding-block: 6px;
+}
+.nextGo small {
+  font: 700 13px/1.1 var(--serif);
+  opacity: 0.8;
+}
+
+/* Each case closes on its own paper. The Clockmaker: an aged parchment note with a wax seal. */
+.end_clockmaker {
+  --paper: #ecdcb4;
+  --paperInk: #2a1b0c;
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(110, 64, 18, 0.28) 100%),
+    radial-gradient(circle at 18% 12%, rgba(150, 100, 40, 0.18), transparent 30%),
+    radial-gradient(circle at 86% 88%, rgba(150, 100, 40, 0.2), transparent 32%),
+    repeating-linear-gradient(0deg, rgba(90, 60, 20, 0.035) 0 2px, transparent 2px 5px),
+    #ecdcb4;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(110, 64, 18, 0.35);
+  transform: rotate(-0.6deg);
+}
+.end_clockmaker .stamp {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #c4473a, #8e1f17 62%, #6c140e);
+  color: #f6dcc8;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  line-height: 1.15;
+  box-shadow: 0 3px 0 #4f0e09, 0 8px 14px rgba(0, 0, 0, 0.3), inset 0 0 0 5px rgba(0, 0, 0, 0.14);
+  transform: rotate(-8deg);
+}
+
+/* The Night Sleeper: a railway ticket with a burgundy band, punched notches and a tear line. */
+.end_sleeper {
+  --paper: #f1e6cd;
+  --paperInk: #2a1015;
+  position: relative;
+  border-radius: 8px;
+  padding-top: 0;
+  overflow: hidden;
+  background: #f1e6cd;
+  -webkit-mask:
+    radial-gradient(circle 13px at 0 62%, transparent 12px, #000 13px) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 62%, transparent 12px, #000 13px) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 13px at 0 62%, transparent 12px, #000 13px) left / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 62%, transparent 12px, #000 13px) right / 51% 100% no-repeat;
+  /* the mask would cut a shadow off, so the ticket stands on the room's dark */
+  box-shadow: none;
+}
+.end_sleeper::before {
+  content: "";
+  align-self: stretch;
+  height: 14px;
+  margin: 0 -22px 6px;
+  background: repeating-linear-gradient(90deg, #6e1a24 0 18px, #812431 18px 36px);
+  box-shadow: 0 2px 0 #c9a24a;
+}
+.end_sleeper .stats {
+  padding-top: 14px;
+  border-top: 2px dashed rgba(110, 26, 36, 0.4);
+}
+.end_sleeper .stamp {
+  border-color: #6e1a24;
+  border-style: double;
+  border-width: 4px;
+  border-radius: 50%;
+  padding: 10px 14px;
+  color: #6e1a24;
+  transform: rotate(-12deg);
+}
+.end_sleeper .starOn {
+  color: #a8323f;
+  text-shadow: 0 2px 0 #5a121b;
+}
+
+/* Suite 214: black lacquer, gold leaf and an emerald line, art deco corners. */
+.end_suite {
+  --paper: #0f0f12;
+  --paperInk: #e9d7a6;
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, rgba(212, 168, 69, 0.9) 0 2px, transparent 2px) top left / 34px 34px no-repeat,
+    linear-gradient(225deg, rgba(212, 168, 69, 0.9) 0 2px, transparent 2px) top right / 34px 34px no-repeat,
+    linear-gradient(45deg, rgba(212, 168, 69, 0.9) 0 2px, transparent 2px) bottom left / 34px 34px no-repeat,
+    linear-gradient(315deg, rgba(212, 168, 69, 0.9) 0 2px, transparent 2px) bottom right / 34px 34px no-repeat,
+    radial-gradient(ellipse at 50% 0, rgba(255, 255, 255, 0.07), transparent 60%),
+    linear-gradient(180deg, #16161a, #08080a);
+  color: #e9d7a6;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1.5px #d4a845,
+    inset 0 0 0 6px #0c0c0e,
+    inset 0 0 0 7px rgba(212, 168, 69, 0.55);
+}
+.end_suite .h2 {
+  background: linear-gradient(180deg, #f4dc93, #b98a2c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.04em;
+}
+.end_suite .stamp {
+  border-color: #d4a845;
+  color: #d4a845;
+  border-radius: 2px;
+  letter-spacing: 0.3em;
+  transform: none;
+}
+.end_suite .pair {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1f6b5a;
+}
+.end_suite .stars {
+  color: rgba(233, 215, 166, 0.16);
+}
+.end_suite .starOn {
+  color: #e2b955;
+  text-shadow: 0 0 12px rgba(226, 185, 85, 0.45);
+}
+.end_suite .btnAlt {
+  color: #e9d7a6;
+}
+.end_suite .go {
+  color: #14110a;
+}

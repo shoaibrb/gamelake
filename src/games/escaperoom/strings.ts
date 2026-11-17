@@ -83,6 +83,8 @@ export type ErStrings = {
   statHints: string;
   statTries: string;
   again: string;
+  /** End card: start the next case together (both players). */
+  nextCase: string;
   toFiles: string;
   share: string;
   shareText: (time: string) => string;
@@ -444,6 +446,7 @@ const en: ErStrings = {
   statHints: "Hints",
   statTries: "Wrong tries",
   again: "Play again",
+  nextCase: "Next case",
   toFiles: "Case files",
   share: "Share",
   shareText: (t) => `We escaped the Clockmaker's House in ${t} on GameLake!`,
@@ -806,6 +809,7 @@ const es: ErStrings = {
   statHints: "Pistas",
   statTries: "Fallos",
   again: "Jugar otra vez",
+  nextCase: "Siguiente caso",
   toFiles: "Expedientes",
   share: "Compartir",
   shareText: (t) =>
@@ -1172,6 +1176,7 @@ const pt: ErStrings = {
   statHints: "Dicas",
   statTries: "Erros",
   again: "Jogar de novo",
+  nextCase: "Próximo caso",
   toFiles: "Arquivos do caso",
   share: "Compartilhar",
   shareText: (t) => `Escapamos da casa do relojoeiro em ${t} no GameLake!`,
@@ -1533,6 +1538,7 @@ const tr: ErStrings = {
   statHints: "İpucu",
   statTries: "Yanlış deneme",
   again: "Tekrar oyna",
+  nextCase: "Sonraki vaka",
   toFiles: "Dosyalar",
   share: "Paylaş",
   shareText: (t) => `GameLake'te Saatçinin Evi'nden ${t} içinde kaçtık!`,
@@ -1899,6 +1905,7 @@ const fr: ErStrings = {
   statHints: "Indices",
   statTries: "Erreurs",
   again: "Rejouer",
+  nextCase: "Affaire suivante",
   toFiles: "Dossiers",
   share: "Partager",
   shareText: (t) =>
@@ -2268,6 +2275,7 @@ const de: ErStrings = {
   statHints: "Tipps",
   statTries: "Fehlversuche",
   again: "Nochmal spielen",
+  nextCase: "Nächster Fall",
   toFiles: "Fallakten",
   share: "Teilen",
   shareText: (t) =>
@@ -2632,6 +2640,7 @@ const it: ErStrings = {
   statHints: "Aiuti",
   statTries: "Errori",
   again: "Gioca ancora",
+  nextCase: "Prossimo caso",
   toFiles: "Fascicoli",
   share: "Condividi",
   shareText: (t) =>
@@ -2995,6 +3004,7 @@ const ja: ErStrings = {
   statHints: "ヒント",
   statTries: "ミス",
   again: "もう一度",
+  nextCase: "次の事件",
   toFiles: "事件ファイル",
   share: "シェア",
   shareText: (t) => `GameLakeで「時計職人の家」を${t}で脱出しました！`,
@@ -3357,6 +3367,7 @@ const pl: ErStrings = {
   statHints: "Podpowiedzi",
   statTries: "Błędne próby",
   again: "Zagraj jeszcze raz",
+  nextCase: "Następna sprawa",
   toFiles: "Akta spraw",
   share: "Udostępnij",
   shareText: (t) => `Uciekliśmy z domu zegarmistrza w ${t} na GameLake!`,
@@ -3722,6 +3733,7 @@ const nl: ErStrings = {
   statHints: "Hints",
   statTries: "Foute pogingen",
   again: "Opnieuw spelen",
+  nextCase: "Volgende zaak",
   toFiles: "Dossiers",
   share: "Delen",
   shareText: (t) =>
@@ -4084,6 +4096,7 @@ const sv: ErStrings = {
   statHints: "Tips",
   statTries: "Fel försök",
   again: "Spela igen",
+  nextCase: "Nästa fall",
   toFiles: "Fallakter",
   share: "Dela",
   shareText: (t) => `Vi tog oss ut ur Urmakarens hus på ${t} på GameLake!`,

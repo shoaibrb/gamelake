@@ -765,8 +765,9 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     </div>
   );
 
+  const next = CASES[(CASES.findIndex((k) => k.id === c.id) + 1) % CASES.length];
   const end = st?.done ? (
-    <div className={e.end}>
+    <div className={`${e.end} ${e[`end_${c.id}`] ?? ""}`}>
       <span className={e.stamp}>{x.closed}</span>
       <h2 className={e.h2}>{x.cases[c.id]?.name}</h2>
       <p className={e.lead}>{x.escaped(fmt(st.done - st.t0))}</p>
@@ -805,7 +806,18 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       <div className={e.row}>
         <button
           type="button"
-          className={e.go}
+          className={`${e.go} ${e.nextGo}`}
+          onClick={() => {
+            setPicked(next.id);
+            send({ k: "new", c: next.id });
+          }}
+        >
+          <span>{x.nextCase} →</span>
+          <small>{x.cases[next.id]?.name}</small>
+        </button>
+        <button
+          type="button"
+          className={`${e.btn} ${e.btnAlt}`}
           onClick={() => send({ k: "new", c: st.c })}
         >
           {x.again}
@@ -1008,6 +1020,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             locale={locale}
             colors={SEAT_COLORS}
             showTurn={false}
+            coop
           />
         ) : undefined
       }

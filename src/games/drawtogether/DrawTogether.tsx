@@ -1184,7 +1184,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
           <OnlineOverlay table={table} locale={locale} game="drawtogether" intro={t.onlineIntro} look={velvetCss.online} />
         ) : undefined
       }
-      below={online ? <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB8C9"]} showTurn={false} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB8C9"]} showTurn={false} coop /> : undefined}
     >
       <div ref={wrapRef} className={s.wrap} data-pver={pver}>
         <div className={`${s.layout} ${side ? s.sideLayout : ""}`}>

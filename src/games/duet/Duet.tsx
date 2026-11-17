@@ -863,7 +863,7 @@ export function Duet({ locale }: { locale: Locale }) {
       help={x.teach}
       lesson={lesson}
       overlay={online && !stageOpen ? <OnlineOverlay table={table} locale={locale} game="duet" intro={x.onlineIntro} look={velvetCss.online} /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} colors={[PINK.core, BLUE.core]} showTurn={false} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={[PINK.core, BLUE.core]} showTurn={false} coop /> : undefined}
       teach={null}
       together
       edge

@@ -635,12 +635,15 @@ export function OnlineBar({
   locale,
   colors = SEAT_COLORS,
   showTurn = true,
+  coop = false,
 }: {
   table: TableApi;
   locale: Locale;
   /** Colour per seat (seat 0 first). */
   colors?: string[];
   showTurn?: boolean;
+  /** Co-op games (the pair wins or loses together): no score between the two seats. */
+  coop?: boolean;
 }) {
   const t = onlineStrings[locale];
   const achNames = retentionStrings[locale].ach.items;
@@ -727,9 +730,13 @@ export function OnlineBar({
       {two ? (
         <div className={o.players}>
           {chip(order[0])}
-          <span className={o.score} aria-label={t.tableScore}>
-            <b>{v.score[order[0]]}</b>–<b>{v.score[order[1]]}</b>
-          </span>
+          {coop ? (
+            <span className={o.score} aria-hidden="true">&amp;</span>
+          ) : (
+            <span className={o.score} aria-label={t.tableScore}>
+              <b>{v.score[order[0]]}</b>–<b>{v.score[order[1]]}</b>
+            </span>
+          )}
           {chip(order[1])}
         </div>
       ) : (

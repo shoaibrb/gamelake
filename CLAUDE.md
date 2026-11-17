@@ -994,3 +994,7 @@ renders `suite_render.py` (close-up tap rects are measured at the close-up's own
 icons `suite_icons.py`, cover `suite_cover.py`, models fetched from Poly Haven into `polyhaven\models` (Chandelier_03, Sofa_01, sofa_02, …).
 Pushing files to the PC with device_commit_files: give every upload a new staged file name (the same staged path can be served stale).
 The page guide and blurbs name all three cases (11 locales).
+End card (18 Nov 2026, Shoaib): each case closes on its own paper (`.end_<case id>`: Clockmaker parchment with a wax seal,
+Sleeper a railway ticket with notches and a tear line, Suite black lacquer and gold); Next case leads the row and moves both
+players to the next case in `CASES` (`{k:"new", c}`). Co-op games pass `coop` to OnlineBar ("&" between the seats, no 0–0):
+Escape Room, Heartstring, Seesaw, Duet, Draw Together.
