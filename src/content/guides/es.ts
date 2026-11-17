@@ -375,6 +375,26 @@ const es: GuideSet = {
         ["¿Podemos jugar en dos móviles?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja: cada uno juega en su propio móvil."],
       ],
     },
+    twotruths: {
+      intro:
+        "Juega gratis a Dos verdades y una mentira online: el clásico para conocerse mejor, en pareja, con amigos o en una fiesta. Escribe tres cosas sobre ti, dos verdades y una mentira, y los demás intentan pillar la mentira. ¿Sin ideas? Toca Dame una idea para ver comienzos de frase de cinco packs, de Nosotros dos a Fiesta. Pasen un solo móvil o jueguen cada uno en el suyo con un enlace de invitación.",
+      howTo: [
+        "Añade los nombres (de 2 a 8), elige un pack y cuántos turnos por jugador, y pulsa Abrir el caso.",
+        "Quien cuenta escribe tres frases sobre sí mismo, marca cuál es la mentira y la confirma. Los demás no miran.",
+        "Pasa el móvil: cada jugador elige la frase que cree que es la mentira. Antes puedes hacerle una pregunta a quien cuenta.",
+        "Se revela la mentira: 10 puntos a cada uno que la pilló y 10 a quien cuenta por cada jugador engañado. Luego cuenta la historia de una verdad.",
+      ],
+      tips: [
+        "Las mejores mentiras son aburridas: un detalle pequeño y creíble funciona mejor que una historia loca.",
+        "Haz que una verdad suene tan rara que parezca la mentira.",
+        "En línea todos escriben a la vez, así que la ronda va rápida incluso con ocho jugadores.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Dos verdades y una mentira?", "Cada jugador dice tres frases sobre sí mismo: dos son verdad y una es mentira. Los demás adivinan cuál es la mentira. Pillarla da puntos a quien adivina; engañar da puntos a quien cuenta."],
+        ["¿Qué ideas sirven para dos verdades y una mentira?", "Funcionan mejor los datos pequeños y concretos: tu primer trabajo, una comida que odias, un sitio donde has estado. Toca Dame una idea en el juego para ver comienzos de frase sobre infancia, viajes, la pareja y más."],
+        ["¿Se puede jugar a Dos verdades y una mentira online?", "Sí. Elige En línea, invita a tus amigos o a tu pareja con un enlace y cada uno juega en su móvil. Es gratis y no hace falta descargar nada."],
+      ],
+    },
     minddial: {
       intro:
         "Juega gratis a Mind Dial: un juego de pistas para 2 a 8 jugadores. Cada carta es una escala entre dos opuestos, como Frío y Caliente. Un jugador ve en secreto dónde está el objetivo y da una pista; los demás giran la aguja para encontrarlo. Se puntúa en equipo, así que es ideal para parejas, amigos y familia. Pásense un móvil o jueguen en varios con un enlace.",

@@ -215,6 +215,14 @@ export const TABLE_GAMES = {
     friendsOnly: true,
     options: { cards: { values: ["6", "10"], default: "10" } },
   },
+  // Two Truths and a Lie: 2 to 8 friends by invite (players write about themselves, so never with strangers)
+  twotruths: {
+    kind: "turn",
+    seats: { min: 2, max: 8 },
+    turnS: 240,
+    friendsOnly: true,
+    options: { pack: { values: ["tt_us", "tt_know", "tt_child", "tt_travel", "tt_party"], default: "tt_us" }, tells: { values: ["1", "2", "3"], default: "2" } },
+  },
   // Love Tester: two people tap to the same beat on their own phones; the table only sets the start time
   lovetester: {
     kind: "turn",

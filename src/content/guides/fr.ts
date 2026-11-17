@@ -375,6 +375,26 @@ const fr: GuideSet = {
         ["Peut-on jouer sur deux téléphones ?", "Oui. Choisis En ligne, crée une table et envoie le lien à ton partenaire : chacun joue sur son téléphone."],
       ],
     },
+    twotruths: {
+      intro:
+        "Jouez gratuitement à Deux vérités et un mensonge en ligne : le grand classique pour mieux se connaître, en couple, entre amis ou en soirée. Écrivez trois choses sur vous, deux vraies et une fausse, et les autres essaient de trouver le mensonge. En panne d'idées ? Touchez Donne-moi une idée pour des débuts de phrase tirés de cinq packs, de Nous deux à Soirée. Faites tourner un seul téléphone, ou jouez chacun sur le vôtre avec un lien d'invitation.",
+      howTo: [
+        "Ajoutez les prénoms (de 2 à 8), choisissez un pack et le nombre de tours par joueur, puis touchez Ouvrir le dossier.",
+        "Celui qui raconte écrit trois phrases sur lui, indique le mensonge et valide. Les autres ne regardent pas.",
+        "Passez le téléphone : chacun choisit la phrase qu'il pense fausse. Vous pouvez d'abord poser une question à celui qui raconte.",
+        "Le mensonge est tamponné : 10 points pour chaque joueur qui l'a trouvé, 10 pour celui qui raconte par joueur berné. Ensuite, il raconte l'histoire d'une des vérités.",
+      ],
+      tips: [
+        "Les meilleurs mensonges sont banals : un petit détail crédible vaut mieux qu'une histoire folle.",
+        "Faites sonner une vérité si improbable qu'on la prend pour le mensonge.",
+        "En ligne, tout le monde écrit en même temps : un tour va vite même à huit.",
+      ],
+      faq: [
+        ["Comment jouer à Deux vérités et un mensonge ?", "Chaque joueur dit trois phrases sur lui : deux sont vraies, une est fausse. Les autres devinent laquelle est le mensonge. Le trouver rapporte des points à celui qui devine ; berner les autres en rapporte à celui qui raconte."],
+        ["Quelles idées pour deux vérités et un mensonge ?", "Les petits faits précis marchent le mieux : votre premier job, un plat que vous détestez, un endroit où vous êtes allé. Touchez Donne-moi une idée dans le jeu pour des débuts de phrase sur l'enfance, les voyages, le couple et plus."],
+        ["Peut-on jouer à Deux vérités et un mensonge en ligne ?", "Oui. Choisissez En ligne, invitez vos amis ou votre partenaire avec un lien, et chacun joue sur son téléphone. C'est gratuit, sans téléchargement."],
+      ],
+    },
     minddial: {
       intro:
         "Jouez gratuitement à Mind Dial : un jeu d'indices pour 2 à 8 joueurs. Chaque carte est une échelle entre deux contraires, comme Froid et Chaud. Un joueur voit en secret où se trouve la cible et donne un indice ; les autres tournent l'aiguille pour la retrouver. On marque en équipe, idéal en couple, entre amis ou en famille. Faites tourner un téléphone ou jouez sur plusieurs avec un lien.",

@@ -219,6 +219,8 @@ import t_flirty_questions_to_ask_a_girl from "./flirty-questions-to-ask-a-girl";
 import t_flirty_questions_to_ask_a_guy from "./flirty-questions-to-ask-a-guy";
 import t_new_years_eve_party_games from "./new-years-eve-party-games";
 import t_new_year_trivia_questions from "./new-year-trivia-questions";
+import t_two_truths_and_a_lie_ideas from "./two-truths-and-a-lie-ideas";
+import t_how_to_play_two_truths_and_a_lie from "./how-to-play-two-truths-and-a-lie";
 
 /** Italian guides, written for the Italian market (slugs from the Italian searches). */
 export const translations: TranslatedArticle[] = [
@@ -442,4 +444,6 @@ export const translations: TranslatedArticle[] = [
   t_what_is_ragdoll_physics,
   t_crazy_eights_rules,
   t_mini_golf_obstacles,
+  t_two_truths_and_a_lie_ideas,
+  t_how_to_play_two_truths_and_a_lie,
 ];

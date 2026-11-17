@@ -48,7 +48,7 @@ import { Memory } from "./MemoryDiagram";
 import { Crossing } from "./CrossingDiagram";
 import { Hearts } from "./HeartsDiagram";
 import { Briscola } from "./BriscolaDiagram";
-import { Duet, Seesaw } from "./CoupleDiagrams";
+import { Duet, Seesaw, TwoTruths } from "./CoupleDiagrams";
 import { Flags } from "./FlagsDiagram";
 import { Backgammon, Dice, Groups, Letters, Okey, Pyramid, Star } from "./WordCardDiagrams";
 import type {
@@ -3752,6 +3752,8 @@ export function Diagram({
       return <Seesaw d={spec} alt={alt} />;
     case "duet":
       return <Duet d={spec} alt={alt} />;
+    case "twotruths":
+      return <TwoTruths d={spec} alt={alt} />;
     case "ruckus":
       return <Ruckus d={spec} alt={alt} locale={locale} />;
     case "tabletennis":

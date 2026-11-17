@@ -375,6 +375,26 @@ const en: GuideSet = {
         ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays on your own phone."],
       ],
     },
+    twotruths: {
+      intro:
+        "Play Two Truths and a Lie online free: the classic getting-to-know-you game for couples, friends and parties. Write three things about yourself, two true and one a lie, and the others try to catch the lie. Stuck for ideas? Tap Give me an idea for sentence starters from five packs, from Us two to Party. Pass one phone around, or play on separate phones with an invite link.",
+      howTo: [
+        "Add the players' names (2 to 8), pick a pack and how many turns each, and press Open the case.",
+        "The teller writes three statements about themself, marks the one that's a lie and locks it in. Everyone else looks away.",
+        "Hand the phone over: each guesser picks the statement they think is the lie. You may ask the teller one question first.",
+        "The reveal stamps the lie: 10 points for every guesser who caught it, 10 for the teller for every player fooled. Then the teller tells the story behind a truth.",
+      ],
+      tips: [
+        "The best lies are boring: a small, believable detail beats a wild story.",
+        "Make one truth sound so unlikely that it looks like the lie.",
+        "Online, everyone writes at the same time, so a round goes fast even with eight players.",
+      ],
+      faq: [
+        ["How do you play Two Truths and a Lie?", "Each player tells three statements about themself: two are true and one is a lie. The others guess which one is the lie. Catching it scores for the guesser; fooling people scores for the teller."],
+        ["What are good two truths and a lie ideas?", "Small, specific facts work best: a first job, a food you hate, a place you've been. Tap Give me an idea in the game for sentence starters about childhood, travel, your relationship and more."],
+        ["Can you play Two Truths and a Lie online?", "Yes. Choose Online, invite your friends or partner with a link, and each of you plays on your own phone. It's free and needs no download."],
+      ],
+    },
     minddial: {
       intro:
         "Play Mind Dial free online: a clue game for 2 to 8 players, in the spirit of the board game Wavelength. Each card is a scale between two opposites, like Cold and Hot. One player secretly sees where the target sits and gives a clue; everyone else turns the needle to find it. You score together, so it's perfect for couples, friends and family. Pass one phone around, or play on separate phones with an invite link.",

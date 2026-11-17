@@ -375,6 +375,26 @@ const pl: GuideSet = {
         ["Czy możemy grać na dwóch telefonach?", "Tak. Wybierz Online, załóż stół i wyślij partnerowi link: każde gra na swoim telefonie."],
       ],
     },
+    twotruths: {
+      intro:
+        "Zagraj za darmo online w Dwie prawdy i jedno kłamstwo: klasyczną grę na poznanie się dla par, znajomych i na imprezy. Napisz trzy rzeczy o sobie, dwie prawdziwe i jedno kłamstwo, a reszta spróbuje je złapać. Brak pomysłów? Dotknij Daj mi pomysł, by zobaczyć początki zdań z pięciu zestawów, od My dwoje po Impreza. Podawajcie sobie jeden telefon albo grajcie każde na swoim z linkiem zaproszenia.",
+      howTo: [
+        "Dodaj imiona (od 2 do 8), wybierz zestaw i liczbę kolejek na osobę, a potem dotknij Otwórz akta.",
+        "Opowiadający pisze trzy zdania o sobie, zaznacza kłamstwo i zatwierdza. Reszta nie patrzy.",
+        "Podaj telefon: każdy zgadujący wybiera zdanie, które uważa za kłamstwo. Najpierw możesz zadać jedno pytanie.",
+        "Kłamstwo dostaje pieczątkę: 10 punktów dla każdego, kto je złapał, i 10 dla opowiadającego za każdego nabranego. Potem opowiada historię jednej z prawd.",
+      ],
+      tips: [
+        "Najlepsze kłamstwa są nudne: mały, wiarygodny szczegół wygrywa z szaloną historią.",
+        "Niech jedna prawda brzmi tak nieprawdopodobnie, że wygląda na kłamstwo.",
+        "Online wszyscy piszą jednocześnie, więc runda idzie szybko nawet w osiem osób.",
+      ],
+      faq: [
+        ["Jak grać w Dwie prawdy i jedno kłamstwo?", "Każdy gracz mówi trzy zdania o sobie: dwa prawdziwe i jedno kłamstwo. Reszta zgaduje, które to kłamstwo. Złapanie go daje punkty zgadującemu, a nabranie innych opowiadającemu."],
+        ["Jakie są dobre pomysły na dwie prawdy i jedno kłamstwo?", "Najlepiej działają małe, konkretne fakty: pierwsza praca, jedzenie, którego nie znosisz, miejsce, w którym byłeś. W grze dotknij Daj mi pomysł, by zobaczyć początki zdań o dzieciństwie, podróżach, związku i nie tylko."],
+        ["Czy w Dwie prawdy i jedno kłamstwo można grać online?", "Tak. Wybierz Online, zaproś znajomych albo partnera linkiem i każde gra na swoim telefonie. To darmowe i nie wymaga pobierania."],
+      ],
+    },
     minddial: {
       intro:
         "Zagraj za darmo w Mind Dial: grę we wskazówki dla 2–8 graczy. Każda karta to skala między dwoma przeciwieństwami, na przykład Zimne i Gorące. Jeden gracz w tajemnicy widzi, gdzie jest cel, i daje wskazówkę; reszta obraca strzałkę, żeby go znaleźć. Punkty zdobywa cała drużyna, więc to świetna gra dla par, przyjaciół i rodziny. Podawajcie sobie jeden telefon albo grajcie na kilku z linkiem.",

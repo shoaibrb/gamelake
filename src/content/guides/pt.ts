@@ -375,6 +375,26 @@ const pt: GuideSet = {
         ["Dá para jogar em dois celulares?", "Dá. Escolha Online, crie uma mesa e mande o link para sua dupla: cada um joga no próprio celular."],
       ],
     },
+    twotruths: {
+      intro:
+        "Jogue Duas verdades e uma mentira online grátis: o clássico para se conhecer melhor, a dois, com amigos ou numa festa. Escreva três coisas sobre você, duas verdades e uma mentira, e os outros tentam descobrir a mentira. Sem ideias? Toque em Me dá uma ideia para ver começos de frase de cinco pacotes, de Nós dois a Festa. Passem um celular só ou joguem cada um no seu com um link de convite.",
+      howTo: [
+        "Adicione os nomes (de 2 a 8), escolha um pacote e quantas rodadas por jogador, e toque em Abrir o caso.",
+        "Quem conta escreve três frases sobre si, marca qual é a mentira e confirma. Os outros não olham.",
+        "Passe o celular: cada um escolhe a frase que acha que é a mentira. Antes, dá para fazer uma pergunta a quem contou.",
+        "A mentira é revelada: 10 pontos para cada um que acertou e 10 para quem contou por cada jogador enganado. Depois, conte a história de uma verdade.",
+      ],
+      tips: [
+        "As melhores mentiras são sem graça: um detalhe pequeno e crível vale mais que uma história maluca.",
+        "Faça uma verdade soar tão improvável que pareça a mentira.",
+        "Online, todo mundo escreve ao mesmo tempo, então a rodada é rápida mesmo com oito pessoas.",
+      ],
+      faq: [
+        ["Como se joga Duas verdades e uma mentira?", "Cada jogador diz três frases sobre si: duas são verdade e uma é mentira. Os outros adivinham qual é a mentira. Descobrir dá pontos a quem adivinha; enganar dá pontos a quem conta."],
+        ["Quais são boas ideias para duas verdades e uma mentira?", "Fatos pequenos e específicos funcionam melhor: seu primeiro emprego, uma comida que você odeia, um lugar onde já esteve. Toque em Me dá uma ideia no jogo para ver começos de frase sobre infância, viagens, o casal e mais."],
+        ["Dá para jogar Duas verdades e uma mentira online?", "Sim. Escolha Online, convide os amigos ou seu par com um link e cada um joga no próprio celular. É grátis e não precisa baixar nada."],
+      ],
+    },
     minddial: {
       intro:
         "Jogue de graça o Mind Dial: um jogo de dicas para 2 a 8 jogadores. Cada carta é uma escala entre dois opostos, como Frio e Quente. Um jogador vê em segredo onde está o alvo e dá uma dica; os outros giram o ponteiro para encontrá-lo. A pontuação é do time, então é ótimo para casais, amigos e família. Passem um celular ou joguem em vários com um link.",

@@ -289,6 +289,18 @@ const QUICK: Record<string, Quick> = {
     nl: ["Jullie leggen allebei een duim op je eigen vlak.", "Tik samen precies als de ring het hart bereikt.", "Hoe dichter jullie tikken bij elkaar liggen, hoe heter de liefdesmeter."],
     sv: ["Var och en lägger tummen på sin egen platta.", "Tryck när ringen når hjärtat, tillsammans.", "Ju närmare era tryck, desto hetare kärleksmätare."],
   },
+  twotruths: {
+    en: ["Write three things about yourself: two true, one a lie.", "Mark the lie, then hand the phone over (or send the link).", "Catch a lie for 10 points; fool someone for 10."],
+    es: ["Escribe tres cosas sobre ti: dos verdades y una mentira.", "Marca la mentira y pasa el móvil (o manda el enlace).", "Pillar una mentira da 10 puntos; engañar a alguien, 10."],
+    pt: ["Escreva três coisas sobre você: duas verdades e uma mentira.", "Marque a mentira e passe o celular (ou mande o link).", "Pegar uma mentira vale 10 pontos; enganar alguém, 10."],
+    tr: ["Kendin hakkında üç şey yaz: ikisi doğru, biri yalan.", "Yalanı işaretle, telefonu ver (ya da linki gönder).", "Yalanı yakalayan 10 puan alır; kandıran da 10."],
+    fr: ["Écris trois choses sur toi : deux vraies, une fausse.", "Indique le mensonge, puis passe le téléphone (ou envoie le lien).", "Trouver un mensonge rapporte 10 points ; berner quelqu'un aussi."],
+    de: ["Schreib drei Dinge über dich: zwei wahr, eins gelogen.", "Markier die Lüge und gib das Handy weiter (oder schick den Link).", "Wer eine Lüge findet, bekommt 10 Punkte; wer jemanden reinlegt, auch."],
+    it: ["Scrivi tre cose su di te: due vere e una bugia.", "Segna la bugia e passa il telefono (o manda il link).", "Scoprire una bugia vale 10 punti; fregare qualcuno, 10."],
+    pl: ["Napisz trzy rzeczy o sobie: dwie prawdy i jedno kłamstwo.", "Zaznacz kłamstwo i podaj telefon (albo wyślij link).", "Złapanie kłamstwa daje 10 punktów; nabranie kogoś też 10."],
+    nl: ["Schrijf drie dingen over jezelf: twee waar, één gelogen.", "Kies de leugen en geef de telefoon door (of stuur de link).", "Een leugen vinden levert 10 punten op; iemand erin luizen ook."],
+    sv: ["Skriv tre saker om dig själv: två sanna, en lögn.", "Markera lögnen och ge telefonen vidare (eller skicka länken).", "Hitta en lögn ger 10 poäng; lura någon ger också 10."],
+  },
   minddial: {
     en: ["One player sees the secret spot on the dial.", "They give a clue that points right at it.", "Everyone else turns the needle. Closer = more team points."],
     es: ["Un jugador ve el punto secreto en el dial.", "Da una pista que apunte justo ahí.", "Los demás giran la aguja. Más cerca = más puntos para el equipo."],

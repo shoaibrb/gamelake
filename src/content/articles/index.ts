@@ -229,6 +229,8 @@ import a_onlineGamesForCouples from "./en/online-games-for-couples";
 import a_seesawGameTips from "./en/seesaw-game-tips";
 import a_balanceGames from "./en/balance-games";
 import a_rhythmGamesBetter from "./en/how-to-get-better-at-rhythm-games";
+import a_ttIdeas from "./en/two-truths-and-a-lie-ideas";
+import a_ttHowTo from "./en/how-to-play-two-truths-and-a-lie";
 
 /** English strategy guides, in the order they're listed on /guides/. */
 export const articles: Article[] = [
@@ -460,6 +462,8 @@ export const articles: Article[] = [
   a_seesawGameTips,
   a_balanceGames,
   a_rhythmGamesBetter,
+  a_ttIdeas,
+  a_ttHowTo,
 ];
 
 export const guidesPath = "/guides/";

@@ -374,6 +374,26 @@ const sv: GuideSet = {
         ["Kan vi spela på två mobiler?", "Ja. Välj Online, skapa ett bord och skicka länken till din kompis: ni spelar på var sin mobil."],
       ],
     },
+    twotruths: {
+      intro:
+        "Spela Två sanningar och en lögn gratis online: klassikern för att lära känna varandra, för par, vänner och fester. Skriv tre saker om dig själv, två sanna och en lögn, och de andra försöker hitta lögnen. Har du ingen idé? Tryck på Ge mig en idé för meningsstarter från fem paket, från Vi två till Fest. Skicka runt en telefon eller spela på var sin med en inbjudningslänk.",
+      howTo: [
+        "Lägg till namnen (2 till 8), välj ett paket och hur många turer per spelare, och tryck på Öppna akten.",
+        "Den som berättar skriver tre påståenden om sig själv, markerar lögnen och låser. Alla andra tittar bort.",
+        "Ge telefonen vidare: var och en väljer det påstående de tror är lögnen. Du får ställa en fråga först.",
+        "Lögnen får en stämpel: 10 poäng till alla som hittade den och 10 till berättaren för varje spelare som gick på den. Sedan berättar hen historien bakom en sanning.",
+      ],
+      tips: [
+        "De bästa lögnerna är tråkiga: en liten, trovärdig detalj slår en vild historia.",
+        "Få en sanning att låta så osannolik att den ser ut som lögnen.",
+        "Online skriver alla samtidigt, så en runda går snabbt även med åtta spelare.",
+      ],
+      faq: [
+        ["Hur spelar man Två sanningar och en lögn?", "Varje spelare säger tre saker om sig själv: två är sanna och en är en lögn. De andra gissar vilken som är lögnen. Den som hittar den får poäng, och den som lurar andra också."],
+        ["Vilka är bra idéer till två sanningar och en lögn?", "Små, konkreta fakta fungerar bäst: ditt första jobb, mat du hatar, ett ställe du har varit på. Tryck på Ge mig en idé i spelet för meningsstarter om barndom, resor, er relation och mer."],
+        ["Kan man spela Två sanningar och en lögn online?", "Ja. Välj Online, bjud in vänner eller din partner med en länk, så spelar var och en på sin egen telefon. Gratis och utan nedladdning."],
+      ],
+    },
     minddial: {
       intro:
         "Spela Mind Dial gratis online i webbläsaren: ett ledtrådsspel för 2 till 8 spelare, i samma anda som brädspelet Wavelength. Varje kort är en skala mellan två motsatser, som Kallt och Varmt. En spelare får i hemlighet se var målet ligger och ger en ledtråd, och alla andra vrider på visaren för att hitta det. Ni får poäng tillsammans, så det passar perfekt för par, vänner och familj. Skicka runt en mobil, eller spela på varsin mobil med en inbjudningslänk.",

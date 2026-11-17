@@ -652,6 +652,14 @@ export const SCENES: Record<string, Scene> = {
       ["question", 97, 96, 100, 20],
     ],
   },
+  twotruths: {
+    c: ["#151827", "#1d2236", "#2a2f4a"],
+    blobs: [[50, -6, 360, "rgba(255, 181, 71, 0.12)"]],
+    marks: [
+      ["question", 3, 4, 100, -10],
+      ["question", 97, 96, 100, 20],
+    ],
+  },
   minddial: {
     c: ["#1b2240", "#2a1f3f", "#3d2440"],
     blobs: [[50, 108, 380, "rgba(255, 154, 92, 0.16)"]],

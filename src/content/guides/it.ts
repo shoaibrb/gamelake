@@ -374,6 +374,26 @@ const it: GuideSet = {
         ["Possiamo giocare su due telefoni?", "Sì. Scegli Online, crea un tavolo e manda il link al tuo compagno: ognuno gioca sul suo telefono."],
       ],
     },
+    twotruths: {
+      intro:
+        "Gioca gratis online a Due verità e una bugia: il classico per conoscersi meglio, in coppia, con gli amici o a una festa. Scrivi tre cose su di te, due vere e una bugia, e gli altri provano a scoprire la bugia. Ti mancano idee? Tocca Dammi un'idea per inizi di frase da cinque pacchetti, da Noi due a Festa. Passatevi un solo telefono o giocate ognuno sul suo con un link d'invito.",
+      howTo: [
+        "Aggiungi i nomi (da 2 a 8), scegli un pacchetto e quanti turni a testa, poi tocca Apri il fascicolo.",
+        "Chi racconta scrive tre frasi su di sé, segna la bugia e conferma. Gli altri non guardano.",
+        "Passa il telefono: ognuno sceglie la frase che pensa sia la bugia. Prima puoi fare una domanda a chi racconta.",
+        "La bugia viene timbrata: 10 punti a chi l'ha scoperta e 10 a chi racconta per ogni giocatore fregato. Poi racconta la storia di una delle verità.",
+      ],
+      tips: [
+        "Le bugie migliori sono noiose: un piccolo dettaglio credibile batte una storia assurda.",
+        "Fai sembrare una verità così improbabile da sembrare la bugia.",
+        "Online tutti scrivono insieme, così un giro è veloce anche in otto.",
+      ],
+      faq: [
+        ["Come si gioca a Due verità e una bugia?", "Ogni giocatore dice tre frasi su di sé: due vere e una bugia. Gli altri indovinano quale è la bugia. Scoprirla dà punti a chi indovina; fregare gli altri dà punti a chi racconta."],
+        ["Quali sono buone idee per due verità e una bugia?", "Funzionano meglio i fatti piccoli e precisi: il tuo primo lavoro, un cibo che odi, un posto dove sei stato. Tocca Dammi un'idea nel gioco per inizi di frase su infanzia, viaggi, la coppia e altro."],
+        ["Si può giocare a Due verità e una bugia online?", "Sì. Scegli Online, invita amici o partner con un link e ognuno gioca sul proprio telefono. È gratis e non serve scaricare nulla."],
+      ],
+    },
     minddial: {
       intro:
         "Gioca gratis a Mind Dial: un gioco di indizi da 2 a 8 giocatori. Ogni carta è una scala tra due opposti, come Freddo e Caldo. Un giocatore vede in segreto dove si trova il bersaglio e dà un indizio; gli altri girano l'ago per trovarlo. Si fanno punti in squadra, perfetto per coppie, amici e famiglia. Passatevi un telefono o giocate su più telefoni con un link.",

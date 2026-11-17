@@ -375,6 +375,26 @@ const de: GuideSet = {
         ["Können wir auf zwei Handys spielen?", "Ja. Wähl Online, erstell einen Tisch und schick deinem Partner den Link: Jeder spielt auf seinem eigenen Handy."],
       ],
     },
+    twotruths: {
+      intro:
+        "Spiel Zwei Wahrheiten, eine Lüge kostenlos online: der Klassiker zum Kennenlernen für Paare, Freunde und Partys. Schreib drei Dinge über dich, zwei wahr und eins gelogen, und die anderen versuchen, die Lüge zu finden. Keine Idee? Tipp auf Gib mir eine Idee für Satzanfänge aus fünf Paketen, von Wir zwei bis Party. Gebt ein Handy herum oder spielt mit einem Einladungslink jeder auf seinem eigenen.",
+      howTo: [
+        "Trag die Namen ein (2 bis 8), wähl ein Paket und wie viele Runden pro Person, und tipp auf Akte öffnen.",
+        "Wer erzählt, schreibt drei Aussagen über sich, markiert die Lüge und legt sie fest. Alle anderen schauen weg.",
+        "Gib das Handy weiter: Jeder Ratende wählt die Aussage, die er für die Lüge hält. Vorher darfst du eine Frage stellen.",
+        "Die Lüge wird gestempelt: 10 Punkte für jeden, der sie gefunden hat, und 10 für den Erzähler pro reingelegter Person. Dann erzählt er die Geschichte zu einer Wahrheit.",
+      ],
+      tips: [
+        "Die besten Lügen sind langweilig: Ein kleines, glaubwürdiges Detail schlägt eine wilde Geschichte.",
+        "Lass eine Wahrheit so unwahrscheinlich klingen, dass sie wie die Lüge aussieht.",
+        "Online schreiben alle gleichzeitig, also geht eine Runde auch zu acht schnell.",
+      ],
+      faq: [
+        ["Wie spielt man Zwei Wahrheiten, eine Lüge?", "Jeder sagt drei Dinge über sich: zwei stimmen, eins ist gelogen. Die anderen raten, welches die Lüge ist. Wer sie findet, bekommt Punkte; wer andere reinlegt, auch."],
+        ["Was sind gute Ideen für zwei Wahrheiten, eine Lüge?", "Kleine, konkrete Fakten funktionieren am besten: dein erster Job, ein Essen, das du hasst, ein Ort, an dem du warst. Tipp im Spiel auf Gib mir eine Idee für Satzanfänge zu Kindheit, Reisen, eurer Beziehung und mehr."],
+        ["Kann man Zwei Wahrheiten, eine Lüge online spielen?", "Ja. Wähl Online, lade Freunde oder deinen Partner per Link ein, und jeder spielt auf seinem Handy. Kostenlos und ohne Download."],
+      ],
+    },
     minddial: {
       intro:
         "Spiel Mind Dial kostenlos online: ein Hinweisspiel für 2 bis 8 Spieler. Jede Karte ist eine Skala zwischen zwei Gegensätzen, etwa Kalt und Heiß. Ein Spieler sieht heimlich, wo das Ziel liegt, und gibt einen Hinweis; alle anderen drehen die Nadel, um es zu finden. Ihr punktet als Team, ideal für Paare, Freunde und Familie. Reicht ein Handy herum oder spielt per Einladungslink auf mehreren Handys.",

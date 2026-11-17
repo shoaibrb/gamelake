@@ -375,6 +375,26 @@ const tr: GuideSet = {
         ["İki telefonda oynayabilir miyiz?", "Evet. Çevrim içi'yi seçin, bir masa açın ve bağlantıyı partnerinize gönderin: herkes kendi telefonunda oynar."],
       ],
     },
+    twotruths: {
+      intro:
+        "İki Doğru Bir Yalan'ı online ve ücretsiz oyna: çiftler, arkadaşlar ve partiler için klasik tanışma oyunu. Kendin hakkında üç şey yaz, ikisi doğru biri yalan; diğerleri yalanı yakalamaya çalışsın. Fikir mi lazım? İkimiz'den Parti'ye beş paketten cümle başlangıçları için Bana fikir ver'e dokun. Tek telefonu dolaştırın ya da davet linkiyle herkes kendi telefonunda oynasın.",
+      howTo: [
+        "Oyuncuların adlarını ekle (2–8), bir paket ve kişi başı tur sayısını seç, sonra Dosyayı aç'a dokun.",
+        "Anlatan kendisi hakkında üç cümle yazar, yalan olanı işaretler ve onaylar. Diğerleri bakmaz.",
+        "Telefonu ver: her tahminci yalan olduğunu düşündüğü cümleyi seçer. Önce anlatana bir soru sorabilirsin.",
+        "Yalan açılır: yakalayan her oyuncuya 10 puan, kandırılan her oyuncu için anlatana 10 puan. Sonra anlatan doğrulardan birinin hikâyesini anlatır.",
+      ],
+      tips: [
+        "En iyi yalanlar sıkıcıdır: küçük, inandırıcı bir ayrıntı çılgın bir hikâyeden iyidir.",
+        "Bir doğruyu o kadar olmayacak gibi söyle ki yalan sanılsın.",
+        "Online herkes aynı anda yazar, bu yüzden sekiz kişiyle bile tur hızlı geçer.",
+      ],
+      faq: [
+        ["İki Doğru Bir Yalan nasıl oynanır?", "Her oyuncu kendisi hakkında üç cümle söyler: ikisi doğru, biri yalan. Diğerleri hangisinin yalan olduğunu tahmin eder. Yakalamak tahmin edene, kandırmak anlatana puan kazandırır."],
+        ["İki doğru bir yalan için iyi fikirler neler?", "Küçük ve somut bilgiler en iyisi: ilk işin, nefret ettiğin bir yemek, gittiğin bir yer. Oyunda çocukluk, seyahat, ilişkiniz ve daha fazlası için Bana fikir ver'e dokun."],
+        ["İki Doğru Bir Yalan online oynanır mı?", "Evet. Çevrimiçi'yi seç, arkadaşlarını ya da sevgilini linkle davet et; herkes kendi telefonunda oynar. Ücretsizdir, indirme gerekmez."],
+      ],
+    },
     minddial: {
       intro:
         "Mind Dial'ı ücretsiz oynayın: 2 ila 8 oyunculu bir ipucu oyunu. Her kart, Soğuk ve Sıcak gibi iki zıt arasında bir ölçek. Bir oyuncu hedefin nerede olduğunu gizlice görür ve ipucu verir; diğerleri ibreyi çevirip hedefi bulmaya çalışır. Puan takımındır, bu yüzden çiftler, arkadaşlar ve aile için ideal. Tek telefonu dolaştırın ya da davet bağlantısıyla ayrı telefonlarda oynayın.",

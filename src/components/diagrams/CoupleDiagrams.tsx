@@ -1,4 +1,4 @@
-import type { DuetDiagram, SeesawDiagram } from "@/content/articles/types";
+import type { DuetDiagram, SeesawDiagram, TwoTruthsDiagram } from "@/content/articles/types";
 import { Arrow, Svg } from "./Diagram";
 
 /*
@@ -271,6 +271,82 @@ function Timing({ d, alt }: { d: DuetDiagram; alt: string }) {
       <text x={W - 40} y={160} textAnchor="end" fontSize={12} fill="rgba(255,255,255,.5)">
         {d.late ?? "late"}
       </text>
+    </Svg>
+  );
+}
+
+/* ---------------------------------------------------------------- Two Truths and a Lie */
+
+/** Wraps a line to at most `max` characters per row (for SVG text). */
+function wrap(text: string, max: number): string[] {
+  const out: string[] = [];
+  let cur = "";
+  for (const w of text.split(" ")) {
+    if ((cur + " " + w).trim().length > max && cur) {
+      out.push(cur);
+      cur = w;
+    } else cur = (cur + " " + w).trim();
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+export function TwoTruths({ d, alt }: { d: TwoTruthsDiagram; alt: string }) {
+  const W = 620;
+  const top = d.title ? 58 : 24;
+  const cardW = 572;
+  const rows = d.lines.map((l) => wrap(l, 34));
+  const hs = rows.map((r) => Math.max(64, 30 + r.length * 26));
+  const H = top + hs.reduce((a, b) => a + b + 14, 0) + 12;
+  let y = top;
+  const words = d.words ?? ["Lie", "True"];
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 620}>
+      <defs>
+        <radialGradient id="tt-bg" cx="50%" cy="0%" r="90%">
+          <stop offset="0" stopColor="#2a2f4a" />
+          <stop offset="0.6" stopColor="#151827" />
+          <stop offset="1" stopColor="#0d0f1a" />
+        </radialGradient>
+      </defs>
+      <rect width={W} height={H} rx={18} fill="url(#tt-bg)" />
+      {d.title && (
+        <text x={24} y={38} fontSize={15} fontWeight={800} letterSpacing="2.4" fill="#ffb547">
+          {d.title.toUpperCase()}
+        </text>
+      )}
+      {d.lines.map((_, k) => {
+        const h = hs[k];
+        const cy = y;
+        y += h + 14;
+        const isLie = d.lie === k;
+        const shown = d.lie !== null && d.lie !== undefined;
+        const picked = d.picked === k;
+        return (
+          <g key={k} opacity={shown && !isLie ? 0.7 : 1}>
+            {picked && <rect x={20} y={cy - 4} width={cardW + 8} height={h + 8} rx={9} fill="none" stroke="#ffb547" strokeWidth={4} />}
+            <rect x={24} y={cy + 4} width={cardW} height={h} rx={6} fill="#000" opacity={0.3} />
+            <rect x={24} y={cy} width={cardW} height={h} rx={6} fill="#f3ead7" />
+            <circle cx={58} cy={cy + 32} r={15} fill="#1b1a22" />
+            <text x={58} y={cy + 37} textAnchor="middle" fontSize={15} fontWeight={900} fill="#f3ead7">
+              {k + 1}
+            </text>
+            {rows[k].map((r, i) => (
+              <text key={i} x={88} y={cy + 38 + i * 26} fontSize={18} fill="#1b1a22" fontFamily="'Courier Prime', ui-monospace, monospace">
+                {r}
+              </text>
+            ))}
+            {shown && (
+              <g transform={`translate(${24 + cardW - 74} ${cy + h / 2}) rotate(-9)`}>
+                <rect x={-50} y={-18} width={100} height={36} rx={7} fill="none" stroke={isLie ? "#e2433b" : "#22966c"} strokeWidth={isLie ? 4 : 3} />
+                <text x={0} y={7} textAnchor="middle" fontSize={isLie ? 20 : 16} fontWeight={900} letterSpacing="2" fill={isLie ? "#e2433b" : "#22966c"}>
+                  {(isLie ? words[0] : words[1]).toUpperCase()}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      })}
     </Svg>
   );
 }

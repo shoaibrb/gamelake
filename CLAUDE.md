@@ -412,6 +412,18 @@ applies them (`remote`), so both see the same notes, Harmony and in-sync count. 
 `/home/claude/tools/duet/full.py` (a key bot plays a whole song, timed off the page's audio clock read in the same task as the Play click: expect 100%), `/home/claude/tests/dunet.py` (two browsers on
 `wrangler dev` + `pages dev`; chart from `/home/claude/tools/duet/chart.ts <song> <diff>`).
 
+## Two Truths and a Lie (17 Nov 2026)
+`src/games/twotruths/` (id `twotruths`, /games/two-truths-and-a-lie/; Ahrefs US: ideas 7.6K KD 2, examples 2.4K KD 0, how to play 400 KD 9).
+Shoaib picked look A "Lie Detector" from the mockups: dark interrogation room, polygraph strip (`.meter`, `.trace` spikes on a pick), cream case
+cards in Courier Prime, red LIE / green TRUE stamps, amber buttons, TOP SECRET folder end card. `engine.ts` (`cleanTale`, `hopsTale`,
+`scoreTale`: +10 per guesser who finds the lie, +10 to the teller per guesser fooled; `awards`: Lie Detector / Poker Face), strings and the
+"Give me an idea" starters per pack in `strings.ts` (10 locales). Same phone (pass, write, hand over, each guesser in turn, reveal) and online
+(plugin `tables/src/plugins/twotruths.ts`, 2–8, friends only, everyone writes at once, then each tale is guessed in seat order; the lie and
+others' guesses stay hidden until the reveal; options `pack` tt_* and `tells` 1–3 rounds; Hops fills seats). No Daily (write-your-own game).
+Velvet entry `twotruths` (film, amber/red, sax over brushes). Cover `scripts/covers/couples/twotruths.js`; diagram kind `twotruths`
+(CoupleDiagrams). Guides two-truths-and-a-lie-ideas and how-to-play-two-truths-and-a-lie in en + es pt tr fr de it pl (no nl/sv: ≈100
+searches there). Tests: `/home/claude/tools/tt/plugsim.ts`, `play.py` (same phone at 390×844), `net.py` (two browsers on pages dev 8790).
+
 ## Couples games: Velvet look and music (16 Nov 2026)
 Every couples game (the 16 decks, This or That, Draw Together, Love Tester, Mind Dial, MASH, Heartstring, Compatibility) has its own
 cards and music instead of GameLake's standard ones (Shoaib: "like Ragdoll Ruckus and Rooftop Scramble"). Kit in `src/games/shared/velvet/`:

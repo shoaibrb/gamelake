@@ -106,7 +106,8 @@ export type GameArt =
   | "seesaw"
   | "duet"
   | "fortune"
-  | "coupleshow";
+  | "coupleshow"
+  | "twotruths";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
@@ -177,6 +178,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "duet",
   "fortune",
   "coupleshow",
+  "twotruths",
   ...coupleIds,
 ]);
 
@@ -1998,6 +2000,26 @@ export const games: Game[] = [
       pl: "Retro teleturniej dla dwojga na jednym telefonie: odpowiadaj w tajemnicy o sobie, zgaduj odpowiedzi drugiej osoby i zbierajcie punkty w trzech rundach.",
       nl: "Een retro tv-quiz voor twee op één telefoon: kies stiekem je eigen antwoord, raad dat van je partner en scoor punten in drie rondes.",
       sv: "En retro tv-frågesport för två på en mobil: välj ditt eget svar i hemlighet, gissa din partners svar och samla poäng i tre omgångar.",
+    },
+  },
+  {
+    id: "twotruths",
+    art: "twotruths",
+    category: "couples",
+    original: true,
+    name: { en: "Two Truths and a Lie", es: "Dos verdades y una mentira", pt: "Duas verdades e uma mentira", tr: "İki Doğru Bir Yalan", fr: "Deux vérités et un mensonge", de: "Zwei Wahrheiten, eine Lüge", it: "Due verità e una bugia", pl: "Dwie prawdy i jedno kłamstwo", nl: "Twee waarheden en een leugen", sv: "Två sanningar och en lögn" },
+    slug: { en: "two-truths-and-a-lie", es: "dos-verdades-y-una-mentira", pt: "duas-verdades-e-uma-mentira", tr: "iki-dogru-bir-yalan", fr: "deux-verites-et-un-mensonge", de: "zwei-wahrheiten-eine-luege", it: "due-verita-e-una-bugia", pl: "dwie-prawdy-i-jedno-klamstwo", nl: "twee-waarheden-en-een-leugen", sv: "tva-sanningar-och-en-logn" },
+    blurb: {
+      en: "The classic party game for couples and friends: write three things about yourself, two true and one a lie, and see who can catch it. One phone or online.",
+      es: "El clásico juego para parejas y amigos: escribe tres cosas sobre ti, dos verdades y una mentira, y a ver quién la pilla. En un móvil o en línea.",
+      pt: "O clássico para casais e amigos: escreva três coisas sobre você, duas verdades e uma mentira, e veja quem descobre. Num celular só ou online.",
+      tr: "Çiftler ve arkadaşlar için klasik oyun: kendin hakkında üç şey yaz, ikisi doğru biri yalan; bakalım kim yakalayacak. Tek telefonda ya da online.",
+      fr: "Le grand classique entre amis et en couple : écris trois choses sur toi, deux vraies et une fausse, et vois qui trouve le mensonge. Sur un téléphone ou en ligne.",
+      de: "Der Partyklassiker für Paare und Freunde: Schreib drei Dinge über dich, zwei wahr und eins gelogen, und schau, wer die Lüge findet. Auf einem Handy oder online.",
+      it: "Il classico per coppie e amici: scrivi tre cose su di te, due vere e una bugia, e vedi chi la scopre. Su un telefono o online.",
+      pl: "Klasyczna gra dla par i znajomych: napisz trzy rzeczy o sobie, dwie prawdziwe i jedno kłamstwo, i zobacz, kto je złapie. Na jednym telefonie albo online.",
+      nl: "Het klassieke spel voor stellen en vrienden: schrijf drie dingen over jezelf, twee waar en één gelogen, en kijk wie de leugen vindt. Op één telefoon of online.",
+      sv: "Klassikern för par och vänner: skriv tre saker om dig själv, två sanna och en lögn, och se vem som hittar den. På en telefon eller online.",
     },
   },
   ...coupleGames,

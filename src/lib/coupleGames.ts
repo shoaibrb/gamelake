@@ -7,6 +7,7 @@ import { mdStrings } from "@/games/minddial/strings";
 import { hsStrings } from "@/games/heartstring/strings";
 import { seesawStrings } from "@/games/seesaw/strings";
 import { duetStrings } from "@/games/duet/strings";
+import { ttStrings } from "@/games/twotruths/strings";
 
 /**
  * The couples question games (src/games/couples/decks) as entries for the site's registries, so adding a
@@ -61,6 +62,11 @@ export function couplePackNames(locale: Locale): Record<string, string> {
   out.dd_easy = du.diffs.easy;
   out.dd_medium = du.diffs.medium;
   out.dd_hard = du.diffs.hard;
+  // Two Truths and a Lie: its idea packs (option "pack", keys tt_*) and turns each (option "tells", tt_label, tt_tells_<n>)
+  const tt = ttStrings(locale);
+  for (const [id, nm] of Object.entries(tt.packs)) out[id] = nm;
+  out.tt_label = tt.length;
+  [1, 2, 3].forEach((v) => (out[`tt_tells_${v}`] = tt.tells(v)));
   for (const d of DECKS) for (const p of d.packs) out[p.id] = p.name[locale];
   return out;
 }

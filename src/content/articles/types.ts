@@ -603,6 +603,7 @@ export type DiagramSpec =
   | RooftopDiagram
   | SeesawDiagram
   | DuetDiagram
+  | TwoTruthsDiagram
   | RuckusDiagram
   | MancalaDiagram
   | HeartsDiagram
@@ -782,6 +783,19 @@ export type SeesawDiagram = {
     /** A short label in the corner (numbers, a step: "1", "2"). */
     label?: string;
   }[];
+  maxWidth?: number;
+};
+
+/** Two Truths and a Lie: three case-file cards (the statements, in the page's language). `lie` stamps that card LIE and the
+ *  others TRUE (with `words` [lie, truth] in the page's language); `picked` rings a guesser's pick; null lie = before the reveal. */
+export type TwoTruthsDiagram = {
+  kind: "twotruths";
+  lines: [string, string, string];
+  lie?: number | null;
+  picked?: number | null;
+  words?: [string, string];
+  /** A short label above the cards ("Mia's statements"). */
+  title?: string;
   maxWidth?: number;
 };
 

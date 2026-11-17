@@ -374,6 +374,26 @@ const nl: GuideSet = {
         ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je maatje de link: ieder speelt op zijn eigen telefoon."],
       ],
     },
+    twotruths: {
+      intro:
+        "Speel Twee waarheden en een leugen gratis online: het klassieke kennismakingsspel voor stellen, vrienden en feestjes. Schrijf drie dingen over jezelf, twee waar en één gelogen, en de anderen proberen de leugen te vinden. Geen inspiratie? Tik op Geef me een idee voor zinsbeginnetjes uit vijf pakketten, van Wij tweeën tot Feestje. Geef één telefoon door of speel ieder op je eigen telefoon met een uitnodigingslink.",
+      howTo: [
+        "Voer de namen in (2 tot 8), kies een pakket en hoeveel beurten per speler, en tik op Open het dossier.",
+        "Wie vertelt, schrijft drie zinnen over zichzelf, kiest de leugen en legt die vast. De rest kijkt niet.",
+        "Geef de telefoon door: iedereen kiest de zin die volgens hem de leugen is. Je mag eerst één vraag stellen.",
+        "De leugen krijgt een stempel: 10 punten voor iedereen die hem vond, en 10 voor de verteller per speler die erin trapte. Daarna vertelt die het verhaal achter een waarheid.",
+      ],
+      tips: [
+        "De beste leugens zijn saai: een klein, geloofwaardig detail werkt beter dan een wild verhaal.",
+        "Laat een waarheid zo onwaarschijnlijk klinken dat iedereen denkt dat het de leugen is.",
+        "Online schrijft iedereen tegelijk, dus een ronde gaat snel, ook met acht spelers.",
+      ],
+      faq: [
+        ["Hoe speel je Twee waarheden en een leugen?", "Iedere speler vertelt drie dingen over zichzelf: twee zijn waar en één is gelogen. De anderen raden welke de leugen is. Wie hem vindt, scoort punten; wie anderen erin luist ook."],
+        ["Wat zijn goede ideeën voor twee waarheden en een leugen?", "Kleine, concrete feitjes werken het best: je eerste baantje, eten dat je niet lust, een plek waar je bent geweest. Tik in het spel op Geef me een idee voor zinsbeginnetjes over je jeugd, reizen, jullie relatie en meer."],
+        ["Kun je Twee waarheden en een leugen online spelen?", "Ja. Kies Online, nodig je vrienden of partner uit met een link en ieder speelt op zijn eigen telefoon. Gratis en zonder download."],
+      ],
+    },
     minddial: {
       intro:
         "Speel Mind Dial gratis online in je browser: een hintspel voor 2 tot 8 spelers, in de geest van het bordspel Wavelength. Elke kaart is een schaal tussen twee uitersten, zoals Koud en Heet. Eén speler ziet in het geheim waar het doel ligt en geeft een hint; de anderen draaien de naald naar de plek die ze denken. Jullie scoren samen, dus het is perfect voor koppels, vrienden en familie. Geef één telefoon door, of speel op aparte telefoons met een uitnodigingslink.",

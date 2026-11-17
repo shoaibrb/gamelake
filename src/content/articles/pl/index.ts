@@ -159,6 +159,8 @@ import t_hs_howto from "./how-to-play-guess-the-drawing";
 import t_virtual_date_ideas from "./virtual-date-ideas";
 import t_new_years_eve_party_games from "./new-years-eve-party-games";
 import t_new_year_trivia_questions from "./new-year-trivia-questions";
+import t_two_truths_and_a_lie_ideas from "./two-truths-and-a-lie-ideas";
+import t_how_to_play_two_truths_and_a_lie from "./how-to-play-two-truths-and-a-lie";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_get_better_at_rhythm_games,
@@ -321,4 +323,6 @@ export const translations: TranslatedArticle[] = [
   t_what_is_ragdoll_physics,
   t_makao_rules,
   t_mini_golf_obstacles,
+  t_two_truths_and_a_lie_ideas,
+  t_how_to_play_two_truths_and_a_lie,
 ];
