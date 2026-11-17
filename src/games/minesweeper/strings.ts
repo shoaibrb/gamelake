@@ -901,6 +901,108 @@ const it: MsStrings = {
   },
 };
 
+const ja: MsStrings = {
+  easy: "かんたん",
+  medium: "ふつう",
+  hard: "むずかしい",
+  difficulty: "難易度",
+  mines: "残りのフグ",
+  time: "タイム",
+  best: "ベスト",
+  dig: "掘る",
+  flag: "旗",
+  mode: "タップ操作",
+  newGame: "新しいゲーム",
+  playAgain: "もう一度",
+  seeBoard: "盤面を見る",
+  backToResults: "結果に戻る",
+  won: "湖をクリア！",
+  lost: "ドボン！",
+  wonBody: (t) => `${t}でフグを全部見つけました。`,
+  lostBody: "フグを起こしてしまいました。気持ちを切り替えて、もう一度潜りましょう。",
+  newBest: "新記録！",
+  sound: "サウンド",
+  music: "BGM",
+  hint: "マスをタップして掘ります。長押しか旗モードに切り替えると、フグに旗を立てられます。",
+  daily: "デイリー",
+  dailyTitle: (n) => `デイリー #${n}`,
+  dailyDone: "今日の湖はクリア済みです。新しいパズルは0時に登場します。",
+  score: "スコア",
+  combo: "コンボ",
+  streak: "連続記録",
+  level: "レベル",
+  hintBtn: "ヒント",
+  hintsLeft: (n) => `残り${n}回`,
+  teachBtn: "教えて",
+  moreBtn: "もっと",
+  teach: {
+    start:
+      "好きなマスをタップして始めましょう。最初のタップは必ず安全で、広く開きます。真ん中がおすすめです！",
+    wrongFlag:
+      "ちょっと待って！この旗は安全なマスに立っているので、まわりの数字と合いません。長押しで外せます。",
+    safe: (n) =>
+      `この${n}には、フグ${n}匹ぶんの旗がすでに立っています。だから接している他のマスはすべて安全。光っているマスをタップしましょう！`,
+    mines: (n) =>
+      `この${n}に接している閉じたマスはちょうど${n}個なので、すべてフグです。オレンジのマスを長押しして旗を立てましょう。`,
+    pairSafe:
+      "AとBを比べてみましょう。Aに接する閉じたマスはすべてBにも接していて、必要なフグの数も同じです。だからBの他のマスは空き。光っているマスをタップ！",
+    pairMines: (k) =>
+      `AとBを比べてみましょう。BにはAよりフグがあと${k}匹多く必要で、Aからは見えないBだけの閉じたマスがちょうど${k}個あります。だからそのマスはすべてフグ。オレンジのマスに旗を立てましょう。`,
+    peek: "ここは難しい場面で、単独で答えが出る数字はありません。こっそり見ておきました。光っているマスは安全です。",
+  },
+  lifeRing: "浮き輪",
+  lifeRingUsed: "浮き輪を使いました！",
+  lifeRingBody:
+    "Hopsが助けてくれました。そのフグには旗が立ちました。1ゲームに1回だけ！",
+  noGuess: "運任せなし。すべてのマスが推理で解けます。",
+  cleared: "クリア",
+  xpGained: (n) => `+${n} XP`,
+  levelUp: (n) => `レベル${n}！`,
+  newHat: "Hopsに新しい帽子！",
+  nextHat: (g) => `次のごほうび：${g}`,
+  share: "シェア",
+  copied: "コピーしました！",
+  shareText: (n, diff, time, score, streak) =>
+    `GameLake マインスイーパー デイリー #${n}（${diff}）\n⏱ ${time} · ⭐ ${score}点 · 🔥 ${streak}日連続\ngamelake.com/games/minesweeper/`,
+  stars: "スター",
+  next: "次の湖",
+  hats: {
+    none: "帽子なし",
+    party: "パーティーハット",
+    shades: "サングラス",
+    crown: "王冠",
+    snorkel: "シュノーケル",
+    wizard: "魔法使いの帽子",
+  },
+  cell: (r, c) => `${r}行${c}列`,
+  race: {
+    intro: "ふたりとも同じ湖で、真ん中はすでに開いています。先に安全なマスをすべて開けたほうの勝ち！",
+    help: "フグに当たったら即アウトで、浮き輪はありません。マスは自動で開き、旗はあなたが立てます。",
+    youOut: "ドボン！このチャレンジはここまで。相手がクリアできるか見守りましょう…",
+    theyOut: (n) => `${n}さんがフグを起こしました！湖をクリアすれば勝ちです。`,
+    bothOut: "ふたりともフグを起こしてしまいました。この湖は勝者なしです！",
+  },
+  hop: {
+    idle: [
+      "好きなマスを選んでね。最初の1回は必ず安全！",
+      "いつでもどうぞ。",
+    ],
+    think: ["うーん…数字を数えてみよう。", "1は近くにフグが1匹ってこと。"],
+    nervous: [
+      "慎重に…近くにトゲを感じるよ。",
+      "わっ、危なかった！",
+      "足の先がピリピリする…",
+    ],
+    happy: [
+      "わあ、すごい水しぶき！",
+      "大きく開いた！いいね！",
+      "最高！",
+    ],
+    win: ["やったね！湖でパーティーだ！", "池のチャンピオン！"],
+    lost: ["ぷはっ…びしょ濡れ。もう一度？", "フグにやられた。リベンジする？"],
+  },
+};
+
 const nl: MsStrings = {
   easy: "Makkelijk",
   medium: "Gemiddeld",
@@ -1105,4 +1207,4 @@ const sv: MsStrings = {
   },
 };
 
-export const msStrings: Record<Locale, MsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+export const msStrings: Record<Locale, MsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };

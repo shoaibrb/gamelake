@@ -9,8 +9,8 @@ const ts = require("typescript");
 
 const ROOT = "/home/claude/gamelake";
 const DIRS = ["src", "functions", "server", "tables/src"];
-const KEYS = ["en", "es", "pt", "tr", "fr", "de", "pl", "it"];
-const TARGETS = ["nl", "sv"];
+const KEYS = (process.env.KEYS || "en,es,pt,tr,fr,de,pl,it").split(",");
+const TARGETS = (process.env.TARGETS || "nl,sv").split(",");
 const OUT = process.argv[2] || "/home/claude/tools/lang/work/items.json";
 
 function walk(dir, out = []) {

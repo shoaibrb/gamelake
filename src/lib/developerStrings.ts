@@ -21,6 +21,7 @@ export const embedBarStrings: Record<Locale, EmbedBarStrings> = {
   pl: { fullScreen: "Pełny ekran", moreGames: "Więcej gier", loading: "Ładowanie…", playedOn: "Zagrano na GameLake", playMore: "Więcej darmowych gier" },
   nl: { fullScreen: "Volledig scherm", moreGames: "Meer spellen", loading: "Laden…", playedOn: "Gespeeld op GameLake", playMore: "Meer gratis spellen" },
   sv: { fullScreen: "Spela i helskärm", moreGames: "Fler spel", loading: "Laddar…", playedOn: "Spelat på GameLake", playMore: "Fler gratisspel" },
+  ja: { fullScreen: "全画面で遊ぶ", moreGames: "ほかのゲーム", loading: "読み込み中…", playedOn: "GameLakeで遊べます", playMore: "無料ゲームをもっと" },
 };
 
 /**
@@ -39,6 +40,7 @@ export const embedBlockedStrings: Record<Locale, EmbedBlockedStrings> = {
   pl: { title: "Tej gry nie można wyświetlić na tej stronie", body: "Zagraj w nią za darmo na GameLake.", cta: "Graj na GameLake" },
   nl: { title: "Dit spel kan niet op deze site worden getoond", body: "Speel het in plaats daarvan gratis op GameLake.", cta: "Speel op GameLake" },
   sv: { title: "Det här spelet kan inte visas på den här sidan", body: "Spela det gratis på GameLake i stället.", cta: "Spela på GameLake" },
+  ja: { title: "このサイトではゲームを表示できません", body: "代わりにGameLakeで無料で遊べます。", cta: "GameLakeで遊ぶ" },
 };
 
 /** The Embed dialog on game pages and the developers page. */
@@ -297,6 +299,29 @@ export const embedDialogStrings: Record<Locale, EmbedDialogStrings> = {
     close: "Stäng",
     rules: "Regler för inbäddning",
   },
+  ja: {
+    button: "埋め込み",
+    getCode: "埋め込みコードを取得",
+    title: (g) => `${g}をサイトに埋め込む`,
+    intro: "無料で使えます。コードをページに貼り付けるだけ。ゲームにはGameLakeのバーとリンクが表示されます。",
+    size: "サイズ",
+    responsive: "レスポンシブ",
+    custom: "カスタム",
+    width: "幅",
+    height: "高さ",
+    theme: "テーマ",
+    themes: { auto: "自動", dark: "ダーク", light: "ライト" },
+    accent: "アクセントカラー",
+    accentDefault: "GameLakeライム",
+    transparent: "背景を透明にする",
+    language: "言語",
+    preview: "プレビュー",
+    code: "埋め込みコード",
+    copy: "コードをコピー",
+    copied: "コピーしました！",
+    close: "閉じる",
+    rules: "埋め込みルール",
+  },
 };
 
 /** The "For developers" page. */
@@ -371,6 +396,7 @@ export const developersSegment: Record<Locale, string> = {
   pl: "dla-programistow",
   nl: "ontwikkelaars",
   sv: "utvecklare",
+  ja: "developers",
 };
 
 /** /developers/, /es/desarrolladores/ … */
@@ -1120,6 +1146,99 @@ const it: DevelopersStrings = {
   },
 };
 
+const ja: DevelopersStrings = {
+  metaTitle: "開発者向け：無料ゲームの埋め込み・ゲーム投稿 | GameLake",
+  metaDescription: "GameLakeのゲームを1行のコードで無料であなたのサイトに埋め込めます。HTML5ゲームの投稿も受付中。クレジットとリンク付きでGameLakeに掲載します。",
+  h1: "開発者のみなさまへ",
+  lead: "GameLakeのゲームを無料でサイトに設置したり、あなたが作ったゲームを送ったりできます。どちらも数分で完了します。",
+  jumpEmbed: "ゲームを埋め込む",
+  jumpContribute: "ゲームを投稿する",
+  embed: {
+    h2: "ゲームを埋め込む",
+    body: [
+      "GameLakeが作ったゲームは、あなたのウェブサイト、ブログ、学校のページに無料で埋め込めます。下からゲームを選び、サイズ、テーマ、アクセントカラーを決めて、コードをコピーするだけです。ふつうのiframeなので、WordPress、Wix、Squarespace、Ghost、Notionのサイト、通常のHTMLで使えます。",
+      "ゲームはGameLakeのサーバーで動き、自動で更新されます。スマホでもパソコンでも遊べて、進行状況はプレイヤーのブラウザに保存されます。画面には小さなGameLakeバーが表示され、ゲーム本体へのリンクがついています。",
+    ],
+    rulesH3: "ルール",
+    rules: [
+      "フレームとGameLakeバーはそのまま使ってください。切り取り、覆い隠し、重ね表示、非表示にはしないでください。",
+      "ゲームを自作のように見せたり、下のクレジットリンクを削除したりしないでください。",
+      "違法、アダルト、差別的、ギャンブルに関するコンテンツのサイトには設置しないでください。",
+      "ルールに反する埋め込みは停止する場合があります。また、ゲームは今後変更または終了することがあります。",
+    ],
+    paramsH3: "オプション",
+    paramsIntro: "ダイアログが自動で書き出します。iframeのアドレスの「?」のあとに入ります。",
+    cols: ["オプション", "値", "内容"],
+    params: {
+      lang: "ゲームの言語。初期値は en。",
+      theme: "フレームのライト／ダーク。auto はプレイヤーの端末設定に合わせます。",
+      accent: "ボタンや強調表示のGameLakeライムを置き換えます。上の文字は読みやすさを保ちます。",
+      bg: "ゲームまわりの背景。transparent ならページの背景が透けて見えます。",
+      radius: "フレームの角の丸み（ピクセル）。初期値は 12。",
+      mode: "デイリーゲームのみ：今日のパズルをそのまま開きます。",
+    },
+    gamesH3: "埋め込めるゲーム一覧",
+  },
+  contribute: {
+    h2: "ゲームを投稿する",
+    intro: "自信作のブラウザゲームを作りましたか？ ぜひ見せてください。ぴったりの作品なら、あなたの名前入りで8言語のGameLakeに掲載します。",
+    acceptH3: "受け付けるゲーム",
+    accept: [
+      "プラグインやダウンロードなしで、ブラウザで動くHTML5ゲーム。",
+      "スマホでもパソコンでも、タッチとマウスの両方で遊べること。",
+      "読み込み後は、常時接続しなくても動くこと。",
+      "外部広告、トラッカー、アクセス解析、アプリ内課金がないこと。",
+      "家族みんなで楽しめる内容で、暴力、ギャンブル、アダルト要素がないこと。",
+      "オリジナル作品、または使用する権利のある素材（ライセンスを記載してください）。",
+    ],
+    getH3: "得られるもの",
+    get: [
+      "クレジットとリンク：ゲームのページとクレジットに、あなたの名前（またはスタジオ名）とサイトへのリンクを掲載します。",
+      "プレイヤー：スマホでもパソコンでも、8言語のGameLakeプレイヤーにゲームを遊んでもらえます。",
+      "ゲームの買い取りは行わず、あなたに費用もかかりません。",
+    ],
+    licenceH3: "ライセンスをやさしく説明",
+    licence: [
+      "著作権はあなたが持ち続けます。ほかの場所での販売や公開も自由です。",
+      "GameLakeには、ゲームのホスティング、サイトに合わせた調整（操作、レイアウト、Hops、保存機能）、翻訳、GameLakeブランドでの表示（ほかのサイトへの埋め込みを含む）について、無料・非独占・全世界で使える権利をご提供いただきます。",
+      "あなたがゲームを作ったこと、またはゲーム内のすべてに権利があること、そして他者の権利を侵害していないことをご確認いただきます。",
+    ],
+    reviewH3: "審査の流れ",
+    review: [
+      "投稿されたゲームはすべてスタッフが遊びます。掲載に合うと判断した場合は、約2週間以内にメールで詳細をご相談します。連絡がない場合は、今回は見送りとなります。",
+      "コードはそのままでは動かしません。採用したゲームは、審査のうえ、GameLake独自のゲームフレームに作り直します。外部のコードが審査なしでgamelake.comで動くことはありません。プレイヤーの安全を守るための、厳格なルールです。",
+    ],
+  },
+  form: {
+    h2: "ゲームを投稿する",
+    intro: "遊べるバージョンのリンクを送ってください。メールアドレスは、このゲームについての返信にのみ使います。",
+    name: "お名前またはスタジオ名",
+    email: "メールアドレス",
+    title: "ゲームのタイトル",
+    description: "短い説明",
+    descriptionHint: "どんなゲームで、どう遊び、どこが楽しいですか？ 600文字まで。",
+    playUrl: "遊べるバージョンのリンク",
+    playUrlHint: "httpsのリンク（itch.io、GitHub Pages、ご自身のサイトなど）。",
+    sourceUrl: "ソースコードのリンク",
+    optional: "任意",
+    category: "カテゴリ",
+    languages: "対応言語",
+    rights: "このゲームは自分で作ったもの、またはすべてに権利があるものであり、上記のライセンスに同意します。",
+    consent: "この投稿について、GameLakeからメールを受け取ることに同意します。",
+    submit: "送信",
+    sending: "送信中…",
+    successTitle: "ありがとうございます、受け取りました！",
+    successBody: "近いうちに遊ばせていただきます。掲載に合う場合は、約2週間以内にご連絡します。",
+    another: "別のゲームを投稿する",
+    errors: {
+      check: (f) => `次の項目をご確認ください：${f}`,
+      https: "リンクは https:// から始めてください",
+      slowDown: "投稿が多すぎます。1時間ほどあけてからもう一度お試しください。",
+      offline: "送信できませんでした。接続を確認してもう一度お試しいただくか、hello@gamelake.com までご連絡ください。",
+    },
+  },
+};
+
 const nl: DevelopersStrings = {
   metaTitle: "Voor ontwikkelaars: spellen insluiten of insturen | GameLake",
   metaDescription: "Sluit elk GameLake-spel gratis in op je site met één regel code, of stuur je HTML5-spel in om op GameLake te publiceren met naam en link.",
@@ -1306,7 +1425,7 @@ const sv: DevelopersStrings = {
   },
 };
 
-export const developersStrings: Record<Locale, DevelopersStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+export const developersStrings: Record<Locale, DevelopersStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
 
 /** "Made by <name>" on contributed games' pages, and the heading of the About page's game credits. */
 export const creditStrings: Record<Locale, { madeBy: string; gameCredits: string }> = {
@@ -1320,4 +1439,5 @@ export const creditStrings: Record<Locale, { madeBy: string; gameCredits: string
   pl: { madeBy: "Autor", gameCredits: "Twórcy gry" },
   nl: { madeBy: "Gemaakt door", gameCredits: "Spelcredits" },
   sv: { madeBy: "Skapat av", gameCredits: "Medverkande" },
+  ja: { madeBy: "制作", gameCredits: "ゲームクレジット" },
 };

@@ -10,20 +10,20 @@ import type { Locale } from "./i18n";
 type L = Record<Locale, string>;
 export type BoardTab = { id: string; label?: L };
 
-const same = (s: string): L => ({ en: s, es: s, pt: s, tr: s, fr: s, de: s, pl: s, it: s, nl: s, sv: s });
-const SOLO: L = { en: "Solo", es: "Solo", pt: "Sozinho", tr: "Tek kişi", fr: "Solo", de: "Allein", pl: "Solo", it: "Da solo", nl: "Solo", sv: "Ensam" };
-const PARTY: L = { en: "Party", es: "Fiesta", pt: "Festa", tr: "Parti", fr: "Soirée", de: "Party", pl: "Impreza", it: "Festa", nl: "Feest", sv: "Party" };
-const WORDS4: L = { en: "4 words", es: "4 palabras", pt: "4 palavras", tr: "4 kelime", fr: "4 mots", de: "4 Wörter", pl: "4 słowa", it: "4 parole", nl: "4 woorden", sv: "4 ord" };
-const WORDS8: L = { en: "8 words", es: "8 palabras", pt: "8 palavras", tr: "8 kelime", fr: "8 mots", de: "8 Wörter", pl: "8 słów", it: "8 parole", nl: "8 woorden", sv: "8 ord" };
-const SLOW: L = { en: "Slow", es: "Lenta", pt: "Lenta", tr: "Yavaş", fr: "Lente", de: "Langsam", pl: "Wolno", it: "Lenta", nl: "Langzaam", sv: "Långsamt" };
-const NORMAL: L = { en: "Normal", es: "Normal", pt: "Normal", tr: "Normal", fr: "Normale", de: "Normal", pl: "Normalnie", it: "Normale", nl: "Normaal", sv: "Normalt" };
-const FAST: L = { en: "Fast", es: "Rápida", pt: "Rápida", tr: "Hızlı", fr: "Rapide", de: "Schnell", pl: "Szybko", it: "Veloce", nl: "Snel", sv: "Snabbt" };
-const STARS: L = { en: "★ Stars", es: "★ Estrellas", pt: "★ Estrelas", tr: "★ Yıldız", fr: "★ Étoiles", de: "★ Sterne", pl: "★ Gwiazdki", it: "★ Stelle", nl: "★ Sterren", sv: "★ Stjärnor" };
-const FASTEST: L = { en: "⏱ Fastest escape", es: "⏱ Fuga más rápida", pt: "⏱ Fuga mais rápida", tr: "⏱ En hızlı kaçış", fr: "⏱ Évasion la plus rapide", de: "⏱ Schnellste Flucht", pl: "⏱ Najszybsza ucieczka", it: "⏱ Fuga più veloce", nl: "⏱ Snelste ontsnapping", sv: "⏱ Snabbaste flykten" };
+const same = (s: string): L => ({ en: s, es: s, pt: s, tr: s, fr: s, de: s, pl: s, it: s, nl: s, sv: s, ja: s });
+const SOLO: L = { en: "Solo", es: "Solo", pt: "Sozinho", tr: "Tek kişi", fr: "Solo", de: "Allein", pl: "Solo", it: "Da solo", nl: "Solo", sv: "Ensam", ja: "1人用" };
+const PARTY: L = { en: "Party", es: "Fiesta", pt: "Festa", tr: "Parti", fr: "Soirée", de: "Party", pl: "Impreza", it: "Festa", nl: "Feest", sv: "Party", ja: "みんなで" };
+const WORDS4: L = { en: "4 words", es: "4 palabras", pt: "4 palavras", tr: "4 kelime", fr: "4 mots", de: "4 Wörter", pl: "4 słowa", it: "4 parole", nl: "4 woorden", sv: "4 ord", ja: "4語" };
+const WORDS8: L = { en: "8 words", es: "8 palabras", pt: "8 palavras", tr: "8 kelime", fr: "8 mots", de: "8 Wörter", pl: "8 słów", it: "8 parole", nl: "8 woorden", sv: "8 ord", ja: "8語" };
+const SLOW: L = { en: "Slow", es: "Lenta", pt: "Lenta", tr: "Yavaş", fr: "Lente", de: "Langsam", pl: "Wolno", it: "Lenta", nl: "Langzaam", sv: "Långsamt", ja: "ゆっくり" };
+const NORMAL: L = { en: "Normal", es: "Normal", pt: "Normal", tr: "Normal", fr: "Normale", de: "Normal", pl: "Normalnie", it: "Normale", nl: "Normaal", sv: "Normalt", ja: "ふつう" };
+const FAST: L = { en: "Fast", es: "Rápida", pt: "Rápida", tr: "Hızlı", fr: "Rapide", de: "Schnell", pl: "Szybko", it: "Veloce", nl: "Snel", sv: "Snabbt", ja: "はやい" };
+const STARS: L = { en: "★ Stars", es: "★ Estrellas", pt: "★ Estrelas", tr: "★ Yıldız", fr: "★ Étoiles", de: "★ Sterne", pl: "★ Gwiazdki", it: "★ Stelle", nl: "★ Sterren", sv: "★ Stjärnor", ja: "★ スター" };
+const FASTEST: L = { en: "⏱ Fastest escape", es: "⏱ Fuga más rápida", pt: "⏱ Fuga mais rápida", tr: "⏱ En hızlı kaçış", fr: "⏱ Évasion la plus rapide", de: "⏱ Schnellste Flucht", pl: "⏱ Najszybsza ucieczka", it: "⏱ Fuga più veloce", nl: "⏱ Snelste ontsnapping", sv: "⏱ Snabbaste flykten", ja: "⏱ 最速脱出" };
 /** River Crossing has no difficulty to pick: its boards are its level groups (tierOf: 1–2, 3–4, 5 and up). */
 const LEVELS = (from: number, to?: number): L => {
   const r = to ? `${from}–${to}` : `${from}+`;
-  return { en: `Levels ${r}`, es: `Niveles ${r}`, pt: `Níveis ${r}`, tr: `Seviye ${r}`, fr: `Niveaux ${r}`, de: `Level ${r}`, pl: `Poziomy ${r}`, it: `Livelli ${r}`, nl: `Levels ${r}`, sv: `Nivåer ${r}` };
+  return { en: `Levels ${r}`, es: `Niveles ${r}`, pt: `Níveis ${r}`, tr: `Seviye ${r}`, fr: `Niveaux ${r}`, de: `Level ${r}`, pl: `Poziomy ${r}`, it: `Livelli ${r}`, nl: `Levels ${r}`, sv: `Nivåer ${r}`, ja: `レベル${r}` };
 };
 const EMH: BoardTab[] = [{ id: "easy" }, { id: "medium" }, { id: "hard" }];
 

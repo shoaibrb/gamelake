@@ -296,6 +296,43 @@ const it: ShowStrings = {
   help: "Quiz di coppia si gioca su un solo telefono. A ogni domanda, la persona di cui si parla sceglie in segreto la propria risposta, passa il telefono e il partner indovina. Se coincide, chi indovina fa punti: 10 nella manche 1, 20 nella 2, 30 nella 3.",
 };
 
+const ja: ShowStrings = {
+  marquee: "カップルクイズショー",
+  play: "1台で遊ぶ",
+  tagline: "ふたりのためのレトロなクイズ番組。お互いのこと、どれくらい知っていますか？全3ラウンドで、ラウンドごとに得点がアップします。",
+  steps: ["ひとりが自分の答えをこっそり選びます。", "もうひとりが、相手の選んだ答えを当てます。", "一致すれば得点！ラウンド3は3倍です！"],
+  p1: "プレイヤー1",
+  p2: "プレイヤー2",
+  nameLabel: (n) => `挑戦者${n}`,
+  start: "ショーを始める",
+  roundTitle: (r) => `ラウンド${r}`,
+  roundSub: ["日常のこと · 10点", "好きなものと「もしも」· 20点", "ふたりのこと · 30点"],
+  points: (n) => `${n}点`,
+  roundOf: (r) => `ラウンド${r}／3`,
+  about: (r, n, p) => `ラウンド${r} · ${n}について · ${p}点`,
+  secret: (w, o) => `${w}、自分の答えをこっそり選んでください。${o}は見ないでくださいね！`,
+  pass: (w) => `${w}にスマホを渡してください`,
+  ready: (w) => `${w}です`,
+  guess: (w, a) => `${w}、${a}は何を選んだでしょう？`,
+  match: "一致！",
+  miss: "おしい！",
+  saidLine: (g, gv, s, sv) => `${g}の予想は${gv}。${s}の答えは${sv}でした。`,
+  next: "次へ",
+  finish: "結果発表",
+  thinking: "考え中…",
+  plus: (n) => `一致 +${n}`,
+  endTitles: ["以心伝心！", "息ぴったりのふたり", "まだまだ知らないことがいっぱい"],
+  endBody: (m, n) => `${n}問中${m}問一致しました。意外だった答えをひとつ選んで、理由を聞いてみましょう。`,
+  matches: "一致",
+  again: "もう一度",
+  newNames: "出場者を変更",
+  hopsStart: "ライト、カメラ…ラブ！",
+  hopsMatch: "会場は大盛り上がり！",
+  hopsMiss: "おっと！理由を聞いてみて。",
+  hopsEnd: "最高のショーだったね！",
+  help: "カップルクイズショーは1台のスマホで遊びます。質問ごとに、その質問の対象になっている人が自分の答えをこっそり選び、スマホを渡します。相手はその答えを予想します。一致すると予想した人に得点が入ります。ラウンド1は10点、ラウンド2は20点、ラウンド3は30点です。",
+};
+
 const pl: ShowStrings = {
   marquee: "QUIZ DLA PAR",
   play: "Jeden telefon",
@@ -407,5 +444,5 @@ const sv: ShowStrings = {
   help: "Parquiz spelas på en mobil. Vid varje fråga väljer den som frågan handlar om i hemlighet sitt eget svar, ger mobilen vidare och partnern gissar. Rätt gissning ger poäng till den som gissade: 10 i omgång 1, 20 i omgång 2 och 30 i omgång 3.",
 };
 
-const ALL: Record<Locale, ShowStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv };
+const ALL: Record<Locale, ShowStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
 export const showStrings = (l: Locale) => ALL[l] ?? en;

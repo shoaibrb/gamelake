@@ -96,6 +96,15 @@ const T: Record<Locale, { title: string; body: string; label: string; join: stri
     gone: "Inget öppet bord har den koden. Be din vän om en ny.",
     down: "Onlinespel är inte tillgängligt just nu.",
   },
+  ja: {
+    title: "友だちからコードをもらいましたか？",
+    body: "入力すると、友だちのテーブルに参加できます。",
+    label: "テーブルコード",
+    join: "参加",
+    bad: "テーブルコードの形式が違うようです。確認してもう一度お試しください。",
+    gone: "このコードの空きテーブルはありません。友だちに新しいコードを聞いてください。",
+    down: "現在オンラインプレイはご利用いただけません。",
+  },
 };
 
 /**

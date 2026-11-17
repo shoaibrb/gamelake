@@ -20,6 +20,7 @@ export const newYearSegment: Record<Locale, string> = {
   pl: "gry-sylwestrowe",
   nl: "oud-en-nieuw-spelletjes",
   sv: "nyarsspel",
+  ja: "omisoka-games",
 };
 export const newYearPath = (l: Locale) => localePath(l, `${newYearSegment[l]}/`);
 export const newYearAlternates = Object.fromEntries(locales.map((l) => [l, newYearPath(l)])) as Record<Locale, string>;
@@ -314,5 +315,30 @@ export const newYearWords: Record<Locale, Words> = {
       ["Är spelen gratis?", "Ja. Alla spel är gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
     ],
     breadcrumb: "Brödsmulor",
+  },
+  ja: {
+    nav: "大晦日ゲーム",
+    link: "大晦日",
+    title: "大晦日ゲーム｜みんなで遊べるパーティーゲームとクイズ",
+    description: "無料の大晦日ゲーム。大晦日クイズ、ビンゴ、お絵かきゲームなど、みんなで盛り上がるパーティーゲームを1台でもオンラインでも。ダウンロード不要。",
+    h1: "大晦日ゲーム",
+    intro: "年越しカウントダウンを待つ間に、みんなで遊べるパーティーゲーム。大晦日クイズ、ビンゴ、お絵かきなどを楽しめます。",
+    kicker: "無料 · 登録不要",
+    midnightIn: "午前0時まで",
+    yourTime: "あなたの時刻 · 12月31日",
+    units: ["日", "時間", "分", "秒"],
+    happy: "あけましておめでとう！",
+    play: "大晦日クイズを遊ぶ",
+    partyH2: "今夜のパーティーゲーム",
+    partyText: "みんなで同時に遊べるゲームです。1台のスマホでも、テレビでも、来られなかった友だちとオンラインでも遊べます。",
+    guidesH2: "パーティーの攻略ガイド",
+    faqH2: "大晦日ゲームのよくある質問",
+    faq: [
+      ["カウントダウンは自分の時間帯に合いますか？", "はい。今いる場所の午前0時までを数えるので、東京でもロンドンでもニューヨークでも、あなたの新年といっしょにゼロになります。"],
+      ["大人数で遊べるおすすめの大晦日ゲームは？", "全員が同時に遊べるゲームがおすすめです。テレビで進行役がコールするビンゴ、お絵かきクイズ、どっちがいい？、そして最大8人が自分のスマホで参加できる大晦日クイズなどがあります。"],
+      ["来られない友だちとオンラインで遊べますか？", "はい。ビンゴとお絵かきゲームには最大8人のオンラインテーブルがあります。リンクを送れば、みんな自分のスマホから参加できます。"],
+      ["これらのゲームは無料ですか？", "はい。すべて無料で、スマホ、タブレット、パソコンのブラウザですぐ遊べます。ダウンロードもアカウント登録も不要です。"],
+    ],
+    breadcrumb: "パンくずリスト",
   },
 };

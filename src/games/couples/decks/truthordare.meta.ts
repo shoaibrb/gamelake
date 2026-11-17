@@ -3,8 +3,8 @@ import type { DeckMeta } from "../types";
 export const truthordare: DeckMeta = {
   id: "truthordare",
   kind: "talk",
-  name: { en: "Truth or Dare for Couples", es: "Verdad o reto para parejas", pt: "Verdade ou desafio para casais", tr: "Çiftler İçin Doğruluk mu Cesaret mi", fr: "Action ou vérité pour couples", de: "Wahrheit oder Pflicht für Paare", it: "Obbligo o verità", pl: "Prawda czy wyzwanie", nl: "Waarheid of durf voor koppels", sv: "Sanning eller konsekvens för par" },
-  slug: { en: "truth-or-dare-for-couples", es: "verdad-o-reto-para-parejas", pt: "verdade-ou-desafio-para-casais", tr: "ciftler-icin-dogruluk-mu-cesaret-mi", fr: "action-ou-verite-pour-couples", de: "wahrheit-oder-pflicht-fuer-paare", it: "obbligo-o-verita", pl: "prawda-czy-wyzwanie", nl: "waarheid-of-durf", sv: "sanning-eller-konsekvens" },
+  name: { en: "Truth or Dare for Couples", es: "Verdad o reto para parejas", pt: "Verdade ou desafio para casais", tr: "Çiftler İçin Doğruluk mu Cesaret mi", fr: "Action ou vérité pour couples", de: "Wahrheit oder Pflicht für Paare", it: "Obbligo o verità", pl: "Prawda czy wyzwanie", nl: "Waarheid of durf voor koppels", sv: "Sanning eller konsekvens för par", ja: "真実か挑戦か" },
+  slug: { en: "truth-or-dare-for-couples", es: "verdad-o-reto-para-parejas", pt: "verdade-ou-desafio-para-casais", tr: "ciftler-icin-dogruluk-mu-cesaret-mi", fr: "action-ou-verite-pour-couples", de: "wahrheit-oder-pflicht-fuer-paare", it: "obbligo-o-verita", pl: "prawda-czy-wyzwanie", nl: "waarheid-of-durf", sv: "sanning-eller-konsekvens", ja: "truth-or-dare" },
   blurb: {
     en: "Truth or dare for two: honest, funny and sweet questions plus harmless dares you can do on the couch.",
     es: "Verdad o reto para dos: preguntas sinceras, divertidas y dulces, y retos inofensivos para hacer en el sofá.",
@@ -16,6 +16,7 @@ export const truthordare: DeckMeta = {
     pl: "Prawda czy wyzwanie dla dwojga: szczere, zabawne i słodkie pytania oraz niewinne wyzwania do wykonania na kanapie.",
     nl: "Waarheid of durf voor twee: eerlijke, grappige en lieve vragen plus onschuldige opdrachten die je zo op de bank kunt doen.",
     sv: "Sanning eller konsekvens för två: ärliga, roliga och söta frågor plus ofarliga utmaningar som du kan göra i soffan.",
+    ja: "ふたりで遊ぶ「真実か挑戦か」。正直な質問、笑える質問、甘い質問に、ソファでできる安心の挑戦つきです。",
   },
   quickstart: {
     en: ["Take turns reading each card out loud.", "Answer the truth, or do the dare together.", "Laugh, then ask a follow-up question."],
@@ -28,6 +29,7 @@ export const truthordare: DeckMeta = {
     pl: ["Czytajcie na głos kolejne karty, na zmianę.", "Odpowiedz na pytanie albo wykonajcie wyzwanie razem.", "Pośmiejcie się i zadajcie pytanie dodatkowe."],
     nl: ["Lees om de beurt een kaart hardop voor.", "Beantwoord de vraag of voer samen de opdracht uit.", "Lach, en stel daarna een vervolgvraag."],
     sv: ["Läs korten högt i tur och ordning.", "Svara på sanningen eller gör konsekvensen tillsammans.", "Skratta och ställ sedan en följdfråga."],
+    ja: ["順番にカードを声に出して読みます。", "質問には正直に答えるか、挑戦をいっしょにやってみましょう。", "笑ったら、もう1つ質問してみましょう。"],
   },
   intro: {
     en: "Truth or dare made for two. Each card is a question to answer honestly or a playful dare to do right there on the couch. Read it aloud, take your turn, and keep it light.",
@@ -40,6 +42,7 @@ export const truthordare: DeckMeta = {
     pl: "Prawda czy wyzwanie stworzone dla dwojga. Każda karta to pytanie, na które odpowiadasz szczerze, albo zabawne wyzwanie do wykonania na kanapie. Przeczytaj na głos, weź swoją kolejkę i trzymaj lekki klimat.",
     nl: "Waarheid of durf, gemaakt voor twee. Elke kaart is een vraag om eerlijk te beantwoorden of een speelse opdracht die je zo op de bank kunt doen. Lees hem hardop voor, doe je beurt en hou het luchtig.",
     sv: "Sanning eller konsekvens för två. Varje kort är antingen en fråga att svara ärligt på eller en lekfull konsekvens att utföra direkt i soffan. Läs högt, ta din tur och håll det lättsamt.",
+    ja: "ふたりのための「真実か挑戦か」。カードには、正直に答える質問か、ソファの上でそのままできる楽しい挑戦が書かれています。声に出して読んで、順番に挑戦して、気軽に楽しみましょう。",
   },
   hint: {
     en: "Read it out loud, then answer it or do it together.",
@@ -52,22 +55,23 @@ export const truthordare: DeckMeta = {
     pl: "Przeczytaj na głos, potem odpowiedz albo wykonajcie to razem.",
     nl: "Lees het hardop voor en beantwoord het of doe het samen.",
     sv: "Läs högt och svara eller gör det tillsammans.",
+    ja: "声に出して読んで、答えるか、いっしょにやってみましょう。",
   },
   packs: [
     {
       id: "td_truth",
-      name: { en: "Truth", es: "Verdad", pt: "Verdade", tr: "Doğruluk", fr: "Vérité", de: "Wahrheit", it: "Verità", pl: "Prawda", nl: "Waarheid", sv: "Sanning" },
-      eg: { en: "Honest, funny, sweet", es: "Sinceras, graciosas, dulces", pt: "Sinceras, engraçadas, fofas", tr: "Samimi, komik, tatlı", fr: "Sincères, drôles, douces", de: "Ehrlich, lustig, süß", it: "Sincere, divertenti, dolci", pl: "Szczere, zabawne, słodkie", nl: "Eerlijk, grappig, lief", sv: "Ärligt, roligt, sött" },
+      name: { en: "Truth", es: "Verdad", pt: "Verdade", tr: "Doğruluk", fr: "Vérité", de: "Wahrheit", it: "Verità", pl: "Prawda", nl: "Waarheid", sv: "Sanning", ja: "真実" },
+      eg: { en: "Honest, funny, sweet", es: "Sinceras, graciosas, dulces", pt: "Sinceras, engraçadas, fofas", tr: "Samimi, komik, tatlı", fr: "Sincères, drôles, douces", de: "Ehrlich, lustig, süß", it: "Sincere, divertenti, dolci", pl: "Szczere, zabawne, słodkie", nl: "Eerlijk, grappig, lief", sv: "Ärligt, roligt, sött", ja: "正直、おもしろい、甘い" },
     },
     {
       id: "td_dare",
-      name: { en: "Dare", es: "Reto", pt: "Desafio", tr: "Cesaret", fr: "Action", de: "Pflicht", it: "Obbligo", pl: "Wyzwanie", nl: "Durf", sv: "Konsekvens" },
-      eg: { en: "Do it on the couch", es: "Para hacer en el sofá", pt: "Para fazer no sofá", tr: "Koltukta yapılır", fr: "À faire sur le canapé", de: "Fürs Sofa", it: "Da fare sul divano", pl: "Do zrobienia na kanapie", nl: "Doe het op de bank", sv: "Gör det i soffan" },
+      name: { en: "Dare", es: "Reto", pt: "Desafio", tr: "Cesaret", fr: "Action", de: "Pflicht", it: "Obbligo", pl: "Wyzwanie", nl: "Durf", sv: "Konsekvens", ja: "挑戦" },
+      eg: { en: "Do it on the couch", es: "Para hacer en el sofá", pt: "Para fazer no sofá", tr: "Koltukta yapılır", fr: "À faire sur le canapé", de: "Fürs Sofa", it: "Da fare sul divano", pl: "Do zrobienia na kanapie", nl: "Doe het op de bank", sv: "Gör det i soffan", ja: "ソファでそのままできる" },
     },
     {
       id: "td_silly",
-      name: { en: "Silly", es: "Tonterías", pt: "Bobeira", tr: "Komik", fr: "Délire", de: "Albern", it: "Buffe", pl: "Wygłupy", nl: "Gek", sv: "Fånigt" },
-      eg: { en: "Goofy mix of both", es: "Mezcla disparatada", pt: "Mistura maluca", tr: "Komik karışım", fr: "Mélange déjanté", de: "Ein bisschen Quatsch", it: "Un mix scherzoso di entrambi", pl: "Zwariowany miks obu", nl: "Gekke mix van beide", sv: "Knasig mix av båda" },
+      name: { en: "Silly", es: "Tonterías", pt: "Bobeira", tr: "Komik", fr: "Délire", de: "Albern", it: "Buffe", pl: "Wygłupy", nl: "Gek", sv: "Fånigt", ja: "おバカ" },
+      eg: { en: "Goofy mix of both", es: "Mezcla disparatada", pt: "Mistura maluca", tr: "Komik karışım", fr: "Mélange déjanté", de: "Ein bisschen Quatsch", it: "Un mix scherzoso di entrambi", pl: "Zwariowany miks obu", nl: "Gekke mix van beide", sv: "Knasig mix av båda", ja: "どっちも入ったおもしろミックス" },
     },
   ],
   rounds: [12, 20],

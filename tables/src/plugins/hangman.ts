@@ -12,6 +12,7 @@ import {
   suggest,
   typedWord,
   type Level,
+  guessKey,
 } from "../../../src/games/hangman/engine";
 import { themeCategories } from "../../../src/games/hangman/words";
 import type { Locale } from "../../../src/lib/i18n";
@@ -182,7 +183,7 @@ export const hangman: TurnPlugin<S, M> = {
       return typed(s, w, typeof m.clue === "string" ? cleanClue(m.clue) : "");
     }
     if (s.phase !== "guess" || seat !== s.turn || typeof m.letter !== "string" || m.letter.length > 4) return null;
-    const ch = normalizeKey(m.letter, s.locale);
+    const ch = guessKey(normalizeKey(m.letter, s.locale));
     if (!ch || s.g.includes(ch)) return null;
     return tryLetter(s, seat, ch, true);
   },

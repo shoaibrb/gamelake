@@ -9,6 +9,8 @@ import sv from "./bank/sv";
 import pl from "./bank/pl";
 import pt from "./bank/pt";
 import tr from "./bank/tr";
+import ja from "./bank/ja";
+import { HIRAGANA, toKatakana } from "../shared/kana";
 import { xmasBank } from "./xmasBank";
 import { valBank } from "./valBank";
 
@@ -438,6 +440,48 @@ export const core: Record<Locale, [string, string][]> = {
     ["STJÄRNA", "Blinka lilla ___"],
     ["BÅT", "Den flyter på vattnet"],
   ],
+  ja: [
+    ["カエル", "池でぴょんと跳ぶ緑の生きもの"],
+    ["スイレン", "池の水面に浮かぶ花"],
+    ["アヒル", "ガーガー鳴く鳥"],
+    ["ハクチョウ", "優雅な白い水鳥"],
+    ["アシ", "水辺に生える背の高い草"],
+    ["カワウソ", "川を楽しそうに泳ぐ動物"],
+    ["サギ", "脚が長くて魚をとる鳥"],
+    ["カメ", "甲羅をもつ生きもの"],
+    ["ビーバー", "ダムをつくるげっ歯類"],
+    ["シマ", "まわりを水に囲まれた陸地"],
+    ["トラ", "しま模様の大きなネコ科の動物"],
+    ["シマウマ", "アフリカにいるしま模様のウマ"],
+    ["パンダ", "竹を食べる白黒の動物"],
+    ["コアラ", "ユーカリの木にしがみつくオーストラリアの動物"],
+    ["ラクダ", "背中にこぶがある砂漠の動物"],
+    ["リンゴ", "一日一個で医者いらずといわれる果物"],
+    ["マンゴー", "甘い南国の果物"],
+    ["レモン", "すっぱい黄色の柑橘"],
+    ["モモ", "うぶ毛のある夏の果物"],
+    ["メロン", "大きくてジューシーな果物"],
+    ["ブドウ", "房になって実る果物"],
+    ["アメ", "雲から落ちてくる水"],
+    ["ユキ", "空から舞い降りる白くて冷たいもの"],
+    ["アラシ", "雷や強い風をともなう悪天候"],
+    ["クモ", "空に浮かぶ白いもこもこ"],
+    ["ニジ", "雨上がりにかかる七色の橋"],
+    ["テニス", "ラケットとネットを使うスポーツ"],
+    ["チェス", "王様と女王の駒で戦うゲーム"],
+    ["テーブル", "ごはんを食べる家具"],
+    ["イス", "座るためのもの"],
+    ["トケイ", "時間を教えてくれるもの"],
+    ["カガミ", "姿を映してくれるもの"],
+    ["マド", "壁についたガラス"],
+    ["オーブン", "パンを焼く調理器具"],
+    ["ピアノ", "白と黒の鍵盤がある楽器"],
+    ["カワ", "海へと流れていく水"],
+    ["ウミ", "地球に広がる塩水"],
+    ["ツキ", "夜空を照らすもの"],
+    ["ホシ", "きらきらひかる、おそらの___よ"],
+    ["フネ", "水に浮かぶ乗りもの"],
+  ],
 };
 
 /** On-screen keyboard rows per language. */
@@ -452,10 +496,16 @@ export const keyboards: Record<Locale, string[]> = {
   pl: ["WERTYUIOPĄĘ", "ASDFGHJKLŁÓ", "ZCBNMĆŃŚŹŻ"],
   nl: ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
   sv: ["QWERTYUIOPÅ", "ASDFGHJKLÖÄ", "ZXCVBNM"],
+  // Japanese crosswords are written in katakana (with ー); typed on KanaPad, so this only lists what can go in a square
+  ja: [toKatakana(HIRAGANA) + "ー"],
 };
 
 /** Normalise a typed character to the grid's alphabet for this language. */
 export function normalizeKey(ch: string, locale: Locale): string {
+  if (locale === "ja") {
+    const k = toKatakana(ch);
+    return keyboards.ja[0].includes(k) ? k : "";
+  }
   let u = ch.toLocaleUpperCase(locale === "tr" ? "tr" : locale);
   if (locale === "tr") return u;
   if (locale === "de" && "ÄÖÜ".includes(u)) return u;
@@ -467,7 +517,7 @@ export function normalizeKey(ch: string, locale: Locale): string {
   return u.length === 1 ? u : "";
 }
 
-const banks: Record<Locale, string> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+const banks: Record<Locale, string> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
 
 /** Parses a "WORD|clue" bank and keeps only words of 3–11 letters typed with that language's keyboard (first clue wins). */
 function wordList(l: Locale, base: [string, string][], bank: string): [string, string][] {

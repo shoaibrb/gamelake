@@ -39,8 +39,14 @@ import {
   suggest,
   typedWord,
   type Level,
+  guessKey,
 } from "./engine";
 import { hmStrings } from "./strings";
+import KanaPad from "../shared/KanaPad";
+import { GOJUON, romaji } from "../shared/kana";
+
+/** Japanese keys: the plain kana of the gojūon table (voiced and small kana are guessed with them). */
+const HIRAGANA_KEYS = GOJUON.flat().filter(Boolean);
 import { allWords, categoryWords, dailyList, playCategories } from "./words";
 import s from "./hangman.module.css";
 
@@ -87,6 +93,7 @@ const loadEveryday: Record<Locale, () => Promise<{ default: string[] }>> = {
   pl: () => import("../wordguess/words/pl.answers.json"),
   nl: () => import("../wordguess/words/nl.answers.json"),
   sv: () => import("../wordguess/words/sv.answers.json"),
+  ja: () => import("../wordguess/words/ja.answers.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -530,7 +537,8 @@ export function Hangman({ locale }: { locale: Locale }) {
   };
 
   const onLetter = (raw: string) => {
-    const ch = normalizeKey(raw, locale);
+    // Japanese: a kana is guessed by its plain form (が is guessed with か, っ with つ)
+    const ch = guessKey(normalizeKey(raw, locale));
     if (!ch || end || status !== "playing") return;
     if (mode === "2p" && two.phase !== "play") return;
     unlock();
@@ -608,12 +616,21 @@ export function Hangman({ locale }: { locale: Locale }) {
     wasLive.current = table.phase === "live";
   }, [online, table.phase]);
 
-  // physical keyboard
+  // physical keyboard (Japanese: romaji, ka → か)
+  const roma = useRef("");
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.key.length < 1) return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
+        e.preventDefault();
+        const r = romaji(roma.current, e.key);
+        roma.current = r.buf;
+        r.out.forEach((k) => onLetterRef.current(k));
+        return;
+      }
+      roma.current = "";
       const ch = normalizeKey(e.key, locale);
       if (!ch) return;
       e.preventDefault();
@@ -681,7 +698,7 @@ export function Hangman({ locale }: { locale: Locale }) {
 
   const W = Math.max(280, size.w);
   const phone = W < 520;
-  const boardW = Math.round(Math.min(W - 8, phone ? 380 : 470, Math.max(220, (size.avail - (phone ? 690 : 560) - (online ? 90 : 0)) * 1.6)));
+  const boardW = Math.round(Math.min(W - 8, phone ? 380 : 470, Math.max(220, (size.avail - (phone ? 690 : 560) - (online ? 90 : 0) - (locale === "ja" ? 110 : 0)) * 1.6)));
   const n = pat.length;
   const gap = n > 10 ? 3 : phone ? 5 : 7;
   const tile = Math.max(18, Math.min(phone ? 38 : 48, Math.floor((W - 8 - gap * Math.max(0, n - 1)) / Math.max(1, n))));
@@ -871,7 +888,19 @@ export function Hangman({ locale }: { locale: Locale }) {
       overlay={online && !end && table.phase !== "live" ? <OnlineOverlay table={table} locale={locale} game="hangman" intro={t.party.intro} /> : undefined}
       below={
         <div className={s.below}>
-          {!setup && (
+          {!setup && locale === "ja" && (
+            <div role="group" aria-label={t.keyboard} data-wait={(online && !playing) || undefined}>
+              <KanaPad
+                keyClass={s.key}
+                freshClass={s.keyTeach}
+                fresh={lesson ? new Set([lesson.letter]) : undefined}
+                marks={Object.fromEntries(HIRAGANA_KEYS.map((ch) => [ch, keyMark(ch)]))}
+                used={(ch) => !!keyMark(ch) || !playing}
+                onKey={onLetter}
+              />
+            </div>
+          )}
+          {!setup && locale !== "ja" && (
             <div className={s.kb} role="group" aria-label={t.keyboard} data-wait={(online && !playing) || undefined}>
               {kb.map((row, r) => (
                 <div key={r} className={s.kbRow} style={{ "--n": Math.max(10, Array.from(row).length) } as CSSProperties}>

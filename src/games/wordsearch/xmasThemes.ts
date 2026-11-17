@@ -66,4 +66,10 @@ export const xmasThemes: Record<Locale, Theme[]> = {
     { id: "treats", name: "Julmat", words: ["PEPPARKAKA", "LUSSEKATT", "JULMUST", "KNACK", "MARZIPAN", "MANDEL", "SAFFRAN", "JANSSON", "SILL", "LAX", "TOFFEE", "KANEL", "RISALAMAND", "GODIS"] },
     { id: "workshop", name: "Tomtens verkstad", words: ["LEKSAKER", "NISSAR", "LISTA", "PAKET", "BAND", "ROSETT", "KLAPP", "SACK", "TAK", "NORDPOLEN", "RUDOLF", "NALLE", "DOCKA", "PAPPER"] },
   ],
+  ja: [
+    { id: "xmas", name: "クリスマス", words: ["サンタ", "トナカイ", "モール", "リース", "キャロル", "クツシタ", "エントツ", "プレゼント", "テンシ", "ツリー", "ヤドリギ", "オーナメント", "ジングルベル", "ロウソク"] },
+    { id: "winter", name: "冬景色", words: ["ユキダルマ", "ツララ", "ミトン", "マフラー", "フブキ", "スケート", "ココア", "カマクラ", "ペンギン", "ユキゲショウ", "ダンロ", "コタツ", "テブクロ", "ストーブ"] },
+    { id: "treats", name: "クリスマスの食べ物", words: ["クッキー", "ケーキ", "プリン", "チキン", "シャンパン", "ブッシュドノエル", "シュトレン", "パネトーネ", "ローストチキン", "シチュー", "ホットワイン", "サラダ", "オードブル", "タルト"] },
+    { id: "workshop", name: "サンタの工房", words: ["オモチャ", "ヨウセイ", "リボン", "ラッピング", "フクロ", "ホッキョク", "ルドルフ", "テディベア", "ニンギョウ", "ブロック", "ミニカー", "イイコ", "ワルイコ", "カード"] },
+  ],
 };

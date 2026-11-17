@@ -22,6 +22,7 @@ export const valentineWords: Record<Locale, W> = {
   pl: { chip: "Walentynki", title: "Gry walentynkowe dla dwojga", text: "Nowości na walentynki: słoik 21 pytań, retro teleturniej, papierowe piekło-niebo, wykreślanka z cukrowymi serduszkami i krzyżówka jak list miłosny.", days: "Do walentynek zostało {n} dni", today: "Szczęśliwych walentynek!", cta: "Zobacz gry walentynkowe" },
   nl: { chip: "Valentijnsdag", title: "Valentijnsspellen voor twee", text: "Nieuw voor Valentijn: een pot met 21 vragen, een retro tv-quiz, een happertje, een woordzoeker met snoephartjes en een kruiswoordpuzzel als liefdesbrief.", days: "Nog {n} dagen tot Valentijnsdag", today: "Fijne Valentijnsdag!", cta: "Bekijk de Valentijnsspellen" },
   sv: { chip: "Alla hjärtans dag", title: "Alla hjärtans dag-spel för två", text: "Nytt till alla hjärtans dag: en burk med 21 frågor, en retro tv-frågesport, en spågumma, en ordletare med godishjärtan och ett korsord som ett kärleksbrev.", days: "{n} dagar kvar till alla hjärtans dag", today: "Glad alla hjärtans dag!", cta: "Se alla hjärtans dag-spelen" },
+  ja: { chip: "バレンタインデー", title: "ふたりで遊ぶバレンタインデーゲーム", text: "バレンタインの新作：ビンに入った21の質問、レトロなクイズ番組、パクパク占い、キャンディハートのことば探し、ラブレターのクロスワード。", days: "バレンタインデーまであと{n}日", today: "ハッピーバレンタイン！", cta: "バレンタインのおすすめを見る" },
 };
 
 /** Is the Valentine's look on for this visitor today (or forced with ?season=valentine)? Days to the day itself. */

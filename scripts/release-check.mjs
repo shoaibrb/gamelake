@@ -162,7 +162,7 @@ add("INFO", "Changes", `${files.length} files since ${base.slice(0, 7)}`);
   if ((tracking.length || storage.length) && !legal)
     add("WARN", "Tracking/storage changed but the privacy page (src/content/legal, 10 languages) didn't", [...tracking, ...storage.slice(0, 4)].join("\n"));
   const strings = files.filter((f) => f.startsWith("src/") && /Strings?\.ts$/.test(f));
-  if (strings.length) add("INFO", "Strings changed", "every new string needs all 10 locales (the build checks most of them)");
+  if (strings.length) add("INFO", "Strings changed", "every new string needs all 11 locales (the build checks most of them)");
 }
 
 // ---- build ---------------------------------------------------------------------------------------

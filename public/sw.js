@@ -128,9 +128,10 @@ const REMINDER = {
   it: ["Nuovi rompicapi del giorno pronti", "Il cruciverba, il sudoku e altro di oggi ti aspettano. Non perdere la serie!"],
   nl: ["Nieuwe dagpuzzels staan klaar", "De kruiswoordpuzzel, sudoku en meer van vandaag wachten op je. Houd je reeks vast!"],
   sv: ["Nya dagens pussel är klara", "Dagens korsord, sudoku och mer väntar. Håll din svit vid liv!"],
+  ja: ["今日のパズルが届きました", "今日のクロスワードやナンプレが待っています。連続記録をつなげよう！"],
 };
 /* "presented by {sponsor}" when the Daily puzzles bundle has a sponsor (the page stores the name) */
-const BY = { en: "Presented by", es: "Presentado por", pt: "Apresentado por", tr: "Sponsor:", fr: "Présenté par", de: "Präsentiert von", pl: "Prezentuje", it: "Presentato da", nl: "Aangeboden door", sv: "Presenteras av" };
+const BY = { en: "Presented by", es: "Presentado por", pt: "Apresentado por", tr: "Sponsor:", fr: "Présenté par", de: "Präsentiert von", pl: "Prezentuje", it: "Presentato da", nl: "Aangeboden door", sv: "Presenteras av", ja: "提供：" };
 
 self.addEventListener("push", (e) => {
   e.waitUntil(

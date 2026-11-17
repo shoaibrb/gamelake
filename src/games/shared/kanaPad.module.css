@@ -1,0 +1,43 @@
+/* Japanese keyboard for the word games (KanaPad.tsx): ten gojūon columns, then Enter, ゛ ゜ 小 and delete. */
+.pad {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 10), minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  gap: 4px 4px;
+}
+/* two classes, so the game's own .key height and width caps (made for 3 QWERTY rows) give way to six shorter rows */
+.pad .kana,
+.pad .bar > * {
+  height: clamp(30px, 4.4vh, 44px);
+  max-width: none;
+  min-width: 0;
+  padding-inline: 0;
+}
+.pad .kana {
+  font-size: clamp(15px, 4.4vw, 20px);
+  font-weight: 700;
+}
+.gap {
+  display: block;
+}
+.bar {
+  display: flex;
+  gap: 4px;
+}
+.bar > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.mod {
+  font-size: 20px;
+}
+.bar > .wide {
+  flex-grow: 1.6;
+}

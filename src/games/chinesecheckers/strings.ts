@@ -451,6 +451,56 @@ const it: CCStrings = {
   },
 };
 
+const ja: CCStrings = {
+  help: "1回の番で動かせるのはビー玉1個。隣の空き穴に1歩進むか、ビー玉を飛び越えてすぐ後ろの空き穴へジャンプします。ジャンプは続けられるだけ連続でOK。取られることはありません。反対側の三角形を先にいっぱいにしたら勝ちです。",
+  friends: "友だち",
+  setupTitle: "だれが遊ぶ？",
+  setupBots: "あなた対Hopsと池の仲間たち。",
+  setupFriends: "スマホを回して、みんなでこの画面で遊びます。",
+  players: (n) => `${n}人`,
+  start: "スタート",
+  names: ["あなた", "Hops", "Pip", "Shelly", "Finn", "Lily"],
+  player: (n) => `プレイヤー${n}`,
+  turnOf: (n) => `${n}の番`,
+  passTo: (n) => `${n}：あなたの番です！`,
+  thinking: (n) => `${n}が考え中…`,
+  pick: "あなたの番です。ビー玉、穴の順にタップしてください。",
+  pickHole: "光っている穴をタップしてください。",
+  cantMove: "このビー玉は今は動かせません。",
+  youChain: (n) => `すごい、一度に${n}回ジャンプ！`,
+  chain: (name, n) => `${name}が${n}回連続でジャンプ！`,
+  youAlmost: "あとビー玉1個で勝ちです！",
+  almost: (name) => `気をつけて！${name}はあとビー玉1個で勝ちです！`,
+  passes: (name) => `${name}は動かせないのでパスします。`,
+  resume: "おかえりなさい！ゲームは中断したところから続けられます。",
+  wins: (name) => `${name}の勝ち！`,
+  limit: (name) => `手数の上限です。いちばん進んだのは${name}でした。`,
+  fast: "高速",
+  changePlayers: "人数",
+  jumps: "ジャンプ",
+  longest: "最長連続",
+  moves: "手数",
+  home: "ホーム",
+  board: "ダイヤモンドゲームの盤面",
+  marble: (n) => `${n}のビー玉`,
+  hole: "空き穴",
+  target: "ゴール",
+  onlineStart: "あなたのビー玉は下からスタート。上の三角形を目指して競争しましょう！",
+  onlineHopTakes: (n) => `${n}が退出したので、代わりにビー玉を動かします！`,
+  teach: {
+    win: "この手でゴールの三角形が全部うまります。あなたの勝ちです！",
+    enter: "このビー玉をゴールの三角形へジャンプさせましょう。入ったらそのまま残ります。",
+    chain: (n, r) => `${n}回の連続ジャンプで、ゴールまで${r}段近づきます。`,
+    jump: (r) => `ビー玉を飛び越えて、1手で${r}段近づきましょう。`,
+    deeper: "三角形の奥へ進んで、あとから来るビー玉の場所をあけましょう。",
+    straggler: (r) => `最後のビー玉（${r}段）を前へ。置いていかれないようにしましょう。`,
+    ladder: "次の番でもっと遠くまでジャンプできる「はしご」になります。",
+    step: (r) => `今は良いジャンプがないので、${r}段前に進みましょう。`,
+    sideways: "横に動いて、次のジャンプの道をあけましょう。",
+    only: "動かせるのはこの手だけです。",
+  },
+};
+
 const nl: CCStrings = {
   help: "Verplaats elke beurt één knikker: een stap naar een vrij gaatje ernaast, of spring over een knikker heen naar het vrije gaatje erachter, zo vaak achter elkaar als je kunt. Er wordt niets geslagen. Vul als eerste de driehoek aan de overkant om te winnen.",
   friends: "Vrienden",
@@ -551,4 +601,4 @@ const sv: CCStrings = {
   },
 };
 
-export const ccStrings: Record<Locale, CCStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+export const ccStrings: Record<Locale, CCStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };

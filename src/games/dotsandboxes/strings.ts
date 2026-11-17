@@ -506,6 +506,62 @@ const it: DBStrings = {
   },
 };
 
+const ja: DBStrings = {
+  help: "交互に、隣り合う2つの点の間に線を1本引きます。箱の4本目の辺を引くとその箱はあなたのものになり、もう一度続けて引けます。すべての箱が埋まったとき、箱の数がいちばん多い人の勝ちです。",
+  friends: "友だち",
+  setupTitle: "新しいゲーム",
+  setupBots: "あなた対Hops（と池の仲間たち）。",
+  setupFriends: "スマホを回して遊びます。みんなこの画面でプレイ。",
+  grid: "盤面",
+  sizes: ["小", "中", "大"],
+  boxesOf: (n) => `${n}×${n}マス`,
+  playersLabel: "人数",
+  players: (n) => `${n}人`,
+  start: "スタート",
+  names: ["あなた", "Hops", "Pip", "Shelly"],
+  player: (n) => `プレイヤー${n}`,
+  turnOf: (n) => `${n}の番`,
+  passTo: (n) => `${n}の番です！`,
+  thinking: (n) => `${n}が考え中…`,
+  pick: "あなたの番：2つの点の間をタップして線を引こう。",
+  again: "箱をゲット！もう1本引こう。",
+  againName: (n) => `${n}が箱をゲット！続けて引きます。`,
+  thirdSide: "気をつけて、3本目の辺になるよ！",
+  gave: (n) => `${n}が箱を開けたままにしました。取っちゃおう！`,
+  youTook: (n) => `一気に${n}マス！`,
+  took: (name, n) => `${name}が${n}マス取りました。`,
+  dealt: (n) => `${n}から2マスのプレゼント…でも次の連鎖を開けるのはあなた！`,
+  youDealt: "うまい！2マスを渡して主導権をキープ！",
+  noSafe: "安全な線はもうありません。どの線も箱を相手に渡してしまいます。",
+  resume: "おかえりなさい！ゲームは前の続きからです。",
+  wins: (n) => `${n}の勝ち！`,
+  tie: "引き分け！",
+  fast: "高速",
+  changePlayers: "設定を変更",
+  boxes: "箱",
+  bestTurn: "ベストターン",
+  board: "ドット・アンド・ボックスの盤面",
+  line: "線",
+  onlineStart: "線を引いて箱を作ろう。3本目の辺は渡さないように！",
+  onlineGrid: "オンライン対戦は5×5の盤面で遊びます。",
+  onlineHopTakes: (n) => `${n}が退出したので、Hopsが代わりに線を引くよ！`,
+  teach: {
+    take: (n) => (n === 1 ? "タダの箱を取ろう。自分のものになって、もう1本引けるよ。" : `タダの箱を${n}個連続で取って、そのまま引き続けよう。`),
+    takeAll: (n) => `${n}個ぜんぶ取ろう。今回は主導権をキープするより、2個返さないほうが得です。`,
+    double: (n) => `2マスを犠牲にして主導権をキープ：残りを取って、この2マスは残すと、${n}が次の長い連鎖を開けることになります。`,
+    doubleLoop: (n) => `このループの4マスを犠牲にして主導権をキープ：${n}が4マスを取ったあと、次の連鎖を開けなければなりません。`,
+    control: (n) => `この線は何も渡さず、${n}が最初の長い連鎖を開けることになります。`,
+    safe: "この線は何も渡しません。3本目の辺になる箱がないからです。",
+    giveOne: "どの線も何か渡してしまいます。いちばん小さい、1マスだけ渡そう。",
+    giveMiddle: "真ん中の線で2マスを渡そう。そうすれば返される心配がありません。",
+    giveLoop: (n) => `${n}マスのループを開けます。ループの主導権を保つには4マス必要です。`,
+    giveChain: (n) => `長い連鎖しか残っていません。いちばん短いもの（${n}マス）を渡そう。`,
+    sacrifice: (n) => `${n === 1 ? "この1マス" : `この${n}マス`}を今のうちに渡そう。あとで長い連鎖を開ける人が変わります。`,
+    least: (n) => `どの線も箱を渡してしまいます。この線がいちばん少なく（${n}マス）済みます。`,
+    only: "残っている線はこれだけです。",
+  },
+};
+
 const nl: DBStrings = {
   help: "Teken om de beurt één lijn tussen twee punten die naast elkaar liggen. Maak je de vierde zijde van een hokje af, dan is het van jou en mag je nog een keer. Zijn alle hokjes bezet, dan wint wie de meeste hokjes heeft.",
   friends: "Vrienden",
@@ -618,4 +674,4 @@ const sv: DBStrings = {
   },
 };
 
-export const dbStrings: Record<Locale, DBStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+export const dbStrings: Record<Locale, DBStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };

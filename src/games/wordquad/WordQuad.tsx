@@ -13,6 +13,8 @@ import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
 import sh from "../shared/shell.module.css";
 import { LEN, fits, isWin, keyStates, keyboards, knowledge, letters, normalizeKey, score, suggest, type Mark, type Row } from "../wordguess/engine";
+import KanaPad, { kanaMark, type KanaMod } from "../shared/KanaPad";
+import { flushRomaji, romaji } from "../shared/kana";
 import { wgStrings } from "../wordguess/strings";
 import wg from "../wordguess/wordguess.module.css";
 import { wqStrings } from "./strings";
@@ -45,6 +47,7 @@ const loadAnswers: Record<Locale, () => Promise<{ default: string[] }>> = {
   pl: () => import("../wordguess/words/pl.answers.json"),
   nl: () => import("../wordguess/words/nl.answers.json"),
   sv: () => import("../wordguess/words/sv.answers.json"),
+  ja: () => import("../wordguess/words/ja.answers.json"),
 };
 const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   en: () => import("../wordguess/words/en.valid.json"),
@@ -57,6 +60,7 @@ const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   pl: () => import("../wordguess/words/pl.valid.json"),
   nl: () => import("../wordguess/words/nl.valid.json"),
   sv: () => import("../wordguess/words/sv.valid.json"),
+  ja: () => import("../wordguess/words/ja.valid.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -371,6 +375,12 @@ export function WordQuad({ locale }: { locale: Locale }) {
     if (status !== "playing" || flipping || end) return;
     setCur((x) => x.slice(0, -1));
   };
+  /** Japanese ゛ ゜ 小: change the last kana typed (か → が). */
+  const mod = (fn: KanaMod) => {
+    if (status !== "playing" || flipping || end) return;
+    setCur((x) => (x.length ? [...x.slice(0, -1), fn(x[x.length - 1])] : x));
+  };
+  const roma = useRef("");
   const keyRef = useRef({ submit, del, type });
   keyRef.current = { submit, del, type };
   useEffect(() => {
@@ -378,7 +388,20 @@ export function WordQuad({ locale }: { locale: Locale }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
-      if (e.key === "Enter") {
+      if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
+        // romaji on a physical keyboard: ka → か
+        e.preventDefault();
+        const r = romaji(roma.current, e.key);
+        roma.current = r.buf;
+        r.out.forEach((ch) => keyRef.current.type(ch));
+        return;
+      }
+      const pending = roma.current;
+      roma.current = "";
+      if (e.key === "Enter" && locale === "ja" && pending) {
+        e.preventDefault();
+        flushRomaji(pending).forEach((ch) => keyRef.current.type(ch));
+      } else if (e.key === "Enter") {
         e.preventDefault();
         keyRef.current.submit();
       } else if (e.key === "Backspace") {
@@ -439,7 +462,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
   // Phones: all four boards and the keyboard fit on one screen once the page is scrolled to the game (no scrolling inside the
   // boards); the tiles shrink to the height instead. Eight boards can't fit, so they scroll inside their own area.
   // keyboard + the site's bottom bar on phones (no bottom bar in full screen)
-  const kbH = phone ? (full.on ? 170 : 248) : 260;
+  const kbH = (phone ? (full.on ? 170 : 248) : 260) + (locale === "ja" ? 110 : 0);
   const boardsH = full.on ? Math.max(260, size.avail - full.top - kbH - 30) : Math.max(phone ? 300 : 380, size.avail - kbH - (phone ? 8 : 100));
   const boardRowsN = Math.ceil(N / cols);
   const fitRows = N === 8 && phone ? 2 : boardRowsN;
@@ -499,6 +522,30 @@ export function WordQuad({ locale }: { locale: Locale }) {
       teach={{ onClick: teach, disabled: !playing || flipping }}
       below={
         <div className={wg.below}>
+          {locale === "ja" ? (
+            <KanaPad
+              keyClass={`${wg.key} ${s.key}`}
+              wideClass={`${wg.wide} ${wg.enter}`}
+              freshClass={wg.keyTeach}
+              fresh={freshKeys}
+              onKey={type}
+              onMod={mod}
+              onEnter={submit}
+              onDel={del}
+              enterLabel={w.enter}
+              delLabel={w.back}
+              renderKey={(ch) => (
+                <>
+                  <span className={s.quads} data-n={N} aria-hidden="true">
+                    {keysPer.map((ks, b) => (
+                      <i key={b} data-mark={ks ? kanaMark(ks, ch) : "solved"} />
+                    ))}
+                  </span>
+                  <span className={s.ch}>{ch}</span>
+                </>
+              )}
+            />
+          ) : (
           <div className={wg.kb} role="group" aria-label="Keyboard">
             {kb.map((row, r) => {
               const last = r === kb.length - 1;
@@ -537,6 +584,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
               );
             })}
           </div>
+          )}
           <div className={sh.controls}>
             <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode === "daily" ? "four" : mode, true)}>
               {mode === "daily" ? w.practice : c.newGame}

@@ -868,6 +868,98 @@ const it: GolfStrings = {
   },
 };
 
+const ja: GolfStrings = {
+  help: "画面のどこからでも後ろにドラッグして狙いと強さを決め、離して打ちます。打数が少ない人の勝ちです。",
+  helpRace:
+    "全員同じ9ホールです。打数が少ない人の勝ち。時間切れまでにゴールしましょう。",
+  hole: "ホール",
+  par: "パー",
+  strokes: "打数",
+  total: "合計",
+  putt: "打つ",
+  newCourse: "新しいコース",
+  party: "2〜4人",
+  players: (n) => `${n}人`,
+  howMany: "何人で遊ぶ？",
+  player: (n) => `プレイヤー${n}`,
+  passTo: (n) => `${n}の番です！`,
+  even: "±0",
+  names: {
+    ace: "ホールインワン！",
+    albatross: "アルバトロス！",
+    eagle: "イーグル！",
+    birdie: "バーディー！",
+    par: "パー",
+    bogey: "ボギー",
+    double: "ダブルボギー",
+    worse: "カップイン",
+  },
+  doneTitle: "コース完走！",
+  doneBody: (s, p) =>
+    s < p
+      ? `パーより${p - s}アンダー。Hopsも感心しています！`
+      : s === p
+        ? "ちょうどパーです。ナイスプレー！"
+        : `パーより${s - p}オーバー。回を重ねるごとに上達します！`,
+  winner: (n) => `${n}の勝ち！`,
+  tie: "引き分けです！",
+  partyBody: "打数がいちばん少ない人がコースの勝者です。",
+  vsPar: "パー比",
+  card: "スコアカード",
+  practice:
+    "Hopsの「教えて」パットを使ったラウンドなので練習扱いです。ベストスコアとランキングには記録されません。",
+  race: {
+    intro: "全員同じ9ホールです。打数が少ない人の勝ち。",
+    holes: (d, o) => `${d}/${o}ホール`,
+    finished: (s) => `${s}打でゴール。ほかの人を待っています…`,
+    wait: "ほかの人のゴールを待っています…",
+    youWin: (y, t) => `あなたの勝ち！ ${y}打対${t}打`,
+    theyWin: (n, t, y) => `${n}の勝ち：${t}打対あなたの${y}打。`,
+    draw: (n) => `同点！ どちらも${n}打です！`,
+  },
+  teach: {
+    power: { soft: "弱めの", medium: "中くらいの", firm: "強めの", full: "フルパワーの" },
+    side: { left: "左", right: "右", top: "上", bottom: "下" },
+    direct: (pw) => `${pw}パットでカップをまっすぐ狙いましょう。`,
+    bank: (side, pw) =>
+      `${pw}パットで${side}の壁に当てると、カップのほうへ跳ね返ります。`,
+    post: (pw) =>
+      `${pw}パットでバンパーに当てると、ボールがカップのほうへはじかれます。`,
+    layup: (pw) =>
+      `ここから安全に入れる道はありません。${pw}パットで水を避けた良い位置へ運び、次を短くしましょう。`,
+    via: {
+      log: "このラインなら丸太の横を抜けられます。",
+      mill: "風車の羽根に弾かれないよう、すき間が開いたときに打ちましょう。",
+      slope: "傾斜でボールが流されます。このラインはそれを利用しています。",
+      sand: "ボールがぴたっと止まる砂場を避けられます。",
+      dock: "桟橋の上に残しましょう。端から落ちるとポチャンです。",
+      corner: "これでコーナーを回り込めます。",
+    },
+    timing: "タイミングに注意：道が開くのを待ちましょう。",
+    take: "Hopsのパットで打つ",
+  },
+  hop: {
+    start: [
+      "後ろに引いて、離して、ポチャン！",
+      "ミニゴルフはやさしく打つのがコツ！",
+      "まずラインを見て、次に強さ！",
+    ],
+    good: ["ナイスパット！", "おっ、おしい！", "いいライン！", "なめらか！"],
+    close: ["もうひと押し！", "あとちょっと！"],
+    water: "ポチャン！ 前の位置に戻って1打加算です。",
+    sand: "砂はすぐ止まります。ここは少し強めに打ちましょう。",
+    lip: "強すぎ！ カップを飛び越えました！",
+    post: "ボヨン！",
+    picked: "10打です。Hopsがボールを拾いました。次のホールへ！",
+    ace: "ホールインワン！",
+    under: "アンダーパー！ すてき！",
+    par: "パー。安定してます！",
+    over: "カップイン。次のホールへ！",
+    win: "最高のラウンド！",
+    lost: "いいラウンドでした！ もう1回？",
+  },
+};
+
 const nl: GolfStrings = {
   help: "Trek ergens terug om te richten en de kracht in te stellen, en laat los. Minste slagen wint.",
   helpRace:
@@ -1060,7 +1152,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
   fr,
   de,
   pl,
-  it, nl, sv,
+  it, nl, sv, ja,
 };
 
 /** Hops' whole explanation for a lesson. */

@@ -12,4 +12,5 @@ export const SP_TEXT: Record<Locale, { tag: string; by: (s: string) => string; r
   it: { tag: "Sponsorizzato", by: (s) => `Da ${s}`, rounds: (n, g) => `Gioca ${n} partite a ${g}`, days: (n) => `Gioca ai rompicapi del giorno per ${n} giorni dell'evento` },
   nl: { tag: "Gesponsord", by: (s) => `Van ${s}`, rounds: (n, g) => `Speel ${n} rondes ${g}`, days: (n) => `Speel dagpuzzels op ${n} dagen van het event` },
   sv: { tag: "Sponsrad", by: (s) => `Från ${s}`, rounds: (n, g) => `Spela ${n} omgångar ${g}`, days: (n) => `Spela dagens pussel ${n} dagar under eventet` },
+  ja: { tag: "スポンサー", by: (s) => `提供：${s}`, rounds: (n, g) => `${g}を${n}ラウンド遊ぶ`, days: (n) => `イベント期間中の${n}日間デイリーを遊ぶ` },
 };

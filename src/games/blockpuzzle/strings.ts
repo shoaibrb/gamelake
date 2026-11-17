@@ -157,6 +157,17 @@ const ordinalBoxes: Record<Locale, string[]> = {
     "rutan nere i mitten",
     "rutan nere till höger",
   ],
+  ja: [
+    "左上のボックス",
+    "上のボックス",
+    "右上のボックス",
+    "左のボックス",
+    "中央のボックス",
+    "右のボックス",
+    "左下のボックス",
+    "下のボックス",
+    "右下のボックス",
+  ],
 };
 
 export const bpStrings: Record<Locale, BpStrings> = {
@@ -709,6 +720,62 @@ export const bpStrings: Record<Locale, BpStrings> = {
       over: "Dammen är full!",
       undone: "Okej, ett försök till!",
       noFit: "Den biten får inte plats där.",
+    },
+  },
+  ja: {
+    help: "ピースをボードにドラッグして置きます。横1行、縦1列、または3×3のボックスを埋めると消えます。置けるピースがなくなるとゲームオーバーです。",
+    best: "ベスト",
+    target: "目標",
+    undo: "元に戻す",
+    undoLeft: "戻せる回数",
+    piece: (n, cells) => `ピース${n}、${cells}ブロック`,
+    board: "ブロックパズルのボード",
+    line: (l) =>
+      l.kind === "row"
+        ? `${l.i + 1}行目`
+        : l.kind === "col"
+          ? `${l.i + 1}列目`
+          : ordinalBoxes.ja[l.i],
+    and: "と",
+    combo: (n) => `コンボ ×${n}`,
+    streak: (n) => `連続 ×${n}`,
+    overTitle: "置く場所がありません",
+    overBody: "置けるピースがありません。もう一度挑戦しますか？",
+    wonTitle: "目標達成！",
+    wonBody: (t) =>
+      `池がいっぱいになる前に${t.toLocaleString("ja")}点を超えました。`,
+    stuckTitle: "行き詰まり！",
+    stuckBody:
+      "置けるピースがありません。「元に戻す」があと1回使えます。最後の一手を戻して、別の場所に置いてみましょう。",
+    finish: "ゲーム終了",
+    lines: "ライン",
+    teach: {
+      clear: (lines, many) =>
+        `${lines}が埋まって、${many ? "まとめて消えてコンボボーナスがもらえます" : "消えます"}。`,
+      almost: (line, gaps) =>
+        `まだ消えませんが、${line}があと${gaps}マスで消せる状態になります。`,
+      snug: "まだ消えないので、すき間をあけず、端や他のブロックにぴったり寄せて置きましょう。",
+      bigFirst: "場所が空いているうちに、大きいピースを先に置きましょう。",
+      middle: "大きいピースのために、真ん中は空けておきましょう。",
+    },
+    hop: {
+      start: "ピースをはすの葉にドラッグしてね！",
+      daily: (t) =>
+        `今日はみんな同じピースです。${t.toLocaleString("ja")}点に届くかな？`,
+      nice: ["ぴちゃん！", "ナイスクリア！", "いいね！"],
+      double: ["ダブルぴちゃん！", "いっぺんに2つ、すごい！", "コンボ！"],
+      big: [
+        "メガぴちゃん！",
+        "わあ、すごいクリア！",
+        "甲羅もびっくりのコンボ！",
+      ],
+      streak: (n) => `${n}連続！この調子！`,
+      target: "目標達成！ハイスコアを目指そう！",
+      tight: "気をつけて、池がいっぱいになってきたよ！",
+      stuck: "あれれ、置けるところがない…",
+      over: "池がいっぱいになっちゃった！",
+      undone: "よし、もう一回やってみよう！",
+      noFit: "そこには置けないよ。",
     },
   },
 };

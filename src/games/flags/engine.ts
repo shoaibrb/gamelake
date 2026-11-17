@@ -3,6 +3,7 @@
  * code, continent, centroid, rough area, names in 8 languages and aliases people type.
  */
 import type { Locale } from "@/lib/i18n";
+import { toHiragana } from "../shared/kana";
 
 export type Country = {
   c: string;
@@ -14,9 +15,12 @@ export type Country = {
   alias: string[];
 };
 
-/** Lower case, no accents, letters and digits only (so "Côte d'Ivoire" = "cotedivoire"). */
+/**
+ * Lower case, no accents, letters and digits only (so "Côte d'Ivoire" = "cotedivoire"). Japanese names keep their
+ * kana and kanji: katakana is read as hiragana and ゛ ゜ are dropped like accents, so フランス, ふらんす and ふらんず all match.
+ */
 export function norm(s: string): string {
-  return s
+  return toHiragana(s)
     .toLocaleLowerCase("en")
     .replace(/ı/g, "i")
     .replace(/ł/g, "l")
@@ -25,7 +29,7 @@ export function norm(s: string): string {
     .replace(/ø/g, "o")
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
-    .replace(/[^a-z0-9]/g, "");
+    .replace(/[^a-z0-9\u3041-\u3096\u30fc\u4e00-\u9fff]/g, "");
 }
 
 export type Index = { byKey: Map<string, Country>; list: { key: string; name: string; c: Country }[] };

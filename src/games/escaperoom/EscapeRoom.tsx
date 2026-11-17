@@ -42,6 +42,7 @@ const COMPASS_LETTERS: Partial<Record<Locale, Record<string, string>>> = {
   sv: { N: "N", E: "Ö", S: "S", W: "V" },
   tr: { N: "K", E: "D", S: "G", W: "B" },
   pl: { N: "N", E: "E", S: "S", W: "W" },
+  ja: { N: "北", E: "東", S: "南", W: "西" },
 };
 type Best = Record<string, { ms: number; stars: number }>;
 const readBest = (): Best => {

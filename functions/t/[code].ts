@@ -86,6 +86,13 @@ const T: Record<Locale, { play: (who: string, game: string) => string; race: (wh
     body: "Tryck för att ta plats vid deras bord på GameLake. Gratis, i webbläsaren, ingen nedladdning.",
     join: "Gå med i spelet",
   },
+  ja: {
+    play: (w, g) => `${w}があなたを${g}に招待しました`,
+    race: (w, g) => `${w}が${g}レースであなたに挑戦しました`,
+    someone: "友だち",
+    body: "タップしてGameLakeのテーブルの席に着きましょう。無料、ブラウザで遊べて、ダウンロード不要です。",
+    join: "ゲームに参加",
+  },
 };
 
 /**

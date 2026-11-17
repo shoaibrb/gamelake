@@ -302,6 +302,44 @@ const it: MashStrings = {
   hopsDone: "La carta ha parlato!",
 };
 
+const ja: MashStrings = {
+  play: "占い",
+  setupTitle: "あなたの未来は？",
+  setupBody: "紙で遊ぶ定番の占いゲームです。各項目に4つの選択肢を入れて（おすすめを使ってもOK）、うずまきを描くと、MASHが数えてあなたの未来を教えてくれます。",
+  whose: "だれの未来？",
+  namePh: "あなたの名前",
+  partnerTip: "カップルで遊ぶなら、相手の選択肢を書いてから、スマホを渡してうずまきを描いてもらいましょう。",
+  cats: { home: "住まい", trip: "新婚旅行", job: "仕事", pet: "ペット", ride: "乗り物", date: "デート" },
+  homes: ["豪邸", "マンション", "ボロ小屋", "一軒家"],
+  ideas: {
+    trip: ["パリ", "バリ島", "アイスランド", "ハワイ", "ドライブ旅行", "モルディブ", "ローマ", "クルーズ旅行"],
+    job: ["シェフ", "宇宙飛行士", "ゲームデザイナー", "フラワーデザイナー", "パイロット", "ロックスター", "探偵", "パン職人"],
+    pet: ["猫3匹", "オウム", "金魚", "ハスキー", "カメ", "ラマ", "うさぎ", "ハムスター"],
+    ride: ["ベスパ", "キャンピングカー", "二人乗り自転車", "クラシックなオープンカー", "熱気球", "ヨット", "モンスタートラック", "ピンクのスクーター"],
+    date: ["公園でピクニック", "星空観察", "カラオケ", "ボウリング", "料理教室", "深夜のラーメン", "ミニゴルフ", "ドライブインシアター"],
+  },
+  shuffle: (c) => `${c}の新アイデア`,
+  ready: "うずまきを描く",
+  spiralTitle: "うずまきを回そう",
+  spiralBody: "ピンときたらストップを押してください。輪の数があなたのラッキーナンバーです。",
+  stop: "ストップ！",
+  magic: (n) => `あなたのラッキーナンバーは${n}`,
+  counting: (n) => `${n}ずつ数えています…`,
+  skip: "結果へ",
+  future: (n) => (n ? `${n}の未来` : "あなたの未来"),
+  lines: (v) => [`住まいは${v.home}。`, `新婚旅行は${v.trip}。`, `仕事は${v.job}。`, `家で一緒に暮らすのは${v.pet}。`, `移動手段は${v.ride}。`, `お気に入りのデートは${v.date}。`],
+  again: "もう一度",
+  newOptions: "選択肢を変える",
+  swap: "パートナーの番",
+  share: "未来をシェア",
+  shareText: (n, v) => `MASH占いによると、${n || "私"}は${v.home}に住み、${v.trip}で新婚旅行、仕事は${v.job}！GameLakeであなたの未来も占ってみよう！`,
+  copied: "コピーしました！",
+  you: "あなた",
+  hopsStart: "書き込んだら、あとは運命におまかせ！",
+  hopsSpin: "ぐるぐる回って…ストップって言ってね！",
+  hopsDone: "紙のお告げが出たよ！",
+};
+
 const nl: MashStrings = {
   play: "Voorspelling",
   setupTitle: "Wat brengt de toekomst?",
@@ -416,5 +454,5 @@ const pl: MashStrings = {
   hopsDone: "Kartka przemówiła!",
 };
 
-const ALL: Record<Locale, MashStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv };
+const ALL: Record<Locale, MashStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
 export const mashStrings = (l: Locale) => ALL[l] ?? en;

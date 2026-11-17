@@ -31,6 +31,7 @@ const FILTER: Record<Locale, { placeholder: string; all: string; empty: string; 
   pl: { placeholder: "Znajdź poradnik lub grę", all: "Wszystkie", empty: "Nie znaleziono poradników", games: "Wszystkie gry", count: { one: "1 poradnik", many: "Poradniki: {n}" } },
   nl: { placeholder: "Zoek uitleg of een spel", all: "Alle", empty: "Geen uitleg gevonden", games: "Alle spellen", count: { one: "1 uitleg", many: "{n} uitleggen" } },
   sv: { placeholder: "Hitta en guide eller ett spel", all: "Alla", empty: "Inga guider hittades", games: "Alla spel", count: { one: "1 guide", many: "{n} guider" } },
+  ja: { placeholder: "ガイドやゲームを探す", all: "すべて", empty: "ガイドが見つかりません", games: "すべてのゲーム", count: { one: "1ガイド", many: "{n}ガイド" } },
 };
 
 /** <title> and meta description of the guides index in a language. */

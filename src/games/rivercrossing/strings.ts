@@ -481,6 +481,59 @@ const it: RcStrings = {
   help: "Tutti partono dalla riva di partenza. Tocca un animale sulla riva della barca per metterlo a bordo, poi premi Attraversa il fiume. Se su una riva ci sono più volpi che galline, le galline vengono mangiate. Porta tutti sulla riva sicura con meno traversate che puoi.",
 };
 
+const ja: RcStrings = {
+  levelsMode: "レベル",
+  levelsBtn: "レベル",
+  levelN: (n) => `レベル${n}`,
+  name: { corn: "キツネとニワトリとトウモロコシ", two: "2対2", three2: "ニワトリ3羽とキツネ2匹", three: "3対3", four: "4対4", five: "5対5", six: "6対6" },
+  note: { corn: "農夫が漕ぎます。乗せられるのは1匹ずつ", three: "定番のパズル" },
+  sub: (c, f, cap) => `ニワトリ${c}羽・キツネ${f}匹・定員${cap}`,
+  moves: "渡った回数",
+  par: "目標",
+  bestMoves: "自己ベスト",
+  startBank: "出発の岸",
+  safeBank: "安全な岸",
+  boatHolds: (n) => `定員${n}`,
+  cross: "川を渡る",
+  undo: "元に戻す",
+  restart: "最初から",
+  nextLevel: "次のレベル",
+  again: "星3つを目指す",
+  levelList: "レベル一覧",
+  ruleFox: "どちらかの岸でキツネがニワトリより多くなると、ニワトリが食べられてしまいます。",
+  ruleCorn: "農夫がボートを漕ぎます。キツネとニワトリ、ニワトリとトウモロコシだけを岸に残してはいけません。",
+  intro: "動物をタップしてボートに乗せ、川を渡りましょう。",
+  boatFull: (n) => `ボートの定員は${n}です。`,
+  boatEmpty: "ボートを漕ぐ動物が必要です。先に乗せてください。",
+  otherBank: "ボートは反対の岸にあります。",
+  eaten: (s) => `${s ? "安全な" : "出発の"}岸でキツネがニワトリを食べてしまいます！`,
+  eatenCorn: (s) => `${s ? "安全な" : "出発の"}岸にそのまま残すと、食べられてしまいます！`,
+  crossed: ["渡りました！", "順調です。", "ざぶん！ 着きました。", "その調子です。"],
+  nearly: "もう少しでみんな渡れます。",
+  stuck: "この状態では解けません。「元に戻す」か「最初から」を試してください。",
+  undone: "元に戻しました。別の方法を試しましょう。",
+  teachMove: (p, toSafe) => {
+    const list = p.map((x) => (x.k === "corn" ? "トウモロコシ" : x.n === 1 ? (x.k === "fox" ? "キツネ" : "ニワトリ") : x.k === "fox" ? `キツネ${x.n}匹` : `ニワトリ${x.n}羽`)).join("と");
+    return toSafe ? `${list}を安全な岸へ漕いで渡しましょう。` : `${list}を出発の岸へ連れ戻しましょう。`;
+  },
+  teachAlone: (toSafe) => (toSafe ? "ひとりで漕いで渡り、ほかはそのままにしましょう。" : "ひとりで出発の岸へ漕いで戻りましょう。"),
+  teachStuck: "ここからは進めません。何回か元に戻しましょう。",
+  wonPar: "完璧な川渡り！",
+  wonNear: "みんな渡れました！",
+  wonOver: "ついに渡れました！",
+  body: (s, p) => (s <= p ? `${s}回。最少回数です。` : `${s}回。最少は${p}回です。`),
+  unlocked: (n) => `レベル${n}が解放されました`,
+  allDone: "全レベルクリアです。",
+  dailyDone: "今日の川は完了です。明日また新しい川に挑戦してください。",
+  dailyIntro: (p) => `今日の川です。目標の${p}回で渡れますか？`,
+  animal: (k, w) => `${k === "fox" ? "キツネ" : k === "chicken" ? "ニワトリ" : "トウモロコシ"}、${w}`,
+  inBoat: "ボートに乗っています",
+  scene: "左に出発の岸、右に安全な岸、そして小さなボートがある川",
+  starsOf: (g, t) => `星${t}個中${g}個`,
+  locked: "ロック中",
+  help: "みんな最初は出発の岸にいます。ボートがある岸の動物をタップしてボートに乗せ、「川を渡る」を押してください。どちらかの岸でキツネがニワトリより多くなると、ニワトリが食べられてしまいます。できるだけ少ない回数で、全員を安全な岸へ渡しましょう。",
+};
+
 const nl: RcStrings = {
   levelsMode: "Levels",
   levelsBtn: "Levels",
@@ -587,4 +640,4 @@ const sv: RcStrings = {
   help: "Alla börjar på startstranden. Tryck på ett djur på båtens strand för att lägga det i båten och tryck sedan på Ro över floden. Om en strand någon gång har fler rävar än hönor blir hönorna uppätna. Få över alla till den säkra stranden med så få överfarter som möjligt.",
 };
 
-export const rcStrings: Record<Locale, RcStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+export const rcStrings: Record<Locale, RcStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };

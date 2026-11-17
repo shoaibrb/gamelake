@@ -36,6 +36,7 @@ export type VariantId =
   | "mapquiz-pl-voivodeships"
   | "mapquiz-nl-provinces"
   | "mapquiz-se-counties"
+  | "mapquiz-jp-prefectures"
   | "flags-capitals"
   | "flags-capitals-europe"
   | "wordsearch-christmas"
@@ -83,6 +84,7 @@ export const variants: Variant[] = [
       pl: "Pasjans Klondike 3 karty",
       nl: "Klondike Patience 3 kaarten",
       sv: "Patiens med 3 kort",
+      ja: "ソリティア 3枚めくり",
     },
     slug: {
       en: "klondike-solitaire-turn-3",
@@ -95,6 +97,7 @@ export const variants: Variant[] = [
       pl: "pasjans-klondike-3-karty",
       nl: "klondike-patience-3-kaarten",
       sv: "patiens-3-kort",
+      ja: "solitaire-3-mai",
     },
     blurb: {
       en: "Classic Klondike, three cards at a time. Every deal can be won.",
@@ -107,6 +110,7 @@ export const variants: Variant[] = [
       pl: "Klasyczny Klondike, dobierasz po trzy karty. Każde rozdanie da się wygrać.",
       nl: "Klassieke Klondike, steeds drie kaarten tegelijk. Elke deal is te winnen.",
       sv: "Klassisk Klondike, tre kort i taget. Varje giv går att vinna.",
+      ja: "定番のクロンダイクを3枚めくりで。どの配置も必ずクリアできます。",
     },
     seo: {
       en: {
@@ -149,6 +153,10 @@ export const variants: Variant[] = [
         title: "Patiens 3 kort: spela gratis online",
         description: "Spela patiens (Klondike) med 3 kort gratis online. Varje giv går att vinna, med Ångra och en Lär mig-knapp. Mobil eller dator, ingen nedladdning.",
       },
+      ja: {
+        title: "ソリティア 3枚めくり｜無料オンライン",
+        description: "ソリティア（クロンダイク）の3枚めくりを無料でオンラインプレイ。すべての配置がクリア可能と確認済みで、元に戻す機能と「教えて」ボタン付き。スマホでもパソコンでも、ダウンロード不要。",
+      },
     },
   },
   {
@@ -165,6 +173,7 @@ export const variants: Variant[] = [
       pl: "Pasjans Pająk 4 kolory",
       nl: "Spider Solitaire 4 kleuren",
       sv: "Harpan 4 färger",
+      ja: "スパイダーソリティア 4スート",
     },
     slug: {
       en: "spider-solitaire-4-suits",
@@ -177,6 +186,7 @@ export const variants: Variant[] = [
       pl: "pasjans-pajak-4-kolory",
       nl: "spider-solitaire-4-kleuren",
       sv: "harpan-4-farger",
+      ja: "spider-solitaire-4-suit",
     },
     blurb: {
       en: "The hardest Spider: all four suits, two decks, ten columns.",
@@ -189,6 +199,7 @@ export const variants: Variant[] = [
       pl: "Najtrudniejszy Pająk: cztery kolory, dwie talie, dziesięć kolumn.",
       nl: "De moeilijkste Spider: alle vier de kleuren, twee decks, tien kolommen.",
       sv: "Den svåraste Harpan: alla fyra färger, två kortlekar, tio kolumner.",
+      ja: "最高難度のスパイダー。4種類のマーク、トランプ2組、10列で挑戦します。",
     },
     seo: {
       en: {
@@ -231,6 +242,10 @@ export const variants: Variant[] = [
         title: "Harpan 4 färger: spela gratis online",
         description: "Spela Harpan med 4 färger gratis online: expertversionen, med obegränsad Ångra och en Lär mig-knapp som visar ett bra drag. Ingen nedladdning.",
       },
+      ja: {
+        title: "スパイダーソリティア 4スート｜無料オンライン",
+        description: "スパイダーソリティアの4スートを無料でオンラインプレイ。上級者向けのバージョンで、元に戻すは無制限、「教えて」ボタンで良い手を確認できます。ダウンロード不要。",
+      },
     },
   },
   {
@@ -247,6 +262,7 @@ export const variants: Variant[] = [
       pl: "Pasjans Pająk 1 kolor",
       nl: "Spider Solitaire 1 kleur",
       sv: "Harpan 1 färg",
+      ja: "スパイダーソリティア 1スート",
     },
     slug: {
       en: "spider-solitaire-1-suit",
@@ -259,6 +275,7 @@ export const variants: Variant[] = [
       pl: "pasjans-pajak-1-kolor",
       nl: "spider-solitaire-1-kleur",
       sv: "harpan-1-farg",
+      ja: "spider-solitaire-1-suit",
     },
     blurb: {
       en: "Relaxed Spider with one suit: the best way to learn.",
@@ -271,6 +288,7 @@ export const variants: Variant[] = [
       pl: "Spokojny Pająk z jednym kolorem: najlepszy sposób na naukę.",
       nl: "Ontspannen Spider met één kleur: de beste manier om te leren.",
       sv: "Avslappnad Harpan med en färg: det bästa sättet att lära sig.",
+      ja: "マークは1種類だけのやさしいスパイダー。覚えるならこれがいちばんです。",
     },
     seo: {
       en: {
@@ -313,6 +331,10 @@ export const variants: Variant[] = [
         title: "Harpan 1 färg: spela gratis online",
         description: "Spela Harpan med 1 färg gratis online: den lugna versionen, perfekt för att lära sig. Obegränsad Ångra och tips från Hops. Ingen nedladdning.",
       },
+      ja: {
+        title: "スパイダーソリティア 1スート｜無料オンライン",
+        description: "スパイダーソリティアの1スートを無料でオンラインプレイ。のんびり遊べて、ルールを覚えるのにぴったり。元に戻すは無制限で、Hopsのヒントもあります。ダウンロード不要。",
+      },
     },
   },
   {
@@ -329,6 +351,7 @@ export const variants: Variant[] = [
       pl: "Trudna wykreślanka",
       nl: "Moeilijke woordzoeker",
       sv: "Svår ordletare",
+      ja: "ことば探し むずかしい",
     },
     slug: {
       en: "hard-word-search",
@@ -341,6 +364,7 @@ export const variants: Variant[] = [
       pl: "trudna-wykreslanka",
       nl: "moeilijke-woordzoeker",
       sv: "svar-ordletare",
+      ja: "kotoba-sagashi-muzukashii",
     },
     blurb: {
       en: "Big grids, words in all 8 directions and decoys to trip you up.",
@@ -353,6 +377,7 @@ export const variants: Variant[] = [
       pl: "Duże plansze, słowa w 8 kierunkach i podchwytliwe zmyłki.",
       nl: "Grote rasters, woorden in alle 8 richtingen en valse woorden die je op het verkeerde been zetten.",
       sv: "Stora rutnät, ord i alla 8 riktningar och villospår som försöker lura dig.",
+      ja: "大きな盤面、8方向すべてに隠れたことば、まぎらわしいダミー文字つき。",
     },
     seo: {
       en: {
@@ -395,6 +420,10 @@ export const variants: Variant[] = [
         title: "Svåra ordletare: spela gratis online",
         description: "Svåra ordletare gratis online: rutnät på 12×12 och 14×14, ord baklänges och diagonalt samt lurbokstäver. Spela på mobil eller dator, utan nedladdning.",
       },
+      ja: {
+        title: "むずかしいことば探し｜無料オンラインパズル",
+        description: "むずかしいことば探しを無料でオンラインプレイ。12×12と14×14の盤面に、逆向きや斜めのことば、ダミー文字も入っています。スマホでもパソコンでも、ダウンロード不要。",
+      },
     },
   },
   {
@@ -411,6 +440,7 @@ export const variants: Variant[] = [
       pl: "Wykreślanka dla dzieci",
       nl: "Woordzoeker voor kinderen",
       sv: "Ordletare för barn",
+      ja: "こども向けことば探し",
     },
     slug: {
       en: "word-search-for-kids",
@@ -423,6 +453,7 @@ export const variants: Variant[] = [
       pl: "wykreslanka-dla-dzieci",
       nl: "woordzoeker-voor-kinderen",
       sv: "ordletare-for-barn",
+      ja: "kotoba-sagashi-kodomo",
     },
     blurb: {
       en: "Big letters, short words and a picture for every word.",
@@ -435,6 +466,7 @@ export const variants: Variant[] = [
       pl: "Duże litery, krótkie słowa i obrazek do każdego słowa.",
       nl: "Grote letters, korte woorden en bij elk woord een plaatje.",
       sv: "Stora bokstäver, korta ord och en bild till varje ord.",
+      ja: "大きな文字、短いことば、ことばごとにイラストつき。",
     },
     seo: {
       en: {
@@ -477,6 +509,10 @@ export const variants: Variant[] = [
         title: "Ordletare för barn: gratis pussel online",
         description: "Gratis ordletare för barn: stora bokstäver, korta ord med en bild var och teman som djur, färger och leksaker. Lätt att spela på mobil eller surfplatta.",
       },
+      ja: {
+        title: "こども向けことば探し｜無料オンラインパズル",
+        description: "無料のこども向けことば探し。大きな文字、短いことば、ことばごとのイラストつき。どうぶつ、いろ、おもちゃなどのテーマで、スマホやタブレットでも遊びやすいです。",
+      },
     },
   },
   {
@@ -493,6 +529,7 @@ export const variants: Variant[] = [
       pl: "Mapa Europy quiz",
       nl: "Topografie quiz Europa",
       sv: "Länder i Europa quiz",
+      ja: "ヨーロッパ地図クイズ",
     },
     slug: {
       en: "europe-map-quiz",
@@ -505,6 +542,7 @@ export const variants: Variant[] = [
       pl: "mapa-europy-quiz",
       nl: "topografie-europa",
       sv: "lander-i-europa-quiz",
+      ja: "europe-chizu-quiz",
     },
     blurb: {
       en: "Tap the countries of Europe on the map, from Russia to Vatican City, level by level.",
@@ -517,6 +555,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie państwa Europy, od Rosji po Watykan, poziom po poziomie.",
       nl: "Tik de landen van Europa aan op de kaart, van Rusland tot Vaticaanstad, level voor level.",
       sv: "Tryck på Europas länder på kartan, från Ryssland till Vatikanstaten, nivå för nivå.",
+      ja: "地図上でヨーロッパの国をタップ。ロシアからバチカン市国まで、レベルごとに挑戦します。",
     },
     seo: {
       en: {
@@ -559,6 +598,10 @@ export const variants: Variant[] = [
         title: "Länder i Europa quiz: hitta alla på kartan",
         description: "Hitta alla 46 länder i Europa på kartan, från Ryssland till Vatikanstaten. Tryck, zooma och klara nivåer om 10, eller skriv namnen på Svår. Gratis.",
       },
+      ja: {
+        title: "ヨーロッパ地図クイズ｜ヨーロッパの国当てゲーム",
+        description: "地図でヨーロッパ46か国を探そう。大きなロシアから小さなバチカン市国まで。タップとズームで、10か国ずつのレベルをクリア。むずかしいは国名を入力。無料。",
+      },
     },
   },
   {
@@ -575,6 +618,7 @@ export const variants: Variant[] = [
       pl: "Mapa Afryki quiz",
       nl: "Topografie quiz Afrika",
       sv: "Länder i Afrika quiz",
+      ja: "アフリカ地図クイズ",
     },
     slug: {
       en: "africa-map-quiz",
@@ -587,6 +631,7 @@ export const variants: Variant[] = [
       pl: "mapa-afryki-quiz",
       nl: "topografie-afrika",
       sv: "lander-i-afrika-quiz",
+      ja: "africa-chizu-quiz",
     },
     blurb: {
       en: "Tap all 54 countries of Africa on the map, level by level.",
@@ -599,6 +644,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie wszystkie 54 państwa Afryki, poziom po poziomie.",
       nl: "Tik alle 54 landen van Afrika aan op de kaart, level voor level.",
       sv: "Tryck på Afrikas alla 54 länder på kartan, nivå för nivå.",
+      ja: "地図上でアフリカ54か国をすべてタップ。レベルごとに挑戦します。",
     },
     seo: {
       en: {
@@ -641,6 +687,10 @@ export const variants: Variant[] = [
         title: "Länder i Afrika quiz: alla 54 länder",
         description: "Hitta alla 54 länder i Afrika på kartan, från Algeriet till Seychellerna. Tryck, zooma och klara nivåer om 10, eller skriv namnen på Svår. Gratis.",
       },
+      ja: {
+        title: "アフリカ地図クイズ｜アフリカ54か国を当てよう",
+        description: "地図でアフリカ54か国を探そう。アルジェリアからセーシェルまで。タップとズームで、10か国ずつのレベルをクリア。むずかしいは国名を入力。無料で遊べます。",
+      },
     },
   },
   {
@@ -657,6 +707,7 @@ export const variants: Variant[] = [
       pl: "Mapa Azji quiz",
       nl: "Topografie quiz Azië",
       sv: "Länder i Asien quiz",
+      ja: "アジア地図クイズ",
     },
     slug: {
       en: "asia-map-quiz",
@@ -669,6 +720,7 @@ export const variants: Variant[] = [
       pl: "mapa-azji-quiz",
       nl: "topografie-azie",
       sv: "lander-i-asien-quiz",
+      ja: "asia-chizu-quiz",
     },
     blurb: {
       en: "Tap the countries of Asia on the map, from Türkiye to Japan.",
@@ -681,6 +733,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie państwa Azji, od Turcji po Japonię.",
       nl: "Tik de landen van Azië aan op de kaart, van Turkije tot Japan.",
       sv: "Tryck på Asiens länder på kartan, från Turkiet till Japan.",
+      ja: "地図上でアジアの国をタップ。トルコから日本まで挑戦します。",
     },
     seo: {
       en: {
@@ -723,6 +776,10 @@ export const variants: Variant[] = [
         title: "Länder i Asien quiz: hitta alla på kartan",
         description: "Hitta Asiens 48 länder på kartan, från Turkiet till Japan och från Ryssland till Indonesien. Tryck, zooma, klara nivåer om 10 eller skriv på Svår.",
       },
+      ja: {
+        title: "アジア地図クイズ｜アジアの国当てゲーム",
+        description: "地図でアジア48か国を探そう。トルコから日本まで、ロシアからインドネシアまで。タップとズームで、10か国ずつのレベルをクリア。むずかしいは国名を入力。",
+      },
     },
   },
   {
@@ -739,6 +796,7 @@ export const variants: Variant[] = [
       pl: "Mapa Bliskiego Wschodu quiz",
       nl: "Topografie quiz Midden-Oosten",
       sv: "Länder i Mellanöstern quiz",
+      ja: "中東地図クイズ",
     },
     slug: {
       en: "middle-east-map-quiz",
@@ -751,6 +809,7 @@ export const variants: Variant[] = [
       pl: "mapa-bliskiego-wschodu-quiz",
       nl: "topografie-midden-oosten",
       sv: "lander-i-mellanostern-quiz",
+      ja: "chuto-chizu-quiz",
     },
     blurb: {
       en: "Tap the 16 countries of the Middle East on the map.",
@@ -763,6 +822,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie 16 państw Bliskiego Wschodu.",
       nl: "Tik de 16 landen van het Midden-Oosten aan op de kaart.",
       sv: "Tryck på Mellanösterns 16 länder på kartan.",
+      ja: "地図上で中東の16か国をタップ。",
     },
     seo: {
       en: {
@@ -805,6 +865,10 @@ export const variants: Variant[] = [
         title: "Länder i Mellanöstern quiz: hitta alla 16",
         description: "Hitta Mellanösterns 16 länder på kartan, från Egypten och Turkiet till Iran och Oman. Tryck, zooma, klara nivåer eller skriv namnen på Svår.",
       },
+      ja: {
+        title: "中東地図クイズ：全16か国の位置を当てよう",
+        description: "地図上で中東の16か国を探そう。エジプトやトルコからイラン、オマーンまで。タップとズームでレベルクリア、むずかしいは国名を入力します。",
+      },
     },
   },
   {
@@ -821,6 +885,7 @@ export const variants: Variant[] = [
       pl: "Mapa Ameryki Północnej quiz",
       nl: "Topografie quiz Noord-Amerika",
       sv: "Länder i Nordamerika quiz",
+      ja: "北アメリカ地図クイズ",
     },
     slug: {
       en: "north-america-map-quiz",
@@ -833,6 +898,7 @@ export const variants: Variant[] = [
       pl: "mapa-ameryki-polnocnej-quiz",
       nl: "topografie-noord-amerika",
       sv: "lander-i-nordamerika-quiz",
+      ja: "kita-america-chizu-quiz",
     },
     blurb: {
       en: "Tap the 23 countries of North America, Central America and the Caribbean.",
@@ -845,6 +911,7 @@ export const variants: Variant[] = [
       pl: "Wskaż 23 państwa Ameryki Północnej, Ameryki Środkowej i Karaibów.",
       nl: "Tik de 23 landen van Noord-Amerika, Midden-Amerika en het Caribisch gebied aan.",
       sv: "Tryck på de 23 länderna i Nordamerika, Centralamerika och Karibien.",
+      ja: "北アメリカ、中央アメリカ、カリブ海の23か国をタップしよう。",
     },
     seo: {
       en: {
@@ -887,6 +954,10 @@ export const variants: Variant[] = [
         title: "Länder i Nordamerika quiz: alla 23 länder",
         description: "Hitta Nordamerikas 23 länder på kartan: Kanada, USA, Mexiko, Centralamerika och öarna i Karibien. Tryck, zooma och klara nivåer.",
       },
+      ja: {
+        title: "北アメリカ地図クイズ：全23か国をタップ",
+        description: "カナダ、アメリカ、メキシコ、中央アメリカ、カリブ海の島々まで、北アメリカの23か国を地図で探そう。タップとズームでレベルクリア。",
+      },
     },
   },
   {
@@ -903,6 +974,7 @@ export const variants: Variant[] = [
       pl: "Mapa Ameryki Środkowej i Karaibów",
       nl: "Topografie quiz Midden-Amerika en Caribisch gebied",
       sv: "Centralamerika och Karibien quiz",
+      ja: "中央アメリカ・カリブ海地図クイズ",
     },
     slug: {
       en: "central-america-caribbean-map-quiz",
@@ -915,6 +987,7 @@ export const variants: Variant[] = [
       pl: "mapa-ameryki-srodkowej-quiz",
       nl: "topografie-midden-amerika-caribisch-gebied",
       sv: "centralamerika-karibien-quiz",
+      ja: "chuo-america-caribbean-chizu-quiz",
     },
     blurb: {
       en: "Tap the 7 countries of Central America and the 13 Caribbean island nations.",
@@ -927,6 +1000,7 @@ export const variants: Variant[] = [
       pl: "Wskaż 7 państw Ameryki Środkowej i 13 wyspiarskich państw Karaibów.",
       nl: "Tik de 7 landen van Midden-Amerika en de 13 eilandstaten van het Caribisch gebied aan.",
       sv: "Tryck på Centralamerikas 7 länder och de 13 önationerna i Karibien.",
+      ja: "中央アメリカの7か国とカリブ海の13の島国をタップしよう。",
     },
     seo: {
       en: {
@@ -969,6 +1043,10 @@ export const variants: Variant[] = [
         title: "Centralamerika och Karibien quiz: alla länder",
         description: "Hitta Centralamerikas 7 länder och Karibiens 13 önationer på kartan. Zooma in på de små öarna och klara nivåer om 10.",
       },
+      ja: {
+        title: "中央アメリカ・カリブ海地図クイズ",
+        description: "中央アメリカの7か国とカリブ海の13の島国を地図で探そう。小さな島はズームして、10問ずつレベルクリア。",
+      },
     },
   },
   {
@@ -985,6 +1063,7 @@ export const variants: Variant[] = [
       pl: "Mapa Ameryki Południowej quiz",
       nl: "Topografie quiz Zuid-Amerika",
       sv: "Länder i Sydamerika quiz",
+      ja: "南アメリカ地図クイズ",
     },
     slug: {
       en: "south-america-map-quiz",
@@ -997,6 +1076,7 @@ export const variants: Variant[] = [
       pl: "mapa-ameryki-poludniowej-quiz",
       nl: "topografie-zuid-amerika",
       sv: "lander-i-sydamerika-quiz",
+      ja: "minami-america-chizu-quiz",
     },
     blurb: {
       en: "Tap the 12 countries of South America on the map.",
@@ -1009,6 +1089,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie 12 państw Ameryki Południowej.",
       nl: "Tik de 12 landen van Zuid-Amerika aan op de kaart.",
       sv: "Tryck på Sydamerikas 12 länder på kartan.",
+      ja: "南アメリカの12か国を地図でタップしよう。",
     },
     seo: {
       en: {
@@ -1051,6 +1132,10 @@ export const variants: Variant[] = [
         title: "Länder i Sydamerika quiz: alla 12 länder",
         description: "Hitta Sydamerikas 12 länder på kartan, från Colombia till Argentina. Tryck på dem och skriv sedan namnen på Svår. Kort, gratis och bra träning.",
       },
+      ja: {
+        title: "南アメリカ地図クイズ：全12か国を探そう",
+        description: "コロンビアからアルゼンチンまで、南アメリカの12か国を地図で探そう。タップで答えて、むずかしいは国名を入力。短時間で遊べる無料の練習ゲームです。",
+      },
     },
   },
   {
@@ -1067,6 +1152,7 @@ export const variants: Variant[] = [
       pl: "Mapa Australii i Oceanii quiz",
       nl: "Topografie quiz Oceanië",
       sv: "Länder i Oceanien quiz",
+      ja: "オセアニア地図クイズ",
     },
     slug: {
       en: "oceania-map-quiz",
@@ -1079,6 +1165,7 @@ export const variants: Variant[] = [
       pl: "mapa-australii-i-oceanii-quiz",
       nl: "topografie-oceanie",
       sv: "lander-i-oceanien-quiz",
+      ja: "oceania-chizu-quiz",
     },
     blurb: {
       en: "Tap Australia, New Zealand and the island nations of the Pacific.",
@@ -1091,6 +1178,7 @@ export const variants: Variant[] = [
       pl: "Wskaż Australię, Nową Zelandię i wyspiarskie państwa Pacyfiku.",
       nl: "Tik Australië, Nieuw-Zeeland en de eilandstaten in de Stille Oceaan aan.",
       sv: "Tryck på Australien, Nya Zeeland och önationerna i Stilla havet.",
+      ja: "オーストラリア、ニュージーランド、太平洋の島国をタップしよう。",
     },
     seo: {
       en: {
@@ -1133,6 +1221,10 @@ export const variants: Variant[] = [
         title: "Oceanien quiz: Australien och Stilla havet",
         description: "Hitta länderna i Oceanien på kartan: Australien, Nya Zeeland, Papua Nya Guinea och önationerna i Stilla havet från Fiji till Kiribati. Gratis.",
       },
+      ja: {
+        title: "オセアニア地図クイズ：豪州と太平洋の島国",
+        description: "オーストラリア、ニュージーランド、パプアニューギニア、フィジーからキリバスまで、太平洋の島国を地図で探そう。無料で遊べます。",
+      },
     },
   },
   {
@@ -1149,6 +1241,7 @@ export const variants: Variant[] = [
       pl: "Stany USA quiz",
       nl: "50 staten quiz",
       sv: "Delstater i USA quiz",
+      ja: "アメリカ50州クイズ",
     },
     slug: {
       en: "50-states-quiz",
@@ -1161,6 +1254,7 @@ export const variants: Variant[] = [
       pl: "stany-usa-quiz",
       nl: "50-staten-quiz",
       sv: "delstater-i-usa-quiz",
+      ja: "america-50-shu-quiz",
     },
     blurb: {
       en: "Tap all 50 US states on the map, level by level.",
@@ -1173,6 +1267,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie wszystkie 50 stanów USA, poziom po poziomie.",
       nl: "Tik alle 50 staten van de VS aan op de kaart, level voor level.",
       sv: "Tryck på USA:s alla 50 delstater på kartan, nivå för nivå.",
+      ja: "アメリカ50州を地図でタップ。レベルごとに挑戦しよう。",
     },
     seo: {
       en: {
@@ -1215,6 +1310,10 @@ export const variants: Variant[] = [
         title: "Delstater i USA quiz: alla 50 på kartan",
         description: "Hitta alla 50 delstater i USA på kartan, från Alaska till Rhode Island. Tryck dem nivå för nivå och skriv namnen på Svår. Gratis, ingen registrering.",
       },
+      ja: {
+        title: "アメリカ50州クイズ：地図で全州を探そう",
+        description: "アラスカからロードアイランドまで、アメリカ50州を地図で探そう。レベルごとにタップ、むずかしいは州名を入力。無料・登録不要です。",
+      },
     },
   },
   {
@@ -1231,6 +1330,7 @@ export const variants: Variant[] = [
       pl: "Prowincje Hiszpanii quiz",
       nl: "Provincies van Spanje quiz",
       sv: "Spaniens provinser quiz",
+      ja: "スペイン県クイズ",
     },
     slug: {
       en: "spain-provinces-quiz",
@@ -1243,6 +1343,7 @@ export const variants: Variant[] = [
       pl: "prowincje-hiszpanii-quiz",
       nl: "provincies-spanje-quiz",
       sv: "spaniens-provinser-quiz",
+      ja: "spain-ken-quiz",
     },
     blurb: {
       en: "Tap Spain's 50 provinces on the map, from A Coruña to Almería.",
@@ -1255,6 +1356,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie 50 prowincji Hiszpanii, od A Coruña po Almeríę.",
       nl: "Tik de 50 provincies van Spanje aan op de kaart, van A Coruña tot Almería.",
       sv: "Tryck på Spaniens 50 provinser på kartan, från A Coruña till Almería.",
+      ja: "ア・コルーニャからアルメリアまで、スペインの50県を地図でタップしよう。",
     },
     seo: {
       en: {
@@ -1297,6 +1399,10 @@ export const variants: Variant[] = [
         title: "Spaniens provinser quiz: alla 50 på kartan",
         description: "Hitta alla 50 provinser i Spanien på kartan, inklusive Balearerna och Kanarieöarna. Tryck dem nivå för nivå eller skriv namnen på Svår. Gratis.",
       },
+      ja: {
+        title: "スペイン県クイズ：地図で全50県を探そう",
+        description: "バレアレス諸島とカナリア諸島を含む、スペインの50県を地図で探そう。レベルごとにタップ、むずかしいは県名を入力。無料で遊べます。",
+      },
     },
   },
   {
@@ -1313,6 +1419,7 @@ export const variants: Variant[] = [
       pl: "Prowincje Turcji quiz",
       nl: "Provincies van Turkije quiz",
       sv: "Turkiets provinser quiz",
+      ja: "トルコ県クイズ",
     },
     slug: {
       en: "turkiye-provinces-quiz",
@@ -1325,6 +1432,7 @@ export const variants: Variant[] = [
       pl: "prowincje-turcji-quiz",
       nl: "provincies-turkije-quiz",
       sv: "turkiets-provinser-quiz",
+      ja: "turkey-ken-quiz",
     },
     blurb: {
       en: "Tap Türkiye's 81 provinces on the map, level by level.",
@@ -1337,6 +1445,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie 81 prowincji Turcji, poziom po poziomie.",
       nl: "Tik de 81 provincies van Turkije aan op de kaart, level voor level.",
       sv: "Tryck på Turkiets 81 provinser på kartan, nivå för nivå.",
+      ja: "トルコの81県を地図でタップ。レベルごとに挑戦しよう。",
     },
     seo: {
       en: {
@@ -1379,6 +1488,10 @@ export const variants: Variant[] = [
         title: "Turkiets provinser quiz: alla 81 på kartan",
         description: "Hitta alla 81 provinser i Turkiet på kartan, från Edirne till Hakkari. Tryck dem nivå för nivå eller skriv namnen på Svår. Ett gratis kartspel.",
       },
+      ja: {
+        title: "トルコ県クイズ：地図で全81県を探そう",
+        description: "エディルネからハッカリまで、トルコの81県を地図で探そう。レベルごとにタップ、むずかしいは県名を入力。無料の地図ゲームです。",
+      },
     },
   },
   {
@@ -1395,6 +1508,7 @@ export const variants: Variant[] = [
       pl: "Stany Brazylii quiz",
       nl: "Staten van Brazilië quiz",
       sv: "Brasiliens delstater quiz",
+      ja: "ブラジル州クイズ",
     },
     slug: {
       en: "brazil-states-quiz",
@@ -1407,6 +1521,7 @@ export const variants: Variant[] = [
       pl: "stany-brazylii-quiz",
       nl: "staten-brazilie-quiz",
       sv: "brasiliens-delstater-quiz",
+      ja: "brazil-shu-quiz",
     },
     blurb: {
       en: "Tap Brazil's 26 states and the Federal District on the map.",
@@ -1419,6 +1534,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie 26 stanów Brazylii i Dystrykt Federalny.",
       nl: "Tik de 26 staten van Brazilië en het Federale District aan op de kaart.",
       sv: "Tryck på Brasiliens 26 delstater och Federala distriktet på kartan.",
+      ja: "ブラジルの26州と連邦区を地図でタップしよう。",
     },
     seo: {
       en: {
@@ -1461,6 +1577,10 @@ export const variants: Variant[] = [
         title: "Brasiliens delstater quiz: alla 27 på kartan",
         description: "Hitta Brasiliens 26 delstater och Federala distriktet på kartan, från Amazonas till Rio Grande do Sul. Tryck dem eller skriv namnen på Svår. Gratis.",
       },
+      ja: {
+        title: "ブラジル州クイズ：地図で全27州を探そう",
+        description: "アマゾナスからリオグランデ・ド・スルまで、ブラジルの26州と連邦区を地図で探そう。タップで答え、むずかしいは名前を入力。無料です。",
+      },
     },
   },
   {
@@ -1477,6 +1597,7 @@ export const variants: Variant[] = [
       pl: "Departamenty Francji quiz",
       nl: "Departementen van Frankrijk quiz",
       sv: "Frankrikes departement quiz",
+      ja: "フランス県クイズ",
     },
     slug: {
       en: "france-departments-quiz",
@@ -1489,6 +1610,7 @@ export const variants: Variant[] = [
       pl: "departamenty-francji-quiz",
       nl: "departementen-frankrijk-quiz",
       sv: "frankrikes-departement-quiz",
+      ja: "france-ken-quiz",
     },
     blurb: {
       en: "Tap the 96 departments of mainland France and Corsica.",
@@ -1501,6 +1623,7 @@ export const variants: Variant[] = [
       pl: "Wskaż 96 departamentów Francji kontynentalnej i Korsyki.",
       nl: "Tik de 96 departementen van het Franse vasteland en Corsica aan.",
       sv: "Tryck på de 96 departementen i Frankrike och på Korsika.",
+      ja: "フランス本土とコルシカ島の96県をタップしよう。",
     },
     seo: {
       en: {
@@ -1543,6 +1666,10 @@ export const variants: Variant[] = [
         title: "Frankrikes departement quiz: alla 96 på kartan",
         description: "Hitta de 96 departementen i Frankrike och på Korsika på kartan. Tryck dem nivå för nivå eller skriv namnen på Svår. Ett gratis kartspel.",
       },
+      ja: {
+        title: "フランス県クイズ：地図で全96県を探そう",
+        description: "フランス本土とコルシカ島の96県を地図で探そう。レベルごとにタップ、むずかしいは県名を入力。無料の地図ゲームです。",
+      },
     },
   },
   {
@@ -1559,6 +1686,7 @@ export const variants: Variant[] = [
       pl: "Kraje związkowe Niemiec quiz",
       nl: "Deelstaten van Duitsland quiz",
       sv: "Tysklands förbundsländer quiz",
+      ja: "ドイツ州クイズ",
     },
     slug: {
       en: "germany-states-quiz",
@@ -1571,6 +1699,7 @@ export const variants: Variant[] = [
       pl: "kraje-zwiazkowe-niemiec-quiz",
       nl: "deelstaten-duitsland-quiz",
       sv: "tysklands-forbundslander-quiz",
+      ja: "germany-shu-quiz",
     },
     blurb: {
       en: "Tap Germany's 16 states on the map.",
@@ -1583,6 +1712,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie 16 krajów związkowych Niemiec.",
       nl: "Tik de 16 deelstaten van Duitsland aan op de kaart.",
       sv: "Tryck på Tysklands 16 förbundsländer på kartan.",
+      ja: "ドイツの16州を地図でタップしよう。",
     },
     seo: {
       en: {
@@ -1625,6 +1755,10 @@ export const variants: Variant[] = [
         title: "Tysklands förbundsländer quiz: alla 16 på kartan",
         description: "Hitta Tysklands 16 förbundsländer på kartan, från Schleswig-Holstein till Bayern, med stadsstaterna Berlin, Hamburg och Bremen. Tryck eller skriv.",
       },
+      ja: {
+        title: "ドイツ州クイズ：地図で全16州を探そう",
+        description: "シュレースヴィヒ＝ホルシュタインからバイエルンまで、ベルリン、ハンブルク、ブレーメンの都市州を含むドイツ16州を地図で探そう。入力にも挑戦！",
+      },
     },
   },
   {
@@ -1641,6 +1775,7 @@ export const variants: Variant[] = [
       pl: "Regiony Włoch quiz",
       nl: "Regio's van Italië quiz",
       sv: "Italiens regioner quiz",
+      ja: "イタリア州クイズ",
     },
     slug: {
       en: "italy-regions-quiz",
@@ -1653,6 +1788,7 @@ export const variants: Variant[] = [
       pl: "regiony-wloch-quiz",
       nl: "regios-italie-quiz",
       sv: "italiens-regioner-quiz",
+      ja: "italy-shu-quiz",
     },
     blurb: {
       en: "Tap Italy's 20 regions on the map.",
@@ -1665,6 +1801,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie 20 regionów Włoch.",
       nl: "Tik de 20 regio's van Italië aan op de kaart.",
       sv: "Tryck på Italiens 20 regioner på kartan.",
+      ja: "イタリアの20州を地図でタップしよう。",
     },
     seo: {
       en: {
@@ -1707,6 +1844,10 @@ export const variants: Variant[] = [
         title: "Italiens regioner quiz: alla 20 på kartan",
         description: "Hitta Italiens 20 regioner på kartan, från Aostadalen till Sicilien och Sardinien. Tryck dem nivå för nivå eller skriv namnen på Svår. Gratis.",
       },
+      ja: {
+        title: "イタリア州クイズ：地図で全20州を探そう",
+        description: "ヴァッレ・ダオスタからシチリア、サルデーニャまで、イタリアの20州を地図で探そう。レベルごとにタップ、むずかしいは州名を入力。無料です。",
+      },
     },
   },
   {
@@ -1723,6 +1864,7 @@ export const variants: Variant[] = [
       pl: "Województwa quiz",
       nl: "Woiwodschappen van Polen quiz",
       sv: "Polens vojvodskap quiz",
+      ja: "ポーランド県クイズ",
     },
     slug: {
       en: "poland-voivodeships-quiz",
@@ -1735,6 +1877,7 @@ export const variants: Variant[] = [
       pl: "wojewodztwa-quiz",
       nl: "woiwodschappen-polen-quiz",
       sv: "polens-vojvodskap-quiz",
+      ja: "poland-ken-quiz",
     },
     blurb: {
       en: "Tap Poland's 16 voivodeships on the map.",
@@ -1747,6 +1890,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie Polski wszystkie 16 województw.",
       nl: "Tik de 16 woiwodschappen van Polen aan op de kaart.",
       sv: "Tryck på Polens 16 vojvodskap på kartan.",
+      ja: "ポーランドの16県を地図でタップしよう。",
     },
     seo: {
       en: {
@@ -1789,6 +1933,10 @@ export const variants: Variant[] = [
         title: "Polens vojvodskap quiz: alla 16 på kartan",
         description: "Hitta Polens 16 vojvodskap på kartan, från Pommern till Lillpolen. Tryck dem nivå för nivå eller skriv namnen på Svår. Ett gratis kartspel.",
       },
+      ja: {
+        title: "ポーランド県クイズ：地図で全16県を探そう",
+        description: "ポモージェからマウォポルスカまで、ポーランドの16県を地図で探そう。レベルごとにタップ、むずかしいは県名を入力。無料の地図ゲームです。",
+      },
     },
   },  {
     id: "mapquiz-nl-provinces",
@@ -1804,6 +1952,7 @@ export const variants: Variant[] = [
       pl: "Prowincje Holandii quiz",
       nl: "Provincies Nederland quiz",
       sv: "Nederländernas provinser quiz",
+      ja: "オランダ州クイズ",
     },
     slug: {
       en: "netherlands-provinces-quiz",
@@ -1816,6 +1965,7 @@ export const variants: Variant[] = [
       pl: "prowincje-holandii-quiz",
       nl: "provincies-nederland",
       sv: "nederlandernas-provinser-quiz",
+      ja: "netherlands-shu-quiz",
     },
     blurb: {
       en: "Tap the Netherlands' 12 provinces on the map.",
@@ -1828,6 +1978,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie Holandii wszystkie 12 prowincji.",
       nl: "Tik de 12 provincies van Nederland aan op de kaart.",
       sv: "Tryck på Nederländernas 12 provinser på kartan.",
+      ja: "オランダの12州を地図でタップしよう。",
     },
     seo: {
       en: {
@@ -1870,6 +2021,10 @@ export const variants: Variant[] = [
         title: "Nederländernas provinser: alla 12 på kartan",
         description: "Hitta Nederländernas 12 provinser på kartan, från Groningen till Limburg. Tryck dem nivå för nivå eller skriv namnen på Svår. Ett gratis kartspel.",
       },
+      ja: {
+        title: "オランダ州クイズ：地図で全12州を探そう",
+        description: "フローニンゲンからリンブルフまで、オランダの12州を地図で探そう。レベルごとにタップ、むずかしいは州名を入力。無料の地図ゲームです。",
+      },
     },
   },
   {
@@ -1886,6 +2041,7 @@ export const variants: Variant[] = [
       pl: "Hrabstwa Szwecji quiz",
       nl: "Zweedse provincies quiz",
       sv: "Sveriges län quiz",
+      ja: "スウェーデン県クイズ",
     },
     slug: {
       en: "sweden-counties-quiz",
@@ -1898,6 +2054,7 @@ export const variants: Variant[] = [
       pl: "hrabstwa-szwecji-quiz",
       nl: "zweedse-provincies-quiz",
       sv: "sveriges-lan",
+      ja: "sweden-ken-quiz",
     },
     blurb: {
       en: "Tap Sweden's 21 counties on the map.",
@@ -1910,6 +2067,7 @@ export const variants: Variant[] = [
       pl: "Wskaż na mapie Szwecji wszystkie 21 hrabstw.",
       nl: "Tik de 21 Zweedse provincies aan op de kaart.",
       sv: "Tryck på Sveriges 21 län på kartan.",
+      ja: "スウェーデンの21県を地図でタップしよう。",
     },
     seo: {
       en: {
@@ -1952,6 +2110,99 @@ export const variants: Variant[] = [
         title: "Sveriges län: quiz med alla 21 på kartan",
         description: "Hitta Sveriges 21 län på kartan, från Norrbotten till Skåne, plus Gotland. Tryck dem nivå för nivå eller skriv namnen på Svår. Gratis kartspel.",
       },
+      ja: {
+        title: "スウェーデン県クイズ：地図で全21県を探そう",
+        description: "ノールボッテンからスコーネ、ゴットランドまで、スウェーデンの21県（län）を地図で探そう。レベルごとにタップ、むずかしいは入力。無料です。",
+      },
+    },
+  },
+  {
+    id: "mapquiz-jp-prefectures",
+    parent: "mapquiz",
+    name: {
+      en: "Japan Prefectures Quiz",
+      es: "Prefecturas de Japón: juego",
+      pt: "Quiz das Províncias do Japão",
+      tr: "Japonya Prefektörlükleri Oyunu",
+      fr: "Quiz des préfectures du Japon",
+      de: "Japan-Präfekturen-Quiz",
+      it: "Quiz delle prefetture giapponesi",
+      pl: "Prefektury Japonii quiz",
+      nl: "Prefecturen van Japan quiz",
+      sv: "Japans prefekturer quiz",
+      ja: "都道府県クイズ",
+    },
+    slug: {
+      en: "japan-prefectures-quiz",
+      es: "prefecturas-de-japon-juego",
+      pt: "provincias-do-japao-quiz",
+      tr: "japonya-prefektorlukleri-oyunu",
+      fr: "quiz-prefectures-japon",
+      de: "japan-praefekturen-quiz",
+      it: "quiz-prefetture-giappone",
+      pl: "prefektury-japonii-quiz",
+      nl: "prefecturen-japan-quiz",
+      sv: "japans-prefekturer-quiz",
+      ja: "todofuken-quiz",
+    },
+    blurb: {
+      en: "Tap Japan's 47 prefectures on the map.",
+      es: "Toca las 47 prefecturas de Japón en el mapa.",
+      pt: "Toque nas 47 províncias do Japão no mapa.",
+      tr: "Japonya'nın 47 prefektörlüğünü haritada bul.",
+      fr: "Touchez les 47 préfectures du Japon sur la carte.",
+      de: "Tippe die 47 Präfekturen Japans auf der Karte an.",
+      it: "Tocca le 47 prefetture del Giappone sulla cartina.",
+      pl: "Wskaż na mapie wszystkie 47 prefektur Japonii.",
+      nl: "Tik de 47 prefecturen van Japan aan op de kaart.",
+      sv: "Tryck på Japans 47 prefekturer på kartan.",
+      ja: "日本の47都道府県を地図でタップしよう。",
+    },
+    seo: {
+      en: {
+        title: "Japan Prefectures Quiz: All 47 on the Map",
+        description: "Find Japan's 47 prefectures on the map, from Hokkaido to Okinawa. Tap them level by level, or type the names on Hard. A free map game in your browser.",
+      },
+      es: {
+        title: "Prefecturas de Japón: las 47 en el mapa",
+        description: "Encuentra las 47 prefecturas de Japón en el mapa, de Hokkaido a Okinawa. Tócalas nivel a nivel o escribe los nombres en Difícil. Juego de mapas gratis.",
+      },
+      pt: {
+        title: "Províncias do Japão: quiz com as 47 no mapa",
+        description: "Encontre as 47 províncias do Japão no mapa, de Hokkaido a Okinawa. Toque nelas fase por fase ou digite os nomes no Difícil. Jogo de mapa grátis.",
+      },
+      tr: {
+        title: "Japonya Prefektörlükleri: 47'sini Haritada Bul",
+        description: "Hokkaido'dan Okinawa'ya, Japonya'nın 47 prefektörlüğünü haritada bul. Seviye seviye dokun ya da Zor modda adlarını yaz. Ücretsiz harita oyunu.",
+      },
+      fr: {
+        title: "Quiz préfectures du Japon : les 47 sur la carte",
+        description: "Trouvez les 47 préfectures du Japon sur la carte, de Hokkaidō à Okinawa. Touchez-les niveau par niveau, ou tapez leur nom en Difficile. Gratuit.",
+      },
+      de: {
+        title: "Japan-Präfekturen-Quiz: alle 47",
+        description: "Finde die 47 Präfekturen Japans auf der Karte, von Hokkaidō bis Okinawa. Tippe sie Level für Level an oder tippe die Namen auf Schwer. Gratis.",
+      },
+      it: {
+        title: "Quiz prefetture giapponesi: tutte e 47",
+        description: "Trova le 47 prefetture del Giappone sulla cartina, da Hokkaidō a Okinawa. Toccale livello dopo livello o scrivi i nomi in Difficile. Gratis.",
+      },
+      pl: {
+        title: "Prefektury Japonii quiz: wszystkie 47 na mapie",
+        description: "Znajdź na mapie wszystkie 47 prefektur Japonii, od Hokkaido po Okinawę. Wskazuj je poziom po poziomie albo wpisuj nazwy w trybie Trudnym. Za darmo.",
+      },
+      nl: {
+        title: "Prefecturen van Japan quiz: alle 47 op de kaart",
+        description: "Zoek de 47 prefecturen van Japan op de kaart, van Hokkaido tot Okinawa. Tik ze aan of typ de namen op Moeilijk. Een gratis topografiespel.",
+      },
+      sv: {
+        title: "Japans prefekturer quiz: alla 47 på kartan",
+        description: "Hitta Japans 47 prefekturer på kartan, från Hokkaido till Okinawa. Tryck dem nivå för nivå eller skriv namnen på Svår. Ett gratis kartspel.",
+      },
+      ja: {
+        title: "都道府県クイズ｜地図で47都道府県を当てよう",
+        description: "北海道から沖縄まで、47都道府県を地図で当てる無料クイズ。レベルごとにタップして覚えよう。むずかしいは都道府県名を入力。スマホでもPCでも遊べます。",
+      },
     },
   },
 
@@ -1969,6 +2220,7 @@ export const variants: Variant[] = [
       pl: "Quiz: stolice świata",
       nl: "Hoofdsteden quiz",
       sv: "Huvudstäder i världen quiz",
+      ja: "世界の首都クイズ",
     },
     slug: {
       en: "world-capitals-quiz",
@@ -1981,6 +2233,7 @@ export const variants: Variant[] = [
       pl: "stolice-swiata-quiz",
       nl: "hoofdsteden-van-de-wereld",
       sv: "huvudstader-quiz",
+      ja: "sekai-shuto-quiz",
     },
     blurb: {
       en: "Name the capital of every country: 4 choices or type it, level by level.",
@@ -1993,6 +2246,7 @@ export const variants: Variant[] = [
       pl: "Podaj stolicę każdego kraju: wybierz z 4 albo wpisz, poziom po poziomie.",
       nl: "Noem de hoofdstad van elk land: kies uit 4 opties of typ het zelf, level na level.",
       sv: "Vilken är huvudstaden? Välj bland 4 eller skriv svaret, nivå för nivå.",
+      ja: "各国の首都を当てよう。4択または入力で、レベルごとに挑戦。",
     },
     seo: {
       en: {
@@ -2035,6 +2289,10 @@ export const variants: Variant[] = [
         title: "Huvudstäder quiz: Kan du alla huvudstäder?",
         description: "Gissa huvudstaden i alla länder, från Paris till Ouagadougou. Välj bland 4 eller skriv svaret på Svår, nivå för nivå. Gratis, ingen registrering.",
       },
+      ja: {
+        title: "世界の首都クイズ：各国の首都を当てよう",
+        description: "パリからワガドゥグーまで、世界の国々の首都を当てよう。レベルごとに4択、むずかしいは入力で挑戦。無料・登録不要です。",
+      },
     },
   },
   {
@@ -2051,6 +2309,7 @@ export const variants: Variant[] = [
       pl: "Quiz: stolice Europy",
       nl: "Hoofdsteden van Europa",
       sv: "Europas huvudstäder quiz",
+      ja: "ヨーロッパ首都クイズ",
     },
     slug: {
       en: "europe-capitals-quiz",
@@ -2063,6 +2322,7 @@ export const variants: Variant[] = [
       pl: "stolice-europy-quiz",
       nl: "hoofdsteden-van-europa",
       sv: "europas-huvudstader-quiz",
+      ja: "europe-shuto-quiz",
     },
     blurb: {
       en: "Name the capital of every European country, level by level.",
@@ -2075,6 +2335,7 @@ export const variants: Variant[] = [
       pl: "Podaj stolicę każdego kraju Europy, poziom po poziomie.",
       nl: "Noem de hoofdstad van elk Europees land, level na level.",
       sv: "Vilken är huvudstaden i varje europeiskt land? Nivå för nivå.",
+      ja: "ヨーロッパ各国の首都を当てよう。レベルごとに挑戦。",
     },
     seo: {
       en: {
@@ -2117,6 +2378,10 @@ export const variants: Variant[] = [
         title: "Europas huvudstäder quiz: Alla huvudstäder",
         description: "Gissa Europas huvudstäder, från Lissabon till Moskva och från Reykjavík till Valletta. Välj bland 4 eller skriv svaret på Svår, nivå för nivå. Gratis.",
       },
+      ja: {
+        title: "ヨーロッパ首都クイズ：欧州の首都を当てよう",
+        description: "リスボンからモスクワ、レイキャビクからバレッタまで、ヨーロッパの首都を当てよう。レベルごとに4択、むずかしいは入力で挑戦。無料です。",
+      },
     },
   },
   {
@@ -2133,6 +2398,7 @@ export const variants: Variant[] = [
       pl: "Wykreślanka świąteczna",
       nl: "Kerst woordzoeker",
       sv: "Julordletare",
+      ja: "クリスマスことば探し",
     },
     slug: {
       en: "christmas-word-search",
@@ -2145,6 +2411,7 @@ export const variants: Variant[] = [
       pl: "wykreslanka-swiateczna",
       nl: "kerst-woordzoeker",
       sv: "julordletare",
+      ja: "christmas-kotoba-sagashi",
     },
     blurb: {
       en: "Find Santa, the sleigh and the mince pies: Christmas, winter, food and workshop word lists.",
@@ -2157,6 +2424,7 @@ export const variants: Variant[] = [
       pl: "Znajdź choinkę, karpia i sanie: słowa o świętach, zimie, Wigilii i zabawkach.",
       nl: "Vind de kerstman, de slee en de kerststol: woordenlijsten over kerst, winter, eten en de werkplaats.",
       sv: "Hitta tomten, släden och pepparkakorna: ordlistor om jul, vinter, julmat och tomteverkstaden.",
+      ja: "サンタ、そり、ミンスパイを探そう。クリスマス、冬、食べ物、工房のことばリスト。",
     },
     seo: {
       en: {
@@ -2199,6 +2467,10 @@ export const variants: Variant[] = [
         title: "Julordletare: Gratis pussel online",
         description: "Gratis julordletare online: hitta tomten, renar, snögubbar och julmat i rutnät på Lätt, Medel och Svår. Nytt pussel varje spel. Ingen utskrift.",
       },
+      ja: {
+        title: "クリスマスことば探し：無料オンラインパズル",
+        description: "無料のクリスマスことば探し。サンタ、トナカイ、雪だるま、クリスマス料理を、かんたん・ふつう・むずかしいのグリッドで探そう。毎回新しいパズルで印刷不要。",
+      },
     },
   },
   {
@@ -2215,6 +2487,7 @@ export const variants: Variant[] = [
       pl: "Quiz o filmach świątecznych",
       nl: "Kerstfilm quiz",
       sv: "Julfilmsquiz",
+      ja: "クリスマス映画クイズ",
     },
     slug: {
       en: "christmas-movie-trivia",
@@ -2227,6 +2500,7 @@ export const variants: Variant[] = [
       pl: "quiz-filmy-swiateczne",
       nl: "kerstfilm-quiz",
       sv: "julfilmsquiz",
+      ja: "christmas-eiga-quiz",
     },
     blurb: {
       en: "Home Alone, Elf, The Polar Express and more: how well do you know your Christmas films?",
@@ -2239,6 +2513,7 @@ export const variants: Variant[] = [
       pl: "Kevin sam w domu, Ekspres polarny i inne: jak dobrze znasz świąteczne filmy?",
       nl: "Home Alone, Elf, The Polar Express en meer: hoe goed ken jij je kerstfilms?",
       sv: "Ensam hemma, Elf, Polarexpressen och mer: hur bra kan du dina julfilmer?",
+      ja: "ホーム・アローン、エルフ、ポーラー・エクスプレスなど、クリスマス映画をどれだけ知っていますか？",
     },
     seo: {
       en: {
@@ -2281,6 +2556,10 @@ export const variants: Variant[] = [
         title: "Julfilmsquiz: Gratis quiz online",
         description: "Julfilmsquiz med frågor och svar: Ensam hemma, Elf, Grinchen, Die Hard och mer. Spela gratis själv, med familjen eller online.",
       },
+      ja: {
+        title: "クリスマス映画クイズ：無料オンラインクイズ",
+        description: "答え付きのクリスマス映画クイズ。ホーム・アローン、エルフ、グリンチ、ダイ・ハードなど。ひとりでも、家族とでも、オンラインでも無料で遊べます。",
+      },
     },
   },
   {
@@ -2297,6 +2576,7 @@ export const variants: Variant[] = [
       pl: "Zagadki świąteczne",
       nl: "Kerstraadsels",
       sv: "Julgåtor",
+      ja: "クリスマスなぞなぞ",
     },
     slug: {
       en: "christmas-riddles",
@@ -2309,6 +2589,7 @@ export const variants: Variant[] = [
       pl: "zagadki-swiateczne",
       nl: "kerstraadsels",
       sv: "julgator",
+      ja: "christmas-nazonazo",
     },
     blurb: {
       en: "25 'What am I?' Christmas riddles with four answers each, for kids and grown-ups.",
@@ -2321,6 +2602,7 @@ export const variants: Variant[] = [
       pl: "25 świątecznych zagadek „Kim jestem?” z czterema odpowiedziami, dla dzieci i dorosłych.",
       nl: "25 kerstraadsels in de vorm “Wat ben ik?”, elk met vier antwoorden, voor kinderen en volwassenen.",
       sv: "25 julgåtor av typen ”Vad är jag?” med fyra svarsalternativ var, för barn och vuxna.",
+      ja: "「わたしは何でしょう？」形式のクリスマスなぞなぞ25問。どれも4択で、子どもも大人も楽しめます。",
     },
     seo: {
       en: {
@@ -2363,6 +2645,10 @@ export const variants: Variant[] = [
         title: "Julgåtor med svar: Spela gratis",
         description: "Julgåtor med svar för barn och vuxna: 25 ”Vad är jag?”-gåtor om granar, snögubbar och julstrumpor. Spela själv, med familjen eller online.",
       },
+      ja: {
+        title: "クリスマスなぞなぞ：答え付きで無料プレイ",
+        description: "子どもから大人まで楽しめる、答え付きのクリスマスなぞなぞ。ツリー、雪だるま、靴下などの「わたしは何でしょう？」が25問。ひとりでも家族でもオンラインでも。",
+      },
     },
   },
   {
@@ -2379,6 +2665,7 @@ export const variants: Variant[] = [
       pl: "Świąteczny quiz emoji",
       nl: "Kerst emoji quiz",
       sv: "Emojiquiz med jultema",
+      ja: "クリスマス絵文字クイズ",
     },
     slug: {
       en: "christmas-emoji-quiz",
@@ -2391,6 +2678,7 @@ export const variants: Variant[] = [
       pl: "swiateczny-quiz-emoji",
       nl: "kerst-emoji-quiz",
       sv: "emojiquiz-jul",
+      ja: "christmas-emoji-quiz",
     },
     blurb: {
       en: "Guess the Christmas film or song from a few emojis.",
@@ -2403,6 +2691,7 @@ export const variants: Variant[] = [
       pl: "Zgadnij świąteczny film lub piosenkę z kilku emoji.",
       nl: "Raad de kerstfilm of het kerstlied aan de hand van een paar emoji.",
       sv: "Gissa julfilmen eller sången utifrån några emojis.",
+      ja: "数個の絵文字から、クリスマス映画や曲を当てよう。",
     },
     seo: {
       en: {
@@ -2445,6 +2734,10 @@ export const variants: Variant[] = [
         title: "Emojiquiz jul: Gissa film eller sång",
         description: "Emojiquiz om jul med svar: gissa julfilmen eller julsången utifrån några emojis. Gratis att spela själv, med familjen eller online.",
       },
+      ja: {
+        title: "クリスマス絵文字クイズ：映画や曲を当てよう",
+        description: "答え付きのクリスマス絵文字クイズ。数個の絵文字からクリスマス映画や曲を当てよう。ひとりでも、家族とでも、オンラインでも無料で遊べます。",
+      },
     },
   },
   {
@@ -2461,6 +2754,7 @@ export const variants: Variant[] = [
       pl: "Bingo świąteczne",
       nl: "Kerstbingo",
       sv: "Julbingo",
+      ja: "クリスマスビンゴ",
     },
     slug: {
       en: "christmas-bingo",
@@ -2473,6 +2767,7 @@ export const variants: Variant[] = [
       pl: "bingo-swiateczne",
       nl: "kerstbingo",
       sv: "julbingo",
+      ja: "christmas-bingo",
     },
     blurb: {
       en: "Bingo in Christmas colours: play online with family, or call a game at home with printable Christmas bingo cards.",
@@ -2485,6 +2780,7 @@ export const variants: Variant[] = [
       pl: "Bingo w świątecznych kolorach: online z rodziną albo losowanie w domu z kartami do druku.",
       nl: "Bingo in kerstkleuren: speel online met familie, of doe thuis de bingo zelf met printbare kerstbingokaarten.",
       sv: "Bingo i julfärger: spela online med familjen, eller kör ett parti hemma med utskrivbara julbingobrickor.",
+      ja: "クリスマスカラーのビンゴ。家族とオンラインで遊べるほか、印刷できるビンゴカードで自宅でも楽しめます。",
     },
     seo: {
       en: {
@@ -2527,6 +2823,10 @@ export const variants: Variant[] = [
         title: "Julbingo: Gratis online och utskrivbart",
         description: "Gratis julbingo: spela online med familj eller vänner, eller kör ett parti hemma med utskrivbara bingobrickor. 75 eller 90 kulor, ingen registrering.",
       },
+      ja: {
+        title: "クリスマスビンゴ：無料オンライン・印刷OK",
+        description: "無料のクリスマスビンゴ。家族や友だちとオンラインで遊べるほか、印刷できるビンゴカードで自宅でも楽しめます。75球・90球に対応、登録不要。",
+      },
     },
   },
   {
@@ -2543,6 +2843,7 @@ export const variants: Variant[] = [
       pl: "Losowanie bingo",
       nl: "Bingo nummergenerator",
       sv: "Bingogenerator",
+      ja: "ビンゴ抽選機",
     },
     slug: {
       en: "bingo-caller",
@@ -2555,6 +2856,7 @@ export const variants: Variant[] = [
       pl: "losowanie-bingo",
       nl: "bingo-nummer-generator",
       sv: "bingogenerator",
+      ja: "bingo-chusenki",
     },
     blurb: {
       en: "Draw the balls, show the board on a TV, read the numbers aloud and print cards for a game at home.",
@@ -2567,6 +2869,7 @@ export const variants: Variant[] = [
       pl: "Losuj kule, pokaż tablicę na telewizorze, czytaj liczby na głos i drukuj karty.",
       nl: "Trek de ballen, toon het bord op een tv, lees de nummers hardop voor en print kaarten voor een potje thuis.",
       sv: "Dra kulorna, visa brädet på tv:n, läs upp numren och skriv ut brickor för ett parti hemma.",
+      ja: "ボールを引いて、番号をテレビに大きく表示。読み上げもでき、カードを印刷して自宅でビンゴができます。",
     },
     seo: {
       en: {
@@ -2609,6 +2912,10 @@ export const variants: Variant[] = [
         title: "Bingogenerator: Gratis nummerdragning online",
         description: "Gratis bingogenerator online: dra 75 eller 90 kulor, visa alla nummer på en tavla, läs upp dragningen och skriv ut brickor. För familj, klass och fest.",
       },
+      ja: {
+        title: "ビンゴ抽選機：無料オンライン番号ジェネレーター",
+        description: "無料のオンラインビンゴ抽選機。75球または90球を引いて、番号を一覧表示、読み上げ、ビンゴカードの印刷もできます。家族、教室、パーティーに。",
+      },
     },
   },
   {
@@ -2624,7 +2931,8 @@ export const variants: Variant[] = [
       "it": "Parole mescolate di Natale",
       "pl": "Świąteczne anagramy",
       nl: "Kerstanagram",
-      sv: "Julanagram"
+      sv: "Julanagram",
+      ja: "クリスマスアナグラム"
     },
     "slug": {
       "en": "christmas-word-scramble",
@@ -2636,7 +2944,8 @@ export const variants: Variant[] = [
       "it": "parole-mescolate-di-natale",
       "pl": "swiateczne-anagramy",
       nl: "kerst-anagram",
-      sv: "julanagram"
+      sv: "julanagram",
+      ja: "christmas-anagram"
     },
     "blurb": {
       "en": "Unscramble SLEIGH, TINSEL and CANDYCANE: Christmas, winter, food and workshop words.",
@@ -2648,7 +2957,8 @@ export const variants: Variant[] = [
       "it": "Riordina SLITTA, PANETTONE e PRESEPE: parole di Natale, inverno, cenone e giocattoli.",
       "pl": "Ułóż SANIE, KARP i CHOINKA: słowa o świętach, zimie, Wigilii i zabawkach.",
       nl: "Zet de letters goed voor ARRENSLEE, SLINGER en SUIKERSTOK: woorden over kerst, winter, eten en de werkplaats.",
-      sv: "Reda ut SLÄDE, GLITTER och POLKAGRIS: ord om jul, vinter, mat och tomteverkstaden."
+      sv: "Reda ut SLÄDE, GLITTER och POLKAGRIS: ord om jul, vinter, mat och tomteverkstaden.",
+      ja: "文字を並べ替えて、トナカイ、ツリー、サンタクロースなどを当てよう。クリスマス、冬、食べ物、工房のことば。"
     },
     "seo": {
       "en": {
@@ -2690,6 +3000,10 @@ export const variants: Variant[] = [
       sv: {
         "title": "Julanagram: Gratis spel online",
         "description": "Gratis julanagram online: reda ut tomte, släde, glitter och polkagris på Lätt, Medel och Svår. Nytt pussel varje spel, ingen utskrift."
+      },
+      ja: {
+        "title": "クリスマスアナグラム：無料オンラインゲーム",
+        "description": "無料のクリスマスアナグラム。サンタ、ソリ、モール、キャンディケインなどを、かんたん・ふつう・むずかしいで並べ替えよう。毎回新しいパズルで印刷不要。"
       }
     }
   },
@@ -2706,7 +3020,8 @@ export const variants: Variant[] = [
       "it": "Gioco di disegno di Natale",
       "pl": "Świąteczna gra w rysowanie",
       nl: "Kerst tekenspel",
-      sv: "Rita och gissa: Jul"
+      sv: "Rita och gissa: Jul",
+      ja: "クリスマスお絵かきクイズ"
     },
     "slug": {
       "en": "christmas-drawing-game",
@@ -2718,7 +3033,8 @@ export const variants: Variant[] = [
       "it": "gioco-disegno-natale",
       "pl": "swiateczna-gra-w-rysowanie",
       nl: "kerst-tekenspel",
-      sv: "rita-och-gissa-jul"
+      sv: "rita-och-gissa-jul",
+      ja: "christmas-oekaki-quiz"
     },
     "blurb": {
       "en": "Draw a reindeer, a snow globe or Santa stuck in the chimney while everyone guesses. 2–8 players.",
@@ -2730,7 +3046,8 @@ export const variants: Variant[] = [
       "it": "Disegna una renna, una palla di neve o Babbo Natale nel camino mentre gli altri indovinano. 2–8 giocatori.",
       "pl": "Narysuj renifera, śnieżną kulę albo Mikołaja w kominie, a reszta zgaduje. 2–8 graczy.",
       nl: "Teken een rendier, een sneeuwbol of de kerstman die vastzit in de schoorsteen terwijl iedereen raadt. 2–8 spelers.",
-      sv: "Rita en ren, en snöglob eller tomten som fastnat i skorstenen medan alla gissar. 2–8 spelare."
+      sv: "Rita en ren, en snöglob eller tomten som fastnat i skorstenen medan alla gissar. 2–8 spelare.",
+      ja: "トナカイやスノードーム、煙突に詰まったサンタを描いて、みんなで当てよう。2〜8人で遊べます。"
     },
     "seo": {
       "en": {
@@ -2772,6 +3089,10 @@ export const variants: Variant[] = [
       sv: {
         "title": "Rita och gissa jul: Spela online",
         "description": "Gratis julritspel: en ritar julord, alla andra gissar. Spela online med familjen eller skicka runt en telefon. 2 till 8 spelare."
+      },
+      ja: {
+        "title": "クリスマスお絵かきクイズ：オンラインで描いて当てる",
+        "description": "無料のクリスマスお絵かきクイズ。ひとりがクリスマスのお題を描き、みんなで当てます。家族とオンラインで、または1台のスマホを回して。2〜8人。"
       }
     }
   },
@@ -2788,7 +3109,8 @@ export const variants: Variant[] = [
       "it": "Solitario di Natale",
       "pl": "Pasjans świąteczny",
       nl: "Kerst patience",
-      sv: "Julpatiens"
+      sv: "Julpatiens",
+      ja: "クリスマスソリティア"
     },
     "slug": {
       "en": "christmas-solitaire",
@@ -2800,7 +3122,8 @@ export const variants: Variant[] = [
       "it": "solitario-di-natale",
       "pl": "pasjans-swiateczny",
       nl: "kerst-patience",
-      sv: "julpatiens"
+      sv: "julpatiens",
+      ja: "christmas-solitaire"
     },
     "blurb": {
       "en": "Klondike on a snowy pine table with gift-wrapped card backs. Easy, Medium and Hard.",
@@ -2812,7 +3135,8 @@ export const variants: Variant[] = [
       "it": "Il solitario Klondike su un tavolo di Natale, con dorsi incartati come regali. Facile, medio e difficile.",
       "pl": "Klasyczny pasjans na świątecznym stole, z rewersami jak zapakowane prezenty. Łatwy, średni i trudny.",
       nl: "Klondike op een besneeuwde dennenhouten tafel met kaartruggen als cadeaupapier. Makkelijk, Gemiddeld en Moeilijk.",
-      sv: "Klondike på ett snöigt furubord med inslagna kortbaksidor. Lätt, Medel och Svår."
+      sv: "Klondike på ett snöigt furubord med inslagna kortbaksidor. Lätt, Medel och Svår.",
+      ja: "雪の積もった松のテーブルで遊ぶクロンダイク。カードの裏はプレゼント柄。かんたん・ふつう・むずかしい。"
     },
     "seo": {
       "en": {
@@ -2854,6 +3178,10 @@ export const variants: Variant[] = [
       sv: {
         "title": "Julpatiens: Gratis kortspel online",
         "description": "Spela julpatiens gratis online: klassisk patiens på ett snöigt furubord med kortbaksidor som julklappar. Lätt, Medel och Svår, ingen nedladdning."
+      },
+      ja: {
+        "title": "クリスマスソリティア：無料クロンダイク",
+        "description": "クリスマスソリティアを無料でオンラインプレイ。雪の松テーブルで遊ぶ定番のクロンダイクです。カードの裏はプレゼント柄。3段階の難易度、ダウンロード不要。"
       }
     }
   },
@@ -2870,7 +3198,8 @@ export const variants: Variant[] = [
       "it": "Mahjong di Natale",
       "pl": "Mahjong świąteczny",
       nl: "Kerst mahjong",
-      sv: "Julmahjong"
+      sv: "Julmahjong",
+      ja: "クリスマス麻雀ソリティア"
     },
     "slug": {
       "en": "christmas-mahjong",
@@ -2882,7 +3211,8 @@ export const variants: Variant[] = [
       "it": "mahjong-di-natale",
       "pl": "mahjong-swiateczny",
       nl: "kerst-mahjong",
-      sv: "julmahjong"
+      sv: "julmahjong",
+      ja: "christmas-mahjong-solitaire"
     },
     "blurb": {
       "en": "Mahjong solitaire stacked as a Christmas tree, with a star on top. Clear it pair by pair.",
@@ -2894,7 +3224,8 @@ export const variants: Variant[] = [
       "it": "Mahjong solitario impilato come un albero di Natale, con la stella in cima.",
       "pl": "Mahjong solitaire ułożony w choinkę, z gwiazdą na czubku.",
       nl: "Mahjong solitaire opgestapeld als kerstboom, met een ster erbovenop. Haal het paar voor paar weg.",
-      sv: "Mahjong staplad som en julgran med en stjärna överst. Rensa brädet par för par."
+      sv: "Mahjong staplad som en julgran med en stjärna överst. Rensa brädet par för par.",
+      ja: "クリスマスツリーの形に積まれた麻雀ソリティア。てっぺんには星。ペアを消していこう。"
     },
     "seo": {
       "en": {
@@ -2936,6 +3267,10 @@ export const variants: Variant[] = [
       sv: {
         "title": "Julmahjong: Gratis pussel med julgran",
         "description": "Spela julmahjong gratis online: brickor staplade som en julgran med en stjärna i toppen. Para ihop brickor på Lätt, Medel och Svår."
+      },
+      ja: {
+        "title": "クリスマス麻雀ソリティア：無料ツリーパズル",
+        "description": "無料のクリスマス麻雀ソリティア。ツリーの形に積まれた牌、てっぺんには星。かんたん・ふつう・むずかしいでペアを合わせよう。"
       }
     }
   },
@@ -2952,7 +3287,8 @@ export const variants: Variant[] = [
       "it": "Puzzle di Natale",
       "pl": "Puzzle świąteczne",
       nl: "Kerst legpuzzels",
-      sv: "Julpussel"
+      sv: "Julpussel",
+      ja: "クリスマスジグソーパズル"
     },
     "slug": {
       "en": "christmas-jigsaw-puzzles",
@@ -2964,7 +3300,8 @@ export const variants: Variant[] = [
       "it": "puzzle-di-natale",
       "pl": "puzzle-swiateczne",
       nl: "kerst-legpuzzels",
-      sv: "julpussel"
+      sv: "julpussel",
+      ja: "christmas-jigsaw-puzzle"
     },
     "blurb": {
       "en": "Eight classic Christmas paintings as jigsaws: Bruegel's hunters, a Vienna Christmas market, Silent Night and more.",
@@ -2976,7 +3313,8 @@ export const variants: Variant[] = [
       "it": "Otto dipinti natalizi classici in puzzle: i cacciatori di Bruegel, un mercatino di Natale a Vienna e altro.",
       "pl": "Osiem klasycznych obrazów świątecznych jako puzzle: myśliwi Bruegla, jarmark w Wiedniu, Cicha noc i inne.",
       nl: "Acht klassieke kerstschilderijen als legpuzzel: Bruegels jagers, een Weense kerstmarkt, Stille Nacht en meer.",
-      sv: "Åtta klassiska julmålningar som pussel: Bruegels jägare, en julmarknad i Wien, Stilla natt och mer."
+      sv: "Åtta klassiska julmålningar som pussel: Bruegels jägare, en julmarknad i Wien, Stilla natt och mer.",
+      ja: "ブリューゲルの狩人、ウィーンのクリスマスマーケット、きよしこの夜など、名画8点をジグソーパズルで。"
     },
     "seo": {
       "en": {
@@ -3018,6 +3356,10 @@ export const variants: Variant[] = [
       sv: {
         "title": "Julpussel: Gratis pussel online",
         "description": "Gratis julpussel online: åtta klassiska jul- och vintermålningar, från Bruegel till en julmarknad i Wien. Från lätt till svårt, ingen nedladdning."
+      },
+      ja: {
+        "title": "クリスマスジグソーパズル：無料オンライン",
+        "description": "無料のクリスマスジグソーパズル。ブリューゲルからウィーンのクリスマスマーケットまで、クリスマスと冬の名画8点。かんたんからむずかしいまで、ダウンロード不要。"
       }
     }
   },
@@ -3034,7 +3376,8 @@ export const variants: Variant[] = [
       "it": "Cruciverba di Natale",
       "pl": "Świąteczna krzyżówka",
       nl: "Kerst kruiswoordpuzzel",
-      sv: "Julkorsord"
+      sv: "Julkorsord",
+      ja: "クリスマスクロスワード"
     },
     "slug": {
       "en": "christmas-crossword",
@@ -3046,7 +3389,8 @@ export const variants: Variant[] = [
       "it": "cruciverba-di-natale",
       "pl": "swiateczna-krzyzowka",
       nl: "kerst-kruiswoordpuzzel",
-      sv: "julkorsord"
+      sv: "julkorsord",
+      ja: "christmas-crossword"
     },
     "blurb": {
       "en": "Free Christmas crosswords: reindeer, carols, mistletoe and more, a new grid every round.",
@@ -3058,7 +3402,8 @@ export const variants: Variant[] = [
       "it": "Cruciverba di Natale gratis: renne, presepe, panettone e altro, una griglia nuova a ogni partita.",
       "pl": "Darmowe świąteczne krzyżówki: renifer, opłatek, kolęda i więcej, w każdej rundzie nowa krzyżówka.",
       nl: "Gratis kerst kruiswoordpuzzels: rendieren, kerstliedjes, maretak en meer, elke ronde een nieuw rooster.",
-      sv: "Gratis julkorsord: renar, julsånger, mistel och mer, ett nytt rutnät varje runda."
+      sv: "Gratis julkorsord: renar, julsånger, mistel och mer, ett nytt rutnät varje runda.",
+      ja: "無料のクリスマスクロスワード。トナカイ、キャロル、ヤドリギなど。毎回新しい盤面で遊べます。"
     },
     "seo": {
       "en": {
@@ -3100,6 +3445,10 @@ export const variants: Variant[] = [
       sv: {
         "title": "Julkorsord: Gratis pussel online",
         "description": "Gratis julkorsord online: ledtrådar om tomten, renar, julsånger och mistel i ett nytt rutnät varje runda. Lätt till Svår, ingen registrering."
+      },
+      ja: {
+        "title": "クリスマスクロスワード：無料オンラインパズル",
+        "description": "無料のクリスマスクロスワード。サンタ、トナカイ、キャロル、ヤドリギのヒントで、毎回新しい盤面に挑戦。かんたんからむずかしいまで、登録・ダウンロード不要。"
       }
     }
   },
@@ -3116,7 +3465,8 @@ export const variants: Variant[] = [
       "it": "Cerca parole di Capodanno",
       "pl": "Wykreślanka sylwestrowa",
       nl: "Oud en nieuw woordzoeker",
-      sv: "Nyårsordletare"
+      sv: "Nyårsordletare",
+      ja: "新年ことば探し"
     },
     "slug": {
       "en": "new-years-word-search",
@@ -3128,7 +3478,8 @@ export const variants: Variant[] = [
       "it": "cerca-parole-capodanno",
       "pl": "wykreslanka-sylwestrowa",
       nl: "oud-en-nieuw-woordzoeker",
-      sv: "nyarsordletare"
+      sv: "nyarsordletare",
+      ja: "shinnen-kotoba-sagashi"
     },
     "blurb": {
       "en": "Find the countdown, the confetti and the fireworks: New Year's Eve, fireworks, wishes and party food.",
@@ -3140,7 +3491,8 @@ export const variants: Variant[] = [
       "it": "Trova la mezzanotte, i coriandoli e i razzi: Capodanno, fuochi, auguri e cenone.",
       "pl": "Znajdź odliczanie, konfetti i rakiety: sylwester, fajerwerki, życzenia i stół.",
       nl: "Vind de aftelling, de confetti en het vuurwerk: oudejaarsavond, vuurwerk, wensen en feesthapjes.",
-      sv: "Hitta nedräkningen, konfettin och raketerna: nyårsafton, fyrverkerier, önskningar och festmat."
+      sv: "Hitta nedräkningen, konfettin och raketerna: nyårsafton, fyrverkerier, önskningar och festmat.",
+      ja: "カウントダウン、紙吹雪、花火を探そう。大みそか、花火、願いごと、パーティー料理のことばが並びます。"
     },
     "seo": {
       "en": {
@@ -3182,6 +3534,10 @@ export const variants: Variant[] = [
       sv: {
         "title": "Nyårsordletare: Gratis pussel online",
         "description": "Gratis nyårsordletare online: hitta nedräkningen, konfetti, fyrverkerier och festmat i rutnät på Lätt, Medel och Svår. Nytt pussel varje spel."
+      },
+      ja: {
+        "title": "新年ことば探し：無料オンラインパズル",
+        "description": "無料の新年ことば探し。カウントダウン、紙吹雪、花火、パーティー料理を、かんたん・ふつう・むずかしいのグリッドで探そう。毎回新しいパズルです。"
       }
     }
   },
@@ -3198,7 +3554,8 @@ export const variants: Variant[] = [
       "it": "Cerca parole di San Valentino",
       "pl": "Wykreślanka walentynkowa",
       nl: "Valentijn woordzoeker",
-      sv: "Alla hjärtans dag-ordletare"
+      sv: "Alla hjärtans dag-ordletare",
+      ja: "バレンタインことば探し"
     },
     "slug": {
       "en": "valentines-word-search",
@@ -3210,7 +3567,8 @@ export const variants: Variant[] = [
       "it": "cerca-parole-san-valentino",
       "pl": "wykreslanka-walentynkowa",
       nl: "valentijn-woordzoeker",
-      sv: "alla-hjartans-dag-ordletare"
+      sv: "alla-hjartans-dag-ordletare",
+      ja: "valentine-kotoba-sagashi"
     },
     "blurb": {
       "en": "Candy hearts in a grid: find sweet nothings, a date night, chocolates and love notes.",
@@ -3222,7 +3580,8 @@ export const variants: Variant[] = [
       "it": "Cuori di zucchero in una griglia: trova parole d'amore, una serata a due, dolcetti e regali.",
       "pl": "Cukrowe serduszka w diagramie: znajdź czułe słówka, randkę, słodkości i prezenty.",
       nl: "Snoephartjes in een raster: vind lieve woordjes, een date night, chocolaatjes en liefdesbriefjes.",
-      sv: "Hjärtgodis i ett rutnät: hitta kärleksord, dejtkväll, choklad och kärleksbrev."
+      sv: "Hjärtgodis i ett rutnät: hitta kärleksord, dejtkväll, choklad och kärleksbrev.",
+      ja: "グリッドに並ぶキャンディハート。甘いことば、デート、チョコレート、ラブレターを探そう。"
     },
     "seo": {
       "en": {
@@ -3264,6 +3623,10 @@ export const variants: Variant[] = [
       sv: {
         "title": "Alla hjärtans dag-ordletare: Gratis pussel",
         "description": "Gratis ordletare för alla hjärtans dag online: hitta kärleksord, dejtkväll, choklad och kärleksbrev. Lätt till Svår, nytt rutnät varje spel."
+      },
+      ja: {
+        "title": "バレンタインことば探し：無料オンラインパズル",
+        "description": "無料のバレンタインことば探し。愛のことば、デート、チョコレート、ラブレターをキャンディハートの中から探そう。かんたんからむずかしいまで、毎回新しいグリッドです。"
       }
     }
   },
@@ -3280,7 +3643,8 @@ export const variants: Variant[] = [
       "it": "Cruciverba di San Valentino",
       "pl": "Krzyżówka walentynkowa",
       nl: "Valentijn kruiswoordpuzzel",
-      sv: "Alla hjärtans dag-korsord"
+      sv: "Alla hjärtans dag-korsord",
+      ja: "バレンタインクロスワード"
     },
     "slug": {
       "en": "valentines-crossword",
@@ -3292,7 +3656,8 @@ export const variants: Variant[] = [
       "it": "cruciverba-di-san-valentino",
       "pl": "krzyzowka-walentynkowa",
       nl: "valentijn-kruiswoordpuzzel",
-      sv: "alla-hjartans-dag-korsord"
+      sv: "alla-hjartans-dag-korsord",
+      ja: "valentine-crossword"
     },
     "blurb": {
       "en": "A love letter of a crossword: Cupid, roses, chocolates and sweet names, a new grid every round.",
@@ -3304,7 +3669,8 @@ export const variants: Variant[] = [
       "it": "Un cruciverba come una lettera d'amore: Cupido, rose, cioccolatini e nomi teneri, una griglia nuova a ogni partita.",
       "pl": "Krzyżówka jak list miłosny: Amor, róże, czekoladki i czułe słówka, w każdej rundzie nowa.",
       nl: "Een liefdesbrief als kruiswoordpuzzel: Cupido, rozen, chocolade en koosnaampjes, elke ronde een nieuw raster.",
-      sv: "Ett kärleksbrev i korsordsform: Amor, rosor, choklad och smeknamn, nytt rutnät varje runda."
+      sv: "Ett kärleksbrev i korsordsform: Amor, rosor, choklad och smeknamn, nytt rutnät varje runda.",
+      ja: "ラブレターのようなクロスワード。キューピッド、バラ、チョコレート、甘い呼び名。毎回新しい盤面です。"
     },
     "seo": {
       "en": {
@@ -3346,6 +3712,10 @@ export const variants: Variant[] = [
       sv: {
         "title": "Alla hjärtans dag-korsord: Gratis pussel",
         "description": "Gratis korsord för alla hjärtans dag: Amor, rosor, choklad och kärleksbrev i ett nytt rutnät varje runda. Lätt till Svår, ingen registrering."
+      },
+      ja: {
+        "title": "バレンタインクロスワード：無料オンラインパズル",
+        "description": "無料のバレンタインクロスワード。キューピッド、バラ、チョコレート、ラブレターのヒントで、毎回新しい盤面に挑戦。かんたんからむずかしいまで、登録不要。"
       }
     }
   },
@@ -3362,7 +3732,8 @@ export const variants: Variant[] = [
       "it": "Tombola di Capodanno",
       "pl": "Bingo sylwestrowe",
       nl: "Oudejaarsbingo",
-      sv: "Nyårsbingo"
+      sv: "Nyårsbingo",
+      ja: "大みそかビンゴ"
     },
     "slug": {
       "en": "new-years-eve-bingo",
@@ -3374,7 +3745,8 @@ export const variants: Variant[] = [
       "it": "tombola-di-capodanno",
       "pl": "bingo-sylwestrowe",
       nl: "oudejaarsbingo",
-      sv: "nyarsbingo"
+      sv: "nyarsbingo",
+      ja: "omisoka-bingo"
     },
     "blurb": {
       "en": "Bingo in gold and midnight blue: play online with friends, or call a game at the party with printable cards.",
@@ -3386,7 +3758,8 @@ export const variants: Variant[] = [
       "it": "La tombola in oro e blu notte: online con gli amici o al veglione con il tabellone e le cartelle da stampare.",
       "pl": "Bingo w złocie i granacie: online ze znajomymi albo losowanie na imprezie z kartami do druku.",
       nl: "Bingo in goud en middernachtblauw: speel online met vrienden, of trek op het feest de nummers met printbare kaarten.",
-      sv: "Bingo i guld och midnattsblått: spela online med vänner, eller kör ett parti på festen med utskrivbara brickor."
+      sv: "Bingo i guld och midnattsblått: spela online med vänner, eller kör ett parti på festen med utskrivbara brickor.",
+      ja: "金色と真夜中のブルーのビンゴ。友だちとオンラインで、またはパーティーで印刷カードを使って遊べます。"
     },
     "seo": {
       "en": {
@@ -3428,6 +3801,10 @@ export const variants: Variant[] = [
       sv: {
         "title": "Nyårsbingo: Gratis online och utskrivbart",
         "description": "Gratis nyårsbingo: spela online med vänner, eller kör ett parti på festen med utskrivbara bingobrickor. 75 eller 90 kulor och dragning på tv:n."
+      },
+      ja: {
+        "title": "大みそかビンゴ：無料オンライン・印刷OK",
+        "description": "無料の大みそかビンゴ。友だちとオンラインで遊べるほか、印刷できるビンゴカードでパーティーも盛り上がります。75球・90球に対応、テレビ表示の抽選機つき。"
       }
     }
   },
@@ -3444,7 +3821,8 @@ export const variants: Variant[] = [
       "it": "Quiz di Capodanno",
       "pl": "Quiz sylwestrowy",
       nl: "Oudejaarsquiz",
-      sv: "Nyårsquiz"
+      sv: "Nyårsquiz",
+      ja: "大みそかクイズ"
     },
     "slug": {
       "en": "new-years-eve-quiz",
@@ -3456,7 +3834,8 @@ export const variants: Variant[] = [
       "it": "quiz-di-capodanno",
       "pl": "quiz-sylwestrowy",
       nl: "oudejaarsquiz",
-      sv: "nyarsquiz"
+      sv: "nyarsquiz",
+      ja: "omisoka-quiz"
     },
     "blurb": {
       "en": "40 questions on New Year traditions, luck and fireworks: play as a party on the TV or with up to 8 friends online.",
@@ -3468,7 +3847,8 @@ export const variants: Variant[] = [
       "it": "40 domande su tradizioni, fortuna e fuochi di Capodanno: in TV con tutta la festa o online con fino a 8 amici.",
       "pl": "40 pytań o tradycje, szczęście i fajerwerki: na telewizorze z całą imprezą albo online z maksymalnie 8 znajomymi.",
       nl: "40 vragen over nieuwjaarstradities, geluk en vuurwerk: speel als feestje op de tv of online met maximaal 8 vrienden.",
-      sv: "40 frågor om nyårstraditioner, tur och fyrverkerier: spela som sällskapsspel på tv:n eller med upp till 8 vänner online."
+      sv: "40 frågor om nyårstraditioner, tur och fyrverkerier: spela som sällskapsspel på tv:n eller med upp till 8 vänner online.",
+      ja: "大晦日クイズ：お正月の風習、運、花火にまつわる40問。テレビでみんなでパーティーも、最大8人の友だちとオンラインでも遊べます。"
     },
     "seo": {
       "en": {
@@ -3510,16 +3890,20 @@ export const variants: Variant[] = [
       sv: {
         "title": "Nyårsquiz: gratis frågesport för nyårsafton",
         "description": "Gratis nyårsquiz med 40 frågor om traditioner, tur och fyrverkerier. Spela själv, skicka mobilen runt på festen eller online med upp till 8 vänner."
+      },
+      ja: {
+        "title": "大晦日クイズ：無料のトリビアゲーム",
+        "description": "無料の大晦日クイズ：風習・運・花火にまつわる40問。ひとりでも、パーティーでスマホを回しても、最大8人の友だちとオンラインでも遊べます。"
       }
     }
   },
   {
     id: "klaverjassen-amsterdam",
     parent: "klaverjassen",
-    name: { en: "Amsterdam Klaverjassen", es: "Klaverjassen Amsterdam", pt: "Klaverjassen Amsterdam", tr: "Amsterdam Klaverjassen", fr: "Klaverjassen Amsterdam", de: "Klaverjassen Amsterdam", it: "Klaverjassen Amsterdam", pl: "Klaverjassen Amsterdam", nl: "Klaverjassen Amsterdams", sv: "Klaverjassen Amsterdam" },
-    slug: { en: "klaverjassen-amsterdam", es: "klaverjassen-amsterdam", pt: "klaverjassen-amsterdam", tr: "klaverjassen-amsterdam", fr: "klaverjassen-amsterdam", de: "klaverjassen-amsterdam", it: "klaverjassen-amsterdam", pl: "klaverjassen-amsterdam", nl: "klaverjassen-amsterdams", sv: "klaverjassen-amsterdam" },
-    blurb: { en: "Amsterdam rules: no need to trump when your partner is winning the trick.", es: "Reglas de Amsterdam: no hace falta fallar si tu compañero va ganando la baza.", pt: "Regras de Amsterdam: não precisa cortar quando seu parceiro está ganhando a vaza.", tr: "Amsterdam kuralları: ortağın eli alıyorsa koz atmak şart değil.", fr: "Règles d'Amsterdam : inutile de couper quand votre partenaire gagne le pli.", de: "Amsterdam-Regeln: Kein Trumpfzwang, wenn dein Partner den Stich macht.", it: "Regole Amsterdam: non devi tagliare se il tuo compagno sta vincendo la presa.", pl: "Zasady Amsterdam: nie musisz przebijać atutem, gdy lewę bierze partner.", nl: "Amsterdamse regels: gaat je maat, dan hoef je niet te troeven.", sv: "Amsterdamregler: du behöver inte trumfa när din partner tar sticket." },
-    seo: { en: {"title": "Amsterdam Klaverjassen: Play Free Online", "description": "Play Amsterdam Klaverjassen free online: no need to trump when your partner wins the trick. Roem, nat and pit, Hops as your partner, Easy to Hard."}, es: {"title": "Klaverjassen Amsterdam: juega gratis online", "description": "Juega gratis a Klaverjassen Amsterdam online: no hace falta fallar si tu compañero gana la baza. Roem, nat y pit, con Hops, de fácil a difícil."}, pt: {"title": "Klaverjassen Amsterdam: jogue grátis online", "description": "Jogue Klaverjassen Amsterdam grátis: sem precisar cortar quando seu parceiro ganha a vaza. Roem, nat e pit, Hops de parceiro, Fácil a Difícil."}, tr: {"title": "Amsterdam Klaverjassen: Ücretsiz Online Oyna", "description": "Amsterdam Klaverjassen'i ücretsiz oyna: ortağın eli alıyorsa koz atmak şart değil. Roem, nat ve pit, ortağın Hops, Kolaydan Zora seviyeler."}, fr: {"title": "Klaverjassen Amsterdam : jeu gratuit en ligne", "description": "Jouez au Klaverjassen Amsterdam gratuitement : pas besoin de couper si votre partenaire gagne le pli. Roem, nat, pit et Hops pour partenaire."}, de: {"title": "Klaverjassen Amsterdam: Kostenlos online spielen", "description": "Klaverjassen nach Amsterdamer Regeln kostenlos online: kein Trumpfzwang, wenn dein Partner den Stich macht. Roem, nat und Pit, Hops an deiner Seite."}, it: {"title": "Klaverjassen Amsterdam: gioca gratis online", "description": "Gioca a Klaverjassen Amsterdam gratis online: non devi tagliare se il compagno vince la presa. Roem, nat e pit con Hops, da facile a difficile."}, pl: {"title": "Klaverjassen Amsterdam – graj online za darmo", "description": "Graj w Klaverjassen Amsterdam online za darmo: nie musisz przebijać, gdy lewę bierze partner. Roem, nat, pit i poziomy od łatwego do trudnego."}, nl: {"title": "Klaverjassen Amsterdams: gratis online", "description": "Gratis Amsterdams klaverjassen online: gaat je maat, dan hoef je niet te troeven. Roem, nat en pit, met Hops als maat. Van Makkelijk tot Moeilijk."}, sv: {"title": "Klaverjassen Amsterdam: spela gratis online", "description": "Spela Klaverjassen med Amsterdamregler gratis online: du behöver inte trumfa när partnern tar sticket. Roem, nat och pit, Hops som partner."} },
+    name: { en: "Amsterdam Klaverjassen", es: "Klaverjassen Amsterdam", pt: "Klaverjassen Amsterdam", tr: "Amsterdam Klaverjassen", fr: "Klaverjassen Amsterdam", de: "Klaverjassen Amsterdam", it: "Klaverjassen Amsterdam", pl: "Klaverjassen Amsterdam", nl: "Klaverjassen Amsterdams", sv: "Klaverjassen Amsterdam", ja: "アムステルダム・クラバージャス" },
+    slug: { en: "klaverjassen-amsterdam", es: "klaverjassen-amsterdam", pt: "klaverjassen-amsterdam", tr: "klaverjassen-amsterdam", fr: "klaverjassen-amsterdam", de: "klaverjassen-amsterdam", it: "klaverjassen-amsterdam", pl: "klaverjassen-amsterdam", nl: "klaverjassen-amsterdams", sv: "klaverjassen-amsterdam", ja: "klaverjassen-amsterdam" },
+    blurb: { en: "Amsterdam rules: no need to trump when your partner is winning the trick.", es: "Reglas de Amsterdam: no hace falta fallar si tu compañero va ganando la baza.", pt: "Regras de Amsterdam: não precisa cortar quando seu parceiro está ganhando a vaza.", tr: "Amsterdam kuralları: ortağın eli alıyorsa koz atmak şart değil.", fr: "Règles d'Amsterdam : inutile de couper quand votre partenaire gagne le pli.", de: "Amsterdam-Regeln: Kein Trumpfzwang, wenn dein Partner den Stich macht.", it: "Regole Amsterdam: non devi tagliare se il tuo compagno sta vincendo la presa.", pl: "Zasady Amsterdam: nie musisz przebijać atutem, gdy lewę bierze partner.", nl: "Amsterdamse regels: gaat je maat, dan hoef je niet te troeven.", sv: "Amsterdamregler: du behöver inte trumfa när din partner tar sticket.", ja: "アムステルダムルール：パートナーが勝っているトリックでは、切り札を出さなくてもOKです。" },
+    seo: { en: {"title": "Amsterdam Klaverjassen: Play Free Online", "description": "Play Amsterdam Klaverjassen free online: no need to trump when your partner wins the trick. Roem, nat and pit, Hops as your partner, Easy to Hard."}, es: {"title": "Klaverjassen Amsterdam: juega gratis online", "description": "Juega gratis a Klaverjassen Amsterdam online: no hace falta fallar si tu compañero gana la baza. Roem, nat y pit, con Hops, de fácil a difícil."}, pt: {"title": "Klaverjassen Amsterdam: jogue grátis online", "description": "Jogue Klaverjassen Amsterdam grátis: sem precisar cortar quando seu parceiro ganha a vaza. Roem, nat e pit, Hops de parceiro, Fácil a Difícil."}, tr: {"title": "Amsterdam Klaverjassen: Ücretsiz Online Oyna", "description": "Amsterdam Klaverjassen'i ücretsiz oyna: ortağın eli alıyorsa koz atmak şart değil. Roem, nat ve pit, ortağın Hops, Kolaydan Zora seviyeler."}, fr: {"title": "Klaverjassen Amsterdam : jeu gratuit en ligne", "description": "Jouez au Klaverjassen Amsterdam gratuitement : pas besoin de couper si votre partenaire gagne le pli. Roem, nat, pit et Hops pour partenaire."}, de: {"title": "Klaverjassen Amsterdam: Kostenlos online spielen", "description": "Klaverjassen nach Amsterdamer Regeln kostenlos online: kein Trumpfzwang, wenn dein Partner den Stich macht. Roem, nat und Pit, Hops an deiner Seite."}, it: {"title": "Klaverjassen Amsterdam: gioca gratis online", "description": "Gioca a Klaverjassen Amsterdam gratis online: non devi tagliare se il compagno vince la presa. Roem, nat e pit con Hops, da facile a difficile."}, pl: {"title": "Klaverjassen Amsterdam – graj online za darmo", "description": "Graj w Klaverjassen Amsterdam online za darmo: nie musisz przebijać, gdy lewę bierze partner. Roem, nat, pit i poziomy od łatwego do trudnego."}, nl: {"title": "Klaverjassen Amsterdams: gratis online", "description": "Gratis Amsterdams klaverjassen online: gaat je maat, dan hoef je niet te troeven. Roem, nat en pit, met Hops als maat. Van Makkelijk tot Moeilijk."}, sv: {"title": "Klaverjassen Amsterdam: spela gratis online", "description": "Spela Klaverjassen med Amsterdamregler gratis online: du behöver inte trumfa när partnern tar sticket. Roem, nat och pit, Hops som partner."}, ja: {"title": "アムステルダム・クラバージャスを無料でプレイ", "description": "アムステルダム・クラバージャスを無料でオンラインプレイ。パートナーが勝つトリックでは切り札不要。ロエム、ナット、ピットにも対応。パートナーはHops、かんたん〜むずかしい。"} },
   },
 ];
 

@@ -321,6 +321,41 @@ const it: typeof en = {
   },
 };
 
+const ja: typeof en = {
+  answerTitle: (n) => `${n}、あなたの答え`,
+  answerHint: "答えをタップしてください。あなたにだけ見えます。",
+  mixName: "ミックス",
+  allName: "ぜんぶ",
+  talk: {
+    help: "カードを声に出して読み、それぞれ自分の答えを話しましょう。正解はありません。答えたくないカードはスキップしてOKです。",
+    reads: (n) => `${n}が読みます`,
+    readsYou: "あなたが読みます",
+    next: "次のカード",
+    back: "戻る",
+    finish: "終了",
+    start: "はじめる",
+    startAgain: "もう一度",
+    card: (i, n) => `${i}／${n}`,
+    both: "ふたりとも、声に出して答えましょう。",
+    hops: ["ゆっくりで大丈夫。急がなくていいですよ。", "相手の答えを最後までしっかり聞きましょう。", "もうひとつ質問してみて。そこからが面白いんです。", "ふたりが話しているのを聞くのが大好きです。", "この質問は、おたがいの目を見て答えてみましょう。"],
+    startHint: "交代でカードを声に出して読みましょう。",
+    waitMe: "どちらでも次のカードに進めます。",
+    cardsLabel: "話したカード",
+    doneLabel: "会話",
+    end: [
+      ["話してくれてありがとう", "どの答えも小さな贈り物でした。心と心の会話、完了です ❤️"],
+      ["いい会話でしたね", "おたがいにしっかり向き合えました。それが一番のコツです。"],
+      ["前よりも近づきました", "正直な答えがいくつかあれば、それだけで変わります。Hopsは気づいていますよ。"],
+      ["すてきな会話でした", "また別の日に新しいカードで。気になった答えをもっと聞いてみるのもおすすめです。"],
+      ["ふたりの時間をつくりました", "それは、ふたりにできるいちばん素敵なことのひとつです。"],
+      ["いい質問、いい答え", "いちばん驚いたカードを選んで、もうひとつ質問してみましょう。"],
+    ],
+    newDeck: "新しいカード",
+    sizeTitle: "カードの枚数",
+    size: (n) => `${n}枚`,
+  },
+};
+
 const nl: typeof en = {
   answerTitle: (n) => `${n}, jouw antwoord`,
   answerHint: "Tik op je antwoord. Alleen jij kunt het zien.",
@@ -391,7 +426,7 @@ const sv: typeof en = {
   },
 };
 
-const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
 
 export function coupleStrings(locale: Locale): CoupleStrings {
   return { ...totStrings[locale], ...extra[locale] };

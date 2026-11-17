@@ -386,6 +386,55 @@ const it: LtStrings = {
   hopsPartner: "Faccio io da partner. Non ridere del mio ritmo!",
 };
 
+const ja: LtStrings = {
+  marquee: "ラブテスター",
+  same: "1台で遊ぶ",
+  hops: "Hopsと遊ぶ",
+  tracks: { slow: "スローダンス", pop: "ポップクラッシュ", speed: "スピードデート" },
+  bpm: (n) => `1分間に${n}拍`,
+  setupTitle: "ふたりの息は合ってる？",
+  setupBody: "リングがハートに届くたびに、自分のパッドをタップしましょう。ふたりのタップが近いほど、メーターが熱くなります。制限時間は30秒。気楽にどうぞ。",
+  names: "ふたりの名前",
+  namePh: (n) => `プレイヤー${n}`,
+  track: "曲",
+  start: "マシンをスタート",
+  getReady: "準備はいい？",
+  tapHint: "リングがハートに重なったらタップ",
+  left: (s) => `残り0:${String(s).padStart(2, "0")}`,
+  grades: { perfect: "パーフェクト！", good: "グッド", early: "早い", late: "遅い" },
+  miss: "ミス",
+  inSync: (p) => `シンクロ ${p}%`,
+  streak: (n) => `連続×${n}`,
+  levels: {
+    ice: ["氷点下", "マシンが震えています。ゆっくりした曲にして、ふたりで声に出してリズムを数えてみましょう。"],
+    luke: ["ぬるめ", "何かが生まれていますよ！ふたりでリングを見れば、メーターが上がります。"],
+    warm: ["ほんのり温かい", "お互いのリズムがつかめてきました。もう1回どう？"],
+    sparks: ["火花バチバチ", "すてきなタイミング。マシンも感じ取りました。"],
+    hot: ["真っ赤に燃えてる", "タップ、タップ、ぴったり。メーターが光っています。"],
+    soul: ["運命のふたり", "同じリズム、同じ心。マシンも照れています。"],
+  },
+  syncLabel: "シンクロ",
+  perfectLabel: "ぴったり同時",
+  streakLabel: "最高連続",
+  early: (n) => `${n}さんは少し早めにタップするタイプ`,
+  late: (n) => `${n}さんは少し遅めにタップするタイプ`,
+  onBeat: (n) => `${n}さんはリズムぴったり`,
+  again: "もう一度",
+  nextTrack: (t) => `${t}に挑戦`,
+  share: "結果をシェア",
+  shareText: (p, l) => `${l}！GameLakeのラブテスターで${p}%でした。超えられるかな？`,
+  copied: "コピーしました！",
+  readyTitle: "ふたりとも「準備OK」を押してね",
+  readyBody: "それぞれ自分のスマホをタップします。マシンがふたり同時にカウントします。",
+  readyBtn: "準備OK",
+  waitReady: (n) => `${n}さんの準備を待っています…`,
+  waitTaps: (n) => `${n}さんのタップを待っています…`,
+  key: (k) => `キー${k}`,
+  hopsStart: "パッドに親指をのせてね。準備ができたらスタート！",
+  hopsPlay: "ふたりでリズムを感じよう…",
+  hopsPartner: "ぼくがパートナーになるよ。タイミングは笑わないでね！",
+};
+
 const nl: LtStrings = {
   marquee: "LOVE TESTER",
   same: "Op één telefoon",
@@ -533,5 +582,5 @@ const pl: LtStrings = {
   hopsPartner: "Będę twoim partnerem. Nie śmiej się z mojego rytmu!",
 };
 
-const ALL: Record<Locale, LtStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv };
+const ALL: Record<Locale, LtStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
 export const ltStrings = (l: Locale) => ALL[l] ?? en;

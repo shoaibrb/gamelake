@@ -66,4 +66,10 @@ export const nyThemes: Record<Locale, Theme[]> = {
     { id: "wishes", name: "Nystart", words: ["MÅL", "HOPP", "ÖNSKAN", "NYTT", "START", "PLANER", "DRÖMMAR", "LYCKA", "FRAMTID", "FÖRÄNDRING", "VANOR", "DAGBOK", "KALENDER", "LÖFTE"] },
     { id: "food", name: "Festmat", words: ["SNACKS", "PUNSCH", "TÅRTA", "DRUVOR", "OST", "PIZZA", "NACHOS", "CHIPS", "POPCORN", "CUPCAKE", "FONDUE", "PRETZELS", "MOCKTAIL", "TRYFFEL"] },
   ],
+  ja: [
+    { id: "nye", name: "大みそか", words: ["カウントダウン", "ジョヤノカネ", "オオミソカ", "パーティー", "カンパイ", "クラッカー", "フウセン", "トケイ", "トシコシソバ", "ガンタン", "ハツモウデ", "オセチ", "ゼロジ", "ダンス"] },
+    { id: "fireworks", name: "花火", words: ["ハナビ", "ヒバナ", "ロケット", "ハレツ", "ドーン", "キラキラ", "ケムリ", "ヒカリ", "スターマイン", "センコウハナビ", "ヨゾラ", "ナツマツリ", "ヒノコ", "シダレヤナギ"] },
+    { id: "wishes", name: "新しい始まり", words: ["モクヒョウ", "ネガイ", "キボウ", "カキゾメ", "ミライ", "ケッシン", "ヨテイ", "チョウセン", "スタート", "ニッキ", "カレンダー", "ヤクソク", "ハツヒノデ", "シュウカン"] },
+    { id: "food", name: "パーティーごはん", words: ["オードブル", "フライドポテト", "ポップコーン", "ナチョス", "チーズ", "カナッペ", "ケーキ", "ジュース", "ブドウ", "オセチ", "オモチ", "ローストチキン", "サンドイッチ", "スナック"] },
+  ],
 };

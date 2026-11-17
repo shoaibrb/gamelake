@@ -10,10 +10,11 @@ import pt from "../../../src/games/wordladder/words/pt4.json";
 import tr from "../../../src/games/wordladder/words/tr4.json";
 import nl from "../../../src/games/wordladder/words/nl4.json";
 import sv from "../../../src/games/wordladder/words/sv4.json";
+import ja from "../../../src/games/wordladder/words/ja4.json";
 import type { RacePlugin } from "./types";
 
 /** Races use the Medium (4-letter) ladders and words. */
-const DATA: Record<Locale, unknown> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+const DATA: Record<Locale, unknown> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
 const dicts = new Map<Locale, Dict>();
 const dictOf = (l: Locale) => {
   let d = dicts.get(l);

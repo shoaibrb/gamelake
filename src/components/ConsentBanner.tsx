@@ -88,6 +88,14 @@ const TEXT: Record<Locale, { title: string; body: string; accept: string; declin
     more: "Integritetspolicy",
     settings: "Cookie-inställningar",
   },
+  ja: {
+    title: "Cookieについて",
+    body: "どのゲームが人気かを知るため、分析用Cookieを使っています。使うかどうかは、あなたが決められます。",
+    accept: "同意する",
+    decline: "同意しない",
+    more: "プライバシーポリシー",
+    settings: "Cookie設定",
+  },
 };
 
 /** The footer link that reopens the choice. */

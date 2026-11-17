@@ -274,6 +274,37 @@ const it: RewardsStrings = {
   later: "Dopo",
 };
 
+const ja: RewardsStrings = {
+  title: "ごほうび",
+  open: "ごほうびを見る",
+  sub: "レベルアップとバッジ獲得で解放されます。",
+  tabs: { avatar: "アバター", back: "カードの裏柄", ball: "ゴルフボール", frame: "フレーム", title: "称号", table: "ビリヤード台" },
+  kindNote: { avatar: "ランキングやオンラインの対戦テーブルで表示されます", back: "トランプゲームで使われます", ball: "ミニゴルフ（ひとり・オンライン）で使われます", frame: "ランキングの名前のまわりに表示されます", title: "名前の下に表示されます", table: "ビリヤードで使うテーブルです" },
+  on: "ON",
+  use: "使う",
+  level: (n) => `レベル${n}`,
+  earn: (b) => `バッジ：${b}`,
+  toLevel: (need, n) => `レベル${n}まであと${need} XP`,
+  newUnlock: "新しいごほうび",
+  useNow: "今すぐ使う",
+  equipped: "使用中",
+  next: (name, n) => `次のごほうび：${name}（レベル${n}）`,
+  lastWeek: "先週1位",
+  noTitle: "称号なし",
+  names: {
+    walnut: "ウォルナット＆ブラス", tournament: "トーナメントブラック", navy: "ネイビー＆ゴールド",
+    cane: "キャンディケーン", flurry: "粉雪", ginger: "ジンジャー", "holiday-hero": "ホリデーヒーロー",
+    letter: "レター", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
+    classic: "クラシック", felt: "フェルトグリーン", ruby: "ルビークレスト", vinyl: "ビニール", starry: "星月夜", prism: "プリズム",
+    white: "クラシックホワイト", sunny: "サニー", candy: "キャンディ", mint: "ミント", neon: "ネオン", galaxy: "ギャラクシー",
+    none: "フレームなし", leaf: "リーフ", rose: "ローズ", ember: "エンバー", sky: "スカイ", violet: "バイオレット", aurora: "オーロラ",
+  },
+  tiers: { c: "コモン", r: "レア", e: "エピック", l: "レジェンド" },
+  seenAs: "ほかの人にはこう見えます",
+  unlockedAt: (n) => `レベル${n}で解放`,
+  later: "あとで",
+};
+
 const nl: RewardsStrings = {
   title: "Beloningen",
   open: "Bekijk alle beloningen",
@@ -336,7 +367,7 @@ const sv: RewardsStrings = {
   later: "Senare",
 };
 
-export const rewardsStrings: Record<Locale, RewardsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+export const rewardsStrings: Record<Locale, RewardsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
 
 /** The display name of a reward: titles use the badge names (passed in), the rest come from `names`. */
 export function rewardName(s: RewardsStrings, kind: RewardKind, id: string, badges: Record<string, [string, string]>): string {

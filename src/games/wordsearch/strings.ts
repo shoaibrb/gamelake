@@ -257,6 +257,29 @@ const own: Record<Locale, Own> = {
       lost: ["Vi tar ett till.", "Igen?"],
     },
   },
+  ja: {
+    won: "全部見つけた！",
+    help: "ことばをなぞって丸をつけるか、最初と最後の文字をタップしてください。「むずかしい」では、ことばがどの方向にも並びます。",
+    dailyDone: "今日のことば探しはクリアです。新しい問題は0時に更新されます。",
+    next: "次のパズル",
+    words: "ことば",
+    found: (n, of) => `${of}個中${n}個発見`,
+    theme: "テーマ",
+    hintSay: "ここに注目！ことばがここから始まりますよ。",
+    shareText: (n, th, time, score, streak) => `GameLake ことば探し デイリー #${n}：${th}\n⏱ ${time} · ⭐ ${score}点 · 🔥 ${streak}日連続\ngamelake.com/games/kotoba-sagashi/`,
+    race: {
+      intro: "同じ盤面、同じことばで対戦です。先に全部見つけた人の勝ち！",
+      help: "ことばをなぞるか、最初と最後の文字をタップしてください。見つけたことばはテーブルで確認され、先に全部見つけた人が勝ちです。",
+    },
+    hop: {
+      idle: ["ことばがアシの間にかくれているよ。見つけてね！", "むむ、どこかな…"],
+      think: ["長いことばから探してみよう。", "「ズ」や「ヌ」みたいな珍しい文字に注目！"],
+      nervous: ["うーん、それじゃないみたい。", "おしい！"],
+      happy: ["見つけた！", "するどい目！", "また一つゲット！"],
+      win: ["全部見つけた！池のチャンピオンだね！", "鷹の目…いや、カメの目だね！"],
+      lost: ["別のでやってみよう。", "もう一回？"],
+    },
+  },
 };
 
 export const wsStrings: Record<Locale, WsStrings> = Object.fromEntries(
@@ -373,6 +396,17 @@ export const wsTeach: Record<Locale, (l: Lesson) => string> = {
       case "rare": return `Leta efter ${l.word}. Spana inte efter första bokstaven, utan efter ${l.letter}, ordets ovanligaste bokstav, som finns ${n}. Kolla alla 8 riktningar runt ${each} ${l.letter}. Ringen markerar var ${l.word} börjar, med ${l.first}.`;
       case "double": return `Leta efter ${l.word}. Titta efter dubbla ${l.letter}${l.letter}: två likadana bokstäver bredvid varandra sticker ut i ett rutnät. Kolla sedan alla 8 riktningar. Ringen markerar första bokstaven, ${l.first}.`;
       case "dir": return `Gömmer det sig fortfarande? ${l.word} går ${fam} från den inringade bokstaven ${l.first}. Titta bara åt det hållet och följ ordet bokstav för bokstav!`;
+    }
+  },
+  ja: (l) => {
+    const n = l.count === 1 ? "1個だけ" : `${l.count}個だけ`;
+    const fam = { across: "横方向", down: "縦方向（上か下）", diagonal: "斜め方向" }[l.family];
+    const each = l.count === 1 ? "その" : "それぞれの";
+    switch (l.kind) {
+      case "first": return `${l.word}を探しましょう。最初の文字は「${l.first}」で、グリッドの中に「${l.first}」は${n}あります。${each}「${l.first}」のまわりを8方向すべて調べてみましょう。始まりの位置に丸をつけておきました！`;
+      case "rare": return `${l.word}を探しましょう。最初の文字ではなく、いちばん数の少ない文字「${l.letter}」を探します。この文字は${n}あります。${each}「${l.letter}」のまわりを8方向すべて調べてみましょう。丸は${l.word}の始まり「${l.first}」の位置です。`;
+      case "double": return `${l.word}を探しましょう。同じ文字が並ぶ「${l.letter}${l.letter}」に注目です。グリッドの中では目立ちます。見つけたら8方向を調べましょう。丸は最初の文字「${l.first}」の位置です。`;
+      case "dir": return `まだ見つかりませんか？${l.word}は丸をつけた「${l.first}」から${fam}にのびています。その向きだけを、一文字ずつたどってみましょう！`;
     }
   },
 };

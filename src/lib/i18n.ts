@@ -1,4 +1,4 @@
-export const locales = ["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv"] as const;
+export const locales = ["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -16,6 +16,7 @@ export const localeNames: Record<Locale, string> = {
   it: "Italiano",
   nl: "Nederlands",
   sv: "Svenska",
+  ja: "日本語",
 };
 
 /** BCP-47 tags used for <html lang> and hreflang. */
@@ -30,6 +31,7 @@ export const hreflang: Record<Locale, string> = {
   it: "it",
   nl: "nl",
   sv: "sv",
+  ja: "ja",
 };
 
 export function isLocale(value: string): value is Locale {
@@ -399,6 +401,44 @@ const it: Dictionary = {
   metaDescription: "Gioca gratis su GameLake: solitario, sudoku, campo minato, scacchi, cruciverba e molto altro. Su telefono e computer, nel browser o offline.",
 };
 
+const ja: Dictionary = {
+  tagline: "さあ、湖のほとりで遊ぼう。",
+  heroBody: "パズル、トランプ、言葉遊び、ボードゲームが無料で遊べます。ブラウザでそのまま遊べて、お気に入りはダウンロードしてオフラインでも楽しめます。",
+  searchPlaceholder: "ゲームと攻略ガイドを検索",
+  searchLabel: "ゲームと攻略ガイドを検索",
+  search: { games: "ゲーム", guides: "攻略ガイド", noGames: "ゲームが見つかりません", daily: "デイリー" },
+  nav: { new: "新着", daily: "デイリー", board: "ボードゲーム", myGames: "マイゲーム", together: "いっしょに" },
+  getApp: "アプリを入手",
+  dailyBadge: "今日のパズル",
+  dailyTitle: "毎日、新しいクロスワード。さっそく挑戦！",
+  dailyBody: "無料のデイリークロスワードとナンプレ。答えをバラさずにタイムをシェアできます。",
+  dailyCta: "今日のパズルを遊ぶ",
+  categories: "カテゴリ",
+  trending: "今話題のゲーム",
+  firstBatch: "GameLakeオリジナル",
+  featured: "注目",
+  seeAll: "すべて見る",
+  playNow: "今すぐ遊ぶ",
+  comingSoon: "近日公開",
+  original: "オリジナル",
+  comingSoonBody: "このゲームは制作中です。ダウンロード不要で、スマホでもパソコンでもスムーズに遊べるようになります。",
+  howToPlay: "遊び方",
+  backToGames: "ゲーム一覧へ戻る",
+  footer: { about: "GameLakeについて", developers: "開発者向け", privacy: "プライバシー", terms: "利用規約", contact: "お問い合わせ", operated: "運営：Escenders", cats: { board: "ボードゲーム", cards: "トランプゲーム", puzzle: "パズルゲーム", word: "言葉遊びゲーム", arcade: "アーケード", couples: "カップル向けゲーム" }, popular: "人気" },
+  tabs: { home: "ホーム", browse: "探す", daily: "デイリー", myGames: "マイゲーム", leaderboard: "ランキング", me: "マイページ", together: "いっしょに" },
+  install: {
+    title: "GameLakeをホーム画面に追加。",
+    body: "アプリのように開けます。ストアは不要です。",
+    button: "追加",
+    iosTitle: "GameLakeをインストール",
+    iosSteps: ["Safariの共有ボタンをタップ", "「ホーム画面に追加」を選択", "「追加」をタップすると、GameLakeがホーム画面に追加されます"],
+    close: "完了",
+    installed: "インストール済み",
+  },
+  metaTitle: "GameLake：無料オンラインゲームをどこでも",
+  metaDescription: "GameLakeでクロスワード、ナンプレ、マインスイーパー、チェスなど無料のブラウザゲームが遊べます。スマホでもパソコンでも、ブラウザでもオフラインでも。",
+};
+
 const nl: Dictionary = {
   tagline: "Kom spelen aan het meer.",
   heroBody: "Gratis puzzels, kaart-, woord- en bordspellen. Speel in je browser, of download je favorieten om offline te spelen.",
@@ -475,7 +515,7 @@ const sv: Dictionary = {
   metaDescription: "Spela gratis webbläsarspel på GameLake: korsord, sudoku, minröj, schack och mer. Spela på mobil eller dator, i webbläsaren eller offline.",
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+export const dictionaries: Record<Locale, Dictionary> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];

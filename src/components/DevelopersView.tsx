@@ -42,6 +42,7 @@ const PICK: Record<Locale, { placeholder: string; all: string; empty: string; co
   pl: { placeholder: "Znajdź grę do osadzenia", all: "Wszystkie", empty: "Nie znaleziono gier", count: { one: "1 gra", many: "Gry: {n}" }, more: { all: "Pokaż wszystkie gry ({n})", less: "Pokaż mniej" } },
   nl: { placeholder: "Zoek een spel om in te sluiten", all: "Alle", empty: "Geen spellen gevonden", count: { one: "1 spel", many: "{n} spellen" }, more: { all: "Toon alle {n} spellen", less: "Toon minder" } },
   sv: { placeholder: "Hitta ett spel att bädda in", all: "Alla", empty: "Inga spel hittades", count: { one: "1 spel", many: "{n} spel" }, more: { all: "Visa alla {n} spel", less: "Visa färre" } },
+  ja: { placeholder: "埋め込むゲームを探す", all: "すべて", empty: "ゲームが見つかりません", count: { one: "1ゲーム", many: "${n}ゲーム" }, more: { all: "全{n}ゲームを表示", less: "表示を減らす" } },
 };
 
 /** "For developers": embed our games, and send us yours. */

@@ -171,6 +171,21 @@ const holiday2026: Per = {
     toGo: (n) => `${n} kvar`,
     name: "Jul 2026",
   },
+  ja: {
+    kicker: "ホリデーイベント",
+    title: (n) => `12月に${n}日遊ぼう`,
+    soFar: (n) => (n === 1 ? "どのデイリーでもカウントされます。これまで${n}日。".replace("${n}", "1") : `どのデイリーでもカウントされます。これまで${n}日。`),
+    endsIn: (d) => (d <= 1 ? "最終日！" : `あと${d}日で終了`),
+    cta: "今日のデイリーを遊ぶ",
+    doneToday: "今日はカウント済み ✓",
+    rewards: "ごほうび",
+    tab: "ホリデー",
+    note: "2026年12月限定。獲得したものはずっとあなたのものです。",
+    limited: "期間限定",
+    days: (n) => `${n}日`,
+    toGo: (n) => `あと${n}日`,
+    name: "ホリデー2026",
+  },
 };
 
 export const eventStrings: Record<string, Per> = { holiday2026 };

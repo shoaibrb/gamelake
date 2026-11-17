@@ -22,7 +22,7 @@ if (!src) throw new Error("usage: node scripts/mapquiz/packs.mjs <ne_10m_admin_1
 const adm = JSON.parse(fs.readFileSync(src, "utf8")).features;
 const topo = require("world-atlas/countries-50m.json");
 const world = feature(topo, topo.objects.countries).features;
-const L = ["en", "es", "pt", "tr", "fr", "de", "it", "pl", "nl", "sv"];
+const L = ["en", "es", "pt", "tr", "fr", "de", "it", "pl", "nl", "sv", "ja"];
 const ONLY = process.argv.slice(3);
 const ovFile = path.join(root, "scripts/mapquiz/pack-names.json");
 const OVERRIDES = fs.existsSync(ovFile) ? JSON.parse(fs.readFileSync(ovFile, "utf8")) : {};
@@ -72,6 +72,8 @@ const PACKS = {
   "fr-departments": { cc: "FR", skip: ["FR-GF", "FR-RE", "FR-GP", "FR-MQ", "FR-YT"], view: [-5.2, 41.2, 9.8, 51.2] },
   "nl-provinces": { cc: "NL", skip: ["NL-BQ1", "NL-BQ2", "NL-BQ3"], view: [3.2, 50.7, 7.3, 53.6] },
   "se-counties": { cc: "SE", view: [5.5, 55, 29.5, 69.3] },
+  // Okinawa sits far to the south-west: drawn in a box at the bottom right over the Pacific, at the same scale (like Spain's Canaries)
+  "jp-prefectures": { cc: "JP", inset: ["JP-47"], insetCorner: "br", view: [129.3, 30.9, 146, 45.6] },
 };
 
 function thin(d, min, tiny) {
@@ -116,10 +118,15 @@ for (const [id, pk] of Object.entries(PACKS)) {
       const names = {};
       for (const l of L) names[l] = clean(p[`name_${l}`] || p.name_en || local, l);
       // the country's own language uses the local, official name
-      const own = { ES: "es", TR: "tr", DE: "de", PL: "pl", IT: "it", BR: "pt", FR: "fr", US: "en", NL: "nl", SE: "sv" }[pk.cc];
+      const own = { ES: "es", TR: "tr", DE: "de", PL: "pl", IT: "it", BR: "pt", FR: "fr", US: "en", NL: "nl", SE: "sv", JP: "ja" }[pk.cc];
       if (own === "pl" || own === "tr") names[own] = clean(p[`name_${own}`] || local, own);
       // Swedish counties: "Norrbottens län" -> Norrbotten, "Örebro län" -> Örebro (the local name drops the dots)
       else if (own === "sv") names[own] = (p.name_sv || local).replace(/s? län$/, "");
+      // Japan: the official names with 都/道/府/県 (東京都, 北海道, 大阪府, 青森県); other languages drop "Prefecture"
+      else if (own === "ja") {
+        names.ja = p.name_ja;
+        for (const l of L) if (l !== "ja") names[l] = names[l].replace(/^(Prefectura de |Prefeitura de |Préfecture de |Préfecture d'|Prefettura di |Prefektura |Provincia de |Präfektur )/i, "").replace(/( Prefecture| Prefektörlüğü| ili| prefectuur| prefektur| Präfektur| prefecture)$/i, "").trim();
+      }
       else if (own !== "en") names[own] = clean(local, own);
       // hand-checked names (scripts/mapquiz/pack-names.json): { code: { locale: name } }
       Object.assign(names, OVERRIDES[p.iso_3166_2.toLowerCase()] ?? {});
@@ -153,7 +160,9 @@ for (const [id, pk] of Object.entries(PACKS)) {
     const can = places.filter((x) => pk.inset.includes(x.code.toUpperCase()));
     const ip = geoMercator().rotate([-((pk.view[0] + pk.view[2]) / 2), 0]).scale(proj.scale());
     const b = geoPath(ip).bounds({ type: "FeatureCollection", features: can.map((x) => x.f) });
-    ip.translate([ip.translate()[0] - b[0][0] + 30, ip.translate()[1] - b[1][1] + h - 30]);
+    // Japan: the box sits at the bottom right over the Pacific (Okinawa itself lands in its left half, clear of the zoom buttons)
+    if (pk.insetCorner === "br") ip.translate([ip.translate()[0] - b[1][0] + W - 30, ip.translate()[1] - b[1][1] + h - 30]);
+    else ip.translate([ip.translate()[0] - b[0][0] + 30, ip.translate()[1] - b[1][1] + h - 30]);
     insetPath = geoPath(ip);
     for (const x of can) x.inset = true;
   }

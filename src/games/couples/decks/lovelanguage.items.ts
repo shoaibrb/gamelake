@@ -15,6 +15,7 @@ export const ITEMS: Item[] = [
       pl: ["Co jest najprzyjemniejsze na koniec zwykłego dnia?", "Godzina tylko dla nas, bez telefonów", "Prezent „myślę o tobie”", "Obowiązek zdjęty z mojej listy", "Długi uścisk w drzwiach"],
       nl: ["Wat voelt het fijnst aan het eind van een gewone dag?", "Een uur samen, zonder telefoons", "Een cadeautje van “ik dacht aan je”", "Een klus van mijn lijst afgehaald", "Een lange knuffel bij de deur"],
       sv: ["Vad känns bäst i slutet av en vanlig dag?", "En timme bara vi två, utan mobiler", "En ”tänker på dig”-present", "En syssla struken från min lista", "En lång kram i dörren"],
+      ja: ["一日の終わり、いちばんうれしいのは？", "スマホなしのふたりだけの時間", "「あなたを想って」のプレゼント", "やることをひとつ代わってくれる", "玄関での長いハグ"],
     },
   },
   {
@@ -30,6 +31,7 @@ export const ITEMS: Item[] = [
       pl: ["Co we wtorek najmocniej daje ci poczuć, że ktoś cię kocha?", "Moja ulubiona przekąska w domu", "Obiad zrobiony bez proszenia", "Dłoń na plecach w przelocie", "Wiadomość pełna dumy ze mnie"],
       nl: ["Welk klein gebaar laat je op een dinsdag het meest geliefd voelen?", "Mijn favoriete snack in huis", "Het eten staat klaar, zonder vragen", "Een hand op mijn rug in het voorbijgaan", "Een appje met “ik ben trots op je”"],
       sv: ["Vad får dig att känna dig mest älskad en vanlig tisdag?", "Min favoritsnack hemma", "Middag lagad utan att jag behöver be", "En hand på ryggen när vi går förbi varandra", "Ett sms där de säger att de är stolta över mig"],
+      ja: ["火曜日のなんでもない日、愛を感じる小さなことは？", "家に好きなお菓子がある", "頼まなくても夕食ができている", "すれ違いざまに背中にそっと手", "「誇りに思ってるよ」のメッセージ"],
     },
   },
   {
@@ -45,6 +47,7 @@ export const ITEMS: Item[] = [
       pl: ["Co dobrze zaczyna twój poranek?", "Śniadanie gotowe, gdy się budzę", "Przytulanie przed wstaniem", "Słodki liścik lub wiadomość", "Kawa razem, bez pośpiechu"],
       nl: ["Wat laat jouw ochtend goed beginnen?", "Ontbijt klaar als ik wakker word", "Samen knuffelen voor we opstaan", "Een lief briefje of berichtje", "Samen koffie, zonder haast"],
       sv: ["Vad ger dig en bra start på morgonen?", "Frukost klar när jag vaknar", "Gosa en stund innan vi går upp", "En söt lapp eller ett meddelande", "Kaffe tillsammans, utan stress"],
+      ja: ["朝のはじまりにうれしいのは？", "起きたら朝ごはんができている", "起きる前にぎゅっとくっつく", "うれしい置き手紙やメッセージ", "あわてずにいっしょにコーヒー"],
     },
   },
   {
@@ -60,6 +63,7 @@ export const ITEMS: Item[] = [
       pl: ["Co byłoby dla ciebie najlepsze w leniwy weekend?", "Przytulanie na kanapie", "Usłyszeć, co ktoś we mnie kocha", "Cały spokojny dzień razem", "Mały słodki upominek"],
       nl: ["Waar geniet je op een luie zondag het meest van?", "Knuffelen op de bank", "Horen wat ze fijn aan me vinden", "Een hele rustige dag samen", "Een kleine verrassing"],
       sv: ["Vad skulle du helst vilja en lat helg?", "Mysa i soffan", "Få höra vad de älskar hos mig", "En hel långsam dag tillsammans", "En liten överraskning att unna mig"],
+      ja: ["のんびりした週末、いちばん楽しみたいのは？", "ソファでぎゅっとくっつく", "私の好きなところを聞く", "ゆっくりした一日をいっしょに", "ちょっとしたサプライズのおやつ"],
     },
   },
   {
@@ -75,6 +79,7 @@ export const ITEMS: Item[] = [
       pl: ["Co zrobiłoby ci wieczór?", "Naczynia już pozmywane", "Jeden kwiatek, tak po prostu", "Spacer tylko we dwoje", "Komplement z zaskoczenia"],
       nl: ["Wat maakt jouw avond goed?", "De afwas is al gedaan", "Zomaar één bloem", "Een wandeling met z’n tweeën", "Een compliment uit het niets"],
       sv: ["Vad skulle göra din kväll?", "Disken redan avklarad", "En enda blomma, bara så", "En promenad, bara vi två", "En komplimang ur det blå"],
+      ja: ["夜がぐっと素敵になるのは？", "洗い物がもう終わっている", "理由なしの一輪の花", "ふたりだけのお散歩", "突然のほめ言葉"],
     },
   },
   {
@@ -90,6 +95,7 @@ export const ITEMS: Item[] = [
       pl: ["Gdy wchodzisz do domu, liczysz na...", "Pełną uwagę", "Całusa i uścisk", "Zrobioną już robotę", "Mały smakołyk czekający na mnie"],
       nl: ["Als je binnenkomt, hoop je op...", "Hun onverdeelde aandacht", "Een kus en een knuffel", "Een klus die al gedaan is", "Een klein cadeautje dat op me wacht"],
       sv: ["När du kommer hem hoppas du på...", "Deras fulla uppmärksamhet", "En kyss och en kram", "Ett jobb som redan är gjort", "Något gott som väntar på mig"],
+      ja: ["帰宅したとき、期待するのは……", "しっかり向き合ってくれること", "キスとぎゅっとハグ", "用事がもう片づいていること", "ちょっとしたごほうび"],
     },
   },
   {
@@ -105,6 +111,7 @@ export const ITEMS: Item[] = [
       pl: ["Który gest najlepiej mówi: „widzę cię”?", "Prezent, który pokazuje, że ktoś słuchał", "„Dziękuję za wszystko, co robisz”", "Trzymanie mnie za rękę na spacerze", "Naprawa tego, co odkładam"],
       nl: ["Welk gebaar zegt het beste “ik zie je”?", "Een cadeau waaruit blijkt dat ze luisterden", "“Bedankt voor alles wat je doet”", "Hand in hand wandelen", "Iets oplossen wat ik uitstelde"],
       sv: ["Vilken gest säger ”jag ser dig” bäst?", "En present som visar att de lyssnat", "”Tack för allt du gör”", "Att hålla min hand när vi går", "Att fixa det jag skjutit upp"],
+      ja: ["「ちゃんと見てるよ」がいちばん伝わるのは？", "話を覚えてくれていたプレゼント", "「いつもありがとう」の言葉", "歩きながら手をつなぐ", "後回しにしていたことを直してくれる"],
     },
   },
   {
@@ -120,6 +127,7 @@ export const ITEMS: Item[] = [
       pl: ["Co sprawia, że zwykła kolacja jest wyjątkowa?", "Ugotowanie mojego ulubionego dania", "Powolne jedzenie, bez ekranów", "Toast za nas", "Stykające się kolana przy stole"],
       nl: ["Wat maakt een gewoon avondeten bijzonder?", "Mijn favoriete maaltijd koken", "Rustig eten, zonder schermen", "Een toost op ons", "Knieën die elkaar raken aan tafel"],
       sv: ["Vad gör en vanlig middag speciell?", "Att de lagar min favoriträtt", "Att äta långsamt, utan skärmar", "En skål för oss", "Knän som nuddar varandra vid middagen"],
+      ja: ["いつもの夕食が特別になるのは？", "好物を作ってくれる", "画面を見ずにゆっくり食べる", "ふたりに乾杯", "食卓で膝が触れ合う"],
     },
   },
   {
@@ -135,6 +143,7 @@ export const ITEMS: Item[] = [
       pl: ["Nagle, bez powodu, ucieszyłoby cię...", "Nagranie głosowe „kocham cię”", "„Masz plany na wieczór? Wyjdźmy gdzieś”", "Malutki prezent bez okazji", "Niespodziewany uścisk od tyłu"],
       nl: ["Zomaar tussendoor zou je graag...", "Een spraakbericht met “ik hou van je”", "“Vrij vanavond? Laten we uitgaan”", "Een klein cadeautje zonder reden", "Een verrassingsknuffel van achteren"],
       sv: ["Helt oväntat skulle du älska...", "Ett röstmeddelande med ”älskar dig”", "”Är du ledig ikväll? Vi går ut”", "En liten present utan anledning", "En överraskningskram bakifrån"],
+      ja: ["突然もらってうれしいのは……", "「大好き」のボイスメッセージ", "「今夜あいてる？出かけよう」", "理由のない小さなプレゼント", "後ろからのサプライズハグ"],
     },
   },
   {
@@ -150,6 +159,7 @@ export const ITEMS: Item[] = [
       pl: ["Co liczy się najbardziej w drobnych chwilach?", "Nicnierobienie, tuż obok siebie", "Coś małego i przemyślanego", "Załatwienie sprawy za mnie", "Słowa „cieszę się, że to ty”"],
       nl: ["Wat telt het meest in de kleine momenten?", "Samen niks doen, naast elkaar", "Iets kleins en attents", "Een boodschap voor me doen", "Horen: “ik ben blij dat jij het bent”"],
       sv: ["Vad betyder mest i de små stunderna?", "Att inte göra något, sida vid sida", "Något litet och omtänksamt", "Att ordna ett ärende åt mig", "Att höra ”jag är glad att det är du”"],
+      ja: ["ささやかな時間で大切なのは？", "並んで何もしない", "心のこもった小さな贈り物", "私の代わりに用事をすませる", "「あなたでよかった」の一言"],
     },
   },
   {
@@ -165,6 +175,7 @@ export const ITEMS: Item[] = [
       pl: ["Co zrobiłoby ci cały tydzień?", "Tydzień, w którym druga osoba bierze część obowiązków", "Więcej przytulania niż zwykle", "Randka zaplanowana przez drugą osobę", "Książka lub przysmak wybrane dla mnie"],
       nl: ["Wat zou jouw week maken?", "Een week waarin ze volop meehelpen", "Meer knuffels dan normaal", "Een date die zij hebben gepland", "Een boek of traktatie die ze voor mij kozen"],
       sv: ["Vilket skulle göra din vecka?", "En vecka där de hjälper till", "Fler kramar än vanligt", "En dejt som de har planerat", "En bok eller något gott som de valt åt mig"],
+      ja: ["一週間が最高になるのは？", "一週間ずっと手伝ってくれる", "いつもよりたくさんくっつく", "計画してくれたデート", "私のために選んだ本やおやつ"],
     },
   },
   {
@@ -180,6 +191,7 @@ export const ITEMS: Item[] = [
       pl: ["Jak najbardziej lubisz, gdy ci dziękują?", "Duży, ciepły uścisk", "Szczery list z podziękowaniem", "Mały, ładnie zapakowany prezent", "Przysługa w zamian"],
       nl: ["Hoe word je het liefst bedankt?", "Een dikke, warme knuffel", "Een gemeend bedankbriefje", "Een klein cadeau, mooi ingepakt", "Een wederdienst"],
       sv: ["Hur vill du helst bli tackad?", "En stor varm kram", "Ett hjärtligt tackkort", "En liten present, fint inslagen", "En gentjänst"],
+      ja: ["お礼はどんなふうに伝えられたい？", "ぎゅっと温かいハグ", "心のこもったお礼の手紙", "きれいに包んだ小さなプレゼント", "同じように助けてくれる"],
     },
   },
   {
@@ -195,6 +207,7 @@ export const ITEMS: Item[] = [
       pl: ["Jaki jest najlepszy sposób na powiedzenie dobranoc?", "Zasypianie w objęciach", "Zamknięcie wszystkiego na noc za mnie", "Rozmowa w ciemności przez chwilę", "Powiedzenie, co dziś najbardziej się podobało"],
       nl: ["Wat is de fijnste manier om welterusten te zeggen?", "Opgekruld in slaap vallen", "Alles op slot doen zodat ik het niet hoef te doen", "Nog even praten in het donker", "Vertellen wat ze vandaag fijn aan me vonden"],
       sv: ["Vad är bästa sättet att säga godnatt?", "Att somna hoprullade", "Att de låser dörren så att jag slipper", "Att prata en stund i mörkret", "Att de berättar vad de älskade i dag"],
+      ja: ["おやすみの伝え方でいちばんいいのは？", "寄り添って眠る", "戸締まりをしてくれる", "暗がりでしばらくおしゃべり", "今日よかったところを伝えてくれる"],
     },
   },
   {
@@ -210,6 +223,7 @@ export const ITEMS: Item[] = [
       pl: ["Co sprawia, że czujesz największą bliskość z partnerem?", "Słowa, które pokazują, że mnie widać", "Mocne przytulanie", "Prezent, który do mnie pasuje", "Czas razem bez rozpraszaczy"],
       nl: ["Waardoor voel je je het dichtst bij je partner?", "Woorden waardoor ik me gezien voel", "Elkaar stevig vasthouden", "Een cadeau dat bij me past", "Onverdeelde tijd samen"],
       sv: ["Vad får dig att känna dig närmast din partner?", "Ord som får mig att känna mig sedd", "Att hålla om varandra", "En present som passar mig", "Ostörd tid tillsammans"],
+      ja: ["パートナーを近くに感じるのは？", "認めてもらえたと感じる言葉", "ぎゅっと抱き合う", "自分にぴったりの贈り物", "ふたりきりの時間"],
     },
   },
   {
@@ -225,6 +239,7 @@ export const ITEMS: Item[] = [
       pl: ["Co w spokojną niedzielę jest wyrazem miłości?", "Leniwy dzień bez planów", "Słodka wiadomość schowana gdzieś", "Czysta pościel i posprzątany dom", "Rogalik z mojej piekarni"],
       nl: ["Wat voelt liefdevol op een rustige zondag?", "Een rustige dag zonder plannen", "Een lief berichtje dat ik tegenkom", "Schone lakens en een opgeruimd huis", "Een gebakje van mijn favoriete bakker"],
       sv: ["Vad känns kärleksfullt en lugn söndag?", "En långsam dag utan planer", "Ett sött meddelande på ett oväntat ställe", "Rena lakan och ett städat hem", "Ett bakverk från mitt favoritbageri"],
+      ja: ["静かな日曜日、愛を感じるのは？", "予定のないゆっくりした一日", "そっと忍ばせたメッセージ", "清潔なシーツと片づいた家", "行きつけのパン屋さんのパン"],
     },
   },
   {
@@ -240,6 +255,7 @@ export const ITEMS: Item[] = [
       pl: ["Co pomogłoby najbardziej po naprawdę ciężkim dniu?", "Wszystko zdjęte z mojej głowy", "Mały pocieszający smakołyk", "Ktoś, kto po prostu przy mnie siedzi", "Długi, cichy uścisk"],
       nl: ["Wat zou na een echt zware dag het meest helpen?", "Alles van mijn bord", "Een kleine troostsnack", "Iemand die gewoon bij me zit", "Een lange, stille knuffel"],
       sv: ["Vad hjälper mest efter en riktigt jobbig dag?", "Att allt tas bort från mina axlar", "Något gott som tröst", "Att någon bara sitter bredvid mig", "En lång, tyst kram"],
+      ja: ["本当につらい一日のあと、いちばん助かるのは？", "全部代わりにやってくれる", "ちょっとした癒やしのおやつ", "ただそばにいてくれる", "長くて静かなハグ"],
     },
   },
   {
@@ -255,6 +271,7 @@ export const ITEMS: Item[] = [
       pl: ["Co pomaga, gdy stres cię przytłacza?", "„Wierzę w ciebie”", "Moja przekąska pocieszycielka z dostawą", "Ogarnięty obiad i reszta", "Dłoń na moim ramieniu"],
       nl: ["Wat helpt als je stress hebt?", "“Ik geloof in je”", "Mijn troostsnack, bezorgd", "Het avondeten en de rest regelen", "Een hand op mijn schouder"],
       sv: ["Vad hjälper när du är stressad?", "”Jag tror på dig”", "Mitt tröstgodis, levererat", "Att de fixar middagen och resten", "En hand på axeln"],
+      ja: ["ストレスがたまっているとき、助けになるのは？", "「あなたならできる」", "好きな癒やしのお菓子を届けてくれる", "夕食もほかのことも引き受けてくれる", "肩にそっと手を置く"],
     },
   },
   {
@@ -270,6 +287,7 @@ export const ITEMS: Item[] = [
       pl: ["Nie masz humoru. Co by cię podniosło na duchu?", "Towarzystwo, bez gadania", "Ciepły posiłek zrobiony dla mnie", "Przytulanie, aż minie", "Słowa, które przypominają mi, kim jestem"],
       nl: ["Je voelt je down. Wat zou je opbeuren?", "Gezelschap, zonder te hoeven praten", "Een warme maaltijd voor mij gemaakt", "Vastgehouden worden tot het overgaat", "Woorden die me herinneren wie ik ben"],
       sv: ["Du är nedstämd. Vad skulle pigga upp dig?", "Sällskap, utan att behöva prata", "En varm måltid lagad åt mig", "Att bli hållen tills det går över", "Ord som påminner mig om vem jag är"],
+      ja: ["落ち込んでいるとき、元気が出るのは？", "話さなくてもそばにいてくれる", "作ってくれた温かい食事", "落ち着くまで抱きしめてくれる", "自分らしさを思い出させてくれる言葉"],
     },
   },
   {
@@ -285,6 +303,7 @@ export const ITEMS: Item[] = [
       pl: ["Co by ci pomogło po ciężkim dniu w pracy?", "Mały smakołyk na poprawę humoru", "Przytulanie na kanapie", "Usłyszeć: „to brzmi naprawdę ciężko”", "Długi wieczór na odpoczynek"],
       nl: ["Je had een rotdag op je werk. Je zou willen...", "Een klein cadeautje om me op te vrolijken", "Knuffelen op de bank", "Horen: “dat klinkt zwaar”", "Een lange avond om te ontspannen"],
       sv: ["Du hade en tung dag på jobbet. Du skulle vilja ha...", "Något gott som muntrar upp mig", "Gos i soffan", "Att få höra ”det låter så jobbigt”", "En lång kväll att varva ner"],
+      ja: ["仕事でつらい日、ほしいのは……", "元気が出る小さなごほうび", "ソファでくっつくこと", "「それは大変だったね」の一言", "のんびりできる長い夜"],
     },
   },
   {
@@ -300,6 +319,7 @@ export const ITEMS: Item[] = [
       pl: ["Co pomaga, gdy wszystko cię przytłacza?", "Ogarnięcie mojej listy zadań", "Spokojne „jakoś to rozwiążemy”", "Wolny wieczór specjalnie dla mnie", "Paczka z pocieszającymi drobiazgami"],
       nl: ["Wat helpt als je het allemaal te veel vindt?", "Mijn to-dolijst uitzoeken", "Een rustig “we komen er wel uit”", "Een avond die voor mij is vrijgemaakt", "Een pakketje vol troost"],
       sv: ["Vad hjälper när du känner dig överväldigad?", "Att få ordning på min att göra-lista", "Ett lugnt ”vi löser det”", "En kväll som frigjorts åt mig", "Ett paket med tröstande saker"],
+      ja: ["いっぱいいっぱいのとき、助かるのは？", "やることリストを整理してくれる", "落ち着いた「いっしょに考えよう」", "予定を空けてくれた夜", "癒やしグッズの詰め合わせ"],
     },
   },
   {
@@ -315,6 +335,7 @@ export const ITEMS: Item[] = [
       pl: ["Co najbardziej pokazuje troskę, gdy chorujesz?", "Delikatna dłoń na czole", "Ogarnianie spraw w domu", "Niespodzianka na zdrowie", "Bycie blisko mnie"],
       nl: ["Wat voelt het meest zorgzaam als je ziek bent?", "Een zachte hand op mijn voorhoofd", "Het huishouden draaiende houden", "Een beterschapsverrassing", "Dat ze dicht bij me blijven"],
       sv: ["Vad känns mest omtänksamt när du är sjuk?", "En len hand mot pannan", "Att de sköter allt hemma", "En krya på dig-överraskning", "Att de stannar nära mig"],
+      ja: ["具合が悪いとき、思いやりを感じるのは？", "おでこにそっと手を当てる", "家のことを引き受けてくれる", "お見舞いのサプライズ", "そばにいてくれる"],
     },
   },
   {
@@ -330,6 +351,7 @@ export const ITEMS: Item[] = [
       pl: ["Nie możesz spać z niepokoju. Co by pomogło?", "Kojące słowa w ciemności", "Ramię wokół mnie", "Ciepły napój podany do łóżka", "Przytulne, ciepłe skarpetki"],
       nl: ["Je ligt wakker van de zorgen. Je zou graag...", "Troostende woorden in het donker", "Een arm om me heen", "Een warm drankje dat ze voor me halen", "Lekker warme sokken"],
       sv: ["Du kan inte sova av oro. Du skulle vilja ha...", "Lugnande ord i mörkret", "En arm om mig", "En varm dryck som hämtas åt mig", "Mysiga, varma sockor"],
+      ja: ["心配で眠れない夜、ほしいのは……", "暗がりでかけてくれる優しい言葉", "肩に回してくれる腕", "運んできてくれる温かい飲み物", "あったかい靴下"],
     },
   },
   {
@@ -345,6 +367,7 @@ export const ITEMS: Item[] = [
       pl: ["Po kłótni co najlepiej wszystko naprawia?", "Spokojna rozmowa", "Szczere „przepraszam, kocham cię”", "Przytulenie, zanim padną słowa", "Zrobienie czegoś, żeby to naprawić"],
       nl: ["Wat maakt het goed na een meningsverschil?", "Rustig samen praten", "Een oprecht “sorry, ik hou van je”", "Eerst een knuffel, dan pas woorden", "Iets doen om het op te lossen"],
       sv: ["Efter ett gräl, vad lagar saker bäst?", "Att sätta oss ner och prata ut", "Ett uppriktigt ”förlåt, jag älskar dig”", "En kram innan några ord", "Att göra något för att rätta till det"],
+      ja: ["ケンカのあと、いちばん仲直りできるのは？", "座ってじっくり話し合う", "心からの「ごめんね、大好き」", "言葉より先にハグ", "解決のために動いてくれる"],
     },
   },
   {
@@ -360,6 +383,7 @@ export const ITEMS: Item[] = [
       pl: ["Coś poszło nie tak. Czego potrzebujesz?", "Drobnego gestu troski", "Cierpliwego wysłuchania", "Zapewnienia, że jest okej", "Przytulenia na chwilę"],
       nl: ["Er ging iets mis. Wat heb je nodig?", "Een klein gebaar van zorg", "Geduldige aandacht", "Horen dat het goed zit tussen ons", "Even stevig vastgehouden worden"],
       sv: ["Något gick snett. Vad behöver du?", "En liten omtänksam gest", "Deras tålmodiga uppmärksamhet", "Försäkran om att vi har det bra", "Att bli hållen en stund"],
+      ja: ["うまくいかないとき、何がほしい？", "ちょっとした気づかい", "じっくり聞いてくれること", "「大丈夫だよ」という安心の言葉", "しばらくぎゅっと抱きしめてもらう"],
     },
   },
   {
@@ -375,6 +399,7 @@ export const ITEMS: Item[] = [
       pl: ["W smutny dzień co by cię pocieszyło?", "Liścik o tym, ile znaczę", "Wspólny dzień", "Prezent, który mówi „jestem przy tobie”", "Ogarnięcie moich spraw"],
       nl: ["Wat troost je op een verdrietige dag?", "Een briefje over wat ik voor ze beteken", "De dag samen doorbrengen", "Een cadeau dat zegt “ik ben er”", "Mijn klusjes en boodschappen overnemen"],
       sv: ["Vad skulle trösta dig en ledsen dag?", "En lapp om vad jag betyder för dem", "Att tillbringa dagen tillsammans", "En present som säger ”jag finns här”", "Att de tar hand om mina ärenden"],
+      ja: ["落ち込んだ日、何で元気が出る？", "私がどれだけ大切かを書いた手紙", "一日いっしょに過ごす", "「そばにいるよ」の気持ちを込めた贈りもの", "用事を代わりに済ませてくれる"],
     },
   },
   {
@@ -390,6 +415,7 @@ export const ITEMS: Item[] = [
       pl: ["Co pomaga, gdy coś cię martwi?", "Niespodzianka na odwrócenie uwagi", "Pomoc w przygotowaniach", "Uspokajający uścisk dłoni", "Rozmowa do późna w nocy"],
       nl: ["Wat helpt als je ergens mee zit?", "Een verrassing ter afleiding", "Hulp om me voor te bereiden", "Een geruststellend kneepje in mijn hand", "Tot laat in de nacht praten"],
       sv: ["Vad hjälper när något oroar dig?", "En överraskning som distraherar", "Hjälp att förbereda mig", "Ett lugnande handtryck", "Att prata långt in på natten"],
+      ja: ["心配ごとがあるとき、助かるのは？", "気をそらしてくれるサプライズ", "準備を手伝ってくれる", "安心させる手のぎゅっ", "夜遅くまで話を聞いてくれる"],
     },
   },
   {
@@ -405,6 +431,7 @@ export const ITEMS: Item[] = [
       pl: ["Ciężki tydzień prawie za nami. Co byłoby najlepsze?", "Weekend bez obowiązków", "Masaż ramion", "Wiadomość dodająca otuchy", "Nagroda za przetrwanie"],
       nl: ["Een zware week is bijna voorbij. Wat is het fijnst?", "Een weekend vrij van klusjes", "Een schoudermassage", "Een berichtje dat me aanmoedigt", "Een traktatie omdat ik het gered heb"],
       sv: ["En tuff vecka är nästan över. Vad är bäst?", "En helg utan hushållssysslor", "En axelmassage", "Ett meddelande som hejar på mig", "Något gott för att jag klarade det"],
+      ja: ["しんどい一週間の終わり、何が嬉しい？", "週末は家事をお休み", "肩もみ", "応援のメッセージ", "頑張ったごほうびのスイーツ"],
     },
   },
   {
@@ -420,6 +447,7 @@ export const ITEMS: Item[] = [
       pl: ["Brakuje ci energii. Co by ci pomogło?", "Przytulanie pod ciepłym kocem", "Słowa otuchy", "Towarzystwo bez żadnych planów", "Załatwienie moich spraw"],
       nl: ["Je hebt weinig energie. Je zou graag...", "Knuffelen onder een warme deken", "Bemoedigende woorden", "Hun gezelschap, samen niks doen", "Dat ze mijn boodschappen doen"],
       sv: ["Du har ont om energi. Du skulle älska...", "Att mysa under en varm filt", "Uppmuntrande ord", "Deras sällskap, utan att göra något", "Att de ordnar mina ärenden"],
+      ja: ["元気が出ないとき、ほしいのは…", "毛布にくるまって寄り添う", "はげましの言葉", "何もせずそばにいてくれること", "用事を代わりにしてくれる"],
     },
   },
   {
@@ -435,6 +463,7 @@ export const ITEMS: Item[] = [
       pl: ["Co pomaga, gdy w siebie wątpisz?", "Mocny, spokojny uścisk", "Pamiątka, która mi przypomni", "Czas na rozmowę", "Słowa uznania"],
       nl: ["Wat helpt als je aan jezelf twijfelt?", "Een stevige, rustige knuffel", "Een aandenken als herinnering", "Tijd om het uit te praten", "Horen wat ze in me bewonderen"],
       sv: ["Vad hjälper när du tvivlar på dig själv?", "En tät, trygg kram", "Ett minne som påminner mig", "Tid att prata ut", "Att höra vad de beundrar"],
+      ja: ["自信をなくしたとき、助けになるのは？", "しっかり長いハグ", "思い出せるお守り", "とことん話す時間", "いいところを言ってもらう"],
     },
   },
   {
@@ -450,6 +479,7 @@ export const ITEMS: Item[] = [
       pl: ["Chorujesz na kanapie. Najlepsza opieka to...", "Miłe wiadomości z pytaniem, jak się czuję", "Przejęcie wszystkich obowiązków", "Niespodzianka na poprawę humoru", "Film oglądany obok mnie"],
       nl: ["Je ligt ziek op de bank. De beste zorg is...", "Lieve berichtjes om te vragen hoe het gaat", "Dat alles van me wordt overgenomen", "Een verrassing om me op te vrolijken", "Samen een film kijken"],
       sv: ["Du är sjuk i soffan. Bästa omvårdnaden är...", "Söta meddelanden där de hör av sig", "Att de tar över allt", "En överraskning som muntrar upp", "Att de ser en film bredvid mig"],
+      ja: ["風邪でソファに寝込んだとき、いちばんの看病は？", "気づかうやさしいメッセージ", "全部引き受けてくれる", "元気が出るサプライズ", "隣で映画を観てくれる"],
     },
   },
   {
@@ -465,6 +495,7 @@ export const ITEMS: Item[] = [
       pl: ["Twoje urodziny. Najlepszy prezent to...", "Prezent wybrany z sercem", "Dzień zaplanowany tylko dla nas", "Budzenie się w wielkim uścisku", "Wszystko zorganizowane za mnie"],
       nl: ["Je bent jarig. Het mooiste cadeau is...", "Een met zorg uitgekozen cadeau", "Een dag speciaal voor ons samen", "Wakker worden met een dikke knuffel", "Alles voor me geregeld"],
       sv: ["Det är din födelsedag. Bästa presenten är...", "En present vald med omsorg", "En dag planerad bara för oss", "Att vakna till en stor kram", "Att allt är ordnat åt mig"],
+      ja: ["誕生日、いちばん嬉しいプレゼントは？", "心を込めて選んだ贈りもの", "ふたりだけの一日プラン", "朝いちばんの大きなハグ", "すべて準備してくれる"],
     },
   },
   {
@@ -480,6 +511,7 @@ export const ITEMS: Item[] = [
       pl: ["Dostajesz świetne wieści. Jak powinna wyglądać reakcja?", "Zaplanowanie całego wieczoru", "Mały prezent z tej okazji", "„Aż mnie rozpiera duma!”", "Radosny uścisk i obrót w ramionach"],
       nl: ["Je hebt goed nieuws. Hoe moet je partner reageren?", "De hele avond plannen", "Een klein cadeautje om het te vieren", "“Wat ben ik trots op je!”", "Een blije knuffel met een rondje draaien"],
       sv: ["Du fick fantastiska nyheter. Hur ska de reagera?", "Planera hela kvällen", "En liten present för att fira", "”Jag är så stolt över dig!”", "En glad kram och en snurr"],
+      ja: ["嬉しい知らせ。どう反応してほしい？", "夜のプランを全部立てる", "お祝いの小さなプレゼント", "「すごく誇らしいよ！」", "喜びのハグでくるくる回る"],
     },
   },
   {
@@ -495,6 +527,7 @@ export const ITEMS: Item[] = [
       pl: ["Jak chcesz świętować sukces?", "Szczery toast na moją cześć", "Wyjątkowy wieczór we dwoje", "Wszystko zaplanowane i zarezerwowane", "Taniec w kuchni, przytuleni"],
       nl: ["Hoe wil je een succes vieren?", "Een gemeende toost op mij", "Een speciaal avondje uit, met z’n tweeën", "Alles wordt gepland en geboekt", "Dicht tegen elkaar dansen in de keuken"],
       sv: ["Hur vill du fira en seger?", "En hjärtlig skål för mig", "En speciell kväll ute, bara vi två", "De planerar och bokar allt", "Att dansa tätt i köket"],
+      ja: ["勝利のお祝いはどうしたい？", "心のこもった乾杯", "ふたりで特別なディナー", "計画も予約も全部おまかせ", "キッチンで寄り添ってダンス"],
     },
   },
   {
@@ -510,6 +543,7 @@ export const ITEMS: Item[] = [
       pl: ["Poranek w urodziny. Co by cię ucieszyło?", "Wspólny dzień wolny", "Zapakowana niespodzianka", "Długi uścisk", "Kartka ze szczerymi słowami"],
       nl: ["Op de ochtend van je verjaardag zou je graag...", "Samen een dagje vrij", "Een ingepakte verrassing", "Een knuffel die lang duurt", "Een kaart met echte woorden erin"],
       sv: ["På din födelsedagsmorgon skulle du älska...", "En ledig dag tillsammans", "En inslagen överraskning", "En kram som varar en stund", "Ett kort med riktiga ord i"],
+      ja: ["誕生日の朝、ほしいのは…", "ふたりでお休みの一日", "包みに入ったサプライズ", "長めのハグ", "言葉のこもったカード"],
     },
   },
   {
@@ -525,6 +559,7 @@ export const ITEMS: Item[] = [
       pl: ["Wyjątkowy dzień lub rocznica: co robi największe wrażenie?", "Coś osobistego", "Zajęcie się wszystkim", "List lub serdeczne przemówienie", "Wycieczka we dwoje"],
       nl: ["Een bijzondere dag of jubileum: wat springt eruit?", "Iets persoonlijks", "Alles wordt geregeld", "Een brief of hartelijke speech", "Een dagje weg met z’n tweeën"],
       sv: ["En speciell dag eller årsdag: vad sticker ut?", "Något personligt", "De fixar allt", "Ett brev eller ett hjärtligt tal", "En dagsutflykt för två"],
+      ja: ["記念日、心に残るのは？", "私のことを考えた特別な品", "全部おまかせ", "手紙や心のこもったスピーチ", "ふたりの日帰り旅行"],
     },
   },
   {
@@ -540,6 +575,7 @@ export const ITEMS: Item[] = [
       pl: ["Awans albo duży sukces! Co by ci się marzyło?", "Wielki, radosny uścisk", "Weekend poza domem na świętowanie", "Pamiątka tej chwili", "Uroczystość zorganizowana dla mnie"],
       nl: ["Een promotie of grote mijlpaal! Je zou willen...", "Een grote, blije knuffel", "Een weekendje weg om het te vieren", "Een aandenken om het te onthouden", "Een feestje dat ze geregeld hebben"],
       sv: ["Befordran eller en stor milstolpe! Du skulle vilja ha...", "En stor, glad kram", "En weekend borta för att fira", "Ett minne att ha kvar", "Ett firande de ordnat"],
+      ja: ["昇進や大きな節目！ほしいのは…", "嬉しいぎゅっとハグ", "お祝いの週末旅行", "記念になる品", "用意してくれたお祝い"],
     },
   },
   {
@@ -555,6 +591,7 @@ export const ITEMS: Item[] = [
       pl: ["Co sprawia, że świętowanie jest pełne miłości?", "Bliskość przez cały wieczór", "Dekoracje lub gotowanie dla mnie", "Przemyślany prezent", "Słowa o tym, dlaczego na to zasługuję"],
       nl: ["Waardoor voelt een feestje liefdevol?", "De hele avond dicht bij elkaar", "Versieren of koken voor mij", "Een attent cadeau", "Woorden over waarom ik het verdien"],
       sv: ["Vad får ett firande att kännas kärleksfullt?", "Att vara nära hela kvällen", "Att de pyntar eller lagar mat åt mig", "En omtänksam present", "Ord om varför jag förtjänar det"],
+      ja: ["お祝いに愛を感じるのは？", "夜どおしそばにいる", "飾りつけや手料理", "心のこもったプレゼント", "ふさわしい理由を言葉で伝える"],
     },
   },
   {
@@ -570,6 +607,7 @@ export const ITEMS: Item[] = [
       pl: ["Przyjęcie niespodzianka! Co wzruszy cię najbardziej?", "Przemowa mojej drugiej połówki", "Mocny uścisk na wejściu", "Że wszystko samodzielnie przygotowano", "Dzień zaplanowany wokół mnie"],
       nl: ["Een verrassingsfeestje! Wat raakt je het meest?", "Een speech van mijn partner", "Een stevige knuffel bij binnenkomst", "Dat alles is voorbereid", "Een dag die om mij draait"],
       sv: ["En överraskningsfest! Vad berör dig mest?", "Ett tal från min partner", "En tät kram när jag kommer in", "Att de gjort alla förberedelser", "En dag planerad runt mig"],
+      ja: ["サプライズパーティー！いちばんじんとくるのは？", "パートナーのスピーチ", "入った瞬間のぎゅっとハグ", "準備を全部してくれたこと", "私中心の一日プラン"],
     },
   },
   {
@@ -585,6 +623,7 @@ export const ITEMS: Item[] = [
       pl: ["Osiągasz wielki cel. Co by cię ucieszyło?", "Dzień na wspólne celebrowanie", "Wiadomość pełna dumy", "Uścisk i pocałunek", "Mały puchar lub pamiątka"],
       nl: ["Je hebt een groot doel bereikt. Wat zou je fijn vinden?", "Een dag om er samen van te genieten", "Een bericht dat ze trots zijn", "Een knuffel en een kus", "Een kleine trofee of een aandenken"],
       sv: ["Du nådde ett stort mål. Vad skulle du vilja ha?", "En dag att njuta av det tillsammans", "Ett meddelande om hur stolta de är", "En kram och en puss", "En liten pokal eller ett minne"],
+      ja: ["大きな目標を達成。何が嬉しい？", "ふたりで余韻にひたる一日", "誇らしい気持ちのメッセージ", "ハグとキス", "小さなトロフィーや記念品"],
     },
   },
   {
@@ -600,6 +639,7 @@ export const ITEMS: Item[] = [
       pl: ["Nadchodzą twoje ulubione święta. Co jest dla ciebie najcenniejsze?", "Prezent z historią", "Nasze własne małe tradycje", "Kartka z miłym słowem", "Przejęcie roli gospodarza"],
       nl: ["Je favoriete feestdag is er. Je zou koesteren...", "Een cadeau met een verhaal", "Onze eigen kleine tradities", "Een kaart met een lief berichtje", "Dat ze het ontvangen van gasten regelen"],
       sv: ["Din favoritherlighet är här. Du skulle uppskatta...", "En present med en historia", "Våra egna små traditioner", "Ett kort med en söt hälsning", "Att de tar hand om värdskapet"],
+      ja: ["大好きな祝日がやってきた。大切にしたいのは…", "物語のある贈りもの", "ふたりだけの習慣", "ひとことそえたカード", "おもてなしを引き受けてくれる"],
     },
   },
   {
@@ -615,6 +655,7 @@ export const ITEMS: Item[] = [
       pl: ["Co w urodziny pokazuje najwięcej miłości?", "Cały dzień poświęcony mnie", "Prezent dopasowany do mnie", "Zero obowiązków, same przyjemności", "Poranek pełen przytulania"],
       nl: ["Wat toont op een verjaardag de meeste liefde?", "Hun hele dag voor mij", "Een cadeau dat bij me past", "Geen klusjes, alleen plezier", "De hele ochtend knuffelen"],
       sv: ["Vad visar mest kärlek på en födelsedag?", "Hela deras dag åt mig", "En present som passar mig", "Inga sysslor, bara kul", "Mys hela morgonen"],
+      ja: ["誕生日、いちばん愛を感じるのは？", "一日まるごと私のために", "私に似合うプレゼント", "家事なしで楽しく過ごす", "朝じゅうゆっくり甘える"],
     },
   },
   {
@@ -630,6 +671,7 @@ export const ITEMS: Item[] = [
       pl: ["Wyjątkowa kolacja w restauracji: co czyni ją idealną?", "Mały prezent przy stoliku", "Każdy szczegół dopracowany", "Trzymanie się za ręce nad stołem", "Miły toast, ciepłe słowa"],
       nl: ["Een speciaal etentje buiten de deur: wat maakt het perfect?", "Een klein cadeau aan tafel", "Elk detail geregeld", "Handen vasthouden over tafel", "Een lieve toost, lieve woorden"],
       sv: ["En middag ute: vad gör den perfekt?", "En liten present vid bordet", "Varje detalj ordnad", "Att hålla handen över bordet", "En söt skål och vänliga ord"],
+      ja: ["特別なディナー、完璧にするのは？", "席で渡す小さな贈りもの", "細部まで手配済み", "テーブルごしに手をつなぐ", "やさしい乾杯と言葉"],
     },
   },
   {
@@ -645,6 +687,7 @@ export const ITEMS: Item[] = [
       pl: ["Wielki sukces. Jak go uczcić?", "Kolacja gotowa, nic do roboty", "Długi uścisk pełen dumy", "Słowa uznania za włożony wysiłek", "Wieczór tylko we dwoje"],
       nl: ["Een grote overwinning voor jou. Hoe vier je die?", "Diner gekookt, niets te doen", "Een trotse, lange knuffel", "Horen hoe hard ik gewerkt heb", "Een avond alleen wij tweeën"],
       sv: ["En stor framgång för dig. Hur ska den uppmärksammas?", "Middag klar, inget för mig att göra", "En stolt, lång kram", "Att höra hur hårt jag jobbat", "En kväll bara vi två"],
+      ja: ["大きな成功。どうお祝いしたい？", "夕食を作ってもらう", "誇らしげな長いハグ", "どれだけ頑張ったか言ってもらう", "ふたりきりの夜"],
     },
   },
   {
@@ -660,6 +703,7 @@ export const ITEMS: Item[] = [
       pl: ["Miła niespodzianka to na przykład...", "Porwanie do tańca", "Wiadomość głosowa", "Tajna, zaplanowana randka", "Malutki zapakowany prezent"],
       nl: ["Een leuke verrassing voor jou kan zijn...", "Meegesleept worden in een dans", "Een spraakbericht van ze", "Een geheime date die ze plande", "Een piepklein ingepakt cadeautje"],
       sv: ["En rolig överraskning för dig kan vara...", "Att dras med i en dans", "Ett röstmeddelande från dem", "En hemlig dejt de planerat", "En liten inslagen present"],
+      ja: ["楽しいサプライズなら…", "ダンスに連れ出される", "ボイスメッセージ", "ひそかに計画したデート", "小さな包みのプレゼント"],
     },
   },
   {
@@ -675,6 +719,7 @@ export const ITEMS: Item[] = [
       pl: ["Idealny sposób na powitanie Nowego Roku razem?", "Cała noc zaplanowana za mnie", "Mały prezent na nowy rok", "Czuwanie do rana, tylko we dwoje", "Dzielenie się nadziejami na ten rok"],
       nl: ["Hoe luid je samen het nieuwe jaar het mooist in?", "Ze plannen de hele nacht", "Een klein cadeau voor het nieuwe jaar", "Samen opblijven, alleen wij tweeën", "Wensen voor het nieuwe jaar delen"],
       sv: ["Det perfekta sättet att ringa in det nya året tillsammans?", "De planerar hela natten", "En liten present inför nyåret", "Att vara uppe tillsammans, bara vi", "Att dela förhoppningar inför året"],
+      ja: ["ふたりで新年を迎える理想の形は？", "一晩のプランを任せる", "新年の小さな贈りもの", "ふたりきりで夜更かし", "今年の願いを語り合う"],
     },
   },
   {
@@ -690,6 +735,7 @@ export const ITEMS: Item[] = [
       pl: ["Tęsknicie za sobą. Co pomaga najbardziej?", "Długa rozmowa wideo", "Uścisk na powitanie, wreszcie", "Załatwienie za mnie jakiejś sprawy", "Mała paczka pocztą"],
       nl: ["Jullie missen elkaar. Wat helpt het meest?", "Samen lang videobellen", "Eindelijk een knuffel als we elkaar zien", "Een taak voor me regelen", "Een pakketje in de brievenbus"],
       sv: ["Ni saknar varandra. Vad hjälper mest?", "Ett långt videosamtal", "Äntligen en återföreningskram", "Att de fixar en sak åt mig", "Ett litet paket i brevlådan"],
+      ja: ["会えなくてさみしい。いちばん助かるのは？", "長めのビデオ通話", "再会のハグ", "用事を片づけてくれる", "届く小さな小包"],
     },
   },
   {
@@ -705,6 +751,7 @@ export const ITEMS: Item[] = [
       pl: ["Długi dzień osobno. Czego ci wtedy trzeba?", "Niespodzianki z dostawą", "Wiadomości na dobranoc", "Przytulenia na spotkaniu", "Zarezerwowania czegoś dla nas"],
       nl: ["Een lange dag uit elkaar. Wat wil je van je partner?", "Een verrassingsbezorging", "Een welterustenbericht", "Vastgehouden worden als we elkaar zien", "Iets voor ons boeken"],
       sv: ["En lång dag isär. Vad vill du ha av dem?", "En överraskningsleverans", "Ett godnattmeddelande", "Att bli hållen när vi ses", "Att de bokar något åt oss"],
+      ja: ["離れて過ごす長い一日。何がほしい？", "サプライズの宅配", "おやすみメッセージ", "会えたときに抱きしめてもらう", "ふたりのために何か予約してくれる"],
     },
   },
   {
@@ -720,6 +767,7 @@ export const ITEMS: Item[] = [
       pl: ["Tęsknisz. Co cię podnosi na duchu?", "Pomoc z czymś, co mnie przerasta", "Rozmowa bez żadnych innych zajęć", "Wiadomość głosowa rano", "Odliczanie do uścisku"],
       nl: ["Je mist je partner. Wat vrolijkt je op?", "Hulp bij iets waar ik mee vastzit", "Een belletje zonder dat er iets anders speelt", "Een spraakbericht in de ochtend", "Aftellen naar een knuffel"],
       sv: ["Du saknar dem. Vad pigger upp dig?", "Hjälp med något jag fastnat på", "Ett samtal utan något annat på gång", "Ett röstmeddelande på morgonen", "Att räkna ner till en kram"],
+      ja: ["会いたくなったとき、元気が出るのは？", "困りごとを手伝ってもらう", "他に何もせず通話", "朝のボイスメッセージ", "ハグまでのカウントダウン"],
     },
   },
   {
@@ -735,6 +783,7 @@ export const ITEMS: Item[] = [
       pl: ["Druga osoba wyjechała. Co chcesz dostać?", "Długą, czułą wiadomość", "Codzienną rozmowę o stałej porze", "Paczkę z czymś miłym", "Uścisk od razu po powrocie"],
       nl: ["Ze zijn weg. Je zou graag krijgen...", "Een lang, liefdevol bericht", "Elke avond een vast belletje", "Een pakketje met iets liefs", "Een knuffel zodra ze terug zijn"],
       sv: ["De är bortresta. Du skulle älska att få...", "Ett långt, kärleksfullt meddelande", "Ett fast samtal varje kväll", "Ett paket med något fint", "En kram i samma stund som de är tillbaka"],
+      ja: ["相手が遠くにいる間、もらえたら嬉しいのは？", "長くて愛のあるメッセージ", "毎晩の決まった通話", "やさしい品の小包", "戻ってすぐのハグ"],
     },
   },
   {
@@ -750,6 +799,7 @@ export const ITEMS: Item[] = [
       pl: ["Jak lubisz być blisko na odległość?", "Wspólny film online", "Niespodziewana paczka", "Przejęcie jednego z moich zadań", "Codzienne wiadomości, duże i małe"],
       nl: ["Hoe blijf je het liefst dichtbij op afstand?", "Samen online een film kijken", "Een verrassingspakketje", "Een taak van mijn bord nemen", "Dagelijks briefjes, groot en klein"],
       sv: ["Hur vill du vara nära på distans?", "En film tillsammans online", "Ett överraskningspaket", "Att de tar en uppgift från mig", "Dagliga meddelanden, stora och små"],
+      ja: ["離れていても近くにいたいなら？", "オンラインでいっしょに映画", "サプライズの小包", "用事を引き受けてもらう", "毎日の大小のメモ"],
     },
   },
   {
@@ -765,6 +815,7 @@ export const ITEMS: Item[] = [
       pl: ["Druga osoba jeździ w delegacje. Co to ułatwia?", "Dzielenie obowiązków na odległość", "Wielki uścisk po wylądowaniu", "Randki wideo w trakcie wyjazdu", "Mały prezent ukryty w mojej torbie"],
       nl: ["Je partner reist voor werk. Wat maakt het makkelijker?", "Op afstand de lasten delen", "Een dikke knuffel bij aankomst", "Videodates tijdens de reis", "Een klein cadeautje verstopt in mijn tas"],
       sv: ["De reser i jobbet. Vad gör det lättare?", "Att dela bördan på distans", "En stor kram när de landar", "Videodejter under tiden", "En liten present gömd i min väska"],
+      ja: ["出張のとき、何があると楽になる？", "離れていても分担", "着いたら大きなハグ", "出張中のビデオデート", "バッグにそっと入れた小さな贈りもの"],
     },
   },
   {
@@ -780,6 +831,7 @@ export const ITEMS: Item[] = [
       pl: ["Co podnosi cię na duchu w samotny wieczór?", "Wiedza, że uścisk już czeka", "Urocza wiadomość znikąd", "Paczka „myślę o tobie”", "Zamówiona dla mnie kolacja z daleka"],
       nl: ["Wat vrolijkt je op een eenzame avond op?", "Weten dat er een knuffel aankomt", "Zomaar een schattig bericht", "Een “ik denk aan je”-pakketje", "Op afstand een maaltijd voor me bestellen"],
       sv: ["Vad muntrar upp dig en ensam kväll?", "Att veta att en kram väntar", "Ett gulligt meddelande från ingenstans", "Ett ”tänker på dig”-paket", "Att de beställer middag åt mig på distans"],
+      ja: ["さみしい夜、元気をくれるのは？", "ハグが待っているとわかること", "突然のかわいいメッセージ", "「想ってるよ」の小包", "遠くから夕食を注文してくれる"],
     },
   },
   {
@@ -795,6 +847,7 @@ export const ITEMS: Item[] = [
       pl: ["Jak chcesz powiedzieć „tęsknię za tobą”?", "Długi uścisk na powitanie", "Zrobienie dla mnie czegoś miłego", "Rozmowa, żeby po prostu być razem", "Czuła wiadomość lub list"],
       nl: ["Hoe wil je “ik mis je” zeggen?", "Een lange knuffel bij aankomst", "Iets liefs voor me doen", "Een belletje, gewoon om samen te zijn", "Een liefdevol bericht of brief"],
       sv: ["Hur vill du säga ”jag saknar dig”?", "En lång kram när vi ses", "Att de gör något snällt för mig", "Ett samtal, bara för att vara tillsammans", "Ett kärleksfullt meddelande eller brev"],
+      ja: ["「会いたい」をどう伝えてほしい？", "会えた日の長いハグ", "やさしい行動", "ただいっしょにいるための通話", "愛のあるメッセージや手紙"],
     },
   },
   {
@@ -810,6 +863,7 @@ export const ITEMS: Item[] = [
       pl: ["Rocznica na odległość. Co by ci się spodobało?", "Szczery list", "Wielki uścisk zaplanowany na niedługo", "Prezent, który dotrze w ten dzień", "Randka wideo w eleganckich strojach"],
       nl: ["Een jubileum op afstand. Je zou graag...", "Een hartelijke brief", "Binnenkort een dikke knuffel", "Een cadeau dat op de dag zelf aankomt", "Een videodate in je mooiste kleren"],
       sv: ["En årsdag på distans. Du skulle älska...", "Ett hjärtligt brev", "En stor kram planerad snart", "En present som landar på dagen", "En videodejt där vi klär upp oss"],
+      ja: ["遠距離の記念日。ほしいのは…", "心のこもった手紙", "近いうちの大きなハグの約束", "当日に届く贈りもの", "おしゃれしてビデオデート"],
     },
   },
   {
@@ -825,6 +879,7 @@ export const ITEMS: Item[] = [
       pl: ["Odliczasz dni do spotkania. Co byłoby dla ciebie cenne?", "Plan na nasz wspólny czas", "Codzienna kartka z odliczaniem", "Szczegóły podróży ogarnięte za mnie", "Coś miłego na czas oczekiwania"],
       nl: ["Aftellend naar een weerzien koester je...", "Een plan voor onze tijd samen", "Elke dag een aftelbriefje", "De reisdetails voor me geregeld", "Een traktatie voor tijdens het wachten"],
       sv: ["Du räknar ner till ett återseende och skulle värdera...", "En plan för vår tid tillsammans", "En daglig nedräkningslapp", "Att resdetaljerna är ordnade åt mig", "Något gott under väntan"],
+      ja: ["再会までのカウントダウン、大切にしたいのは…", "いっしょに過ごす計画", "毎日のカウントダウンメモ", "旅の手配を任せる", "待つあいだのごほうび"],
     },
   },
   {
@@ -840,6 +895,7 @@ export const ITEMS: Item[] = [
       pl: ["Dzieli was strefa czasowa. Co zasypuje dystans?", "Załatwianie spraw, żeby było mi lżej", "Niespodzianka pod drzwiami", "Telefon o dziwnej porze, dla mnie", "Wielki uścisk odłożony na spotkanie"],
       nl: ["Een tijdzone uit elkaar. Wat overbrugt de afstand?", "Dingen regelen zodat ik kan rusten", "Een verrassing aan mijn deur", "Een belletje op een gek uur, voor mij", "Een bewaarde dikke knuffel"],
       sv: ["En tidszon isär. Vad överbryggar avståndet?", "Att de fixar saker så att jag kan vila", "En överraskning vid dörren", "Ett samtal på udda tid, för min skull", "En stor kram som sparats"],
+      ja: ["時差のある距離。埋めてくれるのは？", "休めるよう手を回してくれる", "玄関先のサプライズ", "変な時間でも私のための通話", "取っておいた大きなハグ"],
     },
   },
   {
@@ -855,6 +911,7 @@ export const ITEMS: Item[] = [
       pl: ["Bardzo tęsknisz. Co robi ci najlepiej?", "„Nie mogę się doczekać”", "Pamiątka do noszenia przy sobie", "Planowanie mojej następnej wizyty", "Pierwszy uścisk na spotkaniu"],
       nl: ["Je mist je partner enorm. Wat voelt het best?", "Horen “ik kan niet wachten”", "Een aandenken om bij je te dragen", "Mijn volgende bezoek plannen", "De eerste knuffel als we elkaar zien"],
       sv: ["Du saknar dem något enormt. Vad känns bäst?", "Att höra ”jag kan inte vänta”", "Ett minne att bära med mig", "Att planera mitt nästa besök", "Den första kramen när vi ses"],
+      ja: ["会いたくてたまらない。何が嬉しい？", "「待ちきれない」の言葉", "持ち歩ける記念品", "次の訪問の計画", "会って最初のハグ"],
     },
   },
   {
@@ -870,6 +927,7 @@ export const ITEMS: Item[] = [
       pl: ["Jak według ciebie wygląda tęsknota?", "Telefon na koniec każdego dnia", "Drobne przysługi dla mnie", "Długi uścisk na dworcu", "SMS na dzień dobry każdego dnia"],
       nl: ["Hoe ziet iemand missen er voor jou uit?", "Een belletje aan het eind van elke dag", "Kleine gunsten voor mij", "Een lange knuffel op het station", "Elke dag een goedemorgenberichtje"],
       sv: ["Hur ser saknad ut för dig?", "Ett samtal i slutet av varje dag", "Små tjänster gjorda åt mig", "En lång kram på stationen", "Ett god morgon-sms varje dag"],
+      ja: ["会いたい気持ちは、どんな形？", "毎日の終わりの通話", "ちょっとした手助け", "駅での長いハグ", "毎日の「おはよう」メッセージ"],
     },
   },
   {
@@ -885,6 +943,7 @@ export const ITEMS: Item[] = [
       pl: ["Spokojna noc w samotności. Co by pomogło?", "Mała paczka do otwarcia", "Długi uścisk przy następnym spotkaniu", "Miła wiadomość", "Rozmowa i czuwanie razem"],
       nl: ["Een rustige avond alleen. Wat zou helpen?", "Een klein pakketje om open te maken", "Een lange knuffel als we elkaar weer zien", "Een lief bericht van ze", "Een belletje om samen op te blijven"],
       sv: ["En stilla kväll ensam. Vad skulle hjälpa?", "Ett litet paket att öppna", "En lång kram nästa gång vi ses", "Ett sött meddelande från dem", "Ett samtal för att vara vakna tillsammans"],
+      ja: ["ひとりの静かな夜。助けになるのは？", "開ける小さな小包", "次に会うときの長いハグ", "やさしいメッセージ", "夜更かし通話"],
     },
   },
   {
@@ -900,6 +959,7 @@ export const ITEMS: Item[] = [
       pl: ["Jak sprawić, żeby dystans był mniejszy?", "Ogarnianie praktycznych spraw", "Wiadomość każdego dnia", "Cotygodniowa wspólna randka", "Mały prezent pocztą"],
       nl: ["Hoe kan je partner de afstand kleiner laten voelen?", "Praktische dingen regelen", "Elke dag een bericht", "Elke week een date samen", "Een klein cadeautje per post"],
       sv: ["Hur kan de få avståndet att kännas mindre?", "Ta hand om praktiska saker", "Ett meddelande varje dag", "En gemensam veckodejt", "En liten present i brevlådan"],
+      ja: ["距離を小さく感じさせるには？", "実務的なことを引き受ける", "毎日のメッセージ", "毎週のデート", "郵便で小さな贈りもの"],
     },
   },
 ];

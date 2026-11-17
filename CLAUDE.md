@@ -1,12 +1,16 @@
 # GameLake — working notes
 
 Poki-style browser games portal at gamelake.com. Next.js 15 static export on Cloudflare Pages
-(Pages Functions in `functions/`, D1 bound as `DB`). **Ten locales: en, es, pt, tr, fr, de, pl, it, nl, sv** (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`;
+(Pages Functions in `functions/`, D1 bound as `DB`). **Eleven locales: en, es, pt, tr, fr, de, pl, it, nl, sv, ja** (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`;
 Italian: informal "tu", ASCII slugs, glossary in `scripts/italian/glossary.json`, pipeline in `scripts/italian/pipeline/`;
 Dutch (nl, 16 Nov 2026): informal "je", ASCII slugs, glossary `scripts/dutch/glossary.json`, paths /nl/spelletjes/ and /nl/uitleg/;
 Swedish (sv, 16 Nov 2026): informal "du", slugs with å/ä→a, ö→o, glossary `scripts/swedish/glossary.json`, paths /sv/spel/ and /sv/guider/;
-Swedish games keep Å Ä Ö as letters of their own (Word Guess, Word Ladder, Hangman, Crossword, Word Search)).
-**Every new string needs all TEN locales** (nl and sv too), or the build fails. Shared pipeline for nl/sv: `scripts/locales/pipeline/`
+Swedish games keep Å Ä Ö as letters of their own (Word Guess, Word Ladder, Hangman, Crossword, Word Search);
+Japanese (ja, 17 Nov 2026): polite です/ます sentences, short dictionary-form buttons, romaji/English ASCII slugs, glossary
+`scripts/japanese/glossary.json` (names from Ahrefs JP; trademark-safe: リバーシ not オセロ, 麻雀ソリティア not 上海, ナンプレ not 数独,
+お絵かきロジック not ピクロス), paths /ja/games/ and /ja/guides/, no articles yet; Japanese text uses the reader's system font
+(`html[lang="ja"]` in globals.css, nothing downloaded). See "Japanese word games" below).
+**Every new string needs all ELEVEN locales** (nl, sv and ja too), or the build fails. Shared pipeline for nl/sv: `scripts/locales/pipeline/`
 (extract.mjs finds locale objects missing nl/sv, translate.py writes them with the API, apply.mjs splices them; run it again after other
 chats add strings). Articles: Dutch and Swedish get ONLY the guides people search for in those markets (Shoaib, 16 Nov: games site, not a
 blog; list and Ahrefs volumes in `scripts/locales/pipeline/gen_articles.py`); every game, its page guide and the UI are fully translated.
@@ -18,9 +22,20 @@ land is drawn as part of Palestine (merged into one shape): `scripts/flags/build
 `scripts/mapquiz/build.mjs`.
 **Content rule (Shoaib, 16 Nov 2026): no pigs or pork anywhere either**: no pig characters, avatars or art (Sparky the dragon was
 redrawn so it can't read as a pig), no pig/pork words in word lists, quizzes, crosswords, drawing words, lines or articles (pig, pork,
-bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 10 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
+bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 11 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
 are blanked to "###" in place (indexes and dailies stay put; `/home/claude/tools/nopig_ladder.py` fixed the puzzles that used them),
 Word Guess answers are swapped in place. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
+
+## Japanese word games (17 Nov 2026)
+Japanese word games play in kana (`src/games/shared/kana.ts`): Word Guess / Word Quad (5 hiragana; small kana count), Hangman and
+Word Ladder in hiragana, the crossword in katakana with ー (as Japanese crosswords are), Word Search / Scramble with the katakana theme
+words. Typing: `KanaPad` (gojūon grid + ゛ ゜ 小 keys that change the last kana typed; `katakana` and `extra` props for the crossword)
+replaces the QWERTY rows when `locale === "ja"`, and physical keyboards type romaji (`romaji()`: ka → か, kka → っか, n before a
+consonant → ん). Hangman guesses the plain kana (`guessKey`: か finds か and が, つ finds っ and づ), and the table plugin does the same.
+Word lists: `scripts/japanese/words.py` (wordfreq + UniDic readings, LDNOOBW and the content rules) writes
+`wordguess/words/ja.*.json` and `wordladder/words/ja3–5.json`; crossword banks `crossword/bank/ja.ts`, Christmas/Valentine `ja` in
+xmasBank/valBank. Hopsketch and Flag/Map Quiz typing compare katakana as hiragana (`norm`). Map Quiz has the Japan pack
+`jp-prefectures` (都道府県クイズ, variant page /ja/games/todofuken-quiz/; Okinawa in a box at the bottom right).
 
 ## Klaverjassen (16 Nov 2026)
 `src/games/klaverjassen/` (id `klaverjassen`, /nl/spelletjes/klaverjassen/; Ahrefs NL: klaverjassen 37K, online 8K, rotterdams 4.9K, amsterdams 2.9K,
@@ -105,7 +120,7 @@ clean code. Every chat follows this before anything reaches `main`:
    no new third-party scripts, trackers or embeds without asking Shoaib; no new dependency without a real need (check its licence and
    `npm audit`).
 6. **Law:** any change to what is collected, stored or sent (cookies, storage keys, analytics, error reports, chat) updates the privacy
-   page in all 10 languages in the same release, and consent rules stay as in "Analytics"; assets only own, CC0 or properly licensed
+   page in all 11 languages in the same release, and consent rules stay as in "Analytics"; assets only own, CC0 or properly licensed
    (source noted next to them); no trademarks in names/slugs; the content rules above; age ratings on games; chat 13+.
 7. **Scale and efficiency:** D1 queries hit an index and never scan per request; batch writes; cache public GETs; no work per
    request that could be done at build time; keep page weight (each game in its own chunk); real-time games keep the table step
@@ -127,11 +142,11 @@ like a swamp. "No animals" means no Hops (or turtles/frogs) dropped into covers 
 the mascot beside the games.
 
 ## Checklist for every new game
-1. Engine + component + strings (all 10 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
+1. Engine + component + strings (all 11 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
 2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameSwitch.tsx`,
    `src/lib/account.ts` (scoreGames/vsGames) and the API sets in `functions/api/[[path]].ts`.
    Give it a genre in `GENRES` (`src/lib/categories.ts`, the build fails without one): genres are the sections on
-   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 10 locales.
+   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 11 locales.
    Games are embeddable by default (listed with an Embed button on the For Developers page only, `/embed/<id>/` with the GameLake bar); only
    third-party/distributor games set `embeddable: false`. Contributed games set `credit`.
    If it has a Daily mode: `daily: true` in games.ts, append the id to the END of `DAILY_BITS` in
@@ -144,7 +159,7 @@ the mascot beside the games.
    the page's og:image and shows beside the title). Its calm backdrop: an entry in `SCENES` (`src/games/shared/scenes.ts`): the game's own gradient and one faint motif at the edges, no pictures.
    Every `<img>` needs alt text in the page's language (`coverAlt` for covers).
 4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de,pl,it,nl,sv}.ts`.
-   The first-time "How to play" card shows 3 short lines from `src/content/quickstart.ts`: add the game there (10 locales).
+   The first-time "How to play" card shows 3 short lines from `src/content/quickstart.ts`: add the game there (11 locales).
 5. "Teach me": never draw your own button. Pass `teach={{ onClick, disabled, on? }}` to GameShell (null where it
    doesn't apply, e.g. online); the shell draws the one shared button next to Hops. Hops says the hint (`say(...)` /
    quip) and the board highlights the move; also pass the text as `lesson` (counts for the achievement) but don't
@@ -290,7 +305,7 @@ switches between Lake and Party.
 Hedgerow Park (`hedgerowPark.ts`, 15 Nov 2026, preview branch `hedgerow`; Shoaib: "lots of hedge mazes and obstacles") replaces Lily Lake: the course
 id stays "lily" (saves `garden9`, links, online tables), theme "garden" in `scene.ts` (raised lawns on dry-stone terraces over a meadow, clipped-hedge
 borders and maze walls `hedge()`, flower beds for sand `flowerBed()`, blue sprinkler spinners, mower skin, trees/bushes/flowers `buildGardenScenery`),
-names in `lt.garden` (10 locales; `lt.course`/`lt.holes` stay Lily Lake's for its last Dailies). The Daily switches to Hedgerow Park on
+names in `lt.garden` (11 locales; `lt.course`/`lt.holes` stay Lily Lake's for its last Dailies). The Daily switches to Hedgerow Park on
 `GARDEN_DAILY_FROM` (6 of 9 holes, a shuffled walk of all 84 picks); before that day it's still Lily Lake's old holes. Guide diagrams with
 course "lily" still draw the old Lily Lake (`LILY_LAKE` in LakeGolfDiagram). Party sabotages Mud (rivals' next putt is Sticky) and Tiny
 Cup (cup ×0.55 for rivals for 12 s, `BallState.small`, `setCupScale`).
@@ -461,7 +476,7 @@ applies them (`remote`), so both see the same notes, Harmony and in-sync count. 
 Shoaib picked look A "Lie Detector" from the mockups: dark interrogation room, polygraph strip (`.meter`, `.trace` spikes on a pick), cream case
 cards in Courier Prime, red LIE / green TRUE stamps, amber buttons, TOP SECRET folder end card. `engine.ts` (`cleanTale`, `hopsTale`,
 `scoreTale`: +10 per guesser who finds the lie, +10 to the teller per guesser fooled; `awards`: Lie Detector / Poker Face), strings and the
-"Give me an idea" starters per pack in `strings.ts` (10 locales). Same phone (pass, write, hand over, each guesser in turn, reveal) and online
+"Give me an idea" starters per pack in `strings.ts` (11 locales). Same phone (pass, write, hand over, each guesser in turn, reveal) and online
 (plugin `tables/src/plugins/twotruths.ts`, 2–8, friends only, everyone writes at once, then each tale is guessed in seat order; the lie and
 others' guesses stay hidden until the reveal; options `pack` tt_* and `tells` 1–3 rounds; Hops fills seats). No Daily (write-your-own game).
 Velvet entry `twotruths` (film, amber/red, sax over brushes). Cover `scripts/covers/couples/twotruths.js`; diagram kind `twotruths`
@@ -504,7 +519,7 @@ love-letter cards (new) and more games for two. Up all year; the Valentine's occ
 "for two" (Shoaib: couples are two people). pt follows Brazil's 12 June. The couples page keeps its own look all year; from 15 Jan to
 15 Feb (pt 20 May–13 Jun) it only shows one pink banner to this page with the days left (`CouplesSeason`, `valentineHub.ts`).
 Every occasion page has the live clock `OccasionClock` (`src/lib/occasionClock.ts`: targets, names with the year "Christmas {y}",
-units in 10 locales): d/h/m/s ticking, greeting on the day, then next year's date by itself. Christmas counts to 25 Dec, then New Year
+units in 11 locales): d/h/m/s ticking, greeting on the day, then next year's date by itself. Christmas counts to 25 Dec, then New Year
 from 26 Dec (Turkey: New Year only); New Year page to 1 Jan (greeting to 7 Jan); Valentine's to 14 Feb. Each page brings its own classes.
 Occasion pages pass `look` ("xmas" | "ny" | "val") to SiteShell: their header takes the page's top colour with a strip on its edge (snow, gold
 sparkles, hearts) and their footer the page's night colours with a scene on top (snow and icicles, skyline with a burst, lace with hearts);
@@ -518,7 +533,7 @@ four, `byPopularity`), polaroids of games on fairy lights.
 nl pool-biljart, sv biljard; Shoaib: beat 8 Ball Pool). Public since 17 Nov 2026 (the old /playtest/pool/ 301s here). `engine.ts`
 (deterministic 1 ms physics, spin, throw, segment cushions and jaws), `rules.ts` (8-ball: groups, fouls, called 8), `ai.ts` (Hops
 easy/medium/hard simulate candidate shots; Teach me shows the hard bot's line), `scene.ts` (three.js table, room, real Poly Haven
-textures, `setSkin`), `audio.ts` (CC0 recordings), `strings.ts` (10 locales, `fill`), `Pool.tsx` (inside GameShell: `edge noCoach noAudio
+textures, `setSkin`), `audio.ts` (CC0 recordings), `strings.ts` (11 locales, `fill`), `Pool.tsx` (inside GameShell: `edge noCoach noAudio
 hideModes`, wins vs Hops go through `recordGame`). Approved designs 17 Nov 2026 (canvas "Pool: landscape, 2D frames, start and end
 cards"): brass is the game's own accent (no lime); the table fills the frame and the HUD floats over it (players with ball slots, ball
 return left, power tube right, fine-aim strip bottom, tools and spin in corners; `fitHud` insets keep the top view clear of them).
@@ -579,7 +594,7 @@ the For Developers page (`DevelopersView`). `scripts/offline-manifest.mjs`
 runs after `next build` and writes `out/offline.json` (shared files + each game's pages/pictures per locale) from
 `src/app/offline-games.json/route.ts`; a game that loads extra pictures at runtime needs its folder in `EXTRA_FOLDERS`
 there. Client side: `src/lib/offline.ts` (Cache Storage "gl-offline", refreshes saved games after each release),
-UI in `src/components/Offline.tsx`, strings `src/lib/offlineStrings.ts` (10 locales). `public/sw.js` serves the cache
+UI in `src/components/Offline.tsx`, strings `src/lib/offlineStrings.ts` (11 locales). `public/sw.js` serves the cache
 with no internet and `/offline/` for pages that weren't saved; never delete "gl-offline" there.
 App mode = the Android app (Trusted Web Activity opening `/?app=android`): `src/lib/appModeScript.ts` marks
 `<html data-app>`; anything with `data-app-hide` is hidden (footer, Embed, install prompts); games are always full
@@ -594,7 +609,7 @@ device, Category, Genre (a dropdown). Sidebar on wide screens, a bottom sheet on
 Occasion dropdown last, under Genre (Shoaib, 15 Nov: not at the top; `?occasion=christmas`): festivals live in `src/lib/occasions.ts` (`OCCASIONS`: emoji, 8 names, games or
 variation pages, yearly `window` when it's "now" and listed first, optional hub page); variation pages show in the grid only while their
 occasion is picked. A new festival (Halloween, Lunar New Year, Eid, Diwali …) is one entry there.
-Strings in `src/lib/homeStrings.ts` (10 locales). No Continue playing on home (it moves to My games later).
+Strings in `src/lib/homeStrings.ts` (11 locales). No Continue playing on home (it moves to My games later).
 Every bottom sheet closes with a swipe down: `useSwipeDown(ref, onClose)` (`src/lib/useSwipeDown.ts`); new sheets use it too.
 Horizontal rows never show a scrollbar (`scrollbar-width: none`).
 Shoaib's picks of 13–14 Nov (keep them): above the games home shows only the friend-code box (`JoinWithCode`; the Today strip
@@ -644,10 +659,10 @@ Me (`/me/`, `MyGames.tsx`, heading "Your games"): hello + streak week + dailies 
 with best score/wins), Up next (level, closest badge, this week's rank), Your collection (played of all games + untried picks from
 the category played most), Downloads, and a "Keep your progress safe" bar for guests. Settings (sound, music, language, daily
 reminder, Hops' hats, nickname, export progress, account) live in a sheet behind the gear (`SettingsSheet.tsx`). Strings in
-`src/lib/meStrings.ts` (10 locales). Sheets use `Sheet.tsx` (bottom sheet on phones, centred card ≥720 px, swipe down, Escape).
+`src/lib/meStrings.ts` (11 locales). Sheets use `Sheet.tsx` (bottom sheet on phones, centred card ≥720 px, swipe down, Escape).
 Leaderboard (`/leaderboard/`, `LeaderboardPage.tsx`, noindex like Me): Everyone (points = XP, This week / All time), Games (each
 game's board, `Leaderboard` with `bare`), Daily (`fixedMode="daily"`), Countries; Your best spots; Badges.
-Game boards (17 Nov 2026, Shoaib: "Easy/Medium/Hard boards for modes that don't exist"): each game shows only the boards it really has: `BOARD_TABS` in `src/lib/boardModes.ts` (own tabs with labels in 10 locales: Rooftop by runners, Word Quad 4/8 words, Bingo paces, Christmas Quiz solo/party/daily, Memory and Shut the Box + solo, Mini Golf + party, Hopsketch online only), otherwise Easy/Medium/Hard + Daily if the game is in `DAILY_BITS`, + Online for table games. The API's `MODES` also takes `solo` and `party` (those scores were refused before). A new mode a game records needs a tab there and, if new, a place in `MODES`.
+Game boards (17 Nov 2026, Shoaib: "Easy/Medium/Hard boards for modes that don't exist"): each game shows only the boards it really has: `BOARD_TABS` in `src/lib/boardModes.ts` (own tabs with labels in 11 locales: Rooftop by runners, Word Quad 4/8 words, Bingo paces, Christmas Quiz solo/party/daily, Memory and Shut the Box + solo, Mini Golf + party, Hopsketch online only), otherwise Easy/Medium/Hard + Daily if the game is in `DAILY_BITS`, + Online for table games. The API's `MODES` also takes `solo` and `party` (those scores were refused before). A new mode a game records needs a tab there and, if new, a place in `MODES`.
 Boards audit (17 Nov 2026, Shoaib: games without difficulties still showed Easy/Medium/Hard): which games keep boards is ONE list,
 `src/lib/boardGames.ts` (`scoreGames`, `vsGames`, `hasBoards`), read by the site AND the API (`SCORE_GAMES`/`VS_GAMES` in functions/api:
 the API's own copy had drifted, so Pool and Tressette scores were refused). A game page shows a leaderboard only when `hasBoards`
@@ -709,7 +724,7 @@ storage to 7 days), else the visit. Rounds: opened (page open), started (first t
 finish (`afterGame` → `visitFinish`), quit (left mid-round), again (a round after a finished one), active seconds
 (tab visible + input in the last 60 s). Acts: share (navigator.share or copying a gamelake.com link), invite / quick /
 rematch / join (`useTable`). Admin API `insights?range=`, `people?q=`, `person?who=u:|v:|s:` (perm `overview`), UI in
-`src/components/admin/Insights.tsx`. The privacy page describes all of this in 10 locales: change it with the code.
+`src/components/admin/Insights.tsx`. The privacy page describes all of this in 11 locales: change it with the code.
 Detail pages (17 Nov 2026, boards 13–16 of the admin canvas): `src/components/admin/Detail.tsx` = one game (`#games/<id>`, from the Games
 side panel's "All details"), every country (`#people/countries`) and one country (`#people/countries/<CC>`); API `insights/game`,
 `insights/countries`, `insights/country` (perm `overview`, the hidden country refused), `people?country=` filters the Players list (chip).
@@ -733,7 +748,7 @@ Decided with Shoaib before chat exists, so moderation works from day one without
   moderation (it depends on consent).
 - Reports keep a snapshot of the reported messages (and a few around them) for staff review; ordinary chat stays
   short-lived (frequentplay-style hourly deletion is fine). Word filter + report button + mute/ban in admin.
-- Privacy page and terms get a chat section (all 10 locales) when chat ships.
+- Privacy page and terms get a chat section (all 11 locales) when chat ships.
 
 ## IndexNow (17 Nov 2026)
 No GitHub Actions any more (Shoaib's account ran out of its 3,000 monthly Actions minutes: the old `indexnow.yml` polled for every
@@ -745,7 +760,7 @@ Last run in D1 `settings` key `indexnow_last`. Don't add GitHub workflows withou
 `src/lib/errorLog.ts` (started by `ErrorLogger` in SiteShell, gamelake.com only) reports uncaught errors, failed
 promises and failed file loads to POST `/api/err` (≤8 per load, 20 with detailed logging) → `server/health.ts`
 `site_errors`, grouped by level + game + message shape + file (kept 30 days, a fixed error that recurs reopens).
-D1 `settings` `games_off` (game ids → `GameOff` shows "Back soon" + three games, 10 locales; embeds untouched) and
+D1 `settings` `games_off` (game ids → `GameOff` shows "Back soon" + three games, 11 locales; embeds untouched) and
 `debug_log` ({game|"*", until}: pages keep their last 30 steps and report warnings); both go out in `/api/config`.
 Registering sets the visible name to the username (`register` in functions/api; it used to keep the random guest name).
 Admin › Health (perm `health`): each error gets a severity and a Check / Ignore advice from `assess()` in Health.tsx (rules of thumb:
@@ -761,13 +776,13 @@ gamelake-rollback-runbook).
 `src/lib/rewards.ts` is the catalogue (card backs, Mini Golf balls, avatar frames, titles = badge names) with unlock rules (level or a
 badge); what a player owns is worked out from level + `ach`, only what they wear is saved (`Profile.eq`). It stays free of browser code:
 `functions/api` imports it and stores what others see as "frame~title" in the users table's old `hat` column (checked against the
-rules). Last week's top 3 get the gold crown frame on `ranks` (`crown`). Names in `src/lib/rewardsStrings.ts` (10 locales). Me has a
+rules). Last week's top 3 get the gold crown frame on `ranks` (`crown`). Names in `src/lib/rewardsStrings.ts` (11 locales). Me has a
 Rewards shelf + sheet (`Rewards.tsx`), avatars with frames are `FramedAvatar` (`Flair.tsx`, styles `rewards.module.css`), the end card
 shows a new unlock (`games/shared/RewardUnlock.tsx`). Card backs are `public/cards/backs/<id>.svg`, applied before paint as
 `--gl-card-back` (not on embeds); card CSS reads `var(--gl-card-back, url("/cards/back.svg"))`. Mini Golf: `scene.skinBalls(seat, look)`.
 Online: seat plates show frame/title; emotes 7–10 need a level (`EMOTE_LEVELS`, checked on the table). Hats are no longer earned:
 Hops wears the party hat on a win and a seasonal one (`seasonHat.ts`, Santa hat in December). The "hats-5" badge id is now Collector
-(10 rewards). Add rewards by adding catalogue entries (+ names in 10 locales, + art for backs/balls).
+(10 rewards). Add rewards by adding catalogue entries (+ names in 11 locales, + art for backs/balls).
 Round 2 (16 Nov 2026): every reward has a tier (`tier` c/r/e/l: common, rare, epic, legendary). Animated avatars (`kind: "avatar"`,
 original characters in `src/lib/avatarArt.ts`, motion = the `.favArt :global(.gla-*)` rules in rewards.module.css) replace the letter;
 the flair code is "frame~title~avatar". Frames by tier: plain ring, breathing glow (sky), fire (ember), orbiting sparkles (violet),
@@ -777,7 +792,7 @@ opens the sheet (Today strip chip, end card). Epic/legendary unlocks open a full
 closes). All of it stops under prefers-reduced-motion.
 
 ## Limited-time events (16 Nov 2026)
-`src/lib/events.ts` (`EVENTS`: id, from/to day keys, milestones, card colours) + `src/lib/eventStrings.ts` (10 locales). During an event
+`src/lib/events.ts` (`EVENTS`: id, from/to day keys, milestones, card colours) + `src/lib/eventStrings.ts` (11 locales). During an event
 every day with one of the 8 hub dailies (`DAILY_IDS`) counts: `markDaily` adds it to `Profile.ev[id]` (merged across devices like the
 rest of the progress). Prizes are catalogue entries with `unlock: { event, days }` and `limited: <event id>`; once earned they stay.
 First event: Holiday Event 2026 (1–31 Dec): 3 days Candy Cane frame (`cane`), 7 Holiday Hero title (`holiday-hero`), 12 Flurry avatar,

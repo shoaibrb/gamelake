@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { hashSeed, mulberry32 } from "../minesweeper/engine";
+import { HIRAGANA, toHiragana } from "../shared/kana";
 
 /**
  * Word Guess: find the hidden 5-letter word in 6 tries.
@@ -27,6 +28,8 @@ export const alphabet: Record<Locale, string> = {
   tr: "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ",
   nl: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   sv: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ",
+  // Japanese: five hiragana (small kana count as kana of their own), typed on the gojūon pad (KanaPad)
+  ja: HIRAGANA,
 };
 
 /** On-screen keyboard rows, laid out like each country's real keyboard. */
@@ -42,6 +45,8 @@ export const keyboards: Record<Locale, string[]> = {
   tr: ["ERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZCVBNMÖÇ"],
   nl: ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
   sv: ["QWERTYUIOPÅ", "ASDFGHJKLÖÄ", "ZXCVBNM"],
+  // not a QWERTY layout: Japanese games draw KanaPad instead; this row only lists the kana that can be typed
+  ja: [HIRAGANA],
 };
 
 export const letters = (w: string) => Array.from(w);
@@ -59,6 +64,7 @@ export function normalizeWord(w: string, locale: Locale): string | null {
     if (/ß/.test(w)) return null;
     u = w.toUpperCase();
   } else if (locale === "pl") u = w.toLocaleUpperCase("pl");
+  else if (locale === "ja") u = toHiragana(w.trim());
   else if (locale === "es")
     u = w
       .toUpperCase()
@@ -94,6 +100,7 @@ export function normalizeKey(ch: string, locale: Locale): string {
     u = ch.toLocaleUpperCase("tr");
     u = u === "Â" ? "A" : u === "Î" ? "İ" : u === "Û" ? "U" : u;
   } else if (locale === "pl") u = ch.toLocaleUpperCase("pl");
+  else if (locale === "ja") u = toHiragana(ch);
   else if (locale === "de" && /[äöüÄÖÜ]/.test(ch)) u = ch.toUpperCase();
   else if (locale === "es" && /[ñÑ]/.test(ch)) u = "Ñ";
   else if (locale === "sv" && /[åäöÅÄÖ]/.test(ch)) u = ch.toUpperCase();

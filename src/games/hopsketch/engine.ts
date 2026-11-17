@@ -10,6 +10,7 @@
  * at every new turn.
  */
 import type { Locale } from "@/lib/i18n";
+import { toHiragana } from "../shared/kana";
 import { cleanHead, MAX_STROKE_CHARS, validPts, type Head, type Op, type OpOut, type Piece } from "../drawtogether/engine";
 import { WORDS } from "./words";
 import { XMAS_WORDS } from "./xmasWords";
@@ -101,14 +102,16 @@ export type HS = {
 
 /** Lower case, no accents, single spaces, letters and digits only (so "Ice-cream!" matches "ice cream"). */
 export function norm(t: string): string {
-  return t
+  // Japanese: katakana counts as hiragana (ネコ = ねこ); kana, ー and kanji stay, ゛ ゜ are put back after NFD
+  return toHiragana(t)
     .toLowerCase()
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/ı/g, "i")
     .replace(/ł/g, "l")
     .replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^a-z0-9\u3040-\u309f\u30fc\u4e00-\u9fff]+/g, " ")
+    .normalize("NFC")
     .trim();
 }
 const squash = (t: string) => norm(t).replace(/ /g, "");

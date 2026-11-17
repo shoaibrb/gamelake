@@ -56,4 +56,9 @@ export const XMAS_WORDS: Record<Locale, WordList> = {
     m: ["ren", "släde", "skorsten", "julstrumpa", "krans", "öppen spis", "pepparkaksgubbe", "mistel", "julgranspynt", "igloo", "pingvin", "snöglob", "varm choklad", "tomteluva", "ljusslinga", "nallebjörn", "leksakståg", "järnek", "istapp", "skridskor"],
     h: ["adventskalender", "julkrubba", "snöbollskrig", "Nordpolen", "julmiddag", "julklappspapper", "julsångare", "pepparkakshus", "julmarknad", "tomten fastnar i skorstenen", "bygga snögubbe", "jultröja", "nötknäppare", "julgröt", "snöängel"],
   },
+  ja: {
+    e: ["星", "ベル", "ろうそく", "プレゼント", "雪だるま", "ツリー", "靴下", "帽子", "ステッキキャンディ", "クッキー", "雪の結晶", "月", "天使", "リボン", "マフラー", "ミトン", "そり", "ボール", "太鼓", "エルフ"],
+    m: ["トナカイ", "サンタのそり", "煙突", "ストッキング", "リース", "暖炉", "ジンジャーブレッドマン", "ヤドリギ", "オーナメント", "かまくら", "ペンギン", "スノードーム", "ココア", "サンタの帽子", "イルミネーション", "テディベア", "汽車のおもちゃ", "ヒイラギ", "つらら", "スケート靴"],
+    h: ["アドベントカレンダー", "キリスト降誕の場面", "雪合戦", "北極", "クリスマスディナー", "包装紙", "キャロルを歌う人たち", "お菓子の家", "クリスマスマーケット", "煙突に挟まったサンタ", "雪だるま作り", "クリスマスセーター", "くるみ割り人形", "クリスマスプディング", "スノーエンジェル"],
+  },
 };

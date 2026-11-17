@@ -1,0 +1,552 @@
+{
+ "_notes": {
+  "tone": "Polite but friendly Japanese (です/ます) in sentences; buttons and short labels in plain dictionary/noun form (遊ぶ, もう一度, 次へ). Natural Japanese as a Japanese game site would write, not a translation. Katakana loanwords where Japanese players use them (スコア, レベル, オンライン, ヒント).",
+  "slugs": "ASCII lowercase romaji (Hepburn, long vowels not marked: kyoryu, shogi) or the English loanword when the Japanese term is katakana English (minesweeper, solitaire). Words joined by -.",
+  "paths": {
+   "games": "games",
+   "guides": "guides"
+  },
+  "plural": "Japanese has no plural: `${n}ゲーム`, `${n}人`. Use counters (人, 回, 個, 枚, 問, 日).",
+  "brand": "Hops (the turtle mascot), Shelly, Pip and GameLake stay in Latin letters, never translated or written in katakana.",
+  "punctuation": "Japanese punctuation 。、！？「」 and full-width parentheses （）. No spaces between Japanese words. Use 「…」 for quotes inside strings, never a bare \".",
+  "trademarks": "Never use オセロ, 上海, 数独, ピクロス, テトリス, ぷよぷよ, ワードル, UNO in names, titles or slugs."
+ },
+ "categories": {
+  "puzzle": {
+   "name": "パズルゲーム",
+   "slug": "puzzle"
+  },
+  "word": {
+   "name": "言葉遊びゲーム",
+   "slug": "kotoba-asobi"
+  },
+  "board": {
+   "name": "ボードゲーム",
+   "slug": "board-game"
+  },
+  "cards": {
+   "name": "トランプゲーム",
+   "slug": "trump"
+  },
+  "arcade": {
+   "name": "アーケードゲーム",
+   "slug": "arcade"
+  },
+  "couples": {
+   "name": "カップル向けゲーム",
+   "slug": "couple-games"
+  }
+ },
+ "terms": {
+  "Play now": "今すぐ遊ぶ",
+  "Daily puzzle": "今日のパズル",
+  "Daily": "デイリー",
+  "Teach me": "教えて",
+  "How to play": "遊び方",
+  "Tips": "コツ",
+  "Leaderboard": "ランキング",
+  "Play online": "オンラインで遊ぶ",
+  "Play a friend": "友だちと遊ぶ",
+  "Same phone": "1台で遊ぶ",
+  "My games": "マイゲーム",
+  "Me": "マイページ",
+  "Together": "いっしょに",
+  "Guides": "攻略ガイド",
+  "Download for offline play": "ダウンロードしてオフラインで遊ぶ",
+  "New game": "新しいゲーム",
+  "Undo": "元に戻す",
+  "Hint": "ヒント",
+  "You win": "あなたの勝ち！",
+  "Try again": "もう一度",
+  "Streak": "連続記録",
+  "Level": "レベル",
+  "Score": "スコア",
+  "Best": "ベスト",
+  "Easy": "かんたん",
+  "Medium": "ふつう",
+  "Hard": "むずかしい",
+  "Couples": "カップル向け",
+  "Challenge": "チャレンジ",
+  "Quick match": "クイックマッチ",
+  "Keep discovering": "もっと知り合おう",
+  "Spot on": "大正解",
+  "Not this time": "今回は残念",
+  "Sign in": "ログイン",
+  "Privacy policy": "プライバシーポリシー",
+  "Terms of use": "利用規約",
+  "Rewards": "ごほうび",
+  "Full screen": "全画面",
+  "Free": "無料",
+  "Card suits": "ハート、ダイヤ、クラブ、スペード",
+  "Dice": "サイコロ"
+ },
+ "games": {
+  "crossword": {
+   "name": "クロスワード",
+   "slug": "crossword",
+   "note": "クロスワード 10K. Japanese crosswords use a katakana grid."
+  },
+  "solitaire": {
+   "name": "ソリティア",
+   "slug": "solitaire",
+   "note": "ソリティア 540K KD5 (Ahrefs JP 17 Nov). Klondike."
+  },
+  "spider": {
+   "name": "スパイダーソリティア",
+   "slug": "spider-solitaire",
+   "note": "68K KD3"
+  },
+  "freecell": {
+   "name": "フリーセル",
+   "slug": "freecell",
+   "note": "46K KD1"
+  },
+  "mahjong": {
+   "name": "麻雀ソリティア",
+   "slug": "mahjong-solitaire",
+   "note": "麻雀ソリティア 4.5K; 上海 (Shanghai) is a trademark: never in names/titles, at most once neutrally in body text."
+  },
+  "jigsaw": {
+   "name": "ジグソーパズル",
+   "slug": "jigsaw-puzzle",
+   "note": "7K KD4"
+  },
+  "2048": {
+   "name": "2048",
+   "slug": "2048",
+   "note": "134K KD1"
+  },
+  "blockpuzzle": {
+   "name": "ブロックパズル",
+   "slug": "block-puzzle"
+  },
+  "nonograms": {
+   "name": "お絵かきロジック",
+   "slug": "oekaki-logic",
+   "note": "お絵かきロジック 7K, イラストロジック 3.4K (also called ピクロス, a trademark: never use)."
+  },
+  "sudoku": {
+   "name": "ナンプレ",
+   "slug": "nanpure",
+   "note": "ナンプレ 97K KD22. 数独 is a Nikoli trademark in Japan: use ナンプレ; 数独 at most once neutrally."
+  },
+  "minesweeper": {
+   "name": "マインスイーパー",
+   "slug": "minesweeper",
+   "note": "127K KD6"
+  },
+  "chess": {
+   "name": "チェス",
+   "slug": "chess",
+   "note": "31K KD6"
+  },
+  "checkers": {
+   "name": "チェッカー",
+   "slug": "checkers",
+   "note": "3.6K KD0"
+  },
+  "dominoes": {
+   "name": "ドミノゲーム",
+   "slug": "domino-game",
+   "note": "Plain ドミノ is Domino's Pizza in search: say ドミノゲーム."
+  },
+  "snake": {
+   "name": "スネークゲーム",
+   "slug": "snake-game",
+   "note": "9.5K; also called ヘビゲーム"
+  },
+  "bubbleshooter": {
+   "name": "バブルシューター",
+   "slug": "bubble-shooter",
+   "note": "9.7K KD0"
+  },
+  "watersort": {
+   "name": "ウォーターソートパズル",
+   "slug": "water-sort"
+  },
+  "rivercrossing": {
+   "name": "川渡りパズル",
+   "slug": "river-crossing"
+  },
+  "tictactoe": {
+   "name": "まるばつゲーム",
+   "slug": "marubatsu",
+   "note": "まるばつゲーム 89K KD0, 三目並べ 10K"
+  },
+  "wordguess": {
+   "name": "ことば当て",
+   "slug": "kotoba-ate",
+   "note": "Five-kana word guessing (like Wordle; Wordle is a trademark)."
+  },
+  "wordquad": {
+   "name": "ことば当て4",
+   "slug": "kotoba-ate-4"
+  },
+  "flags": {
+   "name": "国旗クイズ",
+   "slug": "kokki-quiz",
+   "note": "13K KD0"
+  },
+  "mapquiz": {
+   "name": "地図クイズ",
+   "slug": "chizu-quiz",
+   "note": "地図クイズ; 都道府県クイズ 43K KD0 is the Japan pack."
+  },
+  "wordsearch": {
+   "name": "ことば探し",
+   "slug": "kotoba-sagashi"
+  },
+  "scramble": {
+   "name": "アナグラム",
+   "slug": "anagram"
+  },
+  "groups": {
+   "name": "なかま分けクイズ",
+   "slug": "nakama-wake"
+  },
+  "wordladder": {
+   "name": "ことばはしご",
+   "slug": "kotoba-hashigo"
+  },
+  "hangman": {
+   "name": "ハングマン",
+   "slug": "hangman",
+   "note": "1K KD0"
+  },
+  "hopsketch": {
+   "name": "お絵かきクイズ",
+   "slug": "oekaki-quiz",
+   "note": "Guess the drawing, 2–8 players. お絵かきゲーム 2.2K."
+  },
+  "xmasquiz": {
+   "name": "クリスマスクイズ",
+   "slug": "christmas-quiz"
+  },
+  "bingo": {
+   "name": "ビンゴ",
+   "slug": "bingo"
+  },
+  "memory": {
+   "name": "神経衰弱",
+   "slug": "shinkei-suijaku",
+   "note": "神経衰弱 7.7K"
+  },
+  "shutthebox": {
+   "name": "シャットザボックス",
+   "slug": "shut-the-box"
+  },
+  "battleship": {
+   "name": "海戦ゲーム",
+   "slug": "kaisen-game",
+   "note": "Battleship is a trademark."
+  },
+  "ludo": {
+   "name": "ルドー",
+   "slug": "ludo"
+  },
+  "chinesecheckers": {
+   "name": "ダイヤモンドゲーム",
+   "slug": "diamond-game",
+   "note": "Japanese name of Chinese checkers, 1.4K KD0"
+  },
+  "connect4": {
+   "name": "四目並べ",
+   "slug": "yonmoku-narabe",
+   "note": "Connect 4 is a trademark."
+  },
+  "reversi": {
+   "name": "リバーシ",
+   "slug": "reversi",
+   "note": "オセロ (50K) is a trademark: name is リバーシ; オセロ at most once neutrally in body text."
+  },
+  "spacerocks": {
+   "name": "隕石シューティング",
+   "slug": "inseki-shooting"
+  },
+  "minigolf": {
+   "name": "ミニゴルフ",
+   "slug": "mini-golf"
+  },
+  "pool": {
+   "name": "ビリヤード",
+   "slug": "billiards",
+   "note": "ビリヤード ゲーム; 8-ball."
+  },
+  "brickbreaker": {
+   "name": "ブロック崩し",
+   "slug": "block-kuzushi",
+   "note": "23K KD0"
+  },
+  "pinball": {
+   "name": "ピンボール",
+   "slug": "pinball",
+   "note": "5.9K KD0"
+  },
+  "whackamole": {
+   "name": "もぐらたたき",
+   "slug": "mogura-tataki"
+  },
+  "airhockey": {
+   "name": "エアホッケー",
+   "slug": "air-hockey",
+   "note": "4.5K KD0"
+  },
+  "dinorun": {
+   "name": "恐竜ゲーム",
+   "slug": "kyoryu-game",
+   "note": "恐竜ゲーム 146K KD0 (people mean Chrome's dino game; never claim to be Chrome's)."
+  },
+  "pingpong": {
+   "name": "ピンポン",
+   "slug": "ping-pong"
+  },
+  "drift": {
+   "name": "ドリフトレース",
+   "slug": "drift-race"
+  },
+  "rooftop": {
+   "name": "ルーフトップ・スクランブル",
+   "slug": "rooftop-scramble"
+  },
+  "stickragdoll": {
+   "name": "棒人間ラグドール",
+   "slug": "stickman-ragdoll"
+  },
+  "tabletennis": {
+   "name": "卓球ゲーム3D",
+   "slug": "takkyu-game",
+   "note": "卓球ゲーム 5.9K KD0"
+  },
+  "mancala": {
+   "name": "マンカラ",
+   "slug": "mancala",
+   "note": "11K KD0"
+  },
+  "hearts": {
+   "name": "ハーツ",
+   "slug": "hearts",
+   "note": "2K"
+  },
+  "crazyeights": {
+   "name": "クレイジーエイト",
+   "slug": "crazy-eights",
+   "note": "Japanese players know the family as ページワン (1.4K); it is the same kind of game."
+  },
+  "spades": {
+   "name": "スペード",
+   "slug": "spades"
+  },
+  "pyramid": {
+   "name": "ピラミッドソリティア",
+   "slug": "pyramid-solitaire"
+  },
+  "belote": {
+   "name": "ブロット",
+   "slug": "belote"
+  },
+  "klaverjassen": {
+   "name": "クラバージャス",
+   "slug": "klaverjassen"
+  },
+  "toepen": {
+   "name": "トゥーペン",
+   "slug": "toepen"
+  },
+  "plump": {
+   "name": "オーヘル",
+   "slug": "oh-hell"
+  },
+  "batak": {
+   "name": "バタク",
+   "slug": "batak"
+  },
+  "farkle": {
+   "name": "ファークル",
+   "slug": "farkle"
+  },
+  "okey": {
+   "name": "オーケイ",
+   "slug": "okey"
+  },
+  "golf": {
+   "name": "ゴルフソリティア",
+   "slug": "golf-solitaire"
+  },
+  "tripeaks": {
+   "name": "トライピークス",
+   "slug": "tripeaks"
+  },
+  "backgammon": {
+   "name": "バックギャモン",
+   "slug": "backgammon",
+   "note": "4.4K"
+  },
+  "yatzy": {
+   "name": "ヤッツィー",
+   "slug": "yatzy",
+   "note": "Also known as ヨットダイス."
+  },
+  "morris": {
+   "name": "ナインメンズモリス",
+   "slug": "nine-mens-morris"
+  },
+  "dotsandboxes": {
+   "name": "ドット・アンド・ボックス",
+   "slug": "dots-and-boxes"
+  },
+  "cribbage": {
+   "name": "クリベッジ",
+   "slug": "cribbage"
+  },
+  "pinochle": {
+   "name": "ピノクル",
+   "slug": "pinochle"
+  },
+  "burraco": {
+   "name": "ブラッコ",
+   "slug": "burraco"
+  },
+  "scala40": {
+   "name": "スカラ40",
+   "slug": "scala-40"
+  },
+  "machiavelli": {
+   "name": "マキャベリ",
+   "slug": "machiavelli"
+  },
+  "briscola": {
+   "name": "ブリスコラ",
+   "slug": "briscola"
+  },
+  "scopa": {
+   "name": "スコパ",
+   "slug": "scopa"
+  },
+  "tressette": {
+   "name": "トレセッテ",
+   "slug": "tressette"
+  },
+  "truco": {
+   "name": "トゥルーコ",
+   "slug": "truco"
+  },
+  "thisorthat": {
+   "name": "どっちがいい？",
+   "slug": "docchi-ga-ii"
+  },
+  "drawtogether": {
+   "name": "いっしょにお絵かき",
+   "slug": "issho-ni-oekaki"
+  },
+  "lovetester": {
+   "name": "ラブテスター",
+   "slug": "love-tester"
+  },
+  "minddial": {
+   "name": "マインドダイヤル",
+   "slug": "mind-dial"
+  },
+  "mash": {
+   "name": "MASH占い",
+   "slug": "mash-uranai"
+  },
+  "heartstring": {
+   "name": "ハートストリング",
+   "slug": "heartstring"
+  },
+  "seesaw": {
+   "name": "シーソーゲーム",
+   "slug": "seesaw-game"
+  },
+  "duet": {
+   "name": "デュエット・リズム",
+   "slug": "duet-rhythm"
+  },
+  "fortune": {
+   "name": "パクパク占い",
+   "slug": "pakupaku-uranai",
+   "note": "The paper fortune teller is called パクパク in Japan."
+  },
+  "coupleshow": {
+   "name": "カップルクイズ",
+   "slug": "couple-quiz"
+  },
+  "twotruths": {
+   "name": "2つの真実と1つの嘘",
+   "slug": "two-truths-one-lie"
+  },
+  "escaperoom": {
+   "name": "オンライン脱出ゲーム",
+   "slug": "dasshutsu-game",
+   "note": "脱出ゲーム is the Japanese term."
+  },
+  "fallinlove": {
+   "name": "恋に落ちる36の質問",
+   "slug": "36-shitsumon"
+  },
+  "deepquestions": {
+   "name": "カップルの深い質問",
+   "slug": "fukai-shitsumon"
+  },
+  "datenight": {
+   "name": "デートで盛り上がる質問",
+   "slug": "date-shitsumon"
+  },
+  "firstdate": {
+   "name": "初デートの質問",
+   "slug": "hatsu-date-shitsumon"
+  },
+  "longdistance": {
+   "name": "遠距離恋愛の質問",
+   "slug": "enkyori-shitsumon"
+  },
+  "flirty": {
+   "name": "ドキドキ質問",
+   "slug": "dokidoki-shitsumon"
+  },
+  "memories": {
+   "name": "ふたりの思い出の質問",
+   "slug": "omoide-shitsumon"
+  },
+  "redgreen": {
+   "name": "レッドフラッグ・グリーンフラッグ",
+   "slug": "red-flag-green-flag"
+  },
+  "wouldyourather": {
+   "name": "究極の選択 カップル編",
+   "slug": "kyukyoku-no-sentaku"
+  },
+  "knowme": {
+   "name": "私のことどれだけ知ってる？",
+   "slug": "watashi-quiz"
+  },
+  "neverhaveiever": {
+   "name": "ネバーハブアイエバー カップル編",
+   "slug": "never-have-i-ever"
+  },
+  "hottakes": {
+   "name": "本音トーク",
+   "slug": "honne-talk"
+  },
+  "lovelanguage": {
+   "name": "愛の言語診断",
+   "slug": "ai-no-gengo-shindan"
+  },
+  "truthordare": {
+   "name": "真実か挑戦か",
+   "slug": "truth-or-dare"
+  },
+  "mostlikely": {
+   "name": "一番〜しそうなのは？",
+   "slug": "ichiban-shisou"
+  },
+  "compatibility": {
+   "name": "カップル相性診断",
+   "slug": "aisho-shindan"
+  },
+  "twentyone": {
+   "name": "カップルの21の質問",
+   "slug": "21-shitsumon"
+  }
+ }
+}

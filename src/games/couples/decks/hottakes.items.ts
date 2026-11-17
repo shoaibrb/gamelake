@@ -86,7 +86,7 @@ const IT_TAKES: string[] = [
 /** Cards for Hot Takes for Couples: each is just the opinion; the answers (Agree / Disagree) come from the deck. */
 const c = (p: string, en: string, es: string, pt: string, tr: string, fr: string, de: string): Item => ({
   p,
-  t: { en: [en], es: [es], pt: [pt], tr: [tr], fr: [fr], de: [de], pl: [en], it: [], nl: [en], sv: [en] },
+  t: { en: [en], es: [es], pt: [pt], tr: [tr], fr: [fr], de: [de], pl: [en], it: [], nl: [en], sv: [en], ja: [en] },
 });
 
 export const ITEMS: Item[] = [

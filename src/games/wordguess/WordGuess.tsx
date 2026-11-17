@@ -35,6 +35,8 @@ import {
   type Mark,
   type Row,
 } from "./engine";
+import KanaPad, { type KanaMod } from "../shared/KanaPad";
+import { flushRomaji, romaji } from "../shared/kana";
 import { wgStrings } from "./strings";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
@@ -89,6 +91,7 @@ const loadAnswers: Record<Locale, () => Promise<{ default: string[] }>> = {
   pl: () => import("./words/pl.answers.json"),
   nl: () => import("./words/nl.answers.json"),
   sv: () => import("./words/sv.answers.json"),
+  ja: () => import("./words/ja.answers.json"),
 };
 const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   en: () => import("./words/en.valid.json"),
@@ -101,6 +104,7 @@ const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   pl: () => import("./words/pl.valid.json"),
   nl: () => import("./words/nl.valid.json"),
   sv: () => import("./words/sv.valid.json"),
+  ja: () => import("./words/ja.valid.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -696,6 +700,15 @@ export function WordGuess({ locale }: { locale: Locale }) {
     if (status !== "playing" || flipping || end || (race && !raceLive)) return;
     setCur((x) => x.slice(0, -1));
   }, [status, flipping, end, race, raceLive]);
+  /** Japanese ゛ ゜ 小: change the last kana typed (か → が). */
+  const mod = useCallback(
+    (fn: KanaMod) => {
+      if (status !== "playing" || flipping || end || (race && !raceLive)) return;
+      setCur((x) => (x.length ? [...x.slice(0, -1), fn(x[x.length - 1])] : x));
+    },
+    [status, flipping, end, race, raceLive],
+  );
+  const roma = useRef("");
 
   // physical keyboard
   useEffect(() => {
@@ -703,9 +716,20 @@ export function WordGuess({ locale }: { locale: Locale }) {
       if (e.metaKey || e.ctrlKey || e.altKey || end) return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
+        // romaji on a physical keyboard: ka → か
+        e.preventDefault();
+        const r = romaji(roma.current, e.key);
+        roma.current = r.buf;
+        r.out.forEach(type);
+        return;
+      }
+      const pending = roma.current;
+      roma.current = "";
       if (e.key === "Enter") {
         e.preventDefault();
-        submit();
+        if (locale === "ja" && pending) flushRomaji(pending).forEach(type);
+        else submit();
       } else if (e.key === "Backspace") {
         e.preventDefault();
         del();
@@ -771,7 +795,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
       40,
       Math.min(
         (W - 24 - gap * (LEN - 1)) / LEN,
-        (size.avail - (phone ? 570 : 520) - (race ? 110 : 0)) / ROWS,
+        (size.avail - (phone ? 570 : 520) - (race ? 110 : 0) - (locale === "ja" ? 120 : 0)) / ROWS,
         phone ? 62 : 66,
       ),
     ),
@@ -841,6 +865,21 @@ export function WordGuess({ locale }: { locale: Locale }) {
       below={
         <div className={s.below}>
           {race && <RaceStrip table={table} locale={locale} />}
+          {locale === "ja" ? (
+            <KanaPad
+              keyClass={s.key}
+              wideClass={`${s.wide} ${s.enter}`}
+              freshClass={s.keyTeach}
+              fresh={freshKeys}
+              marks={keys}
+              onKey={type}
+              onMod={mod}
+              onEnter={submit}
+              onDel={del}
+              enterLabel={t.enter}
+              delLabel={t.back}
+            />
+          ) : (
           <div className={s.kb} role="group" aria-label="Keyboard">
             {kb.map((row, r) => {
               const last = r === kb.length - 1;
@@ -904,6 +943,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
               );
             })}
           </div>
+          )}
           {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
           {!race && <div className={sh.controls}>
             

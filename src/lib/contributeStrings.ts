@@ -51,6 +51,7 @@ export const contributeSegment: Record<Locale, string> = {
   pl: "wspoltworz",
   nl: "bijdragen",
   sv: "bidra",
+  ja: "contribute",
 };
 
 /** /contribute/, /es/colaborar/ … */
@@ -824,6 +825,102 @@ const it: ContributeStrings = {
   email: "Preferisci scriverci via email? Scrivi a",
 };
 
+const ja: ContributeStrings = {
+  metaTitle: "GameLakeに協力しよう：翻訳・不具合報告・ゲームのアイデア | GameLake",
+  metaDescription: "翻訳の修正、不具合の報告、遊びたいゲームの提案、アイデアの共有。みなさんの協力で、GameLakeはもっと楽しくなります。",
+  nav: "協力する",
+  h1: "GameLakeをいっしょに育てよう。",
+  lead: "GameLakeは少人数のチームで作っていて、プレイヤーの声が届くたびに良くなっています。下から協力の方法を選んでください。どれも数分で終わります。",
+  heroBug: "不具合を報告",
+  heroTranslate: "翻訳を確認",
+  waysTitle: "協力の方法",
+  ways: {
+    translate: { title: "翻訳を確認する", body: "GameLakeは8つの言語に対応しています。日本語で不自然な言葉やルール、文章があれば教えてください。", link: "確認を始める" },
+    suggest: { title: "ゲームを提案する", body: "定番のゲームが足りないと感じたら、遊びたいゲームと、ふだんの遊び方を教えてください。", link: "提案する" },
+    bug: { title: "不具合を報告する", body: "ゲームが止まった、ボタンが反応しない、カードが変な方向から飛んできた。どのゲームで何が起きたか教えてください。", link: "報告する" },
+    fix: { title: "ガイドやルールを直す", body: "誤字を見つけた、覚えたルールと説明が違う。そんなときは、該当のページを教えてください。", link: "修正を送る" },
+    idea: { title: "アイデアを送る", body: "新しい機能、デイリーパズルのひとひねり、友だちともっと楽しく遊ぶ方法など。短いメモでも大歓迎です。", link: "伝える" },
+    make: { title: "ゲームを作って送る", body: "ブラウザゲームを作ってくだされば、あなたのクレジット付きで紹介します。埋め込みや投稿は開発者向けページから。", link: "開発者向け" },
+  },
+  tr: {
+    eyebrow: "翻訳",
+    title: "日本語として自然ですか？",
+    body: "言語を選んで、プレイヤーが見るとおりの文を読み、おかしいところがあれば教えてください。アカウントは必要ありません。",
+    steps: ["文脈の中で文を読みます。", "「問題なし」を押すか、より良い訳を書きます。", "届いた提案を確認して、良いものを採用します。"],
+    langLabel: "言語",
+    original: "原文",
+    current: "現在の翻訳",
+    yours: "あなたの提案",
+    yoursHelp: "ふだん話すとおりに書いてください",
+    ok: "問題なし",
+    fix: "修正を送る",
+    skip: "スキップ",
+    line: "{total}件中{n}件目",
+    loading: "読み込み中…",
+    done: "今回はここまでです。ありがとうございました！",
+    empty: "この言語には、まだ確認するものがありません。",
+  },
+  bug: {
+    eyebrow: "不具合を報告",
+    title: "うまく動きませんか？教えてください。",
+    game: "どのゲーム・ページですか？",
+    pick: "ゲームを選ぶ",
+    other: "ゲーム以外（サイトやページ）",
+    what: "何が起きましたか？",
+    whatHelp: "どこを押して、どうなると思いましたか？",
+    email: "メールアドレス（任意・返信が必要な場合のみ）",
+    emailHelp: "you@example.com",
+    device: "端末とブラウザの情報は自動で追加するので、調べなくても大丈夫です。",
+    send: "報告を送る",
+  },
+  idea: {
+    eyebrow: "ゲームを提案",
+    title: "次はどんなゲームが遊びたいですか？",
+    name: "ゲーム名",
+    nameHelp: "ここで遊びたいゲーム",
+    how: "遊び方は？（1〜2行で）",
+    howHelp: "人数、順番、勝ち方など。友だちや家族と遊ぶゲームなら、そのことも書いてください。",
+    mode: "どう遊びたいですか？",
+    modes: ["ひとりで", "友だちとオンラインで", "誰かとオンラインで", "1台でいっしょに"],
+    send: "提案を送る",
+  },
+  thanks: {
+    title: "ありがとうございます",
+    body: "アカウントがなくても協力できます。ここにお名前を載せたい場合は、ログインして「マイゲーム」で「ありがとうウォールに表示する」をオンにしてください。表示するのは、希望した方だけです。",
+    signIn: "ログインまたはアカウント作成",
+    join: "あなたの名前がここに載るかも",
+    empty: "提案が採用されると、最初のお名前がここに表示されます。",
+    roles: { translation: "翻訳", bug: "バグ発見", game_idea: "ゲーム案", correction: "校正", idea: "アイデア" },
+  },
+  report: {
+    title: "問題を報告",
+    button: "問題を報告",
+    strip: "このゲームで困っていることはありますか？",
+    kinds: ["動かない", "表示がおかしい", "翻訳が違う", "ルールが違う"],
+    what: "何が起きましたか？",
+    whatHelp: "どこを押して、どうなると思いましたか？",
+    note: "ゲーム、言語、端末、ブラウザの情報は自動で追加します。",
+    noteSigned: "ゲーム、言語、端末、ブラウザの情報は自動で追加します。アカウントにも紐づけるので、ご希望なら名前を載せられます。",
+    send: "報告を送る",
+    close: "閉じる",
+  },
+  account: {
+    wallLabel: "ありがとうウォールに表示する",
+    wallHelp: "提案が採用された方は、協力ページにお名前が載ることがあります。",
+    wallSaved: "保存しました",
+  },
+  form: {
+    sending: "送信中…",
+    sent: "ありがとうございます！",
+    sentBody: "受け取りました。すべてのメッセージに目を通しています。",
+    again: "もう1件送る",
+    errorGeneric: "送信できませんでした。もう一度お試しください。",
+    errorSlow: "この回線からの送信が多すぎます。しばらくしてからお試しください。",
+    errorField: "ハイライトされた項目をご確認ください：",
+  },
+  email: "メールで送る場合はこちら：",
+};
+
 const nl: ContributeStrings = {
   metaTitle: "Help GameLake beter te maken: vertalingen, bugs en spelideeën | GameLake",
   metaDescription: "Verbeter een vertaling, meld een bug, stel een spel voor of deel een idee. Elke hulp maakt GameLake beter voor iedereen die speelt.",
@@ -1016,4 +1113,4 @@ const sv: ContributeStrings = {
   email: "Föredrar du e-post? Skriv till",
 };
 
-export const contributeStrings: Record<Locale, ContributeStrings> = { en, es, pt, tr: trl, fr, de, pl, it, nl, sv };
+export const contributeStrings: Record<Locale, ContributeStrings> = { en, es, pt, tr: trl, fr, de, pl, it, nl, sv, ja };

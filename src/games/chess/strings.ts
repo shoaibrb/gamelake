@@ -49,6 +49,10 @@ export const chessOnline: Record<Locale, ChessOnlineStrings> = {
     youWhite: "Du har vitt den här omgången, så du börjar.",
     youBlack: "Du har svart den här omgången. Vit drar först, sedan är det din tur.",
   },
+  ja: {
+    youWhite: "今回はあなたが白です。先手でスタートしましょう。",
+    youBlack: "今回はあなたが黒です。まず白が動いて、そのあとがあなたの番です。",
+  },
 };
 
 /** Board controls and labels. */
@@ -289,6 +293,26 @@ export const chessUi: Record<Locale, ChessUi> = {
     better: (m) => `Bättre var ${m}.`,
     first: "Första draget", prev: "Föregående drag", next: "Nästa drag", last: "Sista draget", done: "Klar",
   },
+  ja: {
+    you: "あなた", flip: "盤を反転", moves: "手順", evalBar: (v) => `形勢：${v}（プラスは白が有利）`,
+    offerDraw: "引き分けを提案", drawOffered: "提案済み", resign: "投了", sure: "本当に？もう一度タップ", accept: "受ける", decline: "断る",
+    drawOfferFrom: (n) => `${n}が引き分けを提案しています`,
+    hopAccepts: "引き分け？いいね、握手しよう！", hopDeclines: "ううん、まだ勝てる気がするからやめとくよ！", hopTooEarly: "もう引き分け？まだ始まったばかりだよ。続けよう！",
+    youResigned: "あなたが投了しました", resigned: (n) => `${n}が投了しました`, drawAgreed: "引き分けが成立しました",
+    youOutOfTime: "あなたの時間切れです", outOfTime: (n) => `${n}の時間切れです`, wins: (n) => `${n}の勝ち！`,
+    noClock: "時計なし", clock: (m, i) => (i ? `${m}分+${i}秒` : `${m}分`),
+    review: "対局を振り返る", reviewing: (p) => `Hopsがあなたの対局を見ています… ${p}%`, accuracy: "正確さ",
+    kinds: { best: "最善手", good: "好手", inaccuracy: "疑問手", mistake: "悪手", blunder: "大悪手" },
+    said: {
+      best: (m) => `${m}は最善手でした！`,
+      good: (m) => `${m}は好手でした。`,
+      inaccuracy: (m) => `${m}は少し疑問が残る手でした。`,
+      mistake: (m) => `${m}は悪手でした。`,
+      blunder: (m) => `${m}は大悪手でした！`,
+    },
+    better: (m) => `おすすめは${m}でした。`,
+    first: "最初の手", prev: "前の手", next: "次の手", last: "最後の手", done: "完了",
+  },
 };
 
 /** "Teach me": the explanation for a suggested move. Pieces come as lowercase letters (p n b r q k). */
@@ -359,6 +383,12 @@ export const chessWhy: Record<Locale, ChessWhy> = {
     allowed: (n) => (n === 1 ? "Det ger schackmatt nästa drag." : `Det låter motståndaren tvinga fram schackmatt på ${n} drag.`),
     wins: (p) => `Det vinner ${p} poäng i material.`,
     loses: (p) => `Det förlorar ${p} poäng i material.`,
+  },
+  ja: {
+    mate: (n) => (n === 1 ? "チェックメイトです。" : `${n}手でチェックメイトに持ち込めます。`),
+    allowed: (n) => (n === 1 ? "次の手でチェックメイトされてしまいます。" : `相手に${n}手でチェックメイトされてしまいます。`),
+    wins: (p) => `${p}ポイント分の駒得です。`,
+    loses: (p) => `${p}ポイント分の駒損です。`,
   },
 };
 
@@ -687,6 +717,33 @@ export const chessTeach: Record<Locale, (l: Lesson) => string> = {
       case "passed": return "Ingen motståndarbonde kan stoppa den här. Skjut fram den: varje steg tar den närmare att bli en dam.";
       case "check": return `Schack med ${p}! Hops måste svara, och inget kan ta ${p} på den rutan.`;
       case "safe": return `Inga knep just nu, så spela säkert: ${p} står bättre här, och i säkerhet.`;
+    }
+  },
+  ja: (l) => {
+    const N: Record<string, string> = { p: "ポーン", n: "ナイト", b: "ビショップ", r: "ルーク", q: "クイーン", k: "キング" };
+    const p = N[l.piece];
+    const t = N[l.target ?? "p"];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => N[x]);
+    switch (l.kind) {
+      case "mate": return `チェックメイト！この手であなたの${p}がHopsのキングを攻撃し、キングの逃げ場はもうありません。`;
+      case "escapeKing": return "王手されています！キングをこのマスに動かしましょう。ここなら攻撃されません。";
+      case "escapeTake": return `王手されています！あなたの${p}でその${t}を取って切り抜けるのが最善です。`;
+      case "escapeBlock": return `王手されています！${p}を間に置いて、キングへの攻撃を防ぎましょう。`;
+      case "promote": return "このポーンを最終段まで進めると、最強の駒クイーンになります！";
+      case "free": return `タダ取りのチャンス！${t}は誰にも守られていないので、${p}で取っても安全です。`;
+      case "trade": return `いい交換です：あなたの${p}でHopsの${t}を取ります。取り返されても、${p}より${t}のほうが価値が高いのでお得です。`;
+      case "swap": return `等価交換：あなたの${p}でHopsの${t}を取ります。ほかにいい手がないときは、互角の交換でも問題ありません。`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `フォーク！あなたの${p}がキングに王手をかけつつ${b}も攻撃しています。キングが逃げたら${b}がもらえます。`
+        : `フォーク！ここからあなたの${p}が${a}と${b}を同時に攻撃します。Hopsはどちらか片方しか守れません。`;
+      case "attack": return `あなたの${p}が安全なマスに移動して、Hopsの${t}を攻撃します。Hopsは対応しなければなりません。`;
+      case "rescue": return `あなたの${p}が攻撃されています。安全なこのマスに逃がしましょう。`;
+      case "castle": return "今すぐキャスリング！キングはポーンの後ろで安全になり、ルークも活躍できます。";
+      case "develop": return `${p}を前に出しましょう。序盤はナイトとビショップを早めに後ろの段から出すのがコツです。`;
+      case "centre": return "このポーンで中央を取りましょう。中央のポーンは駒の動ける場所を広げてくれます。";
+      case "passed": return "このポーンを止められる相手のポーンはいません。進めましょう。一歩ごとにクイーンへ近づきます。";
+      case "check": return `${p}で王手！Hopsは対応が必要で、そのマスにいるあなたの${p}は取られません。`;
+      case "safe": return `今は狙える手がないので、堅実に指しましょう。あなたの${p}はここのほうが働きやすく、安全です。`;
     }
   },
 };

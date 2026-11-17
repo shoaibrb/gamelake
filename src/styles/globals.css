@@ -43,6 +43,17 @@
   color-scheme: dark;
 }
 
+/* Japanese pages: Latin letters keep the site's fonts; Japanese text uses the reader's own Japanese system font
+   (Hiragino on Apple, Noto Sans JP / CJK on Android, Yu Gothic or Meiryo on Windows), so nothing extra downloads. */
+html[lang="ja"] {
+  --font-display: "Bricolage Grotesque", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP",
+    "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  --font-sans: "Figtree", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI",
+    "Yu Gothic", Meiryo, system-ui, -apple-system, sans-serif;
+  line-break: strict;
+  word-break: auto-phrase;
+}
+
 *,
 *::before,
 *::after {

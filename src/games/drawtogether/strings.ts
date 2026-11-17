@@ -572,6 +572,81 @@ const it: DtStrings = {
   help: "Disegna sulla tela. Strumenti, colori e dimensione sono qui sotto. Con due dita ingrandisci e sposti.",
 };
 
+const ja: DtStrings = {
+  here: "この端末で",
+  paintingWith: (n) => `${n}と描いています`,
+  yourPainting: "あなたの絵",
+  waiting: "パートナーを待っています",
+  partner: "パートナー",
+  tools: { brush: "ツール", colour: "色", more: "紙とキャンバス", undo: "元に戻す", redo: "やり直す", idea: "アイデア", save: "保存", fit: "全体", zoomIn: "拡大", zoomOut: "縮小", move: "移動とズーム" },
+  sheets: { brushes: "ツール", colours: "色", canvas: "紙とキャンバス", save: "絵を保存", close: "閉じる" },
+  partnerColour: (n) => `${n}の色を使う`,
+  paper: "紙",
+  fresh: "新しいキャンバスにする",
+  freshConfirm: "キャンバス全体を消しますか？残したい場合は、先に絵を保存してください。",
+  freshAsk: (n) => `${n}が新しいキャンバスにOKするのを待っています。`,
+  freshAsked: (n) => `${n}が新しいキャンバスにしたいそうです。`,
+  freshYes: "新しくする",
+  freshNo: "このまま描く",
+  loading: (p) => `絵を読み込み中… ${p}%`,
+  full: "キャンバスがいっぱいです。絵を保存して、新しいキャンバスにしましょう。",
+  savePicture: "絵を保存",
+  share: "共有",
+  saved: "端末に保存しました",
+  keepPainting: "ここで描き続ける",
+  inviteAgain: "もう一度招待",
+  saveNote: "絵はあなたの端末で作られます。アップロードはされません。",
+  undoTooOld: "その線は古すぎて元に戻せません。",
+  hopsStart: "ツールを選んで、自由に描こう。まちがいも、タイマーもなし。ぼくの好きなゲームだよ。",
+  hopsOnline: "いっしょに描こう：相手の線がリアルタイムで見えるよ。",
+  hopsJoined: (n) => `${n}が来たよ。どこからでも、1本の線からでもOK。`,
+  hopsSaved: "保存したよ。額に入れたいけど、まだ前の絵を額に入れてる途中なんだ。",
+  ideas: [
+    "今夜どこへでも行けるなら、行きたい場所を描こう。",
+    "ふたりの理想の朝ごはんを、真上から。",
+    "ふたりで住みたい家。ひとりが外観、もうひとりが庭を担当。",
+    "水辺の夕焼け。ひとりが空、もうひとりが水面に映る景色を。",
+    "おたがいを動物にして描こう。",
+    "忘れられない窓からの景色。",
+    "必要なものがぜんぶそろった小さな島。",
+    "ふたりで迎えたいペットと、その名前。",
+    "星でいっぱいの夜空と、見上げるふたりの姿。",
+    "好きな食事を静物画で。",
+    "花の色がぜんぶちがう庭。",
+    "雨の日の居心地のいい部屋。",
+    "大好きな場所の地図を、記憶だけで。",
+    "気分を描こう：ひとりが気分を決めて、もうひとりが色を選ぶ。",
+    "ボートと湖と灯台。",
+    "ふたりとも大好きなものを、言葉なしで。",
+  ],
+  onlineIntro: "それぞれの端末で、1枚の絵をいっしょに描こう。パートナーにリンクを送れば、お互いの線が描かれるそばから見えます。",
+  brushes: { pen: "ペン", marker: "マーカー", crayon: "クレヨン", rainbow: "レインボー", stamp: "スタンプ", eraser: "消しゴム", fill: "塗りつぶし" },
+  brushNotes: {
+    pen: "くっきりした線。スタイラスは強く押すと太くなります。",
+    marker: "透けるので、色が重なって見えます",
+    crayon: "本物のクレヨンのようなざらざら感",
+    rainbow: "描くうちに色が変わります",
+    stamp: "線に沿ってハート、星、花が並びます",
+    eraser: "紙の地が戻ります",
+    fill: "エリアを1色で塗ります",
+  },
+  size: "サイズ",
+  stampNames: ["ハート", "星", "花"],
+  paperNames: { paper: "クリーム", white: "白", night: "夜" },
+  customColour: "好きな色",
+  tips: [
+    { text: "マーカーは透けます。先に広い範囲を塗って、その上からペンで線を描きましょう。", on: "marker" },
+    { text: "ペンで閉じた形を描いたら、タップひとつで塗りつぶせます。", on: "fill" },
+    { text: "スタンプは線に沿ってハート、星、花をちりばめます。サイズの横で選べます。", on: "stamp" },
+    { text: "レインボーは描くうちに色が変わります。大きくゆっくり円を描いてみて。", on: "rainbow" },
+    { text: "クレヨンは本物のように細かいすき間ができます。別の色を重ねると質感が出ます。", on: "crayon" },
+    { text: "2本の指で拡大すると細部が描けます。パーセントをタップすると全体に戻ります。", on: "more" },
+    { text: "元に戻すで消えるのは自分の線だけ。パートナーの線は消えません。", on: "undo" },
+    { text: "いちばん最後の色見本で、好きな色を作れます。", on: "colour" },
+  ],
+  help: "キャンバスに描きましょう。ツール、色、サイズは下にあります。2本の指で拡大や移動ができます。",
+};
+
 const nl: DtStrings = {
   here: "Op dit apparaat",
   paintingWith: (n) => `Samen tekenen met ${n}`,
@@ -797,7 +872,7 @@ const pl: DtStrings = {
   help: "Rysuj na płótnie. Narzędzia, kolory i rozmiar są pod spodem. Dwoma palcami powiększasz i przesuwasz.",
 };
 
-export const dtStrings: Record<Locale, DtStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv };
+export const dtStrings: Record<Locale, DtStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
 
 /** The colours to pick from (same in every language); the last button mixes any other. */
 export const COLOURS = [

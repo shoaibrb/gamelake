@@ -477,6 +477,59 @@ const it: S = {
   best: "Record",
 };
 
+const ja: S = {
+  game: "デュエット・リズム",
+  duo: "2人用",
+  songs: "曲",
+  songNames: ["ランタン・ワルツ", "ディスコ・ハート", "サンセット・ドライブ", "アイランド・ブリーズ", "雨の窓辺", "カフェ・セレナーデ", "ピクセル・ハート", "月あかりのボサノバ", "ピクニック・ポルカ", "ファンキー・シェル", "星明かりのバラード", "花火フィナーレ", "ルーフトップ・ロック", "のんびりラグーン", "真夜中のタンゴ", "そりすべりキラキラ", "ラブレター・ワルツ", "ローラーリンク", "ネオン・スカイライン", "ボスバトル", "ホットココア・スイング", "勉強タイム", "グルーヴ・マシン", "ラストダンス"],
+  stage: "ステージ",
+  stageNames: ["ナイトクラブ", "夕暮れの桟橋"],
+  stageLock: (n) => "★{n}で開放".replace("{n}", String(n)),
+  styles: ["ワルツ", "ディスコ", "シンセウェイブ", "アイランド", "ローファイ", "スイング", "チップチューン", "ボサノバ", "ポルカ", "ファンク", "バラード", "ポップ", "ロック", "レゲエ", "タンゴ", "そりの鈴", "ワルツ", "ディスコ", "シンセウェイブ", "チップチューン", "スイング", "ローファイ", "ファンク", "ポップ"],
+  diffs: { easy: "かんたん", medium: "ふつう", hard: "むずかしい" },
+  difficulty: "難易度",
+  band: "バンド",
+  bands: ["カメたち", "ウサギたち", "Salt & Pepper"],
+  who: [["Shelly", "Tide"], ["Clover", "Hazel"], ["Salt", "Pepper"]],
+  setlist: "セットリスト",
+  original: "オリジナル曲",
+  playTogether: "いっしょに遊ぶ",
+  harmony: "ハーモニー",
+  duetMode: "デュエットモード ×2",
+  words: { perfect: "パーフェクト！", great: "グレート", good: "グッド", miss: "ミス" },
+  hopsStart: "ピンクはメロディー、青はドラムを担当します。金色のノーツは2人同時にたたこう！",
+  hopsTogether: "息ぴったり！",
+  hopsDuet: "デュエットモード！ポイント2倍！",
+  hopsDone: (g) => (g === "S" || g === "A" ? "最高のデュエットでした！" : g === "B" ? "いい演奏！もう一度でAを目指そう！" : "いっしょにもっと練習しよう！"),
+  inSync: (p) => `シンクロ率 ${p}%`,
+  duetNotes: (n) => `デュエットノーツ ${n}個を同時にヒット`,
+  perfect: "パーフェクト",
+  miss: "ミス",
+  bestCombo: "最大コンボ",
+  next: "次の曲",
+  again: "もう一度",
+  locked: "前の曲をクリアすると開放されます",
+  keysDuo: "1P：A S D ・ 2P：J K L（または ← ↓ →）",
+  teach: "ノーツがリングを通るタイミングでたたきましょう。ハート付きの金色ノーツは左右から同時に降ってきます。同じタイミングでたたくとハーモニーがたまり、ポイントが2倍になります。",
+  onlineIntro: "2台の端末でいっしょに1曲を演奏します。パートは1人ずつ。リンクを相手に送ってください。",
+  startSong: "最初の曲",
+  youAre: (n) => `あなたは${n}です`,
+  quit: "演奏をやめる",
+  waiting: "準備しよう…",
+  volume: "曲の音量",
+  lanes: ["左", "中央", "右"],
+  melody: "メロディー",
+  drums: "ドラム",
+  great: "グレート",
+  good: "グッド",
+  getReady: "準備はいい？",
+  complete: "演奏クリア",
+  newBest: "ベスト更新！",
+  score: "スコア",
+  accuracy: "正確率",
+  best: "ベスト",
+};
+
 const nl: S = {
   game: "Duet Ritme",
   duo: "Twee spelers",
@@ -583,5 +636,5 @@ const sv: S = {
   best: "Bäst",
 };
 
-const ALL: Record<Locale, S> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+const ALL: Record<Locale, S> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
 export const duetStrings = (l: Locale): S => ALL[l] ?? en;

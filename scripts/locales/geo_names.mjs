@@ -8,7 +8,7 @@ import { createRequire } from "node:module";
 const require = createRequire("/home/claude/gamelake/");
 const iso = require("i18n-iso-countries");
 const ROOT = "/home/claude/gamelake", W = "/home/claude/tools/lang/work";
-const NEW = ["nl", "sv"];
+const NEW = (process.env.LANGS || "nl,sv").split(",");
 for (const l of NEW) iso.registerLocale(require(`i18n-iso-countries/langs/${l}.json`));
 const clean = (n) => n.replace(/\s*\(.*?\)\s*/g, " ").trim();
 const pickName = (code, l) => {
@@ -18,7 +18,7 @@ const pickName = (code, l) => {
 };
 const J = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const S = (p, d) => fs.writeFileSync(path.join(ROOT, p), JSON.stringify(d));
-const PACKS = fs.readdirSync(path.join(ROOT, "src/games/mapquiz/data")).filter((f) => f.endsWith(".json") && !["world.json", "europe.json"].includes(f) && /-/.test(f));
+const PACKS = fs.readdirSync(path.join(ROOT, "src/games/mapquiz/data")).filter((f) => f.endsWith(".json") && !["world.json", "europe.json", ...(process.env.SKIP_PACKS || "").split(",")].includes(f) && /-/.test(f));
 const mode = process.argv[2];
 if (mode === "dump") {
   const caps = J("src/games/flags/data/capitals.json");

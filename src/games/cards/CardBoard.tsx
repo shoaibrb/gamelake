@@ -28,6 +28,7 @@ const NAMES: Record<Locale, { r: [string, string, string, string]; s: [string, s
   tr: { r: ["As", "Vale", "Kız", "Papaz"], s: ["maça", "kupa", "karo", "sinek"], f: (r, s) => `${s} ${r}` },
   nl: { r: ["Aas", "Boer", "Vrouw", "Heer"], s: ["schoppen", "harten", "ruiten", "klaveren"], f: (r, s) => `${r} van ${s}` },
   sv: { r: ["ess", "knekt", "dam", "kung"], s: ["spader", "hjärter", "ruter", "klöver"], f: (r, s) => `${s} ${r}` },
+  ja: { r: ["A", "J", "Q", "K"], s: ["スペード", "ハート", "ダイヤ", "クラブ"], f: (r, s) => `${s}の${r}` },
 };
 export const cardName = (c: Card, locale: Locale = "en") => {
   const n = NAMES[locale] ?? NAMES.en;

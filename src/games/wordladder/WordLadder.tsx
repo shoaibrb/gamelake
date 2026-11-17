@@ -20,6 +20,8 @@ import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
 import { keyboards, normalizeKey } from "../wordguess/engine";
+import KanaPad, { type KanaMod } from "../shared/KanaPad";
+import { flushRomaji, romaji } from "../shared/kana";
 import {
   DAILY_LEVEL,
   Dict,
@@ -50,7 +52,7 @@ type DailySave = { ladder: string[]; reveals: number; elapsed: number; done?: bo
 
 /** Word lists are split per language and length and loaded only when needed. */
 type Loader = () => Promise<{ default: unknown }>;
-const LOADERS: Record<string, Loader> = {
+const LOADERS: Record<`${Locale}${3 | 4 | 5}`, Loader> = {
   en3: () => import("./words/en3.json"),
   en4: () => import("./words/en4.json"),
   en5: () => import("./words/en5.json"),
@@ -69,10 +71,25 @@ const LOADERS: Record<string, Loader> = {
   de3: () => import("./words/de3.json"),
   de4: () => import("./words/de4.json"),
   de5: () => import("./words/de5.json"),
+  pl3: () => import("./words/pl3.json"),
+  pl4: () => import("./words/pl4.json"),
+  pl5: () => import("./words/pl5.json"),
+  it3: () => import("./words/it3.json"),
+  it4: () => import("./words/it4.json"),
+  it5: () => import("./words/it5.json"),
+  nl3: () => import("./words/nl3.json"),
+  nl4: () => import("./words/nl4.json"),
+  nl5: () => import("./words/nl5.json"),
+  sv3: () => import("./words/sv3.json"),
+  sv4: () => import("./words/sv4.json"),
+  sv5: () => import("./words/sv5.json"),
+  ja3: () => import("./words/ja3.json"),
+  ja4: () => import("./words/ja4.json"),
+  ja5: () => import("./words/ja5.json"),
 };
 const dicts = new Map<string, Promise<Dict>>();
 function getDict(locale: Locale, level: Level): Promise<Dict> {
-  const k = `${locale}${LEN_OF[level]}`;
+  const k = `${locale}${LEN_OF[level]}` as `${Locale}${3 | 4 | 5}`;
   let p = dicts.get(k);
   if (!p) {
     p = LOADERS[k]().then((m) => new Dict(locale, m.default as WordData));
@@ -541,6 +558,25 @@ export function WordLadder({ locale }: { locale: Locale }) {
     if (next.length === L) later(() => setTyped(null), 650);
   };
 
+  /** Japanese ゛ ゜ 小: on the picked slot that is the step (か → が); otherwise it changes the last kana typed. */
+  const mod = (fn: KanaMod) => {
+    if (!playing) return;
+    if (sel !== null) {
+      const a = letters(cur);
+      const v = fn(a[sel]);
+      if (v === a[sel]) return;
+      a[sel] = v;
+      sfx.tap();
+      attempt(a.join(""));
+      return;
+    }
+    if (!typed?.length) return;
+    const next = [...typed.slice(0, -1), fn(typed[typed.length - 1])];
+    setTyped(next);
+    sfx.tap();
+    if (next.length === L) attempt(next.join(""));
+  };
+
   const del = () => {
     if (!playing) return;
     if (typed?.length) setTyped(typed.length > 1 ? typed.slice(0, -1) : null);
@@ -607,12 +643,22 @@ export function WordLadder({ locale }: { locale: Locale }) {
     sfx.flag();
   };
 
-  // physical keyboard
+  // physical keyboard (Japanese: romaji, ka → か)
+  const roma = useRef("");
   const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
   keyRef.current = (e: KeyboardEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey || end) return;
     const tag = (e.target as HTMLElement)?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
+      e.preventDefault();
+      const r = romaji(roma.current, e.key);
+      roma.current = r.buf;
+      r.out.forEach(type);
+      return;
+    }
+    if (locale === "ja" && e.key === "Enter") flushRomaji(roma.current).forEach(type);
+    roma.current = "";
     if (e.key === "Enter") {
       e.preventDefault();
       enter();
@@ -652,7 +698,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
   const gap = phone ? 5 : 7;
   const tile = Math.floor(Math.max(34, Math.min((W - (phone ? 96 : 140) - gap * (L - 1)) / L, phone ? 50 : 58)));
   const rowH = tile + (phone ? 10 : 12);
-  const climbMax = Math.round(Math.max(rowH * 2.6, Math.min(rowH * 8.5, size.avail - (phone ? 600 : 520) - (race ? 90 : 0))));
+  const climbMax = Math.round(Math.max(rowH * 2.6, Math.min(rowH * 8.5, size.avail - (phone ? 600 : 520) - (race ? 90 : 0) - (locale === "ja" ? 120 : 0))));
 
   const target = puzzle?.target ?? "";
   const tgt = letters(target);
@@ -760,6 +806,20 @@ export function WordLadder({ locale }: { locale: Locale }) {
       below={
         <div className={s.below}>
           {race && <RaceStrip table={table} locale={locale} />}
+          {locale === "ja" ? (
+            <KanaPad
+              keyClass={s.key}
+              wideClass={`${s.wide} ${s.enter}`}
+              freshClass={s.keyTeach}
+              fresh={teachHere ? new Set([teachHere.ch]) : undefined}
+              onKey={type}
+              onMod={mod}
+              onEnter={enter}
+              onDel={del}
+              enterLabel={t.enter}
+              delLabel={t.back}
+            />
+          ) : (
           <div className={s.kb} role="group" aria-label="Keyboard">
             {kb.map((row, r) => {
               const last = r === kb.length - 1;
@@ -793,6 +853,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
               );
             })}
           </div>
+          )}
           <div className={sh.controls}>
             <button aria-label={t.undo} data-tip={t.undo} type="button" className={sh.btn} onClick={undo} disabled={!playing || !ladder.length || sending}>
               <UndoIcon />

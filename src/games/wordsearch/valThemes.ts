@@ -67,4 +67,10 @@ export const valThemes: Record<Locale, Theme[]> = {
     { id: "treats", name: "Sötsaker", words: ["CHOKLAD", "TRYFFEL", "GODIS", "CUPCAKE", "KAKOR", "FUDGE", "MACARON", "BROWNIE", "JORDGUBBE", "KÖRSBÄR", "KARAMELL", "STRÖSSEL", "KLUBBA", "PRALIN"] },
     { id: "gifts", name: "Kärleksbrev", words: ["ROSOR", "KORT", "BREV", "DIKT", "BAND", "BUKETT", "MEDALJONG", "RING", "AMOR", "PIL", "HJÄRTAN", "NALLE", "PARFYM", "SERENAD"] },
   ],
+  ja: [
+    { id: "love", name: "甘いささやき", words: ["ハート", "ダーリン", "ハニー", "ロマンス", "ラブラブ", "ドキドキ", "ココロ", "コイビト", "アイシテル", "ソウルメイト", "パートナー", "エイエン", "ラブソング", "スキスキ"] },
+    { id: "date", name: "夜のデート", words: ["ディナー", "キャンドル", "エイガ", "ピクニック", "ダンス", "ホシゾラ", "ユウヤケ", "テーブル", "メニュー", "オンガク", "サンポ", "デザート", "ベランダ", "ヨヤク"] },
+    { id: "treats", name: "甘いスイーツ", words: ["チョコレート", "トリュフ", "キャンディ", "カップケーキ", "クッキー", "ファッジ", "マカロン", "ブラウニー", "イチゴ", "サクランボ", "キャラメル", "プリン", "ドーナツ", "プラリネ"] },
+    { id: "gifts", name: "ラブレターとプレゼント", words: ["カード", "テガミ", "ポエム", "リボン", "ブーケ", "ロケット", "ユビワ", "キューピッド", "アロー", "テディベア", "コウスイ", "セレナーデ", "プレゼント", "ハナタバ"] },
+  ],
 };

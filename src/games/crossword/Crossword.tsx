@@ -26,6 +26,8 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
 import { keyboards, normalizeKey, valClues, xmasClues } from "./clues";
+import KanaPad, { type KanaMod } from "../shared/KanaPad";
+import { romaji, toKatakana } from "../shared/kana";
 import {
   dailyPuzzle,
   generate,
@@ -317,6 +319,8 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
   }, [puzzle, dir, cursor]);
 
   const keyHandler = useRef<(e: KeyboardEvent) => void>(() => {});
+  const roma = useRef("");
+  const lastTyped = useRef<number | null>(null);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => keyHandler.current(e);
     window.addEventListener("keydown", onKey);
@@ -463,6 +467,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
     unlock();
     const next = input.slice();
     next[cursor] = ch;
+    lastTyped.current = cursor;
     setInput(next);
     if (wrong.has(cursor)) {
       const w = new Set(wrong);
@@ -477,7 +482,27 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
     afterChange(next);
   };
 
+  /** Japanese ゛ ゜ 小: change the kana just typed (か → が), or the one under the cursor. */
+  const mod = (fn: KanaMod) => {
+    if (status !== "playing" || !active || counting) return;
+    const i = lastTyped.current !== null && input[lastTyped.current] ? lastTyped.current : cursor;
+    if (!input[i] || revealed.has(i)) return;
+    const v = fn(input[i]);
+    if (v === input[i]) return;
+    const next = input.slice();
+    next[i] = v;
+    setInput(next);
+    if (wrong.has(i)) {
+      const w = new Set(wrong);
+      w.delete(i);
+      setWrong(w);
+    }
+    sfx.tap();
+    afterChange(next);
+  };
+
   const backspace = () => {
+    lastTyped.current = null;
     if (status !== "playing" || !active || counting) return;
     const next = input.slice();
     if (next[cursor] && !revealed.has(cursor)) next[cursor] = "";
@@ -551,9 +576,10 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
     cells.current[l.entry.cells[0]]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
 
-  // physical keyboard
+  // physical keyboard (Japanese: romaji, ka → か)
   keyHandler.current = (e: KeyboardEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!/^[a-zA-Z-]$/.test(e.key)) roma.current = "";
     if ((e.target as HTMLElement)?.tagName === "INPUT") return;
     if (e.key === "Backspace") {
       backspace();
@@ -573,6 +599,15 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
       e.preventDefault();
     } else if (e.key === " ") {
       setDir(dir === "across" ? "down" : "across");
+      e.preventDefault();
+    } else if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
+      // romaji, with - for ー; the grid is katakana
+      if (e.key === "-") type("ー");
+      else {
+        const r = romaji(roma.current, e.key);
+        roma.current = r.buf;
+        r.out.forEach((k) => type(toKatakana(k)));
+      }
       e.preventDefault();
     } else if (e.key.length === 1) {
       const ch = normalizeKey(e.key, locale);
@@ -677,6 +712,9 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
               ›
             </button>
           </div>
+          {locale === "ja" ? (
+            <KanaPad katakana extra={["ー"]} keyClass={s.key} wideClass={s.back} onKey={type} onMod={mod} onDel={backspace} delLabel="Backspace" />
+          ) : (
           <div className={s.kb} role="group" aria-label="Keyboard">
             {keyboards[locale].map((row, r) => (
               <div
@@ -713,6 +751,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
               </div>
             ))}
           </div>
+          )}
           {!race && <div className={sh.controls}>
             <button
               type="button"

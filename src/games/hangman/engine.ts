@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import { hashSeed, mulberry32 } from "../minesweeper/engine";
 import { alphabet, letters, normalizeKey } from "../wordguess/engine";
+import { baseKana } from "../shared/kana";
 
 /**
  * Hangman: guess the hidden word letter by letter before the chalk figure is finished.
@@ -59,18 +60,24 @@ export function toWord(raw: string, locale: Locale): string | null {
   return out.length ? out.join("") : null;
 }
 
+/**
+ * The key a letter is guessed with. Japanese is played in hiragana on the gojūon keyboard without ゛ ゜ or small
+ * kana: guessing か finds か and が, つ finds つ, っ and づ. Every other alphabet is unchanged.
+ */
+export const guessKey = (ch: string): string => baseKana(ch);
+
 /** The word as the guesser sees it: a letter where it has been found, null where it is still hidden. */
 export function pattern(word: string, guessed: readonly string[]): (string | null)[] {
-  return letters(word).map((ch) => (guessed.includes(ch) ? ch : null));
+  return letters(word).map((ch) => (guessed.includes(guessKey(ch)) ? ch : null));
 }
 
 export function missesOf(word: string, guessed: readonly string[]): number {
-  const w = new Set(letters(word));
+  const w = new Set(letters(word).map(guessKey));
   return guessed.filter((ch) => !w.has(ch)).length;
 }
 
 export function isSolved(word: string, guessed: readonly string[]): boolean {
-  return letters(word).every((ch) => guessed.includes(ch));
+  return letters(word).every((ch) => guessed.includes(guessKey(ch)));
 }
 
 /** How many strokes of the drawing show: harder levels start with the post (and plank) already drawn. */
@@ -85,7 +92,7 @@ export function starsFor(misses: number, max: number): number {
 
 /** A guess applied to a game: the new letter list, or null if it is not a new letter of this alphabet. */
 export function guess(guessed: readonly string[], ch: string, locale: Locale): string[] | null {
-  const k = normalizeKey(ch, locale);
+  const k = guessKey(normalizeKey(ch, locale));
   if (!k || guessed.includes(k)) return null;
   return [...guessed, k];
 }
@@ -96,7 +103,7 @@ export function fits(cand: string, pat: readonly (string | null)[], guessed: Rea
   if (c.length !== pat.length) return false;
   for (let i = 0; i < c.length; i++) {
     const p = pat[i];
-    if (p ? c[i] !== p : guessed.has(c[i])) return false;
+    if (p ? c[i] !== p : guessed.has(guessKey(c[i]))) return false;
   }
   return true;
 }
@@ -114,8 +121,9 @@ export type Suggestion = {
 /** Letter frequency (share of words containing it) for a list, most common first. */
 export function letterOrder(words: readonly string[], locale: Locale): string[] {
   const n = new Map<string, number>();
-  for (const w of words) for (const ch of new Set(letters(w))) n.set(ch, (n.get(ch) ?? 0) + 1);
-  return Array.from(alphabet[locale]).sort((a, b) => (n.get(b) ?? 0) - (n.get(a) ?? 0));
+  for (const w of words) for (const ch of new Set(letters(w).map(guessKey))) n.set(ch, (n.get(ch) ?? 0) + 1);
+  const keys = [...new Set(Array.from(alphabet[locale]).map(guessKey))];
+  return keys.sort((a, b) => (n.get(b) ?? 0) - (n.get(a) ?? 0));
 }
 
 /**
@@ -139,7 +147,7 @@ export function suggest(
     if (!pool.length) return null;
     let best: Suggestion | null = null;
     for (const ch of open) {
-      const have = pool.filter((w) => w.includes(ch)).length;
+      const have = pool.filter((w) => letters(w).some((c) => guessKey(c) === ch)).length;
       if (!have) continue;
       if (!best || have > best.have || (have === best.have && (rank.get(ch) ?? 99) < (rank.get(best.letter) ?? 99)))
         best = { letter: ch, have, fit: pool.length, from };

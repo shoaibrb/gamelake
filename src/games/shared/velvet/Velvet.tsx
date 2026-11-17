@@ -31,6 +31,7 @@ const T: Record<Locale, { kicker: string; how: string; music: string; sound: str
   it: { kicker: "Un gioco per due", how: "Come si gioca", music: "Musica", sound: "Suono", together: "Giocato insieme" },
   nl: { kicker: "Een spel voor twee", how: "Zo gaat het", music: "Muziek", sound: "Geluid", together: "Samen gespeeld" },
   sv: { kicker: "Ett spel för två", how: "Så går det till", music: "Musik", sound: "Ljud", together: "Spelat tillsammans" },
+  ja: { kicker: "ふたりで遊ぶゲーム", how: "遊び方", music: "音楽", sound: "サウンド", together: "いっしょに遊んだ" },
 };
 
 const tracks = new Map<string, ReturnType<typeof romanceTrack>>();

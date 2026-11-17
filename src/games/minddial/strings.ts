@@ -412,6 +412,58 @@ const it: MdStrings = {
   hopsMeh: "Abbastanza vicino. Avanti!",
 };
 
+const ja: MdStrings = {
+  same: "1台で遊ぶ",
+  setupTitle: "おたがいの心を読めるかな？",
+  setupBody: "ひとりがダイヤル上の秘密の位置を見て、ひとことのヒントを出します。ほかのみんなは、針をこのあたりだと思う位置に合わせます。近いほど、チーム全員の得点がアップ！",
+  players: "プレイヤー",
+  add: "プレイヤーを追加",
+  remove: (n) => `${n}を削除`,
+  namePh: (n) => `プレイヤー${n}`,
+  length: "ゲームの長さ",
+  cards: (n) => `${n}枚`,
+  start: "スタート",
+  passTo: (n) => `${n}さんに渡す`,
+  passBody: (n) => `ほかの人は目をそらしてね！ターゲットが見えるのは${n}さんだけです。`,
+  showMe: (n) => `${n}です。見せて`,
+  secret: "あなただけの秘密のターゲット",
+  giverHint: "ターゲットにぴったりのヒントを考えましょう。声に出しても、入力してもOKです。",
+  cluePh: "ヒントを入力",
+  clueNeeded: "送るヒントを入力してください",
+  handOver: "隠して渡す",
+  sendClue: "ヒントを送る",
+  turnNeedle: "針を合わせよう",
+  clueOf: (n) => `${n}さんのヒント`,
+  listen: (n) => `${n}さんのヒントを聞こう`,
+  dragHint: "針をドラッグ（または矢印キー）で動かします。",
+  lockIn: "決定",
+  hits: ["ど真ん中！", "おしい！", "まずまず！", "今回は大外れ"],
+  pts: (n) => `+${n}`,
+  team: (n) => `チーム ${n}点`,
+  card: (i, n) => `カード ${i} / ${n}`,
+  legend: ["ど真ん中", "近い", "おしい"],
+  next: "次のカード",
+  seeEnd: "結果を見る",
+  bands: {
+    minds: ["以心伝心", "ほぼ毎回、同じ波長でつながっていました。"],
+    close: ["息ぴったり", "ほとんどのヒントがねらい通りに届きました。"],
+    warm: ["だんだん近づいてる", "ど真ん中もあれば、大胆な予想もありました。もう一回やりますか？"],
+    fresh: ["ちがいが魅力", "考え方がまったく違うふたりです。だからヒントがもっと楽しくなります。"],
+  },
+  endPts: (p, m) => `${m}点中${p}点`,
+  again: "もう一度",
+  share: "シェア",
+  shareText: (p, m) => `GameLakeのマインドダイヤルで${p}/${m}点！あなたはもっと心を読めるかな？`,
+  copied: "コピーしました！",
+  waitClue: (n) => `${n}さんがヒントを考え中…`,
+  waitGuess: "みんなの決定を待っています…",
+  waitNext: "ほかの人を待っています…",
+  youGive: "今回はあなたがヒントを出します",
+  hopsStart: "ヒントはひとつ、針もひとつ。心が重なるか見てみよう！",
+  hopsGood: "わあ、以心伝心！",
+  hopsMeh: "まずまず近いね。次いってみよう！",
+};
+
 const nl: MdStrings = {
   same: "Op één apparaat",
   setupTitle: "Kun je elkaars gedachten lezen?",
@@ -568,5 +620,5 @@ const pl: MdStrings = {
   hopsMeh: "Wystarczająco blisko. Następna!",
 };
 
-const ALL: Record<Locale, MdStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv };
+const ALL: Record<Locale, MdStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
 export const mdStrings = (l: Locale) => ALL[l] ?? en;

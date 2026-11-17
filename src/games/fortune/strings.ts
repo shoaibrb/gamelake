@@ -292,6 +292,42 @@ const it: FortuneStrings = {
   help: "Uno muove l'inferno e paradiso di carta, l'altro sceglie. Scegli un colore: si apre una volta per ogni lettera. Scegli un numero: si apre altrettante volte. Scegli un altro numero e alza quella linguetta per leggere la previsione.",
 };
 
+const ja: FortuneStrings = {
+  play: "遊ぶ",
+  make: "自分で作る",
+  kicker: "パクパク占い",
+  title: "ふたりの未来は？",
+  intro: "学校で遊んだ折り紙のパクパクを、ふたり用に。ひとりが紙を動かし、もうひとりが色と数字を2つ選ぶと、最後のフラップがふたりの運勢を教えてくれます。",
+  packs: { love: "恋愛", future: "ふたりの未来", dares: "ふたりで挑戦", dates: "デートのアイデア" },
+  colors: ["ピンク", "むらさき", "みどり", "きいろ"],
+  steps: ["色を選ぶ：文字数の分だけ開閉します", "数字を選ぶ：その回数だけ開閉します", "もう1つ数字を選んでフラップをめくります"],
+  tapColor: "パートナーが色を選んでね",
+  spelling: (c) => `${c.split("").join("-")}…`,
+  pickNumber: "数字を選んでね",
+  counting: (n) => `${n}まで数えています…`,
+  pickFlap: "数字を選んでフラップをめくろう",
+  flap: (n, p) => `${n}番 · ${p}`,
+  again: "もう一度占う",
+  fold: "新しく折る",
+  share: "シェア",
+  copied: "コピーしました！",
+  shareText: (f) => `パクパク占いの結果：「${f}」`,
+  makeTitle: "オリジナルの運勢を書こう",
+  makeBody: "フラップは8枚、運勢も8つ。甘い約束、ちょっとした挑戦、デートの計画など、自由に書いてください。折ったらリンクを送って、パートナーに遊んでもらいましょう。",
+  slot: (n) => `${n}番`,
+  ph: "運勢を書いてね…",
+  useMine: "折って遊ぶ",
+  send: "パートナーに送る",
+  linkCopied: "リンクをコピーしました。送ってね！",
+  fromPartner: "あなたのために作られたパクパク占い",
+  mine: "自分用",
+  hopsStart: "つまんで、色を選んで、運勢をのぞいてみよう！",
+  hopsSpell: "開いて、閉じて、開いて…",
+  hopsDone: "紙のお告げが出たよ！",
+  hopsMake: "めくったとき思わず笑顔になる言葉を書いてね。",
+  help: "ひとりがパクパクを動かし、もうひとりが選びます。色を選ぶと、その文字数だけ開閉します。数字を選ぶと、その回数だけ開閉します。もう1つ数字を選んでフラップをめくると、運勢が読めます。",
+};
+
 const nl: FortuneStrings = {
   play: "Speel",
   make: "Maak je eigen",
@@ -400,5 +436,5 @@ const pl: FortuneStrings = {
   help: "Jedno porusza papierowym piekło-niebem, drugie wybiera. Wybierz kolor: otwiera się raz na każdą literę. Wybierz liczbę: otwiera się tyle razy. Wybierz jeszcze jedną liczbę i podnieś tę klapkę, żeby przeczytać wróżbę.",
 };
 
-const ALL: Record<Locale, FortuneStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv };
+const ALL: Record<Locale, FortuneStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
 export const fortuneStrings = (l: Locale) => ALL[l] ?? en;

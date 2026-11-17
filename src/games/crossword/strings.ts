@@ -117,6 +117,17 @@ export const crosswordTeach: Record<Locale, (l: Lesson) => string> = {
       case "short": return `Inga bokstäver att utgå från än, så börja smått: ${w} har bara ${l.len} bokstäver${l.crosses > 1 ? ` och korsar ${l.crosses} andra ord` : ""}. Lös det, så får du ett försprång på orden som korsar det.`;
     }
   },
+  ja: (l) => {
+    const w = `${l.entry.num}${l.entry.dir === "across" ? "ヨコ" : "タテ"}`;
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `${w}はすべて埋まっていますが、まちがった文字があります。ヒントをもう一度読んで、交差することばと照らし合わせてみましょう。両方に合わないマスがまちがいです。`;
+      case "oneLeft": return `${w}はあと1マスです：${pat}。五十音を頭の中で順に当てはめて、ヒントに合うことばになる文字を選びましょう。`;
+      case "pattern": return `${w}の${l.len}文字のうち${l.have}文字は、交差することばからすでに入っています。${pat}に当てはまる${l.len}文字のことばで、ヒントに合うものを考えてみましょう。`;
+      case "blank": return `まずは${w}から。穴埋めのヒントはいちばん入りやすいです。声に出して読んでみると、入ることばがひらめくことがあります。`;
+      case "short": return `まだ手がかりの文字がないので、短いところから始めましょう。${w}は${l.len}文字${l.crosses > 1 ? `で、ほかの${l.crosses}つのことばと交差しています` : "だけです"}。解けば、交差することばの手がかりになります。`;
+    }
+  },
 };
 
 /** "_A_E_" → "_ A _ E _", easier to count. */

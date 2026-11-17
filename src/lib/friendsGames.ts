@@ -21,6 +21,7 @@ export const friendsSegment: Record<Locale, string> = {
   pl: "gry-do-grania-ze-znajomymi",
   nl: "online-spelletjes-met-vrienden",
   sv: "spel-att-spela-med-vanner-online",
+  ja: "tomodachi-to-asobu-online-game",
 };
 export const friendsPath = (l: Locale) => localePath(l, `${friendsSegment[l]}/`);
 export const friendsAlternates = Object.fromEntries(locales.map((l) => [l, friendsPath(l)])) as Record<Locale, string>;
@@ -360,5 +361,34 @@ export const friendsWords: Record<Locale, Words> = {
       ["Är spelen gratis?", "Ja, alla spel är gratis att spela."],
     ],
     breadcrumb: "Brödsmulor",
+  },
+  ja: {
+    nav: "友だちと遊べるゲーム",
+    title: "友だちとオンラインで遊べるゲーム｜無料・ダウンロード不要",
+    description: "友だちとオンラインで遊べる無料ゲーム。リンクを送るだけで、スマホでもパソコンでもいっしょに遊べます。8人までのパーティーゲーム、トランプゲーム、1対1の対戦も。登録不要。",
+    kicker: "無料・ダウンロード不要・登録不要",
+    h1: "友だちとオンラインで遊べるゲーム",
+    intro: (n) => `友だちとオンラインで遊べる無料ゲームが${n}ゲーム。ゲームを選んでリンクを送れば、みんなが自分のスマホやパソコンから参加できます。`,
+    stepsH2: "友だちとの遊び方",
+    steps: [
+      ["ゲームを選ぶ", "下から好きなゲームをタップすると、招待の準備ができた状態で開きます。"],
+      ["リンクを送る", "いつものチャットで招待を共有するか、6文字のコードを伝えましょう。"],
+      ["いっしょに遊ぶ", "友だちはリンクを開いて席につくだけ。空いた席はHopsが埋めるので、2人いれば始められます。"],
+    ],
+    partyH2: "グループで盛り上がるパーティーゲーム（最大8人）",
+    partyText: "レース、お絵かき、クイズなど、みんなで同時に遊べるゲームです。",
+    smallH2: "3〜4人で遊べるゲーム",
+    smallText: "同じバーチャルテーブルを少人数で囲んで遊べる、トランプゲームとボードゲームです。",
+    duelH2: "2人用ゲーム（1対1）",
+    duelText: "友だち1人とオンラインで対戦できる、定番の対決ゲームです。",
+    players: (a, b) => `${range(a, b)}人`,
+    faqH2: "友だちとオンラインで遊ぶ：よくある質問",
+    faq: [
+      ["友だちとオンラインで遊ぶにはどうすればいいですか？", "ゲームを開いて「友だちと遊ぶ」をタップし、リンクかコードを共有してください。友だちがブラウザで開けば、同じテーブルに参加できます。"],
+      ["友だちもアカウントやアプリが必要ですか？", "いいえ。スマホでもパソコンでもブラウザだけで遊べます。ダウンロードも登録も不要です。"],
+      ["人数が足りないときはどうなりますか？", "GameLakeのボットのHopsが空いた席に入るので、2人だけでもパーティーゲームを始められます。"],
+      ["ゲームは無料ですか？", "はい、すべてのゲームを無料で遊べます。"],
+    ],
+    breadcrumb: "パンくずリスト",
   },
 };

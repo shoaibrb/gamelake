@@ -59,6 +59,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Driftspel: Spela Drift Racing gratis online",
       description: "Spela driftspel gratis: sladda på fyra 3D-banor från neonnätter till snö, fyll Nitron och tävla mot 7 rivaler eller vänner. Ingen nedladdning.",
     },
+    ja: {
+      title: "ドリフトゲーム：ドリフトレースを無料でオンライン",
+      description: "無料で遊べるドリフトゲーム。ネオンの夜から雪道まで3Dの4コースを滑りぬけ、ニトロをためてライバル7人や友だちとオンラインでレース。ダウンロード不要。",
+    },
   },
   stickragdoll: {
     en: {
@@ -100,6 +104,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Ragdoll Ruckus: Stickman Ragdoll-slagsmål",
       description: "Spela stickman ragdoll-slagsmål gratis online: 8 vingliga fighters, vapen, vilda specialattacker och 4 arenor. Slå datorn eller möt en vän online.",
+    },
+    ja: {
+      title: "棒人間ラグドール：ぐにゃぐにゃ格闘ゲーム",
+      description: "無料で遊べる棒人間ラグドールの格闘ゲーム。ぐにゃぐにゃな8人のファイター、武器、派手な必殺技、4つのステージ。コンピューターに挑戦も、友だちとオンライン対戦も。",
     },
   },
   tabletennis: {
@@ -159,6 +167,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Memory: Spela memoryspel gratis online",
       description: "Spela Memory gratis online: vänd två kort och hitta paren. Brädor med 6 till 18 par, dagens bräde, Hops på tre nivåer, vänner och online.",
     },
+    ja: {
+      title: "神経衰弱：無料でオンラインプレイ",
+      description: "無料で遊べる神経衰弱。2枚ずつめくってペアを探そう。6〜18ペアの盤面、今日の盤面、3段階のHops、友だちとのオンライン対戦にも対応しています。",
+    },
   },
   drawtogether: {
     en: {
@@ -200,6 +212,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Rita tillsammans: ritspel online för par",
       description: "Rita en bild ihop live från två mobiler: penna, överstrykningspenna, kritor, regnbåge och stämplar. Smidigt på alla mobiler, gratis länk. Utan konto.",
+    },
+    ja: {
+      title: "いっしょにお絵かき：カップル向けオンラインお絵かき",
+      description: "2台のスマホでリアルタイムに1枚の絵をいっしょに描こう。ペン、透ける蛍光ペン、クレヨン、虹色、スタンプ。スマホでなめらかに描けて、招待リンクも無料。登録不要。",
     },
   },
   bingo: {
@@ -243,6 +259,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Bingo: Spela gratis bingo online med vänner",
       description: "Gratis bingo online: 75 eller 90 kulor, mot Hops eller upp till 8 vänner. Utropare med utskrivbara brickor för familjen. Utan pengar och registrering.",
     },
+    ja: {
+      title: "ビンゴゲーム：友だちと無料でオンラインビンゴ",
+      description: "無料のオンラインビンゴ。75ボールも90ボールもOK。Hopsとの対戦も、最大8人の友だちとの対戦もできます。家族で遊べる印刷用カードつきのコール機能も。お金不要、登録不要。",
+    },
   },
   xmasquiz: {
     en: {
@@ -284,6 +304,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Julquiz: 130 julfrågor att testa familjen",
       description: "Gratis julquiz online: 130 julfrågor om traditioner, filmer, låtar, gåtor och emoji. Spela själv, med familjen på en mobil eller online.",
+    },
+    ja: {
+      title: "クリスマスクイズ：全130問のクリスマス豆知識",
+      description: "無料のオンラインクリスマスクイズ。行事、映画、歌、なぞなぞ、絵文字など全130問。ひとりでも、家族で1台のスマホでも、オンラインでも遊べます。",
     },
   },
   hopsketch: {
@@ -327,6 +351,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Hopsketch: Rita och gissa online med vänner",
       description: "Gissa teckningen med 2 till 8 vänner: en ritar ett ord, de andra skriver gissningar. Gratis ritspel med timer, ledtrådar och poäng. Utan registrering.",
     },
+    ja: {
+      title: "お絵かきクイズ：友だちとオンラインで絵当てゲーム",
+      description: "2〜8人で遊べる絵当てゲーム。ひとりがお題を描き、ほかの人は答えを入力。タイマー、ヒント、スコアつきの無料お絵かきクイズです。登録不要。",
+    },
   },
   hangman: {
     en: {
@@ -368,6 +396,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Hänga gubbe: Spela gratis online",
       description: "Spela Hänga gubbe gratis online: gissa ordet bokstav för bokstav med kategoriledtråd. Lätt till Svår, dagens ord, 2 spelare på en enhet och race online.",
+    },
+    ja: {
+      title: "ハングマン：無料でオンラインプレイ",
+      description: "無料で遊べるハングマン。カテゴリのヒントを頼りに、ひらがなを1文字ずつ当てて言葉を完成させよう。かんたんからむずかしいまで、今日の言葉、1台で2人対戦、オンライン対戦も。",
     },
   },
   dotsandboxes: {
@@ -411,6 +443,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Prickar och streck online: spela gratis",
       description: "Spela Prickar och streck gratis: dra streck, stäng rutor och slå Hops på Lätt, Medel eller Svår, eller spela online med 2 till 4 vänner. Ingen nedladdning.",
     },
+    ja: {
+      title: "ドット・アンド・ボックス：友だちと無料オンライン",
+      description: "ドット・アンド・ボックスを無料で。線を引いて四角を囲み、カメのHopsにかんたん・ふつう・むずかしいで挑戦。2〜4人の友だちとのオンライン対戦もできます。ダウンロード不要。",
+    },
   },
   wordladder: {
     en: {
@@ -452,6 +488,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Ordstege: Byt en bokstav i taget",
       description: "Spela Ordstege gratis: byt en bokstav i taget för att förvandla startordet till målet. 3 till 5 bokstäver, daglig stege och race med vänner.",
+    },
+    ja: {
+      title: "ことばはしご：1文字ずつ変えて言葉をつなぐ",
+      description: "無料で遊べることばはしご。1文字ずつ変えて、スタートの言葉をゴールの言葉に変えよう。3〜5文字、今日のはしご、友だちとのレースも楽しめます。",
     },
   },
   groups: {
@@ -495,6 +535,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Ordgrupper: Gratis ordspel med kopplingar",
       description: "Sortera 16 ord i 4 dolda grupper i det här gratis ordspelet. Lätt till Svår, ett dagligt bräde att dela och race med vänner. Ingen nedladdning.",
     },
+    ja: {
+      title: "なかま分けクイズ：無料の言葉つなぎゲーム",
+      description: "16個の言葉を、隠れた4つのグループに分ける無料のなかま分けクイズ。かんたんからむずかしいまで、シェアできる今日の盤面、友だちとのレースも。ダウンロード不要。",
+    },
   },
   scramble: {
     en: {
@@ -537,6 +581,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Anagram: Ordna bokstäverna gratis online",
       description: "Spela Anagram gratis: ordna bokstäverna och stava ord utifrån ett tema. Lätt till Svår, nytt dagligt pussel och race med vänner. Ingen nedladdning.",
     },
+    ja: {
+      title: "アナグラム：文字並べ替えゲームを無料でオンライン",
+      description: "無料で遊べるアナグラム。バラバラの文字を並べ替えて、テーマの言葉を完成させよう。かんたんからむずかしいまで、毎日の新パズル、友だちとのレースも。ダウンロード不要。",
+    },
   },
   battleship: {
     en: {
@@ -578,6 +626,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Sänka skepp online med vänner, gratis",
       description: "Spela Sänka skepp online med en vän: skicka en länk, göm dina fartyg och skjut i tur och ordning. Eller möt Hops. Gratis på mobil och dator, utan konto.",
+    },
+    ja: {
+      title: "海戦ゲーム：友だちと無料でオンライン対戦",
+      description: "友だちとオンラインで海戦ゲーム。リンクを送って船を隠し、交代で砲撃しよう。カメのHopsとも対戦できます。スマホでもパソコンでも無料、アカウント不要。",
     },
   },
   connect4: {
@@ -715,6 +767,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Fia online: spela gratis med vänner",
       description: "Spela Fia online med 2 till 4 vänner: skicka en länk, slå tärningen och ta er hem. Eller möt Hops och dammkompisarna. Gratis på mobil och dator, utan konto.",
     },
+    ja: {
+      title: "ルドー：友だちと無料でオンライン対戦",
+      description: "2〜4人の友だちとオンラインでルドー。リンクを送ってサイコロを振り、ゴールを目指そう。Hopsと池の仲間たちとも遊べます。スマホでもパソコンでも無料、アカウント不要。",
+    },
   },
   wordsearch: {
     en: {
@@ -763,6 +819,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Asteroidspel: Space Rocks gratis online",
       description: "Flyg ett näckrosskepp, spräng rymdstenar som delas i två och undvik tefat. Gratis asteroidspel för mobil och dator, med daglig utmaning och race.",
     },
+    ja: {
+      title: "隕石シューティング：無料の隕石ゲーム",
+      description: "スイレンの葉の宇宙船を操り、2つに割れる隕石を撃ち、円盤をよけよう。スマホでもパソコンでも遊べる無料の隕石シューティング。デイリーとレース対戦つき。",
+    },
   },
   minigolf: {
     en: {
@@ -804,6 +864,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Minigolf: Spela gratis online",
       description: "Gratis 3D-minigolf online: fyra 9-hålsbanor med häcklabyrinter, neonlabyrinter, kanjonfall och snöiga backar. Daglig bana och onlinespel för upp till 8.",
+    },
+    ja: {
+      title: "ミニゴルフ：無料でオンラインプレイ",
+      description: "無料の3Dミニゴルフ。生け垣の迷路、ネオンの迷路、渓谷の落下、雪の丘など、9ホールの4コース。デイリーコースと、最大8人のオンラインパーティーも。",
     },
   },
   whackamole: {
@@ -847,6 +911,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Whack-a-Mole: Spela gratis online",
       description: "Spela Whack-a-Mole gratis: klubba mullvadar vid sjön, fånga guldmullvadar och skona den sömniga sköldpaddan. 60-sekundersrundor, daglig utmaning, race.",
     },
+    ja: {
+      title: "もぐらたたき：無料でオンラインプレイ",
+      description: "無料で遊べるもぐらたたき。湖畔のもぐらをたたき、金のもぐらをねらい、眠そうなカメはよけよう。1ラウンド60秒、デイリー、オンラインレースも。ダウンロード不要。",
+    },
   },
   dinorun: {
     en: {
@@ -888,6 +956,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Dino Run: Gratis dinospel online",
       description: "Hoppa över vass, ducka under trollsländor och spring så långt du kan. Ett gratis dinospel för mobil och dator, med dagliga lopp och race.",
+    },
+    ja: {
+      title: "恐竜ゲーム：無料オンラインで遊べるダイノラン",
+      description: "葦をジャンプでかわし、トンボをしゃがんでよけて、どこまでも走ろう。スマホでもパソコンでも遊べる無料の恐竜ゲーム。デイリーランやレースもあります。",
     },
   },
   mancala: {
@@ -931,6 +1003,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Kalaha online gratis: Spela mot Hops eller vän",
       description: "Spela Kalaha gratis online: dela ut stenar, landa i din kalaha för extra drag och fånga. Slå Hops från Lätt till Svår eller spela mot en vän.",
     },
+    ja: {
+      title: "マンカラ無料オンライン｜Hopsや友だちと対戦",
+      description: "無料のマンカラをオンラインで。石をまいて、自分のストアに入れば追加ターン、相手の石も取れます。Hopsとかんたん〜むずかしいで対戦、友だちとも遊べます。今日のパズルも。",
+    },
   },
   spades: {
     en: {
@@ -972,6 +1048,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Spader: Spela kortspelet gratis online",
       description: "Spela Spader gratis: bilda lag med Hops, buda dina stick, satsa på Nil och trumfa med spader. Lätt till Svår, daglig giv och onlinebord med vänner.",
+    },
+    ja: {
+      title: "スペード：トランプゲームを無料でオンライン対戦",
+      description: "無料でスペードをオンラインで。Hopsとチームを組んで、取るトリック数を宣言、ニルに挑戦、スペードを切り札に。かんたん〜むずかしい、デイリーディール、友だちとのオンライン卓も。",
     },
   },
   pyramid: {
@@ -1015,6 +1095,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Pyramidpatiens: Spela gratis online",
       description: "Spela Pyramidpatiens gratis: para ihop kort som blir 13 och rensa pyramiden. Alla givar går att vinna. Lätt till Svår, daglig giv, Lär mig.",
     },
+    ja: {
+      title: "ピラミッドソリティア：無料でオンラインプレイ",
+      description: "無料のピラミッドソリティア。足して13になるカードをペアにして、ピラミッドを崩そう。どのゲームも必ずクリアできます。かんたん〜むずかしい、デイリー、教えて機能つき。ダウンロード不要。",
+    },
   },
   toepen: {
     en: {"title": "Toepen: Play the Dutch Bluffing Card Game Online", "description": "Play Toepen free online: only the last trick counts. Knock to raise the stake, bluff, stay in or fold. Hops and friends at the table, or play with friends."},
@@ -1027,6 +1111,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {"title": "Toepen online: holenderska gra karciana z blefem", "description": "Zagraj w Toepen za darmo online: liczy się tylko ostatnia lewa. Pukaj, blefuj, graj dalej lub pasuj. Przy stole Hops albo znajomi."},
     nl: {"title": "Toepen online: gratis kaartspel met bluf", "description": "Speel gratis Toepen online: alleen de laatste slag telt. Toep, bluf, ga mee of pas, met vuile was en strafpunten. Tegen Hops of online met vrienden."},
     sv: {"title": "Toepen: spela holländska bluffkortspelet online", "description": "Spela Toepen gratis online: bara sista sticket räknas. Knacka för att höja insatsen, bluffa, häng med eller lägg dig. Mot Hops eller med vänner."},
+    ja: {"title": "トゥーペン：オランダのブラフ系トランプゲームをオンラインで", "description": "トゥーペンを無料でオンラインで。勝負は最後のトリックだけ。ノックでかけ金を上げて、ブラフ、勝負、降りるを選ぼう。Hopsや友だちと同じ卓で遊べます。"},
   },
   plump: {
     en: {"title": "Oh Hell Card Game: Play Free Online", "description": "Play Oh Hell free online: bid exactly how many tricks you'll take, from 10 cards down to 1 and back. Plump and Boerenbridge rules too, solo or with friends."},
@@ -1039,6 +1124,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {"title": "Oh Hell – gra karciana online za darmo", "description": "Zagraj w Oh Hell za darmo online: zgłoś, ile lew weźmiesz, od 10 kart do 1 i z powrotem. Zasady Plump i Boerenbridge, solo lub ze znajomymi."},
     nl: {"title": "Boerenbridge online: gratis spelen", "description": "Speel gratis Boerenbridge online: bied precies hoeveel slagen je haalt, van 1 tot 10 kaarten en terug. Met gedraaide troef en scorelijst, ook met vrienden."},
     sv: {"title": "Plump kortspel: spela gratis online", "description": "Spela Plump gratis online: bjud exakt hur många stick du tar, från 10 kort ner till 1 och upp igen. Svenska regler, protokoll och spel med vänner."},
+    ja: {"title": "オーヘル：トランプゲームを無料でオンライン", "description": "オーヘルを無料でオンラインで。取るトリック数をぴったり宣言しよう。10枚から1枚まで減らして、また10枚へ。プランプやボーレンブリッジのルールにも対応、ひとりでも友だちとも。"},
   },
   klaverjassen: {
     en: {"title": "Klaverjassen: Play the Dutch Card Game Free Online", "description": "Play Klaverjassen free online with Hops as your partner: roem, stuk, nat and pit, Rotterdam or Amsterdam rules. Easy to Hard and online tables with friends."},
@@ -1051,6 +1137,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {"title": "Klaverjassen online za darmo – holenderska gra w karty", "description": "Zagraj w Klaverjassen online za darmo: roem, stuk, nat i pit, zasady Rotterdam lub Amsterdam, partner Hops, poziomy od łatwego do trudnego."},
     nl: {"title": "Klaverjassen online: gratis Rotterdams en Amsterdams", "description": "Klaverjassen online, gratis en zonder account: speel Rotterdams of Amsterdams met Hops als maat. Roem, stuk, nat en pit, 16 potjes, ook met vrienden."},
     sv: {"title": "Klaverjassen: spela holländskt kortspel gratis online", "description": "Spela Klaverjassen gratis online med Hops som partner: roem, stuk, nat och pit, Rotterdam- eller Amsterdamregler. Nivåer och bord med vänner."},
+    ja: {"title": "クラバージャス：オランダのトランプゲームを無料で", "description": "Hopsをパートナーにクラバージャスを無料でオンラインで。ロエム、スタク、ナット、ピット、ロッテルダム式もアムステルダム式も。かんたん〜むずかしい、友だちとのオンライン卓も。"},
   },
   belote: {
     en: {
@@ -1092,6 +1179,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Belote: Spela det franska kortspelet gratis",
       description: "Spela Belote gratis online: ta trumf med Hops som partner, säg belote och rebelote, undvik att gå dedans. Lätt till Svår och bord online med vänner.",
+    },
+    ja: {
+      title: "ブロット：フランスのトランプゲームを無料でオンライン",
+      description: "ブロットを無料でオンラインで。Hopsとペアで切り札を決め、ベロートとルベロートを宣言、デダンに注意。かんたん〜むずかしい、友だちとのオンライン卓も。",
     },
   },
   chinesecheckers: {
@@ -1135,6 +1226,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Kinaschack online: Spela gratis med vänner",
       description: "Spela Kinaschack gratis: hoppa med kulorna över stjärnan mot Hops och hans dammkompisar, eller online med 2 till 6 vänner. Inget konto.",
     },
+    ja: {
+      title: "ダイヤモンドゲーム：友だちと無料オンライン対戦",
+      description: "無料のダイヤモンドゲーム。ビー玉を跳ばして星の向こう側へ、Hopsと池の仲間たちに挑戦、または2〜6人でオンライン対戦。ダウンロード・登録不要。",
+    },
   },
   batak: {
     en: {
@@ -1176,6 +1271,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Batak: Spela kortspelet gratis online",
       description: "Spela Batak gratis, det turkiska stickspelet: buda på auktionen, välj trumf och ta dina stick. Även Batak i lag, Lätt till Svår och onlinebord.",
+    },
+    ja: {
+      title: "バタク：トランプゲームを無料でオンライン",
+      description: "トルコ生まれのトリックテイキング、バタクを無料で。オークションで宣言し、切り札を決めてトリックを取ろう。パートナー制バタクも、かんたん〜むずかしい、オンライン卓も。",
     },
   },
   farkle: {
@@ -1219,6 +1318,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Farkle: Spela tärningsspelet gratis online",
       description: "Spela Farkle gratis online: kasta sex tärningar, chansa och racea Hops till 10 000. Spela med vänner på samma telefon eller online. Med Lär mig.",
     },
+    ja: {
+      title: "ファークル：サイコロゲームを無料でオンライン",
+      description: "ファークルを無料でオンラインで。サイコロ6個を振って、運試しで続けるか止めるか。Hopsと10,000点を競おう。1台で友だちとも、オンラインでも。デイリーと教えても。",
+    },
   },
   okey: {
     en: {
@@ -1260,6 +1363,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Okey: Spela Okey online gratis",
       description: "Spela Okey, det turkiska brickspelet, gratis: bilda serier och grupper med 14 brickor, använd okey och bli först klar. Mot Hops bottar eller online.",
+    },
+    ja: {
+      title: "オーケイ：トルコ生まれの牌ゲームを無料で",
+      description: "トルコの牌ゲーム、オーケイを無料で。14枚の牌でランとグループを作り、オーケイを上手に使って一番に上がろう。Hopsのボットやオンラインで対戦。",
     },
   },
   golf: {
@@ -1303,6 +1410,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Golfpatiens: Spela gratis online",
       description: "Spela Golfpatiens gratis: lägg kort ett steg högre eller lägre och rensa sju kolumner på nio hål. Varje giv går att vinna. Lätt till Svår, dagens hål.",
     },
+    ja: {
+      title: "ゴルフソリティア：無料でオンラインプレイ",
+      description: "無料のゴルフソリティア。1つ上か下のカードを出して、9ホールで7列すべてを片づけよう。どのゲームも必ずクリアできます。かんたん〜むずかしい、今日のホールも。",
+    },
   },
   tripeaks: {
     en: {
@@ -1344,6 +1455,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "TriPeaks-patiens: Spela gratis online",
       description: "Spela TriPeaks-patiens gratis: lägg kort ett steg högre eller lägre och rensa alla tre toppar. Varje giv går att vinna. Lätt till Svår och dagens giv.",
+    },
+    ja: {
+      title: "トライピークス：ソリティアを無料でオンライン",
+      description: "無料のトライピークス。1つ上か下のカードを続けて出し、3つの山をすべて崩そう。どのゲームも必ずクリアできます。かんたん〜むずかしい、デイリーディールも。",
     },
   },
   backgammon: {
@@ -1387,6 +1502,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Backgammon online gratis: Spela mot Hops",
       description: "Spela backgammon gratis: matcher till 1, 3 eller 5 poäng med dubbleringskuben. Slå Hops, eller spela mot en vän online eller på samma skärm.",
     },
+    ja: {
+      title: "バックギャモン無料オンライン：Hopsや友だちと対戦",
+      description: "バックギャモンを無料でオンラインで。ダブリングキューブつきの1・3・5ポイントマッチ。Hopsにかんたん〜むずかしいで挑戦、友だちとオンラインでも1台でも。",
+    },
   },
   shutthebox: {
     en: {
@@ -1428,6 +1547,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Shut the Box: Tärningsspelet gratis online",
       description: "Spela Shut the Box gratis online: kasta två tärningar och fäll ner brickor som blir summan. Spela själv, mot Hops, på samma mobil eller online.",
+    },
+    ja: {
+      title: "シャットザボックス：サイコロゲームを無料で",
+      description: "シャットザボックスを無料でオンラインで。サイコロ2個を振って、合計になるタイルを倒そう。ひとりで、Hopsと、スマホを回して、オンラインで。デイリーもあります。",
     },
   },
   morris: {
@@ -1471,6 +1594,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Kvarn: Spela kvarnspelet gratis online",
       description: "Spela Kvarn gratis online: bilda kvarnar, ta brickor och blockera Hops på tre nivåer, spela mot en vän på samma enhet eller online. Ingen nedladdning.",
     },
+    ja: {
+      title: "ナインメンズモリス：無料でオンラインプレイ",
+      description: "ナインメンズモリスを無料でオンラインで。ミルを作って駒を取り、3段階のHopsを封じ込めよう。1台でもオンラインでも友だちと対戦。ダウンロード不要。",
+    },
   },  truco: {
     en: {
       title: "Truco: Play the Argentine Card Game Free Online",
@@ -1511,6 +1638,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Truco: Argentinskt kortspel gratis online",
       description: "Spela Truco gratis online: spansk kortlek, Envido och Truco, bluffa Hops på tre nivåer eller spela mot en vän online. Lär dig medan du spelar.",
+    },
+    ja: {
+      title: "トゥルーコ：アルゼンチンのトランプゲームを無料で",
+      description: "トゥルーコを無料でオンラインで。スペイン式デッキ、エンビドとトゥルーコのコール、3段階のHopsにブラフを。友だちとオンライン対戦も。遊びながら覚えられます。ダウンロード不要。",
     },
   },
 
@@ -1555,6 +1686,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Yatzy: Spela tärningsspelet gratis online",
       description: "Spela Yatzy gratis online: fem tärningar, tre kast, 13 rutor. Slå Hops på tre nivåer, spela 2 till 4 vänner på en mobil eller online, plus Dagligen.",
     },
+    ja: {
+      title: "ヤッツィー：サイコロゲームを無料でオンライン",
+      description: "ヤッツィーを無料でオンラインで。サイコロ5個、振るのは3回、13個の役。3段階のHopsと対戦、2〜4人で1台でもオンラインでも。デイリーもあります。",
+    },
   },
   cribbage: {
     en: {
@@ -1596,6 +1731,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Cribbage online gratis: Spela Hops eller vän",
       description: "Spela cribbage gratis: sex kort till 121, femtontal, par och sviter räknas åt dig. Slå Hops från Lätt till Svår eller spela mot en vän online.",
+    },
+    ja: {
+      title: "クリベッジ無料オンライン：Hopsや友だちと対戦",
+      description: "クリベッジを無料でオンラインで。6枚配りの121点勝負、フィフティーン・ペア・ランは自動で数えます。Hopsにかんたん〜むずかしいで挑戦、友だちとオンラインでも。",
     },
   },
   pinochle: {
@@ -1639,6 +1778,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Pinochle online: Spela partnerspelet gratis",
       description: "Spela Pinochle gratis online: buda, välj trumf, visa dina meld och ta poängkort med din partner. Klassiska regler, Lätt till Svår och onlinebord.",
     },
+    ja: {
+      title: "ピノクル：パートナー戦を無料でオンライン",
+      description: "ピノクルを無料でオンラインで。宣言、切り札、ミールの公開、パートナーとカウンターを取ろう。1デッキの定番ルール、かんたん〜むずかしい、オンライン卓も。",
+    },
   },
   briscola: {
     en: {
@@ -1680,6 +1823,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Briscola online: Italienskt kortspel gratis",
       description: "Spela Briscola gratis online: vinn stick med trumf, ta ess och treor och nå 61 poäng. 2 spelare eller 2 mot 2 i lag, Lätt till Svår och bord online.",
+    },
+    ja: {
+      title: "ブリスコラ：イタリアのトランプゲームを無料で",
+      description: "ブリスコラを無料でオンラインで。切り札でトリックを取り、エースと3を集めて61点を目指そう。1対1もペア戦（2対2）も、かんたん〜むずかしい、オンライン卓も。",
     },
   },
   scopa: {
@@ -1723,6 +1870,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Scopa online: Italienskt kortspel gratis",
       description: "Spela Scopa gratis online: ta bordskort som matchar eller ger summan, sopa bordet för bonuspoäng och nå 11. 2 spelare eller 2 mot 2, onlinebord.",
     },
+    ja: {
+      title: "スコパ：イタリアのトランプゲームを無料で",
+      description: "スコパを無料でオンラインで。場のカードと同じ数、または合計が合うカードを取り、場を一掃してボーナス、11点を目指そう。1対1も2対2も、オンライン卓も。",
+    },
   },
   burraco: {
     en: {
@@ -1764,6 +1915,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Burraco online: Gratis italiensk rummy",
       description: "Spela Burraco gratis: lägg ut set och serier, bygg en burraco på sju kort och ta potten. Italiensk rummy, 2 spelare eller lag, Lätt till Svår.",
+    },
+    ja: {
+      title: "ブラッコ：イタリア生まれのラミーを無料で",
+      description: "ブラッコを無料でオンラインで。セットとランを出し、7枚のブラッコを作ってポットを取ろう。1対1もペア戦もできるイタリアのラミー。かんたん〜むずかしい。",
     },
   },
   crazyeights: {
@@ -1807,6 +1962,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Vändåtta: Spela kortspelet gratis online",
       description: "Spela Vändåtta gratis: matcha färg eller siffra, lägg åttor som byter färg, säg till på sista kortet. Klassisk, Action, Mau Mau och Makao mot Hops eller vänner.",
     },
+    ja: {
+      title: "クレイジーエイト：トランプゲームを無料でオンライン",
+      description: "クレイジーエイトを無料でオンラインで。同じマークか数字を出し、ワイルドの8を使い、最後の1枚をコール。クラシック、アクション、マウマウ、マカオのルールでHopsや友だちと。",
+    },
   },
   scala40: {
     en: {
@@ -1848,6 +2007,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Scala 40 online: Gratis italiensk rummy",
       description: "Spela Scala 40 gratis: öppna med 40 poäng, lägg ut set och serier, använd jokrarna och bli först klar. Italiensk rummy, Lätt till Svår, med bord online.",
+    },
+    ja: {
+      title: "スカラ40：無料で遊べるイタリア式ラミー",
+      description: "スカラ40を無料でオンラインプレイ。40点以上で最初のメルドを出し、セットとランを作り、ジョーカーを活用して一番に上がろう。イタリア式ラミーをかんたん〜むずかしいで、オンライン対戦も。",
     },
   },
   machiavelli: {
@@ -1891,6 +2054,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Machiavelli online: Gratis kortspel",
       description: "Spela Machiavelli gratis online: ordna om alla set och serier på bordet, lägg till dina kort och bli först med tom hand. Lätt till Svår, onlinebord.",
     },
+    ja: {
+      title: "マキャベリ：無料で遊べるトランプゲーム",
+      description: "マキャベリを無料でオンラインプレイ。場のセットやランを自由に組み替え、手札を足して一番に手札を出し切ろう。かんたん〜むずかしい、オンライン対戦もOK。",
+    },
   },
   tressette: {
     en: {
@@ -1932,6 +2099,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Tressette online: Italienskt kortspel gratis",
       description: "Spela Tressette gratis online: ingen trumf, trean slår esset, följ färg och ta sista sticket. 2 spelare eller 2 mot 2 i lag, Lätt till Svår, onlinebord.",
+    },
+    ja: {
+      title: "トレセッテ：無料で遊べるイタリアのトランプ",
+      description: "トレセッテを無料でオンラインプレイ。切り札なし、3がAより強い、同じスートを出して最後のトリックを取ろう。2人対戦もペア戦（2対2）も、かんたん〜むずかしい、オンライン対戦も。",
     },
   },
   flags: {
@@ -1975,6 +2146,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Flaggquiz: Gissa flaggan och landet",
       description: "Gissa världens flaggor: välj bland 4 länder eller skriv namnet, 194 flaggor. Plus en gratis dagsutmaning: gissa landet från konturen på 6 försök.",
     },
+    ja: {
+      title: "国旗クイズ：国旗から国名を当てよう",
+      description: "世界の国旗クイズ。4択または入力で国名を当てよう、全194か国。無料のデイリーは、国の形から6回以内に国名を当てるチャレンジです。",
+    },
   },
   mapquiz: {
     en: {
@@ -2016,6 +2191,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Geografiquiz: Gissa länderna på världskartan",
       description: "Tryck på landet på kartan: Europa, Afrika, Asien, Amerika, Oceanien och hela världen, nivå för nivå. Svårt läge, zoom och en gratis dagsutmaning.",
+    },
+    ja: {
+      title: "地図クイズ：世界の国を当てる地図ゲーム",
+      description: "地図上の国をタップ。ヨーロッパ、アフリカ、アジア、アメリカ、オセアニア、世界全体をレベル別に挑戦。むずかしいモード、ズーム、無料のデイリーもあります。",
     },
   },
   wordquad: {
@@ -2059,6 +2238,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Gissa fyra ord: Gratis ordspel med 4 ord",
       description: "Gissa 4 dolda 5-bokstavsord på 9 försök, eller 8 ord på 13. Ett tangentbord, varje gissning gäller alla brädor, gratis dagsutmaning och Lär mig-tips.",
     },
+    ja: {
+      title: "ことば当て4：4つ同時に当てる無料ゲーム",
+      description: "ひらがな5文字のことば4つを9回で同時に当てよう。8つなら13回。キーボードは1つで、推測はすべての盤面に反映。無料のデイリーと「教えて」ヒント付き。",
+    },
   },
   snake: {
     en: {
@@ -2100,6 +2283,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     sv: {
       title: "Snake: Spela det klassiska spelet gratis",
       description: "Spela klassiska Snake gratis online: ät, bli längre och bit dig inte i svansen. Smidig styrning på mobil och dator, slå ditt rekord.",
+    },
+    ja: {
+      title: "スネークゲーム：無料で遊べる定番ヘビゲーム",
+      description: "定番のスネークゲームを無料でオンラインプレイ。エサを食べて長くなり、しっぽにかみつかないように。スマホでもパソコンでもなめらか操作、ハイスコアを目指そう。",
     },
   },
   blockpuzzle: {
@@ -2143,6 +2330,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Blockpussel: Gratis blockspel online",
       description: "Spela Blockpussel gratis online: dra block till 9×9-brädet, rensa rader, kolumner och rutor och kedja kombos. Ingen nedladdning, plus en dagsutmaning.",
     },
+    ja: {
+      title: "ブロックパズル：無料で遊べるブロックゲーム",
+      description: "ブロックパズルを無料でオンラインプレイ。9×9のボードにブロックをドラッグして、行・列・四角を消してコンボをつなごう。ダウンロード不要、デイリーもあります。",
+    },
   },
 };
 
@@ -2162,6 +2353,7 @@ const PLAY_FREE: Record<Exclude<Locale, "en">, (name: string) => string> = {
   it: (n) => `${n}: gioca gratis online`,
   nl: (n) => `${n}: gratis online spelen`,
   sv: (n) => `${n}: spela gratis online`,
+  ja: (n) => `${n}｜無料オンラインゲーム`,
 };
 const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
   es: "Juega gratis en el navegador, en el móvil o el ordenador, sin descargas.",
@@ -2173,6 +2365,7 @@ const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
   it: "Gioca gratis nel browser, su telefono o computer, senza scaricare nulla.",
   nl: "Speel gratis in je browser, op je telefoon of computer, zonder downloads.",
   sv: "Spela gratis i webbläsaren, på mobilen eller datorn, utan nedladdning.",
+  ja: "ブラウザで無料で遊べます。スマホでもパソコンでも、ダウンロード不要。",
 };
 export function defaultGameTitle(name: string, locale: Exclude<Locale, "en">) {
   const t = PLAY_FREE[locale](name);

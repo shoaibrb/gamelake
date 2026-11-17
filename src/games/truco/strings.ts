@@ -511,6 +511,63 @@ const it: TrucoStrings = {
   help: "Vinci due prese su tre con tre carte a testa. L’asso di spade batte tutto, poi l’asso di bastoni, il 7 di spade, il 7 di denari, i 3 e i 2. Chiama Envido nella prima presa per fare punti con le tue due carte migliori dello stesso seme, oppure Truco per alzare il valore della mano. Vince chi arriva per primo all’obiettivo.",
 };
 
+const ja: TrucoStrings = {
+  call: { envido: "エンビド", real: "レアル・エンビド", falta: "ファルタ・エンビド", truco: "トゥルーコ", retruco: "レトゥルーコ", vale4: "バレ・クアトロ" },
+  quiero: "キエロ",
+  noQuiero: "ノー・キエロ",
+  fold: "降りる",
+  callHint: { envido: "エンビドに+2", real: "エンビドに+3", falta: "勝負を決めるエンビド", truco: "この回は2点", retruco: "この回は3点", vale4: "この回は4点" },
+  suits: SUIT_EN,
+  cardName: (n, s) => `${SUIT_EN[s]}の${n}`,
+  you: "あなた",
+  them: "相手",
+  hops: "Hops",
+  to: (n) => `${n}点先取`,
+  worth: (n) => `この回は${n}点`,
+  handNo: (n) => `${n}回目`,
+  trick: (n) => `${n}トリック目`,
+  parda: "引き分け",
+  yourTurn: "あなたの番です。カードを出すか、コールしましょう。",
+  yourLead: "あなたが先攻です。カードを出すか、コールしましょう。",
+  theyCalled: (w, c) => `${w}：「${c}！」`,
+  waitAnswer: (w) => `${w}の返事を待っています…`,
+  envidoShown: (a, b) => `エンビド：あなた ${a}、相手 ${b}`,
+  envidoWon: (w, p) => `${w}がエンビドに勝ちました：+${p}`,
+  refused: (w, p) => `ノー・キエロ：${w}に+${p}`,
+  accepted: (w) => `${w}：「キエロ！」`,
+  folded: (w, p) => `${w}が降りました：相手に+${p}`,
+  handWon: (w, p) => `${w}がこの回を取りました：+${p}`,
+  nextHand: "次の回へ",
+  handSummary: "この回は終了",
+  yourEnvido: (n) => `あなたのエンビド：${n}`,
+  goal: "目標点",
+  short: "15",
+  long: "30",
+  hopThinking: "うーん…",
+  hop: {
+    idle: ["先攻はあなたです！", "カードを見せてください。", "カードを出すか、コールしましょう。"],
+    happy: ["いい手ですね！", "お見事です！", "おお、いいコール。"],
+    win: ["いただきます！", "今回は私の勝ちです。", "ふふ、やりました。"],
+    lost: ["負けました！もう一度？", "いい勝負でした。あなたの勝ちです。", "ナイスコールでした。"],
+  },
+  winBody: "相手の手を読み切って、試合に勝ちました。",
+  loseBody: "今回はHopsが先に到達しました。次は違うコールを試してみましょう。",
+  lesson: (k, env, card, call) =>
+    ({
+      envidoCall: `あなたのエンビドは${env}。かなり強いです。最初のカードを出す前に「${call}」をコールしましょう。`,
+      envidoAccept: `あなたのエンビドは${env}。「キエロ」と言って受けて大丈夫です。`,
+      envidoRefuse: `あなたのエンビドは${env}しかありません。「ノー・キエロ」で降りましょう。1点で済ませるほうが得です。`,
+      trucoCall: `手札が強いので、レイズできます。「${call}」をコールしましょう。`,
+      trucoAccept: `この手札なら2トリック取れそうです。「キエロ」と答えましょう。`,
+      trucoRefuse: `この回の手札は弱めです。「ノー・キエロ」で被害を小さくしましょう。`,
+      cheapWin: `${card}でこのトリックを取りましょう。相手のカードに勝てる中で一番弱いカードです。`,
+      throwLow: `相手のカードには勝てません。一番弱い${card}を捨てましょう。`,
+      leadMiddle: `${card}から出しましょう。中くらいのカードなら相手の手を探りつつ、最強のカードを温存できます。`,
+      leadTop: `一番強い${card}から出しましょう。このトリックで勝負が決まります。`,
+    })[k],
+  help: "3枚の手札で、3トリックのうち2つを取れば勝ちです。強さの順は、剣の1、棒の1、剣の7、金貨の7、3、2…です。最初のトリックで「エンビド」をコールすると、同じマークの2枚の合計で得点を競えます。「トゥルーコ」で、この回の点数を上げられます。先に目標点に届いた人の勝ちです。",
+};
+
 const nl: TrucoStrings = {
   call: { envido: "Envido", real: "Real envido", falta: "Falta envido", truco: "Truco", retruco: "Retruco", vale4: "Vale cuatro" },
   quiero: "Quiero",
@@ -625,4 +682,4 @@ const sv: TrucoStrings = {
   help: "Vinn två av tre stick med tre kort var. 1 av svärd slår allt, sedan 1 av klubbor, 7 av svärd, 7 av mynt, treorna och tvåorna. Ropa Envido i första sticket för poäng på dina två bästa kort i samma färg, eller Truco för att höja handens värde. Först till målet vinner.",
 };
 
-export const trucoStrings: Record<Locale, TrucoStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
+export const trucoStrings: Record<Locale, TrucoStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };

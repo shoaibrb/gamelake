@@ -134,6 +134,7 @@ export const BRAND_LINE: Record<Locale, [string, string]> = {
   pl: ["Więcej darmowych gier na ", ""],
   nl: ["Speel meer gratis spellen op ", ""],
   sv: ["Spela fler gratisspel på ", ""],
+  ja: ["無料ゲームをもっと遊ぶなら ", ""],
 };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

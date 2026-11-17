@@ -94,4 +94,11 @@ const FLAGS: Record<Locale, React.ReactNode> = {
       <rect y="10" width="24" height="4" fill="#FECC02" />
     </>
   ),
+  // Japanese: red disc on white
+  ja: (
+    <>
+      <rect width="24" height="24" fill="#fff" />
+      <circle cx="12" cy="12" r="6" fill="#BC002D" />
+    </>
+  ),
 };

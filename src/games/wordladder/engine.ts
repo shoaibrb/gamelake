@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import { hashSeed, mulberry32 } from "../minesweeper/engine";
 import { alphabet } from "../wordguess/engine";
+import { toHiragana } from "../shared/kana";
 
 /**
  * Word Ladder: turn the start word into the target word by changing one letter at a time, and every
@@ -41,6 +42,8 @@ export function normalize(w: string, locale: Locale): string | null {
       .replace(/\u0001/g, "Å")
       .replace(/\u0002/g, "Ä")
       .replace(/\u0003/g, "Ö");
+  // Japanese plays in hiragana: katakana typed by an IME becomes hiragana
+  else if (locale === "ja") u = toHiragana(w.trim());
   else u = w.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   u = u.normalize("NFC");
   const a = Array.from(u);

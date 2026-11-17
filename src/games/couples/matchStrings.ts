@@ -334,6 +334,48 @@ const it: MatchStrings = {
   hopsResult: { twin: "Wow, che sintonia!", close: "Che bel match!", balanced: "Il mix migliore, secondo me.", spice: "Opposti! Ora chiedetevi perché." },
 };
 
+const ja: MatchStrings = {
+  question: (i, n) => `質問${i}／${n}`,
+  turn: (n) => `${n}の番`,
+  lookAway: (n) => `${n}、少しだけ目をそらしてください`,
+  hidden: "ふたりとも答えるまで、答えは見えません。",
+  lockMine: "答えを決定",
+  passNext: (n) => `1台で遊ぶ・次は${n}が答えます`,
+  handTitle: (n) => `${n}に交代`,
+  handBody: (n, k) => `${k}問の答えは非表示で保存されました。${n}、あなたの番です。同じ質問に、あなた自身の答えをどうぞ。`,
+  handGo: (n) => `${n}です、始めます`,
+  names: "ふたりの名前",
+  namePh: (n) => `プレイヤー${n}`,
+  area: "テーマ",
+  qCount: (n) => `${n}問`,
+  sameTitle: "答えが同じ！",
+  diffTitle: "答えがちがう",
+  diffSub: "ちょっと話してみませんか？",
+  waitThem: (n) => `${n}の回答を待っています…`,
+  match: "一致",
+  bands: {
+    twin: ["そっくりふたり", "ほとんどいつも、同じ目線で世界を見ています。"],
+    close: ["息ぴったり", "大事なところは同じで、細かいところは違うから飽きません。"],
+    balanced: ["ほどよいバランス", "半分は同じ、半分は違う。分かち合えることも、発見も盛りだくさん。"],
+    spice: ["正反対が惹かれ合う", "それぞれ違う魅力を持っています。そこから素敵な話が生まれます。"],
+  },
+  click: "気が合うところ",
+  chat: "話してみよう",
+  noChat: "全問一致しました！別のテーマでもう一度試してみましょう。",
+  again: "もう一度",
+  nextArea: (n) => `次のテーマ：${n}`,
+  share: "結果をシェア",
+  shareText: (p) => `GameLakeのカップル相性診断で、ふたりの相性は${p}%でした。あなたたちはどうでしょう？`,
+  copied: "コピーしました！",
+  allAnswers: "すべての答えを見る",
+  backToResult: "結果にもどる",
+  results: "ふたりの答えを並べて見る",
+  hopsStart: "自分の答えを選んでね。相手のスマホはのぞかないで！",
+  hopsMid: "半分まで来ました。正直に答えるほど、いい結果になります。",
+  hopsHand: "交代です。ヒントは禁止！",
+  hopsResult: { twin: "すごい！ふたりは息ぴったりです！", close: "すてきな相性です！", balanced: "最高のバランスだと思います。", spice: "正反対！おたがいに理由を聞いてみましょう。" },
+};
+
 const nl: MatchStrings = {
   question: (i, n) => `Vraag ${i} van ${n}`,
   turn: (n) => `${n} is aan de beurt`,
@@ -460,5 +502,5 @@ const pl: MatchStrings = {
   hopsResult: { twin: "Wow, co za zgranie!", close: "Piękna zgodność!", balanced: "Najlepsza mieszanka, moim zdaniem.", spice: "Przeciwieństwa! Zapytajcie się dlaczego." },
 };
 
-const ALL: Record<Locale, MatchStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv };
+const ALL: Record<Locale, MatchStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
 export const matchStrings = (l: Locale) => ALL[l] ?? en;

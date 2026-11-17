@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write Dutch (nl) or Swedish (sv) versions of extracted locale items with the API.
+"""Write Dutch (nl), Swedish (sv) or Japanese (ja) versions of extracted locale items with the API.
 
-Usage : translate.py <nl|sv> <items.json> <results.json> [--only failures.json] [--chunk N]
+Usage : translate.py <nl|sv|ja> <items.json> <results.json> [--only failures.json] [--chunk N]
 Items : [{id, file, keyPath, gameId, en, ...}]   Results: {id: "<TypeScript expression>"}
 The API key is read from KEY_FILE and never printed. Spend (both languages) goes to USAGE_LOG; runs stop at HARD_CAP_USD.
 """
@@ -13,6 +13,7 @@ USAGE_LOG = "/home/claude/tools/lang/usage.jsonl"
 ROOT = "/home/claude/gamelake"
 MODEL = os.environ.get("MODEL", "claude-sonnet-5-5")
 PRICE_IN, PRICE_OUT = 3.0, 15.0
+BATCH = os.environ.get("BATCH") == "1"  # Message Batches API: half price, results within the hour
 HARD_CAP_USD = float(os.environ.get("CAP", "38"))
 WORKERS = int(os.environ.get("WORKERS", "8"))
 lock = threading.Lock()
@@ -27,6 +28,17 @@ LANG = {
 - Informal 'du' throughout (Spela, Välj, Tryck, Dra). Natural everyday Swedish; no word-for-word calques.
 - Use Swedish quotation marks ”…” inside double-quoted strings, never a bare ".
 - Card suits: hjärter, ruter, klöver, spader. Dice: tärning/tärningar. Swedish compounds are written as one word (no split compounds)."""),
+ "ja": dict(name="Japanese", glossary=f"{ROOT}/scripts/japanese/glossary.json", style="""
+- Natural Japanese for players in Japan, written the way a Japanese game site writes it (not a translation).
+- Sentences polite and friendly (です/ます); buttons, chips and labels short, in dictionary or noun form (遊ぶ, もう一度, 次へ, 決定).
+- Katakana loanwords where Japanese players use them (スコア, レベル, オンライン, ヒント, ランキング); otherwise normal Japanese.
+- Japanese punctuation (。、！？「」（）), no spaces between Japanese words; quotes inside strings are 「…」, never a bare ".
+- No plurals: `${n}ゲーム`, `${n}人`, `${n}回`; use the right counter. If the English builds a plural with a ternary, keep the code shape but both branches may be the same.
+- Card suits: ハート、ダイヤ、クラブ、スペード; ranks A K Q J stay as letters. Dice: サイコロ.
+- Never use the trademarks オセロ, 上海, 数独, ピクロス, テトリス, ワードル, UNO in names, titles or slugs.
+- Word-game data: Word Search theme words are written in katakana only (3–8 kana, no spaces, no ・, no kanji), each word a real
+  Japanese word that fits the theme (a theme may change to one that suits Japan). The Japanese word games count kana (文字), not letters:
+  Word Guess is 5 hiragana, Hangman and Word Ladder use hiragana."""),
 }
 
 RULES = """You write {name} for GameLake, a casual browser games portal. You are NOT translating word for word: you write
@@ -74,7 +86,7 @@ def call(system, user, max_tokens=32000, tries=6, tag=""):
     for attempt in range(tries):
         if spent() >= HARD_CAP_USD:
             raise SystemExit("Hard cap reached.")
-        body = json.dumps({"model": MODEL, "max_tokens": max_tokens,
+        body = json.dumps({"model": MODEL, "max_tokens": max_tokens, "thinking": {"type": "between_tools"},
                            "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
                            "messages": [{"role": "user", "content": user}]}).encode()
         req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
@@ -99,6 +111,47 @@ def call(system, user, max_tokens=32000, tries=6, tag=""):
                                     "secs": round(time.time() - t0, 1), "stop": data.get("stop_reason")}) + "\n")
         return "".join(b["text"] for b in data["content"] if b["type"] == "text"), data.get("stop_reason")
     raise SystemExit("API kept failing.")
+
+
+def batch_run(system, prompts, tag="", max_tokens=32000):
+    """prompts: {custom_id: user text}. Submits one batch, waits, returns {custom_id: (text, stop)}. Logs cost at half price."""
+    if spent() >= HARD_CAP_USD:
+        raise SystemExit("Hard cap reached.")
+    hdr = {"x-api-key": key(), "anthropic-version": "2023-06-01", "content-type": "application/json"}
+    reqs = [{"custom_id": cid, "params": {"model": MODEL, "max_tokens": max_tokens, "thinking": {"type": "between_tools"},
+             "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+             "messages": [{"role": "user", "content": txt}]}} for cid, txt in prompts.items()]
+    r = urllib.request.Request("https://api.anthropic.com/v1/messages/batches", data=json.dumps({"requests": reqs}).encode(), headers=hdr)
+    b = json.load(urllib.request.urlopen(r, timeout=300))
+    bid = b["id"]
+    open("/home/claude/tools/lang/work/batches.log", "a").write(f"{tag} {bid} {len(reqs)}\n")
+    print(f"[batch {tag}] {bid}: {len(reqs)} requests", flush=True)
+    while True:
+        time.sleep(30)
+        g = urllib.request.Request(f"https://api.anthropic.com/v1/messages/batches/{bid}", headers=hdr)
+        b = json.load(urllib.request.urlopen(g, timeout=120))
+        if b["processing_status"] == "ended":
+            break
+        print(f"[batch {tag}] {b['request_counts']}", flush=True)
+    out = {}
+    g = urllib.request.Request(b["results_url"], headers=hdr)
+    with urllib.request.urlopen(g, timeout=300) as resp:
+        for line in resp.read().decode().splitlines():
+            if not line.strip():
+                continue
+            d = json.loads(line)
+            res = d["result"]
+            if res["type"] != "succeeded":
+                continue
+            m = res["message"]; u = m["usage"]
+            cin = u["input_tokens"] + u.get("cache_creation_input_tokens", 0) * 1.25 + u.get("cache_read_input_tokens", 0) * 0.1
+            cost = (cin * PRICE_IN + u["output_tokens"] * PRICE_OUT) / 1e6 / 2
+            with lock:
+                with open(USAGE_LOG, "a") as f:
+                    f.write(json.dumps({"tag": tag, "in": u["input_tokens"], "out": u["output_tokens"], "cost": cost, "batch": bid,
+                                        "stop": m.get("stop_reason")}) + "\n")
+            out[d["custom_id"]] = ("".join(x["text"] for x in m["content"] if x["type"] == "text"), m.get("stop_reason"))
+    return out
 
 
 def parse(text):
@@ -147,6 +200,25 @@ def run_items(lang, items, results_path, hints=None, chunk_chars=6000, extra="",
             results.update(got)
             json.dump(results, open(results_path, "w"), ensure_ascii=False)
         return len(got), [it["id"] for it in chunk if str(it["id"]) not in got], stop
+
+    if BATCH and chunks:
+        prompts = {}
+        for i, chunk in enumerate(chunks):
+            parts = []
+            for it in chunk:
+                h = f"\n(Previous attempt was rejected: {hints[str(it['id'])]}. Fix it.)" if str(it["id"]) in hints else ""
+                parts.append(f"@@ITEM {it['id']} | {it.get('file','')} | {it.get('keyPath','')}{h}\n{it['en']}")
+            prompts[f"c{i}"] = prompt + "\n" + FORMAT.format(name=L["name"]) + "\n\n" + "\n".join(parts)
+        got_all = batch_run(system, prompts, tag=tag or lang)
+        for i, chunk in enumerate(chunks):
+            text, stop = got_all.get(f"c{i}", ("", None))
+            got = parse(text)
+            results.update(got)
+            if len(got) < len(chunk):
+                open("/home/claude/tools/lang/work/raw_fail.txt", "a").write(f"\n=== {tag} c{i} stop={stop}\n" + text[-1500:])
+        json.dump(results, open(results_path, "w"), ensure_ascii=False)
+        print(f"[{lang}] batch done: {len(results)} results, spent=${spent():.2f}", flush=True)
+        return results
 
     done = 0
     with ThreadPoolExecutor(WORKERS) as ex:

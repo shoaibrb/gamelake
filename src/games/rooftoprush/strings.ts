@@ -430,6 +430,37 @@ export const roofStrings: Record<Locale, RoofStrings> = {
       "s-white": "Klassisk vit", "s-black": "Svart", "s-red": "Röd", "s-blue": "Blå", "s-neon": "Neon", "s-gold": "Guld",
     },
   },
+  ja: {
+    map: "マップ", maps: { day: "街のルーフトップ", harbour: "港の埠頭" },
+    you: "あなた", hops: "Hops", runner: "ランナー", looks: "見た目", solo: "ソロ", duos: "デュオ", mode: "モード", runners: "ランナー数",
+    nRunners: (n) => `${n}人`, play: "▶ スタート", friends: "友だち", playFriends: "友だちと遊ぶ", haveCode: "パーティーコードをお持ちですか？", join: "参加",
+    partyCode: "パーティーコード", full: "そのパーティーは満員か、すでに開始しています。", gone: "そのパーティーは終了しました。", offline: "現在オンラインプレイはご利用いただけません。",
+    sfxOn: "効果音オン", sfxOff: "効果音オフ", musicOn: "音楽オン", musicOff: "音楽オフ", back: "戻る", spin: "↻ ドラッグで回転",
+    tabs: { char: "ランナー", hoodie: "パーカー", shoes: "シューズ" }, wearing: "着用中", owned: "所持済み", tapTry: "タップして試着できます。コインはレースで貯まります。",
+    wear: (x) => `${x}を着る`, need: (n) => `あと${n}コイン必要`, buy: (x, p) => `${x}を買う · ${p}`,
+    making: "パーティーを作成中…", joining: "パーティーに参加中…", sitIn: (n) => `席${n}に座る`, team: (n) => `チーム${n}`,
+    copyCode: (c) => `パーティーコード${c}をコピー`, copied: "コピーしました！", invite: "招待", shareText: (c) => `Rooftop Scrambleのパーティーに参加しよう（コード ${c}）`,
+    lobbyA: (n) => `${n}/8人参加中 · 席を選ぶには`, lobbyB: "をタップ · 空き席はHopsが走ります", shuffle: "シャッフル", leave: "退出",
+    waitingFriends: "友だちを待っています…", nextRound: "次のラウンド", startRace: "レース開始", roundRunning: "ラウンド進行中…",
+    waitingHost: (x) => `${x ?? "ホスト"}の開始を待っています`,
+    incoming: "来るよ！レーンを変えて", caught: "群れに捕まった", watching: (x) => `${x}を観戦中`, results: "結果",
+    turnLeft: "⬅ 左に曲がる", turnRight: "右に曲がる ➡", turningLeft: "⬅ 曲がり中 ✓", turningRight: "✓ 曲がり中 ➡",
+    trapped: "動けない！", wriggle: "すばやくタップかスワイプで脱出、または友だちを待とう", grabbedYou: (x) => `${x}につかまった！`,
+    breakFree: (x) => `すばやくタップかスワイプで脱出！間に合えば${x}が転びます。`, counter: "反撃！", pushing: (x) => `${x}が押しています · タップかQ`,
+    boost: (x) => `${x}を加速`, push: (x) => `${x}を押す`, throwAt: (x) => `${x}に投げる`, throwAhead: "前に投げる",
+    free: (x) => `${x}を助ける`, give: (x) => `${x}にあげる`, use: "使う", pickUp: "パワーアップを取ろう",
+    powers: { speed: "スピードブースト", shield: "バブルシールド", sticky: "ネバネバ手榴弾", ice: "アイスリンク", double: "二段ジャンプ", bread: "パン袋", balloon: "水風船" },
+    go: "走れ！", win: "あなたの勝ち！👑", caughtTitle: "群れに捕まった", over: "ゲームオーバー", distance: "距離", coins: "コイン", goodSport: "スポーツマンシップ",
+    backParty: "パーティーに戻る", runAgain: "もう一度走る", change: "ランナー変更", ord: enOrd,
+    flockBehind: (n) => `群れは${n}m後ろ`, more: (n) => `ほか${n}人`, moreCaught: (n) => `ほか${n}人が捕まった`, time: "タイム", duoBoosts: "デュオブースト", newBest: "ベスト更新", soClose: "おしい！",
+    outran: (tm, x) => (x ? `${x}と一緒に${tm}間、群れから逃げ切った` : `${tm}間、群れから逃げ切った`), behind: (n, x) => `${x}の${n}m後ろ`, standings: "最終順位",
+    teamWith: (x) => `${x}とチーム`, yourDuo: "あなたのデュオ", level: (n) => `レベル${n}`, toNext: (x, n) => `レベル${n}まであと${x}XP`, wallet: (n) => `所持コイン ${n}`,
+    share: "結果をシェア", shareRun: (p, d, mp) => `Rooftop Scrambleの${mp}で${d}m走って${p}位でした。群れから逃げ切れる？`, yourRunner: (x) => `${x}、あなたのランナー`,
+    items: {
+      "h-lime": "ライム", "h-sky": "スカイ", "h-tangerine": "タンジェリン", "h-grape": "グレープ", "h-rose": "ローズ", "h-mint": "ミント", "h-snow": "スノー", "h-ink": "インク", "h-gold": "ゴールド",
+      "s-white": "クラシックホワイト", "s-black": "ブラック", "s-red": "レッド", "s-blue": "ブルー", "s-neon": "ネオン", "s-gold": "ゴールド",
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -796,6 +827,53 @@ const it: Lang = {
   ],
 };
 
+const ja: Lang = {
+  someone: "だれか",
+  items: { shield: "シールド", speed: "ターボ", double: "二段ジャンプ", goo: "ねばねばスライム", ice: "氷の板", bread: "パン袋", balloon: "水風船" },
+  feed: {
+    shieldBounced: (a, b, A, B) => (A ? `あなたのシールドが${b}をはね返した` : B ? `${a}のシールドにはね返された` : `${a}のシールドが${b}をはね返した`),
+    shieldBlockedPush: (a, b, A, B) => (A ? `あなたのシールドが${b}の押しを防いだ` : B ? `${a}のシールドがあなたの押しを防いだ` : `${a}のシールドが${b}の押しを防いだ`),
+    shieldShook: (a, b, A, B) => (A ? `あなたのシールドが${b}を振り払った` : B ? `${a}のシールドに振り払われた` : `${a}のシールドが${b}を振り払った`),
+    shieldBlockedIt: (a, _b, A) => (A ? "あなたのシールドが防いだ" : `${a}のシールドが防いだ`),
+    shieldHit: (a, _b, A) => (A ? "あなたのシールドが一撃に耐えた" : `${a}のシールドが一撃に耐えた`),
+    breadGot: (a, b, A, B) => (A ? `あなたのパン袋が${b}に命中した` : B ? `${a}のパン袋があなたに命中した` : `${a}のパン袋が${b}に命中した`),
+    balloonHit: (a, b, A, B) => (A ? `あなたの水風船が${b}に命中した` : B ? `${a}の水風船があなたに命中した` : `${a}の水風船が${b}に命中した`),
+    bumped: (a, b, A, B) => (A ? `${b}にぶつかった` : B ? `${a}にぶつかられた` : `${a}が${b}にぶつかった`),
+    knockedBy: (a, b, A, B) => (A ? `${b}に屋上から落とされた` : B ? `${a}を屋上から落とした` : `${b}が${a}を屋上から落とした`),
+    zipBy: (a, b, A, B) => (A ? `${b}にジップラインから落とされた` : B ? `${a}をジップラインから落とした` : `${b}が${a}をジップラインから落とした`),
+    zip: (a, _b, A) => (A ? "ジップラインから落ちた" : `${a}がジップラインから落ちた`),
+    gap: (a, _b, A) => (A ? "すき間から落ちた" : `${a}がすき間から落ちた`),
+    floor: (a, _b, A) => (A ? "足元の床が崩れた" : `${a}の足元の床が崩れた`),
+    wall: (a, _b, A) => (A ? "壁に激突した" : `${a}が壁に激突した`),
+    launched: (a, b, A, B) => (A ? `${b}を投げ飛ばした` : B ? `${a}に投げ飛ばされた` : `${a}が${b}を投げ飛ばした`),
+    countered: (a, b, A, B) => (A ? `${b}に反撃した` : B ? `${a}に反撃された` : `${a}が${b}に反撃した`),
+    pushed: (a, b, A, B) => (A ? `${b}を押した` : B ? `${a}に押された` : `${a}が${b}を押した`),
+    grabbed: (a, b, A, B) => (A ? `${b}をつかんだ` : B ? `${a}につかまれた` : `${a}が${b}をつかんだ`),
+    brokeFree: (a, b, A, B) => (A ? `${b}から抜け出した` : B ? `${a}があなたから抜け出した` : `${a}が${b}から抜け出した`),
+    freed: (a, b, A, B) => (A ? `${b}を助け出した` : B ? `${a}に助け出された` : `${a}が${b}を助け出した`),
+    wriggled: (a, _b, A) => (A ? "抜け出した" : `${a}が抜け出した`),
+    gave: (a, b, A, B, x) => (A ? `${b}に${x}を渡した` : B ? `${a}から${x}をもらった` : `${a}が${b}に${x}を渡した`),
+    dropped: (a, _b, A, _B, x) => (A ? `${x}を落とした` : `${a}が${x}を落とした`),
+    threwAt: (a, b, A, B, x) => (A ? `${b}に${x}を投げた` : B ? `${a}に${x}を投げられた` : `${a}が${b}に${x}を投げた`),
+    threw: (a, _b, A, _B, x) => (A ? `${x}を投げた` : `${a}が${x}を投げた`),
+    caught: (a, _b, A) => (A ? "鳥の群れにつかまった" : `${a}が鳥の群れにつかまった`),
+    hatch: (a, _b, A) => (A ? "ハッチから落ちた" : `${a}がハッチから落ちた`),
+    trapped: (a, _b, A) => (A ? "洗濯物に絡まった" : `${a}が洗濯物に絡まった`),
+  },
+  ev: {
+    bumpedBy: (a) => `${a}にぶつかられた！`, launchedYou: (a) => `${a}に投げ飛ばされた！`, pushingYou: (a) => `${a}に押されている、反撃だ！`,
+    counteredYou: (a) => `${a}に反撃されて落ちた！`, pushedYou: (a) => `${a}に押された！`, grabbedYou: (a) => `${a}につかまれた！`,
+    brokeFreeYou: (a) => `${a}が抜け出して落ちた！`, intoBarrier: () => "柵に激突！", intoWall: () => "壁に激突！",
+    turnL: () => "曲がり角を通り過ぎた、左へ！", turnR: () => "曲がり角を通り過ぎた、右へ！",
+  },
+  fixed: [
+    "水風船！壁に激突！", "バシャッ！水風船！", "ハトだ！パンくず！", "よじ登れ！", "バシャッ！すべった！", "ねばねばスライム！", "すべった！",
+    "鉄球が直撃！", "ガラスの上をスライディング！", "ガラスで滑った！", "パレットに押しつぶされた！", "ドラム缶にひかれた！", "タービンにつまずいた！",
+    "タービンに衝突！", "ドラム缶に衝突！", "看板に直撃された！", "蒸気が噴き出した！", "ハッチから落ちた！", "洗濯物に絡まった！",
+    "つまずいた！", "ぶつかった！",
+  ],
+};
+
 const nl: Lang = {
   someone: "Iemand",
   items: { shield: "een schild", speed: "een turbo", double: "een dubbele sprong", goo: "kleverige smurrie", ice: "een ijsplaat", bread: "een zak brood", balloon: "een waterballon" },
@@ -937,7 +1015,7 @@ const pl: Lang = {
   ],
 };
 
-const LANGS: Partial<Record<Locale, Lang>> = { es, pt, tr, fr, de, it, pl, nl, sv };
+const LANGS: Partial<Record<Locale, Lang>> = { es, pt, tr, fr, de, it, pl, nl, sv, ja };
 
 /** One of the engine's feed lines or pop-ups, in the page's language ("You" = the player on this screen). */
 export function say(locale: Locale, text: string): string {

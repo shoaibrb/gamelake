@@ -10,7 +10,7 @@ const ts = require("typescript");
 const ROOT = "/home/claude/gamelake";
 const W = "/home/claude/tools/lang/work";
 const J = (f, d = {}) => (fs.existsSync(`${W}/${f}`) ? JSON.parse(fs.readFileSync(`${W}/${f}`, "utf8")) : d);
-const LANGS = ["nl", "sv"];
+const LANGS = (process.env.LANGS || "nl,sv").split(",");
 
 export function parseExpr(src) {
   const sf = ts.createSourceFile("x.tsx", `const x = (${src});`, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -62,8 +62,10 @@ export function sameShape(a, b, why) {
 const OI = process.env.ONLY_INLINE ? new Set(process.env.ONLY_INLINE.split(",").map(Number)) : null;
 const OB = process.env.ONLY_BLOCKS ? new Set(process.env.ONLY_BLOCKS.split(",").map(Number)) : null;
 const inline = J(process.env.INLINE || "inline.json", []).filter((i) => !OI || OI.has(i.id));
-const blocks = J("blocks.json", []).filter((b) => !OB || OB.has(b.id));
-const maps = J("maps.json", []);
+const blocks = J(process.env.BLOCKS || "blocks.json", []).filter((b) => !OB || OB.has(b.id));
+const maps = J(process.env.MAPS || "maps.json", []);
+// a block's new constant name, from the Italian one (itFoo → jaFoo, FOO_IT → FOO_JA)
+const idFor = (m, l) => (m[`${l}Id`] ? m[`${l}Id`] : m.itId === "it" ? l : m.itId.replace(/^it/, l).replace(/It$/, l[0].toUpperCase() + l[1]).replace(/IT$/, l.toUpperCase()));
 const res = Object.fromEntries(LANGS.map((l) => [l, { inline: J(`${process.env.RES || "res_inline"}_${l}.json`), blocks: J(`res_blocks_${l}.json`) }]));
 const edits = {}; // file -> [{at, text, order}]
 const add = (file, at, text, order = 0) => (edits[file] ||= []).push({ at, text, order });
@@ -74,7 +76,9 @@ function check(kind, id, enSrc, lang) {
   const a = parseExpr(enSrc), b = parseExpr(r), why = [];
   if (!a) return (fails[lang][kind][id] = "source did not parse"), null;
   if (!b) return (fails[lang][kind][id] = "output is not valid TypeScript (check quotes and escapes)"), null;
-  if (!sameShape(a, b, why)) return (fails[lang][kind][id] = why.slice(0, 3).join("; ")), null;
+  // FORCE=inline:12,blocks:3 takes a reviewed result whose shape differs (TypeScript still checks it)
+  const forced = (process.env.FORCE || "").split(",").includes(`${kind}:${id}`);
+  if (!forced && !sameShape(a, b, why)) return (fails[lang][kind][id] = why.slice(0, 3).join("; ")), null;
   return r;
 }
 let okInline = 0, okBlocks = 0;
@@ -94,7 +98,7 @@ for (const b of blocks) {
   const got = LANGS.map((l) => [l, check("blocks", b.id, b.en, l)]);
   if (got.some(([, v]) => v === null)) continue;
   const decl = (id, v) => `\n\n${b.exported ? "export " : ""}${b.kw} ${id}${b.typeText ? `: ${b.typeText}` : ""} = ${v};`;
-  add(b.file, b.insertAt, decl(b.nlId, got[0][1]) + decl(b.svId, got[1][1]), 1);
+  add(b.file, b.insertAt, LANGS.map((l, i) => decl(b[`${l}Id`] ?? idFor(b, l), got[i][1])).join(""), 1);
   blockOk.add(`${b.file}|${b.nlId}`);
   okBlocks++;
 }
@@ -103,7 +107,7 @@ for (const m of maps) {
   if (!blockOk.has(`${m.file}|${m.nlId}`)) continue;
   const text = process.env.FROM_DISK ? fs.readFileSync(`${ROOT}/${m.file}`, "utf8") : execFileSync("git", ["show", `HEAD:${m.file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
   const hasComma = text[m.insertAt - 1] === ",";
-  const parts = m.shorthand && m.nlId === "nl" ? "nl, sv" : `nl: ${m.nlId}, sv: ${m.svId}`;
+  const parts = LANGS.map((l) => (m.shorthand && idFor(m, l) === l ? l : `${l}: ${idFor(m, l)}`)).join(", ");
   add(m.file, m.insertAt, hasComma ? ` ${parts},` : `, ${parts}`, 2);
   okMaps++;
 }
@@ -114,7 +118,7 @@ const i18nBase = (t) => t.replace('"pl", "it"] as const;', '"pl", "it", "nl", "s
 const git = (file) => execFileSync("git", ["show", `HEAD:${file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
 const base0 = (file) => (process.env.FROM_DISK ? fs.readFileSync(`${ROOT}/${file}`, "utf8") : execFileSync("git", ["show", `HEAD:${file}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 }));
 for (const [file, list] of Object.entries(edits)) {
-  let text = file === "src/lib/i18n.ts" ? i18nBase(git(file)) : base0(file);
+  let text = file === "src/lib/i18n.ts" && LANGS.includes("nl") ? i18nBase(git(file)) : base0(file);
   list.sort((a, b) => b.at - a.at || b.order - a.order);
   for (const e of list) text = text.slice(0, e.at) + e.text + text.slice(e.at);
   if (!DRY) fs.writeFileSync(`${ROOT}/${file}`, text);
