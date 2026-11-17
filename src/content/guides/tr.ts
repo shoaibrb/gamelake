@@ -377,10 +377,10 @@ const tr: GuideSet = {
     },
     escaperoom: {
       intro:
-        "İki kişilik online kaçış odasını tarayıcında ücretsiz oyna: Saatçinin Evi. Sen çalışma odasında, arkadaşın yan taraftaki atölyede kilitli ve her oda diğerinin kilitlerinin ipuçlarını tutuyor. Saatlerini ona oku, o da kavanozlarını sana okusun, kapakçıktan bir dişli ve bir anahtar geçirin, çıkmak için kapı kollarını birlikte çevirin. Yaklaşık 20 dakika, indirme yok, her oda gerçek 3D.",
+        "İki kişilik online kaçış odasını tarayıcında ücretsiz oyna: Saatçinin Evi. Sen çalışma odasında, arkadaşın yan taraftaki atölyede kilitli ve her oda diğerinin kilitlerinin ipuçlarını tutuyor. Saatlerini ona oku, o da kavanozlarını sana okusun, kapakçıktan bir dişli ve bir anahtar geçirin, çıkmak için kapı kollarını birlikte çevirin. Yaklaşık 20 dakika, indirme yok, her oda gerçek 3D. Çözülecek üç vaka var: Saatçinin Evi, Gece Treni (bir gece treninin iki kompartımanı) ve Süit 214 (1920'lerden büyük bir otelin iki süiti).",
       howTo: [
-        "Bir arkadaşla oyna'ya bas ve davet linkini gönder. Her birinize bir oda düşer: çalışma odası ya da atölye.",
-        "Oklarla dört duvar arasında dön, parlayan şeylere dokunarak yakından bak. Kilitler bu yakın görünümlerden açılır.",
+        "Bir vaka seç, Bir arkadaşla oyna'ya bas ve davet linkini gönder. Her birinize iki odadan biri düşer.",
+        "Odanın her yanına bakmak için sürükle, dikkatini çeken her şeye dokunup yakından bak. Kilitler yakın çekimlerde açılır.",
         "Senin ipuçların onun kilitlerini, onunkiler seninkileri açar; konuşun: konuşma borusuna yazın, hızlı mesaj gönderin ya da birbirinizi arayın.",
         "Ortak duvardaki kapakçıktan eşya geçirin. İki kapı da açılınca kaçmak için kolları aynı anda çevirin.",
       ],
@@ -393,6 +393,7 @@ const tr: GuideSet = {
         ["İki kişilik online kaçış odası nasıl oynanır?", "Her oyuncu kendi odasını kendi cihazında açar. Bir odanın kilitlerinin ipuçları diğer odadadır; gördüklerinizi birbirinize anlatır, iki kapı da açılana kadar kapakçıktan eşya geçirirsiniz."],
         ["Bu online kaçış odası ücretsiz mi?", "Evet. Ücretsiz, telefon ve bilgisayarda tarayıcıda çalışır, indirme ya da hesap gerekmez."],
         ["Ne kadar sürer?", "Çoğu ikili Saatçinin Evi'nden 15-30 dakikada kaçar. Üç yıldız için 18 dakikanın altında ve az ipucuyla bitirin."],
+        ["Kaç vaka var?", "Üç: Saatçinin Evi, Gece Treni ve Süit 214. Her birinin kendi iki odası, kendi bulmacaları ve eşya geçirmenin kendi yolu var: bir kapak, kapının altındaki aralık ya da bir yemek asansörü."],
       ],
     },
     twotruths: {

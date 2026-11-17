@@ -59,6 +59,8 @@ const SYM: Record<string, string> = {
   star: "★",
   club: "♣",
   diamond: "♦",
+  heart: "♥",
+  spade: "♠",
 };
 const COMPASS_LETTERS: Partial<Record<Locale, Record<string, string>>> = {
   es: { N: "N", E: "E", S: "S", W: "O" },

@@ -943,3 +943,13 @@ chat = "Knock on the wall", steps, pings, notes), merged over the base strings w
 Scene: `escape_room\train.py` (ROOM c7/c8, M mirrors), renders `sleeper_render.py` (globals WHAT pano/close/all, PONLY / CONLY to redo
 some), views by `/home/claude/tools/er/gencase_sleeper.py`; the corridor window seen through an open door is repainted by `nightwin.py`;
 door layers in `pano_limits.json` take a 6th value (the doorway is taken solid down to it). Test: `/home/claude/tools/er/net2.py`.
+Case 3 Suite 214 (18 Nov 2026, id `suite`, cover `/escape/suite/cover.webp`): two suites of a 1926 grand hotel, 214 (room 0) and 215
+(room 1), black lacquer, gold and emerald; things go through the dumbwaiter (hatch), the chat is the house phone. Chain: 215's room-service
+menu (first figure of the four circled prices) → 214's telephone 3162 → corkscrew → 215's champagne (a note: wake-up call 4:35) → 214's
+mantel clock → monocle (plinth drawer) → 215's photograph (the score card read through the lens: ♠7 ♥1 ♦9 ♣4) → 214's jewellery box (suit
+dials ♥ ♠ ♣ ♦ = 1749) → key → 215's wardrobe (opens on a safe; 2580 is in lipstick on 214's sunburst mirror) → room key → Door 214 (item);
+Door 215 is a compass rose (WNNES, 214's framed fire-escape route). `SYM` has heart and spade. Scene `escape_room\suite.py` (ROOM s214/s215),
+renders `suite_render.py` (close-up tap rects are measured at the close-up's own 900×1200 frame), views `/home/claude/tools/er/gencase_suite.py`,
+icons `suite_icons.py`, cover `suite_cover.py`, models fetched from Poly Haven into `polyhaven\models` (Chandelier_03, Sofa_01, sofa_02, …).
+Pushing files to the PC with device_commit_files: give every upload a new staged file name (the same staged path can be served stale).
+The page guide and blurbs name all three cases (11 locales).

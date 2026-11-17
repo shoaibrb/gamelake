@@ -377,10 +377,10 @@ const pt: GuideSet = {
     },
     escaperoom: {
       intro:
-        "Jogue grátis um jogo de fuga online para dois no navegador: A casa do relojoeiro. Você está trancado no escritório e seu amigo na oficina ao lado, e cada sala guarda as pistas dos cadeados da outra. Leia seus relógios para ele, peça que leia os potes dele, passem uma engrenagem e uma chave pela portinhola e girem as maçanetas juntos para sair. Uns 20 minutos, sem download, cada sala feita em 3D de verdade.",
+        "Jogue grátis um jogo de fuga online para dois no navegador: A casa do relojoeiro. Você está trancado no escritório e seu amigo na oficina ao lado, e cada sala guarda as pistas dos cadeados da outra. Leia seus relógios para ele, peça que leia os potes dele, passem uma engrenagem e uma chave pela portinhola e girem as maçanetas juntos para sair. Uns 20 minutos, sem download, cada sala feita em 3D de verdade. São três casos: A casa do relojoeiro, O vagão-leito (duas cabines de um trem noturno) e Suíte 214 (duas suítes de um grande hotel dos anos 1920).",
       howTo: [
-        "Toque em Jogar com um amigo e mande o link do convite. Cada um fica numa sala: o escritório ou a oficina.",
-        "Gire entre as quatro paredes com as setas e toque no que brilhar para ver de perto. Os cadeados se abrem nessas vistas.",
+        "Escolha um caso, toque em Jogar com um amigo e mande o link do convite. Cada um fica numa das duas salas.",
+        "Arraste para olhar a sala toda e toque no que chamar sua atenção para ver de perto. Os cadeados se abrem nos detalhes.",
         "Suas pistas abrem os cadeados dele e as dele abrem os seus, então conversem: escrevam no tubo de voz, mandem uma mensagem rápida ou liguem um para o outro.",
         "Passem itens pela portinhola na parede. Com as duas portas abertas, girem as maçanetas no mesmo instante para fugir.",
       ],
@@ -393,6 +393,7 @@ const pt: GuideSet = {
         ["Como se joga um jogo de fuga online para dois?", "Cada jogador abre a sua sala no próprio aparelho. As pistas dos cadeados de uma sala estão na outra, então vocês contam o que veem e passam itens por uma portinhola até abrir as duas portas."],
         ["Este jogo de fuga online é grátis?", "Sim. É grátis, roda no navegador do celular e do computador e não precisa de download nem conta."],
         ["Quanto tempo leva?", "A maioria das duplas escapa da casa do relojoeiro em 15 a 30 minutos. Termine em menos de 18 com poucas dicas para ganhar três estrelas."],
+        ["Quantos casos existem?", "Três: A casa do relojoeiro, O vagão-leito e Suíte 214. Cada um tem duas salas, enigmas próprios e um jeito próprio de passar coisas: uma portinhola, a fresta sob uma porta ou um elevador de serviço."],
       ],
     },
     twotruths: {

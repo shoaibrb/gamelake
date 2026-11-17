@@ -377,10 +377,10 @@ const pl: GuideSet = {
     },
     escaperoom: {
       intro:
-        "Zagraj za darmo w przeglądarce w escape room online dla dwojga: Dom zegarmistrza. Ty jesteś zamknięty w gabinecie, twój przyjaciel w warsztacie obok, a każdy pokój ma wskazówki do kłódek drugiego. Przeczytaj mu swoje zegary, niech on przeczyta ci swoje słoiki, podajcie sobie kółko zębate i klucz przez klapkę, a na koniec przekręćcie klamki razem. Około 20 minut, bez pobierania, każdy pokój w prawdziwym 3D.",
+        "Zagraj za darmo w przeglądarce w escape room online dla dwojga: Dom zegarmistrza. Ty jesteś zamknięty w gabinecie, twój przyjaciel w warsztacie obok, a każdy pokój ma wskazówki do kłódek drugiego. Przeczytaj mu swoje zegary, niech on przeczyta ci swoje słoiki, podajcie sobie kółko zębate i klucz przez klapkę, a na koniec przekręćcie klamki razem. Około 20 minut, bez pobierania, każdy pokój w prawdziwym 3D. Do rozwiązania są trzy sprawy: Dom zegarmistrza, Wagon sypialny (dwa przedziały nocnego pociągu) i Apartament 214 (dwa apartamenty wielkiego hotelu z lat dwudziestych).",
       howTo: [
-        "Naciśnij Graj z przyjacielem i wyślij link z zaproszeniem. Każde z was dostaje pokój: gabinet albo warsztat.",
-        "Obracaj się między czterema ścianami strzałkami i dotykaj tego, co błyszczy, żeby zobaczyć z bliska. Kłódki otwierasz w tych widokach.",
+        "Wybierz sprawę, naciśnij Graj z przyjacielem i wyślij link z zaproszeniem. Każde z was dostaje jeden z jej dwóch pokoi.",
+        "Przeciągaj, żeby rozejrzeć się po całym pokoju, i dotknij tego, co przyciągnie twój wzrok, żeby obejrzeć to z bliska. Kłódki otwierasz w zbliżeniach.",
         "Twoje wskazówki otwierają jego kłódki, a jego twoje, więc rozmawiajcie: piszcie w tubie głosowej, wysyłajcie szybkie wiadomości albo zadzwońcie do siebie.",
         "Podawajcie przedmioty przez klapkę w ścianie. Gdy oboje drzwi są otwarte, przekręćcie klamki w tej samej chwili, żeby uciec.",
       ],
@@ -393,6 +393,7 @@ const pl: GuideSet = {
         ["Jak grać w escape room online we dwoje?", "Każdy gracz otwiera swój pokój na swoim urządzeniu. Wskazówki do kłódek jednego pokoju są w drugim, więc opisujecie sobie, co widzicie, i podajecie przedmioty przez klapkę, aż oboje drzwi się otworzą."],
         ["Czy ten escape room online jest darmowy?", "Tak. Jest darmowy, działa w przeglądarce na telefonie i komputerze, bez pobierania i bez konta."],
         ["Ile to trwa?", "Większość par ucieka z domu zegarmistrza w 15–30 minut. Skończcie w mniej niż 18 minut z niewieloma podpowiedziami, żeby zdobyć trzy gwiazdki."],
+        ["Ile jest spraw?", "Trzy: Dom zegarmistrza, Wagon sypialny i Apartament 214. Każda ma swoje dwa pokoje, własne zagadki i własny sposób podawania rzeczy: klapkę, szparę pod drzwiami albo windę kuchenną."],
       ],
     },
     twotruths: {
