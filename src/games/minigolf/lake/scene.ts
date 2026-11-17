@@ -225,8 +225,6 @@ export class LakeScene {
   private arrowHead: THREE.Mesh;
   private lessonLine: THREE.Line;
   private lessonEnd: THREE.Mesh;
-  private billboard: THREE.Group;
-  private billboardMat: THREE.MeshBasicMaterial;
   private mats: Record<string, THREE.Material> = {};
   private disposables: { dispose(): void }[] = [];
   /** Camera state: where it looks (game x, y), its heading, pitch and distance. */
@@ -377,19 +375,6 @@ export class LakeScene {
     this.lessonEnd.rotation.x = -Math.PI / 2;
     this.lessonEnd.visible = false;
     sc.add(this.lessonEnd);
-    // sponsor billboard (moves to the hole being played)
-    this.billboard = new THREE.Group();
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.2, 8), this.mats.wood);
-    post.position.y = 0.2;
-    this.billboardMat = new THREE.MeshBasicMaterial({ color: "#ffffff" });
-    const board = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.3, 0.08), [this.mats.cream, this.mats.cream, this.mats.cream, this.mats.cream, this.billboardMat, this.mats.cream]);
-    board.position.y = 1.7;
-    board.castShadow = true;
-    const isl = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.25, 0.5, 20), this.mats.sandIsle);
-    isl.position.y = -0.85;
-    this.billboard.add(post, board, isl);
-    this.billboard.visible = false;
-    sc.add(this.billboard);
   }
 
   private buildMaterials() {
@@ -3266,26 +3251,6 @@ export class LakeScene {
         (this.boxSeen[i] ??= [])[k] = vis;
       }),
     );
-  }
-
-  setBillboard(hole: Hole | null, img: HTMLImageElement | HTMLCanvasElement | null) {
-    if (!hole || !img) {
-      this.billboard.visible = false;
-      return;
-    }
-    if ((this.billboardMat.map?.image as unknown) !== img) {
-      this.billboardMat.map?.dispose();
-      const t = new THREE.Texture(img);
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.needsUpdate = true;
-      this.billboardMat.map = t;
-      this.billboardMat.needsUpdate = true;
-    }
-    const x = hole.maxX + 3.2;
-    const y = (hole.minY + hole.maxY) / 2;
-    this.billboard.position.copy(W3(x, y, 0));
-    this.billboard.rotation.y = -Math.PI / 2 + 0.35;
-    this.billboard.visible = true;
   }
 
   /** Game point under a screen point (CSS px), on the level of height h. */

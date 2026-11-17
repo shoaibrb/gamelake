@@ -107,7 +107,6 @@
 .sideLayout .sheet { left: auto; top: 0; right: 0; bottom: 0; width: min(360px, 62%); max-height: none; border-radius: 18px 0 0 18px; box-shadow: -12px 0 40px rgba(0, 0, 0, 0.45); }
 .sideLayout .sheet .grab { display: none; }
 /* the sponsor's logo, faint, in the paper's bottom-left corner (the zoom control sits bottom-right) */
-.paperMark { position: absolute; left: 3%; bottom: 3%; object-position: left bottom; width: 16%; height: auto; max-height: 12%; object-fit: contain; opacity: 0.22; pointer-events: none; mix-blend-mode: multiply; }
 
 /* colours: a strip of dots (scrolls sideways on phones), the last one mixes any colour */
 .colours { display: flex; flex-wrap: wrap; gap: 7px; }

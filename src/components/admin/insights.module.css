@@ -902,3 +902,26 @@
   min-width: 90px;
   white-space: normal;
 }
+
+/* Players and returns: cards in a row share one height (approved mockup); countries carry their flag */
+.even {
+  align-items: stretch;
+}
+.country {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.flag,
+.flagNone {
+  flex: none;
+  width: 22px;
+  height: 16px;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.flagNone {
+  background: #26364d;
+}

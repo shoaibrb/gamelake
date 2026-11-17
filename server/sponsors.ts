@@ -3,7 +3,7 @@
  * - sponsors are kept once (name, link, button label, small text, end-card line, logo, internal contact);
  * - a game deal links a game to a sponsor between two dates, with placements switched on or off:
  *   the end card (logo, line, Visit link), the button under the game, the "Presented by" chip in the top bar, and the
- *   game's own natural spot where it has one (Mini Golf billboard, Air Hockey and Ping Pong table centre, Pinball bumpers);
+ *   game's own in-game spot where it has one (only Rooftop Scramble's billboards, `SPOT_GAMES`);
  * - a deal may offer a sponsored reward players earn by playing (a card back for card games, a ball for Mini Golf);
  * - bundles: one sponsor across the dailies, the limited-time event, the Valentine's page or the Christmas and
  *   New Year pages, between two dates;
@@ -27,6 +27,9 @@ export type Pic = { key: string; v: number };
 export type Sponsor = { id: string; name: string; link: string; label: string; tag?: string; line?: string; contact?: string; logo?: Pic };
 /** A reward players earn: `plays` rounds of the deal's game (or, in the event bundle, `days` event days). */
 export type SponsorReward = { on: boolean; name: string; kind: RewardKind; plays?: number; days?: number; pic?: Pic; color?: string; glow?: string };
+/** Games with an in-game logo spot (17 Nov 2026: the small spots in other games were removed). */
+const SPOT_GAMES = new Set(["rooftop"]);
+
 export type Placement = "end" | "button" | "chip" | "spot";
 export type GameDeal = { sponsor: string; from?: string; to?: string } & Record<Placement, boolean> & { reward?: SponsorReward };
 export { BUNDLES, type BundleId } from "../src/lib/sponsorTypes";
@@ -196,7 +199,7 @@ export function publicSponsors(v: SponsorSettings, day: string): PublicSponsors 
     const out: PublicGameSponsor = { brand };
     if (d.end && brand.src) out.end = true;
     if (d.chip && brand.src) out.chip = true;
-    if (d.spot && brand.src) out.spot = true;
+    if (d.spot && brand.src && SPOT_GAMES.has(g)) out.spot = true;
     if (d.button && s.link && (s.label || s.name)) out.button = { label: s.label || s.name };
     const reward = publicReward(`sp-${g}-${s.id}`, d.reward, s, d.to);
     if (reward) out.reward = reward;

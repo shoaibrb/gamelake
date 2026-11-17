@@ -52,7 +52,6 @@ import {
   type Game,
 } from "./engine";
 import type { Aim } from "./teach";
-import { drawLogoBadge } from "../shared/sponsorDraw";
 
 export type Fx = {
   bump: number[];
@@ -775,8 +774,6 @@ export function drawDynamic(
   now: number,
   _imgs: Imgs,
   launchHint: boolean,
-  /** Sponsor logo for the bumper centres (gamelake.com only). */
-  logo?: HTMLImageElement | null,
 ) {
   const fade = (t: number, ms: number) => Math.max(0, 1 - (now - t) / ms);
   const blink = (ms = 220) => Math.floor(now / ms) % 2 === 0;
@@ -1024,12 +1021,7 @@ export function drawDynamic(
   /* bumpers */
   BUMPERS.forEach((b, i) => {
     const t = fade(fx.bump[i], 180);
-    bumperCap(ctx, b.x, b.y, b.r, BUMPER_COLS[i], t, logo ? "" : `${b.pts}`, 15);
-    // the sponsor's logo badge in the middle; the bumper still flashes around it when hit
-    if (logo)
-      drawLogoBadge(ctx, logo, b.x, b.y, b.r * 0.6, {
-        ring: t > 0 ? `rgba(255,255,255,${0.5 + t / 2})` : BUMPER_COLS[i][2],
-      });
+    bumperCap(ctx, b.x, b.y, b.r, BUMPER_COLS[i], t, `${b.pts}`, 15);
   });
   BAY_BUMPERS.forEach((b, i) => bumperCap(ctx, b.x, b.y, b.r, BAY_COLS, fade(fx.bay[i], 180), `${b.pts}`, 11));
 

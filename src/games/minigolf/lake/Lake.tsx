@@ -20,7 +20,6 @@ import { loadProfile, recordGame, type Profile } from "../../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../../shared/sfx";
 import { courseMusic, golfSfx } from "./audio";
 import { takeDailyLink } from "../../shared/dailies";
-import { useSponsorSpotImage } from "../../shared/SponsorContext";
 import { onlineStrings } from "../../shared/onlineStrings";
 import { useEmbed } from "../../shared/EmbedContext";
 import { golfStrings, vsParText } from "../strings";
@@ -286,7 +285,6 @@ export function Lake({
   const [dailyDone, setDailyDone] = useState(false);
   const [best, setBest] = useState<number | null>(null);
   const [hint, setHint] = useState(false);
-  const sponsorImg = useSponsorSpotImage();
 
   const wrap = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
@@ -396,7 +394,6 @@ export function Lake({
       setLesson(null);
       scn.current?.setLesson(h, null);
       scn.current?.setBoxes(cd.holes[cd.i], cd.took);
-      scn.current?.setBillboard(h, sponsorImgRef.current);
       gg.glide = snap ? 0 : performance.now() + 1800;
       // first a look at the whole hole, then down to the ball
       const sc = scn.current;
@@ -420,12 +417,6 @@ export function Lake({
     },
     [showBanner, t, lt],
   );
-  const sponsorImgRef = useRef<HTMLImageElement | null>(null);
-  sponsorImgRef.current = sponsorImg;
-  useEffect(() => {
-    if (scn.current && g.current.hole)
-      scn.current.setBillboard(g.current.hole, sponsorImg);
-  }, [sponsorImg, ready]);
 
   const save = useCallback(() => {
     const gg = g.current;

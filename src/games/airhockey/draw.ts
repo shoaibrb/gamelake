@@ -18,7 +18,6 @@ import {
   type Puck,
   type State,
 } from "./engine";
-import { drawLogoContain } from "../shared/sponsorDraw";
 import { drawHopsKnob } from "../shared/hopsDraw";
 import type { Tip } from "./teach";
 
@@ -72,8 +71,6 @@ export type DrawOpts = {
   flash?: { seat: 0 | 1; t: number } | null;
   /** Playing back a goal in slow motion (draws the REPLAY tag). */
   replay?: string | null;
-  /** Sponsor logo for the centre circle (gamelake.com only). */
-  logo?: HTMLImageElement | null;
 };
 
 /** Canvas transform from world units to backing-store pixels. */
@@ -139,8 +136,8 @@ function uprightText(
 let cache: { key: string; cv: HTMLCanvasElement } | null = null;
 
 /** The table without anything moving on it. */
-function tableLayer(k: number, landscape: boolean, pw: number, ph: number, logo?: HTMLImageElement | null) {
-  const key = `${k.toFixed(4)}|${landscape}|${pw}|${ph}|${logo?.src ?? ""}`;
+function tableLayer(k: number, landscape: boolean, pw: number, ph: number) {
+  const key = `${k.toFixed(4)}|${landscape}|${pw}|${ph}`;
   if (cache?.key === key) return cache.cv;
   const cv = document.createElement("canvas");
   cv.width = pw;
@@ -148,14 +145,6 @@ function tableLayer(k: number, landscape: boolean, pw: number, ph: number, logo?
   const ctx = cv.getContext("2d")!;
   worldTransform(ctx, k, landscape);
   arena(ctx);
-  if (logo) {
-    // the sponsor's logo in the centre circle, upright however the table is turned
-    ctx.save();
-    ctx.translate(W / 2, H / 2);
-    if (landscape) ctx.rotate(-Math.PI / 2);
-    drawLogoContain(ctx, logo, 0, 0, 100, 100, 0.6);
-    ctx.restore();
-  }
   cache = { key, cv };
   return cv;
 }
@@ -337,7 +326,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
   const cv = ctx.canvas;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, cv.width, cv.height);
-  ctx.drawImage(tableLayer(o.k, o.landscape, cv.width, cv.height, o.logo), 0, 0);
+  ctx.drawImage(tableLayer(o.k, o.landscape, cv.width, cv.height), 0, 0);
   worldTransform(ctx, o.k, o.landscape);
   const st = o.st;
   const now = o.now;

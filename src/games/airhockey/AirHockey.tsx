@@ -46,7 +46,6 @@ import {
 import { airHockeyStrings } from "./strings";
 import { coach, type Tip } from "./teach";
 import s from "./airhockey.module.css";
-import { useSponsorSpotImage } from "../shared/SponsorContext";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -109,7 +108,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
     seat: 0 | 1;
     key: number;
   } | null>(null);
-  const logo = useSponsorSpotImage();
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [onlineEnd, setOnlineEnd] = useState<EndCard | null>(null);
@@ -172,7 +170,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
     fx: [] as Fx[],
     trail: [] as { x: number; y: number }[],
     squash: { puck: { t: 0, nx: 0, ny: 0 }, m: [0, 0] as [number, number] },
-    logo: null as HTMLImageElement | null,
     landscape: false,
     reduced: false,
     teach: false,
@@ -319,9 +316,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    g.current.logo = logo;
-  }, [logo]);
   // Air Hockey's own music while this screen is open; the shared lake music comes back after
   useEffect(() => {
     setMusicTrack(airMusic);
@@ -874,7 +868,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
         flash: gg.flash,
         replay: gg.status === "replay" ? t.replay : null,
         trail2: gg.trail2,
-        logo: gg.logo,
         landscape: gg.landscape,
         k,
         now,

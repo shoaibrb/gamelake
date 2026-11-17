@@ -53,9 +53,6 @@
 .face {
   animation: chalkIn 0.4s 0.3s ease-out both;
 }
-.logo image {
-  opacity: 0.92;
-}
 .figure {
   transform-box: view-box;
   transform-origin: 150px 104px;

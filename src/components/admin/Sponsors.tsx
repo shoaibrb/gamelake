@@ -27,14 +27,9 @@ const fmtDay = (d?: string) => (d ? new Date(`${d}T12:00:00Z`).toLocaleDateStrin
 const span = (d: Deal) => (d.from || d.to ? `${d.from ? fmtDay(d.from) : "now"} – ${d.to ? fmtDay(d.to) : "open"}` : "no end date");
 
 /** Where a game's own sponsor spot is (only these games offer the "spot" placement). */
+/** Games with an in-game spot for the logo: only big, exclusive ones in games played a lot (Shoaib, 17 Nov 2026). */
 const SPOTS: Record<string, string> = {
-  minigolf: "Billboard on the course",
-  airhockey: "Centre circle of the table",
-  pingpong: "Each half of the table",
-  pinball: "On the bumpers",
-  rooftop: "Billboards beside the roofs",
-  hangman: "Chalk frame on the chalkboard",
-  drawtogether: "Corner of the paper (not on saved pictures)",
+  rooftop: "Billboards beside the roofs (City Rooftops)",
 };
 /** Which reward a game can offer: card games and Dominoes a card back, Mini Golf a ball. */
 const rewardKind = (id: string): "back" | "ball" | null => {

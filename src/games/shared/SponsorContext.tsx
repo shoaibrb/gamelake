@@ -39,8 +39,11 @@ export function useWornBack(): string | undefined {
   return src;
 }
 
-/** The sponsor's logo for the game's own spot (Mini Golf billboard, Air Hockey and Ping Pong table centre, Pinball bumpers). */
-export const useSponsorSpot = (): { src: string; s: string } | undefined => {
+/**
+ * The sponsor's logo for a game's own in-game spot. Only Rooftop Scramble has one (its billboards): the small spots in other
+ * games were removed on 17 Nov 2026 (Shoaib: only big, exclusive spots in games played a lot are worth selling).
+ */
+const useSponsorSpot = (): { src: string; s: string } | undefined => {
   const d = useSiteSponsor();
   return d?.spot && d.brand.src ? { src: d.brand.src, s: d.brand.s } : undefined;
 };

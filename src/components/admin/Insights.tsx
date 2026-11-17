@@ -49,8 +49,16 @@ const dur = (sec: N | undefined) => {
 const gameOf = (id: string) => games.find((g) => g.id === id);
 const gameName = (id: string) => gameOf(id)?.name.en ?? id;
 let regionNames: Intl.DisplayNames | null = null;
+/** The country's flag from /flags (the same files the leaderboard uses), or a blank globe for unknown. */
+function Flag({ cc }: { cc: string }) {
+  if (!knownCountry(cc)) return <span className={s.flagNone} aria-hidden="true" />;
+  // eslint-disable-next-line @next/next/no-img-element -- small static svg
+  return <img className={s.flag} src={`/flags/${cc.toLowerCase()}.svg`} alt="" width={22} height={16} loading="lazy" />;
+}
+// "XX"/"T1" = no country (Tor, unknown); the hidden country (content rule) is shown as unknown too, with no flag
+const knownCountry = (cc: string) => !!cc && /^[A-Z]{2}$/.test(cc) && cc !== "XX" && cc !== "T1" && cc !== "IL";
 const countryName = (cc: string) => {
-  if (!cc || cc === "XX" || cc === "T1") return "Unknown";
+  if (!knownCountry(cc)) return "Unknown";
   try {
     regionNames ??= new Intl.DisplayNames(["en"], { type: "region" });
     return regionNames.of(cc) ?? cc;
@@ -598,6 +606,7 @@ type PersonRow = { who: string; last_at: number; first_at: number; visits: numbe
 export function PeopleInsights({ range, openWho }: { range: number; openWho?: string | null }) {
   const { d, err } = useInsights(range);
   const [q, setQ] = useState("");
+  const [shown, setShown] = useState(25);
   const [list, setList] = useState<PersonRow[] | null>(null);
   const [who, setWho] = useState<string | null>(openWho ?? null);
   useEffect(() => {
@@ -635,7 +644,7 @@ export function PeopleInsights({ range, openWho }: { range: number; openWho?: st
         <Kpi cap="Accounts made" value={d ? fmt(d.accounts) : "–"} sub={d && n0(d.newBack.fresh) ? `${((d.accounts / n0(d.newBack.fresh)) * 100).toFixed(1)}% of new players` : undefined} />
       </section>
 
-      <div className={s.cols}>
+      <div className={`${s.cols} ${s.even}`}>
         <section className={`${s.card} ${s.tableBox}`} style={{ flex: "3 1 560px", padding: 20 }} aria-label="Do they come back">
           <h2>Do they come back?</h2>
           <p className={s.muted}>Players grouped by the week they first played. Each cell: share who played again that many weeks later.</p>
@@ -699,7 +708,7 @@ export function PeopleInsights({ range, openWho }: { range: number; openWho?: st
         </section>
       </div>
 
-      <div className={s.cols}>
+      <div className={`${s.cols} ${s.even}`}>
         <section className={s.card} style={{ flex: "1 1 280px" }} aria-label="Playing with friends">
           <h2>Playing with friends</h2>
           <div className={s.row}>
@@ -740,17 +749,24 @@ export function PeopleInsights({ range, openWho }: { range: number; openWho?: st
           <h2>Countries</h2>
           {(d?.countries ?? []).slice(0, 8).map((c) => (
             <div key={c.country} className={s.row}>
-              <span>{countryName(c.country)}</span>
-              <span className={s.ink2}>{fmt(c.n)} players</span>
+              <span className={s.country}>
+                <Flag cc={c.country} />
+                {countryName(c.country)}
+              </span>
+              <span className={s.ink2}>
+                {fmt(c.n)} {c.n === 1 ? "player" : "players"}
+              </span>
             </div>
           ))}
+          {(d?.countries.length ?? 0) > 8 && <p className={s.muted13} style={{ margin: "10px 0 0" }}>+ {d!.countries.length - 8} more countries</p>}
+          {d && !d.countries.length && <p className={s.muted13}>No players yet in this period.</p>}
         </section>
       </div>
 
       <section className={s.card} aria-label="Players">
         <div className={s.top} style={{ marginBottom: 12 }}>
           <h2>Players</h2>
-          <input className={s.search} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find an account by name" aria-label="Find an account" />
+          <input className={s.search} type="search" value={q} onChange={(e) => (setQ(e.target.value), setShown(25))} placeholder="Find an account by name" aria-label="Find an account" />
         </div>
         <p className={s.muted} style={{ marginBottom: 12 }}>
           Most recent first. Accounts show their name; everyone else is an anonymous browser with a short code.
@@ -769,7 +785,7 @@ export function PeopleInsights({ range, openWho }: { range: number; openWho?: st
               </tr>
             </thead>
             <tbody>
-              {(list ?? []).map((p) => (
+              {(list ?? []).slice(0, shown).map((p) => (
                 <tr key={p.who} onClick={() => setWho(p.who)}>
                   <td>
                     <button type="button" className={s.link} style={{ color: "var(--ink)" }} onClick={() => setWho(p.who)}>
@@ -783,12 +799,22 @@ export function PeopleInsights({ range, openWho }: { range: number; openWho?: st
                   <td>{p.rounds}</td>
                   <td className={s.muted}>{dur(p.active)}</td>
                   <td className={s.muted}>
-                    {countryName(p.country)} · {p.device}
+                    <span className={s.country}>
+                      <Flag cc={p.country} />
+                      {[countryName(p.country), p.device].filter(Boolean).join(" · ")}
+                    </span>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          {list && list.length > shown && (
+            <div className={s.tableFoot}>
+              <button type="button" className={s.link} onClick={() => setShown(shown + 25)}>
+                Show more ({list.length - shown} left)
+              </button>
+            </div>
+          )}
           {list && !list.length && <p className={s.empty}>No players found.</p>}
           {!list && <p className={s.empty}>Loading…</p>}
         </div>

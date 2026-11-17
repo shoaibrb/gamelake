@@ -1,7 +1,6 @@
 "use client";
 
 import { useId } from "react";
-import { useSponsorSpot } from "../shared/SponsorContext";
 import s from "./hangman.module.css";
 
 export type BoardState = "play" | "won" | "lost";
@@ -32,7 +31,6 @@ export function Chalkboard({
 }) {
   const raw = useId();
   const id = raw.replace(/[^a-zA-Z0-9_-]/g, "");
-  const logo = useSponsorSpot();
   const won = state === "won";
   const lost = state === "lost";
   const part = (n: number) => strokes >= n;
@@ -81,23 +79,16 @@ export function Chalkboard({
         <path className={s.water} d="M22 152 q9 -6 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t14 0" />
         <path className={s.water} d="M44 164 q9 -5 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0" opacity=".6" />
 
-        {/* the sun, or the sponsor's logo in a chalk frame */}
-        {logo ? (
-          <g className={s.logo}>
-            <rect x="234" y="20" width="62" height="40" rx="6" strokeWidth="2" opacity=".7" />
-            <image href={logo.src} x="238" y="23" width="54" height="34" preserveAspectRatio="xMidYMid meet" stroke="none" />
-          </g>
-        ) : (
-          <g opacity=".75">
-            <circle cx="272" cy="38" r="10" />
-            {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
-              const r = (a * Math.PI) / 180;
-              const c = Math.cos(r);
-              const n = Math.sin(r);
-              return <path key={a} d={`M${272 + c * 15} ${38 + n * 15} L${272 + c * 20} ${38 + n * 20}`} strokeWidth="2.4" />;
-            })}
-          </g>
-        )}
+        {/* the sun */}
+        <g opacity=".75">
+          <circle cx="272" cy="38" r="10" />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+            const r = (a * Math.PI) / 180;
+            const c = Math.cos(r);
+            const n = Math.sin(r);
+            return <path key={a} d={`M${272 + c * 15} ${38 + n * 15} L${272 + c * 20} ${38 + n * 20}`} strokeWidth="2.4" />;
+          })}
+        </g>
 
         {/* letters that missed */}
         <g stroke="none" fill="#F4F1E6" className={s.missed}>

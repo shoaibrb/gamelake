@@ -62,7 +62,6 @@ import {
 import { coach, flipNow, type Aim } from "./teach";
 import { pinballStrings } from "./strings";
 import s from "./pinball.module.css";
-import { useSponsorSpotImage } from "../shared/SponsorContext";
 
 type Mode = "easy" | "medium" | "hard" | "daily" | "race";
 type Status = "play" | "paused" | "over";
@@ -192,10 +191,6 @@ export function Pinball({ locale }: { locale: Locale }) {
   );
   const [padsDown, setPadsDown] = useState(0);
   const imgs = useRef<Imgs>({});
-  // the sponsor's logo on the bumpers (gamelake.com only)
-  const sponsorLogo = useSponsorSpotImage();
-  const logoRef = useRef<HTMLImageElement | null>(null);
-  logoRef.current = sponsorLogo;
   const staticLayer = useRef<{ key: string; c: HTMLCanvasElement | null }>({
     key: "",
     c: null,
@@ -851,7 +846,6 @@ export function Pinball({ locale }: { locale: Locale }) {
         now,
         imgs.current,
         canLaunch(st) && r.status === "play",
-        logoRef.current,
       );
       if (r.teach && r.aim && !st.over && !canLaunch(st))
         drawTeach(

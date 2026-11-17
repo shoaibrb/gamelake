@@ -50,8 +50,6 @@ import { LiveClient, type LiveOut } from "./live";
 import { pingStrings } from "./strings";
 import s from "./pingpong.module.css";
 import { STADIUM as LOOK, drawBall as drawBallA, drawPaddle as drawPaddleA, drawTable } from "./arena";
-import { useSponsorSpotImage } from "../shared/SponsorContext";
-import { drawLogoContain } from "../shared/sponsorDraw";
 
 type Mode = AnyVsMode;
 type Status = "ready" | "playing" | "paused" | "over";
@@ -125,10 +123,6 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
     key: number;
   } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // the sponsor's logo, printed on each half of the table (gamelake.com only)
-  const sponsorLogo = useSponsorSpotImage();
-  const logoRef = useRef<HTMLImageElement | null>(null);
-  logoRef.current = sponsorLogo;
 
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
@@ -774,15 +768,6 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
         ctx.textBaseline = "middle";
         ctx.fillStyle = LOOK.score;
         ctx.fillText(String(sc[side]), at.x, at.y);
-      }
-      // sponsor logo once on each half, between the score and the net, faint enough to keep the ball easy to see
-      const logo = logoRef.current;
-      if (logo) {
-        const box = V.k * 46;
-        for (const y of [H * 0.62, H * 0.38]) {
-          const at = toPx(V, W / 2, y);
-          drawLogoContain(ctx, logo, at.x, at.y, box * 1.6, box, 0.26);
-        }
       }
       ctx.restore();
 

@@ -1075,13 +1075,15 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         .first();
       if (taken) return fail(409, "username_taken");
       const salt = randomToken(16);
+      // the name others see becomes the chosen username (not the random guest name the account started with)
+      const name = cleanName(username) ?? user.name;
       await db
         .prepare(
-          "UPDATE users SET username = ?, pass_hash = ?, pass_salt = ? WHERE id = ?",
+          "UPDATE users SET username = ?, name = ?, pass_hash = ?, pass_salt = ? WHERE id = ?",
         )
-        .bind(username, await hashPassword(b.password, salt), salt, user.id)
+        .bind(username, name, await hashPassword(b.password, salt), salt, user.id)
         .run();
-      return json({ user: publicUser({ ...user, username }) });
+      return json({ user: publicUser({ ...user, username, name }) });
     }
 
     if (path === "logout" && method === "POST") {

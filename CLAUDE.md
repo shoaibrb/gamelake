@@ -658,9 +658,10 @@ Sponsors v2 (17 Nov 2026, Shoaib approved boards 9–12 of "GameLake admin redes
 `v: 2`, public via `/api/config` filtered to deals running that day, gamelake.com only, never in embeds). A sponsor (name, link, label,
 tag, end-card line, contact, logo) is kept once and picked per deal. Per game (`GameDeal`, dates from/to): End card (`SponsorEndBrand`
 in GameShell; own-frame games next to `EmbedEndBrand`), Sponsor button, top-bar chip (`SponsorChip`), and a natural spot only where a
-game has one (`SPOTS` in `admin/Sponsors.tsx`: Mini Golf billboard, Air Hockey / Ping Pong table centre, Pinball bumpers, Rooftop,
-Draw Together / Hangman boards; `useSponsorSpot`, canvas games `useSponsorSpotImage` + `sponsorDraw.ts`; a new game with a natural
-place for a logo gets an entry in `SPOTS`). Removed for good (Shoaib,
+game has one: only Rooftop Scramble's billboards (`SPOTS` in `admin/Sponsors.tsx`, `SPOT_GAMES` in server/sponsors.ts,
+`useSponsorSpotImage`). The small spots in Mini Golf, Air Hockey, Ping Pong, Pinball, Hangman and Draw Together were removed
+17 Nov 2026 (Shoaib: only big, exclusive spots in games played a lot are worth selling, e.g. bigger Rooftop billboards, posters in
+Hide and Seek); a new spot goes in both lists. Removed for good (Shoaib,
 17 Nov: nobody pays for them): table colours, accent colours, forced sponsor card backs, board marks, bonus-item logos. Instead a
 sponsored reward players earn and choose to wear: a card back (card games, Dominoes) or a Mini Golf ball, earned by N rounds
 (`countSponsoredRound` from `afterGame`; `Profile.spn` progress, `spr` owned with its look, ids `sp-<game|bundle>-<sponsor>`), shown in
@@ -717,6 +718,7 @@ promises and failed file loads to POST `/api/err` (≤8 per load, 20 with detail
 `site_errors`, grouped by level + game + message shape + file (kept 30 days, a fixed error that recurs reopens).
 D1 `settings` `games_off` (game ids → `GameOff` shows "Back soon" + three games, 10 locales; embeds untouched) and
 `debug_log` ({game|"*", until}: pages keep their last 30 steps and report warnings); both go out in `/api/config`.
+Registering sets the visible name to the username (`register` in functions/api; it used to keep the random guest name).
 Admin › Health (perm `health`): each error gets a severity and a Check / Ignore advice from `assess()` in Health.tsx (rules of thumb:
 browser extensions, dropped connections, analytics blocked by ad blockers, ResizeObserver notices = ignore; content-policy reports = low,
 check; errors on several devices or 20+ times = high). Statuses open / ignored / fixed: a fixed error that comes back reopens, an

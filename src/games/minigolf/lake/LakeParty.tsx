@@ -12,7 +12,6 @@ import { onlineStrings } from "../../shared/onlineStrings";
 import { Particles, type ParticlesHandle } from "../../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../../shared/sfx";
-import { useSponsorSpotImage } from "../../shared/SponsorContext";
 import { useEmbed } from "../../shared/EmbedContext";
 import { onlineMode, useOnlineRound } from "../../shared/useOnlineRound";
 import { useTable } from "../../shared/useTable";
@@ -101,7 +100,6 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
   const [ahead, setAhead] = useState(false);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const [holesOpt, setHolesOpt] = useState(9);
-  const sponsorImg = useSponsorSpotImage();
 
   const wrap = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
@@ -363,7 +361,6 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       gg.ahead = false;
       setAhead(false);
       sc?.setBoxes(idx, false);
-      sc?.setBillboard(h, sponsorImgRef.current);
       if (sc) {
         sc.cam.tx = (h.minX + h.maxX) / 2;
         sc.cam.ty = (h.minY + h.maxY) / 2 + 1;
@@ -381,8 +378,6 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     },
     [showBanner, say, t, lt],
   );
-  const sponsorImgRef = useRef<HTMLImageElement | null>(null);
-  sponsorImgRef.current = sponsorImg;
 
   /** Events since the last frame: sounds, banners, Hops' lines. */
   const onEvents = useCallback(
