@@ -8,7 +8,7 @@ Swedish (sv, 16 Nov 2026): informal "du", slugs with å/ä→a, ö→o, glossary
 Swedish games keep Å Ä Ö as letters of their own (Word Guess, Word Ladder, Hangman, Crossword, Word Search);
 Japanese (ja, 17 Nov 2026): polite です/ます sentences, short dictionary-form buttons, romaji/English ASCII slugs, glossary
 `scripts/japanese/glossary.json` (names from Ahrefs JP; trademark-safe: リバーシ not オセロ, 麻雀ソリティア not 上海, ナンプレ not 数独,
-お絵かきロジック not ピクロス), paths /ja/games/ and /ja/guides/, no articles yet; Japanese text uses the reader's system font
+お絵かきロジック not ピクロス), paths /ja/games/ and /ja/guides/, articles only for terms Japan searches (first: billiards-rules, 18 Nov 2026); Japanese text uses the reader's system font
 (`html[lang="ja"]` in globals.css, nothing downloaded). See "Japanese word games" below).
 **Every new string needs all ELEVEN locales** (nl, sv and ja too), or the build fails. Shared pipeline for nl/sv: `scripts/locales/pipeline/`
 (extract.mjs finds locale objects missing nl/sv, translate.py writes them with the API, apply.mjs splices them; run it again after other
@@ -608,8 +608,8 @@ measured off that model (`buildTable`; a ball whose centre is over a hole drops)
 Check with `/home/claude/tools/pool/fuzz/fuzz.ts` (no ball off the table) after any change.
 SEO (18 Nov 2026, Ahrefs via Chrome, Iftikhar profile; full list in the project doc gamelake-pool-seo; Shoaib: only terms of 1K+ are worth
 a guide): guides how-to-play-pool (8-ball rules; translated as de billard-regeln, tr bilardo-nasil-oynanir, pt como-jogar-sinuca,
-es reglas-bola-8, fr regles-billard-americain, pl bilard-zasady) and how-to-rack-pool-balls (en only, 6K). Search titles/descriptions per locale in `gameSeo.pool` (src/lib/gameTitles.ts: en "Pool Game: Play 8-Ball Pool Online Free", each locale on its head term). Name stays "Pool" (Shoaib, 18 Nov). No ja guide yet (ビリヤード ルール
-3.4K KD0 is waiting for Japanese articles). Diagram kind `pool` (`PoolDiagram.tsx`: 100 × 50 table, `rack` order, triangle, kitchen,
+es reglas-bola-8, fr regles-billard-americain, pl bilard-zasady) and how-to-rack-pool-balls (en only, 6K). Search titles/descriptions per locale in `gameSeo.pool` (src/lib/gameTitles.ts: en "Pool Game: Play 8-Ball Pool Online Free", each locale on its head term). Name stays "Pool" (Shoaib, 18 Nov). ja guide billiards-rules (ビリヤード ルール
+3.4K KD0, the first Japanese article). No 9-ball paragraph (Shoaib). Diagram kind `pool` (`PoolDiagram.tsx`: 100 × 50 table, `rack` order, triangle, kitchen,
 arrows, a circled pocket, `view: "rack"`). Cover: `burst` with `&hi=1` (higher camera, no dark room band) + `fx/fx.py` C at the contact
 point printed by shoot.py.
 
