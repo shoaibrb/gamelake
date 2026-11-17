@@ -393,6 +393,8 @@ export class PoolScene {
   /** the model's rails and apron (Poly Haven veneer per skin, tiled in metres) and its corner caps and trim (metal per skin) */
   private woodModel: THREE.MeshPhysicalMaterial | null = null;
   private trimModel: THREE.MeshPhysicalMaterial | null = null;
+  /** the soft shadow the table throws on the page in the top view (the room is hidden there) */
+  private dropShadow: THREE.Mesh | null = null;
   /** the drawn rails: grain along the long rails, and turned for the short ones */
   private railTops: THREE.MeshPhysicalMaterial[] = [];
   private veneers = new Map<string, { map: THREE.Texture; normalMap: THREE.Texture; roughnessMap: THREE.Texture }>();
@@ -610,7 +612,7 @@ export class PoolScene {
     this.railTops = along;
     for (const [w, k] of wedges) {
       const piece = clip(rail, [w], ClipperLib.ClipType.ctIntersection);
-      const mesh = new THREE.Mesh(slab(piece, TOP_RAIL_H, TOP_RAIL_H + 0.07, 0.008, 48), along[k]);
+      const mesh = new THREE.Mesh(slab(piece, TOP_RAIL_H, TOP_RAIL_H + 0.07, 0.012, 48), along[k]);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       s.add(mesh);
@@ -625,6 +627,91 @@ export class PoolScene {
       const floor = new THREE.Mesh(new THREE.CircleGeometry(r, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x020202 }));
       floor.position.set(p.x, -0.11, p.y);
       s.add(floor);
+    }
+
+    // depth: the cushions and pockets darken the cloth next to them (a soft contact shadow painted once into a texture laid on
+    // the bed), and in the top view the whole table throws a soft shadow on the page behind it
+    {
+      const PX = 900; // texture pixels per metre
+      const cw = Math.round(2 * ix * PX);
+      const ch = Math.round(2 * iy * PX);
+      const c = document.createElement("canvas");
+      c.width = cw;
+      c.height = ch;
+      const g = c.getContext("2d")!;
+      const X = (x: number) => (x + ix) * PX;
+      const Y = (y: number) => (y + iy) * PX;
+      // everything that isn't open cloth, as one path: the nose lines with their jaws, and every pocket hole
+      const frame = new Path2D();
+      frame.rect(-cw, -ch, cw * 3, ch * 3);
+      const nose = new Path2D();
+      const pts: [number, number][] = [];
+      const add = (list: [number, number][], sx: number, sy: number, rev = false) => (rev ? [...list].reverse() : list).forEach(([x, y]) => pts.push([x * sx, y * sy]));
+      // walk the playing area's edge round the table: long rail top, end, long rail bottom, end
+      add(LONG_JAW, -1, 1, true);
+      add(SIDE_JAW, -1, 1);
+      add(SIDE_JAW, 1, 1, true);
+      add(LONG_JAW, 1, 1);
+      add(SHORT_JAW, 1, 1, true);
+      add(SHORT_JAW, 1, -1);
+      add(LONG_JAW, 1, -1, true);
+      add(SIDE_JAW, 1, -1);
+      add(SIDE_JAW, -1, -1, true);
+      add(LONG_JAW, -1, -1);
+      add(SHORT_JAW, -1, -1, true);
+      add(SHORT_JAW, -1, 1);
+      pts.forEach(([x, y], i) => (i ? nose.lineTo(X(x), Y(y)) : nose.moveTo(X(x), Y(y))));
+      nose.closePath();
+      g.save();
+      g.shadowColor = "rgba(0,0,0,0.9)";
+      g.shadowBlur = 0.05 * PX;
+      g.fillStyle = "#000";
+      // even-odd: the frame minus the open cloth, so only the cloth's border throws the shadow inwards
+      const both = new Path2D();
+      both.addPath(frame);
+      both.addPath(nose);
+      g.fill(both, "evenodd");
+      g.restore();
+      // pockets: the cloth darkens towards each hole
+      for (const p of TABLE.pockets) {
+        const r = holeR(p);
+        const grad = g.createRadialGradient(X(p.x), Y(p.y), r * PX * 0.9, X(p.x), Y(p.y), (r + 0.07) * PX);
+        grad.addColorStop(0, "rgba(0,0,0,0.8)");
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = grad;
+        g.fillRect(X(p.x) - (r + 0.08) * PX, Y(p.y) - (r + 0.08) * PX, (r + 0.08) * 2 * PX, (r + 0.08) * 2 * PX);
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 4;
+      const ao = new THREE.Mesh(new THREE.PlaneGeometry(2 * ix, 2 * iy).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+      // canvas row 0 is engine y = −iy; with the default flipY it lands on the plane's top edge (world −z), which matches
+      ao.position.y = 0.0006;
+      ao.renderOrder = 1;
+      s.add(ao);
+
+      // drop shadow under the whole table for the top view
+      const pad = 0.16;
+      const sw = Math.round(2 * (rx + pad) * 300);
+      const sh = Math.round(2 * (ry + pad) * 300);
+      const d = document.createElement("canvas");
+      d.width = sw;
+      d.height = sh;
+      const h = d.getContext("2d")!;
+      h.shadowColor = "rgba(0,0,0,0.95)";
+      h.shadowBlur = 0.09 * 300;
+      h.shadowOffsetY = 0.035 * 300;
+      h.fillStyle = "#000";
+      h.beginPath();
+      h.roundRect(pad * 300, pad * 300, 2 * rx * 300, 2 * ry * 300, TOP_CORNER * 300);
+      h.fill();
+      const dt = new THREE.CanvasTexture(d);
+      dt.colorSpace = THREE.SRGBColorSpace;
+      const drop = new THREE.Mesh(new THREE.PlaneGeometry(2 * (rx + pad), 2 * (ry + pad)).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: dt, transparent: true, depthWrite: false }));
+      drop.position.y = -0.09;
+      drop.visible = false;
+      this.dropShadow = drop;
+      s.add(drop);
     }
 
     // mother-of-pearl diamonds in the middle of each rail
@@ -1409,6 +1496,7 @@ export class PoolScene {
     const bare = this.mode === "top" && this.camPos.y > 1.5;
     if (this.roomGroup.visible === bare) {
       this.roomGroup.visible = !bare;
+      if (this.dropShadow) this.dropShadow.visible = bare;
       this.scene.background = bare ? null : this.bg;
       this.scene.fog = bare ? null : this.fog;
     }
