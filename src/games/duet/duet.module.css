@@ -1101,7 +1101,9 @@
     grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) 40px;
     grid-template-areas: "x mid mid v" "p1 p1 p2 p2";
     gap: 8px;
-    padding: max(8px, env(safe-area-inset-top)) 8px 8px;
+    /* iOS blurs and fades whatever sits just under the status bar (the edge effect reaches ~20 px past the safe area),
+       so the bar starts a little lower than the safe area on phones. */
+    padding: calc(env(safe-area-inset-top, 0px) + 22px) 8px 8px;
   }
   .hud > .hudBtn[data-pos="l"] {
     grid-area: x;
