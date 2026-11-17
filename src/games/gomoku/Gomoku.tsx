@@ -101,8 +101,10 @@ export function Gomoku({ locale }: { locale: Locale }) {
     const measure = () => {
       const on = html.classList.contains("gl-full");
       setFullScreen(on);
-      const top = rootRef.current?.getBoundingClientRect().top ?? 0;
-      setFullH(on ? Math.max(320, Math.floor((window.visualViewport?.height ?? window.innerHeight) - Math.max(0, top))) : null);
+      // the stage the shell gives us is the whole screen in full screen (see .look in the CSS): take exactly its height
+      const stageEl = rootRef.current?.closest("[data-gl-stage]") as HTMLElement | null;
+      const h = stageEl?.clientHeight ?? window.innerHeight;
+      setFullH(on ? Math.max(320, Math.floor(h)) : null);
     };
     measure();
     const mo = new MutationObserver(() => requestAnimationFrame(measure));
@@ -458,13 +460,13 @@ export function Gomoku({ locale }: { locale: Locale }) {
       overlay={
         online && phase === "play" && !end && view?.status !== "playing" ? (
           <div className={s.onlineWrap}>
-            <OnlineOverlay table={table} locale={locale} game="gomoku" />
+            <OnlineOverlay table={table} locale={locale} game="gomoku" look={s.olLook} />
           </div>
         ) : undefined
       }
       below={online && phase === "play" ? <OnlineBar table={table} locale={locale} colors={[INK, VERMILION]} /> : undefined}
     >
-      <div ref={rootRef} className={s.root} data-phase={phase} data-full={fullScreen || undefined} style={fullScreen && fullH ? { height: fullH } : undefined}>
+      <div ref={rootRef} className={s.root} data-phase={phase} data-full={fullScreen || undefined} data-gl-whole={fullScreen || undefined} style={fullScreen && fullH ? { height: fullH } : undefined}>
         <header className={s.hud}>
           {plate(plates[0], 0)}
           <div className={s.mid} aria-live="polite">

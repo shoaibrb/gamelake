@@ -338,6 +338,28 @@
 :global(html.gl-full) .look [data-hop-row] {
   display: none;
 }
+/* edge to edge: the full-screen frame loses its navy padding and the stage its rounded corners; the desk fills the screen,
+   kept clear of the notch and the home bar */
+:global(html.gl-full) :global([data-player]):has(.look) {
+  padding: 0;
+  background: #161311;
+}
+/* .look.look: one class more than the shell's own `html.gl-full .root`, which loads after this file */
+:global(html.gl-full) .look.look {
+  height: 100%;
+  max-height: none;
+  gap: 0;
+}
+:global(html.gl-full) .look.look :global([data-gl-stage]) {
+  flex: 1 1 auto;
+  border-radius: 0;
+}
+:global(html.gl-full) .root {
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
+}
 
 /* ---- start card --------------------------------------------------------------------------------- */
 .cover {
@@ -695,6 +717,98 @@
   display: grid;
   place-items: center;
   padding: 12px;
+}
+
+/* the online lobby (quick match, invite, code, waiting) as a washi sheet like the start card; its parts carry data-ol */
+.olLook {
+  background: rgba(14, 12, 10, 0.6);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.olLook :global([data-ol="card"]) {
+  border-radius: 10px;
+  color: #1d1a16;
+  background:
+    radial-gradient(120% 70% at 20% 0%, rgba(255, 255, 255, 0.6), transparent 60%),
+    repeating-linear-gradient(97deg, rgba(120, 100, 70, 0.04) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(8deg, rgba(120, 100, 70, 0.035) 0 1px, transparent 1px 11px),
+    #f4eddd;
+  border: 0;
+  box-shadow:
+    0 0 0 1px #d6cbb6,
+    0 30px 70px rgba(0, 0, 0, 0.55);
+}
+.olLook :global([data-ol="title"]) {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
+  font-weight: 800;
+  color: #1d1a16;
+}
+.olLook :global([data-ol="close"]) {
+  background: transparent;
+  border: 1px solid #c9bda6;
+  color: #1d1a16;
+}
+.olLook :global([data-ol="choice"]) {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid #c9bda6;
+  border-radius: 10px;
+  color: #1d1a16;
+  box-shadow: none;
+}
+.olLook :global([data-ol="choice"]:hover) {
+  border-color: #1d1a16;
+}
+.olLook :global([data-ol="choice"][data-hot]) {
+  background: #1d1a16;
+  border-color: #1d1a16;
+  color: #f8f3e8;
+  box-shadow: 0 4px 0 #8f2a22;
+}
+.olLook :global([data-ol="choice"]) small {
+  color: #5b5348;
+}
+.olLook :global([data-ol="choice"][data-hot]) small {
+  color: #d6cbb6;
+}
+.olLook :global([data-ol="ico"]) {
+  background: rgba(194, 53, 43, 0.12);
+  color: #8f2a22;
+}
+.olLook :global([data-ol="choice"][data-hot]) :global([data-ol="ico"]) {
+  background: #c2352b;
+  color: #fff7ee;
+}
+.olLook :global([data-ol="go"]) {
+  background: #1d1a16;
+  color: #f8f3e8;
+  box-shadow: 0 4px 0 #8f2a22;
+}
+.olLook :global([data-ol="ghost"]) {
+  background: transparent;
+  border: 1px solid #c9bda6;
+  color: #1d1a16;
+}
+.olLook :global([data-ol="cancel"]),
+.olLook :global([data-ol="waiting"]),
+.olLook :global([data-ol="optname"]) {
+  color: #5b5348;
+}
+.olLook :global([data-ol="code"]) {
+  background: rgba(29, 26, 22, 0.05);
+  border: 1px dashed #8f2a22;
+  color: #1d1a16;
+}
+.olLook :global([data-ol="input"]) {
+  background: #fffaf0;
+  border: 2px solid #1d1a16;
+  color: #1d1a16;
+}
+.olLook :global([data-ol="pill"][aria-checked="true"]) {
+  background: #1d1a16;
+  color: #f8f3e8;
+}
+.olLook p {
+  color: #5b5348;
 }
 
 @keyframes fadeIn {
