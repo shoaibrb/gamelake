@@ -126,11 +126,23 @@ export function installErrorLog() {
       if (url.startsWith("/") && !OLD_CHUNK.test(url)) send("error", `Failed to load ${el.tagName.toLowerCase()} ${url}`, url, "");
       return;
     }
+    // our pages are one line of HTML, so a script "in the page" below line 1 was put there by a browser extension
+    // (Safari reports an extension's injected script under the page's own address): not ours, nothing to fix
+    if (e.lineno > 1 && e.filename && e.filename.replace(/[?#].*$/, "") === location.href.replace(/[?#].*$/, "")) return;
     send("error", textOf(e.error ?? e.message), srcOf(e.filename, e.lineno, e.colno), (e.error as Error | undefined)?.stack ?? "");
   }, true);
   addEventListener("unhandledrejection", (e) => {
-    const r = e.reason as Error | undefined;
-    send("error", `Unhandled: ${textOf(r)}`, "", r?.stack ?? "");
+    const r = e.reason as unknown;
+    // a promise rejected with a bare event ({"isTrusted":true} told us nothing): say which event, on what
+    if (typeof Event !== "undefined" && r instanceof Event) {
+      const t = r.target as (HTMLElement & { src?: string; url?: string }) | null;
+      const what = t ? (t.tagName?.toLowerCase() ?? t.constructor?.name ?? "") : "";
+      const url = (t?.src || t?.url || "").replace(location.origin, "").replace(/[?#].*$/, "").slice(0, 120);
+      send("error", `Unhandled ${r.type} event${what ? ` on ${what}` : ""}${url ? ` ${url}` : ""}`, url, "");
+      return;
+    }
+    const x = r as Error | undefined;
+    send("error", `Unhandled: ${textOf(x)}`, "", x?.stack ?? "");
   });
   // what the report-only Content-Security-Policy (public/_headers) would block: shows in Health as warnings,
   // so the policy can be made strict once real pages show none. Only where it came from, never query strings.

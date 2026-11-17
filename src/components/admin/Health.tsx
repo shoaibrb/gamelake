@@ -45,6 +45,7 @@ const whereOf = (e: SiteError) => {
 
 export type Verdict = { sev: "high" | "medium" | "low"; act: "check" | "ignore"; why: string };
 const SEV_ORDER = { high: 0, medium: 1, low: 2 };
+const INJECTED = /^\/[^:.?]*(?:\?[^:]*)?:(?:[2-9]|\d{2,}):\d+$/;
 const EXTENSION = /(?:chrome|moz|safari-web|ms-browser)-extension:|webkit-masked-url|extension\//i;
 const NETWORK = /Failed to fetch|Load failed|NetworkError|network error|AbortError|operation was aborted|Fetch is aborted|ERR_NETWORK|ERR_INTERNET_DISCONNECTED/i;
 
@@ -55,6 +56,8 @@ const NETWORK = /Failed to fetch|Load failed|NetworkError|network error|AbortErr
 export function assess(e: SiteError): Verdict {
   const all = `${e.msg} ${e.src} ${e.stack}`;
   const many = devicesOf(e) === "Several";
+  // already reported before pages dropped them: a script at line 2+ "of the page" was injected by an extension (our HTML is one line)
+  if (INJECTED.test(e.src ?? "")) return { sev: "low", act: "ignore", why: "Comes from a browser extension on the player's device, not from GameLake. Nothing to fix." };
   if (EXTENSION.test(all)) return { sev: "low", act: "ignore", why: "Comes from a browser extension on the player's device, not from GameLake. Nothing to fix." };
   if (/^CSP would block/.test(e.msg)) {
     const what = e.msg.replace(/^CSP would block [\w-]+: ?/, "") || "inline";
