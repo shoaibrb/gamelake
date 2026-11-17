@@ -9,7 +9,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { type Ball, R, MAX_SPEED, castAim, clone, simulate, strike, TABLE, HALF_L, HALF_W } from "./engine";
 import { type Match, type Outcome, apply, groupOf, judge, left, newMatch, onEight, placeOk, targets } from "./rules";
 import { decide, type Level } from "./ai";
-import type { PoolScene, CamMode, ClothColor } from "./scene";
+import type { PoolScene, CamMode, ClothColor, TableSkin } from "./scene";
 import { clack, cueHit, pocketDrop, poolSound, thump, unlockAudio } from "./audio";
 import s from "./pool.module.css";
 
@@ -30,7 +30,29 @@ type Hud = {
   winner: 0 | 1 | null;
   why: string;
   pulling?: boolean;
+  stats?: [Stat, Stat];
 };
+
+/** One player's game: shots taken, balls potted (fair shots only), fouls, most balls in one visit. */
+type Stat = { shots: number; potted: number; fouls: number; run: number; best: number };
+const freshStats = (): [Stat, Stat] => [
+  { shots: 0, potted: 0, fouls: 0, run: 0, best: 0 },
+  { shots: 0, potted: 0, fouls: 0, run: 0, best: 0 },
+];
+
+/** The table skin: the one you wear (Me → Rewards, once Pool is out), or ?skin= on the playtest page. */
+function readSkin(): TableSkin {
+  const ok = (v: unknown): v is TableSkin => v === "walnut" || v === "tournament" || v === "navy";
+  try {
+    const q = new URLSearchParams(location.search).get("skin");
+    if (ok(q)) return q;
+    const p = JSON.parse(localStorage.getItem("gl-profile") || "{}") as { eq?: { table?: string } };
+    if (ok(p.eq?.table)) return p.eq.table;
+  } catch {
+    /* private mode */
+  }
+  return "walnut";
+}
 
 const FRAME_STEPS = 8; // record a frame every 8 ms of simulation
 const GUIDE: Record<string, number> = { easy: 0.7, medium: 0.4, hard: 0.2, two: 0.4 };
@@ -50,7 +72,9 @@ function Mini({ id, big }: { id: number; big?: boolean }) {
 /** The HUD's room on each side, so the top view fits the table between the bars. */
 function fitHud(sc: { setInsets: (t: number, r: number, b: number, l: number) => void }, el?: HTMLElement | null) {
   const w = el?.clientWidth || window.innerWidth;
-  if (w <= 560) sc.setInsets(56, 50, 58, 28);
+  const h = el?.clientHeight || window.innerHeight;
+  if (h <= 480 && w > h * 1.3) sc.setInsets(46, 60, 30, 42);
+  else if (w <= 560) sc.setInsets(56, 50, 58, 28);
   else if (w <= 820) sc.setInsets(76, 66, 60, 48);
   else sc.setInsets(74, 68, 62, 46);
 }
@@ -63,6 +87,10 @@ function remaining(m: Match): [number[], number[]] {
   }
   return out;
 }
+
+const CLOTH_SWATCH: Record<ClothColor, string> = { green: "#1f6b3f", blue: "#1d5b8f", red: "#7a1f2b", charcoal: "#3b3f46" };
+
+const LEVEL_NAME: Record<Level, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };
 
 const POCKET_NAMES = ["bottom-left corner", "top-left corner", "bottom-right corner", "top-right corner", "bottom side", "top side"];
 
@@ -77,6 +105,9 @@ export default function Pool() {
   const [spinOpen, setSpinOpen] = useState(false);
   const [full, setFull] = useState(false);
   const [potted, setPotted] = useState<number[]>([]);
+  /** a phone on its side (or any short, wide frame): the HUD moves to the edges so the table keeps its height */
+  const [land, setLand] = useState(false);
+  const [fsHint, setFsHint] = useState(false);
   const turn = useRef<{ ang: number; p: { x: number; y: number }; moved: boolean } | null>(null);
   const [hud, setHud] = useState<Hud>({
     phase: "menu",
@@ -125,13 +156,14 @@ export default function Pool() {
     lastT: 0,
     games: 0,
     ff: false,
+    stats: freshStats(),
   });
 
   const cueBall = () => g.current.m.balls.find((b) => b.id === 0)!;
 
   const human = useCallback(() => g.current.mode.kind === "two" || g.current.m.turn === 0, []);
 
-  const names = useCallback((who: 0 | 1) => (g.current.mode.kind === "two" ? `Player ${who + 1}` : who === 0 ? "You" : `Hops (${(g.current.mode as { level: Level }).level})`), []);
+  const names = useCallback((who: 0 | 1) => (g.current.mode.kind === "two" ? `Player ${who + 1}` : who === 0 ? "You" : `Hops · ${LEVEL_NAME[(g.current.mode as { level: Level }).level]}`), []);
 
   const pushHud = useCallback((extra: Partial<Hud> = {}) => {
     const st = g.current;
@@ -251,17 +283,18 @@ export default function Pool() {
     if (st.m.over) {
       st.phase = "over";
       const w = st.m.over.winner;
+      const loser = names((1 - w) as 0 | 1);
       const why =
         st.m.over.why === "win"
-          ? "potted the 8"
+          ? "8-ball in the called pocket"
           : st.m.over.why === "early8"
-            ? "the 8 went down early"
+            ? `${loser} sank the 8 too early`
             : st.m.over.why === "foul8"
-              ? "fouled on the 8"
-              : "the 8 went in the wrong pocket";
+              ? `${loser} fouled on the 8`
+              : `${loser} sank the 8 in the wrong pocket`;
       sceneRef.current?.hideCue();
       sceneRef.current?.setCamera("top");
-      pushHud({ winner: w, why });
+      pushHud({ winner: w, why, stats: [{ ...st.stats[0] }, { ...st.stats[1] }] });
       return;
     }
     if (human()) {
@@ -299,7 +332,7 @@ export default function Pool() {
         };
       }, 450);
     }
-  }, [autoAim, drawAim, human, pushHud, say]);
+  }, [autoAim, drawAim, human, pushHud, say, names]);
 
   /** Fire the shot: run the physics to the end, keep frames to play back. */
   const shoot = useCallback(
@@ -347,6 +380,18 @@ export default function Pool() {
     const before = st.m;
     st.m = apply(before, st.after, o);
     sceneRef.current?.setBalls(st.m.balls, 0);
+    // the end card's numbers
+    const me = st.stats[before.turn];
+    me.shots++;
+    if (o.foul) {
+      me.fouls++;
+      me.run = 0;
+    } else {
+      me.potted += o.potted.length;
+      me.run += o.potted.length;
+      me.best = Math.max(me.best, me.run);
+    }
+    if (st.m.turn !== before.turn) me.run = 0;
     const who = names(before.turn);
     if (o.end) {
       // startTurn shows the end
@@ -381,9 +426,11 @@ export default function Pool() {
     import("./scene").then(({ PoolScene }) => {
       if (!alive || !canvasRef.current) return;
       sc = new PoolScene(canvasRef.current, { phone, cloth });
+      sc.setSkin(readSkin());
       sceneRef.current = sc;
       sc.resize();
       fitHud(sc, canvasRef.current);
+      setLand(canvasRef.current.clientHeight <= 480 && canvasRef.current.clientWidth > canvasRef.current.clientHeight * 1.3);
       sc.setBalls(g.current.m.balls, 0);
       sc.setCamera("top");
       sc.render(0, true);
@@ -446,6 +493,8 @@ export default function Pool() {
       if (!s2) return;
       s2.resize();
       fitHud(s2, canvasRef.current);
+      const c = canvasRef.current;
+      if (c) setLand(c.clientHeight <= 480 && c.clientWidth > c.clientHeight * 1.3);
       const st = g.current;
       if (st.view === "top" || st.phase !== "aim") s2.setCamera("top");
       else drawAim();
@@ -472,6 +521,7 @@ export default function Pool() {
       clearTimeout(st.botTimer);
       st.botPlan = null;
       st.mode = md;
+      st.stats = freshStats();
       setMode(md);
       // alternate who breaks
       st.m = newMatch(((Date.now() / 1000) | 0) ^ (st.games * 7919), (st.games % 2) as 0 | 1);
@@ -812,6 +862,27 @@ export default function Pool() {
     return () => el.removeEventListener("touchstart", stop);
   }, []);
 
+  // turning a phone on its side: offer full screen once (a tap is needed to ask the browser)
+  useEffect(() => {
+    if (!land || full) return;
+    setFsHint(true);
+    const t = setTimeout(() => setFsHint(false), 7000);
+    return () => clearTimeout(t);
+  }, [land, full]);
+
+  const share = async () => {
+    const text = hud.winner === 0 && mode.kind === "bot" ? `I beat Hops at 8-ball Pool on GameLake` : `8-ball Pool on GameLake`;
+    try {
+      if (navigator.share) await navigator.share({ title: "8-ball Pool", text, url: location.href });
+      else {
+        await navigator.clipboard.writeText(`${text} ${location.href}`);
+        say("Link copied", 1600);
+      }
+    } catch {
+      /* closed the share sheet */
+    }
+  };
+
   const myTurn = hud.phase === "aim";
   const plate = (who: 0 | 1) => {
     const grp = hud.groups[who];
@@ -839,7 +910,7 @@ export default function Pool() {
   };
 
   return (
-    <div ref={wrapRef} className={`${s.wrap} ${full ? s.full : ""}`} onContextMenu={(e) => e.preventDefault()}>
+    <div ref={wrapRef} className={`${s.wrap} ${full ? s.full : ""} ${land ? s.land : ""}`} onContextMenu={(e) => e.preventDefault()}>
       <canvas ref={canvasRef} className={s.canvas} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
       {!ready && <div className={s.loading}>Racking the balls…</div>}
 
@@ -928,56 +999,132 @@ export default function Pool() {
         </div>
       )}
 
+      {land && fsHint && !full && hud.phase !== "menu" && (
+        <button type="button" className={s.fsHint} onClick={() => { setFsHint(false); void toggleFull(); }}>
+          <FullIcon on={false} /> Tap for full screen
+        </button>
+      )}
+
       {hud.phase === "menu" && ready && (
-        <div className={s.menu}>
-          <div className={s.card}>
-            <p className={s.kicker}>Playtest</p>
-            <h2 className={s.title}>8-Ball Pool</h2>
-            <p className={s.sub}>Real spin, real cushions, a walnut table under the lamp.</p>
-            <p className={s.label}>Play</p>
-            <div className={s.row}>
-              {(["easy", "medium", "hard"] as Level[]).map((l) => (
-                <button key={l} type="button" className={`${s.choice} ${mode.kind === "bot" && mode.level === l ? s.on : ""}`} onClick={() => setMode({ kind: "bot", level: l })}>
-                  vs Hops · {l}
-                </button>
-              ))}
-              <button type="button" className={`${s.choice} ${mode.kind === "two" ? s.on : ""}`} onClick={() => setMode({ kind: "two" })}>
-                2 players
-              </button>
+        <div className={s.lobby}>
+          <div className={s.lobbyIn}>
+            <div className={s.lobbyHead}>
+              <span className={s.kicker}>
+                <Mini id={8} /> 8-ball
+              </span>
+              <h2 className={s.title}>Pool</h2>
+              <p className={s.sub}>Pot your group, then the 8. Call the pocket for the 8.</p>
             </div>
-            <p className={s.label}>Cloth</p>
-            <div className={s.row}>
-              {(["green", "blue", "red"] as ClothColor[]).map((c) => (
-                <button key={c} type="button" className={`${s.swatch} ${cloth === c ? s.on : ""}`} style={{ background: c === "green" ? "#1d6b43" : c === "blue" ? "#1f5f95" : "#8a2230" }} onClick={() => setCloth(c)} aria-label={c} />
-              ))}
+            <div className={s.grow} />
+            <div className={s.group}>
+              <span className={s.label}>Opponent</span>
+              <div className={s.tiles}>
+                <button type="button" className={`${s.tile} ${mode.kind === "bot" ? s.tileOn : ""}`} aria-pressed={mode.kind === "bot"} onClick={() => setMode({ kind: "bot", level: mode.kind === "bot" ? mode.level : "medium" })}>
+                  <span className={s.tileIcon}><BotIcon /></span>
+                  <span className={s.tileName}>Vs Hops</span>
+                  <span className={s.tileSub}>Play the computer</span>
+                </button>
+                <button type="button" className={`${s.tile} ${mode.kind === "two" ? s.tileOn : ""}`} aria-pressed={mode.kind === "two"} onClick={() => setMode({ kind: "two" })}>
+                  <span className={s.tileIcon}><TwoIcon /></span>
+                  <span className={s.tileName}>Pass &amp; play</span>
+                  <span className={s.tileSub}>Two players, one device</span>
+                </button>
+              </div>
+              {mode.kind === "bot" && (
+                <div className={s.seg} role="group" aria-label="Difficulty">
+                  {(["easy", "medium", "hard"] as Level[]).map((l) => (
+                    <button key={l} type="button" className={mode.level === l ? s.segOn : ""} aria-pressed={mode.level === l} onClick={() => setMode({ kind: "bot", level: l })}>
+                      {LEVEL_NAME[l]}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className={`${s.group} ${s.clothRow}`}>
+              <span className={s.label}>Cloth</span>
+              <div className={s.swatches}>
+                {(Object.keys(CLOTH_SWATCH) as ClothColor[]).map((c) => (
+                  <button key={c} type="button" className={`${s.swatch} ${cloth === c ? s.on : ""}`} style={{ ["--sw" as string]: CLOTH_SWATCH[c] }} onClick={() => setCloth(c)} aria-label={`${c} cloth`} aria-pressed={cloth === c} />
+                ))}
+              </div>
             </div>
             <button type="button" className={s.play} onClick={() => newGame(mode)}>
-              {"Rack 'em"}
+              Break
             </button>
-            <button type="button" className={s.ghostBtn} onClick={toggleFull}>
-              <FullIcon on={full} /> {full ? "Exit full screen" : "Full screen"}
-            </button>
-            <p className={s.how}>Drag on the table to aim · thin wheel to fine-tune · pull the bar down and let go to shoot · ⚪ for spin · 3D for the cue&apos;s-eye view</p>
+            <div className={s.lobbyTools}>
+              <button type="button" className={s.ghost} onClick={() => setSound((v) => !v)} aria-pressed={sound}>
+                <SoundIcon on={sound} /> {sound ? "Sound on" : "Sound off"}
+              </button>
+              <button type="button" className={s.ghost} onClick={toggleFull}>
+                <FullIcon on={full} /> {full ? "Exit full screen" : "Full screen"}
+              </button>
+            </div>
           </div>
         </div>
       )}
 
-      {hud.phase === "over" && (
-        <div className={s.menu}>
-          <div className={s.card}>
-            <h2 className={s.title}>{hud.winner !== null ? (names(hud.winner) === "You" ? "You win!" : `${names(hud.winner)} wins`) : ""}</h2>
-            <p className={s.sub}>{hud.winner !== null ? `${names(hud.winner)} ${hud.why === "potted the 8" ? "potted the 8" : `(${hud.why})`}` : ""}</p>
-            <button type="button" className={s.play} onClick={() => newGame(mode)}>
-              Play again
-            </button>
-            <button type="button" className={s.ghostBtn} onClick={() => { g.current.phase = "menu"; pushHud({ phase: "menu" }); }}>
-              Change mode
-            </button>
-            {full && (
-              <button type="button" className={s.ghostBtn} onClick={toggleFull}>
-                <FullIcon on /> Exit full screen
-              </button>
+      {hud.phase === "over" && hud.winner !== null && (
+        <div className={`${s.lobby} ${s.end}`}>
+          <div className={s.lobbyIn}>
+            <div className={s.endHead}>
+              <span className={`${s.bigAv} ${hud.winner === 1 ? s.bigAvB : ""}`}>
+                <CrownIcon />
+                {names(hud.winner).charAt(0)}
+              </span>
+              <h2 className={s.title}>{names(hud.winner) === "You" ? "You win" : `${names(hud.winner)} wins`}</h2>
+              <p className={s.sub}>{hud.why}</p>
+            </div>
+            <div className={s.racks}>
+              {([0, 1] as const).map((who) => {
+                const grp = hud.groups[who];
+                const ids = grp === "solids" ? [1, 2, 3, 4, 5, 6, 7] : grp === "stripes" ? [9, 10, 11, 12, 13, 14, 15] : [];
+                return (
+                  <div key={who} className={s.rack}>
+                    <span className={`${s.avatar} ${who === 1 ? s.avatarB : ""}`}>{names(who).charAt(0)}</span>
+                    <span className={s.rackName}>
+                      {names(who)}
+                      {grp ? ` · ${grp === "solids" ? "Solids" : "Stripes"}` : ""}
+                    </span>
+                    <span className={s.slots}>
+                      {ids.map((id) => (hud.left[who].includes(id) ? <i key={id} className={s.slot} /> : <Mini key={id} id={id} />))}
+                      {hud.winner === who && hud.why.startsWith("8-ball") && <Mini id={8} />}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            {hud.stats && (
+              <div className={s.stats}>
+                {(() => {
+                  const st = hud.stats[mode.kind === "bot" ? 0 : hud.winner];
+                  return (
+                    [
+                      ["Shots", st.shots],
+                      ["Potted", st.potted],
+                      ["Fouls", st.fouls],
+                      ["Best run", st.best],
+                    ] as const
+                  ).map(([k, v]) => (
+                    <div key={k} className={s.stat}>
+                      <b>{v}</b>
+                      <span>{k}</span>
+                    </div>
+                  ));
+                })()}
+              </div>
             )}
+            <div className={s.grow} />
+            <button type="button" className={s.play} onClick={() => newGame(mode)}>
+              <AgainIcon /> Rematch
+            </button>
+            <div className={s.lobbyTools}>
+              <button type="button" className={s.ghost} onClick={() => { g.current.phase = "menu"; pushHud({ phase: "menu" }); }}>
+                Change mode
+              </button>
+              <button type="button" className={s.ghost} onClick={share}>
+                <ShareIcon /> Share
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -998,6 +1145,48 @@ function SoundIcon({ on }: { on: boolean }) {
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-4px" }}>
       <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
       {on ? <path d="M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12" /> : <path d="M17 9l5 6 M22 9l-5 6" />}
+    </svg>
+  );
+}
+
+const svgProps = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+function BotIcon() {
+  return (
+    <svg {...svgProps} width="22" height="22">
+      <rect x="5" y="8" width="14" height="11" rx="3" />
+      <path d="M12 4v4" />
+      <circle cx="9.5" cy="13" r="1.2" fill="currentColor" />
+      <circle cx="14.5" cy="13" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+function TwoIcon() {
+  return (
+    <svg {...svgProps} width="22" height="22">
+      <circle cx="8" cy="8" r="3" />
+      <circle cx="16" cy="8" r="3" />
+      <path d="M3 20c0-3 2.5-5 5-5s5 2 5 5 M11 20c0-3 2.5-5 5-5s5 2 5 5" />
+    </svg>
+  );
+}
+function AgainIcon() {
+  return (
+    <svg {...svgProps} width="20" height="20">
+      <path d="M4 12a8 8 0 1 0 2.4-5.7 M4 4v4h4" />
+    </svg>
+  );
+}
+function ShareIcon() {
+  return (
+    <svg {...svgProps} width="16" height="16">
+      <path d="M12 3v12 M7 8l5-5 5 5 M5 14v5h14v-5" />
+    </svg>
+  );
+}
+function CrownIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" className={s.crown}>
+      <path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor" />
     </svg>
   );
 }

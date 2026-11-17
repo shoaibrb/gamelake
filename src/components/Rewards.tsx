@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import { REWARDS, levelTrack, owns, tierOf, type Reward, type RewardKind } from "@/lib/rewards";
+import { POOL_LIVE, REWARDS, levelTrack, owns, tierOf, type Reward, type RewardKind } from "@/lib/rewards";
 import { EVENTS, eventDays, eventOn } from "@/lib/events";
 import { eventStrings } from "@/lib/eventStrings";
 import { todayKey } from "@/games/shared/dailies";
@@ -17,7 +17,7 @@ import rw from "./rewards.module.css";
 
 const m = { ...me, ...rw };
 
-const KINDS: RewardKind[] = ["avatar", "frame", "title", "back", "ball"];
+const KINDS: RewardKind[] = ["avatar", "frame", "title", "back", "ball", ...(POOL_LIVE ? (["table"] as const) : [])];
 
 /** Me → Rewards: the level track and everything you can wear, by kind. Tap one you own to use it. */
 export function RewardsSheet({

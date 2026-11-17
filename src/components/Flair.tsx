@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties } from "react";
-import { BALL_LOOK, FRAME_LOOK, REWARDS, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
+import { BALL_LOOK, FRAME_LOOK, REWARDS, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
 import { avatarSvg } from "@/lib/avatarArt";
 import { ACHIEVEMENTS } from "@/games/shared/achievements";
 import m from "./rewards.module.css";
@@ -95,6 +95,14 @@ export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: s
         className={m.rwBall}
         style={{ width: 40 * size, height: 40 * size, background: `radial-gradient(circle at 34% 30%, #fff 0 8%, ${b.color} 45%, color-mix(in srgb, ${b.color} 60%, #000) 100%)`, boxShadow: b.glow ? `0 0 14px ${b.color}` : undefined }}
       />
+    );
+  }
+  if (r.kind === "table") {
+    const t = TABLE_LOOK[r.id] ?? TABLE_LOOK.walnut;
+    return (
+      <span className={m.rwTable} style={{ width: 64 * size, height: 38 * size, background: t.rail, ["--metal" as string]: t.metal, ["--felt" as string]: t.felt }}>
+        <i />
+      </span>
     );
   }
   const big = size > 1.5 ? "xxl" : size > 1 ? "xl" : size < 0.8 ? "sm" : "lg";

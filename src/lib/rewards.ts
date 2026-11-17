@@ -5,6 +5,7 @@
  *  - backs: the card back in card games
  *  - balls: your Mini Golf ball
  *  - avatars: animated characters (src/lib/avatarArt.ts) in place of your letter
+ *  - tables: the Pool table's finish (walnut & brass, tournament black, navy & gold); listed once Pool is out (`POOL_LIVE`)
  * Each has a tier (common, rare, epic, legendary) that sets how much it moves and shines.
  * What you own is worked out from your level and achievements (nothing to store or sync); only what you
  * wear is saved (`Profile.eq`). The server checks the same rules before it shows a frame or title to others,
@@ -12,7 +13,24 @@
  * The gold frame and crown are not in the catalogue: the leaderboard gives them to last week's top 3.
  */
 
-export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball";
+export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table";
+
+/** Pool is a hidden playtest: its table skins join the catalogue (and the Rewards sheet) when it goes live. */
+export const POOL_LIVE = false;
+
+/** Pool table skins, in unlock order. */
+export const TABLE_SKINS: Reward[] = [
+  { id: "walnut", kind: "table", unlock: { start: true } },
+  { id: "tournament", kind: "table", unlock: { level: 6 }, tier: "r" },
+  { id: "navy", kind: "table", unlock: { level: 14 }, tier: "e" },
+];
+
+/** How each table skin looks in the Rewards sheet: rail, felt and metal. */
+export const TABLE_LOOK: Record<string, { rail: string; metal: string; felt: string }> = {
+  walnut: { rail: "linear-gradient(180deg,#8a4727,#4a220f)", metal: "#d9a54c", felt: "#1f6b3f" },
+  tournament: { rail: "linear-gradient(180deg,#2a2d33,#0d0e11)", metal: "#d7dde4", felt: "#1f6b3f" },
+  navy: { rail: "linear-gradient(180deg,#1b2b4a,#0a1222)", metal: "#e2b464", felt: "#1f6b3f" },
+};
 
 /** How rare a reward is: it sets the label and, for frames, names and titles, how much it moves and shines. */
 export type Tier = "c" | "r" | "e" | "l";
@@ -31,9 +49,9 @@ export type Reward = {
   limited?: string;
 };
 
-export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string };
+export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string };
 
-export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white" };
+export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut" };
 
 /** How rare each badge's title is (the rest are common). */
 const TITLE_TIER: Record<string, Tier> = {
@@ -90,6 +108,8 @@ export const REWARDS: Reward[] = [
   { id: "none", kind: "title", unlock: { start: true } },
   ...TITLE_ACH.map((a): Reward => ({ id: a, kind: "title", unlock: { ach: a }, tier: TITLE_TIER[a] ?? "c" })),
   { id: "holiday-hero", kind: "title", unlock: { event: "holiday2026", days: 7 }, tier: "e", limited: "holiday2026" },
+
+  ...(POOL_LIVE ? TABLE_SKINS : []),
 ];
 
 export const tierOf = (r: Reward | undefined): Tier => r?.tier ?? "c";
@@ -134,7 +154,7 @@ export const rewardOf = (kind: RewardKind, id: string) => REWARDS.find((r) => r.
 /** What you wear, with anything you don't own (or that doesn't exist) put back to the default. */
 export function cleanEquip(eq: Partial<Equipped> | null | undefined, e: Earned): Equipped {
   const out = { ...NO_EQUIP };
-  for (const k of ["avatar", "frame", "title", "back", "ball"] as const) {
+  for (const k of ["avatar", "frame", "title", "back", "ball", "table"] as const) {
     const id = eq?.[k];
     const r = typeof id === "string" ? rewardOf(k, id) : undefined;
     if (r && owns(r, e)) out[k] = r.id;

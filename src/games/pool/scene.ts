@@ -35,8 +35,10 @@ export const BALL_COLORS: Record<number, string> = {
 };
 export const ballColor = (id: number) => BALL_COLORS[id > 8 ? id - 8 : id];
 
-export type ClothColor = "green" | "blue" | "red";
-const CLOTH: Record<ClothColor, number> = { green: 0x0f5132, blue: 0x154a78, red: 0x6e1620 };
+export type ClothColor = "green" | "blue" | "red" | "charcoal";
+const CLOTH: Record<ClothColor, number> = { green: 0x0f5132, blue: 0x154a78, red: 0x6e1620, charcoal: 0x2a2e34 };
+/** Table skins (rewards, src/lib/rewards.ts kind "table"): walnut & brass, tournament black & chrome, navy lacquer & gold. */
+export type TableSkin = "walnut" | "tournament" | "navy";
 
 function tex(url: string, srgb: boolean, repeat = 1): THREE.Texture {
   const t = new THREE.TextureLoader().load(url);
@@ -240,6 +242,19 @@ export class PoolScene {
   private camLook = new THREE.Vector3();
   private camWant = { pos: new THREE.Vector3(0, 3, 0.01), look: new THREE.Vector3() };
   mode: CamMode = "top";
+  private skin: TableSkin = "walnut";
+  private railMats: THREE.MeshPhysicalMaterial[] = [];
+  private railMap: THREE.Texture | null = null;
+  private railMapY: THREE.Texture | null = null;
+  private bodyMat: THREE.MeshPhysicalMaterial | null = null;
+  private bodyMap: THREE.Texture | null = null;
+  private inlays: THREE.Mesh[] = [];
+  private inlayMat: THREE.MeshPhysicalMaterial | null = null;
+  private caps: THREE.Mesh[] = [];
+  private capMat: THREE.MeshPhysicalMaterial | null = null;
+  private lips: THREE.Mesh[] = [];
+  private goldLip = new THREE.MeshPhysicalMaterial({ color: 0xe2b464, metalness: 1, roughness: 0.25, clearcoat: 0.6 });
+  private sightMat: THREE.MeshPhysicalMaterial | null = null;
   /** the room around the table: hidden in the top view, where the page's own backdrop shows behind the table */
   private roomGroup = new THREE.Group();
   private bg = new THREE.Color(0x0b0a09);
@@ -500,6 +515,9 @@ export class PoolScene {
     };
     const woodX = railWood("x");
     const woodY = railWood("y");
+    this.railMats = [woodX, woodY];
+    this.railMap = woodX.map;
+    this.railMapY = woodY.map;
     const K = 3;
     const wedges: [Poly, THREE.Material][] = [
       [toP([[0, 0], [rx * K, ry * K], [-rx * K, ry * K]]), woodX],
@@ -539,10 +557,12 @@ export class PoolScene {
       lip.rotation.x = Math.PI / 2;
       lip.position.set(p.x, RAIL_H, p.y);
       s.add(lip);
+      this.lips.push(lip);
     }
 
     // diamonds (sights): mother of pearl inlays on the rail top
     const pearl = new THREE.MeshPhysicalMaterial({ color: 0xf4efe6, roughness: 0.25, iridescence: 1, iridescenceIOR: 1.6, clearcoat: 1 });
+    this.sightMat = pearl;
     const dia = new THREE.Shape([new THREE.Vector2(0, 0.011), new THREE.Vector2(0.006, 0), new THREE.Vector2(0, -0.011), new THREE.Vector2(-0.006, 0)]);
     const diaGeo = flat(new THREE.ExtrudeGeometry(dia, { depth: 0.001, bevelEnabled: false }), RAIL_H + 0.0012);
     const mid = HALF_W + CUSH_D + (RAIL_W - CUSH_D) * 0.55;
@@ -559,6 +579,8 @@ export class PoolScene {
     // apron and body
     const body = pbr("dark", 1, { roughness: 0.4, clearcoat: 1, clearcoatRoughness: 0.1, color: 0x9a6a4a });
     for (const t of [body.map, body.normalMap, body.roughnessMap] as THREE.Texture[]) t.repeat.set(2, 2);
+    this.bodyMat = body;
+    this.bodyMap = body.map;
     const apronGeo = new THREE.BoxGeometry(rx * 2 - 0.02, APRON, ry * 2 - 0.02);
     const apron = new THREE.Mesh(apronGeo, body);
     apron.position.y = RAIL_H - 0.07 - APRON / 2 - 0.012;
@@ -574,7 +596,31 @@ export class PoolScene {
     const band = clip([roundRect(rx - 0.026, ry - 0.026, 0.046)], [roundRect(rx - 0.0305, ry - 0.0305, 0.0415)], ClipperLib.ClipType.ctDifference);
     const inlay = clip(band, pockets.map((p) => circle(p.x, p.y, p.r + 0.03)), ClipperLib.ClipType.ctDifference);
     const inlayGeo = flat(new THREE.ExtrudeGeometry(shapes(inlay), { depth: 0.0008, bevelEnabled: false, curveSegments: 12 }), RAIL_H + 0.0009);
-    s.add(new THREE.Mesh(inlayGeo, brass));
+    this.inlays.push(new THREE.Mesh(inlayGeo, brass));
+    // a second, inner line (the navy table has two)
+    const band2 = clip([roundRect(rx - 0.04, ry - 0.04, 0.034)], [roundRect(rx - 0.0435, ry - 0.0435, 0.0305)], ClipperLib.ClipType.ctDifference);
+    const inlay2 = clip(band2, pockets.map((p) => circle(p.x, p.y, p.r + 0.03)), ClipperLib.ClipType.ctDifference);
+    this.inlays.push(new THREE.Mesh(flat(new THREE.ExtrudeGeometry(shapes(inlay2), { depth: 0.0008, bevelEnabled: false, curveSegments: 12 }), RAIL_H + 0.0009), brass));
+    for (const m of this.inlays) s.add(m);
+    this.inlayMat = brass;
+    // metal caps round the pockets: corner fans and side half-rings, set into the rail top
+    const top = [roundRect(rx - 0.013, ry - 0.013, 0.058)];
+    const capPolys = [
+      ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => circle(sx * rx, sy * ry, 0.2)),
+      ...pockets.filter((p) => p.side).map((p) => circle(p.x, p.y, p.r + 0.045)),
+    ];
+    const capMat = new THREE.MeshPhysicalMaterial({ color: 0xd9a54c, metalness: 1, roughness: 0.3, clearcoat: 0.5 });
+    for (const c of capPolys) {
+      const area = clip(clip([c], railPoly, ClipperLib.ClipType.ctIntersection), top, ClipperLib.ClipType.ctIntersection);
+      if (!area.length) continue;
+      const geo = new THREE.ExtrudeGeometry(shapes(area), { depth: 0.002, bevelEnabled: true, bevelThickness: 0.001, bevelSize: 0.0015, bevelSegments: 2, curveSegments: 24 });
+      const m = new THREE.Mesh(flat(geo, RAIL_H + 0.0012), capMat);
+      m.receiveShadow = true;
+      this.caps.push(m);
+      s.add(m);
+    }
+    this.capMat = capMat;
+    this.setSkin(this.skin);
     // legs: heavy turned legs at the corners and the middle
     const legPts: THREE.Vector2[] = [];
     const prof: [number, number][] = [[0.0, 0], [0.11, 0], [0.11, 0.05], [0.08, 0.08], [0.075, 0.2], [0.095, 0.26], [0.06, 0.34], [0.065, 0.46], [0.09, 0.5], [0.09, 0.52], [0, 0.52]];
@@ -778,6 +824,56 @@ export class PoolScene {
     const c = this.buildCue(0);
     this.cue.add(c);
     this.cue.visible = false;
+  }
+
+  /** Swap the table's finish: the rails, apron, metal caps, inlay lines, pocket rims and sights. */
+  setSkin(k: TableSkin) {
+    this.skin = k;
+    if (!this.railMats.length) return;
+    const [mx, my] = this.railMats;
+    const look = {
+      walnut: { rail: 0xb07a5e, map: true, rough: 0.42, coat: 0.6, coatR: 0.18, env: 0.45, body: 0x9a6a4a, bodyMap: true, cap: 0xd9a54c, caps: true, lines: 1, gold: false, sight: 0xf4efe6, irid: 1 },
+      tournament: { rail: 0x0b0c0e, map: false, rough: 0.62, coat: 0.12, coatR: 0.45, env: 0.2, body: 0x101114, bodyMap: false, cap: 0xbfcad6, caps: true, lines: 0, gold: false, sight: 0xffffff, irid: 0 },
+      navy: { rail: 0x05205e, map: false, rough: 0.6, coat: 0.15, coatR: 0.3, env: 0.2, body: 0x0f1a30, bodyMap: false, cap: 0xe2b464, caps: false, lines: 2, gold: true, sight: 0xe2b464, irid: 0 },
+    }[k];
+    for (const [m, map] of [[mx, this.railMap], [my, this.railMapY]] as const) {
+      m.map = look.map ? map : null;
+      m.color.setHex(look.rail);
+      m.roughness = look.rough;
+      m.clearcoat = look.coat;
+      m.clearcoatRoughness = look.coatR;
+      m.envMapIntensity = look.env;
+      m.needsUpdate = true;
+    }
+    if (this.bodyMat) {
+      this.bodyMat.map = look.bodyMap ? this.bodyMap : null;
+      this.bodyMat.color.setHex(look.body);
+      this.bodyMat.needsUpdate = true;
+    }
+    this.inlays.forEach((m, i) => (m.visible = i < look.lines));
+    for (const c of this.caps) c.visible = look.caps;
+    if (this.capMat) {
+      this.capMat.color.setHex(look.cap);
+      this.capMat.roughness = k === "tournament" ? 0.22 : 0.3;
+      // chrome reads cool: less of the warm hall in it
+      this.capMat.envMapIntensity = k === "tournament" ? 0.55 : 1;
+    }
+    for (const l of this.lips) {
+      const ud = l.userData as { leather?: THREE.Material; gold?: THREE.Material };
+      if (!ud.leather) {
+        ud.leather = l.material as THREE.Material;
+        // the same cut as the leather, so the rim never crosses the pocket's mouth
+        const gm = this.goldLip.clone();
+        gm.clippingPlanes = ud.leather.clippingPlanes;
+        ud.gold = gm;
+      }
+      l.material = look.gold ? ud.gold! : ud.leather;
+    }
+    if (this.sightMat) {
+      this.sightMat.color.setHex(look.sight);
+      this.sightMat.iridescence = look.irid;
+      this.sightMat.metalness = look.gold ? 1 : 0;
+    }
   }
 
   setCloth(c: ClothColor) {
