@@ -65,6 +65,8 @@ export type HmStrings = {
     menu: string;
     full: string;
     exitFull: string;
+    turnTitle: string;
+    turnSub: string;
   };
   /** Two players on one device. */
   two: {
@@ -178,6 +180,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "Menu",
       full: "Full screen",
       exitFull: "Exit full screen",
+      turnTitle: "Turn your phone upright",
+      turnSub: "Hangman plays upright, with the gallows above the keyboard.",
     },
     two: {
       player: (n) => `Player ${n}`,
@@ -286,6 +290,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "Menú",
       full: "Pantalla completa",
       exitFull: "Salir de pantalla completa",
+      turnTitle: "Pon el móvil en vertical",
+      turnSub: "El ahorcado se juega en vertical, con la horca sobre el teclado.",
     },
     two: {
       player: (n) => `Jugador ${n}`,
@@ -394,6 +400,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "Menu",
       full: "Tela cheia",
       exitFull: "Sair da tela cheia",
+      turnTitle: "Vire o celular em pé",
+      turnSub: "A forca se joga em pé, com o desenho acima do teclado.",
     },
     two: {
       player: (n) => `Jogador ${n}`,
@@ -502,6 +510,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "Menü",
       full: "Tam ekran",
       exitFull: "Tam ekrandan çık",
+      turnTitle: "Telefonu dik çevir",
+      turnSub: "Adam asmaca dik oynanır, darağacı klavyenin üstünde.",
     },
     two: {
       player: (n) => `${n}. oyuncu`,
@@ -610,6 +620,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "Menu",
       full: "Plein écran",
       exitFull: "Quitter le plein écran",
+      turnTitle: "Mets ton téléphone à la verticale",
+      turnSub: "Le pendu se joue à la verticale, la potence au-dessus du clavier.",
     },
     two: {
       player: (n) => `Joueur ${n}`,
@@ -718,6 +730,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "Menü",
       full: "Vollbild",
       exitFull: "Vollbild beenden",
+      turnTitle: "Dreh dein Handy hochkant",
+      turnSub: "Galgenmännchen spielst du hochkant, mit dem Galgen über der Tastatur.",
     },
     two: {
       player: (n) => `Spieler ${n}`,
@@ -826,6 +840,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "Menu",
       full: "Schermo intero",
       exitFull: "Esci da schermo intero",
+      turnTitle: "Gira il telefono in verticale",
+      turnSub: "L'impiccato si gioca in verticale, con la forca sopra la tastiera.",
     },
     two: {
       player: (n) => `Giocatore ${n}`,
@@ -934,6 +950,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "Menu",
       full: "Pełny ekran",
       exitFull: "Zamknij pełny ekran",
+      turnTitle: "Obróć telefon pionowo",
+      turnSub: "W wisielca grasz pionowo, z szubienicą nad klawiaturą.",
     },
     two: {
       player: (n) => `Gracz ${n}`,
@@ -1042,6 +1060,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "Menu",
       full: "Volledig scherm",
       exitFull: "Volledig scherm sluiten",
+      turnTitle: "Draai je telefoon rechtop",
+      turnSub: "Galgje speel je rechtop, met de galg boven het toetsenbord.",
     },
     two: {
       player: (n) => `Speler ${n}`,
@@ -1150,6 +1170,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "Meny",
       full: "Helskärm",
       exitFull: "Avsluta helskärm",
+      turnTitle: "Vänd telefonen upprätt",
+      turnSub: "Hänga gubbe spelas upprätt, med galgen ovanför tangentbordet.",
     },
     two: {
       player: (n) => `Spelare ${n}`,
@@ -1258,6 +1280,8 @@ export const hmStrings: Record<Locale, HmStrings> = {
       menu: "メニュー",
       full: "全画面",
       exitFull: "全画面を終了",
+      turnTitle: "スマホを縦にしてください",
+      turnSub: "ハングマンは縦向きで遊びます。絞首台がキーボードの上に表示されます。",
     },
     two: {
       player: (n) => `プレイヤー${n}`,

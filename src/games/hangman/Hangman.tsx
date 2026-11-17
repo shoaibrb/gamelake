@@ -194,6 +194,27 @@ function useFull(): boolean {
   return full;
 }
 
+/**
+ * A touch screen held on its side (Shoaib, 18 Nov: sideways the keyboard and the gallows don't both fit): the game asks to turn it
+ * upright, like Pool. Computers with short wide windows keep the side-by-side layout.
+ */
+function useSideways(): { touch: boolean; sideways: boolean } {
+  const [st, setSt] = useState({ touch: false, sideways: false });
+  useEffect(() => {
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const land = window.matchMedia("(orientation: landscape) and (max-height: 540px)");
+    const on = () => setSt({ touch: coarse.matches, sideways: coarse.matches && land.matches });
+    on();
+    coarse.addEventListener("change", on);
+    land.addEventListener("change", on);
+    return () => {
+      coarse.removeEventListener("change", on);
+      land.removeEventListener("change", on);
+    };
+  }, []);
+  return st;
+}
+
 export function Hangman({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = hmStrings[locale];
@@ -234,6 +255,30 @@ export function Hangman({ locale }: { locale: Locale }) {
   const [muted, setMutedState] = useState(true);
   useAudioSync(setMutedState, () => {});
   const full = useFull();
+  const { touch, sideways } = useSideways();
+  // full screen is edge to edge (Shoaib, 18 Nov: "inside the navy container"): the shell stops scaling us (data-gl-whole)
+  // and the game takes exactly the stage's height, which is the whole screen
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [fullH, setFullH] = useState<number | null>(null);
+  useEffect(() => {
+    if (!full) {
+      setFullH(null);
+      return;
+    }
+    const measure = () => {
+      const stage = rootRef.current?.closest("[data-gl-stage]") as HTMLElement | null;
+      setFullH(Math.max(320, Math.floor(stage?.clientHeight ?? window.innerHeight)));
+    };
+    measure();
+    const raf = requestAnimationFrame(measure);
+    window.addEventListener("resize", measure);
+    window.visualViewport?.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measure);
+      window.visualViewport?.removeEventListener("resize", measure);
+    };
+  }, [full]);
   const stage = useRef<HTMLDivElement>(null);
   const slots = useRef<(HTMLSpanElement | null)[]>([]);
   const particles = useRef<ParticlesHandle>(null);
@@ -859,7 +904,14 @@ export function Hangman({ locale }: { locale: Locale }) {
     setMuted(!muted);
     setMutedState(!muted);
   };
-  const toggleFull = () => window.dispatchEvent(new Event(full ? "gl-want-exit" : "gl-want-full"));
+  const toggleFull = () => {
+    window.dispatchEvent(new Event(full ? "gl-want-exit" : "gl-want-full"));
+    // phones play upright: full screen also locks the screen that way where the browser allows it (Android; iOS ignores it)
+    if (!full && touch) {
+      const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
+      void o?.lock?.("portrait").catch(() => {});
+    }
+  };
 
   /** The themed end card (GameShell still supplies XP, rewards, share, See the board and the sponsor line). */
   const skin = (p: EndParts) => {
@@ -1307,7 +1359,7 @@ export function Hangman({ locale }: { locale: Locale }) {
         ) : undefined
       }
     >
-      <div className={s.root} data-phase={phase}>
+      <div ref={rootRef} className={s.root} data-phase={phase} data-gl-whole={full || undefined} style={full && fullH ? { height: fullH } : undefined}>
         {bar}
         <div className={s.body}>
           <div className={s.sceneBox}>
@@ -1337,6 +1389,17 @@ export function Hangman({ locale }: { locale: Locale }) {
           </div>
           {phase === "menu" ? menu : panel}
         </div>
+        {sideways && (
+          <div className={s.turn} role="dialog" aria-label={u.turnTitle}>
+            <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" className={s.turnIcon}>
+              <rect x="20" y="8" width="24" height="44" rx="5" fill="none" stroke="currentColor" strokeWidth="3" />
+              <circle cx="32" cy="46" r="2" fill="currentColor" />
+              <path d="M8 34a24 24 0 0 1 10-20 M8 34l-3-6 M8 34l6-2" fill="none" stroke="var(--hm-amber)" strokeWidth="3" strokeLinecap="round" />
+            </svg>
+            <b>{u.turnTitle}</b>
+            <span>{u.turnSub}</span>
+          </div>
+        )}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

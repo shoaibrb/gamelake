@@ -50,7 +50,7 @@ Playing: scene left, panel right (category, parchment tiles, "Not in it", one Hi
 me, the keyboard); narrow frames stack with the knots in the scene's corner. The mode pill goes back to the menu. End card: "You saved him" /
 "Out of rope", the word with its meaning (`meanings/<locale>.json`, ~300 theme words per language, written for GameLake; everyday
 words show their category instead), Next word, Change difficulty. Fonts Rye + Lilita One self-hosted (`/fonts/hangman.css`).
-Cover `hangman` in covers.js is the gallows scene. Test: `/home/claude/tests/hm/play.py` (desktop + phone, a loss, a win with the hint,
+Cover `hangman` in covers.js is the gallows scene. Full screen is edge to edge like Gomoku (18 Nov, Shoaib): `data-gl-whole`, the root takes the stage's height, the shell's bar and the navy frame go away, so the game's own exit is the only one; a touch screen on its side gets "Turn your phone upright" (`useSideways`, `.turn`, like Pool) and full screen locks portrait where allowed; the menu scrolls in full screen instead of squashing the scene. Test: `/home/claude/tests/hm/play.py` (desktop + phone, a loss, a win with the hint,
 Daily, 2 players; checks fast typing loses no letters).
 
 ## Gomoku (五目並べ, 17 Nov 2026)
