@@ -223,7 +223,8 @@ clean code. Every chat follows this before anything reaches `main`:
    Only branches named `preview-*` get a Cloudflare preview build; push one only for something Shoaib has to see on his phone.
    Previews have no online tables (TABLE/LOBBY are bound for production only), so online-only games can't be played there.
    Never push to `main` the very commit a `preview-*` branch already built: Cloudflare Pages may skip the production deploy
-   (19 Nov 2026, Escape Room Case 4 sat undeployed). Release with a new commit on top instead.
+   (19 Nov 2026, Escape Room Case 4 sat undeployed twice: the second time the same commit went to `main` and another branch at
+   once). Release with a new commit pushed to `main` only, then to your branch afterwards if at all.
 3. **`node scripts/release-check.mjs` must say READY** (types for site + tables Worker, lint errors, secrets, eval, SQL built from
    request values, raw HTML, AI/Claude footprint, content rules, trademarks, privacy-page upkeep, production dependency advisories,
    commit identity, production build). Read every WARN: fix it or say why in the commit message. `--quick` skips the build while working.
