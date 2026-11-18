@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "Pour trouver un mot de 5 lettres en 3 essais, servez-vous de votre deuxième essai pour **départager les mots qui restent**, pas seulement pour respecter les indices. Quand plusieurs réponses ne diffèrent que d'une lettre, comme COMME, SOMME, POMME et GOMME, consacrez un essai à un mot qui teste ces lettres ensemble. Et lisez attentivement les lettres doublées : une lettre qui s'allume une fois et reste foncée une fois n'est dans le mot qu'une seule fois. Testée sur les 514 réponses françaises de Mot mystère, cette méthode résout **environ 88 % des parties en 3 essais** et n'en demande jamais plus de 4.",
+    "Pour trouver un mot de 5 lettres en 3 essais, servez-vous de votre deuxième essai pour **départager les mots qui restent**, pas seulement pour respecter les indices. Quand plusieurs réponses ne diffèrent que d'une lettre, comme COMME, SOMME, POMME et GOMME, consacrez un essai à un mot qui teste ces lettres ensemble. Et lisez attentivement les lettres doublées : une lettre qui s'allume une fois et reste grise une fois n'est dans le mot qu'une seule fois. Testée sur les 514 réponses françaises de Mot mystère, cette méthode résout **environ 88 % des parties en 3 essais** et n'en demande jamais plus de 4.",
   sections: [
     {
       heading: "Pourquoi tout se joue entre le 2e et le 4e essai",
@@ -79,12 +79,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "GENRE",
             guesses: ["TAIRE", "VERRE", "GENRE"],
             blank: 3,
           },
-          alt: "Trois essais face à la réponse GENRE. TAIRE : R et E orange, le reste foncé. VERRE : V foncé, E orange, premier R foncé, deuxième R orange, dernier E orange. GENRE : tout orange.",
+          alt: "Trois essais face à la réponse GENRE. TAIRE : R et E verts, le reste gris. VERRE : V gris, E vert, premier R gris, deuxième R vert, dernier E vert. GENRE : tout vert.",
           caption:
             "TAIRE laisse 13 mots finissant par RE. VERRE teste le R deux fois et le E deux fois : le mot a deux E et un seul R. Il ne reste que GENRE, HEURE et DEGRE.",
         },
@@ -119,14 +119,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "POMME",
             guesses: ["TAIRE", "HOMME", "COUPS", "POMME"],
             blank: 2,
           },
-          alt: "Quatre essais face à la réponse POMME. TAIRE : seul le E final est orange. HOMME : O, M, M et E orange, H foncé. COUPS : O orange, P turquoise, C, U et S foncés. POMME : tout orange.",
+          alt: "Quatre essais face à la réponse POMME. TAIRE : seul le E final est vert. HOMME : O, M, M et E verts, H gris. COUPS : O vert, P ocre, C, U et S gris. POMME : tout vert.",
           caption:
-            "HOMME laisse COMME, SOMME, POMME et GOMME. Les essayer à tour de rôle pourrait mener jusqu'au 6e essai. COUPS ne peut pas être la réponse, mais il teste C, P et S d'un coup, et le P turquoise tranche.",
+            "HOMME laisse COMME, SOMME, POMME et GOMME. Les essayer à tour de rôle pourrait mener jusqu'au 6e essai. COUPS ne peut pas être la réponse, mais il teste C, P et S d'un coup, et le P ocre tranche.",
         },
       ],
     },
@@ -140,8 +140,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Tous les exemplaires s'allument** (orange ou turquoise) : le mot en contient **au moins** autant. Dans la partie GENRE ci-dessus, les deux E se sont allumés : il y en a au moins deux.",
-            "**Un exemplaire s'allume et un autre reste foncé** : le mot en contient **exactement** autant. Un R était orange et l'autre foncé : GENRE contient exactement un R.",
+            "**Tous les exemplaires s'allument** (vert ou ocre) : le mot en contient **au moins** autant. Dans la partie GENRE ci-dessus, les deux E se sont allumés : il y en a au moins deux.",
+            "**Un exemplaire s'allume et un autre reste gris** : le mot en contient **exactement** autant. Un R était vert et l'autre gris : GENRE contient exactement un R.",
           ],
         },
         {
@@ -150,7 +150,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Pensez à une lettre doublée quand vos indices n'ont plus de sens : vous avez placé trois ou quatre lettres, le reste de l'alphabet est presque tout foncé, et aucun mot ne semble convenir. Essayez de doubler une lettre que vous avez déjà, surtout E, R, L ou S.",
+          text: "Pensez à une lettre doublée quand vos indices n'ont plus de sens : vous avez placé trois ou quatre lettres, le reste de l'alphabet est presque tout gris, et aucun mot ne semble convenir. Essayez de doubler une lettre que vous avez déjà, surtout E, R, L ou S.",
         },
       ],
     },
@@ -159,14 +159,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En mode **Difficile** sur GameLake, chaque lettre orange doit rester à sa place et chaque lettre turquoise doit être réutilisée. Les lettres foncées ne sont pas interdites, mais les utiliser gâche de la place. Cela supprime l'essai départageur dès que vous avez trouvé quelques lettres : c'est pourquoi la pire partie du solveur en Difficile monte à 5 essais (pour SALLE, SABLE ou VIGNE, par exemple) au lieu de 4.",
+          text: "En mode **Difficile** sur GameLake, chaque lettre verte doit rester à sa place et chaque lettre ocre doit être réutilisée. Les lettres grises ne sont pas interdites, mais les utiliser gâche de la place. Cela supprime l'essai départageur dès que vous avez trouvé quelques lettres : c'est pourquoi la pire partie du solveur en Difficile monte à 5 essais (pour SALLE, SABLE ou VIGNE, par exemple) au lieu de 4.",
         },
         {
           type: "ul",
           items: [
             "**Remplissez le 2e essai de lettres nouvelles.** Vous devez réutiliser ce que le 1er a trouvé, mais remplissez toutes les autres places de lettres nouvelles et fréquentes. Chaque essai suivant a moins de places libres.",
             "**Utilisez les places libres.** Si seules trois places sont fixées, mettez dans les deux autres des lettres qui départagent les mots restants, pas des lettres déjà éliminées.",
-            "**Déplacez les lettres turquoise.** Le mode Difficile vérifie seulement qu'une lettre turquoise est utilisée. Mettez-la à une nouvelle place à chaque fois, sinon vous n'apprenez rien de neuf.",
+            "**Déplacez les lettres ocre.** Le mode Difficile vérifie seulement qu'une lettre ocre est utilisée. Mettez-la à une nouvelle place à chaque fois, sinon vous n'apprenez rien de neuf.",
             "**Devancez les familles.** Une fois _OMME ou _ALLE verrouillé, le mode Difficile vous oblige à essayer les mots un par un. Mettre des lettres de famille fréquentes comme S, P, C, B, D ou L dans vos deux premiers essais rend ce piège moins probable.",
           ],
         },
@@ -181,7 +181,7 @@ const article: TranslatedArticle = {
             "Ouvrez avec un mot fort de cinq lettres fréquentes, comme TAIRE, TARIE ou CARTE.",
             "Comptez ce qui reste. Si beaucoup de mots conviennent, proposez cinq lettres nouvelles ou un mot départageur. Si quelques-uns conviennent, proposez-en un.",
             "Avant le 3e essai, cherchez une famille. S'il reste plus de mots que d'essais, jouez un mot qui teste leurs différences.",
-            "Vérifiez les doubles : un exemplaire allumé plus un exemplaire foncé, c'est exactement un.",
+            "Vérifiez les doubles : un exemplaire allumé plus un exemplaire gris, c'est exactement un.",
             "En Facile, privilégiez les mots de tous les jours : la réponse vient toujours du tiers le plus courant de la liste. En Moyen, en Difficile et pour le mot du jour, n'importe laquelle des 514 réponses peut sortir.",
           ],
         },
@@ -207,8 +207,8 @@ const article: TranslatedArticle = {
       "S'il reste beaucoup de mots possibles, cinq lettres nouvelles ou un mot départageur en disent en général plus. S'il n'en reste que quelques-uns qui diffèrent à plusieurs endroits, proposez-en un.",
     ],
     [
-      "Que signifie une lettre colorée une fois et foncée une autre fois ?",
-      "Le mot contient exactement autant d'exemplaires qu'il y en a d'allumés. Si un E est turquoise et un autre foncé, le mot a exactement un E.",
+      "Que signifie une lettre colorée une fois et grise une autre fois ?",
+      "Le mot contient exactement autant d'exemplaires qu'il y en a d'allumés. Si un E est ocre et un autre gris, le mot a exactement un E.",
     ],
     [
       "Quels sont les mots de 5 lettres les plus difficiles à trouver ?",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Le mode Difficile est-il plus dur ?",
-      "Oui. Vous devez garder les lettres orange à leur place et réutiliser les lettres turquoise : impossible de consacrer un essai à tester de nouvelles lettres une fois que vous en avez trouvé quelques-unes. Notre solveur de test n'a jamais eu besoin de plus de 4 essais normalement, mais jusqu'à 5 en mode Difficile.",
+      "Oui. Vous devez garder les lettres vertes à leur place et réutiliser les lettres ocre : impossible de consacrer un essai à tester de nouvelles lettres une fois que vous en avez trouvé quelques-unes. Notre solveur de test n'a jamais eu besoin de plus de 4 essais normalement, mais jusqu'à 5 en mode Difficile.",
     ],
     [
       "Combien de réponses ont des lettres doublées ?",

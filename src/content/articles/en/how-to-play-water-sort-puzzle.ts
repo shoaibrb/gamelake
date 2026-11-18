@@ -42,7 +42,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Goal:** sort the water so each jar is full of one colour (or empty). A finished jar gets a lily cork.",
+            "**Goal:** sort the water so each jar is full of one colour (or empty). A finished jar gets a gold stopper.",
             "**Pouring:** tap the jar to pour from, then the jar to pour into.",
             "**Matching:** water lands only on the **same colour**, or in an **empty jar**. A full jar takes nothing.",
             "**Capacity:** every jar holds **4 layers**.",

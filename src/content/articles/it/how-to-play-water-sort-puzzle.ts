@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Obiettivo:** ordina l'acqua in modo che ogni provetta sia piena di un solo colore (o vuota). Una provetta completata riceve un tappo a forma di ninfea.",
+            "**Obiettivo:** ordina l'acqua in modo che ogni provetta sia piena di un solo colore (o vuota). Una provetta completata riceve un tappo dorato.",
             "**Travaso:** tocca la provetta da cui versare, poi quella in cui versare.",
             "**Colori uguali:** l'acqua si posa solo sullo **stesso colore** oppure in una **provetta vuota**. Una provetta piena non accetta niente.",
             "**Capacita:** ogni provetta contiene **4 strati**.",

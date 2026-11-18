@@ -96,21 +96,21 @@ const en: GuideSet = {
         "Play Word Guess free online: find the hidden 5-letter word in 6 tries, with colour clues after every guess. A new Daily word every day, plus unlimited practice games from Easy to Hard.",
       howTo: [
         "Type any real 5-letter word with the on-screen keyboard (or your computer keyboard) and press Enter.",
-        "Each tile turns a colour: orange means the letter is in the right spot, teal (with a small dot) means it is in the word but in another spot, and dark means it is not in the word at all.",
+        "Each tile turns a colour: green means the letter is in the right spot, gold (with a small dot) means it is in the word but in another spot, and grey means it is not in the word at all.",
         "Use those clues for your next guess. You have 6 tries to find the word.",
         "Double letters count separately: if the word has one E and you guess two, only one E lights up.",
         "The Daily word is the same for everyone and changes every day. Easy, Medium and Hard are practice games you can replay as often as you like. Hard makes you reuse every clue you've found.",
       ],
       tips: [
         "Start with a word that has five different common letters, such as STARE, CRANE or SLATE.",
-        "On your second guess, try five new letters instead of reusing the ones that turned dark.",
+        "On your second guess, try five new letters instead of reusing the ones that turned grey.",
         "Remember that letters can repeat. If you're stuck, a word like SHEEP or APPLE might be the answer.",
         "Stuck? Tap Teach me (Easy and Medium) and Hops explains what you know and suggests a word that fits every clue.",
       ],
       faq: [
         ["Is Word Guess free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
         ["When does the Daily word change?", "At midnight, your local time. Everyone playing in the same language gets the same Daily word, so you can compare results with friends using the Share button."],
-        ["What do the colours mean?", "Orange: right letter, right spot. Teal with a dot: the letter is in the word but somewhere else. Dark: the letter is not in the word."],
+        ["What do the colours mean?", "Green: right letter, right spot. Gold with a dot: the letter is in the word but somewhere else. Grey: the letter is not in the word."],
         ["What is the best first word?", "A word with five different common letters, like STARE, CRANE or SLATE, tells you the most. Avoid repeating a letter on your first guess."],
         ["Can I play more than one word a day?", "Yes. The Daily word is once a day, but Easy, Medium and Hard give you a fresh practice word whenever you like."],
       ],
@@ -889,7 +889,7 @@ const en: GuideSet = {
       howTo: [
         "Tap a jar to pick it up, then tap another jar to pour into it.",
         "Water only pours onto the same colour or into an empty jar. All the layers of the top colour pour together, as many as fit.",
-        "Each jar holds 4 layers. A jar full of one colour gets a lily cork and is done.",
+        "Each jar holds 4 layers. A jar full of one colour gets a gold stopper and is done.",
         "Sort every colour into its own jar to win. Fewer pours earn more stars: match Hops' best line (par) for three.",
         "Easy has 4 to 5 colours, Medium 7 to 8 and Hard 10 to 12. Undo a few pours, or on Easy and Medium add one extra empty jar per level. The Daily is the same puzzle for everyone.",
       ],

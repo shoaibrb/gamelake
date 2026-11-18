@@ -133,6 +133,8 @@ export const ART: Record<string, Prim[]> = {
   tans: [{ d: "M14 80L50 44L86 80Z", w: 1.5 }, { d: "M50 44L68 26L86 44L68 62Z", w: 1.4, o: 0.8 }, { d: "M14 80L14 44L32 62Z", w: 1.3, o: 0.7 }],
   // a round fruit with a stem and a leaf (Fruit Merge)
   fruit: [{ d: cir(50, 58, 28), w: 1.6 }, { d: "M50 30Q52 20 60 16", w: 1.5 }, { d: "M56 22Q68 12 78 20Q66 30 56 22Z", w: 1.3, o: 0.8 }],
+  /* the atelier's gold arch behind the shelves (Water Sort) */
+  arch: [{ d: "M8 100V42A42 42 0 0 1 92 42V100", w: 0.7 }],
   rings: [{ d: ell(50, 50, 46, 17), w: 1.2 }, { d: ell(50, 50, 31, 11.5), w: 1.2, o: 0.8 }, { d: ell(50, 50, 16, 6), w: 1.2, o: 0.6 }],
   reeds: [
     { d: "M28 102C29 78 27 54 22 26M40 102C40 80 43 60 50 36M52 102C51 86 48 70 41 56M64 102C65 88 69 74 78 60M72 102C72 92 74 84 80 76", w: 1.6 },
@@ -1020,19 +1022,19 @@ export const SCENES: Record<string, Scene> = {
       ["piece", 98, 4, 70, 40, 0.04],
     ],
   },
+  /* Perfume Atelier: a blush atelier lit from above, a gold arch and soft light at the edges */
   watersort: {
-    c: ["#152043", "#111a33", "#0d1428"],
+    c: ["#fbf3ef", "#f3e1dc", "#e8cfcb"],
+    ink: "#c9a46a",
+    a: 0.35,
     blobs: [
-      [20, 8, 320, "rgba(42, 58, 116, 0.55)"],
-      [82, 30, 300, "rgba(28, 53, 97, 0.6)"],
-      [6, 22, 46, "rgba(255, 196, 120, 0.2)"],
-      [94, 16, 38, "rgba(255, 150, 190, 0.17)"],
-      [92, 62, 52, "rgba(110, 220, 210, 0.15)"],
-      [8, 70, 40, "rgba(255, 150, 190, 0.15)"],
-      [60, 4, 30, "rgba(255, 196, 120, 0.16)"],
+      [50, -6, 360, "rgba(255, 255, 255, 0.7)"],
+      [8, 90, 240, "rgba(232, 149, 173, 0.16)"],
+      [94, 14, 200, "rgba(201, 164, 106, 0.14)"],
     ],
-    strip: ["#0a1022", 34],
+    marks: [["arch", 50, 52, 300, 0]],
   },
+
   crossword: {
     c: ["#1f2a44", "#151d31", "#0f1524"],
     marks: [

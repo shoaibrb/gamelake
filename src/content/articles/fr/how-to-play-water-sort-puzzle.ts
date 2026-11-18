@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**But :** trier l'eau pour que chaque bocal soit plein d'une seule couleur (ou vide). Un bocal terminé reçoit un bouchon nénuphar.",
+            "**But :** trier l'eau pour que chaque bocal soit plein d'une seule couleur (ou vide). Un bocal terminé reçoit un bouchon doré.",
             "**Verser :** touchez le bocal d'où verser, puis celui où verser.",
             "**Assortir :** l'eau ne se pose que sur **la même couleur**, ou dans un **bocal vide**. Un bocal plein ne prend rien.",
             "**Contenance :** chaque bocal contient **4 couches**.",

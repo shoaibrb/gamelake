@@ -1,0 +1,633 @@
+/* The cozy-look games' frame (see Cozy.tsx). Each game sets the --cz-* variables on its own look class. */
+/* zero specificity: each game's own `.look` sets the colours, whatever order the files load in */
+:where(.look) {
+  --cz-ink: #2d2a26;
+  --cz-sub: #7a6a58;
+  --cz-card: rgba(255, 255, 255, 0.78);
+  --cz-line: rgba(45, 42, 38, 0.14);
+  --cz-tool: rgba(255, 255, 255, 0.85);
+  --cz-btn: #2d2a26;
+  --cz-btn-ink: #fffaf2;
+  --cz-btn-shadow: 0 6px 0 rgba(45, 42, 38, 0.22);
+  --cz-on: #2d2a26;
+  --cz-on-ink: #fffaf2;
+  --cz-accent: #8b6d4c;
+  --cz-title: var(--font-display);
+  --cz-num: var(--font-display);
+  --cz-full-bg: #f3eadb;
+  --cz-end: linear-gradient(180deg, #fffcf6, #f6eddf);
+  --cz-end-shadow: 0 24px 60px rgba(60, 40, 20, 0.28);
+}
+
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: clamp(560px, calc(100svh - 190px), 900px);
+  box-sizing: border-box;
+  padding: 10px clamp(8px, 2vw, 18px) 10px;
+  gap: 8px;
+  color: var(--cz-ink);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+:global(html.gl-full) .root {
+  height: var(--gl-avail-h, 100dvh);
+  padding-top: calc(env(safe-area-inset-top) + 10px);
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  padding-left: max(10px, env(safe-area-inset-left));
+  padding-right: max(10px, env(safe-area-inset-right));
+}
+/* full screen is edge to edge: the frame's own bar and Hops' line go away (the game's bar holds sound, music, Hops and exit), the
+   full-screen frame loses its navy padding and the stage its rounded corners */
+:global(html.gl-full) .look > :first-child,
+:global(html.gl-full) .look [data-hop-row] {
+  display: none;
+}
+:global(html.gl-full) :global([data-player]):has(.look) {
+  padding: 0;
+  background: var(--cz-full-bg);
+}
+/* .look.look: one class more than the shell's own `html.gl-full .root`, which loads after this file */
+:global(html.gl-full) .look.look {
+  height: 100%;
+  max-height: none;
+  gap: 0;
+}
+:global(html.gl-full) .look.look :global([data-gl-stage]) {
+  flex: 1 1 auto;
+  border-radius: 0;
+}
+
+/* ---------- the bar ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  flex: 0 0 auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.05;
+}
+.title {
+  font-family: var(--cz-title);
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mode {
+  font-size: 12px;
+  color: var(--cz-sub);
+  white-space: nowrap;
+}
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  min-width: 0;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--cz-card);
+  box-shadow: inset 0 0 0 1px var(--cz-line);
+  line-height: 1.05;
+}
+.stat b {
+  font-family: var(--cz-num);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.stat b small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cz-sub);
+}
+.stat span {
+  font-size: 10px;
+  color: var(--cz-sub);
+  white-space: nowrap;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+.stats + .tools {
+  margin-left: 6px;
+}
+.tool {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cz-tool);
+  color: var(--cz-ink);
+  box-shadow: inset 0 0 0 1px var(--cz-line);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tool:focus-visible,
+.go:focus-visible,
+.ghost:focus-visible,
+.card:focus-visible,
+.diff:focus-visible {
+  outline: 3px solid var(--cz-accent);
+  outline-offset: 2px;
+}
+.hop {
+  flex: 0 0 auto;
+}
+/* Hops sits at the right end of the bar, so his line opens leftwards and stays inside the frame */
+.hop > p[role="status"] {
+  left: auto;
+  right: -40px;
+}
+.hop > p[role="status"]::before {
+  left: auto;
+  right: 56px;
+}
+
+/* ---------- the play area ---------- */
+.body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dock {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.btnRow {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cz-card);
+  color: var(--cz-ink);
+  box-shadow: inset 0 0 0 1px var(--cz-line);
+  font: 700 14px var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btnBadge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--cz-btn);
+  color: var(--cz-btn-ink);
+  font-size: 12px;
+}
+
+/* ---------- the start card ---------- */
+.start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 4px 4px;
+  animation: rise 0.3s ease-out both;
+}
+.startHead {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kicker {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cz-accent);
+  font-weight: 700;
+}
+.startTitle {
+  margin: 0;
+  font-family: var(--cz-title);
+  font-size: clamp(40px, 11vw, 64px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+.blurb {
+  margin: 4px 0 0;
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--cz-sub);
+}
+.hero {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  pointer-events: none;
+}
+.startPick {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cz-sub);
+}
+.diffs {
+  display: flex;
+  gap: 8px;
+}
+.diff {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 46px;
+  padding: 8px 6px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cz-card);
+  color: var(--cz-ink);
+  box-shadow: inset 0 0 0 1px var(--cz-line);
+  cursor: pointer;
+}
+.diff b {
+  font-size: 14px;
+}
+.diff small {
+  font-size: 11px;
+  color: var(--cz-sub);
+  text-align: center;
+}
+.diff[data-on] {
+  background: var(--cz-on);
+  color: var(--cz-on-ink);
+  box-shadow: none;
+}
+.diff[data-on] small {
+  color: inherit;
+  opacity: 0.8;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--cz-card);
+  color: var(--cz-ink);
+  box-shadow: inset 0 0 0 1px var(--cz-line);
+  text-align: left;
+  cursor: pointer;
+}
+.cardIcon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--cz-card-a, var(--cz-btn));
+  color: var(--cz-btn-ink);
+}
+.cardIcon[data-k="race"] {
+  background: var(--cz-card-b, var(--cz-accent));
+}
+.cardText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.cardText b {
+  font-size: 15px;
+}
+.cardText small {
+  font-size: 12px;
+  color: var(--cz-sub);
+}
+.cardBadge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cz-accent);
+  white-space: nowrap;
+}
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--cz-go-radius, 26px);
+  background: var(--cz-btn);
+  color: var(--cz-btn-ink);
+  box-shadow: var(--cz-btn-shadow);
+  font: 700 16px var(--font-sans);
+  cursor: pointer;
+}
+/* wide frames: the name and art on the left, the choices on the right */
+@container (min-width: 760px) {
+  .start {
+    grid-template-columns: 1fr minmax(320px, 400px);
+    grid-template-rows: 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 20px 40px;
+  }
+  .startPick {
+    justify-content: center;
+  }
+}
+.root {
+  container-type: inline-size;
+}
+
+/* ---------- the end card ---------- */
+.endCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  width: min(100%, 400px);
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 26px 22px 18px;
+  border-radius: 26px;
+  background: var(--cz-end);
+  box-shadow: var(--cz-end-shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  color: var(--cz-ink);
+  text-align: center;
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+.stamp {
+  display: flex;
+  justify-content: center;
+}
+.stars {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.stars svg {
+  width: 30px;
+  height: 30px;
+  fill: var(--cz-star-off, rgba(0, 0, 0, 0.12));
+}
+.stars svg:nth-child(2) {
+  width: 38px;
+  height: 38px;
+  margin-top: -6px;
+}
+.stars svg[data-on] {
+  fill: var(--cz-star, #c9a46a);
+  animation: pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.stars svg:nth-child(2)[data-on] {
+  animation-delay: 0.12s;
+}
+.stars svg:nth-child(3)[data-on] {
+  animation-delay: 0.24s;
+}
+.endTitle {
+  margin: 0;
+  font-family: var(--cz-title);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.02;
+}
+.endBody {
+  margin: 0;
+  font-size: 14px;
+  color: var(--cz-sub);
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 2px 0 0;
+}
+.cells > div {
+  padding: 10px 6px;
+  border-radius: 14px;
+  background: var(--cz-card);
+  box-shadow: inset 0 0 0 1px var(--cz-line);
+}
+.cells dd {
+  margin: 0;
+  font-family: var(--cz-num);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+.cells dt {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--cz-sub);
+}
+/* the shell's pills and links are drawn for a dark card: recolour them for the game's paper */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.badges span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cz-card);
+  color: var(--cz-accent) !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+.goal {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cz-sub);
+}
+.endRow {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+.ghost {
+  flex: 1 1 0;
+  min-height: 46px;
+  border: 0;
+  border-radius: var(--cz-go-radius, 23px);
+  background: var(--cz-card);
+  color: var(--cz-ink);
+  box-shadow: inset 0 0 0 1px var(--cz-line);
+  font: 700 14px var(--font-sans);
+  cursor: pointer;
+}
+.share {
+  flex: 0 0 auto;
+  display: flex;
+}
+.share button {
+  background: var(--cz-card) !important;
+  color: var(--cz-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--cz-line) !important;
+}
+.foot {
+  width: 100%;
+  font-size: 12px;
+}
+.foot * {
+  color: var(--cz-sub) !important;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* narrow frames: the numbers drop to their own row under the title and buttons */
+@media (max-width: 560px) {
+  .bar {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  /* basis 0: the title shrinks (ellipsis) instead of pushing the tools onto a row of their own */
+  .brand {
+    flex: 1 1 0;
+  }
+  .stats {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+  .stats + .tools {
+    margin-left: auto;
+  }
+}
+@media (max-width: 420px) {
+  .root {
+    gap: 6px;
+    padding: 8px 6px;
+  }
+  .title {
+    font-size: 18px;
+  }
+  .tool {
+    width: 36px;
+    height: 36px;
+  }
+  .stat {
+    min-width: 0;
+    padding: 3px 7px;
+  }
+  .stat b {
+    font-size: 15px;
+  }
+  .stat span {
+    display: none;
+  }
+  .tools {
+    gap: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .wide {
+    display: none;
+  }
+}
+/* a narrow frame inside the page (phones with the page's padding round it): keep the tools on the title's row */
+@container (max-width: 340px) {
+  .wide {
+    display: none;
+  }
+  .tool {
+    width: 34px;
+    height: 34px;
+  }
+  .titles {
+    min-width: 0;
+    flex: 1;
+  }
+  .title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start,
+  .stars svg[data-on] {
+    animation: none;
+  }
+}

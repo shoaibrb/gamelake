@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Objetivo:** ordena el agua para que cada frasco esté lleno de un solo color (o vacío). Un frasco terminado recibe un tapón de nenúfar.",
+            "**Objetivo:** ordena el agua para que cada frasco esté lleno de un solo color (o vacío). Un frasco terminado recibe un tapón dorado.",
             "**Verter:** toca el frasco del que quieres verter y luego el frasco en el que quieres verter.",
             "**Colores iguales:** el agua solo cae sobre el **mismo color** o en un **frasco vacío**. En un frasco lleno no cabe nada.",
             "**Capacidad:** cada frasco tiene **4 capas**.",

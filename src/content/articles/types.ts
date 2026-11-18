@@ -197,6 +197,8 @@ export type WordGuessDiagram = {
   guesses: string[];
   /** Empty rows to draw under the guesses (default 0). */
   blank?: number;
+  /** Word Guess's Letterpress Café look (sage / ochre / greige on cream); Word Quad's articles keep the old colours. */
+  cafe?: boolean;
 };
 
 /**

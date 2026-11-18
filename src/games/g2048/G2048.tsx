@@ -1,17 +1,17 @@
 "use client";
 
 import { UndoIcon } from "../shared/UndoIcon";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
-import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { peekPlayLink } from "../shared/playLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import sh from "../shared/shell.module.css";
 import { canMove, maxTile, move, settle, start, type Dir, type State } from "./engine";
 import { g2048Strings } from "./strings";
 import { teach, type Lesson2048 } from "./teach";
@@ -44,6 +44,8 @@ function replay(seed: number, moves: string): State {
   return st;
 }
 const SAVE = "gl-2048-save";
+/** The start card's last "How hard" pick. */
+const PICK = "gl-2048-pick";
 
 type Save = { mode: Mode; day: string | null; state: State; prev: State | null; reached: boolean };
 
@@ -85,7 +87,11 @@ export function G2048({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [dailyDone, setDailyDone] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
-  const size = useTableSize(wrap, !!state);
+  // the game's own frame (approved mockups, 18 Nov 2026): start card first, then the board under its own bar
+  const [phase, setPhase] = useState<"menu" | "play">("menu");
+  const [pick, setPick] = useState<"easy" | "medium" | "hard">("medium");
+  const ctl = useCozy();
+  const size = useBoxSize(wrap, phase === "play" && !!state);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const busy = useRef(false);
@@ -136,6 +142,21 @@ export function G2048({ locale }: { locale: Locale }) {
   );
   const beginRef = useRef(begin);
   beginRef.current = begin;
+  const endSkin = useMemo(
+    () => cozyEnd({ kicker: mode === "daily" ? c.dailyTitle(dailyNumber()) : mode === "race" ? o.race : c[mode] }),
+    [mode, c, o.race],
+  );
+  /** Start (or carry on) from the start card: the saved board of the same mode is picked up again. */
+  const play = (m: Mode) => {
+    unlock();
+    setPhase("play");
+    if (m !== mode || !state || over || m === "race" || (m === "daily" && day.current !== todayKey())) begin(m);
+  };
+  const toMenu = () => {
+    if (mode === "race") table.leave();
+    setLesson(null);
+    setPhase("menu");
+  };
 
   // ---- race: same seed for both, the table replays every swipe and keeps the score -------------
   const table = useTable({
@@ -207,6 +228,9 @@ export function G2048({ locale }: { locale: Locale }) {
     const sv = store<Save>(SAVE);
     const deep = takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
+    const saved = store<"easy" | "medium" | "hard">(PICK);
+    if (saved === "easy" || saved === "medium" || saved === "hard") setPick(saved);
+    if (code || deep) setPhase("play");
     if (code) {
       begin("race");
       void table.join(code.toUpperCase());
@@ -339,11 +363,13 @@ export function G2048({ locale }: { locale: Locale }) {
     [state, over, end, best, mode, reached, record, gameOver, say, t, c, locale, begin, race, raceLive, table, o],
   );
 
-  // keyboard
+  // keyboard (not on the start card)
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
   useEffect(() => {
     const keys: Record<string, Dir> = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right", z: "up", q: "left" };
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.tagName === "INPUT") return;
+      if ((e.target as HTMLElement)?.tagName === "INPUT" || phaseRef.current !== "play") return;
       const d = keys[e.key] ?? keys[e.key.toLowerCase()];
       if (d) {
         e.preventDefault();
@@ -407,62 +433,52 @@ export function G2048({ locale }: { locale: Locale }) {
     sfx.flag();
   };
 
+  // a link from Together (`?play=…`) skips the start card and opens the Challenge (race) step
+  useEffect(() => {
+    if (phase !== "menu" || !table.available || embedded) return;
+    if (peekPlayLink()) play("race");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
   if (!state) return <div style={{ minHeight: 520 }} />;
 
-  const W = Math.max(260, size.w);
-  const phone = W < 520;
-  const boardPx = Math.floor(Math.min(W - 8, Math.max(260, size.avail - (phone ? 400 : 300)), 520));
+  const boardPx = Math.floor(Math.max(200, Math.min(size.w, size.h, 560)));
   const gap = Math.round(boardPx * (state.n === 5 ? 0.022 : 0.028));
   const cell = (boardPx - gap * (state.n + 1)) / state.n;
-  const modes = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    { id: "daily", label: c.daily, daily: true, done: dailyDone },
-    ...onlineMode(table, embedded, "race", o.race),
-  ];
+  const raceOk = onlineMode(table, embedded, "race", o.race).length > 0;
+  const modeLabel = mode === "daily" ? c.dailyTitle(dailyNumber()) : mode === "race" ? o.race : c[mode];
   const topScore = Math.max(1, ...(view?.race?.scores ?? []).map((x) => x ?? 0));
   const hideBoard = race && (counting || table.phase !== "live");
+  const z = COZY[locale];
+  const choose = (m: "easy" | "medium" | "hard") => {
+    setPick(m);
+    store(PICK, m);
+    sfx.tap();
+  };
 
   return (
     <GameShell
       locale={locale}
       scene="2048"
-      modes={modes}
+      modes={[{ id: mode, label: modeLabel }]}
       mode={mode}
-      onMode={(m) => {
-        if (race && m !== "race") table.leave();
-        if (m === "race") table.setProblem(null);
-        begin(m as Mode);
-      }}
-      stats={
-        <>
-          <Stat label={c.score}>
-            <StarIcon />
-            <b>{state.score.toLocaleString(locale)}</b>
-          </Stat>
-          {!race && (
-            <Stat label={t.best}>
-              <span aria-hidden="true">🏆</span>
-              <b>{Math.max(best, state.score).toLocaleString(locale)}</b>
-            </Stat>
-          )}
-        </>
-      }
+      onMode={() => {}}
+      hideModes
+      stats={null}
+      edge
+      noCoach
+      noAudio
+      hopInside
+      look={`${cz.look} ${s.look}`}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      progress={
-        race
-          ? Math.round((state.score / topScore) * 100)
-          : Math.min(100, Math.round((Math.log2(Math.max(2, maxTile(state))) / 11) * 100))
-      }
       end={race ? raceEnd : end}
+      endSkin={endSkin}
       help={race ? t.race.help : t.help}
       overlay={
-        race && !raceEnd ? (
+        phase === "play" && race && !raceEnd ? (
           table.phase !== "live" ? (
             <OnlineOverlay table={table} locale={locale} game="2048" />
           ) : (
@@ -471,73 +487,139 @@ export function G2048({ locale }: { locale: Locale }) {
         ) : undefined
       }
       lesson={race ? null : (lesson?.text ?? null)}
-      teach={!race ? { onClick: useTeach, disabled: over || !!end } : null}
-      below={
-        race ? (
-          <div className={s.raceBox}>
-            <RaceStrip table={table} locale={locale} />
-            <OnlineBar table={table} locale={locale} showTurn={false} />
+      teach={!race && phase === "play" ? { onClick: useTeach, disabled: over || !!end } : null}
+    >
+      <div {...ctl.rootProps} className={cz.root}>
+        <CozyBar
+          locale={locale}
+          title="2048"
+          mode={phase === "play" ? modeLabel : undefined}
+          onMenu={phase === "play" ? toMenu : undefined}
+          ctl={ctl}
+          stats={
+            phase === "play" ? (
+              <>
+                <CozyStat label={c.score} value={state.score.toLocaleString(locale)} />
+                {!race && <CozyStat label={t.best} value={Math.max(best, state.score).toLocaleString(locale)} />}
+                {race && <CozyStat label="%" value={`${Math.round((state.score / topScore) * 100)}`} />}
+              </>
+            ) : undefined
+          }
+        />
+        {phase === "menu" ? (
+          <div className={cz.body}>
+            <CozyStart
+              locale={locale}
+              kicker={`${t.best} ${Math.max(best, 0).toLocaleString(locale)}`}
+              title="2048"
+              blurb={t.help}
+              hero={
+                <div className={s.hero} aria-hidden="true">
+                  <span className={s.tile} data-v="2048">
+                    <b>2048</b>
+                  </span>
+                  <span className={s.tile} data-v="1024">
+                    <b>1024</b>
+                  </span>
+                  <span className={s.tile} data-v="1024">
+                    <b>1024</b>
+                  </span>
+                </div>
+              }
+              diffs={[
+                { id: "easy", label: c.easy, sub: "5×5" },
+                { id: "medium", label: c.medium, sub: "4×4" },
+                { id: "hard", label: c.hard, sub: "4×4" },
+              ]}
+              diff={pick}
+              onDiff={(id) => choose(id as "easy" | "medium" | "hard")}
+              cards={[
+                {
+                  id: "daily",
+                  icon: <Icon d={ICONS.cal} />,
+                  title: z.daily,
+                  sub: z.dailySub,
+                  badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+                  onClick: () => play("daily"),
+                },
+                ...(raceOk
+                  ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => play("race") }]
+                  : []),
+              ]}
+              onPlay={() => play(pick)}
+            />
           </div>
         ) : (
-        <div className={sh.controls}>
-                    {CAN_UNDO[mode] && (
-            <button aria-label={t.undo} data-tip={t.undo} type="button" className={`${sh.btn} ${s.ctl}`} onClick={undo} disabled={!prev || over}>
-              <UndoIcon />
-            </button>
-          )}
-          <button data-newgame type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode)}>
-            {c.newGame}
-          </button>
-        </div>
-        )
-      }
-    >
-      <div
-        ref={wrap}
-        className={s.wrap}
-        style={hideBoard ? { filter: "blur(8px)" } : undefined}
-        aria-hidden={hideBoard || undefined}
-      >
-        {size.w > 0 && (
-          <div
-            className={`${s.board}`}
-            style={{ width: boardPx, height: boardPx, "--cell": `${cell}px`, "--gap": `${gap}px`, "--n": state.n } as CSSProperties}
-            onPointerDown={down}
-            onPointerUp={up}
-            onPointerCancel={() => (swipe.current = null)}
-            role="grid"
-            aria-label="2048"
-          >
-            {Array.from({ length: state.n * state.n }, (_, i) => (
-              <span key={`bg${i}`} className={s.slot} style={{ transform: `translate(${gap + (i % state.n) * (cell + gap)}px, ${gap + Math.floor(i / state.n) * (cell + gap)}px)` }} />
-            ))}
-            {state.tiles.map((tile) => (
-              <span
-                key={tile.id}
-                className={`${s.tile} ${tile.merged ? s.merged : ""} ${tile.fresh ? s.fresh : ""}`}
-                data-v={tile.v > 2048 ? "big" : tile.v}
-                style={{ transform: `translate(${gap + tile.c * (cell + gap)}px, ${gap + tile.r * (cell + gap)}px)`, zIndex: tile.merged ? 3 : 2 }}
-                role="gridcell"
-                aria-label={String(tile.v)}
-              >
-                <b style={{ fontSize: `${cell * (tile.v >= 1000 ? 0.3 : tile.v >= 100 ? 0.38 : 0.46)}px` }}>{tile.v}</b>
-              </span>
-            ))}
-            {lesson && !race && (
-              <>
-                {lesson.focus.map(([r, cc]) => (
-                  <span
-                    key={`f${r},${cc}`}
-                    className={s.teachCell}
-                    style={{ transform: `translate(${gap + cc * (cell + gap)}px, ${gap + r * (cell + gap)}px)` }}
-                    aria-hidden="true"
-                  />
-                ))}
-                {lesson.avoid && <TeachArrow dir={lesson.avoid} size={boardPx} bad />}
-                <TeachArrow dir={lesson.dir} size={boardPx} />
-              </>
-            )}
-          </div>
+          <>
+            <div
+              ref={wrap}
+              className={cz.body}
+              style={hideBoard ? { filter: "blur(8px)" } : undefined}
+              aria-hidden={hideBoard || undefined}
+            >
+              {size.w > 0 && (
+                <div
+                  className={`${s.board}`}
+                  style={{ width: boardPx, height: boardPx, "--cell": `${cell}px`, "--gap": `${gap}px`, "--n": state.n } as CSSProperties}
+                  onPointerDown={down}
+                  onPointerUp={up}
+                  onPointerCancel={() => (swipe.current = null)}
+                  role="grid"
+                  aria-label="2048"
+                >
+                  {Array.from({ length: state.n * state.n }, (_, i) => (
+                    <span key={`bg${i}`} className={s.slot} style={{ transform: `translate(${gap + (i % state.n) * (cell + gap)}px, ${gap + Math.floor(i / state.n) * (cell + gap)}px)` }} />
+                  ))}
+                  {state.tiles.map((tile) => (
+                    <span
+                      key={tile.id}
+                      className={`${s.tile} ${tile.merged ? s.merged : ""} ${tile.fresh ? s.fresh : ""}`}
+                      data-v={tile.v > 2048 ? "big" : tile.v}
+                      style={{ transform: `translate(${gap + tile.c * (cell + gap)}px, ${gap + tile.r * (cell + gap)}px)`, zIndex: tile.merged ? 3 : 2 }}
+                      role="gridcell"
+                      aria-label={String(tile.v)}
+                    >
+                      <b style={{ fontSize: `${cell * (tile.v >= 1000 ? 0.3 : tile.v >= 100 ? 0.38 : 0.46)}px` }}>{tile.v}</b>
+                    </span>
+                  ))}
+                  {lesson && !race && (
+                    <>
+                      {lesson.focus.map(([r, cc]) => (
+                        <span
+                          key={`f${r},${cc}`}
+                          className={s.teachCell}
+                          style={{ transform: `translate(${gap + cc * (cell + gap)}px, ${gap + r * (cell + gap)}px)` }}
+                          aria-hidden="true"
+                        />
+                      ))}
+                      {lesson.avoid && <TeachArrow dir={lesson.avoid} size={boardPx} bad />}
+                      <TeachArrow dir={lesson.dir} size={boardPx} />
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+            <div className={cz.dock}>
+              {race ? (
+                <div className={s.raceBox}>
+                  <RaceStrip table={table} locale={locale} />
+                  <OnlineBar table={table} locale={locale} showTurn={false} />
+                </div>
+              ) : (
+                <div className={cz.btnRow}>
+                  {CAN_UNDO[mode] && (
+                    <button type="button" className={cz.btn} onClick={undo} disabled={!prev || over} aria-label={t.undo}>
+                      <UndoIcon />
+                      {t.undo}
+                    </button>
+                  )}
+                  <button data-newgame type="button" className={cz.btn} onClick={() => begin(mode)}>
+                    {c.newGame}
+                  </button>
+                </div>
+              )}
+            </div>
+          </>
         )}
       </div>
       {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}

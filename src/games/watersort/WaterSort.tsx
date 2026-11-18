@@ -4,23 +4,25 @@ import { UndoIcon } from "../shared/UndoIcon";
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
   type ReactNode,
 } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
+import { CozyBar, CozyStart, CozyStat, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { peekPlayLink } from "../shared/playLink";
+import { addFontCss } from "../shared/fontLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import sh from "../shared/shell.module.css";
 import {
   CAP,
   explain,
@@ -41,6 +43,9 @@ import {
 } from "./engine";
 import { wsStrings } from "./strings";
 import s from "./watersort.module.css";
+
+/** Titles in Cormorant Garamond (self-hosted). */
+const FONTS = "/fonts/cormorant.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
@@ -78,6 +83,22 @@ const EXTRA: Record<Mode, boolean> = {
 };
 const SAVE = "gl-watersort-save";
 const levelKey = (m: Mode) => `gl-watersort-level-${m}`;
+/** The start card's last "How hard" pick. */
+const PICK = "gl-watersort-pick";
+/** The game's name in its own bar and start card (the same names as the game page). */
+const TITLE: Record<Locale, string> = {
+  en: "Water Sort",
+  es: "Ordenar colores",
+  pt: "Water Sort",
+  tr: "Su Sıralama",
+  fr: "Water Sort",
+  de: "Water Sort",
+  it: "Water Sort",
+  pl: "Water Sort",
+  nl: "Water Sort",
+  sv: "Water Sort",
+  ja: "ウォーターソートパズル",
+};
 const solvedKey = (m: Mode) => `gl-watersort-solved-${m}`;
 const bestKey = (m: Mode, level: number) =>
   m === "daily"
@@ -85,46 +106,64 @@ const bestKey = (m: Mode, level: number) =>
     : `gl-watersort-best-${m}-${level}`;
 
 /** Water colours, each with its own symbol so the game works without telling colours apart. */
-const COLOURS: { fill: string; ink: string; sym: ReactNode }[] = [
+/**
+ * Scents (Perfume Atelier, Shoaib approved the mockup 18 Nov 2026): rose, champagne, iris, sage, lavender, peach, orchid, sea glass,
+ * pistachio, cocoa, sky and smoke, each a light-to-deep gradient with its own symbol so the game works without telling colours apart.
+ */
+const COLOURS: { fill: string; light: string; deep: string; ink: string; sym: ReactNode }[] = [
   {
-    fill: "#EF4A5A",
-    ink: "rgba(255,255,255,.85)",
+    fill: "#e895ad",
+    light: "#f9cdd9",
+    deep: "#c76a88",
+    ink: "rgba(199,106,136,.62)",
     sym: (
       <path d="M12 21 C5 15.5 2 12.5 2 8.6 A4.6 4.6 0 0 1 12 6.4 A4.6 4.6 0 0 1 22 8.6 C22 12.5 19 15.5 12 21 Z" />
     ),
   },
   {
-    fill: "#FFD23F",
-    ink: "rgba(90,60,0,.6)",
+    fill: "#e7cf86",
+    light: "#f8ecc4",
+    deep: "#c4a656",
+    ink: "rgba(196,166,86,.62)",
     sym: (
       <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" />
     ),
   },
   {
-    fill: "#3D6BFF",
-    ink: "rgba(255,255,255,.85)",
+    fill: "#8fa8e6",
+    light: "#cdd9f6",
+    deep: "#5f7cc8",
+    ink: "rgba(95,124,200,.62)",
     sym: (
       <path d="M12 2 C8 8 5 11.5 5 15 a7 7 0 0 0 14 0 C19 11.5 16 8 12 2 Z" />
     ),
   },
   {
-    fill: "#2FAE5A",
-    ink: "rgba(255,255,255,.85)",
+    fill: "#9cc6a0",
+    light: "#d6ecd6",
+    deep: "#6f9f77",
+    ink: "rgba(111,159,119,.62)",
     sym: <path d="M4 20 C4 10 10 4 20 4 C20 14 14 20 4 20 Z" />,
   },
   {
-    fill: "#9B5CF0",
-    ink: "rgba(255,255,255,.85)",
+    fill: "#b6a0e2",
+    light: "#ddd2f6",
+    deep: "#8d74c4",
+    ink: "rgba(141,116,196,.62)",
     sym: <path d="M15 3 A9 9 0 1 0 21 15 A7 7 0 1 1 15 3 Z" />,
   },
   {
-    fill: "#FF8A2B",
-    ink: "rgba(90,30,0,.55)",
+    fill: "#f3ad80",
+    light: "#fcd9bf",
+    deep: "#d98656",
+    ink: "rgba(217,134,86,.62)",
     sym: <path d="M12 3 L22 20 H2 Z" />,
   },
   {
-    fill: "#FF86C8",
-    ink: "rgba(110,10,60,.5)",
+    fill: "#e59ad0",
+    light: "#f7d0ec",
+    deep: "#bf66a8",
+    ink: "rgba(191,102,168,.62)",
     sym: (
       <g>
         <circle cx="12" cy="6.5" r="4.5" />
@@ -135,23 +174,31 @@ const COLOURS: { fill: string; ink: string; sym: ReactNode }[] = [
     ),
   },
   {
-    fill: "#17C3B2",
-    ink: "rgba(0,60,55,.55)",
+    fill: "#86cfc4",
+    light: "#cfeee9",
+    deep: "#4fa397",
+    ink: "rgba(79,163,151,.62)",
     sym: <path d="M12 2 L22 12 L12 22 L2 12 Z" />,
   },
   {
-    fill: "#B5E83A",
-    ink: "rgba(40,70,0,.6)",
+    fill: "#bcd889",
+    light: "#e6f2c4",
+    deep: "#8fae55",
+    ink: "rgba(143,174,85,.62)",
     sym: <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" />,
   },
   {
-    fill: "#9A6233",
-    ink: "rgba(255,255,255,.8)",
+    fill: "#c49a74",
+    light: "#e9d2bd",
+    deep: "#94673f",
+    ink: "rgba(148,103,63,.62)",
     sym: <rect x="4" y="4" width="16" height="16" rx="2" />,
   },
   {
-    fill: "#7FD3FF",
-    ink: "rgba(0,50,90,.55)",
+    fill: "#9fd0ee",
+    light: "#d7eefb",
+    deep: "#68a8d4",
+    ink: "rgba(104,168,212,.62)",
     sym: (
       <path
         fillRule="evenodd"
@@ -160,8 +207,10 @@ const COLOURS: { fill: string; ink: string; sym: ReactNode }[] = [
     ),
   },
   {
-    fill: "#AEB8C0",
-    ink: "rgba(30,40,50,.6)",
+    fill: "#ad97a4",
+    light: "#e0d6dc",
+    deep: "#7a5f6e",
+    ink: "rgba(122,95,110,.62)",
     sym: (
       <path d="M5 8 L8 5 L12 9 L16 5 L19 8 L15 12 L19 16 L16 19 L12 15 L8 19 L5 16 L9 12 Z" />
     ),
@@ -258,7 +307,11 @@ export function WaterSort({ locale }: { locale: Locale }) {
   const [shakeJar, setShakeJar] = useState<number | null>(null);
   const [fresh, setFresh] = useState<Set<number>>(new Set());
   const wrap = useRef<HTMLDivElement>(null);
-  const size = useTableSize(wrap, true);
+  // the game's own frame (approved mockups, 18 Nov 2026): start card first, then the shelves under its own bar
+  const [phase, setPhase] = useState<"menu" | "play">("menu");
+  const [diffPick, setDiffPick] = useState<Mode>("easy");
+  const ctl = useCozy();
+  const size = useBoxSize(wrap, phase === "play");
   const stage = useRef<HTMLDivElement>(null);
   const board = useRef<HTMLDivElement>(null);
   const jars = useRef<(HTMLDivElement | null)[]>([]);
@@ -353,6 +406,18 @@ export function WaterSort({ locale }: { locale: Locale }) {
 
   const beginRef = useRef(begin);
   beginRef.current = begin;
+  /** Start (or carry on) from the start card: the saved shelves of the same mode are picked up again. */
+  const play = (m: Mode | "race") => {
+    unlock();
+    setPhase("play");
+    if (m !== mode || !tubes || won || m === "race" || (m === "daily" && day.current !== todayKey())) begin(m);
+  };
+  const toMenu = () => {
+    if (mode === "race") table.leave();
+    setLesson(null);
+    setSel(null);
+    setPhase("menu");
+  };
 
   // ---- race: the table hands out the level and replays every pour ---------------------------------
   const onReply = useRef<(d: unknown) => void>(() => {});
@@ -456,11 +521,15 @@ export function WaterSort({ locale }: { locale: Locale }) {
   const raceSend = (d: unknown) => table.send({ t: "race", d });
 
   useEffect(() => {
+    addFontCss(FONTS);
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-watersort-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
     const deep = takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
+    const savedPick = store<Mode>(PICK);
+    if (savedPick === "easy" || savedPick === "medium" || savedPick === "hard") setDiffPick(savedPick);
+    if (code || deep) setPhase("play");
     if (code) {
       begin("race");
       void table.join(code.toUpperCase());
@@ -837,7 +906,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!tubes || end) return;
+      if (!tubes || end || phase !== "play") return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       if ((e.key === "z" && (e.ctrlKey || e.metaKey)) || e.key === "u") {
@@ -861,14 +930,11 @@ export function WaterSort({ locale }: { locale: Locale }) {
   const cellW = Math.min(phone ? 76 : 92, W / perRow);
   const jarW = Math.round(Math.min(phone ? 50 : 62, cellW * 0.7));
   // room for the jars between Hops and the buttons, so the whole level fits on screen without scrolling
-  const availH = Math.max(
-    rows === 2 ? 260 : 200,
-    size.avail - (phone ? 530 : 560),
-  );
+  const availH = Math.max(rows === 2 ? 260 : 200, size.h - 10);
   const jarH = Math.round(
     Math.max(
       phone ? 96 : 120,
-      Math.min(jarW * 3.6, phone ? 180 : 230, (availH - 26 - rows * 22) / rows),
+      Math.min(jarW * 3.6, phone ? 180 : 230, (availH - 26 - rows * (22 + jarW * 0.6)) / rows),
     ),
   );
   const rowsOf: number[][] = [];
@@ -879,81 +945,48 @@ export function WaterSort({ locale }: { locale: Locale }) {
         (_, k) => r * perRow + k,
       ),
     );
-  const modes = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    { id: "daily", label: c.daily, daily: true, done: dailyDone },
-    ...onlineMode(table, embedded, "race", o.race),
-  ];
   const describe = (tb: number[]) =>
     !tb.length
       ? t.empty
       : `${tb.map((x) => t.colours[x]).join(", ")}${isDone(tb) ? ` (${t.full})` : ""}`;
   const busy = !!anim || !tubes || (race && !raceLive);
+  const kicker = mode === "daily" ? c.dailyTitle(dailyNumber()) : t.level(level);
+  // a link from Together (`?play=…`) skips the start card and opens the Challenge (race) step
+  useEffect(() => {
+    if (phase !== "menu" || !table.available || embedded) return;
+    if (peekPlayLink()) play("race");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
+  const raceOk = onlineMode(table, embedded, "race", o.race).length > 0;
+  const endSkin = useMemo(() => atelierEnd(kicker), [kicker]);
   const hideJars = race && (counting || table.phase !== "live");
 
   return (
     <GameShell
       locale={locale}
-      scene="mahjong"
-      modes={modes}
+      scene="watersort"
+      endSkin={endSkin}
+      modes={[{ id: mode, label: kicker }]}
       mode={mode}
-      onMode={(m) => {
-        if (race && m !== "race") table.leave();
-        if (m === "race") table.setProblem(null);
-        begin(m as Mode | "race");
-      }}
-      stats={
-        <>
-          {!race && (
-            <Stat label={mode === "daily" ? c.daily : t.level(level)}>
-              <b className={s.lvl}>
-                {mode === "daily" ? `#${dailyNumber()}` : t.level(level)}
-              </b>
-            </Stat>
-          )}
-          <Stat
-            label={`${t.moves} / ${t.par}${best !== null ? ` · ${t.best} ${best}` : ""}`}
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M12 2 C8 8 5 11.5 5 15 a7 7 0 0 0 14 0 C19 11.5 16 8 12 2 Z" />
-            </svg>
-            <b>{moves}</b>
-            {par > 0 && <small className={s.par}>/{par}</small>}
-          </Stat>
-          {mode !== "daily" && !race && (
-            <Stat label={t.solved}>
-              <span aria-hidden="true">🏆</span>
-              <b>{solved}</b>
-            </Stat>
-          )}
-        </>
-      }
+      onMode={() => {}}
+      hideModes
+      stats={null}
+      edge
+      noCoach
+      noAudio
+      hopInside
+      look={`${cz.look} ${s.look}`}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      progress={
-        tubes
-          ? Math.round(
-              (tubes.filter(isDone).length / Math.max(1, colours)) * 100,
-            )
-          : 0
-      }
       end={end}
       help={race ? t.race.help : t.help}
       lesson={lesson?.text ?? null}
-      teach={!race ? { onClick: teach, disabled: busy || won } : null}
+      teach={!race && phase === "play" ? { onClick: teach, disabled: busy || won } : null}
       overlay={
-        race && !end && table.phase !== "live" ? (
+        phase !== "play" ? null : race && !end && table.phase !== "live" ? (
           <OnlineOverlay table={table} locale={locale} game="watersort" />
         ) : race && counting ? (
           <RaceCountdown table={table} locale={locale} game="watersort" />
@@ -989,66 +1022,64 @@ export function WaterSort({ locale }: { locale: Locale }) {
           </div>
         ) : null
       }
-      below={
-        <>
-        {race && <RaceStrip table={table} locale={locale} />}
-        <div className={sh.controls}>
-          
-          <button aria-label={t.undo} data-tip={t.undo}
-            type="button"
-            className={`${sh.btn} ${s.ctl}`}
-            onClick={undo}
-            disabled={!history.length || undoLeft <= 0 || busy || won}
-            title={t.undoLeft}
-            data-act="undo"
-          >
-            <UndoIcon />
-            <small className={s.badge} aria-label={t.undoLeft}>
-              {undoLeft}
-            </small>
-          </button>
-          {EXTRA[rules] ? (
-            <button
-              type="button"
-              className={`${sh.btn} ${s.ctl}`}
-              onClick={addJar}
-              disabled={extraUsed || busy || won}
-              title={t.extraHint}
-              aria-label={t.extraHint}
-              data-act="extra"
-            >
-              {t.extra}
-            </button>
-          ) : (
-            <button
-              type="button"
-              className={`${sh.btn} ${s.ctl}`}
-              onClick={restart}
-              disabled={busy || won || !moves}
-              data-act="restart"
-            >
-              {t.restart}
-            </button>
-          )}
-          {race && (
-            <button
-              type="button"
-              className={`${sh.btn} ${s.ctl}`}
-              onClick={restart}
-              disabled={busy || won || !moves}
-              data-act="restart"
-            >
-              {t.restart}
-            </button>
-          )}
-        </div>
-        {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
-        </>
-      }
     >
+      <div {...ctl.rootProps} className={cz.root}>
+        <CozyBar
+          locale={locale}
+          title={TITLE[locale]}
+          mode={phase === "play" ? (race ? o.race : kicker) : undefined}
+          onMenu={phase === "play" ? toMenu : undefined}
+          ctl={ctl}
+          stats={
+            phase === "play" ? (
+              <>
+                <CozyStat label={`${t.moves} / ${t.par}`} value={moves} sub={par > 0 ? <small>/{par}</small> : undefined} />
+                {best !== null && !race && <CozyStat label={t.best} value={best} />}
+                {mode !== "daily" && !race && <CozyStat label={t.solved} value={solved} />}
+              </>
+            ) : undefined
+          }
+        />
+        {phase === "menu" ? (
+          <div className={cz.body}>
+            <CozyStart
+              locale={locale}
+              kicker={t.level(store<number>(levelKey(diffPick)) ?? 1)}
+              title={TITLE[locale]}
+              blurb={t.help}
+              hero={<HeroShelf />}
+              diffs={[
+                { id: "easy", label: c.easy },
+                { id: "medium", label: c.medium },
+                { id: "hard", label: c.hard },
+              ]}
+              diff={diffPick}
+              onDiff={(id) => {
+                setDiffPick(id as Mode);
+                store(PICK, id);
+                sfx.tap();
+              }}
+              cards={[
+                {
+                  id: "daily",
+                  icon: <Icon d={ICONS.cal} />,
+                  title: COZY[locale].daily,
+                  sub: COZY[locale].dailySub,
+                  badge: dailyDone ? COZY[locale].dailyDone : `#${dailyNumber()}`,
+                  onClick: () => play("daily"),
+                },
+                ...(raceOk
+                  ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: COZY[locale].challenge, sub: COZY[locale].challengeSub, badge: COZY[locale].online, onClick: () => play("race") }]
+                  : []),
+              ]}
+              onPlay={() => play(diffPick)}
+            />
+          </div>
+        ) : (
+          <>
       <div
         ref={wrap}
-        className={s.wrap}
+        className={`${cz.body} ${s.wrap}`}
         style={hideJars ? { filter: "blur(10px)" } : undefined}
         aria-hidden={hideJars || undefined}
       >
@@ -1140,32 +1171,11 @@ export function WaterSort({ locale }: { locale: Locale }) {
                               />
                             ))}
                         </span>
-                        {done && (
-                          <span className={s.cork} aria-hidden="true">
-                            <svg viewBox="0 0 40 20">
-                              <ellipse
-                                cx="20"
-                                cy="12"
-                                rx="19"
-                                ry="7.5"
-                                fill="#2E9E4F"
-                              />
-                              <ellipse
-                                cx="20"
-                                cy="10"
-                                rx="17"
-                                ry="6.5"
-                                fill="#6FCF5A"
-                              />
-                              <path
-                                d="M20 10 L36 6.5 L33 12 Z"
-                                fill="#2E9E4F"
-                              />
-                              <circle cx="14" cy="8.5" r="3.2" fill="#FF9EC8" />
-                              <circle cx="14" cy="8.5" r="1.4" fill="#FFE27A" />
-                            </svg>
-                          </span>
-                        )}
+                        <span className={s.cap} aria-hidden="true">
+                          <i className={s.stopper} />
+                          <i className={s.collar} />
+                          <i className={s.neck} />
+                        </span>
                       </div>
                     </button>
                   );
@@ -1185,6 +1195,64 @@ export function WaterSort({ locale }: { locale: Locale }) {
               />
             )}
           </div>
+        )}
+      </div>
+<div className={cz.dock}>
+        {race && <RaceStrip table={table} locale={locale} />}
+        <div className={cz.btnRow}>
+          
+          <button aria-label={t.undo} data-tip={t.undo}
+            type="button"
+            className={cz.btn}
+            onClick={undo}
+            disabled={!history.length || undoLeft <= 0 || busy || won}
+            title={t.undoLeft}
+            data-act="undo"
+          >
+            <UndoIcon />
+            {t.undo}
+            <small className={cz.btnBadge} aria-label={t.undoLeft}>
+              {undoLeft}
+            </small>
+          </button>
+          {EXTRA[rules] ? (
+            <button
+              type="button"
+              className={cz.btn}
+              onClick={addJar}
+              disabled={extraUsed || busy || won}
+              title={t.extraHint}
+              aria-label={t.extraHint}
+              data-act="extra"
+            >
+              {t.extra}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={cz.btn}
+              onClick={restart}
+              disabled={busy || won || !moves}
+              data-act="restart"
+            >
+              {t.restart}
+            </button>
+          )}
+          {race && (
+            <button
+              type="button"
+              className={cz.btn}
+              onClick={restart}
+              disabled={busy || won || !moves}
+              data-act="restart"
+            >
+              {t.restart}
+            </button>
+          )}
+        </div>
+        {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
+        </div>
+          </>
         )}
       </div>
       {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
@@ -1212,6 +1280,8 @@ function Layer({
       style={
         {
           "--c": col.fill,
+          "--cl": col.light,
+          "--cd": col.deep,
           bottom: `calc(${k} * var(--lh))`,
           animationDelay: delay ? `${delay}ms` : undefined,
         } as CSSProperties
@@ -1221,5 +1291,80 @@ function Layer({
         {col.sym}
       </svg>
     </i>
+  );
+}
+
+/** The win card in the Perfume Atelier look (the approved mockup's card): gold stars, the level as a kicker, the title in
+ * Cormorant, the numbers on glass tiles and plum buttons; the shell still supplies XP, badges, rewards, share and foot. */
+function atelierEnd(kicker: string) {
+  const AtelierEnd = (p: EndParts) => {
+    const { end } = p;
+    return (
+      <div className={s.endCard} data-result={end.result}>
+        {end.stars !== undefined && (
+          <div className={s.endStars} aria-hidden="true">
+            {[1, 2, 3].map((k) => (
+              <svg key={k} viewBox="0 0 24 24" data-on={k <= (end.stars ?? 0) || undefined}>
+                <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z" />
+              </svg>
+            ))}
+          </div>
+        )}
+        <span className={s.endKicker}>{kicker}</span>
+        <h2 className={s.endTitle}>{end.title}</h2>
+        {end.body && <p className={s.endBody}>{end.body}</p>}
+        {end.cells.length > 0 && (
+          <dl className={s.endCells}>
+            {end.cells.slice(0, 3).map((c) => (
+              <div key={c.label}>
+                <dd>{c.value}</dd>
+                <dt>{c.label}</dt>
+              </div>
+            ))}
+          </dl>
+        )}
+        <div className={s.endBadges}>{p.badges}</div>
+        {p.rewards}
+        {p.goal && <p className={s.endGoal}>{p.goal}</p>}
+        <button type="button" className={s.endGo} onClick={end.primary.onClick} autoFocus>
+          {end.primary.label}
+        </button>
+        <div className={s.endRow}>
+          {end.secondary && (
+            <button type="button" className={s.endGhost} onClick={end.secondary.onClick}>
+              {end.secondary.label}
+            </button>
+          )}
+          <span className={s.endShare}>{p.share}</span>
+        </div>
+        <div className={s.endFoot}>{p.foot}</div>
+      </div>
+    );
+  };
+  return AtelierEnd;
+}
+
+/** The start card's picture: three finished flacons on a glass shelf, the middle one with its gold stopper lit. */
+function HeroShelf() {
+  const flacon = (c: number, done = false) => (
+    <div className={`${s.jar} ${done ? s.done : ""}`} style={{ position: "relative" }}>
+      <span className={s.glass} aria-hidden="true">
+        {[0, 1, 2, 3].map((k) => (
+          <Layer key={k} colour={c} k={k} />
+        ))}
+      </span>
+      <span className={s.cap} aria-hidden="true">
+        <i className={s.stopper} />
+        <i className={s.collar} />
+        <i className={s.neck} />
+      </span>
+    </div>
+  );
+  return (
+    <div className={`${s.row} ${s.heroShelf}`} aria-hidden="true">
+      {flacon(0)}
+      {flacon(1, true)}
+      {flacon(4)}
+    </div>
   );
 }

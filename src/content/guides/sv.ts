@@ -95,21 +95,21 @@ const sv: GuideSet = {
         "Spela Gissa ordet gratis i webbläsaren: hitta det dolda ordet på fem bokstäver på 6 försök, med färgledtrådar efter varje gissning. Ett nytt dagligt ord varje dag, plus obegränsat med övningsspel från Lätt till Svår.",
       howTo: [
         "Skriv ett riktigt ord på fem bokstäver med tangentbordet på skärmen (eller datorns tangentbord) och tryck på Enter.",
-        "Varje ruta byter färg: orange betyder att bokstaven står på rätt plats, turkos (med en liten prick) betyder att den finns i ordet men på en annan plats, och mörk betyder att den inte finns i ordet alls.",
+        "Varje ruta byter färg: grön betyder att bokstaven står på rätt plats, gul (med en liten prick) betyder att den finns i ordet men på en annan plats, och grå betyder att den inte finns i ordet alls.",
         "Använd ledtrådarna till nästa gissning. Du har 6 försök på dig att hitta ordet.",
         "Dubbla bokstäver räknas var för sig: om ordet har ett A och du gissar två, lyser bara ett A upp.",
         "Dagens ord är detsamma för alla och byts varje dag. Lätt, Medel och Svår är övningsspel som du kan spela om hur många gånger du vill. På Svår måste du använda alla ledtrådar du har hittat.",
       ],
       tips: [
         "Börja med ett ord med fem olika vanliga bokstäver, till exempel STORA, LISTA eller KRONA.",
-        "På andra gissningen kan du prova fem nya bokstäver i stället för att återanvända dem som blev mörka.",
+        "På andra gissningen kan du prova fem nya bokstäver i stället för att återanvända dem som blev grå.",
         "Kom ihåg att bokstäver kan upprepas. Om du kört fast kan ett ord som KALLA eller MATTA vara svaret.",
         "Kört fast? Tryck på Lär mig (Lätt och Medel) så förklarar Hops vad du redan vet och föreslår ett ord som passar alla ledtrådar.",
       ],
       faq: [
         ["Är Gissa ordet gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
         ["När byts dagens ord?", "Vid midnatt, enligt din lokala tid. Alla som spelar på samma språk får samma dagliga ord, så du kan jämföra resultat med vänner med knappen Dela."],
-        ["Vad betyder färgerna?", "Orange: rätt bokstav på rätt plats. Turkos med prick: bokstaven finns i ordet men på en annan plats. Mörk: bokstaven finns inte i ordet."],
+        ["Vad betyder färgerna?", "Grön: rätt bokstav på rätt plats. Gul med prick: bokstaven finns i ordet men på en annan plats. Grå: bokstaven finns inte i ordet."],
         ["Vilket är det bästa första ordet?", "Ett ord med fem olika vanliga bokstäver, som STORA, LISTA eller KRONA, ger dig mest information. Undvik att upprepa en bokstav på första gissningen."],
         ["Kan jag spela fler än ett ord per dag?", "Ja. Dagens ord kommer en gång per dag, men Lätt, Medel och Svår ger dig ett nytt övningsord så ofta du vill."],
       ],
@@ -888,7 +888,7 @@ const sv: GuideSet = {
       howTo: [
         "Tryck på en burk för att lyfta den och tryck sedan på en annan burk för att hälla i den.",
         "Vattnet kan bara hällas på samma färg eller i en tom burk. Alla lager av översta färgen hälls samtidigt, så många som får plats.",
-        "Varje burk rymmer 4 lager. En burk full med en enda färg får en liljeprop och är klar.",
+        "Varje burk rymmer 4 lager. En burk full med en enda färg får en guldpropp och är klar.",
         "Sortera in varje färg i sin egen burk för att vinna. Färre hällningar ger fler stjärnor: matcha Hops bästa lösning (par) för tre.",
         "Lätt har 4 till 5 färger, Medel 7 till 8 och Svår 10 till 12. Du kan ångra några hällningar, eller på Lätt och Medel lägga till en extra tom burk per nivå. Dagens pussel är samma för alla.",
       ],

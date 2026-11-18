@@ -30,21 +30,21 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Orange** : la bonne lettre à la bonne place.",
-            "**Turquoise avec un petit point** : la lettre est dans le mot, mais à une autre place.",
-            "**Foncé** : la lettre n'est pas dans le mot (ou pas autant de fois que vous l'avez tapée).",
+            "**Vert** : la bonne lettre à la bonne place.",
+            "**Ocre avec un petit point** : la lettre est dans le mot, mais à une autre place.",
+            "**Gris** : la lettre n'est pas dans le mot (ou pas autant de fois que vous l'avez tapée).",
           ],
         },
         {
           type: "diagram",
-          diagram: { kind: "wordguess", answer: "PORTE", guesses: ["TAIRE"] },
-          alt: "La proposition TAIRE. T est turquoise, A foncé, I foncé, R turquoise et E orange.",
+          diagram: { kind: "wordguess", cafe: true, answer: "PORTE", guesses: ["TAIRE"] },
+          alt: "La proposition TAIRE. T est ocre, A gris, I gris, R ocre et E vert.",
           caption:
-            "La réponse est PORTE. E est à la bonne place (orange), T et R sont dans le mot mais ailleurs (turquoise), A et I n'y sont pas.",
+            "La réponse est PORTE. E est à la bonne place (vert), T et R sont dans le mot mais ailleurs (ocre), A et I n'y sont pas.",
         },
         {
           type: "p",
-          text: "Si vous avez l'habitude des jeux de mots quotidiens comme Wordle, l'orange joue le rôle du vert (ou du rouge) et le turquoise celui du jaune. Le point sur les cases turquoise permet de ne jamais dépendre de la couleur seule.",
+          text: "Si vous avez l'habitude des jeux de mots quotidiens comme Wordle, les couleurs fonctionnent pareil : le vert pour la bonne place, l'ocre à la place du jaune. Le point sur les cases ocre permet de ne jamais dépendre de la couleur seule.",
         },
       ],
     },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Si votre premier essai revient presque entièrement foncé, ne gâchez pas le deuxième à réutiliser ces lettres. Un deuxième mot de **cinq nouvelles lettres fréquentes** teste dix lettres en deux essais, et la bonne paire ne laisse en moyenne que deux réponses environ :",
+          text: "Si votre premier essai revient presque entièrement gris, ne gâchez pas le deuxième à réutiliser ces lettres. Un deuxième mot de **cinq nouvelles lettres fréquentes** teste dix lettres en deux essais, et la bonne paire ne laisse en moyenne que deux réponses environ :",
         },
         {
           type: "table",
@@ -135,12 +135,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "DROIT",
             guesses: ["TAIRE", "CLOUS", "DROIT"],
             blank: 3,
           },
-          alt: "Trois propositions. TAIRE : T, I et R turquoise, le reste foncé. CLOUS : O orange, le reste foncé. DROIT : les cinq cases orange.",
+          alt: "Trois propositions. TAIRE : T, I et R ocre, le reste gris. CLOUS : O vert, le reste gris. DROIT : les cinq cases vertes.",
           caption:
             "TAIRE trouve un T, un I et un R mal placés, ce qui laisse trois réponses : DROIT, BRUIT et FRUIT. Le O de CLOUS en 3e position les élimine toutes sauf DROIT.",
         },
@@ -162,21 +162,21 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "PORTE",
                 guesses: ["TERRE"],
               },
-              alt: "La proposition TERRE face à la réponse PORTE : T turquoise, premier E foncé, premier R orange, deuxième R foncé, dernier E orange.",
+              alt: "La proposition TERRE face à la réponse PORTE : T ocre, premier E gris, premier R vert, deuxième R gris, dernier E vert.",
               caption:
                 "Réponse PORTE : elle n'a qu'un R et qu'un E, donc seuls le R et le E bien placés s'allument.",
             },
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "TERRE",
                 guesses: ["ENTRE"],
               },
-              alt: "La proposition ENTRE face à la réponse TERRE : premier E turquoise, N foncé, T turquoise, R orange, dernier E orange.",
+              alt: "La proposition ENTRE face à la réponse TERRE : premier E ocre, N gris, T ocre, R vert, dernier E vert.",
               caption: "Réponse TERRE : elle a deux E, donc les deux s'allument.",
             },
           ],
@@ -204,7 +204,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le **mot du jour** est le même pour tous ceux qui jouent dans la même langue et change à minuit, heure locale. Il parcourt toute la liste des réponses dans un ordre mélangé fixe : un mot ne revient donc pas avant que les 514 aient été utilisés. **Facile**, **Moyen** et **Difficile** sont des parties d'entraînement à rejouer autant que vous voulez : Facile pioche dans le tiers des mots les plus courants et permet de révéler une lettre, et Difficile vous oblige à garder chaque lettre orange à sa place et à réutiliser chaque lettre turquoise. En mode Difficile, un deuxième mot de cinq nouvelles lettres n'est permis que si votre premier essai est revenu entièrement foncé.",
+          text: "Le **mot du jour** est le même pour tous ceux qui jouent dans la même langue et change à minuit, heure locale. Il parcourt toute la liste des réponses dans un ordre mélangé fixe : un mot ne revient donc pas avant que les 514 aient été utilisés. **Facile**, **Moyen** et **Difficile** sont des parties d'entraînement à rejouer autant que vous voulez : Facile pioche dans le tiers des mots les plus courants et permet de révéler une lettre, et Difficile vous oblige à garder chaque lettre verte à sa place et à réutiliser chaque lettre ocre. En mode Difficile, un deuxième mot de cinq nouvelles lettres n'est permis que si votre premier essai est revenu entièrement gris.",
         },
         {
           type: "p",
@@ -224,7 +224,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Que veulent dire les couleurs dans Mot mystère ?",
-      "Orange : la bonne lettre à la bonne place. Turquoise avec un petit point : la lettre est dans le mot mais à une autre place. Foncé : elle n'est pas dans le mot.",
+      "Vert : la bonne lettre à la bonne place. Ocre avec un petit point : la lettre est dans le mot mais à une autre place. Gris : elle n'est pas dans le mot.",
     ],
     [
       "ADIEU est-il un bon mot pour commencer ?",

@@ -17,7 +17,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "Um ein Wortspiel mit 5 Buchstaben in 3 Versuchen zu lösen, nutzt du deinen zweiten Versuch, um **die übrigen Wörter aufzuteilen**, nicht nur, um zu den Hinweisen zu passen. Unterscheiden sich mehrere Lösungen nur in einem Buchstaben, wie BAUER, MAUER und SAUER, opfere einen Versuch für ein Wort, das diese Buchstaben zusammen testet. Und lies doppelte Buchstaben genau: Ein Buchstabe, der einmal aufleuchtet und einmal dunkel bleibt, kommt genau einmal vor. Getestet an allen 468 Lösungen der deutschen Wortliste von Wörter raten löst dieser Ansatz **rund 87 % der Spiele in 3 Versuchen** und braucht nie mehr als 4.",
+    "Um ein Wortspiel mit 5 Buchstaben in 3 Versuchen zu lösen, nutzt du deinen zweiten Versuch, um **die übrigen Wörter aufzuteilen**, nicht nur, um zu den Hinweisen zu passen. Unterscheiden sich mehrere Lösungen nur in einem Buchstaben, wie BAUER, MAUER und SAUER, opfere einen Versuch für ein Wort, das diese Buchstaben zusammen testet. Und lies doppelte Buchstaben genau: Ein Buchstabe, der einmal aufleuchtet und einmal grau bleibt, kommt genau einmal vor. Getestet an allen 468 Lösungen der deutschen Wortliste von Wörter raten löst dieser Ansatz **rund 87 % der Spiele in 3 Versuchen** und braucht nie mehr als 4.",
   sections: [
     {
       heading: "Warum die Versuche 2 bis 4 das Spiel entscheiden",
@@ -77,12 +77,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "LESEN",
             guesses: ["RATEN", "LEVEL", "LESEN"],
             blank: 3,
           },
-          alt: "Drei Versuche gegen die Lösung LESEN. RATEN: E und N orange, der Rest dunkel. LEVEL: das erste L und beide E orange, V und das zweite L dunkel. LESEN: alles orange.",
+          alt: "Drei Versuche gegen die Lösung LESEN. RATEN: E und N grün, der Rest grau. LEVEL: das erste L und beide E grün, V und das zweite L grau. LESEN: alles grün.",
           caption:
             "RATEN lässt 23 Wörter auf -EN übrig. LEVEL testet L und E je zweimal: Das Wort hat genau ein L, am Anfang, und mindestens zwei E. Nur LEBEN, LESEN und LEGEN bleiben.",
         },
@@ -114,14 +114,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "SAUER",
             guesses: ["RATEN", "DAUER", "MÖBEL", "SAUER"],
             blank: 2,
           },
-          alt: "Vier Versuche gegen die Lösung SAUER. RATEN: R türkis, A und E orange, T und N dunkel. DAUER: D dunkel, A, U, E und R orange. MÖBEL: E orange, der Rest dunkel. SAUER: alles orange.",
+          alt: "Vier Versuche gegen die Lösung SAUER. RATEN: R ocker, A und E grün, T und N grau. DAUER: D grau, A, U, E und R grün. MÖBEL: E grün, der Rest grau. SAUER: alles grün.",
           caption:
-            "DAUER lässt BAUER, MAUER und SAUER übrig. Sie nacheinander zu raten, könnte bis Versuch 5 dauern. MÖBEL passt nicht zu den Hinweisen, testet aber M und B gleichzeitig, und weil beide dunkel bleiben, steht SAUER fest.",
+            "DAUER lässt BAUER, MAUER und SAUER übrig. Sie nacheinander zu raten, könnte bis Versuch 5 dauern. MÖBEL passt nicht zu den Hinweisen, testet aber M und B gleichzeitig, und weil beide grau bleiben, steht SAUER fest.",
         },
       ],
     },
@@ -135,8 +135,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Jede Kopie leuchtet auf** (orange oder türkis): Das Wort hat **mindestens** so viele. Im LESEN-Spiel oben leuchteten beide E auf, es gibt also mindestens zwei.",
-            "**Eine Kopie leuchtet, eine andere bleibt dunkel**: Das Wort hat **genau** so viele. Ein L war orange und eins dunkel, LESEN hat also genau ein L.",
+            "**Jede Kopie leuchtet auf** (grün oder ocker): Das Wort hat **mindestens** so viele. Im LESEN-Spiel oben leuchteten beide E auf, es gibt also mindestens zwei.",
+            "**Eine Kopie leuchtet, eine andere bleibt grau**: Das Wort hat **genau** so viele. Ein L war grün und eins grau, LESEN hat also genau ein L.",
           ],
         },
         {
@@ -145,7 +145,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Denk an einen doppelten Buchstaben, wenn deine Hinweise keinen Sinn mehr ergeben: Du hast drei oder vier Buchstaben platziert, der Rest des Alphabets ist großteils dunkel, und kein Wort scheint zu passen. Probier, einen Buchstaben zu verdoppeln, den du schon hast, vor allem E, T, L oder S.",
+          text: "Denk an einen doppelten Buchstaben, wenn deine Hinweise keinen Sinn mehr ergeben: Du hast drei oder vier Buchstaben platziert, der Rest des Alphabets ist großteils grau, und kein Wort scheint zu passen. Probier, einen Buchstaben zu verdoppeln, den du schon hast, vor allem E, T, L oder S.",
         },
       ],
     },
@@ -154,14 +154,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Im Modus **Schwer** auf GameLake muss jeder orange Buchstabe an seiner Stelle bleiben und jeder türkise Buchstabe wieder verwendet werden. Dunkle Buchstaben sind nicht verboten, aber sie verschwenden Platz. Damit fällt der Teilungsversuch weg, sobald du ein paar Buchstaben gefunden hast, und deshalb braucht der Löser im Modus Schwer im schlechtesten Fall 5 Versuche (zum Beispiel bei SAUER und KUGEL) statt 4.",
+          text: "Im Modus **Schwer** auf GameLake muss jeder grüne Buchstabe an seiner Stelle bleiben und jeder ockerfarbene Buchstabe wieder verwendet werden. Dunkle Buchstaben sind nicht verboten, aber sie verschwenden Platz. Damit fällt der Teilungsversuch weg, sobald du ein paar Buchstaben gefunden hast, und deshalb braucht der Löser im Modus Schwer im schlechtesten Fall 5 Versuche (zum Beispiel bei SAUER und KUGEL) statt 4.",
         },
         {
           type: "ul",
           items: [
             "**Pack den zweiten Versuch mit neuen Buchstaben voll.** Was der erste Versuch gefunden hat, musst du wieder verwenden, aber füll jede andere Stelle mit neuen, häufigen Buchstaben. Jeder spätere Versuch hat weniger freie Stellen.",
             "**Nutz die freien Stellen.** Stehen nur drei Stellen fest, füll die anderen zwei mit Buchstaben, die die übrigen Wörter unterscheiden, nicht mit Buchstaben, die du schon ausgeschlossen hast.",
-            "**Verschieb türkise Buchstaben.** Der Modus Schwer prüft nur, ob ein türkiser Buchstabe verwendet wird. Setz ihn jedes Mal an eine neue Stelle, sonst lernst du nichts Neues über ihn.",
+            "**Verschieb ockerfarbene Buchstaben.** Der Modus Schwer prüft nur, ob ein ockerfarbener Buchstabe verwendet wird. Setz ihn jedes Mal an eine neue Stelle, sonst lernst du nichts Neues über ihn.",
             "**Komm Familien zuvor.** Steht _AUER oder STA_T erst einmal fest, lässt dich der Modus Schwer die Wörter einzeln raten. Typische Familienbuchstaben wie B, D, G, M und S in deinen ersten beiden Versuchen machen das unwahrscheinlicher.",
           ],
         },
@@ -202,8 +202,8 @@ const article: TranslatedArticle = {
       "Passen noch viele Wörter, verraten dir fünf neue Buchstaben oder ein Teilungswort meist mehr. Passen nur wenige, die sich an mehreren Stellen unterscheiden, rate eins, das passt.",
     ],
     [
-      "Was bedeutet es, wenn eine Kopie eines Buchstabens gefärbt und die andere dunkel ist?",
-      "Das Wort enthält genau so viele Kopien, wie aufgeleuchtet haben. Ist ein E türkis und ein anderes dunkel, hat das Wort genau ein E.",
+      "Was bedeutet es, wenn eine Kopie eines Buchstabens gefärbt und die andere grau ist?",
+      "Das Wort enthält genau so viele Kopien, wie aufgeleuchtet haben. Ist ein E ocker und ein anderes grau, hat das Wort genau ein E.",
     ],
     [
       "Welche Wörter mit 5 Buchstaben sind am schwersten zu erraten?",
@@ -211,7 +211,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Ist der Modus Schwer wirklich schwerer?",
-      "Ja. Du musst orange Buchstaben an ihrer Stelle lassen und türkise wieder verwenden, kannst also keinen Versuch mehr zum Testen neuer Buchstaben nutzen, sobald du einige gefunden hast. Unser Test-Löser brauchte normal nie mehr als 4 Versuche, im Modus Schwer aber bis zu 5.",
+      "Ja. Du musst grün Buchstaben an ihrer Stelle lassen und ockerfarbene wieder verwenden, kannst also keinen Versuch mehr zum Testen neuer Buchstaben nutzen, sobald du einige gefunden hast. Unser Test-Löser brauchte normal nie mehr als 4 Versuche, im Modus Schwer aber bis zu 5.",
     ],
     [
       "Wie viele Lösungen haben doppelte Buchstaben?",

@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
             "Tocca una provetta per sollevarla, poi tocca un'altra provetta per versarci dentro.",
             "L'acqua si versa solo sullo **stesso colore** o in una **provetta vuota**.",
             "Ogni provetta contiene **4 strati**. Tutti gli strati del colore in cima si versano insieme, finché c'è posto; il resto rimane dov'è.",
-            "Una provetta piena di un solo colore riceve un tappo a ninfea ed è completata. Per vincere, metti ogni colore nella sua provetta.",
+            "Una provetta piena di un solo colore riceve un tappo dorato ed è completata. Per vincere, metti ogni colore nella sua provetta.",
           ],
         },
         {
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
           },
           alt: "La prima provetta contiene tre strati di giallo. La seconda contiene blu, rosso e un giallo in cima. Una freccia mostra il giallo versato nella prima provetta, che diventa piena di giallo.",
           caption:
-            "Un solo travaso completa la provetta gialla, che riceve il suo tappo a ninfea.",
+            "Un solo travaso completa la provetta gialla, che riceve il suo tappo dorato.",
         },
       ],
     },
@@ -193,7 +193,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quanti strati contiene ogni provetta?",
-      "Quattro. Una provetta con quattro strati dello stesso colore è completata e riceve un tappo a ninfea.",
+      "Quattro. Una provetta con quattro strati dello stesso colore è completata e riceve un tappo dorato.",
     ],
     [
       "Si può versare su un colore diverso in Water Sort?",

@@ -1926,17 +1926,21 @@ function Jigsaw({
 /* ---------------- Word Guess ---------------- */
 
 const WG = { correct: "#ff8a3d", present: "#1fd1c1", absent: "#2b4757" };
+/** Word Guess's Letterpress Café (same colours as the game's `.cafe` tiles). */
+const WG_CAFE = { correct: "#6f8c62", present: "#d29a3c", absent: "#c9bdab" };
 
 function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
   const S = 52;
   const g = 6;
   const pad = 10;
+  const cafe = !!d.cafe;
+  const col = cafe ? WG_CAFE : WG;
   const n = d.guesses.length + (d.blank ?? 0);
   const w = pad * 2 + 5 * S + 4 * g;
   const h = pad * 2 + n * S + (n - 1) * g;
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={320}>
-      <rect width={w} height={h} rx={16} fill={C.deep} />
+      <rect width={w} height={h} rx={16} fill={cafe ? "#f6efe3" : C.deep} />
       {Array.from({ length: n }, (_, r) => {
         const word = d.guesses[r];
         const marks = word ? wgScore(word, d.answer) : null;
@@ -1944,6 +1948,7 @@ function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
           const x = pad + c * (S + g);
           const y = pad + r * (S + g);
           const m = marks?.[c];
+          const ink = cafe ? (m === "absent" ? "#6f6457" : m ? "#fffaf2" : "#2d2a26") : m === "absent" ? "#b9cfd6" : C.ink;
           return (
             <g key={`${r},${c}`}>
               <rect
@@ -1951,22 +1956,14 @@ function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
                 y={y}
                 width={S}
                 height={S}
-                rx={9}
-                fill={m ? WG[m] : C.ink}
-                fillOpacity={m ? 1 : 0.45}
-                stroke={m ? "none" : C.line}
-                strokeWidth={2}
+                rx={cafe ? 8 : 9}
+                fill={m ? col[m] : cafe ? "#fffaf2" : C.ink}
+                fillOpacity={m || cafe ? 1 : 0.45}
+                stroke={m ? "none" : cafe ? "rgba(45,42,38,0.2)" : C.line}
+                strokeWidth={cafe ? 1.5 : 2}
               />
-              {m && (
-                <rect
-                  x={x + 8}
-                  y={y + 5}
-                  width={S - 16}
-                  height={4}
-                  rx={2}
-                  fill="#ffffff"
-                  opacity={0.3}
-                />
+              {m && !cafe && (
+                <rect x={x + 8} y={y + 5} width={S - 16} height={4} rx={2} fill="#ffffff" opacity={0.3} />
               )}
               {word && (
                 <text
@@ -1974,20 +1971,15 @@ function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
                   y={y + S / 2 + 10}
                   textAnchor="middle"
                   fontSize={28}
-                  fontWeight={800}
-                  fill={m === "absent" ? "#b9cfd6" : C.ink}
+                  fontWeight={cafe ? 700 : 800}
+                  fontFamily={cafe ? "Fraunces, Georgia, 'Times New Roman', serif" : undefined}
+                  fill={ink}
                 >
                   {word[c]}
                 </text>
               )}
               {m === "present" && (
-                <circle
-                  cx={x + S - 9}
-                  cy={y + S - 9}
-                  r={3.6}
-                  fill={C.ink}
-                  opacity={0.55}
-                />
+                <circle cx={x + S - 9} cy={y + S - 9} r={3.6} fill={cafe ? "#6b4410" : C.ink} opacity={cafe ? 0.45 : 0.55} />
               )}
             </g>
           );
@@ -2275,42 +2267,42 @@ function Reversi({ d, alt }: { d: ReversiDiagram; alt: string }) {
 
 /* ---------------- Water Sort ---------------- */
 
-/** The first six water colours and their symbols, as in the game. */
+/** The first six scents and their symbols, as in the game (Perfume Atelier look). */
 const WS = [
   {
-    fill: "#EF4A5A",
-    ink: "rgba(255,255,255,.85)",
+    fill: "#e895ad",
+    ink: "rgba(199,106,136,.75)",
     sym: (
       <path d="M12 21 C5 15.5 2 12.5 2 8.6 A4.6 4.6 0 0 1 12 6.4 A4.6 4.6 0 0 1 22 8.6 C22 12.5 19 15.5 12 21 Z" />
     ),
   },
   {
-    fill: "#FFD23F",
-    ink: "rgba(90,60,0,.6)",
+    fill: "#e7cf86",
+    ink: "rgba(196,166,86,.8)",
     sym: (
       <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" />
     ),
   },
   {
-    fill: "#3D6BFF",
-    ink: "rgba(255,255,255,.85)",
+    fill: "#8fa8e6",
+    ink: "rgba(95,124,200,.8)",
     sym: (
       <path d="M12 2 C8 8 5 11.5 5 15 a7 7 0 0 0 14 0 C19 11.5 16 8 12 2 Z" />
     ),
   },
   {
-    fill: "#2FAE5A",
-    ink: "rgba(255,255,255,.85)",
+    fill: "#9cc6a0",
+    ink: "rgba(111,159,119,.8)",
     sym: <path d="M4 20 C4 10 10 4 20 4 C20 14 14 20 4 20 Z" />,
   },
   {
-    fill: "#9B5CF0",
-    ink: "rgba(255,255,255,.85)",
+    fill: "#b6a0e2",
+    ink: "rgba(141,116,196,.8)",
     sym: <path d="M15 3 A9 9 0 1 0 21 15 A7 7 0 1 1 15 3 Z" />,
   },
   {
-    fill: "#FF8A2B",
-    ink: "rgba(90,30,0,.55)",
+    fill: "#f3ad80",
+    ink: "rgba(217,134,86,.8)",
     sym: <path d="M12 3 L22 20 H2 Z" />,
   },
 ];
@@ -2327,7 +2319,7 @@ function WaterSort({ d, alt }: { d: WaterSortDiagram; alt: string }) {
   const jx = (i: number) => 8 + i * (JW + gap);
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(440, w * 1.4)}>
-      <rect width={w} height={h} rx={14} fill={C.deep} />
+      <rect width={w} height={h} rx={14} fill="#f6e7e2" />
       {d.jars.map((jar, i) => {
         const x = jx(i);
         const full = jar.length === 4 && jar.every((c) => c === jar[0]);
@@ -2344,8 +2336,8 @@ function WaterSort({ d, alt }: { d: WaterSortDiagram; alt: string }) {
               width={JW}
               height={jarH}
               rx={12}
-              fill={C.ink}
-              fillOpacity={0.55}
+              fill="#ffffff"
+              fillOpacity={0.6}
             />
             {jar.map((c, k) => {
               const y = top + jarH - 6 - (k + 1) * LH;
@@ -2390,9 +2382,9 @@ function WaterSort({ d, alt }: { d: WaterSortDiagram; alt: string }) {
               height={jarH}
               rx={12}
               fill="none"
-              stroke="#cfeaf0"
-              strokeOpacity={0.75}
-              strokeWidth={2.5}
+              stroke="#c9a46a"
+              strokeOpacity={0.55}
+              strokeWidth={2}
             />
             {full && (
               <rect
@@ -2401,9 +2393,22 @@ function WaterSort({ d, alt }: { d: WaterSortDiagram; alt: string }) {
                 width={JW - 18}
                 height={12}
                 rx={5}
-                fill={C.pad}
-                stroke={C.padDark}
+                fill="#e7cf86"
+                stroke="#a8834d"
                 strokeWidth={1.5}
+              />
+            )}
+            {ring && (
+              <rect
+                x={x - 4}
+                y={top - 4}
+                width={JW + 8}
+                height={jarH + 8}
+                rx={15}
+                fill="none"
+                stroke="#3b2a33"
+                strokeWidth={5}
+                strokeDasharray="8 5"
               />
             )}
             {ring && (
@@ -2427,13 +2432,13 @@ function WaterSort({ d, alt }: { d: WaterSortDiagram; alt: string }) {
           <path
             d={`M${jx(d.pour[0]) + JW / 2} ${top - 8} C${jx(d.pour[0]) + JW / 2} ${12}, ${jx(d.pour[1]) + JW / 2} ${12}, ${jx(d.pour[1]) + JW / 2} ${top - 14}`}
             fill="none"
-            stroke={C.lime}
+            stroke="#8a4f66"
             strokeWidth={4}
             strokeLinecap="round"
           />
           <polygon
             points={`${jx(d.pour[1]) + JW / 2},${top - 4} ${jx(d.pour[1]) + JW / 2 - 8},${top - 17} ${jx(d.pour[1]) + JW / 2 + 8},${top - 17}`}
-            fill={C.lime}
+            fill="#8a4f66"
           />
         </g>
       )}

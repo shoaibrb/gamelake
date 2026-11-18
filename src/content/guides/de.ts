@@ -96,7 +96,7 @@ const de: GuideSet = {
         "Spiele Wörter raten kostenlos: Finde das geheime Wort mit 5 Buchstaben in 6 Versuchen, mit Farbhinweisen nach jedem Tipp. Jeden Tag ein neues Tageswort und Trainingsrunden, so oft du willst.",
       howTo: [
         "Tippe ein echtes Wort mit 5 Buchstaben auf der Bildschirmtastatur (oder deiner Tastatur) und drücke Enter.",
-        "Jedes Feld bekommt eine Farbe: Orange heißt, der Buchstabe steht richtig, Türkis (mit kleinem Punkt) heißt, er ist im Wort, aber an anderer Stelle, und Dunkel heißt, er kommt nicht vor.",
+        "Jedes Feld bekommt eine Farbe: Grün heißt, der Buchstabe steht richtig, Gold (mit kleinem Punkt) heißt, er ist im Wort, aber an anderer Stelle, und Grau heißt, er kommt nicht vor.",
         "Nutze die Hinweise für den nächsten Versuch. Du hast 6 Versuche.",
         "Ä, Ö und Ü sind eigene Buchstaben (BÄUME ist nicht BAUME). Wörter mit ß kommen nicht vor.",
         "Das Tageswort ist für alle gleich und wechselt jeden Tag. Leicht, Mittel und Schwer sind Trainingsrunden, die du beliebig oft spielen kannst. Bei Schwer musst du alle gefundenen Hinweise wieder verwenden.",
@@ -110,7 +110,7 @@ const de: GuideSet = {
       faq: [
         ["Ist das Spiel kostenlos?", "Ja. Spiele kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
         ["Wann wechselt das Tageswort?", "Um Mitternacht nach deiner Ortszeit. Alle, die auf Deutsch spielen, bekommen dasselbe Wort, also kannst du dein Ergebnis mit Teilen vergleichen."],
-        ["Was bedeuten die Farben?", "Orange: richtiger Buchstabe am richtigen Platz. Türkis mit Punkt: Der Buchstabe ist im Wort, aber woanders. Dunkel: nicht im Wort."],
+        ["Was bedeuten die Farben?", "Grün: richtiger Buchstabe am richtigen Platz. Gold mit Punkt: Der Buchstabe ist im Wort, aber woanders. Grau: nicht im Wort."],
         ["Zählen Umlaute als eigene Buchstaben?", "Ja. Ä, Ö und Ü sind eigene Tasten und eigene Buchstaben. Ein A im Tipp passt also nicht auf ein Ä im Lösungswort."],
         ["Kann ich mehr als ein Wort am Tag spielen?", "Ja. Das Tageswort gibt es einmal am Tag, aber Leicht, Mittel und Schwer geben dir jederzeit ein neues Übungswort."],
       ],
@@ -889,7 +889,7 @@ const de: GuideSet = {
       howTo: [
         "Tipp ein Glas an, um es hochzunehmen, dann tipp ein anderes Glas an, um hineinzugießen.",
         "Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas. Alle Schichten der obersten Farbe fließen zusammen, so viele hineinpassen.",
-        "Jedes Glas fasst 4 Schichten. Ein Glas voll mit einer Farbe bekommt einen Seerosen-Korken und ist fertig.",
+        "Jedes Glas fasst 4 Schichten. Ein Glas voll mit einer Farbe bekommt einen Goldstöpsel und ist fertig.",
         "Bring jede Farbe in ihr eigenes Glas, um zu gewinnen. Weniger Züge bringen mehr Sterne: Schaff Hops' besten Weg (Par) für drei.",
         "Leicht hat 4 bis 5 Farben, Mittel 7 bis 8 und Schwer 10 bis 12. Du kannst ein paar Züge zurücknehmen und bei Leicht und Mittel einmal pro Level ein leeres Extra-Glas holen. Das Tagesrätsel ist für alle gleich.",
       ],

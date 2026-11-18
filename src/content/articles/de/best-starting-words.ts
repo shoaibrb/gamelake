@@ -29,21 +29,21 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Orange**: richtiger Buchstabe an der richtigen Stelle.",
-            "**Türkis mit kleinem Punkt**: Der Buchstabe ist im Wort, aber an einer anderen Stelle.",
-            "**Dunkel**: Der Buchstabe ist nicht im Wort (oder nicht so oft, wie du ihn getippt hast).",
+            "**Grün**: richtiger Buchstabe an der richtigen Stelle.",
+            "**Ocker mit kleinem Punkt**: Der Buchstabe ist im Wort, aber an einer anderen Stelle.",
+            "**Grau**: Der Buchstabe ist nicht im Wort (oder nicht so oft, wie du ihn getippt hast).",
           ],
         },
         {
           type: "diagram",
-          diagram: { kind: "wordguess", answer: "STEIN", guesses: ["RATEN"] },
-          alt: "Der Versuch RATEN. R ist dunkel, A ist dunkel, T ist türkis, E ist türkis und N ist orange.",
+          diagram: { kind: "wordguess", cafe: true, answer: "STEIN", guesses: ["RATEN"] },
+          alt: "Der Versuch RATEN. R ist grau, A ist grau, T ist ocker, E ist ocker und N ist grün.",
           caption:
-            "Die Lösung ist STEIN. N steht an der richtigen Stelle (orange), T und E sind im Wort, aber woanders (türkis), R und A kommen nicht vor.",
+            "Die Lösung ist STEIN. N steht an der richtigen Stelle (grün), T und E sind im Wort, aber woanders (ocker), R und A kommen nicht vor.",
         },
         {
           type: "p",
-          text: "Wenn du beliebte tägliche Wortspiele wie Wordle kennst: Orange übernimmt die Rolle von Grün und Türkis die von Gelb. Der Punkt auf türkisen Feldern sorgt dafür, dass du dich nie nur auf die Farbe verlassen musst. Ä, Ö und Ü sind in der deutschen Version eigene Buchstaben, und Wörter mit ß kommen nicht vor.",
+          text: "Wenn du beliebte tägliche Wortspiele wie Wordle kennst, funktionieren die Farben genauso: Grün ist die richtige Stelle, Ocker übernimmt die Rolle von Gelb. Der Punkt auf ockerfarbenen Feldern sorgt dafür, dass du dich nie nur auf die Farbe verlassen musst. Ä, Ö und Ü sind in der deutschen Version eigene Buchstaben, und Wörter mit ß kommen nicht vor.",
         },
       ],
     },
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Kommt dein erster Versuch fast nur dunkel zurück, verschwende den zweiten nicht mit denselben Buchstaben. Ein zweites Wort mit **fünf neuen, häufigen Buchstaben** testet zehn Buchstaben in zwei Versuchen, und das richtige Paar lässt im Schnitt nur zwei oder drei Lösungen übrig:",
+          text: "Kommt dein erster Versuch fast nur grau zurück, verschwende den zweiten nicht mit denselben Buchstaben. Ein zweites Wort mit **fünf neuen, häufigen Buchstaben** testet zehn Buchstaben in zwei Versuchen, und das richtige Paar lässt im Schnitt nur zwei oder drei Lösungen übrig:",
         },
         {
           type: "table",
@@ -134,12 +134,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "KANAL",
             guesses: ["RATEN", "KILOS", "KANAL"],
             blank: 3,
           },
-          alt: "Drei Versuche. RATEN: A orange und N türkis, der Rest dunkel. KILOS: K orange und L türkis, der Rest dunkel. KANAL: alle fünf Felder orange.",
+          alt: "Drei Versuche. RATEN: A grün und N ocker, der Rest grau. KILOS: K grün und L ocker, der Rest grau. KANAL: alle fünf Felder grün.",
           caption:
             "RATEN findet das A an Stelle 2 und ein N woanders. Damit bleiben vier Lösungen: HANDY, KANAL, PANIK und SAUNA. Das K an Stelle 1 und das L aus KILOS schließen alle außer KANAL aus.",
         },
@@ -161,21 +161,21 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "BITTE",
                 guesses: ["EBENE"],
               },
-              alt: "Der Versuch EBENE gegen die Lösung BITTE: das erste E dunkel, B türkis, das zweite E dunkel, N dunkel, das letzte E orange.",
+              alt: "Der Versuch EBENE gegen die Lösung BITTE: das erste E grau, B ocker, das zweite E grau, N grau, das letzte E grün.",
               caption:
                 "Lösung BITTE: Sie hat ein E, deshalb leuchtet nur das E an der richtigen Stelle auf.",
             },
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "HEUTE",
                 guesses: ["SEHEN"],
               },
-              alt: "Der Versuch SEHEN gegen die Lösung HEUTE: S dunkel, das erste E orange, H türkis, das zweite E türkis, N dunkel.",
+              alt: "Der Versuch SEHEN gegen die Lösung HEUTE: S grau, das erste E grün, H ocker, das zweite E ocker, N grau.",
               caption: "Lösung HEUTE: Sie hat zwei E, deshalb leuchten beide auf.",
             },
           ],
@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Das **Tageswort** ist für alle gleich, die in derselben Sprache spielen, und wechselt um Mitternacht nach deiner Ortszeit. Es geht die ganze Lösungsliste in einer festen, gemischten Reihenfolge durch, ein Wort kommt also erst wieder, wenn alle 468 dran waren. **Leicht**, **Mittel** und **Schwer** sind Trainingsrunden, die du so oft spielen kannst, wie du willst: Leicht wählt aus dem häufigsten Drittel der Wörter und lässt dich einen Buchstaben aufdecken, und bei Schwer musst du jeden orangen Buchstaben an seiner Stelle lassen und jeden türkisen wieder verwenden. Auf Schwer ist ein zweiter Versuch mit fünf neuen Buchstaben also nur erlaubt, wenn dein erster Versuch komplett dunkel war.",
+          text: "Das **Tageswort** ist für alle gleich, die in derselben Sprache spielen, und wechselt um Mitternacht nach deiner Ortszeit. Es geht die ganze Lösungsliste in einer festen, gemischten Reihenfolge durch, ein Wort kommt also erst wieder, wenn alle 468 dran waren. **Leicht**, **Mittel** und **Schwer** sind Trainingsrunden, die du so oft spielen kannst, wie du willst: Leicht wählt aus dem häufigsten Drittel der Wörter und lässt dich einen Buchstaben aufdecken, und bei Schwer musst du jeden grünen Buchstaben an seiner Stelle lassen und jeden ockerfarbenen wieder verwenden. Auf Schwer ist ein zweiter Versuch mit fünf neuen Buchstaben also nur erlaubt, wenn dein erster Versuch komplett grau war.",
         },
         {
           type: "p",
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was bedeuten die Farben bei Wörter raten?",
-      "Orange heißt: richtiger Buchstabe an der richtigen Stelle. Türkis mit kleinem Punkt heißt: Der Buchstabe ist im Wort, aber an einer anderen Stelle. Dunkel heißt: Er ist nicht im Wort.",
+      "Grün heißt: richtiger Buchstabe an der richtigen Stelle. Ocker mit kleinem Punkt heißt: Der Buchstabe ist im Wort, aber an einer anderen Stelle. Grau heißt: Er ist nicht im Wort.",
     ],
     [
       "Ist ADIEU ein gutes Startwort?",

@@ -51,7 +51,21 @@ standard, the stage, board, keys and cover take the game's own look. Fonts load 
 - 2048 "Terrazzo": speckled stone per value (sand → terracotta → olive → teal → indigo → plum → brass 2048) on a slate board, numbers in
   Space Grotesk (`/fonts/terrazzo.css`), brass Teach me; diagrams (GridDiagrams `TILE`) use the same stones.
 - Covers `wordguessCafe`, `mahjongPorcelain` (and the Christmas Mahjong cover's faces), `g2048Terrazzo` in covers.js (fonts Fraunces and
-  Space Grotesk added to scripts/covers/fonts). Still open on the canvas: Jigsaw (Summit / Pressed Flowers) and Water Sort (Perfume Atelier, approved, not built).
+  Space Grotesk added to scripts/covers/fonts). Still open on the canvas: Jigsaw (Summit / Pressed Flowers), and each game's own start card,
+  end card and full screen (mockups in rows at the bottom of the canvas, waiting for Shoaib).
+- Water Sort "Perfume Atelier" (approved mockup on https://claude.ai/artifact/1XcA8dzx55NgJd2HsrnTn1): crystal flacons (`.glass` + `.cap` =
+  stopper, gold collar, neck) on white glass shelves (`.row::after`), 12 scents as light/mid/deep gradients (`COLOURS` light/fill/deep,
+  symbols kept), gold ring when picked, gold stopper + glow when finished (the lily cork is gone, words in all languages say gold stopper),
+  plum arrow for Teach me, blush scene with a gold `arch`, its own win card (`atelierEnd` via `endSkin`, Cormorant from `/fonts/cormorant.css`).
+  Diagrams (Diagram.tsx `WS`) use the same scents. The Matcha Café / Moonlit Apothecary looks from the Themes board are not built yet.
+
+- Own frame for all four (18 Nov 2026, Shoaib: "like Ragdoll Ruckus / Rooftop Scramble", built as the phone + PC mockups on the canvas):
+  kit `src/games/shared/cozy/` (`Cozy.tsx`, `cozy.module.css`, strings in `strings.ts`, 11 locales). GameShell `edge noCoach hideModes
+  stats={null} hopInside noAudio look endSkin`; the game's own bar `CozyBar` (Menu, title + mode, stats, sound, music, `HopChip quiet`,
+  full screen enter/exit via `gl-want-full`/`gl-want-exit`); start card `CozyStart` first (difficulty tiles, Daily and Challenge cards,
+  Play; the pick is saved in `gl-wg-pick`/`gl-mj-pick`/`gl-2048-pick`/`gl-watersort-pick`), a `?table=` code, `#daily` or a Together
+  `?play=` link skips it; end card `cozyEnd` (Water Sort keeps `atelierEnd`); full screen is edge to edge (`useCozy().rootProps` puts
+  `data-gl-whole` and the stage height on the root, the shell's bar is hidden). Each game sets the `--cz-*` colours in its own `.look`.
 
 ## Hangman: gallows look (18 Nov 2026)
 `src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"

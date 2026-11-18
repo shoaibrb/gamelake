@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
             "Tipp ein Glas an, um es hochzunehmen, dann tipp ein anderes Glas an, um hineinzugießen.",
             "Wasser passt nur auf **dieselbe Farbe** oder in ein **leeres Glas**.",
             "Jedes Glas fasst **4 Schichten**. Alle Schichten der obersten Farbe fließen zusammen, so viele hineinpassen; der Rest bleibt zurück.",
-            "Ein Glas voll mit einer Farbe bekommt einen Seerosen-Korken und ist fertig. Bring jede Farbe in ihr eigenes Glas, um zu gewinnen.",
+            "Ein Glas voll mit einer Farbe bekommt einen Goldstöpsel und ist fertig. Bring jede Farbe in ihr eigenes Glas, um zu gewinnen.",
           ],
         },
         {
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
           },
           alt: "Im ersten Glas sind drei gelbe Schichten. Im zweiten Blau, Rot und oben ein Gelb. Ein Pfeil zeigt, wie das Gelb ins erste Glas gegossen wird, das dann voll mit Gelb ist.",
           caption:
-            "Ein Zug macht das gelbe Glas fertig, und es bekommt seinen Seerosen-Korken.",
+            "Ein Zug macht das gelbe Glas fertig, und es bekommt seinen Goldstöpsel.",
         },
       ],
     },
@@ -193,7 +193,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie viele Schichten fasst ein Glas?",
-      "Vier. Ein Glas mit vier Schichten einer Farbe ist fertig und bekommt einen Seerosen-Korken.",
+      "Vier. Ein Glas mit vier Schichten einer Farbe ist fertig und bekommt einen Goldstöpsel.",
     ],
     [
       "Darf man bei Water Sort auf eine andere Farbe gießen?",

@@ -4,20 +4,21 @@ import { HintIcon } from "../shared/HintIcon";
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
 } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { peekPlayLink } from "../shared/playLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import sh from "../shared/shell.module.css";
 import {
   LEN,
   ROWS,
@@ -51,6 +52,22 @@ import { addFontCss } from "../shared/fontLink";
 const FONTS = "/fonts/letterpress.css";
 
 type Mode = "easy" | "medium" | "hard" | "daily" | "race";
+/** The start card's last "How hard" pick. */
+const PICK = "gl-wg-pick";
+/** The game's name in its own bar and start card (the same names as the game page). */
+const TITLE: Record<Locale, string> = {
+  en: "Word Guess",
+  es: "Adivina la palabra",
+  pt: "Adivinhe a Palavra",
+  tr: "Kelime Tahmin",
+  fr: "Mot mystère",
+  de: "Wörter raten",
+  it: "Indovina la parola",
+  pl: "Zgadnij słowo",
+  nl: "Woord raden",
+  sv: "Gissa ordet",
+  ja: "ことば当て",
+};
 type Status = "playing" | "won" | "lost";
 /** Practice game in progress (one slot per language). */
 type Save = {
@@ -130,6 +147,14 @@ const dailyKey = (l: Locale) => `gl-wg-daily-${l}-${todayKey()}`;
 
 const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 
+/** Start-card picture: three letterpress rows (absent, present, correct). */
+const HERO: [string, string][] = [
+  ["CRANE", "acaaa"],
+  ["BLOOM", "caccc"],
+  ["BROOM", "ccccc"],
+];
+const HERO_MARK: Record<string, string> = { a: "absent", p: "present", c: "correct" };
+
 export function WordGuess({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = wgStrings[locale];
@@ -160,7 +185,11 @@ export function WordGuess({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [dailyDone, setDailyDone] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
-  const size = useTableSize(wrap, !!answers && (!!answer || mode === "race"));
+  // the game's own frame (approved mockups, 18 Nov 2026): start card first, then the board under its own bar
+  const [phase, setPhase] = useState<"menu" | "play">("menu");
+  const [diffPick, setDiffPick] = useState<"easy" | "medium" | "hard">("medium");
+  const ctl = useCozy();
+  const size = useBoxSize(wrap, phase === "play" && !!answers && (!!answer || mode === "race"));
   const stage = useRef<HTMLDivElement>(null);
   const tiles = useRef<(HTMLSpanElement | null)[]>([]);
   const particles = useRef<ParticlesHandle>(null);
@@ -404,6 +433,25 @@ export function WordGuess({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [answers, locale, answer, t, c, say, endCard, toRows],
   );
+  /** Start (or carry on) from the start card: the round in progress of the same mode is picked up again. */
+  const startMode = (m: Mode) => {
+    unlock();
+    setPhase("play");
+    if (m !== mode || m === "race" || status !== "playing") begin(m);
+  };
+  // a link from Together (`?play=…`) skips the start card and opens the Challenge (race) step
+  useEffect(() => {
+    if (phase !== "menu" || !table.available || embedded) return;
+    if (peekPlayLink()) startMode("race");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
+  const toMenu = () => {
+    if (mode === "race") table.leave();
+    setLesson(null);
+    setPhase("menu");
+  };
+  const modeLabel = mode === "daily" ? c.dailyTitle(dailyNumber()) : mode === "race" ? o.race : c[mode];
+  const endSkin = useMemo(() => cozyEnd({ kicker: modeLabel }), [modeLabel]);
   const beginRef = useRef(begin);
   // opened from the Daily hub: go straight to the daily, even once it is done
   const deepLink = useRef<boolean | null>(null);
@@ -429,6 +477,9 @@ export function WordGuess({ locale }: { locale: Locale }) {
     const done = !!store<DailySave>(dailyKey(locale))?.done;
     setDailyDone(done);
     const code = new URLSearchParams(window.location.search).get("table");
+    const savedPick = store<"easy" | "medium" | "hard">(PICK);
+    if (savedPick === "easy" || savedPick === "medium" || savedPick === "hard") setDiffPick(savedPick);
+    if (code || deepLink.current) setPhase("play");
     if (code) {
       begin("race");
       void table.join(code.toUpperCase());
@@ -715,10 +766,12 @@ export function WordGuess({ locale }: { locale: Locale }) {
   );
   const roma = useRef("");
 
-  // physical keyboard
+  // physical keyboard (not on the start card)
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || end) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || end || phaseRef.current !== "play") return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
       if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
@@ -800,7 +853,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
       40,
       Math.min(
         (W - 24 - gap * (LEN - 1)) / LEN,
-        (size.avail - (phone ? 570 : 520) - (race ? 110 : 0) - (locale === "ja" ? 120 : 0)) / ROWS,
+        (size.h - gap * (ROWS + 1)) / ROWS,
         phone ? 62 : 66,
       ),
     ),
@@ -811,55 +864,38 @@ export function WordGuess({ locale }: { locale: Locale }) {
   const canTeach = mode === "easy" || mode === "medium";
   const playing = status === "playing" && !(race && outNow);
 
-  const modes = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    { id: "daily", label: c.daily, daily: true, done: dailyDone },
-    ...onlineMode(table, embedded, "race", o.race),
-  ];
   const kb = keyboards[locale];
   const hideBoard = race && (counting || table.phase !== "live");
+
+  const z = COZY[locale];
+  const raceOk = onlineMode(table, embedded, "race", o.race).length > 0;
 
   return (
     <GameShell
       locale={locale}
       scene="wordsearch"
-      modes={modes}
+      modes={[{ id: mode, label: modeLabel }]}
       mode={mode}
-      onMode={(m) => {
-        if (race && m !== "race") table.leave();
-        if (m === "race") table.setProblem(null);
-        begin(m as Mode);
-      }}
-      stats={
-        <>
-          <Stat label={t.guesses}>
-            <span aria-hidden="true">✏️</span>
-            <b>
-              {Math.min(rows.length + (playing ? 1 : 0), ROWS)}/{ROWS}
-            </b>
-          </Stat>
-          {mode === "daily" && (
-            <Stat label={t.streak} hot={(profile?.dailyStreak ?? 0) >= 3}>
-              <span aria-hidden="true">🔥</span>
-              <b>{profile?.dailyStreak ?? 0}</b>
-            </Stat>
-          )}
-        </>
-      }
+      onMode={() => {}}
+      hideModes
+      stats={null}
+      edge
+      noCoach
+      noAudio
+      hopInside
+      look={`${cz.look} ${s.look}`}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      progress={Math.round((rows.length / ROWS) * 100)}
       end={end}
+      endSkin={endSkin}
       help={mode === "hard" ? `${t.help} ${t.helpHard}` : t.help}
       lesson={lesson?.text ?? null}
-      teach={!race && canTeach ? { onClick: teach, disabled: !playing || flipping } : null}
+      teach={!race && canTeach && phase === "play" ? { onClick: teach, disabled: !playing || flipping } : null}
       overlay={
-        race && !end ? (
+        phase === "play" && race && !end ? (
           table.phase !== "live" ? (
             <OnlineOverlay table={table} locale={locale} game="wordguess" />
           ) : (
@@ -867,113 +903,75 @@ export function WordGuess({ locale }: { locale: Locale }) {
           )
         ) : undefined
       }
-      below={
-        <div className={`${s.below} ${s.cafe} ${race ? "" : s.cafePanel}`}>
-          {race && <RaceStrip table={table} locale={locale} />}
-          {locale === "ja" ? (
-            <KanaPad
-              keyClass={s.key}
-              wideClass={`${s.wide} ${s.enter}`}
-              freshClass={s.keyTeach}
-              fresh={freshKeys}
-              marks={keys}
-              onKey={type}
-              onMod={mod}
-              onEnter={submit}
-              onDel={del}
-              enterLabel={t.enter}
-              delLabel={t.back}
-            />
-          ) : (
-          <div className={s.kb} role="group" aria-label="Keyboard">
-            {kb.map((row, r) => {
-              const last = r === kb.length - 1;
-              return (
-                <div
-                  key={r}
-                  className={s.kbRow}
-                  style={
-                    {
-                      "--n": Array.from(row).length + (last ? 3 : 0),
-                    } as CSSProperties
-                  }
-                >
-                  {last && (
-                    <button
-                      type="button"
-                      className={`${s.key} ${s.wide} ${s.enter}`}
-                      onPointerDown={(e) => e.preventDefault()}
-                      onClick={submit}
-                    >
-                      {t.enter}
-                    </button>
-                  )}
-                  {Array.from(row).map((ch) => (
-                    <button
-                      key={ch}
-                      type="button"
-                      className={`${s.key} ${freshKeys.has(ch) ? s.keyTeach : ""}`}
-                      data-mark={keys[ch]}
-                      onPointerDown={(e) => e.preventDefault()}
-                      onClick={() => type(ch)}
-                      aria-label={keys[ch] ? `${ch}, ${t.marks[keys[ch]]}` : ch}
-                    >
-                      {ch}
-                    </button>
-                  ))}
-                  {last && (
-                    <button
-                      type="button"
-                      className={`${s.key} ${s.wide}`}
-                      onPointerDown={(e) => e.preventDefault()}
-                      onClick={del}
-                      aria-label={t.back}
-                    >
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M9 5 H20 A1 1 0 0 1 21 6 V18 A1 1 0 0 1 20 19 H9 L3 12 Z M12 9 L17 15 M17 9 L12 15" />
-                      </svg>
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          )}
-          {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
-          {!race && <div className={`${sh.controls} ${s.cafeCtl}`}>
-            
-            {mode === "easy" && (
-              <button aria-label={t.reveal} data-tip={t.reveal}
-                type="button"
-                className={sh.btn}
-                onClick={reveal}
-                disabled={!playing || flipping || hints.length > 0}
-              >
-                <HintIcon />
-              </button>
-            )}
-            <button data-newgame
-              type="button"
-              className={sh.btn}
-              onClick={() => begin(mode === "daily" ? "medium" : mode, true)}
-            >
-              {mode === "daily" ? t.practice : c.newGame}
-            </button>
-          </div>}
-        </div>
-      }
     >
-      <div ref={wrap} className={`${s.wrap} ${s.cafe}`} aria-hidden={hideBoard || undefined}>
+      <div {...ctl.rootProps} className={cz.root}>
+        <CozyBar
+          locale={locale}
+          title={TITLE[locale]}
+          mode={phase === "play" ? modeLabel : undefined}
+          onMenu={phase === "play" ? toMenu : undefined}
+          ctl={ctl}
+          stats={
+            phase === "play" ? (
+              <>
+                <CozyStat label={t.guesses} value={`${Math.min(rows.length + (playing ? 1 : 0), ROWS)}/${ROWS}`} />
+                {mode === "daily" && <CozyStat label={t.streak} value={profile?.dailyStreak ?? 0} />}
+              </>
+            ) : undefined
+          }
+        />
+        {phase === "menu" ? (
+          <div className={cz.body}>
+            <CozyStart
+              locale={locale}
+              kicker={`${t.streak} ${profile?.dailyStreak ?? 0}`}
+              title={TITLE[locale]}
+              blurb={t.help}
+              hero={
+                <div className={`${s.cafe} ${s.hero}`} aria-hidden="true">
+                  <div className={s.board} style={{ "--tile": "40px", "--gap": "6px" } as CSSProperties}>
+                    {HERO.map(([w, m], r) => (
+                      <div key={r} className={s.row}>
+                        {Array.from(w).map((ch, i) => (
+                          <span key={i} className={s.tile} data-mark={HERO_MARK[m[i]]}>
+                            {ch}
+                          </span>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              }
+              diffs={[
+                { id: "easy", label: c.easy },
+                { id: "medium", label: c.medium },
+                { id: "hard", label: c.hard },
+              ]}
+              diff={diffPick}
+              onDiff={(id) => {
+                setDiffPick(id as "easy" | "medium" | "hard");
+                store(PICK, id);
+                sfx.tap();
+              }}
+              cards={[
+                {
+                  id: "daily",
+                  icon: <Icon d={ICONS.cal} />,
+                  title: z.daily,
+                  sub: z.dailySub,
+                  badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+                  onClick: () => startMode("daily"),
+                },
+                ...(raceOk
+                  ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => startMode("race") }]
+                  : []),
+              ]}
+              onPlay={() => startMode(diffPick)}
+            />
+          </div>
+        ) : (
+          <>
+      <div ref={wrap} className={`${cz.body} ${s.wrap} ${s.cafe}`} aria-hidden={hideBoard || undefined}>
         {size.w > 0 && (
           <div
             className={s.board}
@@ -1055,6 +1053,112 @@ export function WordGuess({ locale }: { locale: Locale }) {
           <div key={toast.n} className={s.toast} role="alert">
             {toast.text}
           </div>
+        )}
+      </div>
+            <div className={`${cz.dock} ${s.cafe} ${race ? "" : s.cafePanel}`}>
+              {race && <RaceStrip table={table} locale={locale} />}
+          {locale === "ja" ? (
+            <KanaPad
+              keyClass={s.key}
+              wideClass={`${s.wide} ${s.enter}`}
+              freshClass={s.keyTeach}
+              fresh={freshKeys}
+              marks={keys}
+              onKey={type}
+              onMod={mod}
+              onEnter={submit}
+              onDel={del}
+              enterLabel={t.enter}
+              delLabel={t.back}
+            />
+          ) : (
+          <div className={s.kb} role="group" aria-label="Keyboard">
+            {kb.map((row, r) => {
+              const last = r === kb.length - 1;
+              return (
+                <div
+                  key={r}
+                  className={s.kbRow}
+                  style={
+                    {
+                      "--n": Array.from(row).length + (last ? 3 : 0),
+                    } as CSSProperties
+                  }
+                >
+                  {last && (
+                    <button
+                      type="button"
+                      className={`${s.key} ${s.wide} ${s.enter}`}
+                      onPointerDown={(e) => e.preventDefault()}
+                      onClick={submit}
+                    >
+                      {t.enter}
+                    </button>
+                  )}
+                  {Array.from(row).map((ch) => (
+                    <button
+                      key={ch}
+                      type="button"
+                      className={`${s.key} ${freshKeys.has(ch) ? s.keyTeach : ""}`}
+                      data-mark={keys[ch]}
+                      onPointerDown={(e) => e.preventDefault()}
+                      onClick={() => type(ch)}
+                      aria-label={keys[ch] ? `${ch}, ${t.marks[keys[ch]]}` : ch}
+                    >
+                      {ch}
+                    </button>
+                  ))}
+                  {last && (
+                    <button
+                      type="button"
+                      className={`${s.key} ${s.wide}`}
+                      onPointerDown={(e) => e.preventDefault()}
+                      onClick={del}
+                      aria-label={t.back}
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M9 5 H20 A1 1 0 0 1 21 6 V18 A1 1 0 0 1 20 19 H9 L3 12 Z M12 9 L17 15 M17 9 L12 15" />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          )}
+              {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
+          {!race && <div className={cz.btnRow}>
+            
+            {mode === "easy" && (
+              <button aria-label={t.reveal} data-tip={t.reveal}
+                type="button"
+                className={cz.btn}
+                onClick={reveal}
+                disabled={!playing || flipping || hints.length > 0}
+              >
+                <HintIcon />
+              </button>
+            )}
+            <button data-newgame
+              type="button"
+              className={cz.btn}
+              onClick={() => begin(mode === "daily" ? "medium" : mode, true)}
+            >
+              {mode === "daily" ? t.practice : c.newGame}
+            </button>
+          </div>}
+            </div>
+          </>
         )}
       </div>
       {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}

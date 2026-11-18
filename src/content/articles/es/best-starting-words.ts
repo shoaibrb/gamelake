@@ -29,21 +29,21 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Naranja**: la letra correcta en el sitio correcto.",
-            "**Turquesa con un puntito**: la letra está en la palabra, pero en otro sitio.",
-            "**Oscuro**: la letra no está en la palabra (o no tantas veces como la escribiste).",
+            "**Verde**: la letra correcta en el sitio correcto.",
+            "**Ocre con un puntito**: la letra está en la palabra, pero en otro sitio.",
+            "**Gris**: la letra no está en la palabra (o no tantas veces como la escribiste).",
           ],
         },
         {
           type: "diagram",
-          diagram: { kind: "wordguess", answer: "PERLA", guesses: ["CARNE"] },
-          alt: "El intento CARNE. La C es oscura, la A turquesa, la R naranja, la N oscura y la E turquesa.",
+          diagram: { kind: "wordguess", cafe: true, answer: "PERLA", guesses: ["CARNE"] },
+          alt: "El intento CARNE. La C es gris, la A ocre, la R verde, la N gris y la E ocre.",
           caption:
-            "La respuesta es PERLA. La R está en su sitio (naranja), la A y la E están en la palabra pero en otro sitio (turquesa), y la C y la N no están.",
+            "La respuesta es PERLA. La R está en su sitio (verde), la A y la E están en la palabra pero en otro sitio (ocre), y la C y la N no están.",
         },
         {
           type: "p",
-          text: "Si estás acostumbrado a juegos diarios de palabras como Wordle, el naranja hace el papel del verde y el turquesa el del amarillo. El punto de las casillas turquesas hace que nunca dependas solo del color. Dos detalles del juego en español: las tildes no cuentan (ÁRBOL se escribe ARBOL), pero la Ñ es una letra propia.",
+          text: "Si estás acostumbrado a juegos diarios de palabras como Wordle, los colores funcionan igual: el verde marca el sitio correcto y el ocre hace el papel del amarillo. El punto de las casillas ocres hace que nunca dependas solo del color. Dos detalles del juego en español: las tildes no cuentan (ÁRBOL se escribe ARBOL), pero la Ñ es una letra propia.",
         },
       ],
     },
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Si tu primer intento sale casi todo oscuro, no gastes el segundo repitiendo esas letras. Una segunda palabra con **cinco letras frecuentes nuevas** prueba diez letras en dos intentos, y la pareja adecuada deja menos de dos respuestas de media:",
+          text: "Si tu primer intento sale casi todo gris, no gastes el segundo repitiendo esas letras. Una segunda palabra con **cinco letras frecuentes nuevas** prueba diez letras en dos intentos, y la pareja adecuada deja menos de dos respuestas de media:",
         },
         {
           type: "table",
@@ -134,12 +134,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "MUCHO",
             guesses: ["CARNE", "LISTO", "MUCHO"],
             blank: 3,
           },
-          alt: "Tres intentos. CARNE: la C turquesa y el resto oscuro. LISTO: la O naranja y el resto oscuro. MUCHO: las cinco casillas naranjas.",
+          alt: "Tres intentos. CARNE: la C ocre y el resto gris. LISTO: la O verde y el resto gris. MUCHO: las cinco casillas verdes.",
           caption:
             "CARNE encuentra una C fuera de la primera casilla y deja cuatro respuestas: MUCHO, DICHO, DISCO y SOCIO. La O final de LISTO, sin I ni S, descarta todas menos MUCHO.",
         },
@@ -161,21 +161,21 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "SOBRE",
                 guesses: ["ENTRE"],
               },
-              alt: "El intento ENTRE contra la respuesta SOBRE: la primera E, la N y la T oscuras; la R y la última E naranjas.",
+              alt: "El intento ENTRE contra la respuesta SOBRE: la primera E, la N y la T grises; la R y la última E verdes.",
               caption:
                 "Respuesta SOBRE: tiene una sola E, así que solo se enciende la E que está en su sitio.",
             },
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "DONDE",
                 guesses: ["DESDE"],
               },
-              alt: "El intento DESDE contra la respuesta DONDE: la primera D naranja, la E y la S oscuras, la segunda D y la última E naranjas.",
+              alt: "El intento DESDE contra la respuesta DONDE: la primera D verde, la E y la S grises, la segunda D y la última E verdes.",
               caption: "Respuesta DONDE: tiene dos D, así que se encienden las dos.",
             },
           ],
@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La palabra **Diaria** es la misma para todos los que juegan en el mismo idioma y cambia a medianoche, en tu hora local. Recorre toda la lista de respuestas en un orden barajado fijo, así que una palabra no vuelve a salir hasta que se han usado las 497. **Fácil**, **Medio** y **Difícil** son partidas de práctica que puedes repetir tantas veces como quieras: Fácil elige entre el tercio de palabras más comunes y te deja revelar una letra, y Difícil te obliga a dejar cada letra naranja en su sitio y a volver a usar cada letra turquesa. En el modo Difícil, una segunda palabra con cinco letras nuevas solo se permite si tu primer intento salió todo oscuro.",
+          text: "La palabra **Diaria** es la misma para todos los que juegan en el mismo idioma y cambia a medianoche, en tu hora local. Recorre toda la lista de respuestas en un orden barajado fijo, así que una palabra no vuelve a salir hasta que se han usado las 497. **Fácil**, **Medio** y **Difícil** son partidas de práctica que puedes repetir tantas veces como quieras: Fácil elige entre el tercio de palabras más comunes y te deja revelar una letra, y Difícil te obliga a dejar cada letra verde en su sitio y a volver a usar cada letra ocre. En el modo Difícil, una segunda palabra con cinco letras nuevas solo se permite si tu primer intento salió todo gris.",
         },
         {
           type: "p",
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué significan los colores en Adivina la palabra?",
-      "Naranja significa la letra correcta en su sitio. Turquesa con un puntito significa que la letra está en la palabra pero en otro sitio. Oscuro significa que no está en la palabra.",
+      "Verde significa la letra correcta en su sitio. Ocre con un puntito significa que la letra está en la palabra pero en otro sitio. Gris significa que no está en la palabra.",
     ],
     [
       "¿AUDIO es una buena palabra para empezar?",

@@ -95,7 +95,7 @@ const it: GuideSet = {
         "Gioca a Indovina la parola online gratis: trova la parola nascosta di 5 lettere in 6 tentativi, con indizi a colori dopo ogni tentativo. Ogni giorno una nuova parola del giorno, più partite di allenamento illimitate da Facile a Difficile.",
       howTo: [
         "Scrivi una parola vera di 5 lettere con la tastiera sullo schermo (o con quella del computer) e premi Invio.",
-        "Ogni tessera cambia colore: arancione vuol dire che la lettera è al posto giusto, verde acqua (con un puntino) che è nella parola ma in un’altra posizione, scuro che non c’è proprio.",
+        "Ogni tessera cambia colore: verde vuol dire che la lettera è al posto giusto, oro (con un puntino) che è nella parola ma in un’altra posizione, grigio che non c’è proprio.",
         "Usa questi indizi per il tentativo successivo. Hai 6 tentativi per trovare la parola.",
         "Le lettere doppie si contano separatamente: se la parola ha una sola E e tu ne inserisci due, si illumina solo una E.",
         "La parola del giorno è uguale per tutti e cambia ogni giorno. Facile, Medio e Difficile sono partite di allenamento che puoi rigiocare quante volte vuoi. In Difficile devi riutilizzare tutti gli indizi che hai trovato.",
@@ -109,7 +109,7 @@ const it: GuideSet = {
       faq: [
         ["Indovina la parola è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account."],
         ["Quando cambia la parola del giorno?", "A mezzanotte, ora locale. Tutti quelli che giocano nella stessa lingua hanno la stessa parola del giorno, così puoi confrontare i risultati con gli amici con il pulsante Condividi."],
-        ["Cosa significano i colori?", "Arancione: lettera giusta al posto giusto. Verde acqua con un puntino: la lettera è nella parola ma in un’altra posizione. Scuro: la lettera non c’è nella parola."],
+        ["Cosa significano i colori?", "Verde: lettera giusta al posto giusto. Oro con un puntino: la lettera è nella parola ma in un’altra posizione. Grigio: la lettera non c’è nella parola."],
         ["Qual è la migliore parola di partenza?", "Una parola con cinque lettere comuni e diverse, come AMORE, SALTO o RISMA, ti dà più informazioni. Evita di ripetere una lettera al primo tentativo."],
         ["Posso giocare più di una parola al giorno?", "Sì. La parola del giorno è una sola, ma Facile, Medio e Difficile ti danno una nuova parola di allenamento ogni volta che vuoi."],
       ],
@@ -888,7 +888,7 @@ const it: GuideSet = {
       howTo: [
         "Tocca un barattolo per sollevarlo, poi tocca un altro barattolo per versarci dentro.",
         "L’acqua si versa solo sullo stesso colore o in un barattolo vuoto. Tutti gli strati del colore in cima passano insieme, finché c’è posto.",
-        "Ogni barattolo contiene 4 strati. Un barattolo pieno di un solo colore riceve un tappo a forma di ninfea ed è completato.",
+        "Ogni barattolo contiene 4 strati. Un barattolo pieno di un solo colore riceve un tappo dorato ed è completato.",
         "Smista ogni colore nel suo barattolo per vincere. Meno travasi fai, più stelle ottieni: raggiungi il miglior percorso di Hops (par) per averne tre.",
         "Facile ha da 4 a 5 colori, Medio 7 o 8 e Difficile da 10 a 12. Puoi annullare qualche travaso o, in Facile e Medio, aggiungere un barattolo vuoto in più per livello. L’enigma del giorno è lo stesso per tutti.",
       ],

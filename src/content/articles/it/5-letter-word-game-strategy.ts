@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "Per indovinare una parola di 5 lettere in 3 tentativi, usa il secondo tentativo per **dividere le parole rimaste**, non solo per adattarti agli indizi. Quando più soluzioni differiscono per una sola lettera, come CANTO, MANTO, PANTO e TANTO, spendi un tentativo su una parola che metta alla prova quelle lettere tutte insieme. E leggi bene le doppie: una lettera che si accende una volta e resta scura un'altra è nella parola esattamente una volta. Con questo metodo, su tutte le soluzioni di Indovina la parola di GameLake, si risolve circa **l'80% delle partite in 3 tentativi** e non servono mai più di 4 tentativi.",
+    "Per indovinare una parola di 5 lettere in 3 tentativi, usa il secondo tentativo per **dividere le parole rimaste**, non solo per adattarti agli indizi. Quando più soluzioni differiscono per una sola lettera, come CANTO, MANTO, PANTO e TANTO, spendi un tentativo su una parola che metta alla prova quelle lettere tutte insieme. E leggi bene le doppie: una lettera che si accende una volta e resta grigia un'altra è nella parola esattamente una volta. Con questo metodo, su tutte le soluzioni di Indovina la parola di GameLake, si risolve circa **l'80% delle partite in 3 tentativi** e non servono mai più di 4 tentativi.",
   sections: [
     {
       heading: "Perché i tentativi dal 2 al 4 decidono la partita",
@@ -75,12 +75,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "PALLA",
             guesses: ["SERIO", "BALLA", "PALLA"],
             blank: 3,
           },
-          alt: "Tre tentativi contro la soluzione PALLA. SERIO: tutte e cinque le lettere scure. BALLA: la B scura, poi A, L, L, A arancioni. PALLA: tutte arancioni.",
+          alt: "Tre tentativi contro la soluzione PALLA. SERIO: tutte e cinque le lettere grigie. BALLA: la B grigia, poi A, L, L, A verdi. PALLA: tutte verdi.",
           caption:
             "SERIO non colpisce nulla e scarta tante lettere. Il secondo tentativo, BALLA, ti dice che la parola finisce in -ALLA: la B è sbagliata, le altre quattro lettere sono al posto giusto. Restano PALLA, CALLA, GALLA, TALLA e FALLA.",
         },
@@ -114,12 +114,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "CANTO",
             guesses: ["SERIO", "MANTO", "FIUME", "CANTO"],
             blank: 2,
           },
-          alt: "Quattro tentativi contro la soluzione CANTO. SERIO: la O arancione, le altre quattro lettere scure. MANTO: M scura, poi A, N, T, O arancioni. FIUME: tutte e cinque le lettere scure. CANTO: tutte arancioni.",
+          alt: "Quattro tentativi contro la soluzione CANTO. SERIO: la O verde, le altre quattro lettere grigie. MANTO: M grigia, poi A, N, T, O verdi. FIUME: tutte e cinque le lettere grigie. CANTO: tutte verdi.",
           caption:
             "MANTO lascia CANTO, SANTO, TANTO e PANTO: provarle una per una potrebbe richiedere fino al sesto tentativo. Una parola come FIUME non può essere la soluzione, ma in un colpo solo testa lettere diverse per distinguere le candidate.",
         },
@@ -135,8 +135,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Tutte le copie si accendono** (arancione o verde acqua): la parola ne ha **almeno** quel numero. Nella partita PALLA qui sopra, entrambe le L si sono accese, quindi ce ne sono almeno due.",
-            "**Una copia si accende e un'altra resta scura**: la parola ne ha **esattamente** quel numero. Se una A è verde acqua e un'altra è scura, la parola ha esattamente una A.",
+            "**Tutte le copie si accendono** (verde o ocra): la parola ne ha **almeno** quel numero. Nella partita PALLA qui sopra, entrambe le L si sono accese, quindi ce ne sono almeno due.",
+            "**Una copia si accende e un'altra resta grigia**: la parola ne ha **esattamente** quel numero. Se una A è ocra e un'altra è grigia, la parola ha esattamente una A.",
           ],
         },
         {
@@ -145,7 +145,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Sospetta una doppia quando gli indizi smettono di avere senso: hai piazzato tre o quattro lettere, il resto dell'alfabeto è quasi tutto scuro e nessuna parola sembra andare bene. Prova a raddoppiare una lettera che hai già, soprattutto L, T, R, N o S.",
+          text: "Sospetta una doppia quando gli indizi smettono di avere senso: hai piazzato tre o quattro lettere, il resto dell'alfabeto è quasi tutto grigio e nessuna parola sembra andare bene. Prova a raddoppiare una lettera che hai già, soprattutto L, T, R, N o S.",
         },
       ],
     },
@@ -154,14 +154,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nella modalità **Difficile** di GameLake, ogni lettera arancione deve restare al suo posto e ogni lettera verde acqua va riutilizzata. Le lettere scure non sono vietate, ma usarle spreca spazio. Questo ti toglie il tentativo \"per dividere\" appena hai trovato qualche lettera, ed è per questo che la partita peggiore del risolutore in modalità Difficile arriva a 6 tentativi invece di 4.",
+          text: "Nella modalità **Difficile** di GameLake, ogni lettera verde deve restare al suo posto e ogni lettera ocra va riutilizzata. Le lettere grigie non sono vietate, ma usarle spreca spazio. Questo ti toglie il tentativo \"per dividere\" appena hai trovato qualche lettera, ed è per questo che la partita peggiore del risolutore in modalità Difficile arriva a 6 tentativi invece di 4.",
         },
         {
           type: "ul",
           items: [
             "**Riempi il secondo tentativo di lettere nuove.** Devi riusare quello che ha trovato il primo, ma riempi ogni altro posto con lettere nuove e comuni. Ogni tentativo successivo ha meno posti liberi.",
             "**Sfrutta i posti liberi.** Se solo tre posti sono fissi, riempi gli altri due con lettere che distinguano le parole rimaste, non con lettere già escluse.",
-            "**Sposta le lettere verde acqua.** La modalità Difficile controlla solo che una lettera verde acqua venga usata. Mettila ogni volta in un posto nuovo, altrimenti non scopri nulla di nuovo.",
+            "**Sposta le lettere ocra.** La modalità Difficile controlla solo che una lettera ocra venga usata. Mettila ogni volta in un posto nuovo, altrimenti non scopri nulla di nuovo.",
             "**Anticipa le famiglie.** Quando _ANTO o _ARCA è bloccata, in modalità Difficile devi provare le parole una per una. Con lettere di famiglia comuni come M, P, C, T e S nei primi due tentativi è meno probabile che succeda.",
           ],
         },
@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
             "Apri con una parola forte con cinque lettere comuni, come AIUOLE, SERATA o STELIO.",
             "Conta cosa resta. Se ci stanno tante parole, tenta cinque lettere nuove o una parola per dividere. Se ne restano poche, tenta una che ci sta.",
             "Prima del terzo tentativo, cerca una famiglia. Se le parole possibili sono più dei tentativi rimasti, gioca una parola che metta alla prova le loro differenze.",
-            "Controlla le doppie: una copia accesa più una scura significa esattamente una.",
+            "Controlla le doppie: una copia accesa più una grigia significa esattamente una.",
             "In **Facile**, punta su parole di tutti i giorni: la soluzione viene sempre dal terzo più comune dell'elenco. In **Medio**, **Difficile** e nella sfida **Ogni giorno**, può uscire qualsiasi soluzione.",
           ],
         },
@@ -202,8 +202,8 @@ const article: TranslatedArticle = {
       "Se ci stanno ancora tante parole, cinque lettere nuove o una parola per dividere di solito ti dice di più. Se ne restano poche e differiscono in più punti, tenta una che ci sta.",
     ],
     [
-      "Cosa significa se una copia di una lettera è colorata e l'altra è scura?",
-      "La parola contiene esattamente tante copie quante si sono accese. Se una A è verde acqua e un'altra è scura, la parola ha esattamente una A.",
+      "Cosa significa se una copia di una lettera è colorata e l'altra è grigia?",
+      "La parola contiene esattamente tante copie quante si sono accese. Se una A è ocra e un'altra è grigia, la parola ha esattamente una A.",
     ],
     [
       "Quali sono le parole di 5 lettere più difficili da indovinare?",
@@ -211,7 +211,7 @@ const article: TranslatedArticle = {
     ],
     [
       "La modalità Difficile è più difficile?",
-      "Sì. Devi tenere al loro posto le lettere arancioni e riusare quelle verde acqua, quindi non puoi spendere un tentativo per provare lettere nuove una volta che ne hai trovate alcune. Il nostro risolutore di prova non ha mai avuto bisogno di più di 4 tentativi nel modo normale, ma ne ha usati fino a 6 in Difficile.",
+      "Sì. Devi tenere al loro posto le lettere verdi e riusare quelle ocra, quindi non puoi spendere un tentativo per provare lettere nuove una volta che ne hai trovate alcune. Il nostro risolutore di prova non ha mai avuto bisogno di più di 4 tentativi nel modo normale, ma ne ha usati fino a 6 in Difficile.",
     ],
     [
       "Quante soluzioni hanno lettere doppie?",

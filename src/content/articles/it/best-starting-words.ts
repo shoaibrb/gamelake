@@ -23,21 +23,21 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Arancione**: la lettera giusta al posto giusto.",
-            "**Verde acqua con un puntino**: la lettera c'è nella parola, ma in un'altra posizione.",
-            "**Scuro**: la lettera non c'è nella parola (o non ce n'è tante quante ne hai scritte).",
+            "**Verde**: la lettera giusta al posto giusto.",
+            "**Ocra con un puntino**: la lettera c'è nella parola, ma in un'altra posizione.",
+            "**Grigio**: la lettera non c'è nella parola (o non ce n'è tante quante ne hai scritte).",
           ],
         },
         {
           type: "diagram",
-          diagram: { kind: "wordguess", answer: "TRENO", guesses: ["SALTO"] },
-          alt: "Il tentativo SALTO contro la soluzione TRENO. S, A e L sono scure, la T è verde acqua e la O è arancione.",
+          diagram: { kind: "wordguess", cafe: true, answer: "TRENO", guesses: ["SALTO"] },
+          alt: "Il tentativo SALTO contro la soluzione TRENO. S, A e L sono grigie, la T è ocra e la O è verde.",
           caption:
-            "La soluzione è TRENO. La O è al posto giusto (arancione), la T c'è ma in un'altra posizione (verde acqua), S, A e L non ci sono.",
+            "La soluzione è TRENO. La O è al posto giusto (verde), la T c'è ma in un'altra posizione (ocra), S, A e L non ci sono.",
         },
         {
           type: "p",
-          text: "Se conosci i giochi di parole quotidiani più famosi, l'arancione fa il lavoro del verde e il verde acqua quello del giallo. Il puntino sulle tessere verde acqua ti permette di non dipendere mai solo dal colore.",
+          text: "Se conosci i giochi di parole quotidiani più famosi, i colori funzionano allo stesso modo: il verde è il posto giusto e l'ocra fa il lavoro del giallo. Il puntino sulle tessere ocra ti permette di non dipendere mai solo dal colore.",
         },
       ],
     },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Se il primo tentativo è tornato quasi tutto scuro, non sprecare il secondo riusando quelle lettere. Una seconda parola con **cinque lettere nuove e comuni** prova dieci lettere in due tentativi:",
+          text: "Se il primo tentativo è tornato quasi tutto grigio, non sprecare il secondo riusando quelle lettere. Una seconda parola con **cinque lettere nuove e comuni** prova dieci lettere in due tentativi:",
         },
         {
           type: "table",
@@ -124,12 +124,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "TRENO",
             guesses: ["SALTO", "PIENO", "TRENO"],
             blank: 3,
           },
-          alt: "Tre tentativi contro la soluzione TRENO. SALTO: S, A, L scure, T verde acqua, O arancione. PIENO: P e I scure, E, N, O arancioni. TRENO: tutte e cinque le tessere arancioni.",
+          alt: "Tre tentativi contro la soluzione TRENO. SALTO: S, A, L grigie, T ocra, O verde. PIENO: P e I grigie, E, N, O verdi. TRENO: tutte e cinque le tessere verdi.",
           caption:
             "SALTO trova la O in ultima posizione e una T altrove. PIENO conferma E, N, O al posto giusto ed esclude P e I. Resta una sola parola: TRENO.",
         },
@@ -151,21 +151,21 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "PIANO",
                 guesses: ["PALLA"],
               },
-              alt: "Il tentativo PALLA contro la soluzione PIANO: P arancione, A verde acqua, le due L e la A finale scure.",
+              alt: "Il tentativo PALLA contro la soluzione PIANO: P verde, A ocra, le due L e la A finale grigie.",
               caption:
-                "Soluzione PIANO: ha una sola A, quindi solo la prima A si accende (verde acqua), la A finale resta scura.",
+                "Soluzione PIANO: ha una sola A, quindi solo la prima A si accende (ocra), la A finale resta grigia.",
             },
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "PALLA",
                 guesses: ["PIZZA"],
               },
-              alt: "Il tentativo PIZZA contro la soluzione PALLA: P arancione, I e le due Z scure, A finale arancione.",
+              alt: "Il tentativo PIZZA contro la soluzione PALLA: P verde, I e le due Z grigie, A finale verde.",
               caption:
                 "Soluzione PALLA: la P e la A finale sono al posto giusto, le altre lettere non ci sono.",
             },
@@ -194,7 +194,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La parola **Ogni giorno** è la stessa per tutti quelli che giocano nella stessa lingua e cambia a mezzanotte, ora locale. **Facile**, **Medio** e **Difficile** sono partite di allenamento che puoi rigiocare quante volte vuoi: Facile sceglie tra le parole più comuni e ti lascia svelare una lettera, mentre Difficile ti obbliga a tenere ogni lettera arancione al suo posto e a riusare ogni lettera verde acqua. In modalità Difficile, una seconda parola con cinque lettere nuove è permessa solo se il primo tentativo è tornato tutto scuro.",
+          text: "La parola **Ogni giorno** è la stessa per tutti quelli che giocano nella stessa lingua e cambia a mezzanotte, ora locale. **Facile**, **Medio** e **Difficile** sono partite di allenamento che puoi rigiocare quante volte vuoi: Facile sceglie tra le parole più comuni e ti lascia svelare una lettera, mentre Difficile ti obbliga a tenere ogni lettera verde al suo posto e a riusare ogni lettera ocra. In modalità Difficile, una seconda parola con cinque lettere nuove è permessa solo se il primo tentativo è tornato tutto grigio.",
         },
         {
           type: "p",
@@ -214,7 +214,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Cosa significano i colori in Indovina la parola?",
-      "Arancione significa lettera giusta al posto giusto. Verde acqua con un puntino significa che la lettera c'è ma in un'altra posizione. Scuro significa che non c'è nella parola.",
+      "Verde significa lettera giusta al posto giusto. Ocra con un puntino significa che la lettera c'è ma in un'altra posizione. Grigio significa che non c'è nella parola.",
     ],
     [
       "Conviene usare una parola con tante vocali?",

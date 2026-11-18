@@ -96,21 +96,21 @@ const tr: GuideSet = {
         "Kelime Tahmin'i ücretsiz oyna: gizli 5 harfli kelimeyi 6 denemede bul, her tahminden sonra renkli ipuçları al. Her gün yeni bir günün kelimesi ve sınırsız pratik oyunu.",
       howTo: [
         "Ekrandaki klavyeyle (ya da bilgisayar klavyenle) 5 harfli gerçek bir kelime yaz ve Gir'e bas.",
-        "Her kare renk değiştirir: turuncu harfin doğru yerde olduğunu, turkuaz (küçük bir noktayla) harfin kelimede olduğunu ama başka yerde durduğunu, koyu ise harfin kelimede olmadığını gösterir.",
+        "Her kare renk değiştirir: yeşil harfin doğru yerde olduğunu, sarı (küçük bir noktayla) harfin kelimede olduğunu ama başka yerde durduğunu, gri ise harfin kelimede olmadığını gösterir.",
         "Bu ipuçlarını bir sonraki tahmininde kullan. Kelimeyi bulmak için 6 hakkın var.",
         "Türkçe harflerin hepsi ayrı sayılır: I ile İ, O ile Ö, U ile Ü, C ile Ç, S ile Ş ve G ile Ğ farklı harflerdir.",
         "Günün kelimesi herkes için aynıdır ve her gün değişir. Kolay, Orta ve Zor istediğin kadar oynayabileceğin pratik oyunlarıdır. Zor'da bulduğun bütün ipuçlarını yeniden kullanmalısın.",
       ],
       tips: [
         "Beş farklı ve sık kullanılan harften oluşan bir kelimeyle başla: MERAK, EKRAN ya da KALEM gibi.",
-        "İkinci tahminde koyu çıkan harfleri tekrar etme, yeni harfler dene.",
+        "İkinci tahminde gri çıkan harfleri tekrar etme, yeni harfler dene.",
         "A, E ve İ çok sık geçer; bunları erken öğrenmeye çalış.",
         "Takıldın mı? Öğret düğmesine bas (Kolay ve Orta): Hops ne bildiğini anlatır ve bütün ipuçlarına uyan bir kelime önerir.",
       ],
       faq: [
         ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oyna; indirme ve hesap gerekmez."],
         ["Günün kelimesi ne zaman değişir?", "Senin saatine göre gece yarısı. Türkçe oynayan herkes aynı kelimeyi alır; sonucunu Paylaş düğmesiyle arkadaşlarınla karşılaştırabilirsin."],
-        ["Renkler ne anlama geliyor?", "Turuncu: doğru harf, doğru yer. Noktalı turkuaz: harf kelimede var ama başka yerde. Koyu: harf kelimede yok."],
+        ["Renkler ne anlama geliyor?", "Yeşil: doğru harf, doğru yer. Noktalı sarı: harf kelimede var ama başka yerde. Gri: harf kelimede yok."],
         ["I ile İ aynı harf mi?", "Hayır. Türkçede I ve İ ayrı harflerdir; klavyede ikisi de vardır. Bilgisayar klavyesinde i tuşu İ, ı tuşu I yazar."],
         ["Günde birden fazla kelime oynayabilir miyim?", "Evet. Günün kelimesi günde bir kez gelir, ama Kolay, Orta ve Zor'da istediğin zaman yeni bir alıştırma kelimesi açabilirsin."],
       ],
@@ -889,7 +889,7 @@ const tr: GuideSet = {
       howTo: [
         "Bir kavanozu almak için ona dokun, sonra içine dökmek için başka bir kavanoza dokun.",
         "Su yalnızca aynı rengin üstüne ya da boş bir kavanoza dökülür. Üstteki rengin bütün katmanları, sığdığı kadar, birlikte dökülür.",
-        "Her kavanoz 4 katman alır. Tek renkle dolan kavanoza nilüfer tıpa takılır ve o kavanoz biter.",
+        "Her kavanoz 4 katman alır. Tek renkle dolan kavanoza altın tıpa takılır ve o kavanoz biter.",
         "Kazanmak için her rengi kendi kavanozuna topla. Daha az dökme daha çok yıldız getirir: Üç yıldız için Hops'un en iyi çözümünü (par) yakala.",
         "Kolay'da 4-5, Orta'da 7-8, Zor'da 10-12 renk var. Birkaç dökmeyi geri alabilir, Kolay ve Orta'da her bölümde bir kez fazladan boş kavanoz ekleyebilirsin. Günlük bulmaca herkes için aynıdır.",
       ],

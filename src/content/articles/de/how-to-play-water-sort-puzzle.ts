@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Ziel:** Sortier das Wasser so, dass jedes Glas voll mit einer Farbe ist (oder leer). Ein fertiges Glas bekommt einen Seerosen-Korken.",
+            "**Ziel:** Sortier das Wasser so, dass jedes Glas voll mit einer Farbe ist (oder leer). Ein fertiges Glas bekommt einen Goldstöpsel.",
             "**Gießen:** Tipp das Glas an, aus dem du gießt, dann das Glas, in das du gießt.",
             "**Passen:** Wasser landet nur auf **derselben Farbe** oder in einem **leeren Glas**. Ein volles Glas nimmt nichts auf.",
             "**Fassungsvermögen:** Jedes Glas fasst **4 Schichten**.",

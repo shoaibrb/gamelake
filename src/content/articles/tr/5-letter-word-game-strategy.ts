@@ -17,7 +17,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "5 harfli bir kelime oyununu 3 tahminde çözmek için ikinci tahmininde yalnızca ipuçlarına uymaya değil, **kalan kelimeleri bölmeye** bak. Birkaç cevap tek bir harfle ayrışıyorsa (VERGİ, DERGİ ve SERGİ gibi), o harfleri birlikte deneyen bir kelimeye bir tahmin harca. Tekrarlanan harfleri de dikkatle oku: bir kez yanıp bir kez koyu kalan harf kelimede tam bir kez vardır. GameLake'in Türkçe Kelime Tahmin listesindeki 489 cevabın hepsinde test edildiğinde bu yaklaşım oyunların **%88'ini 3 tahminde** çözüyor ve hiçbir zaman 4'ten fazlasına ihtiyaç duymuyor.",
+    "5 harfli bir kelime oyununu 3 tahminde çözmek için ikinci tahmininde yalnızca ipuçlarına uymaya değil, **kalan kelimeleri bölmeye** bak. Birkaç cevap tek bir harfle ayrışıyorsa (VERGİ, DERGİ ve SERGİ gibi), o harfleri birlikte deneyen bir kelimeye bir tahmin harca. Tekrarlanan harfleri de dikkatle oku: bir kez yanıp bir kez gri kalan harf kelimede tam bir kez vardır. GameLake'in Türkçe Kelime Tahmin listesindeki 489 cevabın hepsinde test edildiğinde bu yaklaşım oyunların **%88'ini 3 tahminde** çözüyor ve hiçbir zaman 4'ten fazlasına ihtiyaç duymuyor.",
   sections: [
     {
       heading: "Oyunu neden 2. ila 4. tahminler belirler",
@@ -77,12 +77,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "TAMAM",
             guesses: ["MERAK", "ZAMAN", "TAMAM"],
             blank: 3,
           },
-          alt: "TAMAM cevabına karşı üç tahmin. MERAK: M turkuaz, A turuncu, E, R ve K koyu. ZAMAN: Z ve N koyu, A, M ve ikinci A turuncu. TAMAM: hepsi turuncu.",
+          alt: "TAMAM cevabına karşı üç tahmin. MERAK: M sarı, A yeşil, E, R ve K gri. ZAMAN: Z ve N gri, A, M ve ikinci A yeşil. TAMAM: hepsi yeşil.",
           caption:
             "MERAK yedi kelime bırakır: ZAMAN, TAMAM, YAŞAM, ANLAM, İLHAM, UZMAN ve LİMAN. ZAMAN ipuçlarına uyar ve yedisinin her birine farklı bir renk deseni verir; burada geriye yalnızca TAMAM kalır.",
         },
@@ -117,12 +117,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "SERGİ",
             guesses: ["MERAK", "SİVİL", "SERGİ"],
             blank: 3,
           },
-          alt: "SERGİ cevabına karşı üç tahmin. MERAK: E ve R turuncu, gerisi koyu. SİVİL: S turuncu, ilk İ turkuaz, V, ikinci İ ve L koyu. SERGİ: hepsi turuncu.",
+          alt: "SERGİ cevabına karşı üç tahmin. MERAK: E ve R yeşil, gerisi gri. SİVİL: S yeşil, ilk İ sarı, V, ikinci İ ve L gri. SERGİ: hepsi yeşil.",
           caption:
             "MERAK sekiz kelime bırakır: YEREL, DERİN, YERLİ, VERGİ, PERDE, DERGİ, SERGİ ve SERİN. Onları sırayla denemek 6. tahmine kadar sürebilir. SİVİL cevap olamaz, ama S, V, İ ve L'yi birlikte dener ve sekiz kelimenin her birini ayırır.",
         },
@@ -138,8 +138,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Her kopya yanıyorsa** (turuncu ya da turkuaz): kelimede **en az** o kadar var. Yukarıdaki TAMAM oyununda ZAMAN'ın iki A'sı da yandı, yani en az iki A var.",
-            "**Bir kopya yanıp bir diğeri koyu kalıyorsa**: kelimede **tam olarak** o kadar var. KALEM cevabına karşı ARABA tahmininde tek bir A turkuaz olur, diğer ikisi koyu kalır; yani KALEM'de tam bir A vardır.",
+            "**Her kopya yanıyorsa** (yeşil ya da sarı): kelimede **en az** o kadar var. Yukarıdaki TAMAM oyununda ZAMAN'ın iki A'sı da yandı, yani en az iki A var.",
+            "**Bir kopya yanıp bir diğeri gri kalıyorsa**: kelimede **tam olarak** o kadar var. KALEM cevabına karşı ARABA tahmininde tek bir A sarı olur, diğer ikisi gri kalır; yani KALEM'de tam bir A vardır.",
           ],
         },
         {
@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "İpuçların anlamsızlaşmaya başlayınca bir tekrardan şüphelen: üç dört harf yerleştirdin, alfabenin geri kalanı çoğunlukla koyu ve hiçbir kelime uymuyor gibi. Elindeki bir ünlüyü, özellikle A ya da E'yi, ikinci heceye de koymayı dene.",
+          text: "İpuçların anlamsızlaşmaya başlayınca bir tekrardan şüphelen: üç dört harf yerleştirdin, alfabenin geri kalanı çoğunlukla gri ve hiçbir kelime uymuyor gibi. Elindeki bir ünlüyü, özellikle A ya da E'yi, ikinci heceye de koymayı dene.",
         },
       ],
     },
@@ -157,14 +157,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "GameLake'in **Zor** modunda her turuncu harf yerinde kalmak, her turkuaz harf yeniden kullanılmak zorundadır. Koyu harfler yasak değildir, ama onları kullanmak yer israfıdır. Bu, birkaç harfi bulduğun anda bölücü tahmini elinden alır. Türkçe listede aileler küçük olduğu için etkisi İngilizcedekinden azdır: çözücünün 3 tahminde bitirdiği oyunlar %88'den %85'e düşüyor, en kötü oyun yine 4 tahmin.",
+          text: "GameLake'in **Zor** modunda her yeşil harf yerinde kalmak, her sarı harf yeniden kullanılmak zorundadır. Gri harfler yasak değildir, ama onları kullanmak yer israfıdır. Bu, birkaç harfi bulduğun anda bölücü tahmini elinden alır. Türkçe listede aileler küçük olduğu için etkisi İngilizcedekinden azdır: çözücünün 3 tahminde bitirdiği oyunlar %88'den %85'e düşüyor, en kötü oyun yine 4 tahmin.",
         },
         {
           type: "ul",
           items: [
             "**2. tahmini yeni harflerle doldur.** 1. tahminin bulduklarını yeniden kullanmak zorundasın, ama diğer her yeri yeni ve yaygın harflerle doldur. Sonraki her tahminde daha az boş yer olur.",
             "**Boş yerleri kullan.** Yalnızca üç yer sabitse diğer ikisini, zaten elediğin harflerle değil, kalan kelimeleri birbirinden ayıracak harflerle doldur.",
-            "**Turkuaz harfleri taşı.** Zor mod yalnızca turkuaz bir harfin kullanıldığını kontrol eder. Onu her seferinde yeni bir yere koy, yoksa onun hakkında yeni bir şey öğrenmezsin.",
+            "**Sarı harfleri taşı.** Zor mod yalnızca sarı bir harfin kullanıldığını kontrol eder. Onu her seferinde yeni bir yere koy, yoksa onun hakkında yeni bir şey öğrenmezsin.",
             "**Nadir harfleri erken dene.** Türkçede en zor cevaplar Ş, Ç ve Ü içerenlerdir. İlk iki tahminindeki boş yerlerden birini bunlara ayırmak, sonradan tek tek tahmin etme ihtimalini azaltır.",
           ],
         },
@@ -179,7 +179,7 @@ const article: TranslatedArticle = {
             "MERAK, EKRAN ya da KALEM gibi beş yaygın harfli güçlü bir kelimeyle aç.",
             "Kalanları say. Çok kelime uyuyorsa beş yeni harf ya da bölücü bir kelime tahmin et. Az kelime uyuyorsa uyanlardan birini tahmin et.",
             "3. tahminden önce bir aile ara. Kalan tahminlerinden çok kelime uyuyorsa farklarını deneyen bir kelime oyna.",
-            "Tekrarları kontrol et: bir yanan kopya artı bir koyu kopya, tam bir tane demektir.",
+            "Tekrarları kontrol et: bir yanan kopya artı bir gri kopya, tam bir tane demektir.",
             "Kolay'da gündelik kelimelere yönel: cevap her zaman listenin en yaygın üçte birinden gelir. Orta, Zor ve Günlük'te 489 cevabın herhangi biri çıkabilir.",
           ],
         },
@@ -205,8 +205,8 @@ const article: TranslatedArticle = {
       "Hâlâ çok kelime uyuyorsa beş yeni harf ya da bölücü bir kelime genellikle daha çok şey söyler. Yalnızca birkaçı uyuyor ve birkaç yerde ayrışıyorlarsa uyanlardan birini tahmin et.",
     ],
     [
-      "Bir harfin bir kopyası renkli, diğeri koyu olursa ne demek?",
-      "Kelimede yanan kopya sayısı kadar o harf vardır. Bir A turkuaz, diğeri koyuysa kelimede tam bir A vardır.",
+      "Bir harfin bir kopyası renkli, diğeri gri olursa ne demek?",
+      "Kelimede yanan kopya sayısı kadar o harf vardır. Bir A sarı, diğeri griyse kelimede tam bir A vardır.",
     ],
     [
       "Türkçede tahmin edilmesi en zor 5 harfli kelimeler hangileri?",
@@ -214,7 +214,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Zor mod daha mı zor?",
-      "Evet, ama Türkçe listede çok az. Turuncu harfleri yerinde tutup turkuaz harfleri yeniden kullanmak zorundasın. Test çözücümüz 3 tahminde bitirdiği oyunları %88'den %85'e düşürdü, en kötü oyunu ise yine 4 tahmindi.",
+      "Evet, ama Türkçe listede çok az. Yeşil harfleri yerinde tutup sarı harfleri yeniden kullanmak zorundasın. Test çözücümüz 3 tahminde bitirdiği oyunları %88'den %85'e düşürdü, en kötü oyunu ise yine 4 tahmindi.",
     ],
     [
       "Kaç cevapta tekrarlanan harf var?",

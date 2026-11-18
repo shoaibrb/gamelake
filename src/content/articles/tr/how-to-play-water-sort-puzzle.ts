@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Amaç:** suyu, her kavanoz tek renkle dolu (ya da boş) olacak şekilde sırala. Biten kavanoza nilüfer tıpa takılır.",
+            "**Amaç:** suyu, her kavanoz tek renkle dolu (ya da boş) olacak şekilde sırala. Biten kavanoza altın tıpa takılır.",
             "**Dökmek:** döküleceği kavanoza, sonra dökeceğin kavanoza dokun.",
             "**Eşleşme:** su yalnızca **aynı rengin** üstüne ya da **boş bir kavanoza** düşer. Dolu bir kavanoz hiçbir şey almaz.",
             "**Kapasite:** her kavanoz **4 katman** alır.",

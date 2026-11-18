@@ -183,3 +183,47 @@
   padding: 0 6px;
   white-space: nowrap;
 }
+
+/* ---------- the game's own frame (Cozy kit): Terrazzo colours for the bar, start card and end card ---------- */
+.look {
+  --cz-ink: #f2ece2;
+  --cz-sub: #9aa6b4;
+  --cz-card: rgba(242, 236, 226, 0.06);
+  --cz-line: rgba(242, 236, 226, 0.14);
+  --cz-tool: rgba(242, 236, 226, 0.07);
+  --cz-btn: linear-gradient(180deg, #e8b469, #d08f45);
+  --cz-btn-ink: #1d232c;
+  --cz-btn-shadow: 0 8px 20px rgba(208, 143, 69, 0.35);
+  --cz-on: #e8b469;
+  --cz-on-ink: #1d232c;
+  --cz-accent: #e8b469;
+  --cz-card-a: #4f8a83;
+  --cz-card-b: #b8603f;
+  --cz-title: "Space Grotesk", var(--font-display);
+  --cz-num: "Space Grotesk", var(--font-display);
+  --cz-full-bg: #1b222c;
+  --cz-end: linear-gradient(180deg, #2c3542, #232a35);
+  --cz-end-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --cz-star: #e8b469;
+  --cz-star-off: rgba(242, 236, 226, 0.12);
+  --cz-go-radius: 14px;
+}
+.look :global(h2) {
+  letter-spacing: -0.03em;
+}
+.hero {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  transform: rotate(-4deg);
+}
+.hero .tile {
+  --cell: 64px;
+  position: relative;
+}
+.hero .tile:first-child {
+  --cell: 84px;
+}
+.hero .tile b {
+  font-size: calc(var(--cell) * 0.3);
+}

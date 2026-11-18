@@ -96,21 +96,21 @@ const fr: GuideSet = {
         "Jouez gratuitement à Mot mystère : trouvez le mot caché de 5 lettres en 6 essais, avec des indices de couleur après chaque proposition. Un nouveau mot du jour chaque jour, et des parties d'entraînement à volonté.",
       howTo: [
         "Tapez un vrai mot de 5 lettres avec le clavier à l'écran (ou celui de l'ordinateur) et appuyez sur Valider.",
-        "Chaque case change de couleur : orange signifie que la lettre est bien placée, turquoise (avec un petit point) qu'elle est dans le mot mais ailleurs, et foncé qu'elle n'y est pas.",
+        "Chaque case change de couleur : vert signifie que la lettre est bien placée, doré (avec un petit point) qu'elle est dans le mot mais ailleurs, et gris qu'elle n'y est pas.",
         "Servez-vous de ces indices pour la proposition suivante. Vous avez 6 essais pour trouver le mot.",
         "Les accents ne comptent pas : on écrit ARBRE, ECOLE ou FORET sans accent.",
         "Le mot du jour est le même pour tous et change chaque jour. Facile, Moyen et Difficile sont des parties d'entraînement à rejouer autant que vous voulez. En Difficile, il faut réutiliser tous les indices trouvés.",
       ],
       tips: [
         "Commencez par un mot de cinq lettres différentes et fréquentes, comme TAIRE, CARTE ou LITRE.",
-        "Au deuxième essai, testez de nouvelles lettres au lieu de reprendre celles qui sont sorties foncées.",
+        "Au deuxième essai, testez de nouvelles lettres au lieu de reprendre celles qui sont sorties grises.",
         "Les lettres E, R, A et I reviennent très souvent (le E est dans près de trois mots sur quatre) : découvrez-les tôt.",
         "Bloqué ? Touchez Apprends-moi (Facile et Moyen) : Hops explique ce que vous savez et propose un mot qui respecte tous les indices.",
       ],
       faq: [
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
         ["Quand le mot du jour change-t-il ?", "À minuit, heure locale. Tous les joueurs en français ont le même mot : comparez vos résultats avec le bouton Partager."],
-        ["Que veulent dire les couleurs ?", "Orange : bonne lettre, bonne place. Turquoise avec un point : la lettre est dans le mot mais ailleurs. Foncé : la lettre n'est pas dans le mot."],
+        ["Que veulent dire les couleurs ?", "Vert : bonne lettre, bonne place. Doré avec un point : la lettre est dans le mot mais ailleurs. Gris : la lettre n'est pas dans le mot."],
         ["Faut-il taper les accents ?", "Non. Les accents et la cédille sont ignorés : tapez simplement les lettres."],
         ["Peut-on jouer plus d'un mot par jour ?", "Oui. Le mot du jour ne change qu'une fois par jour, mais Facile, Moyen et Difficile vous donnent un nouveau mot d'entraînement quand vous voulez."],
       ],
@@ -889,7 +889,7 @@ const fr: GuideSet = {
       howTo: [
         "Touchez un bocal pour le prendre, puis touchez un autre bocal pour verser dedans.",
         "L'eau ne va que sur la même couleur ou dans un bocal vide. Toutes les couches de la couleur du dessus se versent ensemble, autant qu'il en rentre.",
-        "Chaque bocal contient 4 couches. Un bocal plein d'une seule couleur reçoit un bouchon nénuphar : il est terminé.",
+        "Chaque bocal contient 4 couches. Un bocal plein d'une seule couleur reçoit un bouchon doré : il est terminé.",
         "Rangez chaque couleur dans son propre bocal pour gagner. Moins de versements donnent plus d'étoiles : égalez la meilleure solution de Hops (le par) pour en avoir trois.",
         "Facile compte 4 à 5 couleurs, Moyen 7 à 8 et Difficile 10 à 12. Vous pouvez annuler quelques versements et, en Facile et Moyen, ajouter un bocal vide par niveau. Le défi du jour est le même pour tous.",
       ],

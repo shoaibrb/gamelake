@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Objetivo:** organizar a água para que cada pote fique cheio de uma cor só (ou vazio). Um pote pronto ganha uma tampa de vitória-régia.",
+            "**Objetivo:** organizar a água para que cada pote fique cheio de uma cor só (ou vazio). Um pote pronto ganha uma tampa dourada.",
             "**Despejar:** toque no pote de onde quer despejar e depois no pote que vai receber.",
             "**Combinar:** a água só cai sobre a **mesma cor** ou num **pote vazio**. Um pote cheio não recebe nada.",
             "**Capacidade:** cada pote tem **4 camadas**.",

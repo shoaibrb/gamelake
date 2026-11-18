@@ -29,21 +29,21 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Turuncu**: doğru harf, doğru yerde.",
-            "**Küçük noktalı turkuaz**: harf kelimede var, ama başka bir yerde.",
-            "**Koyu**: harf kelimede yok (ya da yazdığın kadar çok yok).",
+            "**Yeşil**: doğru harf, doğru yerde.",
+            "**Küçük noktalı sarı**: harf kelimede var, ama başka bir yerde.",
+            "**Gri**: harf kelimede yok (ya da yazdığın kadar çok yok).",
           ],
         },
         {
           type: "diagram",
-          diagram: { kind: "wordguess", answer: "TAMAM", guesses: ["MERAK"] },
-          alt: "MERAK tahmini. M turkuaz, E koyu, R koyu, A turuncu, K koyu.",
+          diagram: { kind: "wordguess", cafe: true, answer: "TAMAM", guesses: ["MERAK"] },
+          alt: "MERAK tahmini. M sarı, E gri, R gri, A yeşil, K gri.",
           caption:
-            "Cevap TAMAM. A doğru yerde (turuncu), M kelimede ama başka yerde (turkuaz), E, R ve K kelimede yok.",
+            "Cevap TAMAM. A doğru yerde (yeşil), M kelimede ama başka yerde (sarı), E, R ve K kelimede yok.",
         },
         {
           type: "p",
-          text: "Wordle gibi popüler günlük kelime oyunlarına alışkınsan turuncu yeşilin, turkuaz da sarının işini görür. Turkuaz karelerdeki nokta sayesinde hiçbir zaman yalnızca renge güvenmek zorunda kalmazsın.",
+          text: "Wordle gibi popüler günlük kelime oyunlarına alışkınsan renkler aynı şekilde çalışır: yeşil doğru yer, sarı ise kelimede var ama başka yerde demektir. Sarı karelerdeki nokta sayesinde hiçbir zaman yalnızca renge güvenmek zorunda kalmazsın.",
         },
       ],
     },
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "İlk tahminin çoğunlukla koyu döndüyse ikincisini o harfleri yeniden kullanmaya harcama. **Beş yeni yaygın harf** içeren ikinci bir kelime, iki tahminde on harf dener ve doğru ikili ortalamada yalnızca iki üç cevap bırakır:",
+          text: "İlk tahminin çoğunlukla gri döndüyse ikincisini o harfleri yeniden kullanmaya harcama. **Beş yeni yaygın harf** içeren ikinci bir kelime, iki tahminde on harf dener ve doğru ikili ortalamada yalnızca iki üç cevap bırakır:",
         },
         {
           type: "table",
@@ -134,14 +134,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "LİMAN",
             guesses: ["MERAK", "PİLOT", "LİMAN"],
             blank: 3,
           },
-          alt: "Üç tahmin. MERAK: M turkuaz ve A turuncu, gerisi koyu. PİLOT: İ turuncu, L turkuaz, gerisi koyu. LİMAN: beş karenin hepsi turuncu.",
+          alt: "Üç tahmin. MERAK: M sarı ve A yeşil, gerisi gri. PİLOT: İ yeşil, L sarı, gerisi gri. LİMAN: beş karenin hepsi yeşil.",
           caption:
-            "MERAK dördüncü yerde A'yı ve başka bir yerde bir M'yi bulur; geriye yedi cevap kalır: ZAMAN, TAMAM, YAŞAM, ANLAM, İLHAM, UZMAN ve LİMAN. PİLOT'un ikinci yerdeki İ'si ve turkuaz L'si LİMAN dışındakilerin hepsini eler.",
+            "MERAK dördüncü yerde A'yı ve başka bir yerde bir M'yi bulur; geriye yedi cevap kalır: ZAMAN, TAMAM, YAŞAM, ANLAM, İLHAM, UZMAN ve LİMAN. PİLOT'un ikinci yerdeki İ'si ve sarı L'si LİMAN dışındakilerin hepsini eler.",
         },
       ],
     },
@@ -161,21 +161,21 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "KALEM",
                 guesses: ["ARABA"],
               },
-              alt: "KALEM cevabına karşı ARABA tahmini: ilk A turkuaz, R, ikinci A, B ve son A koyu.",
+              alt: "KALEM cevabına karşı ARABA tahmini: ilk A sarı, R, ikinci A, B ve son A gri.",
               caption:
                 "Cevap KALEM: içinde tek bir A var, bu yüzden üç A'dan yalnızca biri yanar.",
             },
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "ZAMAN",
                 guesses: ["KADAR"],
               },
-              alt: "ZAMAN cevabına karşı KADAR tahmini: K koyu, iki A da turuncu, D ve R koyu.",
+              alt: "ZAMAN cevabına karşı KADAR tahmini: K gri, iki A da yeşil, D ve R gri.",
               caption: "Cevap ZAMAN: içinde iki A var, bu yüzden ikisi de yanar.",
             },
           ],
@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "**Günlük** kelime aynı dilde oynayan herkes için aynıdır ve yerel saatinle gece yarısı değişir. Bütün cevap listesini sabit, karıştırılmış bir sırayla dolaşır; yani 489 kelimenin hepsi kullanılana kadar bir kelime geri gelmez. **Kolay**, **Orta** ve **Zor**, istediğin kadar tekrar oynayabileceğin alıştırma oyunlarıdır: Kolay kelimelerin en yaygın üçte birinden (163 kelime) seçer ve bir harfi göstermene izin verir, Zor ise her turuncu harfi yerinde tutmanı ve her turkuaz harfi yeniden kullanmanı ister. Zor modda beş yeni harfli ikinci bir tahmine yalnızca ilk tahminin tamamen koyu döndüyse izin verilir.",
+          text: "**Günlük** kelime aynı dilde oynayan herkes için aynıdır ve yerel saatinle gece yarısı değişir. Bütün cevap listesini sabit, karıştırılmış bir sırayla dolaşır; yani 489 kelimenin hepsi kullanılana kadar bir kelime geri gelmez. **Kolay**, **Orta** ve **Zor**, istediğin kadar tekrar oynayabileceğin alıştırma oyunlarıdır: Kolay kelimelerin en yaygın üçte birinden (163 kelime) seçer ve bir harfi göstermene izin verir, Zor ise her yeşil harfi yerinde tutmanı ve her sarı harfi yeniden kullanmanı ister. Zor modda beş yeni harfli ikinci bir tahmine yalnızca ilk tahminin tamamen gri döndüyse izin verilir.",
         },
         {
           type: "p",
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kelime Tahmin'de renkler ne anlama gelir?",
-      "Turuncu doğru harf, doğru yer demektir. Küçük noktalı turkuaz, harfin kelimede ama başka bir yerde olduğu anlamına gelir. Koyu, kelimede olmadığı demektir.",
+      "Yeşil doğru harf, doğru yer demektir. Küçük noktalı sarı, harfin kelimede ama başka bir yerde olduğu anlamına gelir. Gri, kelimede olmadığı demektir.",
     ],
     [
       "Ünlüsü bol bir kelime iyi bir başlangıç mı?",

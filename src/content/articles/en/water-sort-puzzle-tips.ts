@@ -21,7 +21,7 @@ const article: Article = {
             "Tap a jar to pick it up, then tap another jar to pour into it.",
             "Water only pours onto the **same colour** or into an **empty jar**.",
             "Each jar holds **4 layers**. All the layers of the top colour pour together, as many as fit; the rest stay behind.",
-            "A jar full of one colour gets a lily cork and is done. Sort every colour into its own jar to win.",
+            "A jar full of one colour gets a gold stopper and is done. Sort every colour into its own jar to win.",
           ],
         },
         {
@@ -112,7 +112,7 @@ const article: Article = {
           },
           alt: "The first jar holds three yellow layers. The second holds blue, red and a yellow on top. An arrow shows the yellow poured into the first jar, which becomes full of yellow.",
           caption:
-            "One pour completes the yellow jar, and it gets its lily cork.",
+            "One pour completes the yellow jar, and it gets its gold stopper.",
         },
       ],
     },
@@ -192,7 +192,7 @@ const article: Article = {
     ],
     [
       "How many layers does each jar hold?",
-      "Four. A jar with four layers of one colour is finished and gets a lily cork.",
+      "Four. A jar with four layers of one colour is finished and gets a gold stopper.",
     ],
     [
       "Can you pour onto a different colour in Water Sort?",

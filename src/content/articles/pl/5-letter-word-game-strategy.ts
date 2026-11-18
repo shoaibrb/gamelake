@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "Żeby odgadnąć 5-literowe słowo w 3 próbach, drugą próbę wykorzystaj na **rozdzielenie pozostałych słów**, a nie tylko na dopasowanie do podpowiedzi. Gdy kilka odpowiedzi różni się jedną literą, jak MASKA, MARKA, MATKA i MAMKA, zagraj słowo, które sprawdzi te litery naraz. I czytaj uważnie podwojone litery: jeśli jedna kopia litery świeci, a druga jest ciemna, to w słowie jest ona dokładnie raz. W Zgadnij słowo na GameLake taka metoda rozwiązuje w 3 próbach około **76% gier**, a w naszym teście ani razu nie potrzebowała więcej niż 4.",
+    "Żeby odgadnąć 5-literowe słowo w 3 próbach, drugą próbę wykorzystaj na **rozdzielenie pozostałych słów**, a nie tylko na dopasowanie do podpowiedzi. Gdy kilka odpowiedzi różni się jedną literą, jak MASKA, MARKA, MATKA i MAMKA, zagraj słowo, które sprawdzi te litery naraz. I czytaj uważnie podwojone litery: jeśli jedna kopia litery świeci, a druga jest szara, to w słowie jest ona dokładnie raz. W Zgadnij słowo na GameLake taka metoda rozwiązuje w 3 próbach około **76% gier**, a w naszym teście ani razu nie potrzebowała więcej niż 4.",
   sections: [
     {
       heading: "Dlaczego próby od 2 do 4 decydują o grze",
@@ -71,14 +71,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "KOTEK",
             guesses: ["ADRES", "TEKST", "KOTEK"],
             blank: 3,
           },
-          alt: "Trzy próby dla odpowiedzi KOTEK. ADRES: E pomarańczowe, pozostałe litery ciemne. TEKST: pierwsze T, E i K turkusowe, S i drugie T ciemne. KOTEK: wszystkie litery pomarańczowe.",
+          alt: "Trzy próby dla odpowiedzi KOTEK. ADRES: E zielone, pozostałe litery szare. TEKST: pierwsze T, E i K złote, S i drugie T szare. KOTEK: wszystkie litery zielone.",
           caption:
-            "ADRES ustala E na czwartym miejscu. TEKST sprawdza naraz T, E i K: wszystkie trzy są w słowie, a ciemne drugie T mówi, że T jest tylko jedno. Zostają tylko KOTEK i WĄTEK.",
+            "ADRES ustala E na czwartym miejscu. TEKST sprawdza naraz T, E i K: wszystkie trzy są w słowie, a szare drugie T mówi, że T jest tylko jedno. Zostają tylko KOTEK i WĄTEK.",
         },
       ],
     },
@@ -113,14 +113,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "MASKA",
             guesses: ["MATKA", "STRÓJ", "MASKA"],
             blank: 3,
           },
-          alt: "Trzy próby dla odpowiedzi MASKA. MATKA: M, A, K i A pomarańczowe, T ciemne. STRÓJ: S turkusowe, pozostałe litery ciemne. MASKA: wszystkie litery pomarańczowe.",
+          alt: "Trzy próby dla odpowiedzi MASKA. MATKA: M, A, K i A zielone, T szare. STRÓJ: S złote, pozostałe litery szare. MASKA: wszystkie litery zielone.",
           caption:
-            "MATKA zostawia MASKA, MARKA, MAMKA, MAJKA i MACKA. Zgadywanie ich po kolei mogłoby trwać aż do 6. próby. STRÓJ nie może być odpowiedzią, ale sprawdza S, R i J naraz, a turkusowe S rozstrzyga sprawę.",
+            "MATKA zostawia MASKA, MARKA, MAMKA, MAJKA i MACKA. Zgadywanie ich po kolei mogłoby trwać aż do 6. próby. STRÓJ nie może być odpowiedzią, ale sprawdza S, R i J naraz, a złote S rozstrzyga sprawę.",
         },
       ],
     },
@@ -134,8 +134,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Każda kopia świeci** (pomarańczowa lub turkusowa): w słowie jest **co najmniej** tyle kopii. Gdybyś wpisał KOCYK przy odpowiedzi KOTEK, oba K by się zapaliły, więc w słowie są co najmniej dwa K.",
-            "**Jedna kopia świeci, a druga jest ciemna**: w słowie jest **dokładnie** tyle kopii, ile się zapaliło. W TEKST jedno T było turkusowe, a drugie ciemne, więc KOTEK ma dokładnie jedno T.",
+            "**Każda kopia świeci** (zielona lub złota): w słowie jest **co najmniej** tyle kopii. Gdybyś wpisał KOCYK przy odpowiedzi KOTEK, oba K by się zapaliły, więc w słowie są co najmniej dwa K.",
+            "**Jedna kopia świeci, a druga jest szara**: w słowie jest **dokładnie** tyle kopii, ile się zapaliło. W TEKST jedno T było złote, a drugie szare, więc KOTEK ma dokładnie jedno T.",
           ],
         },
         {
@@ -144,7 +144,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Podejrzewaj podwojenie, gdy podpowiedzi przestają mieć sens: ustawiłeś trzy lub cztery litery, reszta alfabetu jest w większości ciemna i żadne słowo nie pasuje. Spróbuj podwoić literę, którą już masz, zwłaszcza A, O, E lub K.",
+          text: "Podejrzewaj podwojenie, gdy podpowiedzi przestają mieć sens: ustawiłeś trzy lub cztery litery, reszta alfabetu jest w większości szara i żadne słowo nie pasuje. Spróbuj podwoić literę, którą już masz, zwłaszcza A, O, E lub K.",
         },
       ],
     },
@@ -153,14 +153,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "W **trybie trudnym** w GameLake każda pomarańczowa litera musi zostać na swoim miejscu, a każda turkusowa musi być użyta ponownie. Ciemne litery nie są zakazane, ale ich używanie marnuje miejsce. To odbiera ci próbę rozdzielającą, gdy tylko znajdziesz kilka liter, dlatego najgorsza gra programu w trybie trudnym to 6 prób zamiast 4.",
+          text: "W **trybie trudnym** w GameLake każda zielona litera musi zostać na swoim miejscu, a każda złota musi być użyta ponownie. Szare litery nie są zakazane, ale ich używanie marnuje miejsce. To odbiera ci próbę rozdzielającą, gdy tylko znajdziesz kilka liter, dlatego najgorsza gra programu w trybie trudnym to 6 prób zamiast 4.",
         },
         {
           type: "ul",
           items: [
             "**Wypełnij próbę 2 nowymi literami.** Musisz użyć tego, co znalazła próba 1, ale na pozostałych miejscach wpisz nowe, częste litery. Każda kolejna próba ma mniej wolnych miejsc.",
             "**Wykorzystaj wolne miejsca.** Jeśli stałe są tylko trzy pola, w dwóch pozostałych wpisz litery, które odróżniają pozostałe słowa, a nie litery już wykluczone.",
-            "**Przestawiaj turkusowe litery.** Tryb trudny sprawdza tylko, czy turkusowa litera została użyta. Wstaw ją za każdym razem w nowe miejsce, bo inaczej nic nowego o niej nie dowiesz się.",
+            "**Przestawiaj złote litery.** Tryb trudny sprawdza tylko, czy złota litera została użyta. Wstaw ją za każdym razem w nowe miejsce, bo inaczej nic nowego o niej nie dowiesz się.",
             "**Zawczasu omijaj rodziny.** Gdy MA_KA albo _ARKA jest już ustalone, tryb trudny zostawia ci zgadywanie słów po jednym. Częste litery rodzin, jak S, T, R i J, w dwóch pierwszych próbach zmniejszają to ryzyko.",
           ],
         },
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
             "Zacznij mocnym słowem z pięcioma częstymi literami, takim jak RADIO, NOTKA czy SALON.",
             "Policz, co zostało. Jeśli pasuje dużo słów, zagraj pięć nowych liter albo słowo rozdzielające. Jeśli kilka, zagraj takie, które pasuje.",
             "Przed trzecią próbą poszukaj rodziny. Jeśli pasuje więcej słów, niż zostało prób, zagraj słowo sprawdzające ich różnice.",
-            "Sprawdź podwojenia: jedna zapalona kopia i jedna ciemna oznacza dokładnie jedną.",
+            "Sprawdź podwojenia: jedna zapalona kopia i jedna szara oznacza dokładnie jedną.",
             "Na poziomie łatwym stawiaj na codzienne słowa: odpowiedź zawsze pochodzi z najczęstszej części listy. Na średnim, trudnym i w łamigłówce dnia może paść każde słowo z listy.",
           ],
         },
@@ -201,8 +201,8 @@ const article: TranslatedArticle = {
       "Jeśli wciąż pasuje wiele słów, pięć nowych liter albo słowo rozdzielające zwykle mówi więcej. Jeśli pasuje tylko kilka i różnią się w kilku miejscach, zagraj jedno z nich.",
     ],
     [
-      "Co znaczy, gdy jedna kopia litery jest kolorowa, a druga ciemna?",
-      "Słowo zawiera dokładnie tyle kopii tej litery, ile się zapaliło. Jeśli jedno K jest turkusowe, a drugie ciemne, w słowie jest dokładnie jedno K.",
+      "Co znaczy, gdy jedna kopia litery jest kolorowa, a druga szara?",
+      "Słowo zawiera dokładnie tyle kopii tej litery, ile się zapaliło. Jeśli jedno K jest złote, a drugie szare, w słowie jest dokładnie jedno K.",
     ],
     [
       "Które 5-literowe słowa są najtrudniejsze do odgadnięcia?",
@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Czy tryb trudny jest trudniejszy?",
-      "Tak. Musisz zostawić pomarańczowe litery na miejscu i użyć ponownie turkusowych, więc po znalezieniu kilku liter nie możesz poświęcić próby na sprawdzanie nowych. Nasz program testowy bez trybu trudnego nie potrzebował więcej niż 4 prób, a w trybie trudnym czasem potrzebował 5.",
+      "Tak. Musisz zostawić zielone litery na miejscu i użyć ponownie złotych, więc po znalezieniu kilku liter nie możesz poświęcić próby na sprawdzanie nowych. Nasz program testowy bez trybu trudnego nie potrzebował więcej niż 4 prób, a w trybie trudnym czasem potrzebował 5.",
     ],
     [
       "Ile odpowiedzi ma podwojone litery?",

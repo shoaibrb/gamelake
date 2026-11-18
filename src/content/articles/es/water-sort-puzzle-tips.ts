@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
             "Toca un frasco para levantarlo y luego toca otro para verter en él.",
             "El agua solo cae sobre el **mismo color** o en un **frasco vacío**.",
             "Cada frasco tiene **4 capas**. Todas las capas del color de arriba se vierten juntas, tantas como quepan; el resto se queda.",
-            "Un frasco lleno de un solo color recibe un tapón de nenúfar y queda terminado. Pon cada color en su propio frasco para ganar.",
+            "Un frasco lleno de un solo color recibe un tapón dorado y queda terminado. Pon cada color en su propio frasco para ganar.",
           ],
         },
         {
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
           },
           alt: "El primer frasco tiene tres capas amarillas. El segundo tiene azul, rojo y un amarillo arriba. Una flecha muestra el amarillo vertiéndose en el primer frasco, que queda lleno de amarillo.",
           caption:
-            "Un solo vertido completa el frasco amarillo, que recibe su tapón de nenúfar.",
+            "Un solo vertido completa el frasco amarillo, que recibe su tapón dorado.",
         },
       ],
     },
@@ -193,7 +193,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cuántas capas caben en cada frasco?",
-      "Cuatro. Un frasco con cuatro capas de un solo color está terminado y recibe un tapón de nenúfar.",
+      "Cuatro. Un frasco con cuatro capas de un solo color está terminado y recibe un tapón dorado.",
     ],
     [
       "¿Se puede verter sobre un color distinto?",

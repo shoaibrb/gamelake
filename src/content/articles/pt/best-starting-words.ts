@@ -28,21 +28,21 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Laranja**: a letra certa no lugar certo.",
-            "**Turquesa com um pontinho**: a letra está na palavra, mas em outro lugar.",
-            "**Escuro**: a letra não está na palavra (ou não tantas vezes quanto você digitou).",
+            "**Verde**: a letra certa no lugar certo.",
+            "**Ocre com um pontinho**: a letra está na palavra, mas em outro lugar.",
+            "**Cinza**: a letra não está na palavra (ou não tantas vezes quanto você digitou).",
           ],
         },
         {
           type: "diagram",
-          diagram: { kind: "wordguess", answer: "GERAL", guesses: ["COLAR"] },
-          alt: "O palpite COLAR. C está escuro, O está escuro, L está turquesa, A está laranja e R está turquesa.",
+          diagram: { kind: "wordguess", cafe: true, answer: "GERAL", guesses: ["COLAR"] },
+          alt: "O palpite COLAR. C está cinza, O está cinza, L está ocre, A está verde e R está ocre.",
           caption:
-            "A resposta é GERAL. O A está no lugar certo (laranja), o L e o R estão na palavra, mas em outro lugar (turquesa), e o C e o O não estão nela.",
+            "A resposta é GERAL. O A está no lugar certo (verde), o L e o R estão na palavra, mas em outro lugar (ocre), e o C e o O não estão nela.",
         },
         {
           type: "p",
-          text: "Se você está acostumado com jogos de palavras diários famosos, como o Termo, o laranja faz o papel do verde e o turquesa faz o papel do amarelo. O pontinho nos quadrados turquesa faz com que você nunca dependa só da cor.",
+          text: "Se você está acostumado com jogos de palavras diários famosos, como o Termo, as cores funcionam do mesmo jeito: verde é o lugar certo e o ocre faz o papel do amarelo. O pontinho nos quadrados ocre faz com que você nunca dependa só da cor.",
         },
         {
           type: "tip",
@@ -119,7 +119,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Se o primeiro palpite voltar quase todo escuro, não gaste o segundo repetindo essas letras. Uma segunda palavra com **cinco letras novas e comuns** testa dez letras em dois palpites, e o par certo deixa menos de duas respostas em média:",
+          text: "Se o primeiro palpite voltar quase todo cinza, não gaste o segundo repetindo essas letras. Uma segunda palavra com **cinco letras novas e comuns** testa dez letras em dois palpites, e o par certo deixa menos de duas respostas em média:",
         },
         {
           type: "table",
@@ -137,12 +137,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "CHAVE",
             guesses: ["COLAR", "VINTE", "CHAVE"],
             blank: 3,
           },
-          alt: "Três palpites. COLAR: C laranja e A turquesa, o resto escuro. VINTE: V turquesa e E laranja, o resto escuro. CHAVE: os cinco quadrados laranja.",
+          alt: "Três palpites. COLAR: C verde e A ocre, o resto cinza. VINTE: V ocre e E verde, o resto cinza. CHAVE: os cinco quadrados verdes.",
           caption:
             "COLAR acha o C na posição 1 e um A em outro lugar, o que deixa quatro respostas: CHAVE, CHUVA, CAPIM e CAPUZ. O V em outro lugar e o E no fim, de VINTE, eliminam todas menos CHAVE.",
         },
@@ -164,21 +164,21 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "NORMA",
                 guesses: ["MESMO"],
               },
-              alt: "O palpite MESMO contra a resposta NORMA: M, E e S escuros, o segundo M laranja e o O turquesa.",
+              alt: "O palpite MESMO contra a resposta NORMA: M, E e S cinza, o segundo M verde e o O ocre.",
               caption:
                 "Resposta NORMA: ela tem um M só, então só acende o M que está no lugar certo.",
             },
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "ANDAR",
                 guesses: ["AINDA"],
               },
-              alt: "O palpite AINDA contra a resposta ANDAR: o primeiro A laranja, I escuro, N e D turquesa e o último A turquesa.",
+              alt: "O palpite AINDA contra a resposta ANDAR: o primeiro A verde, I cinza, N e D ocre e o último A ocre.",
               caption: "Resposta ANDAR: ela tem dois A, então os dois acendem.",
             },
           ],
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A palavra do **Diário** é a mesma para todo mundo que joga no mesmo idioma e muda à meia-noite, no seu horário. Ela percorre a lista inteira de respostas numa ordem embaralhada fixa, então uma palavra só volta depois que as 419 tiverem sido usadas. **Fácil**, **Médio** e **Difícil** são partidas de treino que você pode repetir à vontade: o Fácil escolhe entre as 150 palavras mais comuns e deixa você revelar uma letra, e o Difícil obriga você a manter cada letra laranja no lugar e a reaproveitar cada letra turquesa. No modo Difícil, uma segunda palavra com cinco letras novas só é permitida se o primeiro palpite voltou todo escuro.",
+          text: "A palavra do **Diário** é a mesma para todo mundo que joga no mesmo idioma e muda à meia-noite, no seu horário. Ela percorre a lista inteira de respostas numa ordem embaralhada fixa, então uma palavra só volta depois que as 419 tiverem sido usadas. **Fácil**, **Médio** e **Difícil** são partidas de treino que você pode repetir à vontade: o Fácil escolhe entre as 150 palavras mais comuns e deixa você revelar uma letra, e o Difícil obriga você a manter cada letra verde no lugar e a reaproveitar cada letra ocre. No modo Difícil, uma segunda palavra com cinco letras novas só é permitida se o primeiro palpite voltou todo cinza.",
         },
         {
           type: "p",
@@ -226,7 +226,7 @@ const article: TranslatedArticle = {
     ],
     [
       "O que significam as cores no Adivinhe a Palavra?",
-      "Laranja quer dizer a letra certa no lugar certo. Turquesa com um pontinho quer dizer que a letra está na palavra, mas em outro lugar. Escuro quer dizer que ela não está na palavra.",
+      "Verde quer dizer a letra certa no lugar certo. Ocre com um pontinho quer dizer que a letra está na palavra, mas em outro lugar. Cinza quer dizer que ela não está na palavra.",
     ],
     [
       "AUDIO é uma boa palavra para começar?",

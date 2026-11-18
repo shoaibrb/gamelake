@@ -10,21 +10,15 @@ import {
   type CSSProperties,
 } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
-import {
-  ClockIcon,
-  GameShell,
-  Stat,
-  StarIcon,
-  type EndCard,
-} from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import sh from "../shared/shell.module.css";
+import { addFontCss } from "../shared/fontLink";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
 import {
   aliveMask,
   canMatch,
@@ -54,6 +48,22 @@ const PAR: Record<Mode, number> = {
 };
 const SAVE_MAIN = "gl-mj-save";
 const SAVE_XMAS = "gl-mj-save-xmas";
+/** The game's name in its own bar and start card (the same names as the game page). */
+const TITLE: Record<Locale, string> = {
+  en: "Mahjong Solitaire",
+  es: "Mahjong",
+  pt: "Mahjong",
+  tr: "Mahjong",
+  fr: "Mahjong",
+  de: "Mahjong",
+  it: "Mahjong",
+  pl: "Mahjong",
+  nl: "Mahjong Solitaire",
+  sv: "Mahjong",
+  ja: "麻雀ソリティア",
+};
+/** The start card's last table size. */
+const PICK = "gl-mj-pick";
 
 type Save = {
   mode: Mode;
@@ -104,7 +114,11 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
   const [end, setEnd] = useState<EndCard | null>(null);
   const [dailyDone, setDailyDone] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
-  const size = useTableSize(wrap, !!state);
+  // the game's own frame (approved mockups, 18 Nov 2026): start card first, then the table under its own bar
+  const [phase, setPhase] = useState<"menu" | "play">("menu");
+  const [diffPick, setDiffPick] = useState<Difficulty>("medium");
+  const ctl = useCozy();
+  const size = useBoxSize(wrap, phase === "play" && !!state);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const tileEls = useRef(new Map<number, HTMLButtonElement>());
@@ -140,6 +154,20 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
     },
     [c, t.hop.start, say, xmas],
   );
+  /** Start (or carry on) from the start card: the saved table of the same mode is picked up again. */
+  const play = (m: Mode) => {
+    unlock();
+    setPhase("play");
+    if (m !== mode || !state || status === "won" || (m === "daily" && day.current !== todayKey())) begin(m);
+  };
+  const toMenu = () => {
+    setSel(null);
+    setHintPair(null);
+    setLesson(null);
+    setPhase("menu");
+  };
+  const modeLabel = mode === "daily" ? c.dailyTitle(dailyNumber()) : c[mode];
+  const endSkin = useMemo(() => cozyEnd({ kicker: modeLabel, stamp: <span className={s.seal}>清</span> }), [modeLabel]);
 
   useEffect(() => {
     const p = loadProfile();
@@ -147,6 +175,10 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
     setDailyDone(!!store(`gl-mj-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
     const deep = xmas ? false : takeDailyLink();
+    addFontCss("/fonts/cormorant.css");
+    const savedPick = store<Difficulty>(PICK);
+    if (savedPick === "easy" || savedPick === "medium" || savedPick === "hard") setDiffPick(savedPick);
+    if (deep) setPhase("play");
     if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
       setMode(sv.mode);
       day.current = sv.day;
@@ -163,13 +195,13 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
   }, []);
 
   useEffect(() => {
-    if (status !== "playing") return;
+    if (status !== "playing" || phase !== "play") return;
     const id = setInterval(
       () => !document.hidden && setElapsed((e) => e + 1),
       1000,
     );
     return () => clearInterval(id);
-  }, [status]);
+  }, [status, phase]);
 
   useEffect(() => {
     if (!state || status === "won") return;
@@ -375,9 +407,8 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
     const cols = Math.max(...state.slots.map((p) => p.x)) + 1;
     const rows = Math.max(...state.slots.map((p) => p.y)) + 1;
     const layers = Math.max(...state.slots.map((p) => p.z)) + 1;
-    const W = Math.max(280, size.w);
-    const phone = W < 520;
-    const availH = Math.max(360, size.avail - (phone ? 440 : 280));
+    const W = Math.max(240, size.w);
+    const availH = Math.max(240, size.h - 4);
     // tile width from the space we have, both ways; a tile is 1.3 times as tall as wide
     const depthK = 0.14;
     let tw = Math.min(
@@ -397,11 +428,12 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
 
   const showBlocked = mode === "easy";
   const left = remaining(state);
-  const modes = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    ...(xmas ? [] : [{ id: "daily", label: c.daily, daily: true, done: dailyDone }]),
+  const z = COZY[locale];
+  const tilesOf: Record<Difficulty, number> = { easy: 72, medium: 108, hard: 144 };
+  const sizes: { id: Difficulty; faces: number[] }[] = [
+    { id: "easy", faces: [11, 19] },
+    { id: "medium", faces: [4, 13, 31] },
+    { id: "hard", faces: [28, 32, 17] },
   ];
 
   return (
@@ -409,55 +441,100 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
       locale={locale}
       scene="mahjong"
       sceneGame={xmas ? "mahjong-christmas" : undefined}
-      modes={modes}
+      modes={[{ id: mode, label: modeLabel }]}
       mode={mode}
-      onMode={(m) => begin(m as Mode)}
-      stats={
-        <>
-          <Stat label={c.time}>
-            <ClockIcon />
-            <b>{fmt(elapsed)}</b>
-          </Stat>
-          <Stat label={c.score}>
-            <StarIcon />
-            <b>{score}</b>
-          </Stat>
-        </>
-      }
+      onMode={() => {}}
+      hideModes
+      stats={null}
+      edge
+      noCoach
+      noAudio
+      hopInside
+      look={`${cz.look} ${xmas ? s.lookXmas : s.look}`}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      progress={Math.round(
-        ((state.slots.length - left) / state.slots.length) * 100,
-      )}
       end={end}
+      endSkin={endSkin}
       help={t.help}
       lesson={lesson}
-      teach={{ onClick: useTeach, disabled: status === "won" }}
-      below={
-        <div className={sh.controls}>
-          <button aria-label={t.undo} data-tip={t.undo}
-            type="button"
-            className={sh.btn}
-            onClick={undo}
-            disabled={!history.length || status === "won"}
-          >
-            <UndoIcon />
-          </button>
-                    <button
-            type="button"
-            className={`${sh.btn} ${(available.length === 0 || lesson === t.teach.lost) && left ? s.glow : ""}`}
-            onClick={doShuffle}
-            disabled={status === "won" || !left}
-          >
-            🔀 {t.shuffle}
-          </button>
-        </div>
-      }
+      teach={phase === "play" ? { onClick: useTeach, disabled: status === "won" } : null}
     >
-      <div ref={wrap} className={`${s.wrap} ${xmas ? s.xmas : ""}`}>
+      <div {...ctl.rootProps} className={cz.root}>
+        <CozyBar
+          locale={locale}
+          title={TITLE[locale]}
+          mode={phase === "play" ? `${modeLabel} · ${tilesOf[mode === "daily" ? "medium" : mode]}` : undefined}
+          onMenu={phase === "play" ? toMenu : undefined}
+          ctl={ctl}
+          stats={
+            phase === "play" ? (
+              <>
+                <CozyStat label={c.time} value={fmt(elapsed)} />
+                <CozyStat label={c.score} value={score.toLocaleString(locale)} />
+                <CozyStat label={t.pairs} value={left / 2} />
+              </>
+            ) : undefined
+          }
+        />
+        {phase === "menu" ? (
+          <div className={cz.body}>
+            <CozyStart
+              locale={locale}
+              kicker={xmas ? "🎄" : c.dailyTitle(dailyNumber())}
+              title={TITLE[locale]}
+              blurb={t.help}
+              hero={
+                <div className={s.hero} aria-hidden="true">
+                  {[34, 34].map((k, i) => (
+                    <span key={i} className={`${s.tile} ${s.sel}`} style={{ position: "relative", ["--tw" as string]: "58px", ["--th" as string]: "75px" }}>
+                      <TileFace k={k} />
+                    </span>
+                  ))}
+                </div>
+              }
+              diffs={sizes.map((d) => ({
+                id: d.id,
+                label: c[d.id],
+                sub: String(tilesOf[d.id]),
+                art: (
+                  <span className={s.mini} aria-hidden="true">
+                    {d.faces.map((k) => (
+                      <span key={k} className={s.tile} style={{ position: "relative", ["--tw" as string]: "20px", ["--th" as string]: "26px" }}>
+                        <TileFace k={k} />
+                      </span>
+                    ))}
+                  </span>
+                ),
+              }))}
+              diff={diffPick}
+              onDiff={(id) => {
+                setDiffPick(id as Difficulty);
+                store(PICK, id);
+                sfx.tap();
+              }}
+              cards={
+                xmas
+                  ? []
+                  : [
+                      {
+                        id: "daily",
+                        icon: <Icon d={ICONS.cal} />,
+                        title: z.daily,
+                        sub: z.dailySub,
+                        badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+                        onClick: () => play("daily"),
+                      },
+                    ]
+              }
+              onPlay={() => play(diffPick)}
+            />
+          </div>
+        ) : (
+          <>
+      <div ref={wrap} className={`${cz.body} ${s.wrap} ${xmas ? s.xmas : ""}`}>
         {size.w > 0 && (
           <div
             className={s.board}
@@ -522,9 +599,25 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
             })}
           </div>
         )}
-        <span className={s.left}>
-          {t.pairs}: {left / 2}
-        </span>
+      </div>
+            <div className={cz.dock}>
+              <div className={cz.btnRow}>
+                <button type="button" className={cz.btn} onClick={undo} disabled={!history.length || status === "won"} aria-label={t.undo}>
+                  <UndoIcon />
+                  {t.undo}
+                </button>
+                <button
+                  type="button"
+                  className={`${cz.btn} ${(available.length === 0 || lesson === t.teach.lost) && left ? s.glow : ""}`}
+                  onClick={doShuffle}
+                  disabled={status === "won" || !left}
+                >
+                  {t.shuffle}
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </div>
       <Particles ref={particles} />
     </GameShell>

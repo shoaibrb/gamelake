@@ -99,9 +99,9 @@ function makeLesson(p: Phr) {
 
 export const wgStrings: Record<Locale, WgStrings> = {
   en: {
-    help: "Type a real 5-letter word and press Enter. Orange = right spot, teal = in the word but somewhere else, dark = not in the word.",
+    help: "Type a real 5-letter word and press Enter. Green = right spot, gold = in the word but somewhere else, grey = not in the word.",
     helpHard:
-      "Hard: every orange letter must stay in its spot, and every teal letter must be used again.",
+      "Hard: every green letter must stay in its spot, and every gold letter must be used again.",
     enter: "Enter",
     back: "Delete",
     notInList: "Not in the word list",
@@ -162,9 +162,9 @@ export const wgStrings: Record<Locale, WgStrings> = {
     }),
   },
   es: {
-    help: "Escribe una palabra de 5 letras y pulsa Enviar. Naranja = sitio correcto, turquesa = está en la palabra pero en otro sitio, oscuro = no está.",
+    help: "Escribe una palabra de 5 letras y pulsa Enviar. Verde = sitio correcto, dorado = está en la palabra pero en otro sitio, gris = no está.",
     helpHard:
-      "Difícil: cada letra naranja debe quedarse en su sitio y cada letra turquesa debe volver a usarse.",
+      "Difícil: cada letra verde debe quedarse en su sitio y cada letra dorada debe volver a usarse.",
     enter: "Enviar",
     back: "Borrar",
     notInList: "No está en la lista de palabras",
@@ -231,9 +231,9 @@ export const wgStrings: Record<Locale, WgStrings> = {
     }),
   },
   pt: {
-    help: "Digite uma palavra de 5 letras e toque em Enviar. Laranja = lugar certo, turquesa = está na palavra, mas em outro lugar, escuro = não está.",
+    help: "Digite uma palavra de 5 letras e toque em Enviar. Verde = lugar certo, dourado = está na palavra, mas em outro lugar, cinza = não está.",
     helpHard:
-      "Difícil: cada letra laranja fica no lugar e cada letra turquesa precisa ser usada de novo.",
+      "Difícil: cada letra verde fica no lugar e cada letra dourada precisa ser usada de novo.",
     enter: "Enviar",
     back: "Apagar",
     notInList: "Não está na lista de palavras",
@@ -299,9 +299,9 @@ export const wgStrings: Record<Locale, WgStrings> = {
     }),
   },
   tr: {
-    help: "5 harfli gerçek bir kelime yaz ve Gir'e bas. Turuncu = doğru yer, turkuaz = kelimede var ama başka yerde, koyu = kelimede yok.",
+    help: "5 harfli gerçek bir kelime yaz ve Gir'e bas. Yeşil = doğru yer, sarı = kelimede var ama başka yerde, gri = kelimede yok.",
     helpHard:
-      "Zor: turuncu harfler yerinde kalmalı, turkuaz harfler yeniden kullanılmalı.",
+      "Zor: yeşil harfler yerinde kalmalı, sarı harfler yeniden kullanılmalı.",
     enter: "Gir",
     back: "Sil",
     notInList: "Kelime listesinde yok",
@@ -364,9 +364,9 @@ export const wgStrings: Record<Locale, WgStrings> = {
     }),
   },
   fr: {
-    help: "Tapez un mot de 5 lettres et validez. Orange = bonne place, turquoise = dans le mot mais ailleurs, foncé = absent. Les accents ne comptent pas.",
+    help: "Tapez un mot de 5 lettres et validez. Vert = bonne place, doré = dans le mot mais ailleurs, gris = absent. Les accents ne comptent pas.",
     helpHard:
-      "Difficile : chaque lettre orange reste à sa place et chaque lettre turquoise doit être réutilisée.",
+      "Difficile : chaque lettre verte reste à sa place et chaque lettre dorée doit être réutilisée.",
     enter: "Valider",
     back: "Effacer",
     notInList: "Ce mot n'est pas dans la liste",
@@ -431,9 +431,9 @@ export const wgStrings: Record<Locale, WgStrings> = {
     }),
   },
   de: {
-    help: "Tippe ein echtes Wort mit 5 Buchstaben und drücke Enter. Orange = richtiger Platz, Türkis = im Wort, aber woanders, dunkel = nicht im Wort.",
+    help: "Tippe ein echtes Wort mit 5 Buchstaben und drücke Enter. Grün = richtiger Platz, Gold = im Wort, aber woanders, grau = nicht im Wort.",
     helpHard:
-      "Schwer: Jeder orange Buchstabe bleibt an seinem Platz, jeder türkise muss wieder vorkommen.",
+      "Schwer: Jeder grüne Buchstabe bleibt an seinem Platz, jeder goldene muss wieder vorkommen.",
     enter: "Enter",
     back: "Löschen",
     notInList: "Nicht in der Wortliste",
@@ -498,9 +498,9 @@ export const wgStrings: Record<Locale, WgStrings> = {
     }),
   },
   it: {
-    help: "Scrivi una parola vera di 5 lettere e premi Invio. Arancione = posto giusto, verde acqua = nella parola ma in un altro posto, scuro = non nella parola.",
+    help: "Scrivi una parola vera di 5 lettere e premi Invio. Verde = posto giusto, oro = nella parola ma in un altro posto, grigio = non nella parola.",
     helpHard:
-      "Difficile: ogni lettera arancione deve restare al suo posto e ogni lettera verde acqua deve essere usata di nuovo.",
+      "Difficile: ogni lettera verde deve restare al suo posto e ogni lettera dorata deve essere usata di nuovo.",
     enter: "Invio",
     back: "Cancella",
     notInList: "Non è nell’elenco delle parole",
@@ -561,9 +561,9 @@ export const wgStrings: Record<Locale, WgStrings> = {
     }),
   },
   pl: {
-    help: "Wpisz prawdziwe 5-literowe słowo i naciśnij Enter. Pomarańczowy = dobre miejsce, turkusowy = jest w słowie, ale gdzie indziej, ciemny = nie ma w słowie.",
+    help: "Wpisz prawdziwe 5-literowe słowo i naciśnij Enter. Zielony = dobre miejsce, złoty = jest w słowie, ale gdzie indziej, szary = nie ma w słowie.",
     helpHard:
-      "Trudny: każda pomarańczowa litera zostaje na swoim miejscu, a każdej turkusowej musisz użyć ponownie.",
+      "Trudny: każda zielona litera zostaje na swoim miejscu, a każdej złotej musisz użyć ponownie.",
     enter: "Enter",
     back: "Usuń",
     notInList: "Tego słowa nie ma na liście",
@@ -624,9 +624,9 @@ export const wgStrings: Record<Locale, WgStrings> = {
     }),
   },
   nl: {
-    help: "Typ een echt woord van 5 letters en druk op Enter. Oranje = juiste plek, blauwgroen = in het woord maar op een andere plek, donker = niet in het woord.",
+    help: "Typ een echt woord van 5 letters en druk op Enter. Groen = juiste plek, goud = in het woord maar op een andere plek, grijs = niet in het woord.",
     helpHard:
-      "Moeilijk: elke oranje letter moet op zijn plek blijven en elke blauwgroene letter moet opnieuw gebruikt worden.",
+      "Moeilijk: elke groene letter moet op zijn plek blijven en elke gouden letter moet opnieuw gebruikt worden.",
     enter: "Enter",
     back: "Wissen",
     notInList: "Staat niet in de woordenlijst",
@@ -687,9 +687,9 @@ export const wgStrings: Record<Locale, WgStrings> = {
     }),
   },
   sv: {
-    help: "Skriv ett riktigt ord med 5 bokstäver och tryck Enter. Orange = rätt plats, blågrön = finns i ordet men på en annan plats, mörk = finns inte i ordet.",
+    help: "Skriv ett riktigt ord med 5 bokstäver och tryck Enter. Grön = rätt plats, gul = finns i ordet men på en annan plats, grå = finns inte i ordet.",
     helpHard:
-      "Svårt: varje orange bokstav måste stå kvar på sin plats, och varje blågrön bokstav måste användas igen.",
+      "Svårt: varje grön bokstav måste stå kvar på sin plats, och varje gul bokstav måste användas igen.",
     enter: "Enter",
     back: "Radera",
     notInList: "Finns inte i ordlistan",
@@ -750,9 +750,9 @@ export const wgStrings: Record<Locale, WgStrings> = {
     }),
   },
   ja: {
-    help: "実在する5文字のことばを入力して、決定を押してください。オレンジは位置が正解、青緑はことばに含まれるけれど別の位置、暗い色は含まれない文字です。",
+    help: "実在する5文字のことばを入力して、決定を押してください。緑は位置が正解、金色はことばに含まれるけれど別の位置、灰色は含まれない文字です。",
     helpHard:
-      "むずかしい：オレンジの文字は同じ位置に置き続け、青緑の文字は必ず使い直してください。",
+      "むずかしい：緑の文字は同じ位置に置き続け、金色の文字は必ず使い直してください。",
     enter: "決定",
     back: "削除",
     notInList: "単語リストにありません",

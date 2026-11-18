@@ -96,21 +96,21 @@ const pl: GuideSet = {
         "Zagraj w Zgadnij słowo online za darmo: odgadnij ukryte pięcioliterowe słowo w 6 próbach, a po każdym strzale dostaniesz kolorowe wskazówki. Codziennie nowe słowo dnia, a do tego bez limitu gier treningowych od łatwych do trudnych.",
       howTo: [
         "Wpisz dowolne prawdziwe pięcioliterowe słowo na klawiaturze ekranowej (albo na klawiaturze komputera) i naciśnij Enter.",
-        "Każde pole zmienia kolor: pomarańczowy oznacza literę na właściwym miejscu, turkusowy (z kropką) literę, która jest w słowie, ale gdzie indziej, a ciemny literę, której w słowie nie ma.",
+        "Każde pole zmienia kolor: zielony oznacza literę na właściwym miejscu, złoty (z kropką) literę, która jest w słowie, ale gdzie indziej, a szary literę, której w słowie nie ma.",
         "Wykorzystaj te wskazówki w kolejnej próbie. Masz 6 prób, żeby odgadnąć słowo.",
         "Powtórzone litery liczą się osobno: jeśli w słowie jest jedno A, a wpiszesz dwa, zaświeci się tylko jedno.",
         "Słowo dnia jest takie samo dla wszystkich i zmienia się codziennie. Łatwy, Średni i Trudny to gry treningowe, które możesz powtarzać do woli. Na poziomie Trudnym musisz wykorzystać każdą odkrytą wskazówkę.",
       ],
       tips: [
         "Zacznij od słowa z pięcioma różnymi, popularnymi literami, na przykład SERIA, SALON albo TORBA.",
-        "W drugiej próbie sprawdź pięć nowych liter zamiast powtarzać te, które zrobiły się ciemne.",
+        "W drugiej próbie sprawdź pięć nowych liter zamiast powtarzać te, które zrobiły się szare.",
         "Pamiętaj, że litery mogą się powtarzać. Jeśli utkniesz, odpowiedzią może być słowo w stylu BABKA albo KOKOS.",
         "Utknąłeś? Kliknij Naucz mnie (Łatwy i Średni), a Hops wyjaśni, co już wiesz, i podpowie słowo pasujące do wszystkich wskazówek.",
       ],
       faq: [
         ["Czy Zgadnij słowo jest darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
         ["Kiedy zmienia się słowo dnia?", "O północy, według twojego czasu. Wszyscy grający w tym samym języku dostają to samo słowo dnia, więc przyciskiem Udostępnij możesz porównać wyniki ze znajomymi."],
-        ["Co oznaczają kolory?", "Pomarańczowy: dobra litera na dobrym miejscu. Turkusowy z kropką: litera jest w słowie, ale gdzie indziej. Ciemny: tej litery nie ma w słowie."],
+        ["Co oznaczają kolory?", "Zielony: dobra litera na dobrym miejscu. Złoty z kropką: litera jest w słowie, ale gdzie indziej. Szary: tej litery nie ma w słowie."],
         ["Jakie jest najlepsze pierwsze słowo?", "Najwięcej powie ci słowo z pięcioma różnymi, popularnymi literami, jak SERIA, SALON albo TORBA. W pierwszej próbie unikaj powtarzania liter."],
         ["Czy mogę zagrać więcej niż jedno słowo dziennie?", "Tak. Słowo dnia jest raz na dobę, ale na poziomach Łatwy, Średni i Trudny dostajesz nowe słowo treningowe, kiedy tylko chcesz."],
       ],
@@ -889,7 +889,7 @@ const pl: GuideSet = {
       howTo: [
         "Dotknij słoika, żeby go podnieść, a potem drugiego, żeby przelać do niego wodę.",
         "Wodę można przelać tylko na ten sam kolor albo do pustego słoika. Wszystkie warstwy wierzchniego koloru przelewają się razem, o ile się zmieszczą.",
-        "Każdy słoik mieści 4 warstwy. Słoik pełny jednego koloru dostaje korek z liścia lilii i jest gotowy.",
+        "Każdy słoik mieści 4 warstwy. Słoik pełny jednego koloru dostaje złoty korek i jest gotowy.",
         "Rozdziel wszystkie kolory do osobnych słoików, żeby wygrać. Im mniej przelań, tym więcej gwiazdek: trzy dostaniesz, jeśli dorównasz najlepszemu wynikowi Hopsa (par).",
         "Łatwy ma 4–5 kolorów, Średni 7–8, a Trudny 10–12. Możesz cofnąć kilka przelań, a na poziomach Łatwym i Średnim dodać jeden pusty słoik na poziom. Łamigłówka dnia jest taka sama dla wszystkich.",
       ],

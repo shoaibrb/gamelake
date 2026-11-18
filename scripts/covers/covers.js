@@ -6127,6 +6127,55 @@ function fruitmergeCrate() {
   return o;
 }
 
+/* ---------- Water Sort "Perfume Atelier" (18 Nov 2026): the game's own look. Crystal flacons with gold collars on a white glass
+   shelf in a blush atelier under a gold arch; one flacon tipped, pouring rose into its twin, the finished one glowing gold. ---------- */
+const PA = { rose: ["#F9CDD9", "#E895AD", "#C76A88"], lav: ["#DDD2F6", "#B6A0E2", "#8D74C4"], peach: ["#FCD9BF", "#F3AD80", "#D98656"], sage: ["#D6ECD6", "#9CC6A0", "#6F9F77"], champ: ["#F8ECC4", "#E7CF86", "#C4A656"] };
+function flacon(x, y, w, h, layers, opts = {}) {
+  const r = w * 0.26, rb = w * 0.36, lh = (h - 10) / 4, cid = U("fc");
+  let o = `<g transform="translate(${f(x)} ${f(y)})${opts.rot ? ` rotate(${opts.rot} ${f(w / 2)} 0)` : ""}">`;
+  o += ssh(w / 2, h + 4, w * 0.6, 6, 0.25, 4);
+  if (opts.glow) o += glowAt(w / 2, h / 2, w * 0.9, "#E7CF86", 0.55, 14);
+  // the cap: crystal stopper, gold collar, neck
+  const sw = w * 0.36, cw = w * 0.46, nw = w * 0.32;
+  const [sd, su] = lg(opts.gold ? "#FFF7DC" : "#FFFFFF", opts.gold ? "#C9A46A" : "#D9C0CC", 1, 1);
+  o += sd + `<rect x="${f((w - sw) / 2)}" y="${f(-w * 0.58)}" width="${f(sw)}" height="${f(w * 0.32)}" rx="5" fill="${su}" stroke="#fff"/>`;
+  const [gd, gu] = lg("#ECD6A4", "#A8834D");
+  o += gd + `<rect x="${f((w - cw) / 2)}" y="${f(-w * 0.26)}" width="${f(cw)}" height="${f(w * 0.11)}" rx="2" fill="${gu}"/>`;
+  o += `<rect x="${f((w - nw) / 2)}" y="${f(-w * 0.15)}" width="${f(nw)}" height="${f(w * 0.15)}" fill="#fff" opacity=".55" stroke="#fff" stroke-width="1.5"/>`;
+  // body
+  const body = `M${f(r)} 0H${f(w - r)}Q${f(w)} 0 ${f(w)} ${f(r)}V${f(h - rb)}Q${f(w)} ${f(h)} ${f(w - rb)} ${f(h)}H${f(rb)}Q0 ${f(h)} 0 ${f(h - rb)}V${f(r)}Q0 0 ${f(r)} 0Z`;
+  o += `<defs><clipPath id="${cid}"><path d="${body}"/></clipPath></defs>`;
+  o += `<path d="${body}" fill="#fff" opacity=".35"/>`;
+  o += `<g clip-path="url(#${cid})">`;
+  layers.forEach((c, k) => {
+    const [ld, lu] = lg(c[0], c[2]);
+    // a tipped flacon's scent runs to the neck
+    const ly = opts.top ? 4 + k * lh : h - 5 - (k + 1) * lh;
+    o += ld + `<rect x="0" y="${f(ly)}" width="${w}" height="${f(lh + 0.6)}" fill="${lu}"/><rect x="0" y="${f(ly)}" width="${w}" height="2" fill="#fff" opacity=".45"/>`;
+  });
+  o += `<rect x="${f(w * 0.14)}" y="${f(h * 0.08)}" width="${f(w * 0.1)}" height="${f(h * 0.7)}" rx="3" fill="#fff" opacity=".7"/></g>`;
+  o += `<path d="${body}" fill="none" stroke="${opts.glow ? "#C9A46A" : "#fff"}" stroke-width="${opts.glow ? 2.5 : 2}"/>`;
+  return o + `</g>`;
+}
+function watersortAtelier() {
+  let o = bgFill("#FBF3EF", "#E8CFCB", { light: "#FFFFFF", lo: 0.8, lx: 50, ly: 16, vig: 0.14 });
+  o += glowAt(30, 380, 120, "#E895AD", 0.25, 40) + glowAt(380, 40, 110, "#C9A46A", 0.2, 40);
+  o += `<path d="M58 400V170A142 142 0 0 1 342 170V400" fill="#fff" fill-opacity=".35" stroke="#C9A46A" stroke-opacity=".55" stroke-width="2"/>`;
+  // the shelf
+  o += `<rect x="30" y="326" width="340" height="14" rx="7" fill="#fff"/><rect x="30" y="333" width="340" height="7" rx="3.5" fill="#D9C6C1"/>`;
+  o += ssh(200, 346, 170, 8, 0.25, 8);
+  const w = 62, h = 132, y = 190;
+  o += flacon(40, y, w, h, [PA.sage, PA.lav, PA.peach]);
+  o += flacon(120, y, w, h, [PA.champ, PA.champ, PA.champ, PA.champ], { glow: 1, gold: 1 });
+  o += flacon(218, y, w, h, [PA.rose, PA.rose, PA.rose]);
+  o += flacon(298, y, w, h, [PA.lav, PA.peach, PA.sage, PA.rose]);
+  // the stream from the tipped flacon above into the rose one
+  o += flacon(254 - 27, 92, 54, 112, [PA.rose, PA.lav], { rot: -118, top: 1 });
+  o += `<path d="M246 116 C248 130 249 140 249 150" stroke="#E895AD" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M245 118 C247 130 248 140 248 150" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>`;
+  o += sparkle(150, 160, 10, "#FFFFFF") + sparkle(96, 120, 7, "#FFF6C8", 0.9) + sparkle(352, 150, 7, "#FFFFFF", 0.9) + sparkle(178, 360, 6, "#FFFFFF", 0.8);
+  return o;
+}
+
 const COVERS = {
   starbattle: starbattleChapel,
   wordhive: wordhiveNight,
@@ -6139,7 +6188,7 @@ const COVERS = {
   briscola: briscolaM,
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongPorcelain, 2048: g2048Terrazzo, battleship, wordguess: wordguessCafe, wordquad, flags, blockpuzzle, checkers: checkersN,
-  bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
+  bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortAtelier, nonograms: nonogramsB, dominoes: dominoesN,
   spacerocks,
   minigolf: minigolfCourses,
   brickbreaker: brickbreakerSunA,
@@ -6206,7 +6255,7 @@ const COVERS = {
 };
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
 // earlier designs kept for reference, and drafts not yet chosen
-void mahjongN, void wordguessN, void g2048N, void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
+void mahjongN, void wordguessN, void g2048N, void watersortN, void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
 void hopsketchOld;
 void airhockeyLake;

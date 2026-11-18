@@ -10,7 +10,7 @@ const article: Article = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "To solve a 5-letter word game in 3 guesses, use your second guess to **split the words that are left**, not just to fit the clues. When several answers differ by one letter, like SHAPE, SHAME, SHADE and SHAVE, spend a guess on a word that tests those letters together. And read doubles carefully: a letter that lights up once and shows dark once is in the word exactly once. Tested on all 867 answers in GameLake's Word Guess, this approach solves about **80% of games in 3 guesses** and never needs more than 4.",
+    "To solve a 5-letter word game in 3 guesses, use your second guess to **split the words that are left**, not just to fit the clues. When several answers differ by one letter, like SHAPE, SHAME, SHADE and SHAVE, spend a guess on a word that tests those letters together. And read doubles carefully: a letter that lights up once and shows grey once is in the word exactly once. Tested on all 867 answers in GameLake's Word Guess, this approach solves about **80% of games in 3 guesses** and never needs more than 4.",
   sections: [
     {
       heading: "Why guesses 2 to 4 decide the game",
@@ -70,12 +70,12 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "SPELL",
             guesses: ["RAISE", "LEVEL", "SPELL"],
             blank: 3,
           },
-          alt: "Three guesses against the answer SPELL. RAISE: S and E teal, the rest dark. LEVEL: first L and first E teal, V and the second E dark, last L orange. SPELL: all orange.",
+          alt: "Three guesses against the answer SPELL. RAISE: S and E gold, the rest grey. LEVEL: first L and first E gold, V and the second E grey, last L green. SPELL: all green.",
           caption:
             "RAISE leaves 22 words with an S and an E. LEVEL tests L twice and E twice: it shows the word has two Ls, one ending it, and just one E. Only SMELL, SHELL and SPELL are left.",
         },
@@ -114,14 +114,14 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "SHAVE",
             guesses: ["RAISE", "SHAPE", "MOVED", "SHAVE"],
             blank: 2,
           },
-          alt: "Four guesses against the answer SHAVE. RAISE: A teal, S teal, E orange. SHAPE: S, H, A and E orange, P dark. MOVED: M, O and D dark, V and E teal. SHAVE: all orange.",
+          alt: "Four guesses against the answer SHAVE. RAISE: A gold, S gold, E green. SHAPE: S, H, A and E green, P grey. MOVED: M, O and D grey, V and E gold. SHAVE: all green.",
           caption:
-            "SHAPE leaves SHAME, SHAKE, SHADE and SHAVE. Guessing them in turn could take until guess 6. MOVED can't be the answer, but it tests M, V and D at once, and the teal V settles it.",
+            "SHAPE leaves SHAME, SHAKE, SHADE and SHAVE. Guessing them in turn could take until guess 6. MOVED can't be the answer, but it tests M, V and D at once, and the gold V settles it.",
         },
       ],
     },
@@ -135,8 +135,8 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Every copy lights up** (orange or teal): the word has **at least** that many. In the SPELL game above, both Ls lit up, so there are at least two.",
-            "**One copy lights up and another stays dark**: the word has **exactly** that many. One E was teal and one dark, so SPELL has exactly one E.",
+            "**Every copy lights up** (green or gold): the word has **at least** that many. In the SPELL game above, both Ls lit up, so there are at least two.",
+            "**One copy lights up and another stays grey**: the word has **exactly** that many. One E was gold and one grey, so SPELL has exactly one E.",
           ],
         },
         {
@@ -145,7 +145,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Suspect a double when your clues stop making sense: you've placed three or four letters, the rest of the alphabet is mostly dark, and no word seems to fit. Try doubling a letter you already have, especially E, L, O or S.",
+          text: "Suspect a double when your clues stop making sense: you've placed three or four letters, the rest of the alphabet is mostly grey, and no word seems to fit. Try doubling a letter you already have, especially E, L, O or S.",
         },
       ],
     },
@@ -154,14 +154,14 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "In GameLake's **Hard** mode, every orange letter has to stay in its spot and every teal letter has to be used again. Dark letters aren't banned, but using them wastes space. That takes away the splitting guess as soon as you've found a few letters, which is why the solver's worst game in Hard mode is 6 guesses (for SHAVE and WATCH) instead of 4.",
+          text: "In GameLake's **Hard** mode, every green letter has to stay in its spot and every gold letter has to be used again. Grey letters aren't banned, but using them wastes space. That takes away the splitting guess as soon as you've found a few letters, which is why the solver's worst game in Hard mode is 6 guesses (for SHAVE and WATCH) instead of 4.",
         },
         {
           type: "ul",
           items: [
             "**Pack guess 2 with fresh letters.** You must reuse what guess 1 found, but fill every other spot with new, common letters. Each later guess has fewer free spots.",
             "**Use the spare spots.** If only three spots are fixed, fill the other two with letters that tell the remaining words apart, not with letters you've already ruled out.",
-            "**Move teal letters.** Hard mode only checks that a teal letter is used. Put it in a new spot each time, or you learn nothing new about it.",
+            "**Move gold letters.** Hard mode only checks that a gold letter is used. Put it in a new spot each time, or you learn nothing new about it.",
             "**Head off families early.** Once _ATCH or SHA_E is locked in, Hard mode leaves you guessing the words one by one. Common family letters like M, P, D, T and S in your first two guesses make that less likely.",
           ],
         },
@@ -176,7 +176,7 @@ const article: Article = {
             "Open with a strong word with five common letters, such as RAISE, ARISE or STARE.",
             "Count what's left. If a lot of words fit, guess five new letters or a splitting word. If a few fit, guess one that fits.",
             "Before guess 3, look for a family. If more words fit than guesses remain, play a word that tests their differences.",
-            "Check doubles: one lit copy plus one dark copy means exactly one.",
+            "Check doubles: one lit copy plus one grey copy means exactly one.",
             "On Easy, lean toward everyday words: the answer always comes from the most common third of the list. On Medium, Hard and the Daily, any of the 867 answers can come up.",
           ],
         },
@@ -202,8 +202,8 @@ const article: Article = {
       "If many words still fit, five new letters or a splitting word usually tells you more. If only a few fit and they differ in several places, guess one that fits.",
     ],
     [
-      "What does it mean when one copy of a letter is coloured and the other is dark?",
-      "The word contains exactly as many copies as lit up. If one E is teal and another is dark, the word has exactly one E.",
+      "What does it mean when one copy of a letter is coloured and the other is grey?",
+      "The word contains exactly as many copies as lit up. If one E is gold and another is grey, the word has exactly one E.",
     ],
     [
       "What are the hardest 5-letter words to guess?",
@@ -211,7 +211,7 @@ const article: Article = {
     ],
     [
       "Is Hard mode harder?",
-      "Yes. You must keep orange letters in place and reuse teal letters, so you can't spend a guess testing new letters once you've found some. Our test solver never needed more than 4 guesses normally, but needed up to 6 in Hard mode.",
+      "Yes. You must keep green letters in place and reuse gold letters, so you can't spend a guess testing new letters once you've found some. Our test solver never needed more than 4 guesses normally, but needed up to 6 in Hard mode.",
     ],
     [
       "How many answers have double letters?",

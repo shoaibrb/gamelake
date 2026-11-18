@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
             "Toque em um pote para pegá-lo e depois toque em outro para despejar nele.",
             "A água só cai sobre a **mesma cor** ou em um **pote vazio**.",
             "Cada pote tem **4 camadas**. Todas as camadas da cor de cima são despejadas juntas, quantas couberem; o resto fica para trás.",
-            "Um pote cheio de uma só cor ganha uma tampa de vitória-régia e fica pronto. Coloque cada cor no seu próprio pote para vencer.",
+            "Um pote cheio de uma só cor ganha uma tampa dourada e fica pronto. Coloque cada cor no seu próprio pote para vencer.",
           ],
         },
         {
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
           },
           alt: "O primeiro pote tem três camadas amarelas. O segundo tem azul, vermelho e um amarelo em cima. Uma seta mostra o amarelo sendo despejado no primeiro pote, que fica cheio de amarelo.",
           caption:
-            "Um despejo completa o pote amarelo, e ele ganha a sua tampa de vitória-régia.",
+            "Um despejo completa o pote amarelo, e ele ganha a sua tampa dourada.",
         },
       ],
     },
@@ -193,7 +193,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quantas camadas cabem em cada pote?",
-      "Quatro. Um pote com quatro camadas de uma só cor está pronto e ganha uma tampa de vitória-régia.",
+      "Quatro. Um pote com quatro camadas de uma só cor está pronto e ganha uma tampa dourada.",
     ],
     [
       "Dá para despejar sobre uma cor diferente no Water Sort?",

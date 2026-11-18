@@ -23,21 +23,21 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Orange**: rätt bokstav på rätt plats.",
-            "**Blågrön med en liten prick**: bokstaven finns i ordet, men på en annan plats.",
-            "**Mörk**: bokstaven finns inte i ordet (eller inte så många gånger som du skrev den).",
+            "**Grön**: rätt bokstav på rätt plats.",
+            "**Gul med en liten prick**: bokstaven finns i ordet, men på en annan plats.",
+            "**Grå**: bokstaven finns inte i ordet (eller inte så många gånger som du skrev den).",
           ],
         },
         {
           type: "diagram",
-          diagram: { kind: "wordguess", answer: "TRAPP", guesses: ["STARE"] },
-          alt: "Gissningen STARE. S är mörk, T är blågrön, A är orange, R är blågrön och E är mörk.",
+          diagram: { kind: "wordguess", cafe: true, answer: "TRAPP", guesses: ["STARE"] },
+          alt: "Gissningen STARE. S är grå, T är gul, A är grön, R är gul och E är grå.",
           caption:
-            "Svaret är TRAPP. A står på rätt plats (orange), T och R finns i ordet men på andra platser (blågrönt), S och E finns inte med.",
+            "Svaret är TRAPP. A står på rätt plats (grön), T och R finns i ordet men på andra platser (gult), S och E finns inte med.",
         },
         {
           type: "p",
-          text: "Om du är van vid populära dagliga ordspel som Wordle gör orange samma jobb som grönt och blågrönt samma jobb som gult. Pricken på de blågröna rutorna gör att du aldrig behöver lita på färgen ensam.",
+          text: "Om du är van vid populära dagliga ordspel som Wordle fungerar färgerna likadant: grönt är rätt plats och gult betyder att bokstaven finns någon annanstans. Pricken på de gula rutorna gör att du aldrig behöver lita på färgen ensam.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Om din första gissning mest blev mörk ska du inte lägga den andra på samma bokstäver igen. Ett andraord med **fem nya vanliga bokstäver** testar tio bokstäver på två gissningar, och rätt par lämnar bara två eller tre svar i snitt:",
+          text: "Om din första gissning mest blev grå ska du inte lägga den andra på samma bokstäver igen. Ett andraord med **fem nya vanliga bokstäver** testar tio bokstäver på två gissningar, och rätt par lämnar bara två eller tre svar i snitt:",
         },
         {
           type: "table",
@@ -128,12 +128,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "PLATT",
             guesses: ["STARE", "KLOCK", "PLATT"],
             blank: 3,
           },
-          alt: "Tre gissningar. STARE: T blågrön och A orange, resten mörka. KLOCK: L orange, resten mörka. PLATT: alla fem rutor orange.",
+          alt: "Tre gissningar. STARE: T gul och A grön, resten grå. KLOCK: L grön, resten grå. PLATT: alla fem rutor gröna.",
           caption:
             "STARE hittar A på plats 3 och ett T någon annanstans, vilket lämnar fyra svar: TVATT, PLATT, TJATA och GNATA. KLOCKs L på plats 2 utesluter alla utom PLATT.",
         },
@@ -155,21 +155,21 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "SOLAR",
                 guesses: ["BANAN"],
               },
-              alt: "Gissningen BANAN mot svaret SOLAR: B, första A och båda N är mörka, det sista A:t i mitten av ordet är orange.",
+              alt: "Gissningen BANAN mot svaret SOLAR: B, första A och båda N är grå, det sista A:t i mitten av ordet är grön.",
               caption:
                 "Svar SOLAR: det har ett enda A, så bara A:t på rätt plats lyser.",
             },
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "STALL",
                 guesses: ["SKALL"],
               },
-              alt: "Gissningen SKALL mot svaret STALL: S orange, K mörk, A orange och båda L orange.",
+              alt: "Gissningen SKALL mot svaret STALL: S grön, K grå, A grön och båda L gröna.",
               caption: "Svar STALL: det har två L, så båda lyser.",
             },
           ],
@@ -197,7 +197,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ordet i **Dagligen** är detsamma för alla som spelar på samma språk och byts vid midnatt, din lokala tid. Det går igenom hela svarslistan i en fast, blandad ordning, så ett ord kommer inte tillbaka förrän alla 867 har använts. **Lätt**, **Medel** och **Svår** är övningsspel som du kan spela om så ofta du vill: Lätt väljer bland den vanligaste tredjedelen av orden och låter dig visa en bokstav, och i Svår måste du behålla varje orange bokstav på plats och återanvända varje blågrön bokstav. I Svår är en andra gissning med fem nya bokstäver bara tillåten om din första gissning blev helt mörk.",
+          text: "Ordet i **Dagligen** är detsamma för alla som spelar på samma språk och byts vid midnatt, din lokala tid. Det går igenom hela svarslistan i en fast, blandad ordning, så ett ord kommer inte tillbaka förrän alla 867 har använts. **Lätt**, **Medel** och **Svår** är övningsspel som du kan spela om så ofta du vill: Lätt väljer bland den vanligaste tredjedelen av orden och låter dig visa en bokstav, och i Svår måste du behålla varje grön bokstav på plats och återanvända varje gul bokstav. I Svår är en andra gissning med fem nya bokstäver bara tillåten om din första gissning blev helt grå.",
         },
         {
           type: "p",
@@ -217,7 +217,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Vad betyder färgerna i Gissa ordet?",
-      "Orange betyder rätt bokstav på rätt plats. Blågrön med en liten prick betyder att bokstaven finns i ordet men på en annan plats. Mörk betyder att den inte finns i ordet.",
+      "Grön betyder rätt bokstav på rätt plats. Gul med en liten prick betyder att bokstaven finns i ordet men på en annan plats. Grå betyder att den inte finns i ordet.",
     ],
     [
       "Är IDEAL ett bra startord?",

@@ -95,21 +95,21 @@ const nl: GuideSet = {
         "Speel Woord raden gratis online in je browser: vind het verborgen woord van 5 letters in 6 pogingen, met kleurhints na elke gok. Elke dag een nieuw dagelijks woord, plus onbeperkt oefenen van Makkelijk tot Moeilijk. Zo ken je het misschien van Wordle.",
       howTo: [
         "Typ een echt woord van 5 letters met het toetsenbord op het scherm (of je eigen toetsenbord) en druk op Enter.",
-        "Elke tegel krijgt een kleur: oranje betekent dat de letter op de goede plek staat, turkoois (met een klein puntje) betekent dat de letter in het woord zit maar op een andere plek, en donker betekent dat de letter helemaal niet in het woord zit.",
+        "Elke tegel krijgt een kleur: groen betekent dat de letter op de goede plek staat, goud (met een klein puntje) betekent dat de letter in het woord zit maar op een andere plek, en grijs betekent dat de letter helemaal niet in het woord zit.",
         "Gebruik die hints voor je volgende gok. Je hebt 6 pogingen om het woord te vinden.",
         "Dubbele letters tellen apart: heeft het woord één E en gok je er twee, dan licht er maar één E op.",
         "Het dagelijkse woord is voor iedereen hetzelfde en verandert elke dag. Makkelijk, Gemiddeld en Moeilijk zijn oefenspellen die je zo vaak kunt herhalen als je wilt. Bij Moeilijk moet je elke hint die je hebt gevonden ook echt gebruiken.",
       ],
       tips: [
         "Begin met een woord met vijf verschillende, veelvoorkomende letters, zoals TOREN, KRANT of LADEN.",
-        "Probeer bij je tweede gok vijf nieuwe letters in plaats van de letters die donker werden opnieuw te gebruiken.",
+        "Probeer bij je tweede gok vijf nieuwe letters in plaats van de letters die grijs werden opnieuw te gebruiken.",
         "Houd er rekening mee dat letters dubbel kunnen voorkomen. Zit je vast, dan kan een woord als APPEL of STEEN het antwoord zijn.",
         "Kom je er niet uit? Tik op Leer het me (Makkelijk en Gemiddeld) en Hops legt uit wat je al weet en stelt een woord voor dat bij alle hints past.",
       ],
       faq: [
         ["Is Woord raden gratis?", "Ja. Speel gratis in je browser op je telefoon, tablet of computer, zonder download en zonder account."],
         ["Wanneer verandert het dagelijkse woord?", "Om middernacht, in je eigen tijd. Iedereen die in dezelfde taal speelt krijgt hetzelfde dagelijkse woord, dus je kunt je uitslag met vrienden vergelijken via de knop Delen."],
-        ["Wat betekenen de kleuren?", "Oranje: juiste letter, juiste plek. Turkoois met een puntje: de letter zit in het woord, maar ergens anders. Donker: de letter zit niet in het woord."],
+        ["Wat betekenen de kleuren?", "Groen: juiste letter, juiste plek. Goud met een puntje: de letter zit in het woord, maar ergens anders. Grijs: de letter zit niet in het woord."],
         ["Wat is het beste eerste woord?", "Een woord met vijf verschillende, veelvoorkomende letters, zoals TOREN, KRANT of LADEN, levert je de meeste informatie op. Gebruik bij je eerste gok liever geen dubbele letter."],
         ["Kan ik meer dan één woord per dag spelen?", "Ja. Het dagelijkse woord is er één keer per dag, maar met Makkelijk, Gemiddeld en Moeilijk krijg je een vers oefenwoord wanneer je maar wilt."],
       ],
@@ -888,7 +888,7 @@ const nl: GuideSet = {
       howTo: [
         "Tik op een pot om hem op te pakken en tik daarna op een andere pot om erin te gieten.",
         "Water kun je alleen op dezelfde kleur gieten of in een lege pot. Alle lagen van de bovenste kleur gaan samen mee, zoveel als er past.",
-        "Elke pot bevat 4 lagen. Een pot vol met één kleur krijgt een kurk met een waterlelie en is klaar.",
+        "Elke pot bevat 4 lagen. Een pot vol met één kleur krijgt een gouden dop en is klaar.",
         "Sorteer elke kleur in een eigen pot om te winnen. Met minder gietbeurten krijg je meer sterren: haal de beste route van Hops (par) voor drie sterren.",
         "Makkelijk heeft 4 tot 5 kleuren, Gemiddeld 7 tot 8 en Moeilijk 10 tot 12. Maak een paar gietbeurten ongedaan of voeg bij Makkelijk en Gemiddeld per level één extra lege pot toe. De dagelijkse puzzel is voor iedereen dezelfde.",
       ],

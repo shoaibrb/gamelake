@@ -23,21 +23,21 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Oranje**: de juiste letter op de juiste plek.",
-            "**Blauwgroen met een klein stipje**: de letter zit in het woord, maar op een andere plek.",
-            "**Donker**: de letter zit niet in het woord (of niet zo vaak als jij hem hebt getypt).",
+            "**Groen**: de juiste letter op de juiste plek.",
+            "**Geel met een klein stipje**: de letter zit in het woord, maar op een andere plek.",
+            "**Grijs**: de letter zit niet in het woord (of niet zo vaak als jij hem hebt getypt).",
           ],
         },
         {
           type: "diagram",
-          diagram: { kind: "wordguess", answer: "WATER", guesses: ["TOREN"] },
-          alt: "De gok TOREN. T is blauwgroen, O is donker, R is blauwgroen, E is oranje en N is donker.",
+          diagram: { kind: "wordguess", cafe: true, answer: "WATER", guesses: ["TOREN"] },
+          alt: "De gok TOREN. T is geel, O is grijs, R is geel, E is groen en N is grijs.",
           caption:
-            "Het antwoord is WATER. De E staat op de juiste plek (oranje), T en R zitten in het woord maar op een andere plek (blauwgroen), O en N zitten er niet in.",
+            "Het antwoord is WATER. De E staat op de juiste plek (groen), T en R zitten in het woord maar op een andere plek (geel), O en N zitten er niet in.",
         },
         {
           type: "p",
-          text: "Ken je dagelijkse woordspellen zoals Wordle? Dan doet oranje wat groen daar doet en blauwgroen wat geel doet. Dankzij het stipje op de blauwgroene tegels hoef je nooit alleen op kleur te vertrouwen.",
+          text: "Ken je dagelijkse woordspellen zoals Wordle? De kleuren werken hier hetzelfde: groen is de juiste plek, geel staat in het woord maar elders. Dankzij het stipje op de gele tegels hoef je nooit alleen op kleur te vertrouwen.",
         },
       ],
     },
@@ -107,7 +107,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Kwam je eerste gok vooral donker terug? Gebruik je tweede gok dan niet om dezelfde letters opnieuw te proberen. Met een tweede woord met **vijf nieuwe letters** test je tien letters in twee gokken, en dan blijven er meestal nog maar een paar woorden over:",
+          text: "Kwam je eerste gok vooral grijs terug? Gebruik je tweede gok dan niet om dezelfde letters opnieuw te proberen. Met een tweede woord met **vijf nieuwe letters** test je tien letters in twee gokken, en dan blijven er meestal nog maar een paar woorden over:",
         },
         {
           type: "table",
@@ -125,12 +125,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "STRIP",
             guesses: ["TOREN", "KLOMP", "STRIP"],
             blank: 3,
           },
-          alt: "Drie gokken. TOREN: R oranje en T blauwgroen, de rest donker. KLOMP: P oranje, de rest donker. STRIP: alle vijf tegels oranje.",
+          alt: "Drie gokken. TOREN: R groen en T geel, de rest grijs. KLOMP: P groen, de rest grijs. STRIP: alle vijf tegels groen.",
           caption:
             "TOREN vindt een R op plek 3 en een T ergens anders, waardoor woorden als STRAF, STRIP, STRAK en STRIK overblijven. De P van KLOMP op plek 5 laat alleen STRIP over.",
         },
@@ -152,21 +152,21 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "LOPER",
                 guesses: ["TEKEN"],
               },
-              alt: "De gok TEKEN tegen het antwoord LOPER: T, E en K zijn donker, de tweede E is oranje, N is donker.",
+              alt: "De gok TEKEN tegen het antwoord LOPER: T, E en K zijn grijs, de tweede E is groen, N is grijs.",
               caption:
                 "Antwoord LOPER: er zit één E in, dus alleen de E op de juiste plek kleurt.",
             },
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "LEVER",
                 guesses: ["REDEN"],
               },
-              alt: "De gok REDEN tegen het antwoord LEVER: R is blauwgroen, beide E’s zijn oranje, D en N zijn donker.",
+              alt: "De gok REDEN tegen het antwoord LEVER: R is geel, beide E’s zijn groen, D en N zijn grijs.",
               caption:
                 "Antwoord LEVER: er zitten twee E’s in, dus allebei kleuren ze.",
             },
@@ -195,7 +195,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Het **Dagelijks** woord is hetzelfde voor iedereen die in dezelfde taal speelt en verandert om middernacht, jouw lokale tijd. Het loopt de hele antwoordenlijst door in een vaste, geschudde volgorde, dus een woord komt pas terug als alle woorden uit de lijst aan bod zijn geweest. **Makkelijk**, **Gemiddeld** en **Moeilijk** zijn oefenspellen die je zo vaak kunt herspelen als je wilt: Makkelijk kiest uit het meest gangbare derde deel van de woorden en laat je één letter onthullen, en bij Moeilijk moet je elke oranje letter op zijn plek houden en elke blauwgroene letter hergebruiken. In de modus Moeilijk mag een tweede gok met vijf nieuwe letters alleen als je eerste gok helemaal donker terugkwam.",
+          text: "Het **Dagelijks** woord is hetzelfde voor iedereen die in dezelfde taal speelt en verandert om middernacht, jouw lokale tijd. Het loopt de hele antwoordenlijst door in een vaste, geschudde volgorde, dus een woord komt pas terug als alle woorden uit de lijst aan bod zijn geweest. **Makkelijk**, **Gemiddeld** en **Moeilijk** zijn oefenspellen die je zo vaak kunt herspelen als je wilt: Makkelijk kiest uit het meest gangbare derde deel van de woorden en laat je één letter onthullen, en bij Moeilijk moet je elke groen letter op zijn plek houden en elke gele letter hergebruiken. In de modus Moeilijk mag een tweede gok met vijf nieuwe letters alleen als je eerste gok helemaal grijs terugkwam.",
         },
         {
           type: "p",
@@ -215,7 +215,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wat betekenen de kleuren in Woord raden?",
-      "Oranje betekent de juiste letter op de juiste plek. Blauwgroen met een klein stipje betekent dat de letter in het woord zit, maar op een andere plek. Donker betekent dat hij er niet in zit.",
+      "Groen betekent de juiste letter op de juiste plek. Geel met een klein stipje betekent dat de letter in het woord zit, maar op een andere plek. Grijs betekent dat hij er niet in zit.",
     ],
     [
       "Is ADIEU een goed startwoord?",

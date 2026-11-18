@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
             "Bir kavanozu almak için ona dokun, sonra içine dökmek için başka bir kavanoza dokun.",
             "Su yalnızca **aynı rengin** üstüne ya da **boş bir kavanoza** dökülür.",
             "Her kavanoz **4 katman** alır. Üstteki rengin bütün katmanları, sığdığı kadar, birlikte dökülür; kalanlar geride kalır.",
-            "Tek renkle dolan kavanoza nilüfer tıpa takılır ve o kavanoz biter. Kazanmak için her rengi kendi kavanozuna topla.",
+            "Tek renkle dolan kavanoza altın tıpa takılır ve o kavanoz biter. Kazanmak için her rengi kendi kavanozuna topla.",
           ],
         },
         {
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
           },
           alt: "İlk kavanozda üç sarı katman var. İkincisinde mavi, kırmızı ve üstte bir sarı var. Bir ok, sarının ilk kavanoza döküldüğünü gösteriyor; ilk kavanoz sarıyla doluyor.",
           caption:
-            "Tek dökme sarı kavanozu tamamlıyor ve kavanoza nilüfer tıpası takılıyor.",
+            "Tek dökme sarı kavanozu tamamlıyor ve kavanoza altın tıpası takılıyor.",
         },
       ],
     },
@@ -193,7 +193,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Her kavanoz kaç katman alır?",
-      "Dört. Tek renkten dört katmanı olan kavanoz biter ve ona nilüfer tıpa takılır.",
+      "Dört. Tek renkten dört katmanı olan kavanoz biter ve ona altın tıpa takılır.",
     ],
     [
       "Su Sıralama'da farklı bir rengin üstüne dökülebilir mi?",

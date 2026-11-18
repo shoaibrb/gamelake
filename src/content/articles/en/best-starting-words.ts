@@ -22,21 +22,21 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Orange**: the right letter in the right spot.",
-            "**Teal with a small dot**: the letter is in the word, but in a different spot.",
-            "**Dark**: the letter is not in the word (or not as many times as you typed it).",
+            "**Green**: the right letter in the right spot.",
+            "**Gold with a small dot**: the letter is in the word, but in a different spot.",
+            "**Grey**: the letter is not in the word (or not as many times as you typed it).",
           ],
         },
         {
           type: "diagram",
-          diagram: { kind: "wordguess", answer: "TRAIL", guesses: ["STARE"] },
-          alt: "The guess STARE. S is dark, T is teal, A is orange, R is teal and E is dark.",
+          diagram: { kind: "wordguess", cafe: true, answer: "TRAIL", guesses: ["STARE"] },
+          alt: "The guess STARE. S is grey, T is gold, A is green, R is gold and E is grey.",
           caption:
-            "The answer is TRAIL. A is in the right spot (orange), T and R are in the word but elsewhere (teal), S and E are not in it.",
+            "The answer is TRAIL. A is in the right spot (green), T and R are in the word but elsewhere (gold), S and E are not in it.",
         },
         {
           type: "p",
-          text: "If you're used to popular daily word games such as Wordle, orange does the job of green and teal does the job of yellow. The dot on teal tiles means you never have to rely on colour alone.",
+          text: "If you're used to popular daily word games such as Wordle, the colours work the same way: green is the right spot and gold stands in for yellow. The dot on gold tiles means you never have to rely on colour alone.",
         },
       ],
     },
@@ -109,7 +109,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "If your first guess comes back mostly dark, don't spend the second one reusing those letters. A second word with **five new common letters** tests ten letters in two guesses, and the right pair leaves only two or three answers on average:",
+          text: "If your first guess comes back mostly grey, don't spend the second one reusing those letters. A second word with **five new common letters** tests ten letters in two guesses, and the right pair leaves only two or three answers on average:",
         },
         {
           type: "table",
@@ -127,12 +127,12 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "PLANT",
             guesses: ["STARE", "CLOUD", "PLANT"],
             blank: 3,
           },
-          alt: "Three guesses. STARE: T teal and A orange, the rest dark. CLOUD: L orange, the rest dark. PLANT: all five tiles orange.",
+          alt: "Three guesses. STARE: T gold and A green, the rest grey. CLOUD: L green, the rest grey. PLANT: all five tiles green.",
           caption:
             "STARE finds A in spot 3 and a T somewhere else, which leaves four answers: THANK, PLANT, GIANT and ADAPT. CLOUD's L in spot 2 rules out all but PLANT.",
         },
@@ -154,21 +154,21 @@ const article: Article = {
           items: [
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "STAKE",
                 guesses: ["GEESE"],
               },
-              alt: "The guess GEESE against the answer STAKE: G, E and E are dark, S is teal, the last E is orange.",
+              alt: "The guess GEESE against the answer STAKE: G, E and E are grey, S is gold, the last E is green.",
               caption:
                 "Answer STAKE: it has one E, so only the E in the right spot lights up.",
             },
             {
               diagram: {
-                kind: "wordguess",
+                kind: "wordguess", cafe: true,
                 answer: "SHEEP",
                 guesses: ["SPEED"],
               },
-              alt: "The guess SPEED against the answer SHEEP: S orange, P teal, both Es orange, D dark.",
+              alt: "The guess SPEED against the answer SHEEP: S green, P gold, both Es green, D grey.",
               caption: "Answer SHEEP: it has two Es, so both of them light up.",
             },
           ],
@@ -196,7 +196,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The **Daily** word is the same for everyone playing in the same language and changes at midnight, your local time. It works through the whole answer list in a fixed shuffled order, so a word won't come back until all 867 have been used. **Easy**, **Medium** and **Hard** are practice games you can replay as often as you like: Easy picks from the most common third of the words and lets you reveal one letter, and Hard makes you keep every orange letter in place and reuse every teal letter. In Hard mode a five-new-letters second guess is only allowed if your first guess came back all dark.",
+          text: "The **Daily** word is the same for everyone playing in the same language and changes at midnight, your local time. It works through the whole answer list in a fixed shuffled order, so a word won't come back until all 867 have been used. **Easy**, **Medium** and **Hard** are practice games you can replay as often as you like: Easy picks from the most common third of the words and lets you reveal one letter, and Hard makes you keep every green letter in place and reuse every gold letter. In Hard mode a five-new-letters second guess is only allowed if your first guess came back all grey.",
         },
         {
           type: "p",
@@ -216,7 +216,7 @@ const article: Article = {
     ],
     [
       "What do the colours mean in Word Guess?",
-      "Orange means the right letter in the right spot. Teal with a small dot means the letter is in the word but in another spot. Dark means it isn't in the word.",
+      "Green means the right letter in the right spot. Gold with a small dot means the letter is in the word but in another spot. Grey means it isn't in the word.",
     ],
     [
       "Is ADIEU a good starting word?",

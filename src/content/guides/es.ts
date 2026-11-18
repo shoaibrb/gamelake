@@ -96,21 +96,21 @@ const es: GuideSet = {
         "Juega gratis a Adivina la palabra: encuentra la palabra oculta de 5 letras en 6 intentos, con pistas de colores tras cada jugada. Una palabra diaria nueva cada día y partidas de práctica sin límite.",
       howTo: [
         "Escribe una palabra real de 5 letras con el teclado de la pantalla (o el del ordenador) y pulsa Enviar.",
-        "Cada casilla cambia de color: naranja significa que la letra está en su sitio, turquesa (con un puntito) que está en la palabra pero en otro sitio, y oscuro que no está.",
+        "Cada casilla cambia de color: verde significa que la letra está en su sitio, dorado (con un puntito) que está en la palabra pero en otro sitio, y gris que no está.",
         "Usa esas pistas en el siguiente intento. Tienes 6 intentos para encontrar la palabra.",
         "Las tildes no cuentan (ÁRBOL se escribe ARBOL), pero la Ñ es una letra propia.",
         "La palabra diaria es la misma para todos y cambia cada día. Fácil, Medio y Difícil son partidas de práctica que puedes repetir. En Difícil debes reutilizar todas las pistas.",
       ],
       tips: [
         "Empieza con una palabra de cinco letras distintas y frecuentes, como SALTO, CLARO o NIETA.",
-        "En el segundo intento prueba letras nuevas en lugar de repetir las que salieron oscuras.",
+        "En el segundo intento prueba letras nuevas en lugar de repetir las que salieron grises.",
         "Las vocales A, E y O aparecen en muchísimas palabras: descúbrelas pronto.",
         "¿Atascado? Toca Enséñame (Fácil y Medio) y Hops te explica lo que ya sabes y te sugiere una palabra que encaja con todas las pistas.",
       ],
       faq: [
         ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
         ["¿Cuándo cambia la palabra diaria?", "A medianoche, en tu hora local. Todos los que juegan en español tienen la misma palabra, así que puedes comparar resultados con el botón Compartir."],
-        ["¿Qué significan los colores?", "Naranja: letra correcta en su sitio. Turquesa con punto: la letra está en la palabra pero en otro sitio. Oscuro: la letra no está."],
+        ["¿Qué significan los colores?", "Verde: letra correcta en su sitio. Dorado con punto: la letra está en la palabra pero en otro sitio. Gris: la letra no está."],
         ["¿Hay que poner tildes?", "No. Las tildes se ignoran, así que basta con escribir las letras. La Ñ sí cuenta como letra distinta de la N."],
         ["¿Puedo jugar más de una palabra al día?", "Sí. La palabra diaria es una al día, pero en Fácil, Medio y Difícil tienes una palabra nueva para practicar siempre que quieras."],
       ],
@@ -889,7 +889,7 @@ const es: GuideSet = {
       howTo: [
         "Toca un frasco para levantarlo y luego toca otro para verter en él.",
         "El agua solo cae sobre el mismo color o en un frasco vacío. Todas las capas del color de arriba se vierten juntas, tantas como quepan.",
-        "Cada frasco tiene 4 capas. Un frasco lleno de un solo color recibe un tapón de nenúfar y queda terminado.",
+        "Cada frasco tiene 4 capas. Un frasco lleno de un solo color recibe un tapón dorado y queda terminado.",
         "Pon cada color en su propio frasco para ganar. Con menos vertidos ganas más estrellas: iguala la mejor jugada de Hops (el par) para conseguir tres.",
         "Fácil tiene de 4 a 5 colores, Medio de 7 a 8 y Difícil de 10 a 12. Puedes deshacer algunos vertidos y, en Fácil y Medio, añadir un frasco vacío extra por nivel. El reto diario es el mismo para todos.",
       ],

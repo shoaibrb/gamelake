@@ -17,7 +17,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "Para resolver un juego de palabras de 5 letras en 3 intentos, usa el segundo intento para **dividir las palabras que quedan**, no solo para encajar con las pistas. Cuando varias respuestas se diferencian en una letra, como PLAZA, PLATA y PLAYA, gasta un intento en una palabra que pruebe esas letras a la vez. Y lee bien las letras dobles: una letra que se enciende una vez y sale oscura otra está en la palabra exactamente una vez. Probado con las 497 respuestas de Adivina la palabra en español, este método resuelve un **90 % de las partidas en 3 intentos** y nunca necesita más de 4.",
+    "Para resolver un juego de palabras de 5 letras en 3 intentos, usa el segundo intento para **dividir las palabras que quedan**, no solo para encajar con las pistas. Cuando varias respuestas se diferencian en una letra, como PLAZA, PLATA y PLAYA, gasta un intento en una palabra que pruebe esas letras a la vez. Y lee bien las letras dobles: una letra que se enciende una vez y sale gris otra está en la palabra exactamente una vez. Probado con las 497 respuestas de Adivina la palabra en español, este método resuelve un **90 % de las partidas en 3 intentos** y nunca necesita más de 4.",
   sections: [
     {
       heading: "Por qué los intentos 2 a 4 deciden la partida",
@@ -77,12 +77,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "MEJOR",
             guesses: ["CARNE", "DESDE", "MEJOR"],
             blank: 3,
           },
-          alt: "Tres intentos contra la respuesta MEJOR. CARNE: la R y la E turquesas, el resto oscuro. DESDE: la primera E naranja y todo lo demás oscuro, también la segunda E. MEJOR: todo naranja.",
+          alt: "Tres intentos contra la respuesta MEJOR. CARNE: la R y la E ocres, el resto gris. DESDE: la primera E verde y todo lo demás gris, también la segunda E. MEJOR: todo verde.",
           caption:
             "CARNE deja 16 palabras con una R y una E fuera de su sitio. DESDE prueba la D dos veces y la E dos veces: no hay D ni S, y hay exactamente una E, en la segunda casilla. Solo quedan MEJOR, METRO y RELOJ.",
         },
@@ -117,14 +117,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "PLAZA",
             guesses: ["CARNE", "PLACA", "TROZO", "PLAZA"],
             blank: 2,
           },
-          alt: "Cuatro intentos contra la respuesta PLAZA. CARNE: solo la A turquesa. PLACA: P, L, A y la última A naranjas, la C oscura. TROZO: la Z naranja y el resto oscuro. PLAZA: todo naranja.",
+          alt: "Cuatro intentos contra la respuesta PLAZA. CARNE: solo la A ocre. PLACA: P, L, A y la última A verdes, la C gris. TROZO: la Z verde y el resto gris. PLAZA: todo verde.",
           caption:
-            "PLACA deja PLAZA, PLATA y PLAYA. Probarlas por turnos podría llevar hasta el quinto intento. TROZO no puede ser la respuesta, pero prueba la T y la Z a la vez, y la Z naranja lo decide.",
+            "PLACA deja PLAZA, PLATA y PLAYA. Probarlas por turnos podría llevar hasta el quinto intento. TROZO no puede ser la respuesta, pero prueba la T y la Z a la vez, y la Z verde lo decide.",
         },
       ],
     },
@@ -138,8 +138,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Se encienden todas las copias** (naranja o turquesa): la palabra tiene **al menos** esas. Si pruebas CALLE y las dos L se encienden, hay al menos dos L.",
-            "**Una copia se enciende y otra sale oscura**: la palabra tiene **exactamente** esas. En la partida de MEJOR de arriba, una E salió naranja y la otra oscura, así que MEJOR tiene exactamente una E.",
+            "**Se encienden todas las copias** (verde o ocre): la palabra tiene **al menos** esas. Si pruebas CALLE y las dos L se encienden, hay al menos dos L.",
+            "**Una copia se enciende y otra sale gris**: la palabra tiene **exactamente** esas. En la partida de MEJOR de arriba, una E salió verde y la otra gris, así que MEJOR tiene exactamente una E.",
           ],
         },
         {
@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Sospecha de una letra doble cuando tus pistas dejen de tener sentido: has colocado tres o cuatro letras, casi todo el abecedario está oscuro y ninguna palabra parece encajar. Prueba a duplicar una letra que ya tienes, sobre todo la A, o a probar una LL o una RR.",
+          text: "Sospecha de una letra doble cuando tus pistas dejen de tener sentido: has colocado tres o cuatro letras, casi todo el abecedario está gris y ninguna palabra parece encajar. Prueba a duplicar una letra que ya tienes, sobre todo la A, o a probar una LL o una RR.",
         },
       ],
     },
@@ -157,14 +157,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En el modo **Difícil** de GameLake, cada letra naranja tiene que quedarse en su sitio y cada letra turquesa tiene que volver a usarse. Las letras oscuras no están prohibidas, pero usarlas desperdicia espacio. Eso te quita el intento para dividir en cuanto has encontrado unas cuantas letras, y por eso la peor partida del programa en modo Difícil es de 5 intentos (con PLAYA, HUEVO, VOLAR y PRADO) en lugar de 4.",
+          text: "En el modo **Difícil** de GameLake, cada letra verde tiene que quedarse en su sitio y cada letra ocre tiene que volver a usarse. Las letras grises no están prohibidas, pero usarlas desperdicia espacio. Eso te quita el intento para dividir en cuanto has encontrado unas cuantas letras, y por eso la peor partida del programa en modo Difícil es de 5 intentos (con PLAYA, HUEVO, VOLAR y PRADO) en lugar de 4.",
         },
         {
           type: "ul",
           items: [
             "**Llena el intento 2 de letras nuevas.** Tienes que repetir lo que encontró el intento 1, pero rellena todas las demás casillas con letras nuevas y frecuentes. Cada intento siguiente tiene menos casillas libres.",
             "**Aprovecha las casillas libres.** Si solo hay tres casillas fijas, rellena las otras dos con letras que distingan las palabras que quedan, no con letras que ya has descartado.",
-            "**Mueve las letras turquesas.** El modo Difícil solo comprueba que uses una letra turquesa. Ponla cada vez en una casilla nueva, o no aprenderás nada nuevo sobre ella.",
+            "**Mueve las letras ocres.** El modo Difícil solo comprueba que uses una letra ocre. Ponla cada vez en una casilla nueva, o no aprenderás nada nuevo sobre ella.",
             "**Adelántate a las familias.** Cuando PLA_A o _ISTA quedan fijas, el modo Difícil te obliga a probar las palabras una a una. Incluir en tus dos primeros intentos letras típicas de familias, como la T, la Z, la P, la V o la G, lo hace menos probable.",
           ],
         },
@@ -179,7 +179,7 @@ const article: TranslatedArticle = {
             "Empieza con una palabra fuerte de cinco letras frecuentes, como CARNE, NACER o CALOR.",
             "Cuenta lo que queda. Si encajan muchas palabras, prueba cinco letras nuevas o una palabra para dividir. Si encajan pocas, prueba una que encaje.",
             "Antes del intento 3, busca una familia. Si encajan más palabras que intentos te quedan, juega una palabra que pruebe sus diferencias.",
-            "Revisa las letras dobles: una copia encendida y otra oscura significa exactamente una.",
+            "Revisa las letras dobles: una copia encendida y otra gris significa exactamente una.",
             "En Fácil, piensa en palabras cotidianas: la respuesta siempre sale del tercio más común de la lista. En Medio, Difícil y el Diario puede salir cualquiera de las 497 respuestas.",
           ],
         },
@@ -205,8 +205,8 @@ const article: TranslatedArticle = {
       "Si todavía encajan muchas palabras, cinco letras nuevas o una palabra para dividir suelen decirte más. Si encajan pocas y se diferencian en varios sitios, prueba una que encaje.",
     ],
     [
-      "¿Qué significa que una copia de una letra salga coloreada y la otra oscura?",
-      "Que la palabra tiene exactamente tantas copias como se encendieron. Si una E sale turquesa y otra oscura, la palabra tiene exactamente una E.",
+      "¿Qué significa que una copia de una letra salga coloreada y la otra gris?",
+      "Que la palabra tiene exactamente tantas copias como se encendieron. Si una E sale ocre y otra gris, la palabra tiene exactamente una E.",
     ],
     [
       "¿Cuáles son las palabras de 5 letras más difíciles de adivinar?",
@@ -214,7 +214,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿El modo Difícil es más difícil?",
-      "Sí. Tienes que dejar las letras naranjas en su sitio y volver a usar las turquesas, así que no puedes gastar un intento en probar letras nuevas cuando ya has encontrado algunas. Nuestro programa de prueba nunca necesitó más de 4 intentos normalmente, pero llegó a necesitar 5 en modo Difícil.",
+      "Sí. Tienes que dejar las letras verdes en su sitio y volver a usar las ocres, así que no puedes gastar un intento en probar letras nuevas cuando ya has encontrado algunas. Nuestro programa de prueba nunca necesitó más de 4 intentos normalmente, pero llegó a necesitar 5 en modo Difícil.",
     ],
     [
       "¿Cuántas respuestas tienen letras repetidas?",

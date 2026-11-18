@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
             "Touchez un bocal pour le prendre, puis touchez un autre bocal pour verser dedans.",
             "L'eau ne se verse que sur la **même couleur** ou dans un **bocal vide**.",
             "Chaque bocal contient **4 couches**. Toutes les couches de la couleur du dessus se versent ensemble, autant qu'il en rentre ; le reste ne bouge pas.",
-            "Un bocal plein d'une seule couleur reçoit un bouchon nénuphar : il est terminé. Rangez chaque couleur dans son propre bocal pour gagner.",
+            "Un bocal plein d'une seule couleur reçoit un bouchon doré : il est terminé. Rangez chaque couleur dans son propre bocal pour gagner.",
           ],
         },
         {
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
           },
           alt: "Le premier bocal contient trois couches de jaune. Le deuxième contient du bleu, du rouge et du jaune sur le dessus. Une flèche montre le jaune versé dans le premier bocal, qui devient plein de jaune.",
           caption:
-            "Un seul versement complète le bocal jaune, qui reçoit son bouchon nénuphar.",
+            "Un seul versement complète le bocal jaune, qui reçoit son bouchon doré.",
         },
       ],
     },
@@ -193,7 +193,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Combien de couches contient chaque bocal ?",
-      "Quatre. Un bocal avec quatre couches d'une seule couleur est terminé et reçoit un bouchon nénuphar.",
+      "Quatre. Un bocal avec quatre couches d'une seule couleur est terminé et reçoit un bouchon doré.",
     ],
     [
       "Peut-on verser sur une autre couleur dans Water Sort ?",

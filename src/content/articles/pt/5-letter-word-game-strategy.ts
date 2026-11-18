@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "Para resolver um jogo de 5 letras em 3 tentativas, use o segundo palpite para **dividir as palavras que sobraram**, e não só para seguir as pistas. Quando várias respostas diferem em poucas letras, como os verbos PISAR, TIRAR, VIRAR e GIRAR, gaste um palpite numa palavra que teste essas letras de uma vez. E leia as letras repetidas com atenção: uma letra que acende uma vez e fica escura na outra está na palavra exatamente uma vez. Testado nas 419 respostas do Adivinhe a Palavra em português, esse jeito de jogar resolve cerca de **94% das partidas em 3 tentativas** e nunca precisa de mais de 4.",
+    "Para resolver um jogo de 5 letras em 3 tentativas, use o segundo palpite para **dividir as palavras que sobraram**, e não só para seguir as pistas. Quando várias respostas diferem em poucas letras, como os verbos PISAR, TIRAR, VIRAR e GIRAR, gaste um palpite numa palavra que teste essas letras de uma vez. E leia as letras repetidas com atenção: uma letra que acende uma vez e fica cinza na outra está na palavra exatamente uma vez. Testado nas 419 respostas do Adivinhe a Palavra em português, esse jeito de jogar resolve cerca de **94% das partidas em 3 tentativas** e nunca precisa de mais de 4.",
   sections: [
     {
       heading: "Por que os palpites 2 a 4 decidem a partida",
@@ -76,12 +76,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "DIETA",
             guesses: ["COLAR", "SADIA", "DIETA"],
             blank: 3,
           },
-          alt: "Três palpites contra a resposta DIETA. COLAR: só o A turquesa, o resto escuro. SADIA: S e o primeiro A escuros, D e I turquesa, o último A laranja. DIETA: tudo laranja.",
+          alt: "Três palpites contra a resposta DIETA. COLAR: só o A ocre, o resto cinza. SADIA: S e o primeiro A cinza, D e I ocre, o último A verde. DIETA: tudo verde.",
           caption:
             "COLAR deixa 24 palavras com um A fora da quarta posição. SADIA testa D, I e S e ainda o A duas vezes: mostra que a palavra termina em A e tem só um A. Só sobra DIETA.",
         },
@@ -114,17 +114,17 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O perigo maior em português é mais largo: os **verbos no infinitivo**. Se COLAR mostrar o A e o R laranja no fim, sobram 22 verbos em -AR, como PISAR, TIRAR, PARAR, PAGAR, NADAR e MUDAR. A regra: **se mais palavras combinam do que tentativas restam, pare de chutá-las uma por uma.** Ache uma palavra com o máximo possível das letras que faltam.",
+          text: "O perigo maior em português é mais largo: os **verbos no infinitivo**. Se COLAR mostrar o A e o R verde no fim, sobram 22 verbos em -AR, como PISAR, TIRAR, PARAR, PAGAR, NADAR e MUDAR. A regra: **se mais palavras combinam do que tentativas restam, pare de chutá-las uma por uma.** Ache uma palavra com o máximo possível das letras que faltam.",
         },
         {
           type: "diagram",
           diagram: {
-            kind: "wordguess",
+            kind: "wordguess", cafe: true,
             answer: "PISAR",
             guesses: ["COLAR", "PEDIU", "PISAR"],
             blank: 3,
           },
-          alt: "Três palpites contra a resposta PISAR. COLAR: A e R laranja no fim, o resto escuro. PEDIU: P laranja, I turquesa, E, D e U escuros. PISAR: tudo laranja.",
+          alt: "Três palpites contra a resposta PISAR. COLAR: A e R verde no fim, o resto cinza. PEDIU: P verde, I ocre, E, D e U cinza. PISAR: tudo verde.",
           caption:
             "COLAR deixa 22 verbos em -AR. PEDIU não pode ser a resposta, mas testa P, E, D, I e U de uma vez, e o P no lugar com o I em outro lugar só deixam PISAR.",
         },
@@ -140,8 +140,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Todas as cópias acendem** (laranja ou turquesa): a palavra tem **pelo menos** essa quantidade.",
-            "**Uma cópia acende e a outra fica escura**: a palavra tem **exatamente** essa quantidade. Na partida com SADIA acima, um A ficou laranja e o outro escuro, então DIETA tem exatamente um A.",
+            "**Todas as cópias acendem** (verde ou ocre): a palavra tem **pelo menos** essa quantidade.",
+            "**Uma cópia acende e a outra fica cinza**: a palavra tem **exatamente** essa quantidade. Na partida com SADIA acima, um A ficou verde e o outro cinza, então DIETA tem exatamente um A.",
           ],
         },
         {
@@ -150,7 +150,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Desconfie de uma repetida quando as pistas pararem de fazer sentido: você já colocou três ou quatro letras, o resto do alfabeto está quase todo escuro e nenhuma palavra parece servir. Tente repetir uma letra que você já tem, principalmente A, O ou E.",
+          text: "Desconfie de uma repetida quando as pistas pararem de fazer sentido: você já colocou três ou quatro letras, o resto do alfabeto está quase todo cinza e nenhuma palavra parece servir. Tente repetir uma letra que você já tem, principalmente A, O ou E.",
         },
       ],
     },
@@ -159,14 +159,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No modo **Difícil** do GameLake, cada letra laranja precisa ficar no seu lugar e cada letra turquesa precisa ser usada de novo. As letras escuras não são proibidas, mas usá-las desperdiça espaço. Isso tira de você o palpite que divide assim que você acha algumas letras, e é por isso que a pior partida do solucionador no modo Difícil leva 5 palpites (com VIRAR e ROLAR) em vez de 4.",
+          text: "No modo **Difícil** do GameLake, cada letra verde precisa ficar no seu lugar e cada letra ocre precisa ser usada de novo. As letras cinza não são proibidas, mas usá-las desperdiça espaço. Isso tira de você o palpite que divide assim que você acha algumas letras, e é por isso que a pior partida do solucionador no modo Difícil leva 5 palpites (com VIRAR e ROLAR) em vez de 4.",
         },
         {
           type: "ul",
           items: [
             "**Encha o segundo palpite de letras novas.** Você precisa reaproveitar o que o primeiro achou, mas preencha todos os outros lugares com letras novas e comuns. Cada palpite seguinte tem menos lugares livres.",
             "**Use os lugares que sobram.** Se só três lugares estão fixos, preencha os outros dois com letras que separem as palavras restantes, não com letras que você já eliminou.",
-            "**Mude as letras turquesa de lugar.** O modo Difícil só confere se a letra turquesa foi usada. Coloque-a num lugar novo a cada vez, ou você não aprende nada novo sobre ela.",
+            "**Mude as letras ocre de lugar.** O modo Difícil só confere se a letra ocre foi usada. Coloque-a num lugar novo a cada vez, ou você não aprende nada novo sobre ela.",
             "**Antecipe as famílias.** Quando um -AR no fim ou um _OLAR fica travado, o modo Difícil deixa você chutando as palavras uma por uma. Letras de família comuns como P, T, D, M e S nos dois primeiros palpites diminuem essa chance.",
           ],
         },
@@ -181,7 +181,7 @@ const article: TranslatedArticle = {
             "Abra com uma palavra forte de cinco letras comuns, como COLAR, CORAL ou TOCAR.",
             "Conte o que sobrou. Se muitas palavras combinam, chute cinco letras novas ou uma palavra que divida. Se poucas combinam, chute uma que sirva.",
             "Antes do terceiro palpite, procure uma família. Se mais palavras combinam do que tentativas restam, jogue uma palavra que teste as diferenças entre elas.",
-            "Confira as repetidas: uma cópia acesa mais uma escura quer dizer exatamente uma.",
+            "Confira as repetidas: uma cópia acesa mais uma cinza quer dizer exatamente uma.",
             "No Fácil, aposte em palavras do dia a dia: a resposta sempre vem das 150 palavras mais comuns da lista. No Médio, no Difícil e no Diário, qualquer uma das 419 respostas pode aparecer.",
           ],
         },
@@ -207,8 +207,8 @@ const article: TranslatedArticle = {
       "Se muitas palavras ainda combinam, cinco letras novas ou uma palavra que divida normalmente ensinam mais. Se só algumas combinam e diferem em vários lugares, chute uma que sirva.",
     ],
     [
-      "O que significa quando uma cópia da letra fica colorida e a outra escura?",
-      "A palavra tem exatamente tantas cópias quantas acenderam. Se um A ficou laranja e outro escuro, a palavra tem exatamente um A.",
+      "O que significa quando uma cópia da letra fica colorida e a outra cinza?",
+      "A palavra tem exatamente tantas cópias quantas acenderam. Se um A ficou verde e outro cinza, a palavra tem exatamente um A.",
     ],
     [
       "Quais são as palavras de 5 letras mais difíceis de adivinhar?",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
     ],
     [
       "O modo Difícil é mais difícil?",
-      "É. Você precisa manter as letras laranja no lugar e reaproveitar as turquesa, então não dá para gastar um palpite testando letras novas depois de achar algumas. O nosso solucionador nunca precisou de mais de 4 palpites no modo normal, mas precisou de até 5 no Difícil.",
+      "É. Você precisa manter as letras verde no lugar e reaproveitar as ocre, então não dá para gastar um palpite testando letras novas depois de achar algumas. O nosso solucionador nunca precisou de mais de 4 palpites no modo normal, mas precisou de até 5 no Difícil.",
     ],
     [
       "Quantas respostas têm letras repetidas?",
