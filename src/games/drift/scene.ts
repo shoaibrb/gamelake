@@ -3,6 +3,7 @@
  * run-off and walls are exactly where the car meets them), the cars, tyre smoke, skid marks, sparks and the
  * chase camera. Only drawing here: the race itself lives in engine.ts.
  */
+import { releaseGL } from "@/games/shared/gl";
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -624,7 +625,7 @@ export class DriftScene {
   }
 
   dispose() {
-    this.renderer.dispose();
+    releaseGL(this.renderer);
     this.scene.traverse((o) => {
       const m = o as THREE.Mesh;
       m.geometry?.dispose();

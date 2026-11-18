@@ -3,6 +3,7 @@
  * green, bridge, mill and log is where the ball meets it. Game coordinates (x, y = forward, h = height)
  * map to three.js as (x, h, -y).
  */
+import { releaseGL } from "@/games/shared/gl";
 import * as THREE from "three";
 import ClipperLib from "clipper-lib";
 import {
@@ -3375,6 +3376,6 @@ export class LakeScene {
       m.dispose();
     });
     this.disposables.forEach((d) => d.dispose());
-    this.renderer.dispose();
+    releaseGL(this.renderer);
   }
 }

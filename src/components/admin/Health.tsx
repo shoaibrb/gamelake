@@ -47,6 +47,7 @@ export type Verdict = { sev: "high" | "medium" | "low"; act: "check" | "ignore";
 const SEV_ORDER = { high: 0, medium: 1, low: 2 };
 const INJECTED = /^\/[^:.?]*(?:\?[^:]*)?:(?:[2-9]|\d{2,}):\d+$/;
 const EXTENSION = /(?:chrome|moz|safari-web|ms-browser)-extension:|webkit-masked-url|extension\//i;
+const IN_APP = /\biabjs:\/\/|Java object is gone/;
 const NETWORK = /Failed to fetch|Load failed|NetworkError|network error|AbortError|operation was aborted|Fetch is aborted|ERR_NETWORK|ERR_INTERNET_DISCONNECTED/i;
 
 /**
@@ -59,6 +60,12 @@ export function assess(e: SiteError): Verdict {
   // already reported before pages dropped them: a script at line 2+ "of the page" was injected by an extension (our HTML is one line)
   if (INJECTED.test(e.src ?? "")) return { sev: "low", act: "ignore", why: "Comes from a browser extension on the player's device, not from GameLake. Nothing to fix." };
   if (EXTENSION.test(all)) return { sev: "low", act: "ignore", why: "Comes from a browser extension on the player's device, not from GameLake. Nothing to fix." };
+  if (IN_APP.test(all))
+    return { sev: "low", act: "ignore", why: "Comes from the Facebook/Instagram in-app browser's own script (it throws when the app closes the page), not from GameLake. Nothing to fix; pages no longer send these." };
+  if (/Error creating WebGL context/.test(e.msg))
+    return e.n >= 5 || many
+      ? { sev: "medium", act: "check", why: `3D couldn't start ${e.n} times. Players now see a "couldn't start the 3D graphics" card with Reload; if it keeps climbing on one game, look for a renderer that isn't released when the game closes (releaseGL in games/shared/gl.ts).` }
+      : { sev: "low", act: "ignore", why: "The player's browser couldn't start 3D graphics (GPU switched off or blocked, or too many 3D tabs). They now get a card with Reload instead of a broken game." };
   if (/^CSP would block/.test(e.msg)) {
     const what = e.msg.replace(/^CSP would block [\w-]+: ?/, "") || "inline";
     return {

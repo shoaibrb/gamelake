@@ -37,10 +37,23 @@ const IGNORE = /ResizeObserver loop|^Script error\.?$|Non-Error promise rejectio
 // when one fails, so these are not faults.
 const OLD_CHUNK = /^\/_next\/static\//;
 const EXTENSION = /(chrome|moz|safari(-web)?)-extension:|webkit-masked-url/;
+// Facebook's and Instagram's in-app browser on Android adds its own script (iabjs://navigation_performance_logger_android)
+// to every page; it throws "Java object is gone" once the app has closed the page. Not ours, nothing to fix.
+const IN_APP = /\biabjs:\/\/|Java object is gone/;
+const URLS = /\b[a-z][a-z0-9+.-]*:\/\/[^\s)]+/gi;
+
+/** True when every file the error names belongs to someone else (another app's injected script, another site): only our own code counts. */
+function foreign(src: string, stack: string) {
+  if (src.startsWith("/")) return false; // srcOf strips our own origin
+  const urls = `${src} ${stack}`.match(URLS);
+  if (!urls) return false; // nothing named: keep it
+  return !urls.some((u) => u.startsWith(location.origin) || /^https:\/\/(www\.)?gamelake\.com\//.test(u));
+}
 
 function send(level: "error" | "warn", msg: string, src: string, stack: string) {
   msg = (msg || "").trim();
   if (!msg || IGNORE.test(msg) || EXTENSION.test(src) || EXTENSION.test(stack)) return;
+  if (IN_APP.test(`${msg} ${src} ${stack}`) || (level === "error" && src !== "console" && foreign(src, stack))) return;
   const key = `${level}|${msg.slice(0, 120)}`;
   if (seen.has(key) || sent >= cap) return;
   seen.add(key);

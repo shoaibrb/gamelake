@@ -1,5 +1,6 @@
 "use client";
 
+import { releaseGL } from "@/games/shared/gl";
 import { useEffect, useRef, useState } from "react";
 import { Mesh, MeshBasicMaterial, PerspectiveCamera, Scene, SphereGeometry, SRGBColorSpace, CanvasTexture, Vector3, WebGLRenderer, MathUtils } from "three";
 
@@ -338,8 +339,8 @@ export function Pano({ src, layers, spots, onSpot, look, onLook, className, glin
       geo.dispose();
       mat.dispose();
       tex?.dispose();
-      renderer.dispose();
       cv.remove();
+      releaseGL(renderer);
       api.current = null;
     };
     // the picture is fixed for this room; layers and spots update through api

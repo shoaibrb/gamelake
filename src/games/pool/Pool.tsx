@@ -5,6 +5,7 @@
  * Aim by dragging on the table (top view: the cue points at your finger; 3D view: drag sideways to turn),
  * fine-tune with the thin wheel, pull the power bar down and let go to shoot. Spin from the cue-ball button.
  */
+import { No3d } from "@/games/shared/No3d";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type Ball, R, MAX_SPEED, castAim, clone, simulate, strike, TABLE, HALF_L, HALF_W } from "./engine";
 import { type Match, type Outcome, apply, groupOf, judge, left, newMatch, onEight, placeOk, targets } from "./rules";
@@ -146,6 +147,7 @@ const CLOTH_SWATCH: Record<ClothColor, string> = { green: "#1f6b3f", blue: "#1d5
 
 export default function Pool({ locale = "en" }: { locale?: Locale }) {
   const t = poolStrings[locale] ?? poolStrings.en;
+  const [no3d, setNo3d] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<PoolScene | null>(null);
@@ -539,7 +541,12 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     const phone = window.matchMedia("(pointer: coarse)").matches;
     import("./scene").then(({ PoolScene }) => {
       if (!alive || !canvasRef.current) return;
-      sc = new PoolScene(canvasRef.current, { phone, cloth });
+      try {
+        sc = new PoolScene(canvasRef.current, { phone, cloth });
+      } catch {
+        setNo3d(true); // WebGL couldn't start (GPU off or blocked, too many 3D tabs)
+        return;
+      }
       sc.setSkin(readSkin());
       sceneRef.current = sc;
       sc.resize();
@@ -1206,7 +1213,8 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     >
     <div ref={wrapRef} data-own-full={full || undefined} className={`${s.wrap} ${full ? s.full : ""} ${land ? s.land : ""} ${hud.phase === "menu" || hud.phase === "over" ? s.menuOn : ""}`} onContextMenu={(e) => e.preventDefault()}>
       <canvas ref={canvasRef} className={s.canvas} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
-      {!ready && <div className={s.loading}>{t.loading}</div>}
+      {!ready && !no3d && <div className={s.loading}>{t.loading}</div>}
+      {no3d && <No3d locale={locale} />}
 
       {/* top: the two players either side of the 8 */}
       <div className={s.hud} data-pool-hud>

@@ -26,14 +26,6 @@
   height: 100%;
   display: block;
 }
-.fail {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  opacity: 0.6;
-}
 .hud {
   position: absolute;
   inset: 0;

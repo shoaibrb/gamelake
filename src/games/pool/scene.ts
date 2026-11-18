@@ -6,6 +6,7 @@
  * Look: a walnut tournament table under a three-shade lamp in a dim lounge (Poly Haven CC0 textures, models
  * and the billiard_hall HDRI for reflections), glossy phenolic balls with clearcoat, a procedural cue.
  */
+import { releaseGL } from "@/games/shared/gl";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
@@ -1557,7 +1558,7 @@ export class PoolScene {
 
   dispose() {
     this.disposed = true;
-    this.renderer.dispose();
+    releaseGL(this.renderer);
     this.scene.traverse((o) => {
       const m = o as THREE.Mesh;
       if (m.isMesh) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { No3d } from "@/games/shared/No3d";
 import { takePlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DROPS, THROWS, Race, Runner, Power } from "./engine";
@@ -128,6 +129,16 @@ type Hud = {
 
 export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const t = roofStrings[locale];
+  // WebGL couldn't start (GPU off or blocked, too many 3D tabs): the game says so instead of crashing the page
+  const [no3d, setNo3d] = useState(false);
+  const makeWorld = (build: () => World): World | null => {
+    try {
+      return build();
+    } catch {
+      setNo3d(true);
+      return null;
+    }
+  };
   const MAPS: readonly MapId[] = ["day", "harbour"];
   // the map (the look; the course and rules are the same): the last one picked
   const [map, setMapState] = useState<MapId>(() => {
@@ -248,7 +259,8 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     client.current = null;
     setOnline(false);
     world.current?.dispose();
-    world.current = new World(canvas.current!, r, 0, quality(), lookOf(lk), map);
+    world.current = makeWorld(() => new World(canvas.current!, r, 0, quality(), lookOf(lk), map));
+    if (!world.current) return;
     world.current.setSponsor(sponsorRef.current);
     setPhase("count");
     setCount(3);
@@ -270,7 +282,8 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     race.current = r;
     meIx.current = seat;
     world.current?.dispose();
-    world.current = new World(canvas.current!, r, seat, quality(), lookOf(lk), sn.map === "harbour" ? "harbour" : "day");
+    world.current = makeWorld(() => new World(canvas.current!, r, seat, quality(), lookOf(lk), sn.map === "harbour" ? "harbour" : "day"));
+    if (!world.current) return;
     world.current.setSponsor(sponsorRef.current);
     unlock();
     setOnline(true);
@@ -289,7 +302,9 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
       const r = new Race({ seed: 20261115, runners: 8, names: NAMES.slice(0, 8), colors: COLORS.slice(), youIndex: 0, duos: false, map: roomMap });
       race.current = r;
       client.current = null;
-      const w = new World(canvas.current, r, 0, quality(), lookOf(currentLook()), roomMap);
+      const cv = canvas.current;
+      const w = makeWorld(() => new World(cv, r, 0, quality(), lookOf(currentLook()), roomMap));
+      if (!w) { stage.current = null; world.current = null; return; }
       w.setSponsor(sponsorRef.current);
       stage.current = w;
       world.current = w;
@@ -725,6 +740,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
       onPointerMove={(e) => { if (shop && e.buttons === 1 && !(e.target as HTMLElement).closest("button, input")) spin.current += e.movementX * 0.012; else move(e); }}>
       <div className={s.sky} />
       <canvas ref={canvas} className={s.canvas} />
+      {no3d && <No3d locale={locale} />}
       {showFps && <div ref={fpsEl} style={{ position: "absolute", left: "50%", top: "calc(env(safe-area-inset-top) + 64px)", transform: "translateX(-50%)", zIndex: 20, padding: "4px 10px", borderRadius: 8, background: "rgba(0,0,0,.65)", color: "#c8f53b", font: "700 12px/1.2 ui-monospace, monospace", pointerEvents: "none" }}>…</div>}
       <div ref={tags} className={s.tags} style={phase === "menu" ? { display: "none" } : undefined}>
         {race.current?.runners.map((r: Runner) => (

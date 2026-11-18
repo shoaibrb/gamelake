@@ -952,6 +952,11 @@ check; errors on several devices or 20+ times = high). Statuses open / ignored /
 ignored one stays ignored. The content policy is report-only (`Content-Security-Policy-Report-Only` in `public/_headers`); its reports
 arrive here as "CSP would block …": add what's ours to the policy, change code that loads anything else. Fonts and files are
 self-hosted (release-check fails on Google Fonts and CDNs; Escape Room's Cormorant Garamond is `public/fonts/escaperoom.css`).
+Not ours, never sent (18 Nov 2026): errors whose stack names only other files (`foreign()` in errorLog.ts, e.g. the Facebook/Instagram
+in-app browser's `iabjs://navigation_performance_logger_android` "Java object is gone"). 3D games: `releaseGL` (`src/games/shared/gl.ts`)
+frees a renderer's WebGL context once its canvas has left the page (switching games without a reload used to pile contexts up until
+"Error creating WebGL context"); a failed renderer shows `<No3d>` (`src/games/shared/No3d.tsx`, 11 locales, Reload) instead of crashing.
+New three.js games use both.
 `RUNBOOK.md` = rollback / restore guide for Shoaib (also the project doc
 gamelake-rollback-runbook).
 

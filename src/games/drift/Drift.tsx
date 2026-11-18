@@ -6,6 +6,7 @@
  * Physics in engine.ts, the circuit in track.ts, the 3D picture in scene.ts, the cars in car.ts.
  */
 const wrapA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+import { No3d } from "@/games/shared/No3d";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -928,7 +929,7 @@ export function Drift({ locale }: { locale: Locale }) {
           onContextMenu={(e) => e.preventDefault()}
         >
           <canvas ref={canvas} className={s.canvas} role="img" aria-label={hud ? `${t.cPlace} ${hud.place}/${hud.total}, ${t.lap} ${hud.lap}/${LAPS}` : t.tapStart} />
-          {failed && <div className={s.fail}>WebGL</div>}
+          {failed && <No3d locale={locale} />}
           {hud && (
             <div className={s.hud} aria-hidden="true">
               <div className={s.top}>

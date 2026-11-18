@@ -3,6 +3,7 @@
  * plank, girder and obstacle drawn here is one the runners can hit. Sections are built as runners reach them
  * and removed behind the last runner.
  */
+import { releaseGL } from "@/games/shared/gl";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, groundY, zipAt, type Hazard, type Power, type Throw, type Tile } from "./engine";
@@ -3181,7 +3182,7 @@ export class World {
     return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h, v.z < 1 && v.z > -1];
   }
   dispose() {
-    this.renderer.dispose();
+    releaseGL(this.renderer);
   }
 }
 
