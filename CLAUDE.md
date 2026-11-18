@@ -1119,6 +1119,24 @@ then the one who waited (seat 0) moves the pair to the case they picked (`casePi
 even in full screen where OnlineBar is hidden; it's the game's only chat (no dock, OnlineBar `ownChat` hides the second Chat button); a partner's typed line pops up as the bubble like pings).
 Japanese: gameSeo ja title on 脱出ゲーム 無料 (2.6K KD 7); guide ja `nazotoki-mondai` (謎解き 問題 2.0K KD 31, from escape-room-puzzles,
 with example puzzles + answers). Case 4 plan: project doc gamelake-escape-room-case4.
+Case 4 The Night Gallery (id `gallery`, branch `escape-case4`, 18 Nov 2026; Shoaib approved Option A of the mockup: navy #0f1420, cream
+#f1ead8, gold #e0b864, red Hard badge #c2362b, end card = cream admission ticket "ADMIT TWO · AFTER HOURS" with a red "CLOSED FOR THE NIGHT"
+stamp and No. 0417). The hard case: everything new sits behind `CaseDef.hard` or fields only Case 4 sets, and Cases 1–3 produce
+byte-identical table state to before (checked by `/home/claude/tools/er/test4.ts`, which replays the same play through main's engine;
+keep it passing). Engine: `LOCKOUT_TRIES` 3 wrong codes in a row → that lock rests `LOCKOUT_MS` 20 s (reply `{k:"wait", ms}`, even the right
+code is refused); hints open `HINT_DELAY_MS` 3 min after a lock could first be worked (`seen`, filled by `markSeen` on every change) and each
+adds `HINT_COST_MS` 2:00 (`penaltyMs`, `finalMs` = what the timer, end card, stars, best and leaderboard use); `out`/`seen` are table
+times and `at` is the table's time of that state, so pages count down from the gap, never from their own clock vs the table's. Shared
+room: views/locks with `room: 2`, a seat is in once its `shared.enter` flag is set (`inShared`, `canWork`), `LockDef.seat` keeps a lock
+to one seat, layers/spots with `seat` show to one seat only, `gives` from a room-2 lock go to whoever opened it (`giveTo` overrides for
+the others: the alarm drops the UV torch into the office). `combos` (tap one item while holding the other → `{k:"combine"}`), item
+close-ups (`View.item`, "Look closer" in the bar), `View.alt` (lights-out base pictures), layer `unless` and `held` (UV/magnifier: shows
+only for the seat holding it). Final: `final.ms` 2000 (table time). Quiet hotspots (no glow) and the Hard badge for `hard` cases; hard
+close-ups stack all their layers (Cases 1–3 still show only the latest). Code pad: `crown eye sun feather` added to `TELL`/`SYM`. The 14
+codes, decoys and clue split are in the comment above `gallery` in cases.ts and in the project doc. Its item ids are unique across cases
+(item icons share `/escape/items/`): `ticketA` `ticketB` `admission` `lens` `rim` `magnifier` `uv` `log` `passcard` `brasskey` `card`. Strings:
+names, notes, UI in 11 locales; the 42 hints are English only so far. Not built yet: art (views are placeholder rects for
+gencase_gallery.py), the end card `.end_gallery`, page guide/blurbs.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.

@@ -24,11 +24,18 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
 import { CASES, type LockDef, type Spot, type View } from "./cases";
 import {
+  canWork,
   caseOf,
+  comboOf,
+  finalMs,
+  hintsAt,
   hintsUsed,
+  inShared,
   open as isOpen,
+  penaltyMs,
   ready,
   starsOf,
+  TOGETHER_MS,
   TELL,
   TELL_MAX,
   wrongTries,
@@ -65,6 +72,11 @@ const SYM: Record<string, string> = {
   diamond: "♦",
   heart: "♥",
   spade: "♠",
+  // The Night Gallery's crests (text presentation where the font has a coloured one)
+  crown: "♛",
+  eye: "👁\uFE0E",
+  sun: "☀\uFE0E",
+  feather: "🪶",
 };
 const COMPASS_LETTERS: Partial<Record<Locale, Record<string, string>>> = {
   es: { N: "N", E: "E", S: "S", W: "O" },
@@ -194,8 +206,13 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   }, []);
 
   /* ---------------- where I am ---------------- */
-  const myViews = useMemo(() => c.views.filter((v) => v.room === me), [c, me]);
-  const pano = useMemo(() => myViews.find((v) => v.pano), [myViews]);
+  // my room, the shared room once I'm in it (hard cases), and the close-ups of things I can hold
+  const inside = !!st && inShared(st, c, me);
+  const myViews = useMemo(
+    () => c.views.filter((v) => v.item || v.room === me || (v.room === 2 && inside)),
+    [c, me, inside],
+  );
+  const pano = useMemo(() => myViews.find((v) => v.pano && v.room === me), [myViews, me]);
   const home = pano;
   const [vid, setVid] = useState("");
   useEffect(() => {
@@ -208,6 +225,15 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     [home],
   );
   const flags = st?.f ?? [];
+  // walking into the shared room the moment its door opens for me
+  const wasInside = useRef(false);
+  useEffect(() => {
+    if (inside && !wasInside.current) {
+      const strong = c.views.find((v) => v.room === 2 && v.pano);
+      if (strong) setVid(strong.id);
+    }
+    wasInside.current = inside;
+  }, [inside, c]);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [held, setHeld] = useState<string | null>(null);
   const [toast, setToast] = useState<{
@@ -226,6 +252,24 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     return () => clearTimeout(id);
   }, [toast]);
   const [shake, setShake] = useState(0);
+  // hard cases: resting locks and when hints open, on this page's own clock. The table sends its times with `at`, the
+  // table's time of that state, so the gap (not the two clocks) is what counts.
+  const [rest, setRest] = useState<Record<string, number>>({});
+  const [hintOpen, setHintOpen] = useState<Record<string, number>>({});
+  useEffect(() => {
+    if (!st?.at) return;
+    const here = Date.now();
+    const r: Record<string, number> = {};
+    for (const [l, t] of Object.entries(st.out ?? {})) if (t > st.at) r[l] = here + (t - st.at);
+    setRest(r);
+    const h: Record<string, number> = {};
+    for (const l of c.locks) {
+      const t = hintsAt(st, l);
+      if (t) h[l.id] = here + (t - st.at);
+    }
+    setHintOpen(h);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [st?.v]);
 
   // an answer came back
   onReply.current = (d) => {
@@ -242,6 +286,17 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       haptic([20, 40, 20]);
       setShake((n) => n + 1);
       flash(x.wrong, "no");
+    } else if (d.k === "wait") {
+      vel.sfx.miss();
+      haptic([20, 40, 20, 40, 20]);
+      setShake((n) => n + 1);
+      setRest((r) => ({ ...r, [d.l]: Date.now() + d.ms }));
+      flash(x.resting(Math.ceil(d.ms / 1000)), "no");
+    } else if (d.k === "made") {
+      vel.sfx.reveal();
+      haptic(30);
+      setHeld(d.i);
+      flash(x.made(x.itemNames[d.i] ?? d.i), "ok");
     }
   };
 
@@ -322,7 +377,8 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (!st?.done || recorded.current === st.t0) return;
     recorded.current = st.t0;
-    const ms = st.done - st.t0;
+    // hard cases count each hint shown as HINT_COST_MS more
+    const ms = finalMs(st);
     const stars = starsOf(st);
     const b = readBest();
     const prev = b[st.c];
@@ -395,10 +451,24 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             : x.back) ?? "";
   const hot = (sp: Spot) =>
     !!(sp.lock && held && lockOf(sp.lock).kind === "item");
-  const spots = view ? view.spots.filter((sp) => visible(sp, flags)) : [];
+  const mine = (L: { seat?: number }) => L.seat === undefined || L.seat === me;
+  const spots = view
+    ? view.spots.filter((sp) => visible(sp, flags) && mine(sp))
+    : [];
   const onLayers = (view?.layers ?? []).filter(
-    (L) => flags.includes(L.when) && (!L.brief || justSet.includes(L.when)),
+    (L) =>
+      flags.includes(L.when) &&
+      (!L.brief || justSet.includes(L.when)) &&
+      (!L.unless || !flags.includes(L.unless)) &&
+      // UV torch, magnifier: what only shows while that thing is in your hands
+      (!L.held || (st?.inv[me] ?? []).includes(L.held)) &&
+      mine(L),
   );
+  // the room with its lights out (and any other base picture a state swaps in)
+  const baseOf = (v: View) =>
+    [...(v.alt ?? [])].reverse().find((a) => flags.includes(a.when))?.img ?? v.id;
+  // hard cases: no glow on tap targets, you find them yourself
+  const quiet = !!c.hard;
   const overlays = (
     <>
       {bubble && (
@@ -425,15 +495,19 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       )}
     </>
   );
+  const roomName =
+    (view?.room === 2
+      ? x.cases[c.id]?.shared
+      : x.cases[c.id]?.rooms[me]) ?? "";
   const scene =
     view && st ? (
       view.pano ? (
         <div className={e.scene} key={view.id}>
           <Pano
             className={e.pano}
-            glintClass={e.glint}
+            glintClass={quiet ? e.glintQuiet : e.glint}
             hotClass={e.glintHot}
-            src={img(view.id)}
+            src={img(baseOf(view))}
             // every state that has happened is painted in, in order (a later one may cover an earlier one)
             layers={onLayers.map((L) => ({ img: img(L.img), r: L.r }))}
             spots={spots.map((sp) => ({
@@ -461,32 +535,30 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
         </div>
       ) : (
         <div className={e.scene} key={view.id}>
-          <img className={e.blur} src={img(view.id)} alt="" draggable={false} />
+          <img className={e.blur} src={img(baseOf(view))} alt="" draggable={false} />
           <Still>
             <img
               className={e.pic}
-              src={img(view.id)}
-              alt={x.cases[c.id]?.rooms[me] ?? ""}
+              src={img(baseOf(view))}
+              alt={roomName}
               draggable={false}
             />
-            {onLayers.length > 0 &&
-              (() => {
-                const L = onLayers[onLayers.length - 1];
-                return (
-                  <img
-                    className={e.layer}
-                    src={img(L.img)}
-                    alt=""
-                    draggable={false}
-                    style={{
-                      left: `${L.r[0]}%`,
-                      top: `${L.r[1]}%`,
-                      width: `${L.r[2]}%`,
-                      height: `${L.r[3]}%`,
-                    }}
-                  />
-                );
-              })()}
+            {(c.hard ? onLayers : onLayers.slice(-1)).map((L) => (
+              // Cases 1–3 show only the latest state of a close-up; the hard case stacks them (the UV writing over an opened case)
+              <img
+                key={L.img}
+                className={e.layer}
+                src={img(L.img)}
+                alt=""
+                draggable={false}
+                style={{
+                  left: `${L.r[0]}%`,
+                  top: `${L.r[1]}%`,
+                  width: `${L.r[2]}%`,
+                  height: `${L.r[3]}%`,
+                }}
+              />
+            ))}
             {spots.map((sp, k) => (
               <button
                 key={k}
@@ -502,14 +574,16 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
                 data-spot={spotKey(sp)}
                 aria-label={spotLabel(sp)}
               >
-                <span className={e.glint} />
+                {!quiet && <span className={e.glint} />}
               </button>
             ))}
           </Still>
           <button
             type="button"
             className={e.backBtn}
-            onClick={() => setVid(view.back ?? home?.id ?? "")}
+            onClick={() =>
+              setVid(view.back ?? (view.item ? backTo.current : home?.id) ?? "")
+            }
           >
             ‹ {x.back}
           </button>
@@ -518,7 +592,20 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       )
     ) : null;
 
-  const finalReady = !!st && c.final.needs.every((f) => flags.includes(f));
+  const finalReady =
+    !!st &&
+    c.final.needs.every((f) => flags.includes(f)) &&
+    (!c.shared || inside);
+  // an item you can look at closely (the night log, the calling card): Back returns to where you were
+  const backTo = useRef("");
+  const itemView = held ? c.views.find((v) => v.item === held) : undefined;
+  const pickSlot = (it: string) => {
+    if (held && held !== it && st && comboOf(c, held, it)) {
+      send({ k: "combine", a: held, b: it });
+      return;
+    }
+    setHeld(held === it ? null : it);
+  };
   const hatchMine = st ? st.hatch.filter((h) => h.by === other) : [];
   const inv = st ? st.inv[me] : [];
   const bar = st && (
@@ -531,7 +618,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
               key={k}
               type="button"
               className={`${e.slot} ${held === it ? e.slotOn : ""}`}
-              onClick={() => setHeld(held === it ? null : it)}
+              onClick={() => pickSlot(it)}
               aria-pressed={held === it}
               title={x.itemNames[it]}
             >
@@ -551,6 +638,18 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
           : finalReady
             ? x.doorOpen
             : x.useHint}
+        {itemView && vid !== itemView.id && (
+          <button
+            type="button"
+            className={e.small}
+            onClick={() => {
+              backTo.current = view?.id ?? home?.id ?? "";
+              setVid(itemView.id);
+            }}
+          >
+            {x.lookCloser}
+          </button>
+        )}
       </p>
       <div className={e.row}>
         <button
@@ -592,6 +691,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
           key={l.id + shake}
           lock={l}
           x={x}
+          restUntil={rest[l.id] ?? 0}
           letters={letters}
           onTry={(v) => send({ k: "try", l: l.id, v })}
           shake={shake}
@@ -667,14 +767,16 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       );
     if (sheet.k === "hints") {
       const mine = c.locks.filter(
-        (l) => l.room === me && !isOpen(st, l.id) && ready(st, l),
+        (l) => canWork(st, c, l, me) && !isOpen(st, l.id) && ready(st, l),
       );
       return (
         <div className={e.col}>
           <h3 className={e.h3}>{x.hintsTitle}</h3>
+          {c.hard && <p className={e.soft}>{x.hintCost}</p>}
           {mine.length === 0 && <p className={e.soft}>{x.hintsNone}</p>}
           {mine.map((l) => {
             const n = st.hints[l.id] ?? 0;
+            const wait = c.hard ? (hintOpen[l.id] ?? Infinity) - now : 0;
             return (
               <div key={l.id} className={e.hintCard}>
                 <strong>{x.lockNames[l.id]}</strong>
@@ -683,15 +785,20 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
                     <span className={e.kick}>{x.hintStep[k]}</span> {h}
                   </p>
                 ))}
-                {n < 3 && (
-                  <button
-                    type="button"
-                    className={e.small}
-                    onClick={() => send({ k: "hint", l: l.id })}
-                  >
-                    {x.showHint} ({x.hintStep[n]})
-                  </button>
-                )}
+                {n < 3 &&
+                  (wait > 0 ? (
+                    <p className={e.soft}>
+                      {x.hintsOpenIn(Number.isFinite(wait) ? fmt(wait) : "")}
+                    </p>
+                  ) : (
+                    <button
+                      type="button"
+                      className={e.small}
+                      onClick={() => send({ k: "hint", l: l.id })}
+                    >
+                      {x.showHint} ({x.hintStep[n]})
+                    </button>
+                  ))}
               </div>
             );
           })}
@@ -725,7 +832,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     if (sheet.k === "final") {
       const mineAt = st.pull[me];
       const theirAt = st.pull[other];
-      const fresh = (t: number) => t && now - t < 5000;
+      const fresh = (t: number) => t && now - t < (c.final.ms ?? TOGETHER_MS);
       return (
         <div className={`${e.col} ${e.center}`}>
           <h3 className={e.h3}>{x.finalTitle}</h3>
@@ -772,6 +879,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             />
             <div className={e.folderBody}>
               <span className={e.stamp}>No. {n + 1}</span>
+              {cs.hard && <span className={e.hard}>{x.hard}</span>}
               <h2 className={e.h2}>{s?.name}</h2>
               <p className={e.soft}>{s?.blurb}</p>
               <p className={e.meta}>{x.meta(cs.par)}</p>
@@ -820,6 +928,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             >
               <span className={e.tilePic}>
                 <img src={cs.cover} alt="" />
+                {cs.hard && <span className={`${e.hard} ${e.hardTile}`}>{x.hard}</span>}
                 {b && (
                   <span className={e.tileDone}>
                     ✓ {"★".repeat(b.stars)}
@@ -842,7 +951,10 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     <div className={`${e.end} ${e[`end_${c.id}`] ?? ""}`}>
       <span className={e.stamp}>{x.closed}</span>
       <h2 className={e.h2}>{x.cases[c.id]?.name}</h2>
-      <p className={e.lead}>{x.escaped(fmt(st.done - st.t0))}</p>
+      <p className={e.lead}>{x.escaped(fmt(finalMs(st)))}</p>
+      {penaltyMs(st) > 0 && (
+        <p className={e.soft}>{x.penaltyLine(hintsUsed(st), fmt(penaltyMs(st)))}</p>
+      )}
       <div className={e.stars} aria-label={`${starsOf(st)} / 3`}>
         {[0, 1, 2].map((k) => (
           <span key={k} className={k < starsOf(st) ? e.starOn : ""}>
@@ -864,7 +976,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       <dl className={e.stats}>
         <div>
           <dt>{x.statTime}</dt>
-          <dd>{fmt(st.done - st.t0)}</dd>
+          <dd>{fmt(finalMs(st))}</dd>
         </div>
         <div>
           <dt>{x.statHints}</dt>
@@ -898,7 +1010,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
           type="button"
           className={`${e.btn} ${e.btnAlt}`}
           onClick={() => {
-            const text = x.shareText(fmt(st.done - st.t0));
+            const text = x.shareText(fmt(finalMs(st)));
             if (navigator.share)
               void navigator
                 .share({ text, url: location.href.split("?")[0] })
@@ -935,10 +1047,12 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     window.dispatchEvent(new Event(isFull ? "gl-want-exit" : "gl-want-full"));
   const top = st && (
     <div className={e.top}>
-      <span className={e.timer}>{fmt((st.done || now) - st.t0)}</span>
+      <span className={e.timer}>
+        {fmt((st.done || now) - st.t0 + penaltyMs(st))}
+      </span>
       <span className={e.room}>
         <small>{x.youAreIn}</small>
-        <strong>{x.cases[c.id]?.rooms[me]}</strong>
+        <strong>{roomName}</strong>
       </span>
       <span
         className={e.partner}
@@ -1057,7 +1171,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       }}
       stats={
         <span className={e.stat}>
-          {st ? fmt((st.done || now) - st.t0) : x.title}
+          {st ? fmt((st.done || now) - st.t0 + penaltyMs(st)) : x.title}
         </span>
       }
       mood={mood}
@@ -1121,16 +1235,26 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
 function LockPad({
   lock,
   x,
+  restUntil,
   letters,
   onTry,
   shake,
 }: {
   lock: LockDef;
   x: ReturnType<typeof erStrings>;
+  /** hard cases: the lock rests until then (this page's clock), after too many wrong codes */
+  restUntil: number;
   letters: Record<string, string>;
   onTry: (v: string) => void;
   shake: number;
 }) {
+  const [tick, setTick] = useState(() => Date.now());
+  useEffect(() => {
+    if (restUntil <= Date.now()) return;
+    const id = setInterval(() => setTick(Date.now()), 250);
+    return () => clearInterval(id);
+  }, [restUntil]);
+  const resting = Math.max(0, Math.ceil((restUntil - tick) / 1000));
   const len = lock.answer.replace(":", "").length;
   const [dig, setDig] = useState<number[]>(() =>
     Array(lock.kind === "digits" || lock.kind === "symbols" ? len : 0).fill(0),
@@ -1307,11 +1431,16 @@ function LockPad({
       <span className={e.kick}>{x.lockNames[lock.id]}</span>
       <h3 className={e.h3}>{x.lockTitle[lock.kind]}</h3>
       {body}
+      {resting > 0 && (
+        <p className={e.rest} role="status">
+          {x.resting(resting)}
+        </p>
+      )}
       <button
         type="button"
         className={e.go}
         onClick={() => onTry(value)}
-        disabled={lock.kind === "compass" && seq.length < len}
+        disabled={(lock.kind === "compass" && seq.length < len) || resting > 0}
       >
         {x.tryIt}
       </button>

@@ -9,11 +9,17 @@
  * (`note`) or opens the hatch (`hatch`).
  */
 export type Room = 0 | 1;
+/** Where a lock or view is: a seat's own room, or 2 = the shared room both enter late in a hard case. */
+export type Place = Room | 2;
 export type LockKind =
   "digits" | "symbols" | "clock" | "compass" | "levers" | "item";
 export type LockDef = {
   id: string;
-  room: Room;
+  room: Place;
+  /** shared-room locks: only this seat may work it (the other only sees the clue) */
+  seat?: Room;
+  /** the room whose bar gets `gives` (default: the lock's room; in the shared room, whoever opened it) */
+  giveTo?: Room;
   kind: LockKind;
   /** the right answer: digits "4729", clock "8:20", compass "NEESW", levers "UDU" (up/down), item: the item's id */
   answer: string;
@@ -40,10 +46,14 @@ export type Spot = {
   /** only while this flag is set / not set */
   when?: string;
   unless?: string;
+  /** shared room: only this seat sees it */
+  seat?: Room;
 };
 export type View = {
   id: string;
-  room: Room;
+  room: Place;
+  /** an item's close-up: opened from the bar while you hold it, whatever room you're in */
+  item?: string;
   /** a 360° picture of the whole room (equirectangular; spots and layers in % of it, x = longitude) */
   pano?: true;
   /** where a 360° view starts looking (degrees of longitude from the picture's middle) */
@@ -56,7 +66,15 @@ export type View = {
     when: string;
     r: [number, number, number, number];
     brief?: true;
+    /** only while this flag is not set (a lit-room state hidden once the lights go out) */
+    unless?: string;
+    /** only for the seat holding this item (UV torch, magnifier) */
+    held?: string;
+    /** shared room: only this seat sees it */
+    seat?: Room;
   }[];
+  /** other base pictures, the last one whose flag is set wins (the room with its lights out) */
+  alt?: { when: string; img: string }[];
   spots: Spot[];
 };
 export type CaseDef = {
@@ -68,8 +86,17 @@ export type CaseDef = {
   items: string[];
   locks: LockDef[];
   views: View[];
-  /** both handles turned within a few seconds of each other once these are set */
-  final: { needs: string[] };
+  /** both handles turned within a few seconds of each other once these are set (`ms`: the window, default TOGETHER_MS) */
+  final: { needs: string[]; ms?: number };
+  /**
+   * The hard case: 3 wrong codes lock that lock for LOCKOUT_MS, hints open HINT_DELAY_MS after a lock is first reachable
+   * and each one adds HINT_COST_MS to the time, no glow on hotspots, a Hard badge. Cases without it play as they always did.
+   */
+  hard?: true;
+  /** a third room both can enter: the flag that lets each seat in (room 0's, room 1's) */
+  shared?: { enter: [string, string] };
+  /** two items held together make a third */
+  combos?: { a: string; b: string; makes: string }[];
   /** the picture on its case file */
   cover: string;
   /** accent colours for the case's cards */
@@ -740,4 +767,388 @@ const suite: CaseDef = {
   },
 };
 
-export const CASES: CaseDef[] = [clockmaker, sleeper, suite];
+/* ---------------- Case 4: The Night Gallery (hard) ---------------- */
+// Room 0: the East Gallery (player A). Room 1: the guard's office (player B). Room 2: the Strongroom, shared, entered
+// once each side's way in is open; both stand in the same picture but see different overlays (`seat`).
+// Things pass through the brass lost-property slot (hatch); the talk device is the guard's radio. Three phases:
+// 1 the lit rooms, 2 the alarm (ngAlarm) cuts the lights (`dark`: `alt` pictures, UV-only layers `held: "uv"`),
+// 3 the Strongroom. Every code needs both rooms: one holds the values, the other the order or which ones count.
+//
+// Exhibits (invented paintings, clockwise from the gallery door): 1 Harbour at Dusk #512 (silver frame, signed 6),
+// 2 The Copper Kettle #188 (gold, signed 3), 3 Moon over Fields #417, 4 Orchard in Rain #046 (gold, signed 8),
+// 5 The Lighthouse Keeper #264, 6 Blue Vase #092 (silver), 7 The Clocktower #379 (gold, signed 2), 8 Winter Market #603,
+// 9 Sailing Boats #857 (silver). The display case's plaque is #305.
+//
+// Codes (all sayable on the code pad):
+//  1 ngDrawer  office  382    gold frames' signatures, "from the door, clockwise" (office note). Decoy: silver frame signed 6
+//  2 ngMap     gallery SWWN   patrol arrows ↑→→↓ on the office CCTV, camera faces the sculpture door; the gallery's floor
+//                             rose puts that door south, so screen-up = S, screen-right = W
+//  3 ngCase    gallery 9:45   ticket halves A + B = full ticket stamped 9:45. Decoy: the office wall clock (2:10)
+//  4 ngCctv    office  2648   feeds 02:14 Moon, 02:09 Winter Market, 02:21 Sailing Boats, 02:03 Lighthouse Keeper; first
+//                             digit of each plaque in time order. 5 decoy plaques
+//  5 ngAlarm   gallery UUDUD  magnifier (lens + rim, made in the gallery) on the office's fire-panel manual: the tiny print.
+//                             Decoy: the big print's test pattern DUDUD. Lights out, the UV torch drops into the office box
+//  6 ngPlinth  gallery NEENW  UV footprints with no arrows (gallery floor); the office floor plan under UV marks the west
+//                             door IN. Read from the other end it would be ESWWS
+//  7 ngSafe    office  2516   gallery glass under UV: 2516 written mirrored, and 7043 written plainly (decoy); the guard's
+//                             notebook: "he always wrote backwards"
+//  8 ngFrame   gallery 925    dials eye · sun · crown; office key cabinet under UV: eye over empty hook 9, sun over 2, crown
+//                             over 5. Decoys: moon over hook 7 (not empty), empty hook 11 unmarked
+//  9 ngOdoor   office  item   passcard from the gallery → the office player enters the Strongroom
+// 10 ngGdoor   gallery item   brass key from the office → the gallery player enters the Strongroom
+// 11 ngBoxes   shared  714    boxes engraved with symbols; A sees their numbers (star 7, club 1, heart 4, …), B sees
+//                             chalked times on the pried ones (star 02:26, club 02:31, heart 02:35). Decoy: spade scratched
+// 12 ngMural   shared  3816   calling card: crown eye feather sun; A sees the mural's symbols at N E S W (eye N, crown E,
+//                             sun S, feather W; moon and star in the corners), B sees the numbers there (N 8, E 3, S 6, W 1)
+// 13 ngVault   shared  2864   night log riddle: the last figure of the drawer, the screens, the safe and the boxes (1, 4, 7, 11)
+// 14 ngLevers  shared  UDDUDU A alone sees the sequence (once the mural opens); B sets it; then both pull within 2 s
+// Items through the slot: ticket half B, magnifier, UV torch, passcard, brass key.
+//
+// Views: placeholder rectangles until the renders exist; gencase_gallery.py (the escape room art tools) rewrites them from the
+// Blender cameras (spots) and render diffs (layers), like Case 3.
+const gallery: CaseDef = {
+  id: "gallery",
+  cover: "/escape/gallery/cover.webp",
+  par: 35,
+  hard: true,
+  start: [["ticketA"], []],
+  items: ["ticketA", "ticketB", "admission", "lens", "rim", "magnifier", "uv", "log", "passcard", "brasskey", "card"],
+  combos: [
+    { a: "ticketA", b: "ticketB", makes: "admission" },
+    { a: "lens", b: "rim", makes: "magnifier" },
+  ],
+  shared: { enter: ["ngGdoor", "ngOdoor"] },
+  locks: [
+    // phase 1
+    { id: "ngDrawer", room: 1, kind: "digits", answer: "382", gives: ["ticketB"] },
+    { id: "ngMap", room: 0, kind: "compass", answer: "SWWN", gives: ["lens"] },
+    { id: "ngCase", room: 0, kind: "clock", answer: "9:45", gives: ["rim"] },
+    { id: "ngCctv", room: 1, kind: "digits", answer: "2648" },
+    { id: "ngAlarm", room: 0, kind: "levers", answer: "UUDUD", sets: ["dark"], gives: ["uv"], giveTo: 1 },
+    // phase 2: the lights are out
+    { id: "ngPlinth", room: 0, kind: "compass", answer: "NEENW", needs: ["dark"], gives: ["log"] },
+    { id: "ngSafe", room: 1, kind: "digits", answer: "2516", needs: ["dark"], gives: ["brasskey"] },
+    { id: "ngFrame", room: 0, kind: "symbols", answer: "925", marks: ["eye", "sun", "crown"], needs: ["dark"], gives: ["passcard"] },
+    { id: "ngOdoor", room: 1, kind: "item", answer: "passcard", needs: ["dark"] },
+    { id: "ngGdoor", room: 0, kind: "item", answer: "brasskey", needs: ["dark"] },
+    // phase 3: the Strongroom
+    { id: "ngBoxes", room: 2, kind: "digits", answer: "714", gives: ["card"] },
+    { id: "ngMural", room: 2, kind: "digits", answer: "3816", needs: ["ngBoxes"] },
+    { id: "ngVault", room: 2, kind: "digits", answer: "2864", needs: ["ngBoxes"] },
+    { id: "ngLevers", room: 2, seat: 1, kind: "levers", answer: "UDDUDU", needs: ["ngMural", "ngVault"] },
+  ],
+  views: [
+    /* ---- the East Gallery ---- */
+    {
+      id: "gallery",
+      room: 0,
+      pano: true,
+      yaw: -45,
+      alt: [{ when: "dark", img: "gallery_dark" }],
+      layers: [
+        { img: "gallery_ngMap", when: "ngMap", r: [30, 52, 10, 14], unless: "dark" },
+        { img: "gallery_ngCase", when: "ngCase", r: [46, 40, 8, 18], unless: "dark" },
+        { img: "gallery_dark_ngPlinth", when: "ngPlinth", r: [60, 50, 10, 16] },
+        { img: "gallery_dark_ngGdoor", when: "ngGdoor", r: [84, 30, 12, 40] },
+      ],
+      spots: [
+        { r: [8, 34, 24, 18], go: "g_north" },
+        { r: [36, 34, 24, 18], go: "g_east" },
+        { r: [62, 34, 20, 18], go: "g_west" },
+        { r: [46, 42, 8, 16], go: "g_case" },
+        { r: [30, 54, 10, 12], go: "g_map" },
+        { r: [40, 78, 20, 16], go: "g_rose" },
+        { r: [22, 40, 6, 10], go: "g_alarm" },
+        { r: [60, 52, 10, 14], go: "g_plinth" },
+        { r: [84, 30, 12, 40], go: "g_door" },
+        { r: [3, 50, 5, 6], hatch: true },
+      ],
+    },
+    {
+      id: "g_north",
+      room: 0,
+      back: "gallery",
+      alt: [{ when: "dark", img: "g_north_dark" }],
+      spots: [
+        { r: [6, 30, 26, 30], go: "g_p1" },
+        { r: [37, 30, 26, 30], go: "g_p2" },
+      ],
+    },
+    {
+      id: "g_east",
+      room: 0,
+      back: "gallery",
+      alt: [{ when: "dark", img: "g_east_dark" }],
+      spots: [
+        { r: [6, 30, 26, 30], go: "g_p4" },
+        { r: [37, 30, 26, 30], go: "g_frame" },
+      ],
+    },
+    {
+      id: "g_west",
+      room: 0,
+      back: "gallery",
+      alt: [{ when: "dark", img: "g_west_dark" }],
+      spots: [{ r: [6, 30, 26, 30], go: "g_p7" }],
+    },
+    { id: "g_p1", room: 0, back: "g_north", alt: [{ when: "dark", img: "g_p1_dark" }], spots: [] },
+    { id: "g_p2", room: 0, back: "g_north", alt: [{ when: "dark", img: "g_p2_dark" }], spots: [] },
+    { id: "g_p4", room: 0, back: "g_east", alt: [{ when: "dark", img: "g_p4_dark" }], spots: [] },
+    { id: "g_p7", room: 0, back: "g_west", alt: [{ when: "dark", img: "g_p7_dark" }], spots: [] },
+    {
+      id: "g_frame",
+      room: 0,
+      back: "g_east",
+      alt: [{ when: "dark", img: "g_frame_dark" }],
+      layers: [{ img: "g_frame_ngFrame", when: "ngFrame", r: [0, 0, 100, 100], brief: true }],
+      spots: [{ r: [30, 70, 40, 16], lock: "ngFrame", unless: "ngFrame" }],
+    },
+    {
+      id: "g_case",
+      room: 0,
+      back: "gallery",
+      alt: [{ when: "dark", img: "g_case_dark" }],
+      layers: [
+        { img: "g_case_ngCase", when: "ngCase", r: [0, 0, 100, 100], brief: true },
+        // the glass under the UV torch: 2516 written mirrored, 7043 plainly
+        { img: "g_case_uv", when: "dark", held: "uv", r: [0, 0, 100, 60] },
+      ],
+      spots: [{ r: [30, 30, 40, 30], lock: "ngCase", unless: "ngCase" }],
+    },
+    {
+      id: "g_map",
+      room: 0,
+      back: "gallery",
+      alt: [{ when: "dark", img: "g_map_dark" }],
+      layers: [{ img: "g_map_ngMap", when: "ngMap", r: [0, 0, 100, 100], brief: true }],
+      spots: [{ r: [25, 55, 50, 20], lock: "ngMap", unless: "ngMap" }],
+    },
+    {
+      id: "g_rose",
+      room: 0,
+      back: "gallery",
+      alt: [{ when: "dark", img: "g_rose_dark" }],
+      // the thief's footprints, only under the UV torch, with no arrows
+      layers: [{ img: "g_rose_uv", when: "dark", held: "uv", r: [0, 0, 100, 100] }],
+      spots: [],
+    },
+    {
+      id: "g_alarm",
+      room: 0,
+      back: "gallery",
+      alt: [{ when: "dark", img: "g_alarm_dark" }],
+      spots: [{ r: [20, 40, 60, 30], lock: "ngAlarm", unless: "ngAlarm" }],
+    },
+    {
+      id: "g_plinth",
+      room: 0,
+      back: "gallery",
+      alt: [{ when: "dark", img: "g_plinth_dark" }],
+      layers: [{ img: "g_plinth_ngPlinth", when: "ngPlinth", r: [0, 0, 100, 100], brief: true }],
+      spots: [{ r: [25, 45, 50, 25], lock: "ngPlinth", unless: "ngPlinth" }],
+    },
+    {
+      id: "g_door",
+      room: 0,
+      back: "gallery",
+      alt: [{ when: "dark", img: "g_door_dark" }],
+      layers: [{ img: "g_door_ngGdoor", when: "ngGdoor", r: [0, 0, 100, 100] }],
+      spots: [
+        { r: [40, 45, 20, 15], lock: "ngGdoor", unless: "ngGdoor" },
+        { r: [10, 5, 80, 90], go: "strong", when: "ngGdoor" },
+      ],
+    },
+    /* ---- the guard's office ---- */
+    {
+      id: "office",
+      room: 1,
+      pano: true,
+      yaw: -45,
+      alt: [{ when: "dark", img: "office_dark" }],
+      layers: [
+        { img: "office_ngDrawer", when: "ngDrawer", r: [40, 60, 12, 10], unless: "dark" },
+        { img: "office_dark_ngSafe", when: "ngSafe", r: [70, 36, 10, 16] },
+        { img: "office_dark_ngOdoor", when: "ngOdoor", r: [84, 30, 12, 40] },
+      ],
+      spots: [
+        { r: [36, 52, 20, 14], go: "o_desk" },
+        { r: [8, 30, 26, 22], go: "o_cctv" },
+        { r: [58, 30, 12, 24], go: "o_cabinet" },
+        { r: [72, 36, 8, 14], go: "o_safe" },
+        { r: [24, 30, 8, 18], go: "o_plan" },
+        { r: [62, 58, 8, 10], go: "o_box" },
+        { r: [84, 30, 12, 40], go: "o_door" },
+        { r: [94, 50, 5, 6], hatch: true },
+      ],
+    },
+    {
+      id: "o_desk",
+      room: 1,
+      back: "office",
+      alt: [{ when: "dark", img: "o_desk_dark" }],
+      layers: [{ img: "o_desk_ngDrawer", when: "ngDrawer", r: [0, 40, 100, 60] }],
+      spots: [
+        { r: [10, 20, 25, 15], note: "ngSticky" },
+        { r: [25, 60, 50, 20], lock: "ngDrawer", unless: "ngDrawer" },
+        // the guard's notebook, in the open drawer
+        { r: [25, 60, 50, 20], note: "ngNotebook", when: "ngDrawer" },
+      ],
+    },
+    {
+      id: "o_cctv",
+      room: 1,
+      back: "office",
+      alt: [{ when: "dark", img: "o_cctv_dark" }],
+      layers: [{ img: "o_cctv_ngCctv", when: "ngCctv", r: [0, 60, 100, 40] }],
+      spots: [
+        { r: [5, 5, 40, 25], note: "ngBezel" },
+        { r: [30, 70, 40, 15], lock: "ngCctv", unless: "ngCctv" },
+        { r: [30, 70, 40, 25], go: "o_manual", when: "ngCctv" },
+      ],
+    },
+    {
+      id: "o_manual",
+      room: 1,
+      back: "o_cctv",
+      alt: [{ when: "dark", img: "o_manual_dark" }],
+      // the tiny print, readable only through the magnifier
+      layers: [{ img: "o_manual_fine", when: "ngCctv", held: "magnifier", r: [10, 70, 80, 20] }],
+      spots: [],
+    },
+    {
+      id: "o_cabinet",
+      room: 1,
+      back: "office",
+      alt: [{ when: "dark", img: "o_cabinet_dark" }],
+      layers: [{ img: "o_cabinet_uv", when: "dark", held: "uv", r: [0, 0, 100, 100] }],
+      spots: [],
+    },
+    {
+      id: "o_plan",
+      room: 1,
+      back: "office",
+      alt: [{ when: "dark", img: "o_plan_dark" }],
+      layers: [{ img: "o_plan_uv", when: "dark", held: "uv", r: [0, 0, 100, 100] }],
+      spots: [],
+    },
+    {
+      id: "o_safe",
+      room: 1,
+      back: "office",
+      alt: [{ when: "dark", img: "o_safe_dark" }],
+      layers: [{ img: "o_safe_ngSafe", when: "ngSafe", r: [0, 0, 100, 100], brief: true }],
+      spots: [{ r: [30, 35, 40, 30], lock: "ngSafe", unless: "ngSafe" }],
+    },
+    {
+      id: "o_box",
+      room: 1,
+      back: "office",
+      alt: [{ when: "dark", img: "o_box_dark" }],
+      layers: [{ img: "o_box_dark_open", when: "dark", r: [0, 0, 100, 100], brief: true }],
+      spots: [{ r: [20, 20, 60, 60], note: "ngBoxShut", unless: "dark" }],
+    },
+    {
+      id: "o_door",
+      room: 1,
+      back: "office",
+      alt: [{ when: "dark", img: "o_door_dark" }],
+      layers: [{ img: "o_door_ngOdoor", when: "ngOdoor", r: [0, 0, 100, 100] }],
+      spots: [
+        { r: [40, 45, 20, 15], lock: "ngOdoor", unless: "ngOdoor" },
+        { r: [10, 5, 80, 90], go: "strong", when: "ngOdoor" },
+      ],
+    },
+    /* ---- the Strongroom (both) ---- */
+    {
+      id: "strong",
+      room: 2,
+      pano: true,
+      yaw: 0,
+      layers: [
+        { img: "strong_ngVault", when: "ngVault", r: [40, 30, 20, 40] },
+        { img: "strong_ngLevers", when: "ngLevers", r: [30, 50, 40, 20] },
+      ],
+      spots: [
+        { r: [5, 30, 15, 40], go: "s_boxesW" },
+        { r: [80, 30, 15, 40], go: "s_boxesE" },
+        { r: [40, 10, 20, 15], go: "s_mural" },
+        { r: [45, 55, 10, 15], go: "s_plinth" },
+        { r: [40, 30, 20, 25], go: "s_vault" },
+        { r: [30, 55, 40, 15], go: "s_levers" },
+        { r: [0, 30, 4, 40], go: "gallery", seat: 0 },
+        { r: [96, 30, 4, 40], go: "office", seat: 1 },
+      ],
+    },
+    {
+      id: "s_boxesW",
+      room: 2,
+      back: "strong",
+      layers: [
+        { img: "s_boxesW_a", when: "ngGdoor", seat: 0, r: [0, 0, 100, 100] },
+        { img: "s_boxesW_b", when: "ngOdoor", seat: 1, r: [0, 0, 100, 100] },
+      ],
+      spots: [{ r: [20, 80, 60, 15], lock: "ngBoxes", unless: "ngBoxes" }],
+    },
+    {
+      id: "s_boxesE",
+      room: 2,
+      back: "strong",
+      layers: [
+        { img: "s_boxesE_a", when: "ngGdoor", seat: 0, r: [0, 0, 100, 100] },
+        { img: "s_boxesE_b", when: "ngOdoor", seat: 1, r: [0, 0, 100, 100] },
+      ],
+      spots: [{ r: [20, 80, 60, 15], lock: "ngBoxes", unless: "ngBoxes" }],
+    },
+    {
+      id: "s_mural",
+      room: 2,
+      back: "strong",
+      layers: [
+        { img: "s_mural_a", when: "ngGdoor", seat: 0, r: [0, 0, 100, 100] },
+        { img: "s_mural_b", when: "ngOdoor", seat: 1, r: [0, 0, 100, 100] },
+      ],
+      spots: [],
+    },
+    {
+      id: "s_plinth",
+      room: 2,
+      back: "strong",
+      layers: [{ img: "s_plinth_ngMural", when: "ngMural", r: [0, 0, 100, 100] }],
+      spots: [{ r: [25, 45, 50, 25], lock: "ngMural", unless: "ngMural" }],
+    },
+    {
+      id: "s_vault",
+      room: 2,
+      back: "strong",
+      layers: [{ img: "s_vault_ngVault", when: "ngVault", r: [0, 0, 100, 100] }],
+      spots: [{ r: [30, 30, 40, 40], lock: "ngVault", unless: "ngVault" }],
+    },
+    {
+      id: "s_levers",
+      room: 2,
+      back: "strong",
+      layers: [
+        // the housings open with the vault; the sequence card appears on player A's side only
+        { img: "s_levers_ngVault", when: "ngVault", r: [0, 0, 100, 100] },
+        { img: "s_levers_seq", when: "ngMural", seat: 0, r: [20, 5, 60, 20] },
+      ],
+      spots: [
+        { r: [20, 40, 60, 30], lock: "ngLevers", when: "ngVault", unless: "ngLevers", seat: 1 },
+        { r: [20, 40, 60, 30], exit: true, when: "ngLevers" },
+      ],
+    },
+    /* ---- items you can look at closely ---- */
+    { id: "i_ticket", room: 0, item: "admission", spots: [] },
+    { id: "i_log", room: 0, item: "log", spots: [{ r: [10, 10, 80, 80], note: "ngRiddle" }] },
+    { id: "i_card", room: 0, item: "card", spots: [] },
+  ],
+  final: { needs: ["ngLevers"], ms: 2000 },
+  look: {
+    ink: "#2a2116",
+    paper: "#f4ecd6",
+    accent: "#e0b864",
+    deep: "#0f1420",
+  },
+};
+
+export const CASES: CaseDef[] = [clockmaker, sleeper, suite, gallery];

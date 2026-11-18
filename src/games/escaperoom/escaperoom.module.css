@@ -1386,3 +1386,36 @@ button.slot {
     display: none;
   }
 }
+/* ---------------- hard cases (Case 4, The Night Gallery: approved mockup "Option A") ---------------- */
+/* the Hard badge on the case file and its shelf tile */
+.hard {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #c2362b;
+  color: #fff;
+  font: 600 12px/1.2 var(--font-sans, Figtree, sans-serif);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.hardTile {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  font-size: 10px;
+}
+/* quiet hotspots: the tap target stays, the glow goes */
+.glintQuiet {
+  display: none;
+}
+/* a lock resting after too many wrong codes */
+.rest {
+  margin: 0;
+  color: #e07a6e;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.hint .small {
+  margin-left: 8px;
+}

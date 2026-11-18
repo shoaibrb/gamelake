@@ -23,6 +23,11 @@ export const escaperoom: LivePlugin<S> = {
   input: (s, seat, d, now) => {
     const m = d as { k?: string; c?: unknown };
     if (m && m.k === "new") {
+      // a hard case's extra fields must not carry over into the next case
+      delete s.miss;
+      delete s.out;
+      delete s.seen;
+      delete s.at;
       Object.assign(s, newState(caseId(m.c ?? s.c), now), { v: s.v + 1, q: s.q });
       return null;
     }
