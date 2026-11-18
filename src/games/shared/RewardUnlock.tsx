@@ -86,7 +86,7 @@ export function RewardUnlock({ locale, items, name }: { locale: Locale; items: R
   return (
     <>
     {overlay}
-    <div className={r.unlock}>
+    <div className={r.unlock} data-skin-unlock>
       <span className={r.unlockArt}>
         <RewardSwatch r={first} name={name || "★"} avatar={equippedOf(loadProfile()).avatar} />
       </span>

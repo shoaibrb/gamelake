@@ -455,7 +455,8 @@
   padding: 10px 12px;
   border: 1.5px solid var(--splash);
   border-radius: 16px;
-  background: radial-gradient(circle at 12% 50%, rgba(200, 245, 59, 0.16), transparent 60%), var(--surface-raised);
+  /* a game's own end card can set --unlock-bg to match its look */
+  background: var(--unlock-bg, radial-gradient(circle at 12% 50%, rgba(200, 245, 59, 0.16), transparent 60%), var(--surface-raised));
   text-align: left;
   animation: unlockIn 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }

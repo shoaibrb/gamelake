@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
+import { AudioMenu } from "../shared/AudioMenu";
 import { HopChip } from "../shared/HopChip";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -147,7 +148,7 @@ export function Tangram({ locale }: { locale: Locale }) {
   const started = useRef<number | null>(null);
   const carried = useRef(0);
   const recorded = useRef(false);
-  const drag = useRef<{ id: number; i: number; dx: number; dy: number; sx: number; sy: number; t: number; moved: boolean } | null>(null);
+  const drag = useRef<{ id: number; i: number; dx: number; dy: number; sx: number; sy: number; px: number; py: number; slop: number; t: number; moved: boolean } | null>(null);
 
   const target = useMemo(() => (phase === "play" ? targetOf(idx) : []), [idx, phase]);
   const targetPolys = useMemo(() => target.map(poly), [target]);
@@ -300,7 +301,7 @@ export function Tangram({ locale }: { locale: Locale }) {
     setPieces((list) => {
       const p = list[k];
       const next = [...list.slice(0, k), ...list.slice(k + 1), p];
-      drag.current = { id: e.pointerId, i: next.length - 1, dx: x - p.x, dy: y - p.y, sx: x, sy: y, t: Date.now(), moved: false };
+      drag.current = { id: e.pointerId, i: next.length - 1, dx: x - p.x, dy: y - p.y, sx: x, sy: y, px: e.clientX, py: e.clientY, slop: e.pointerType === "mouse" ? 4 : 12, t: Date.now(), moved: false };
       return next;
     });
     setSel(pieces.length - 1);
@@ -312,7 +313,8 @@ export function Tangram({ locale }: { locale: Locale }) {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     const [x, y] = toUnits(e);
-    if (!d.moved && Math.hypot(x - d.sx, y - d.sy) < 0.12) return;
+    // a finger wobbles a few pixels on a tap: only a real move is a drag (it used to eat taps on phones, so pieces wouldn't turn)
+    if (!d.moved && Math.hypot(e.clientX - d.px, e.clientY - d.py) < d.slop) return;
     d.moved = true;
     setPieces((list) => list.map((p, j) => (j === d.i ? { ...p, x: x - d.dx, y: y - d.dy } : p)));
   };
@@ -337,6 +339,23 @@ export function Tangram({ locale }: { locale: Locale }) {
       return next;
     });
     haptic(8);
+  };
+  /** Turn the chosen piece an eighth round its middle, either way (a tap turns it to the right). */
+  const turnSel = (dir: 1 | -1) => {
+    if (sel === null || status !== "playing") return;
+    const k = sel;
+    setPieces((list) => {
+      const p = list[k];
+      if (!p) return list;
+      const [cx, cy] = centroid(poly(p));
+      const q = { ...p, rot: (p.rot + dir + 8) % 8 };
+      const [nx, ny] = centroid(poly(q));
+      const moved = clampIn(snap({ ...q, x: q.x + cx - nx, y: q.y + cy - ny }, [...anchorsTarget, ...others(k, list)], SNAP));
+      const next = list.map((x, j) => (j === k ? moved : x));
+      window.setTimeout(() => check(next), 0);
+      return next;
+    });
+    sfx.tap();
   };
   const flipSel = () => {
     const k = sel ?? pieces.findIndex((p) => p.id === "par");
@@ -442,6 +461,7 @@ export function Tangram({ locale }: { locale: Locale }) {
         <b>{t.title}</b>
         {phase === "play" && <small>{modeLabel}</small>}
       </div>
+      <AudioMenu locale={locale} className={s.iconBtn} />
       <button type="button" className={s.iconBtn} onClick={() => toggleFull(full, touch)} aria-label={full ? t.fullOff : t.fullOn}>
         {full ? icon(<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />) : icon(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />)}
       </button>
@@ -497,6 +517,7 @@ export function Tangram({ locale }: { locale: Locale }) {
       edge
       noCoach
       hopInside
+      noAudio
       look={s.look}
       mood={mood}
       quip={quip}
@@ -575,6 +596,12 @@ export function Tangram({ locale }: { locale: Locale }) {
             </div>
             <p className={s.how}>{lesson ? lesson.text : t.how}</p>
             <div className={s.actions}>
+              <button type="button" className={`${s.ghost} ${s.turn}`} onClick={() => turnSel(-1)} disabled={status !== "playing" || sel === null} aria-label={t.turnLeft} title={t.turnLeft}>
+                {icon(<><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></>, 20)}
+              </button>
+              <button type="button" className={`${s.ghost} ${s.turn}`} onClick={() => turnSel(1)} disabled={status !== "playing" || sel === null} aria-label={t.turnRight} title={t.turnRight}>
+                {icon(<><path d="m15 14 5-5-5-5" /><path d="M20 9H10a6 6 0 0 0 0 12h3" /></>, 20)}
+              </button>
               <button type="button" className={s.ghost} onClick={flipSel} disabled={status !== "playing"}>
                 {icon(<><path d="M12 3v18" strokeDasharray="2 3" /><path d="M8 7 3 12l5 5V7zM16 7l5 5-5 5V7z" /></>, 18)}
                 {t.flip}

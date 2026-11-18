@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
+import { AudioMenu } from "../shared/AudioMenu";
 import { HopChip } from "../shared/HopChip";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -400,6 +401,7 @@ export function WordHive({ locale }: { locale: Locale }) {
         <b>{t.title}</b>
         {phase === "play" && <small>{mode === "daily" ? c.dailyTitle(dailyNumber()) : t.practice}</small>}
       </div>
+      <AudioMenu locale={locale} className={s.iconBtn} />
       <button type="button" className={s.iconBtn} onClick={() => toggleFull(full, touch)} aria-label={full ? t.fullOff : t.fullOn}>
         {full ? icon(<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />) : icon(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />)}
       </button>
@@ -453,6 +455,7 @@ export function WordHive({ locale }: { locale: Locale }) {
       edge
       noCoach
       hopInside
+      noAudio
       look={s.look}
       mood={mood}
       quip={quip}

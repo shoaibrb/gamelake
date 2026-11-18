@@ -88,7 +88,13 @@ portrait lock; phones upright only), `daily: true`, appended to `DAILY_BITS` (no
 - Fruit Merge (`src/games/fruitmerge/`, names follow the "watermelon game" searches per locale): canvas, deterministic `engine.ts`
   (11 fruits, lose after 2 s over the line), `draw.ts` fruit faces. Classic (best `gl-fruitmerge-best`) and a one-try Daily
   (`ONE_SHOT`, seed `fruitmerge-<day>`, `gl-fruitmerge-daily-<day>` set at the start).
-Board tabs in boardModes (Word Hive Daily/Practice, Fruit Merge Classic/Daily). Covers `starbattleChapel`, `wordhiveNight`, `tangramPaper`,
+Board tabs in boardModes (Word Hive Daily/Practice, Fruit Merge Classic/Daily).
+18 Nov (Shoaib): sound and music live INSIDE each game's bar: GameShell `noAudio` + the shared `AudioMenu` (`src/games/shared/AudioMenu.tsx`:
+one speaker button opening a small card with both switches; colours from `--am-*` on the game's root). The end cards theme the shell's
+parts too (XP pills `[data-skin-badges]`, the new reward `[data-skin-unlock]` + `--unlock-bg`, share button, `[data-skin-foot]`, focus
+ring) by setting `--splash`/`--splash-text`/`--surface-raised`/`--focus-ring` on `.endCard`: reuse that block for any new own-look game.
+Tangram: a tap turns a piece only if the pointer moved less than 12 px (4 px mouse; the old 0.12-unit slop turned taps into drags on
+phones), and ⟲ ⟳ buttons turn the chosen piece either way; Flip mirrors the chosen piece. Covers `starbattleChapel`, `wordhiveNight`, `tangramPaper`,
 `fruitmergeCrate` in covers.js (covers.html now loads Fraunces). Still to do: 2–4 strategy guides each (Ahrefs first).
 
 ## Gomoku (五目並べ, 17 Nov 2026)

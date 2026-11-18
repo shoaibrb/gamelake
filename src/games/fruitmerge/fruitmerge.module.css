@@ -450,3 +450,76 @@
     animation: none;
   }
 }
+
+/* the shell's parts on this card (XP pills, the new reward, share, see the board, report) in the game's own look */
+.endCard {
+  --splash: #d6423a;
+  --on-splash: #fffaf0;
+  --splash-text: #b8322b;
+  --ink: #6e3416;
+  --ink-muted: #a0623a;
+  --surface-raised: #fff3d6;
+  --font-display: var(--fm-num);
+  --focus-ring: 0 0 0 3px #d6423a88;
+  --unlock-bg: radial-gradient(circle at 12% 50%, rgba(214, 66, 58, 0.12), transparent 60%), #fff3d6;
+}
+.endCard :global([data-skin-badges]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+.endCard :global([data-skin-badges]) > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid #e2bf86;
+  background: #fff3d6;
+  color: #6e3416;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.endCard :global([data-skin-badges]) > :first-child {
+  border-color: #d6423a;
+  color: #b8322b;
+}
+.endCard :global([data-skin-unlock]) {
+  width: 100%;
+  box-sizing: border-box;
+  border-color: #d6423a;
+  color: #6e3416;
+}
+.endCard :global([data-skin-foot]) {
+  color: #a0623a;
+}
+.endCard :global([data-skin-foot]) a,
+.endCard :global([data-skin-foot]) button {
+  color: #b8322b;
+}
+/* the shell's share button, in the card's own outline style */
+.endRow > :global(button):not(.ghost),
+.endRow > :not(.ghost) :global(button) {
+  min-width: 48px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid #e2bf86;
+  background: #fff3d6;
+  color: #6e3416;
+  box-shadow: none;
+}
+
+/* the sound and music card (shared AudioMenu) in this game's colours */
+.root {
+  --am-bg: #fffdf8;
+  --am-ink: #6e3416;
+  --am-muted: #a0623a;
+  --am-line: #e2bf86;
+  --am-accent: #d6423a;
+  --am-on: #fffaf0;
+}

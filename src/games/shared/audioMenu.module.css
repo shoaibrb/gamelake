@@ -1,0 +1,86 @@
+/* AudioMenu: the speaker button's little card; the game sets the colours with --am-* on any parent */
+.wrap {
+  position: relative;
+  flex: none;
+  display: flex;
+}
+.card {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 170px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--am-line, rgba(255, 255, 255, 0.18));
+  background: var(--am-bg, #152031);
+  color: var(--am-ink, #eef3ff);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  animation: amIn 0.16s ease-out both;
+}
+@keyframes amIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.row:hover {
+  background: color-mix(in srgb, var(--am-ink, #eef3ff) 8%, transparent);
+}
+.row span {
+  flex: 1;
+}
+.row svg {
+  color: var(--am-muted, currentColor);
+}
+.knob {
+  position: relative;
+  width: 36px;
+  height: 22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--am-ink, #eef3ff) 22%, transparent);
+  transition: background 0.18s;
+}
+.knob::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--am-bg, #152031);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.18s;
+}
+.row[aria-checked="true"] .knob {
+  background: var(--am-accent, #c8f53b);
+}
+.row[aria-checked="true"] .knob::after {
+  transform: translateX(14px);
+  background: var(--am-on, #fff);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

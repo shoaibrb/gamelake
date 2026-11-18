@@ -622,3 +622,76 @@
     animation: none;
   }
 }
+
+/* the shell's parts on this card (XP pills, the new reward, share, see the board, report) in the game's own look */
+.endCard {
+  --splash: #f2a900;
+  --on-splash: #3b2606;
+  --splash-text: #ffc93c;
+  --ink: #fff1cf;
+  --ink-muted: #e8c37a;
+  --surface-raised: rgba(242, 169, 0, 0.08);
+  --font-display: var(--wh-title);
+  --focus-ring: 0 0 0 3px #ffc93c88;
+  --unlock-bg: radial-gradient(circle at 12% 50%, rgba(242, 169, 0, 0.18), transparent 60%), rgba(242, 169, 0, 0.08);
+}
+.endCard :global([data-skin-badges]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+.endCard :global([data-skin-badges]) > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 169, 0, 0.4);
+  background: rgba(242, 169, 0, 0.08);
+  color: #fff1cf;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.endCard :global([data-skin-badges]) > :first-child {
+  border-color: #f2a900;
+  color: #ffc93c;
+}
+.endCard :global([data-skin-unlock]) {
+  width: 100%;
+  box-sizing: border-box;
+  border-color: #f2a900;
+  color: #fff1cf;
+}
+.endCard :global([data-skin-foot]) {
+  color: #e8c37a;
+}
+.endCard :global([data-skin-foot]) a,
+.endCard :global([data-skin-foot]) button {
+  color: #ffc93c;
+}
+/* the shell's share button, in the card's own outline style */
+.endRow > :global(button):not(.ghost),
+.endRow > :not(.ghost) :global(button) {
+  min-width: 48px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(242, 169, 0, 0.4);
+  background: rgba(242, 169, 0, 0.08);
+  color: #fff1cf;
+  box-shadow: none;
+}
+
+/* the sound and music card (shared AudioMenu) in this game's colours */
+.root {
+  --am-bg: #221a0f;
+  --am-ink: #fff1cf;
+  --am-muted: #e8c37a;
+  --am-line: rgba(242, 169, 0, 0.45);
+  --am-accent: #f2a900;
+  --am-on: #3b2606;
+}

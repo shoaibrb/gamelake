@@ -377,6 +377,15 @@
 .actions .ghost {
   flex: 1;
 }
+.actions .turn {
+  flex: none;
+  width: 54px;
+  padding: 0;
+}
+.actions .ghost:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 
 /* ---- end card ---- */
 .endCard {
@@ -514,4 +523,77 @@
   .turnIcon {
     animation: none;
   }
+}
+
+/* the shell's parts on this card (XP pills, the new reward, share, see the board, report) in the game's own look */
+.endCard {
+  --splash: #ef6f50;
+  --on-splash: #fffaf3;
+  --splash-text: #c4502f;
+  --ink: #3a2c1e;
+  --ink-muted: #6f5b43;
+  --surface-raised: #efe3cc;
+  --font-display: var(--font-display, "Bricolage Grotesque", sans-serif);
+  --focus-ring: 0 0 0 3px #ef6f5088;
+  --unlock-bg: radial-gradient(circle at 12% 50%, rgba(239, 111, 80, 0.14), transparent 60%), #efe3cc;
+}
+.endCard :global([data-skin-badges]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+.endCard :global([data-skin-badges]) > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid #d8c6a8;
+  background: #efe3cc;
+  color: #3a2c1e;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.endCard :global([data-skin-badges]) > :first-child {
+  border-color: #ef6f50;
+  color: #c4502f;
+}
+.endCard :global([data-skin-unlock]) {
+  width: 100%;
+  box-sizing: border-box;
+  border-color: #ef6f50;
+  color: #3a2c1e;
+}
+.endCard :global([data-skin-foot]) {
+  color: #6f5b43;
+}
+.endCard :global([data-skin-foot]) a,
+.endCard :global([data-skin-foot]) button {
+  color: #c4502f;
+}
+/* the shell's share button, in the card's own outline style */
+.endRow > :global(button):not(.ghost),
+.endRow > :not(.ghost) :global(button) {
+  min-width: 48px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid #d8c6a8;
+  background: #efe3cc;
+  color: #3a2c1e;
+  box-shadow: none;
+}
+
+/* the sound and music card (shared AudioMenu) in this game's colours */
+.root {
+  --am-bg: #f7efe1;
+  --am-ink: #3a2c1e;
+  --am-muted: #6f5b43;
+  --am-line: #d8c6a8;
+  --am-accent: #ef6f50;
+  --am-on: #fffaf3;
 }
