@@ -66,10 +66,11 @@ function usePhone(): boolean {
  * the game's corner on a computer and a bottom sheet on a phone, so the page never grows. Talk games (`docks`) open it
  * docked beside the game on wide screens. While it's shut, a new line pops up over the button for a few seconds.
  */
-export function TableChat({ table, locale, colors }: { table: TableApi; locale: Locale; colors: string[] }) {
+export function TableChat({ table, locale, colors, inline }: { table: TableApi; locale: Locale; colors: string[]; inline?: boolean }) {
   const t = chatStrings[locale];
   const v = table.view;
-  const dockGame = !!v && docks(v.game);
+  // `inline`: always open inside a game's own sheet (Escape Room's full-screen stage hides the bar under the game)
+  const dockGame = !!v && !inline && docks(v.game);
   const dock = useDock(dockGame);
   const phone = usePhone();
   const [open, setOpen] = useState(false);
@@ -91,7 +92,7 @@ export function TableChat({ table, locale, colors }: { table: TableApi; locale: 
   const list = useRef<HTMLDivElement>(null);
   const items = table.chat;
   /** Docked, the chat is open unless you shut it. */
-  const shown = dock ? !closedDock : open;
+  const shown = inline || (dock ? !closedDock : open);
 
   useEffect(() => {
     const el = list.current;
@@ -248,8 +249,9 @@ export function TableChat({ table, locale, colors }: { table: TableApi; locale: 
     .filter(Boolean)
     .join(", ");
   const box = (
-    <section ref={panel} className={`${c.panel} ${dock ? c.docked : ""}`} aria-label={t.title} role={dock ? undefined : "dialog"}>
-      {phone && !dock && <span className={c.grab} aria-hidden="true" />}
+    <section ref={panel} className={`${c.panel} ${dock ? c.docked : ""} ${inline ? c.inline : ""}`} aria-label={t.title} role={dock || inline ? undefined : "dialog"}>
+      {phone && !dock && !inline && <span className={c.grab} aria-hidden="true" />}
+      {!inline && (
       <div className={c.head}>
         <b>{t.title}</b>
         <span className={c.who}>{others}</span>
@@ -259,6 +261,7 @@ export function TableChat({ table, locale, colors }: { table: TableApi; locale: 
           </svg>
         </button>
       </div>
+      )}
           <div className={c.list} ref={list} role="log" aria-live="polite">
             {items.length === 0 && <p className={c.empty}>{t.empty}</p>}
             {items.map((m) => {
@@ -352,6 +355,30 @@ export function TableChat({ table, locale, colors }: { table: TableApi; locale: 
     </section>
   );
 
+  const signSheet = signing && (
+    <SignUpSheet
+      locale={locale}
+      open={signing}
+      onClose={() => setSigning(false)}
+      onDone={() => {
+        setSigning(false);
+        const me = getAccount();
+        const at = v.seats[v.you]?.id;
+        // signing up keeps the same account: sit down again as it. Signing in to another one can't take this seat.
+        if (me && (!at || me.user.id === at)) table.rejoin();
+        else setOther(true);
+      }}
+    />
+  );
+
+  if (inline)
+    return (
+      <>
+        {box}
+        {signSheet}
+      </>
+    );
+
   return (
     <>
       <button type="button" className={`${c.btn} ${shown ? c.on : ""}`} aria-label={t.title} aria-expanded={shown} onClick={toggle}>
@@ -377,21 +404,7 @@ export function TableChat({ table, locale, colors }: { table: TableApi; locale: 
           {box}
         </>
       )}
-      {signing && (
-        <SignUpSheet
-          locale={locale}
-          open={signing}
-          onClose={() => setSigning(false)}
-          onDone={() => {
-            setSigning(false);
-            const me = getAccount();
-            const at = v.seats[v.you]?.id;
-            // signing up keeps the same account: sit down again as it. Signing in to another one can't take this seat.
-            if (me && (!at || me.user.id === at)) table.rejoin();
-            else setOther(true);
-          }}
-        />
-      )}
+      {signSheet}
     </>
   );
 }

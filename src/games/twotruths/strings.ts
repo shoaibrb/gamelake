@@ -70,6 +70,8 @@ export type TtStrings = {
   copied: string;
   waitWrite: (n: number) => string;
   writeOnline: string;
+  /** Online: the table's chat filter stopped statement n; rewrite it. */
+  rewrite: (n: number) => string;
   waitGuess: string;
   waitNext: string;
   yourTale: string;
@@ -151,6 +153,7 @@ const en: TtStrings = {
   copied: "Copied!",
   waitWrite: (n) => (n === 1 ? "Waiting for 1 more player to lock in…" : `Waiting for ${n} more players to lock in…`),
   writeOnline: "Everyone writes at the same time. Nobody sees your answer.",
+  rewrite: (n) => `Statement ${n} didn't get through. Keep it friendly, with no links or personal details, and lock it in again.`,
   waitGuess: "Waiting for the others to pick…",
   waitNext: "Waiting for the others…",
   yourTale: "These are your statements. The others are guessing.",
@@ -314,6 +317,7 @@ const es: TtStrings = {
   copied: "¡Copiado!",
   waitWrite: (n) => (n === 1 ? "Esperando a 1 jugador más…" : `Esperando a ${n} jugadores más…`),
   writeOnline: "Todos escriben a la vez. Nadie ve tu respuesta.",
+  rewrite: (n) => `La frase ${n} no pasó. Que sea amable, sin enlaces ni datos personales, y vuelve a confirmar.`,
   waitGuess: "Esperando a que los demás elijan…",
   waitNext: "Esperando a los demás…",
   yourTale: "Estas son tus frases. Los demás están adivinando.",
@@ -477,6 +481,7 @@ const pt: TtStrings = {
   copied: "Copiado!",
   waitWrite: (n) => (n === 1 ? "Esperando mais 1 jogador…" : `Esperando mais ${n} jogadores…`),
   writeOnline: "Todo mundo escreve ao mesmo tempo. Ninguém vê sua resposta.",
+  rewrite: (n) => `A frase ${n} não passou. Seja gentil, sem links nem dados pessoais, e confirme de novo.`,
   waitGuess: "Esperando os outros escolherem…",
   waitNext: "Esperando os outros…",
   yourTale: "Estas são as suas frases. Os outros estão adivinhando.",
@@ -640,6 +645,7 @@ const tr: TtStrings = {
   copied: "Kopyalandı!",
   waitWrite: (n) => `${n} oyuncu daha bekleniyor…`,
   writeOnline: "Herkes aynı anda yazar. Cevabını kimse görmez.",
+  rewrite: (n) => `${n}. cümle geçmedi. Nazik tut, bağlantı ya da kişisel bilgi yazma ve tekrar onayla.`,
   waitGuess: "Diğerlerinin seçmesi bekleniyor…",
   waitNext: "Diğerleri bekleniyor…",
   yourTale: "Bunlar senin cümlelerin. Diğerleri tahmin ediyor.",
@@ -803,6 +809,7 @@ const fr: TtStrings = {
   copied: "Copié !",
   waitWrite: (n) => (n === 1 ? "On attend encore 1 joueur…" : `On attend encore ${n} joueurs…`),
   writeOnline: "Tout le monde écrit en même temps. Personne ne voit ta réponse.",
+  rewrite: (n) => `La phrase ${n} n'est pas passée. Reste sympa, sans liens ni infos personnelles, puis valide à nouveau.`,
   waitGuess: "On attend que les autres choisissent…",
   waitNext: "On attend les autres…",
   yourTale: "Voici tes phrases. Les autres cherchent le mensonge.",
@@ -966,6 +973,7 @@ const de: TtStrings = {
   copied: "Kopiert!",
   waitWrite: (n) => (n === 1 ? "Warte noch auf 1 Person…" : `Warte noch auf ${n} Personen…`),
   writeOnline: "Alle schreiben gleichzeitig. Niemand sieht deine Antwort.",
+  rewrite: (n) => `Aussage ${n} ging nicht durch. Bleib freundlich, ohne Links oder persönliche Daten, und leg sie noch mal fest.`,
   waitGuess: "Warte, bis die anderen gewählt haben…",
   waitNext: "Warte auf die anderen…",
   yourTale: "Das sind deine Aussagen. Die anderen raten gerade.",
@@ -1129,6 +1137,7 @@ const it: TtStrings = {
   copied: "Copiato!",
   waitWrite: (n) => (n === 1 ? "Si aspetta ancora 1 giocatore…" : `Si aspettano ancora ${n} giocatori…`),
   writeOnline: "Tutti scrivono insieme. Nessuno vede la tua risposta.",
+  rewrite: (n) => `La frase ${n} non è passata. Resta gentile, niente link o dati personali, e conferma di nuovo.`,
   waitGuess: "Si aspetta che gli altri scelgano…",
   waitNext: "Si aspettano gli altri…",
   yourTale: "Queste sono le tue frasi. Gli altri stanno indovinando.",
@@ -1292,6 +1301,7 @@ const ja: TtStrings = {
   copied: "コピーしました！",
   waitWrite: (n) => (n === 1 ? `あと${n}人の決定を待っています…` : `あと${n}人の決定を待っています…`),
   writeOnline: "全員が同時に書きます。答えはほかの人には見えません。",
+  rewrite: (n) => `${n}つ目の文は送れませんでした。やさしい言葉で、リンクや個人情報は書かずに、もう一度決定してください。`,
   waitGuess: "ほかの人が選ぶのを待っています…",
   waitNext: "ほかの人を待っています…",
   yourTale: "あなたの話です。ほかの人が当てています。",
@@ -1455,6 +1465,7 @@ const pl: TtStrings = {
   copied: "Skopiowano!",
   waitWrite: (n) => `Czekamy jeszcze na graczy: ${n}…`,
   writeOnline: "Wszyscy piszą w tym samym czasie. Nikt nie widzi twojej odpowiedzi.",
+  rewrite: (n) => `Zdanie ${n} nie przeszło. Pisz życzliwie, bez linków i danych osobowych, i zatwierdź jeszcze raz.`,
   waitGuess: "Czekamy, aż reszta wybierze…",
   waitNext: "Czekamy na resztę…",
   yourTale: "To twoje zdania. Reszta zgaduje.",
@@ -1618,6 +1629,7 @@ const nl: TtStrings = {
   copied: "Gekopieerd!",
   waitWrite: (n) => (n === 1 ? "Wachten op nog 1 speler…" : `Wachten op nog ${n} spelers…`),
   writeOnline: "Iedereen schrijft tegelijk. Niemand ziet jouw antwoord.",
+  rewrite: (n) => `Zin ${n} kwam er niet door. Houd het vriendelijk, zonder links of persoonlijke gegevens, en leg hem opnieuw vast.`,
   waitGuess: "Wachten tot de rest heeft gekozen…",
   waitNext: "Wachten op de rest…",
   yourTale: "Dit zijn jouw zinnen. De rest is aan het raden.",
@@ -1781,6 +1793,7 @@ const sv: TtStrings = {
   copied: "Kopierat!",
   waitWrite: (n) => (n === 1 ? "Väntar på 1 spelare till…" : `Väntar på ${n} spelare till…`),
   writeOnline: "Alla skriver samtidigt. Ingen ser ditt svar.",
+  rewrite: (n) => `Påstående ${n} gick inte igenom. Håll det vänligt, utan länkar eller personuppgifter, och lås igen.`,
   waitGuess: "Väntar på att de andra ska välja…",
   waitNext: "Väntar på de andra…",
   yourTale: "Det här är dina påståenden. De andra gissar.",

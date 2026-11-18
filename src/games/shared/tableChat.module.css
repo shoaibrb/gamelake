@@ -79,6 +79,23 @@
   height: min(560px, calc(100vh - 120px));
   box-shadow: none;
 }
+/* inside a game's own sheet (Escape Room): takes the sheet's colours, grows with its lines */
+.inline {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  box-shadow: none;
+}
+.inline .list {
+  flex: none;
+  max-height: 220px;
+}
 .scrim {
   position: fixed;
   inset: 0;
@@ -87,7 +104,7 @@
 }
 /* on a phone: a bottom sheet over the game */
 @media (max-width: 640px) {
-  .panel:not(.docked) {
+  .panel:not(.docked):not(.inline) {
     position: fixed;
     left: 0;
     right: 0;

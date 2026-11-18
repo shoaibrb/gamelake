@@ -17,6 +17,7 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { TableChat } from "../shared/TableChat";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -273,6 +274,14 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     seenChat.current = n;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [st?.v]);
+  // a line your partner typed in the table chat pops up like their pings do
+  const typed = table.chat[table.chat.length - 1];
+  useEffect(() => {
+    if (!typed || typed.seat === me || Date.now() - typed.at > 10_000) return;
+    vel.sfx.tap();
+    setBubble({ t: typed.text, n: -typed.id });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [typed?.id]);
   useEffect(() => {
     if (!bubble) return;
     const id = setTimeout(() => setBubble(null), 6500);
@@ -650,7 +659,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
           me={me}
           x={x}
           nameOf={nameOf}
-          onSay={st.q ? null : (m) => send({ k: "say", m })}
+          typed={st.q ? null : <TableChat table={table} locale={locale} colors={SEAT_COLORS} inline />}
           onPing={(p) => send({ k: "ping", p })}
           onTell={(d) => send({ k: "tell", d })}
           loc={locale}
@@ -1315,7 +1324,7 @@ function Chat({
   me,
   x,
   nameOf,
-  onSay,
+  typed,
   onPing,
   onTell,
   loc,
@@ -1324,13 +1333,12 @@ function Chat({
   me: number;
   x: ReturnType<typeof erStrings>;
   nameOf: (k: number) => string;
-  /** null at a quick-match table: strangers get no free text */
-  onSay: ((m: string) => void) | null;
+  /** The table's moderated chat; null at a quick-match table: strangers get no free text */
+  typed: React.ReactNode | null;
   onPing: (p: number) => void;
   onTell: (d: string[]) => void;
   loc: Locale;
 }) {
-  const [text, setText] = useState("");
   const [code, setCode] = useState<string[]>([]);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -1339,6 +1347,7 @@ function Chat({
   return (
     <div className={e.col}>
       <h3 className={e.h3}>{x.chatTitle}</h3>
+      {st.chat.length > 0 && (
       <div className={e.chatList} ref={list}>
         {st.chat.map((m, k) => (
           <p key={k} className={m.s === me ? e.mine : e.theirs}>
@@ -1346,6 +1355,7 @@ function Chat({
           </p>
         ))}
       </div>
+      )}
       <div className={e.pings}>
         {x.pings.map((p, k) => (
           <button
@@ -1392,29 +1402,7 @@ function Chat({
           ))}
         </div>
       </div>
-      {onSay ? (
-      <form
-        className={e.say}
-        onSubmit={(ev) => {
-          ev.preventDefault();
-          if (text.trim()) onSay(text);
-          setText("");
-        }}
-      >
-        <input
-          value={text}
-          maxLength={120}
-          onChange={(ev) => setText(ev.target.value)}
-          placeholder={x.chatPh}
-          aria-label={x.chatPh}
-        />
-        <button type="submit" className={e.small}>
-          {x.send}
-        </button>
-      </form>
-      ) : (
-        <p className={e.soft}>{x.strangerNote}</p>
-      )}
+          {typed ?? <p className={e.soft}>{x.strangerNote}</p>}
     </div>
   );
 }

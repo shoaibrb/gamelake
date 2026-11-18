@@ -424,7 +424,8 @@ const MAX_TURN_BYTES = 600_000;
 export const GUESS_MAX = 40;
 
 /** A message from `seat`: a word pick, strokes, undo or clear (artist); a guess or a like (the others); hello. */
-export function input(s: HS, seat: number, d: unknown, now: number) {
+/** `shown`: the table's chat filter for wrong guesses (online only; the same device needs none). */
+export function input(s: HS, seat: number, d: unknown, now: number, shown?: (t: string) => boolean) {
   if (!d || typeof d !== "object" || seat < 0 || seat >= s.n) return;
   const m = d as Record<string, unknown>;
   // hello: which turn this page has, and how many of its ops (a fresh page has 0)
@@ -446,7 +447,7 @@ export function input(s: HS, seat: number, d: unknown, now: number) {
   if (!artist && typeof m.g === "string" && s.phase === "draw" && !s.got.includes(seat) && !s.bots[seat]) {
     if (now - s.lastGuess[seat] < 600) return;
     s.lastGuess[seat] = now;
-    guessFrom(s, seat, m.g, now);
+    guessFrom(s, seat, m.g, now, shown);
   }
   if (m.like === 1 && !artist && (s.phase === "draw" || s.phase === "reveal") && !s.liked[seat]) {
     s.liked[seat] = true;
@@ -459,7 +460,7 @@ export function input(s: HS, seat: number, d: unknown, now: number) {
 }
 
 /** `seat` typed a guess (online, or on the shared device): the word wins the turn; otherwise letters may fill in. */
-export function guessFrom(s: HS, seat: number, raw: string, now: number) {
+export function guessFrom(s: HS, seat: number, raw: string, now: number, shown?: (t: string) => boolean) {
   if (s.phase !== "draw" || seat === s.artist || s.got.includes(seat) || s.bots[seat]) return;
   const t = raw.replace(/\s+/g, " ").trim().slice(0, GUESS_MAX);
   if (!t) return;
@@ -468,7 +469,8 @@ export function guessFrom(s: HS, seat: number, raw: string, now: number) {
   findLetters(s, seat, t);
   if (j === "close") s.ev[seat].push({ k: "close", t });
   else if (j === "part") s.ev[seat].push({ k: "part", t });
-  // wrong guesses go to everyone (half the fun)
+  // wrong guesses go to everyone (half the fun), unless the table's chat filter stops them: then only the guesser sees it
+  else if (shown && !shown(t)) s.ev[seat].push({ k: "g", s: seat, t });
   else for (let k = 0; k < s.n; k++) s.ev[k].push({ k: "g", s: seat, t });
 }
 

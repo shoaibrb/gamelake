@@ -844,6 +844,9 @@ automatic side is strict:
   Muted now, Search chat (30 days), and a player's case file (reports with their chat copy, steps, lines; Warn / Mute 1 h / 24 h /
   7 days / Ban 30 days / Ban, Lift, Dismiss reports; reason required and shown to the player) that prints as a PDF for legal requests.
   Built in the existing admin style (no mockup yet).
+- Every other typed text others see goes through the same filter (18 Nov 2026): Hopsketch wrong guesses (`input(..., shown)`: a
+  stopped guess is shown only to the guesser), Two Truths statements (the plugin refuses the tale and `view.stop` = which statement
+  to rewrite, `rewrite` string), Escape Room (above). A new game where people type to each other must do the same.
 - Not built: the keyed IP hash for ban evasion (decided earlier: HMAC with a secret env var, kept with a ban ≤30 days, never the raw IP,
   never `gl_v`). The account gate + 3 online games is the barrier for now.
 
@@ -1016,7 +1019,9 @@ it shows in People looking now); the files card's button is "Play online" (Quick
 `ctx.invite` to plugins (`TableCtx.invite`); a quick-match table's state has `q: 1`, where the engine refuses free text (`say`): strangers
 talk with the pings and the code pad (`{k:"tell", d}`: tokens from `TELL` = digits, `:`, N E S W, U D, the dial symbols; ≤ `TELL_MAX` 8;
 shown via `tokenOf` with the page's compass letters). Every code in a case must be sayable with that pad. A quick match opens on Case 1,
-then the one who waited (seat 0) moves the pair to the case they picked (`casePicked`). Friends' tables keep the free-text box too.
+then the one who waited (seat 0) moves the pair to the case they picked (`casePicked`). Friends' tables type through the table chat
+(18 Nov 2026: the engine refuses `say`; the Chat sheet embeds `<TableChat inline>`, so typing is filtered, logged, gated and reportable
+even in full screen where OnlineBar is hidden; a partner's typed line pops up as the bubble like pings).
 Japanese: gameSeo ja title on 脱出ゲーム 無料 (2.6K KD 7); guide ja `nazotoki-mondai` (謎解き 問題 2.0K KD 31, from escape-room-puzzles,
 with example puzzles + answers). Case 4 plan: project doc gamelake-escape-room-case4.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open

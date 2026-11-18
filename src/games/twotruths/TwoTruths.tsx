@@ -41,6 +41,8 @@ type OV = {
   t: number;
   wrote: boolean[];
   mine: Tale | null;
+  /** the statement (0–2) the table's filter stopped in your last tale */
+  stop?: number | null;
   lines: Line[] | null;
   lie: number | null;
   myGuess: number | null;
@@ -323,7 +325,7 @@ export function TwoTruths({ locale }: { locale: Locale }) {
       </span>
     );
   };
-  const writer = (title: string, onLock: () => void, lockDisabled: boolean, top: React.ReactNode) => (
+  const writer = (title: string, onLock: () => void, lockDisabled: boolean, top: React.ReactNode, warn?: React.ReactNode) => (
     <div className={t.col}>
       {top}
       <div className={t.group}>
@@ -365,6 +367,7 @@ export function TwoTruths({ locale }: { locale: Locale }) {
         </button>
       </div>
       <div className={t.foot}>
+        {warn}
         {!ready && <p className={t.note}>{x.needAll}</p>}
         <button type="button" className={t.go} disabled={!ready || lockDisabled} onClick={onLock}>
           {title}
@@ -814,6 +817,11 @@ export function TwoTruths({ locale }: { locale: Locale }) {
               {x.writeOnline}
             </span>
           </div>,
+          ov.stop != null && (
+            <p className={t.stopNote} role="alert">
+              {x.rewrite(ov.stop + 1)}
+            </p>
+          ),
         );
       }
     } else if (ov.lines) {

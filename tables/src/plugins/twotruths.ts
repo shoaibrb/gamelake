@@ -1,4 +1,5 @@
 import { cleanTale, hopsTale, scoreTale, type Tale } from "../../../src/games/twotruths/engine";
+import { checkChat } from "../../../server/chatFilter";
 import type { Rand, TableCtx, TurnPlugin } from "./types";
 
 /**
@@ -20,6 +21,8 @@ type S = {
   score: number[];
   turns: Turn[];
   done: boolean;
+  /** Per seat: the statement (0–2) the chat filter stopped in their last tale, so they rewrite it. */
+  stop?: (number | null)[];
 };
 type Move = { tale?: unknown; guess?: unknown; next?: unknown };
 
@@ -39,15 +42,23 @@ export const twotruths: TurnPlugin<S, Move> = {
     if (s.phase === "guess") return s.guesses.map((v, k) => (k !== s.t && v === null ? k : -1)).filter((k) => k >= 0);
     return s.ready.map((r, k) => (r ? -1 : k)).filter((k) => k >= 0);
   },
-  move(s, seat, m) {
+  move(s, seat, m, _rand, ctx) {
     if (s.done || seat < 0 || seat >= s.n || !m || typeof m !== "object") return null;
     if (s.phase === "write") {
       const tale = s.tales[seat] ? null : cleanTale(m.tale);
       if (!tale) return null;
+      // everyone at the table reads these lines, so they pass the same filter as table chat
+      const bad = tale.lines.findIndex((l) => typeof l === "string" && !checkChat(l, (ctx as TableCtx | undefined)?.locale ?? "en").ok);
+      if (bad >= 0) {
+        const stop = s.stop?.slice() ?? new Array(s.n).fill(null);
+        stop[seat] = bad;
+        return { ...s, stop };
+      }
+      const stop = s.stop?.[seat] != null ? s.stop.map((v, k) => (k === seat ? null : v)) : s.stop;
       const tales = s.tales.slice();
       tales[seat] = tale;
-      if (!tales.every(Boolean)) return { ...s, tales };
-      return { ...s, tales, phase: "guess", t: 0, ...fresh(s.n) };
+      if (!tales.every(Boolean)) return { ...s, tales, stop };
+      return { ...s, tales, stop: undefined, phase: "guess", t: 0, ...fresh(s.n) };
     }
     if (s.phase === "guess") {
       const g = m.guess;
@@ -84,6 +95,7 @@ export const twotruths: TurnPlugin<S, Move> = {
       t: s.t,
       wrote: s.tales.map(Boolean),
       mine: s.tales[seat],
+      stop: s.phase === "write" ? (s.stop?.[seat] ?? null) : null,
       lines: tale ? tale.lines : null,
       lie: tale && (open || seat === s.t) ? tale.lie : null,
       myGuess: s.guesses[seat],

@@ -13,7 +13,6 @@ import { CASES, type CaseDef, type LockDef } from "./cases";
 
 export const HATCH_MAX = 4;
 export const CHAT_MAX = 40;
-export const SAY_MAX = 120;
 export const TOGETHER_MS = 5000;
 
 /** What the code pad can send: digits, a clock's colon, compass points, lever arrows and the dial symbols. */
@@ -51,6 +50,7 @@ export type ErIn =
   | { k: "use"; i: string; on: string }
   | { k: "hatch"; i: string }
   | { k: "take"; i: string }
+  /** sent by pages before 18 Nov 2026; refused (typing goes through the table chat) */
   | { k: "say"; m: string }
   | { k: "ping"; p: number }
   | { k: "tell"; d: string[] }
@@ -100,16 +100,8 @@ export function input(s: ErState, seat: number, d: unknown, now: number): ErRepl
     if (d.length) said({ s: me, t: now, d });
     return null;
   }
-  // strangers never get free text to each other (nothing typed is shown at a quick-match table)
-  if (m.k === "say" && s.q) return null;
-  if (m.k === "say" && typeof m.m === "string") {
-    const text = m.m.replace(/\s+/g, " ").trim().slice(0, SAY_MAX);
-    if (!text) return null;
-    s.chat.push({ s: me, t: now, m: text });
-    if (s.chat.length > CHAT_MAX) s.chat.splice(0, s.chat.length - CHAT_MAX);
-    bump();
-    return null;
-  }
+  // typed text goes through the table's moderated chat (filter, log, reports), never through the game state
+  if (m.k === "say") return null;
   if (m.k === "ping" && Number.isInteger(m.p) && (m.p as number) >= 0 && (m.p as number) < 12) {
     s.chat.push({ s: me, t: now, p: m.p as number });
     if (s.chat.length > CHAT_MAX) s.chat.splice(0, s.chat.length - CHAT_MAX);

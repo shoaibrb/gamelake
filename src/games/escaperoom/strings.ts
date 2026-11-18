@@ -57,7 +57,6 @@ export type ErStrings = {
   sent: (item: string) => string;
   arrived: (item: string) => string;
   chatTitle: string;
-  chatPh: string;
   send: string;
   /** the code pad: what its empty display says, and its delete key */
   tellTitle: string;
@@ -237,7 +236,6 @@ const en: ErStrings = {
   sent: (i) => `${i} is in the hatch.`,
   arrived: (i) => `${i} came through the hatch.`,
   chatTitle: "Speaking tube",
-  chatPh: "Say something…",
   send: "Send",
   tellTitle: "Tap a code to send",
   tellBack: "Delete",
@@ -603,7 +601,6 @@ const es: ErStrings = {
   sent: (i) => `${i} está en la trampilla.`,
   arrived: (i) => `${i} ha llegado por la trampilla.`,
   chatTitle: "Tubo acústico",
-  chatPh: "Di algo…",
   send: "Enviar",
   tellTitle: "Toca un código para enviarlo",
   tellBack: "Borrar",
@@ -972,7 +969,6 @@ const pt: ErStrings = {
   sent: (i) => `${i} está na portinhola.`,
   arrived: (i) => `${i} chegou pela portinhola.`,
   chatTitle: "Tubo de voz",
-  chatPh: "Diga algo…",
   send: "Enviar",
   tellTitle: "Toque num código para enviar",
   tellBack: "Apagar",
@@ -1338,7 +1334,6 @@ const tr: ErStrings = {
   sent: (i) => `${i} kapakçıkta.`,
   arrived: (i) => `${i} kapakçıktan geldi.`,
   chatTitle: "Konuşma borusu",
-  chatPh: "Bir şey söyle…",
   send: "Gönder",
   tellTitle: "Göndermek için bir kod dokun",
   tellBack: "Sil",
@@ -1708,7 +1703,6 @@ const fr: ErStrings = {
   sent: (i) => `${i} est dans la trappe.`,
   arrived: (i) => `${i} est arrivé par la trappe.`,
   chatTitle: "Tube acoustique",
-  chatPh: "Dis quelque chose…",
   send: "Envoyer",
   tellTitle: "Touche un code à envoyer",
   tellBack: "Effacer",
@@ -2080,7 +2074,6 @@ const de: ErStrings = {
   sent: (i) => `${i} liegt in der Klappe.`,
   arrived: (i) => `${i} kam durch die Klappe.`,
   chatTitle: "Sprachrohr",
-  chatPh: "Sag etwas…",
   send: "Senden",
   tellTitle: "Tippe einen Code zum Senden",
   tellBack: "Löschen",
@@ -2449,7 +2442,6 @@ const it: ErStrings = {
   sent: (i) => `${i} è nello sportello.`,
   arrived: (i) => `${i} è arrivato dallo sportello.`,
   chatTitle: "Tubo acustico",
-  chatPh: "Di' qualcosa…",
   send: "Invia",
   tellTitle: "Tocca un codice da inviare",
   tellBack: "Cancella",
@@ -2816,7 +2808,6 @@ const ja: ErStrings = {
   sent: (i) => `${i}を受け渡し口に入れました。`,
   arrived: (i) => `${i}が受け渡し口から届きました。`,
   chatTitle: "伝声管",
-  chatPh: "話しかけよう…",
   send: "送信",
   tellTitle: "コードをタップして送る",
   tellBack: "消す",
@@ -3181,7 +3172,6 @@ const pl: ErStrings = {
   sent: (i) => `${i}: w klapce.`,
   arrived: (i) => `${i}: przyszło przez klapkę.`,
   chatTitle: "Tuba głosowa",
-  chatPh: "Powiedz coś…",
   send: "Wyślij",
   tellTitle: "Stuknij kod, aby wysłać",
   tellBack: "Usuń",
@@ -3551,7 +3541,6 @@ const nl: ErStrings = {
   sent: (i) => `${i} ligt in het luikje.`,
   arrived: (i) => `${i} kwam door het luikje.`,
   chatTitle: "Spreekbuis",
-  chatPh: "Zeg iets…",
   send: "Stuur",
   tellTitle: "Tik een code om te sturen",
   tellBack: "Wissen",
@@ -3917,7 +3906,6 @@ const sv: ErStrings = {
   sent: (i) => `${i} ligger i luckan.`,
   arrived: (i) => `${i} kom genom luckan.`,
   chatTitle: "Talrör",
-  chatPh: "Säg något…",
   send: "Skicka",
   tellTitle: "Tryck på en kod att skicka",
   tellBack: "Radera",

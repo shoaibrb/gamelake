@@ -700,3 +700,12 @@
     stroke-dashoffset: 0;
   }
 }
+/* the table's filter stopped a statement: say which one, across the whole bar */
+.stopNote {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(214, 69, 65, 0.16);
+  color: #ffb4a8;
+  font: 600 13px/1.4 var(--font-sans, Figtree, sans-serif);
+}

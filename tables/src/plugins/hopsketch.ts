@@ -1,4 +1,5 @@
 import { input, newGame, result, snap, step, view, wakeAt, type HS } from "../../../src/games/hopsketch/engine";
+import { checkChat } from "../../../server/chatFilter";
 import type { LivePlugin } from "./types";
 
 /**
@@ -17,7 +18,8 @@ export const hopsketch: LivePlugin<HS> = {
       theme: ctx?.options?.theme,
     }),
   input: (s, seat, d, now) => {
-    input(s, seat, d, now);
+    // a wrong guess is shown to everyone, so it passes the same filter as table chat
+    input(s, seat, d, now, (t) => checkChat(t, s.lang).ok);
     return null;
   },
   tick: (s, now, _rand, ctx) => step(s, now, ctx?.bots),
