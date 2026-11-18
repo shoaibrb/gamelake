@@ -233,7 +233,22 @@ import t_escape_room_tips from "./escape-room-tips";
  * Guides translated into this language, in any order (pages list them in the English order).
  * Add one import and one entry per file; see ../TRANSLATING.md.
  */
+import t_how_to_solve_star_battle from "./how-to-solve-star-battle";
+import t_logic_puzzles_for_adults from "./logic-puzzles-for-adults";
+import t_what_is_a_tangram from "./what-is-a-tangram";
+import t_tangram_shapes from "./tangram-shapes";
+import t_word_hive_tips from "./word-hive-tips";
+import t_watermelon_game_tips from "./watermelon-game-tips";
+import t_fruit_merge_fruit_order from "./fruit-merge-fruit-order";
+
 export const translations: TranslatedArticle[] = [
+  t_how_to_solve_star_battle,
+  t_logic_puzzles_for_adults,
+  t_what_is_a_tangram,
+  t_tangram_shapes,
+  t_word_hive_tips,
+  t_watermelon_game_tips,
+  t_fruit_merge_fruit_order,
   t_how_to_play_gomoku,
   t_how_to_win_gomoku,
   t_how_to_get_better_at_rhythm_games,

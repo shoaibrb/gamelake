@@ -44,6 +44,7 @@ import { Rooftop } from "./RooftopDiagram";
 import { Ruckus } from "./RuckusDiagram";
 import { Mancala } from "./MancalaDiagram";
 import { Gomoku } from "./GomokuDiagram";
+import { FruitMerge, StarBattle, Tangram, WordHive } from "./PuzzleDiagrams";
 import { Pool } from "./PoolDiagram";
 import { DotsBoxes } from "./DotsBoxesDiagram";
 import { Memory } from "./MemoryDiagram";
@@ -3742,6 +3743,14 @@ export function Diagram({
       return <Connect4 d={spec} alt={alt} />;
     case "gomoku":
       return <Gomoku d={spec} alt={alt} />;
+    case "starbattle":
+      return <StarBattle d={spec} alt={alt} />;
+    case "tangram":
+      return <Tangram d={spec} alt={alt} />;
+    case "wordhive":
+      return <WordHive d={spec} alt={alt} />;
+    case "fruitmerge":
+      return <FruitMerge d={spec} alt={alt} />;
     case "pool":
       return <Pool d={spec} alt={alt} />;
     case "checkers":

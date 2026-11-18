@@ -115,7 +115,14 @@ overlay, so the shell's reward box and pills match any themed card; the peek bar
 (phones: just above the tab bar) in those same colours (`look`, `--peek-*`). Own-frame games' `.endSheet` cards centre the same way.
 Tangram: a tap turns a piece only if the pointer moved less than 12 px (4 px mouse; the old 0.12-unit slop turned taps into drags on
 phones), and ⟲ ⟳ buttons turn the chosen piece either way; Flip mirrors the chosen piece. Covers `starbattleChapel`, `wordhiveNight`, `tangramPaper`,
-`fruitmergeCrate` in covers.js (covers.html now loads Fraunces). Still to do: 2–4 strategy guides each (Ahrefs first).
+`fruitmergeCrate` in covers.js (covers.html now loads Fraunces). Guides (18 Nov 2026, research in the project doc
+gamelake-four-puzzles-seo): how-to-solve-star-battle, logic-puzzles-for-adults, what-is-a-tangram, tangram-shapes, what-is-a-pangram,
+word-hive-tips, watermelon-game-tips, fruit-merge-fruit-order in en + es pt tr fr de it pl (no tr pangram), ja for logic puzzles, tangram
+shapes and the two fruit guides; diagram kinds starbattle / tangram / wordhive / fruitmerge in `src/components/diagrams/PuzzleDiagrams.tsx`
+(tangram figures from `/home/claude/tools/tg/`, crates settled by the real engine `/home/claude/tools/fm/settle.ts`). A translated Word Hive
+guide uses a real hive of that language from the game's lists (`scripts/locales/pipeline/puzzle_hives.json`); check translations with
+`/home/claude/tools/guides/check.ts` (structure, specs, lengths, content rules, hive words). The API translator hit its monthly limit on
+18 Nov (back 1 Dec): the rest were hand-written with `/home/claude/tools/guides/build.py` (English text fields in order).
 
 ## Gomoku (五目並べ, 17 Nov 2026)
 `src/games/gomoku/` (id `gomoku`, /games/gomoku/; nl vijf-op-een-rij, sv luffarschack, ja gomoku-narabe; Ahrefs JP 五目並べ 14K KD 4,

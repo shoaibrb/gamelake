@@ -662,7 +662,67 @@ export type DiagramSpec =
   | BackgammonDiagram
   | BriscolaDiagram
   | FlagsDiagram
-  | MapQuizDiagram;
+  | MapQuizDiagram
+  | StarBattleDiagram
+  | TangramDiagram
+  | WordHiveDiagram
+  | FruitMergeDiagram;
+
+/**
+ * A Star Battle grid in the game's Moonlit Chapel look: one string per row, one letter per cell naming its region
+ * (a, b, c …, each region a stained-glass colour). Cells are "r,c" from the top left.
+ */
+export type StarBattleDiagram = {
+  kind: "starbattle";
+  rows: string[];
+  stars?: string[];
+  /** Cells marked with a dot: no star can go there. */
+  dots?: string[];
+  /** Cells ringed in gold: where the next star goes, or the cells a rule is about. */
+  ring?: string[];
+  /** Only these regions (letters) stay bright; the others dim. */
+  focus?: string;
+  /** Rows "r2" or columns "c3" to light up. */
+  lines?: string[];
+};
+
+/**
+ * A tangram in the game's Paper Craft look. Pieces are placed as in the game's puzzles.json:
+ * [piece, rot, flip, x, y] with piece 0 bigA, 1 bigB, 2 mid, 3 smA, 4 smB, 5 square, 6 parallelogram; rot in eighths of a turn.
+ */
+export type TangramDiagram = {
+  kind: "tangram";
+  places: [number, number, number, number, number][];
+  /** pieces = coloured paper (default), outline = the kraft silhouette to fill, seams = silhouette with faint piece edges. */
+  show?: "pieces" | "outline" | "seams";
+  /** Pieces (0–6) drawn bright; the rest pale. */
+  focus?: number[];
+};
+
+/** Word Hive's honeycomb: seven letters (the first is the centre, gold), optionally a word under it with its letters lit. */
+export type WordHiveDiagram = {
+  kind: "wordhive";
+  letters: string;
+  word?: string;
+  /** Mark the word as a pangram (uses all seven letters): gold word and every cell lit. */
+  pangram?: boolean;
+};
+
+/**
+ * Fruit Merge in its Picnic Crate look. chain = the fruit sizes from..to (0 cherry … 10 watermelon) in a row;
+ * crate = the crate with fruits [kind, x, y] in game units (100 wide, 132 tall, y down).
+ */
+export type FruitMergeDiagram = {
+  kind: "fruitmerge";
+  view: "chain" | "crate";
+  from?: number;
+  to?: number;
+  fruits?: [number, number, number][];
+  /** crate: the next fruit's kind and the x it drops at (a dashed line). */
+  drop?: [number, number];
+  /** crate: fruits (by index) ringed in red. */
+  ring?: number[];
+};
 
 /**
  * A region map from Map Quiz (the game's own map, a lighter copy): some countries lit up and labelled, one with a

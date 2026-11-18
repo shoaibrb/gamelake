@@ -12,6 +12,14 @@ import chessPieces from "./en/how-chess-pieces-move";
 import connect4Win from "./en/how-to-win-connect-4";
 import gomokuHowToPlay from "./en/how-to-play-gomoku";
 import gomokuWin from "./en/how-to-win-gomoku";
+import starBattleSolve from "./en/how-to-solve-star-battle";
+import logicPuzzlesAdults from "./en/logic-puzzles-for-adults";
+import tangramWhat from "./en/what-is-a-tangram";
+import tangramShapes from "./en/tangram-shapes";
+import pangramWhat from "./en/what-is-a-pangram";
+import wordHiveTips from "./en/word-hive-tips";
+import watermelonTips from "./en/watermelon-game-tips";
+import fruitOrder from "./en/fruit-merge-fruit-order";
 import poolHowToPlay from "./en/how-to-play-pool";
 import poolRack from "./en/how-to-rack-pool-balls";
 import dominoesHowToPlay from "./en/how-to-play-dominoes";
@@ -266,6 +274,14 @@ export const articles: Article[] = [
   connect4Win,
   gomokuHowToPlay,
   gomokuWin,
+  starBattleSolve,
+  logicPuzzlesAdults,
+  tangramWhat,
+  tangramShapes,
+  pangramWhat,
+  wordHiveTips,
+  watermelonTips,
+  fruitOrder,
   poolHowToPlay,
   poolRack,
   fourInARowOnline,
