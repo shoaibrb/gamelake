@@ -951,6 +951,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     <div className={`${e.end} ${e[`end_${c.id}`] ?? ""}`}>
       <span className={e.stamp}>{x.closed}</span>
       <h2 className={e.h2}>{x.cases[c.id]?.name}</h2>
+      {x.ticketLine && <p className={e.admit}>{x.ticketLine}</p>}
       <p className={e.lead}>{x.escaped(fmt(finalMs(st)))}</p>
       {penaltyMs(st) > 0 && (
         <p className={e.soft}>{x.penaltyLine(hintsUsed(st), fmt(penaltyMs(st)))}</p>

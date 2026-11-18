@@ -1122,7 +1122,7 @@ with example puzzles + answers). Case 4 plan: project doc gamelake-escape-room-c
 Case 4 The Night Gallery (id `gallery`, branch `escape-case4`, 18 Nov 2026; Shoaib approved Option A of the mockup: navy #0f1420, cream
 #f1ead8, gold #e0b864, red Hard badge #c2362b, end card = cream admission ticket "ADMIT TWO · AFTER HOURS" with a red "CLOSED FOR THE NIGHT"
 stamp and No. 0417). The hard case: everything new sits behind `CaseDef.hard` or fields only Case 4 sets, and Cases 1–3 produce
-byte-identical table state to before (checked by `/home/claude/tools/er/test4.ts`, which replays the same play through main's engine;
+byte-identical table state to before (checked by `test4.ts` (escape_room\tools_gallery on Shoaib's PC), which replays the same play through main's engine;
 keep it passing). Engine: `LOCKOUT_TRIES` 3 wrong codes in a row → that lock rests `LOCKOUT_MS` 20 s (reply `{k:"wait", ms}`, even the right
 code is refused); hints open `HINT_DELAY_MS` 3 min after a lock could first be worked (`seen`, filled by `markSeen` on every change) and each
 adds `HINT_COST_MS` 2:00 (`penaltyMs`, `finalMs` = what the timer, end card, stars, best and leaderboard use); `out`/`seen` are table
@@ -1135,8 +1135,16 @@ only for the seat holding it). Final: `final.ms` 2000 (table time). Quiet hotspo
 close-ups stack all their layers (Cases 1–3 still show only the latest). Code pad: `crown eye sun feather` added to `TELL`/`SYM`. The 14
 codes, decoys and clue split are in the comment above `gallery` in cases.ts and in the project doc. Its item ids are unique across cases
 (item icons share `/escape/items/`): `ticketA` `ticketB` `admission` `lens` `rim` `magnifier` `uv` `log` `passcard` `brasskey` `card`. Strings:
-names, notes, UI in 11 locales; the 42 hints are English only so far. Not built yet: art (views are placeholder rects for
-gencase_gallery.py), the end card `.end_gallery`, page guide/blurbs.
+names, notes, UI in 11 locales; the 42 hints are English only so far. Art (18 Nov 2026): three rooms built from Poly Haven CC0
+models/textures in Blender on Shoaib's PC (`escape_room\gallery.py`, `ROOM` gallery/office/strong; `ph_fetch.py` fetched the 2k assets;
+`gallery_render.py` = 360° panos, close-ups and the `<room>_spots.json` / `<room>_close.json` rects; `gallery_items.py` = item icons, the
+item close-ups i_ticket/i_log/i_card and the cover); the invented paintings, plaques, CCTV feeds, tickets, notes and symbol decals are drawn
+by `escape_room\tools_gallery\paint.py` / `props.py` (copies of the cloud tools), and `tools_gallery\build.py <renders> <repo>` writes
+`public/escape/gallery/*.webp`, the item icons and every view in cases.ts (never hand-edit the gallery views). Puzzle details that the
+art must keep: Moon over Fields is No. 438 (the ticket is No. 0417), the plinth compass is NENWN "from the sculpture-hall door", the
+gold frames' signatures sit inside the frame lip, the calling card reads crown, eye, feather, sun (top to bottom in its close-up). End
+card `.end_gallery`: cream admission ticket with the perforation, "No. 0417", `ticketLine` and the red `closed` stamp (strings per locale).
+Still to do: hints in 10 locales, page guide/blurbs.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.

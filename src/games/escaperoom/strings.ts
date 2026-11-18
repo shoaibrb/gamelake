@@ -92,6 +92,8 @@ export type ErStrings = {
   partnerTurned: (name: string) => string;
   doorOpen: string;
   closed: string;
+  /** a case's end card can be a ticket: its printed line (Case 4: "ADMIT TWO · AFTER HOURS") */
+  ticketLine?: string;
   escaped: (time: string) => string;
   statTime: string;
   statHints: string;
@@ -119,8 +121,10 @@ const en: ErStrings = {
       rooms: ["East Gallery", "Guard's office"],
       shared: "The Strongroom",
       over: {
+        ticketLine: "ADMIT TWO · AFTER HOURS",
+        closed: "Closed for the night",
         notes: {
-          ngSticky: "A sticky note in the guard's hand: “Gold frames: from the door, clockwise.”",
+          ngSticky: "A sticky note in the guard's hand: “Gold frames: from the sculpture-hall door, clockwise.”",
           ngNotebook: "The guard's notebook: “He always wrote backwards. Where a key goes missing, he marks its hook.”",
           ngBezel: "A label on the monitor's frame: “CAM 2 faces the sculpture door.”",
           ngBoxShut: "The emergency box is sealed. It opens by itself when the alarm is reset.",
@@ -356,8 +360,8 @@ const en: ErStrings = {
   hintText: {
     ngDrawer: [
       "Three dials, three figures.",
-      "Some of the gallery's paintings hide a figure in the signature, but only the gold-framed ones count. The note on the desk says how to order them.",
-      "Gold frames from the door, clockwise: The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
+      "Some of the gallery's paintings hide a figure in the signature, but only the gold-framed ones count. The sticky note on the desk says how to order them.",
+      "Gold frames from the sculpture-hall door, clockwise: The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
     ],
     ngMap: [
       "The map case wants four directions.",
@@ -372,7 +376,7 @@ const en: ErStrings = {
     ngCctv: [
       "The console wants four digits.",
       "Four feeds show the exhibits the thief stopped at, each with a time. Only the gallery can read their plaques.",
-      "In time order: The Lighthouse Keeper #264, Winter Market #603, Moon over Fields #417, Sailing Boats #857. First digits: 2648.",
+      "In time order: The Lighthouse Keeper #264, Winter Market #603, Moon over Fields #438, Sailing Boats #857. First digits: 2648.",
     ],
     ngAlarm: [
       "The alarm panel wants five levers up or down.",
@@ -382,11 +386,11 @@ const en: ErStrings = {
     ngPlinth: [
       "The plinth wants five directions, and the lights are out.",
       "Under the UV torch, footprints cross the gallery floor with no arrows. The office floor plan, under UV, shows which door the thief came in by.",
-      "From the west door: north, east, east, north, west.",
+      "From the west door: north, east, north, west, north.",
     ],
     ngSafe: [
       "The safe wants four digits.",
-      "Under UV, the gallery's display glass has two numbers on it. The guard's notebook says how the thief wrote.",
+      "Under UV, the glass of the gallery's display case has two numbers on it. The guard's notebook says how the thief wrote.",
       "He wrote backwards, so the mirrored number is his: 2516.",
     ],
     ngFrame: [
@@ -618,8 +622,10 @@ const es: ErStrings = {
       rooms: ["Galería este", "Oficina del vigilante"],
       shared: "La cámara acorazada",
       over: {
+        ticketLine: "ENTRADA PARA DOS · FUERA DE HORARIO",
+        closed: "Cerrado por esta noche",
         notes: {
-          ngSticky: "Una nota adhesiva con la letra del vigilante: «Marcos dorados: desde la puerta, en el sentido de las agujas del reloj».",
+          ngSticky: "Una nota adhesiva con la letra del vigilante: «Marcos dorados: desde la puerta de la sala de esculturas, en el sentido de las agujas del reloj».",
           ngNotebook: "La libreta del vigilante: «Siempre escribía al revés. Donde falta una llave, marca su gancho».",
           ngBezel: "Una etiqueta en el marco del monitor: «La CÁM 2 mira hacia la puerta de las esculturas».",
           ngBoxShut: "La caja de emergencia está sellada. Se abre sola cuando se reinicia la alarma.",
@@ -1049,8 +1055,10 @@ const pt: ErStrings = {
       rooms: ["Galeria Leste", "Sala do vigia"],
       shared: "A Casa-forte",
       over: {
+        ticketLine: "ENTRADA PARA DOIS · FORA DO HORÁRIO",
+        closed: "Fechado esta noite",
         notes: {
-          ngSticky: "Um post-it com a letra do vigia: “Molduras douradas: a partir da porta, no sentido horário.”",
+          ngSticky: "Um post-it com a letra do vigia: “Molduras douradas: a partir da porta da sala das esculturas, no sentido horário.”",
           ngNotebook: "O caderno do vigia: “Ele sempre escrevia ao contrário. Onde some uma chave, ele marca o gancho.”",
           ngBezel: "Uma etiqueta na moldura do monitor: “A CÂM 2 fica de frente para a porta das esculturas.”",
           ngBoxShut: "A caixa de emergência está lacrada. Ela abre sozinha quando o alarme é reiniciado.",
@@ -1482,8 +1490,10 @@ const tr: ErStrings = {
       rooms: ["Doğu Galerisi", "Bekçi odası"],
       shared: "Kasa Dairesi",
       over: {
+        ticketLine: "İKİ KİŞİLİK · KAPANIŞTAN SONRA",
+        closed: "Bu gece kapalı",
         notes: {
-          ngSticky: "Bekçinin el yazısıyla bir not: “Altın çerçeveler: kapıdan başla, saat yönünde.”",
+          ngSticky: "Bekçinin el yazısıyla bir not: “Altın çerçeveler: heykel salonunun kapısından başla, saat yönünde.”",
           ngNotebook: "Bekçinin defteri: “Hep tersten yazardı. Bir anahtar kaybolunca kancasına işaret koyar.”",
           ngBezel: "Monitörün çerçevesinde bir etiket: “KAM 2 heykel kapısına bakıyor.”",
           ngBoxShut: "Acil durum kutusu mühürlü. Alarm sıfırlanınca kendiliğinden açılır.",
@@ -1911,8 +1921,10 @@ const fr: ErStrings = {
       rooms: ["Galerie est", "Bureau du gardien"],
       shared: "La Salle forte",
       over: {
+        ticketLine: "ENTRÉE POUR DEUX · APRÈS LA FERMETURE",
+        closed: "Fermé pour la nuit",
         notes: {
-          ngSticky: "Un post-it de la main du gardien : « Cadres dorés : depuis la porte, dans le sens des aiguilles d'une montre. »",
+          ngSticky: "Un post-it de la main du gardien : « Cadres dorés : depuis la porte de la salle des sculptures, dans le sens des aiguilles d'une montre. »",
           ngNotebook: "Le carnet du gardien : « Il écrivait toujours à l'envers. Quand une clé disparaît, il marque son crochet. »",
           ngBezel: "Une étiquette sur le bord de l'écran : « La CAM 2 fait face à la porte des sculptures. »",
           ngBoxShut: "Le boîtier de secours est scellé. Il s'ouvre tout seul quand l'alarme est réarmée.",
@@ -2346,8 +2358,10 @@ const de: ErStrings = {
       rooms: ["Ostgalerie", "Wachstube"],
       shared: "Der Tresorraum",
       over: {
+        ticketLine: "EINLASS FÜR ZWEI · NACH FEIERABEND",
+        closed: "Heute Nacht geschlossen",
         notes: {
-          ngSticky: "Ein Klebezettel in der Schrift des Wachmanns: „Goldrahmen: von der Tür aus, im Uhrzeigersinn.“",
+          ngSticky: "Ein Klebezettel in der Schrift des Wachmanns: „Goldrahmen: von der Tür zum Skulpturensaal aus, im Uhrzeigersinn.“",
           ngNotebook: "Das Notizbuch des Wachmanns: „Er schrieb immer rückwärts. Fehlt ein Schlüssel, markiert er dessen Haken.“",
           ngBezel: "Ein Schild am Monitorrahmen: „KAM 2 zeigt zur Skulpturentür.“",
           ngBoxShut: "Der Notfallkasten ist versiegelt. Er öffnet sich von selbst, wenn der Alarm zurückgesetzt wird.",
@@ -2783,8 +2797,10 @@ const it: ErStrings = {
       rooms: ["Galleria est", "Ufficio del custode"],
       shared: "Il Caveau",
       over: {
+        ticketLine: "INGRESSO PER DUE · DOPO LA CHIUSURA",
+        closed: "Chiuso per la notte",
         notes: {
-          ngSticky: "Un post-it con la grafia del custode: «Cornici dorate: dalla porta, in senso orario.»",
+          ngSticky: "Un post-it con la grafia del custode: «Cornici dorate: dalla porta della sala delle sculture, in senso orario.»",
           ngNotebook: "Il taccuino del custode: «Scriveva sempre al contrario. Quando sparisce una chiave, segna il suo gancio.»",
           ngBezel: "Un'etichetta sulla cornice del monitor: «La CAM 2 guarda verso la porta delle sculture.»",
           ngBoxShut: "La cassetta d'emergenza è sigillata. Si apre da sola quando l'allarme viene resettato.",
@@ -3215,8 +3231,10 @@ const ja: ErStrings = {
       rooms: ["東ギャラリー", "警備員室"],
       shared: "金庫室",
       over: {
+        ticketLine: "2名様 · 閉館後",
+        closed: "本日閉館",
         notes: {
-          ngSticky: "警備員の字の付箋：「金の額縁：ドアから時計回りに」",
+          ngSticky: "警備員の字の付箋：「金の額縁：彫刻室のドアから時計回りに」",
           ngNotebook: "警備員の手帳：「あいつはいつも逆さに書いた。鍵がなくなると、そのフックに印をつける」",
           ngBezel: "モニターの枠のラベル：「カメラ2は彫刻室のドアを向いている」",
           ngBoxShut: "非常用ボックスは封印されています。警報をリセットすると自動で開きます。",
@@ -3645,8 +3663,10 @@ const pl: ErStrings = {
       rooms: ["Galeria wschodnia", "Dyżurka strażnika"],
       shared: "Skarbiec",
       over: {
+        ticketLine: "WSTĘP DLA DWOJGA · PO ZAMKNIĘCIU",
+        closed: "Zamknięte na noc",
         notes: {
-          ngSticky: "Karteczka pisana ręką strażnika: „Złote ramy: od drzwi, zgodnie z ruchem wskazówek zegara”.",
+          ngSticky: "Karteczka pisana ręką strażnika: „Złote ramy: od drzwi do sali rzeźb, zgodnie z ruchem wskazówek zegara”.",
           ngNotebook: "Notes strażnika: „Zawsze pisał od tyłu. Gdy znika klucz, zaznacza jego haczyk”.",
           ngBezel: "Naklejka na ramce monitora: „KAM 2 patrzy na drzwi do rzeźb”.",
           ngBoxShut: "Skrzynka awaryjna jest zaplombowana. Otworzy się sama po zresetowaniu alarmu.",
@@ -4075,8 +4095,10 @@ const nl: ErStrings = {
       rooms: ["Oostgalerij", "Bewakerskamer"],
       shared: "De Kluis",
       over: {
+        ticketLine: "TOEGANG VOOR TWEE · NA SLUITINGSTIJD",
+        closed: "Gesloten voor de nacht",
         notes: {
-          ngSticky: "Een geeltje in het handschrift van de bewaker: ‘Gouden lijsten: vanaf de deur, met de klok mee.’",
+          ngSticky: "Een geeltje in het handschrift van de bewaker: ‘Gouden lijsten: vanaf de deur naar de beeldenzaal, met de klok mee.’",
           ngNotebook: "Het notitieboekje van de bewaker: ‘Hij schreef altijd achterstevoren. Als er een sleutel weg is, zet hij een teken bij het haakje.’",
           ngBezel: "Een label op de rand van het scherm: ‘CAM 2 kijkt naar de beeldendeur.’",
           ngBoxShut: "Het noodkastje is verzegeld. Het gaat vanzelf open als het alarm wordt gereset.",
@@ -4509,8 +4531,10 @@ const sv: ErStrings = {
       rooms: ["Östra galleriet", "Vaktens kontor"],
       shared: "Kassavalvet",
       over: {
+        ticketLine: "ENTRÉ FÖR TVÅ · EFTER STÄNGNING",
+        closed: "Stängt för natten",
         notes: {
-          ngSticky: "En lapp med vaktens handstil: ”Guldramar: från dörren, medurs.”",
+          ngSticky: "En lapp med vaktens handstil: ”Guldramar: från dörren till skulpturhallen, medurs.”",
           ngNotebook: "Vaktens anteckningsbok: ”Han skrev alltid baklänges. När en nyckel saknas märker han dess krok.”",
           ngBezel: "En etikett på skärmens ram: ”KAM 2 är riktad mot skulpturdörren.”",
           ngBoxShut: "Nödskåpet är plomberat. Det öppnas av sig självt när larmet återställs.",
