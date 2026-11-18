@@ -224,6 +224,30 @@ const GUEST_WORDS = [
 
 let ready = false;
 
+/**
+ * Every fresh server copy used to re-run the whole schema (CREATE … IF NOT EXISTS + every ALTER) before answering:
+ * ~13 round trips to D1, ~1,700 times a day. When the path to D1 slowed down (19 Nov 2026) that became 10–20 s
+ * stalls on sign-in, guests and tables. Now the copy reads one fingerprint of the schema lists and skips the
+ * set-up when it matches. The fingerprint is made from the SQL itself, so adding a table or column changes it
+ * and the next copy runs the set-up once: nothing to remember to bump.
+ */
+const ALL_SCHEMA = [...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA];
+let printMemo: Promise<string> | null = null;
+function schemaPrint() {
+  printMemo ??= crypto.subtle
+    .digest("SHA-256", new TextEncoder().encode(JSON.stringify([ALL_SCHEMA, MIGRATIONS, "xp-v1"])))
+    .then((d) => Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, "0")).join(""));
+  return printMemo;
+}
+async function schemaUpToDate(db: D1Database) {
+  try {
+    const row = await db.prepare("SELECT value FROM settings WHERE key = 'schema_fp'").first<{ value: string }>();
+    return row?.value === (await schemaPrint());
+  } catch {
+    return false; // no settings table yet: run the set-up
+  }
+}
+
 /** Owners (ADMIN_USERNAMES) and staff (admins and moderators) may open the admin portal. */
 async function isStaff(db: D1Database, env: Env, user: { id: string; username: string | null; banned?: number }) {
   return !!(await staffFor(db, env.ADMIN_USERNAMES, user));
@@ -469,8 +493,9 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const { request: req, env } = ctx;
   const db = env.DB;
   if (!db) return fail(503, "accounts_offline");
+  if (!ready) ready = await schemaUpToDate(db);
   if (!ready) {
-    await db.batch([...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA, ...CONTRIBUTION_SCHEMA, ...HEALTH_SCHEMA, ...INSIGHTS_SCHEMA].map((s) => db.prepare(s)));
+    await db.batch(ALL_SCHEMA.map((s) => db.prepare(s)));
     for (const m of MIGRATIONS) {
       try {
         await db.prepare(m).run();
@@ -489,6 +514,10 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     }
     await migrateEmbedSites(db);
     await migrateCounters(db).catch(() => {});
+    await db
+      .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('schema_fp', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+      .bind(await schemaPrint(), now())
+      .run();
     ready = true;
   }
 

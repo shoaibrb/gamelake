@@ -74,6 +74,19 @@ async function me(db: D1Database, token: string | null, fresh = false): Promise<
   return found;
 }
 
+/** How long a new table may take to answer before another one is tried, and how many slow ones before giving up
+ *  (3 × 3.5 s stays under the page's own 12 s limit in useTable, so the page hears "try again" instead of hanging). */
+const INIT_MS = 3500;
+const INIT_TRIES = 3;
+const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T | "timeout"> =>
+  new Promise((resolve, reject) => {
+    const t = setTimeout(() => resolve("timeout"), ms);
+    p.then(
+      (v) => (clearTimeout(t), resolve(v)),
+      (e) => (clearTimeout(t), reject(e)),
+    );
+  });
+
 /** Quick match pairs players by game; a crossword race also needs the same language. Shard 0 keeps the old name. */
 const lobbyName = (game: TableGame, locale: string, shard = 0) =>
   `${metaOf(game).byLocale ? `${game}:${locale}` : game}${shard ? `#${shard}` : ""}`;
@@ -224,13 +237,22 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   if (!isTableGame(game) || !LOCALES.has(locale)) return json({ error: "bad_game" }, 400);
 
   const create = async (size?: number, invite?: { options: unknown }) => {
-    // a code still in use by an open table is never handed out again: draw another (1 in ~9,000 at 100k open tables)
-    for (let tries = 0; tries < 5; tries++) {
+    // a code still in use by an open table is never handed out again: draw another (1 in ~9,000 at 100k open tables).
+    // A brand-new table that doesn't answer within INIT_MS is given up on and another code (another table) is tried:
+    // on 19 Nov 2026 some new tables stalled for 15 s+ and players sat on "waiting" forever. A late one just closes unused.
+    for (let tries = 0, slow = 0; tries < 5 && slow < INIT_TRIES; tries++) {
       const code = newCode();
-      const r = await tableStub(code).fetch("https://table/init", {
-        method: "POST",
-        body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}) }),
-      });
+      const r = await withTimeout(
+        tableStub(code).fetch("https://table/init", {
+          method: "POST",
+          body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}) }),
+        }),
+        INIT_MS,
+      );
+      if (r === "timeout") {
+        slow++;
+        continue;
+      }
       // the table server didn't take it (e.g. a new game the server hasn't been updated for yet):
       // say "unavailable" now instead of handing out a code that is already closed
       if (!r.ok) return null;

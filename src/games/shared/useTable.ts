@@ -46,13 +46,19 @@ export function tablesOnline(): Promise<boolean> {
   return statusPromise;
 }
 
+/** Longest a table request may take (the server gives up on a slow new table after 3 × 3.5 s, see functions/rt). */
+const RT_TIMEOUT_MS = 12_000;
+
 async function rt<T>(path: string, body: unknown): Promise<T> {
   const acc = (await ensureSession()) ?? getAccount();
   if (!acc) throw new Error("no_session");
+  // never wait forever: a stalled request (19 Nov 2026) left players on "Looking for a player…" for good;
+  // after RT_TIMEOUT_MS the caller shows "unavailable" and the player can press again
   const r = await fetch(`/rt/${path}`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${acc.token}` },
     body: JSON.stringify(body),
+    ...(typeof AbortSignal.timeout === "function" ? { signal: AbortSignal.timeout(RT_TIMEOUT_MS) } : {}),
   });
   if (!r.ok) throw new Error(`rt_${r.status}`);
   return r.json() as Promise<T>;

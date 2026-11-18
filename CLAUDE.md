@@ -206,7 +206,13 @@ table "Send them the link…" with Copy link / Share (the same /t/<code>). The o
 the end card switches back to Rematch, `useOnlineRound` `here` effect), and everyone gets "{name} is back!". A private table's seat is
 kept when its socket drops while waiting (phones sleep while the host sends the link; that used to close the table and kill the code):
 it closes when everyone has been away `WAIT_AWAY_MS` (15 min) or after the hour; quick-match tables still free the seat at once.
-`useTable` reconnects as soon as the page is visible again. Same account, second device: every page sends a random id (`?d=`, header
+`useTable` reconnects as soon as the page is visible again.
+Stalls (19 Nov 2026 outage: requests to D1 and to brand-new tables sometimes hung 10–20 s, players sat on "waiting for friend" /
+"joining table" forever): `rt()` in useTable gives up after `RT_TIMEOUT_MS` 12 s (shows "unavailable", press again); `create` in
+functions/rt drops a new table that doesn't answer `/init` within `INIT_MS` 3.5 s and tries another code (at most `INIT_TRIES` 3 slow
+ones). functions/api skips its start-up schema set-up when D1 `settings` `schema_fp` matches the SHA-256 of `ALL_SCHEMA` +
+`MIGRATIONS` (`schemaUpToDate`): changing those lists changes the print, so the next server copy runs the set-up once by itself.
+Every copy used to make ~13 D1 round trips before answering. Keep any new table/column inside those lists. Same account, second device: every page sends a random id (`?d=`, header
 `x-dev`, `Player.dev`); opening your own waiting table from another page while the first is still connected is refused with error
 `self` ("You can't play with yourself! This code is for your friend…", `selfJoin`), so the first device keeps the table.
 Scale (16 Nov 2026, for ~200k players): a new table never takes a code still in use (`create` in `functions/rt` draws again when
