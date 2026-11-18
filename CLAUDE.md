@@ -221,6 +221,9 @@ clean code. Every chat follows this before anything reaches `main`:
    month on GameLake's account plan, shared by every chat). Notes-only edits (CLAUDE.md, READMEs) ride with the next code release.
 2. **Previews only when Shoaib must look.** Test locally (`npm run build` + `wrangler pages dev out`, see tables/README.md for online).
    Only branches named `preview-*` get a Cloudflare preview build; push one only for something Shoaib has to see on his phone.
+   Previews have no online tables (TABLE/LOBBY are bound for production only), so online-only games can't be played there.
+   Never push to `main` the very commit a `preview-*` branch already built: Cloudflare Pages may skip the production deploy
+   (19 Nov 2026, Escape Room Case 4 sat undeployed). Release with a new commit on top instead.
 3. **`node scripts/release-check.mjs` must say READY** (types for site + tables Worker, lint errors, secrets, eval, SQL built from
    request values, raw HTML, AI/Claude footprint, content rules, trademarks, privacy-page upkeep, production dependency advisories,
    commit identity, production build). Read every WARN: fix it or say why in the commit message. `--quick` skips the build while working.
@@ -1149,7 +1152,7 @@ When the PC can't upload files to the cloud (19 Nov 2026: staging timed out whil
 Blender's own Python (pillow + scipy installed with `pip install --user`) runs `tools_gallery\build.py <renders> tools_gallery\repo`
 (a copy of cases.ts goes there first with device_commit_files), zips the webp files + cases.ts, and the zip comes back as base64 in
 Blender call results (≤1 MB a call; check the sha256). The deposit-box close-up hides the display plinth (`HIDE_FOR` in
-gallery_render.py) and its seat layers use a lower diff threshold (the shaded rows). Not done: Shoaib's playtest on a preview.
+gallery_render.py) and its seat layers use a lower diff threshold (the shaded rows). Released 19 Nov 2026.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.
