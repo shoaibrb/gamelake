@@ -1019,3 +1019,6 @@ shown via `tokenOf` with the page's compass letters). Every code in a case must 
 then the one who waited (seat 0) moves the pair to the case they picked (`casePicked`). Friends' tables keep the free-text box too.
 Japanese: gameSeo ja title on 脱出ゲーム 無料 (2.6K KD 7); guide ja `nazotoki-mondai` (謎解き 問題 2.0K KD 31, from escape-room-puzzles,
 with example puzzles + answers). Case 4 plan: project doc gamelake-escape-room-case4.
+Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
+(`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
+for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.

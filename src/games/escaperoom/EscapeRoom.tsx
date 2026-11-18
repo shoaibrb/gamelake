@@ -171,6 +171,12 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   }, [st?.v]);
   const other = (1 - me) as 0 | 1;
   const [picked, setPicked] = useState(CASES[0].id);
+  // the case files open on the first case this browser hasn't solved yet
+  useEffect(() => {
+    const b = readBest();
+    const first = CASES.find((k) => !b[k.id]);
+    if (first) setPicked(first.id);
+  }, []);
   const c = st ? caseOf(st.c) : caseOf(picked);
   // a case may rename the shared parts (the train: "Knock on the wall", "Under the door")
   const x: ErStrings = { ...x0, ...(x0.cases[c.id]?.over ?? {}) };
@@ -742,7 +748,10 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   const files = (
     <div className={e.files}>
       <span className={e.kick}>{x.caseFiles}</span>
-      {CASES.map((cs, n) => {
+      {(() => {
+        // one case open (the one picked), the others on a shelf under it: the card never grows with the number of cases
+        const n = Math.max(0, CASES.findIndex((k) => k.id === picked));
+        const cs = CASES[n];
         const b = best[cs.id];
         const s = x0.cases[cs.id];
         return (
@@ -784,7 +793,37 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             </div>
           </article>
         );
-      })}
+      })()}
+      <div className={e.shelf} role="group" aria-label={x.caseFiles}>
+        {CASES.map((cs, n) => {
+          const b = best[cs.id];
+          const on = cs.id === picked;
+          return (
+            <button
+              key={cs.id}
+              type="button"
+              className={`${e.tile} ${on ? e.tileOn : ""}`}
+              aria-pressed={on}
+              onClick={() => {
+                vel.sfx.pick();
+                setPicked(cs.id);
+              }}
+            >
+              <span className={e.tilePic}>
+                <img src={cs.cover} alt="" />
+                {b && (
+                  <span className={e.tileDone}>
+                    ✓ {"★".repeat(b.stars)}
+                  </span>
+                )}
+              </span>
+              <span className={e.tileName}>
+                {n + 1} · {x0.cases[cs.id]?.name}
+              </span>
+            </button>
+          );
+        })}
+      </div>
       {toast && !st && <p className={e.soft}>{toast.t}</p>}
     </div>
   );
