@@ -813,6 +813,25 @@ Off = `functions/advertise/_middleware.ts` serves the 404 page and `/api/adverti
 (`advertiseStats`), hidden entirely below `FLOOR` (1,000 players), big ones rounded DOWN (`floorTo2`); cached an hour. The contact form
 only builds a mailto to hello@gamelake.com, so nothing typed is stored. Not in the sitemap.
 
+## Admin › Inbox: hello@gamelake.com (18 Nov 2026)
+Built to Shoaib's approved canvas "GameLake admin Inbox mockup" (https://claude.ai/artifact/796VsXf4M6qvuW2kB1sv9j). Mail lives
+only here (Shoaib: no Gmail copy). In: Cloudflare Email Routing rule hello@gamelake.com → Send to a Worker → `gamelake-tables`,
+whose `email()` handler parses the MIME (`server/mailParse.ts`, postal-mime, only bundled into the tables Worker) and calls
+`receiveMail` (`server/mail.ts`). Out: Admin API `admin/mail/*` (perm `mail`, `mailRoutes`) renders the email with
+`src/lib/mailTemplate.ts` (the same code draws the admin's live previews) and posts it to the Lobby instance `mailer`
+(`/mail` in the Lobby class), which sends with the tables Worker's `[[send_email]] EMAIL` binding (Cloudflare Email Service,
+Workers Paid: 3,000 sends a month included). Message-ID is set by Cloudflare; replies thread by In-Reply-To/References, else by
+sender + subject within 60 days. D1: `mail_threads` (one row per conversation, folder inbox/archive/spam/trash, `has_in`/`has_out`:
+Inbox = has_in, Sent = has_out), `mail_messages`, `mail_files` + `mail_chunks` (attachments in 1 MB chunks), `mail_drafts`
+(autosaved), `mail_blocked` (Spam button → that sender's next mail goes to Spam; DMARC fail also lands in Spam). The tables cron
+(`cleanMail`) empties Trash/Spam after 30 days and drops conversations 2 years after their last message (privacy page section
+"If you email us", 11 languages). Senders' HTML is shown only in a sandboxed iframe (no scripts, CSP: no requests; web pictures
+after "Show pictures"; cid: pictures inlined as data: by the API); attachments download as octet-stream. UI `src/components/admin/Mail.tsx`
+(`#inbox`, `#inbox/new`, `#inbox/new/<draft>`, `#inbox/t/<id>` on phones, `#inbox/template`): composer marks **bold**, _italic_,
+[text](url), [button: text](url), "- " lists. Email template (settings key `mail_template`, `cleanTemplate`): header line,
+signature (name, line, link, badge letters), footer links + note, the address for "Send test to myself". The email's logo is
+https://gamelake.com/icon-192.png (mail apps don't show SVG).
+
 ## Analytics
 Since 17 Nov 2026 the admin's Overview, Games and Players and returns read first-party visits (Shoaib approved the
 "GameLake admin redesign" canvas): `src/lib/visit.ts` (client, started by `PageTracker`; gamelake.com only) →

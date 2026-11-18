@@ -94,6 +94,12 @@ const nl: LegalSet = {
         ],
       },
       {
+        heading: "Als je ons mailt",
+        body: [
+          "Als je mailt naar hello@gamelake.com, bewaren we je bericht, je e-mailadres en je naam zoals je mailprogramma ze meestuurt, eventuele bijlagen en onze antwoorden in onze eigen mailbox bij Cloudflare (dat ook de e-mails bezorgt die wij sturen). We gebruiken ze alleen om je te antwoorden en zetten je nooit op een mailinglijst. We bewaren een gesprek tot 2 jaar na het laatste bericht; berichten die we verwijderen of als spam markeren, worden na 30 dagen gewist. Vraag het ons en we wissen de jouwe eerder.",
+        ],
+      },
+      {
         heading: "Waarom we het gebruiken",
         body: [
           "We gebruiken deze gegevens alleen om de spellen te laten werken, je voortgang op te slaan, ranglijsten te tonen, de site veilig te houden en te begrijpen welke spellen mensen leuk vinden. Onze rechtsgrond is het leveren van de dienst waar je om vraagt en ons gerechtvaardigd belang om die veilig te houden en te verbeteren.",

@@ -94,6 +94,12 @@ const tr: LegalSet = {
         ],
       },
       {
+        heading: "Bize e-posta gönderirsen",
+        body: [
+          "hello@gamelake.com adresine yazdığında mesajını, e-posta programının gönderdiği şekliyle e-posta adresini ve adını, eklerini ve yanıtlarımızı Cloudflare'de barındırılan kendi posta kutumuzda saklarız (gönderdiğimiz e-postaları da Cloudflare iletir). Bunları yalnızca sana yanıt vermek için kullanırız ve seni asla bir e-posta listesine eklemeyiz. Her yazışmayı son mesajdan sonra en fazla 2 yıl saklarız; sildiğimiz veya spam olarak işaretlediğimiz mesajlar 30 gün sonra silinir. İstersen seninkileri daha erken sileriz.",
+        ],
+      },
+      {
         heading: "Neden kullanıyoruz",
         body: [
           "Bu verileri yalnızca oyunları çalıştırmak, ilerlemenizi kaydetmek, liderlik tablolarını göstermek, siteyi güvende tutmak ve insanların hangi oyunlardan hoşlandığını anlamak için kullanırız. Hukuki dayanağımız, talep ettiğiniz hizmeti sunmak ve hizmeti güvende tutma ve geliştirme konusundaki meşru menfaatimizdir.",

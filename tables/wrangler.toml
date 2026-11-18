@@ -28,3 +28,8 @@ new_sqlite_classes = ["Table", "Lobby"]
 binding = "DB"
 database_name = "gamelake"
 database_id = "38c120d8-9e55-426d-9d84-b16dc76f719d"
+
+# Admin › Inbox (server/mail.ts): hello@gamelake.com mail goes out through Cloudflare Email Service. Incoming mail reaches
+# this Worker's email() handler through an Email Routing rule (hello@gamelake.com → Send to a Worker → gamelake-tables).
+[[send_email]]
+name = "EMAIL"

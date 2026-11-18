@@ -19,12 +19,15 @@ import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceS
 import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, countryList, gameInsights, insights, people, person, recordVisit, sourceList } from "../../server/insights";
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { chatAppeal, moderationRoutes } from "../../server/moderation";
+import { mailRoutes } from "../../server/mail";
 import { FLOOR, advertiseOn, advertiseStats, publicStats, setAdvertise } from "../../server/advertise";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 
 interface Env {
   DB?: D1Database;
+  /** The tables Worker's Lobby class (bound on the Pages project); its "mailer" instance sends Admin › Inbox mail. */
+  LOBBY?: DurableObjectNamespace;
   /** Comma-separated usernames allowed into /admin, set in Cloudflare. */
   ADMIN_USERNAMES?: string;
   /** Shared with the hourly GitHub job (secret CRON_KEY in both places). */
@@ -1267,6 +1270,13 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   }
   // ---- sponsors: card backs and buttons ----
   if (path.startsWith("sponsors")) return await sponsorRoutes(db, path, method, req);
+
+  // ---- inbox: hello@gamelake.com (server/mail.ts) ----
+  if (path === "mail" || path.startsWith("mail/")) {
+    const lobby = env.LOBBY;
+    const mailer = lobby ? lobby.get(lobby.idFromName("mailer")) : null;
+    return await mailRoutes(db, path, method, url, req, me.username ?? me.id, mailer);
+  }
 
   // ---- moderation: chat reports, stopped lines, mutes, appeals (server/moderation.ts) ----
   if (path === "moderation" || path.startsWith("moderation/")) return await moderationRoutes(db, path, method, url, req, me.username ?? me.id);

@@ -15,6 +15,7 @@ import { HealthPanel } from "./admin/Health";
 import { SwitchRow } from "./admin/Controls";
 import { SponsorsPanel } from "./admin/Sponsors";
 import { ModerationPanel } from "./admin/Moderation";
+import { MailPanel } from "./admin/Mail";
 
 
 
@@ -59,25 +60,26 @@ const SLOT_INFO: Record<string, [string, string]> = {
   between_games: ["Between games", "Shown on the end card after a game, at most once every 3 minutes."],
 };
 
-type Tab = "overview" | "games" | "people" | "health" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
+type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
-const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "moderation", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
+const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "inbox", "moderation", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
   { group: "Insights", tabs: ["overview", "games", "people"] },
-  { group: "Live", tabs: ["health"] },
+  { group: "Live", tabs: ["health", "inbox"] },
   { group: "Community", tabs: ["moderation", "players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "ads", "developers"] },
   { group: "Settings", tabs: ["team"] },
 ];
 /** Phones: these sit in the tab bar; everything else is under More. */
-const PHONE_TABS: Tab[] = ["overview", "games", "health"];
+const PHONE_TABS: Tab[] = ["overview", "games", "inbox", "health"];
 const TAB_INFO: Record<Tab, [string, string]> = {
   overview: ["Overview", "Real people only. Bots, data-centre traffic, your own visits and test runs are left out."],
   games: ["Games", "What people open, play, finish and quit. Click a game for the details."],
   people: ["Players and returns", "Who comes back, how long they stay, and what they share with friends."],
   health: ["Health", "Is anything broken, and what to do about it."],
+  inbox: ["Inbox", "hello@gamelake.com. Replies and new emails go out from this address, and answers come back here."],
   moderation: ["Moderation", "Chat at private tables: reports, lines the filter stopped, mutes and appeals. Open a player for their case file."],
   players: ["Accounts", "Find a player, rename, ban or delete."],
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
@@ -93,7 +95,7 @@ const periodName = (n: number) => (n === 1 ? "Today" : `${n} days`);
 const isTab = (x: string): x is Tab => (TAB_ORDER as string[]).includes(x);
 /** Only detail pages that exist: a known game under Games, the country list or one country under Players and returns. */
 const cleanSub = (t: Tab, x: string) =>
-  t === "games" && isGameId(x) ? x : t === "overview" && x === "sources" ? x : t === "people" && (x === "countries" || /^countries\/[A-Z]{2}$/.test(x)) && x !== "countries/IL" ? x : "";
+  t === "inbox" && /^(new|template|new\/\d{1,9}|t\/\d{1,9})$/.test(x) ? x : t === "games" && isGameId(x) ? x : t === "overview" && x === "sources" ? x : t === "people" && (x === "countries" || /^countries\/[A-Z]{2}$/.test(x)) && x !== "countries/IL" ? x : "";
 const PERM_INFO: Record<string, [string, string]> = {
   overview: ["Overview", "Visitors, plays and per-game numbers"],
   players: ["Players", "Find, rename, ban and delete players"],
@@ -105,6 +107,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   staff: ["Team", "Add, change and remove admins and moderators"],
   health: ["Health", "See errors, switch games off for repairs, turn on detailed logging"],
   moderation: ["Moderation", "Read chat reports and logs, mute, ban and answer appeals"],
+  mail: ["Inbox", "Read and answer hello@gamelake.com, edit the email template"],
 };
 
 const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
@@ -121,6 +124,12 @@ const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
     <>
       <path d="M12 3v3M12 18v3M4 12H1M23 12h-3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1" />
       <circle cx="12" cy="12" r="4" />
+    </>
+  ),
+  inbox: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
     </>
   ),
   more: <path d="M4 6h16M4 12h16M4 18h16" />,
@@ -144,6 +153,7 @@ export function AdminPortal() {
   const [ranges, setRanges] = useState<Partial<Record<Tab, number>>>({ overview: 7, games: 7, people: 30 });
   const [newErrors, setNewErrors] = useState(0);
   const [toModerate, setToModerate] = useState(0);
+  const [unreadMail, setUnreadMail] = useState(0);
   const [more, setMore] = useState(false);
 
   useEffect(() => {
@@ -163,6 +173,10 @@ export function AdminPortal() {
         if (first === fromHash) setSub(cleanSub(first, rest.join("/")));
         setAccess("ok");
         if (allowed("health")) api<{ newToday: number }>("admin/health").then((h) => setNewErrors(h.newToday)).catch(() => {});
+        if (allowed("inbox"))
+          api<{ counts: { unread: number } | null }>("admin/mail?folder=inbox")
+            .then((q) => setUnreadMail(q.counts?.unread ?? 0))
+            .catch(() => {});
         if (allowed("moderation"))
           api<{ reports: unknown[]; held: unknown[]; appeals: unknown[] }>("admin/moderation")
             .then((q) => setToModerate(q.reports.length + q.held.length + q.appeals.length))
@@ -214,6 +228,7 @@ export function AdminPortal() {
     <>
       {TAB_INFO[t][0]}
       {t === "health" && newErrors > 0 && <span className={s.badge}>{newErrors}</span>}
+      {t === "inbox" && unreadMail > 0 && <span className={s.badge}>{unreadMail}</span>}
       {t === "moderation" && toModerate > 0 && <span className={s.badge}>{toModerate}</span>}
     </>
   );
@@ -300,6 +315,7 @@ export function AdminPortal() {
         )}
         {personWho && <PersonDrawer who={personWho} onClose={() => setPersonWho(null)} />}
         {tab === "health" && <HealthPanel />}
+        {tab === "inbox" && <MailPanel sub={sub} go={(x) => go("inbox", x)} onUnread={setUnreadMail} />}
         {tab === "moderation" && <ModerationPanel />}
         {tab === "players" && <Players onOpen={setOpenPlayer} />}
         {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
@@ -317,6 +333,7 @@ export function AdminPortal() {
             <Icon k={t} />
             {TAB_INFO[t][0]}
             {t === "health" && newErrors > 0 && <span className={s.badge}>{newErrors}</span>}
+            {t === "inbox" && unreadMail > 0 && <span className={s.badge}>{unreadMail}</span>}
           </button>
         ))}
         <button type="button" aria-current={!phoneTabs.includes(tab) ? "page" : undefined} aria-expanded={more} onClick={() => setMore(true)}>

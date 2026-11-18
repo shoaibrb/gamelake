@@ -94,6 +94,12 @@ const en: LegalSet = {
         ],
       },
       {
+        heading: "If you email us",
+        body: [
+          "When you write to hello@gamelake.com, we keep your message, your email address and name as your mail app sends them, any attachments, and our replies in our own mailbox, stored with Cloudflare (which also delivers the emails we send). We use them only to answer you and never add you to a mailing list. We keep a conversation for up to 2 years after the last message; messages we delete or mark as spam are erased after 30 days. Ask us and we'll delete yours sooner.",
+        ],
+      },
+      {
         heading: "Why we use it",
         body: [
           "We use this data only to run the games, save your progress, show leaderboards, keep the site secure and understand which games people enjoy. Our legal basis is providing the service you ask for and our legitimate interest in keeping it safe and improving it.",

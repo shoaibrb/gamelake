@@ -94,6 +94,12 @@ const sv: LegalSet = {
         ],
       },
       {
+        heading: "Om du mejlar oss",
+        body: [
+          "När du skriver till hello@gamelake.com sparar vi ditt meddelande, din e-postadress och ditt namn så som ditt mejlprogram skickar dem, eventuella bilagor och våra svar i vår egen brevlåda hos Cloudflare (som också levererar mejlen vi skickar). Vi använder dem bara för att svara dig och lägger aldrig till dig på någon e-postlista. Vi sparar en konversation i upp till 2 år efter det senaste meddelandet; meddelanden som vi raderar eller markerar som skräppost tas bort efter 30 dagar. Be oss så raderar vi dina tidigare.",
+        ],
+      },
+      {
         heading: "Varför vi använder uppgifterna",
         body: [
           "Vi använder uppgifterna bara för att driva spelen, spara dina framsteg, visa topplistor, hålla sajten säker och förstå vilka spel folk gillar. Vår rättsliga grund är att tillhandahålla den tjänst du ber om och vårt berättigade intresse av att hålla den säker och förbättra den.",

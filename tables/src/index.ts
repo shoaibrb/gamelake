@@ -36,6 +36,8 @@ import { indexNow } from "../../server/indexnow";
 import { addAction, AUTO_FILTER, AUTO_REPORTS, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, REPORT_REASONS } from "../../server/chat";
 import { checkChat } from "../../server/chatFilter";
 import { sendDueReminders } from "../../server/push";
+import { cleanMail, receiveMail, sendWithBinding, type OutMail } from "../../server/mail";
+import { parseMail } from "../../server/mailParse";
 import { PLUGINS } from "./plugins";
 import type { LivePlugin, RacePlugin, TableCtx, TurnPlugin } from "./plugins/types";
 
@@ -44,6 +46,8 @@ export interface Env {
   LOBBY: DurableObjectNamespace<Lobby>;
   /** The site's D1 database, for online results on the leaderboards. Optional so the table still runs without it. */
   DB?: D1Database;
+  /** Cloudflare Email Service send binding: Admin › Inbox sends hello@gamelake.com mail through the "mailer" Lobby (server/mail.ts). */
+  EMAIL?: { send(m: unknown): Promise<{ messageId: string }> };
 }
 
 /** How long Hops "thinks" before a move, so his turns are visible. */
@@ -1101,6 +1105,12 @@ export class Lobby extends DurableObject<Env> {
     // (hibernated, so idle ones cost nothing) and rematch requests are pushed to it, or kept a while if no tab is open.
     if (url.pathname === "/inbox") return this.openInbox();
     if (url.pathname === "/push") return this.push(req);
+    // Admin › Inbox: the admin API (already checked the "mail" permission) hands over a rendered email to send
+    if (url.pathname === "/mail" && req.method === "POST") {
+      const m = (await req.json().catch(() => null)) as OutMail | null;
+      if (!m || !Array.isArray(m.to)) return json({ error: "bad" }, 400);
+      return json(await sendWithBinding(this.env.EMAIL, m));
+    }
     const b = (await req.json().catch(() => ({}))) as { uid?: string; code?: string; fresh?: string; wait?: number };
     const waiting = await this.ctx.storage.get<{ code: string; uid: string; at: number; wait?: number }>("w");
     // someone who switched Hops off waits longer before giving up
@@ -1180,6 +1190,15 @@ export default {
   async fetch(): Promise<Response> {
     return new Response("GameLake tables. Nothing to see here.", { status: 404 });
   },
+  /** Mail to hello@gamelake.com (Cloudflare Email Routing → this Worker): kept for Admin › Inbox (server/mail.ts). */
+  async email(message, env): Promise<void> {
+    if (!env.DB) {
+      message.setReject("Mailbox unavailable, please try again later");
+      return;
+    }
+    const raw = await new Response(message.raw).arrayBuffer();
+    await receiveMail(env.DB, await parseMail(raw, message.from, message.headers));
+  },
   /** Every 15 minutes: send the daily-puzzle reminders that are due (see server/push.ts). */
   async scheduled(_event, env, ctx): Promise<void> {
     if (!env.DB) return;
@@ -1203,6 +1222,8 @@ export default {
         await indexNow(db).catch((e) => console.error("indexnow", e));
         // chat: lines after 30 days, reports and moderation steps after a year (server/chat.ts)
         await cleanChat(db).catch((e) => console.error("chat clean", e));
+        // Admin › Inbox: trash and spam older than 30 days
+        await cleanMail(db).catch((e) => console.error("mail clean", e));
       })(),
     );
   },

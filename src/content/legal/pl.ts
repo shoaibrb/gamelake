@@ -94,6 +94,12 @@ const pl: LegalSet = {
         ],
       },
       {
+        heading: "Jeśli napiszesz do nas maila",
+        body: [
+          "Gdy piszesz na hello@gamelake.com, przechowujemy Twoją wiadomość, adres email i imię w takiej postaci, w jakiej wysyła je Twój program pocztowy, załączniki oraz nasze odpowiedzi w naszej własnej skrzynce w Cloudflare (który dostarcza też maile wysyłane przez nas). Używamy ich tylko po to, żeby Ci odpowiedzieć, i nigdy nie dopisujemy Cię do listy mailingowej. Każdą rozmowę przechowujemy do 2 lat od ostatniej wiadomości; wiadomości, które usuwamy lub oznaczamy jako spam, znikają po 30 dniach. Poproś, a usuniemy Twoje wcześniej.",
+        ],
+      },
+      {
         heading: "Po co tego używamy",
         body: [
           "Używamy tych danych wyłącznie do prowadzenia gier, zapisywania twoich postępów, wyświetlania rankingów, dbania o bezpieczeństwo serwisu i sprawdzania, jakie gry lubią gracze. Naszą podstawą prawną jest świadczenie usługi, o którą prosisz, oraz nasz prawnie uzasadniony interes w zapewnieniu jej bezpieczeństwa i ulepszaniu.",
