@@ -6,20 +6,26 @@ import { useEffect, useRef, type RefObject } from "react";
  * Bottom sheets close with a swipe down: a finger dragged down on the sheet (from its top, or anywhere once the
  * sheet's own content is scrolled to the top) moves it with the finger; let go past 90 px, or with a quick flick,
  * and `onClose` runs. Touch only: a mouse has the × and a tap outside. A tap still taps.
+ * `card`: `ref` is a dimmed layer holding the card as its first child; the swipe moves only the card and fades the
+ * layer's dim (`--scrim-k`, 1 → 0) instead of sliding the whole dark layer down with it.
  */
-export function useSwipeDown(ref: RefObject<HTMLElement | null>, onClose: () => void, on = true) {
+export function useSwipeDown(ref: RefObject<HTMLElement | null>, onClose: () => void, on = true, card = false) {
   const close = useRef(onClose);
   close.current = onClose;
   useEffect(() => {
-    const el = ref.current;
-    if (!el || !on) return;
+    const host = ref.current;
+    if (!host || !on) return;
+    const el = card ? ((host.firstElementChild as HTMLElement | null) ?? host) : host;
+    const dim = (k: number) => {
+      if (card) host.style.setProperty("--scrim-k", k >= 1 ? "" : String(Math.max(0, k)));
+    };
     let startY = 0;
     let startT = 0;
     let dy = 0;
     let tracking = false;
     let dragging = false;
     const scrolledDown = (t: EventTarget | null) => {
-      for (let n = t as HTMLElement | null; n && n !== el.parentElement; n = n.parentElement) {
+      for (let n = t as HTMLElement | null; n && n !== host.parentElement; n = n.parentElement) {
         if (n.scrollTop > 0 && n.scrollHeight > n.clientHeight + 1) return true;
       }
       return false;
@@ -47,6 +53,7 @@ export function useSwipeDown(ref: RefObject<HTMLElement | null>, onClose: () => 
       }
       if (dragging) {
         el.style.transform = `translateY(${Math.max(0, dy - 10)}px)`;
+        dim(1 - Math.max(0, dy - 10) / Math.max(200, el.offsetHeight));
         if (e.cancelable) e.preventDefault();
       }
     };
@@ -57,14 +64,17 @@ export function useSwipeDown(ref: RefObject<HTMLElement | null>, onClose: () => 
       const fast = dy / Math.max(1, performance.now() - startT) > 0.6;
       el.style.transition = "transform 0.2s ease";
       if (dy > 90 || (fast && dy > 30)) {
-        el.style.transform = "translateY(110%)";
+        el.style.transform = card ? `translateY(${window.innerHeight}px)` : "translateY(110%)";
+        dim(0);
         window.setTimeout(() => {
           el.style.transform = "";
           el.style.transition = "";
+          dim(1);
           close.current();
         }, 190);
       } else {
         el.style.transform = "";
+        dim(1);
         window.setTimeout(() => (el.style.transition = ""), 220);
       }
     };
@@ -78,5 +88,5 @@ export function useSwipeDown(ref: RefObject<HTMLElement | null>, onClose: () => 
       el.removeEventListener("touchend", end);
       el.removeEventListener("touchcancel", end);
     };
-  }, [ref, on]);
+  }, [ref, on, card]);
 }

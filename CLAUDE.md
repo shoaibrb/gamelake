@@ -107,6 +107,12 @@ Board tabs in boardModes (Word Hive Daily/Practice, Fruit Merge Classic/Daily).
 one speaker button opening a small card with both switches; colours from `--am-*` on the game's root). The end cards theme the shell's
 parts too (XP pills `[data-skin-badges]`, the new reward `[data-skin-unlock]` + `--unlock-bg`, share button, `[data-skin-foot]`, focus
 ring) by setting `--splash`/`--splash-text`/`--surface-raised`/`--focus-ring` on `.endCard`: reuse that block for any new own-look game.
+End cards everywhere (18 Nov 2026, Shoaib: themed cards sat off-centre, the swipe dragged a dark box, the peek bar kept navy/lime):
+`.endSheet` is a CENTRED card on phones too (no bottom sheet), its dim is its own `::before` layer; GameShell's swipe uses
+`useSwipeDown(ref, onClose, on, true)` (moves only the card, fades the dim via `--scrim-k`); a skinned card's colours are read off it
+(`lookOf` in EndPeek.tsx: card paper, ink, biggest filled button) and set as `--splash`/`--ink`/`--surface-raised`/`--unlock-bg` on the
+overlay, so the shell's reward box and pills match any themed card; the peek bar ("Back to results" + play) floats at the board's bottom
+(phones: just above the tab bar) in those same colours (`look`, `--peek-*`). Own-frame games' `.endSheet` cards centre the same way.
 Tangram: a tap turns a piece only if the pointer moved less than 12 px (4 px mouse; the old 0.12-unit slop turned taps into drags on
 phones), and ⟲ ⟳ buttons turn the chosen piece either way; Flip mirrors the chosen piece. Covers `starbattleChapel`, `wordhiveNight`, `tangramPaper`,
 `fruitmergeCrate` in covers.js (covers.html now loads Fraunces). Still to do: 2–4 strategy guides each (Ahrefs first).

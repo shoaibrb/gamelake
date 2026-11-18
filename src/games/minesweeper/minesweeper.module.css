@@ -1169,6 +1169,30 @@
   position: fixed;
   z-index: 950;
 }
+/* the dim behind the end card is its own layer: a swipe moves the card and fades this (--scrim-k from useSwipeDown) */
+.end.endSheet {
+  background: none;
+}
+.end.endSheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--card-scrim, rgba(8, 20, 26, 0.62));
+  opacity: var(--scrim-k, 1);
+  pointer-events: none;
+}
+.endSheet > * {
+  margin: auto;
+}
+/* a themed end card's reward box writes in the card's own ink (GameShell sets --ink from the card) */
+.end[data-skin] [data-skin-unlock] {
+  color: var(--ink);
+}
+/* a themed end card's focus ring follows its own ink, not the site's lime */
+.end[data-skin] :focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 38%, transparent);
+}
 .endCard {
   width: min(420px, 100%);
   max-height: none;
@@ -1321,29 +1345,24 @@
     font-size: 13.5px;
     line-height: 1.3;
   }
-  /* the end card is a bottom sheet over the whole screen, above the tab bar */
+  /* the end card sits in the middle of the whole screen, above the tab bar (18 Nov 2026, Shoaib: themed cards sat
+     off-centre as a bottom sheet); it still swipes down to show the board */
   .endSheet,
   .endSheet[data-fixed] {
     position: fixed;
     inset: 0;
     z-index: 950;
-    padding: 0;
-    align-items: end;
-    place-items: end stretch;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    place-items: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .endCard {
     width: 100%;
-    border-radius: 22px 22px 0 0;
-    padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
-    animation: calmSheet 0.3s ease-out;
-  }
-  .endCard::before {
-    content: "";
-    align-self: center;
-    width: 40px;
-    height: 4px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.18);
+    max-width: 420px;
+    border-radius: 22px;
+    padding: 16px 18px 16px;
+    animation: calmUp 0.3s ease-out;
   }
   .endTitle {
     font-size: 27px;
@@ -1354,12 +1373,6 @@
   }
   .endActions > :not(.play) {
     min-height: 50px;
-  }
-}
-@keyframes calmSheet {
-  from {
-    transform: translateY(40px);
-    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

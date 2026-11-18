@@ -361,10 +361,30 @@
   margin: 0;
   padding: 6px;
   border-radius: var(--radius-full);
-  background: rgba(6, 21, 30, 0.88);
+  background: var(--peek-bg, rgba(6, 21, 30, 0.88));
+  border: 1px solid color-mix(in srgb, var(--peek-ink, #fff) 16%, transparent);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   transform: translateX(-50%);
   animation: none;
+}
+.peekFloat :focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--peek-accent, var(--splash)) 55%, transparent);
+}
+.peekBottom {
+  top: auto;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 960;
+}
+/* phones: pinned just above the tab bar, so it's on screen however the page is scrolled */
+@media (max-width: 640px) {
+  .peekBottom {
+    position: fixed;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  :global(html.gl-full) .peekBottom,
+  :global(html[data-app]) .peekBottom {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
 }
 .peekBack,
 .peekPlay {
@@ -377,12 +397,14 @@
   cursor: pointer;
 }
 .peekBack {
-  background: var(--surface-raised);
-  color: var(--ink);
+  background: var(--peek-back, var(--surface-raised));
+  color: var(--peek-ink, var(--ink));
+  font-family: var(--peek-font, var(--font-sans));
 }
 .peekPlay {
-  background: var(--splash);
-  color: var(--on-splash);
+  background: var(--peek-accent, var(--splash));
+  color: var(--peek-on, var(--on-splash));
+  font-family: var(--peek-font, var(--font-sans));
 }
 @keyframes peekIn {
   from {

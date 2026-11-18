@@ -22,7 +22,7 @@ import { chrome } from "./gameStrings";
 import { dailyNumber } from "../minesweeper/engine";
 import { Mascot, type Mood } from "./Mascot";
 import { CoachHelp, type CoachInfo } from "./Coach";
-import { PeekBar, SeeBoardButton, useEndPeek } from "./EndPeek";
+import { lookOf, PeekBar, SeeBoardButton, useEndPeek } from "./EndPeek";
 import { ACH_EVENT } from "./achievements";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { embedBarStrings } from "@/lib/developerStrings";
@@ -213,6 +213,8 @@ export function GameShell(p: Props) {
   }, [p.mode, p.modes.length]);
 
   const [peeking, setPeeking] = useEndPeek(p.end);
+  // the bar that brings the results back wears the end card's colours (read just before it is put aside)
+  const [peekLook, setPeekLook] = useState<CSSProperties>();
 
   // full screen: Hops' line folds away for more room
   const [hopOff, toggleHop] = useHopFold();
@@ -344,9 +346,14 @@ export function GameShell(p: Props) {
   // the end card never scrolls: when the lake is shorter than the card, lay it over the window instead
   const endRef = useRef<HTMLDivElement>(null);
   // the end card is a bottom sheet on phones: swiping it down shows the board (Back brings it up again)
-  useSwipeDown(endRef, () => setPeeking(true), !!p.end && !peeking);
+  const peek = () => {
+    setPeekLook(lookOf(endRef.current?.firstElementChild));
+    setPeeking(true);
+  };
+  useSwipeDown(endRef, peek, !!p.end && !peeking, true);
   const [endFixed, setEndFixed] = useState(false);
   const showEnd = !!(p.end && p.profile && !peeking);
+  const skinned = !!p.endSkin;
   useLayoutEffect(() => {
     const el = endRef.current;
     if (!showEnd || !el) {
@@ -358,6 +365,23 @@ export function GameShell(p: Props) {
     if (!card || !stage) return;
     const fit = () => setEndFixed(stage.clientHeight < card.offsetHeight + 24);
     fit();
+    // a themed card: the shell's own parts on it (the new reward, its button, pills) take the card's colours, so no
+    // site navy or lime shows on a game's own paper (a game can still set these itself on its card)
+    if (skinned) {
+      const look = lookOf(card) as Record<string, string> | undefined;
+      const accent = look?.["--peek-accent"];
+      const ink = look?.["--peek-ink"];
+      if (accent && ink) {
+        const soft = `color-mix(in srgb, ${ink} 7%, transparent)`;
+        el.style.setProperty("--splash", accent);
+        el.style.setProperty("--on-splash", look["--peek-on"] ?? "#fff");
+        el.style.setProperty("--splash-text", accent);
+        el.style.setProperty("--ink", ink);
+        el.style.setProperty("--ink-muted", `color-mix(in srgb, ${ink} 65%, transparent)`);
+        el.style.setProperty("--surface-raised", soft);
+        el.style.setProperty("--unlock-bg", soft);
+      }
+    }
     // bring the card into view when the lake is taller than the window
     requestAnimationFrame(() => {
       const r = card.getBoundingClientRect();
@@ -366,7 +390,7 @@ export function GameShell(p: Props) {
     const ro = new ResizeObserver(fit);
     ro.observe(stage);
     return () => ro.disconnect();
-  }, [showEnd]);
+  }, [showEnd, skinned]);
 
 
   // the online card's ×: switch to the game's normal mode (Medium if it has one)
@@ -538,6 +562,9 @@ export function GameShell(p: Props) {
         </div>
         {p.overlay}
 
+        {p.end && p.profile && peeking && (
+          <PeekBar floating bottom look={peekLook} locale={p.locale} onBack={() => setPeeking(false)} primary={p.end.primary} />
+        )}
         {p.end && p.profile && !peeking && p.endSkin && (
           <div ref={endRef} className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={p.end.title} data-fixed={endFixed || undefined} data-skin>
             {p.endSkin({
@@ -566,7 +593,7 @@ export function GameShell(p: Props) {
               ),
               foot: (
                 <div className={s.endFoot} data-skin-foot>
-                  <SeeBoardButton locale={p.locale} onClick={() => setPeeking(true)} />
+                  <SeeBoardButton locale={p.locale} onClick={peek} />
                   <SponsorEndBrand locale={p.locale} mode={p.mode} />
                   <EndReportLink locale={p.locale} />
                   <EmbedEndBrand locale={p.locale} />
@@ -655,7 +682,7 @@ export function GameShell(p: Props) {
                 </button>
               </div>
               <div className={s.endFoot}>
-                <SeeBoardButton locale={p.locale} onClick={() => setPeeking(true)} />
+                <SeeBoardButton locale={p.locale} onClick={peek} />
                 <SponsorEndBrand locale={p.locale} mode={p.mode} />
                 <EndReportLink locale={p.locale} />
                 <EmbedEndBrand locale={p.locale} />
@@ -665,9 +692,6 @@ export function GameShell(p: Props) {
         )}
       </div>
 
-      {p.end && p.profile && peeking && (
-        <PeekBar locale={p.locale} onBack={() => setPeeking(false)} primary={p.end.primary} />
-      )}
 
       {p.below && <div className={s.below}>{p.below}</div>}
 

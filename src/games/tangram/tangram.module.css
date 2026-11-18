@@ -404,7 +404,6 @@
   color: var(--tg-ink);
   text-align: center;
   font-family: var(--font-display, "Bricolage Grotesque", sans-serif);
-  transform: rotate(-0.6deg);
 }
 .endShape {
   width: 160px;
