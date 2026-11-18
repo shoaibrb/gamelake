@@ -3,6 +3,94 @@ import type { GuideSet } from "./types";
 const es: GuideSet = {
   labels: { howToPlay: "Cómo se juega", tips: "Consejos para ganar", faq: "Preguntas frecuentes", controls: "Controles", modes: "Modos" },
   games: {
+    starbattle: {
+      intro:
+        "Juega gratis a Star Battle online: un juego de lógica en el que cada fila, cada columna y cada color tiene exactamente una estrella, y ninguna toca a otra. Fácil 6×6, Medio 8×8, Difícil 10×10 y un puzle diario nuevo cada día, todos con solución por lógica.",
+      howTo: [
+        "Pon una estrella en cada fila, cada columna y cada zona de color.",
+        "Las estrellas no pueden tocarse, ni siquiera en diagonal.",
+        "Toca una casilla una vez para un punto (aquí no hay estrella) y dos para una estrella; arrastra para marcar una línea.",
+        "Cuando colocas la última estrella sin romper ninguna regla, la vidriera se ilumina.",
+      ],
+      tips: [
+        "Empieza por las zonas más pequeñas: un color con pocas casillas limita dónde va su estrella.",
+        "Cada estrella descarta su fila, su columna, su color y las ocho casillas de alrededor: márcalas enseguida.",
+        "Si dos colores solo caben en las mismas dos filas, ningún otro color puede poner su estrella en ellas.",
+        "¿Atascado? Toca a Hops para Enséñame: te muestra el siguiente paso y por qué.",
+      ],
+      faq: [
+        ["¿Qué es Star Battle?", "Es un juego de lógica en cuadrícula dividida en zonas de color. Colocas estrellas para que cada fila, columna y zona tenga una y ninguna toque a otra."],
+        ["¿Es igual que el juego de las reinas?", "Sigue las mismas reglas que los populares puzles de reinas: una por fila, columna y zona, sin tocarse. Aquí se llama Star Battle, su nombre original."],
+        ["¿Hay que adivinar?", "No. Cada puzle tiene una sola solución, comprobada con un solucionador que solo usa lógica."],
+        ["¿Hay un puzle diario?", "Sí. Cada día a medianoche sale un nuevo puzle de 8×8, el mismo para todos."],
+      ],
+    },
+    wordhive: {
+      intro:
+        "Juega gratis a Colmena de palabras: siete letras en un panal y tienes que formar todas las palabras que puedas, siempre con la letra dorada del centro. Una colmena del día nueva cada día y todas las de práctica que quieras.",
+      howTo: [
+        "Toca las letras (o escríbelas) para formar una palabra de 4 letras o más y pulsa Enviar.",
+        "Cada palabra lleva la letra dorada del centro; las demás se pueden repetir.",
+        "Las de 4 letras valen 1 punto, las más largas un punto por letra, y una palabra con las siete letras suma 7 más.",
+        "Sube de rango de Recién llegada a Reina de la colmena. Al llegar a Abeja obrera completas la colmena y puedes seguir.",
+      ],
+      tips: [
+        "Busca terminaciones frecuentes como -AR, -ER, -ADO o -ERO con las letras de la colmena.",
+        "Mezcla las letras de fuera: otro orden te enseña palabras que no veías.",
+        "Busca pronto la palabra con las siete letras: es la que más vale.",
+        "Toca a Hops para Enséñame y te da las dos primeras letras y la longitud de una palabra pendiente.",
+      ],
+      faq: [
+        ["¿Cómo se juega?", "Forma palabras con las siete letras del panal. Cada palabra necesita al menos 4 letras y la letra del centro."],
+        ["¿Es como el juego Spelling Bee?", "Sigue la misma idea que los populares juegos de palabras tipo spelling bee: siete letras, una obligatoria en el centro y rangos según tu puntuación."],
+        ["¿Qué palabras valen?", "Palabras comunes del diccionario. Las tildes no cuentan, pero la Ñ es una letra propia. No valen nombres ni abreviaturas."],
+        ["¿Es gratis?", "Sí. Juega gratis en el navegador con una colmena nueva cada día."],
+      ],
+    },
+    tangram: {
+      intro:
+        "Juega gratis al tangram online: llena cada figura con las siete piezas clásicas, dos triángulos grandes, uno mediano, dos pequeños, un cuadrado y un paralelogramo. Cientos de figuras, tres niveles y un tangram del día nuevo cada día.",
+      howTo: [
+        "Arrastra las siete piezas de la bandeja a la figura oscura.",
+        "Toca una pieza para girarla un octavo de vuelta; Voltear da la vuelta al paralelogramo.",
+        "Las piezas se ajustan a las esquinas cuando están cerca.",
+        "La figura está resuelta cuando queda llena del todo y nada sobresale.",
+      ],
+      tips: [
+        "Coloca primero los dos triángulos grandes: cubren la mitad de cualquier figura.",
+        "Fíjate en las esquinas de 45°: solo un triángulo o el paralelogramo las llenan.",
+        "Deja el cuadrado y los triángulos pequeños para los últimos huecos.",
+        "En Fácil las líneas dentro de la figura te muestran dónde va cada pieza.",
+      ],
+      faq: [
+        ["¿Cuáles son las siete piezas del tangram?", "Dos triángulos grandes, uno mediano, dos pequeños, un cuadrado y un paralelogramo, todos cortados de un mismo cuadrado."],
+        ["¿Hay que usar las siete piezas?", "Sí. Cada figura usa las siete piezas sin que se solapen."],
+        ["¿Hay una sola solución?", "A veces hay varias. Cualquier forma de llenar la figura exactamente vale."],
+        ["¿Es bueno para niños?", "Sí. Ayuda a entender las formas y el espacio, y en Fácil se ven las líneas de ayuda."],
+      ],
+    },
+    fruitmerge: {
+      intro:
+        "Juega gratis al juego de la sandía online: suelta fruta en la caja y, cuando dos iguales se tocan, se fusionan en una más grande, desde una cereza hasta la sandía. Mantén la fruta por debajo de la línea roja todo lo que puedas.",
+      howTo: [
+        "Muévete por encima de la caja y toca (o pulsa Espacio) para soltar la fruta.",
+        "Dos frutas iguales que se tocan se fusionan en la siguiente.",
+        "Las frutas grandes dan más puntos; la sandía es la más grande.",
+        "La partida acaba cuando la fruta se queda por encima de la línea roja.",
+      ],
+      tips: [
+        "Deja las frutas grandes abajo y en los lados, y las pequeñas en el centro.",
+        "Mira la siguiente fruta (en la cesta) antes de soltar.",
+        "Suelta las frutas pequeñas junto a su pareja para que se fusionen enseguida.",
+        "Toca a Hops para Enséñame: te enseña un buen sitio para la fruta que tienes.",
+      ],
+      faq: [
+        ["¿Cómo se consigue una sandía?", "Fusionando dos melones. Cada fruta se une con su gemela en la siguiente: cereza, fresa, uva, limón, naranja, manzana, pera, melocotón, piña, melón y sandía."],
+        ["¿Es el juego de la sandía?", "Sí, se juega como el popular juego de fusionar frutas: suelta, une y llega a la sandía."],
+        ["¿Cuándo termina la partida?", "Cuando una fruta se queda dos segundos por encima de la línea roja."],
+        ["¿Hay partida diaria?", "Sí. La caja del día da a todos la misma fruta en el mismo orden, con un intento al día."],
+      ],
+    },
     wordguess: {
       intro:
         "Juega gratis a Adivina la palabra: encuentra la palabra oculta de 5 letras en 6 intentos, con pistas de colores tras cada jugada. Una palabra diaria nueva cada día y partidas de práctica sin límite.",

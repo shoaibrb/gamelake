@@ -2,6 +2,94 @@ import type { GuideSet } from "./types";
 const nl: GuideSet = {
   labels: { howToPlay: "Zo speel je", tips: "Tips om te winnen", faq: "Vragen", controls: "Besturing", modes: "Spelmodi" },
   games: {
+    starbattle: {
+      intro:
+        "Speel Star Battle gratis online: een logische puzzel waarin elke rij, elke kolom en elke kleur precies één ster heeft en geen twee sterren elkaar raken. Makkelijk 6×6, Gemiddeld 8×8, Moeilijk 10×10 en elke dag een nieuwe puzzel van de dag, allemaal met logica op te lossen.",
+      howTo: [
+        "Zet één ster in elke rij, elke kolom en elk kleurvlak.",
+        "Sterren raken elkaar nooit, ook niet schuin.",
+        "Tik een vakje één keer voor een stip (hier geen ster) en twee keer voor een ster; sleep om een rij te stippen.",
+        "Staat de laatste ster zonder een regel te breken, dan licht het raam op.",
+      ],
+      tips: [
+        "Begin bij de kleinste vlakken: een kleur met weinig vakjes beperkt waar de ster kan.",
+        "Elke ster sluit zijn rij, kolom, kleur en de acht vakjes eromheen uit: zet daar meteen stippen.",
+        "Passen twee kleuren alleen in dezelfde twee rijen, dan kan geen andere kleur daar een ster zetten.",
+        "Vast? Tik op Hops voor Leer het me: hij laat de volgende stap zien en zegt waarom.",
+      ],
+      faq: [
+        ["Wat is Star Battle?", "Een logische puzzel op een rooster met kleurvlakken. Je zet sterren zo dat elke rij, kolom en elk vlak er één heeft en ze elkaar niet raken."],
+        ["Is dit hetzelfde als het koninginnenspel?", "Het volgt dezelfde regels als de bekende koninginnenpuzzels: één per rij, kolom en vlak, zonder elkaar te raken. Hier heet het zoals het origineel: Star Battle."],
+        ["Moet je gokken?", "Nee. Elke puzzel heeft één oplossing, gecontroleerd door een oplosser die alleen logica gebruikt."],
+        ["Is er een puzzel van de dag?", "Ja. Elke dag om middernacht komt er een nieuwe 8×8, voor iedereen dezelfde."],
+      ],
+    },
+    wordhive: {
+      intro:
+        "Speel Woordenkorf gratis: zeven letters in een honingraat en jij maakt zo veel mogelijk woorden, altijd met de gouden letter in het midden. Elke dag een nieuwe korf van de dag en zo veel oefenkorven als je wilt.",
+      howTo: [
+        "Tik de letters aan (of typ ze) voor een woord van 4 letters of meer en druk op Invoeren.",
+        "Elk woord bevat de gouden letter in het midden; de andere letters mag je vaker gebruiken.",
+        "Woorden van 4 letters zijn 1 punt, langere een punt per letter, en een woord met alle zeven letters levert 7 punten extra op.",
+        "Klim van Net binnen tot Koningin van de korf. Bezige bij maakt de korf af, en je kunt doorgaan.",
+      ],
+      tips: [
+        "Zoek vaak voorkomende uitgangen zoals -EN, -ER, -ING of -HEID met de letters uit de korf.",
+        "Schud de buitenste letters: een andere volgorde laat gemiste woorden zien.",
+        "Zoek vroeg naar het woord met alle zeven letters: dat levert het meest op.",
+        "Tik op Hops voor Leer het me: je krijgt de eerste twee letters en de lengte van een ontbrekend woord.",
+      ],
+      faq: [
+        ["Hoe speel je Woordenkorf?", "Maak woorden met de zeven letters uit de honingraat. Elk woord heeft minstens 4 letters en bevat de middelste letter."],
+        ["Is het zoals Spelling Bee in het Nederlands?", "Ja, het volgt hetzelfde idee als de bekende spelling bee-woordspellen: zeven letters, één verplichte letter in het midden en rangen voor je score."],
+        ["Welke woorden tellen?", "Gewone woorden uit het woordenboek. Namen, afkortingen en scheldwoorden tellen niet."],
+        ["Is het gratis?", "Ja. Speel gratis in je browser, met elke dag een nieuwe korf."],
+      ],
+    },
+    tangram: {
+      intro:
+        "Speel tangram gratis online: vul elke vorm met de zeven klassieke stukken, twee grote driehoeken, een middelste, twee kleine, een vierkant en een parallellogram. Honderden vormen, drie niveaus en elke dag een nieuwe tangram van de dag.",
+      howTo: [
+        "Sleep de zeven stukken uit het bakje in de donkere vorm.",
+        "Tik op een stuk om het een achtste slag te draaien; Spiegelen keert het parallellogram om.",
+        "Dicht bij hoeken klikken de stukken vast.",
+        "De vorm is opgelost als hij helemaal gevuld is en er niets uitsteekt.",
+      ],
+      tips: [
+        "Leg eerst de twee grote driehoeken: die vullen de helft van elke vorm.",
+        "Let op scherpe hoeken van 45°: alleen een driehoek of het parallellogram past daar.",
+        "Bewaar het vierkant en de kleine driehoeken voor de laatste gaten.",
+        "Op Makkelijk laten lijnen in de vorm zien waar elk stuk hoort.",
+      ],
+      faq: [
+        ["Wat zijn de zeven tangramstukken?", "Twee grote driehoeken, een middelste driehoek, twee kleine driehoeken, een vierkant en een parallellogram, allemaal uit één vierkant gesneden."],
+        ["Moet je alle zeven stukken gebruiken?", "Ja. Elke vorm gebruikt alle zeven stukken, zonder overlap."],
+        ["Is er maar één oplossing?", "Soms meer. Elke indeling die de vorm precies vult, telt."],
+        ["Is tangram goed voor kinderen?", "Ja. Het traint vormgevoel en ruimtelijk inzicht, en op Makkelijk helpen lijnen in de vorm."],
+      ],
+    },
+    fruitmerge: {
+      intro:
+        "Speel het watermeloen spel gratis online: laat fruit in de kist vallen en als twee dezelfde elkaar raken, smelten ze samen tot een grotere, van kers tot watermeloen. Houd het fruit zo lang mogelijk onder de rode lijn.",
+      howTo: [
+        "Schuif boven de kist en tik (of druk op spatie) om de vrucht te laten vallen.",
+        "Twee dezelfde vruchten die elkaar raken worden de volgende.",
+        "Grotere vruchten leveren meer punten op; de watermeloen is de grootste.",
+        "Het spel stopt als er fruit boven de rode lijn blijft liggen.",
+      ],
+      tips: [
+        "Houd grote vruchten onderin en langs de randen, kleine in het midden.",
+        "Kijk naar de volgende vrucht (in het mandje) voor je loslaat.",
+        "Laat kleine vruchten naast hun tweeling vallen zodat ze meteen samensmelten.",
+        "Tik op Hops voor Leer het me: hij wijst een goede plek voor de vrucht in je hand.",
+      ],
+      faq: [
+        ["Hoe maak je een watermeloen?", "Door twee meloenen samen te smelten. Elke vrucht smelt met zijn tweeling samen tot de volgende: kers, aardbei, druif, citroen, sinaasappel, appel, peer, perzik, ananas, meloen, watermeloen."],
+        ["Is dit het watermeloen spel?", "Ja, het speelt als het bekende fruit-samensmeltspel: laten vallen, samensmelten en de watermeloen halen."],
+        ["Wanneer is het spel afgelopen?", "Als een vrucht twee seconden boven de rode lijn blijft."],
+        ["Is er een spel van de dag?", "Ja. De kist van de dag geeft iedereen hetzelfde fruit in dezelfde volgorde, met één poging per dag."],
+      ],
+    },
     wordguess: {
       intro:
         "Speel Woord raden gratis online in je browser: vind het verborgen woord van 5 letters in 6 pogingen, met kleurhints na elke gok. Elke dag een nieuw dagelijks woord, plus onbeperkt oefenen van Makkelijk tot Moeilijk. Zo ken je het misschien van Wordle.",

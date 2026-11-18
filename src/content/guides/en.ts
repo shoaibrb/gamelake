@@ -3,6 +3,94 @@ import type { GuideSet } from "./types";
 const en: GuideSet = {
   labels: { howToPlay: "How to play", tips: "Tips to win", faq: "Questions", controls: "Controls", modes: "Modes" },
   games: {
+    starbattle: {
+      intro:
+        "Play Star Battle free online: a logic puzzle where every row, every column and every colour of glass holds exactly one star, and no two stars touch. Easy 6×6, Medium 8×8, Hard 10×10 and a new Daily puzzle every day, all solvable by logic alone.",
+      howTo: [
+        "Place one star in every row, every column and every coloured region.",
+        "Stars may never touch, not even diagonally.",
+        "Tap a cell once for a dot (no star here) and twice for a star; drag to dot a whole line.",
+        "When the last star is placed without breaking a rule, the window lights up.",
+      ],
+      tips: [
+        "Start with the smallest regions: a colour with only a few cells limits where its star can go.",
+        "Every star rules out its row, column, colour and the eight cells around it, so dot those right away.",
+        "If two colours fit only inside the same two rows, no other colour can put its star in those rows.",
+        "Stuck? Tap Hops for Teach me: he shows the next step and explains why.",
+      ],
+      faq: [
+        ["What is Star Battle?", "Star Battle is a grid logic puzzle. The grid is split into coloured regions, and you place stars so that each row, column and region has one star and no two stars touch."],
+        ["Is Star Battle the same as the queens game?", "It follows the same rules as the popular one-star queens puzzles: one per row, column and region, never touching. Here it is called Star Battle, the puzzle's original name."],
+        ["Do I ever need to guess?", "No. Every puzzle has exactly one solution and was checked by a solver that only uses logical steps."],
+        ["Is there a daily puzzle?", "Yes. A new 8×8 Daily puzzle appears every day at midnight, the same for everyone."],
+      ],
+    },
+    wordhive: {
+      intro:
+        "Play Word Hive free online: seven letters sit in a honeycomb and you make as many words as you can, always using the gold letter in the middle. A new Daily hive every day and as many practice hives as you like.",
+      howTo: [
+        "Tap the letters (or type them) to spell a word of 4 letters or more, then press Enter.",
+        "Every word must use the gold centre letter; the other letters can be used as often as you like.",
+        "4-letter words score 1 point, longer words a point per letter, and a word with all seven letters scores 7 extra.",
+        "Climb the ranks from Buzzing in to Queen of the hive. Reaching Busy bee finishes the hive, and you can keep going.",
+      ],
+      tips: [
+        "Look for common endings like -ING, -ED or -ER that use the hive's letters.",
+        "Shuffle the outer letters: a new order often shows a word you missed.",
+        "Hunt for the all-seven word early; it's worth the most.",
+        "Tap Hops for Teach me to get the first two letters and the length of a word you haven't found.",
+      ],
+      faq: [
+        ["How do you play Word Hive?", "Make words from the seven letters in the honeycomb. Each word needs at least 4 letters and must include the centre letter."],
+        ["Is Word Hive like the spelling bee game?", "It follows the same idea as popular spelling bee word puzzles: seven letters, one required centre letter and ranks for your score."],
+        ["What counts as a word?", "Common dictionary words. Names, places, abbreviations and rude words are left out."],
+        ["Is it free?", "Yes. Play free in your browser with a new Daily hive every day."],
+      ],
+    },
+    tangram: {
+      intro:
+        "Play Tangram free online: fill each shape with the seven classic tangram pieces, two big triangles, a middle triangle, two small triangles, a square and a parallelogram. Hundreds of shapes, three levels and a new Daily tangram every day.",
+      howTo: [
+        "Drag the seven pieces from the tray into the dark shape.",
+        "Tap a piece to turn it an eighth of a turn; use Flip to mirror the parallelogram.",
+        "Pieces snap to corners when they come close.",
+        "The shape is solved when it's completely filled and nothing sticks out.",
+      ],
+      tips: [
+        "Place the two big triangles first: they cover half of every shape.",
+        "Look for sharp 45° corners: only a triangle or the parallelogram can fill them.",
+        "The square and the small triangles are best kept for the last gaps.",
+        "On Easy the lines inside the shape show you where each piece goes.",
+      ],
+      faq: [
+        ["What are the seven tangram pieces?", "Two large triangles, one medium triangle, two small triangles, a square and a parallelogram, all cut from one square."],
+        ["Do you have to use all seven pieces?", "Yes. Every tangram uses all seven pieces, with no overlaps."],
+        ["Is there more than one solution?", "Sometimes. Any arrangement that fills the shape exactly counts."],
+        ["Is Tangram good for kids?", "Yes. It builds shape sense and spatial thinking, and Easy shows the lines inside the shape as a help."],
+      ],
+    },
+    fruitmerge: {
+      intro:
+        "Play Fruit Merge free online: drop fruit into the crate, and when two of the same touch they merge into a bigger one, from a cherry all the way to a watermelon. Keep the pile under the red line for as long as you can.",
+      howTo: [
+        "Move along the top of the crate and tap (or press Space) to drop the fruit.",
+        "Two of the same fruit that touch merge into the next one up.",
+        "Bigger fruit score more points; the watermelon is the biggest.",
+        "The game ends when fruit stays above the red line.",
+      ],
+      tips: [
+        "Keep the big fruit along the bottom and the sides, and the small ones in the middle.",
+        "Look at the next fruit (in the basket) before you drop.",
+        "Drop small fruit next to a twin so they merge straight away.",
+        "Tap Hops for Teach me: he shows a good spot for the fruit in hand.",
+      ],
+      faq: [
+        ["How do you make a watermelon?", "Merge two melons. Every fruit merges with its twin into the next one: cherry, strawberry, grape, lemon, orange, apple, pear, peach, pineapple, melon, watermelon."],
+        ["Is Fruit Merge the watermelon game?", "Yes, it plays like the popular watermelon merge game: drop, merge and try to reach the watermelon."],
+        ["When does the game end?", "When fruit stays above the red line for two seconds."],
+        ["Is there a daily game?", "Yes. The Daily crate gives everyone the same fruit in the same order, and you get one try a day."],
+      ],
+    },
     wordguess: {
       intro:
         "Play Word Guess free online: find the hidden 5-letter word in 6 tries, with colour clues after every guess. A new Daily word every day, plus unlimited practice games from Easy to Hard.",

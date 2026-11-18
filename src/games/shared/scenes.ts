@@ -125,6 +125,14 @@ export const ART: Record<string, Prim[]> = {
     { d: cir(50, 50, 41), w: 1, o: 0.55 },
   ],
   peony: peony(),
+  // three cells of honeycomb (Word Hive)
+  hexes: [
+    { d: "M30 22L46 22L54 36L46 50L30 50L22 36Z" + "M54 36L70 36L78 50L70 64L54 64L46 50Z" + "M30 50L46 50L54 64L46 78L30 78L22 64Z", w: 1.4 },
+  ],
+  // two tangram triangles and a square (Tangram)
+  tans: [{ d: "M14 80L50 44L86 80Z", w: 1.5 }, { d: "M50 44L68 26L86 44L68 62Z", w: 1.4, o: 0.8 }, { d: "M14 80L14 44L32 62Z", w: 1.3, o: 0.7 }],
+  // a round fruit with a stem and a leaf (Fruit Merge)
+  fruit: [{ d: cir(50, 58, 28), w: 1.6 }, { d: "M50 30Q52 20 60 16", w: 1.5 }, { d: "M56 22Q68 12 78 20Q66 30 56 22Z", w: 1.3, o: 0.8 }],
   rings: [{ d: ell(50, 50, 46, 17), w: 1.2 }, { d: ell(50, 50, 31, 11.5), w: 1.2, o: 0.8 }, { d: ell(50, 50, 16, 6), w: 1.2, o: 0.6 }],
   reeds: [
     { d: "M28 102C29 78 27 54 22 26M40 102C40 80 43 60 50 36M52 102C51 86 48 70 41 56M64 102C65 88 69 74 78 60M72 102C72 92 74 84 80 76", w: 1.6 },
@@ -920,6 +928,48 @@ export const SCENES: Record<string, Scene> = {
   },
 
   /* --- puzzles --- */
+  // Star Battle: a moonlit chapel, stars in two corners
+  starbattle: {
+    c: ["#1c2440", "#11152a", "#0b0d14"],
+    ink: "#dfe8ff",
+    a: 0.06,
+    marks: [
+      ["stars", 6, 10, 130, -8],
+      ["star8", 94, 90, 110, 12, 0.045],
+    ],
+  },
+  // Word Hive: honey at night, honeycomb in the corners
+  wordhive: {
+    c: ["#241d14", "#1b1712", "#141210"],
+    ink: "#f2a900",
+    a: 0.07,
+    marks: [
+      ["hexes", 5, 12, 130, 0],
+      ["hexes", 95, 88, 120, 30, 0.05],
+    ],
+  },
+  // Tangram: kraft paper with paper pieces
+  tangram: {
+    c: ["#e9d9bd", "#dcc8a5", "#cdb68f"],
+    tex: "grain",
+    ink: "#6f5b43",
+    a: 0.09,
+    marks: [
+      ["tans", 6, 88, 120, -10],
+      ["tans", 94, 12, 100, 170, 0.07],
+    ],
+  },
+  // Fruit Merge: a picnic cloth
+  fruitmerge: {
+    c: ["#fff3e0", "#fbe6c8", "#f3d6ad"],
+    tex: "weave",
+    ink: "#d6423a",
+    a: 0.09,
+    marks: [
+      ["fruit", 6, 86, 120, -12],
+      ["fruit", 94, 12, 90, 14, 0.07],
+    ],
+  },
   sudoku: {
     c: ["#243849", "#182733", "#121d27"],
     marks: [

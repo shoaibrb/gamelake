@@ -1,0 +1,93 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+
+/**
+ * Helpers for games that fill the frame edge to edge with their own cards (Gomoku, Hangman, Star Battle, …):
+ * whether the page is in full screen, whether a touch screen is held on its side, and the stage's exact height
+ * in full screen (the root carries `data-gl-whole` so the shell stops scaling it).
+ */
+export function useFull(): boolean {
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const html = document.documentElement;
+    const on = () => setFull(html.classList.contains("gl-full"));
+    on();
+    const mo = new MutationObserver(on);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, []);
+  return full;
+}
+
+/** A touch screen on its side: these games play upright (like Pool) and show "Turn your phone upright". */
+export function useSideways(): { touch: boolean; sideways: boolean } {
+  const [st, setSt] = useState({ touch: false, sideways: false });
+  useEffect(() => {
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const land = window.matchMedia("(orientation: landscape) and (max-height: 540px)");
+    const on = () => setSt({ touch: coarse.matches, sideways: coarse.matches && land.matches });
+    on();
+    coarse.addEventListener("change", on);
+    land.addEventListener("change", on);
+    return () => {
+      coarse.removeEventListener("change", on);
+      land.removeEventListener("change", on);
+    };
+  }, []);
+  return st;
+}
+
+/** The stage's height in full screen (null otherwise), measured from the closest `[data-gl-stage]`. */
+export function useFullHeight(root: RefObject<HTMLElement | null>, full: boolean): number | null {
+  const [h, setH] = useState<number | null>(null);
+  useEffect(() => {
+    if (!full) {
+      setH(null);
+      return;
+    }
+    const measure = () => {
+      const stage = root.current?.closest("[data-gl-stage]") as HTMLElement | null;
+      setH(Math.max(320, Math.floor(stage?.clientHeight ?? window.innerHeight)));
+    };
+    measure();
+    const raf = requestAnimationFrame(measure);
+    window.addEventListener("resize", measure);
+    window.visualViewport?.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measure);
+      window.visualViewport?.removeEventListener("resize", measure);
+    };
+  }, [full, root]);
+  return h;
+}
+
+/** The game's own full-screen button: asks the player frame, and on touch screens locks the screen upright where allowed. */
+export function toggleFull(full: boolean, touch: boolean) {
+  window.dispatchEvent(new Event(full ? "gl-want-exit" : "gl-want-full"));
+  if (!full && touch) {
+    const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
+    void o?.lock?.("portrait").catch(() => {});
+  }
+}
+
+/**
+ * A callback ref that writes the box's own size as `--bw` / `--bh` (px). Boards size from these instead of `cqh`:
+ * Chrome resolves `cqh` to 0 for a flex item whose height comes only from `flex: 1` on the page (the board collapsed).
+ */
+export function useBoxVars(): (el: HTMLElement | null) => void {
+  const ro = useRef<ResizeObserver | null>(null);
+  return useCallback((el: HTMLElement | null) => {
+    ro.current?.disconnect();
+    ro.current = null;
+    if (!el) return;
+    const set = () => {
+      el.style.setProperty("--bw", `${el.clientWidth}px`);
+      el.style.setProperty("--bh", `${el.clientHeight}px`);
+    };
+    set();
+    ro.current = new ResizeObserver(set);
+    ro.current.observe(el);
+  }, []);
+}

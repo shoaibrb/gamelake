@@ -2,6 +2,94 @@ import type { GuideSet } from "./types";
 const sv: GuideSet = {
   labels: { howToPlay: "Så spelar du", tips: "Tips för att vinna", faq: "Frågor", controls: "Kontroller", modes: "Lägen" },
   games: {
+    starbattle: {
+      intro:
+        "Spela Star Battle gratis online: ett logikpussel där varje rad, varje kolumn och varje färg har exakt en stjärna och inga stjärnor rör varandra. Lätt 6×6, Medel 8×8, Svår 10×10 och ett nytt dagens pussel varje dag, alla lösbara med logik.",
+      howTo: [
+        "Sätt en stjärna i varje rad, varje kolumn och varje färgfält.",
+        "Stjärnor får aldrig röra varandra, inte ens snett.",
+        "Tryck på en ruta en gång för en prick (ingen stjärna här) och två gånger för en stjärna; dra för att pricka en rad.",
+        "När den sista stjärnan sitter utan att bryta någon regel lyser fönstret upp.",
+      ],
+      tips: [
+        "Börja med de minsta fälten: en färg med få rutor begränsar var stjärnan kan stå.",
+        "Varje stjärna utesluter sin rad, kolumn, färg och de åtta rutorna runt den: pricka dem direkt.",
+        "Får två färger bara plats i samma två rader kan ingen annan färg sätta sin stjärna där.",
+        "Fast? Tryck på Hops för Lär mig: han visar nästa steg och förklarar varför.",
+      ],
+      faq: [
+        ["Vad är Star Battle?", "Ett logikpussel på ett rutnät med färgfält. Du sätter stjärnor så att varje rad, kolumn och fält har en och att de inte rör varandra."],
+        ["Är det samma som drottningspelet?", "Det följer samma regler som de populära drottningpusslen: en per rad, kolumn och fält, utan beröring. Här heter det som originalet: Star Battle."],
+        ["Måste man gissa?", "Nej. Varje pussel har en enda lösning, kontrollerad av en lösare som bara använder logik."],
+        ["Finns det ett dagens pussel?", "Ja. Varje dag vid midnatt kommer ett nytt 8×8, samma för alla."],
+      ],
+    },
+    wordhive: {
+      intro:
+        "Spela Ordkupan gratis: sju bokstäver i en vaxkaka och du bildar så många ord du kan, alltid med den gyllene bokstaven i mitten. En ny dagens kupa varje dag och så många övningskupor du vill.",
+      howTo: [
+        "Tryck på bokstäverna (eller skriv dem) för ett ord med minst 4 bokstäver och tryck på Skicka.",
+        "Varje ord har den gyllene bokstaven i mitten; de andra får upprepas.",
+        "Ord med 4 bokstäver ger 1 poäng, längre ett poäng per bokstav, och ett ord med alla sju bokstäverna ger 7 poäng extra.",
+        "Klättra från Nykomling till Kupans drottning. Flitigt bi klarar kupan, och du kan fortsätta.",
+      ],
+      tips: [
+        "Leta efter vanliga ändelser som -ARE, -ADE, -ING eller -ERNA med kupans bokstäver.",
+        "Blanda de yttre bokstäverna: en ny ordning visar missade ord.",
+        "Leta tidigt efter ordet med alla sju bokstäverna: det ger mest.",
+        "Tryck på Hops för Lär mig: du får de två första bokstäverna och längden på ett ord som saknas.",
+      ],
+      faq: [
+        ["Hur spelar man Ordkupan?", "Bilda ord med de sju bokstäverna i vaxkakan. Varje ord har minst 4 bokstäver och innehåller bokstaven i mitten."],
+        ["Vilka ord räknas?", "Vanliga ord ur ordboken. Namn, förkortningar och svordomar räknas inte. Å, Ä och Ö är egna bokstäver."],
+        ["Är det som Spelling Bee?", "Ja, det bygger på samma idé som de kända spelling bee-ordspelen: sju bokstäver, en obligatorisk i mitten och rang efter poängen."],
+        ["Är det gratis?", "Ja. Spela gratis i webbläsaren, med en ny kupa varje dag."],
+      ],
+    },
+    tangram: {
+      intro:
+        "Spela tangram gratis online: fyll varje form med de sju klassiska bitarna, två stora trianglar, en mellantriangel, två små trianglar, en kvadrat och en parallellogram. Hundratals former, tre nivåer och en ny dagens tangram varje dag.",
+      howTo: [
+        "Dra in de sju bitarna från brickan i den mörka formen.",
+        "Tryck på en bit för att vrida den en åttondels varv; Spegla vänder parallellogrammen.",
+        "Nära hörn snäpper bitarna fast.",
+        "Formen är löst när den är helt fylld och inget sticker ut.",
+      ],
+      tips: [
+        "Lägg de två stora trianglarna först: de täcker halva formen.",
+        "Titta efter spetsiga 45°-hörn: bara en triangel eller parallellogrammen fyller dem.",
+        "Spara kvadraten och de små trianglarna till de sista luckorna.",
+        "På Lätt visar linjer i formen var varje bit ska.",
+      ],
+      faq: [
+        ["Vilka är tangrammets sju bitar?", "Två stora trianglar, en mellantriangel, två små trianglar, en kvadrat och en parallellogram, alla skurna ur en kvadrat."],
+        ["Måste man använda alla sju bitar?", "Ja. Varje form använder alla sju bitar, utan att de överlappar."],
+        ["Finns det bara en lösning?", "Ibland flera. Varje läggning som fyller formen exakt räknas."],
+        ["Passar tangram för barn?", "Ja. Det tränar formkänsla och rumsuppfattning, och på Lätt hjälper linjer i formen."],
+      ],
+    },
+    fruitmerge: {
+      intro:
+        "Spela vattenmelonspelet gratis online: släpp frukt i lådan och när två likadana nuddar slås de ihop till en större, från körsbär hela vägen till vattenmelon. Håll frukten under det röda strecket så länge du kan.",
+      howTo: [
+        "Flytta över lådan och tryck (eller tryck på mellanslag) för att släppa frukten.",
+        "Två likadana frukter som nuddar blir nästa frukt.",
+        "Större frukter ger fler poäng; vattenmelonen är störst.",
+        "Spelet tar slut när frukt ligger kvar ovanför det röda strecket.",
+      ],
+      tips: [
+        "Håll stora frukter i botten och längs kanterna, små i mitten.",
+        "Titta på nästa frukt (i korgen) innan du släpper.",
+        "Släpp små frukter bredvid sin tvilling så slås de ihop direkt.",
+        "Tryck på Hops för Lär mig: han visar ett bra ställe för frukten du håller i.",
+      ],
+      faq: [
+        ["Hur får man en vattenmelon?", "Genom att slå ihop två meloner. Varje frukt slås ihop med sin tvilling till nästa: körsbär, jordgubbe, vindruva, citron, apelsin, äpple, päron, persika, ananas, melon, vattenmelon."],
+        ["Är det vattenmelonspelet?", "Ja, det spelas som det kända fruktsammanslagningsspelet: släpp, slå ihop och nå vattenmelonen."],
+        ["När tar spelet slut?", "När en frukt ligger två sekunder ovanför det röda strecket."],
+        ["Finns det ett dagens spel?", "Ja. Dagens låda ger alla samma frukt i samma ordning, med ett försök per dag."],
+      ],
+    },
     wordguess: {
       intro:
         "Spela Gissa ordet gratis i webbläsaren: hitta det dolda ordet på fem bokstäver på 6 försök, med färgledtrådar efter varje gissning. Ett nytt dagligt ord varje dag, plus obegränsat med övningsspel från Lätt till Svår.",

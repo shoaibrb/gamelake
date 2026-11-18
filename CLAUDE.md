@@ -69,6 +69,28 @@ words show their category instead), Next word, Change difficulty. Fonts Rye + Li
 Cover `hangman` in covers.js is the gallows scene. Full screen is edge to edge like Gomoku (18 Nov, Shoaib): `data-gl-whole`, the root takes the stage's height, the shell's bar and the navy frame go away, so the game's own exit is the only one; a touch screen on its side gets "Turn your phone upright" (`useSideways`, `.turn`, like Pool) and full screen locks portrait where allowed; the menu scrolls in full screen instead of squashing the scene. Hops is quiet (`<HopChip quiet>`, Shoaib 18 Nov: just his face, no level badge, no Teach me pill; tapping Hops is Teach me and only then does his line float out). Test: `/home/claude/tests/hm/play.py` (desktop + phone, a loss, a win with the hint,
 Daily, 2 players; checks fast typing loses no letters).
 
+## Four daily puzzles (18 Nov 2026): Star Battle, Word Hive, Tangram, Fruit Merge
+Shoaib picked the looks on the canvas (Star Battle B3 "Moonlit Chapel", Word Hive D = A's honey palette on B's night backdrop, Tangram B
+"Paper Craft", Fruit Merge A2 "Picnic Crate"). All four: GameShell `edge noCoach hideModes stats={null} hopInside`, own menu and end card,
+edge full screen through the shared `src/games/shared/edgeFrame.ts` (`useFull`, `useSideways`, `useFullHeight`, `toggleFull` with the
+portrait lock; phones upright only), `daily: true`, appended to `DAILY_BITS` (not in `DAILY_IDS`), daily walks start `DAILY_FROM` 2026-11-18.
+- Star Battle (`src/games/starbattle/`, slug star-battle everywhere, ja スターバトル): one star per row, column and region, stars never
+  touch. `engine.ts`: `solve`/`countSolutions`, `nextStep` (Teach me: touch / single / squeeze / lines, or flags a wrong star), `generate`
+  (with a repair loop for unique answers). `puzzles.json` = 300 each of easy 6×6, medium 8×8, hard 10×10 (base-36 region strings).
+  Tap cycles empty → dot → star, drag paints dots. Save `gl-starbattle-save`. Region tints are bright on purpose (Shoaib asked).
+- Word Hive (`src/games/wordhive/`, names per locale in games.ts; trademark-safe, not the newspaper's name): 7 letters, the middle one in
+  every word, ranks `RANKS`, recordGame at `DONE_RANK` (5). Word lists `words/<locale>.json` built by `scripts/wordhive-words.py`
+  (`python3 -I scripts/wordhive-words.py <dl dir> [locales]`, dl = wooorm dic/ + LDNOOBW bad/; reuses wordladder-words.py + wordfreq;
+  content rules applied; ja is kana: small kana fold to big, typing in romaji). Saves `gl-wordhive-<loc>-<day>` / `-solo`.
+- Tangram (`src/games/tangram/`): fill the shape with all 7 pieces (drag, tap = turn, Flip, snap). `puzzles.json` = 577 shapes made by
+  `/home/claude/tools/tangram/gen.ts` + `build.py` (hole/hull/aspect filter), entries `[piece, rot, flip, x, y]`; solved = ≥98.5% filled,
+  ≤1.5% spill. Easy shows seams, Hard turns the tray; Teach me shows one piece's ghost.
+- Fruit Merge (`src/games/fruitmerge/`, names follow the "watermelon game" searches per locale): canvas, deterministic `engine.ts`
+  (11 fruits, lose after 2 s over the line), `draw.ts` fruit faces. Classic (best `gl-fruitmerge-best`) and a one-try Daily
+  (`ONE_SHOT`, seed `fruitmerge-<day>`, `gl-fruitmerge-daily-<day>` set at the start).
+Board tabs in boardModes (Word Hive Daily/Practice, Fruit Merge Classic/Daily). Covers `starbattleChapel`, `wordhiveNight`, `tangramPaper`,
+`fruitmergeCrate` in covers.js (covers.html now loads Fraunces). Still to do: 2–4 strategy guides each (Ahrefs first).
+
 ## Gomoku (五目並べ, 17 Nov 2026)
 `src/games/gomoku/` (id `gomoku`, /games/gomoku/; nl vijf-op-een-rij, sv luffarschack, ja gomoku-narabe; Ahrefs JP 五目並べ 14K KD 4,
 US gomoku 8.5K, five in a row 2.1K KD 0; checked 18 Nov: SE luffarschack 2.0K KD 0, BR gomoku 700 KD 1, TR gomoku 90 ("5 taş oyunu" is

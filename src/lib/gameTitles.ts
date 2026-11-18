@@ -8,6 +8,190 @@ import type { Locale } from "./i18n";
  * Trademarks never appear here (CLAUDE.md rule 7).
  */
 export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  starbattle: {
+    en: {
+      title: "Star Battle: Free Daily Logic Puzzle Online",
+      description: "Play Star Battle free: one star per row, column and colour, never touching. Easy, Medium, Hard and a new daily logic puzzle, solvable without guessing.",
+    },
+    es: {
+      title: "Star Battle: juego de lógica diario gratis",
+      description: "Juega gratis a Star Battle: una estrella por fila, columna y color, sin tocarse. Fácil, Medio, Difícil y un juego de lógica nuevo cada día.",
+    },
+    pt: {
+      title: "Star Battle: jogo de lógica diário grátis",
+      description: "Jogue Star Battle grátis: uma estrela por linha, coluna e cor, sem se tocarem. Fácil, Médio, Difícil e um jogo de lógica novo todo dia.",
+    },
+    tr: {
+      title: "Star Battle: ücretsiz günlük zeka oyunu",
+      description: "Star Battle'ı ücretsiz oyna: her satır, sütun ve renkte bir yıldız, hiçbiri değmeden. Kolay, Orta, Zor ve her gün yeni bir zeka oyunu.",
+    },
+    fr: {
+      title: "Star Battle : jeu de logique quotidien gratuit",
+      description: "Jouez à Star Battle gratuitement : une étoile par ligne, colonne et couleur, sans contact. Facile, Moyen, Difficile et une grille logique chaque jour.",
+    },
+    de: {
+      title: "Star Battle: tägliches Logikrätsel kostenlos",
+      description: "Spiel Star Battle kostenlos: ein Stern pro Zeile, Spalte und Farbe, ohne Berührung. Leicht, Mittel, Schwer und jeden Tag ein neues Logikrätsel.",
+    },
+    it: {
+      title: "Star Battle: gioco di logica del giorno gratis",
+      description: "Gioca gratis a Star Battle: una stella per riga, colonna e colore, senza toccarsi. Facile, Medio, Difficile e un gioco di logica nuovo ogni giorno.",
+    },
+    pl: {
+      title: "Star Battle: darmowa gra logiczna dnia",
+      description: "Graj w Star Battle za darmo: jedna gwiazda w wierszu, kolumnie i kolorze, bez stykania. Łatwy, Średni, Trudny i codziennie nowa gra logiczna.",
+    },
+    nl: {
+      title: "Star Battle: gratis logische puzzel van de dag",
+      description: "Speel Star Battle gratis: één ster per rij, kolom en kleur, zonder elkaar te raken. Makkelijk, Gemiddeld, Moeilijk en elke dag een nieuwe puzzel.",
+    },
+    sv: {
+      title: "Star Battle: gratis dagligt logikpussel",
+      description: "Spela Star Battle gratis: en stjärna per rad, kolumn och färg, utan att röra varandra. Lätt, Medel, Svår och ett nytt logikpussel varje dag.",
+    },
+    ja: {
+      title: "スターバトル｜無料の毎日ロジックパズル",
+      description: "スターバトルを無料で。行・列・色ごとに星を1つ、隣り合わないように置くロジックパズル。3つのレベルと毎日の新しいパズル。",
+    },
+  },
+  wordhive: {
+    en: {
+      title: "Word Hive: Free Daily Spelling Bee Word Game",
+      description: "Play Word Hive free: make words from seven letters, always using the centre one. A spelling bee style word game with a new daily hive and free practice.",
+    },
+    es: {
+      title: "Colmena de palabras: Spelling Bee en español",
+      description: "Juega gratis: forma palabras con siete letras usando siempre la del centro. Un juego de palabras tipo spelling bee con colmena diaria y práctica libre.",
+    },
+    pt: {
+      title: "Colmeia de Palavras: jogo de palavras grátis",
+      description: "Jogue grátis: forme palavras com sete letras usando sempre a do centro. Um jogo de palavras com colmeia do dia e treino à vontade, no celular ou no PC.",
+    },
+    tr: {
+      title: "Kelime Türetme: ücretsiz kelime oyunu",
+      description: "Kelime türetme oyununu ücretsiz oyna: yedi harften, ortadaki harfi kullanarak kelimeler türet. Her gün yeni bir kovan ve sınırsız pratik.",
+    },
+    fr: {
+      title: "Ruche de mots : jeu de lettres gratuit",
+      description: "Jouez gratuitement : formez des mots avec sept lettres en utilisant toujours celle du centre. Un jeu de lettres avec une ruche du jour.",
+    },
+    de: {
+      title: "Buchstabenwabe: Spelling Bee auf Deutsch",
+      description: "Spiel kostenlos: Bilde Wörter aus sieben Buchstaben, immer mit dem in der Mitte. Ein Wortspiel wie Spelling Bee, mit Wabe des Tages und freiem Training.",
+    },
+    it: {
+      title: "Alveare di parole: Spelling Bee in italiano",
+      description: "Gioca gratis: forma parole con sette lettere usando sempre quella al centro. Un gioco di parole tipo spelling bee con alveare del giorno e allenamento.",
+    },
+    pl: {
+      title: "Słowa z liter: darmowa gra w słowa online",
+      description: "Układaj słowa z liter za darmo: siedem liter, zawsze z tą ze środka. Gra w słowa z codziennym ulem i nieograniczonym treningiem.",
+    },
+    nl: {
+      title: "Woordenkorf: woorden maken van letters",
+      description: "Speel gratis: maak woorden van zeven letters, altijd met de middelste. Een woordspel zoals spelling bee, met een korf van de dag en oefenen zonder limiet.",
+    },
+    sv: {
+      title: "Ordkupan: gratis ordspel med sju bokstäver",
+      description: "Spela gratis: bilda ord av sju bokstäver, alltid med den i mitten. Ett ordspel som spelling bee, med dagens kupa och obegränsad övning.",
+    },
+    ja: {
+      title: "ことばハニカム｜無料のことばパズル",
+      description: "7つのかなで、まん中のかなを使ってことばを作る無料のことばパズル。毎日の新しいハニカムと、好きなだけ遊べる練習モード。",
+    },
+  },
+  tangram: {
+    en: {
+      title: "Tangram Puzzle: Play Tangram Online Free",
+      description: "Play tangram online free: fill each shape with the seven classic pieces. Hundreds of tangram puzzles, three levels and a new daily tangram. No download.",
+    },
+    es: {
+      title: "Tangram online gratis: juego de tangram",
+      description: "Juega al tangram online gratis: llena cada figura con las siete piezas clásicas. Cientos de figuras, tres niveles y un tangram nuevo cada día.",
+    },
+    pt: {
+      title: "Tangram online grátis: jogo do tangram",
+      description: "Jogue tangram online grátis: preencha cada figura com as sete peças clássicas. Centenas de figuras, três níveis e um tangram novo todo dia.",
+    },
+    tr: {
+      title: "Tangram oyunu: ücretsiz online tangram",
+      description: "Tangram oyununu ücretsiz oyna: her şekli yedi klasik parçayla doldur. Yüzlerce şekil, üç seviye ve her gün yeni bir tangram.",
+    },
+    fr: {
+      title: "Tangram en ligne gratuit : jeu de tangram",
+      description: "Jouez au tangram en ligne gratuitement : remplissez chaque forme avec les sept pièces classiques. Des centaines de formes et un tangram du jour.",
+    },
+    de: {
+      title: "Tangram online spielen: kostenloses Tangram",
+      description: "Tangram kostenlos online spielen: Füll jede Form mit den sieben klassischen Teilen. Hunderte Formen, drei Stufen und jeden Tag ein neues Tangram.",
+    },
+    it: {
+      title: "Tangram online gratis: gioco del tangram",
+      description: "Gioca al tangram online gratis: riempi ogni figura con i sette pezzi classici. Centinaia di figure, tre livelli e un tangram nuovo ogni giorno.",
+    },
+    pl: {
+      title: "Tangram online za darmo: układanka",
+      description: "Graj w tangram online za darmo: wypełnij każdy kształt siedmioma klasycznymi elementami. Setki kształtów, trzy poziomy i nowy tangram dnia.",
+    },
+    nl: {
+      title: "Tangram online: gratis tangram puzzels",
+      description: "Speel tangram online gratis: vul elke vorm met de zeven klassieke stukken. Honderden vormen, drie niveaus en elke dag een nieuwe tangram.",
+    },
+    sv: {
+      title: "Tangram online: spela tangram gratis",
+      description: "Spela tangram online gratis: fyll varje form med de sju klassiska bitarna. Hundratals former, tre nivåer och en ny tangram varje dag.",
+    },
+    ja: {
+      title: "タングラム｜無料で遊べるシルエットパズル",
+      description: "タングラムを無料で。7つのピースでかたちをうめるパズル。たくさんのかたち、3つのレベル、毎日新しいタングラム。",
+    },
+  },
+  fruitmerge: {
+    en: {
+      title: "Fruit Merge: Play the Watermelon Game Free",
+      description: "Play the watermelon game free online: drop fruit, merge two alike and grow a watermelon. A fruit merge puzzle with a daily crate. No download.",
+    },
+    es: {
+      title: "Juego de la sandía: juega gratis online",
+      description: "Juega gratis al juego de la sandía: suelta fruta, une dos iguales y llega a la sandía. Un juego de fusionar frutas con caja del día. Sin descargas.",
+    },
+    pt: {
+      title: "Jogo da Melancia: jogue grátis online",
+      description: "Jogue o jogo da melancia grátis: solte frutas, junte duas iguais e chegue à melancia. Jogo de juntar frutas com caixa do dia. Sem download.",
+    },
+    tr: {
+      title: "Karpuz Oyunu: ücretsiz meyve birleştirme",
+      description: "Karpuz oyununu ücretsiz oyna: meyve bırak, aynı ikisini birleştir ve karpuza ulaş. Günün kasasıyla meyve birleştirme oyunu. İndirme yok.",
+    },
+    fr: {
+      title: "Jeu de la pastèque : jouer gratuitement",
+      description: "Jouez au jeu de la pastèque gratuitement : lâchez des fruits, fusionnez-en deux pareils et faites une pastèque. Avec une caisse du jour.",
+    },
+    de: {
+      title: "Wassermelonen-Spiel: kostenlos online",
+      description: "Spiel das Wassermelonen-Spiel kostenlos: Früchte fallen lassen, zwei gleiche verschmelzen, bis zur Wassermelone. Mit Kiste des Tages.",
+    },
+    it: {
+      title: "Gioco dell'anguria: gioca gratis online",
+      description: "Gioca gratis al gioco dell'anguria: lascia cadere la frutta, unisci due uguali e arriva all'anguria. Con la cassetta del giorno. Senza download.",
+    },
+    pl: {
+      title: "Gra w arbuza: graj za darmo online",
+      description: "Graj w grę w arbuza za darmo: upuszczaj owoce, łącz dwa takie same i wyhoduj arbuza. Gra w łączenie owoców ze skrzynką dnia.",
+    },
+    nl: {
+      title: "Watermeloen spel: gratis online spelen",
+      description: "Speel het watermeloen spel gratis: laat fruit vallen, smelt twee dezelfde samen en maak een watermeloen. Met een kist van de dag.",
+    },
+    sv: {
+      title: "Vattenmelonspelet: spela gratis online",
+      description: "Spela vattenmelonspelet gratis: släpp frukt, slå ihop två likadana och odla en vattenmelon. Med dagens låda. Ingen nedladdning.",
+    },
+    ja: {
+      title: "フルーツマージ｜無料のすいか合体ゲーム",
+      description: "フルーツを落として同じもの同士を合体、すいかを目指す無料パズル。スイカゲームのように遊べて、毎日の箱も。ダウンロード不要。",
+    },
+  },
   pingpong: {
     en: {
       title: "Ping Pong Game: Play Online Free, 1 or 2 Players",

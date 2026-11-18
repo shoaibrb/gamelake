@@ -3,6 +3,94 @@ import type { GuideSet } from "./types";
 const de: GuideSet = {
   labels: { howToPlay: "So wird gespielt", tips: "Tipps zum Gewinnen", faq: "Häufige Fragen", controls: "Steuerung", modes: "Spielmodi" },
   games: {
+    starbattle: {
+      intro:
+        "Spiel Star Battle kostenlos online: ein Logikrätsel, bei dem jede Zeile, jede Spalte und jede Farbe genau einen Stern hat und sich keine zwei Sterne berühren. Leicht 6×6, Mittel 8×8, Schwer 10×10 und jeden Tag ein neues Tagesrätsel, alle rein logisch lösbar.",
+      howTo: [
+        "Setz einen Stern in jede Zeile, jede Spalte und jedes Farbfeld.",
+        "Sterne dürfen sich nie berühren, auch nicht diagonal.",
+        "Tippe ein Feld einmal für einen Punkt (hier kein Stern) und zweimal für einen Stern; zieh, um eine Reihe zu punkten.",
+        "Sitzt der letzte Stern regelgerecht, leuchtet das Fenster auf.",
+      ],
+      tips: [
+        "Fang mit den kleinsten Farbfeldern an: Wenige Felder schränken den Stern stark ein.",
+        "Jeder Stern schließt seine Zeile, Spalte, Farbe und die acht Felder rundum aus: gleich Punkte setzen.",
+        "Passen zwei Farben nur in dieselben zwei Zeilen, kann keine andere Farbe ihren Stern dorthin setzen.",
+        "Festgefahren? Tippe auf Hops für Zeig's mir: Er zeigt den nächsten Schritt und erklärt ihn.",
+      ],
+      faq: [
+        ["Was ist Star Battle?", "Ein Logikrätsel auf einem Gitter mit Farbfeldern. Du setzt Sterne so, dass jede Zeile, Spalte und jedes Feld genau einen hat und sich keine Sterne berühren."],
+        ["Ist das wie das Damen-Spiel?", "Es folgt denselben Regeln wie die beliebten Damen-Rätsel: einer pro Zeile, Spalte und Feld, ohne Berührung. Hier heißt es wie im Original Star Battle."],
+        ["Muss man raten?", "Nein. Jedes Rätsel hat genau eine Lösung, geprüft von einem Löser, der nur logische Schritte nutzt."],
+        ["Gibt es ein Tagesrätsel?", "Ja. Jeden Tag um Mitternacht kommt ein neues 8×8-Rätsel, für alle dasselbe."],
+      ],
+    },
+    wordhive: {
+      intro:
+        "Spiel Buchstabenwabe kostenlos: Sieben Buchstaben sitzen in einer Wabe, und du bildest so viele Wörter wie möglich, immer mit dem goldenen Buchstaben in der Mitte. Jeden Tag eine neue Wabe des Tages und Übungswaben, so viele du willst.",
+      howTo: [
+        "Tippe die Buchstaben an (oder tippe sie ein) für ein Wort mit 4 oder mehr Buchstaben und drück Eingabe.",
+        "Jedes Wort enthält den goldenen Buchstaben in der Mitte; die anderen dürfen sich wiederholen.",
+        "Wörter mit 4 Buchstaben zählen 1 Punkt, längere einen Punkt pro Buchstabe, und ein Wort mit allen sieben bringt 7 Punkte extra.",
+        "Steig auf von Neu im Stock bis Bienenkönigin. Mit Fleißige Biene ist die Wabe geschafft, und du kannst weiterspielen.",
+      ],
+      tips: [
+        "Probier häufige Endungen wie -EN, -ER, -UNG oder -ISCH mit den Buchstaben der Wabe.",
+        "Misch die äußeren Buchstaben: Eine neue Anordnung zeigt übersehene Wörter.",
+        "Such früh das Wort mit allen sieben Buchstaben: Es bringt am meisten.",
+        "Tippe auf Hops für Zeig's mir: Er verrät die ersten zwei Buchstaben und die Länge eines fehlenden Wortes.",
+      ],
+      faq: [
+        ["Wie spielt man Buchstabenwabe?", "Bilde Wörter aus den sieben Buchstaben der Wabe. Jedes Wort hat mindestens 4 Buchstaben und enthält den Buchstaben in der Mitte."],
+        ["Ist das wie Spelling Bee auf Deutsch?", "Ja, es folgt derselben Idee wie die bekannten Spelling-Bee-Wortspiele: sieben Buchstaben, ein Pflichtbuchstabe in der Mitte und Ränge für deine Punkte."],
+        ["Welche Wörter zählen?", "Gängige Wörter aus dem Wörterbuch, auch Nomen. Ä, Ö und Ü sind eigene Buchstaben; Wörter mit ß, Namen und Abkürzungen zählen nicht."],
+        ["Ist es kostenlos?", "Ja. Spiel kostenlos im Browser, mit einer neuen Wabe jeden Tag."],
+      ],
+    },
+    tangram: {
+      intro:
+        "Spiel Tangram kostenlos online: Füll jede Form mit den sieben klassischen Tangram-Teilen, zwei großen Dreiecken, einem mittleren, zwei kleinen, einem Quadrat und einem Parallelogramm. Hunderte Formen, drei Stufen und jeden Tag ein neues Tagestangram.",
+      howTo: [
+        "Zieh die sieben Teile aus der Ablage in die dunkle Form.",
+        "Tippe ein Teil an, um es um ein Achtel zu drehen; Spiegeln dreht das Parallelogramm um.",
+        "In der Nähe von Ecken rasten die Teile ein.",
+        "Gelöst ist die Form, wenn sie ganz gefüllt ist und nichts übersteht.",
+      ],
+      tips: [
+        "Leg zuerst die zwei großen Dreiecke: Sie füllen die Hälfte jeder Form.",
+        "Achte auf spitze 45°-Ecken: Nur ein Dreieck oder das Parallelogramm passt hinein.",
+        "Heb das Quadrat und die kleinen Dreiecke für die letzten Lücken auf.",
+        "Auf Leicht zeigen Linien in der Form, wo jedes Teil hingehört.",
+      ],
+      faq: [
+        ["Welche sieben Teile hat ein Tangram?", "Zwei große Dreiecke, ein mittleres Dreieck, zwei kleine Dreiecke, ein Quadrat und ein Parallelogramm, alle aus einem Quadrat geschnitten."],
+        ["Muss man alle sieben Teile benutzen?", "Ja. Jede Form braucht alle sieben Teile, ohne Überlappung."],
+        ["Gibt es nur eine Lösung?", "Manchmal mehrere. Jede Anordnung, die die Form genau füllt, zählt."],
+        ["Ist Tangram gut für Kinder?", "Ja. Es schult Formgefühl und räumliches Denken, und auf Leicht helfen Linien in der Form."],
+      ],
+    },
+    fruitmerge: {
+      intro:
+        "Spiel das Wassermelonen-Spiel kostenlos online: Lass Früchte in die Kiste fallen; berühren sich zwei gleiche, verschmelzen sie zu einer größeren, von der Kirsche bis zur Wassermelone. Halte die Früchte so lange wie möglich unter der roten Linie.",
+      howTo: [
+        "Fahr oben über die Kiste und tippe (oder drück die Leertaste), um die Frucht fallen zu lassen.",
+        "Zwei gleiche Früchte, die sich berühren, werden zur nächstgrößeren.",
+        "Größere Früchte bringen mehr Punkte; die Wassermelone ist die größte.",
+        "Das Spiel endet, wenn Früchte über der roten Linie liegen bleiben.",
+      ],
+      tips: [
+        "Halte große Früchte unten und an den Rändern, kleine in der Mitte.",
+        "Schau dir die nächste Frucht (im Körbchen) an, bevor du loslässt.",
+        "Lass kleine Früchte neben ihren Zwilling fallen, damit sie gleich verschmelzen.",
+        "Tippe auf Hops für Zeig's mir: Er zeigt eine gute Stelle für die Frucht in der Hand.",
+      ],
+      faq: [
+        ["Wie macht man eine Wassermelone?", "Indem man zwei Melonen verschmilzt. Jede Frucht wird mit ihrem Zwilling zur nächsten: Kirsche, Erdbeere, Traube, Zitrone, Orange, Apfel, Birne, Pfirsich, Ananas, Melone, Wassermelone."],
+        ["Ist das das Wassermelonen-Spiel?", "Ja, es spielt sich wie das bekannte Frucht-Verschmelzen-Spiel: fallen lassen, verschmelzen, Wassermelone schaffen."],
+        ["Wann endet das Spiel?", "Wenn eine Frucht zwei Sekunden lang über der roten Linie liegt."],
+        ["Gibt es ein Tagesspiel?", "Ja. Die Kiste des Tages gibt allen dieselben Früchte in derselben Reihenfolge, mit einem Versuch pro Tag."],
+      ],
+    },
     wordguess: {
       intro:
         "Spiele Wörter raten kostenlos: Finde das geheime Wort mit 5 Buchstaben in 6 Versuchen, mit Farbhinweisen nach jedem Tipp. Jeden Tag ein neues Tageswort und Trainingsrunden, so oft du willst.",

@@ -29,6 +29,10 @@ const Mahjong = dynamic(() => import("@/games/mahjong/Mahjong").then((m) => m.Ma
 const G2048 = dynamic(() => import("@/games/g2048/G2048").then((m) => m.G2048));
 const BlockPuzzle = dynamic(() => import("@/games/blockpuzzle/BlockPuzzle").then((m) => m.BlockPuzzle));
 const Jigsaw = dynamic(() => import("@/games/jigsaw/Jigsaw").then((m) => m.Jigsaw));
+const StarBattle = dynamic(() => import("@/games/starbattle/StarBattle").then((m) => m.StarBattle));
+const WordHive = dynamic(() => import("@/games/wordhive/WordHive").then((m) => m.WordHive));
+const Tangram = dynamic(() => import("@/games/tangram/Tangram").then((m) => m.Tangram));
+const FruitMerge = dynamic(() => import("@/games/fruitmerge/FruitMerge").then((m) => m.FruitMerge));
 const Nonograms = dynamic(() => import("@/games/nonograms/Nonograms").then((m) => m.Nonograms));
 const Battleship = dynamic(() => import("@/games/battleship/Battleship").then((m) => m.Battleship));
 const BubbleShooter = dynamic(() => import("@/games/bubbleshooter/BubbleShooter").then((m) => m.BubbleShooter));
@@ -151,6 +155,14 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <BlockPuzzle locale={locale} />
       ) : id === "nonograms" ? (
         <Nonograms locale={locale} />
+      ) : id === "starbattle" ? (
+        <StarBattle locale={locale} />
+      ) : id === "wordhive" ? (
+        <WordHive locale={locale} />
+      ) : id === "tangram" ? (
+        <Tangram locale={locale} />
+      ) : id === "fruitmerge" ? (
+        <FruitMerge locale={locale} />
       ) : id === "battleship" ? (
         <Battleship locale={locale} />
       ) : id === "ludo" ? (

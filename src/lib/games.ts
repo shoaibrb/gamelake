@@ -6,6 +6,10 @@ export type GameArt =
   | "stickragdoll"
   | "rooftop"
   | "tabletennis"
+  | "starbattle"
+  | "wordhive"
+  | "tangram"
+  | "fruitmerge"
   | "crossword"
   | "sudoku"
   | "minesweeper"
@@ -115,7 +119,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -445,6 +449,90 @@ export const games: Game[] = [
       nl: "Gebruik de cijferhints om een verborgen plaatje te kleuren.",
       sv: "Följ sifferledtrådarna och måla en dold bild.",
       ja: "数字のヒントでかくれた絵を完成させよう。",
+    },
+  },
+  {
+    id: "starbattle",
+    art: "starbattle",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Star Battle", es: "Star Battle", pt: "Star Battle", tr: "Star Battle", fr: "Star Battle", de: "Star Battle", it: "Star Battle", pl: "Star Battle", nl: "Star Battle", sv: "Star Battle", ja: "スターバトル" },
+    slug: { en: "star-battle", es: "star-battle", pt: "star-battle", tr: "star-battle", fr: "star-battle", de: "star-battle", it: "star-battle", pl: "star-battle", nl: "star-battle", sv: "star-battle", ja: "star-battle" },
+    blurb: {
+      en: "One star per row, column and colour. A daily logic puzzle.",
+      es: "Una estrella por fila, columna y color. Lógica diaria.",
+      pt: "Uma estrela por linha, coluna e cor. Lógica todo dia.",
+      tr: "Her satır, sütun ve renkte bir yıldız. Günlük mantık bulmacası.",
+      fr: "Une étoile par ligne, colonne et couleur. Logique quotidienne.",
+      de: "Ein Stern pro Zeile, Spalte und Farbe. Tägliches Logikrätsel.",
+      it: "Una stella per riga, colonna e colore. Logica ogni giorno.",
+      pl: "Jedna gwiazda w wierszu, kolumnie i kolorze. Logika co dzień.",
+      nl: "Eén ster per rij, kolom en kleur. Dagelijkse logica.",
+      sv: "En stjärna per rad, kolumn och färg. Dagligt logikpussel.",
+      ja: "行・列・色ごとに星を1つ。毎日のロジックパズル。",
+    },
+  },
+  {
+    id: "wordhive",
+    art: "wordhive",
+    category: "word",
+    daily: true,
+    name: { en: "Word Hive", es: "Colmena de Palabras", pt: "Colmeia de Palavras", tr: "Kelime Türetme", fr: "Ruche de Mots", de: "Buchstabenwabe", it: "Alveare di Parole", pl: "Słowa z Liter", nl: "Woordenkorf", sv: "Ordkupan", ja: "ことばハニカム" },
+    slug: { en: "word-hive", es: "colmena-de-palabras", pt: "colmeia-de-palavras", tr: "kelime-turetme", fr: "ruche-de-mots", de: "buchstabenwabe", it: "alveare-di-parole", pl: "slowa-z-liter", nl: "woordenkorf", sv: "ordkupan", ja: "kotoba-honeycomb" },
+    blurb: {
+      en: "Seven letters, one in the middle: how many words can you make?",
+      es: "Siete letras, una en el centro: ¿cuántas palabras formas?",
+      pt: "Sete letras, uma no centro: quantas palavras você forma?",
+      tr: "Yedi harf, biri ortada: kaç kelime türetebilirsin?",
+      fr: "Sept lettres, une au centre : combien de mots trouverez-vous ?",
+      de: "Sieben Buchstaben, einer in der Mitte: Wie viele Wörter findest du?",
+      it: "Sette lettere, una al centro: quante parole trovi?",
+      pl: "Siedem liter, jedna w środku: ile słów ułożysz?",
+      nl: "Zeven letters, één in het midden: hoeveel woorden maak jij?",
+      sv: "Sju bokstäver, en i mitten: hur många ord hittar du?",
+      ja: "7つのかなでいくつことばを作れるかな？",
+    },
+  },
+  {
+    id: "tangram",
+    art: "tangram",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Tangram", es: "Tangram", pt: "Tangram", tr: "Tangram", fr: "Tangram", de: "Tangram", it: "Tangram", pl: "Tangram", nl: "Tangram", sv: "Tangram", ja: "タングラム" },
+    slug: { en: "tangram", es: "tangram", pt: "tangram", tr: "tangram", fr: "tangram", de: "tangram", it: "tangram", pl: "tangram", nl: "tangram", sv: "tangram", ja: "tangram" },
+    blurb: {
+      en: "Fill the shape with all seven pieces. A new one every day.",
+      es: "Llena la figura con las siete piezas. Una nueva cada día.",
+      pt: "Preencha a figura com as sete peças. Uma nova todo dia.",
+      tr: "Şekli yedi parçanın hepsiyle doldur. Her gün yenisi.",
+      fr: "Remplissez la forme avec les sept pièces. Une nouvelle chaque jour.",
+      de: "Füll die Form mit allen sieben Teilen. Jeden Tag eine neue.",
+      it: "Riempi la figura con tutti e sette i pezzi. Una nuova ogni giorno.",
+      pl: "Wypełnij kształt siedmioma elementami. Codziennie nowy.",
+      nl: "Vul de vorm met alle zeven stukken. Elke dag een nieuwe.",
+      sv: "Fyll formen med alla sju bitar. En ny varje dag.",
+      ja: "7つのピースでかたちをうめよう。毎日新しいかたち。",
+    },
+  },
+  {
+    id: "fruitmerge",
+    art: "fruitmerge",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Fruit Merge", es: "Juego de la Sandía", pt: "Jogo da Melancia", tr: "Karpuz Oyunu", fr: "Jeu de la Pastèque", de: "Wassermelonen-Spiel", it: "Gioco dell'Anguria", pl: "Gra w Arbuza", nl: "Watermeloen Spel", sv: "Vattenmelonspelet", ja: "フルーツマージ" },
+    slug: { en: "fruit-merge", es: "juego-de-la-sandia", pt: "jogo-da-melancia", tr: "karpuz-oyunu", fr: "jeu-de-la-pasteque", de: "wassermelonen-spiel", it: "gioco-dell-anguria", pl: "gra-w-arbuza", nl: "watermeloen-spel", sv: "vattenmelonspelet", ja: "fruit-merge" },
+    blurb: {
+      en: "Drop fruit, merge two alike, grow a watermelon.",
+      es: "Suelta fruta, une dos iguales y llega a la sandía.",
+      pt: "Solte frutas, junte duas iguais e chegue à melancia.",
+      tr: "Meyve bırak, aynı ikisini birleştir, karpuza ulaş.",
+      fr: "Lâchez des fruits, fusionnez-en deux pareils, jusqu'à la pastèque.",
+      de: "Früchte fallen lassen, zwei gleiche verschmelzen, bis zur Wassermelone.",
+      it: "Lascia cadere la frutta, unisci due uguali, arriva all'anguria.",
+      pl: "Upuszczaj owoce, łącz dwa takie same, wyhoduj arbuza.",
+      nl: "Laat fruit vallen, smelt twee dezelfde samen, kweek een watermeloen.",
+      sv: "Släpp frukt, slå ihop två likadana, odla en vattenmelon.",
+      ja: "フルーツを落として同じもの同士を合体、すいかを目指そう。",
     },
   },
   {

@@ -2,6 +2,94 @@ import type { GuideSet } from "./types";
 const it: GuideSet = {
   labels: { howToPlay: "Come si gioca", tips: "Consigli per vincere", faq: "Domande", controls: "Comandi", modes: "Modalità" },
   games: {
+    starbattle: {
+      intro:
+        "Gioca a Star Battle gratis online: un gioco di logica in cui ogni riga, ogni colonna e ogni colore ha esattamente una stella, e nessuna stella ne tocca un'altra. Facile 6×6, Medio 8×8, Difficile 10×10 e un puzzle del giorno nuovo ogni giorno, tutti risolvibili con la sola logica.",
+      howTo: [
+        "Metti una stella in ogni riga, ogni colonna e ogni zona di colore.",
+        "Le stelle non possono toccarsi, nemmeno in diagonale.",
+        "Tocca una casella una volta per un punto (qui niente stella) e due per una stella; trascina per segnare una riga.",
+        "Quando l'ultima stella è al suo posto senza infrangere regole, la vetrata si accende.",
+      ],
+      tips: [
+        "Parti dalle zone più piccole: un colore con poche caselle limita dove va la sua stella.",
+        "Ogni stella esclude riga, colonna, colore e le otto caselle intorno: segnale subito.",
+        "Se due colori stanno solo nelle stesse due righe, nessun altro colore può mettere lì la sua stella.",
+        "Bloccato? Tocca Hops per Insegnami: ti mostra il passo successivo e il perché.",
+      ],
+      faq: [
+        ["Che cos'è Star Battle?", "È un gioco di logica su una griglia divisa in zone colorate. Metti le stelle in modo che ogni riga, colonna e zona ne abbia una e nessuna si tocchi."],
+        ["È come il gioco delle regine?", "Segue le stesse regole dei famosi puzzle delle regine: una per riga, colonna e zona, senza toccarsi. Qui ha il suo nome originale, Star Battle."],
+        ["Bisogna tirare a indovinare?", "No. Ogni puzzle ha una sola soluzione, verificata da un risolutore che usa solo la logica."],
+        ["C'è un puzzle del giorno?", "Sì. Ogni giorno a mezzanotte arriva un nuovo 8×8, uguale per tutti."],
+      ],
+    },
+    wordhive: {
+      intro:
+        "Gioca ad Alveare di parole gratis: sette lettere in un alveare e devi formare più parole che puoi, usando sempre la lettera dorata al centro. Un alveare del giorno nuovo ogni giorno e quanti alveari di allenamento vuoi.",
+      howTo: [
+        "Tocca le lettere (o scrivile) per formare una parola di 4 lettere o più, poi premi Invio.",
+        "Ogni parola usa la lettera dorata al centro; le altre si possono ripetere.",
+        "Le parole di 4 lettere valgono 1 punto, quelle più lunghe un punto a lettera, e una parola con tutte e sette le lettere vale 7 punti in più.",
+        "Sali da Appena arrivata a Regina dell'alveare. Con Ape operosa l'alveare è finito, e puoi continuare.",
+      ],
+      tips: [
+        "Cerca finali frequenti come -ARE, -ERE, -ATO o -ENTE con le lettere dell'alveare.",
+        "Mescola le lettere esterne: un nuovo ordine fa saltare fuori parole nascoste.",
+        "Cerca presto la parola con tutte e sette le lettere: è quella che vale di più.",
+        "Tocca Hops per Insegnami: ti dà le prime due lettere e la lunghezza di una parola mancante.",
+      ],
+      faq: [
+        ["Come si gioca ad Alveare di parole?", "Forma parole con le sette lettere dell'alveare. Ogni parola ha almeno 4 lettere e contiene la lettera al centro."],
+        ["È come lo Spelling Bee in italiano?", "Sì, segue la stessa idea dei famosi giochi di parole spelling bee: sette lettere, una lettera centrale obbligatoria e livelli in base al punteggio."],
+        ["Quali parole valgono?", "Parole comuni del dizionario. Gli accenti non contano; nomi propri, sigle e parolacce sono esclusi."],
+        ["È gratis?", "Sì. Gioca gratis nel browser con un alveare nuovo ogni giorno."],
+      ],
+    },
+    tangram: {
+      intro:
+        "Gioca al tangram online gratis: riempi ogni figura con i sette pezzi classici, due triangoli grandi, uno medio, due piccoli, un quadrato e un parallelogramma. Centinaia di figure, tre livelli e un tangram del giorno nuovo ogni giorno.",
+      howTo: [
+        "Trascina i sette pezzi dal vassoio dentro la figura scura.",
+        "Tocca un pezzo per ruotarlo di un ottavo di giro; Capovolgi gira il parallelogramma.",
+        "I pezzi si agganciano agli angoli quando sono vicini.",
+        "La figura è risolta quando è tutta piena e niente sporge.",
+      ],
+      tips: [
+        "Metti prima i due triangoli grandi: coprono metà di ogni figura.",
+        "Guarda gli angoli di 45°: solo un triangolo o il parallelogramma li riempiono.",
+        "Tieni il quadrato e i triangoli piccoli per gli ultimi spazi.",
+        "In Facile le linee dentro la figura mostrano dove va ogni pezzo.",
+      ],
+      faq: [
+        ["Quali sono i sette pezzi del tangram?", "Due triangoli grandi, un triangolo medio, due triangoli piccoli, un quadrato e un parallelogramma, tutti ricavati da un unico quadrato."],
+        ["Bisogna usare tutti e sette i pezzi?", "Sì. Ogni figura usa tutti e sette i pezzi, senza sovrapporli."],
+        ["C'è una sola soluzione?", "A volte più di una. Qualsiasi disposizione che riempie esattamente la figura vale."],
+        ["Il tangram va bene per i bambini?", "Sì. Allena il senso delle forme e dello spazio, e in Facile si vedono le linee di aiuto."],
+      ],
+    },
+    fruitmerge: {
+      intro:
+        "Gioca al gioco dell'anguria gratis online: lascia cadere la frutta nella cassetta e, quando due frutti uguali si toccano, diventano uno più grande, dalla ciliegia fino all'anguria. Tieni la frutta sotto la linea rossa il più a lungo possibile.",
+      howTo: [
+        "Spostati sopra la cassetta e tocca (o premi Spazio) per lasciar cadere il frutto.",
+        "Due frutti uguali che si toccano diventano il frutto successivo.",
+        "I frutti grandi valgono più punti; l'anguria è il più grande.",
+        "La partita finisce quando la frutta resta sopra la linea rossa.",
+      ],
+      tips: [
+        "Tieni i frutti grandi in basso e ai lati, quelli piccoli al centro.",
+        "Guarda il prossimo frutto (nel cestino) prima di lasciare.",
+        "Lascia i frutti piccoli accanto al loro gemello così si uniscono subito.",
+        "Tocca Hops per Insegnami: ti mostra un buon punto per il frutto in mano.",
+      ],
+      faq: [
+        ["Come si fa un'anguria?", "Unendo due meloni. Ogni frutto si unisce al suo gemello nel successivo: ciliegia, fragola, uva, limone, arancia, mela, pera, pesca, ananas, melone, anguria."],
+        ["È il gioco dell'anguria?", "Sì, si gioca come il famoso gioco di fusione della frutta: lascia cadere, unisci e arriva all'anguria."],
+        ["Quando finisce la partita?", "Quando un frutto resta due secondi sopra la linea rossa."],
+        ["C'è una partita del giorno?", "Sì. La cassetta del giorno dà a tutti la stessa frutta nello stesso ordine, con un tentativo al giorno."],
+      ],
+    },
     wordguess: {
       intro:
         "Gioca a Indovina la parola online gratis: trova la parola nascosta di 5 lettere in 6 tentativi, con indizi a colori dopo ogni tentativo. Ogni giorno una nuova parola del giorno, più partite di allenamento illimitate da Facile a Difficile.",

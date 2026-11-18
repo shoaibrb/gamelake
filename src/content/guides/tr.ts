@@ -3,6 +3,94 @@ import type { GuideSet } from "./types";
 const tr: GuideSet = {
   labels: { howToPlay: "Nasıl oynanır?", tips: "Kazanma taktikleri", faq: "Sık sorulan sorular", controls: "Kontroller", modes: "Modlar" },
   games: {
+    starbattle: {
+      intro:
+        "Star Battle'ı ücretsiz oyna: her satırda, her sütunda ve her renkte tam bir yıldız olan, yıldızların birbirine değmediği bir mantık bulmacası. Kolay 6×6, Orta 8×8, Zor 10×10 ve her gün yeni bir günlük bulmaca; hepsi yalnızca mantıkla çözülür.",
+      howTo: [
+        "Her satıra, her sütuna ve her renkli bölgeye bir yıldız koy.",
+        "Yıldızlar birbirine değemez, çaprazdan bile.",
+        "Nokta (burada yıldız yok) için bir kareye bir kez, yıldız için iki kez dokun; bir sırayı noktalamak için sürükle.",
+        "Son yıldızı hiçbir kuralı bozmadan koyunca vitray ışıl ışıl olur.",
+      ],
+      tips: [
+        "En küçük bölgelerden başla: az kareli bir renk, yıldızının gideceği yeri daraltır.",
+        "Her yıldız kendi satırını, sütununu, rengini ve çevresindeki sekiz kareyi eler; hemen noktala.",
+        "İki renk yalnızca aynı iki satıra sığıyorsa, başka hiçbir renk o satırlara yıldız koyamaz.",
+        "Takıldın mı? Öğret için Hops'a dokun: sıradaki adımı gösterir ve nedenini anlatır.",
+      ],
+      faq: [
+        ["Star Battle nedir?", "Renkli bölgelere ayrılmış bir ızgarada oynanan mantık bulmacasıdır. Her satır, sütun ve bölgede bir yıldız olacak, yıldızlar birbirine değmeyecek şekilde yerleştirirsin."],
+        ["Kraliçe oyunuyla aynı mı?", "Popüler kraliçe bulmacalarıyla aynı kuralları izler: her satır, sütun ve bölgede bir tane, birbirine değmeden. Burada asıl adıyla Star Battle diye geçer."],
+        ["Tahmin etmem gerekir mi?", "Hayır. Her bulmacanın tek bir çözümü var ve yalnızca mantık adımları kullanan bir çözücüyle kontrol edildi."],
+        ["Günlük bulmaca var mı?", "Evet. Her gün gece yarısı herkes için aynı olan yeni bir 8×8 bulmaca gelir."],
+      ],
+    },
+    wordhive: {
+      intro:
+        "Kelime Türetme'yi ücretsiz oyna: petekteki yedi harfle, her seferinde ortadaki altın harfi kullanarak türetebildiğin kadar kelime türet. Her gün yeni bir günün kovanı ve istediğin kadar pratik kovanı.",
+      howTo: [
+        "En az 4 harfli bir kelime için harflere dokun (ya da yaz) ve Gir'e bas.",
+        "Her kelimede ortadaki altın harf olmalı; öteki harfler istediğin kadar tekrar edebilir.",
+        "4 harfli kelimeler 1 puan, daha uzunları harf başına 1 puan; yedi harfin hepsini kullanan kelime 7 puan fazla getirir.",
+        "Yeni gelen'den Kovanın kraliçesi'ne kadar yüksel. Çalışkan arı olunca kovanı bitirirsin, istersen devam edersin.",
+      ],
+      tips: [
+        "Kovanın harfleriyle -LAR, -LER, -LIK gibi sık ekleri dene.",
+        "Dıştaki harfleri karıştır: yeni bir sıra gözden kaçan kelimeleri gösterir.",
+        "Yedi harfli kelimeyi erkenden ara: en çok puan onda.",
+        "Öğret için Hops'a dokun: bulmadığın bir kelimenin ilk iki harfini ve uzunluğunu söyler.",
+      ],
+      faq: [
+        ["Kelime türetme nasıl oynanır?", "Petekteki yedi harften kelimeler türetirsin. Her kelime en az 4 harfli olmalı ve ortadaki harfi içermeli."],
+        ["Hangi kelimeler geçerli?", "Sözlükteki yaygın kelimeler. Özel adlar, kısaltmalar ve kaba sözler sayılmaz."],
+        ["Ç, Ğ, I, İ, Ö, Ş, Ü ayrı harf mi?", "Evet. Türkçede bunlar kendi başına harflerdir ve kovanda ayrı görünürler."],
+        ["Ücretsiz mi?", "Evet. Tarayıcında ücretsiz oyna; her gün yeni bir kovan var."],
+      ],
+    },
+    tangram: {
+      intro:
+        "Tangram'ı ücretsiz oyna: her şekli yedi klasik tangram parçasıyla doldur; iki büyük üçgen, bir orta üçgen, iki küçük üçgen, bir kare ve bir paralelkenar. Yüzlerce şekil, üç seviye ve her gün yeni bir günün tangramı.",
+      howTo: [
+        "Yedi parçayı tepsiden koyu şeklin içine sürükle.",
+        "Bir parçayı sekizde bir tur döndürmek için dokun; Çevir paralelkenarı ters yüz eder.",
+        "Parçalar köşelere yaklaşınca kendiliğinden oturur.",
+        "Şekil tamamen dolup hiçbir yer taşmadığında bulmaca çözülür.",
+      ],
+      tips: [
+        "Önce iki büyük üçgeni yerleştir: her şeklin yarısını kaplarlar.",
+        "45 derecelik sivri köşelere bak: onları yalnızca bir üçgen ya da paralelkenar doldurur.",
+        "Kareyi ve küçük üçgenleri son boşluklara sakla.",
+        "Kolay'da şeklin içindeki çizgiler her parçanın yerini gösterir.",
+      ],
+      faq: [
+        ["Tangramın yedi parçası nedir?", "İki büyük üçgen, bir orta üçgen, iki küçük üçgen, bir kare ve bir paralelkenar; hepsi tek bir kareden kesilir."],
+        ["Yedi parçanın hepsini kullanmak şart mı?", "Evet. Her şekil yedi parçanın hepsini, üst üste bindirmeden kullanır."],
+        ["Tek bir çözüm mü var?", "Bazen birden fazla vardır. Şekli tam dolduran her dizilim geçerlidir."],
+        ["Tangram çocuklar için iyi mi?", "Evet. Şekil ve uzam algısını geliştirir; Kolay seviyede yardımcı çizgiler de görünür."],
+      ],
+    },
+    fruitmerge: {
+      intro:
+        "Karpuz Oyunu'nu ücretsiz oyna: kasaya meyve bırak; aynı iki meyve değince daha büyüğüne dönüşür, kirazdan karpuza kadar. Meyveleri olabildiğince uzun kırmızı çizginin altında tut.",
+      howTo: [
+        "Kasanın üstünde kaydır ve meyveyi bırakmak için dokun (ya da Boşluk'a bas).",
+        "Aynı iki meyve değince bir üstteki meyveye dönüşür.",
+        "Büyük meyveler daha çok puan getirir; en büyüğü karpuz.",
+        "Meyveler kırmızı çizginin üstünde kalınca oyun biter.",
+      ],
+      tips: [
+        "Büyük meyveleri dipte ve kenarlarda, küçükleri ortada tut.",
+        "Bırakmadan önce sıradaki meyveye (sepette) bak.",
+        "Küçük meyveleri ikizinin yanına bırak ki hemen birleşsinler.",
+        "Öğret için Hops'a dokun: elindeki meyve için iyi bir yer gösterir.",
+      ],
+      faq: [
+        ["Karpuz nasıl yapılır?", "İki kavunu birleştirerek. Her meyve ikiziyle bir sonrakine dönüşür: kiraz, çilek, üzüm, limon, portakal, elma, armut, şeftali, ananas, kavun ve karpuz."],
+        ["Bu karpuz oyunu mu?", "Evet, ünlü meyve birleştirme oyunu gibi oynanır: bırak, birleştir ve karpuza ulaş."],
+        ["Oyun ne zaman biter?", "Bir meyve iki saniye boyunca kırmızı çizginin üstünde kalınca."],
+        ["Günlük oyun var mı?", "Evet. Günün kasası herkese aynı meyveleri aynı sırayla verir; günde bir hakkın var."],
+      ],
+    },
     wordguess: {
       intro:
         "Kelime Tahmin'i ücretsiz oyna: gizli 5 harfli kelimeyi 6 denemede bul, her tahminden sonra renkli ipuçları al. Her gün yeni bir günün kelimesi ve sınırsız pratik oyunu.",

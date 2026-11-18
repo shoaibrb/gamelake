@@ -3,6 +3,94 @@ import type { GuideSet } from "./types";
 const fr: GuideSet = {
   labels: { howToPlay: "Comment jouer", tips: "Astuces pour gagner", faq: "Questions fréquentes", controls: "Commandes", modes: "Modes de jeu" },
   games: {
+    starbattle: {
+      intro:
+        "Jouez à Star Battle gratuitement : un casse-tête logique où chaque ligne, chaque colonne et chaque couleur contient exactement une étoile, sans que deux étoiles se touchent. Facile 6×6, Moyen 8×8, Difficile 10×10 et une grille du jour chaque jour, toutes solubles par la logique.",
+      howTo: [
+        "Placez une étoile dans chaque ligne, chaque colonne et chaque zone de couleur.",
+        "Les étoiles ne se touchent jamais, même en diagonale.",
+        "Touchez une case une fois pour un point (pas d'étoile ici) et deux fois pour une étoile ; glissez pour pointer une ligne.",
+        "Quand la dernière étoile est posée sans enfreindre de règle, le vitrail s'illumine.",
+      ],
+      tips: [
+        "Commencez par les plus petites zones : une couleur à peu de cases limite la place de son étoile.",
+        "Chaque étoile élimine sa ligne, sa colonne, sa couleur et les huit cases autour : pointez-les tout de suite.",
+        "Si deux couleurs ne tiennent que dans les deux mêmes lignes, aucune autre couleur ne peut y mettre son étoile.",
+        "Bloqué ? Touchez Hops pour Apprends-moi : il montre l'étape suivante et explique pourquoi.",
+      ],
+      faq: [
+        ["Qu'est-ce que Star Battle ?", "Un casse-tête logique sur une grille découpée en zones de couleur. On place des étoiles pour que chaque ligne, colonne et zone en ait une, sans qu'elles se touchent."],
+        ["Est-ce le même que le jeu des reines ?", "Il suit les mêmes règles que les célèbres grilles de reines : une par ligne, colonne et zone, sans contact. Ici il porte son nom d'origine, Star Battle."],
+        ["Faut-il deviner ?", "Non. Chaque grille a une seule solution, vérifiée par un solveur qui n'utilise que la logique."],
+        ["Y a-t-il une grille du jour ?", "Oui. Une nouvelle grille 8×8 sort chaque jour à minuit, la même pour tous."],
+      ],
+    },
+    wordhive: {
+      intro:
+        "Jouez à Ruche de mots gratuitement : sept lettres dans une alvéole, et vous formez autant de mots que possible, toujours avec la lettre dorée du centre. Une ruche du jour chaque jour et autant d'entraînements que vous voulez.",
+      howTo: [
+        "Touchez les lettres (ou tapez-les) pour former un mot de 4 lettres ou plus, puis Valider.",
+        "Chaque mot contient la lettre dorée du centre ; les autres peuvent servir plusieurs fois.",
+        "Un mot de 4 lettres vaut 1 point, les plus longs un point par lettre, et un mot avec les sept lettres rapporte 7 de plus.",
+        "Montez de Nouvelle venue à Reine de la ruche. Abeille ouvrière termine la ruche, et vous pouvez continuer.",
+      ],
+      tips: [
+        "Cherchez des fins fréquentes comme -ER, -ANT, -ION ou -EUR avec les lettres de la ruche.",
+        "Mélangez les lettres extérieures : un nouvel ordre fait apparaître des mots.",
+        "Visez tôt le mot qui utilise les sept lettres : c'est lui qui rapporte le plus.",
+        "Touchez Hops pour Apprends-moi : il donne les deux premières lettres et la longueur d'un mot manquant.",
+      ],
+      faq: [
+        ["Comment jouer à Ruche de mots ?", "Formez des mots avec les sept lettres de l'alvéole. Chaque mot fait au moins 4 lettres et contient la lettre du centre."],
+        ["Est-ce comme le jeu Spelling Bee ?", "C'est la même idée que les jeux de lettres de type spelling bee : sept lettres, une lettre centrale obligatoire et des rangs selon le score."],
+        ["Quels mots sont acceptés ?", "Les mots courants du dictionnaire. Les accents ne comptent pas ; noms propres, sigles et grossièretés sont exclus."],
+        ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur, avec une nouvelle ruche chaque jour."],
+      ],
+    },
+    tangram: {
+      intro:
+        "Jouez au tangram en ligne gratuitement : remplissez chaque forme avec les sept pièces classiques, deux grands triangles, un moyen, deux petits, un carré et un parallélogramme. Des centaines de formes, trois niveaux et un tangram du jour chaque jour.",
+      howTo: [
+        "Glissez les sept pièces du plateau dans la forme sombre.",
+        "Touchez une pièce pour la tourner d'un huitième de tour ; Retourner inverse le parallélogramme.",
+        "Les pièces s'aimantent aux coins quand elles sont proches.",
+        "La forme est résolue quand elle est entièrement remplie sans rien qui dépasse.",
+      ],
+      tips: [
+        "Placez d'abord les deux grands triangles : ils couvrent la moitié de chaque forme.",
+        "Repérez les angles de 45° : seul un triangle ou le parallélogramme peut les remplir.",
+        "Gardez le carré et les petits triangles pour les derniers trous.",
+        "En Facile, les traits dans la forme montrent la place de chaque pièce.",
+      ],
+      faq: [
+        ["Quelles sont les sept pièces du tangram ?", "Deux grands triangles, un triangle moyen, deux petits triangles, un carré et un parallélogramme, tous découpés dans un même carré."],
+        ["Faut-il utiliser les sept pièces ?", "Oui. Chaque forme utilise les sept pièces, sans chevauchement."],
+        ["Y a-t-il une seule solution ?", "Parfois plusieurs. Tout assemblage qui remplit exactement la forme compte."],
+        ["Le tangram est-il bien pour les enfants ?", "Oui. Il développe le sens des formes et de l'espace, et le niveau Facile montre des traits d'aide."],
+      ],
+    },
+    fruitmerge: {
+      intro:
+        "Jouez au jeu de la pastèque gratuitement : lâchez des fruits dans la caisse ; quand deux fruits pareils se touchent, ils fusionnent en un plus gros, de la cerise jusqu'à la pastèque. Gardez les fruits sous la ligne rouge le plus longtemps possible.",
+      howTo: [
+        "Déplacez-vous au-dessus de la caisse et touchez (ou appuyez sur Espace) pour lâcher le fruit.",
+        "Deux fruits pareils qui se touchent fusionnent en celui du dessus.",
+        "Les gros fruits rapportent plus ; la pastèque est le plus gros.",
+        "La partie s'arrête quand des fruits restent au-dessus de la ligne rouge.",
+      ],
+      tips: [
+        "Gardez les gros fruits au fond et sur les côtés, les petits au milieu.",
+        "Regardez le fruit suivant (dans le panier) avant de lâcher.",
+        "Lâchez les petits fruits à côté de leur jumeau pour qu'ils fusionnent aussitôt.",
+        "Touchez Hops pour Apprends-moi : il montre un bon endroit pour le fruit en main.",
+      ],
+      faq: [
+        ["Comment faire une pastèque ?", "En fusionnant deux melons. Chaque fruit fusionne avec son jumeau en celui du dessus : cerise, fraise, raisin, citron, orange, pomme, poire, pêche, ananas, melon, pastèque."],
+        ["Est-ce le jeu de la pastèque ?", "Oui, il se joue comme le célèbre jeu de fusion de fruits : lâchez, fusionnez et visez la pastèque."],
+        ["Quand la partie s'arrête-t-elle ?", "Quand un fruit reste deux secondes au-dessus de la ligne rouge."],
+        ["Y a-t-il une partie du jour ?", "Oui. La caisse du jour donne à tous les mêmes fruits dans le même ordre, avec un essai par jour."],
+      ],
+    },
     wordguess: {
       intro:
         "Jouez gratuitement à Mot mystère : trouvez le mot caché de 5 lettres en 6 essais, avec des indices de couleur après chaque proposition. Un nouveau mot du jour chaque jour, et des parties d'entraînement à volonté.",

@@ -3,6 +3,94 @@ import type { GuideSet } from "./types";
 const pt: GuideSet = {
   labels: { howToPlay: "Como jogar", tips: "Dicas para vencer", faq: "Perguntas frequentes", controls: "Controles", modes: "Modos" },
   games: {
+    starbattle: {
+      intro:
+        "Jogue Star Battle grátis online: um jogo de lógica em que cada linha, cada coluna e cada cor tem exatamente uma estrela, e nenhuma encosta na outra. Fácil 6×6, Médio 8×8, Difícil 10×10 e um desafio novo todo dia, todos resolvidos só com lógica.",
+      howTo: [
+        "Coloque uma estrela em cada linha, cada coluna e cada região de cor.",
+        "As estrelas não podem se tocar, nem na diagonal.",
+        "Toque uma casa uma vez para um ponto (aqui não há estrela) e duas para uma estrela; arraste para marcar uma linha.",
+        "Quando a última estrela entra sem quebrar regra nenhuma, o vitral se acende.",
+      ],
+      tips: [
+        "Comece pelas regiões menores: uma cor com poucas casas limita onde fica a estrela.",
+        "Cada estrela elimina a linha, a coluna, a cor e as oito casas em volta: marque logo.",
+        "Se duas cores só cabem nas mesmas duas linhas, nenhuma outra cor pode pôr a estrela nelas.",
+        "Travou? Toque no Hops para o Me ensina: ele mostra o próximo passo e explica.",
+      ],
+      faq: [
+        ["O que é Star Battle?", "É um jogo de lógica numa grade dividida em regiões coloridas. Você põe estrelas para que cada linha, coluna e região tenha uma, sem que se toquem."],
+        ["É o mesmo que o jogo das rainhas?", "Segue as mesmas regras dos populares desafios das rainhas: uma por linha, coluna e região, sem encostar. Aqui ele tem o nome original, Star Battle."],
+        ["Preciso chutar?", "Não. Cada desafio tem uma única solução, verificada por um solucionador que só usa lógica."],
+        ["Tem desafio do dia?", "Sim. Todo dia à meia-noite sai um novo 8×8, igual para todos."],
+      ],
+    },
+    wordhive: {
+      intro:
+        "Jogue Colmeia de Palavras grátis: sete letras num favo e você forma o máximo de palavras que conseguir, sempre usando a letra dourada do centro. Uma colmeia do dia nova todo dia e treinos à vontade.",
+      howTo: [
+        "Toque nas letras (ou digite) para formar uma palavra de 4 letras ou mais e toque em Enviar.",
+        "Toda palavra usa a letra dourada do centro; as outras podem se repetir.",
+        "Palavras de 4 letras valem 1 ponto, as maiores um ponto por letra, e uma palavra com as sete letras vale 7 a mais.",
+        "Suba de Chegando até Rainha da colmeia. Ao chegar a Abelha operária a colmeia está feita, e dá para continuar.",
+      ],
+      tips: [
+        "Procure finais comuns como -AR, -ER, -ADO ou -EIRO com as letras da colmeia.",
+        "Embaralhe as letras de fora: outra ordem revela palavras escondidas.",
+        "Ache logo a palavra com as sete letras: é a que mais vale.",
+        "Toque no Hops para o Me ensina e ganhe as duas primeiras letras e o tamanho de uma palavra que falta.",
+      ],
+      faq: [
+        ["Como se joga?", "Forme palavras com as sete letras do favo. Cada palavra precisa de pelo menos 4 letras e da letra do centro."],
+        ["É parecido com o Soletra?", "Segue a mesma ideia dos jogos de palavras como o Soletra: sete letras, uma obrigatória no centro e níveis conforme a pontuação."],
+        ["Quais palavras valem?", "Palavras comuns do dicionário. Acentos e cedilha não contam; nomes e siglas ficam de fora."],
+        ["É grátis?", "Sim. Jogue grátis no navegador com uma colmeia nova todo dia."],
+      ],
+    },
+    tangram: {
+      intro:
+        "Jogue tangram grátis online: preencha cada figura com as sete peças clássicas, dois triângulos grandes, um médio, dois pequenos, um quadrado e um paralelogramo. Centenas de figuras, três níveis e um tangram do dia novo todo dia.",
+      howTo: [
+        "Arraste as sete peças da bandeja para a figura escura.",
+        "Toque numa peça para girá-la um oitavo de volta; Virar espelha o paralelogramo.",
+        "As peças se encaixam nos cantos quando chegam perto.",
+        "A figura está resolvida quando fica toda preenchida e nada sobra para fora.",
+      ],
+      tips: [
+        "Coloque primeiro os dois triângulos grandes: eles cobrem metade de qualquer figura.",
+        "Repare nos cantos de 45°: só um triângulo ou o paralelogramo os preenchem.",
+        "Guarde o quadrado e os triângulos pequenos para os últimos espaços.",
+        "No Fácil, as linhas dentro da figura mostram onde vai cada peça.",
+      ],
+      faq: [
+        ["Quais são as sete peças do tangram?", "Dois triângulos grandes, um médio, dois pequenos, um quadrado e um paralelogramo, todos cortados de um mesmo quadrado."],
+        ["Tem que usar as sete peças?", "Sim. Cada figura usa as sete peças, sem sobrepor."],
+        ["Existe só uma solução?", "Às vezes há várias. Qualquer arranjo que preencha a figura exatamente vale."],
+        ["Tangram é bom para crianças?", "Sim. Desenvolve noção de formas e espaço, e no Fácil aparecem linhas de ajuda."],
+      ],
+    },
+    fruitmerge: {
+      intro:
+        "Jogue o jogo da melancia grátis online: solte frutas na caixa e, quando duas iguais se encostam, viram uma maior, da cereja até a melancia. Mantenha as frutas abaixo da linha vermelha o máximo que puder.",
+      howTo: [
+        "Mova por cima da caixa e toque (ou aperte Espaço) para soltar a fruta.",
+        "Duas frutas iguais que se encostam viram a próxima.",
+        "Frutas maiores valem mais pontos; a melancia é a maior.",
+        "O jogo acaba quando as frutas ficam acima da linha vermelha.",
+      ],
+      tips: [
+        "Deixe as frutas grandes embaixo e nas laterais, e as pequenas no meio.",
+        "Olhe a próxima fruta (na cestinha) antes de soltar.",
+        "Solte frutas pequenas ao lado da gêmea para juntarem na hora.",
+        "Toque no Hops para o Me ensina: ele mostra um bom lugar para a fruta da vez.",
+      ],
+      faq: [
+        ["Como se faz uma melancia?", "Juntando dois melões. Cada fruta se junta com a gêmea na próxima: cereja, morango, uva, limão, laranja, maçã, pera, pêssego, abacaxi, melão e melancia."],
+        ["É o jogo da melancia?", "Sim, joga-se como o famoso jogo de juntar frutas: solte, junte e chegue à melancia."],
+        ["Quando o jogo acaba?", "Quando uma fruta fica dois segundos acima da linha vermelha."],
+        ["Tem jogo do dia?", "Sim. A caixa do dia dá a todos as mesmas frutas na mesma ordem, com uma chance por dia."],
+      ],
+    },
     wordguess: {
       intro:
         "Jogue Adivinhe a Palavra grátis: descubra a palavra secreta de 5 letras em 6 tentativas, com pistas coloridas a cada palpite. Uma palavra do dia nova todo dia e partidas de treino à vontade.",

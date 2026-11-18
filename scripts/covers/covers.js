@@ -5908,7 +5908,230 @@ function g2048Terrazzo() {
   return o;
 }
 
+/* ---------- Star Battle: Moonlit Chapel (a solved 6×6 board under a chapel window) ---------- */
+function starbattleChapel() {
+  const bg = U("sbg"), moon = U("smo"), glass = U("sgl"), blur = U("sbl"), gl = U("sgw"), star = U("sst");
+  let o = `<defs>
+<radialGradient id="${bg}" cx="50%" cy="22%" r="85%"><stop offset="0" stop-color="#26304e"/><stop offset=".55" stop-color="#121729"/><stop offset="1" stop-color="#07080d"/></radialGradient>
+<radialGradient id="${moon}" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#fffbe9"/><stop offset=".7" stop-color="#f0e2b6"/><stop offset="1" stop-color="#cdb57a"/></radialGradient>
+<linearGradient id="${glass}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2850"/><stop offset="1" stop-color="#0b1022"/></linearGradient>
+<radialGradient id="${star}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff8dc"/><stop offset=".55" stop-color="#f2c25a"/><stop offset="1" stop-color="#b9861d"/></radialGradient>
+<filter id="${blur}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="${gl}" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
+  // the chapel window: pointed arch with tracery, the moon behind it
+  const arch = "M110 250 V122 Q110 40 200 18 Q290 40 290 122 V250 Z";
+  o += `<path d="${arch}" fill="url(#${glass})"/>`;
+  o += glowAt(232, 82, 70, "#f6e6b0", 0.35, 22);
+  o += `<circle cx="232" cy="82" r="30" fill="url(#${moon})"/><circle cx="222" cy="74" r="5" fill="#d8c48e" opacity=".5"/><circle cx="242" cy="94" r="3.4" fill="#d8c48e" opacity=".45"/>`;
+  const R = rng(9);
+  for (let k = 0; k < 22; k++) o += `<circle cx="${f(118 + R() * 164)}" cy="${f(40 + R() * 150)}" r="${f(0.5 + R() * 1.3)}" fill="#fff" opacity="${f(0.35 + R() * 0.6)}"/>`;
+  o += `<g fill="none" stroke="#3a3548" stroke-width="7"><path d="${arch}"/><path d="M200 22 V250 M110 150 H290"/><path d="M155 150 Q155 96 200 72 Q245 96 245 150" stroke-width="4"/></g>`;
+  o += `<g fill="none" stroke="#6c6680" stroke-width="1.6" opacity=".7"><path d="${arch}"/></g>`;
+  // stone sill and light spilling onto the board
+  o += `<path d="M150 250 L250 250 L330 400 L70 400Z" fill="#cfe0ff" opacity=".06"/>`;
+  // the board: a solved puzzle, slight perspective
+  const reg = [0,1,1,1,1,4,0,0,1,1,1,4,2,2,2,1,1,4,2,2,3,3,4,4,5,5,3,4,4,4,5,5,5,5,4,4];
+  const sol = new Set([0, 10, 13, 21, 29, 32]);
+  const C = [["#ef6a80", "#b02a45"], ["#6aa3f0", "#2d5fb0"], ["#f2c25a", "#b98314"], ["#5fd09f", "#22895e"], ["#a888ec", "#6440b4"], ["#f29464", "#bd5326"]];
+  const P = (u, v) => {
+    const top = 214 + v * 0, w0 = 196, w1 = 300; // trapezoid: narrower at the back
+    const y = 214 + v * 168, w = w0 + (w1 - w0) * v;
+    return [200 - w / 2 + u * w, y + top * 0];
+  };
+  const quad = (u0, v0, u1, v1) => { const a = P(u0, v0), b = P(u1, v0), c = P(u1, v1), d = P(u0, v1); return `M${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])} L${f(c[0])} ${f(c[1])} L${f(d[0])} ${f(d[1])}Z`; };
+  o += `<path d="${quad(-0.04, -0.04, 1.04, 1.04)}" transform="translate(0 10)" fill="#000" opacity=".6" filter="url(#${blur})"/>`;
+  o += `<path d="${quad(-0.035, -0.035, 1.035, 1.035)}" fill="#0b0d14"/>`;
+  for (let i = 0; i < 36; i++) {
+    const r = Math.floor(i / 6), c = i % 6, [hi, lo] = C[reg[i]];
+    const g = U("sc");
+    const [x0, y0] = P(c / 6, r / 6), [, y1] = P(c / 6, (r + 1) / 6);
+    o += `<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="${f(y0)}" x2="0" y2="${f(y1)}"><stop offset="0" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></linearGradient>`;
+    o += `<path d="${quad(c / 6 + 0.006, r / 6 + 0.006, (c + 1) / 6 - 0.006, (r + 1) / 6 - 0.006)}" fill="url(#${g})"/>`;
+    void x0;
+  }
+  // thick lines between regions
+  let walls = "";
+  for (let i = 0; i < 36; i++) {
+    const r = Math.floor(i / 6), c = i % 6;
+    if (c < 5 && reg[i] !== reg[i + 1]) { const a = P((c + 1) / 6, r / 6), b = P((c + 1) / 6, (r + 1) / 6); walls += `M${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])}`; }
+    if (r < 5 && reg[i] !== reg[i + 6]) { const a = P(c / 6, (r + 1) / 6), b = P((c + 1) / 6, (r + 1) / 6); walls += `M${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])}`; }
+  }
+  o += `<path d="${walls}" stroke="#0b0d14" stroke-width="6.5" stroke-linecap="round"/>`;
+  // dots on ruled-out cells, stars on the answer
+  for (let i = 0; i < 36; i++) {
+    const r = Math.floor(i / 6), c = i % 6;
+    const [x, y] = P((c + 0.5) / 6, (r + 0.5) / 6), sz = 0.62 + 0.38 * ((r + 0.5) / 6);
+    if (sol.has(i)) {
+      o += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(16 * sz)}" fill="#fff3c4" opacity=".55" filter="url(#${gl})"/>`;
+      const pts = [];
+      for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = (k % 2 ? 6.6 : 15) * sz; pts.push(`${f(x + Math.cos(a) * rr)},${f(y + Math.sin(a) * rr)}`); }
+      o += `<polygon points="${pts.join(" ")}" fill="url(#${star})" stroke="#7a5410" stroke-width="1.2" stroke-linejoin="round"/>`;
+    } else if ((i * 7) % 5 < 2) o += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(3.2 * sz)}" fill="#0b0d14" opacity=".55"/>`;
+  }
+  // candle on the left
+  o += glowAt(54, 236, 44, "#ffb347", 0.5, 16);
+  o += `<rect x="44" y="246" width="20" height="74" rx="3" fill="#efe4cc"/><rect x="44" y="246" width="7" height="74" fill="#fff" opacity=".35"/><path d="M38 318 H70 L66 330 H42Z" fill="#a98a52"/>`;
+  o += `<path d="M54 242 C49 232 52 224 54 216 C57 224 60 232 54 242Z" fill="#ffd27a"/><path d="M54 240 C52 234 53 229 54 225 C56 229 57 234 54 240Z" fill="#fff6d8"/>`;
+  o += sparkle(330, 60, 8, "#fff3c4", 0.9) + sparkle(88, 96, 5, "#fff3c4", 0.7) + sparkle(352, 178, 4, "#fff3c4", 0.6);
+  return o;
+}
+
+/* ---------- Word Hive: honey at night (seven gold hexes, a word rising) ---------- */
+function wordhiveNight() {
+  const bg = U("hbg"), gold = U("hgo"), cream = U("hcr"), blur = U("hbl"), drip = U("hdr");
+  let o = `<defs>
+<radialGradient id="${bg}" cx="50%" cy="45%" r="80%"><stop offset="0" stop-color="#3a2a10"/><stop offset=".55" stop-color="#1c150b"/><stop offset="1" stop-color="#0c0a07"/></radialGradient>
+<radialGradient id="${gold}" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#f2a900"/><stop offset="1" stop-color="#b06d00"/></radialGradient>
+<linearGradient id="${cream}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3e2bb"/></linearGradient>
+<linearGradient id="${drip}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#d98a00"/></linearGradient>
+<filter id="${blur}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
+  // faint comb in the backdrop
+  const hex = (cx, cy, r) => { let d = ""; for (let k = 0; k < 6; k++) { const a = (Math.PI / 3) * k; d += `${k ? "L" : "M"}${f(cx + Math.cos(a) * r)} ${f(cy + Math.sin(a) * r)}`; } return d + "Z"; };
+  let comb = "";
+  for (let r = -1; r < 9; r++) for (let c = -1; c < 10; c++) comb += hex(c * 45 + (r % 2 ? 0 : 22.5) * 0 + (c % 2 ? 0 : 0), r * 52 + (c % 2 ? 26 : 0), 28);
+  o += `<path d="${comb}" fill="none" stroke="#f2a900" stroke-width="1.4" opacity=".09"/>`;
+  // honey drip from the top edge
+  o += `<path d="M0 0 H400 V26 C380 26 372 34 370 52 C368 70 352 70 350 52 C348 34 330 30 300 30 C270 30 262 38 258 74 C255 100 236 100 233 74 C230 46 214 34 180 34 C150 34 140 42 136 58 C132 74 116 74 114 58 C112 40 90 30 60 30 C36 30 26 36 24 46 C22 58 8 58 6 46 C5 36 3 30 0 30Z" fill="url(#${drip})"/>`;
+  o += `<path d="M24 22 C80 18 160 26 230 24 C300 22 350 18 392 20" stroke="#fff3c2" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>`;
+  // the hive: centre + six around, flat-topped
+  const R = 49, cx = 200, cy = 206, gap = 6;
+  const cells = [[0, 0, "A"], [0, -1, "P"], [0.866, -0.5, "L"], [0.866, 0.5, "N"], [0, 1, "E"], [-0.866, 0.5, "T"], [-0.866, -0.5, "S"]];
+  const hexF = (x, y, r) => { let d = ""; for (let k = 0; k < 6; k++) { const a = (Math.PI / 3) * k; d += `${k ? "L" : "M"}${f(x + Math.cos(a) * r)} ${f(y + Math.sin(a) * r)}`; } return d + "Z"; };
+  o += `<ellipse cx="${cx}" cy="${cy + 136}" rx="140" ry="16" fill="#000" opacity=".5" filter="url(#${blur})"/>`;
+  for (const [u, v, ch] of cells) {
+    const x = cx + (u / 0.866) * (R * 1.5 + gap * 0.9), y = cy + v * (R * 1.732 + gap);
+    const centre = !u && !v;
+    o += `<path d="${hexF(x, y + 6, R - gap / 2)}" fill="${centre ? "#8a5400" : "#cbb48a"}"/>`;
+    if (centre) o += glowAt(x, y, R + 10, "#ffb000", 0.45, 14);
+    o += `<path d="${hexF(x, y, R - gap / 2)}" fill="url(#${centre ? gold : cream})"/>`;
+    o += `<path d="${hexF(x, y, R - gap / 2 - 6)}" fill="none" stroke="${centre ? "#fff1b8" : "#fff"}" stroke-width="1.6" opacity="${centre ? 0.55 : 0.7}"/>`;
+    o += `<text x="${f(x)}" y="${f(y + 2)}" text-anchor="middle" dominant-baseline="central" font-family="Fraunces" font-weight="800" font-size="42" fill="#3b2606">${ch}</text>`;
+  }
+  // the word being made, floating over the hive
+  o += `<g transform="translate(200 368)"><rect x="-96" y="-23" width="192" height="46" rx="25" fill="#141210" stroke="#f2a900" stroke-width="2.5"/>`;
+  o += `<text x="0" y="2" text-anchor="middle" dominant-baseline="central" font-family="Fraunces" font-weight="800" font-size="30" letter-spacing="4" fill="#fff1cf">PLANETS</text></g>`;
+  o += sparkle(316, 74, 9, "#ffe08a", 0.95) + sparkle(84, 112, 6, "#ffe08a", 0.75) + sparkle(334, 330, 6, "#ffe08a", 0.6) + sparkle(62, 340, 5, "#ffe08a", 0.5);
+  return o;
+}
+
+/* ---------- Tangram: Paper Craft (the seven pieces fill a square, one lifted) ---------- */
+function tangramPaper() {
+  const bg = U("tbg"), fib = U("tfi"), blur = U("tbl"), soft = U("tso");
+  let o = `<defs>
+<radialGradient id="${bg}" cx="45%" cy="40%" r="80%"><stop offset="0" stop-color="#ead8b6"/><stop offset=".6" stop-color="#d9c5a2"/><stop offset="1" stop-color="#b9a07a"/></radialGradient>
+<filter id="${fib}"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .26  0 0 0 0 .16  0 0 0 .16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="${blur}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="${soft}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${bg})"/><rect width="400" height="400" fill="#fff" filter="url(#${fib})"/>`;
+  // a card on the desk
+  o += `<rect x="58" y="52" width="290" height="300" rx="10" fill="#000" opacity=".28" filter="url(#${blur})" transform="translate(4 8)"/>`;
+  o += `<rect x="58" y="52" width="290" height="300" rx="10" fill="#f7efe1" transform="rotate(-3 203 202)"/>`;
+  // the classic square, 4 × 4 units
+  const S = 52, ox = 96, oy = 98;
+  const pc = [
+    ["#ef6f50", [[0, 0], [4, 0], [2, 2]]],
+    ["#f2b134", [[0, 0], [2, 2], [0, 4]]],
+    ["#8a5cc2", [[4, 0], [4, 2], [3, 1]]],
+    ["#3cae84", [[2, 2], [3, 1], [4, 2], [3, 3]]],
+    ["#e85a8f", [[2, 2], [3, 3], [1, 3]]],
+    ["#3a8fd6", [[4, 2], [4, 4], [2, 4]]],
+  ];
+  const par = [[0, 4], [1, 3], [3, 3], [2, 4]];
+  const pts = (q, dx = 0, dy = 0, rot = 0, cx = 0, cy = 0) => q.map(([u, v]) => {
+    let x = ox + u * S, y = oy + v * S;
+    if (rot) { const c = Math.cos(rot), s = Math.sin(rot), X = x - cx, Y = y - cy; x = cx + X * c - Y * s; y = cy + X * s + Y * c; }
+    return `${f(x + dx)},${f(y + dy)}`;
+  }).join(" ");
+  const g = `rotate(-3 203 202)`;
+  o += `<g transform="${g}">`;
+  // the empty slot of the parallelogram: shape colour with a dashed edge
+  o += `<polygon points="${pts(par)}" fill="#9c8462" opacity=".55"/><polygon points="${pts(par)}" fill="none" stroke="#6f5b43" stroke-width="2" stroke-dasharray="6 5"/>`;
+  for (const [c, q] of pc) {
+    o += `<polygon points="${pts(q, 1.5, 3)}" fill="#3a2c1e" opacity=".22" filter="url(#${soft})"/>`;
+    o += `<polygon points="${pts(q)}" fill="${c}" stroke="#f7efe1" stroke-width="3" stroke-linejoin="round"/>`;
+    o += `<polygon points="${pts(q)}" fill="#fff" filter="url(#${fib})" opacity=".55"/>`;
+  }
+  o += `</g>`;
+  // the parallelogram lifted, on its way in
+  const lift = (dx, dy) => pts(par, dx, dy, -0.22, ox + 1.5 * S, oy + 3.5 * S);
+  o += `<polygon points="${lift(132, 72)}" fill="#3a2c1e" opacity=".3" filter="url(#${blur})"/>`;
+  o += `<polygon points="${lift(112, 46)}" fill="#ffcf3f" stroke="#fff6dc" stroke-width="3" stroke-linejoin="round"/>`;
+  o += `<polygon points="${lift(112, 46)}" fill="#fff" filter="url(#${fib})" opacity=".5"/>`;
+  // a pencil across the corner
+  o += `<g transform="translate(78 -282) rotate(-36 330 330)"><rect x="236" y="322" width="150" height="14" rx="2" fill="#2f6fb3"/><rect x="236" y="322" width="150" height="5" fill="#5a95d4"/><path d="M236 322 L212 329 L236 336Z" fill="#e9c99a"/><path d="M219 327 L212 329 L219 331Z" fill="#3a2c1e"/><rect x="380" y="322" width="16" height="14" fill="#c9c2b6"/></g>`;
+  o += sparkle(318, 82, 7, "#fffaf0", 0.85);
+  return o;
+}
+
+/* ---------- Fruit Merge: Picnic Crate (two cherries meeting, a watermelon on top) ---------- */
+function fruitmergeCrate() {
+  const cloth = U("fcl"), wood = U("fwo"), blur = U("fbl");
+  let o = `<defs>
+<pattern id="${cloth}" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="48" height="48" fill="#fffaf1"/><rect width="24" height="48" fill="#d63e3e" opacity=".22"/><rect width="48" height="24" fill="#d63e3e" opacity=".22"/></pattern>
+<linearGradient id="${wood}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6b678"/><stop offset="1" stop-color="#d69a58"/></linearGradient>
+<filter id="${blur}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${cloth})"/>`;
+  o += `<rect x="62" y="96" width="276" height="290" rx="12" fill="#5a2e10" opacity=".35" filter="url(#${blur})" transform="translate(0 12)"/>`;
+  // the crate
+  o += `<rect x="62" y="96" width="276" height="290" rx="12" fill="url(#${wood})"/>`;
+  for (const y of [168, 240, 312]) o += `<rect x="62" y="${y - 1.5}" width="276" height="3" fill="#5c3412" opacity=".28"/>`;
+  o += `<rect x="62" y="96" width="276" height="290" rx="12" fill="none" stroke="#b9783d" stroke-width="20"/>`;
+  o += `<rect x="73" y="107" width="254" height="268" rx="4" fill="none" stroke="#8f5426" stroke-width="3"/>`;
+  o += `<rect x="73" y="107" width="254" height="22" fill="#5a2e10" opacity=".18"/>`;
+  // the line along the top
+  o += `<path d="M80 150 H320" stroke="#d6423a" stroke-width="3" stroke-dasharray="10 8" opacity=".8"/>`;
+  const fruit = (x, y, r, hi, lo, face = true, leaf = false, stripes = false) => {
+    const g = U("fg");
+    let s = `<radialGradient id="${g}" cx=".38" cy=".32" r=".78"><stop offset="0" stop-color="${hi}"/><stop offset="1" stop-color="${lo}"/></radialGradient>`;
+    s += `<ellipse cx="${f(x + r * 0.08)}" cy="${f(y + r * 0.9)}" rx="${f(r * 0.85)}" ry="${f(r * 0.18)}" fill="#5a2e10" opacity=".22"/>`;
+    s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="url(#${g})"/>`;
+    const cp = U("fc");
+    if (stripes) s += `<clipPath id="${cp}"><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/></clipPath><g clip-path="url(#${cp})">`;
+    if (stripes) for (let k = -2; k <= 2; k++) s += `<path d="M${f(x + k * r * 0.36)} ${f(y - r * 0.96)} Q${f(x + k * r * 0.52)} ${f(y)} ${f(x + k * r * 0.36)} ${f(y + r * 0.96)}" stroke="#1f5c1d" stroke-width="${f(r * 0.12)}" fill="none" opacity=".55"/>`;
+    if (stripes) s += `</g>`;
+    s += `<ellipse cx="${f(x - r * 0.36)}" cy="${f(y - r * 0.4)}" rx="${f(r * 0.24)}" ry="${f(r * 0.14)}" fill="#fff" opacity=".55" transform="rotate(-35 ${f(x - r * 0.36)} ${f(y - r * 0.4)})"/>`;
+    if (leaf) s += `<path d="M${f(x)} ${f(y - r * 0.92)} q${f(r * 0.05)} ${f(-r * 0.4)} ${f(r * 0.22)} ${f(-r * 0.5)}" stroke="#5a3a18" stroke-width="${f(r * 0.1)}" fill="none" stroke-linecap="round"/><path d="M${f(x + r * 0.12)} ${f(y - r * 1.2)} q${f(r * 0.4)} ${f(-r * 0.25)} ${f(r * 0.6)} ${f(r * 0.05)} q${f(-r * 0.3)} ${f(r * 0.25)} ${f(-r * 0.6)} ${f(-r * 0.05)}Z" fill="#4fae3c"/>`;
+    if (face) {
+      const e = r * 0.2;
+      s += `<circle cx="${f(x - e)}" cy="${f(y - r * 0.02)}" r="${f(r * 0.07)}" fill="#3a1a08"/><circle cx="${f(x + e)}" cy="${f(y - r * 0.02)}" r="${f(r * 0.07)}" fill="#3a1a08"/>`;
+      s += `<path d="M${f(x - r * 0.12)} ${f(y + r * 0.14)} Q${f(x)} ${f(y + r * 0.28)} ${f(x + r * 0.12)} ${f(y + r * 0.14)}" stroke="#3a1a08" stroke-width="${f(r * 0.06)}" fill="none" stroke-linecap="round"/>`;
+      s += `<circle cx="${f(x - r * 0.34)}" cy="${f(y + r * 0.12)}" r="${f(r * 0.08)}" fill="#ff8a8a" opacity=".55"/><circle cx="${f(x + r * 0.34)}" cy="${f(y + r * 0.12)}" r="${f(r * 0.08)}" fill="#ff8a8a" opacity=".55"/>`;
+    }
+    return s;
+  };
+  // the pile, bottom up
+  o += fruit(122, 330, 42, "#ffe06a", "#e0a313"); // pineapple-yellow
+  o += fruit(206, 322, 50, "#d8f39a", "#83bd4a"); // melon
+  o += fruit(286, 334, 38, "#ffd0b5", "#f0866a"); // peach
+  o += fruit(150, 262, 32, "#ffb24a", "#e2700c", true, true); // orange
+  o += fruit(258, 262, 34, "#ff7466", "#c3221f", true, true); // apple
+  o += fruit(206, 232, 24, "#fff27a", "#e3b512", true, true); // lemon
+  o += fruit(116, 208, 20, "#b585ef", "#5b2a98"); // grape
+  o += fruit(298, 210, 22, "#e3f07a", "#9fb52a", true, true); // pear
+  // two cherries meeting: a pop
+  o += glowAt(206, 188, 30, "#fff1a8", 0.7, 10);
+  o += `<g stroke="#fff4c4" stroke-width="3.5" stroke-linecap="round" opacity=".95">`;
+  for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + 0.2; o += `<path d="M${f(206 + Math.cos(a) * 26)} ${f(188 + Math.sin(a) * 26)} L${f(206 + Math.cos(a) * 38)} ${f(188 + Math.sin(a) * 38)}"/>`; }
+  o += `</g>`;
+  o += fruit(190, 190, 14, "#ff5a6a", "#b3122a", false, true) + fruit(222, 190, 14, "#ff5a6a", "#b3122a", false, true);
+  // the watermelon waiting to drop
+  o += `<path d="M200 22 V44" stroke="#8f5426" stroke-width="2" stroke-dasharray="4 4" opacity=".6"/>`;
+  o += fruit(200, 84, 46, "#6ccf5e", "#2c7f2a", true, false, true);
+  o += sparkle(318, 58, 8, "#fffbe8", 0.95) + sparkle(84, 74, 6, "#fffbe8", 0.8);
+  return o;
+}
+
 const COVERS = {
+  starbattle: starbattleChapel,
+  wordhive: wordhiveNight,
+  tangram: tangramPaper,
+  fruitmerge: fruitmergeCrate,
   gomoku: gomokuSumi,
   mapquiz,
   scopa,

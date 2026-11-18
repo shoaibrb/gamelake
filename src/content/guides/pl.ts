@@ -3,6 +3,94 @@ import type { GuideSet } from "./types";
 const pl: GuideSet = {
   labels: { howToPlay: "Jak grać", tips: "Wskazówki", faq: "Pytania", controls: "Sterowanie", modes: "Tryby" },
   games: {
+    starbattle: {
+      intro:
+        "Graj w Star Battle za darmo: łamigłówka logiczna, w której każdy wiersz, każda kolumna i każdy kolor ma dokładnie jedną gwiazdę, a żadne dwie gwiazdy się nie stykają. Łatwy 6×6, Średni 8×8, Trudny 10×10 i codziennie nowa łamigłówka dnia, wszystkie do rozwiązania samą logiką.",
+      howTo: [
+        "Postaw jedną gwiazdę w każdym wierszu, każdej kolumnie i każdym kolorowym polu.",
+        "Gwiazdy nie mogą się stykać, nawet po skosie.",
+        "Dotknij pola raz, by postawić kropkę (tu nie ma gwiazdy), dwa razy, by postawić gwiazdę; przeciągnij, by wykropkować rząd.",
+        "Gdy ostatnia gwiazda stanie zgodnie z zasadami, witraż się rozświetli.",
+      ],
+      tips: [
+        "Zacznij od najmniejszych pól: kolor z kilkoma kratkami zawęża miejsce na gwiazdę.",
+        "Każda gwiazda wyklucza swój wiersz, kolumnę, kolor i osiem pól dookoła: od razu postaw tam kropki.",
+        "Jeśli dwa kolory mieszczą się tylko w tych samych dwóch wierszach, żaden inny kolor nie postawi tam gwiazdy.",
+        "Utknąłeś? Dotknij Hopsa, by skorzystać z Naucz mnie: pokaże następny krok i wyjaśni dlaczego.",
+      ],
+      faq: [
+        ["Czym jest Star Battle?", "To łamigłówka logiczna na planszy podzielonej na kolorowe pola. Stawiasz gwiazdy tak, by każdy wiersz, kolumna i pole miały po jednej i żeby się nie stykały."],
+        ["Czy to to samo co gra w królowe?", "Ma te same zasady co popularne łamigłówki z królowymi: jedna w wierszu, kolumnie i polu, bez stykania się. Tu nosi swoją oryginalną nazwę, Star Battle."],
+        ["Czy trzeba zgadywać?", "Nie. Każda łamigłówka ma jedno rozwiązanie, sprawdzone przez program, który używa tylko logiki."],
+        ["Czy jest łamigłówka dnia?", "Tak. Codziennie o północy pojawia się nowa plansza 8×8, taka sama dla wszystkich."],
+      ],
+    },
+    wordhive: {
+      intro:
+        "Graj w Słowa z liter za darmo: siedem liter w plastrze miodu, z których układasz jak najwięcej słów, zawsze ze złotą literą w środku. Codziennie nowy ul dnia i dowolnie wiele uli treningowych.",
+      howTo: [
+        "Dotykaj liter (albo je wpisuj), by ułożyć słowo z co najmniej 4 liter, i naciśnij Zatwierdź.",
+        "Każde słowo ma złotą literę ze środka; pozostałe litery mogą się powtarzać.",
+        "Słowa z 4 liter dają 1 punkt, dłuższe punkt za literę, a słowo ze wszystkimi siedmioma literami daje 7 punktów więcej.",
+        "Awansuj od Nowej w ulu do Królowej ula. Pracowita pszczoła kończy ul, ale możesz grać dalej.",
+      ],
+      tips: [
+        "Szukaj częstych końcówek, np. -ANIE, -OWY, -AĆ czy -EK, z liter ula.",
+        "Wymieszaj litery na zewnątrz: nowy układ pokazuje przeoczone słowa.",
+        "Szukaj od razu słowa ze wszystkimi siedmioma literami: daje najwięcej punktów.",
+        "Dotknij Hopsa, by skorzystać z Naucz mnie: poda dwie pierwsze litery i długość brakującego słowa.",
+      ],
+      faq: [
+        ["Jak się gra w Słowa z liter?", "Układasz słowa z siedmiu liter w plastrze. Każde słowo ma co najmniej 4 litery i literę ze środka."],
+        ["Jakie słowa są poprawne?", "Popularne słowa ze słownika i ich odmiany. Imiona, skróty i wulgaryzmy się nie liczą."],
+        ["Czy Ą, Ę, Ł, Ó, Ś, Ż to osobne litery?", "Tak. W polskim to osobne litery i w ulu są osobnymi płytkami."],
+        ["Czy to za darmo?", "Tak. Graj za darmo w przeglądarce, z nowym ulem każdego dnia."],
+      ],
+    },
+    tangram: {
+      intro:
+        "Graj w tangram online za darmo: wypełnij każdy kształt siedmioma klasycznymi elementami, dwoma dużymi trójkątami, średnim, dwoma małymi, kwadratem i równoległobokiem. Setki kształtów, trzy poziomy i codziennie nowy tangram dnia.",
+      howTo: [
+        "Przeciągnij siedem elementów z tacy do ciemnego kształtu.",
+        "Dotknij elementu, by obrócić go o jedną ósmą obrotu; Odbij odwraca równoległobok.",
+        "Blisko rogów elementy same się dopasowują.",
+        "Kształt jest gotowy, gdy jest cały wypełniony i nic nie wystaje.",
+      ],
+      tips: [
+        "Najpierw połóż dwa duże trójkąty: zakrywają połowę każdego kształtu.",
+        "Patrz na ostre kąty 45°: wypełni je tylko trójkąt albo równoległobok.",
+        "Kwadrat i małe trójkąty zostaw na ostatnie luki.",
+        "Na poziomie Łatwym linie w kształcie pokazują, gdzie idzie każdy element.",
+      ],
+      faq: [
+        ["Z jakich siedmiu elementów składa się tangram?", "Z dwóch dużych trójkątów, średniego trójkąta, dwóch małych trójkątów, kwadratu i równoległoboku, wyciętych z jednego kwadratu."],
+        ["Czy trzeba użyć wszystkich elementów?", "Tak. Każdy kształt układa się ze wszystkich siedmiu elementów, bez nakładania."],
+        ["Czy jest tylko jedno rozwiązanie?", "Czasem jest ich kilka. Liczy się każde ułożenie, które dokładnie wypełnia kształt."],
+        ["Czy tangram jest dobry dla dzieci?", "Tak. Rozwija wyobraźnię przestrzenną, a na Łatwym poziomie widać linie pomocnicze."],
+      ],
+    },
+    fruitmerge: {
+      intro:
+        "Graj w grę w arbuza za darmo online: upuszczaj owoce do skrzynki, a gdy dwa takie same się zetkną, łączą się w większy, od wiśni aż do arbuza. Trzymaj owoce pod czerwoną linią jak najdłużej.",
+      howTo: [
+        "Przesuwaj nad skrzynką i dotknij (albo naciśnij spację), by upuścić owoc.",
+        "Dwa takie same owoce, które się zetkną, łączą się w następny.",
+        "Większe owoce dają więcej punktów; arbuz jest największy.",
+        "Gra kończy się, gdy owoce zostaną nad czerwoną linią.",
+      ],
+      tips: [
+        "Duże owoce trzymaj na dole i przy ściankach, małe w środku.",
+        "Zanim upuścisz, zerknij na następny owoc (w koszyku).",
+        "Upuszczaj małe owoce obok bliźniaka, żeby od razu się połączyły.",
+        "Dotknij Hopsa, by skorzystać z Naucz mnie: pokaże dobre miejsce na owoc.",
+      ],
+      faq: [
+        ["Jak zrobić arbuza?", "Łącząc dwa melony. Każdy owoc łączy się z bliźniakiem w następny: wiśnia, truskawka, winogrono, cytryna, pomarańcza, jabłko, gruszka, brzoskwinia, ananas, melon, arbuz."],
+        ["Czy to gra w arbuza?", "Tak, gra się jak w popularną grę łączenia owoców: upuść, połącz i dojdź do arbuza."],
+        ["Kiedy kończy się gra?", "Gdy owoc przez dwie sekundy zostaje nad czerwoną linią."],
+        ["Czy jest gra dnia?", "Tak. Skrzynka dnia daje wszystkim te same owoce w tej samej kolejności, z jedną próbą dziennie."],
+      ],
+    },
     wordguess: {
       intro:
         "Zagraj w Zgadnij słowo online za darmo: odgadnij ukryte pięcioliterowe słowo w 6 próbach, a po każdym strzale dostaniesz kolorowe wskazówki. Codziennie nowe słowo dnia, a do tego bez limitu gier treningowych od łatwych do trudnych.",

@@ -25,6 +25,8 @@ const LEVELS = (from: number, to?: number): L => {
   const r = to ? `${from}–${to}` : `${from}+`;
   return { en: `Levels ${r}`, es: `Niveles ${r}`, pt: `Níveis ${r}`, tr: `Seviye ${r}`, fr: `Niveaux ${r}`, de: `Level ${r}`, pl: `Poziomy ${r}`, it: `Livelli ${r}`, nl: `Levels ${r}`, sv: `Nivåer ${r}`, ja: `レベル${r}` };
 };
+const PRACTICE: L = { en: "Practice", es: "Práctica", pt: "Treino", tr: "Pratik", fr: "Entraînement", de: "Training", pl: "Trening", it: "Allenamento", nl: "Oefenen", sv: "Övning", ja: "練習" };
+const CLASSIC: L = { en: "Classic", es: "Clásico", pt: "Clássico", tr: "Klasik", fr: "Classique", de: "Klassisch", pl: "Klasyczny", it: "Classica", nl: "Klassiek", sv: "Klassisk", ja: "クラシック" };
 const EMH: BoardTab[] = [{ id: "easy" }, { id: "medium" }, { id: "hard" }];
 
 export const BOARD_TABS: Record<string, BoardTab[]> = {
@@ -49,6 +51,9 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   minigolf: [...EMH, { id: "party", label: PARTY }, { id: "daily" }],
   // Hopsketch has no bots: only the online board
   hopsketch: [],
+  // Word Hive and Fruit Merge have no difficulty: the daily and the free game
+  wordhive: [{ id: "daily" }, { id: "solo", label: PRACTICE }],
+  fruitmerge: [{ id: "solo", label: CLASSIC }, { id: "daily" }],
 };
 
 /** Co-op games: the table names no winner, so there is no Online board of wins. */
