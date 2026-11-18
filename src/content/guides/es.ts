@@ -465,7 +465,7 @@ const es: GuideSet = {
     },
     escaperoom: {
       intro:
-        "Juega gratis a un escape room online para dos en tu navegador: La casa del relojero. Tú estás encerrado en el estudio y tu amigo en el taller de al lado, y cada habitación guarda las pistas de los candados de la otra. Léele tus relojes, que te lea sus tarros, pasaos un engranaje y una llave por la trampilla y girad las manillas a la vez para salir. Unos 20 minutos, sin descargas, con cada habitación hecha en 3D real. Hay tres casos: La casa del relojero, El coche cama (dos compartimentos de un tren nocturno) y Suite 214 (dos suites de un gran hotel de los años veinte).",
+        "Juega gratis a un escape room online para dos en tu navegador: La casa del relojero. Tú estás encerrado en el estudio y tu amigo en el taller de al lado, y cada habitación guarda las pistas de los candados de la otra. Léele tus relojes, que te lea sus tarros, pasaos un engranaje y una llave por la trampilla y girad las manillas a la vez para salir. Unos 20 minutos, sin descargas, con cada habitación hecha en 3D real. Hay cuatro casos: La casa del relojero, El coche cama (dos compartimentos de un tren nocturno), Suite 214 (dos suites de un gran hotel de los años veinte) y el difícil, La galería nocturna: un museo después del cierre, tres salas y catorce candados.",
       howTo: [
         "Elige un caso, pulsa Jugar con un amigo y envía el enlace de invitación. Cada uno tiene una de sus dos habitaciones.",
         "Arrastra para mirar alrededor de la habitación y toca lo que te llame la atención para verlo de cerca. Los candados se abren desde los primeros planos.",
@@ -481,7 +481,8 @@ const es: GuideSet = {
         ["¿Cómo se juega a un escape room online para dos?", "Cada jugador abre su habitación en su dispositivo. Las pistas de los candados de una habitación están en la otra, así que os contáis lo que veis y os pasáis objetos por una trampilla hasta abrir las dos puertas."],
         ["¿Este escape room online es gratis?", "Sí. Es gratis, funciona en el navegador del móvil y del ordenador y no necesita descargas ni cuenta."],
         ["¿Cuánto dura?", "La mayoría de las parejas escapan de La casa del relojero en 15 a 30 minutos. Termina en menos de 18 con pocas pistas para tres estrellas."],
-        ["¿Cuántos casos hay?", "Tres: La casa del relojero, El coche cama y Suite 214. Cada uno tiene sus dos habitaciones, sus propios acertijos y su forma de pasar cosas: una trampilla, el hueco bajo una puerta o un montaplatos."],
+        ["¿Cuántos casos hay?", "Cuatro: La casa del relojero, El coche cama, Suite 214 y La galería nocturna. Cada uno tiene sus habitaciones, sus propios acertijos y su forma de pasar cosas: una trampilla, el hueco bajo una puerta, un montaplatos o una ranura de objetos perdidos."],
+        ["¿Por qué es difícil La galería nocturna?", "Cada pista está repartida entre las dos salas, así que nadie abre un candado solo. Tres códigos erróneos seguidos bloquean ese candado 20 segundos, las pistas se abren a los tres minutos y cada una suma dos minutos a vuestro tiempo. Al final os reunís en la cámara acorazada y tiráis de las dos palancas en menos de dos segundos."],
       ],
     },
     twotruths: {

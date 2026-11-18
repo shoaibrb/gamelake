@@ -465,7 +465,7 @@ const pl: GuideSet = {
     },
     escaperoom: {
       intro:
-        "Zagraj za darmo w przeglądarce w escape room online dla dwojga: Dom zegarmistrza. Ty jesteś zamknięty w gabinecie, twój przyjaciel w warsztacie obok, a każdy pokój ma wskazówki do kłódek drugiego. Przeczytaj mu swoje zegary, niech on przeczyta ci swoje słoiki, podajcie sobie kółko zębate i klucz przez klapkę, a na koniec przekręćcie klamki razem. Około 20 minut, bez pobierania, każdy pokój w prawdziwym 3D. Do rozwiązania są trzy sprawy: Dom zegarmistrza, Wagon sypialny (dwa przedziały nocnego pociągu) i Apartament 214 (dwa apartamenty wielkiego hotelu z lat dwudziestych).",
+        "Zagraj za darmo w przeglądarce w escape room online dla dwojga: Dom zegarmistrza. Ty jesteś zamknięty w gabinecie, twój przyjaciel w warsztacie obok, a każdy pokój ma wskazówki do kłódek drugiego. Przeczytaj mu swoje zegary, niech on przeczyta ci swoje słoiki, podajcie sobie kółko zębate i klucz przez klapkę, a na koniec przekręćcie klamki razem. Około 20 minut, bez pobierania, każdy pokój w prawdziwym 3D. Do rozwiązania są cztery sprawy: Dom zegarmistrza, Wagon sypialny (dwa przedziały nocnego pociągu), Apartament 214 (dwa apartamenty wielkiego hotelu z lat dwudziestych) i ta trudna, Nocna galeria: muzeum po zamknięciu, trzy sale i czternaście kłódek.",
       howTo: [
         "Wybierz sprawę, naciśnij Graj z przyjacielem i wyślij link z zaproszeniem. Każde z was dostaje jeden z jej dwóch pokoi.",
         "Przeciągaj, żeby rozejrzeć się po całym pokoju, i dotknij tego, co przyciągnie twój wzrok, żeby obejrzeć to z bliska. Kłódki otwierasz w zbliżeniach.",
@@ -481,7 +481,8 @@ const pl: GuideSet = {
         ["Jak grać w escape room online we dwoje?", "Każdy gracz otwiera swój pokój na swoim urządzeniu. Wskazówki do kłódek jednego pokoju są w drugim, więc opisujecie sobie, co widzicie, i podajecie przedmioty przez klapkę, aż oboje drzwi się otworzą."],
         ["Czy ten escape room online jest darmowy?", "Tak. Jest darmowy, działa w przeglądarce na telefonie i komputerze, bez pobierania i bez konta."],
         ["Ile to trwa?", "Większość par ucieka z domu zegarmistrza w 15–30 minut. Skończcie w mniej niż 18 minut z niewieloma podpowiedziami, żeby zdobyć trzy gwiazdki."],
-        ["Ile jest spraw?", "Trzy: Dom zegarmistrza, Wagon sypialny i Apartament 214. Każda ma swoje dwa pokoje, własne zagadki i własny sposób podawania rzeczy: klapkę, szparę pod drzwiami albo windę kuchenną."],
+        ["Ile jest spraw?", "Cztery: Dom zegarmistrza, Wagon sypialny, Apartament 214 i Nocna galeria. Każda ma swoje pokoje, własne zagadki i własny sposób podawania rzeczy: klapkę, szparę pod drzwiami, windę kuchenną albo szczelinę biura rzeczy znalezionych."],
+        ["Dlaczego Nocna galeria jest trudna?", "Każda wskazówka jest podzielona między dwie sale, więc nikt nie otworzy kłódki sam. Trzy błędne kody z rzędu blokują tę kłódkę na 20 sekund, podpowiedzi otwierają się po trzech minutach, a każda dodaje dwie minuty do waszego czasu. Na koniec spotykacie się w skarbcu i pociągacie obie dźwignie w ciągu dwóch sekund."],
       ],
     },
     twotruths: {

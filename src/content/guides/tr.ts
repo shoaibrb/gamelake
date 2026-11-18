@@ -465,7 +465,7 @@ const tr: GuideSet = {
     },
     escaperoom: {
       intro:
-        "İki kişilik online kaçış odasını tarayıcında ücretsiz oyna: Saatçinin Evi. Sen çalışma odasında, arkadaşın yan taraftaki atölyede kilitli ve her oda diğerinin kilitlerinin ipuçlarını tutuyor. Saatlerini ona oku, o da kavanozlarını sana okusun, kapakçıktan bir dişli ve bir anahtar geçirin, çıkmak için kapı kollarını birlikte çevirin. Yaklaşık 20 dakika, indirme yok, her oda gerçek 3D. Çözülecek üç vaka var: Saatçinin Evi, Gece Treni (bir gece treninin iki kompartımanı) ve Süit 214 (1920'lerden büyük bir otelin iki süiti).",
+        "İki kişilik online kaçış odasını tarayıcında ücretsiz oyna: Saatçinin Evi. Sen çalışma odasında, arkadaşın yan taraftaki atölyede kilitli ve her oda diğerinin kilitlerinin ipuçlarını tutuyor. Saatlerini ona oku, o da kavanozlarını sana okusun, kapakçıktan bir dişli ve bir anahtar geçirin, çıkmak için kapı kollarını birlikte çevirin. Yaklaşık 20 dakika, indirme yok, her oda gerçek 3D. Çözülecek dört vaka var: Saatçinin Evi, Gece Treni (bir gece treninin iki kompartımanı), Süit 214 (1920'lerden büyük bir otelin iki süiti) ve zor olanı, Gece Galerisi: kapanıştan sonra bir müze, üç oda ve on dört kilit.",
       howTo: [
         "Bir vaka seç, Bir arkadaşla oyna'ya bas ve davet linkini gönder. Her birinize iki odadan biri düşer.",
         "Odanın her yanına bakmak için sürükle, dikkatini çeken her şeye dokunup yakından bak. Kilitler yakın çekimlerde açılır.",
@@ -481,7 +481,8 @@ const tr: GuideSet = {
         ["İki kişilik online kaçış odası nasıl oynanır?", "Her oyuncu kendi odasını kendi cihazında açar. Bir odanın kilitlerinin ipuçları diğer odadadır; gördüklerinizi birbirinize anlatır, iki kapı da açılana kadar kapakçıktan eşya geçirirsiniz."],
         ["Bu online kaçış odası ücretsiz mi?", "Evet. Ücretsiz, telefon ve bilgisayarda tarayıcıda çalışır, indirme ya da hesap gerekmez."],
         ["Ne kadar sürer?", "Çoğu ikili Saatçinin Evi'nden 15-30 dakikada kaçar. Üç yıldız için 18 dakikanın altında ve az ipucuyla bitirin."],
-        ["Kaç vaka var?", "Üç: Saatçinin Evi, Gece Treni ve Süit 214. Her birinin kendi iki odası, kendi bulmacaları ve eşya geçirmenin kendi yolu var: bir kapak, kapının altındaki aralık ya da bir yemek asansörü."],
+        ["Kaç vaka var?", "Dört: Saatçinin Evi, Gece Treni, Süit 214 ve Gece Galerisi. Her birinin kendi odaları, kendi bulmacaları ve eşya geçirmenin kendi yolu var: bir kapak, kapının altındaki aralık, bir yemek asansörü ya da kayıp eşya yuvası."],
+        ["Gece Galerisi neden zor?", "Her ipucu iki oda arasında bölünmüştür, yani kimse bir kilidi tek başına açamaz. Arka arkaya üç yanlış kod o kilidi 20 saniye kilitler, ipuçları üç dakika sonra açılır ve her biri sürenize iki dakika ekler. Sonunda kasa odasında buluşur ve iki kolu iki saniye içinde çekersiniz."],
       ],
     },
     twotruths: {

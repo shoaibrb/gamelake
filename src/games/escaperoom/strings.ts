@@ -860,6 +860,76 @@ const es: ErStrings = {
     door215: "Puerta 215",
   },
   hintText: {
+    ngDrawer: [
+      "Tres diales, tres cifras.",
+      "Algunos cuadros de la galería esconden una cifra en la firma, pero solo cuentan los de marco dorado. La nota adhesiva del escritorio dice en qué orden.",
+      "Marcos dorados desde la puerta de la sala de esculturas, en el sentido de las agujas del reloj: The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
+    ],
+    ngMap: [
+      "El planero pide cuatro direcciones.",
+      "Las cámaras de la oficina muestran la ronda del vigilante con flechas, pero la cámara mira a la puerta de las esculturas. La rosa del suelo de la galería dice hacia dónde queda.",
+      "La cámara mira al sur: arriba en la pantalla es sur y derecha es oeste. Sur, oeste, oeste, norte.",
+    ],
+    ngCase: [
+      "El reloj de la vitrina está parado en una hora equivocada.",
+      "Cada sala tiene media entrada del museo. Juntad las dos mitades.",
+      "La entrada entera tiene el sello de las 9:45. Pon las agujas a las 9:45.",
+    ],
+    ngCctv: [
+      "La consola pide cuatro cifras.",
+      "Cuatro cámaras muestran las obras donde se paró el ladrón, cada una con su hora. Solo la galería puede leer sus cartelas.",
+      "Por orden de hora: The Lighthouse Keeper n.º 264, Winter Market n.º 603, Moon over Fields n.º 438, Sailing Boats n.º 857. Primeras cifras: 2648.",
+    ],
+    ngAlarm: [
+      "El panel de alarma pide cinco palancas arriba o abajo.",
+      "El manual de la centralita de la oficina tiene una letra diminuta que no se lee sin lupa. La lente y el aro de latón forman una.",
+      "La letra pequeña, no el patrón de prueba grande: arriba, arriba, abajo, arriba, abajo.",
+    ],
+    ngPlinth: [
+      "El pedestal pide cinco direcciones, y las luces están apagadas.",
+      "Con la linterna UV aparecen huellas en el suelo de la galería, sin flechas. El plano de la oficina, bajo UV, muestra por qué puerta entró el ladrón.",
+      "Desde la puerta oeste: norte, este, norte, oeste, norte.",
+    ],
+    ngSafe: [
+      "La caja fuerte pide cuatro cifras.",
+      "Bajo UV, el cristal de la vitrina de la galería tiene dos números. La libreta del vigilante dice cómo escribía el ladrón.",
+      "Escribía al revés, así que el número en espejo es el suyo: 2516.",
+    ],
+    ngFrame: [
+      "Cada dial del marco tiene un símbolo encima.",
+      "Bajo UV, el armario de llaves de la oficina tiene símbolos dibujados sobre los ganchos a los que les falta la llave.",
+      "Ojo sobre el gancho 9, sol sobre el 2, corona sobre el 5: 925.",
+    ],
+    ngOdoor: [
+      "La puerta de la cámara acorazada de la oficina funciona con una tarjeta.",
+      "La tarjeta está detrás de un marco de la galería.",
+      "Que la galería mande la tarjeta por el buzón y úsala en la puerta.",
+    ],
+    ngGdoor: [
+      "La puerta de la cámara acorazada de la galería tiene una cerradura de latón.",
+      "La llave de latón está en la caja fuerte de la pared de la oficina.",
+      "Que la oficina mande la llave por el buzón y úsala en la puerta.",
+    ],
+    ngBoxes: [
+      "Las cajas de seguridad piden tres cifras.",
+      "Cada uno ve marcas distintas en las cajas: uno ve números y el otro horas escritas con tiza en las cajas forzadas.",
+      "Por orden de hora: estrella 7 (02:26), trébol 1 (02:31), corazón 4 (02:35). 714.",
+    ],
+    ngMural: [
+      "El pedestal pide cuatro cifras.",
+      "La tarjeta del ladrón muestra cuatro símbolos en orden. En el mural, uno ve dónde está cada símbolo y el otro ve los números en esos sitios.",
+      "Corona este 3, ojo norte 8, pluma oeste 1, sol sur 6: 3816.",
+    ],
+    ngVault: [
+      "La rueda de la cámara pide cuatro cifras.",
+      "La hoja del registro nocturno tiene un acertijo sobre códigos que ya habéis abierto.",
+      "La última cifra del cajón (382), las pantallas (2648), la caja fuerte (2516) y las cajas (714): 2864.",
+    ],
+    ngLevers: [
+      "Seis palancas, cada una arriba o abajo. Solo uno de vosotros puede ponerlas.",
+      "Cuando se abre el pedestal de la vitrina, la secuencia aparece solo en un lado de la sala.",
+      "Arriba, abajo, abajo, arriba, abajo, arriba. Luego los dos tiráis de las palancas rojas en menos de 2 segundos.",
+    ],
     chest: [
       "Los cuatro relojes grabados sobre los discos van de grande a pequeño.",
       "El estudio tiene cuatro relojes de pared de distinto tamaño. Pregunta a tu amigo qué hora marca cada uno.",
@@ -1295,6 +1365,76 @@ const pt: ErStrings = {
     door215: "Porta 215",
   },
   hintText: {
+    ngDrawer: [
+      "Três discos, três algarismos.",
+      "Alguns quadros da galeria escondem um algarismo na assinatura, mas só contam os de moldura dourada. O bilhete no escritório diz em que ordem.",
+      "Molduras douradas a partir da porta da sala das esculturas, no sentido horário: The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
+    ],
+    ngMap: [
+      "A mapoteca pede quatro direções.",
+      "As câmeras da sala do vigia mostram a ronda com setas, mas a câmera está virada para a porta das esculturas. A rosa dos ventos no chão da galeria diz que lado é esse.",
+      "A câmera olha para o sul: em cima na tela é sul e à direita é oeste. Sul, oeste, oeste, norte.",
+    ],
+    ngCase: [
+      "O relógio da vitrine está parado na hora errada.",
+      "Cada sala tem metade de um ingresso. Juntem as metades.",
+      "O ingresso inteiro tem o carimbo 9:45. Acerte os ponteiros em 9:45.",
+    ],
+    ngCctv: [
+      "O console pede quatro algarismos.",
+      "Quatro câmeras mostram as obras onde o ladrão parou, cada uma com um horário. Só a galeria consegue ler as plaquinhas.",
+      "Em ordem de horário: The Lighthouse Keeper nº 264, Winter Market nº 603, Moon over Fields nº 438, Sailing Boats nº 857. Primeiros algarismos: 2648.",
+    ],
+    ngAlarm: [
+      "O painel do alarme pede cinco alavancas para cima ou para baixo.",
+      "O manual do painel na sala do vigia tem letras minúsculas, impossíveis de ler sem lupa. A lente e o aro de latão formam uma.",
+      "As letras miúdas, não o padrão de teste grande: cima, cima, baixo, cima, baixo.",
+    ],
+    ngPlinth: [
+      "O pedestal pede cinco direções, e as luzes estão apagadas.",
+      "Com a lanterna UV aparecem pegadas no chão da galeria, sem setas. A planta da sala do vigia, sob UV, mostra por qual porta o ladrão entrou.",
+      "A partir da porta oeste: norte, leste, norte, oeste, norte.",
+    ],
+    ngSafe: [
+      "O cofre pede quatro algarismos.",
+      "Sob UV, o vidro da vitrine da galeria tem dois números. O caderno do vigia diz como o ladrão escrevia.",
+      "Ele escrevia ao contrário, então o número espelhado é o dele: 2516.",
+    ],
+    ngFrame: [
+      "Cada disco da moldura tem um símbolo em cima.",
+      "Sob UV, o armário de chaves da sala do vigia tem símbolos desenhados sobre os ganchos sem chave.",
+      "Olho sobre o gancho 9, sol sobre o 2, coroa sobre o 5: 925.",
+    ],
+    ngOdoor: [
+      "A porta da sala-forte, do lado do vigia, abre com um cartão.",
+      "O cartão está atrás de uma moldura na galeria.",
+      "Peça para a galeria mandar o cartão pela caixa de achados e use-o na porta.",
+    ],
+    ngGdoor: [
+      "A porta da sala-forte, do lado da galeria, tem uma fechadura de latão.",
+      "A chave de latão está no cofre de parede da sala do vigia.",
+      "Peça para a sala do vigia mandar a chave pela caixa de achados e use-a na porta.",
+    ],
+    ngBoxes: [
+      "Os cofres de aluguel pedem três algarismos.",
+      "Cada um vê marcas diferentes nos cofres: um vê números, o outro horários escritos a giz nos cofres arrombados.",
+      "Em ordem de horário: estrela 7 (02:26), paus 1 (02:31), copas 4 (02:35). 714.",
+    ],
+    ngMural: [
+      "O pedestal pede quatro algarismos.",
+      "O cartão do ladrão mostra quatro símbolos em ordem. No mural, um vê onde fica cada símbolo e o outro vê os números nesses lugares.",
+      "Coroa leste 3, olho norte 8, pena oeste 1, sol sul 6: 3816.",
+    ],
+    ngVault: [
+      "O volante do cofre-forte pede quatro algarismos.",
+      "A folha do diário noturno tem um enigma sobre códigos que vocês já abriram.",
+      "O último algarismo da gaveta (382), das telas (2648), do cofre (2516) e dos cofres de aluguel (714): 2864.",
+    ],
+    ngLevers: [
+      "Seis alavancas, cada uma para cima ou para baixo. Só um de vocês pode ajustá-las.",
+      "Quando o pedestal se abre, a sequência aparece só de um lado da sala.",
+      "Cima, baixo, baixo, cima, baixo, cima. Depois os dois puxam as alavancas vermelhas em até 2 segundos.",
+    ],
     chest: [
       "Os quatro relógios gravados acima dos discos vão do maior ao menor.",
       "O escritório tem quatro relógios de parede de tamanhos diferentes. Pergunte ao seu amigo que hora cada um marca.",
@@ -1727,6 +1867,76 @@ const tr: ErStrings = {
     door215: "Kapı 215",
   },
   hintText: {
+    ngDrawer: [
+      "Üç kadran, üç rakam.",
+      "Galerideki bazı tabloların imzasında bir rakam saklı ama yalnızca altın çerçeveliler sayılır. Masadaki yapışkan not sırayı söylüyor.",
+      "Heykel salonu kapısından saat yönünde altın çerçeveler: The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
+    ],
+    ngMap: [
+      "Harita dolabı dört yön istiyor.",
+      "Odadaki kameralar bekçinin turunu oklarla gösteriyor ama kamera heykel kapısına bakıyor. Galerinin yerindeki pusula gülü orasının hangi yön olduğunu söylüyor.",
+      "Kamera güneye bakıyor; ekranda yukarı güney, sağ batı: güney, batı, batı, kuzey.",
+    ],
+    ngCase: [
+      "Vitrindeki saat yanlış bir saatte takılı kalmış.",
+      "Her odada bir giriş biletinin yarısı var. İki yarıyı birleştirin.",
+      "Bütün bilette 9:45 damgası var. Akrebi ve yelkovanı 9:45'e getir.",
+    ],
+    ngCctv: [
+      "Konsol dört rakam istiyor.",
+      "Dört kamera hırsızın durduğu eserleri saatleriyle gösteriyor. Etiketlerini yalnızca galeri okuyabilir.",
+      "Saat sırasıyla: The Lighthouse Keeper No. 264, Winter Market No. 603, Moon over Fields No. 438, Sailing Boats No. 857. İlk rakamlar: 2648.",
+    ],
+    ngAlarm: [
+      "Alarm paneli yukarı ya da aşağı beş kol istiyor.",
+      "Odadaki yangın paneli kılavuzunda büyüteç olmadan okunmayan minik bir yazı var. Mercek ve pirinç halka birlikte bir büyüteç olur.",
+      "Büyük test deseni değil, minik yazı: yukarı, yukarı, aşağı, yukarı, aşağı.",
+    ],
+    ngPlinth: [
+      "Kaide beş yön istiyor ve ışıklar kapalı.",
+      "UV fenerle galerinin yerinde oksuz ayak izleri görünüyor. Odadaki kat planı UV altında hırsızın hangi kapıdan girdiğini gösteriyor.",
+      "Batı kapısından: kuzey, doğu, kuzey, batı, kuzey.",
+    ],
+    ngSafe: [
+      "Kasa dört rakam istiyor.",
+      "UV altında galerideki vitrinin camında iki sayı var. Bekçinin defteri hırsızın nasıl yazdığını söylüyor.",
+      "Tersten yazıyordu, yani aynalı sayı onun: 2516.",
+    ],
+    ngFrame: [
+      "Çerçevedeki her kadranın üstünde bir sembol var.",
+      "UV altında anahtar dolabında anahtarı eksik kancaların üstüne semboller çizilmiş.",
+      "Göz 9 numaralı kancanın üstünde, güneş 2'nin, taç 5'in: 925.",
+    ],
+    ngOdoor: [
+      "Bekçi odasındaki kasa odası kapısı kartla açılıyor.",
+      "Kart galerideki bir çerçevenin arkasında.",
+      "Galeri kartı kayıp eşya yuvasından göndersin, sonra kapıda kullan.",
+    ],
+    ngGdoor: [
+      "Galerideki kasa odası kapısında pirinç bir kilit var.",
+      "Pirinç anahtar bekçi odasındaki duvar kasasında.",
+      "Bekçi odası anahtarı kayıp eşya yuvasından göndersin, sonra kapıda kullan.",
+    ],
+    ngBoxes: [
+      "Kiralık kasalar üç rakam istiyor.",
+      "Kasalarda ikiniz farklı işaretler görüyorsunuz: biriniz sayıları, diğeri zorlanmış kasalara tebeşirle yazılmış saatleri.",
+      "Saat sırasıyla: yıldız 7 (02:26), sinek 1 (02:31), kupa 4 (02:35). 714.",
+    ],
+    ngMural: [
+      "Kaide dört rakam istiyor.",
+      "Hırsızın kartında sırayla dört sembol var. Duvar resminde biriniz her sembolün yerini, diğeri oradaki sayıları görüyor.",
+      "Taç doğu 3, göz kuzey 8, tüy batı 1, güneş güney 6: 3816.",
+    ],
+    ngVault: [
+      "Kasa çarkı dört rakam istiyor.",
+      "Gece kayıt defterinin sayfasında daha önce açtığınız kodlarla ilgili bir bilmece var.",
+      "Çekmecenin (382), ekranların (2648), kasanın (2516) ve kiralık kasaların (714) son rakamı: 2864.",
+    ],
+    ngLevers: [
+      "Altı kol, her biri yukarı ya da aşağı. Onları yalnızca biriniz ayarlayabilir.",
+      "Sergi kaidesi açılınca sıra odanın yalnızca bir tarafında görünür.",
+      "Yukarı, aşağı, aşağı, yukarı, aşağı, yukarı. Sonra ikiniz de kırmızı kolları 2 saniye içinde çekin.",
+    ],
     chest: [
       "Çarkların üstüne kazınmış dört saat büyükten küçüğe gidiyor.",
       "Çalışma odasında farklı boyutlarda dört duvar saati var. Arkadaşına her birinin kaçı gösterdiğini sor.",
@@ -2163,6 +2373,76 @@ const fr: ErStrings = {
     door215: "Porte 215",
   },
   hintText: {
+    ngDrawer: [
+      "Trois molettes, trois chiffres.",
+      "Certains tableaux de la galerie cachent un chiffre dans leur signature, mais seuls les cadres dorés comptent. Le post-it sur le bureau dit dans quel ordre.",
+      "Cadres dorés depuis la porte de la salle des sculptures, dans le sens des aiguilles d'une montre : The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
+    ],
+    ngMap: [
+      "Le meuble à plans veut quatre directions.",
+      "Les caméras du bureau montrent la ronde du gardien en flèches, mais la caméra regarde la porte des sculptures. La rose des vents au sol de la galerie dit de quel côté elle est.",
+      "La caméra regarde le sud : en haut de l'écran c'est le sud, à droite l'ouest. Sud, ouest, ouest, nord.",
+    ],
+    ngCase: [
+      "L'horloge de la vitrine est bloquée sur une mauvaise heure.",
+      "Chaque salle a la moitié d'un billet d'entrée. Réunissez les deux moitiés.",
+      "Le billet entier est tamponné 9:45. Mets les aiguilles sur 9:45.",
+    ],
+    ngCctv: [
+      "La console veut quatre chiffres.",
+      "Quatre caméras montrent les œuvres où le voleur s'est arrêté, chacune avec une heure. Seule la galerie peut lire leurs cartels.",
+      "Dans l'ordre des heures : The Lighthouse Keeper n° 264, Winter Market n° 603, Moon over Fields n° 438, Sailing Boats n° 857. Premiers chiffres : 2648.",
+    ],
+    ngAlarm: [
+      "Le panneau d'alarme veut cinq leviers en haut ou en bas.",
+      "Le manuel du tableau d'alarme, dans le bureau, a des caractères minuscules, illisibles sans loupe. La lentille et l'anneau de laiton en font une.",
+      "Les petits caractères, pas le grand motif de test : haut, haut, bas, haut, bas.",
+    ],
+    ngPlinth: [
+      "Le socle veut cinq directions, et la lumière est coupée.",
+      "À la lampe UV, des empreintes sans flèches traversent le sol de la galerie. Le plan du bureau, sous UV, montre par quelle porte le voleur est entré.",
+      "Depuis la porte ouest : nord, est, nord, ouest, nord.",
+    ],
+    ngSafe: [
+      "Le coffre veut quatre chiffres.",
+      "Sous UV, la vitre de la vitrine de la galerie porte deux nombres. Le carnet du gardien dit comment le voleur écrivait.",
+      "Il écrivait à l'envers, donc le nombre en miroir est le sien : 2516.",
+    ],
+    ngFrame: [
+      "Chaque molette du cadre a un symbole au-dessus.",
+      "Sous UV, l'armoire à clés du bureau a des symboles dessinés au-dessus des crochets dont la clé manque.",
+      "Œil au-dessus du crochet 9, soleil au-dessus du 2, couronne au-dessus du 5 : 925.",
+    ],
+    ngOdoor: [
+      "La porte de la salle forte, côté bureau, s'ouvre avec un badge.",
+      "Le badge est derrière un cadre de la galerie.",
+      "Que la galerie envoie le badge par la fente, puis utilise-le sur la porte.",
+    ],
+    ngGdoor: [
+      "La porte de la salle forte, côté galerie, a une serrure en laiton.",
+      "La clé en laiton est dans le coffre mural du bureau.",
+      "Que le bureau envoie la clé par la fente, puis utilise-la sur la porte.",
+    ],
+    ngBoxes: [
+      "Les coffres de dépôt veulent trois chiffres.",
+      "Vous voyez chacun des marques différentes sur les coffres : l'un voit des numéros, l'autre des heures écrites à la craie sur les coffres forcés.",
+      "Dans l'ordre des heures : étoile 7 (02:26), trèfle 1 (02:31), cœur 4 (02:35). 714.",
+    ],
+    ngMural: [
+      "Le socle veut quatre chiffres.",
+      "La carte du voleur montre quatre symboles dans l'ordre. Sur la fresque, l'un voit où est chaque symbole et l'autre voit les nombres à ces endroits.",
+      "Couronne est 3, œil nord 8, plume ouest 1, soleil sud 6 : 3816.",
+    ],
+    ngVault: [
+      "Le volant de la chambre forte veut quatre chiffres.",
+      "La page du registre de nuit contient une énigme sur des codes déjà ouverts.",
+      "Le dernier chiffre du tiroir (382), des écrans (2648), du coffre (2516) et des coffres de dépôt (714) : 2864.",
+    ],
+    ngLevers: [
+      "Six leviers, chacun en haut ou en bas. Un seul de vous peut les régler.",
+      "Quand le socle d'exposition s'ouvre, la séquence n'apparaît que d'un côté de la salle.",
+      "Haut, bas, bas, haut, bas, haut. Puis tirez tous les deux les leviers rouges à moins de 2 secondes d'écart.",
+    ],
     chest: [
       "Les quatre horloges gravées au-dessus des molettes vont de la plus grande à la plus petite.",
       "Le bureau a quatre horloges murales de tailles différentes. Demande à ton ami l'heure de chacune.",
@@ -2601,6 +2881,76 @@ const de: ErStrings = {
     door215: "Tür 215",
   },
   hintText: {
+    ngDrawer: [
+      "Drei Rädchen, drei Ziffern.",
+      "Einige Bilder der Galerie verstecken eine Ziffer in der Signatur, aber nur die mit Goldrahmen zählen. Der Klebezettel auf dem Schreibtisch sagt, in welcher Reihenfolge.",
+      "Goldrahmen ab der Tür zum Skulpturensaal im Uhrzeigersinn: The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
+    ],
+    ngMap: [
+      "Der Planschrank will vier Richtungen.",
+      "Die Kameras der Wachstube zeigen den Rundgang des Wächters als Pfeile, aber die Kamera blickt zur Skulpturentür. Die Windrose am Galerieboden sagt, welche Richtung das ist.",
+      "Die Kamera blickt nach Süden: oben auf dem Bildschirm ist Süden, rechts ist Westen. Süden, Westen, Westen, Norden.",
+    ],
+    ngCase: [
+      "Die Uhr in der Vitrine steht auf der falschen Zeit.",
+      "Jeder Raum hat eine Hälfte einer Eintrittskarte. Legt die Hälften zusammen.",
+      "Die ganze Karte ist mit 9:45 gestempelt. Stell die Zeiger auf 9:45.",
+    ],
+    ngCctv: [
+      "Die Konsole will vier Ziffern.",
+      "Vier Kameras zeigen die Werke, an denen der Dieb stehen blieb, jeweils mit Uhrzeit. Nur die Galerie kann ihre Schilder lesen.",
+      "Nach Uhrzeit: The Lighthouse Keeper Nr. 264, Winter Market Nr. 603, Moon over Fields Nr. 438, Sailing Boats Nr. 857. Erste Ziffern: 2648.",
+    ],
+    ngAlarm: [
+      "Die Alarmanlage will fünf Hebel oben oder unten.",
+      "Das Handbuch der Brandmeldezentrale in der Wachstube hat winzige Schrift, ohne Lupe nicht lesbar. Die Linse und der Messingring ergeben eine.",
+      "Die winzige Schrift, nicht das große Testmuster: oben, oben, unten, oben, unten.",
+    ],
+    ngPlinth: [
+      "Der Sockel will fünf Richtungen, und das Licht ist aus.",
+      "Unter der UV-Lampe ziehen sich Fußspuren ohne Pfeile über den Galerieboden. Der Grundriss in der Wachstube zeigt unter UV, durch welche Tür der Dieb kam.",
+      "Ab der Westtür: Norden, Osten, Norden, Westen, Norden.",
+    ],
+    ngSafe: [
+      "Der Safe will vier Ziffern.",
+      "Unter UV stehen zwei Zahlen auf dem Glas der Galerievitrine. Das Notizbuch des Wächters verrät, wie der Dieb schrieb.",
+      "Er schrieb spiegelverkehrt, also ist die gespiegelte Zahl seine: 2516.",
+    ],
+    ngFrame: [
+      "Über jedem Rädchen am Rahmen steht ein Symbol.",
+      "Unter UV hat der Schlüsselkasten in der Wachstube Symbole über den Haken, an denen ein Schlüssel fehlt.",
+      "Auge über Haken 9, Sonne über Haken 2, Krone über Haken 5: 925.",
+    ],
+    ngOdoor: [
+      "Die Tresortür der Wachstube öffnet mit einer Karte.",
+      "Die Karte steckt hinter einem Bilderrahmen in der Galerie.",
+      "Lass die Galerie die Karte durch den Schlitz schicken und benutz sie an der Tür.",
+    ],
+    ngGdoor: [
+      "Die Tresortür der Galerie hat ein Messingschloss.",
+      "Der Messingschlüssel liegt im Wandsafe der Wachstube.",
+      "Lass die Wachstube den Schlüssel durch den Schlitz schicken und benutz ihn an der Tür.",
+    ],
+    ngBoxes: [
+      "Die Schließfächer wollen drei Ziffern.",
+      "Ihr seht verschiedene Zeichen auf den Fächern: einer sieht Nummern, der andere Uhrzeiten mit Kreide auf den aufgebrochenen Fächern.",
+      "Nach Uhrzeit: Stern 7 (02:26), Kreuz 1 (02:31), Herz 4 (02:35). 714.",
+    ],
+    ngMural: [
+      "Der Sockel will vier Ziffern.",
+      "Die Visitenkarte des Diebs zeigt vier Symbole in einer Reihenfolge. Auf dem Wandbild sieht einer, wo jedes Symbol sitzt, der andere die Zahlen dort.",
+      "Krone Osten 3, Auge Norden 8, Feder Westen 1, Sonne Süden 6: 3816.",
+    ],
+    ngVault: [
+      "Das Tresorrad will vier Ziffern.",
+      "Die Seite aus dem Nachtbuch enthält ein Rätsel über Codes, die ihr schon geöffnet habt.",
+      "Die letzte Ziffer der Schublade (382), der Bildschirme (2648), des Safes (2516) und der Schließfächer (714): 2864.",
+    ],
+    ngLevers: [
+      "Sechs Hebel, jeder oben oder unten. Nur einer von euch kann sie stellen.",
+      "Wenn sich der Ausstellungssockel öffnet, erscheint die Folge nur auf einer Seite des Raums.",
+      "Oben, unten, unten, oben, unten, oben. Dann zieht ihr beide die roten Hebel innerhalb von 2 Sekunden.",
+    ],
     chest: [
       "Die vier über den Rädchen eingravierten Uhren gehen von groß nach klein.",
       "Im Arbeitszimmer hängen vier Wanduhren in verschiedenen Größen. Frag deinen Freund, welche Stunde jede zeigt.",
@@ -3036,6 +3386,76 @@ const it: ErStrings = {
     door215: "Porta 215",
   },
   hintText: {
+    ngDrawer: [
+      "Tre rotelle, tre cifre.",
+      "Alcuni quadri della galleria nascondono una cifra nella firma, ma contano solo quelli con la cornice dorata. Il post-it sulla scrivania dice in che ordine.",
+      "Cornici dorate dalla porta della sala delle sculture, in senso orario: The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
+    ],
+    ngMap: [
+      "La cassettiera delle mappe vuole quattro direzioni.",
+      "Le telecamere dell'ufficio mostrano il giro del custode con delle frecce, ma la telecamera guarda la porta delle sculture. La rosa dei venti sul pavimento della galleria dice da che parte è.",
+      "La telecamera guarda a sud: in alto sullo schermo è sud e a destra è ovest. Sud, ovest, ovest, nord.",
+    ],
+    ngCase: [
+      "L'orologio della vetrina è fermo all'ora sbagliata.",
+      "Ogni stanza ha metà di un biglietto d'ingresso. Unite le due metà.",
+      "Il biglietto intero ha il timbro delle 9:45. Metti le lancette sulle 9:45.",
+    ],
+    ngCctv: [
+      "La console vuole quattro cifre.",
+      "Quattro telecamere mostrano le opere dove il ladro si è fermato, ognuna con un orario. Solo la galleria può leggere le loro targhette.",
+      "In ordine di orario: The Lighthouse Keeper n. 264, Winter Market n. 603, Moon over Fields n. 438, Sailing Boats n. 857. Prime cifre: 2648.",
+    ],
+    ngAlarm: [
+      "Il pannello dell'allarme vuole cinque leve su o giù.",
+      "Il manuale della centralina nell'ufficio ha una scritta minuscola, illeggibile senza lente. La lente e l'anello d'ottone ne formano una.",
+      "La scritta minuscola, non il grande schema di prova: su, su, giù, su, giù.",
+    ],
+    ngPlinth: [
+      "Il piedistallo vuole cinque direzioni, e le luci sono spente.",
+      "Con la torcia UV sul pavimento della galleria compaiono impronte senza frecce. La pianta dell'ufficio, sotto UV, mostra da quale porta è entrato il ladro.",
+      "Dalla porta ovest: nord, est, nord, ovest, nord.",
+    ],
+    ngSafe: [
+      "La cassaforte vuole quattro cifre.",
+      "Sotto UV, il vetro della vetrina della galleria ha due numeri. Il taccuino del custode dice come scriveva il ladro.",
+      "Scriveva al contrario, quindi il numero a specchio è il suo: 2516.",
+    ],
+    ngFrame: [
+      "Ogni rotella della cornice ha un simbolo sopra.",
+      "Sotto UV, la bacheca delle chiavi dell'ufficio ha dei simboli disegnati sopra i ganci senza chiave.",
+      "Occhio sopra il gancio 9, sole sopra il 2, corona sopra il 5: 925.",
+    ],
+    ngOdoor: [
+      "La porta del caveau dal lato dell'ufficio si apre con un tesserino.",
+      "Il tesserino è dietro una cornice della galleria.",
+      "Fai mandare il tesserino dalla galleria attraverso la fessura, poi usalo sulla porta.",
+    ],
+    ngGdoor: [
+      "La porta del caveau dal lato della galleria ha una serratura d'ottone.",
+      "La chiave d'ottone è nella cassaforte a muro dell'ufficio.",
+      "Fai mandare la chiave dall'ufficio attraverso la fessura, poi usala sulla porta.",
+    ],
+    ngBoxes: [
+      "Le cassette di sicurezza vogliono tre cifre.",
+      "Ognuno di voi vede segni diversi sulle cassette: uno vede i numeri, l'altro gli orari scritti col gesso su quelle forzate.",
+      "In ordine di orario: stella 7 (02:26), fiori 1 (02:31), cuori 4 (02:35). 714.",
+    ],
+    ngMural: [
+      "Il piedistallo vuole quattro cifre.",
+      "Il biglietto da visita del ladro mostra quattro simboli in ordine. Sul murale uno di voi vede dove sta ogni simbolo, l'altro vede i numeri in quei punti.",
+      "Corona est 3, occhio nord 8, piuma ovest 1, sole sud 6: 3816.",
+    ],
+    ngVault: [
+      "La ruota del caveau vuole quattro cifre.",
+      "La pagina del registro notturno contiene un indovinello sui codici che avete già aperto.",
+      "L'ultima cifra del cassetto (382), degli schermi (2648), della cassaforte (2516) e delle cassette (714): 2864.",
+    ],
+    ngLevers: [
+      "Sei leve, ognuna su o giù. Solo uno di voi può impostarle.",
+      "Quando il piedistallo espositivo si apre, la sequenza compare solo da un lato della sala.",
+      "Su, giù, giù, su, giù, su. Poi tirate entrambi le leve rosse entro 2 secondi.",
+    ],
     chest: [
       "I quattro orologi incisi sopra le rotelle vanno dal più grande al più piccolo.",
       "Nello studio ci sono quattro orologi da parete di misure diverse. Chiedi al tuo amico che ora segna ognuno.",
@@ -3469,6 +3889,76 @@ const ja: ErStrings = {
     door215: "215号室のドア",
   },
   hintText: {
+    ngDrawer: [
+      "ダイヤルが3つ、数字も3つです。",
+      "美術館の絵のいくつかはサインに数字を隠していますが、数えるのは金の額縁だけです。机の付箋に順番が書いてあります。",
+      "彫刻室のドアから時計回りに金の額縁：The Copper Kettle 3、Orchard in Rain 8、The Clocktower 2。382です。",
+    ],
+    ngMap: [
+      "地図棚は4つの方角を求めています。",
+      "警備室の監視カメラは見回りの道順を矢印で映しますが、カメラは彫刻室のドアを向いています。美術館の床の方位盤で、それがどの方角かわかります。",
+      "カメラは南を向いているので、画面の上が南、右が西です。南、西、西、北。",
+    ],
+    ngCase: [
+      "展示ケースの時計がちがう時刻で止まっています。",
+      "それぞれの部屋に入場券の半分があります。2枚を合わせましょう。",
+      "入場券には9:45のスタンプがあります。針を9:45に合わせます。",
+    ],
+    ngCctv: [
+      "コンソールは4桁の数字を求めています。",
+      "4台のカメラが、泥棒が立ち止まった作品を時刻つきで映しています。作品のプレートを読めるのは美術館側だけです。",
+      "時刻順に：The Lighthouse Keeper No. 264、Winter Market No. 603、Moon over Fields No. 438、Sailing Boats No. 857。最初の数字で2648です。",
+    ],
+    ngAlarm: [
+      "警報パネルは5本のレバーの上下を求めています。",
+      "警備室の防災盤マニュアルには、虫めがねなしでは読めない小さな文字があります。レンズと真鍮の輪で虫めがねになります。",
+      "大きなテスト模様ではなく小さな文字のほう：上、上、下、上、下。",
+    ],
+    ngPlinth: [
+      "台座は5つの方角を求めています。照明は消えています。",
+      "UVライトで照らすと、美術館の床に矢印のない足跡が見えます。警備室の見取り図をUVで照らすと、泥棒がどのドアから入ったかわかります。",
+      "西のドアから：北、東、北、西、北。",
+    ],
+    ngSafe: [
+      "金庫は4桁の数字を求めています。",
+      "UVで照らすと、美術館の展示ケースのガラスに数字が2つあります。警備員の手帳に泥棒の書き方が書いてあります。",
+      "泥棒は鏡文字で書いたので、反転した数字が正解：2516。",
+    ],
+    ngFrame: [
+      "額縁のダイヤルの上には、それぞれ記号があります。",
+      "UVで照らすと、警備室のキーボックスで鍵がなくなったフックの上に記号が描かれています。",
+      "フック9の上に目、2の上に太陽、5の上に王冠：925。",
+    ],
+    ngOdoor: [
+      "警備室側の金庫室のドアはカードで開きます。",
+      "カードは美術館の額縁の裏にあります。",
+      "美術館側にカードを投入口から送ってもらい、ドアで使います。",
+    ],
+    ngGdoor: [
+      "美術館側の金庫室のドアには真鍮の錠があります。",
+      "真鍮の鍵は警備室の壁の金庫に入っています。",
+      "警備室側に鍵を投入口から送ってもらい、ドアで使います。",
+    ],
+    ngBoxes: [
+      "貸金庫は3桁の数字を求めています。",
+      "ふたりには箱の印がちがって見えます。ひとりには番号が、もうひとりにはこじ開けられた箱にチョークで書かれた時刻が見えます。",
+      "時刻順に：星 7（02:26）、クラブ 1（02:31）、ハート 4（02:35）。714です。",
+    ],
+    ngMural: [
+      "台座は4桁の数字を求めています。",
+      "泥棒の名刺には4つの記号が順番に並んでいます。壁画では、ひとりには各記号の位置が、もうひとりにはその位置の数字が見えます。",
+      "王冠は東で3、目は北で8、羽根は西で1、太陽は南で6：3816。",
+    ],
+    ngVault: [
+      "金庫室のハンドルは4桁の数字を求めています。",
+      "夜間記録のページには、もう開けた暗号についてのなぞなぞがあります。",
+      "引き出し（382）、画面（2648）、金庫（2516）、貸金庫（714）の最後の数字：2864。",
+    ],
+    ngLevers: [
+      "レバーは6本、それぞれ上か下です。設定できるのはひとりだけです。",
+      "展示台座が開くと、順番は部屋の片側にだけ現れます。",
+      "上、下、下、上、下、上。そのあとふたりで赤いレバーを2秒以内に引きます。",
+    ],
     chest: [
       "ダイヤルの上に刻まれた4つの時計は、大きい順に並んでいます。",
       "書斎には大きさの違う壁時計が4つあります。それぞれ何時を指しているか友だちに聞きましょう。",
@@ -3900,6 +4390,76 @@ const pl: ErStrings = {
     door215: "Drzwi 215",
   },
   hintText: {
+    ngDrawer: [
+      "Trzy pokrętła, trzy cyfry.",
+      "Niektóre obrazy w galerii kryją cyfrę w podpisie, ale liczą się tylko te w złotych ramach. Karteczka na biurku mówi, w jakiej kolejności.",
+      "Złote ramy od drzwi sali rzeźb, zgodnie z ruchem wskazówek zegara: The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
+    ],
+    ngMap: [
+      "Szafa na mapy chce czterech kierunków.",
+      "Kamery w dyżurce pokazują obchód strażnika strzałkami, ale kamera patrzy na drzwi do rzeźb. Róża wiatrów na podłodze galerii mówi, gdzie one są.",
+      "Kamera patrzy na południe: góra ekranu to południe, prawo to zachód. Południe, zachód, zachód, północ.",
+    ],
+    ngCase: [
+      "Zegar w gablocie stoi na złej godzinie.",
+      "Każdy pokój ma połowę biletu wstępu. Złóżcie obie połówki.",
+      "Cały bilet ma pieczątkę 9:45. Ustaw wskazówki na 9:45.",
+    ],
+    ngCctv: [
+      "Konsola chce czterech cyfr.",
+      "Cztery kamery pokazują dzieła, przy których zatrzymał się złodziej, każde z godziną. Tylko galeria może przeczytać ich tabliczki.",
+      "Według godzin: The Lighthouse Keeper nr 264, Winter Market nr 603, Moon over Fields nr 438, Sailing Boats nr 857. Pierwsze cyfry: 2648.",
+    ],
+    ngAlarm: [
+      "Panel alarmu chce pięciu dźwigni w górę lub w dół.",
+      "Instrukcja centrali w dyżurce ma maleńki druk, nie do przeczytania bez lupy. Soczewka i mosiężna obręcz tworzą lupę.",
+      "Maleńki druk, nie duży wzór testowy: góra, góra, dół, góra, dół.",
+    ],
+    ngPlinth: [
+      "Cokół chce pięciu kierunków, a światła są zgaszone.",
+      "W świetle latarki UV na podłodze galerii widać ślady butów, bez strzałek. Plan budynku w dyżurce pod UV pokazuje, którymi drzwiami wszedł złodziej.",
+      "Od drzwi zachodnich: północ, wschód, północ, zachód, północ.",
+    ],
+    ngSafe: [
+      "Sejf chce czterech cyfr.",
+      "Pod UV na szybie gabloty w galerii widać dwie liczby. Notes strażnika mówi, jak pisał złodziej.",
+      "Pisał od tyłu, więc liczba w lustrzanym odbiciu jest jego: 2516.",
+    ],
+    ngFrame: [
+      "Nad każdym pokrętłem ramy jest symbol.",
+      "Pod UV w szafce na klucze w dyżurce nad hakami bez kluczy narysowane są symbole.",
+      "Oko nad hakiem 9, słońce nad 2, korona nad 5: 925.",
+    ],
+    ngOdoor: [
+      "Drzwi do skarbca od strony dyżurki otwiera karta.",
+      "Karta jest za ramą obrazu w galerii.",
+      "Niech galeria wyśle kartę przez szczelinę, a potem użyj jej na drzwiach.",
+    ],
+    ngGdoor: [
+      "Drzwi do skarbca od strony galerii mają mosiężny zamek.",
+      "Mosiężny klucz jest w sejfie ściennym w dyżurce.",
+      "Niech dyżurka wyśle klucz przez szczelinę, a potem użyj go na drzwiach.",
+    ],
+    ngBoxes: [
+      "Skrytki depozytowe chcą trzech cyfr.",
+      "Każde z was widzi na skrytkach co innego: jedno numery, drugie godziny napisane kredą na wyłamanych skrytkach.",
+      "Według godzin: gwiazda 7 (02:26), trefl 1 (02:31), kier 4 (02:35). 714.",
+    ],
+    ngMural: [
+      "Cokół chce czterech cyfr.",
+      "Wizytówka złodzieja pokazuje cztery symbole po kolei. Na malowidle jedno z was widzi, gdzie jest każdy symbol, a drugie liczby w tych miejscach.",
+      "Korona wschód 3, oko północ 8, pióro zachód 1, słońce południe 6: 3816.",
+    ],
+    ngVault: [
+      "Koło skarbca chce czterech cyfr.",
+      "Kartka z nocnego dziennika ma zagadkę o kodach, które już otworzyliście.",
+      "Ostatnia cyfra szuflady (382), ekranów (2648), sejfu (2516) i skrytek (714): 2864.",
+    ],
+    ngLevers: [
+      "Sześć dźwigni, każda w górę lub w dół. Ustawić je może tylko jedno z was.",
+      "Gdy cokół wystawowy się otworzy, kolejność widać tylko po jednej stronie sali.",
+      "Góra, dół, dół, góra, dół, góra. Potem oboje pociągnijcie czerwone dźwignie w ciągu 2 sekund.",
+    ],
     chest: [
       "Cztery zegary wygrawerowane nad pokrętłami idą od największego do najmniejszego.",
       "W gabinecie wiszą cztery zegary ścienne różnej wielkości. Zapytaj przyjaciela, którą godzinę pokazuje każdy.",
@@ -4336,6 +4896,76 @@ const nl: ErStrings = {
     door215: "Deur 215",
   },
   hintText: {
+    ngDrawer: [
+      "Drie draaiknoppen, drie cijfers.",
+      "Sommige schilderijen in de galerij verstoppen een cijfer in de signatuur, maar alleen die met een gouden lijst tellen. Het plakbriefje op het bureau zegt in welke volgorde.",
+      "Gouden lijsten vanaf de deur van de beeldenzaal, met de klok mee: The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
+    ],
+    ngMap: [
+      "De kaartenkast wil vier richtingen.",
+      "De camera's in de bewakerskamer tonen de ronde van de bewaker als pijlen, maar de camera kijkt naar de deur van de beelden. De windroos op de vloer van de galerij zegt welke kant dat is.",
+      "De camera kijkt naar het zuiden: boven op het scherm is zuid, rechts is west. Zuid, west, west, noord.",
+    ],
+    ngCase: [
+      "De klok in de vitrine staat op de verkeerde tijd.",
+      "Elke kamer heeft de helft van een toegangskaartje. Leg de helften samen.",
+      "Het hele kaartje is gestempeld met 9:45. Zet de wijzers op 9:45.",
+    ],
+    ngCctv: [
+      "De console wil vier cijfers.",
+      "Vier camera's tonen de werken waar de dief stilstond, elk met een tijd. Alleen de galerij kan hun bordjes lezen.",
+      "Op volgorde van tijd: The Lighthouse Keeper nr. 264, Winter Market nr. 603, Moon over Fields nr. 438, Sailing Boats nr. 857. Eerste cijfers: 2648.",
+    ],
+    ngAlarm: [
+      "Het alarmpaneel wil vijf hendels omhoog of omlaag.",
+      "De handleiding van het brandmeldpaneel in de bewakerskamer heeft piepkleine letters, niet te lezen zonder vergrootglas. De lens en de koperen ring vormen er een.",
+      "De piepkleine letters, niet het grote testpatroon: omhoog, omhoog, omlaag, omhoog, omlaag.",
+    ],
+    ngPlinth: [
+      "De sokkel wil vijf richtingen, en het licht is uit.",
+      "Onder de uv-lamp lopen voetafdrukken zonder pijlen over de vloer van de galerij. De plattegrond in de bewakerskamer laat onder uv zien door welke deur de dief binnenkwam.",
+      "Vanaf de westdeur: noord, oost, noord, west, noord.",
+    ],
+    ngSafe: [
+      "De kluis wil vier cijfers.",
+      "Onder uv staan er twee getallen op het glas van de vitrine in de galerij. Het notitieboekje van de bewaker zegt hoe de dief schreef.",
+      "Hij schreef in spiegelschrift, dus het gespiegelde getal is het zijne: 2516.",
+    ],
+    ngFrame: [
+      "Boven elke draaiknop op de lijst staat een symbool.",
+      "Onder uv staan er in het sleutelkastje van de bewakerskamer symbolen boven de haakjes waar een sleutel ontbreekt.",
+      "Oog boven haak 9, zon boven haak 2, kroon boven haak 5: 925.",
+    ],
+    ngOdoor: [
+      "De kluisdeur aan de kant van de bewakerskamer gaat open met een pasje.",
+      "Het pasje zit achter een schilderijlijst in de galerij.",
+      "Laat de galerij het pasje door de gleuf sturen en gebruik het op de deur.",
+    ],
+    ngGdoor: [
+      "De kluisdeur aan de kant van de galerij heeft een koperen slot.",
+      "De koperen sleutel ligt in de muurkluis van de bewakerskamer.",
+      "Laat de bewakerskamer de sleutel door de gleuf sturen en gebruik hem op de deur.",
+    ],
+    ngBoxes: [
+      "De kluisjes willen drie cijfers.",
+      "Jullie zien elk andere tekens op de kluisjes: de een ziet nummers, de ander met krijt geschreven tijden op de opengebroken kluisjes.",
+      "Op volgorde van tijd: ster 7 (02:26), klaver 1 (02:31), harten 4 (02:35). 714.",
+    ],
+    ngMural: [
+      "De sokkel wil vier cijfers.",
+      "Het visitekaartje van de dief toont vier symbolen op volgorde. Op de muurschildering ziet de een waar elk symbool staat en de ander de getallen op die plekken.",
+      "Kroon oost 3, oog noord 8, veer west 1, zon zuid 6: 3816.",
+    ],
+    ngVault: [
+      "Het kluiswiel wil vier cijfers.",
+      "De bladzijde uit het nachtlogboek bevat een raadsel over codes die jullie al hebben geopend.",
+      "Het laatste cijfer van de lade (382), de schermen (2648), de kluis (2516) en de kluisjes (714): 2864.",
+    ],
+    ngLevers: [
+      "Zes hendels, elk omhoog of omlaag. Maar één van jullie kan ze zetten.",
+      "Als de vitrinesokkel opengaat, verschijnt de volgorde maar aan één kant van de zaal.",
+      "Omhoog, omlaag, omlaag, omhoog, omlaag, omhoog. Trek daarna allebei binnen 2 seconden aan de rode hendels.",
+    ],
     chest: [
       "De vier klokjes boven de wieltjes gaan van groot naar klein.",
       "In de studeerkamer hangen vier wandklokken van verschillende grootte. Vraag je vriend welk uur elk aanwijst.",
@@ -4768,6 +5398,76 @@ const sv: ErStrings = {
     door215: "Dörr 215",
   },
   hintText: {
+    ngDrawer: [
+      "Tre rattar, tre siffror.",
+      "Några av galleriets tavlor gömmer en siffra i signaturen, men bara de med guldram räknas. Lappen på skrivbordet säger i vilken ordning.",
+      "Guldramar från dörren till skulptursalen, medurs: The Copper Kettle 3, Orchard in Rain 8, The Clocktower 2. 382.",
+    ],
+    ngMap: [
+      "Kartskåpet vill ha fyra väderstreck.",
+      "Kamerorna på vaktens kontor visar vaktens runda som pilar, men kameran är riktad mot skulpturdörren. Kompassrosen på galleriets golv säger vilket håll det är.",
+      "Kameran tittar söderut: uppåt på skärmen är söder och höger är väster. Söder, väster, väster, norr.",
+    ],
+    ngCase: [
+      "Klockan i montern har stannat på fel tid.",
+      "Varje rum har halva entrébiljetten. Lägg ihop halvorna.",
+      "Hela biljetten är stämplad 9:45. Ställ visarna på 9:45.",
+    ],
+    ngCctv: [
+      "Konsolen vill ha fyra siffror.",
+      "Fyra kameror visar verken där tjuven stannade, var och en med en tid. Bara galleriet kan läsa deras skyltar.",
+      "I tidsordning: The Lighthouse Keeper nr 264, Winter Market nr 603, Moon over Fields nr 438, Sailing Boats nr 857. Första siffrorna: 2648.",
+    ],
+    ngAlarm: [
+      "Larmpanelen vill ha fem spakar upp eller ner.",
+      "Manualen till brandlarmscentralen på kontoret har pytteliten text som inte går att läsa utan förstoringsglas. Linsen och mässingsringen blir ett.",
+      "Den pyttelilla texten, inte det stora testmönstret: upp, upp, ner, upp, ner.",
+    ],
+    ngPlinth: [
+      "Sockeln vill ha fem väderstreck, och ljuset är släckt.",
+      "Under UV-ficklampan syns fotspår utan pilar över galleriets golv. Planritningen på kontoret visar under UV vilken dörr tjuven kom in genom.",
+      "Från västra dörren: norr, öster, norr, väster, norr.",
+    ],
+    ngSafe: [
+      "Kassaskåpet vill ha fyra siffror.",
+      "Under UV står två tal på glaset i galleriets monter. Vaktens anteckningsbok säger hur tjuven skrev.",
+      "Han skrev spegelvänt, så det spegelvända talet är hans: 2516.",
+    ],
+    ngFrame: [
+      "Ovanför varje ratt på ramen finns en symbol.",
+      "Under UV har nyckelskåpet på kontoret symboler ritade över krokarna där nyckeln saknas.",
+      "Öga över krok 9, sol över krok 2, krona över krok 5: 925.",
+    ],
+    ngOdoor: [
+      "Valvdörren på kontorets sida öppnas med ett passerkort.",
+      "Passerkortet sitter bakom en tavelram i galleriet.",
+      "Be galleriet skicka passerkortet genom luckan och använd det på dörren.",
+    ],
+    ngGdoor: [
+      "Valvdörren på galleriets sida har ett mässingslås.",
+      "Mässingsnyckeln ligger i kontorets väggkassaskåp.",
+      "Be kontoret skicka nyckeln genom luckan och använd den på dörren.",
+    ],
+    ngBoxes: [
+      "Bankfacken vill ha tre siffror.",
+      "Ni ser olika märken på facken: den ena ser nummer, den andra kritade tider på facken som bänts upp.",
+      "I tidsordning: stjärna 7 (02:26), klöver 1 (02:31), hjärter 4 (02:35). 714.",
+    ],
+    ngMural: [
+      "Sockeln vill ha fyra siffror.",
+      "Tjuvens visitkort visar fyra symboler i ordning. På väggmålningen ser den ena var varje symbol sitter och den andra talen på samma ställen.",
+      "Krona öster 3, öga norr 8, fjäder väster 1, sol söder 6: 3816.",
+    ],
+    ngVault: [
+      "Valvratten vill ha fyra siffror.",
+      "Sidan ur nattloggen har en gåta om koder ni redan har öppnat.",
+      "Sista siffran i skrivbordslådan (382), skärmarna (2648), kassaskåpet (2516) och bankfacken (714): 2864.",
+    ],
+    ngLevers: [
+      "Sex spakar, var och en upp eller ner. Bara en av er kan ställa dem.",
+      "När utställningssockeln öppnas syns ordningen bara på ena sidan av rummet.",
+      "Upp, ner, ner, upp, ner, upp. Dra sedan båda i de röda spakarna inom 2 sekunder.",
+    ],
     chest: [
       "De fyra klockorna som är ingraverade ovanför hjulen går från stor till liten.",
       "I arbetsrummet hänger fyra väggklockor i olika storlekar. Fråga din vän vilken timme var och en visar.",

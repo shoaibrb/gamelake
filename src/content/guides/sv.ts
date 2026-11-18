@@ -464,7 +464,7 @@ const sv: GuideSet = {
     },
     escaperoom: {
       intro:
-        "Spela ett escape room-spel för två gratis i webbläsaren: Urmakarens hus. Du är inlåst i arbetsrummet, din vän i verkstaden bredvid, och varje rum har ledtrådarna till det andra rummets lås. Läs upp dina klockor, låt din vän läsa upp sina burkar, skicka ett kugghjul och en nyckel genom luckan och vrid handtagen samtidigt för att komma ut. Cirka 20 minuter, ingen nedladdning, varje rum i äkta 3D. Tre fall att lösa: Urmakarens hus, Nattåget (två kupéer på ett nattåg) och Svit 214 (två sviter på ett grandhotell från 1920-talet).",
+        "Spela ett escape room-spel för två gratis i webbläsaren: Urmakarens hus. Du är inlåst i arbetsrummet, din vän i verkstaden bredvid, och varje rum har ledtrådarna till det andra rummets lås. Läs upp dina klockor, låt din vän läsa upp sina burkar, skicka ett kugghjul och en nyckel genom luckan och vrid handtagen samtidigt för att komma ut. Cirka 20 minuter, ingen nedladdning, varje rum i äkta 3D. Fyra fall att lösa: Urmakarens hus, Nattåget (två kupéer på ett nattåg), Svit 214 (två sviter på ett grandhotell från 1920-talet) och det svåra, Nattgalleriet: ett museum efter stängning, tre rum och fjorton lås.",
       howTo: [
         "Välj ett fall, tryck på Spela med en vän och skicka inbjudningslänken. Ni får varsitt av dess två rum.",
         "Dra för att se dig om i hela rummet och tryck på det som fångar blicken för att se det på nära håll. Låsen öppnar du i närbilderna.",
@@ -480,7 +480,8 @@ const sv: GuideSet = {
         ["Hur spelar man escape room för två online?", "Var och en öppnar sitt rum på sin egen enhet. Ledtrådarna till ena rummets lås finns i det andra, så ni berättar vad ni ser och skickar saker genom en lucka tills båda dörrarna är öppna."],
         ["Är det här escape room-spelet gratis?", "Ja. Det är gratis, körs i webbläsaren på telefon och dator och kräver varken nedladdning eller konto."],
         ["Hur lång tid tar det?", "De flesta par tar sig ut ur Urmakarens hus på 15–30 minuter. Klara det på under 18 minuter med få tips för tre stjärnor."],
-        ["Hur många fall finns det?", "Tre: Urmakarens hus, Nattåget och Svit 214. Varje fall har två egna rum, egna gåtor och ett eget sätt att skicka saker: en lucka, springan under en dörr eller en mathiss."],
+        ["Hur många fall finns det?", "Fyra: Urmakarens hus, Nattåget, Svit 214 och Nattgalleriet. Varje fall har egna rum, egna gåtor och ett eget sätt att skicka saker: en lucka, springan under en dörr, en mathiss eller en lucka för hittegods."],
+        ["Varför är Nattgalleriet svårt?", "Varje ledtråd är delad mellan de två rummen, så ingen öppnar ett lås ensam. Tre fel koder i rad låser det låset i 20 sekunder, tipsen öppnas efter tre minuter och varje tips lägger två minuter till er tid. Till sist möts ni i valvet och drar i båda spakarna inom två sekunder."],
       ],
     },
     twotruths: {

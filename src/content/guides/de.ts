@@ -465,7 +465,7 @@ const de: GuideSet = {
     },
     escaperoom: {
       intro:
-        "Spiel kostenlos ein Escape-Room-Spiel für zwei im Browser: Das Haus des Uhrmachers. Du sitzt im Arbeitszimmer fest, dein Freund nebenan in der Werkstatt, und jeder Raum hat die Hinweise für die Schlösser des anderen. Lies ihm deine Uhren vor, lass dir seine Gläser vorlesen, reicht ein Zahnrad und einen Schlüssel durch die Klappe und dreht zum Schluss gemeinsam die Klinken. Etwa 20 Minuten, ohne Download, jeder Raum in echtem 3D. Drei Fälle warten: Das Haus des Uhrmachers, Der Nachtzug (zwei Abteile eines Nachtzugs) und Suite 214 (zwei Suiten eines Grandhotels der 1920er).",
+        "Spiel kostenlos ein Escape-Room-Spiel für zwei im Browser: Das Haus des Uhrmachers. Du sitzt im Arbeitszimmer fest, dein Freund nebenan in der Werkstatt, und jeder Raum hat die Hinweise für die Schlösser des anderen. Lies ihm deine Uhren vor, lass dir seine Gläser vorlesen, reicht ein Zahnrad und einen Schlüssel durch die Klappe und dreht zum Schluss gemeinsam die Klinken. Etwa 20 Minuten, ohne Download, jeder Raum in echtem 3D. Vier Fälle warten: Das Haus des Uhrmachers, Der Nachtzug (zwei Abteile eines Nachtzugs), Suite 214 (zwei Suiten eines Grandhotels der 1920er) und der schwere, Die Nachtgalerie: ein Museum nach Feierabend, drei Räume und vierzehn Schlösser.",
       howTo: [
         "Wähle einen Fall, tippe auf Mit einem Freund spielen und schick den Einladungslink. Jeder bekommt einen seiner zwei Räume.",
         "Zieh, um dich im ganzen Raum umzusehen, und tippe auf alles, was dir auffällt, für eine Nahaufnahme. Schlösser öffnest du in den Nahaufnahmen.",
@@ -481,7 +481,8 @@ const de: GuideSet = {
         ["Wie spielt man einen Escape Room zu zweit online?", "Jeder öffnet seinen Raum auf seinem eigenen Gerät. Die Hinweise für die Schlösser des einen Raums stecken im anderen, also beschreibt ihr euch, was ihr seht, und reicht Gegenstände durch eine Klappe, bis beide Türen offen sind."],
         ["Ist dieses Escape-Room-Spiel kostenlos?", "Ja. Es ist kostenlos, läuft im Browser auf Handy und Computer und braucht weder Download noch Konto."],
         ["Wie lange dauert es?", "Die meisten Paare entkommen dem Haus des Uhrmachers in 15 bis 30 Minuten. Unter 18 Minuten mit wenigen Tipps gibt es drei Sterne."],
-        ["Wie viele Fälle gibt es?", "Drei: Das Haus des Uhrmachers, Der Nachtzug und Suite 214. Jeder hat seine zwei Räume, eigene Rätsel und einen eigenen Weg, Dinge zu reichen: eine Klappe, den Spalt unter einer Tür oder einen Speiseaufzug."],
+        ["Wie viele Fälle gibt es?", "Vier: Das Haus des Uhrmachers, Der Nachtzug, Suite 214 und Die Nachtgalerie. Jeder hat seine Räume, eigene Rätsel und einen eigenen Weg, Dinge zu reichen: eine Klappe, den Spalt unter einer Tür, einen Speiseaufzug oder einen Fundsachen-Schlitz."],
+        ["Warum ist Die Nachtgalerie schwer?", "Jeder Hinweis ist auf beide Räume verteilt, also öffnet keiner ein Schloss allein. Drei falsche Codes hintereinander sperren das Schloss 20 Sekunden, Tipps gibt es erst nach drei Minuten und jeder kostet zwei Minuten. Am Ende trefft ihr euch im Tresorraum und zieht beide Hebel innerhalb von zwei Sekunden."],
       ],
     },
     twotruths: {

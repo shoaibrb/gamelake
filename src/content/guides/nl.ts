@@ -464,7 +464,7 @@ const nl: GuideSet = {
     },
     escaperoom: {
       intro:
-        "Speel gratis een online escape room voor twee in je browser: Het huis van de klokkenmaker. Jij zit opgesloten in de studeerkamer, je vriend in de werkplaats ernaast, en elke kamer heeft de aanwijzingen voor de sloten van de andere. Lees je klokken voor, laat je vriend zijn potten voorlezen, geef een tandwiel en een sleutel door het luikje en draai samen aan de klinken om eruit te komen. Ongeveer 20 minuten, zonder download, elke kamer in echt 3D. Er zijn drie zaken: Het huis van de klokkenmaker, De Nachttrein (twee coupés van een nachttrein) en Suite 214 (twee suites van een grand hotel uit de jaren twintig).",
+        "Speel gratis een online escape room voor twee in je browser: Het huis van de klokkenmaker. Jij zit opgesloten in de studeerkamer, je vriend in de werkplaats ernaast, en elke kamer heeft de aanwijzingen voor de sloten van de andere. Lees je klokken voor, laat je vriend zijn potten voorlezen, geef een tandwiel en een sleutel door het luikje en draai samen aan de klinken om eruit te komen. Ongeveer 20 minuten, zonder download, elke kamer in echt 3D. Er zijn vier zaken: Het huis van de klokkenmaker, De Nachttrein (twee coupés van een nachttrein), Suite 214 (twee suites van een grand hotel uit de jaren twintig) en de moeilijke, De Nachtgalerie: een museum na sluitingstijd, drie zalen en veertien sloten.",
       howTo: [
         "Kies een zaak, tik op Speel met een vriend en stuur de uitnodigingslink. Jullie krijgen ieder een van de twee kamers.",
         "Sleep om de hele kamer rond te kijken en tik op alles wat opvalt voor een close-up. Sloten open je vanuit de close-ups.",
@@ -480,7 +480,8 @@ const nl: GuideSet = {
         ["Hoe speel je een online escape room met z'n tweeën?", "Ieder opent de eigen kamer op het eigen apparaat. De aanwijzingen voor de sloten van de ene kamer zitten in de andere, dus jullie vertellen elkaar wat je ziet en geven spullen door een luikje tot beide deuren open zijn."],
         ["Is deze online escape room gratis?", "Ja. Hij is gratis, werkt in de browser op telefoon en computer en heeft geen download of account nodig."],
         ["Hoe lang duurt het?", "De meeste duo's ontsnappen in 15 tot 30 minuten uit het huis van de klokkenmaker. Binnen 18 minuten met weinig hints levert drie sterren op."],
-        ["Hoeveel zaken zijn er?", "Drie: Het huis van de klokkenmaker, De Nachttrein en Suite 214. Elke zaak heeft twee eigen kamers, eigen puzzels en een eigen manier om spullen door te geven: een luikje, de kier onder een deur of een etenslift."],
+        ["Hoeveel zaken zijn er?", "Vier: Het huis van de klokkenmaker, De Nachttrein, Suite 214 en De Nachtgalerie. Elke zaak heeft eigen kamers, eigen puzzels en een eigen manier om spullen door te geven: een luikje, de kier onder een deur, een etenslift of de gleuf van gevonden voorwerpen."],
+        ["Waarom is De Nachtgalerie moeilijk?", "Elke aanwijzing is over de twee zalen verdeeld, dus niemand opent een slot alleen. Drie foute codes op rij zetten dat slot 20 seconden vast, hints gaan na drie minuten open en elke hint kost twee minuten. Aan het eind zien jullie elkaar in de kluis en trekken jullie binnen twee seconden aan beide hendels."],
       ],
     },
     twotruths: {

@@ -465,7 +465,7 @@ const fr: GuideSet = {
     },
     escaperoom: {
       intro:
-        "Joue gratuitement à un escape game en ligne à deux dans ton navigateur : La maison de l'horloger. Tu es enfermé dans le bureau, ton ami dans l'atelier d'à côté, et chaque pièce détient les indices des cadenas de l'autre. Lis-lui tes horloges, qu'il te lise ses bocaux, passez-vous un engrenage et une clé par la trappe, puis tournez vos poignées ensemble pour sortir. Environ 20 minutes, sans téléchargement, chaque pièce en vraie 3D. Trois affaires à résoudre : La maison de l'horloger, Le Train de nuit (deux compartiments d'un train de nuit) et Suite 214 (deux suites d'un grand hôtel des années 1920).",
+        "Joue gratuitement à un escape game en ligne à deux dans ton navigateur : La maison de l'horloger. Tu es enfermé dans le bureau, ton ami dans l'atelier d'à côté, et chaque pièce détient les indices des cadenas de l'autre. Lis-lui tes horloges, qu'il te lise ses bocaux, passez-vous un engrenage et une clé par la trappe, puis tournez vos poignées ensemble pour sortir. Environ 20 minutes, sans téléchargement, chaque pièce en vraie 3D. Quatre affaires à résoudre : La maison de l'horloger, Le Train de nuit (deux compartiments d'un train de nuit), Suite 214 (deux suites d'un grand hôtel des années 1920) et la plus corsée, La Galerie de nuit : un musée après la fermeture, trois salles et quatorze cadenas.",
       howTo: [
         "Choisis une affaire, appuie sur Jouer avec un ami et envoie le lien d'invitation. Vous avez chacun l'une de ses deux pièces.",
         "Fais glisser pour regarder tout autour de la pièce et touche ce qui attire ton œil pour le voir de près. Les cadenas s'ouvrent depuis les gros plans.",
@@ -481,7 +481,8 @@ const fr: GuideSet = {
         ["Comment jouer à un escape game en ligne à deux ?", "Chaque joueur ouvre sa pièce sur son appareil. Les indices des cadenas d'une pièce sont dans l'autre : vous vous décrivez ce que vous voyez et vous passez des objets par une trappe jusqu'à ouvrir les deux portes."],
         ["Cet escape game en ligne est-il gratuit ?", "Oui. Il est gratuit, tourne dans le navigateur sur téléphone et ordinateur, sans téléchargement ni compte."],
         ["Combien de temps dure une partie ?", "La plupart des duos s'échappent de la maison de l'horloger en 15 à 30 minutes. Finissez en moins de 18 minutes avec peu d'indices pour trois étoiles."],
-        ["Combien d'affaires y a-t-il ?", "Trois : La maison de l'horloger, Le Train de nuit et Suite 214. Chacune a ses deux pièces, ses énigmes et sa façon de faire passer les objets : une trappe, le jour sous une porte ou un monte-plats."],
+        ["Combien d'affaires y a-t-il ?", "Quatre : La maison de l'horloger, Le Train de nuit, Suite 214 et La Galerie de nuit. Chacune a ses pièces, ses énigmes et sa façon de faire passer les objets : une trappe, le jour sous une porte, un monte-plats ou une fente des objets trouvés."],
+        ["Pourquoi La Galerie de nuit est-elle difficile ?", "Chaque indice est partagé entre les deux salles : personne n'ouvre un cadenas seul. Trois mauvais codes d'affilée bloquent ce cadenas 20 secondes, les indices s'ouvrent au bout de trois minutes et chacun ajoute deux minutes à votre temps. À la fin, vous vous retrouvez dans la salle forte et tirez les deux leviers à moins de deux secondes d'écart."],
       ],
     },
     twotruths: {

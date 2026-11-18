@@ -1135,7 +1135,7 @@ only for the seat holding it). Final: `final.ms` 2000 (table time). Quiet hotspo
 close-ups stack all their layers (Cases 1–3 still show only the latest). Code pad: `crown eye sun feather` added to `TELL`/`SYM`. The 14
 codes, decoys and clue split are in the comment above `gallery` in cases.ts and in the project doc. Its item ids are unique across cases
 (item icons share `/escape/items/`): `ticketA` `ticketB` `admission` `lens` `rim` `magnifier` `uv` `log` `passcard` `brasskey` `card`. Strings:
-names, notes, UI in 11 locales; the 42 hints are English only so far. Art (18 Nov 2026): three rooms built from Poly Haven CC0
+names, notes, UI and the 42 hints in 11 locales (hints name the paintings by their English titles, as the plaques show them). Art (18 Nov 2026): three rooms built from Poly Haven CC0
 models/textures in Blender on Shoaib's PC (`escape_room\gallery.py`, `ROOM` gallery/office/strong; `ph_fetch.py` fetched the 2k assets;
 `gallery_render.py` = 360° panos, close-ups and the `<room>_spots.json` / `<room>_close.json` rects; `gallery_items.py` = item icons, the
 item close-ups i_ticket/i_log/i_card and the cover); the invented paintings, plaques, CCTV feeds, tickets, notes and symbol decals are drawn
@@ -1144,7 +1144,12 @@ by `escape_room\tools_gallery\paint.py` / `props.py` (copies of the cloud tools)
 art must keep: Moon over Fields is No. 438 (the ticket is No. 0417), the plinth compass is NENWN "from the sculpture-hall door", the
 gold frames' signatures sit inside the frame lip, the calling card reads crown, eye, feather, sun (top to bottom in its close-up). End
 card `.end_gallery`: cream admission ticket with the perforation, "No. 0417", `ticketLine` and the red `closed` stamp (strings per locale).
-Still to do: hints in 10 locales, page guide/blurbs.
+The page guide (10 locales: a fourth case and a "What makes The Night Gallery hard?" FAQ) and the blurb (11) name all four cases.
+When the PC can't upload files to the cloud (19 Nov 2026: staging timed out while Blender commands still worked), build on the PC:
+Blender's own Python (pillow + scipy installed with `pip install --user`) runs `tools_gallery\build.py <renders> tools_gallery\repo`
+(a copy of cases.ts goes there first with device_commit_files), zips the webp files + cases.ts, and the zip comes back as base64 in
+Blender call results (≤1 MB a call; check the sha256). The deposit-box close-up hides the display plinth (`HIDE_FOR` in
+gallery_render.py) and its seat layers use a lower diff threshold (the shaded rows). Not done: Shoaib's playtest on a preview.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.

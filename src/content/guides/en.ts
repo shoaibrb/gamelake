@@ -465,7 +465,7 @@ const en: GuideSet = {
     },
     escaperoom: {
       intro:
-        "Play an online escape room for two, free in your browser: The Clockmaker's House. You're locked in the study, your friend in the workshop next door, and each room holds the clues for the other's locks. Read your clocks to them, have them read their jars to you, pass a gear and a key through the hatch, and turn your door handles together to get out. About 20 minutes, no download, every room rendered in real 3D. Three cases to solve: The Clockmaker's House, The Night Sleeper (two compartments of an overnight train) and Suite 214 (two suites of a 1920s grand hotel).",
+        "Play an online escape room for two, free in your browser: The Clockmaker's House. You're locked in the study, your friend in the workshop next door, and each room holds the clues for the other's locks. Read your clocks to them, have them read their jars to you, pass a gear and a key through the hatch, and turn your door handles together to get out. About 20 minutes, no download, every room rendered in real 3D. Four cases to solve: The Clockmaker's House, The Night Sleeper (two compartments of an overnight train), Suite 214 (two suites of a 1920s grand hotel) and the hard one, The Night Gallery: a museum after closing, three rooms and fourteen locks.",
       howTo: [
         "Pick a case, press Play with a friend and send the invite link. You each get one of its two rooms.",
         "Drag to look all around the room and tap anything that catches your eye for a close-up. Locks open from close-ups.",
@@ -481,7 +481,8 @@ const en: GuideSet = {
         ["How do you play an escape room for two online?", "Each player opens their own room on their own device. The clues for one room's locks are in the other room, so you describe what you see to each other and pass items through a hatch until both doors are open."],
         ["Is this online escape room free?", "Yes. It's free, runs in your browser on phones and computers, and needs no download or account."],
         ["How long does it take?", "Most pairs escape The Clockmaker's House in 15 to 30 minutes. Finish in under 18 minutes with few hints for three stars."],
-        ["How many cases are there?", "Three: The Clockmaker's House, The Night Sleeper and Suite 214. Each has its own two rooms, its own puzzles and its own way of passing things across: a hatch, the gap under a door or a dumbwaiter."],
+        ["How many cases are there?", "Four: The Clockmaker's House, The Night Sleeper, Suite 214 and The Night Gallery. Each has its own rooms, its own puzzles and its own way of passing things across: a hatch, the gap under a door, a dumbwaiter or a lost-property slot."],
+        ["What makes The Night Gallery hard?", "Every clue is split between the two rooms, so neither of you can open a lock alone. Three wrong codes in a row lock that lock for 20 seconds, hints open after three minutes and each one adds two minutes to your time. At the end you meet in the strongroom and pull both levers within two seconds."],
       ],
     },
     twotruths: {
