@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
           },
           alt: "Une longue rangée de sept tuiles avec une fleur posée sur sa première tuile, une fleur au bout droit, et une rangée courte en dessous qui commence par une troisième fleur. La fleur du dessus et la fleur au bout de la longue rangée sont entourées en vert clair ; la fleur de la rangée courte est entourée en orange.",
           caption:
-            "Trois fleurs sont libres. La paire vert clair libère deux tuiles (le lotus 1 sous la fleur du dessus et la koï 5 au bout de la rangée). La fleur orange ne libère rien : gardez-la pour la quatrième fleur.",
+            "Trois fleurs sont libres. La paire vert clair libère deux tuiles (le 1 de caractères sous la fleur du dessus et le 5 de bambou au bout de la rangée). La fleur orange ne libère rien : gardez-la pour la quatrième fleur.",
         },
         {
           type: "h3",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
                 ],
                 warn: ["0,0,0", "2,1,0"],
               },
-              alt: "Six tuiles sur deux rangées, avec une koï 5 posée sur une autre koï 5 à droite de la rangée du haut. Deux autres koï 5 libres, au bout gauche de la rangée du haut et au bout droit de la rangée du bas, sont entourées en orange.",
+              alt: "Six tuiles sur deux rangées, avec un 5 de bambou posé sur un autre 5 de bambou à droite de la rangée du haut. Deux autres 5 de bambou libres, au bout gauche de la rangée du haut et au bout droit de la rangée du bas, sont entourées en orange.",
               caption:
-                "Le piège : associez ces deux-là, et la koï 5 du dessus reste posée sur sa seule jumelle.",
+                "Le piège : associez ces deux-là, et le 5 de bambou du dessus reste posé sur sa seule jumelle.",
             },
             {
               diagram: {
@@ -97,9 +97,9 @@ const article: TranslatedArticle = {
                 ],
                 pick: ["2,0,1", "0,0,0"],
               },
-              alt: "Les mêmes tuiles, avec la koï 5 au sommet de la pile et la koï 5 au bout gauche de la rangée du haut entourées en vert clair.",
+              alt: "Les mêmes tuiles, avec le 5 de bambou au sommet de la pile et le 5 de bambou au bout gauche de la rangée du haut entourées en vert clair.",
               caption:
-                "La bonne façon : prenez tout de suite la koï 5 du dessus. Celle d'en dessous se libère pour la dernière jumelle.",
+                "La bonne façon : prenez tout de suite le 5 de bambou du dessus. Celui d'en dessous se libère pour la dernière jumelle.",
             },
           ],
         },
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En Difficile, chaque tuile existe en exactement quatre exemplaires. Une fois deux lotus 7 partis, les deux autres forment une paire assurée dès qu'ils sont libres, et vous pouvez les prendre à tout moment. Il en va de même pour toute sorte dont toutes les tuiles restantes sont libres : les associer ne peut jamais nuire. En Facile et en Moyen, seule une partie du jeu est utilisée : une sorte peut n'avoir que deux tuiles.",
+          text: "En Difficile, chaque tuile existe en exactement quatre exemplaires. Une fois deux 7 de caractères partis, les deux autres forment une paire assurée dès qu'ils sont libres, et vous pouvez les prendre à tout moment. Il en va de même pour toute sorte dont toutes les tuiles restantes sont libres : les associer ne peut jamais nuire. En Facile et en Moyen, seule une partie du jeu est utilisée : une sorte peut n'avoir que deux tuiles.",
         },
         {
           type: "h3",

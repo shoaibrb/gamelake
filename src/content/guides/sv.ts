@@ -127,7 +127,7 @@ const sv: GuideSet = {
     },
     mahjong: {
       intro:
-        "Gratis Mahjong i webbläsaren, brickpusslet där du matchar par, med en GameLake-twist: lotus-, näckros- och koibrickor på en månbelyst sjö. Varje bräde är byggt så att det går att rensa.",
+        "Gratis Mahjong i webbläsaren, brickpusslet där du matchar par, i GameLakes stil Porslin och pion: de klassiska tecknen, cirklarna och bambun målade som blåvitt porslin, i ett lugnt tehus. Varje bräde är byggt så att det går att rensa.",
       howTo: [
         "Rensa brädet genom att matcha par av identiska brickor.",
         "Du kan bara välja en fri bricka: en som inte har något ovanpå sig och som har vänster eller höger sida öppen.",
@@ -143,7 +143,7 @@ const sv: GuideSet = {
       ],
       faq: [
         ["Går alla Mahjong-bräden att klara?", "Ja. Varje bräde skapas genom att ett helt spel spelas baklänges, så det finns alltid ett sätt att rensa det. Blanda gör att det fortsätter att stämma."],
-        ["Vilka brickor kan jag matcha?", "Identiska brickor, som två lotus 5. De fyra blommorna matchar alla varandra, och det gör de fyra årstiderna också."],
+        ["Vilka brickor kan jag matcha?", "Identiska brickor, som två cirkel 5. De fyra blommorna matchar alla varandra, och det gör de fyra årstiderna också."],
         ["Är det här Mahjong-spelet gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
         ["Finns det en daglig Mahjong?", "Ja. Brädet i Dagens pussel är detsamma för alla spelare den dagen och har en egen topplista."],
       ],

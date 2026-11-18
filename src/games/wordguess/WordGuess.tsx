@@ -45,6 +45,10 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import s from "./wordguess.module.css";
+import { addFontCss } from "../shared/fontLink";
+
+/** The letterpress tiles' serif (Fraunces, self-hosted). */
+const FONTS = "/fonts/letterpress.css";
 
 type Mode = "easy" | "medium" | "hard" | "daily" | "race";
 type Status = "playing" | "won" | "lost";
@@ -409,6 +413,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
   useEffect(() => {
     let live = true;
     deepLink.current ??= takeDailyLink();
+    addFontCss(FONTS);
     setProfile(loadProfile());
     loadAnswers[locale]().then((m) => live && setAnswers(m.default));
     loadValid[locale]().then((m) => {
@@ -863,7 +868,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
         ) : undefined
       }
       below={
-        <div className={s.below}>
+        <div className={`${s.below} ${s.cafe} ${race ? "" : s.cafePanel}`}>
           {race && <RaceStrip table={table} locale={locale} />}
           {locale === "ja" ? (
             <KanaPad
@@ -945,7 +950,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
           </div>
           )}
           {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
-          {!race && <div className={sh.controls}>
+          {!race && <div className={`${sh.controls} ${s.cafeCtl}`}>
             
             {mode === "easy" && (
               <button aria-label={t.reveal} data-tip={t.reveal}
@@ -968,7 +973,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
         </div>
       }
     >
-      <div ref={wrap} className={s.wrap} aria-hidden={hideBoard || undefined}>
+      <div ref={wrap} className={`${s.wrap} ${s.cafe}`} aria-hidden={hideBoard || undefined}>
         {size.w > 0 && (
           <div
             className={s.board}

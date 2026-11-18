@@ -16,6 +16,10 @@
   --correct: #ff8a3d;
   --present: #1fd1c1;
   --absent: #2b4757;
+  /* the typed (not yet scored) tile, also the first half of the flip */
+  --typed-bg: rgba(238, 246, 238, 0.12);
+  --typed-fg: #eef6ee;
+  --typed-ring: inset 0 0 0 2px rgba(200, 245, 59, 0.75);
   display: grid;
   gap: var(--gap);
   padding: calc(var(--gap) + 2px);
@@ -49,8 +53,9 @@
   text-transform: none;
 }
 .filled {
-  background: rgba(238, 246, 238, 0.12);
-  box-shadow: inset 0 0 0 2px rgba(200, 245, 59, 0.75);
+  background: var(--typed-bg);
+  color: var(--typed-fg);
+  box-shadow: var(--typed-ring);
 }
 .ghost {
   color: rgba(238, 246, 238, 0.42);
@@ -102,15 +107,15 @@
 @keyframes flip {
   0% {
     transform: rotateX(0);
-    background: rgba(238, 246, 238, 0.12);
-    color: #eef6ee;
-    box-shadow: inset 0 0 0 2px rgba(200, 245, 59, 0.75);
+    background: var(--typed-bg);
+    color: var(--typed-fg);
+    box-shadow: var(--typed-ring);
   }
   49.9% {
     transform: rotateX(90deg);
-    background: rgba(238, 246, 238, 0.12);
-    color: #eef6ee;
-    box-shadow: inset 0 0 0 2px rgba(200, 245, 59, 0.75);
+    background: var(--typed-bg);
+    color: var(--typed-fg);
+    box-shadow: var(--typed-ring);
   }
   50% {
     transform: rotateX(90deg);
@@ -301,6 +306,124 @@
   .enter {
     font-size: 12.5px;
   }
+}
+
+/* ---------- Letterpress Café (Word Guess only; Word Quad keeps the rules above) ----------
+   Cream paper, letterpress tiles in Fraunces, sage = right spot, ochre = wrong spot (with its dot),
+   greige = not in the word. Approved mockup: "Cozy game revamps" canvas, 18 Nov 2026. */
+.cafe {
+  --cafe-ink: #2d2a26;
+  --cafe-paper: #fffaf2;
+  --cafe-line: rgba(45, 42, 38, 0.14);
+}
+.cafe .board {
+  --correct: #6f8c62;
+  --present: #d29a3c;
+  --absent: #c9bdab;
+  --typed-bg: var(--cafe-paper);
+  --typed-fg: var(--cafe-ink);
+  --typed-ring: inset 0 0 0 2px var(--cafe-ink), 0 3px 0 rgba(45, 42, 38, 0.16);
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.cafe .tile {
+  border-radius: calc(var(--tile) * 0.16);
+  background: rgba(255, 250, 242, 0.55);
+  box-shadow: inset 0 0 0 1.5px rgba(45, 42, 38, 0.18);
+  color: var(--cafe-ink);
+  font: 700 calc(var(--tile) * 0.52) / 1 "Fraunces", Georgia, "Times New Roman", serif;
+}
+.cafe .filled {
+  background: var(--typed-bg);
+  color: var(--typed-fg);
+  box-shadow: var(--typed-ring);
+}
+.cafe .ghost {
+  color: rgba(45, 42, 38, 0.38);
+  background: rgba(255, 250, 242, 0.8);
+  box-shadow: inset 0 0 0 1.5px rgba(45, 42, 38, 0.32);
+}
+.cafe .hinted {
+  color: var(--correct);
+  box-shadow: inset 0 0 0 2px var(--correct);
+}
+.cafe .tile[data-mark] {
+  /* pressed into the paper: the ink sits a little below the surface */
+  --shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.6);
+  --fg: #fffaf2;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+}
+.cafe .tile[data-mark="absent"] {
+  --fg: #6f6457;
+}
+.cafe .tile[data-mark="present"]::after {
+  background: #6b4410;
+  opacity: 0.45;
+}
+.cafe .toast {
+  background: var(--cafe-ink);
+  color: var(--cafe-paper);
+  font-family: var(--font-sans);
+}
+
+/* the keyboard sits on its own paper card under the board (not in a race: the race strip and online bar are
+   drawn for the dark page) */
+.cafePanel {
+  padding: 10px 8px 8px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f8f1e6 0%, #efe4d3 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 8px 20px rgba(0, 0, 0, 0.22);
+}
+.cafe .key {
+  background: var(--cafe-paper);
+  color: var(--cafe-ink);
+  box-shadow:
+    inset 0 0 0 1px var(--cafe-line),
+    0 2px 0 rgba(45, 42, 38, 0.16);
+  font-weight: 600;
+}
+.cafe .key:active {
+  box-shadow: inset 0 0 0 1px var(--cafe-line);
+}
+.cafe .key:focus-visible {
+  outline-color: #6f8c62;
+}
+.cafe .enter {
+  background: var(--cafe-ink);
+  color: var(--cafe-paper);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+.cafe .key[data-mark="correct"] {
+  background: #6f8c62;
+  color: #fffaf2;
+}
+.cafe .key[data-mark="present"] {
+  background: #d29a3c;
+  color: #fffaf2;
+}
+.cafe .key[data-mark="absent"] {
+  background: #ddd3c5;
+  color: #8f8273;
+  opacity: 1;
+  box-shadow: none;
+}
+.cafe .keyTeach {
+  box-shadow:
+    0 0 0 3px #6f8c62,
+    0 2px 0 rgba(45, 42, 38, 0.16);
+}
+/* the buttons under the keyboard (Reveal, New game) on the paper card */
+.cafeCtl > button {
+  background: var(--cafe-paper);
+  color: var(--cafe-ink);
+  box-shadow:
+    inset 0 0 0 1px var(--cafe-line),
+    0 2px 0 rgba(45, 42, 38, 0.12);
 }
 
 @media (prefers-reduced-motion: reduce) {

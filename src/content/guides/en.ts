@@ -128,7 +128,7 @@ const en: GuideSet = {
     },
     mahjong: {
       intro:
-        "Free Mahjong Solitaire, the tile-matching puzzle, with a GameLake twist: lotus, lily pad and koi tiles on a moonlit lake. Every board is built so it can be cleared.",
+        "Free Mahjong Solitaire, the tile-matching puzzle, in GameLake's Porcelain & Peony look: the classic characters, circles and bamboo painted like blue-and-white porcelain, in a quiet tea house. Every board is built so it can be cleared.",
       howTo: [
         "Clear the board by matching pairs of identical tiles.",
         "You can only pick a free tile: one with nothing on top of it and with its left or right side open.",
@@ -144,7 +144,7 @@ const en: GuideSet = {
       ],
       faq: [
         ["Can every Mahjong board be cleared?", "Yes. Each board is made by playing a full game backwards, so there is always a way to clear it. Shuffling keeps that true."],
-        ["Which tiles can I match?", "Identical tiles, like two lotus 5s. The four flowers all match each other, and so do the four seasons."],
+        ["Which tiles can I match?", "Identical tiles, like two 5 of circles. The four flowers all match each other, and so do the four seasons."],
         ["Is this Mahjong game free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
         ["Is there a daily Mahjong?", "Yes. The Daily board is the same for every player that day and has its own leaderboard."],
       ],

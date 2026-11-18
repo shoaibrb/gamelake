@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur l'image, la carpe koï 3 au milieu de la rangée du haut est bloquée deux fois : une tuile est posée dessus et ses deux côtés sont couverts. Les tuiles à côté d'elle, comme le nénuphar 2, ne sont bloquées que par leurs voisines : retirez le lotus 1 au bout de la rangée et le nénuphar 2 devient libre.",
+          text: "Sur l'image, le 3 de bambou au milieu de la rangée du haut est bloqué deux fois : une tuile est posée dessus et ses deux côtés sont couverts. Les tuiles à côté de lui, comme le 2 de cercles, ne sont bloquées que par leurs voisines : retirez le 1 de caractères au bout de la rangée et le 2 de cercles devient libre.",
         },
         {
           type: "tip",
@@ -104,9 +104,9 @@ const article: TranslatedArticle = {
             ],
             dim: false,
           },
-          alt: "Toutes les sortes de tuiles de mahjong de GameLake : lotus de 1 à 9, nénuphar de 1 à 9, koï de 1 à 9, quatre vents, trois gemmes (baie rouge, feuille verte, perle blanche), quatre fleurs et quatre saisons.",
+          alt: "Toutes les sortes de tuiles de mahjong de GameLake : caractères de 1 à 9, cercles de 1 à 9, bambous de 1 à 9, quatre vents, trois dragons (rouge, vert, blanc), quatre fleurs et quatre saisons.",
           caption:
-            "Les tuiles de GameLake : trois familles de neuf (lotus, nénuphar, koï), quatre vents, trois gemmes, quatre fleurs et quatre saisons.",
+            "Les tuiles de GameLake, peintes comme de la porcelaine bleue et blanche : trois familles de neuf (caractères, cercles, bambous), quatre vents, trois dragons, quatre fleurs et quatre saisons.",
         },
         {
           type: "table",
@@ -115,7 +115,7 @@ const article: TranslatedArticle = {
             [
               "Familles",
               "Cercles, bambous, caractères, 1–9",
-              "Lotus, nénuphar, koï, 1–9",
+              "Caractères, cercles, bambous, 1–9, avec un petit chiffre dans le coin",
               "Même famille et même chiffre",
             ],
             [
@@ -124,7 +124,7 @@ const article: TranslatedArticle = {
               "Les quatre vents",
               "Le même vent",
             ],
-            ["Dragons", "Rouge, vert, blanc", "Trois gemmes", "La même gemme"],
+            ["Dragons", "Rouge, vert, blanc", "中 rouge, 發 vert, cadre blanc", "Le même dragon"],
             ["Fleurs", "Quatre fleurs", "Quatre fleurs", "N'importe quelle fleur"],
             ["Saisons", "Quatre saisons", "Quatre saisons", "N'importe quelle saison"],
           ],

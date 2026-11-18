@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Im Bild ist die Koi-3 in der Mitte der oberen Reihe doppelt blockiert: Ein Stein liegt auf ihr, und beide Seiten sind belegt. Die Steine daneben, etwa das Seerosenblatt 2, sind nur von ihren Nachbarn blockiert: Nimm die Lotus-1 am Ende der Reihe weg, und das Seerosenblatt 2 wird frei.",
+          text: "Im Bild ist die Bambus-3 in der Mitte der oberen Reihe doppelt blockiert: Ein Stein liegt auf ihr, und beide Seiten sind belegt. Die Steine daneben, etwa die Kreis-2, sind nur von ihren Nachbarn blockiert: Nimm die Zeichen-1 am Ende der Reihe weg, und die Kreis-2 wird frei.",
         },
         {
           type: "tip",
@@ -104,9 +104,9 @@ const article: TranslatedArticle = {
             ],
             dim: false,
           },
-          alt: "Jede Art von Mahjong-Stein auf GameLake: Lotus 1 bis 9, Seerosenblatt 1 bis 9, Koi 1 bis 9, vier Winde, drei Edelsteine (rote Beere, grünes Blatt, weiße Perle), vier Blumen und vier Jahreszeiten.",
+          alt: "Jede Art von Mahjong-Stein auf GameLake: Zeichen 1 bis 9, Kreise 1 bis 9, Bambus 1 bis 9, vier Winde, drei Drachen (rot, grün, weiß), vier Blumen und vier Jahreszeiten.",
           caption:
-            "Die Steine auf GameLake: drei Farben zu je neun (Lotus, Seerosenblatt, Koi), vier Winde, drei Edelsteine, vier Blumen und vier Jahreszeiten.",
+            "Die Steine auf GameLake, gemalt wie blau-weißes Porzellan: drei Farben zu je neun (Zeichen, Kreise, Bambus), vier Winde, drei Drachen, vier Blumen und vier Jahreszeiten.",
         },
         {
           type: "table",
@@ -115,7 +115,7 @@ const article: TranslatedArticle = {
             [
               "Farben",
               "Kreise, Bambus, Zeichen, 1–9",
-              "Lotus, Seerosenblatt, Koi, 1–9",
+              "Zeichen, Kreise, Bambus, 1–9, mit einer kleinen Zahl in der Ecke",
               "Gleicher Farbe und Zahl",
             ],
             [
@@ -124,7 +124,7 @@ const article: TranslatedArticle = {
               "Die vier Winde",
               "Gleichem Wind",
             ],
-            ["Drachen", "Rot, Grün, Weiß", "Drei Edelsteine", "Gleichem Edelstein"],
+            ["Drachen", "Rot, Grün, Weiß", "Rotes 中, grünes 發, weißer Rahmen", "Gleichem Drachen"],
             ["Blumen", "Vier Blumen", "Vier Blumen", "Jeder Blume"],
             ["Jahreszeiten", "Vier Jahreszeiten", "Vier Jahreszeiten", "Jeder Jahreszeit"],
           ],

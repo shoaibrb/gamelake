@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
           },
           alt: "Eine lange Reihe aus sieben Steinen mit einem Blumenstein auf ihrem ersten Stein, einer Blume an ihrem rechten Ende und einer kurzen Reihe darunter, die mit einer dritten Blume beginnt. Die obere Blume und die Blume am Ende der langen Reihe sind hellgrün umrandet; die Blume in der kurzen Reihe ist orange umrandet.",
           caption:
-            "Drei Blumen sind frei. Das hellgrüne Paar gibt zwei Steine frei (die Lotus-1 unter der oberen Blume und die Koi-5 am Ende der Reihe). Die orange gibt nichts frei, heb sie also für die vierte Blume auf.",
+            "Drei Blumen sind frei. Das hellgrüne Paar gibt zwei Steine frei (die Zeichen-1 unter der oberen Blume und die Bambus-5 am Ende der Reihe). Die orange gibt nichts frei, heb sie also für die vierte Blume auf.",
         },
         {
           type: "h3",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
                 ],
                 warn: ["0,0,0", "2,1,0"],
               },
-              alt: "Sechs Steine in zwei Reihen, rechts in der oberen Reihe liegt eine Koi-5 auf einer anderen Koi-5. Zwei weitere freie Koi-5, am linken Ende der oberen Reihe und am rechten Ende der unteren Reihe, sind orange umrandet.",
+              alt: "Sechs Steine in zwei Reihen, rechts in der oberen Reihe liegt eine Bambus-5 auf einer anderen Bambus-5. Zwei weitere freie Bambus-5, am linken Ende der oberen Reihe und am rechten Ende der unteren Reihe, sind orange umrandet.",
               caption:
-                "Falle: Paarst du diese zwei, bleibt die obere Koi-5 auf ihrem einzigen Zwilling liegen.",
+                "Falle: Paarst du diese zwei, bleibt die obere Bambus-5 auf ihrem einzigen Zwilling liegen.",
             },
             {
               diagram: {
@@ -97,9 +97,9 @@ const article: TranslatedArticle = {
                 ],
                 pick: ["2,0,1", "0,0,0"],
               },
-              alt: "Dieselben Steine, die Koi-5 oben auf dem Stapel und die Koi-5 am linken Ende der oberen Reihe sind hellgrün umrandet.",
+              alt: "Dieselben Steine, die Bambus-5 oben auf dem Stapel und die Bambus-5 am linken Ende der oberen Reihe sind hellgrün umrandet.",
               caption:
-                "Richtig: Nimm die obere Koi-5 jetzt. Die darunter wird für den letzten Zwilling frei.",
+                "Richtig: Nimm die obere Bambus-5 jetzt. Die darunter wird für den letzten Zwilling frei.",
             },
           ],
         },
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Auf Schwer gibt es jeden Stein genau viermal. Sind zwei Lotus-7er weg, sind die anderen zwei ein sicheres Paar, sobald beide frei sind, und du kannst sie jederzeit nehmen. Dasselbe gilt für jede Art, bei der alle übrigen Steine frei sind: Diese zu paaren schadet nie. Auf Leicht und Mittel wird nur ein Teil des Sets genutzt, eine Art kann also nur zwei Steine haben.",
+          text: "Auf Schwer gibt es jeden Stein genau viermal. Sind zwei Zeichen-7er weg, sind die anderen zwei ein sicheres Paar, sobald beide frei sind, und du kannst sie jederzeit nehmen. Dasselbe gilt für jede Art, bei der alle übrigen Steine frei sind: Diese zu paaren schadet nie. Auf Leicht und Mittel wird nur ein Teil des Sets genutzt, eine Art kann also nur zwei Steine haben.",
         },
         {
           type: "h3",

@@ -5059,17 +5059,18 @@ function mahjongXmasN() {
   const r = rng(1225);
   for (let i = 0; i < 44; i++) o += `<circle cx="${f(r() * 400)}" cy="${f(r() * 400)}" r="${f(1 + r() * 2.2)}" fill="#fff" opacity="${f(0.2 + r() * 0.5)}"/>`;
   const w = 46, h = 60, g = 4;
-  const faces = [{ n: 1, i: "leaf" }, { n: 3, i: "lotus" }, { n: 2, i: "leaf" }, { wind: 1 }, { n: 5, i: "fish" }, { n: 7, i: "lotus" }, { flake: 1 }, { n: 4, i: "leaf" }, { n: 9, i: "fish" }, { n: 6, i: "lotus" }];
+  // the game's porcelain faces on the Christmas page's red-and-gold tile sides
+  const faces = [{ c: 1 }, { b: 3 }, { c: 5 }, { white: 1 }, { b: 2 }, { c: 9 }, { season: 1 }, { c: 4 }, { b: 6 }, { c: 3 }], XS = ["#8A1F2C", "#E0C27A"];
   o += ssh(200, 372, 130, 12, 0.5, 10);
   let k = 0;
   const rowsW = [1, 2, 3, 4];
   rowsW.forEach((n, ri) => {
     const y = 96 + ri * (h - 6);
     const x0 = 200 - (n * w + (n - 1) * g) / 2 - 3;
-    for (let c = 0; c < n; c++) o += mjTile(x0 + c * (w + g), y, w, h, faces[k++ % faces.length]);
+    for (let c = 0; c < n; c++) o += pfTile(x0 + c * (w + g), y, w, h, faces[k++ % faces.length], false, XS);
   });
   // trunk tiles
-  o += mjTile(200 - w / 2 - 3, 96 + 4 * (h - 6), w, h, { n: 8, i: "fish" });
+  o += pfTile(200 - w / 2 - 3, 96 + 4 * (h - 6), w, h, { b: 2 }, false, XS);
   // the star on top
   o += glowAt(200, 70, 50, "#FFD36B", 0.55, 16);
   o += `<path d="M200 36 L210 60 L236 62 L216 79 L222 104 L200 90 L178 104 L184 79 L164 62 L190 60Z" fill="#FFD36B" stroke="#FFF3C4" stroke-width="3" stroke-linejoin="round"/>`;
@@ -5731,6 +5732,182 @@ function gomokuSumi() {
   return o;
 }
 
+/* ---------- Word Guess "Letterpress Café" (18 Nov 2026): the game's own look. Cream paper, letterpress tiles in
+   Fraunces (sage = right spot, ochre = wrong spot, greige = not in the word), a cup of coffee and its rings, and the
+   top of the keyboard. The answer is BLOOM: the last row turning over. ---------- */
+function wgCafeTile(x, y, s, ch, k, sy = 1) {
+  const P = {
+    g: ["#7F9C71", "#6F8C62", "#fffaf2"],
+    y: ["#E0AA4E", "#D29A3C", "#fffaf2"],
+    x: ["#D3C8B7", "#C9BDAB", "#fffaf2"],
+    t: ["#FFFBF4", "#FFF7EC", "#2D2A26"],
+    e: ["#FBF5EB", "#F6EEE1", "#2D2A26"],
+  }[k];
+  const [d, u] = lg(P[0], P[1]);
+  const h = s * sy, yy = y + (s - h) / 2, r = s * 0.16;
+  let o = d;
+  if (k === "e") return o + `<rect x="${f(x)}" y="${f(yy)}" width="${f(s)}" height="${f(h)}" rx="${f(r)}" fill="${u}" stroke="#2D2A26" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  if (k === "t") o += `<rect x="${f(x)}" y="${f(yy + 3)}" width="${f(s)}" height="${f(h)}" rx="${f(r)}" fill="#2D2A26" opacity=".16"/>`;
+  o += `<rect x="${f(x)}" y="${f(yy)}" width="${f(s)}" height="${f(h)}" rx="${f(r)}" fill="${u}"${k === "t" ? ` stroke="#2D2A26" stroke-width="2.4"` : ""}/>`;
+  // pressed into the paper: a soft inner shade along the top edge
+  if (k !== "t") o += `<rect x="${f(x + 1.5)}" y="${f(yy + 1.5)}" width="${f(s - 3)}" height="${f(Math.max(2, h * 0.14))}" rx="${f(r * 0.8)}" fill="#000" opacity=".1"/>`;
+  if (sy > 0.4 && ch)
+    o += `<g transform="translate(0 ${f(yy + h / 2)}) scale(1 ${f(sy)}) translate(0 ${f(-(y + s / 2))})"><text x="${f(x + s / 2)}" y="${f(y + s / 2 + s * 0.02)}" text-anchor="middle" dominant-baseline="central" font-family="Fraunces" font-weight="700" font-size="${f(s * 0.56)}" fill="${P[2]}">${ch}</text></g>`;
+  if (k === "y") o += `<circle cx="${f(x + s * 0.82)}" cy="${f(yy + h * 0.82)}" r="${f(s * 0.06)}" fill="#6B4410" opacity=".45"/>`;
+  return o;
+}
+function wordguessCafe() {
+  let o = bgFill("#FBF6EE", "#E8D9C2", { light: "#FFFFFF", lo: 0.7, lx: 40, ly: 20, vig: 0.16 });
+  // paper grain
+  const gid = U("pg");
+  o += `<filter id="${gid}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .07 0"/></filter><rect width="400" height="400" filter="url(#${gid})"/>`;
+  // coffee rings left on the paper
+  const ring = (cx, cy, r, o2) => `<path d="M${cx} ${cy - r} A${r} ${r} 0 1 1 ${f(cx - r * 0.7)} ${f(cy - r * 0.72)}" stroke="#8A5A2B" stroke-width="5" fill="none" stroke-linecap="round" opacity="${o2}"/><circle cx="${cx}" cy="${cy}" r="${r - 5}" stroke="#8A5A2B" stroke-width="1.2" fill="none" opacity="${o2 * 0.6}"/>`;
+  o += ring(36, 70, 40, 0.1) + ring(372, 300, 46, 0.08);
+  // the cup from above, on its saucer, top right
+  o += `<g transform="translate(338 36) scale(.72) translate(-334 -66)">`;
+  o += ssh(338, 74, 74, 70, 0.22, 10);
+  o += `<circle cx="334" cy="66" r="70" fill="#FFFDF8"/><circle cx="334" cy="66" r="70" fill="none" stroke="#E6DACB" stroke-width="2"/><circle cx="334" cy="66" r="56" fill="none" stroke="#EFE5D8" stroke-width="3"/>`;
+  o += `<path d="M300 112 q-6 22 -26 26" stroke="#FFFDF8" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  o += `<circle cx="334" cy="66" r="44" fill="#FFFDF8" stroke="#E2D4C2" stroke-width="2"/>`;
+  const [cd, cu] = rg("#9A6436", "#5B3418", 45, 40, 70);
+  o += cd + `<circle cx="334" cy="66" r="36" fill="${cu}"/>`;
+  // latte art: a little leaf in the crema
+  o += `<path d="M334 46 C322 52 318 66 334 86 C350 66 346 52 334 46Z" fill="#EBD3B0" opacity=".9"/><path d="M334 52 V82 M334 60 l-7 4 M334 60 l7 4 M334 70 l-8 4 M334 70 l8 4" stroke="#B98552" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>`;
+  o += `<ellipse cx="320" cy="50" rx="10" ry="4" fill="#fff" opacity=".18" transform="rotate(-30 320 50)"/></g>`;
+  // the board: CRANE, TOAST, BROOK and BLOOM turning over
+  const s = 52, g = 8, x0 = (400 - (5 * 52 + 4 * 8)) / 2, y0 = 104;
+  const rows = [["CRANE", "xxxxx"], ["TOAST", "xyxxx"], ["BROOK", "gxggx"]];
+  o += `<g transform="rotate(-3 180 220)">`;
+  o += ssh(x0 + 150, y0 + 4 * (s + g) + 4, 160, 10, 0.12, 8);
+  rows.forEach(([w, k], j) => [...w].forEach((ch, i) => { o += wgCafeTile(x0 + i * (s + g), y0 + j * (s + g), s, ch, k[i]); }));
+  // the cup's ring overlaps the top row a little: it was put down on the board
+  const y = y0 + 3 * (s + g), sy = [1, 1, 1, 0.5, 1];
+  [..."BLOOM"].forEach((ch, i) => { o += wgCafeTile(x0 + i * (s + g), y, s, ch, i === 4 ? "t" : "g", sy[i]); });
+  o += `</g>`;
+  // the top of the keyboard, cut off by the bottom edge
+  const keys = "QWERTYUIOP", kw = 34, kg = 5, kx = (400 - (10 * kw + 9 * kg)) / 2;
+  const kst = { O: "g", B: "g", R: "x", T: "x", E: "x", A: "x", C: "x", N: "x", S: "x", K: "x", W: "", Q: "", Y: "", U: "", I: "", P: "" };
+  [...keys].forEach((ch, i) => {
+    const st = kst[ch], x = kx + i * (kw + kg), fill = st === "g" ? "#6F8C62" : st === "x" ? "#DDD3C5" : "#FFFAF2", ink = st === "g" ? "#FFFAF2" : st === "x" ? "#8F8273" : "#2D2A26";
+    o += `<rect x="${x}" y="368" width="${kw}" height="48" rx="8" fill="#2D2A26" opacity=".12"/><rect x="${x}" y="364" width="${kw}" height="48" rx="8" fill="${fill}" stroke="#2D2A26" stroke-opacity=".1"/>`;
+    o += `<text x="${x + kw / 2}" y="384" text-anchor="middle" dominant-baseline="central" font-family="Bric" font-weight="800" font-size="16" fill="${ink}">${ch}</text>`;
+  });
+  return o;
+}
+
+/* ---------- Mahjong "Porcelain & Peony" (18 Nov 2026): the game's own look. Glazed ivory tiles painted like
+   blue-and-white porcelain stacked on a blush tea-house wall, a peony in the corner, and the matched pair (the
+   peony flower tiles) lifted up in a pink glow. Faces are the same drawings as src/games/mahjong/Tile.tsx. ---------- */
+const PB = "#2F4F8F", PD = "#1F3567", PR = "#B8322F", PG = "#3C7A55", PI = "#FFFDF6";
+const PF_DOTS = {
+  1: [[20, 27, 12]],
+  3: [[11, 13, 5.6], [20, 26, 5.6], [29, 39, 5.6]],
+  4: [[12, 16, 6.2], [28, 16, 6.2], [12, 37, 6.2], [28, 37, 6.2]],
+  5: [[11, 13, 5.4], [29, 13, 5.4], [20, 26, 5.4], [11, 39, 5.4], [29, 39, 5.4]],
+  9: [[10, 13, 4.6], [20, 13, 4.6], [30, 13, 4.6], [10, 26, 4.6], [20, 26, 4.6], [30, 26, 4.6], [10, 39, 4.6], [20, 39, 4.6], [30, 39, 4.6]],
+};
+const PF_STICKS = { 2: [[20, 15], [20, 38]], 3: [[20, 15], [12, 38], [28, 38]], 6: [[11, 15], [20, 15], [29, 15], [11, 38], [20, 38], [29, 38]] };
+function pfFace(t) {
+  if (t.c) return PF_DOTS[t.c].map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${PB}"/><circle cx="${x}" cy="${y}" r="${f(r * 0.66)}" fill="${PI}"/><circle cx="${x}" cy="${y}" r="${f(r * 0.38)}" fill="${t.c === 1 || (t.c > 4 && i % 2 === 0) ? PR : PD}"/>`).join("");
+  if (t.b) return PF_STICKS[t.b].map(([x, y]) => `<rect x="${x - 2.3}" y="${y - 8.5}" width="4.6" height="17" rx="2.3" fill="${PG}"/><path d="M${x - 2.3} ${y}H${x + 2.3}" stroke="${PI}" stroke-width=".9"/>`).join("");
+  if (t.white) return `<rect x="8" y="9" width="24" height="34" rx="3" fill="none" stroke="${PB}" stroke-width="2.4"/><rect x="12" y="13" width="16" height="26" rx="1.5" fill="none" stroke="${PB}" stroke-dasharray="2.5 2"/>`;
+  if (t.season) return `<g transform="translate(4 8) scale(1.33)" stroke="${PB}" fill="none" stroke-width="1.5" stroke-linecap="round">${[0, 60, 120].map((r) => `<path d="M12 3V21M12 6L9.5 4M12 6L14.5 4M12 18L9.5 20M12 18L14.5 20" transform="rotate(${r} 12 12)"/>`).join("")}</g>`;
+  if (t.flower) {
+    let p = `<path d="M20 44C20 38 19 33 20 28M20 38C15 35 11 36 9 39C13 41 17 40 20 38Z M20 35C25 32 29 33 31 36C27 38 23 37 20 35Z" fill="${PG}" stroke="${PG}"/>`;
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2, cx = 20 + Math.cos(a) * 6, cy = 20 + Math.sin(a) * 6;
+      p += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="5.4" ry="4.6" transform="rotate(${f((a * 180) / Math.PI + 90)} ${f(cx)} ${f(cy)})" fill="#F2A9BF" stroke="#C76A88" stroke-width=".7"/>`;
+    }
+    return p + `<circle cx="20" cy="20" r="3.2" fill="#F3D27A"/>`;
+  }
+  return "";
+}
+function pfTile(x, y, w, h, t, glow = false, sides = ["#B9A68A", "#DCCDB5"]) {
+  const d = w * 0.13, r = w * 0.15;
+  let o = `<rect x="${f(x + d)}" y="${f(y + d)}" width="${f(w)}" height="${f(h)}" rx="${f(r)}" fill="${sides[0]}"/>`;
+  o += `<rect x="${f(x + d * 0.55)}" y="${f(y + d * 0.55)}" width="${f(w)}" height="${f(h)}" rx="${f(r)}" fill="${sides[1]}"/>`;
+  const [gd, gu] = lg(glow ? "#FFF6F9" : "#FFFEFA", glow ? "#FBDDE7" : "#F4ECDF", 0.6, 1);
+  o += gd + `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(r)}" fill="${gu}" stroke="${glow ? "#E27399" : "#2F4F8F"}" stroke-opacity="${glow ? 1 : 0.22}" stroke-width="${glow ? 3 : 1.2}"/>`;
+  o += `<rect x="${f(x + w * 0.1)}" y="${f(y + w * 0.07)}" width="${f(w * 0.8)}" height="${f(w * 0.07)}" rx="${f(w * 0.035)}" fill="#fff" opacity=".95"/>`;
+  const k = w / 40;
+  return o + `<g transform="translate(${f(x)} ${f(y + (h - 52 * k) / 2)}) scale(${f(k)})"><g transform="translate(4 5.2) scale(.8)">${pfFace(t)}</g></g>`;
+}
+function pfPeony(cx, cy, s, rot = 0) {
+  let o = `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${s})">`;
+  o += `<path d="M-6 30 C-30 40 -54 30 -62 14 C-40 12 -20 18 -6 30Z M8 32 C30 46 56 40 66 26 C44 20 24 24 8 32Z" fill="#7FA77F"/><path d="M-6 30 C-26 30 -44 22 -58 15 M8 32 C28 34 46 30 62 26" stroke="#5E8A62" stroke-width="1.6" fill="none"/>`;
+  const ring = (n, r, rx, ry, c1, c2, off) => {
+    let p = "";
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + off, x = Math.cos(a) * r, y = Math.sin(a) * r;
+      p += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${rx}" ry="${ry}" transform="rotate(${f((a * 180) / Math.PI + 90)} ${f(x)} ${f(y)})" fill="${c1}" stroke="${c2}" stroke-width="1"/>`;
+    }
+    return p;
+  };
+  o += ring(8, 26, 17, 22, "#F7C6D4", "#E19AB2", 0.2) + ring(7, 15, 13, 16, "#F2A9BF", "#D7809E", 0.6) + ring(5, 7, 9, 11, "#E8869F", "#C76A88", 1.1);
+  o += `<circle r="5" fill="#F3D27A"/><circle r="2" fill="#E0A93C"/></g>`;
+  return o;
+}
+function mahjongPorcelain() {
+  let o = bgFill("#F8EFE9", "#E2D0C7", { light: "#FFFFFF", lo: 0.75, lx: 55, ly: 18, vig: 0.18 });
+  o += glowAt(30, 360, 120, "#E895AD", 0.28, 40) + glowAt(370, 40, 100, "#9CC6A0", 0.22, 40);
+  // a bamboo stem painted faintly in blue down the right edge
+  o += pfPeony(20, 360, 1.15, -18) + pfPeony(392, 150, 0.7, 30);
+  const w = 72, h = 94, gx = 6, X = 47, Y = 176;
+  const T0 = [{ c: 5 }, { b: 3 }, { white: 1 }, { c: 3 }, { b: 6 }, { c: 9 }, { season: 1 }, { b: 2 }];
+  o += ssh(206, Y + 2 * (h + gx) + 6, 160, 14, 0.25, 12);
+  let k = 0;
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) o += pfTile(X + c * (w + gx), Y + r * (h + gx), w, h, T0[k++]);
+  // second layer: two tiles raised up and to the left, so their sides show
+  o += ssh(X + (w + gx) + w, Y + h * 0.5 + 10, w + 20, 8, 0.2, 7);
+  o += pfTile(X + (w + gx) + w / 2 - 12, Y + h / 2 - 22, w, h, { c: 4 }) + pfTile(X + 2 * (w + gx) + w / 2 - 12, Y + h / 2 - 22, w, h, { c: 1 });
+  // the matched pair lifted up top, glowing pink
+  o += glowAt(208, 84, 96, "#F2A9BF", 0.6, 22);
+  o += `<g transform="rotate(-9 150 84)">${pfTile(110, 22, w * 0.92, h * 0.92, { flower: 1 }, true)}</g>`;
+  o += `<g transform="rotate(10 266 84)">${pfTile(226, 18, w * 0.92, h * 0.92, { flower: 1 }, true)}</g>`;
+  o += sparkle(208, 50, 10, "#FFFFFF") + sparkle(96, 54, 6, "#FFFFFF", 0.9) + sparkle(334, 128, 6, "#FFFFFF", 0.85);
+  return o;
+}
+
+
+/* ---------- 2048 "Terrazzo" (18 Nov 2026): the game's own look. Speckled stone tiles on a slate board under a warm
+   lamp, the 1024s about to merge into the brass 2048. ---------- */
+const TZ = {
+  2: ["#ECE4D6", "#C9B9A0", "#4A4036"], 4: ["#E6D3B6", "#B8956A", "#4A3A2A"], 8: ["#E3A978", "#A86A40", "#2C1D14"],
+  16: ["#D6845D", "#8E4A2F", "#FFF4EA"], 32: ["#B8603F", "#E9C3A4", "#FFF4EA"], 64: ["#8F9A6A", "#D9DCC0", "#FFFAF0"],
+  128: ["#4F8A83", "#BFE0DA", "#F4FFFD"], 256: ["#4D6B94", "#C3D3EA", "#F4F8FF"], 512: ["#4A4A8A", "#C9C7F0", "#F6F5FF"],
+  1024: ["#6E4A7E", "#E2C9EC", "#FFF6FF"], 2048: ["#D6A54E", "#FFF0C4", "#2A2008"],
+};
+function tzTile(x, y, s, v, seed = 1) {
+  const [face, chip, ink] = TZ[v], r = rng(seed * 97 + v);
+  let o = `<rect x="${f(x)}" y="${f(y + 4)}" width="${s}" height="${s}" rx="${f(s * 0.15)}" fill="#000" opacity=".35"/>`;
+  o += `<rect x="${f(x)}" y="${f(y)}" width="${s}" height="${s}" rx="${f(s * 0.15)}" fill="${face}"/>`;
+  for (let i = 0; i < 9; i++) o += `<circle cx="${f(x + s * (0.12 + r() * 0.76))}" cy="${f(y + s * (0.12 + r() * 0.76))}" r="${f(s * (0.015 + r() * 0.03))}" fill="${chip}" opacity=".7"/>`;
+  o += `<rect x="${f(x)}" y="${f(y + s * 0.9)}" width="${s}" height="${f(s * 0.1)}" rx="${f(s * 0.05)}" fill="#000" opacity=".14"/>`;
+  o += `<rect x="${f(x + s * 0.1)}" y="${f(y + s * 0.06)}" width="${f(s * 0.5)}" height="${f(s * 0.06)}" rx="${f(s * 0.03)}" fill="#fff" opacity=".22"/>`;
+  const fs = s * (v >= 1000 ? 0.3 : v >= 100 ? 0.38 : 0.46);
+  return o + `<text x="${f(x + s / 2)}" y="${f(y + s / 2)}" text-anchor="middle" dominant-baseline="central" font-family="Grotesk" font-weight="700" font-size="${f(fs)}" letter-spacing="-1" fill="${ink}">${v}</text>`;
+}
+function g2048Terrazzo() {
+  let o = bgFill("#3A4656", "#151A22", { light: "#FFD9A0", lo: 0.22, lx: 26, ly: 14, vig: 0.4 });
+  o += glowAt(80, 40, 160, "#E0A458", 0.22, 50);
+  const s = 62, g = 8, B = 4 * s + 5 * g, X = (400 - B) / 2, Y = 100;
+  o += `<g transform="rotate(-4 200 230)">`;
+  o += ssh(200, Y + B + 10, 170, 16, 0.5, 12);
+  o += `<rect x="${X}" y="${Y}" width="${B}" height="${B}" rx="22" fill="#2B3441"/><rect x="${X}" y="${Y}" width="${B}" height="${B}" rx="22" fill="none" stroke="#fff" stroke-opacity=".06"/>`;
+  const grid = [[2, 4, 8, 16], [4, 0, 32, 64], [256, 128, 64, 0], [512, 1024, 1024, 0]];
+  grid.forEach((row, r) => row.forEach((v, c) => {
+    const x = X + g + c * (s + g), y = Y + g + r * (s + g);
+    o += v ? tzTile(x, y, s, v, r * 4 + c) : `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="11" fill="#F2ECE2" opacity=".05"/>`;
+  }));
+  o += `</g>`;
+  // the brass 2048 rising out of the merge
+  o += glowAt(312, 48, 64, "#E8B469", 0.6, 18);
+  o += `<g transform="rotate(8 312 48)">${tzTile(274, 10, 76, 2048, 7)}</g>`;
+  o += sparkle(232, 30, 9, "#FFF0C4") + sparkle(362, 112, 7, "#FFF0C4", 0.9) + sparkle(60, 340, 6, "#FFFFFF", 0.6);
+  return o;
+}
+
 const COVERS = {
   gomoku: gomokuSumi,
   mapquiz,
@@ -5738,7 +5915,7 @@ const COVERS = {
   tressette,
   briscola: briscolaM,
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
-  solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, wordquad, flags, blockpuzzle, checkers: checkersN,
+  solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongPorcelain, 2048: g2048Terrazzo, battleship, wordguess: wordguessCafe, wordquad, flags, blockpuzzle, checkers: checkersN,
   bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
   spacerocks,
   minigolf: minigolfCourses,
@@ -5806,7 +5983,7 @@ const COVERS = {
 };
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
 // earlier designs kept for reference, and drafts not yet chosen
-void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
+void mahjongN, void wordguessN, void g2048N, void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
 void hopsketchOld;
 void airhockeyLake;

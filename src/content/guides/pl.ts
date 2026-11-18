@@ -128,7 +128,7 @@ const pl: GuideSet = {
     },
     mahjong: {
       intro:
-        "Zagraj w Mahjong online za darmo, w przeglądarce: to układanka polegająca na dobieraniu par kafelków, z nutą GameLake: kafelki z lotosem, liściem lilii i karpiem koi na jeziorze w świetle księżyca. Każda plansza jest zbudowana tak, że da się ją rozwiązać.",
+        "Zagraj w Mahjong online za darmo, w przeglądarce: to układanka polegająca na dobieraniu par kafelków, w stylu Porcelana i Piwonia od GameLake: klasyczne znaki, koła i bambusy malowane jak biało-niebieska porcelana, w spokojnej herbaciarni. Każda plansza jest zbudowana tak, że da się ją rozwiązać.",
       howTo: [
         "Czyść planszę, dobierając pary identycznych kafelków.",
         "Możesz wybrać tylko wolny kafelek: taki, na którym nic nie leży i którego lewa albo prawa strona jest odsłonięta.",
@@ -144,7 +144,7 @@ const pl: GuideSet = {
       ],
       faq: [
         ["Czy każdą planszę Mahjonga da się rozwiązać?", "Tak. Każda plansza powstaje przez rozegranie całej partii od końca, więc zawsze istnieje sposób, żeby ją wyczyścić. Przetasowanie to nie zmienia."],
-        ["Jakie kafelki mogę ze sobą łączyć?", "Identyczne, na przykład dwie piątki lotosu. Wszystkie cztery kwiaty pasują do siebie nawzajem, tak samo jak cztery pory roku."],
+        ["Jakie kafelki mogę ze sobą łączyć?", "Identyczne, na przykład dwie piątki kół. Wszystkie cztery kwiaty pasują do siebie nawzajem, tak samo jak cztery pory roku."],
         ["Czy ten Mahjong jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie albo komputerze, bez pobierania i bez konta."],
         ["Czy jest codzienny Mahjong?", "Tak. Plansza dnia jest taka sama dla wszystkich graczy tego dnia i ma własny ranking."],
       ],

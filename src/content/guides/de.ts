@@ -128,7 +128,7 @@ const de: GuideSet = {
     },
     mahjong: {
       intro:
-        "Mahjong kostenlos spielen, online und ohne Download: das klassische Mahjong-Solitaire zum Paare-Finden, mit GameLake-Twist. Lotus-, Seerosenblatt- und Koi-Steine liegen auf einem See im Mondlicht, und jedes Spielfeld ist so gebaut, dass es sich komplett abräumen lässt.",
+        "Mahjong kostenlos spielen, online und ohne Download: das klassische Mahjong-Solitaire zum Paare-Finden, im Porzellan-und-Pfingstrosen-Look von GameLake: die klassischen Zeichen, Kreise und Bambusse, gemalt wie blau-weißes Porzellan, in einem ruhigen Teehaus. Jedes Spielfeld ist so gebaut, dass es sich komplett abräumen lässt.",
       howTo: [
         "Räum das Spielfeld ab, indem du Paare aus gleichen Steinen bildest.",
         "Du kannst nur freie Steine nehmen: Auf ihnen darf nichts liegen, und ihre linke oder rechte Seite muss frei sein.",
@@ -144,7 +144,7 @@ const de: GuideSet = {
       ],
       faq: [
         ["Lässt sich jedes Mahjong-Spielfeld abräumen?", "Ja. Jedes Spielfeld entsteht, indem eine komplette Partie rückwärts gespielt wird. Es gibt also immer einen Weg, es abzuräumen, und daran ändert auch Mischen nichts."],
-        ["Welche Steine kann ich paaren?", "Gleiche Steine, zum Beispiel zwei Lotus-5er. Die vier Blumen passen alle zueinander, die vier Jahreszeiten ebenso."],
+        ["Welche Steine kann ich paaren?", "Gleiche Steine, zum Beispiel zwei Kreis-5er. Die vier Blumen passen alle zueinander, die vier Jahreszeiten ebenso."],
         ["Ist dieses Mahjong kostenlos?", "Ja. Du spielst Mahjong kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
         ["Gibt es ein tägliches Mahjong?", "Ja. Das Spielfeld im Modus Täglich ist an diesem Tag für alle gleich und hat eine eigene Bestenliste."],
       ],

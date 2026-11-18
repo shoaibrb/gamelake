@@ -415,8 +415,8 @@ export type CardsDiagram = {
 /**
  * Mahjong Solitaire tiles in layers, drawn with the game's own tile faces.
  * Each layer is a list of rows of space-separated tile codes, bottom layer first:
- * "L1"–"L9" lotus, "P1"–"P9" lily pad, "K1"–"K9" koi, "WN" "WE" "WS" "WW" winds,
- * "G1"–"G3" gems, "F1"–"F4" flowers, "S1"–"S4" seasons, "." no tile.
+ * "L1"–"L9" characters, "P1"–"P9" circles, "K1"–"K9" bamboo, "WN" "WE" "WS" "WW" winds,
+ * "G1"–"G3" dragons (red, green, white), "F1"–"F4" flowers, "S1"–"S4" seasons, "." no tile.
  * Which tiles are free is worked out with the game engine; blocked tiles are dimmed.
  * Tiles are named "x,y,z" (column, row, layer, all 0-based).
  */

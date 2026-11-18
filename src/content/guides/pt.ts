@@ -128,7 +128,7 @@ const pt: GuideSet = {
     },
     mahjong: {
       intro:
-        "Jogue mahjong grátis online, sem baixar nada: o clássico Mahjong Solitário de combinar peças com um toque GameLake, com peças de lótus, vitória-régia e carpa koi num lago iluminado pela lua. Todo tabuleiro é montado para ter solução.",
+        "Jogue mahjong grátis online, sem baixar nada: o clássico Mahjong Solitário de combinar peças no estilo Porcelana e Peônia do GameLake: os clássicos caracteres, círculos e bambus pintados como porcelana azul e branca, numa casa de chá tranquila. Todo tabuleiro é montado para ter solução.",
       howTo: [
         "Limpe o tabuleiro formando pares de peças idênticas.",
         "Você só pode escolher peças livres: as que não têm nada por cima e estão com o lado esquerdo ou o direito aberto.",
@@ -144,7 +144,7 @@ const pt: GuideSet = {
       ],
       faq: [
         ["Todo tabuleiro de Mahjong tem solução?", "Tem. Cada tabuleiro é criado jogando uma partida inteira de trás para frente, então sempre existe um jeito de limpar tudo. Embaralhar mantém isso."],
-        ["Quais peças eu posso combinar?", "Peças idênticas, como dois 5 de lótus. As quatro flores combinam entre si, e as quatro estações também."],
+        ["Quais peças eu posso combinar?", "Peças idênticas, como dois 5 de círculos. As quatro flores combinam entre si, e as quatro estações também."],
         ["Esse Mahjong é grátis?", "É. Jogue mahjong grátis no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
         ["Tem Mahjong diário?", "Tem. O tabuleiro do Diário é o mesmo para todo mundo naquele dia e tem o seu próprio ranking."],
       ],

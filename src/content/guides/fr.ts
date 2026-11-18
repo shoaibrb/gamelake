@@ -128,7 +128,7 @@ const fr: GuideSet = {
     },
     mahjong: {
       intro:
-        "Jouez au mahjong gratuit en ligne, sans téléchargement : le grand classique du Mahjong Solitaire, revisité par GameLake avec des tuiles lotus, nénuphar et carpe koï sur un lac au clair de lune. Chaque plateau est conçu pour pouvoir être entièrement vidé.",
+        "Jouez au mahjong gratuit en ligne, sans téléchargement : le grand classique du Mahjong Solitaire, dans le style Porcelaine et Pivoine de GameLake : les classiques caractères, cercles et bambous peints comme de la porcelaine bleue et blanche, dans un salon de thé paisible. Chaque plateau est conçu pour pouvoir être entièrement vidé.",
       howTo: [
         "Videz le plateau en associant des paires de tuiles identiques.",
         "Vous ne pouvez prendre qu'une tuile libre : rien ne doit la recouvrir, et son côté gauche ou son côté droit doit être dégagé.",
@@ -144,7 +144,7 @@ const fr: GuideSet = {
       ],
       faq: [
         ["Tous les plateaux de Mahjong peuvent-ils être vidés ?", "Oui. Chaque plateau est créé en jouant une partie complète à l'envers : il existe donc toujours une solution. Mélanger les tuiles n'y change rien."],
-        ["Quelles tuiles puis-je associer ?", "Des tuiles identiques, par exemple deux 5 lotus. Les quatre fleurs s'associent toutes entre elles, tout comme les quatre saisons."],
+        ["Quelles tuiles puis-je associer ?", "Des tuiles identiques, par exemple deux 5 de cercles. Les quatre fleurs s'associent toutes entre elles, tout comme les quatre saisons."],
         ["Ce jeu de Mahjong est-il gratuit ?", "Oui. Jouez au mahjong gratuit dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
         ["Existe-t-il un mahjong du jour ?", "Oui. Le plateau Quotidien est le même pour tout le monde ce jour-là et possède son propre classement."],
       ],

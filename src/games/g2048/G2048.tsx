@@ -16,6 +16,10 @@ import { canMove, maxTile, move, settle, start, type Dir, type State } from "./e
 import { g2048Strings } from "./strings";
 import { teach, type Lesson2048 } from "./teach";
 import s from "./g2048.module.css";
+import { addFontCss } from "../shared/fontLink";
+
+/** The terrazzo tiles' numbers (Space Grotesk, self-hosted). */
+const FONTS = "/fonts/terrazzo.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
@@ -196,6 +200,7 @@ export function G2048({ locale }: { locale: Locale }) {
   }, [counting, race, view?.status, say, o.go]);
 
   useEffect(() => {
+    addFontCss(FONTS);
     const p = loadProfile();
     setProfile(p);
     setDailyDone(!!store(`gl-2048-daily-${todayKey()}`));

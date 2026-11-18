@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Nel disegno, la carpa 3 al centro della fila in alto è bloccata due volte: ha una tessera sopra e ha entrambi i lati coperti. Le tessere accanto, come la ninfea 2, sono bloccate solo dalle vicine: togli il loto 1 all'estremità della fila e la ninfea 2 diventa libera.",
+          text: "Nel disegno, il 3 di bambù al centro della fila in alto è bloccato due volte: ha una tessera sopra e ha entrambi i lati coperti. Le tessere accanto, come il 2 di cerchi, sono bloccate solo dalle vicine: togli l'1 di caratteri all'estremità della fila e il 2 di cerchi diventa libero.",
         },
         {
           type: "tip",
@@ -104,9 +104,9 @@ const article: TranslatedArticle = {
             ],
             dim: false,
           },
-          alt: "Tutti i tipi di tessere del mahjong di GameLake: loto da 1 a 9, ninfea da 1 a 9, carpa da 1 a 9, quattro venti, tre gemme (bacca rossa, foglia verde, perla bianca), quattro fiori e quattro stagioni.",
+          alt: "Tutti i tipi di tessere del mahjong di GameLake: caratteri da 1 a 9, cerchi da 1 a 9, bambù da 1 a 9, quattro venti, tre draghi (rosso, verde, bianco), quattro fiori e quattro stagioni.",
           caption:
-            "Le tessere di GameLake: tre semi da nove (loto, ninfea, carpa), quattro venti, tre gemme, quattro fiori e quattro stagioni.",
+            "Le tessere di GameLake, dipinte come porcellana bianca e blu: tre semi da nove (caratteri, cerchi, bambù), quattro venti, tre draghi, quattro fiori e quattro stagioni.",
         },
         {
           type: "table",
@@ -115,7 +115,7 @@ const article: TranslatedArticle = {
             [
               "Semi",
               "Cerchi, bambù, caratteri, 1–9",
-              "Loto, ninfea, carpa, 1–9",
+              "Caratteri, cerchi, bambù, 1–9, con un numerino nell'angolo",
               "Stesso seme e stesso numero",
             ],
             [
@@ -124,7 +124,7 @@ const article: TranslatedArticle = {
               "I quattro venti",
               "Stesso vento",
             ],
-            ["Draghi", "Rosso, verde, bianco", "Tre gemme", "Stessa gemma"],
+            ["Draghi", "Rosso, verde, bianco", "中 rosso, 發 verde, cornice bianca", "Stesso drago"],
             ["Fiori", "Quattro fiori", "Quattro fiori", "Un fiore qualsiasi"],
             [
               "Stagioni",

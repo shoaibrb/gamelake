@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
           },
           alt: "Una fila larga de siete fichas con una flor encima de su primera ficha, una flor en su extremo derecho y una fila corta debajo que empieza con una tercera flor. La flor de encima y la del extremo de la fila larga están rodeadas en verde; la flor de la fila corta, en naranja.",
           caption:
-            "Hay tres flores libres. La pareja verde libera dos fichas (el loto 1 bajo la flor de encima y el koi 5 del extremo de la fila). La naranja no libera nada, así que guárdala para la cuarta flor.",
+            "Hay tres flores libres. La pareja verde libera dos fichas (el 1 de caracteres bajo la flor de encima y el 5 de bambú del extremo de la fila). La naranja no libera nada, así que guárdala para la cuarta flor.",
         },
         {
           type: "h3",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
                 ],
                 warn: ["0,0,0", "2,1,0"],
               },
-              alt: "Seis fichas en dos filas con un koi 5 encima de otro koi 5 a la derecha de la fila de arriba. Otros dos koi 5 libres, en el extremo izquierdo de la fila de arriba y en el extremo derecho de la fila de abajo, están rodeados en naranja.",
+              alt: "Seis fichas en dos filas con un 5 de bambú encima de otro 5 de bambú a la derecha de la fila de arriba. Otros dos 5 de bambú libres, en el extremo izquierdo de la fila de arriba y en el extremo derecho de la fila de abajo, están rodeados en naranja.",
               caption:
-                "Trampa: si emparejas estas dos, el koi 5 de arriba se queda encima de su única gemela.",
+                "Trampa: si emparejas estas dos, el 5 de bambú de arriba se queda encima de su única gemela.",
             },
             {
               diagram: {
@@ -97,9 +97,9 @@ const article: TranslatedArticle = {
                 ],
                 pick: ["2,0,1", "0,0,0"],
               },
-              alt: "Las mismas fichas con el koi 5 de encima de la pila y el koi 5 del extremo izquierdo de la fila de arriba rodeados en verde.",
+              alt: "Las mismas fichas con el 5 de bambú de encima de la pila y el 5 de bambú del extremo izquierdo de la fila de arriba rodeados en verde.",
               caption:
-                "Bien: quita ahora el koi 5 de arriba. El de debajo queda libre para la última gemela.",
+                "Bien: quita ahora el 5 de bambú de arriba. El de debajo queda libre para la última gemela.",
             },
           ],
         },
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En Difícil, cada ficha tiene exactamente cuatro copias. En cuanto hayan salido dos lotos 7, los otros dos son una pareja segura cuando estén libres los dos, y puedes quitarlos en cualquier momento. Lo mismo vale para cualquier tipo en el que todas las fichas que quedan estén libres: emparejarlas nunca puede hacer daño. En Fácil y Medio solo se usa parte del juego, así que un tipo puede tener solo dos fichas.",
+          text: "En Difícil, cada ficha tiene exactamente cuatro copias. En cuanto hayan salido dos 7 de caracteres, los otros dos son una pareja segura cuando estén libres los dos, y puedes quitarlos en cualquier momento. Lo mismo vale para cualquier tipo en el que todas las fichas que quedan estén libres: emparejarlas nunca puede hacer daño. En Fácil y Medio solo se usa parte del juego, así que un tipo puede tener solo dos fichas.",
         },
         {
           type: "h3",

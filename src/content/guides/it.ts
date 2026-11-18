@@ -127,7 +127,7 @@ const it: GuideSet = {
     },
     mahjong: {
       intro:
-        "Mahjong Solitario gratis, il puzzle in cui si abbinano le tessere, con un tocco GameLake: tessere di loto, ninfee e carpe koi su un lago al chiaro di luna. Ogni schema è costruito in modo da poter essere sempre completato.",
+        "Mahjong Solitario gratis, il puzzle in cui si abbinano le tessere, nello stile Porcellana e Peonia di GameLake: i classici caratteri, cerchi e bambù dipinti come porcellana bianca e blu, in una tranquilla casa da tè. Ogni schema è costruito in modo da poter essere sempre completato.",
       howTo: [
         "Svuota la tavola abbinando coppie di tessere identiche.",
         "Puoi scegliere solo una tessera libera: senza nulla sopra e con il lato sinistro o destro scoperto.",
@@ -143,7 +143,7 @@ const it: GuideSet = {
       ],
       faq: [
         ["Ogni schema di Mahjong si può completare?", "Sì. Ogni schema nasce da una partita completa giocata al contrario, quindi esiste sempre un modo per risolverlo. Anche Mescola mantiene questa garanzia."],
-        ["Quali tessere posso abbinare?", "Quelle identiche, per esempio due loti con il 5. I quattro fiori si abbinano tutti tra loro, e così le quattro stagioni."],
+        ["Quali tessere posso abbinare?", "Quelle identiche, per esempio due 5 di cerchi. I quattro fiori si abbinano tutti tra loro, e così le quattro stagioni."],
         ["Questo Mahjong è gratis?", "Sì. Gioca gratis nel browser, da telefono, tablet o computer, senza scaricare nulla e senza account."],
         ["Esiste un Mahjong giornaliero?", "Sì. Lo schema dell'enigma del giorno è uguale per tutti i giocatori di quel giorno e ha la sua classifica."],
       ],

@@ -73,7 +73,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "In the picture, the koi 3 in the middle of the top row is blocked twice: a tile lies on it and both its sides are covered. The tiles beside it, like the lily pad 2, are blocked only by their neighbours: take the lotus 1 at the end of the row and the lily pad 2 becomes free.",
+          text: "In the picture, the 3 of bamboo in the middle of the top row is blocked twice: a tile lies on it and both its sides are covered. The tiles beside it, like the 2 of circles, are blocked only by their neighbours: take the 1 of characters at the end of the row and the 2 of circles becomes free.",
         },
         {
           type: "tip",
@@ -103,9 +103,9 @@ const article: Article = {
             ],
             dim: false,
           },
-          alt: "Every kind of GameLake mahjong tile: lotus 1 to 9, lily pad 1 to 9, koi 1 to 9, four winds, three gems (red berry, green leaf, white pearl), four flowers and four seasons.",
+          alt: "Every kind of GameLake mahjong tile: characters 1 to 9, circles 1 to 9, bamboo 1 to 9, four winds, three dragons (red, green, white), four flowers and four seasons.",
           caption:
-            "GameLake's tiles: three suits of nine (lotus, lily pad, koi), four winds, three gems, four flowers and four seasons.",
+            "GameLake's tiles, painted like blue-and-white porcelain: three suits of nine (characters, circles, bamboo), four winds, three dragons, four flowers and four seasons. Every numbered tile also shows a small 1–9 in its corner.",
         },
         {
           type: "table",
@@ -114,7 +114,7 @@ const article: Article = {
             [
               "Suits",
               "Dots, bamboo, characters, 1–9",
-              "Lotus, lily pad, koi, 1–9",
+              "Characters, circles, bamboo, 1–9, with a small number in the corner",
               "Same suit and number",
             ],
             [
@@ -123,7 +123,7 @@ const article: Article = {
               "The four winds",
               "Same wind",
             ],
-            ["Dragons", "Red, green, white", "Three gems", "Same gem"],
+            ["Dragons", "Red, green, white", "Red 中, green 發, white frame", "Same dragon"],
             ["Flowers", "Four flowers", "Four flowers", "Any flower"],
             ["Seasons", "Four seasons", "Four seasons", "Any season"],
           ],

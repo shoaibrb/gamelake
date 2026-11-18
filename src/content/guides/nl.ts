@@ -127,7 +127,7 @@ const nl: GuideSet = {
     },
     mahjong: {
       intro:
-        "Gratis Mahjong Solitaire, de puzzel waarin je gelijke stenen koppelt, met een eigen GameLake-twist: stenen met lotussen, waterleliebladeren en koi op een maanverlicht meer. Elk bord is zo gemaakt dat je het kunt uitspelen.",
+        "Gratis Mahjong Solitaire, de puzzel waarin je gelijke stenen koppelt, in GameLake's Porselein & Pioen-stijl: de klassieke tekens, cirkels en bamboes beschilderd als blauw-wit porselein, in een rustig theehuis. Elk bord is zo gemaakt dat je het kunt uitspelen.",
       howTo: [
         "Maak het bord leeg door paren van gelijke stenen te koppelen.",
         "Je kunt alleen een vrije steen kiezen: een steen waar niets bovenop ligt en waarvan de linker- of rechterkant open is.",
@@ -143,7 +143,7 @@ const nl: GuideSet = {
       ],
       faq: [
         ["Kun je elk Mahjong-bord uitspelen?", "Ja. Elk bord wordt gemaakt door een volledig spel achterstevoren te spelen, dus er is altijd een manier om het leeg te maken. Husselen verandert daar niets aan."],
-        ["Welke stenen kan ik koppelen?", "Gelijke stenen, zoals twee lotussen met een 5. De vier bloemen passen allemaal bij elkaar, en de vier seizoenen ook."],
+        ["Welke stenen kan ik koppelen?", "Gelijke stenen, zoals twee cirkels-5. De vier bloemen passen allemaal bij elkaar, en de vier seizoenen ook."],
         ["Is dit Mahjong-spel gratis?", "Ja. Speel gratis in je browser op je telefoon, tablet of computer, zonder download en zonder account."],
         ["Is er een dagelijkse Mahjong?", "Ja. Het Dagelijkse bord is die dag voor elke speler hetzelfde en heeft een eigen ranglijst."],
       ],

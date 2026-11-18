@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
           },
           alt: "İlk taşının üstünde bir çiçek taşı, sağ ucunda bir çiçek olan yedi taşlık uzun bir sıra ve altında üçüncü bir çiçekle başlayan kısa bir sıra. Üstteki çiçek ve uzun sıranın ucundaki çiçek açık yeşil, kısa sıradaki çiçek turuncu halkalı.",
           caption:
-            "Üç çiçek serbest. Açık yeşil çift iki taşı serbest bırakır (üstteki çiçeğin altındaki nilüfer çiçeği 1 ve sıranın ucundaki koi 5). Turuncu olan hiçbir şey açmaz; onu dördüncü çiçeğe sakla.",
+            "Üç çiçek serbest. Açık yeşil çift iki taşı serbest bırakır (üstteki çiçeğin altındaki karakter 1 ve sıranın ucundaki bambu 5). Turuncu olan hiçbir şey açmaz; onu dördüncü çiçeğe sakla.",
         },
         {
           type: "h3",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
                 ],
                 warn: ["0,0,0", "2,1,0"],
               },
-              alt: "İki sıra halinde altı taş; üst sıranın sağında bir koi 5 başka bir koi 5'in üstünde yatıyor. Üst sıranın sol ucundaki ve alt sıranın sağ ucundaki diğer iki serbest koi 5 turuncu halkalı.",
+              alt: "İki sıra halinde altı taş; üst sıranın sağında bir bambu 5 başka bir bambu 5'in üstünde yatıyor. Üst sıranın sol ucundaki ve alt sıranın sağ ucundaki diğer iki serbest bambu 5 turuncu halkalı.",
               caption:
-                "Tuzak: bu ikisini eşleştir, üstteki koi 5 tek ikizinin üstünde oturup kalır.",
+                "Tuzak: bu ikisini eşleştir, üstteki bambu 5 tek ikizinin üstünde oturup kalır.",
             },
             {
               diagram: {
@@ -97,9 +97,9 @@ const article: TranslatedArticle = {
                 ],
                 pick: ["2,0,1", "0,0,0"],
               },
-              alt: "Aynı taşlar; yığının tepesindeki koi 5 ve üst sıranın sol ucundaki koi 5 açık yeşil halkalı.",
+              alt: "Aynı taşlar; yığının tepesindeki bambu 5 ve üst sıranın sol ucundaki bambu 5 açık yeşil halkalı.",
               caption:
-                "Doğrusu: üstteki koi 5'i şimdi al. Altındaki, son ikiz için serbest kalır.",
+                "Doğrusu: üstteki bambu 5'i şimdi al. Altındaki, son ikiz için serbest kalır.",
             },
           ],
         },
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Zor'da her taşın tam dört kopyası vardır. İki nilüfer çiçeği 7 gittiğinde, diğer ikisi ikisi de serbest olduğu her an garanti bir çifttir ve onları istediğin zaman alabilirsin. Kalan her taşı serbest olan herhangi bir tür için de aynısı geçerlidir: onları eşleştirmek asla zarar vermez. Kolay ve Orta'da setin yalnızca bir kısmı kullanılır, bu yüzden bir türün yalnızca iki taşı olabilir.",
+          text: "Zor'da her taşın tam dört kopyası vardır. İki karakter 7 gittiğinde, diğer ikisi ikisi de serbest olduğu her an garanti bir çifttir ve onları istediğin zaman alabilirsin. Kalan her taşı serbest olan herhangi bir tür için de aynısı geçerlidir: onları eşleştirmek asla zarar vermez. Kolay ve Orta'da setin yalnızca bir kısmı kullanılır, bu yüzden bir türün yalnızca iki taşı olabilir.",
         },
         {
           type: "h3",

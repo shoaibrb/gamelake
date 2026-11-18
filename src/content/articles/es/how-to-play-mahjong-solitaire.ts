@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En el dibujo, el koi 3 del centro de la fila de arriba está bloqueado dos veces: tiene una ficha encima y sus dos lados están tapados. Las fichas de su lado, como el nenúfar 2, solo están bloqueadas por sus vecinas: quita el loto 1 del extremo de la fila y el nenúfar 2 queda libre.",
+          text: "En el dibujo, el 3 de bambú del centro de la fila de arriba está bloqueado dos veces: tiene una ficha encima y sus dos lados están tapados. Las fichas de su lado, como el 2 de círculos, solo están bloqueadas por sus vecinas: quita el 1 de caracteres del extremo de la fila y el 2 de círculos queda libre.",
         },
         {
           type: "tip",
@@ -104,9 +104,9 @@ const article: TranslatedArticle = {
             ],
             dim: false,
           },
-          alt: "Todos los tipos de fichas de mahjong de GameLake: loto del 1 al 9, nenúfar del 1 al 9, koi del 1 al 9, cuatro vientos, tres gemas (baya roja, hoja verde y perla blanca), cuatro flores y cuatro estaciones.",
+          alt: "Todos los tipos de fichas de mahjong de GameLake: caracteres del 1 al 9, círculos del 1 al 9, bambú del 1 al 9, cuatro vientos, tres dragones (rojo, verde y blanco), cuatro flores y cuatro estaciones.",
           caption:
-            "Las fichas de GameLake: tres palos de nueve (loto, nenúfar y koi), cuatro vientos, tres gemas, cuatro flores y cuatro estaciones.",
+            "Las fichas de GameLake, pintadas como porcelana azul y blanca: tres palos de nueve (caracteres, círculos y bambú), cuatro vientos, tres dragones, cuatro flores y cuatro estaciones.",
         },
         {
           type: "table",
@@ -115,7 +115,7 @@ const article: TranslatedArticle = {
             [
               "Palos",
               "Círculos, bambúes y caracteres, del 1 al 9",
-              "Loto, nenúfar y koi, del 1 al 9",
+              "Caracteres, círculos y bambú, del 1 al 9, con un número pequeño en la esquina",
               "Mismo palo y número",
             ],
             [
@@ -124,7 +124,7 @@ const article: TranslatedArticle = {
               "Los cuatro vientos",
               "El mismo viento",
             ],
-            ["Dragones", "Rojo, verde y blanco", "Tres gemas", "La misma gema"],
+            ["Dragones", "Rojo, verde y blanco", "中 rojo, 發 verde, marco blanco", "El mismo dragón"],
             ["Flores", "Cuatro flores", "Cuatro flores", "Cualquier flor"],
             ["Estaciones", "Cuatro estaciones", "Cuatro estaciones", "Cualquier estación"],
           ],

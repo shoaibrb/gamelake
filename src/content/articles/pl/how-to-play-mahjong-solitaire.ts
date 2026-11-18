@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Na obrazku karp 3 ze środka górnego rzędu jest zablokowany podwójnie: leży na nim kostka, a obie jego strony są zasłonięte. Kostki obok niego, jak lilia wodna 2, blokują tylko sąsiedzi: zabierz lotos 1 z końca rzędu, a lilia wodna 2 stanie się wolna.",
+          text: "Na obrazku bambus 3 ze środka górnego rzędu jest zablokowany podwójnie: leży na nim kostka, a obie jego strony są zasłonięte. Kostki obok niego, jak koło 2, blokują tylko sąsiedzi: zabierz znak 1 z końca rzędu, a koło 2 stanie się wolne.",
         },
         {
           type: "tip",
@@ -104,9 +104,9 @@ const article: TranslatedArticle = {
             ],
             dim: false,
           },
-          alt: "Wszystkie rodzaje kostek mahjonga w GameLake: lotos od 1 do 9, lilia wodna od 1 do 9, karp od 1 do 9, cztery wiatry, trzy klejnoty (czerwona jagoda, zielony listek, biała perła), cztery kwiaty i cztery pory roku.",
+          alt: "Wszystkie rodzaje kostek mahjonga w GameLake: znaki od 1 do 9, koła od 1 do 9, bambusy od 1 do 9, cztery wiatry, trzy smoki (czerwony, zielony, biały), cztery kwiaty i cztery pory roku.",
           caption:
-            "Kostki w GameLake: trzy kolory po dziewięć kostek (lotos, lilia wodna, karp), cztery wiatry, trzy klejnoty, cztery kwiaty i cztery pory roku.",
+            "Kostki w GameLake, malowane jak biało-niebieska porcelana: trzy kolory po dziewięć kostek (znaki, koła, bambusy), cztery wiatry, trzy smoki, cztery kwiaty i cztery pory roku.",
         },
         {
           type: "table",
@@ -115,7 +115,7 @@ const article: TranslatedArticle = {
             [
               "Kolory",
               "Kółka, bambusy, znaki, 1–9",
-              "Lotos, lilia wodna, karp, 1–9",
+              "Znaki, koła, bambusy, 1–9, z małą liczbą w rogu",
               "Ten sam kolor i liczba",
             ],
             [
@@ -127,8 +127,8 @@ const article: TranslatedArticle = {
             [
               "Smoki",
               "Czerwony, zielony, biały",
-              "Trzy klejnoty",
-              "Ten sam klejnot",
+              "Czerwony 中, zielony 發, biała ramka",
+              "Ten sam smok",
             ],
             ["Kwiaty", "Cztery kwiaty", "Cztery kwiaty", "Dowolny kwiat"],
             [

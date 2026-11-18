@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
           },
           alt: "Una fila lunga di sette tessere con un fiore sopra la prima tessera, un fiore all'estremità destra e una fila corta sotto che inizia con un terzo fiore. Il fiore in cima e quello in fondo alla fila lunga sono cerchiati di verde lime; il fiore della fila corta è cerchiato di arancione.",
           caption:
-            "Tre fiori sono liberi. La coppia lime libera due tessere (il loto 1 sotto il fiore in cima e la carpa 5 all'estremità della fila). Quella arancione non libera nulla, quindi tienila per il quarto fiore.",
+            "Tre fiori sono liberi. La coppia lime libera due tessere (l'1 di caratteri sotto il fiore in cima e il 5 di bambù all'estremità della fila). Quella arancione non libera nulla, quindi tienila per il quarto fiore.",
         },
         {
           type: "h3",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
                 ],
                 warn: ["0,0,0", "2,1,0"],
               },
-              alt: "Sei tessere su due file, con una carpa 5 sopra un'altra carpa 5 a destra nella fila alta. Altre due carpe 5 libere, all'estremità sinistra della fila alta e all'estremità destra della fila bassa, sono cerchiate di arancione.",
+              alt: "Sei tessere su due file, con un 5 di bambù sopra un altro 5 di bambù a destra nella fila alta. Altri due 5 di bambù liberi, all'estremità sinistra della fila alta e all'estremità destra della fila bassa, sono cerchiate di arancione.",
               caption:
-                "Trappola: se abbini queste due, la carpa 5 in cima resta sopra la sua unica gemella.",
+                "Trappola: se abbini queste due, il 5 di bambù in cima resta sopra la sua unica gemella.",
             },
             {
               diagram: {
@@ -97,9 +97,9 @@ const article: TranslatedArticle = {
                 ],
                 pick: ["2,0,1", "0,0,0"],
               },
-              alt: "Le stesse tessere con la carpa 5 in cima alla pila e la carpa 5 all'estremità sinistra della fila alta cerchiate di verde lime.",
+              alt: "Le stesse tessere con il 5 di bambù in cima alla pila e il 5 di bambù all'estremità sinistra della fila alta cerchiate di verde lime.",
               caption:
-                "Giusto: togli subito la carpa 5 in cima. Quella sotto si libera per l'ultima gemella.",
+                "Giusto: togli subito il 5 di bambù in cima. Quello sotto si libera per l'ultima gemella.",
             },
           ],
         },
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "In Difficile ogni tessera ha esattamente quattro copie. Quando due loti 7 sono usciti, gli altri due sono una coppia garantita ogni volta che sono liberi entrambi, e puoi toglierli quando vuoi. Lo stesso vale per ogni tipo le cui tessere rimaste sono tutte libere: abbinarle non può mai fare danno. In Facile e Medio si usa solo una parte del set, quindi un tipo può avere anche solo due tessere.",
+          text: "In Difficile ogni tessera ha esattamente quattro copie. Quando due 7 di caratteri sono usciti, gli altri due sono una coppia garantita ogni volta che sono liberi entrambi, e puoi toglierli quando vuoi. Lo stesso vale per ogni tipo le cui tessere rimaste sono tutte libere: abbinarle non può mai fare danno. In Facile e Medio si usa solo una parte del set, quindi un tipo può avere anche solo due tessere.",
         },
         {
           type: "h3",

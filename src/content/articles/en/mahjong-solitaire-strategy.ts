@@ -53,7 +53,7 @@ const article: Article = {
           },
           alt: "A long row of seven tiles with a flower tile on top of its first tile, a flower at its right end, and a short row below starting with a third flower. The top flower and the flower at the end of the long row are ringed in lime; the flower in the short row is ringed in orange.",
           caption:
-            "Three flowers are free. The lime pair frees two tiles (the lotus 1 under the top flower and the koi 5 at the end of the row). The orange one frees nothing, so keep it for the fourth flower.",
+            "Three flowers are free. The lime pair frees two tiles (the 1 of characters under the top flower and the 5 of bamboo at the end of the row). The orange one frees nothing, so keep it for the fourth flower.",
         },
         {
           type: "h3",
@@ -83,9 +83,9 @@ const article: Article = {
                 ],
                 warn: ["0,0,0", "2,1,0"],
               },
-              alt: "Six tiles in two rows with a koi 5 lying on top of another koi 5 at the right of the top row. Two other free koi 5 tiles, at the left end of the top row and the right end of the bottom row, are ringed in orange.",
+              alt: "Six tiles in two rows with a 5 of bamboo lying on top of another 5 of bamboo at the right of the top row. Two other free 5 of bamboo tiles, at the left end of the top row and the right end of the bottom row, are ringed in orange.",
               caption:
-                "Trap: pair these two, and the top koi 5 is left sitting on its only twin.",
+                "Trap: pair these two, and the top 5 of bamboo is left sitting on its only twin.",
             },
             {
               diagram: {
@@ -96,9 +96,9 @@ const article: Article = {
                 ],
                 pick: ["2,0,1", "0,0,0"],
               },
-              alt: "The same tiles with the koi 5 on top of the stack and the koi 5 at the left end of the top row ringed in lime.",
+              alt: "The same tiles with the 5 of bamboo on top of the stack and the 5 of bamboo at the left end of the top row ringed in lime.",
               caption:
-                "Right: take the top koi 5 now. The one under it becomes free for the last twin.",
+                "Right: take the top 5 of bamboo now. The one under it becomes free for the last twin.",
             },
           ],
         },
@@ -108,7 +108,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "On Hard, every tile has exactly four copies. Once two lotus 7s are gone, the other two are a guaranteed pair whenever both are free, and you can take them at any time. The same goes for any kind where every remaining tile is free: matching those can never hurt. On Easy and Medium only part of the set is used, so a kind can have just two tiles.",
+          text: "On Hard, every tile has exactly four copies. Once two 7 of characters are gone, the other two are a guaranteed pair whenever both are free, and you can take them at any time. The same goes for any kind where every remaining tile is free: matching those can never hurt. On Easy and Medium only part of the set is used, so a kind can have just two tiles.",
         },
         {
           type: "h3",

@@ -128,7 +128,7 @@ const es: GuideSet = {
     },
     mahjong: {
       intro:
-        "Juega al mahjong gratis online, sin descargas: el clásico Mahjong Solitario de emparejar fichas con un toque GameLake, con fichas de loto, nenúfar y koi sobre un lago a la luz de la luna. Todos los tableros están pensados para que se puedan despejar.",
+        "Juega al mahjong gratis online, sin descargas: el clásico Mahjong Solitario de emparejar fichas con el estilo Porcelana y Peonía de GameLake: los clásicos caracteres, círculos y bambúes pintados como porcelana azul y blanca, en una tranquila casa de té. Todos los tableros están pensados para que se puedan despejar.",
       howTo: [
         "Despeja el tablero emparejando fichas idénticas de dos en dos.",
         "Solo puedes elegir fichas libres: las que no tienen nada encima y tienen libre el lado izquierdo o el derecho.",
@@ -144,7 +144,7 @@ const es: GuideSet = {
       ],
       faq: [
         ["¿Se pueden despejar todos los tableros de Mahjong?", "Sí. Cada tablero se crea jugando una partida completa al revés, así que siempre hay una forma de despejarlo. Al mezclar, eso se sigue cumpliendo."],
-        ["¿Qué fichas puedo emparejar?", "Fichas idénticas, como dos 5 de loto. Las cuatro flores emparejan entre sí, y las cuatro estaciones también."],
+        ["¿Qué fichas puedo emparejar?", "Fichas idénticas, como dos 5 de círculos. Las cuatro flores emparejan entre sí, y las cuatro estaciones también."],
         ["¿Este Mahjong es gratis?", "Sí. Juega al mahjong gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin crear una cuenta."],
         ["¿Hay un Mahjong diario?", "Sí. El tablero Diario es el mismo para todos ese día y tiene su propia clasificación."],
       ],

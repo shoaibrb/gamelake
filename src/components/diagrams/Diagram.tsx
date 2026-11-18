@@ -3148,7 +3148,8 @@ function Mahjong({ d, alt }: { d: MahjongDiagram; alt: string }) {
       viewBox={`0 0 ${w} ${h}`}
       maxWidth={Math.min(520, Math.round(w * 1.25))}
     >
-      <rect width={w} height={h} rx={16} fill={C.water} />
+      {/* the game's Porcelain & Peony look: a blush tea-house wall, ivory tiles with bone-white sides */}
+      <rect width={w} height={h} rx={16} fill="#efe2db" />
       {order.map((i) => {
         const s = slots[i];
         const x = px(s);
@@ -3162,7 +3163,7 @@ function Mahjong({ d, alt }: { d: MahjongDiagram; alt: string }) {
               width={MJ_W - 2}
               height={MJ_H - 2}
               rx={5}
-              fill="#1f6e5a"
+              fill="#b9a68a"
             />
             <rect
               x={x + 4}
@@ -3170,7 +3171,7 @@ function Mahjong({ d, alt }: { d: MahjongDiagram; alt: string }) {
               width={MJ_W - 2}
               height={MJ_H - 2}
               rx={5}
-              fill="#2f9c7f"
+              fill="#d9cab2"
             />
             <rect
               x={x + 2}
@@ -3178,7 +3179,7 @@ function Mahjong({ d, alt }: { d: MahjongDiagram; alt: string }) {
               width={MJ_W - 2}
               height={MJ_H - 2}
               rx={5}
-              fill="#d8c69c"
+              fill="#ece2d1"
             />
             <rect
               x={x}
@@ -3186,8 +3187,8 @@ function Mahjong({ d, alt }: { d: MahjongDiagram; alt: string }) {
               width={MJ_W - 2}
               height={MJ_H - 2}
               rx={5}
-              fill="#f8f0da"
-              stroke="rgba(181,160,115,0.6)"
+              fill="#fffdf8"
+              stroke="rgba(47,79,143,0.25)"
               strokeWidth={1}
             />
             <svg x={x + 2} y={y + 2} width={MJ_W - 6} height={MJ_H - 6}>
@@ -3200,7 +3201,19 @@ function Mahjong({ d, alt }: { d: MahjongDiagram; alt: string }) {
                 width={MJ_W - 2}
                 height={MJ_H - 2}
                 rx={5}
-                fill="rgba(6,21,30,0.42)"
+                fill="rgba(59,42,51,0.34)"
+              />
+            )}
+            {r && (
+              <rect
+                x={x - 1.5}
+                y={y - 1.5}
+                width={MJ_W + 1}
+                height={MJ_H + 1}
+                rx={6}
+                fill="none"
+                stroke="#3b2a33"
+                strokeWidth={5.5}
               />
             )}
             {r && (

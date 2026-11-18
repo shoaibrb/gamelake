@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Resimde üst sıranın ortasındaki koi 3 iki kez engellenmiş: üstünde bir taş yatıyor ve iki yanı da kapalı. Yanındaki taşlar, örneğin nilüfer yaprağı 2, yalnızca komşuları tarafından engelleniyor: sıranın ucundaki nilüfer çiçeği 1'i al, nilüfer yaprağı 2 serbest kalır.",
+          text: "Resimde üst sıranın ortasındaki bambu 3 iki kez engellenmiş: üstünde bir taş yatıyor ve iki yanı da kapalı. Yanındaki taşlar, örneğin daire 2, yalnızca komşuları tarafından engelleniyor: sıranın ucundaki karakter 1'i al, daire 2 serbest kalır.",
         },
         {
           type: "tip",
@@ -104,9 +104,9 @@ const article: TranslatedArticle = {
             ],
             dim: false,
           },
-          alt: "GameLake'in her tür mahjong taşı: nilüfer çiçeği 1'den 9'a, nilüfer yaprağı 1'den 9'a, koi 1'den 9'a, dört rüzgâr, üç mücevher (kırmızı dut, yeşil yaprak, beyaz inci), dört çiçek ve dört mevsim.",
+          alt: "GameLake'in her tür mahjong taşı: karakter 1'den 9'a, daire 1'den 9'a, bambu 1'den 9'a, dört rüzgâr, üç ejderha (kırmızı, yeşil, beyaz), dört çiçek ve dört mevsim.",
           caption:
-            "GameLake'in taşları: dokuzar taşlık üç takım (nilüfer çiçeği, nilüfer yaprağı, koi), dört rüzgâr, üç mücevher, dört çiçek ve dört mevsim.",
+            "GameLake'in mavi beyaz porselen gibi boyanmış taşları: dokuzar taşlık üç takım (karakter, daire, bambu), dört rüzgâr, üç ejderha, dört çiçek ve dört mevsim.",
         },
         {
           type: "table",
@@ -115,7 +115,7 @@ const article: TranslatedArticle = {
             [
               "Takımlar",
               "Daireler, bambular, karakterler, 1–9",
-              "Nilüfer çiçeği, nilüfer yaprağı, koi, 1–9",
+              "Karakter, daire, bambu, 1–9, köşede küçük bir sayıyla",
               "Aynı takım ve sayı",
             ],
             [
@@ -124,7 +124,7 @@ const article: TranslatedArticle = {
               "Dört rüzgâr",
               "Aynı rüzgâr",
             ],
-            ["Ejderhalar", "Kırmızı, yeşil, beyaz", "Üç mücevher", "Aynı mücevher"],
+            ["Ejderhalar", "Kırmızı, yeşil, beyaz", "Kırmızı 中, yeşil 發, beyaz çerçeve", "Aynı ejderha"],
             ["Çiçekler", "Dört çiçek", "Dört çiçek", "Herhangi bir çiçek"],
             ["Mevsimler", "Dört mevsim", "Dört mevsim", "Herhangi bir mevsim"],
           ],

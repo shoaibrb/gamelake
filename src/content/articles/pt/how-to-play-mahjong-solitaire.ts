@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Na imagem, o koi 3 no meio da fileira de cima está bloqueado duas vezes: há uma peça em cima dele e os dois lados estão cobertos. As peças ao lado dele, como a vitória-régia 2, estão bloqueadas só pelas vizinhas: tire o lótus 1 da ponta da fileira e a vitória-régia 2 fica livre.",
+          text: "Na imagem, o 3 de bambu no meio da fileira de cima está bloqueado duas vezes: há uma peça em cima dele e os dois lados estão cobertos. As peças ao lado dele, como o 2 de círculos, estão bloqueadas só pelas vizinhas: tire o 1 de caracteres da ponta da fileira e o 2 de círculos fica livre.",
         },
         {
           type: "tip",
@@ -104,9 +104,9 @@ const article: TranslatedArticle = {
             ],
             dim: false,
           },
-          alt: "Todos os tipos de peça do mahjong do GameLake: lótus de 1 a 9, vitória-régia de 1 a 9, koi de 1 a 9, quatro ventos, três joias (frutinha vermelha, folha verde, pérola branca), quatro flores e quatro estações.",
+          alt: "Todos os tipos de peça do mahjong do GameLake: caracteres de 1 a 9, círculos de 1 a 9, bambu de 1 a 9, quatro ventos, três dragões (vermelho, verde, branco), quatro flores e quatro estações.",
           caption:
-            "As peças do GameLake: três naipes de nove (lótus, vitória-régia, koi), quatro ventos, três joias, quatro flores e quatro estações.",
+            "As peças do GameLake, pintadas como porcelana azul e branca: três naipes de nove (caracteres, círculos, bambu), quatro ventos, três dragões, quatro flores e quatro estações.",
         },
         {
           type: "table",
@@ -115,7 +115,7 @@ const article: TranslatedArticle = {
             [
               "Naipes",
               "Círculos, bambus, caracteres, 1–9",
-              "Lótus, vitória-régia, koi, 1–9",
+              "Caracteres, círculos, bambu, 1–9, com um número pequeno no canto",
               "Mesmo naipe e número",
             ],
             [
@@ -124,7 +124,7 @@ const article: TranslatedArticle = {
               "Os quatro ventos",
               "Mesmo vento",
             ],
-            ["Dragões", "Vermelho, verde, branco", "Três joias", "Mesma joia"],
+            ["Dragões", "Vermelho, verde, branco", "中 vermelho, 發 verde, moldura branca", "Mesmo dragão"],
             ["Flores", "Quatro flores", "Quatro flores", "Qualquer flor"],
             ["Estações", "Quatro estações", "Quatro estações", "Qualquer estação"],
           ],

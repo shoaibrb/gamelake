@@ -8,7 +8,8 @@
   position: relative;
   margin: 0 auto;
 }
-/* Cream tiles with a jade-green side, lit from the top left. */
+/* Porcelain & Peony (approved mockup, 18 Nov 2026): glazed ivory tiles with a bone-white side and a thin
+   blue rim, lit from the top left. */
 .tile {
   position: absolute;
   top: 0;
@@ -19,18 +20,14 @@
   border: 0;
   border-radius: calc(var(--tw) * 0.14);
   background:
-    radial-gradient(
-      circle at 25% 15%,
-      rgba(255, 255, 255, 0.9),
-      rgba(255, 255, 255, 0) 45%
-    ),
-    linear-gradient(160deg, #fffdf4 0%, #f1e6c9 100%);
+    radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(160deg, #fffefa 0%, #f6efe2 100%);
   box-shadow:
-    inset 0 0 0 1px rgba(181, 160, 115, 0.6),
-    calc(var(--tw) * 0.05) calc(var(--tw) * 0.05) 0 #d8c69c,
-    calc(var(--tw) * 0.1) calc(var(--tw) * 0.1) 0 #2f9c7f,
-    calc(var(--tw) * 0.13) calc(var(--tw) * 0.13) 0 #1f6e5a,
-    calc(var(--tw) * 0.15) calc(var(--tw) * 0.2) 8px rgba(2, 18, 26, 0.45);
+    inset 0 0 0 1px rgba(47, 79, 143, 0.22),
+    calc(var(--tw) * 0.05) calc(var(--tw) * 0.05) 0 #ece2d1,
+    calc(var(--tw) * 0.1) calc(var(--tw) * 0.1) 0 #d9cab2,
+    calc(var(--tw) * 0.13) calc(var(--tw) * 0.13) 0 #b9a68a,
+    calc(var(--tw) * 0.15) calc(var(--tw) * 0.2) 8px rgba(74, 47, 54, 0.28);
   cursor: pointer;
   transition:
     transform 0.16s ease,
@@ -44,37 +41,34 @@
   padding: 6% 8%;
   box-sizing: border-box;
 }
+/* picked: a peony-pink blush and glow */
 .sel {
   background:
-    radial-gradient(
-      circle at 25% 15%,
-      rgba(255, 255, 255, 0.9),
-      rgba(255, 255, 255, 0) 45%
-    ),
-    linear-gradient(160deg, #f4ffcf 0%, #d9f58a 100%);
+    radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(160deg, #fff4f7 0%, #fbdbe5 100%);
   box-shadow:
-    inset 0 0 0 2px #c8f53b,
-    0 0 0 2px #c8f53b,
-    calc(var(--tw) * 0.1) calc(var(--tw) * 0.1) 0 #2f9c7f,
-    calc(var(--tw) * 0.13) calc(var(--tw) * 0.13) 0 #1f6e5a,
-    0 0 16px rgba(200, 245, 59, 0.7);
+    inset 0 0 0 2px #e27399,
+    0 0 0 2px #e27399,
+    calc(var(--tw) * 0.1) calc(var(--tw) * 0.1) 0 #d9cab2,
+    calc(var(--tw) * 0.13) calc(var(--tw) * 0.13) 0 #b9a68a,
+    0 0 18px rgba(232, 115, 153, 0.65);
   translate: 0 -3px;
 }
-/* "Teach me": a few pulses, then a steady ring until the pair is taken. */
+/* "Teach me": a few pulses of porcelain blue, then a steady ring until the pair is taken. */
 .hint {
   box-shadow:
-    inset 0 0 0 3px #1fd1c1,
-    calc(var(--tw) * 0.05) calc(var(--tw) * 0.05) 0 #d8c69c,
-    calc(var(--tw) * 0.1) calc(var(--tw) * 0.1) 0 #2f9c7f,
-    calc(var(--tw) * 0.13) calc(var(--tw) * 0.13) 0 #1f6e5a,
-    0 0 12px rgba(31, 209, 193, 0.75);
+    inset 0 0 0 3px #2f4f8f,
+    calc(var(--tw) * 0.05) calc(var(--tw) * 0.05) 0 #ece2d1,
+    calc(var(--tw) * 0.1) calc(var(--tw) * 0.1) 0 #d9cab2,
+    calc(var(--tw) * 0.13) calc(var(--tw) * 0.13) 0 #b9a68a,
+    0 0 12px rgba(47, 79, 143, 0.55);
   animation: hint 0.8s ease-in-out 3;
 }
 @keyframes hint {
   50% {
     box-shadow:
-      0 0 0 3px #1fd1c1,
-      0 0 18px rgba(31, 209, 193, 0.9);
+      0 0 0 3px #2f4f8f,
+      0 0 18px rgba(47, 79, 143, 0.75);
   }
 }
 .blocked::after {
@@ -82,7 +76,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: rgba(6, 21, 30, 0.32);
+  background: rgba(59, 42, 51, 0.26);
 }
 .gone {
   opacity: 0;
@@ -106,6 +100,10 @@
   bottom: -2px;
   font-size: 12px;
   font-weight: 700;
+  color: #6b4a55;
+}
+/* the Christmas page keeps its dark backdrop */
+.xmas .left {
   color: rgba(238, 246, 238, 0.75);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
@@ -144,7 +142,7 @@
 }
 .xmas .tile:not(.sel):not(.hint) {
   box-shadow:
-    inset 0 0 0 1px rgba(181, 160, 115, 0.6),
+    inset 0 0 0 1px rgba(47, 79, 143, 0.22),
     calc(var(--tw) * 0.05) calc(var(--tw) * 0.05) 0 #e0c27a,
     calc(var(--tw) * 0.1) calc(var(--tw) * 0.1) 0 #c72f3e,
     calc(var(--tw) * 0.13) calc(var(--tw) * 0.13) 0 #8a1f2c,

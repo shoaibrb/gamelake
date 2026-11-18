@@ -128,7 +128,7 @@ const tr: GuideSet = {
     },
     mahjong: {
       intro:
-        "Taş eşleştirmeli klasik bulmaca Mahjong Solitaire'i GameLake yorumuyla ücretsiz oyna: ay ışığındaki bir gölde lotus, nilüfer yaprağı ve koi balığı taşları. İndirme yok; her tahta temizlenebilecek şekilde hazırlanıyor.",
+        "Taş eşleştirmeli klasik bulmaca Mahjong Solitaire'i GameLake'in Porselen ve Şakayık görünümüyle ücretsiz oyna: klasik karakter, daire ve bambu taşları, sakin bir çay evinde mavi beyaz porselen gibi boyanmış. İndirme yok; her tahta temizlenebilecek şekilde hazırlanıyor.",
       howTo: [
         "Aynı olan taşları ikişer ikişer eşleştirerek tahtayı temizle.",
         "Yalnızca serbest taşları seçebilirsin: üstünde hiçbir şey olmayan ve sol ya da sağ yanı açık olan taşlar.",
@@ -144,7 +144,7 @@ const tr: GuideSet = {
       ],
       faq: [
         ["Her Mahjong tahtası temizlenebilir mi?", "Evet. Her tahta, eksiksiz bir oyun tersten oynanarak oluşturuluyor, yani temizlemenin her zaman bir yolu var. Karıştırınca da bu değişmiyor."],
-        ["Hangi taşları eşleştirebilirim?", "Aynı taşları; örneğin iki lotus 5'i. Dört çiçek kendi aralarında eşleşir, dört mevsim de öyle."],
+        ["Hangi taşları eşleştirebilirim?", "Aynı taşları; örneğin iki daire 5'i. Dört çiçek kendi aralarında eşleşir, dört mevsim de öyle."],
         ["Bu Mahjong oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından indirmeden ve hesap açmadan ücretsiz mahjong oyna."],
         ["Günlük Mahjong var mı?", "Var. Günlük tahta o gün herkes için aynıdır ve kendine ait bir liderlik tablosu vardır."],
       ],

@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
           },
           alt: "Długi rząd siedmiu kamieni z kwiatem leżącym na jego pierwszym kamieniu, kwiatem na prawym końcu rzędu oraz krótki rząd poniżej, zaczynający się trzecim kwiatem. Kwiat na górze i kwiat na końcu długiego rzędu są otoczone limonkową obwódką, a kwiat w krótkim rzędzie pomarańczową.",
           caption:
-            "Wolne są trzy kwiaty. Limonkowa para odsłania dwa kamienie (lotos 1 pod górnym kwiatem i karp 5 na końcu rzędu). Pomarańczowy nie odsłania nic, więc zostaw go dla czwartego kwiatu.",
+            "Wolne są trzy kwiaty. Limonkowa para odsłania dwa kamienie (znak 1 pod górnym kwiatem i bambus 5 na końcu rzędu). Pomarańczowy nie odsłania nic, więc zostaw go dla czwartego kwiatu.",
         },
         {
           type: "h3",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
                 ],
                 warn: ["0,0,0", "2,1,0"],
               },
-              alt: "Sześć kamieni w dwóch rzędach, z karpiem 5 leżącym na innym karpiu 5 po prawej stronie górnego rzędu. Dwa inne wolne karpie 5, na lewym końcu górnego rzędu i na prawym końcu dolnego rzędu, są otoczone pomarańczową obwódką.",
+              alt: "Sześć kamieni w dwóch rzędach, z bambusem 5 leżącym na innym bambusie 5 po prawej stronie górnego rzędu. Dwa inne wolne bambusy 5, na lewym końcu górnego rzędu i na prawym końcu dolnego rzędu, są otoczone pomarańczową obwódką.",
               caption:
-                "Pułapka: połącz te dwa, a górny karp 5 zostanie na swoim jedynym bliźniaku.",
+                "Pułapka: połącz te dwa, a górny bambus 5 zostanie na swoim jedynym bliźniaku.",
             },
             {
               diagram: {
@@ -97,9 +97,9 @@ const article: TranslatedArticle = {
                 ],
                 pick: ["2,0,1", "0,0,0"],
               },
-              alt: "Te same kamienie, z karpiem 5 na szczycie stosu i karpiem 5 na lewym końcu górnego rzędu otoczonymi limonkową obwódką.",
+              alt: "Te same kamienie, z bambusem 5 na szczycie stosu i bambusem 5 na lewym końcu górnego rzędu otoczonymi limonkową obwódką.",
               caption:
-                "Dobrze: zabierz górnego karpia 5 od razu. Ten pod nim odsłoni się dla ostatniego bliźniaka.",
+                "Dobrze: zabierz górnego bambusa 5 od razu. Ten pod nim odsłoni się dla ostatniego bliźniaka.",
             },
           ],
         },
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Na poziomie Trudny każdy kamień ma dokładnie cztery egzemplarze. Gdy znikną dwa lotosy 7, pozostałe dwa to pewna para, gdy tylko oba są wolne, i możesz je zabrać w dowolnym momencie. To samo dotyczy każdego rodzaju, w którym wszystkie pozostałe kamienie są wolne: łączenie ich nigdy nie zaszkodzi. Na poziomach Łatwy i Średni używana jest tylko część zestawu, więc dany rodzaj może mieć tylko dwa kamienie.",
+          text: "Na poziomie Trudny każdy kamień ma dokładnie cztery egzemplarze. Gdy znikną dwa znaki 7, pozostałe dwa to pewna para, gdy tylko oba są wolne, i możesz je zabrać w dowolnym momencie. To samo dotyczy każdego rodzaju, w którym wszystkie pozostałe kamienie są wolne: łączenie ich nigdy nie zaszkodzi. Na poziomach Łatwy i Średni używana jest tylko część zestawu, więc dany rodzaj może mieć tylko dwa kamienie.",
         },
         {
           type: "h3",

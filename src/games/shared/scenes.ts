@@ -106,8 +106,25 @@ function cells(pts: [number, number][], size: number, fill = false): Prim {
   return { d: pts.map(([x, y]) => rr(x * size, y * size, size - 2, size - 2, 1.5)).join(""), f: fill, w: 1.2 };
 }
 
+/** A five-petal flower seen from above (Mahjong's peony), each petal a soft loop from the centre. */
+function peony(): Prim[] {
+  let d = "";
+  for (let i = 0; i < 5; i++) {
+    const a = (i * 72 - 90) * (Math.PI / 180);
+    const p = (r: number, da: number) => `${n(50 + Math.cos(a + da) * r)} ${n(50 + Math.sin(a + da) * r)}`;
+    d += `M50 50C${p(30, -0.75)} ${p(52, -0.32)} ${p(46, 0)}C${p(52, 0.32)} ${p(30, 0.75)} 50 50Z`;
+  }
+  return [{ d, w: 1.3 }, { d: cir(50, 50, 7), f: true, o: 0.8 }];
+}
+
 /* ---------- the motifs ---------- */
 export const ART: Record<string, Prim[]> = {
+  /* a coffee cup's ring left on paper: one heavy rim, a faint inner edge, a small break where the cup lifted */
+  cupring: [
+    { d: "M50 4A46 46 0 1 1 18 17", w: 4.2 },
+    { d: cir(50, 50, 41), w: 1, o: 0.55 },
+  ],
+  peony: peony(),
   rings: [{ d: ell(50, 50, 46, 17), w: 1.2 }, { d: ell(50, 50, 31, 11.5), w: 1.2, o: 0.8 }, { d: ell(50, 50, 16, 6), w: 1.2, o: 0.6 }],
   reeds: [
     { d: "M28 102C29 78 27 54 22 26M40 102C40 80 43 60 50 36M52 102C51 86 48 70 41 56M64 102C65 88 69 74 78 60M72 102C72 92 74 84 80 76", w: 1.6 },
@@ -758,12 +775,20 @@ export const SCENES: Record<string, Scene> = {
   },
 
   /* --- tiles --- */
+  /* Porcelain & Peony: a pale tea-house wall in rose and celadon, a peony and a bamboo stem at the edges */
   mahjong: {
-    c: ["#1d4a44", "#12302c", "#0d2421"],
-    blobs: [[50, -6, 320, "rgba(255, 226, 170, 0.06)"]],
+    c: ["#f7eee8", "#efe2db", "#e3d3cb"],
+    ink: "#2f4f8f",
+    a: 0.09,
+    tex: "grain",
+    blobs: [
+      [50, -8, 360, "rgba(255, 255, 255, 0.6)"],
+      [8, 96, 260, "rgba(232, 149, 173, 0.18)"],
+      [96, 10, 220, "rgba(156, 198, 160, 0.16)"],
+    ],
     marks: [
-      ["bamboo", 0, 80, 260, 0, 0.055],
-      ["bamboo", 100, 20, 220, 180, 0.045],
+      ["peony", 2, 94, 150, 12, 0.11],
+      ["bamboo", 100, 10, 220, 180, 0.07],
     ],
   },
   dominoes: {
@@ -918,9 +943,12 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 98, 4, 170, 0, 0.045],
     ],
   },
+  /* Terrazzo: a slate room under a warm desk lamp, two faint stacks of stones at the edges */
   "2048": {
-    c: ["#3a3226", "#29231b", "#1e1913"],
-    ink: "#ffe9c8",
+    c: ["#34404f", "#252d38", "#181d25"],
+    ink: "#f2ece2",
+    a: 0.05,
+    blobs: [[30, 96, 420, "rgba(224, 164, 88, 0.14)"], [50, -8, 340, "rgba(255, 236, 205, 0.06)"]],
     marks: [
       ["stack", 3, 4, 110, -6],
       ["stack", 97, 96, 110, 6],
@@ -1018,11 +1046,16 @@ export const SCENES: Record<string, Scene> = {
       ["row5", 97, 96, 150, 6],
     ],
   },
+  /* Letterpress Café: warm cream paper lit from above, two coffee rings at the edges */
   wordguess: {
-    c: ["#22303c", "#17212a", "#11191f"],
+    c: ["#fbf6ee", "#f3eadb", "#eadcc6"],
+    ink: "#8a5a2b",
+    a: 0.13,
+    tex: "grain",
+    blobs: [[50, -8, 360, "rgba(255, 255, 255, 0.55)"]],
     marks: [
-      ["row5", 3, 4, 150, -6],
-      ["row5", 97, 96, 150, 6],
+      ["cupring", 100, 12, 170, 20],
+      ["cupring", 0, 96, 120, -40, 0.09],
     ],
   },
   rivercrossing: {

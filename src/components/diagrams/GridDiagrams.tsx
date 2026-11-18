@@ -18,21 +18,21 @@ const rc = (k: string) => k.split(",").map(Number) as [number, number];
 /* ---------------- 2048 ---------------- */
 
 /** Tile colours from src/games/g2048/g2048.module.css. */
+/* the game's Terrazzo stones (src/games/g2048/g2048.module.css) */
 const TILE: Record<number, string> = {
-  2: "#d7f4ef",
-  4: "#a9ece3",
-  8: "#5fd8c8",
-  16: "#2fbfa9",
-  32: "#9bdc3f",
-  64: "#c8f53b",
-  128: "#ffd23c",
-  256: "#ffb02e",
-  512: "#ff8a3d",
-  1024: "#ff6b6b",
-  2048: "#ffc21a",
+  2: "#ece4d6",
+  4: "#e6d3b6",
+  8: "#e3a978",
+  16: "#d6845d",
+  32: "#b8603f",
+  64: "#8f9a6a",
+  128: "#4f8a83",
+  256: "#4d6b94",
+  512: "#4a4a8a",
+  1024: "#6e4a7e",
+  2048: "#d6a54e",
 };
-const WHITE_TEXT = new Set([16, 512, 1024]);
-
+const WHITE_TEXT = new Set([16, 32, 64, 128, 256, 512, 1024]);
 const SWIPE_ANGLE = { right: 0, down: 90, left: 180, up: 270 };
 
 export function G2048({
@@ -108,7 +108,7 @@ export function G2048({
           </g>
         </g>
       )}
-      <rect y={top} width={board} height={board} rx={18} fill={C.water} />
+      <rect y={top} width={board} height={board} rx={18} fill="#2b3441" />
       {d.rows.map((row, r) =>
         row.map((v, c) => {
           const p = pos(r, c);
@@ -121,10 +121,10 @@ export function G2048({
                 width={S}
                 height={S}
                 rx={11}
-                fill="rgba(238,246,238,0.07)"
+                fill="rgba(242,236,226,0.06)"
               />
             );
-          const fill = TILE[v] ?? "#8c7bff";
+          const fill = TILE[v] ?? "#2f3644";
           const white = WHITE_TEXT.has(v) || v > 2048;
           const digits = String(v).length;
           return (

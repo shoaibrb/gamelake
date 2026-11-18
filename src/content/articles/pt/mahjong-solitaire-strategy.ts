@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
           },
           alt: "Uma fileira longa de sete peças com uma flor em cima da primeira peça, uma flor na ponta direita e uma fileira curta embaixo começando com uma terceira flor. A flor de cima e a flor da ponta da fileira longa estão marcadas em verde-limão; a flor da fileira curta está marcada em laranja.",
           caption:
-            "Três flores estão livres. O par verde-limão libera duas peças (o lótus 1 embaixo da flor de cima e o koi 5 na ponta da fileira). A laranja não libera nada, então guarde-a para a quarta flor.",
+            "Três flores estão livres. O par verde-limão libera duas peças (o 1 de caracteres embaixo da flor de cima e o 5 de bambu na ponta da fileira). A laranja não libera nada, então guarde-a para a quarta flor.",
         },
         {
           type: "h3",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
                 ],
                 warn: ["0,0,0", "2,1,0"],
               },
-              alt: "Seis peças em duas fileiras, com um koi 5 em cima de outro koi 5 à direita da fileira de cima. Dois outros koi 5 livres, na ponta esquerda da fileira de cima e na ponta direita da fileira de baixo, estão marcados em laranja.",
+              alt: "Seis peças em duas fileiras, com um 5 de bambu em cima de outro 5 de bambu à direita da fileira de cima. Dois outros 5 de bambu livres, na ponta esquerda da fileira de cima e na ponta direita da fileira de baixo, estão marcados em laranja.",
               caption:
-                "Armadilha: junte estes dois e o koi 5 de cima fica parado em cima da sua única gêmea.",
+                "Armadilha: junte estes dois e o 5 de bambu de cima fica parado em cima da sua única gêmea.",
             },
             {
               diagram: {
@@ -97,9 +97,9 @@ const article: TranslatedArticle = {
                 ],
                 pick: ["2,0,1", "0,0,0"],
               },
-              alt: "As mesmas peças, com o koi 5 do alto da pilha e o koi 5 da ponta esquerda da fileira de cima marcados em verde-limão.",
+              alt: "As mesmas peças, com o 5 de bambu do alto da pilha e o 5 de bambu da ponta esquerda da fileira de cima marcados em verde-limão.",
               caption:
-                "Certo: tire agora o koi 5 de cima. O que está embaixo dele fica livre para a última gêmea.",
+                "Certo: tire agora o 5 de bambu de cima. O que está embaixo dele fica livre para a última gêmea.",
             },
           ],
         },
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "No Difícil, cada peça tem exatamente quatro cópias. Quando dois lótus 7 saem, os outros dois são um par garantido sempre que os dois estiverem livres, e você pode tirá-los quando quiser. O mesmo vale para qualquer tipo em que todas as peças restantes estão livres: juntá-las nunca atrapalha. No Fácil e no Médio só parte do jogo é usada, então um tipo pode ter só duas peças.",
+          text: "No Difícil, cada peça tem exatamente quatro cópias. Quando dois 7 de caracteres saem, os outros dois são um par garantido sempre que os dois estiverem livres, e você pode tirá-los quando quiser. O mesmo vale para qualquer tipo em que todas as peças restantes estão livres: juntá-las nunca atrapalha. No Fácil e no Médio só parte do jogo é usada, então um tipo pode ter só duas peças.",
         },
         {
           type: "h3",

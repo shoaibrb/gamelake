@@ -37,6 +37,22 @@ Word lists: `scripts/japanese/words.py` (wordfreq + UniDic readings, LDNOOBW and
 xmasBank/valBank. Hopsketch and Flag/Map Quiz typing compare katakana as hiragana (`norm`). Map Quiz has the Japan pack
 `jp-prefectures` (都道府県クイズ, variant page /ja/games/todofuken-quiz/; Okinawa in a box at the bottom right).
 
+## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
+Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays
+standard, the stage, board, keys and cover take the game's own look. Fonts load with `addFontCss` (`src/games/shared/fontLink.ts`).
+- Word Guess "Letterpress Café": cream paper scene (`wordguess` in scenes.ts, `cupring` motif), Fraunces tiles (`/fonts/letterpress.css`),
+  sage right / ochre wrong spot (keeps its dot) / greige out; everything under `.cafe` in wordguess.module.css so Word Quad (same CSS file)
+  is unchanged; the keyboard sits on a paper card (`.cafePanel`, not in a race); the typed and flip colours are `--typed-*` variables.
+- Mahjong "Porcelain & Peony": the classic set painted like blue-and-white porcelain (`Tile.tsx`: 萬 characters, circles, bamboo, winds
+  東南西北 with a letter, dragons 中 發 and a blue frame, four coloured flowers, blue seasons; every numbered tile has a small 1–9 in its
+  corner). The old lotus / lily pad / koi suits are gone: diagram codes L/P/K now mean characters/circles/bamboo, G = dragons; guides and the
+  two mahjong articles in 8 languages say so. Bone-white tile sides, pink pick glow, blue hint; blush tea-house scene (`peony` motif).
+  The Christmas page keeps its red-and-gold sides and dark scene.
+- 2048 "Terrazzo": speckled stone per value (sand → terracotta → olive → teal → indigo → plum → brass 2048) on a slate board, numbers in
+  Space Grotesk (`/fonts/terrazzo.css`), brass Teach me; diagrams (GridDiagrams `TILE`) use the same stones.
+- Covers `wordguessCafe`, `mahjongPorcelain` (and the Christmas Mahjong cover's faces), `g2048Terrazzo` in covers.js (fonts Fraunces and
+  Space Grotesk added to scripts/covers/fonts). Still open on the canvas: Jigsaw (Summit / Pressed Flowers) and Water Sort (Perfume Atelier, approved, not built).
+
 ## Hangman: gallows look (18 Nov 2026)
 `src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"
 (https://claude.ai/artifact/NrKLLVaEH2PALcnC5HgH1Y): its own standing like Gomoku/Pool (GameShell `edge noCoach hideModes stats={null}
