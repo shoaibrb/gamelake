@@ -1493,3 +1493,27 @@ button.slot {
 .end_gallery .starOn {
   color: #a8322a;
 }
+
+/* full screen is edge to edge (Shoaib, 19 Nov 2026: "cover the phone, not inside the navy container"): the full-screen frame
+   loses its navy padding, the stage its rounded corners, and the case files / lobby fill the height left under the bar.
+   (While a case is played the stage is portalled over everything anyway: `.cover`.) */
+:global(html.gl-full) :global([data-player]):has(.look) {
+  padding: 0;
+  background: #0e1a14;
+}
+/* .look.look: one class more than the shell's own `html.gl-full .root`, which loads after this file */
+:global(html.gl-full) .look.look {
+  height: 100%;
+  max-height: none;
+  gap: 0;
+}
+:global(html.gl-full) .look.look :global([data-gl-stage]) {
+  flex: 1 1 auto;
+  border-radius: 0;
+}
+:global(html.gl-full) .root {
+  min-height: var(--gl-avail-h, 100dvh);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}

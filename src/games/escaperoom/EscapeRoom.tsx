@@ -1186,7 +1186,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       together
       edge
       noCoach
-      look={vel.look}
+      look={`${vel.look} ${e.look}`}
       lookStyle={vel.style}
       overlay={
         online && !st ? (
@@ -1213,7 +1213,8 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
         ) : undefined
       }
     >
-      <div className={`${e.vars} ${e.root}`} ref={stage}>
+      {/* while a case is played its bar has the full-screen button, so the frame's own one hides (Shoaib, 19 Nov: two buttons) */}
+      <div className={`${e.vars} ${e.root}`} ref={stage} data-own-full={playing && !inApp ? "" : undefined}>
         {playing ? (
           covering ? (
             <div className={e.playing} />

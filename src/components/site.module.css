@@ -809,7 +809,8 @@ span.navIcon {
   -webkit-tap-highlight-color: transparent;
 }
 /* a game with its own full-screen button in its HUD (`hopInside`, Pool) keeps just that one */
-.player:not(.playerFull):has([data-hop-in]) > .fullBtn {
+.player:not(.playerFull):has([data-hop-in]) > .fullBtn,
+.player:not(.playerFull):has([data-own-full]) > .fullBtn {
   display: none;
 }
 .fullBtn:active {
