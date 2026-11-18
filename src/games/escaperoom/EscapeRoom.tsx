@@ -1093,6 +1093,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             colors={SEAT_COLORS}
             showTurn={false}
             coop
+            ownChat
           />
         ) : undefined
       }

@@ -834,7 +834,7 @@ automatic side is strict:
   button (`EmotePicker`) that opens the quick emotes as a small grid over the game (every online table), the Chat button with an
   unread badge (private tables), Leave. Chat opens as a panel over the game's right corner on a computer and a bottom sheet on a
   phone (≤640 px, swipe down / scrim / Escape close), so the page never grows; talk games (`docks`: friendsOnly + Hopsketch, Two
-  Truths) on screens ≥1100 px dock it open in GameView's side column above Trending (`#gl-chat-dock`, sticky; full screen falls back
+  Truths; not Escape Room) on screens ≥1100 px dock it open in GameView's side column above Trending (`#gl-chat-dock`, sticky; full screen falls back
   to the panel). While shut, a new line pops up over the button for 3.5 s (`toast`).
 - UI `TableChat.tsx` (lazy, inside `OnlineBar`, strings `chatStrings.ts`): lines as bubbles, tap a name to hide their lines (your screen only) or
   report; guests get Sign up (SignUpSheet; same account → `table.rejoin()` with `fresh=1` so the 30 s session cache is skipped; a
@@ -1021,7 +1021,7 @@ talk with the pings and the code pad (`{k:"tell", d}`: tokens from `TELL` = digi
 shown via `tokenOf` with the page's compass letters). Every code in a case must be sayable with that pad. A quick match opens on Case 1,
 then the one who waited (seat 0) moves the pair to the case they picked (`casePicked`). Friends' tables type through the table chat
 (18 Nov 2026: the engine refuses `say`; the Chat sheet embeds `<TableChat inline>`, so typing is filtered, logged, gated and reportable
-even in full screen where OnlineBar is hidden; a partner's typed line pops up as the bubble like pings).
+even in full screen where OnlineBar is hidden; it's the game's only chat (no dock, OnlineBar `ownChat` hides the second Chat button); a partner's typed line pops up as the bubble like pings).
 Japanese: gameSeo ja title on 脱出ゲーム 無料 (2.6K KD 7); guide ja `nazotoki-mondai` (謎解き 問題 2.0K KD 31, from escape-room-puzzles,
 with example puzzles + answers). Case 4 plan: project doc gamelake-escape-room-case4.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open

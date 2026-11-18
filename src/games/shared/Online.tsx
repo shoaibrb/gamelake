@@ -636,6 +636,7 @@ export function OnlineBar({
   colors = SEAT_COLORS,
   showTurn = true,
   coop = false,
+  ownChat = false,
 }: {
   table: TableApi;
   locale: Locale;
@@ -644,6 +645,8 @@ export function OnlineBar({
   showTurn?: boolean;
   /** Co-op games (the pair wins or loses together): no score between the two seats. */
   coop?: boolean;
+  /** The game shows the table chat in its own sheet (Escape Room): no second Chat button here. */
+  ownChat?: boolean;
 }) {
   const t = onlineStrings[locale];
   const achNames = retentionStrings[locale].ach.items;
@@ -787,7 +790,7 @@ export function OnlineBar({
       {/* one row: the quick emotes behind one button, typed chat (private tables), Leave (Shoaib, 18 Nov 2026: no rows) */}
       <div className={o.actions}>
         <EmotePicker table={table} locale={locale} />
-        {v.chat && <TableChat table={table} locale={locale} colors={colors} />}
+        {v.chat && !ownChat && <TableChat table={table} locale={locale} colors={colors} />}
         <button type="button" className={o.leave} onClick={table.leave}>
           {t.leave}
         </button>

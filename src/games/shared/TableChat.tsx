@@ -15,7 +15,7 @@ const REASONS = ["rude", "sexual", "personal", "spam", "other"] as const;
 /** A mute this long is a ban (lifted only by a moderator). */
 const BAN_S = 50 * 365 * 86400;
 /** Games where talking is the game: on a wide screen their chat docks open beside the game, above Trending. */
-const TALK_GAMES = new Set<string>(["hopsketch", "twotruths", "escaperoom"]);
+const TALK_GAMES = new Set<string>(["hopsketch", "twotruths"]);
 const docks = (g: TableGame) => TALK_GAMES.has(g) || !!metaOf(g).friendsOnly;
 
 /** The page's dock (GameView's side column) when it sits beside the game and the page isn't in full screen. */
