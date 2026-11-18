@@ -1174,8 +1174,9 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       modes={[{ id: "play", label: t.title }]}
       mode="play"
       onMode={() => {
-        // the online card's ×: back to the start screen
-        if (g.current.mode.kind === "online") leaveOnline();
+        // the online card's ×: back to the start screen. Read the picked mode, not the game's: picking the Online tile on the
+        // start screen shows the card before goOnline() runs, so the game itself still thinks it's against Hops
+        if (online || g.current.mode.kind === "online") leaveOnline();
       }}
       hideModes
       stats={null}
