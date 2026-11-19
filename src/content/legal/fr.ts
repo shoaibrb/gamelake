@@ -45,7 +45,7 @@ const fr: LegalSet = {
   privacy: {
     title: "Politique de confidentialité",
     description: "Ce que GameLake enregistre sur votre appareil et nos serveurs, pourquoi, combien de temps, vos choix et vos droits, et comment le supprimer.",
-    updated: "2026-11-18",
+    updated: "2026-11-19",
     sections: [
       {
         heading: "En bref",
@@ -61,6 +61,7 @@ const fr: LegalSet = {
         heading: "Ce qui est enregistré sur votre appareil",
         body: [
           "Pour que les jeux fonctionnent, nous conservons quelques éléments dans le stockage local de votre navigateur : votre progression et vos parties sauvegardées, vos réglages comme le son, votre niveau, vos XP et les récompenses que vous utilisez, ainsi que, une fois que vous avez terminé une partie, une clé de session aléatoire qui relie cet appareil à votre joueur invité ou à votre compte.",
+          "Tant qu'un onglet est ouvert, il garde aussi un court repère des données les plus récentes reçues de notre base de données, pour que les pages que vous ouvrez ensuite affichent vos derniers scores et réglages. Il ne contient rien sur vous et disparaît quand vous fermez l'onglet.",
           "Ces données restent sur votre appareil. Vous pouvez les supprimer à tout moment en effaçant les données de ce site dans votre navigateur.",
         ],
       },

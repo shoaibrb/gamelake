@@ -45,7 +45,7 @@ const pl: LegalSet = {
   privacy: {
     title: "Polityka prywatności",
     description: "Jakie dane GameLake przechowuje na twoim urządzeniu i naszych serwerach, po co i jak długo, jakie masz wybory i prawa oraz jak je usunąć.",
-    updated: "2026-11-18",
+    updated: "2026-11-19",
     sections: [
       {
         heading: "W skrócie",
@@ -61,6 +61,7 @@ const pl: LegalSet = {
         heading: "Co jest przechowywane na twoim urządzeniu",
         body: [
           "Żeby gry działały, zapisujemy kilka rzeczy w pamięci lokalnej (local storage) twojej przeglądarki: postępy w grach i zapisane partie, ustawienia, takie jak dźwięk, twój poziom, punkty XP i kapelusze Hopsa oraz, gdy skończysz grę, losowy klucz sesji, który łączy to urządzenie z twoim profilem gościa lub kontem.",
+          "Dopóki karta jest otwarta, przechowuje też krótki znacznik najnowszych danych, jakie dostała z naszej bazy danych, żeby kolejne strony pokazywały twoje najnowsze wyniki i ustawienia. Nie zawiera niczego o tobie i znika po zamknięciu karty.",
           "Te dane zostają na twoim urządzeniu. Możesz je usunąć w każdej chwili, czyszcząc dane tej strony w przeglądarce.",
         ],
       },

@@ -220,6 +220,17 @@ Scale (16 Nov 2026, for ~200k players): a new table never takes a code still in 
 (Pages env var `LOBBY_SHARDS`, default 1; shard 0 keeps the old lobby name, a request looks round all queues before waiting in a
 random one, cancel asks them all). Raise `LOBBY_SHARDS` only when one game's queue gets very busy (hundreds of presses a second).
 
+## D1 read replicas (Stage 2 of "bring data closer to players", 19 Nov 2026)
+functions/api goes through the D1 Sessions API (`server/d1session.ts`): `openSession(env.DB, req, dbUse(path, method))` once per
+request, the handler gets `session.db`, and `withBookmark` puts `x-d1-bookmark` on no-store answers. Public GETs with no bookmark start
+"first-unconstrained" (nearest copy), `me`/`history` start "first-primary", every non-GET starts "first-primary" (writes go to the
+primary anyway; the session gives back a bookmark that includes the write). `admin/*`, `push/tick` and the start-up schema check stay on
+plain env.DB, and so do functions/rt, functions/admin and the tables Worker. The site keeps the newest bookmark per tab (`api()` in
+src/lib/account.ts, sessionStorage `gl-d1-bm`, on the privacy page) and sends it back, so a player's own score shows on the leaderboard
+at once. `me` GET writes last-seen with `ctx.waitUntil` on the primary, so its read can come from a copy. With replication off a session
+is the primary, so the dashboard switch (D1 → gamelake → Settings → Read replication) is the on/off. Local: wrangler 3's miniflare has no
+`withSession` (the code falls back to env.DB); test sessions with wrangler 4 from outside the repo.
+
 ## Release rules: quality, security, law, efficiency (Shoaib, 17 Nov 2026)
 Shoaib's bar: the highest quality games, 0 bugs, 0 security holes, 0 broken laws, nothing negative shipped; scalable, efficient,
 clean code. Every chat follows this before anything reaches `main`:

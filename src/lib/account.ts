@@ -76,6 +76,29 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * The database's bookmark (functions/api, server/d1session.ts): the newest state of the data this tab has seen. Sent with
+ * every API call so reads that may come from a nearby copy still show this player's own latest writes (a score just saved
+ * is on the leaderboard). One per tab, in sessionStorage: it goes when the tab closes.
+ */
+const BOOKMARK_KEY = "gl-d1-bm";
+const BOOKMARK_HEADER = "x-d1-bookmark";
+function readBookmark(): string | null {
+  try {
+    return sessionStorage.getItem(BOOKMARK_KEY);
+  } catch {
+    return null;
+  }
+}
+function keepBookmark(b: string | null) {
+  try {
+    if (b) sessionStorage.setItem(BOOKMARK_KEY, b);
+    else sessionStorage.removeItem(BOOKMARK_KEY);
+  } catch {
+    /* storage blocked: reads simply start fresh */
+  }
+}
+
 export async function api<T>(
   path: string,
   init: { method?: string; body?: unknown; auth?: boolean } = {},
@@ -85,6 +108,8 @@ export async function api<T>(
   };
   const acc = getAccount();
   if (init.auth !== false && acc) headers.authorization = `Bearer ${acc.token}`;
+  const bm = readBookmark();
+  if (bm) headers[BOOKMARK_HEADER] = bm;
   let res: Response;
   try {
     res = await fetch(`/api/${path}`, {
@@ -95,6 +120,10 @@ export async function api<T>(
   } catch {
     throw new ApiError(0, "network");
   }
+  const next = res.headers.get(BOOKMARK_HEADER);
+  if (next) keepBookmark(next);
+  // a server error after sending a bookmark: drop it, so a bad one can never stick to this tab
+  else if (bm && res.status >= 500) keepBookmark(null);
   let data: unknown = null;
   try {
     data = await res.json();

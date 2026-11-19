@@ -45,7 +45,7 @@ const es: LegalSet = {
   privacy: {
     title: "Política de privacidad",
     description: "Qué guarda GameLake en tu dispositivo y en nuestros servidores, por qué, cuánto tiempo, tus opciones y derechos, y cómo eliminarlo.",
-    updated: "2026-11-18",
+    updated: "2026-11-19",
     sections: [
       {
         heading: "En resumen",
@@ -61,6 +61,7 @@ const es: LegalSet = {
         heading: "Qué se guarda en tu dispositivo",
         body: [
           "Para que los juegos funcionen, guardamos algunas cosas en el almacenamiento local de tu navegador: tu progreso y tus partidas guardadas, ajustes como el sonido, tu nivel, tu XP y los premios que usas y, cuando terminas una partida, una clave de sesión aleatoria que vincula este dispositivo con tu jugador invitado o tu cuenta.",
+          "Mientras una pestaña está abierta, también guarda un breve marcador de los datos más recientes que ha recibido de nuestra base de datos, para que las páginas que abras después muestren tus últimas puntuaciones y ajustes. No contiene nada sobre ti y se borra al cerrar la pestaña.",
           "Esto se queda en tu dispositivo. Puedes eliminarlo en cualquier momento borrando los datos de este sitio en tu navegador.",
         ],
       },

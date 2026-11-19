@@ -45,7 +45,7 @@ const en: LegalSet = {
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores on your device and our servers, why, how long we keep it, your choices and rights, and how to delete it.",
-    updated: "2026-11-18",
+    updated: "2026-11-19",
     sections: [
       {
         heading: "The short version",
@@ -61,6 +61,7 @@ const en: LegalSet = {
         heading: "What is stored on your device",
         body: [
           "To make the games work, we keep a few things in your browser's local storage: your game progress and saved games, settings such as sound, your level, XP and the rewards you use, and, once you've finished a game, a random session key that links this device to your guest player or account.",
+          "While a tab is open, it also keeps a short marker of the newest data it has received from our database, so the pages you open next show your latest scores and settings. It holds nothing about you and is removed when you close the tab.",
           "This stays on your device. You can remove it at any time by clearing this site's data in your browser.",
         ],
       },
