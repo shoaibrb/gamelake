@@ -142,6 +142,8 @@ function base(sc: THREE.Scene, T: Track, q: Quality, b: Base) {
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.04;
   ground.receiveShadow = true;
+  ground.userData.surf = "ground";
+  ground.userData.span = [2800, 2800];
   sc.add(ground);
 
   // asphalt
@@ -165,6 +167,8 @@ function base(sc: THREE.Scene, T: Track, q: Quality, b: Base) {
   grain.repeat.set(2, 1);
   const road = new THREE.Mesh(strip(T, -hw, hw, 0, 14), new THREE.MeshStandardMaterial({ color: b.asphaltTint, map: grain, roughnessMap: grain, roughness: 0.88 }));
   road.receiveShadow = true;
+  road.userData.surf = "road";
+  road.userData.span = [hw * 2, 14];
   sc.add(road);
   rubberLine(sc, T, 0.26);
 
@@ -183,6 +187,8 @@ function base(sc: THREE.Scene, T: Track, q: Quality, b: Base) {
     const uv = g.getAttribute("uv") as THREE.BufferAttribute;
     for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 4);
     const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: vT, roughness: 0.95 }));
+    m.userData.surf = "verge";
+    m.userData.span = [(T.wall + 0.6 - hw - KERB) / 4, 3];
     m.receiveShadow = true;
     sc.add(m);
   }
@@ -235,6 +241,8 @@ function base(sc: THREE.Scene, T: Track, q: Quality, b: Base) {
   for (const s of [-1, 1]) {
     const o = s * (T.wall + 0.3);
     const face = new THREE.Mesh(wallBand(T, o, 0, 1.0), concrete);
+    face.userData.surf = "wall";
+    face.userData.span = [8 * (T.len / T.S.length), 1];
     face.castShadow = true;
     face.receiveShadow = true;
     sc.add(face);

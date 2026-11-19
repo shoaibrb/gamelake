@@ -269,8 +269,20 @@ export type CarMesh = {
   shape: Shape;
 };
 
+/** The body's measurements (the model cars take their wheel radius from the model, the rest from here). */
+export const shapeOf = (b: Body): Shape => SHAPES[b];
+
+/** While the model cars are being play-tested (`?playtest=cars`, modelCars.ts) they build the car instead; null = no model,
+ *  so the code-built car below stays the default and the fallback. */
+let modelBuilder: ((look: CarLook) => CarMesh | null) | null = null;
+export function setModelBuilder(f: ((look: CarLook) => CarMesh | null) | null) {
+  modelBuilder = f;
+}
+
 /** Build a car. Materials are made per car, so paint and brake lights can change on their own. */
 export function buildCar(look: CarLook): CarMesh {
+  const fromModel = modelBuilder?.(look);
+  if (fromModel) return fromModel;
   const S = SHAPES[look.body];
   const root = new THREE.Group();
   // real car paint: a metallic base with fine flake (a speckled normal map) under a smooth, glossy clear coat
@@ -503,9 +515,7 @@ export function buildCar(look: CarLook): CarMesh {
     if (wz > 0) steer.push(piv);
   }
   // a soft contact shadow under the car (always, even without shadow maps)
-  const sh = new THREE.Mesh(new THREE.PlaneGeometry(S.hw * 2.5, S.hl * 2.3), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false, opacity: 0.85 }));
-  sh.rotation.x = -Math.PI / 2;
-  sh.position.y = 0.012;
+  const sh = contactShadow(S.hl, S.hw);
   root.add(sh);
   // one mesh per material for the body parts (wheels, cabin and the contact shadow stay separate)
   mergeByMaterial(root, (o) => o === sh);
@@ -540,6 +550,14 @@ export function mergeByMaterial(g: THREE.Object3D, keep: (o: THREE.Object3D) => 
     mesh.castShadow = true;
     g.add(mesh);
   }
+}
+
+/** A soft dark patch on the ground under a car (cheap, and there even when shadow maps are off). */
+export function contactShadow(hl: number, hw: number): THREE.Mesh {
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2.5, hl * 2.3), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false, opacity: 0.85 }));
+  sh.rotation.x = -Math.PI / 2;
+  sh.position.y = 0.012;
+  return sh;
 }
 
 let shadowT: THREE.Texture | null = null;

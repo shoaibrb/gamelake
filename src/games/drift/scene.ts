@@ -15,6 +15,7 @@ import { canvasTex, CYAN, PINK, rng } from "./kit";
 import type { Track } from "./track";
 import { buildNight } from "./worldNight";
 import type { Quality } from "./quality";
+import { playtests } from "./playtest";
 import { buildSakura, Petals } from "./worldSakura";
 import { buildDune, buildFrost, Flakes } from "./worldThemes";
 
@@ -139,6 +140,8 @@ export class DriftScene {
       buildSakura(sc, T, q);
       if (!opts.reduced && q > 0) this.petals = new Petals(sc, q === 1 ? 90 : 170);
     } else buildNight(sc, T, q);
+    // playtest of the scanned surfaces (?playtest=env): swapped in once they load; everyone else never fetches them
+    if (playtests().has("env")) void import("./envTex").then((m) => m.applyScans(sc, id, q, () => !this.dead));
     // a soft red glow at each brake lamp, so braking reads at any distance (even without bloom)
     const glowTex = canvasTex(64, 64, (g) => {
       const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -624,7 +627,9 @@ export class DriftScene {
     return { x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h };
   }
 
+  private dead = false;
   dispose() {
+    this.dead = true;
     releaseGL(this.renderer);
     this.scene.traverse((o) => {
       const m = o as THREE.Mesh;

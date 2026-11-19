@@ -115,6 +115,8 @@ export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.04;
   ground.receiveShadow = true;
+  ground.userData.surf = "ground";
+  ground.userData.span = [2600, 2600];
   sc.add(ground);
 
   // dry asphalt
@@ -138,6 +140,8 @@ export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
   grain.repeat.set(2, 1);
   const road = new THREE.Mesh(strip(T, -hw, hw, 0, 14), new THREE.MeshStandardMaterial({ color: 0x4a4c53, map: grain, roughnessMap: grain, roughness: 0.85 }));
   road.receiveShadow = true;
+  road.userData.surf = "road";
+  road.userData.span = [hw * 2, 14];
   sc.add(road);
   rubberLine(sc, T, 0.28);
   // verges: light paving slabs between kerb and wall
@@ -167,6 +171,8 @@ export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
     const uv = g.getAttribute("uv") as THREE.BufferAttribute;
     for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 4);
     const m = new THREE.Mesh(g, pave);
+    m.userData.surf = "verge";
+    m.userData.span = [(T.wall + 0.6 - hw - KERB) / 4, 3];
     m.receiveShadow = true;
     sc.add(m);
   }
@@ -220,6 +226,8 @@ export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
   for (const s of [-1, 1]) {
     const o = s * (T.wall + 0.3);
     const face = new THREE.Mesh(wallBand(T, o, 0, 1.0), concrete);
+    face.userData.surf = "wall";
+    face.userData.span = [8 * (T.len / T.S.length), 1];
     face.castShadow = true;
     face.receiveShadow = true;
     sc.add(face);

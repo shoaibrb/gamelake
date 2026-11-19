@@ -17,6 +17,8 @@ export function buildNight(sc: THREE.Scene, T: Track, q: Quality = 2) {
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.04;
   ground.receiveShadow = true;
+  ground.userData.surf = "ground";
+  ground.userData.span = [2400, 2400];
   sc.add(ground);
   // asphalt: fine grain colour + roughness, a touch of clearcoat for the wet sheen
   const grain = canvasTex(512, 512, (g) => {
@@ -43,12 +45,16 @@ export function buildNight(sc: THREE.Scene, T: Track, q: Quality = 2) {
   const roadMat = q === 2 ? new THREE.MeshPhysicalMaterial({ ...roadBase, clearcoat: 0.22, clearcoatRoughness: 0.55 }) : new THREE.MeshStandardMaterial({ ...roadBase, roughness: 0.55 });
   const road = new THREE.Mesh(strip(T, -hw, hw, 0, 14), roadMat);
   road.receiveShadow = true;
+  road.userData.surf = "road";
+  road.userData.span = [hw * 2, 14];
   sc.add(road);
   // run-off: darker, wetter
     const runBase = { color: 0x15151c, map: grain, roughness: 0.75, envMapIntensity: 0.35 };
   const runMat = q === 2 ? new THREE.MeshPhysicalMaterial({ ...runBase, clearcoat: 0.12, clearcoatRoughness: 0.7 }) : new THREE.MeshStandardMaterial(runBase);
   for (const s of [-1, 1]) {
     const m = new THREE.Mesh(strip(T, s * (hw + KERB), s * (T.wall + 0.6), -0.01, 14), runMat);
+    m.userData.surf = "verge";
+    m.userData.span = [T.wall + 0.6 - hw - KERB, 14];
     m.receiveShadow = true;
     sc.add(m);
   }
@@ -96,6 +102,8 @@ export function buildNight(sc: THREE.Scene, T: Track, q: Quality = 2) {
   for (const s of [-1, 1]) {
     const o = s * (T.wall + 0.3);
     const face = new THREE.Mesh(wallBand(T, o, 0, 1.0), concrete);
+    face.userData.surf = "wall";
+    face.userData.span = [8 * (T.len / T.S.length), 1];
     face.material.side = THREE.DoubleSide;
     sc.add(face);
     const top = new THREE.Mesh(strip(T, o - 0.3, o + 0.3, 1.0, 8, 2), concrete);

@@ -6,6 +6,7 @@
  * Physics in engine.ts, the circuit in track.ts, the 3D picture in scene.ts, the cars in car.ts.
  */
 const wrapA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+import { playtests } from "./playtest";
 import { No3d } from "@/games/shared/No3d";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -403,7 +404,12 @@ export function Drift({ locale }: { locale: Locale }) {
     if (!new URLSearchParams(window.location.search).get("table")) begin("medium");
     else if (!gg.T) gg.T = buildTrack(CIRCUITS[gg.circuit]);
     let off = false;
-    void import("./scene")
+    // playtest of the model cars (?playtest=cars): load them before the first scene, so the grid is built with them;
+    // everyone else never downloads the loader
+    const modelCars = playtests().has("cars");
+    void (modelCars ? import("./modelCars").then((mc) => mc.loadCarModels()) : Promise.resolve(false))
+      .catch(() => false)
+      .then(() => import("./scene"))
       .then(({ DriftScene }) => {
         gg.SceneCls = DriftScene;
         if (off || !canvas.current || !gg.T) return;
