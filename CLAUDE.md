@@ -216,8 +216,9 @@ Every copy used to make ~13 D1 round trips before answering. Keep any new table/
 `x-dev`, `Player.dev`); opening your own waiting table from another page while the first is still connected is refused with error
 `self` ("You can't play with yourself! This code is for your friend…", `selfJoin`), so the first device keeps the table.
 Placement (Stage 1 of "bring data closer to players", 19 Nov 2026): a new table opens near the player who creates it.
-`create` in functions/rt passes a Durable Object `locationHint` from `tableHint(request.cf)` (`server/placement.ts`: continent,
-country, North America split at longitude −100; unknown → no hint). Cloudflare honours a hint only on an object's FIRST get() and
+`create` in functions/rt passes a Durable Object `locationHint` from `tableHint(request.cf)` (`server/placement.ts`; Shoaib, 20 Nov
+2026: US/Canada east or west of longitude −100, South America `sam`, Oceania `oc`, East and Southeast Asia `apac` (JP KR CN TW HK SG ID …),
+everyone else (Europe, the rest of Asia incl. India and Pakistan, the Middle East, Africa) `weur`; unknown → no hint). Cloudflare honours a hint only on an object's FIRST get() and
 only as best effort, so only `create` uses it (`newTableStub`); every later lookup stays `tableStub(code)`. Lobby objects (queues,
 inboxes, mailer) never get a hint. Check where each hint lands with `GET /rt/probe?hint=…`.
 Scale (16 Nov 2026, for ~200k players): a new table never takes a code still in use (`create` in `functions/rt` draws again when
