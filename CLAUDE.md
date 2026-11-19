@@ -215,6 +215,11 @@ ones). functions/api skips its start-up schema set-up when D1 `settings` `schema
 Every copy used to make ~13 D1 round trips before answering. Keep any new table/column inside those lists. Same account, second device: every page sends a random id (`?d=`, header
 `x-dev`, `Player.dev`); opening your own waiting table from another page while the first is still connected is refused with error
 `self` ("You can't play with yourself! This code is for your friend…", `selfJoin`), so the first device keeps the table.
+Placement (Stage 1 of "bring data closer to players", 19 Nov 2026): a new table opens near the player who creates it.
+`create` in functions/rt passes a Durable Object `locationHint` from `tableHint(request.cf)` (`server/placement.ts`: continent,
+country, North America split at longitude −100; unknown → no hint). Cloudflare honours a hint only on an object's FIRST get() and
+only as best effort, so only `create` uses it (`newTableStub`); every later lookup stays `tableStub(code)`. Lobby objects (queues,
+inboxes, mailer) never get a hint. Check where each hint lands with `GET /rt/probe?hint=…`.
 Scale (16 Nov 2026, for ~200k players): a new table never takes a code still in use (`create` in `functions/rt` draws again when
 `/init` answers `existed`); sessions are cached 30 s in memory (`meCache`); quick match can run several queues per game
 (Pages env var `LOBBY_SHARDS`, default 1; shard 0 keeps the old lobby name, a request looks round all queues before waiting in a
