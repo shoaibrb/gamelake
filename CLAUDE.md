@@ -974,6 +974,10 @@ in-app browser's `iabjs://navigation_performance_logger_android` "Java object is
 frees a renderer's WebGL context once its canvas has left the page (switching games without a reload used to pile contexts up until
 "Error creating WebGL context"); a failed renderer shows `<No3d>` (`src/games/shared/No3d.tsx`, 11 locales, Reload) instead of crashing.
 New three.js games use both.
+Moving the D1 primary to Western Europe (Stage 3, prepared 19 Nov 2026, run by Shoaib on a quiet night): the checklist is
+`scripts/d1-move.md` (new database `gamelake-weur`, pause = the Pages `DB` binding removed for one deploy, export → import →
+`scripts/d1-move/compare.mjs` → `catchup.sh` for rows the online server wrote meanwhile → switch the Pages binding and
+`tables/wrangler.toml` together, branch `stage3-switch`). Use wrangler 4 (`npx wrangler@4`) for those steps.
 `RUNBOOK.md` = rollback / restore guide for Shoaib (also the project doc
 gamelake-rollback-runbook).
 
