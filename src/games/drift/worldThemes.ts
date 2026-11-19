@@ -4,7 +4,7 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { boards, canvasTex, catchFence, grandstand, straightAt, rng, rubberLine, skyDome, strip, wallBand } from "./kit";
+import { boards, canvasTex, catchFence, grandstand, straightAt, rng, rubberLine, skyDome, strip, wallBand, markScenery } from "./kit";
 import { KERB, type Track } from "./track";
 import type { Quality } from "./quality";
 
@@ -377,6 +377,7 @@ export function buildDune(sc: THREE.Scene, T: Track, q: Quality = 2) {
     sc.add(new THREE.Mesh(mergeGeometries(far), new THREE.MeshBasicMaterial({ vertexColors: true, fog: true })));
   }
 
+  const sc0 = sc.children.length;
   // canyon walls: layered rock blocks behind the fences, thick on the outside of bends
   {
     const blocks: THREE.BufferGeometry[] = [];
@@ -408,6 +409,7 @@ export function buildDune(sc: THREE.Scene, T: Track, q: Quality = 2) {
       sc.add(m);
     }
   }
+  markScenery(sc, sc0, "rocks");
 
   // sand dunes, smooth and low, near the track
   {
@@ -434,6 +436,7 @@ export function buildDune(sc: THREE.Scene, T: Track, q: Quality = 2) {
     }
   }
 
+  const sc1 = sc.children.length;
   // cacti, shrubs and rocks
   {
     const green: THREE.BufferGeometry[] = [];
@@ -485,6 +488,7 @@ export function buildDune(sc: THREE.Scene, T: Track, q: Quality = 2) {
       sc.add(m);
     }
   }
+  markScenery(sc, sc1, "plants");
 
   // a natural rock arch over the run after the start
   {
@@ -677,6 +681,7 @@ export function buildFrost(sc: THREE.Scene, T: Track, q: Quality = 2) {
     sc.add(m);
   }
 
+  const sc2 = sc.children.length;
   // pine forest: dark tiers with a snow cap on each
   {
     const trunk: THREE.BufferGeometry[] = [];
@@ -716,6 +721,7 @@ export function buildFrost(sc: THREE.Scene, T: Track, q: Quality = 2) {
     sc.add(gm);
     sc.add(new THREE.Mesh(mergeGeometries(snow), new THREE.MeshStandardMaterial({ color: 0xf8fbff, roughness: 0.95 })));
   }
+  markScenery(sc, sc2, "trees");
 
   // chalets by the start, a ski-lift line along the first straight
   {

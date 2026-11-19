@@ -7,7 +7,7 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { boards, canvasTex, catchFence, grandstand, straightAt, rng, rubberLine, skyDome, strip, wallBand } from "./kit";
+import { boards, canvasTex, catchFence, grandstand, straightAt, rng, rubberLine, skyDome, strip, wallBand, markScenery } from "./kit";
 import { KERB, type Track } from "./track";
 import type { Quality } from "./quality";
 
@@ -250,6 +250,7 @@ export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
   // what's kept clear: everything outside the walls by `r` metres
   const clear = (x: number, z: number, r: number) => nearTrack(T, x, z) > T.wall + r && !inStand(x, z, r);
 
+  const sc0 = sc.children.length;
   // cherry trees along the track, just behind the fences
   {
     const n = T.S.length;
@@ -311,6 +312,7 @@ export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
       sc.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: pet, transparent: true, depthWrite: false, opacity: 0.85 })));
     }
   }
+  markScenery(sc, sc0, "trees");
 
   // the red gate over the riverside run
   {

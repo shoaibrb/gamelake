@@ -256,6 +256,7 @@ export function grandstand(sc: THREE.Scene, T: Track, i: number, s: number, seat
       o.receiveShadow = true;
     }
   });
+  g.userData.stand = true;
   sc.add(g);
   return (x, z, r) => {
     const dx = x - ox;
@@ -297,4 +298,10 @@ export function boards(sc: THREE.Scene, T: Track, o: number, every: number, styl
     m.material.side = THREE.DoubleSide;
     sc.add(m);
   });
+}
+
+/** Tag what a block added to the scene (its children from index `from` on) as scenery of `kind`, so a playtest
+ *  (envProps.ts) can hide it when it puts real models in its place. */
+export function markScenery(sc: THREE.Scene, from: number, kind: string) {
+  for (let i = from; i < sc.children.length; i++) sc.children[i].userData.scenery = kind;
 }

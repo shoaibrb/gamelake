@@ -141,7 +141,10 @@ export class DriftScene {
       if (!opts.reduced && q > 0) this.petals = new Petals(sc, q === 1 ? 90 : 170);
     } else buildNight(sc, T, q);
     // playtest of the scanned surfaces (?playtest=env): swapped in once they load; everyone else never fetches them
-    if (playtests().has("env")) void import("./envTex").then((m) => m.applyScans(sc, id, q, () => !this.dead));
+    if (playtests().has("env")) {
+      void import("./envTex").then((m) => m.applyScans(sc, id, q, () => !this.dead));
+      void import("./envProps").then((m) => m.applyProps(sc, T, id, q, () => !this.dead));
+    }
     // a soft red glow at each brake lamp, so braking reads at any distance (even without bloom)
     const glowTex = canvasTex(64, 64, (g) => {
       const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
