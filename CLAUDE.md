@@ -1,7 +1,7 @@
 # GameLake — working notes
 
 Poki-style browser games portal at gamelake.com. Next.js 15 static export on Cloudflare Pages
-(Pages Functions in `functions/`, D1 bound as `DB`). **Eleven locales: en, es, pt, tr, fr, de, pl, it, nl, sv, ja** (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`;
+(Pages Functions in `functions/`, D1 bound as `DB`: database `gamelake-weur` in Western Europe since the move, see scripts/d1-move.md). **Eleven locales: en, es, pt, tr, fr, de, pl, it, nl, sv, ja** (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`;
 Italian: informal "tu", ASCII slugs, glossary in `scripts/italian/glossary.json`, pipeline in `scripts/italian/pipeline/`;
 Dutch (nl, 16 Nov 2026): informal "je", ASCII slugs, glossary `scripts/dutch/glossary.json`, paths /nl/spelletjes/ and /nl/uitleg/;
 Swedish (sv, 16 Nov 2026): informal "du", slugs with å/ä→a, ö→o, glossary `scripts/swedish/glossary.json`, paths /sv/spel/ and /sv/guider/;

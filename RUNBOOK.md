@@ -32,12 +32,14 @@ Workers & Pages, go to **Deployments** (or **Versions**) and roll back to the pr
 
 ## 3. Data looks wrong (scores, accounts, settings)
 
-The database (D1 `gamelake`) can be put back to any minute in the last 30 days. On the free Workers plan it's the
-last 7 days. This needs a developer's computer:
+The database (D1 `gamelake-weur`, id `<gamelake-weur id>`, in Western Europe since the move of
+<move date>) can be put back to any minute in the last 30 days. On the free Workers plan it's the last 7 days.
+Its history starts at the move: for a time before it, the old database `gamelake` (Asia-Pacific) still has it
+until it is deleted, 30 days after the move. This needs a developer's computer:
 
 ```
-npx wrangler d1 time-travel info gamelake                                  # current point, for safety
-npx wrangler d1 time-travel restore gamelake --timestamp=2026-11-17T08:00:00Z
+npx wrangler d1 time-travel info gamelake-weur                                  # current point, for safety
+npx wrangler d1 time-travel restore gamelake-weur --timestamp=2026-11-17T08:00:00Z
 ```
 
 A restore replaces everything written after that time, including new accounts and scores, so pick the time
@@ -59,7 +61,7 @@ Planned next: a weekly copy of the database on the owner's computer, in `Documen
 | Code | GitHub, private repo `shoaibrb/gamelake` (`main` = live site) |
 | Website hosting | Cloudflare Pages project `gamelake` (builds every push to `main`; other branches get preview links) |
 | Online play | Cloudflare Worker `gamelake-tables` (Durable Objects) |
-| Database | Cloudflare D1 `gamelake` |
+| Database | Cloudflare D1 `gamelake-weur` (Western Europe), bound as `DB` to the Pages project AND in `tables/wrangler.toml`: change both together (see `scripts/d1-move.md`). Old `gamelake` kept until <move date + 30 days> |
 | Domain | Hostinger (DNS on Cloudflare) |
 | Email | hello@gamelake.com, Cloudflare Email Routing to Gmail |
 | How the code works | `CLAUDE.md` in the repo (detailed working notes), `tables/README.md` for online play |
