@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import {
   useCallback,
   useEffect,
@@ -977,7 +978,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
         onPointerLeave={onLeave}
         onContextMenu={(e) => e.preventDefault()}
       >
-        <canvas ref={canvas} className={s.canvas} aria-label="Whack-a-Mole" />
+        <canvas ref={canvas} className={s.canvas} aria-label={gameName("whackamole", locale)} />
         {showStart && (
           <button
             type="button"

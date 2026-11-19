@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { useAudioSync } from "../shared/useAudioSync";
 
 import { ModeSeg } from "../shared/ModeSeg";
@@ -986,7 +987,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           }
           aria-hidden={hideGrid || undefined}
           role="grid"
-          aria-label="Minesweeper"
+          aria-label={gameName("minesweeper", locale)}
           aria-rowcount={board.rows}
           aria-colcount={board.cols}
           onKeyDown={onKey}

@@ -60,6 +60,8 @@ export type BoardPile = {
   /** What to draw when the pile is empty. */
   slot?: "empty" | "foundation" | "stock" | "recycle" | "none";
   slotLabel?: ReactNode;
+  /** What a screen reader calls the empty pile (in the page's language) when slotLabel isn't plain text. */
+  slotName?: string;
 };
 
 type Props = {
@@ -261,7 +263,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
             className={`${s.slot} ${s[`slot_${p.slot}`] ?? ""}`}
             style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)` }}
             onClick={() => !p.cards.length && onTap(p.key, -1)}
-            aria-label={typeof p.slotLabel === "string" ? p.slotLabel : p.key}
+            aria-label={p.slotName ?? (typeof p.slotLabel === "string" ? p.slotLabel : p.key)}
             tabIndex={p.cards.length ? -1 : 0}
           >
             {p.slotLabel}

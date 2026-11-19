@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import {
   useCallback,
   useEffect,
@@ -577,7 +578,7 @@ export function Reversi({ locale }: { locale: Locale }) {
           ref={boardRef}
           className={s.board}
           role="grid"
-          aria-label="Reversi"
+          aria-label={gameName("reversi", locale)}
         >
           {shown.map((d, i) => {
             const legal = moves.has(i);

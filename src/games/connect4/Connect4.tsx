@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -344,7 +345,7 @@ export function Connect4({ locale }: { locale: Locale }) {
             />
           ))}
         </div>
-        <div ref={board} className={s.frame} role="grid" aria-label="4 in a Row" onPointerLeave={() => setHover(null)}>
+        <div ref={board} className={s.frame} role="grid" aria-label={gameName("connect4", locale)} onPointerLeave={() => setHover(null)}>
           {Array.from({ length: COLS }, (_, col) => (
             <button
               key={col}

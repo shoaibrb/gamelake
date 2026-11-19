@@ -1,5 +1,7 @@
 "use client";
 
+import { a11yStrings } from "@/games/shared/a11yStrings";
+import { gameName } from "@/lib/games";
 import { HintIcon } from "../shared/HintIcon";
 import {
   useCallback,
@@ -687,7 +689,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
             <button
               type="button"
               className={s.arrow}
-              aria-label="Previous clue"
+              aria-label={a11yStrings[locale].prevClue}
               onClick={() => nextEntry(-1)}
             >
               ‹
@@ -706,16 +708,16 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
             <button
               type="button"
               className={s.arrow}
-              aria-label="Next clue"
+              aria-label={a11yStrings[locale].nextClue}
               onClick={() => nextEntry(1)}
             >
               ›
             </button>
           </div>
           {locale === "ja" ? (
-            <KanaPad katakana extra={["ー"]} keyClass={s.key} wideClass={s.back} onKey={type} onMod={mod} onDel={backspace} delLabel="Backspace" />
+            <KanaPad katakana extra={["ー"]} keyClass={s.key} wideClass={s.back} onKey={type} onMod={mod} onDel={backspace} delLabel={a11yStrings[locale].backspace} />
           ) : (
-          <div className={s.kb} role="group" aria-label="Keyboard">
+          <div className={s.kb} role="group" aria-label={a11yStrings[locale].keyboard}>
             {keyboards[locale].map((row, r) => (
               <div
                 key={r}
@@ -742,7 +744,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
                   <button
                     type="button"
                     className={`${s.key} ${s.back}`}
-                    aria-label="Backspace"
+                    aria-label={a11yStrings[locale].backspace}
                     onClick={backspace}
                   >
                     ⌫
@@ -817,7 +819,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
             { "--cols": puzzle.cols, "--rows": puzzle.rows } as CSSProperties
           }
           role="grid"
-          aria-label="Crossword"
+          aria-label={gameName("crossword", locale)}
         >
           {puzzle.solution.map((v, i) =>
             v === null ? (

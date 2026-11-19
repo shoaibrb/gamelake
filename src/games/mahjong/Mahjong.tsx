@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { UndoIcon } from "../shared/UndoIcon";
 import {
   useCallback,
@@ -547,7 +548,7 @@ export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boole
               } as CSSProperties
             }
             role="group"
-            aria-label="Mahjong"
+            aria-label={gameName("mahjong", locale)}
           >
             {/* the sponsor's logo sits under the tiles and shows as the middle clears */}
             {xmas && (

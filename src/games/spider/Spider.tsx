@@ -1,5 +1,7 @@
 "use client";
 
+import { gameName } from "@/lib/games";
+import { a11yStrings } from "@/games/shared/a11yStrings";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -346,9 +348,10 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
         upStep: Math.round(ch * 0.27),
         maxBottom: height - 2,
         slot: "empty" as const,
+        slotName: a11yStrings[locale].column(i + 1),
       })),
     ];
-  }, [state, geo]);
+  }, [state, geo, locale]);
 
   const tabIndex = (key: string) =>
     key.startsWith("tab") ? Number(key.slice(3)) : -1;
@@ -473,7 +476,7 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
             onDrop={onDrop}
             hint={hintCards}
            
-            ariaLabel="Spider Solitaire"
+            ariaLabel={gameName("spider", locale)}
           />
         )}
         <span className={s.moves}>

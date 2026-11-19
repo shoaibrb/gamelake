@@ -26,7 +26,8 @@ export default function NotFound() {
             <br />
             <span lang="es">No encontramos esta página.</span> · <span lang="pt">Página não encontrada.</span> · <span lang="tr">Sayfa bulunamadı.</span> ·{" "}
             <span lang="fr">Page introuvable.</span> · <span lang="de">Seite nicht gefunden.</span> · <span lang="pl">Nie znaleziono strony.</span> ·{" "}
-            <span lang="it">Pagina non trovata.</span> · <span lang="nl">Pagina niet gevonden.</span> · <span lang="sv">Sidan hittades inte.</span>
+            <span lang="it">Pagina non trovata.</span> · <span lang="nl">Pagina niet gevonden.</span> · <span lang="sv">Sidan hittades inte.</span> ·{" "}
+            <span lang="ja">ページが見つかりません。</span>
           </p>
           <Link href="/" className={s.notFoundBtn}>
             Back to games

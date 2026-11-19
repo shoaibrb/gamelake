@@ -881,3 +881,18 @@ export const COLOURS = [
   "#8bc34a", "#2a9d5c", "#1fd1c1", "#3a86ff",
   "#1d3f8a", "#8e5bd8", "#ff70a6", "#ffc8dd",
 ];
+
+/** Spoken names of COLOURS, in the same order (screen readers used to read out the hex codes). */
+export const COLOUR_NAMES: Record<Locale, string[]> = {
+  en: ["Black", "White", "Grey", "Brown", "Red", "Orange", "Amber", "Yellow", "Light green", "Green", "Turquoise", "Blue", "Navy", "Purple", "Pink", "Light pink"],
+  es: ["Negro", "Blanco", "Gris", "Marrón", "Rojo", "Naranja", "Ámbar", "Amarillo", "Verde claro", "Verde", "Turquesa", "Azul", "Azul marino", "Morado", "Rosa", "Rosa claro"],
+  pt: ["Preto", "Branco", "Cinza", "Marrom", "Vermelho", "Laranja", "Âmbar", "Amarelo", "Verde-claro", "Verde", "Turquesa", "Azul", "Azul-marinho", "Roxo", "Rosa", "Rosa-claro"],
+  tr: ["Siyah", "Beyaz", "Gri", "Kahverengi", "Kırmızı", "Turuncu", "Kehribar", "Sarı", "Açık yeşil", "Yeşil", "Turkuaz", "Mavi", "Lacivert", "Mor", "Pembe", "Açık pembe"],
+  fr: ["Noir", "Blanc", "Gris", "Marron", "Rouge", "Orange", "Ambre", "Jaune", "Vert clair", "Vert", "Turquoise", "Bleu", "Bleu marine", "Violet", "Rose", "Rose clair"],
+  de: ["Schwarz", "Weiß", "Grau", "Braun", "Rot", "Orange", "Bernstein", "Gelb", "Hellgrün", "Grün", "Türkis", "Blau", "Marineblau", "Lila", "Pink", "Hellrosa"],
+  it: ["Nero", "Bianco", "Grigio", "Marrone", "Rosso", "Arancione", "Ambra", "Giallo", "Verde chiaro", "Verde", "Turchese", "Blu", "Blu scuro", "Viola", "Rosa", "Rosa chiaro"],
+  pl: ["Czarny", "Biały", "Szary", "Brązowy", "Czerwony", "Pomarańczowy", "Bursztynowy", "Żółty", "Jasnozielony", "Zielony", "Turkusowy", "Niebieski", "Granatowy", "Fioletowy", "Różowy", "Jasnoróżowy"],
+  nl: ["Zwart", "Wit", "Grijs", "Bruin", "Rood", "Oranje", "Amber", "Geel", "Lichtgroen", "Groen", "Turquoise", "Blauw", "Marineblauw", "Paars", "Roze", "Lichtroze"],
+  sv: ["Svart", "Vit", "Grå", "Brun", "Röd", "Orange", "Bärnsten", "Gul", "Ljusgrön", "Grön", "Turkos", "Blå", "Marinblå", "Lila", "Rosa", "Ljusrosa"],
+  ja: ["黒", "白", "グレー", "茶色", "赤", "オレンジ", "琥珀色", "黄色", "黄緑", "緑", "ターコイズ", "青", "紺", "紫", "ピンク", "薄いピンク"],
+};

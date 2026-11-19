@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -1278,7 +1279,7 @@ export function Chess({ locale }: { locale: Locale }) {
             ref={boardRef}
             className={`${s.board} ${drag ? s.dragging : ""}`}
             role="grid"
-            aria-label="Chess"
+            aria-label={gameName("chess", locale)}
             onPointerDown={onBoardDown}
             onPointerMove={onBoardMove}
             onPointerUp={onBoardUp}

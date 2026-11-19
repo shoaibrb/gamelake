@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import {
   useCallback,
   useEffect,
@@ -1069,7 +1070,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
         onPointerCancel={onSkyUp}
         onContextMenu={(e) => e.preventDefault()}
       >
-        <canvas ref={canvas} className={s.canvas} aria-label="Space Rocks" />
+        <canvas ref={canvas} className={s.canvas} aria-label={gameName("spacerocks", locale)} />
         {touchPad}
         {!race && status === "playing" && (
           <span className={s.waveTag}>{t.waveN(hud.wave)}</span>

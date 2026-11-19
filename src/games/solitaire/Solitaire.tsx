@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -656,7 +657,7 @@ export function Solitaire({ locale, turn3 = false, xmas = false }: { locale: Loc
             onDrop={onDrop}
             hint={hintCards}
             className={xmas ? cs.xmasBacks : undefined}
-            ariaLabel="Solitaire"
+            ariaLabel={gameName("solitaire", locale)}
           />
         )}
         <span className={s.moves}>

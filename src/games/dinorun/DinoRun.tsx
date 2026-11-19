@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import {
   useCallback,
   useEffect,
@@ -1022,7 +1023,7 @@ export function DinoRun({ locale }: { locale: Locale }) {
         onPointerCancel={onUp}
         onContextMenu={(e) => e.preventDefault()}
       >
-        <canvas ref={canvas} className={s.canvas} aria-label="Dino Run" />
+        <canvas ref={canvas} className={s.canvas} aria-label={gameName("dinorun", locale)} />
         {touch && status !== "over" && (
           <button
             type="button"

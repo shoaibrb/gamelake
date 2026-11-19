@@ -38,6 +38,21 @@ import { categoryPath } from "@/lib/categories";
 import s from "./site.module.css";
 import ev from "./eventShell.module.css";
 
+/** Screen-reader names for the logo link and the header/footer menus. */
+const landmarks: Record<Locale, { home: string; main: string; footer: string }> = {
+  en: { home: "GameLake home", main: "Main menu", footer: "Footer" },
+  es: { home: "Inicio de GameLake", main: "Menú principal", footer: "Pie de página" },
+  pt: { home: "Página inicial do GameLake", main: "Menu principal", footer: "Rodapé" },
+  tr: { home: "GameLake ana sayfası", main: "Ana menü", footer: "Alt bilgi" },
+  fr: { home: "Accueil GameLake", main: "Menu principal", footer: "Pied de page" },
+  de: { home: "GameLake-Startseite", main: "Hauptmenü", footer: "Fußzeile" },
+  pl: { home: "Strona główna GameLake", main: "Menu główne", footer: "Stopka" },
+  it: { home: "Home di GameLake", main: "Menu principale", footer: "Piè di pagina" },
+  nl: { home: "GameLake-startpagina", main: "Hoofdmenu", footer: "Voettekst" },
+  sv: { home: "GameLakes startsida", main: "Huvudmeny", footer: "Sidfot" },
+  ja: { home: "GameLakeホーム", main: "メインメニュー", footer: "フッター" },
+};
+
 /** "Language", in each language (the language menu's name for screen readers). */
 const LANGUAGE_LABEL: Record<Locale, string> = {
   en: "Language",
@@ -110,7 +125,7 @@ export function SiteShell({
         <Link
           href={localePath(locale)}
           className={s.logo}
-          aria-label="GameLake home"
+          aria-label={landmarks[locale].home}
         >
           <LogoMark />
           <span className={s.wordmark}>gamelake</span>
@@ -120,7 +135,7 @@ export function SiteShell({
           action={localePath(locale)}
           t={{ label: t.searchLabel, placeholder: t.searchPlaceholder, ...t.search }}
         />
-        <nav className={s.nav} aria-label="Main">
+        <nav className={s.nav} aria-label={landmarks[locale].main}>
           {/* Games menu and Daily went on 16 Nov 2026 (Shoaib): Home's filters browse, the footer links the categories,
               Daily is on Me's Today strip. Each item has the phone tab bar's icon. */}
           <Link href={localePath(locale, "together/")} className={s.navItem}>
@@ -171,7 +186,7 @@ export function SiteShell({
       <footer className={`${s.footer} ${look ? `${ev.ftr} ${ev[look]}` : ""}`} data-app-hide data-build={process.env.NEXT_PUBLIC_BUILD}>
         <div className={s.footerInner}>
           <div className={s.footerTop}>
-            <Link href={localePath(locale)} className={s.footerLogo} aria-label="GameLake home">
+            <Link href={localePath(locale)} className={s.footerLogo} aria-label={landmarks[locale].home}>
               <span className={s.footerWordmark}>gamelake</span>
             </Link>
             <nav className={s.footerRow} aria-label={t.search.games}>
@@ -229,7 +244,7 @@ export function SiteShell({
           </nav>
           <div className={s.footerBar}>
             <span>© {new Date().getFullYear()} GameLake</span>
-            <nav className={s.footerRow} aria-label="Footer">
+            <nav className={s.footerRow} aria-label={landmarks[locale].footer}>
               <Link href={localePath(locale, "about/")}>{t.footer.about}</Link>
               <Link href={developersPath(locale)}>{t.footer.developers}</Link>
               <Link href={contributePath(locale)}>{contributeStrings[locale].nav}</Link>

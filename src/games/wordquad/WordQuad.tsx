@@ -1,5 +1,6 @@
 "use client";
 
+import { a11yStrings } from "@/games/shared/a11yStrings";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
@@ -546,7 +547,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
               )}
             />
           ) : (
-          <div className={wg.kb} role="group" aria-label="Keyboard">
+          <div className={wg.kb} role="group" aria-label={a11yStrings[locale].keyboard}>
             {kb.map((row, r) => {
               const last = r === kb.length - 1;
               return (

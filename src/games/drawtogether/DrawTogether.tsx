@@ -35,7 +35,7 @@ import {
 } from "./engine";
 import { basePicture, drawSample, exportPicture, Painting, PAPER_BG, type Pt } from "./paint";
 import { loadLocal, saveLocal, type Saved } from "./store";
-import { COLOURS, dtStrings, type TipTarget } from "./strings";
+import { COLOURS, COLOUR_NAMES, dtStrings, type TipTarget } from "./strings";
 import s from "./drawtogether.module.css";
 import { useVelvet, VelvetRoot, VelvetTitle, velvetEnd, velvetCss } from "../shared/velvet/Velvet";
 import { DRAW_TITLE, VSTEPS } from "../shared/velvet/steps";
@@ -962,8 +962,8 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   );
   const colours = (
     <div className={s.colours} role="group" aria-label={t.sheets.colours}>
-      {COLOURS.map((c) => (
-        <button key={c} type="button" className={`${s.dot} ${c === color ? s.dotOn : ""}`} style={{ background: c }} aria-label={c} aria-pressed={c === color} onClick={() => setColor(c)} />
+      {COLOURS.map((c, i) => (
+        <button key={c} type="button" className={`${s.dot} ${c === color ? s.dotOn : ""}`} style={{ background: c }} aria-label={COLOUR_NAMES[locale][i] ?? c} aria-pressed={c === color} onClick={() => setColor(c)} />
       ))}
       {partnerColour && !COLOURS.includes(partnerColour) && (
         <button type="button" className={`${s.dot} ${s.partner} ${partnerColour === color ? s.dotOn : ""}`} style={{ background: partnerColour }} aria-label={t.partnerColour(them)} title={t.partnerColour(them)} onClick={() => setColor(partnerColour)} />

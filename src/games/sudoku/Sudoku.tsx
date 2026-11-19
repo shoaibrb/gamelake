@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { useAudioSync } from "../shared/useAudioSync";
 
 import { ModeSeg } from "../shared/ModeSeg";
@@ -994,7 +995,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
           style={hideGrid ? { filter: "blur(10px)" } : undefined}
           aria-hidden={hideGrid || undefined}
           role="grid"
-          aria-label="Sudoku"
+          aria-label={gameName("sudoku", locale)}
           aria-rowcount={9}
           aria-colcount={9}
           onKeyDown={onKey}

@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -320,7 +321,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
         ) : undefined
       }
     >
-      <div className={s.board} role="grid" aria-label="Tic-Tac-Toe">
+      <div className={s.board} role="grid" aria-label={gameName("tictactoe", locale)}>
         <div className={s.grid} aria-hidden="true">
           {[1, 2].map((k) => (
             <span key={`v${k}`} className={`${s.groove} ${s.v}`} style={{ left: `${(k * 100) / 3}%` }} />

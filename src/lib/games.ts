@@ -213,9 +213,20 @@ export function coverAlt(locale: Locale, name: string): string {
       return `Okładka gry ${name}`;
     case "it":
       return `Copertina del gioco ${name}`;
+    case "nl":
+      return `Omslag van het spel ${name}`;
+    case "sv":
+      return `Omslagsbild för spelet ${name}`;
+    case "ja":
+      return `${name}のカバー画像`;
     default:
       return `${name} game cover`;
   }
+}
+
+/** A game's name in the page's language (screen-reader labels on game boards). */
+export function gameName(id: string, locale: Locale): string {
+  return games.find((g) => g.id === id)?.name[locale] ?? id;
 }
 
 /** The cover as page metadata (og:image and twitter card), or nothing for a game without one. */

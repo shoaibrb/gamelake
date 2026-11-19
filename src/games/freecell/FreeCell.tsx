@@ -1,5 +1,7 @@
 "use client";
 
+import { gameName } from "@/lib/games";
+import { a11yStrings } from "@/games/shared/a11yStrings";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -392,6 +394,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
         cards: cc === null ? [] : [{ id: cc, up: true }],
         slot: "empty" as const,
         slotLabel: "",
+        slotName: a11yStrings[locale].freeCell(i + 1),
       })),
       ...state.found.map((p, i) => ({
         key: `found${i}`,
@@ -400,6 +403,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
         cards: p.map((id) => ({ id, up: true })),
         slot: "foundation" as const,
         slotLabel: <SuitIcon suit={i} />,
+        slotName: a11yStrings[locale].foundation(i + 1),
       })),
       ...state.tab.map((p, i) => ({
         key: `tab${i}`,
@@ -409,9 +413,10 @@ export function FreeCell({ locale }: { locale: Locale }) {
         upStep: Math.round(ch * 0.27),
         maxBottom: height - 2,
         slot: "empty" as const,
+        slotName: a11yStrings[locale].column(i + 1),
       })),
     ];
-  }, [state, geo]);
+  }, [state, geo, locale]);
 
   useEffect(() => {
   }, [piles, geo]);
@@ -512,7 +517,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
             onDrop={onDrop}
             hint={hintCards}
            
-            ariaLabel="FreeCell"
+            ariaLabel={gameName("freecell", locale)}
           />
         )}
         <span className={s.moves}>

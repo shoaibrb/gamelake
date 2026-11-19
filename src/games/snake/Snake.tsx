@@ -1,5 +1,7 @@
 "use client";
 
+import { a11yStrings } from "@/games/shared/a11yStrings";
+import { gameName } from "@/lib/games";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
@@ -554,16 +556,17 @@ export function Snake({ locale }: { locale: Locale }) {
       lesson={teachOn ? lesson : null}
       teach={{ onClick: toggleTeach, on: teachOn }}
       below={
-        <div className={`${s.pad}`} role="group" aria-label="Controls">
-          <button type="button" className={`${sh.btn} ${s.up}`} aria-label="Up" onPointerDown={() => turn("up")}>
+        <div className={`${s.pad}`} role="group" aria-label={a11yStrings[locale].controls}>
+          <button type="button" className={`${sh.btn} ${s.up}`} aria-label={a11yStrings[locale].up} onPointerDown={() => turn("up")}>
             ▲
           </button>
-          <button type="button" className={`${sh.btn} ${s.left}`} aria-label="Left" onPointerDown={() => turn("left")}>
+          <button type="button" className={`${sh.btn} ${s.left}`} aria-label={a11yStrings[locale].left} onPointerDown={() => turn("left")}>
             ◀
           </button>
           <button
             type="button"
             className={`${sh.btn} ${s.mid}`}
+            aria-label={status === "playing" ? a11yStrings[locale].pause : a11yStrings[locale].play}
             onClick={() => {
               const st = g.current;
               if (st.status === "playing") {
@@ -574,10 +577,10 @@ export function Snake({ locale }: { locale: Locale }) {
           >
             {status === "playing" ? "❚❚" : "▶"}
           </button>
-          <button type="button" className={`${sh.btn} ${s.right}`} aria-label="Right" onPointerDown={() => turn("right")}>
+          <button type="button" className={`${sh.btn} ${s.right}`} aria-label={a11yStrings[locale].right} onPointerDown={() => turn("right")}>
             ▶
           </button>
-          <button type="button" className={`${sh.btn} ${s.down}`} aria-label="Down" onPointerDown={() => turn("down")}>
+          <button type="button" className={`${sh.btn} ${s.down}`} aria-label={a11yStrings[locale].down} onPointerDown={() => turn("down")}>
             ▼
           </button>
         </div>
@@ -591,7 +594,7 @@ export function Snake({ locale }: { locale: Locale }) {
         onPointerCancel={() => (swipe.current = null)}
       >
         <div className={s.plain}>
-          <canvas ref={canvas} className={s.canvas} tabIndex={0} aria-label="Snake" onKeyDown={onKeyCanvas} />
+          <canvas ref={canvas} className={s.canvas} tabIndex={0} aria-label={gameName("snake", locale)} onKeyDown={onKeyCanvas} />
         </div>
         {(status === "ready" || status === "paused") && (
           <button type="button" className={s.startHint} onClick={start}>

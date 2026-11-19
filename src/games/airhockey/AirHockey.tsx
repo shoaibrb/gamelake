@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import {
   useCallback,
   useEffect,
@@ -1144,7 +1145,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
           onPointerLeave={onLeave}
           onContextMenu={(e) => e.preventDefault()}
         >
-          <canvas ref={canvas} className={s.canvas} aria-label="Air Hockey" />
+          <canvas ref={canvas} className={s.canvas} aria-label={gameName("airhockey", locale)} />
           {twoP && touch && !landscape && status !== "over" && (
             <>
               <span className={`${s.sideTag} ${s.sideTop}`}>{t.p2}</span>

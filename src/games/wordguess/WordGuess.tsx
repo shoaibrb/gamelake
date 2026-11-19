@@ -1,5 +1,6 @@
 "use client";
 
+import { a11yStrings } from "@/games/shared/a11yStrings";
 import { HintIcon } from "../shared/HintIcon";
 import {
   useCallback,
@@ -1072,7 +1073,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
               delLabel={t.back}
             />
           ) : (
-          <div className={s.kb} role="group" aria-label="Keyboard">
+          <div className={s.kb} role="group" aria-label={a11yStrings[locale].keyboard}>
             {kb.map((row, r) => {
               const last = r === kb.length - 1;
               return (
