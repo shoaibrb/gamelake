@@ -412,7 +412,7 @@ Drift playtests (20 Nov 2026, branch `preview-drift-env`, NOT on main; Shoaib ap
 `userData.surf` + `span`) and real scenery (`envProps.ts`, Poly Haven CC0 models in `public/drift/scenery/` made in Blender on Shoaib's PC:
 rocks decimated, leafy trees baked to crossed picture cards, jacaranda recoloured pink = cherry; InstancedMesh per part, placed outside the
 walls and grandstands (`userData.stand`), each circuit's tint; drawn scenery tagged with `markScenery` is hidden when its replacement loads).
-`cars` = glTF cars from `/drift/cars/<body>.glb` (`modelCars.ts`; none yet, waiting on unbranded CC0 cars). Sources in each folder's SOURCES.md;
+`cars` = one glTF car for every body, `/drift/cars/car.glb` (Concept Car 025, `modelCars.ts`: materials by role name, glass/chrome/rims/tyres/lamps from `shared()`, paint per driver; check it close up with `/home/claude/tools/drift/view/` (esbuild into out/_carview, shot.py)). Licence note in SOURCES.md (title CC0, its license.txt says Sketchfab Standard): settle before it ships. Sources in each folder's SOURCES.md;
 tools `/home/claude/tools/drift/` (tex_webp.py, sakura_pink.py); Blender build helpers live in `Documents\GameLake\drift\scenery`.
 
 ## Mini Golf (Lake Course, 3D)

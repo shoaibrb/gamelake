@@ -9,7 +9,8 @@
  * - four wheel nodes `wheel_fl`, `wheel_fr`, `wheel_rl`, `wheel_rr` with their origin at the hub and the axle
  *   along X (they spin about X, the front ones steer about Y);
  * - materials by name: `paint*` takes the driver's colour, `brake*` are the tail lamps (lit when braking),
- *   `caliper*` the brake calipers; anything else is drawn as exported;
+ *   `caliper*` the brake calipers; `glass`, `chrome`, `rim`, `disc`, `tyre`, `trim`, `blockers`, `head`,
+ *   `lamp_cover`, `tail_cover` get the game's own materials (`shared`); anything else is drawn as exported;
  * - optional empties `lamp_l` / `lamp_r` where the tail lamps glow (else they are guessed from the body's back).
  */
 import * as THREE from "three";
@@ -45,6 +46,49 @@ export function loadCarModels(): Promise<boolean> {
   return loading;
 }
 
+/** The car's other parts, one material each shared by every car: tinted glass, chrome, metal rims, rubber, lamps. */
+const SHARED = new Map<string, THREE.Material>();
+function shared(name: string): THREE.Material | null {
+  const role = name.split(".")[0];
+  const hit = SHARED.get(role);
+  if (hit) return hit;
+  let m: THREE.Material | null = null;
+  switch (role) {
+    case "glass": // dark tinted windows that mirror the sky
+      m = new THREE.MeshPhysicalMaterial({ color: 0x0b1118, metalness: 0, roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 1.8, reflectivity: 1 });
+      break;
+    case "chrome":
+      m = new THREE.MeshStandardMaterial({ color: 0xe6e9ee, metalness: 1, roughness: 0.08, envMapIntensity: 1.4 });
+      break;
+    case "rim": // gunmetal alloy
+      m = new THREE.MeshStandardMaterial({ color: 0x8a9099, metalness: 1, roughness: 0.28, envMapIntensity: 1.2 });
+      break;
+    case "disc":
+      m = new THREE.MeshStandardMaterial({ color: 0x6c6f73, metalness: 0.9, roughness: 0.42 });
+      break;
+    case "tyre":
+      m = new THREE.MeshStandardMaterial({ color: 0x141414, metalness: 0, roughness: 0.88 });
+      break;
+    case "trim": // satin black splitters, sills and diffuser
+      m = new THREE.MeshStandardMaterial({ color: 0x0c0d0f, metalness: 0.1, roughness: 0.55 });
+      break;
+    case "blockers":
+      m = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 1 });
+      break;
+    case "head": // the headlamp strips glow white
+      m = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf4f7ff, emissiveIntensity: 2.2, roughness: 0.3 });
+      break;
+    case "lamp_cover": // clear lens over the headlamps
+      m = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0, transparent: true, opacity: 0.22, clearcoat: 1, envMapIntensity: 1.5, depthWrite: false });
+      break;
+    case "tail_cover": // red lens over the tail lamps
+      m = new THREE.MeshPhysicalMaterial({ color: 0x9a0a12, metalness: 0, roughness: 0.05, transparent: true, opacity: 0.55, clearcoat: 1, depthWrite: false });
+      break;
+  }
+  if (m) SHARED.set(role, m);
+  return m;
+}
+
 function buildModelCar(look: CarLook): CarMesh | null {
   const base = model;
   if (!base) return null;
@@ -61,25 +105,23 @@ function buildModelCar(look: CarLook): CarMesh | null {
     const name = m.name.toLowerCase();
     let out: THREE.Material = m;
     if (name.startsWith("paint")) {
-      const p = new THREE.MeshPhysicalMaterial({
+      // the driver's colour under a clear coat, so the body reads as painted metal
+      mats.paint ??= new THREE.MeshPhysicalMaterial({
         color: look.paint,
-        metalness: 0.55,
-        roughness: 0.34,
+        metalness: 0.45,
+        roughness: 0.32,
         clearcoat: 1,
-        clearcoatRoughness: 0.03,
-        envMapIntensity: 1.15,
+        clearcoatRoughness: 0.04,
+        envMapIntensity: 1.3,
       });
-      const s = m as THREE.MeshStandardMaterial;
-      // keep the model's detail maps (panel lines, flakes), drop its own colour
-      if (s.normalMap) p.normalMap = s.normalMap;
-      if (s.aoMap) p.aoMap = s.aoMap;
-      mats.paint ??= p;
       out = mats.paint;
     } else if (name.startsWith("brake")) {
       mats.brake ??= new THREE.MeshStandardMaterial({ color: 0x5a0610, emissive: 0xff1430, emissiveIntensity: 1, roughness: 0.25 });
       out = mats.brake;
-    } else if (name.startsWith("caliper") && look.caliper !== undefined) {
-      out = new THREE.MeshStandardMaterial({ color: look.caliper, roughness: 0.4, metalness: 0.2 });
+    } else if (name.startsWith("caliper")) {
+      out = new THREE.MeshStandardMaterial({ color: look.caliper ?? 0xc8102e, roughness: 0.35, metalness: 0.2 });
+    } else {
+      out = shared(name) ?? m;
     }
     own.set(m, out);
     return out;
@@ -87,11 +129,6 @@ function buildModelCar(look: CarLook): CarMesh | null {
   car.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
-    // inner black filler panels (`blockers*`) sit just under the slimmed body and flicker through it
-    if (!Array.isArray(mesh.material) && mesh.material.name.toLowerCase().startsWith("blockers")) {
-      mesh.visible = false;
-      return;
-    }
     mesh.castShadow = true;
     mesh.material = Array.isArray(mesh.material) ? mesh.material.map(swap) : swap(mesh.material);
   });
