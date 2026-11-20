@@ -1,7 +1,7 @@
 # GameLake — working notes
 
 Poki-style browser games portal at gamelake.com. Next.js 15 static export on Cloudflare Pages
-(Pages Functions in `functions/`, D1 bound as `DB`). **Eleven locales: en, es, pt, tr, fr, de, pl, it, nl, sv, ja** (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`;
+(Pages Functions in `functions/`, D1 bound as `DB`). **Twelve locales: en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko** (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`;
 Italian: informal "tu", ASCII slugs, glossary in `scripts/italian/glossary.json`, pipeline in `scripts/italian/pipeline/`;
 Dutch (nl, 16 Nov 2026): informal "je", ASCII slugs, glossary `scripts/dutch/glossary.json`, paths /nl/spelletjes/ and /nl/uitleg/;
 Swedish (sv, 16 Nov 2026): informal "du", slugs with å/ä→a, ö→o, glossary `scripts/swedish/glossary.json`, paths /sv/spel/ and /sv/guider/;
@@ -9,8 +9,10 @@ Swedish games keep Å Ä Ö as letters of their own (Word Guess, Word Ladder, Ha
 Japanese (ja, 17 Nov 2026): polite です/ます sentences, short dictionary-form buttons, romaji/English ASCII slugs, glossary
 `scripts/japanese/glossary.json` (names from Ahrefs JP; trademark-safe: リバーシ not オセロ, 麻雀ソリティア not 上海, ナンプレ not 数独,
 お絵かきロジック not ピクロス), paths /ja/games/ and /ja/guides/, articles only for terms Japan searches (first: billiards-rules, 18 Nov 2026); Japanese text uses the reader's system font
-(`html[lang="ja"]` in globals.css, nothing downloaded). See "Japanese word games" below).
-**Every new string needs all ELEVEN locales** (nl, sv and ja too), or the build fails. Shared pipeline for nl/sv: `scripts/locales/pipeline/`
+(`html[lang="ja"]` in globals.css, nothing downloaded). See "Japanese word games" below;
+Korean (ko, 20 Nov 2026): polite 해요체 UI, Hops 반말, English ASCII slugs (same as en), paths /ko/games/ and /ko/guides/ (no articles yet),
+names from Ahrefs KR (plan + table in the project doc gamelake-korean-plan), Korean system font (`html[lang="ko"]`). See "Korean" below).
+**Every new string needs all TWELVE locales** (nl, sv, ja and ko too), or the build fails. Shared pipeline for nl/sv: `scripts/locales/pipeline/`
 (extract.mjs finds locale objects missing nl/sv, translate.py writes them with the API, apply.mjs splices them; run it again after other
 chats add strings). Articles: Dutch and Swedish get ONLY the guides people search for in those markets (Shoaib, 16 Nov: games site, not a
 blog; list and Ahrefs volumes in `scripts/locales/pipeline/gen_articles.py`); every game, its page guide and the UI are fully translated.
@@ -22,7 +24,7 @@ land is drawn as part of Palestine (merged into one shape): `scripts/flags/build
 `scripts/mapquiz/build.mjs`.
 **Content rule (Shoaib, 16 Nov 2026): no pigs or pork anywhere either**: no pig characters, avatars or art (Sparky the dragon was
 redrawn so it can't read as a pig), no pig/pork words in word lists, quizzes, crosswords, drawing words, lines or articles (pig, pork,
-bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 11 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
+bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 12 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
 are blanked to "###" in place (indexes and dailies stay put; `/home/claude/tools/nopig_ladder.py` fixed the puzzles that used them),
 Word Guess answers are swapped in place. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
 
@@ -36,6 +38,25 @@ Word lists: `scripts/japanese/words.py` (wordfreq + UniDic readings, LDNOOBW and
 `wordguess/words/ja.*.json` and `wordladder/words/ja3–5.json`; crossword banks `crossword/bank/ja.ts`, Christmas/Valentine `ja` in
 xmasBank/valBank. Hopsketch and Flag/Map Quiz typing compare katakana as hiragana (`norm`). Map Quiz has the Japan pack
 `jp-prefectures` (都道府県クイズ, variant page /ja/games/todofuken-quiz/; Okinawa in a box at the bottom right).
+
+## Korean (20 Nov 2026, branch `korean`)
+Every UI string, game, page guide (`src/content/guides/ko.ts`), variant guide, legal page and word file in Korean, written by hand in
+chat with helpers (no API) and spliced with the shared pipeline (`scripts/locales/pipeline`, `LANGS=ko`; blocks/maps need `koId`).
+Word games in Hangul (`src/games/shared/hangul.ts`: `toJamo` / `fromJamo`, 두벌식 `keyEventJamo`, 24 basic jamo; compound jamo
+split: ㄲ = ㄱㄱ, ㅘ = ㅗㅏ, ㅐ = ㅏㅣ):
+- Word Guess / Word Quad: 5 jamo (사과 = ㅅㅏㄱㅗㅏ), Hangman: guesses jamo, Word Ladder: change one jamo a step (사랑 → 사람; 4/5/6 jamo
+  for Easy/Medium/Hard, files ko3/ko4/ko5 by level), Word Hive: seven jamo. Words are stored as jamo and shown joined with `fromJamo`
+  (`wordText` in wordguess/engine.ts; the ladder rung and hive chips show the word; the Korean ladder strings join via `J`).
+- Physical keys type jamo by position (KeyboardEvent.code), with or without the Korean input method; the on-screen keys are the
+  jamo rows in `keyboards.ko`. Crossword squares hold syllables: `typeJamo` in Crossword.tsx composes them like an input method
+  (ㄱ → 가 → 간; 간 + ㅏ moves 나 to the next square), Backspace takes back one jamo. Bank `crossword/bank/ko.ts` (2–6 syllables).
+- Lists: `PYTHONHASHSEED=0 python3 scripts/korean/words.py <LDNOOBW ko list>` (wordfreq + kiwipiepy common nouns, content rules;
+  Word Guess answers hand-picked in `scripts/korean/wg_answers.json`). Hangman meanings `hangman/meanings/ko.json` keyed by jamo.
+- Map Quiz pack `kr-provinces` (대한민국 시·도, `scripts/mapquiz/packs.mjs` + names in pack-names.json); Korean place names in the
+  flag/capital/pack data by `scripts/korean/geo.mjs` (i18n-iso-countries, Natural Earth NAME_KO). No variant page for it yet.
+- One name per game: `games.ts` ko names are the source; `scripts/korean/names.py` rewrote helpers' other spellings; Teach me = 알려 줘.
+- Not done yet: Korean articles (only for terms Korea searches, like ja), a /ko/ variant page for the Korea pack, the new games of the
+  plan (사과게임, 반응속도 테스트, 타자연습 …).
 
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays
@@ -247,7 +268,7 @@ clean code. Every chat follows this before anything reaches `main`:
    no new third-party scripts, trackers or embeds without asking Shoaib; no new dependency without a real need (check its licence and
    `npm audit`).
 6. **Law:** any change to what is collected, stored or sent (cookies, storage keys, analytics, error reports, chat) updates the privacy
-   page in all 11 languages in the same release, and consent rules stay as in "Analytics"; assets only own, CC0 or properly licensed
+   page in all 12 languages in the same release, and consent rules stay as in "Analytics"; assets only own, CC0 or properly licensed
    (source noted next to them); no trademarks in names/slugs; the content rules above; age ratings on games; chat 13+.
 7. **Scale and efficiency:** D1 queries hit an index and never scan per request; batch writes; cache public GETs; no work per
    request that could be done at build time; keep page weight (each game in its own chunk); real-time games keep the table step
@@ -269,11 +290,11 @@ like a swamp. "No animals" means no Hops (or turtles/frogs) dropped into covers 
 the mascot beside the games.
 
 ## Checklist for every new game
-1. Engine + component + strings (all 11 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
+1. Engine + component + strings (all 12 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
 2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameSwitch.tsx`,
    `src/lib/account.ts` (scoreGames/vsGames) and the API sets in `functions/api/[[path]].ts`.
    Give it a genre in `GENRES` (`src/lib/categories.ts`, the build fails without one): genres are the sections on
-   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 11 locales.
+   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 12 locales.
    Games are embeddable by default (listed with an Embed button on the For Developers page only, `/embed/<id>/` with the GameLake bar); only
    third-party/distributor games set `embeddable: false`. Contributed games set `credit`.
    If it has a Daily mode: `daily: true` in games.ts, append the id to the END of `DAILY_BITS` in
@@ -286,7 +307,7 @@ the mascot beside the games.
    the page's og:image and shows beside the title). Its calm backdrop: an entry in `SCENES` (`src/games/shared/scenes.ts`): the game's own gradient and one faint motif at the edges, no pictures.
    Every `<img>` needs alt text in the page's language (`coverAlt` for covers).
 4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de,pl,it,nl,sv}.ts`.
-   The first-time "How to play" card shows 3 short lines from `src/content/quickstart.ts`: add the game there (11 locales).
+   The first-time "How to play" card shows 3 short lines from `src/content/quickstart.ts`: add the game there (12 locales).
 5. "Teach me": never draw your own button. Pass `teach={{ onClick, disabled, on? }}` to GameShell (null where it
    doesn't apply, e.g. online); the shell draws the one shared button next to Hops. Hops says the hint (`say(...)` /
    quip) and the board highlights the move; also pass the text as `lesson` (counts for the achievement) but don't
