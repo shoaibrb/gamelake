@@ -4,7 +4,7 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { boards, canvasTex, catchFence, CYAN, grandstand, straightAt, PINK, rng, rubberLine, skyDome, strip, stripPart, wallBand } from "./kit";
+import { boards, canvasTex, catchFence, CYAN, grandstand, markScenery, straightAt, PINK, rng, rubberLine, skyDome, strip, stripPart, wallBand } from "./kit";
 import { KERB, type Track } from "./track";
 import type { Quality } from "./quality";
 
@@ -214,7 +214,8 @@ export function buildNight(sc: THREE.Scene, T: Track, q: Quality = 2) {
       sc.add(im);
     }
   }
-  // the city: towers with lit windows, kept clear of the track
+  // the city: towers with lit windows, kept clear of the track (the env playtest's real city replaces them)
+  const sc0 = sc.children.length;
   {
     const win = (seed: number) =>
       canvasTex(128, 256, (g) => {
@@ -281,6 +282,7 @@ export function buildNight(sc: THREE.Scene, T: Track, q: Quality = 2) {
       sc.add(new THREE.Mesh(mergeGeometries(beacons), new THREE.MeshBasicMaterial({ color: 0xff2030 })));
     }
   }
+  markScenery(sc, sc0, "towers");
   // start / finish: a lit gantry and a chequered line
   {
     const p = T.S[0];

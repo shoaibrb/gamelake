@@ -412,6 +412,16 @@ Drift playtests (20 Nov 2026, branch `preview-drift-env`, NOT on main; Shoaib ap
 `userData.surf` + `span`) and real scenery (`envProps.ts`, Poly Haven CC0 models in `public/drift/scenery/` made in Blender on Shoaib's PC:
 rocks decimated, leafy trees baked to crossed picture cards, jacaranda recoloured pink = cherry; InstancedMesh per part, placed outside the
 walls and grandstands (`userData.stand`), each circuit's tint; drawn scenery tagged with `markScenery` is hidden when its replacement loads).
+Midnight's city (20 Nov 2026, Shoaib: one map at a time, fully laid out; Midnight first) is `city.ts`, not envProps items: facades baked in
+Blender (`Documents\GameLake\drift\city\city_facades.blend`, scene FacadeBake: Poly Haven CC0 apartments + factory kits and a modelled
+glass curtain wall, ortho 12 m frames: upper floors 0–6 m, ground 6.2–9.2, crown 9.4+) packed by `/home/claude/tools/drift/city/pack.py`
+into `public/drift/city/<style>_a.webp` (colour + window mask in alpha) and `_n.webp`. Buildings are quads with those textures merged per
+style (a few draw calls); the shader lights each window from a hash of module, floor and building (shops on the street, offices by floor)
+and washes the walls with city light. Layout: street walls facing the track both sides (8 m pavement), a taller second row, infill aligned
+to the nearest stretch of track, office skyline (far ones unfogged); rooftop tanks/plant/aerials, red beacons, neon shop signs (made-up
+words). The drawn towers (`markScenery` "towers") hide once it's in. Free-camera viewer: `/home/claude/tools/drift/cityview/` (esbuild
+into out/_cityview, shot.py with x/y/z/lx/ly/lz). The trackside boards on the right-hand wall read mirrored on every circuit: fixed in
+`kit.boards` (uv flipped for o > 0).
 `cars` = one glTF car for every body, `/drift/cars/car.glb` (Concept Car 025, `modelCars.ts`: materials by role name, glass/chrome/rims/tyres/lamps from `shared()`, paint per driver; check it close up with `/home/claude/tools/drift/view/` (esbuild into out/_carview, shot.py)). Licence note in SOURCES.md (title CC0, its license.txt says Sketchfab Standard): settle before it ships. Sources in each folder's SOURCES.md;
 tools `/home/claude/tools/drift/` (tex_webp.py, sakura_pink.py); Blender build helpers live in `Documents\GameLake\drift\scenery`.
 

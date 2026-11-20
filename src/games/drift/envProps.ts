@@ -1,6 +1,6 @@
 /**
  * Real scenery (playtest, `?playtest=env`): CC0 Poly Haven models (scanned cliffs, boulders, rocks, quiver trees,
- * fir and blossom trees, street lamps, building fronts), slimmed down in Blender (rocks decimated to 0.7–6k
+ * fir and blossom trees, street lamps; Midnight's city is city.ts), slimmed down in Blender (rocks decimated to 0.7–6k
  * triangles, leafy trees baked into crossed picture cards) and given each circuit's colour so they sit with the
  * cars. Placed along the track by a seeded walk that keeps them outside the walls and out of the grandstands,
  * drawn as one InstancedMesh per model part. The drawn scenery they replace (`userData.scenery`, see
@@ -28,8 +28,6 @@ type Item = {
   tint?: number;
   /** Casts a shadow (big pieces only). */
   shadow?: boolean;
-  /** Night: the picture glows this much on its own (lit windows and signs of a city at night). */
-  glow?: number;
 };
 type Set = { hide: string[]; items: Item[] };
 
@@ -62,10 +60,8 @@ const SETS: Record<string, Set> = {
       { file: "city_lamp", n: [12, 28], d: [1.2, 2], s: [1.4, 1.6], along: true },
     ],
   },
-  midnight: {
-    hide: [],
-    items: [{ file: "city_front", n: [10, 24], d: [10, 26], s: [0.9, 1.3], along: true, tint: 0xb4b8e0, glow: 0.45, shadow: true }],
-  },
+  // Midnight's whole city is built by city.ts from baked facades; the drawn towers go once it's in
+  midnight: { hide: ["towers"], items: [] },
 };
 
 const cache = new Map<string, Promise<THREE.Object3D | null>>();
@@ -95,6 +91,14 @@ function clear(T: Track, stands: THREE.Box3[], x: number, z: number, r: number) 
 export async function applyProps(sc: THREE.Scene, T: Track, circuit: string, q: Quality, alive: () => boolean) {
   const set = SETS[circuit];
   if (!set) return;
+  if (circuit === "midnight") {
+    const ok = await import("./city").then((m) => m.buildCity(sc, T, q, alive));
+    if (ok && alive())
+      sc.traverse((o) => {
+        if (set.hide.includes(o.userData.scenery)) o.visible = false;
+      });
+    return;
+  }
   const models = await Promise.all(set.items.map((it) => load(it.file)));
   if (!alive()) return;
   const stands: THREE.Box3[] = [];
@@ -141,11 +145,6 @@ export async function applyProps(sc: THREE.Scene, T: Track, circuit: string, q: 
         mat.alphaTest = 0.5;
       }
       if (mat.alphaTest > 0) mat.side = THREE.DoubleSide;
-      if (it.glow && mat.map) {
-        mat.emissive.set(0xffffff);
-        mat.emissiveMap = mat.map;
-        mat.emissiveIntensity = it.glow;
-      }
       const im = new THREE.InstancedMesh(mesh.geometry, mat, mats.length);
       mats.forEach((m, i) => im.setMatrixAt(i, m.clone().multiply(mesh.matrixWorld)));
       im.castShadow = !!it.shadow && q > 0;

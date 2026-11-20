@@ -287,7 +287,8 @@ export function boards(sc: THREE.Scene, T: Track, o: number, every: number, styl
     const pos = [ax, y0, az, bx, y0, bz, ax, y0 + h, az, bx, y0 + h, bz];
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 1, 1], 2));
+    // the text runs along the track on the left and against it on the right, so it reads from the road on both sides
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(o > 0 ? [1, 0, 0, 0, 1, 1, 0, 1] : [0, 0, 1, 0, 0, 1, 1, 1], 2));
     g.setIndex(o > 0 ? [0, 2, 1, 1, 2, 3] : [0, 1, 2, 1, 3, 2]);
     g.computeVertexNormals();
     geos[k++ % mats.length].push(g);

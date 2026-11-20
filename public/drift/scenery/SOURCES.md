@@ -17,4 +17,3 @@ Poly Haven models (https://polyhaven.com), all CC0 (public domain), 1K glTF down
 | frost_rockface  | rock_face_02                             | → 2.5k tris                             |
 | sakura_tree     | jacaranda_tree                           | picture card, foliage recoloured pink   |
 | city_lamp       | street_lamp_01                           | → 800 tris                              |
-| city_front      | modular_urban_apartments_facade          | 270k → 4k tris                          |
