@@ -22,6 +22,7 @@ Delete `scripts/korean/work/` and this file before the branch is merged.
   game names from the plan doc table (지뢰찾기, 솔리테어, 오목, 밸런스 게임, 원카드, 야추, 수박게임 …), slugs ASCII
   (romanized/English like ja), no trademarks (워들, 오델로, 네모로직, 캐치마인드, 루미큐브, 배틀쉽), content rules (no Israel,
   no pig/pork words: 돼지, 돼지고기, 베이컨, 햄, 소시지, 살라미, 페퍼로니).
+- Needed before splice: wordguess/words/ko.answers.json, hangman/meanings/ko.json (inline 1277/1278), Map Quiz pack "kr-provinces" (1302), crossword ko keyboard = jamo rows (1247) composing syllables.
 - Splice notes: memories.items.ts type `Six` needs `ko: string[]` (inline 766 uses s.ko[i]); FORCE needed: inline:158 (chess openings `KO[en] ?? en`, needs a KO map like JA).
 - Non-text items need code, not translation: LangFlag (draw the Korean flag), Map Quiz pack, keyboards.
 
