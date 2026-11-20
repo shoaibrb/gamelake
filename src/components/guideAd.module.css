@@ -1,0 +1,44 @@
+/* Ads on guide pages (GuideAd.tsx): labelled, clear of the Play buttons, no lime. */
+.ad {
+  margin: var(--space-12) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 120px;
+}
+.label {
+  font: 600 11px / 1 var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+}
+html[lang="ja"] .label {
+  letter-spacing: 0.04em;
+}
+/* The side rail lives in the right margin beside the article body, from below the Play button to the end. */
+.railTrack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% + 40px);
+  width: 300px;
+}
+.rail {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+@media (max-width: 1439px) {
+  .railTrack {
+    display: none;
+  }
+}
+@media print {
+  .ad,
+  .railTrack {
+    display: none;
+  }
+}

@@ -45,12 +45,12 @@ const de: LegalSet = {
   privacy: {
     title: "Datenschutzerklärung",
     description: "Was GameLake auf deinem Gerät und unseren Servern speichert, warum, wie lange, welche Wahl und Rechte du hast und wie du alles löschen kannst.",
-    updated: "2026-11-18",
+    updated: "2026-11-20",
     sections: [
       {
         heading: "Kurz gesagt",
         body: [
-          "GameLake erhebt so wenig wie möglich. Zum Spielen musst du uns weder deinen Namen noch deine E-Mail-Adresse geben. Wir verkaufen deine Daten nicht, wir verwenden keine Werbe- oder Tracking-Cookies, und du kannst dein Konto und deine Punkte jederzeit löschen.",
+          "GameLake erhebt so wenig wie möglich. Zum Spielen musst du uns weder deinen Namen noch deine E-Mail-Adresse geben. Wir verkaufen deine Daten nicht, und du kannst dein Konto und deine Punkte jederzeit löschen. Spiele zeigen nie Werbung; unsere Ratgeber können Anzeigen von Google zeigen, die Cookies nur mit deiner Einwilligung nutzen, wo das Gesetz es verlangt.",
         ],
       },
       {
@@ -108,13 +108,21 @@ const de: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake verwendet zum Spielen keine Cookies. Wir setzen ein Sicherheits-Cookie für Website-Administratoren. Außerdem nutzen wir Google Analytics (Google Ireland Limited und Google LLC), das die Cookies _ga und _ga_ mit einem Code setzt. Sie halten bis zu 2 Jahre und helfen uns zu sehen, welche Seiten und Spiele genutzt werden, mit anonymisierter IP-Adresse. Wo das Gesetz deine Einwilligung verlangt (EU/EWR, Vereinigtes Königreich, Schweiz, Türkei und Brasilien), fragen wir einmal mit einem kleinen Hinweis, und ohne deine Zustimmung wird nichts von Google geladen; \"Ablehnen\" gilt genauso wie \"Akzeptieren\". Anderswo, auch in den USA, läuft Google Analytics, sofern du nicht widersprichst. Überall kannst du deine Entscheidung jederzeit über \"Cookie-Einstellungen\" im Footer ändern (Ablehnen löscht die Cookies), und wir beachten das Global-Privacy-Control-Signal deines Browsers. Falls wir in Zukunft Werbung einführen, bitten wir dich, wo das Gesetz es verlangt, um deine Einwilligung und aktualisieren vorher diese Datenschutzerklärung. Unser eigener Besuchszähler setzt außerdem ein Cookie, gl_v (ein zufälliger Code zum Zählen wiederkehrender Besucher, 13 Monate), nach denselben Einwilligungsregeln.",
+          "GameLake verwendet zum Spielen keine Cookies. Wir setzen ein Sicherheits-Cookie für Website-Administratoren. Außerdem nutzen wir Google Analytics (Google Ireland Limited und Google LLC), das die Cookies _ga und _ga_ mit einem Code setzt. Sie halten bis zu 2 Jahre und helfen uns zu sehen, welche Seiten und Spiele genutzt werden, mit anonymisierter IP-Adresse. Wo das Gesetz deine Einwilligung verlangt (EU/EWR, Vereinigtes Königreich, Schweiz, Türkei und Brasilien), fragen wir einmal mit einem kleinen Hinweis, und ohne deine Zustimmung wird nichts von Google geladen; \"Ablehnen\" gilt genauso wie \"Akzeptieren\". Anderswo, auch in den USA, läuft Google Analytics, sofern du nicht widersprichst. Überall kannst du deine Entscheidung jederzeit über \"Cookie-Einstellungen\" im Footer ändern (Ablehnen löscht die Cookies), und wir beachten das Global-Privacy-Control-Signal deines Browsers. In der EU/im EWR, im Vereinigten Königreich und in der Schweiz kann dieser Hinweis die Einwilligungsabfrage von Google sein, die auch nach den Anzeigen in unseren Ratgebern fragt (siehe \"Anzeigen in Ratgebern\"). Unser eigener Besuchszähler setzt außerdem ein Cookie, gl_v (ein zufälliger Code zum Zählen wiederkehrender Besucher, 13 Monate), nach denselben Einwilligungsregeln.",
+        ],
+      },
+      {
+        heading: "Anzeigen in Ratgebern",
+        body: [
+          "Unsere Strategie-Ratgeber können Anzeigen von Google AdSense (Google Ireland Limited und Google LLC) zeigen. Spiele, Spielseiten und die Startseite zeigen nie Werbung. In den Ratgebern können Google und seine Werbepartner Cookies und ähnliche Technologien nutzen, um Anzeigen auszuliefern, zu begrenzen, wie oft du sie siehst, sie zu messen und Betrug zu verhindern, und, wenn du es erlaubst, Anzeigen nach deinen Interessen auszuwählen. Google ist dafür eigenständig verantwortlich; wie Google Daten nutzt, erfährst du unter [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "In der EU/im EWR, im Vereinigten Königreich und in der Schweiz fragen wir mit der Einwilligungsabfrage von Google, die die Zwecke und Werbepartner auflistet; du kannst zustimmen, ablehnen oder auswählen und deine Entscheidung jederzeit über \"Cookie-Einstellungen\" im Footer ändern. Wenn du ablehnst, können Ratgeber weiterhin einfache Anzeigen zeigen, die keine Cookies für ein Profil von dir nutzen. In den USA kannst du personalisierte Anzeigen über den Datenschutz-Link abschalten, den Google in den Ratgebern zeigt, oder jederzeit unter [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Wer sonst noch Daten verarbeitet",
         body: [
           "Die Website wird von Cloudflare gehostet, das die Seiten ausliefert und die Datenbank speichert. Wie jeder Webhoster verarbeitet Cloudflare deine IP-Adresse, um die Website auszuliefern und vor Angriffen zu schützen. Wenn du Analyse-Cookies akzeptierst, erhält außerdem Google (Google Analytics) deine Seitenaufrufe und eine anonymisierte IP-Adresse und handelt als unser Auftragsverarbeiter; die Daten können mit den Standardgarantien von Google in Länder außerhalb deines Landes übermittelt werden. Darüber hinaus teilen wir deine Daten mit niemandem sonst.",
+          "In den Ratgebern erhalten Google (AdSense) und die in Googles Einwilligungsabfrage genannten Werbepartner Daten wie deine IP-Adresse und Geräteinformationen, um Anzeigen auszuliefern und zu messen, wie unter \"Anzeigen in Ratgebern\" beschrieben.",
         ],
       },
       {

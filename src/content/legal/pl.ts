@@ -45,12 +45,12 @@ const pl: LegalSet = {
   privacy: {
     title: "Polityka prywatności",
     description: "Jakie dane GameLake przechowuje na twoim urządzeniu i naszych serwerach, po co i jak długo, jakie masz wybory i prawa oraz jak je usunąć.",
-    updated: "2026-11-18",
+    updated: "2026-11-20",
     sections: [
       {
         heading: "W skrócie",
         body: [
-          "GameLake zbiera jak najmniej danych. Żeby grać, nie musisz podawać imienia ani adresu e-mail. Nie sprzedajemy twoich danych, nie używamy reklam ani plików cookie do śledzenia, a konto i wyniki możesz usunąć w każdej chwili.",
+          "GameLake zbiera jak najmniej danych. Do gry nie musisz podawać nam imienia ani adresu e-mail. Nie sprzedajemy twoich danych, a konto i wyniki możesz usunąć w każdej chwili. Gry nigdy nie wyświetlają reklam; nasze poradniki mogą wyświetlać reklamy Google, które używają plików cookie tylko za twoją zgodą tam, gdzie wymaga tego prawo.",
         ],
       },
       {
@@ -108,13 +108,21 @@ const pl: LegalSet = {
       {
         heading: "Pliki cookie",
         body: [
-          "GameLake nie używa plików cookie do samej gry. Ustawiamy jedno cookie bezpieczeństwa dla administratorów serwisu. Korzystamy też z Google Analytics (Google Ireland Limited i Google LLC), który ustawia pliki cookie _ga i _ga_ z dodatkowym kodem. Są ważne do 2 lat i pomagają nam zobaczyć, z jakich stron i gier korzystają gracze, przy zanonimizowanym adresie IP. Tam, gdzie prawo wymaga twojej zgody (UE/EOG, Wielka Brytania, Szwajcaria, Turcja i Brazylia), pytamy raz, w małym powiadomieniu, i nic od Google nie jest ładowane, dopóki się nie zgodzisz; „Odrzuć” działa tak samo jak „Akceptuj”. W innych miejscach, w tym w Stanach Zjednoczonych, Google Analytics działa, dopóki z niego nie zrezygnujesz. Wszędzie możesz w każdej chwili zmienić swój wybór w „Ustawieniach plików cookie” w stopce (odrzucenie usuwa pliki cookie), a my respektujemy sygnał Global Privacy Control z twojej przeglądarki. Jeśli w przyszłości dodamy reklamy, poprosimy o twoją zgodę tam, gdzie wymaga tego prawo, i wcześniej zaktualizujemy tę politykę. Nasz własny licznik wizyt ustawia też jeden plik cookie, gl_v (losowy kod do liczenia powracających odwiedzających, 13 miesięcy), na tych samych zasadach zgody.",
+          "GameLake nie używa plików cookie do samej gry. Ustawiamy jedno cookie bezpieczeństwa dla administratorów serwisu. Korzystamy też z Google Analytics (Google Ireland Limited i Google LLC), który ustawia pliki cookie _ga i _ga_ z dodatkowym kodem. Są ważne do 2 lat i pomagają nam zobaczyć, z jakich stron i gier korzystają gracze, przy zanonimizowanym adresie IP. Tam, gdzie prawo wymaga twojej zgody (UE/EOG, Wielka Brytania, Szwajcaria, Turcja i Brazylia), pytamy raz, w małym powiadomieniu, i nic od Google nie jest ładowane, dopóki się nie zgodzisz; „Odrzuć” działa tak samo jak „Akceptuj”. W innych miejscach, w tym w Stanach Zjednoczonych, Google Analytics działa, dopóki z niego nie zrezygnujesz. Wszędzie możesz w każdej chwili zmienić swój wybór w „Ustawieniach plików cookie” w stopce (odrzucenie usuwa pliki cookie), a my respektujemy sygnał Global Privacy Control z twojej przeglądarki. W UE/EOG, Wielkiej Brytanii i Szwajcarii ta informacja może mieć postać komunikatu Google o zgodzie, który pyta też o reklamy w naszych poradnikach (zob. \"Reklamy w poradnikach\"). Nasz własny licznik wizyt ustawia też jeden plik cookie, gl_v (losowy kod do liczenia powracających odwiedzających, 13 miesięcy), na tych samych zasadach zgody.",
+        ],
+      },
+      {
+        heading: "Reklamy w poradnikach",
+        body: [
+          "Nasze poradniki mogą wyświetlać reklamy Google AdSense (Google Ireland Limited i Google LLC). Gry, strony gier i strona główna nigdy nie wyświetlają reklam. W poradnikach Google i jego partnerzy reklamowi mogą używać plików cookie i podobnych technologii, aby wyświetlać reklamy, ograniczać liczbę ich wyświetleń, mierzyć je i zapobiegać oszustwom, a jeśli się zgodzisz, dobierać reklamy do twoich zainteresowań. Google działa tu jako odrębny administrator danych; jak Google wykorzystuje dane, sprawdzisz na [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "W UE/EOG, Wielkiej Brytanii i Szwajcarii prosimy o zgodę w komunikacie Google, który wymienia cele i partnerów reklamowych; możesz się zgodzić, odmówić albo wybrać i w każdej chwili zmienić decyzję w \"Ustawienia cookies\" w stopce. Jeśli odmówisz, poradniki mogą nadal wyświetlać proste reklamy, które nie używają plików cookie do tworzenia twojego profilu. W Stanach Zjednoczonych możesz wyłączyć reklamy spersonalizowane linkiem prywatności, który Google pokazuje w poradnikach, albo w każdej chwili na [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Kto jeszcze przetwarza dane",
         body: [
           "Serwis jest hostowany przez Cloudflare, który dostarcza strony i przechowuje bazę danych. Jak każdy dostawca hostingu, Cloudflare przetwarza twój adres IP, żeby dostarczyć serwis i chronić go przed atakami. Jeśli zaakceptujesz pliki cookie analityczne, Google (Google Analytics) otrzymuje też informacje o twoich odsłonach stron i zanonimizowany adres IP oraz działa jako nasz podmiot przetwarzający; dane mogą być przekazywane poza twój kraj z zastosowaniem standardowych zabezpieczeń Google. Poza tym nie udostępniamy twoich danych nikomu innemu.",
+          "W poradnikach Google (AdSense) i partnerzy reklamowi wymienieni w komunikacie Google o zgodzie otrzymują dane, takie jak adres IP i informacje o urządzeniu, aby wyświetlać i mierzyć reklamy, jak opisano w części \"Reklamy w poradnikach\".",
         ],
       },
       {

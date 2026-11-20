@@ -31,6 +31,8 @@ export type GuideStrings = {
   inThisGuide: string;
   faq: string;
   relatedGuides: string;
+  /** Label above every ad on a guide page (src/components/GuideAd.tsx). */
+  advertisement: string;
   allGuides: string;
   /** Marks a related guide that only exists in English. */
   inEnglish: string;
@@ -66,6 +68,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "In this guide",
     faq: "Frequently asked questions",
     relatedGuides: "Related guides",
+    advertisement: "Advertisement",
     allGuides: "All game guides →",
     inEnglish: "(English)",
     breadcrumb: "Breadcrumb",
@@ -92,6 +95,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "En esta guía",
     faq: "Preguntas frecuentes",
     relatedGuides: "Guías relacionadas",
+    advertisement: "Publicidad",
     allGuides: "Todas las guías →",
     inEnglish: "(en inglés)",
     breadcrumb: "Ruta de navegación",
@@ -118,6 +122,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "Neste guia",
     faq: "Perguntas frequentes",
     relatedGuides: "Guias relacionados",
+    advertisement: "Publicidade",
     allGuides: "Todos os guias →",
     inEnglish: "(em inglês)",
     breadcrumb: "Navegação estrutural",
@@ -144,6 +149,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "Bu rehberde",
     faq: "Sık sorulan sorular",
     relatedGuides: "İlgili rehberler",
+    advertisement: "Reklam",
     allGuides: "Tüm oyun rehberleri →",
     inEnglish: "(İngilizce)",
     breadcrumb: "Sayfa yolu",
@@ -170,6 +176,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "Dans ce guide",
     faq: "Questions fréquentes",
     relatedGuides: "Guides associés",
+    advertisement: "Publicité",
     allGuides: "Tous les guides →",
     inEnglish: "(en anglais)",
     breadcrumb: "Fil d'Ariane",
@@ -196,6 +203,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "In diesem Ratgeber",
     faq: "Häufige Fragen",
     relatedGuides: "Ähnliche Ratgeber",
+    advertisement: "Anzeige",
     allGuides: "Alle Ratgeber →",
     inEnglish: "(auf Englisch)",
     breadcrumb: "Brotkrümelnavigation",
@@ -222,6 +230,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "In questa guida",
     faq: "Domande frequenti",
     relatedGuides: "Guide correlate",
+    advertisement: "Pubblicità",
     allGuides: "Tutte le guide ai giochi →",
     inEnglish: "(in inglese)",
     breadcrumb: "Percorso di navigazione",
@@ -248,6 +257,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "W tym poradniku",
     faq: "Najczęstsze pytania",
     relatedGuides: "Powiązane poradniki",
+    advertisement: "Reklama",
     allGuides: "Wszystkie poradniki →",
     inEnglish: "(po angielsku)",
     breadcrumb: "Ścieżka nawigacji",
@@ -274,6 +284,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "In deze uitleg",
     faq: "Veelgestelde vragen",
     relatedGuides: "Meer uitleg",
+    advertisement: "Advertentie",
     allGuides: "Alle uitleg →",
     inEnglish: "(Engels)",
     breadcrumb: "Kruimelpad",
@@ -300,6 +311,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "I den här guiden",
     faq: "Vanliga frågor",
     relatedGuides: "Relaterade guider",
+    advertisement: "Annons",
     allGuides: "Alla spelguider →",
     inEnglish: "(på engelska)",
     breadcrumb: "Brödsmulor",
@@ -326,6 +338,7 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inThisGuide: "このガイドの内容",
     faq: "よくある質問",
     relatedGuides: "関連ガイド",
+    advertisement: "広告",
     allGuides: "攻略ガイド一覧 →",
     inEnglish: "（英語）",
     breadcrumb: "パンくずリスト",

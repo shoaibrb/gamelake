@@ -7,6 +7,7 @@ import { ApiError, api, getAccount } from "@/lib/account";
 import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
 import { setIgnored } from "@/lib/consent";
+import { adPath, type AdSettings, type GuideSlot } from "@/lib/adSettings";
 import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { CountriesPage, CountryDetail, GameDetail, SourcesPage, isGameId } from "./admin/Detail";
@@ -42,7 +43,6 @@ function HBars({ rows }: { rows: { label: string; n: number; sub?: string }[] })
 }
 type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; country?: string | null; created_at: number; seen_at: number; plays?: number };
 type Score = { id: number; game: string; mode: string; score: number; won: number; created_at: number; user_id?: string; name?: string; username?: string | null; banned?: number };
-type Ads = { enabled: boolean; client: string; slots: Record<string, { on: boolean; id: string }> };
 
 const gameName = (id: string) => games.find((g) => g.id === id)?.name.en ?? id;
 const ago = (t: number) => {
@@ -51,13 +51,6 @@ const ago = (t: number) => {
   if (d < 3600) return `${Math.round(d / 60)} min ago`;
   if (d < 86400) return `${Math.round(d / 3600)} h ago`;
   return `${Math.round(d / 86400)} d ago`;
-};
-const SLOT_INFO: Record<string, [string, string]> = {
-  home_top: ["Home · top banner", "Wide banner under the hero on the home page."],
-  home_mid: ["Home · between rows", "Between game rows on the home page."],
-  game_below: ["Game page · below the game", "Under the game, above the leaderboard. Never covers play."],
-  game_side: ["Game page · sidebar", "Desktop only, above Trending now."],
-  between_games: ["Between games", "Shown on the end card after a game, at most once every 3 minutes."],
 };
 
 type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
@@ -85,7 +78,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
   contributions: ["Contributions", "Translation fixes, bug reports, game ideas and corrections sent from the Contribute page and game pages."],
   sponsors: ["Sponsors", "Who sponsors what, where it shows, and what it earned them. Shown on gamelake.com only, never in embeds."],
-  ads: ["Ads", "AdSense switch, publisher ID and placements."],
+  ads: ["Ads", "AdSense on guide pages: switches, ad units, languages and guides left out."],
   developers: ["Developers", "Game submissions and the sites that embed our games."],
   team: ["Team", "Who can use this portal, and what each person may do."],
 };
@@ -102,7 +95,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   scores: ["Scores", "See and delete scores"],
   contributions: ["Contributions", "Review translation fixes, bug reports and game ideas"],
   developers: ["Developers", "Game submissions and embed sites"],
-  ads: ["Ads", "AdSense settings and placements"],
+  ads: ["Ads", "Ads on guide pages and the consent banner"],
   sponsors: ["Sponsors", "Sponsor buttons, logos, looks and card backs on games"],
   staff: ["Team", "Add, change and remove admins and moderators"],
   health: ["Health", "See errors, switch games off for repairs, turn on detailed logging"],
@@ -638,18 +631,40 @@ function Scores({ onOpen }: { onOpen: (id: string) => void }) {
   );
 }
 
-/* ---------------- Ads ---------------- */
+/* ---------------- Ads: guide pages only (src/lib/adSettings.ts) ---------------- */
+
+const AD_SLOT_INFO: [GuideSlot, string, string][] = [
+  ["g1", "Slot 1 · in-article", "After the 2nd section of every guide with 3 sections or more."],
+  ["g2", "Slot 2 · in-article", "After the 5th section, only in long guides (6 sections or more)."],
+  ["g3", "Slot 3 · end of guide", "After the questions, before More guides."],
+  ["rail", "Side rail · 300×600", "Wide screens only (1440 px and up), in the margin beside the article. Stays in view while reading."],
+];
+const AD_LANGS: [string, string][] = [
+  ["en", "English"],
+  ["es", "Spanish"],
+  ["pt", "Portuguese"],
+  ["tr", "Turkish"],
+  ["fr", "French"],
+  ["de", "German"],
+  ["pl", "Polish"],
+  ["it", "Italian"],
+  ["nl", "Dutch"],
+  ["sv", "Swedish"],
+  ["ja", "Japanese"],
+];
+const AD_ERRORS: Record<string, string> = {
+  bad_client: "Publisher ID should look like ca-pub-1234567890123456.",
+  bad_slot: "Ad unit IDs are numbers only.",
+  bad_path: "That isn't a gamelake.com page address.",
+};
 
 function AdsPanel() {
-  const [ads, setAds] = useState<Ads | null>(null);
-  const [slots, setSlots] = useState<string[]>([]);
+  const [ads, setAds] = useState<AdSettings | null>(null);
   const [msg, setMsg] = useState("");
+  const [add, setAdd] = useState("");
   useEffect(() => {
-    api<{ ads: Ads; slots: string[] }>("admin/ads")
-      .then((r) => {
-        setAds(r.ads);
-        setSlots(r.slots);
-      })
+    api<{ ads: AdSettings }>("admin/ads")
+      .then((r) => setAds(r.ads))
       .catch(() => {});
   }, []);
   if (!ads) return <p className={s.muted}>Loading…</p>;
@@ -657,47 +672,106 @@ function AdsPanel() {
   const save = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      const r = await api<{ ads: Ads }>("admin/ads", { method: "PUT", body: ads });
+      const r = await api<{ ads: AdSettings }>("admin/ads", { method: "PUT", body: ads });
       setAds(r.ads);
-      setMsg("Saved. The site picks up changes within a minute.");
+      setMsg("Saved. Guide pages pick it up within a minute.");
     } catch (x) {
-      setMsg(
-        x instanceof ApiError && x.code === "bad_client"
-          ? "Publisher ID should look like ca-pub-1234567890123456."
-          : x instanceof ApiError && x.code === "bad_slot"
-            ? "Ad unit IDs are numbers only."
-            : "Couldn't save.",
-      );
+      setMsg(x instanceof ApiError ? (AD_ERRORS[x.code] ?? "Couldn't save.") : "Couldn't save.");
     }
+  };
+  const setSlot = (k: GuideSlot, v: Partial<{ on: boolean; id: string }>) => setAds({ ...ads, slots: { ...ads.slots, [k]: { ...ads.slots[k], ...v } } });
+  const addExclude = () => {
+    const p = adPath(add);
+    if (!p) return setMsg(AD_ERRORS.bad_path);
+    if (!ads.exclude.includes(p)) setAds({ ...ads, exclude: [...ads.exclude, p] });
+    setAdd("");
+    setMsg("");
   };
 
   return (
     <form className={s.card} onSubmit={save}>
-      <SwitchRow title="Show ads on the site" hint="Master switch. Off hides every placement below." on={ads.enabled} onChange={(on) => setAds({ ...ads, enabled: on })} />
+      <div className={s.adSwitches}>
+        <SwitchRow
+          title="Ads on guide pages"
+          hint="Master switch. Ads only ever show on guides: never on the home page, game pages, inside games or in embeds."
+          on={ads.enabled}
+          onChange={(on) => setAds({ ...ads, enabled: on })}
+        />
+        <SwitchRow
+          title="Test mode"
+          hint="Google shows test ads: check the layout without real impressions or clicks. Switch off before going live."
+          on={ads.test}
+          onChange={(on) => setAds({ ...ads, test: on })}
+        />
+        <SwitchRow
+          title="Google's consent banner"
+          hint="EU, UK and Switzerland see Google's banner (AdSense › Privacy & messaging) instead of ours. Switch on only after the message is published there."
+          on={ads.cmp}
+          onChange={(on) => setAds({ ...ads, cmp: on })}
+        />
+      </div>
       <label className={s.field}>
         AdSense publisher ID
         <input value={ads.client} placeholder="ca-pub-1234567890123456" onChange={(e) => setAds({ ...ads, client: e.target.value })} />
       </label>
+
       <h3>Placements</h3>
       <div className={s.slots}>
-        {slots.map((k) => (
+        {AD_SLOT_INFO.map(([k, title, hint]) => (
           <div key={k} className={s.slot}>
-            <SwitchRow
-              title={SLOT_INFO[k]?.[0] ?? k}
-              hint={SLOT_INFO[k]?.[1]}
-              on={ads.slots[k]?.on ?? false}
-              onChange={(on) => setAds({ ...ads, slots: { ...ads.slots, [k]: { ...ads.slots[k], on } } })}
-            />
-            <input
-              className={s.slotId}
-              value={ads.slots[k]?.id ?? ""}
-              placeholder="Ad unit ID"
-              aria-label={`${SLOT_INFO[k]?.[0] ?? k} ad unit ID`}
-              onChange={(e) => setAds({ ...ads, slots: { ...ads.slots, [k]: { ...ads.slots[k], id: e.target.value } } })}
-            />
+            <SwitchRow title={title} hint={hint} on={ads.slots[k].on} onChange={(on) => setSlot(k, { on })} />
+            <input className={s.slotId} value={ads.slots[k].id} placeholder="Ad unit ID" inputMode="numeric" aria-label={`${title} ad unit ID`} onChange={(e) => setSlot(k, { id: e.target.value })} />
           </div>
         ))}
       </div>
+
+      <h3>Languages</h3>
+      <p className={s.muted}>Guides in a language that&apos;s switched off show no ads.</p>
+      <div className={s.langs}>
+        {AD_LANGS.map(([l, name]) => {
+          const on = !ads.offLocales.includes(l);
+          return (
+            <button key={l} type="button" className={s.lang} aria-pressed={on} onClick={() => setAds({ ...ads, offLocales: on ? [...ads.offLocales, l] : ads.offLocales.filter((x) => x !== l) })}>
+              {name}
+            </button>
+          );
+        })}
+      </div>
+
+      <h3>Guides without ads</h3>
+      <p className={s.muted}>Paste a guide&apos;s address. Each language&apos;s page is its own address.</p>
+      <div className={s.addRow}>
+        <input
+          value={add}
+          placeholder="https://gamelake.com/guides/backgammon-strategy/"
+          aria-label="Guide address"
+          onChange={(e) => setAdd(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              addExclude();
+            }
+          }}
+        />
+        <button type="button" className={`${s.btn} ${s.btnGhost}`} onClick={addExclude}>
+          Add
+        </button>
+      </div>
+      {ads.exclude.length > 0 && (
+        <ul className={s.excluded}>
+          {ads.exclude.map((p) => (
+            <li key={p}>
+              <a href={p} target="_blank" rel="noreferrer">
+                {p}
+              </a>
+              <button type="button" aria-label={`Show ads on ${p} again`} onClick={() => setAds({ ...ads, exclude: ads.exclude.filter((x) => x !== p) })}>
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
       <div className={s.actions}>
         <button type="submit" className={s.btn}>
           Save ad settings

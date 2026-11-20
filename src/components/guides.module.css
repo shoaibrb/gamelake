@@ -11,6 +11,10 @@
   line-height: 1.65;
   font-size: 17px;
 }
+/* From the contents list to the end of the questions: the side-rail ad (GuideAd.tsx) runs beside this part only. */
+.body {
+  position: relative;
+}
 .crumbs {
   display: flex;
   flex-wrap: wrap;

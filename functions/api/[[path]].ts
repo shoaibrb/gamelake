@@ -20,6 +20,7 @@ import { INSIGHTS_MIGRATIONS, INSIGHTS_SCHEMA, countFiltered, countryInsights, c
 import { HEALTH_SCHEMA, healthRoutes, readSwitches, recordError } from "../../server/health";
 import { chatAppeal, moderationRoutes } from "../../server/moderation";
 import { mailRoutes } from "../../server/mail";
+import { cleanAds, parseAds, publicAds, type AdSettings } from "../../src/lib/adSettings";
 import { FLOOR, advertiseOn, advertiseStats, publicStats, setAdvertise } from "../../server/advertise";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
@@ -52,6 +53,8 @@ function playerCountry(req: Request): string | null {
 
 /** EU/EEA, UK, Switzerland (ePrivacy/GDPR), plus Türkiye and Brazil (our Turkish and Portuguese readers' laws). */
 const CONSENT_REGIONS = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH TR BR".split(" "));
+/** EU/EEA, UK and Switzerland: where Google's consent banner (IAB TCF) asks, if switched on (src/lib/adSettings.ts `cmp`). */
+const GDPR_REGIONS = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" "));
 
 /** Guests with no games and not seen for this long can be cleaned up from the admin Players tab. */
 const EMPTY_GUEST_DAYS = 30;
@@ -190,9 +193,6 @@ const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "
 const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
-const AD_SLOTS = ["home_top", "home_mid", "game_below", "game_side", "between_games"] as const;
-type AdSettings = { enabled: boolean; client: string; slots: Record<string, { on: boolean; id: string }> };
-const defaultAds = (): AdSettings => ({ enabled: false, client: "", slots: Object.fromEntries(AD_SLOTS.map((s) => [s, { on: false, id: "" }])) });
 
 /** Games whose leaderboard ranks by best score; the rest rank by wins against Hops. */
 // the same lists the site uses (src/lib/boardGames.ts), so a game can't have a board here and not there (Pool and Tressette did, 17 Nov 2026)
@@ -973,7 +973,9 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const [ads, sp, health, adv] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db)]);
       const sponsors = publicSponsors(sp, utcDay());
       // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
-      return json({ ads, sponsors, off: health.off, debug: health.debug, adv }, 200, { "cache-control": "public, max-age=60" });
+      // ads = guide ads (null while off) and cmp = Google's consent banner (src/lib/adSettings.ts)
+      const pub = publicAds(ads);
+      return json({ ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv }, 200, { "cache-control": "public, max-age=60" });
     }
     // This week's most played games, ranked by game starts (no counts are shared). Read before every build
     // (scripts/popular.mjs) to order category pages; cached for an hour.
@@ -995,7 +997,9 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     }
     // Where the law asks for an opt-in before analytics cookies. Nothing is stored; the country is not kept.
     if (path === "region" && method === "GET") {
-      return json({ ask: CONSENT_REGIONS.has(countryOf(req)) || countryOf(req) === "XX" }, 200, { "cache-control": "no-store" });
+      // gdpr: where Google's consent banner (TCF) applies, when Admin › Ads switches it on
+      const cc = countryOf(req);
+      return json({ ask: CONSENT_REGIONS.has(cc) || cc === "XX", gdpr: GDPR_REGIONS.has(cc) || cc === "XX" }, 200, { "cache-control": "no-store" });
     }
     // a sponsor's report from a share link (admin › Sponsors › Report › Copy share link); numbers only, no players
     if (path === "sponsor-report" && method === "GET") {
@@ -1274,14 +1278,7 @@ async function migrateEmbedSites(db: D1Database) {
 
 async function readAds(db: D1Database): Promise<AdSettings> {
   const row = await db.prepare("SELECT value FROM settings WHERE key = 'ads'").first<{ value: string }>();
-  const base = defaultAds();
-  if (!row) return base;
-  try {
-    const v = JSON.parse(row.value) as Partial<AdSettings>;
-    return { enabled: !!v.enabled, client: typeof v.client === "string" ? v.client : "", slots: { ...base.slots, ...(v.slots ?? {}) } };
-  } catch {
-    return base;
-  }
+  return parseAds(row?.value);
 }
 
 async function admin(db: D1Database, path: string, method: string, url: URL, req: Request, me: User, staff: Staff, env: Env): Promise<Response> {
@@ -1649,20 +1646,12 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ ok: true, host });
   }
 
-  if (path === "ads" && method === "GET") return json({ ads: await readAds(db), slots: AD_SLOTS });
+  // ---- guide ads (src/lib/adSettings.ts) ----
+  if (path === "ads" && method === "GET") return json({ ads: await readAds(db) });
 
   if (path === "ads" && method === "PUT") {
-    const b = await body<AdSettings>(req);
-    const client = typeof b.client === "string" ? b.client.trim() : "";
-    if (client && !/^ca-pub-\d{10,20}$/.test(client)) return fail(400, "bad_client");
-    const slots: AdSettings["slots"] = {};
-    for (const s of AD_SLOTS) {
-      const v = (b.slots ?? {})[s] ?? { on: false, id: "" };
-      const id = typeof v.id === "string" ? v.id.trim() : "";
-      if (id && !/^\d{6,20}$/.test(id)) return fail(400, "bad_slot");
-      slots[s] = { on: !!v.on, id };
-    }
-    const ads: AdSettings = { enabled: !!b.enabled, client, slots };
+    const ads = cleanAds(await req.json().catch(() => null));
+    if (typeof ads === "string") return fail(400, ads);
     await db
       .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('ads', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
       .bind(JSON.stringify(ads), now())

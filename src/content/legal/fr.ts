@@ -45,12 +45,12 @@ const fr: LegalSet = {
   privacy: {
     title: "Politique de confidentialité",
     description: "Ce que GameLake enregistre sur votre appareil et nos serveurs, pourquoi, combien de temps, vos choix et vos droits, et comment le supprimer.",
-    updated: "2026-11-18",
+    updated: "2026-11-20",
     sections: [
       {
         heading: "En bref",
         body: [
-          "GameLake collecte le moins de données possible. Vous n'avez pas besoin de nous donner votre nom ni votre adresse e-mail pour jouer. Nous ne vendons pas vos données, nous n'utilisons pas de cookies publicitaires ou de suivi, et vous pouvez supprimer votre compte et vos scores à tout moment.",
+          "GameLake collecte le moins de données possible. Vous n'avez pas besoin de nous donner votre nom ni votre e-mail pour jouer. Nous ne vendons pas vos données et vous pouvez supprimer votre compte et vos scores à tout moment. Les jeux n'affichent jamais de publicité ; nos guides peuvent afficher des annonces Google, qui n'utilisent des cookies qu'avec votre consentement lorsque la loi l'exige.",
         ],
       },
       {
@@ -108,13 +108,21 @@ const fr: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake n'utilise pas de cookies pour jouer. Nous déposons un cookie de sécurité pour les administrateurs du site. Nous utilisons aussi Google Analytics (Google Ireland Limited et Google LLC), qui dépose les cookies _ga et _ga_ suivi d'un code. Ils durent jusqu'à 2 ans et nous aident à voir quelles pages et quels jeux sont utilisés, avec votre adresse IP anonymisée. Là où la loi exige votre consentement (UE/EEE, Royaume-Uni, Suisse, Turquie et Brésil), nous demandons une seule fois, avec un petit avis, et rien de Google ne se charge sans votre accord ; \"Refuser\" fonctionne aussi bien qu'\"Accepter\". Ailleurs, y compris aux États-Unis, Google Analytics fonctionne sauf si vous le refusez. Partout, vous pouvez changer d'avis à tout moment avec \"Réglages des cookies\" en bas de page (refuser supprime les cookies), et nous respectons le signal Global Privacy Control de votre navigateur. Si nous ajoutons de la publicité à l'avenir, nous vous demanderons votre consentement lorsque la loi l'exige et nous mettrons d'abord à jour cette politique. Notre propre compteur de visites utilise aussi un cookie, gl_v (un code aléatoire pour compter les visiteurs qui reviennent, 13 mois), avec les mêmes règles de consentement.",
+          "GameLake n'utilise pas de cookies pour jouer. Nous déposons un cookie de sécurité pour les administrateurs du site. Nous utilisons aussi Google Analytics (Google Ireland Limited et Google LLC), qui dépose les cookies _ga et _ga_ suivi d'un code. Ils durent jusqu'à 2 ans et nous aident à voir quelles pages et quels jeux sont utilisés, avec votre adresse IP anonymisée. Là où la loi exige votre consentement (UE/EEE, Royaume-Uni, Suisse, Turquie et Brésil), nous demandons une seule fois, avec un petit avis, et rien de Google ne se charge sans votre accord ; \"Refuser\" fonctionne aussi bien qu'\"Accepter\". Ailleurs, y compris aux États-Unis, Google Analytics fonctionne sauf si vous le refusez. Partout, vous pouvez changer d'avis à tout moment avec \"Réglages des cookies\" en bas de page (refuser supprime les cookies), et nous respectons le signal Global Privacy Control de votre navigateur. Dans l'UE/EEE, au Royaume-Uni et en Suisse, cette notice peut être le message de consentement de Google, qui vous demande aussi votre choix pour les annonces de nos guides (voir \"Publicité sur les guides\"). Notre propre compteur de visites utilise aussi un cookie, gl_v (un code aléatoire pour compter les visiteurs qui reviennent, 13 mois), avec les mêmes règles de consentement.",
+        ],
+      },
+      {
+        heading: "Publicité sur les guides",
+        body: [
+          "Nos guides de stratégie peuvent afficher des annonces de Google AdSense (Google Ireland Limited et Google LLC). Les jeux, les pages de jeu et la page d'accueil n'affichent jamais de publicité. Sur les guides, Google et ses partenaires publicitaires peuvent utiliser des cookies et technologies similaires pour afficher des annonces, limiter le nombre de fois où vous les voyez, les mesurer et prévenir la fraude, et, si vous l'acceptez, choisir des annonces selon vos centres d'intérêt. Google agit en tant que responsable de traitement distinct ; vous pouvez voir comment Google utilise les données sur [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "Dans l'UE/EEE, au Royaume-Uni et en Suisse, nous demandons votre consentement avec le message de Google, qui liste les finalités et les partenaires publicitaires ; vous pouvez accepter, refuser ou choisir, et changer d'avis à tout moment via \"Réglages des cookies\" en bas de page. Si vous refusez, les guides peuvent continuer d'afficher des annonces simples qui n'utilisent pas de cookies pour établir votre profil. Aux États-Unis, vous pouvez désactiver les annonces personnalisées avec le lien de confidentialité que Google affiche sur les guides, ou à tout moment sur [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Qui d'autre traite les données",
         body: [
           "Le site est hébergé par Cloudflare, qui diffuse les pages et stocke la base de données. Comme tout hébergeur web, Cloudflare traite votre adresse IP pour diffuser le site et le protéger contre les attaques. Si vous acceptez les cookies de mesure d'audience, Google (Google Analytics) reçoit aussi vos pages vues et une adresse IP anonymisée, et agit comme notre sous-traitant ; les données peuvent être transférées hors de votre pays avec les garanties standard de Google. En dehors de cela, nous ne partageons vos données avec personne d'autre.",
+          "Sur les guides, Google (AdSense) et les partenaires publicitaires listés dans le message de consentement de Google reçoivent des données comme votre adresse IP et des informations sur votre appareil pour afficher et mesurer les annonces, comme expliqué dans \"Publicité sur les guides\".",
         ],
       },
       {

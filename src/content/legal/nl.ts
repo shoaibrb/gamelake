@@ -45,12 +45,12 @@ const nl: LegalSet = {
   privacy: {
     title: "Privacybeleid",
     description: "Wat GameLake opslaat op je apparaat en onze servers, waarom, hoe lang we het bewaren, je keuzes en rechten, en hoe je alles verwijdert.",
-    updated: "2026-11-18",
+    updated: "2026-11-20",
     sections: [
       {
         heading: "De korte versie",
         body: [
-          "GameLake verzamelt zo min mogelijk. Je hoeft geen naam of e-mailadres op te geven om te spelen. We verkopen je gegevens niet, we gebruiken geen advertentie- of trackingcookies, en je kunt je account en scores op elk moment verwijderen.",
+          "GameLake verzamelt zo weinig mogelijk. Je hoeft ons je naam of e-mailadres niet te geven om te spelen. We verkopen je gegevens niet en je kunt je account en scores op elk moment verwijderen. Spellen tonen nooit advertenties; onze uitlegpagina's kunnen advertenties van Google tonen, die alleen cookies gebruiken met je toestemming waar de wet dat vereist.",
         ],
       },
       {
@@ -108,13 +108,21 @@ const nl: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake gebruikt geen cookies om te kunnen spelen. We plaatsen één beveiligingscookie voor beheerders van de site. Daarnaast gebruiken we Google Analytics (Google Ireland Limited en Google LLC), dat de cookies _ga en _ga_ gevolgd door een code plaatst. Die gaan tot 2 jaar mee en helpen ons zien welke pagina’s en spellen mensen gebruiken, met een geanonimiseerd IP-adres. Waar de wet je toestemming vereist (de EU/EER, het Verenigd Koninkrijk, Zwitserland, Türkiye en Brazilië) vragen we die één keer met een kleine melding, en er wordt niets van Google geladen tenzij je accepteert; “Weigeren” werkt net zo goed als “Accepteren”. Elders, ook in de Verenigde Staten, draait Google Analytics tenzij je je afmeldt. Overal kun je je keuze op elk moment wijzigen via “Cookie-instellingen” in de voettekst (weigeren verwijdert de cookies), en we houden rekening met het Global Privacy Control-signaal van je browser. Als we in de toekomst advertenties toevoegen, vragen we je toestemming waar de wet dat vereist en passen we eerst dit beleid aan. Onze eigen bezoekersteller zet ook één cookie, gl_v (een willekeurige code om terugkerende bezoekers te tellen, 13 maanden), onder dezelfde toestemmingsregels.",
+          "GameLake gebruikt geen cookies om te kunnen spelen. We plaatsen één beveiligingscookie voor beheerders van de site. Daarnaast gebruiken we Google Analytics (Google Ireland Limited en Google LLC), dat de cookies _ga en _ga_ gevolgd door een code plaatst. Die gaan tot 2 jaar mee en helpen ons zien welke pagina’s en spellen mensen gebruiken, met een geanonimiseerd IP-adres. Waar de wet je toestemming vereist (de EU/EER, het Verenigd Koninkrijk, Zwitserland, Türkiye en Brazilië) vragen we die één keer met een kleine melding, en er wordt niets van Google geladen tenzij je accepteert; “Weigeren” werkt net zo goed als “Accepteren”. Elders, ook in de Verenigde Staten, draait Google Analytics tenzij je je afmeldt. Overal kun je je keuze op elk moment wijzigen via “Cookie-instellingen” in de voettekst (weigeren verwijdert de cookies), en we houden rekening met het Global Privacy Control-signaal van je browser. In de EU/EER, het VK en Zwitserland kan deze melding het toestemmingsbericht van Google zijn, dat ook vraagt naar de advertenties op onze uitlegpagina's (zie \"Advertenties op uitlegpagina's\"). Onze eigen bezoekersteller zet ook één cookie, gl_v (een willekeurige code om terugkerende bezoekers te tellen, 13 maanden), onder dezelfde toestemmingsregels.",
+        ],
+      },
+      {
+        heading: "Advertenties op uitlegpagina's",
+        body: [
+          "Onze strategie-uitleg kan advertenties van Google AdSense (Google Ireland Limited en Google LLC) tonen. Spellen, spelpagina's en de homepage tonen nooit advertenties. Op uitlegpagina's kunnen Google en zijn advertentiepartners cookies en vergelijkbare technieken gebruiken om advertenties te tonen, te beperken hoe vaak je ze ziet, ze te meten en fraude te voorkomen, en, als je dat toestaat, advertenties te kiezen op basis van je interesses. Google is hiervoor zelf verwerkingsverantwoordelijke; hoe Google gegevens gebruikt, lees je op [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "In de EU/EER, het VK en Zwitserland vragen we je toestemming met het bericht van Google, dat de doelen en advertentiepartners noemt; je kunt accepteren, weigeren of kiezen, en je keuze altijd wijzigen via \"Cookie-instellingen\" onderaan de pagina. Als je weigert, kunnen uitlegpagina's nog eenvoudige advertenties tonen die geen cookies gebruiken om een profiel van je te maken. In de Verenigde Staten kun je gepersonaliseerde advertenties uitzetten via de privacylink die Google op uitlegpagina's toont, of altijd via [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Wie er nog meer gegevens verwerkt",
         body: [
           "De site wordt gehost door Cloudflare, dat de pagina’s levert en de database bewaart. Zoals elke webhost verwerkt Cloudflare je IP-adres om de site te leveren en tegen aanvallen te beschermen. Als je analytische cookies accepteert, ontvangt ook Google (Google Analytics) je paginaweergaven en een geanonimiseerd IP-adres, en treedt Google op als onze verwerker; gegevens kunnen buiten je land worden doorgegeven onder de standaardwaarborgen van Google. Verder delen we je gegevens met niemand anders.",
+          "Op uitlegpagina's ontvangen Google (AdSense) en de advertentiepartners uit het toestemmingsbericht van Google gegevens zoals je IP-adres en apparaatinformatie om advertenties te tonen en te meten, zoals beschreven onder \"Advertenties op uitlegpagina's\".",
         ],
       },
       {
