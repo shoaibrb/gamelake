@@ -1474,6 +1474,9 @@ Phones outside full screen (21 Nov 2026, Shoaib): the game inside the page is ~3
 "Opening the case" card is laid over the files (`.opening`, absolute) or it pushed them off the left edge. Case 4's office: the plan's
 frame hung below the chair rail and the render drew the rail across it; `/home/claude/tools/er/planrail.py` mended `office.webp` and
 `office_dark.webp` (the frame now in front of the rail). Escape Room left `TWO_PLUS` (homeSpotlight.ts), so its card says 1–2.
+Full screen outside a case (case files, online card, end card): the root carries `data-gl-whole` and the stage's height (`useFullHeight`)
+and scrolls itself, and the frame's own row is hidden (`.look > :first-child`, like Hangman): the shell used to shrink the files to fit,
+narrow and off-centre, with the frame's row and a second exit button over the game's bar. Page guide FAQ "Can I play … alone?" (12 locales).
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.

@@ -567,6 +567,7 @@ const sv: GuideSet = {
       faq: [
         ["Hur spelar man escape room för två online?", "Var och en öppnar sitt rum på sin egen enhet. Ledtrådarna till ena rummets lås finns i det andra, så ni berättar vad ni ser och skickar saker genom en lucka tills båda dörrarna är öppna."],
         ["Är det här escape room-spelet gratis?", "Ja. Det är gratis, körs i webbläsaren på telefon och dator och kräver varken nedladdning eller konto."],
+        ["Kan jag spela escape room ensam?", "Ja. Tryck på Spela ensam på valfritt fall så spelar du båda rummen själv: byt med rumsknappen högst upp, och det du lägger i luckan hamnar direkt i ditt andra rum. Ett lås som kräver er båda ger dig 15 sekunder att ta dig från den ena dörren till den andra. Flykter på egen hand räknas på samma topplista som parens."],
         ["Hur lång tid tar det?", "De flesta par tar sig ut ur Urmakarens hus på 15–30 minuter. Klara det på under 18 minuter med få tips för tre stjärnor."],
         ["Hur många fall finns det?", "Fyra: Urmakarens hus, Nattåget, Svit 214 och Nattgalleriet. Varje fall har egna rum, egna gåtor och ett eget sätt att skicka saker: en lucka, springan under en dörr, en mathiss eller en lucka för hittegods."],
         ["Varför är Nattgalleriet svårt?", "Varje ledtråd är delad mellan de två rummen, så ingen öppnar ett lås ensam. Tre fel koder i rad låser det låset i 20 sekunder, tipsen öppnas efter tre minuter och varje tips lägger två minuter till er tid. Till sist möts ni i valvet och drar i båda spakarna inom två sekunder."],

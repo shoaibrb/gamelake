@@ -49,6 +49,7 @@ import {
 } from "./engine";
 import { erStrings, type ErStrings } from "./strings";
 import { Pano } from "./Pano";
+import { useFullHeight } from "../shared/edgeFrame";
 import e from "./escaperoom.module.css";
 
 /**
@@ -1189,6 +1190,9 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
 
   const playing = !!(atTable && st && !st.done);
   const covering = playing && isFull;
+  // full screen outside a case (case files, online card, end card): the root takes the whole stage and scrolls itself; with
+  // `data-gl-whole` the shell no longer shrinks it to fit, which left it narrow and off-centre with a band beside it
+  const fullH = useFullHeight(stage, isFull && !covering);
   useEffect(() => {
     if (!covering) return;
     const b = document.body.style;
@@ -1319,7 +1323,12 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       }
     >
       {/* while a case is played its bar has the full-screen button, so the frame's own one hides (Shoaib, 19 Nov: two buttons) */}
-      <div className={`${e.vars} ${e.root}`} ref={stage}>
+      <div
+        className={`${e.vars} ${e.root}`}
+        ref={stage}
+        data-gl-whole={(isFull && !covering) || undefined}
+        style={isFull && !covering && fullH ? { height: fullH } : undefined}
+      >
         {!playing && (
           <header className={e.head}>
             {mode !== "files" && (

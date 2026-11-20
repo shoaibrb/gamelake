@@ -568,6 +568,7 @@ const tr: GuideSet = {
       faq: [
         ["İki kişilik online kaçış odası nasıl oynanır?", "Her oyuncu kendi odasını kendi cihazında açar. Bir odanın kilitlerinin ipuçları diğer odadadır; gördüklerinizi birbirinize anlatır, iki kapı da açılana kadar kapakçıktan eşya geçirirsiniz."],
         ["Bu online kaçış odası ücretsiz mi?", "Evet. Ücretsiz, telefon ve bilgisayarda tarayıcıda çalışır, indirme ya da hesap gerekmez."],
+        ["Kaçış odasını tek başıma oynayabilir miyim?", "Evet. Herhangi bir dosyada Tek başına oyna'ya bas, iki odayı da sen oynarsın: geçmek için üstteki oda düğmesine dokun; kapaktan geçirdiğin eşyalar doğrudan öbür odana gider. İkinizi de isteyen bir kilit, bir kapıdan öbürüne gitmen için 15 saniye verir. Tek başına kaçışlar, çiftlerinkiyle aynı sıralamada sayılır."],
         ["Ne kadar sürer?", "Çoğu ikili Saatçinin Evi'nden 15-30 dakikada kaçar. Üç yıldız için 18 dakikanın altında ve az ipucuyla bitirin."],
         ["Kaç vaka var?", "Dört: Saatçinin Evi, Gece Treni, Süit 214 ve Gece Galerisi. Her birinin kendi odaları, kendi bulmacaları ve eşya geçirmenin kendi yolu var: bir kapak, kapının altındaki aralık, bir yemek asansörü ya da kayıp eşya yuvası."],
         ["Gece Galerisi neden zor?", "Her ipucu iki oda arasında bölünmüştür, yani kimse bir kilidi tek başına açamaz. Arka arkaya üç yanlış kod o kilidi 20 saniye kilitler, ipuçları üç dakika sonra açılır ve her biri sürenize iki dakika ekler. Sonunda kasa odasında buluşur ve iki kolu iki saniye içinde çekersiniz."],
