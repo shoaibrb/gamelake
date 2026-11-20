@@ -57,6 +57,9 @@
   height: 100%;
   max-height: none;
   gap: 0;
+  /* square corners: the scene behind the game (scenes.module.css) is rounded on the page, never in full screen */
+  --scene-radius: 0;
+  background: var(--cz-full-bg);
 }
 :global(html.gl-full) .look.look :global([data-gl-stage]) {
   flex: 1 1 auto;
@@ -633,4 +636,82 @@
   .stars svg[data-on] {
     animation: none;
   }
+}
+
+/* The online card (Challenge: quick match, invite, waiting) in the game's own colours: pass `look={cz.online}` to OnlineOverlay.
+   Its parts carry data-ol; everything reads the game's --cz-* variables, so every cozy game gets its own card. */
+.online {
+  background: rgba(10, 10, 12, 0.45);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.online :global([data-ol="card"]) {
+  border: 1px solid var(--cz-line);
+  border-radius: 22px;
+  color: var(--cz-ink);
+  background: var(--cz-end);
+  box-shadow: var(--cz-end-shadow);
+}
+.online :global([data-ol="title"]) {
+  font-family: var(--cz-title);
+  font-weight: 700;
+  color: var(--cz-ink);
+}
+.online p,
+.online :global([data-ol="cancel"]),
+.online :global([data-ol="waiting"]),
+.online :global([data-ol="optname"]) {
+  color: var(--cz-sub);
+}
+.online :global([data-ol="close"]),
+.online :global([data-ol="ghost"]) {
+  background: var(--cz-tool);
+  border: 1px solid var(--cz-line);
+  color: var(--cz-ink);
+}
+.online :global([data-ol="choice"]) {
+  background: var(--cz-card);
+  border: 1px solid var(--cz-line);
+  border-radius: 14px;
+  color: var(--cz-ink);
+  box-shadow: none;
+}
+.online :global([data-ol="choice"]:hover) {
+  border-color: var(--cz-accent);
+}
+.online :global([data-ol="choice"]) small {
+  color: var(--cz-sub);
+}
+.online :global([data-ol="choice"][data-hot]),
+.online :global([data-ol="go"]),
+.online :global([data-ol="pill"][aria-checked="true"]) {
+  background: var(--cz-btn);
+  border-color: transparent;
+  color: var(--cz-btn-ink);
+  box-shadow: var(--cz-btn-shadow);
+}
+.online :global([data-ol="choice"][data-hot]) small {
+  color: var(--cz-btn-ink);
+  opacity: 0.75;
+}
+.online :global([data-ol="ico"]) {
+  background: color-mix(in srgb, var(--cz-accent) 18%, transparent);
+  color: var(--cz-accent);
+}
+.online :global([data-ol="choice"][data-hot]) :global([data-ol="ico"]) {
+  background: color-mix(in srgb, var(--cz-btn-ink) 14%, transparent);
+  color: var(--cz-btn-ink);
+}
+.online :global([data-ol="code"]) {
+  background: var(--cz-card);
+  border: 1px dashed var(--cz-accent);
+  color: var(--cz-ink);
+}
+.online :global([data-ol="input"]) {
+  background: var(--cz-card);
+  border: 2px solid var(--cz-line);
+  color: var(--cz-ink);
+}
+.online :global([data-ol="input"]:focus) {
+  border-color: var(--cz-accent);
 }

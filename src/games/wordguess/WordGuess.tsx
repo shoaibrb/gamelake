@@ -917,7 +917,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
       overlay={
         phase === "play" && race && !end ? (
           table.phase !== "live" ? (
-            <OnlineOverlay table={table} locale={locale} game="wordguess" />
+            <OnlineOverlay table={table} locale={locale} game="wordguess" look={cz.online} />
           ) : (
             <RaceCountdown table={table} locale={locale} game="wordguess" />
           )

@@ -26,7 +26,8 @@ land is drawn as part of Palestine (merged into one shape): `scripts/flags/build
 redrawn so it can't read as a pig), no pig/pork words in word lists, quizzes, crosswords, drawing words, lines or articles (pig, pork,
 bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 12 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
 are blanked to "###" in place (indexes and dailies stay put; `/home/claude/tools/nopig_ladder.py` fixed the puzzles that used them),
-Word Guess answers are swapped in place. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
+Word Guess answers are swapped in place. Jigsaw's farm picture was cropped on 21 Nov 2026 to cut out its pig pen (same file and id,
+so dailies stay put): check every new picture for the content rules before adding it. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
 
 ## Japanese word games (17 Nov 2026)
 Japanese word games play in kana (`src/games/shared/kana.ts`): Word Guess / Word Quad (5 hiragana; small kana count), Hangman and
@@ -119,6 +120,9 @@ standard, the stage, board, keys and cover take the game's own look. Fonts load 
   Play; the pick is saved in `gl-wg-pick`/`gl-mj-pick`/`gl-2048-pick`/`gl-watersort-pick`), a `?table=` code, `#daily` or a Together
   `?play=` link skips it; end card `cozyEnd` (Water Sort keeps `atelierEnd`); full screen is edge to edge (`useCozy().rootProps` puts
   `data-gl-whole` and the stage height on the root, the shell's bar is hidden). Each game sets the `--cz-*` colours in its own `.look`.
+  The Challenge (online) card takes the same colours: `OnlineOverlay look={cz.online}` (21 Nov 2026, Shoaib: it showed the standard
+  navy/lime card). In full screen `.look.look` sets `--scene-radius: 0` (the scene layer was rounded and navy showed in the corners
+  on phones) and paints `--cz-full-bg` itself (the fixed `[data-player]` can't read the game's variables).
 
 ## Hangman: gallows look (18 Nov 2026)
 `src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"

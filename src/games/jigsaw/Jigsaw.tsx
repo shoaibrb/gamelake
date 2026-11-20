@@ -791,7 +791,7 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
       overlay={
         race ? (
           !end && tbl.phase !== "live" ? (
-            <OnlineOverlay table={tbl} locale={locale} game="jigsaw" />
+            <OnlineOverlay table={tbl} locale={locale} game="jigsaw" look={cz.online} />
           ) : !end ? (
             <RaceCountdown table={tbl} locale={locale} game="jigsaw" />
           ) : null

@@ -1015,7 +1015,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
       teach={!race && phase === "play" ? { onClick: teach, disabled: busy || won } : null}
       overlay={
         phase !== "play" ? null : race && !end && table.phase !== "live" ? (
-          <OnlineOverlay table={table} locale={locale} game="watersort" />
+          <OnlineOverlay table={table} locale={locale} game="watersort" look={cz.online} />
         ) : race && counting ? (
           <RaceCountdown table={table} locale={locale} game="watersort" />
         ) : race && view?.status !== "playing" ? null : stuckText && !won && peekStuck ? (

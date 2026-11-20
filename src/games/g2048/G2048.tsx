@@ -480,7 +480,7 @@ export function G2048({ locale }: { locale: Locale }) {
       overlay={
         phase === "play" && race && !raceEnd ? (
           table.phase !== "live" ? (
-            <OnlineOverlay table={table} locale={locale} game="2048" />
+            <OnlineOverlay table={table} locale={locale} game="2048" look={cz.online} />
           ) : (
             <RaceCountdown table={table} locale={locale} game="2048" />
           )
