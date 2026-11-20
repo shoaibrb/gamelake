@@ -35,6 +35,7 @@
     ".next/types/**/*.ts"
   ],
   "exclude": [
+    "scripts/korean/work",
     "node_modules",
     "functions",
     "server",

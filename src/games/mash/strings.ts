@@ -302,6 +302,44 @@ const it: MashStrings = {
   hopsDone: "La carta ha parlato!",
 };
 
+const ko: MashStrings = {
+  play: "점보기",
+  setupTitle: "나의 미래는 어떨까요?",
+  setupBody: "종이로 하던 추억의 점보기 게임이에요. 항목마다 선택지 네 개를 채우고(추천을 그대로 써도 돼요), 소용돌이를 그리면 MASH가 숫자를 세어 미래를 알려줘요.",
+  whose: "누구의 미래인가요?",
+  namePh: "이름",
+  partnerTip: "커플이 함께 하나요? 상대의 선택지를 써 준 다음, 휴대폰을 건네서 소용돌이를 그리게 하세요.",
+  cats: { home: "집", trip: "신혼여행", job: "직업", pet: "반려동물", ride: "탈것", date: "데이트" },
+  homes: ["대저택", "아파트", "오두막", "단독주택"],
+  ideas: {
+    trip: ["파리", "발리", "아이슬란드", "도쿄", "자동차 여행", "몰디브", "로마", "크루즈 여행"],
+    job: ["셰프", "우주비행사", "게임 디자이너", "플로리스트", "비행기 조종사", "록스타", "탐정", "제빵사"],
+    pet: ["고양이 세 마리", "앵무새", "금붕어", "허스키", "거북이", "라마", "토끼", "햄스터"],
+    ride: ["베스파", "캠핑카", "2인용 자전거", "클래식 오픈카", "열기구", "요트", "몬스터 트럭", "분홍색 스쿠터"],
+    date: ["공원 피크닉", "별 보기", "노래방", "볼링", "쿠킹 클래스", "한밤의 피자", "미니 골프", "자동차 극장"],
+  },
+  shuffle: (c) => `${c} 새 아이디어`,
+  ready: "소용돌이 그리기",
+  spiralTitle: "소용돌이를 그려요",
+  spiralBody: "느낌이 오면 멈춤을 누르세요. 고리의 개수가 나의 행운의 숫자예요.",
+  stop: "멈춤!",
+  magic: (n) => `행운의 숫자는 ${n}이에요`,
+  counting: (n) => `${n}씩 세는 중…`,
+  skip: "결과로 건너뛰기",
+  future: (n) => (n ? `${n}의 미래` : "나의 미래"),
+  lines: (v) => [`사는 곳: ${v.home}.`, `신혼여행: ${v.trip}.`, `직업: ${v.job}.`, `함께 사는 반려동물: ${v.pet}.`, `타고 다닐 것: ${v.ride}.`, `최고의 데이트: ${v.date}.`],
+  again: "다시 돌리기",
+  newOptions: "새 선택지",
+  swap: "이제 파트너 차례",
+  share: "내 미래 공유하기",
+  shareText: (n, v) => `MASH 점에 따르면 ${n || "나"}의 미래는 ${v.home}에서 살고, 신혼여행은 ${v.trip}, 직업은 ${v.job}! GameLake에서 당신의 미래도 알아보세요!`,
+  copied: "복사했어요!",
+  you: "나",
+  hopsStart: "다 채웠으면 이제 운명에게 맡겨 봐!",
+  hopsSpin: "빙글빙글… 멈추라고 말해!",
+  hopsDone: "종이가 답을 줬어!",
+};
+
 const ja: MashStrings = {
   play: "占い",
   setupTitle: "あなたの未来は？",
@@ -454,5 +492,5 @@ const pl: MashStrings = {
   hopsDone: "Kartka przemówiła!",
 };
 
-const ALL: Record<Locale, MashStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
+const ALL: Record<Locale, MashStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };
 export const mashStrings = (l: Locale) => ALL[l] ?? en;

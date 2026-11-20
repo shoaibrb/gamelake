@@ -10,6 +10,7 @@ import pl from "./bank/pl";
 import pt from "./bank/pt";
 import tr from "./bank/tr";
 import ja from "./bank/ja";
+import ko from "./bank/ko";
 import { HIRAGANA, toKatakana } from "../shared/kana";
 import { xmasBank } from "./xmasBank";
 import { valBank } from "./valBank";
@@ -482,6 +483,48 @@ export const core: Record<Locale, [string, string][]> = {
     ["ホシ", "きらきらひかる、おそらの___よ"],
     ["フネ", "水に浮かぶ乗りもの"],
   ],
+  ko: [
+    ["개구리", "연못에서 폴짝 뛰는 초록 친구"],
+    ["연꽃", "연못 위에 피는 꽃"],
+    ["오리", "꽥꽥 우는 새"],
+    ["백조", "우아한 하얀 물새"],
+    ["갈대", "물가에 자라는 키 큰 풀"],
+    ["수달", "강에서 노는 장난꾸러기"],
+    ["왜가리", "다리가 긴 물고기 사냥꾼"],
+    ["거북이", "등에 껍데기를 지고 다니는 동물"],
+    ["비버", "댐을 짓는 동물"],
+    ["무인도", "사람이 살지 않는 섬"],
+    ["호랑이", "줄무늬가 있는 큰 고양잇과 동물"],
+    ["얼룩말", "아프리카의 줄무늬 말"],
+    ["판다", "대나무를 먹는 곰"],
+    ["코알라", "나무를 껴안는 호주 동물"],
+    ["낙타", "혹이 있는 사막 동물"],
+    ["사과", "하루 한 개면 의사가 필요 없다는 과일"],
+    ["망고", "달콤한 열대 과일"],
+    ["레몬", "신맛 나는 노란 과일"],
+    ["복숭아", "여름의 보송보송한 과일"],
+    ["수박", "여름에 먹는 커다란 줄무늬 과일"],
+    ["포도", "송이송이 열리는 과일"],
+    ["소나기", "갑자기 쏟아지는 비"],
+    ["함박눈", "크고 탐스럽게 내리는 눈"],
+    ["태풍", "강한 바람과 비를 몰고 오는 폭풍"],
+    ["구름", "하늘에 떠 있는 하얀 솜"],
+    ["무지개", "비 온 뒤 뜨는 일곱 빛깔"],
+    ["테니스", "라켓과 네트로 하는 운동"],
+    ["체스", "킹과 퀸이 나오는 보드게임"],
+    ["식탁", "밥 먹는 가구"],
+    ["의자", "앉는 가구"],
+    ["시계", "시간을 알려 주는 물건"],
+    ["거울", "내 모습을 비추는 물건"],
+    ["창문", "벽에 난 유리"],
+    ["오븐", "빵을 굽는 곳"],
+    ["피아노", "흰 건반과 검은 건반이 있는 악기"],
+    ["강물", "바다로 흘러가는 물"],
+    ["바다", "아주 넓은 짠물"],
+    ["달빛", "밤하늘을 밝히는 빛"],
+    ["별자리", "별들을 이어 만든 그림"],
+    ["돛단배", "바람으로 가는 배"],
+  ],
 };
 
 /** On-screen keyboard rows per language. */
@@ -498,6 +541,7 @@ export const keyboards: Record<Locale, string[]> = {
   sv: ["QWERTYUIOPÅ", "ASDFGHJKLÖÄ", "ZXCVBNM"],
   // Japanese crosswords are written in katakana (with ー); typed on KanaPad, so this only lists what can go in a square
   ja: [toKatakana(HIRAGANA) + "ー"],
+  ko: ["ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ", "ㅁㄴㅇㄹㅎㅗㅓㅏㅣ", "ㅋㅌㅊㅍㅠㅜㅡ"],
 };
 
 /** Normalise a typed character to the grid's alphabet for this language. */
@@ -517,7 +561,7 @@ export function normalizeKey(ch: string, locale: Locale): string {
   return u.length === 1 ? u : "";
 }
 
-const banks: Record<Locale, string> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+const banks: Record<Locale, string> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };
 
 /** Parses a "WORD|clue" bank and keeps only words of 3–11 letters typed with that language's keyboard (first clue wins). */
 function wordList(l: Locale, base: [string, string][], bank: string): [string, string][] {

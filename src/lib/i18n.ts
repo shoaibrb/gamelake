@@ -1,4 +1,4 @@
-export const locales = ["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja"] as const;
+export const locales = ["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -17,6 +17,7 @@ export const localeNames: Record<Locale, string> = {
   nl: "Nederlands",
   sv: "Svenska",
   ja: "日本語",
+  ko: "한국어",
 };
 
 /** BCP-47 tags used for <html lang> and hreflang. */
@@ -32,6 +33,7 @@ export const hreflang: Record<Locale, string> = {
   nl: "nl",
   sv: "sv",
   ja: "ja",
+  ko: "ko",
 };
 
 export function isLocale(value: string): value is Locale {
@@ -401,6 +403,44 @@ const it: Dictionary = {
   metaDescription: "Gioca gratis su GameLake: solitario, sudoku, campo minato, scacchi, cruciverba e molto altro. Su telefono e computer, nel browser o offline.",
 };
 
+const ko: Dictionary = {
+  tagline: "호숫가에서 함께 놀아요.",
+  heroBody: "무료 퍼즐, 카드, 단어, 보드게임. 브라우저에서 바로 하거나, 좋아하는 게임을 내려받아 오프라인으로 즐기세요.",
+  searchPlaceholder: "게임과 가이드 검색",
+  searchLabel: "게임과 가이드 검색",
+  search: { games: "게임", guides: "가이드", noGames: "찾은 게임이 없어요", daily: "데일리" },
+  nav: { new: "새 게임", daily: "데일리", board: "보드게임", myGames: "내 게임", together: "함께 하기" },
+  getApp: "앱 받기",
+  dailyBadge: "오늘의 퍼즐",
+  dailyTitle: "매일 새로운 십자말풀이. 바로 시작해요.",
+  dailyBody: "매일 무료 십자말풀이와 스도쿠. 정답을 알려 주지 않고 내 기록을 공유하세요.",
+  dailyCta: "오늘의 퍼즐 하기",
+  categories: "카테고리",
+  trending: "지금 인기",
+  firstBatch: "GameLake 오리지널",
+  featured: "추천",
+  seeAll: "모두 보기",
+  playNow: "지금 하기",
+  comingSoon: "곧 출시",
+  original: "오리지널",
+  comingSoonBody: "이 게임은 지금 만들고 있어요. 다운로드 없이 휴대폰과 데스크톱에서 부드럽게 즐길 수 있어요.",
+  howToPlay: "게임 방법",
+  backToGames: "게임 목록으로",
+  footer: { about: "소개", developers: "개발자용", privacy: "개인정보처리방침", terms: "이용약관", contact: "문의", operated: "운영: Escenders", cats: { board: "보드게임", cards: "카드게임", puzzle: "퍼즐", word: "단어 게임", arcade: "아케이드", couples: "커플 게임" }, popular: "인기" },
+  tabs: { home: "홈", browse: "둘러보기", daily: "데일리", myGames: "내 게임", leaderboard: "리더보드", me: "나", together: "함께" },
+  install: {
+    title: "GameLake를 홈 화면에 추가하세요.",
+    body: "앱처럼 열려요. 스토어는 필요 없어요.",
+    button: "추가",
+    iosTitle: "GameLake 설치",
+    iosSteps: ["Safari에서 공유 버튼을 누르세요", "\"홈 화면에 추가\"를 고르세요", "추가를 누르면 GameLake가 홈 화면에 생겨요"],
+    close: "완료",
+    installed: "설치됨",
+  },
+  metaTitle: "GameLake: 어디서나 즐기는 무료 온라인 게임",
+  metaDescription: "GameLake에서 무료 브라우저 게임을 즐기세요: 십자말풀이, 스도쿠, 지뢰찾기, 체스 등. 휴대폰이나 데스크톱에서, 브라우저 또는 오프라인으로 플레이하세요.",
+};
+
 const ja: Dictionary = {
   tagline: "さあ、湖のほとりで遊ぼう。",
   heroBody: "パズル、トランプ、言葉遊び、ボードゲームが無料で遊べます。ブラウザでそのまま遊べて、お気に入りはダウンロードしてオフラインでも楽しめます。",
@@ -515,7 +555,7 @@ const sv: Dictionary = {
   metaDescription: "Spela gratis webbläsarspel på GameLake: korsord, sudoku, minröj, schack och mer. Spela på mobil eller dator, i webbläsaren eller offline.",
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+export const dictionaries: Record<Locale, Dictionary> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];

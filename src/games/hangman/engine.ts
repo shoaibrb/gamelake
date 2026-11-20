@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n";
 import { hashSeed, mulberry32 } from "../minesweeper/engine";
 import { alphabet, letters, normalizeKey } from "../wordguess/engine";
 import { baseKana } from "../shared/kana";
+import { toJamo } from "../shared/hangul";
 
 /**
  * Hangman: guess the hidden word letter by letter before the figure on the gallows is finished.
@@ -51,7 +52,8 @@ export function typedWord(raw: string, locale: Locale): string | null {
 
 /** Bring a word into the game's alphabet (upper case, accents handled per language), or null. */
 export function toWord(raw: string, locale: Locale): string | null {
-  const src = (locale === "de" ? raw.replace(/ß/g, "SS").replace(/ẞ/g, "SS") : raw).normalize("NFC").trim();
+  // Korean is guessed jamo by jamo: 사과 is played as ㅅㅏㄱㅗㅏ
+  const src = (locale === "de" ? raw.replace(/ß/g, "SS").replace(/ẞ/g, "SS") : locale === "ko" ? toJamo(raw) : raw).normalize("NFC").trim();
   const out: string[] = [];
   for (const ch of letters(src)) {
     const k = normalizeKey(ch, locale);

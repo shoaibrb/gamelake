@@ -62,6 +62,7 @@ const TITLE: Record<Locale, string> = {
   nl: "Mahjong Solitaire",
   sv: "Mahjong",
   ja: "麻雀ソリティア",
+  ko: "마작 솔리테어",
 };
 /** The start card's last table size. */
 const PICK = "gl-mj-pick";

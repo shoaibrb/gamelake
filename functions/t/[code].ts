@@ -93,6 +93,13 @@ const T: Record<Locale, { play: (who: string, game: string) => string; race: (wh
     body: "タップしてGameLakeのテーブルの席に着きましょう。無料、ブラウザで遊べて、ダウンロード不要です。",
     join: "ゲームに参加",
   },
+  ko: {
+    play: (w, g) => `${w}님이 ${g} 게임에 초대했어요`,
+    race: (w, g) => `${w}님이 ${g} 대결을 신청했어요`,
+    someone: "친구",
+    body: "눌러서 GameLake에서 친구의 테이블에 앉으세요. 무료, 브라우저에서, 설치 없이.",
+    join: "게임 참가",
+  },
 };
 
 /**

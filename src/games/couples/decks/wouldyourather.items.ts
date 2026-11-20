@@ -15,6 +15,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Pannenkoeken bij elke maaltijd eten", "Pizza bij elke maaltijd eten"],
     sv: ["Vad vill du helst ha…", "Pannkakor till varje måltid", "Pizza till varje måltid"],
     ja: ["毎食食べるなら？", "パンケーキ", "ピザ"],
+    ko: ["둘 중 하나만 고르면?", "매끼 팬케이크", "매끼 피자"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather be able to…", "Fly anywhere you like", "Turn invisible"],
@@ -28,6 +29,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever kunnen…", "Overal naartoe vliegen", "Onzichtbaar worden"],
     sv: ["Vad vill du helst kunna…", "Flyga vart du vill", "Bli osynlig"],
     ja: ["使えるなら？", "好きな場所へ飛べる力", "透明になれる力"],
+    ko: ["둘 중 하나만 할 수 있다면?", "어디든 날아가기", "투명 인간 되기"],
   } },
   { p: "wy_fun", t: {
     en: ["On movie night, would you rather have…", "Bottomless popcorn", "Bottomless candy"],
@@ -41,6 +43,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je op filmavond liever…", "Eindeloos popcorn hebben", "Eindeloos snoep hebben"],
     sv: ["På filmkvällen, vad vill du helst ha…", "Popcorn som aldrig tar slut", "Godis som aldrig tar slut"],
     ja: ["映画の夜に欲しいのは？", "食べ放題のポップコーン", "食べ放題のお菓子"],
+    ko: ["영화 보는 밤에 둘 중 하나만 고르면?", "무한 팝콘", "무한 사탕"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather have…", "A dragon the size of a cat", "A cat the size of a dragon"],
@@ -54,6 +57,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… hebben", "Een draak zo groot als een kat", "Een kat zo groot als een draak"],
     sv: ["Vad vill du helst ha…", "En drake stor som en katt", "En katt stor som en drake"],
     ja: ["飼うなら？", "猫サイズのドラゴン", "ドラゴンサイズの猫"],
+    ko: ["둘 중 하나만 고르면?", "고양이만 한 용", "용만 한 고양이"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather…", "Have ice cream for breakfast", "Have cake for breakfast"],
@@ -67,6 +71,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "IJs als ontbijt eten", "Taart als ontbijt eten"],
     sv: ["Vad vill du helst…", "Äta glass till frukost", "Äta tårta till frukost"],
     ja: ["朝ごはんにするなら？", "アイスクリーム", "ケーキ"],
+    ko: ["둘 중 하나만 고르면?", "아침으로 아이스크림", "아침으로 케이크"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather…", "Talk to animals", "Speak every language"],
@@ -80,6 +85,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Met dieren kunnen praten", "Alle talen kunnen spreken"],
     sv: ["Vad vill du helst kunna…", "Prata med djur", "Tala alla språk"],
     ja: ["できるなら？", "動物と話せる", "すべての言語を話せる"],
+    ko: ["둘 중 하나만 고르면?", "동물과 대화하기", "모든 언어 말하기"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather get around by…", "Hopping everywhere", "Skipping everywhere"],
@@ -93,6 +99,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je je liever verplaatsen door…", "Overal heen te hinkelen", "Overal heen te huppelen"],
     sv: ["Hur vill du helst ta dig fram…", "Hoppa överallt", "Skutta överallt"],
     ja: ["移動するなら？", "どこでもぴょんぴょん跳ねる", "どこでもスキップ"],
+    ko: ["이동 방법을 하나만 고르면?", "어디든 콩콩 뛰어다니기", "어디든 깡충깡충 스킵하기"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather have…", "Super speed", "Super strength"],
@@ -106,6 +113,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… hebben", "Supersnelheid", "Superkracht"],
     sv: ["Vad vill du helst ha…", "Superfart", "Superstyrka"],
     ja: ["手に入れるなら？", "超スピード", "超パワー"],
+    ko: ["둘 중 하나만 고르면?", "초스피드", "초인적인 힘"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather read…", "Minds", "The future"],
@@ -119,6 +127,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Gedachten kunnen lezen", "De toekomst kunnen zien"],
     sv: ["Vad vill du helst kunna läsa…", "Tankar", "Framtiden"],
     ja: ["読めるなら？", "人の心", "未来"],
+    ko: ["둘 중 하나만 읽을 수 있다면?", "사람의 마음", "미래"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather live with…", "A theme song everywhere you go", "A narrator for your life"],
@@ -132,6 +141,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever leven met…", "Je eigen themamuziek overal waar je gaat", "Een verteller bij je leven"],
     sv: ["Vad vill du helst leva med…", "En egen signaturmelodi vart du än går", "En berättarröst för ditt liv"],
     ja: ["どちらと暮らす？", "どこでも流れるテーマ曲", "人生のナレーター"],
+    ko: ["둘 중 하나와 살아야 한다면?", "어디를 가든 나오는 주제가", "내 삶을 읊어 주는 내레이터"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather eat…", "Only sweet treats", "Only salty snacks"],
@@ -145,6 +155,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Alleen zoetigheid eten", "Alleen hartige snacks eten"],
     sv: ["Vad vill du helst äta…", "Bara sött", "Bara salta snacks"],
     ja: ["食べるなら？", "甘いお菓子だけ", "しょっぱいスナックだけ"],
+    ko: ["둘 중 하나만 먹을 수 있다면?", "단 간식만", "짠 간식만"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather…", "Have breakfast for dinner", "Have dinner for breakfast"],
@@ -158,6 +169,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Ontbijt als avondeten eten", "Avondeten als ontbijt eten"],
     sv: ["Vad vill du helst…", "Äta frukost till middag", "Äta middag till frukost"],
     ja: ["どっちがいい？", "夕食に朝ごはん", "朝食に夕ごはん"],
+    ko: ["둘 중 하나만 고르면?", "저녁으로 아침 메뉴", "아침으로 저녁 메뉴"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather be…", "A pop star for a day", "A famous chef for a day"],
@@ -171,6 +183,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever een dag…", "Popster zijn", "Beroemde chef-kok zijn"],
     sv: ["Vad vill du helst vara…", "Popstjärna för en dag", "Kändiskock för en dag"],
     ja: ["なるなら？", "1日だけのポップスター", "1日だけの有名シェフ"],
+    ko: ["하루만 된다면?", "팝스타", "유명 셰프"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather be…", "Tiny for a day", "Giant for a day"],
@@ -184,6 +197,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever een dag…", "Piepklein zijn", "Reusachtig groot zijn"],
     sv: ["Vad vill du helst vara…", "Pytteliten för en dag", "Jättestor för en dag"],
     ja: ["なるなら？", "1日だけ小さくなる", "1日だけ巨大になる"],
+    ko: ["하루만 된다면?", "아주 작아지기", "거인 되기"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather have…", "A robot helper at home", "A magic carpet"],
@@ -197,6 +211,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… hebben", "Een robothulp thuis", "Een vliegend tapijt"],
     sv: ["Vad vill du helst ha…", "En robothjälp hemma", "En flygande matta"],
     ja: ["欲しいのは？", "おうちのお手伝いロボット", "魔法のじゅうたん"],
+    ko: ["둘 중 하나만 고르면?", "집안일 도우미 로봇", "마법 양탄자"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather…", "Share one giant dessert", "Order a dessert each"],
@@ -210,6 +225,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Eén gigantisch dessert delen", "Elk een dessert bestellen"],
     sv: ["Vad vill du helst…", "Dela på en jättedessert", "Beställa varsin dessert"],
     ja: ["どっちがいい？", "特大デザートをシェアする", "ひとり1つずつ頼む"],
+    ko: ["둘 중 하나만 고르면?", "큰 디저트 하나 나눠 먹기", "디저트 각자 하나씩"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather be able to…", "Pause time", "Rewind ten minutes"],
@@ -223,6 +239,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever kunnen…", "De tijd stilzetten", "Tien minuten terugspoelen"],
     sv: ["Vad vill du helst kunna…", "Pausa tiden", "Spola tillbaka tio minuter"],
     ja: ["できるなら？", "時間を止める", "10分巻き戻す"],
+    ko: ["둘 중 하나만 할 수 있다면?", "시간 멈추기", "10분 되감기"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather never…", "Need sleep", "Be hungry"],
@@ -236,6 +253,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever nooit meer…", "Slaap nodig hebben", "Honger hebben"],
     sv: ["Vad vill du helst slippa…", "Behöva sova", "Känna hunger"],
     ja: ["一生なしにするなら？", "眠らなくていい", "お腹がすかない"],
+    ko: ["둘 중 하나가 평생 없다면?", "잠", "배고픔"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather…", "Dance instead of walking", "Sing instead of talking"],
@@ -249,6 +267,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Dansen in plaats van lopen", "Zingen in plaats van praten"],
     sv: ["Vad vill du helst…", "Dansa i stället för att gå", "Sjunga i stället för att prata"],
     ja: ["どっちがいい？", "歩く代わりに踊る", "話す代わりに歌う"],
+    ko: ["둘 중 하나만 고르면?", "걷는 대신 춤추기", "말하는 대신 노래하기"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather travel by…", "Teleporting anywhere", "Time machine, any year"],
@@ -262,6 +281,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever reizen met…", "Teleportatie, overal heen", "Een tijdmachine, naar elk jaar"],
     sv: ["Hur vill du helst resa…", "Teleportera dig vart som helst", "Tidsmaskin, vilket år som helst"],
     ja: ["旅をするなら？", "どこへでもテレポート", "好きな年へタイムマシン"],
+    ko: ["둘 중 하나로 여행한다면?", "어디든 순간이동", "어느 해든 타임머신"],
   } },
 
   // ---- wy_love: dates, romance, gestures ----
@@ -277,6 +297,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… hebben", "Een diner bij kaarslicht thuis", "Een picknick bij zonsondergang"],
     sv: ["Vad vill du helst ha…", "Middag vid levande ljus hemma", "En picknick i solnedgången"],
     ja: ["するなら？", "おうちでキャンドルディナー", "夕日を見ながらピクニック"],
+    ko: ["둘 중 하나만 고르면?", "집에서 촛불 저녁", "노을 지는 피크닉"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather get…", "A handwritten love letter", "A playlist made for you"],
@@ -290,6 +311,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… krijgen", "Een handgeschreven liefdesbrief", "Een playlist speciaal voor jou"],
     sv: ["Vad vill du helst få…", "Ett handskrivet kärleksbrev", "En spellista gjord åt dig"],
     ja: ["もらうなら？", "手書きのラブレター", "自分のためのプレイリスト"],
+    ko: ["둘 중 하나를 받는다면?", "손편지 연애편지", "나를 위한 플레이리스트"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather have…", "Breakfast in bed", "A surprise day off together"],
@@ -303,6 +325,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… hebben", "Ontbijt op bed", "Een verrassingsdag samen vrij"],
     sv: ["Vad vill du helst ha…", "Frukost på sängen", "En ledig överraskningsdag tillsammans"],
     ja: ["どっちがいい？", "ベッドで朝ごはん", "ふたりでサプライズのお休み"],
+    ko: ["둘 중 하나만 고르면?", "침대에서 받는 아침", "깜짝 둘만의 휴가 하루"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Slow dance in the kitchen", "Go out dancing all night"],
@@ -316,6 +339,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Langzaam dansen in de keuken", "De hele nacht uit dansen gaan"],
     sv: ["Vad vill du helst…", "Långsamdansa i köket", "Gå ut och dansa hela natten"],
     ja: ["どっちがいい？", "キッチンでスローダンス", "一晩中踊りに出かける"],
+    ko: ["둘 중 하나만 고르면?", "부엌에서 슬로 댄스", "밤새 춤추러 나가기"],
   } },
   { p: "wy_love", t: {
     en: ["After a rough day, would you rather get…", "A long, quiet hug", "A long, good talk"],
@@ -329,6 +353,7 @@ export const ITEMS: Item[] = [
     nl: ["Na een rotdag, zou je liever… krijgen", "Een lange, stille knuffel", "Een lang, goed gesprek"],
     sv: ["Efter en tuff dag, vad vill du helst få…", "En lång, tyst kram", "Ett långt, bra samtal"],
     ja: ["疲れた一日のあと、してもらうなら…", "静かに長めのハグ", "じっくり話を聞いてもらう"],
+    ko: ["힘든 하루 뒤에 둘 중 하나를 받는다면?", "길고 조용한 포옹", "길고 좋은 대화"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Cook a meal together", "Order in and cuddle up"],
@@ -342,6 +367,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Samen een maaltijd koken", "Eten bestellen en lekker tegen elkaar aan kruipen"],
     sv: ["Vad vill du helst…", "Laga mat tillsammans", "Beställa hem mat och mysa"],
     ja: ["どっちがいい？", "いっしょに料理する", "出前をとってくっつく"],
+    ko: ["둘 중 하나만 고르면?", "같이 요리하기", "배달시켜 꼭 붙어 있기"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Stargaze all night", "Watch the sunrise together"],
@@ -355,6 +381,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "De hele nacht sterren kijken", "Samen de zonsopgang zien"],
     sv: ["Vad vill du helst…", "Titta på stjärnorna hela natten", "Se soluppgången tillsammans"],
     ja: ["どっちがいい？", "一晩中星を眺める", "いっしょに日の出を見る"],
+    ko: ["둘 중 하나만 고르면?", "밤새 별 보기", "함께 해돋이 보기"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather get…", "A little gift every week", "One big gift a year"],
@@ -368,6 +395,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… krijgen", "Elke week een klein cadeautje", "Eén groot cadeau per jaar"],
     sv: ["Vad vill du helst få…", "En liten present varje vecka", "En stor present om året"],
     ja: ["もらうなら…", "毎週ちょっとしたプレゼント", "年に一度の大きなプレゼント"],
+    ko: ["둘 중 하나를 받는다면?", "매주 작은 선물", "1년에 한 번 큰 선물"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Hold hands wherever you go", "Kiss goodbye every time"],
@@ -381,6 +409,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Overal hand in hand lopen", "Elke keer een afscheidskus geven"],
     sv: ["Vad vill du helst…", "Hålla handen vart ni än går", "Pussas hejdå varje gång"],
     ja: ["どっちがいい？", "どこでも手をつなぐ", "別れ際は必ずキス"],
+    ko: ["둘 중 하나만 고르면?", "어디서든 손잡기", "헤어질 때마다 뽀뽀"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather find…", "A note tucked in your coat", "A surprise text at lunchtime"],
@@ -394,6 +423,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… vinden", "Een briefje in je jaszak", "Een verrassingsberichtje tijdens de lunch"],
     sv: ["Vad vill du helst hitta…", "En lapp i jackfickan", "Ett överraskande sms på lunchen"],
     ja: ["見つけるなら…", "コートに入っていたメモ", "お昼に届くサプライズのメッセージ"],
+    ko: ["둘 중 하나를 발견한다면?", "외투 속에 숨긴 쪽지", "점심때 오는 깜짝 문자"],
   } },
   { p: "wy_love", t: {
     en: ["For an anniversary, would you rather…", "Take a big trip", "Have a quiet night in"],
@@ -407,6 +437,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je voor een jubileum liever…", "Een grote reis maken", "Een rustige avond thuis hebben"],
     sv: ["På årsdagen, vad vill du helst…", "Göra en stor resa", "Ha en lugn kväll hemma"],
     ja: ["記念日はどっちがいい？", "大きな旅行に出かける", "おうちで静かに過ごす"],
+    ko: ["기념일에 둘 중 하나를 고르면?", "큰 여행", "집에서 조용한 밤"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather be…", "Serenaded", "Surprised with flowers"],
@@ -420,6 +451,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Een serenade krijgen", "Verrast worden met bloemen"],
     sv: ["Vad vill du helst…", "Få en serenad", "Bli överraskad med blommor"],
     ja: ["されるなら…", "セレナーデを歌ってもらう", "花束でサプライズ"],
+    ko: ["둘 중 하나를 받는다면?", "세레나데", "깜짝 꽃다발"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Dance in the rain", "Watch it from under a blanket"],
@@ -433,6 +465,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Dansen in de regen", "Het onder een deken bekijken"],
     sv: ["Vad vill du helst…", "Dansa i regnet", "Titta på det under en filt"],
     ja: ["どっちがいい？", "雨の中で踊る", "毛布にくるまって眺める"],
+    ko: ["둘 중 하나만 고르면?", "빗속에서 춤추기", "담요 속에서 비 구경하기"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather get…", "\"I love you\" every day", "Love shown in little acts"],
@@ -446,6 +479,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… krijgen", "Elke dag een “Ik hou van je”", "Liefde die blijkt uit kleine gebaren"],
     sv: ["Vad vill du helst få…", "”Jag älskar dig” varje dag", "Kärlek som visas i små gester"],
     ja: ["もらうなら…", "毎日の「好きだよ」", "ささいな行動で示す愛"],
+    ko: ["둘 중 하나를 받는다면?", "매일 듣는 \"사랑해\"", "작은 행동으로 보여 주는 사랑"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather get a compliment…", "In private", "In front of friends"],
@@ -459,6 +493,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je een compliment liever krijgen…", "Onder vier ogen", "Als vrienden erbij zijn"],
     sv: ["Var vill du helst få en komplimang…", "Privat", "Inför vänner"],
     ja: ["ほめられるなら…", "ふたりきりのとき", "友だちの前で"],
+    ko: ["칭찬을 듣는다면?", "둘이 있을 때", "친구들 앞에서"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather spend a date…", "In a cosy café", "On a movie marathon at home"],
@@ -472,6 +507,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je een date liever doorbrengen…", "In een gezellig café", "Met een filmmarathon thuis"],
     sv: ["Hur vill du helst ha en dejt…", "På ett mysigt café", "Med filmmaraton hemma"],
     ja: ["デートするなら…", "居心地のいいカフェ", "おうちで映画マラソン"],
+    ko: ["데이트를 보낸다면?", "아늑한 카페에서", "집에서 영화 몰아 보기"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Write your partner a song", "Cook their favourite meal"],
@@ -485,6 +521,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Een liedje voor je partner schrijven", "Het lievelingseten van je partner koken"],
     sv: ["Vad vill du helst…", "Skriva en låt till din partner", "Laga din partners favoritmat"],
     ja: ["どっちがいい？", "パートナーに歌を作る", "パートナーの好物を作る"],
+    ko: ["둘 중 하나만 고르면?", "상대를 위해 노래 짓기", "상대가 좋아하는 요리 하기"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather be given…", "A framed photo of us", "A video of our best moments"],
@@ -498,6 +535,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… krijgen", "Een ingelijste foto van ons", "Een video van onze mooiste momenten"],
     sv: ["Vad vill du helst få…", "Ett inramat foto på oss", "En video med våra finaste stunder"],
     ja: ["もらうなら…", "ふたりの写真入りフォトフレーム", "ベストシーンのビデオ"],
+    ko: ["둘 중 하나를 받는다면?", "액자에 넣은 우리 사진", "우리 최고의 순간 영상"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Relive your first date", "Plan a brand-new dream date"],
@@ -511,6 +549,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Jullie eerste date opnieuw beleven", "Een gloednieuwe droomdate plannen"],
     sv: ["Vad vill du helst…", "Återuppleva er första dejt", "Planera en helt ny drömdejt"],
     ja: ["どっちがいい？", "初デートをもう一度", "新しい理想のデートを計画"],
+    ko: ["둘 중 하나만 고르면?", "첫 데이트 다시 하기", "완전히 새로운 꿈의 데이트 계획하기"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather plan…", "A surprise for your partner", "A surprise with your partner"],
@@ -524,6 +563,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… plannen", "Een verrassing voor je partner", "Een verrassing samen met je partner"],
     sv: ["Vad vill du helst planera…", "En överraskning åt din partner", "En överraskning tillsammans med din partner"],
     ja: ["計画するなら…", "パートナーへのサプライズ", "パートナーといっしょにサプライズ"],
+    ko: ["둘 중 하나를 계획한다면?", "상대를 위한 깜짝 이벤트", "상대와 함께하는 깜짝 이벤트"],
   } },
 
   // ---- wy_life: home, money-light, travel, work-life ----
@@ -539,6 +579,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… wonen", "Aan zee", "In de bergen"],
     sv: ["Var vill du helst bo…", "Vid havet", "I bergen"],
     ja: ["住むなら…", "海のそば", "山の中"],
+    ko: ["어디에 산다면?", "바닷가", "산속"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather live in…", "A busy big city", "A quiet small town"],
@@ -552,6 +593,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever wonen in…", "Een drukke grote stad", "Een rustig stadje"],
     sv: ["Var vill du helst bo…", "I en livlig storstad", "I en lugn småstad"],
     ja: ["住むなら…", "にぎやかな大都会", "静かな小さな町"],
+    ko: ["어디에 산다면?", "북적이는 대도시", "조용한 작은 마을"],
   } },
   { p: "wy_life", t: {
     en: ["On a free Saturday, would you rather have…", "A slow, lazy day", "A day full of plans"],
@@ -565,6 +607,7 @@ export const ITEMS: Item[] = [
     nl: ["Op een vrije zaterdag, zou je liever… hebben", "Een rustige, luie dag", "Een dag vol plannen"],
     sv: ["En ledig lördag, vad vill du helst ha…", "En långsam, lat dag", "En dag full av planer"],
     ja: ["予定のない土曜日は…", "のんびりだらだら", "予定ぎっしり"],
+    ko: ["한가한 토요일, 둘 중 하나를 고르면?", "느긋하고 게으른 하루", "계획으로 꽉 찬 하루"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A big garden", "A rooftop terrace"],
@@ -578,6 +621,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… hebben", "Een grote tuin", "Een dakterras"],
     sv: ["Vad vill du helst ha…", "En stor trädgård", "En takterrass"],
     ja: ["あるなら…", "広い庭", "屋上テラス"],
+    ko: ["둘 중 하나만 고르면?", "넓은 정원", "옥상 테라스"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have a home…", "That's always spotless", "With an always-full fridge"],
@@ -591,6 +635,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever een huis hebben…", "Dat altijd brandschoon is", "Met een altijd volle koelkast"],
     sv: ["Hur vill du helst ha ditt hem…", "Alltid skinande rent", "Med ett alltid fullt kylskåp"],
     ja: ["どっちがいい？", "いつもピカピカの家", "冷蔵庫がいつも満タンの家"],
+    ko: ["어떤 집이 좋아?", "늘 티끌 없는 집", "냉장고가 늘 가득한 집"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather be…", "An early bird with long mornings", "A night owl with long evenings"],
@@ -604,6 +649,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… zijn", "Een ochtendmens met lange ochtenden", "Een avondmens met lange avonden"],
     sv: ["Vad vill du helst vara…", "Morgonmänniska med långa morgnar", "Kvällsmänniska med långa kvällar"],
     ja: ["なるなら…", "朝が長い早起きタイプ", "夜が長い夜型"],
+    ko: ["둘 중 하나라면?", "아침이 긴 아침형", "저녁이 긴 저녁형"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather do chores…", "Together, with music on", "Split up and finish fast"],
@@ -617,6 +663,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever klusjes doen…", "Samen, met muziek aan", "Apart, zodat je snel klaar bent"],
     sv: ["Hur vill du helst städa…", "Tillsammans med musik på", "Var för sig och bli klara snabbt"],
     ja: ["家事は…", "音楽をかけていっしょに", "手分けしてさっと終わらせる"],
+    ko: ["집안일을 한다면?", "음악 틀고 함께", "나눠서 빨리 끝내기"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather live somewhere with…", "Warm weather all year", "Four real seasons"],
@@ -630,6 +677,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever wonen op een plek met…", "Het hele jaar warm weer", "Vier echte seizoenen"],
     sv: ["Var vill du helst bo…", "Där det är varmt hela året", "Med fyra riktiga årstider"],
     ja: ["住むなら…", "一年中あたたかい場所", "四季がはっきりした場所"],
+    ko: ["어떤 곳에 산다면?", "1년 내내 따뜻한 곳", "사계절이 뚜렷한 곳"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A home library", "A home cinema"],
@@ -643,6 +691,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… hebben", "Een eigen bibliotheek thuis", "Een eigen thuisbioscoop"],
     sv: ["Vad vill du helst ha…", "Ett eget bibliotek", "En egen hemmabio"],
     ja: ["あるなら…", "おうち図書館", "おうちシアター"],
+    ko: ["둘 중 하나만 고르면?", "집 안 서재", "집 안 영화관"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather get a…", "Dog by your side", "Cat on your lap"],
@@ -656,6 +705,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever… hebben", "Een hond aan je zij", "Een kat op schoot"],
     sv: ["Vad vill du helst ha…", "En hund vid din sida", "En katt i knät"],
     ja: ["飼うなら…", "そばにいる犬", "ひざの上の猫"],
+    ko: ["둘 중 하나를 키운다면?", "곁을 지키는 강아지", "무릎 위의 고양이"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather…", "Save up for a dream trip", "Enjoy small joys right now"],
@@ -669,6 +719,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Sparen voor een droomreis", "Nu genieten van kleine dingen"],
     sv: ["Skulle du hellre…", "Spara till en drömresa", "Njuta av små glädjeämnen just nu"],
     ja: ["どっちがいい？", "夢の旅行のために貯金", "今ある小さな楽しみを満喫"],
+    ko: ["둘 중 하나만 고르면?", "꿈의 여행을 위해 저축하기", "지금 작은 기쁨 누리기"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A big, noisy family table", "A cosy table for two"],
@@ -682,6 +733,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever hebben…", "Een grote, rumoerige familietafel", "Een gezellig tafeltje voor twee"],
     sv: ["Skulle du hellre ha…", "Ett stort, högljutt middagsbord med familjen", "Ett mysigt bord för två"],
     ja: ["どっちがいい？", "にぎやかな大家族の食卓", "ふたりだけの居心地いい食卓"],
+    ko: ["둘 중 하나만 고르면?", "시끌벅적한 대가족 식탁", "아늑한 둘만의 식탁"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather work…", "From home forever", "From a new city each month"],
@@ -695,6 +747,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever werken…", "Voor altijd vanuit huis", "Elke maand vanuit een nieuwe stad"],
     sv: ["Skulle du hellre jobba…", "Hemifrån för alltid", "Från en ny stad varje månad"],
     ja: ["働くなら…", "ずっと在宅", "毎月違う街から"],
+    ko: ["일한다면?", "평생 재택근무", "매달 새로운 도시에서"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A cabin in the woods", "A hotel in the city"],
@@ -708,6 +761,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever hebben…", "Een huisje in het bos", "Een hotel in de stad"],
     sv: ["Skulle du hellre ha…", "En stuga i skogen", "Ett hotell i stan"],
     ja: ["泊まるなら…", "森のキャビン", "街のホテル"],
+    ko: ["둘 중 하나만 고르면?", "숲속 오두막", "도심 호텔"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather take…", "One month away a year", "A long weekend each month"],
@@ -721,6 +775,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever kiezen voor…", "Eén maand per jaar weg", "Elke maand een lang weekend"],
     sv: ["Skulle du hellre ta…", "En månad ledigt om året", "En långhelg varje månad"],
     ja: ["とるなら…", "年に1か月の長期休み", "毎月の3連休"],
+    ko: ["휴가를 고른다면?", "1년에 한 달", "매달 긴 주말"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather…", "Plan every detail of a trip", "Wing it completely"],
@@ -734,6 +789,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Elk detail van een reis plannen", "Het helemaal op je beloop laten"],
     sv: ["Skulle du hellre…", "Planera varje detalj på en resa", "Improvisera helt"],
     ja: ["どっちがいい？", "旅の予定を細かく立てる", "完全にノープランで行く"],
+    ko: ["둘 중 하나만 고르면?", "여행의 모든 걸 계획하기", "완전히 즉흥으로 가기"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather take…", "A scenic train ride", "A classic road trip"],
@@ -747,6 +803,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Een mooie treinreis maken", "Een klassieke roadtrip maken"],
     sv: ["Skulle du hellre åka…", "Tåg på en naturskön sträcka", "På en klassisk roadtrip"],
     ja: ["乗るなら…", "景色のいい列車旅", "定番のドライブ旅行"],
+    ko: ["여행을 고른다면?", "풍경 좋은 기차 여행", "클래식한 자동차 여행"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A four-day week, a bit less pay", "A five-day week, a bit more pay"],
@@ -760,6 +817,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever hebben…", "Een werkweek van vier dagen, iets minder loon", "Een werkweek van vijf dagen, iets meer loon"],
     sv: ["Skulle du hellre ha…", "Fyradagarsvecka, lite mindre lön", "Femdagarsvecka, lite mer lön"],
     ja: ["どっちがいい？", "週4日勤務で給料は少しダウン", "週5日勤務で給料は少しアップ"],
+    ko: ["둘 중 하나만 고르면?", "주 4일, 월급 조금 적게", "주 5일, 월급 조금 많이"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather…", "Host friends at your place", "Have the home all to yourselves"],
@@ -773,6 +831,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Vrienden bij jullie thuis ontvangen", "Het huis helemaal voor jullie tweeën hebben"],
     sv: ["Skulle du hellre…", "Ha vänner hemma hos er", "Ha hemmet helt för er själva"],
     ja: ["どっちがいい？", "友だちを家に招く", "家でふたりきりで過ごす"],
+    ko: ["둘 중 하나만 고르면?", "친구들을 집에 초대하기", "집을 둘만의 공간으로 두기"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A cosy tiny home", "A big house in the countryside"],
@@ -786,6 +845,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever hebben…", "Een gezellig tiny house", "Een groot huis op het platteland"],
     sv: ["Skulle du hellre ha…", "Ett mysigt litet minihus", "Ett stort hus på landet"],
     ja: ["住むなら…", "居心地のいい小さな家", "田舎の大きな家"],
+    ko: ["둘 중 하나만 고르면?", "아늑하고 작은 집", "시골의 큰 집"],
   } },
 
   // ---- wy_wild: bold adventurous dilemmas, still sweet ----
@@ -801,6 +861,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Zwemmen met dolfijnen", "Op jacht naar het noorderlicht"],
     sv: ["Skulle du hellre…", "Simma med delfiner", "Jaga norrsken"],
     ja: ["どっちがいい？", "イルカと泳ぐ", "オーロラを追いかける"],
+    ko: ["둘 중 하나만 고르면?", "돌고래와 수영하기", "오로라 쫓아가기"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Take a dance class together", "Take a pottery class together"],
@@ -814,6 +875,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Samen een dansles volgen", "Samen een pottenbakles volgen"],
     sv: ["Skulle du hellre…", "Gå på danskurs tillsammans", "Gå på keramikkurs tillsammans"],
     ja: ["どっちがいい？", "いっしょにダンス教室", "いっしょに陶芸教室"],
+    ko: ["둘 중 하나만 고르면?", "함께 댄스 수업 듣기", "함께 도자기 수업 듣기"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather float…", "Over a valley in a hot air balloon", "Across the sea on a sailboat"],
@@ -827,6 +889,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever zweven…", "In een luchtballon boven een dal", "Op een zeilboot over de zee"],
     sv: ["Skulle du hellre glida fram…", "Över en dal i luftballong", "Över havet i en segelbåt"],
     ja: ["ふわふわ進むなら…", "気球で谷の上", "ヨットで海の上"],
+    ko: ["둘 중 하나로 떠간다면?", "열기구 타고 계곡 위로", "돛단배 타고 바다 건너"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather go on…", "A trip with no phones", "A trip with no plan"],
@@ -840,6 +903,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever op reis gaan…", "Zonder telefoons", "Zonder plan"],
     sv: ["Skulle du hellre åka på…", "En resa utan mobiler", "En resa utan plan"],
     ja: ["行くなら…", "スマホなしの旅", "計画なしの旅"],
+    ko: ["어떤 여행을 간다면?", "폰 없는 여행", "계획 없는 여행"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather camp…", "Under the stars in a tent", "In a treehouse"],
@@ -853,6 +917,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever kamperen…", "Onder de sterren in een tent", "In een boomhut"],
     sv: ["Skulle du hellre campa…", "Under stjärnorna i tält", "I en trädkoja"],
     ja: ["キャンプするなら…", "テントで星空の下", "ツリーハウス"],
+    ko: ["캠핑을 한다면?", "텐트에서 별 아래", "나무 위 오두막"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather learn to…", "Surf together", "Ski together"],
@@ -866,6 +931,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever leren…", "Samen surfen", "Samen skiën"],
     sv: ["Skulle du hellre lära er…", "Surfa tillsammans", "Åka skidor tillsammans"],
     ja: ["習うなら…", "いっしょにサーフィン", "いっしょにスキー"],
+    ko: ["함께 배운다면?", "서핑", "스키"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather spend a day in…", "The year 1920", "The year 2120"],
@@ -879,6 +945,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever een dag doorbrengen in…", "Het jaar 1920", "Het jaar 2120"],
     sv: ["Skulle du hellre tillbringa en dag i…", "År 1920", "År 2120"],
     ja: ["一日過ごすなら…", "1920年", "2120年"],
+    ko: ["하루를 보낸다면?", "1920년", "2120년"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather hike…", "Up a volcano", "Through a lost ancient city"],
@@ -892,6 +959,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever wandelen…", "Een vulkaan op", "Door een verloren oude stad"],
     sv: ["Skulle du hellre vandra…", "Uppför en vulkan", "Genom en försvunnen forntida stad"],
     ja: ["ハイキングするなら…", "火山を登る", "幻の古代都市を歩く"],
+    ko: ["등산한다면?", "화산 꼭대기", "잃어버린 고대 도시"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Zip-line over a jungle", "Float down a lazy river"],
@@ -905,6 +973,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Aan een zipline over de jungle suizen", "Door een rustige rivier drijven"],
     sv: ["Skulle du hellre…", "Åka zipline över en djungel", "Driva nedför en lugn flod"],
     ja: ["どっちがいい？", "ジャングルをジップライン", "ゆるやかな川を流れる"],
+    ko: ["둘 중 하나만 고르면?", "정글 위 짚라인", "느긋한 강물 따라 둥둥"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather say…", "Yes to every invite for a month", "No to everything for a month"],
@@ -918,6 +987,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever een maand lang…", "Ja zeggen op elke uitnodiging", "Nee zeggen tegen alles"],
     sv: ["Skulle du hellre säga…", "Ja till alla inbjudningar i en månad", "Nej till allt i en månad"],
     ja: ["言うなら…", "1か月間、誘いは全部OK", "1か月間、全部お断り"],
+    ko: ["한 달 동안 둘 중 하나라면?", "모든 초대에 예스", "모든 것에 노"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather live on…", "A sailboat", "A camper van"],
@@ -931,6 +1001,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever wonen op…", "Een zeilboot", "Een camper"],
     sv: ["Skulle du hellre bo på…", "En segelbåt", "En husbil"],
     ja: ["暮らすなら…", "ヨット", "キャンピングカー"],
+    ko: ["어디서 산다면?", "돛단배", "캠핑카"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Try a new hobby every month", "Master one hobby for years"],
@@ -944,6 +1015,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Elke maand een nieuwe hobby proberen", "Jarenlang één hobby onder de knie krijgen"],
     sv: ["Skulle du hellre…", "Testa en ny hobby varje månad", "Bemästra en hobby under flera år"],
     ja: ["どっちがいい？", "毎月新しい趣味を試す", "ひとつの趣味を何年も極める"],
+    ko: ["둘 중 하나만 고르면?", "매달 새 취미 도전", "한 취미를 몇 년간 파기"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather see…", "Wildlife on safari", "Penguins and glaciers"],
@@ -957,6 +1029,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever zien…", "Wilde dieren op safari", "Pinguïns en gletsjers"],
     sv: ["Skulle du hellre se…", "Vilda djur på safari", "Pingviner och glaciärer"],
     ja: ["見るなら…", "サファリで野生動物", "ペンギンと氷河"],
+    ko: ["무엇을 보러 간다면?", "사파리의 야생 동물", "펭귄과 빙하"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather land in…", "A surprise city", "A surprise beach"],
@@ -970,6 +1043,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever aankomen in…", "Een verrassingsstad", "Een verrassingsstrand"],
     sv: ["Skulle du hellre landa i…", "En överraskningsstad", "En överraskningsstrand"],
     ja: ["着くなら…", "サプライズの街", "サプライズのビーチ"],
+    ko: ["어디에 도착한다면?", "깜짝 도시", "깜짝 해변"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Run a tiny shop together", "Wander the world together"],
@@ -983,6 +1057,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Samen een winkeltje runnen", "Samen de wereld rondtrekken"],
     sv: ["Skulle du hellre…", "Driva en liten butik tillsammans", "Resa runt i världen tillsammans"],
     ja: ["どっちがいい？", "小さなお店をいっしょに営む", "いっしょに世界を旅する"],
+    ko: ["둘 중 하나만 고르면?", "함께 작은 가게 운영하기", "함께 세계 떠돌기"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather be on…", "A cooking show together", "A travel show together"],
@@ -996,6 +1071,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever te zien zijn in…", "Een kookprogramma, samen", "Een reisprogramma, samen"],
     sv: ["Skulle du hellre vara med i…", "Ett matlagningsprogram tillsammans", "Ett resprogram tillsammans"],
     ja: ["出るなら…", "いっしょに料理番組", "いっしょに旅番組"],
+    ko: ["함께 나간다면?", "요리 프로그램", "여행 프로그램"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Live abroad for a year", "Do a year-long road trip"],
@@ -1009,6 +1085,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Een jaar in het buitenland wonen", "Een jaar lang op roadtrip gaan"],
     sv: ["Skulle du hellre…", "Bo utomlands i ett år", "Göra en roadtrip i ett år"],
     ja: ["どっちがいい？", "1年間海外暮らし", "1年間ロードトリップ"],
+    ko: ["둘 중 하나만 고르면?", "1년 해외 살기", "1년 자동차 여행"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather skydive…", "Together, for the thrill", "Never, but try everything else"],
@@ -1022,6 +1099,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever parachutespringen…", "Samen, voor de kick", "Nooit, maar al het andere proberen"],
     sv: ["Skulle du hellre hoppa fallskärm…", "Tillsammans, för kickens skull", "Aldrig, men prova allt annat"],
     ja: ["スカイダイビングは…", "スリルを求めていっしょに", "絶対しないけど他は全部やる"],
+    ko: ["스카이다이빙을 한다면?", "함께, 짜릿함을 위해", "절대 안 하고 나머지는 다 해 보기"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather head off on…", "A road trip starting tonight", "A flight to anywhere tomorrow"],
@@ -1035,6 +1113,7 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever vertrekken met…", "Een roadtrip die vanavond begint", "Een vlucht van morgen naar waar dan ook"],
     sv: ["Skulle du hellre ge er av på…", "En roadtrip som startar i kväll", "Ett flyg till vart som helst i morgon"],
     ja: ["出かけるなら…", "今夜出発のドライブ旅", "明日どこかへ飛ぶフライト"],
+    ko: ["떠난다면?", "오늘 밤 출발하는 자동차 여행", "내일 아무 데나 가는 비행기"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Learn a new language together", "Learn a new instrument together"],
@@ -1048,5 +1127,6 @@ export const ITEMS: Item[] = [
     nl: ["Zou je liever…", "Samen een nieuwe taal leren", "Samen een nieuw instrument leren"],
     sv: ["Skulle du hellre…", "Lära er ett nytt språk tillsammans", "Lära er ett nytt instrument tillsammans"],
     ja: ["どっちがいい？", "いっしょに新しい言語を学ぶ", "いっしょに新しい楽器を習う"],
+    ko: ["둘 중 하나만 고르면?", "함께 새 언어 배우기", "함께 새 악기 배우기"],
   } },
 ];

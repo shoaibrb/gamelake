@@ -40,6 +40,7 @@ const INSULTS: Record<string, string[]> = {
   nl: ["idioot", "dom", "debiel", "sukkel", "kop dicht", "houd je bek", "hou je bek", "lelijk", "dik", "sterf", "kanker", "tering", "tyfus", "mongool", "loser", "kankerlijer", "eikel", "achterlijk"],
   sv: ["idiot", "dum", "efterbliven", "tont", "förlorare", "forlorare", "hall kaften", "ful", "tjock", "do", "dö", "cp", "mongo", "patetisk", "fetto", "jävla", "javla"],
   ja: ["ばか", "あほ", "まぬけ", "きもい", "きもっ", "うざい", "うざっ", "ぶす", "でぶ", "きえろ", "消えろ", "だまれ", "黙れ", "死ね", "氏ね", "たひね", "ころす", "殺す", "くず", "ごみ", "かす", "ざこ", "雑魚", "馬鹿", "阿呆"],
+  ko: ["바보", "멍청이", "멍청아", "병신", "븅신", "시발", "씨발", "ㅅㅂ", "ㅂㅅ", "개새끼", "개새", "꺼져", "닥쳐", "죽어", "뒤져", "자살해", "등신", "찐따", "미친놈", "미친년", "쓰레기", "한심해", "존나", "좆", "지랄", "염병", "엿먹어", "꼴통", "루저", "못생긴", "뚱보", "찌질이", "저능아", "장애인", "급식충", "틀딱", "느금마", "니애미", "애미", "애비", "패드립"],
 };
 /** Insults that are risky to check outside their own language (they are ordinary words elsewhere). */
 /** English insults that are ordinary words in another language ("die" in German and Dutch) or mild banter: only for English pages. */

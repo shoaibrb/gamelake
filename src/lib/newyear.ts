@@ -21,6 +21,7 @@ export const newYearSegment: Record<Locale, string> = {
   nl: "oud-en-nieuw-spelletjes",
   sv: "nyarsspel",
   ja: "omisoka-games",
+  ko: "new-years-eve-games",
 };
 export const newYearPath = (l: Locale) => localePath(l, `${newYearSegment[l]}/`);
 export const newYearAlternates = Object.fromEntries(locales.map((l) => [l, newYearPath(l)])) as Record<Locale, string>;
@@ -340,5 +341,30 @@ export const newYearWords: Record<Locale, Words> = {
       ["これらのゲームは無料ですか？", "はい。すべて無料で、スマホ、タブレット、パソコンのブラウザですぐ遊べます。ダウンロードもアカウント登録も不要です。"],
     ],
     breadcrumb: "パンくずリスト",
+  },
+  ko: {
+    nav: "연말 파티 게임",
+    link: "새해",
+    title: "연말 파티 게임: 파티 게임과 퀴즈",
+    description: "무료 연말 게임: 12월 31일 밤 퀴즈, 빙고, 그림 게임 등 모두가 함께하는 파티 게임을 휴대폰 하나로 또는 온라인으로 즐기세요. 다운로드 없음.",
+    h1: "연말 파티 게임",
+    intro: "자정을 기다리며 모두 함께 즐기는 파티 게임: 연말 퀴즈, 빙고, 그림 게임 등.",
+    kicker: "무료 · 가입 없음",
+    midnightIn: "자정까지",
+    yourTime: "현지 시간 · 12월 31일",
+    units: ["일", "시간", "분", "초"],
+    happy: "새해 복 많이 받으세요!",
+    play: "연말 퀴즈 플레이",
+    partyH2: "오늘 밤을 위한 파티 게임",
+    partyText: "모두가 한꺼번에 즐기는 게임: 휴대폰 하나로, TV로, 또는 오지 못한 친구들과 온라인으로.",
+    guidesH2: "파티를 위한 가이드",
+    faqH2: "연말 파티 게임: 질문",
+    faq: [
+      ["카운트다운은 내 시간대를 따르나요?", "네. 내가 있는 곳의 자정까지 세기 때문에 뉴욕이든 런던이든 이스탄불이든 내 새해에 맞춰 0이 돼요."],
+      ["여럿이 하기 좋은 연말 게임은 뭐예요?", "모두가 한꺼번에 하는 게임이요: TV에 진행자를 띄운 빙고, 그림 그리고 맞히는 게임, 이거 아니면 저거, 그리고 최대 8명이 각자 휴대폰으로 하는 연말 퀴즈."],
+      ["여기 없는 친구들과 온라인으로 할 수 있나요?", "네. 빙고와 그림 게임에는 최대 8명까지 들어오는 온라인 테이블이 있어요. 링크를 보내면 모두 자기 휴대폰으로 참여해요."],
+      ["이 게임들은 무료인가요?", "네. 모든 게임은 휴대폰, 태블릿, 컴퓨터 브라우저에서 무료이고, 다운로드도 계정도 필요 없어요."],
+    ],
+    breadcrumb: "이동 경로",
   },
 };

@@ -43,6 +43,7 @@ const PLAY: Record<Locale, string> = {
   nl: "Speel",
   sv: "Spela",
   ja: "遊ぶ",
+  ko: "시작",
 };
 
 const FULL_RULES: Record<Locale, string> = {
@@ -57,6 +58,7 @@ const FULL_RULES: Record<Locale, string> = {
   nl: "Volledige regels",
   sv: "Alla regler",
   ja: "ルール全文",
+  ko: "전체 규칙",
 };
 
 /** The id of the game page's "How to play" guide section (set in GameView), where "Full rules" scrolls to. */

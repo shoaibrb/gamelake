@@ -451,6 +451,56 @@ const it: CCStrings = {
   },
 };
 
+const ko: CCStrings = {
+  help: "한 턴에 구슬 하나를 움직여요. 바로 옆 빈칸으로 한 칸 가거나, 구슬을 뛰어넘어 그 뒤 빈칸으로 가요. 뛰어넘기는 가능한 만큼 연달아 할 수 있어요. 잡히는 구슬은 없어요. 반대편 삼각형을 먼저 채우면 이겨요.",
+  friends: "친구",
+  setupTitle: "누가 플레이하나요?",
+  setupBots: "나 vs 홉스와 연못 친구들.",
+  setupFriends: "폰을 돌려 가며 모두 이 화면에서 플레이해요.",
+  players: (n) => `${n}명`,
+  start: "시작",
+  names: ["나", "홉스", "핍", "셸리", "핀", "릴리"],
+  player: (n) => `플레이어 ${n}`,
+  turnOf: (n) => `${n} 차례`,
+  passTo: (n) => `${n}, 네 차례야!`,
+  thinking: (n) => `${n} 생각 중…`,
+  pick: "내 차례예요. 구슬을 누른 다음 빈칸을 누르세요.",
+  pickHole: "이제 빛나는 칸을 누르세요.",
+  cantMove: "그 구슬은 지금 움직일 수 없어요.",
+  youChain: (n) => `와, 한 번에 ${n}번 점프!`,
+  chain: (name, n) => `${name}, ${n}번 연속 점프!`,
+  youAlmost: "구슬 하나만 더 넣으면 이겨요!",
+  almost: (name) => `조심하세요. ${name}, 구슬 하나만 더 넣으면 이겨요!`,
+  passes: (name) => `${name}, 움직일 수 없어서 넘어가요.`,
+  resume: "다시 왔네요! 게임은 그만둔 곳 그대로예요.",
+  wins: (name) => `${name} 승리!`,
+  limit: (name) => `이동 횟수 제한에 도달했어요. ${name}, 가장 멀리 갔어요.`,
+  fast: "빠르게",
+  changePlayers: "플레이어",
+  jumps: "점프",
+  longest: "최장 연속 점프",
+  moves: "이동",
+  home: "홈",
+  board: "다이아몬드 게임판",
+  marble: (n) => `${n}: 구슬`,
+  hole: "빈칸",
+  target: "목표 지점",
+  onlineStart: "내 구슬은 아래에서 시작해요. 위쪽 삼각형까지 먼저 옮기세요!",
+  onlineHopTakes: (n) => `${n}이(가) 나갔으니 내가 그 구슬을 맡을게!`,
+  teach: {
+    win: "이 수로 목표 삼각형이 꽉 차. 네가 이겨!",
+    enter: "이 구슬을 목표 삼각형으로 점프시켜. 한 번 들어가면 계속 그 안에 있어.",
+    chain: (n, r) => `${n}번 연속 점프로 ${r}줄 더 가까워져.`,
+    jump: (r) => `구슬을 뛰어넘어. 한 번에 ${r}줄 더 가까워져.`,
+    deeper: "삼각형 안쪽으로 더 들어가. 아직 오는 구슬들 자리를 만들어 줘야지.",
+    straggler: (r) => `마지막 구슬(${r}줄)을 끌어올려. 뒤처지면 안 되니까.`,
+    ladder: "이 수로 사다리가 생겨. 다음 턴에 훨씬 멀리 점프할 수 있어.",
+    step: (r) => `지금은 좋은 점프가 없으니까 ${r}줄 앞으로 가.`,
+    sideways: "옆으로 한 칸 가서 다음 점프 길을 열어.",
+    only: "이게 네가 할 수 있는 유일한 수야.",
+  },
+};
+
 const ja: CCStrings = {
   help: "1回の番で動かせるのはビー玉1個。隣の空き穴に1歩進むか、ビー玉を飛び越えてすぐ後ろの空き穴へジャンプします。ジャンプは続けられるだけ連続でOK。取られることはありません。反対側の三角形を先にいっぱいにしたら勝ちです。",
   friends: "友だち",
@@ -601,4 +651,4 @@ const sv: CCStrings = {
   },
 };
 
-export const ccStrings: Record<Locale, CCStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+export const ccStrings: Record<Locale, CCStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };

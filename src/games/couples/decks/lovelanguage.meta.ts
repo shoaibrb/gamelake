@@ -15,6 +15,7 @@ export const lovelanguage: DeckMeta = {
     nl: "Liefdestaal test voor koppels",
     sv: "Kärleksspråkstest för par",
     ja: "愛の言語診断",
+    ko: "사랑의 언어 맞추기",
   },
   slug: {
     en: "love-language-quiz",
@@ -28,6 +29,7 @@ export const lovelanguage: DeckMeta = {
     nl: "liefdestaal-test",
     sv: "karleksspraktest",
     ja: "ai-no-gengo-shindan",
+    ko: "love-language-quiz",
   },
   blurb: {
     en: "Pick what makes you feel most loved, then guess your partner's pick. A playful love language quiz for two.",
@@ -41,6 +43,7 @@ export const lovelanguage: DeckMeta = {
     nl: "Kies waar je je het meest geliefd door voelt en raad dan wat je partner koos. Een speelse liefdestaaltest voor twee.",
     sv: "Välj vad som får dig att känna dig mest älskad och gissa sedan vad din partner väljer. Ett lekfullt kärleksspråkstest för två.",
     ja: "いちばん愛を感じる行動を選んで、パートナーの答えを予想しよう。ふたりで楽しむ愛の言語診断ゲームです。",
+    ko: "가장 사랑받는다고 느끼는 걸 고르고 상대의 선택을 맞혀 보세요. 둘을 위한 재미있는 사랑의 언어 퀴즈.",
   },
   quickstart: {
     en: ["Read the situation and pick the answer that feels most loving.", "Then guess which one your partner picked.", "Talk about how each of you likes to be loved."],
@@ -54,6 +57,7 @@ export const lovelanguage: DeckMeta = {
     nl: ["Lees de situatie en kies het antwoord dat het meest liefdevol voelt.", "Raad daarna welk antwoord je partner koos.", "Praat erover hoe jullie allebei het liefst liefde krijgen."],
     sv: ["Läs situationen och välj det svar som känns mest kärleksfullt.", "Gissa sedan vilket svar din partner valde.", "Prata om hur ni vill bli älskade."],
     ja: ["シーンを読んで、いちばん愛を感じる答えを選びます。", "次に、パートナーが選んだ答えを予想します。", "それぞれどんなふうに愛されたいか、話してみましょう。"],
+    ko: ["상황을 읽고 가장 사랑스럽게 느껴지는 답을 고르세요.", "그다음 상대가 뭘 골랐을지 맞혀 보세요.", "서로 어떻게 사랑받고 싶은지 이야기해요."],
   },
   intro: {
     en: "Each card is a moment, like a hard day or a birthday, with four ways your partner could show love. Pick the one that would mean the most to you, then guess your partner's pick. Different answers are the interesting part.",
@@ -67,6 +71,7 @@ export const lovelanguage: DeckMeta = {
     nl: "Elke kaart is een moment, zoals een zware dag of een verjaardag, met vier manieren waarop je partner liefde kan laten zien. Kies wat jou het meest zou raken en raad dan wat je partner koos. Juist de verschillen in antwoorden maken het interessant.",
     sv: "Varje kort är ett ögonblick, som en jobbig dag eller en födelsedag, med fyra sätt som din partner kan visa kärlek på. Välj det som skulle betyda mest för dig och gissa sedan vad din partner väljer. Det är när svaren skiljer sig åt som det blir intressant.",
     ja: "カードには、大変な一日や誕生日などのシーンと、パートナーが愛を伝える4つの方法が書かれています。自分にとっていちばんうれしいものを選び、パートナーの選択を予想しましょう。答えがちがうところが、いちばんおもしろいポイントです。",
+    ko: "카드마다 힘든 날이나 생일 같은 순간과, 상대가 사랑을 표현할 네 가지 방법이 있어요. 나에게 가장 의미 있는 걸 고르고 상대의 선택을 맞혀 보세요. 답이 다를 때가 제일 흥미로워요.",
   },
   hint: {
     en: "Which of these would mean the most to you?",
@@ -80,27 +85,28 @@ export const lovelanguage: DeckMeta = {
     nl: "Wat zou jou het meest betekenen?",
     sv: "Vilket av dessa skulle betyda mest för dig?",
     ja: "このうち、いちばんうれしいのはどれ？",
+    ko: "이 중 나에게 가장 의미 있는 건?",
   },
   packs: [
     {
       id: "ll_daily",
-      name: { en: "Ordinary days", es: "Días normales", pt: "Dias comuns", tr: "Sıradan günler", fr: "Jours ordinaires", de: "Ganz normale Tage", it: "Giorni qualunque", pl: "Zwykłe dni", nl: "Gewone dagen", sv: "Vardagen", ja: "ふだんの日" },
-      eg: { en: "Mornings, evenings, weekends", es: "Mañanas, noches, findes", pt: "Manhãs, noites, fins de semana", tr: "Sabahlar, akşamlar, hafta sonu", fr: "Matins, soirs, week-ends", de: "Morgens, abends, am Wochenende", it: "Mattine, sere, weekend", pl: "Poranki, wieczory, weekendy", nl: "Ochtenden, avonden, weekenden", sv: "Morgnar, kvällar, helger", ja: "朝、夜、休日" },
+      name: { en: "Ordinary days", es: "Días normales", pt: "Dias comuns", tr: "Sıradan günler", fr: "Jours ordinaires", de: "Ganz normale Tage", it: "Giorni qualunque", pl: "Zwykłe dni", nl: "Gewone dagen", sv: "Vardagen", ja: "ふだんの日", ko: "평범한 날" },
+      eg: { en: "Mornings, evenings, weekends", es: "Mañanas, noches, findes", pt: "Manhãs, noites, fins de semana", tr: "Sabahlar, akşamlar, hafta sonu", fr: "Matins, soirs, week-ends", de: "Morgens, abends, am Wochenende", it: "Mattine, sere, weekend", pl: "Poranki, wieczory, weekendy", nl: "Ochtenden, avonden, weekenden", sv: "Morgnar, kvällar, helger", ja: "朝、夜、休日", ko: "아침, 저녁, 주말" },
     },
     {
       id: "ll_hard",
-      name: { en: "Hard times", es: "Momentos difíciles", pt: "Momentos difíceis", tr: "Zor zamanlar", fr: "Moments difficiles", de: "Schwere Zeiten", it: "Momenti difficili", pl: "Trudne chwile", nl: "Zware tijden", sv: "Tuffa tider", ja: "つらい時" },
-      eg: { en: "Stress, sad days, being ill", es: "Estrés, tristeza, enfermedad", pt: "Estresse, tristeza, doença", tr: "Stres, hüzün, hastalık", fr: "Stress, tristesse, maladie", de: "Stress, Traurigkeit, Krankheit", it: "Stress, giornate no, quando si sta male", pl: "Stres, smutne dni, choroba", nl: "Stress, verdrietige dagen, ziek zijn", sv: "Stress, tunga dagar, sjukdom", ja: "ストレス、落ち込む日、体調不良" },
+      name: { en: "Hard times", es: "Momentos difíciles", pt: "Momentos difíceis", tr: "Zor zamanlar", fr: "Moments difficiles", de: "Schwere Zeiten", it: "Momenti difficili", pl: "Trudne chwile", nl: "Zware tijden", sv: "Tuffa tider", ja: "つらい時", ko: "힘든 때" },
+      eg: { en: "Stress, sad days, being ill", es: "Estrés, tristeza, enfermedad", pt: "Estresse, tristeza, doença", tr: "Stres, hüzün, hastalık", fr: "Stress, tristesse, maladie", de: "Stress, Traurigkeit, Krankheit", it: "Stress, giornate no, quando si sta male", pl: "Stres, smutne dni, choroba", nl: "Stress, verdrietige dagen, ziek zijn", sv: "Stress, tunga dagar, sjukdom", ja: "ストレス、落ち込む日、体調不良", ko: "스트레스, 슬픈 날, 아플 때" },
     },
     {
       id: "ll_party",
-      name: { en: "Celebrations", es: "Celebraciones", pt: "Comemorações", tr: "Kutlamalar", fr: "Célébrations", de: "Feiern", it: "Feste e traguardi", pl: "Świętowanie", nl: "Feestmomenten", sv: "Firanden", ja: "お祝い" },
-      eg: { en: "Birthdays, wins, big days", es: "Cumples, logros, días especiales", pt: "Aniversários, vitórias, datas", tr: "Doğum günü, başarılar, özel günler", fr: "Anniversaires, réussites, fêtes", de: "Geburtstage, Erfolge, Feste", it: "Compleanni, successi, giorni speciali", pl: "Urodziny, sukcesy, wielkie dni", nl: "Verjaardagen, successen, grote dagen", sv: "Födelsedagar, framgångar, stora dagar", ja: "誕生日、うれしい成果、記念日" },
+      name: { en: "Celebrations", es: "Celebraciones", pt: "Comemorações", tr: "Kutlamalar", fr: "Célébrations", de: "Feiern", it: "Feste e traguardi", pl: "Świętowanie", nl: "Feestmomenten", sv: "Firanden", ja: "お祝い", ko: "축하할 때" },
+      eg: { en: "Birthdays, wins, big days", es: "Cumples, logros, días especiales", pt: "Aniversários, vitórias, datas", tr: "Doğum günü, başarılar, özel günler", fr: "Anniversaires, réussites, fêtes", de: "Geburtstage, Erfolge, Feste", it: "Compleanni, successi, giorni speciali", pl: "Urodziny, sukcesy, wielkie dni", nl: "Verjaardagen, successen, grote dagen", sv: "Födelsedagar, framgångar, stora dagar", ja: "誕生日、うれしい成果、記念日", ko: "생일, 좋은 일, 큰날" },
     },
     {
       id: "ll_apart",
-      name: { en: "Missing each other", es: "Echándonos de menos", pt: "Com saudade", tr: "Birbirimizi özlerken", fr: "Quand on se manque", de: "Wenn wir uns vermissen", it: "Quando ci manchiamo", pl: "Tęsknota za sobą", nl: "Elkaar missen", sv: "Saknad", ja: "会えない時" },
-      eg: { en: "Long distance, time apart", es: "Distancia y tiempo sin vernos", pt: "Distância e tempo longe", tr: "Mesafe ve ayrı zamanlar", fr: "Distance et séparation", de: "Fernbeziehung, Trennung auf Zeit", it: "Distanza, tempo lontani", pl: "Na odległość, rozłąka", nl: "Op afstand, tijd uit elkaar", sv: "Distans, tid ifrån varandra", ja: "遠距離、離れている時間" },
+      name: { en: "Missing each other", es: "Echándonos de menos", pt: "Com saudade", tr: "Birbirimizi özlerken", fr: "Quand on se manque", de: "Wenn wir uns vermissen", it: "Quando ci manchiamo", pl: "Tęsknota za sobą", nl: "Elkaar missen", sv: "Saknad", ja: "会えない時", ko: "서로 그리울 때" },
+      eg: { en: "Long distance, time apart", es: "Distancia y tiempo sin vernos", pt: "Distância e tempo longe", tr: "Mesafe ve ayrı zamanlar", fr: "Distance et séparation", de: "Fernbeziehung, Trennung auf Zeit", it: "Distanza, tempo lontani", pl: "Na odległość, rozłąka", nl: "Op afstand, tijd uit elkaar", sv: "Distans, tid ifrån varandra", ja: "遠距離、離れている時間", ko: "장거리, 떨어져 있는 시간" },
     },
   ],
   rounds: [8, 12],

@@ -16,6 +16,7 @@ export const compatibility: DeckMeta = {
     nl: "Relatietest voor koppels",
     sv: "Passar vi ihop? Partest",
     ja: "カップル相性診断",
+    ko: "커플 궁합 테스트",
   },
   slug: {
     en: "couple-compatibility-test",
@@ -29,6 +30,7 @@ export const compatibility: DeckMeta = {
     nl: "relatietest",
     sv: "partest",
     ja: "aisho-shindan",
+    ko: "couple-compatibility-test",
   },
   blurb: {
     en: "Answer 20 questions each, in secret, and get your match score: fun, home life, future and love.",
@@ -42,6 +44,7 @@ export const compatibility: DeckMeta = {
     nl: "Beantwoord elk 20 vragen in het geheim en krijg je matchscore: plezier, thuis, toekomst en liefde.",
     sv: "Svara på 20 frågor var, i hemlighet, och få er matchpoäng: kul, vardag, framtid och kärlek.",
     ja: "ふたりとも20問に内緒で答えて、相性スコアをチェック。遊び・暮らし・未来・恋愛の4ジャンル。",
+    ko: "각자 몰래 20문제에 답하고 궁합 점수를 받아 보세요: 재미, 집안일, 미래, 사랑.",
   },
   quickstart: {
     en: ["Each of you answers for yourself, in secret.", "Answers show only once you have both locked in.", "See your match score and what's worth a chat."],
@@ -55,6 +58,7 @@ export const compatibility: DeckMeta = {
     nl: ["Jullie antwoorden allebei voor jezelf, in het geheim.", "Antwoorden verschijnen pas als jullie allebei hebben gekozen.", "Bekijk je matchscore en waar je het over moet hebben."],
     sv: ["Ni svarar var och en för er själva, i hemlighet.", "Svaren visas först när ni båda har låst dem.", "Se er matchpoäng och vad som är värt ett snack."],
     ja: ["それぞれ自分の答えを、内緒で選びます。", "ふたりとも決定すると、答えが表示されます。", "相性スコアと、話してみたい答えをチェック。"],
+    ko: ["각자 자기 답을 몰래 골라요.", "둘 다 확정해야 답이 보여요.", "궁합 점수와 이야기해 볼 거리를 확인해요."],
   },
   intro: {
     en: "Answer each question for yourself. Your partner answers the same question in secret, and the test counts how often you picked the same thing. It's not a pass or fail: the differences are the best part.",
@@ -68,6 +72,7 @@ export const compatibility: DeckMeta = {
     nl: "Beantwoord elke vraag voor jezelf. Je partner beantwoordt dezelfde vraag in het geheim, en de test telt hoe vaak jullie hetzelfde kozen. Je kunt niet slagen of zakken: de verschillen zijn juist het leukst.",
     sv: "Svara på varje fråga för dig själv. Din partner svarar på samma fråga i hemlighet, och testet räknar hur ofta ni valde samma sak. Det handlar inte om godkänt eller underkänt: skillnaderna är det bästa.",
     ja: "質問には自分の答えを選んでください。パートナーも同じ質問に内緒で答え、同じ答えを選んだ回数を数えます。合格も不合格もありません。違いこそいちばんの楽しみです。",
+    ko: "질문마다 내 답을 고르세요. 상대도 같은 질문에 몰래 답하고, 테스트는 둘이 같은 걸 고른 횟수를 세요. 합격이나 불합격은 없어요. 다른 점이 제일 재미있어요.",
   },
   hint: {
     en: "Answer for yourself. No peeking!",
@@ -81,27 +86,28 @@ export const compatibility: DeckMeta = {
     nl: "Antwoord voor jezelf. Niet gluren!",
     sv: "Svara för dig själv. Inga fusktittar!",
     ja: "自分の答えを選ぼう。のぞき見は禁止！",
+    ko: "내 생각대로 답하세요. 훔쳐보기 없기!",
   },
   packs: [
     {
       id: "cp_fun",
-      name: { en: "Fun", es: "Ocio", pt: "Lazer", tr: "Eğlence", fr: "Loisirs", de: "Freizeit", it: "Svago", pl: "Rozrywka", nl: "Plezier", sv: "Kul", ja: "遊び" },
-      eg: { en: "Weekends, trips, movie night", es: "Findes, viajes, cine", pt: "Fins de semana, viagens, filmes", tr: "Hafta sonu, gezi, film", fr: "Week-ends, voyages, films", de: "Wochenenden, Reisen, Filme", it: "Weekend, viaggi, film", pl: "Weekendy, wyjazdy, filmy", nl: "Weekenden, uitjes, filmavond", sv: "Helger, resor, filmkväll", ja: "週末、旅行、映画の夜" },
+      name: { en: "Fun", es: "Ocio", pt: "Lazer", tr: "Eğlence", fr: "Loisirs", de: "Freizeit", it: "Svago", pl: "Rozrywka", nl: "Plezier", sv: "Kul", ja: "遊び", ko: "재미" },
+      eg: { en: "Weekends, trips, movie night", es: "Findes, viajes, cine", pt: "Fins de semana, viagens, filmes", tr: "Hafta sonu, gezi, film", fr: "Week-ends, voyages, films", de: "Wochenenden, Reisen, Filme", it: "Weekend, viaggi, film", pl: "Weekendy, wyjazdy, filmy", nl: "Weekenden, uitjes, filmavond", sv: "Helger, resor, filmkväll", ja: "週末、旅行、映画の夜", ko: "주말, 여행, 영화 보는 밤" },
     },
     {
       id: "cp_home",
-      name: { en: "Home life", es: "Hogar", pt: "Casa", tr: "Ev hayatı", fr: "Maison", de: "Zuhause", it: "Casa", pl: "Dom", nl: "Thuis", sv: "Vardag", ja: "暮らし" },
-      eg: { en: "Mornings, chores, money", es: "Mañanas, tareas, dinero", pt: "Manhãs, tarefas, dinheiro", tr: "Sabahlar, işler, para", fr: "Matins, tâches, argent", de: "Morgen, Haushalt, Geld", it: "Mattine, faccende, soldi", pl: "Poranki, obowiązki, pieniądze", nl: "Ochtenden, huishouden, geld", sv: "Morgnar, sysslor, pengar", ja: "朝、家事、お金" },
+      name: { en: "Home life", es: "Hogar", pt: "Casa", tr: "Ev hayatı", fr: "Maison", de: "Zuhause", it: "Casa", pl: "Dom", nl: "Thuis", sv: "Vardag", ja: "暮らし", ko: "집안일" },
+      eg: { en: "Mornings, chores, money", es: "Mañanas, tareas, dinero", pt: "Manhãs, tarefas, dinheiro", tr: "Sabahlar, işler, para", fr: "Matins, tâches, argent", de: "Morgen, Haushalt, Geld", it: "Mattine, faccende, soldi", pl: "Poranki, obowiązki, pieniądze", nl: "Ochtenden, huishouden, geld", sv: "Morgnar, sysslor, pengar", ja: "朝、家事、お金", ko: "아침, 집안일, 돈" },
     },
     {
       id: "cp_future",
-      name: { en: "Future", es: "Futuro", pt: "Futuro", tr: "Gelecek", fr: "Avenir", de: "Zukunft", it: "Futuro", pl: "Przyszłość", nl: "Toekomst", sv: "Framtid", ja: "未来" },
-      eg: { en: "Dreams, plans, someday", es: "Sueños, planes, algún día", pt: "Sonhos, planos, um dia", tr: "Hayaller, planlar, bir gün", fr: "Rêves, projets, un jour", de: "Träume, Pläne, irgendwann", it: "Sogni, progetti, un giorno", pl: "Marzenia, plany, kiedyś", nl: "Dromen, plannen, ooit", sv: "Drömmar, planer, en dag", ja: "夢、計画、いつか" },
+      name: { en: "Future", es: "Futuro", pt: "Futuro", tr: "Gelecek", fr: "Avenir", de: "Zukunft", it: "Futuro", pl: "Przyszłość", nl: "Toekomst", sv: "Framtid", ja: "未来", ko: "미래" },
+      eg: { en: "Dreams, plans, someday", es: "Sueños, planes, algún día", pt: "Sonhos, planos, um dia", tr: "Hayaller, planlar, bir gün", fr: "Rêves, projets, un jour", de: "Träume, Pläne, irgendwann", it: "Sogni, progetti, un giorno", pl: "Marzenia, plany, kiedyś", nl: "Dromen, plannen, ooit", sv: "Drömmar, planer, en dag", ja: "夢、計画、いつか", ko: "꿈, 계획, 언젠가" },
     },
     {
       id: "cp_love",
-      name: { en: "Love", es: "Amor", pt: "Amor", tr: "Aşk", fr: "Amour", de: "Liebe", it: "Amore", pl: "Miłość", nl: "Liefde", sv: "Kärlek", ja: "恋愛" },
-      eg: { en: "Feelings, dates, making up", es: "Sentimientos, citas, reconciliarse", pt: "Sentimentos, encontros, fazer as pazes", tr: "Duygular, buluşmalar, barışmak", fr: "Sentiments, rendez-vous, réconciliation", de: "Gefühle, Dates, Versöhnung", it: "Sentimenti, appuntamenti, fare pace", pl: "Uczucia, randki, godzenie się", nl: "Gevoelens, dates, het goedmaken", sv: "Känslor, dejter, att bli sams", ja: "気持ち、デート、仲直り" },
+      name: { en: "Love", es: "Amor", pt: "Amor", tr: "Aşk", fr: "Amour", de: "Liebe", it: "Amore", pl: "Miłość", nl: "Liefde", sv: "Kärlek", ja: "恋愛", ko: "사랑" },
+      eg: { en: "Feelings, dates, making up", es: "Sentimientos, citas, reconciliarse", pt: "Sentimentos, encontros, fazer as pazes", tr: "Duygular, buluşmalar, barışmak", fr: "Sentiments, rendez-vous, réconciliation", de: "Gefühle, Dates, Versöhnung", it: "Sentimenti, appuntamenti, fare pace", pl: "Uczucia, randki, godzenie się", nl: "Gevoelens, dates, het goedmaken", sv: "Känslor, dejter, att bli sams", ja: "気持ち、デート、仲直り", ko: "마음, 데이트, 화해" },
     },
   ],
   rounds: [20, 12],

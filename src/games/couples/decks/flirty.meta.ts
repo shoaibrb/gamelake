@@ -15,6 +15,7 @@ export const flirty: DeckMeta = {
     nl: "Flirterige vragen voor koppels",
     sv: "Flörtiga frågor för par",
     ja: "ドキドキ質問",
+    ko: "커플 설렘 질문",
   },
   slug: {
     en: "flirty-questions-for-couples",
@@ -28,6 +29,7 @@ export const flirty: DeckMeta = {
     nl: "flirterige-vragen",
     sv: "flortiga-fragor",
     ja: "dokidoki-shitsumon",
+    ko: "flirty-questions-for-couples",
   },
   blurb: {
     en: "Flirty questions to ask your partner: compliments, playful banter and sweet daydreams, one card at a time.",
@@ -41,6 +43,7 @@ export const flirty: DeckMeta = {
     nl: "Flirterige vragen voor je partner: complimenten, speels geplaag en lieve dagdromen, kaart voor kaart.",
     sv: "Flörtiga frågor att ställa till din partner: komplimanger, lekfullt käbbel och söta dagdrömmar, ett kort i taget.",
     ja: "パートナーに聞きたいドキドキ質問。褒め言葉、じゃれ合い、甘い妄想を、1枚ずつカードで楽しめます。",
+    ko: "연인에게 물어볼 설레는 질문: 칭찬, 장난스러운 티키타카, 달콤한 상상을 한 장씩.",
   },
   quickstart: {
     en: ["Take turns reading each flirty card out loud.", "Both of you answer, and feel free to tease a little.", "Smile, blush, and pick the card you want to replay."],
@@ -54,6 +57,7 @@ export const flirty: DeckMeta = {
     nl: ["Lees om de beurt elke flirtkaart hardop voor.", "Jullie antwoorden allebei, en een beetje plagen mag gerust.", "Lach, bloos en kies de kaart die je nog eens wilt doen."],
     sv: ["Turas om att läsa upp varje flörtigt kort högt.", "Svara båda två, och retas gärna lite.", "Le, rodna och välj kortet du vill spela om."],
     ja: ["ドキドキカードを順番に声に出して読みます。", "ふたりとも答えて、ちょっぴりからかい合ってもOK。", "笑って、照れて、もう一度やりたいカードを選びましょう。"],
+    ko: ["번갈아 설렘 카드를 소리 내어 읽으세요.", "둘 다 답하고, 조금 놀려도 괜찮아요.", "웃고 얼굴 붉히고, 다시 하고 싶은 카드를 고르세요."],
   },
   intro: {
     en: "Warm, playful questions for two: compliments, teasing and sweet daydreams about dates, kisses and slow dances. Read each card aloud and answer however you like. Always sweet, never over the line.",
@@ -67,6 +71,7 @@ export const flirty: DeckMeta = {
     nl: "Warme, speelse vragen voor twee: complimenten, plagerijtjes en lieve dagdromen over dates, kussen en langzame dansen. Lees elke kaart hardop voor en antwoord zoals jij wilt. Altijd lief, nooit over de grens.",
     sv: "Varma, lekfulla frågor för två: komplimanger, retsamheter och söta dagdrömmar om dejter, kyssar och långsamma danser. Läs varje kort högt och svara som du vill. Alltid sött, aldrig över gränsen.",
     ja: "ふたりで楽しむ、あたたかくて遊び心いっぱいの質問集。褒め言葉やからかい合い、デートやキス、スローダンスの甘い妄想まで。カードを声に出して読んだら、自由に答えてみましょう。いつでも甘く、やりすぎることはありません。",
+    ko: "둘을 위한 따뜻하고 장난스러운 질문: 칭찬, 놀리기, 데이트와 키스와 슬로 댄스에 대한 달콤한 상상. 카드를 소리 내어 읽고 마음대로 답하세요. 언제나 달콤하게, 선은 넘지 않게.",
   },
   hint: {
     en: "Read it out loud, then each give your answer.",
@@ -80,22 +85,23 @@ export const flirty: DeckMeta = {
     nl: "Lees de kaart hardop voor en geef dan allebei je antwoord.",
     sv: "Läs upp det högt, och svara sedan var och en.",
     ja: "声に出して読んだら、ふたりとも答えてみましょう。",
+    ko: "소리 내어 읽고 각자 답하세요.",
   },
   packs: [
     {
       id: "fq_sweet",
-      name: { en: "Sweet", es: "Dulce", pt: "Fofo", tr: "Tatlı", fr: "Tendre", de: "Süß", it: "Dolce", pl: "Słodkie", nl: "Lief", sv: "Sött", ja: "甘め" },
-      eg: { en: "Compliments, butterflies", es: "Piropos y mariposas", pt: "Elogios e frio na barriga", tr: "İltifat, kelebekler", fr: "Compliments, petits frissons", de: "Komplimente, Schmetterlinge", it: "Complimenti, farfalle nello stomaco", pl: "Komplementy, motylki w brzuchu", nl: "Complimenten, vlinders", sv: "Komplimanger, fjärilar i magen", ja: "褒め言葉、ときめき" },
+      name: { en: "Sweet", es: "Dulce", pt: "Fofo", tr: "Tatlı", fr: "Tendre", de: "Süß", it: "Dolce", pl: "Słodkie", nl: "Lief", sv: "Sött", ja: "甘め", ko: "달콤하게" },
+      eg: { en: "Compliments, butterflies", es: "Piropos y mariposas", pt: "Elogios e frio na barriga", tr: "İltifat, kelebekler", fr: "Compliments, petits frissons", de: "Komplimente, Schmetterlinge", it: "Complimenti, farfalle nello stomaco", pl: "Komplementy, motylki w brzuchu", nl: "Complimenten, vlinders", sv: "Komplimanger, fjärilar i magen", ja: "褒め言葉、ときめき", ko: "칭찬, 설렘" },
     },
     {
       id: "fq_playful",
-      name: { en: "Playful", es: "Juguetón", pt: "Divertido", tr: "Şakacı", fr: "Espiègle", de: "Verspielt", it: "Giocoso", pl: "Zabawne", nl: "Speels", sv: "Lekfullt", ja: "じゃれ合い" },
-      eg: { en: "Teasing and pick-up lines", es: "Pullas y piropos", pt: "Provocações e cantadas", tr: "Takılma, tavlama replikleri", fr: "Taquineries, phrases de drague", de: "Necken, Anmachsprüche", it: "Punzecchiature e battute per rimorchiare", pl: "Przekomarzanie i teksty na podryw", nl: "Plagen en versierspreuken", sv: "Retsamheter och raggningsrepliker", ja: "からかいと口説き文句" },
+      name: { en: "Playful", es: "Juguetón", pt: "Divertido", tr: "Şakacı", fr: "Espiègle", de: "Verspielt", it: "Giocoso", pl: "Zabawne", nl: "Speels", sv: "Lekfullt", ja: "じゃれ合い", ko: "장난스럽게" },
+      eg: { en: "Teasing and pick-up lines", es: "Pullas y piropos", pt: "Provocações e cantadas", tr: "Takılma, tavlama replikleri", fr: "Taquineries, phrases de drague", de: "Necken, Anmachsprüche", it: "Punzecchiature e battute per rimorchiare", pl: "Przekomarzanie i teksty na podryw", nl: "Plagen en versierspreuken", sv: "Retsamheter och raggningsrepliker", ja: "からかいと口説き文句", ko: "놀리기와 작업 멘트" },
     },
     {
       id: "fq_close",
-      name: { en: "Close", es: "Cercano", pt: "Pertinho", tr: "Yakın", fr: "Tout près", de: "Nah", it: "Vicini", pl: "Blisko", nl: "Dichtbij", sv: "Nära", ja: "急接近" },
-      eg: { en: "Dates, kisses, slow dances", es: "Citas, besos, bailes", pt: "Encontros, beijos, danças", tr: "Randevu, öpücük, dans", fr: "Rendez-vous, baisers, slows", de: "Dates, Küsse, Tanzen", it: "Appuntamenti, baci, lenti", pl: "Randki, pocałunki, wolne tańce", nl: "Dates, kussen, langzame dansen", sv: "Dejter, kyssar, långsamma danser", ja: "デート、キス、スローダンス" },
+      name: { en: "Close", es: "Cercano", pt: "Pertinho", tr: "Yakın", fr: "Tout près", de: "Nah", it: "Vicini", pl: "Blisko", nl: "Dichtbij", sv: "Nära", ja: "急接近", ko: "가까이" },
+      eg: { en: "Dates, kisses, slow dances", es: "Citas, besos, bailes", pt: "Encontros, beijos, danças", tr: "Randevu, öpücük, dans", fr: "Rendez-vous, baisers, slows", de: "Dates, Küsse, Tanzen", it: "Appuntamenti, baci, lenti", pl: "Randki, pocałunki, wolne tańce", nl: "Dates, kussen, langzame dansen", sv: "Dejter, kyssar, långsamma danser", ja: "デート、キス、スローダンス", ko: "데이트, 키스, 슬로 댄스" },
     },
   ],
   rounds: [10, 20],

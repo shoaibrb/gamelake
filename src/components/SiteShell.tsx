@@ -51,6 +51,7 @@ const landmarks: Record<Locale, { home: string; main: string; footer: string }> 
   nl: { home: "GameLake-startpagina", main: "Hoofdmenu", footer: "Voettekst" },
   sv: { home: "GameLakes startsida", main: "Huvudmeny", footer: "Sidfot" },
   ja: { home: "GameLakeホーム", main: "メインメニュー", footer: "フッター" },
+  ko: { home: "GameLake 홈", main: "메인 메뉴", footer: "바닥글" },
 };
 
 /** "Language", in each language (the language menu's name for screen readers). */
@@ -66,6 +67,7 @@ const LANGUAGE_LABEL: Record<Locale, string> = {
   nl: "Taal",
   sv: "Språk",
   ja: "言語",
+  ko: "언어",
 };
 
 import { LogoMark } from "./LogoMark";

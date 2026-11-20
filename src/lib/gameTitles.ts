@@ -53,6 +53,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "スターバトル｜無料の毎日ロジックパズル",
       description: "スターバトルを無料で。行・列・色ごとに星を1つ、隣り合わないように置くロジックパズル。3つのレベルと毎日の新しいパズル。",
     },
+    ko: {
+      title: "스타배틀: 무료 데일리 논리 퍼즐",
+      description: "스타배틀을 무료로: 가로줄, 세로줄, 색 구역마다 별 하나, 별끼리는 닿지 않아요. 쉬움, 보통, 어려움과 매일 새 논리 퍼즐. 추측 없이 풀 수 있어요.",
+    },
   },
   wordhive: {
     en: {
@@ -98,6 +102,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ことばハニカム｜無料のことばパズル",
       description: "7つのかなで、まん中のかなを使ってことばを作る無料のことばパズル。毎日の新しいハニカムと、好きなだけ遊べる練習モード。",
+    },
+    ko: {
+      title: "워드 하이브: 무료 데일리 단어 게임",
+      description: "워드 하이브를 무료로: 일곱 글자로 단어를 만들고 가운데 글자는 꼭 넣으세요. 매일 새 벌집과 자유 연습이 있는 단어 게임이에요.",
     },
   },
   tangram: {
@@ -145,6 +153,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "タングラム｜無料で遊べるシルエットパズル",
       description: "タングラムを無料で。7つのピースでかたちをうめるパズル。たくさんのかたち、3つのレベル、毎日新しいタングラム。",
     },
+    ko: {
+      title: "칠교놀이: 탱그램 퍼즐 무료로 하기",
+      description: "칠교놀이를 온라인에서 무료로: 일곱 조각으로 모양을 채우세요. 수백 개의 탱그램 퍼즐, 세 단계 난이도, 매일 새 퍼즐. 설치 없이 바로.",
+    },
   },
   fruitmerge: {
     en: {
@@ -190,6 +202,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "フルーツマージ｜無料のすいか合体ゲーム",
       description: "フルーツを落として同じもの同士を合体、すいかを目指す無料パズル。スイカゲームのように遊べて、毎日の箱も。ダウンロード不要。",
+    },
+    ko: {
+      title: "수박게임: 과일 합치기 무료로 하기",
+      description: "수박게임을 무료로: 과일을 떨어뜨리고 같은 과일 둘을 합쳐 수박을 만드세요. 매일 새 상자도 있는 과일 합치기 퍼즐. 설치 없이 바로.",
     },
   },
   pingpong: {
@@ -247,6 +263,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ドリフトゲーム：ドリフトレースを無料でオンライン",
       description: "無料で遊べるドリフトゲーム。ネオンの夜から雪道まで3Dの4コースを滑りぬけ、ニトロをためてライバル7人や友だちとオンラインでレース。ダウンロード不要。",
     },
+    ko: {
+      title: "자동차 게임: 드리프트 레이싱 무료",
+      description: "드리프트 자동차 게임을 무료로: 네온 밤거리부터 눈길까지 3D 서킷 네 곳에서 미끄러지고 니트로를 채워 라이벌 7명이나 친구와 온라인 레이스. 설치 없이.",
+    },
   },
   stickragdoll: {
     en: {
@@ -292,6 +312,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "棒人間ラグドール：ぐにゃぐにゃ格闘ゲーム",
       description: "無料で遊べる棒人間ラグドールの格闘ゲーム。ぐにゃぐにゃな8人のファイター、武器、派手な必殺技、4つのステージ。コンピューターに挑戦も、友だちとオンライン対戦も。",
+    },
+    ko: {
+      title: "래그돌 럭커스: 졸라맨 격투 게임",
+      description: "졸라맨 래그돌 격투 게임을 무료로: 흐물흐물 파이터 8명, 무기, 화끈한 필살기, 스테이지 4곳. 컴퓨터를 이기거나 친구와 온라인 대결.",
     },
   },
   tabletennis: {
@@ -355,6 +379,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "神経衰弱：無料でオンラインプレイ",
       description: "無料で遊べる神経衰弱。2枚ずつめくってペアを探そう。6〜18ペアの盤面、今日の盤面、3段階のHops、友だちとのオンライン対戦にも対応しています。",
     },
+    ko: {
+      title: "같은 그림 찾기: 카드 뒤집기 게임 무료",
+      description: "같은 그림 찾기를 무료로: 카드 두 장을 뒤집어 짝을 찾으세요. 6~18쌍 판, 오늘의 판, 세 단계의 홉스, 친구와 온라인 대결까지.",
+    },
   },
   drawtogether: {
     en: {
@@ -400,6 +428,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "いっしょにお絵かき：カップル向けオンラインお絵かき",
       description: "2台のスマホでリアルタイムに1枚の絵をいっしょに描こう。ペン、透ける蛍光ペン、クレヨン、虹色、スタンプ。スマホでなめらかに描けて、招待リンクも無料。登録不要。",
+    },
+    ko: {
+      title: "함께 그리기: 커플 온라인 그림 그리기 게임",
+      description: "두 폰으로 그림 하나를 실시간으로 함께 그리세요: 펜, 투명 마커, 크레용, 무지개, 스탬프. 어떤 폰에서도 부드럽고 초대 링크는 무료. 가입 없이.",
     },
   },
   bingo: {
@@ -447,6 +479,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ビンゴゲーム：友だちと無料でオンラインビンゴ",
       description: "無料のオンラインビンゴ。75ボールも90ボールもOK。Hopsとの対戦も、最大8人の友だちとの対戦もできます。家族で遊べる印刷用カードつきのコール機能も。お金不要、登録不要。",
     },
+    ko: {
+      title: "빙고 게임: 친구와 무료 온라인 빙고",
+      description: "무료 온라인 빙고 게임: 75볼이나 90볼로 홉스나 최대 8명의 친구와 함께. 가족 게임용 인쇄 카드와 빙고 진행기까지. 돈도 가입도 필요 없어요.",
+    },
   },
   xmasquiz: {
     en: {
@@ -492,6 +528,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "クリスマスクイズ：全130問のクリスマス豆知識",
       description: "無料のオンラインクリスマスクイズ。行事、映画、歌、なぞなぞ、絵文字など全130問。ひとりでも、家族で1台のスマホでも、オンラインでも遊べます。",
+    },
+    ko: {
+      title: "크리스마스 퀴즈: 크리스마스 상식 130문제",
+      description: "무료 크리스마스 퀴즈: 전통, 영화, 노래, 수수께끼, 이모지에 관한 130문제. 혼자, 가족과 한 폰으로, 또는 온라인으로 즐기세요.",
     },
   },
   hopsketch: {
@@ -539,6 +579,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "お絵かきクイズ：友だちとオンラインで絵当てゲーム",
       description: "2〜8人で遊べる絵当てゲーム。ひとりがお題を描き、ほかの人は答えを入力。タイマー、ヒント、スコアつきの無料お絵かきクイズです。登録不要。",
     },
+    ko: {
+      title: "그림 맞추기: 친구와 온라인 그림 퀴즈",
+      description: "2~8명이 함께하는 그림 맞추기: 한 명이 단어를 그리면 나머지가 정답을 입력해요. 타이머, 힌트, 점수가 있는 무료 그림 퀴즈. 가입 없이.",
+    },
   },
   hangman: {
     en: {
@@ -584,6 +628,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ハングマン：無料でオンラインプレイ",
       description: "無料で遊べるハングマン。カテゴリのヒントを頼りに、ひらがなを1文字ずつ当てて言葉を完成させよう。かんたんからむずかしいまで、今日の言葉、1台で2人対戦、オンライン対戦も。",
+    },
+    ko: {
+      title: "행맨 게임: 무료 온라인 단어 맞히기",
+      description: "행맨을 무료로: 분류 힌트를 보고 한 글자씩 단어를 맞히세요. 쉬움부터 어려움까지, 오늘의 단어, 한 기기로 2인, 온라인 대결.",
     },
   },
   dotsandboxes: {
@@ -631,6 +679,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ドット・アンド・ボックス：友だちと無料オンライン",
       description: "ドット・アンド・ボックスを無料で。線を引いて四角を囲み、カメのHopsにかんたん・ふつう・むずかしいで挑戦。2〜4人の友だちとのオンライン対戦もできます。ダウンロード不要。",
     },
+    ko: {
+      title: "점 잇기 땅따먹기: 친구와 무료 온라인",
+      description: "점 잇기 땅따먹기를 무료로: 선을 긋고 상자를 닫아 거북이 홉스를 이기거나 2~4명의 친구와 온라인으로 즐기세요. 설치 없이.",
+    },
   },
   wordladder: {
     en: {
@@ -676,6 +728,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ことばはしご：1文字ずつ変えて言葉をつなぐ",
       description: "無料で遊べることばはしご。1文字ずつ変えて、スタートの言葉をゴールの言葉に変えよう。3〜5文字、今日のはしご、友だちとのレースも楽しめます。",
+    },
+    ko: {
+      title: "단어 사다리: 한 글자씩 바꾸는 게임",
+      description: "단어 사다리를 무료로: 한 번에 한 글자씩 바꿔 시작 단어를 목표 단어로 만드세요. 매일 새 사다리와 친구와의 대결.",
     },
   },
   groups: {
@@ -723,6 +779,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "なかま分けクイズ：無料の言葉つなぎゲーム",
       description: "16個の言葉を、隠れた4つのグループに分ける無料のなかま分けクイズ。かんたんからむずかしいまで、シェアできる今日の盤面、友だちとのレースも。ダウンロード不要。",
     },
+    ko: {
+      title: "단어 그룹: 무료 단어 연결 게임",
+      description: "16개 단어를 숨은 그룹 4개로 나누는 무료 단어 연결 게임. 쉬움부터 어려움까지, 공유할 수 있는 오늘의 판, 친구와의 대결. 설치 없이.",
+    },
   },
   scramble: {
     en: {
@@ -769,6 +829,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "アナグラム：文字並べ替えゲームを無料でオンライン",
       description: "無料で遊べるアナグラム。バラバラの文字を並べ替えて、テーマの言葉を完成させよう。かんたんからむずかしいまで、毎日の新パズル、友だちとのレースも。ダウンロード不要。",
     },
+    ko: {
+      title: "단어 퍼즐: 뒤섞인 글자 맞추기 무료",
+      description: "단어 퍼즐을 무료로: 뒤섞인 글자를 맞춰 주제에 맞는 단어를 만드세요. 쉬움부터 어려움까지, 매일 새 퍼즐, 친구와의 대결.",
+    },
   },
   battleship: {
     en: {
@@ -814,6 +878,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "海戦ゲーム：友だちと無料でオンライン対戦",
       description: "友だちとオンラインで海戦ゲーム。リンクを送って船を隠し、交代で砲撃しよう。カメのHopsとも対戦できます。スマホでもパソコンでも無料、アカウント不要。",
+    },
+    ko: {
+      title: "해전 게임: 친구와 무료 온라인 대결",
+      description: "친구와 온라인 해전 게임: 링크를 보내고 배를 숨긴 뒤 번갈아 쏘세요. 거북이 홉스와도 대결할 수 있어요. 폰과 컴퓨터에서 무료, 계정 없이.",
     },
   },
   // ja only: Japan searches 脱出ゲーム 27K (KD 45), 脱出ゲーム 無料 2.6K (KD 7), 脱出ゲーム ブラウザ 500 (KD 0) (Ahrefs JP, 18 Nov 2026)
@@ -868,6 +936,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ビリヤード 無料ゲーム：8ボールをオンラインで",
       description: "ビリヤード（8ボール）を無料で遊べます。回転もクッションもリアルな3Dテーブルで、Hopsと3段階で対戦、友だちとオンライン対戦もできます。",
     },
+    ko: {
+      title: "당구 게임: 포켓볼 8볼 무료 온라인",
+      description: "당구 게임을 무료로: 회전과 진짜 쿠션이 있는 3D 테이블에서 8볼 포켓볼. 세 단계의 홉스를 이기거나 친구와 온라인 대결. 설치 없이.",
+    },
   },
   gomoku: {
     en: {
@@ -913,6 +985,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "五目並べ：無料でオンライン対戦",
       description: "五目並べを無料でプレイ。3つのレベルのHopsより先に5つ並べよう。同じ端末で友だちと、リンクを送ってオンラインでも対戦できます。ダウンロード不要。",
+    },
+    ko: {
+      title: "오목 게임: 무료 온라인 오목 두기",
+      description: "오목을 무료로: 세 단계의 홉스보다 먼저 다섯 개를 이으세요. 한 기기로 친구와 두거나 링크를 보내 온라인 대국. 설치 없이.",
     },
   },
   connect4: {
@@ -1054,6 +1130,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ルドー：友だちと無料でオンライン対戦",
       description: "2〜4人の友だちとオンラインでルドー。リンクを送ってサイコロを振り、ゴールを目指そう。Hopsと池の仲間たちとも遊べます。スマホでもパソコンでも無料、アカウント不要。",
     },
+    ko: {
+      title: "루도 게임: 친구와 무료 온라인",
+      description: "친구 2~4명과 온라인 루도: 링크를 보내고 주사위를 굴려 집까지 달리세요. 홉스와 친구들과도 할 수 있어요. 폰과 컴퓨터에서 무료, 계정 없이.",
+    },
   },
   wordsearch: {
     en: {
@@ -1106,6 +1186,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "隕石シューティング：無料の隕石ゲーム",
       description: "スイレンの葉の宇宙船を操り、2つに割れる隕石を撃ち、円盤をよけよう。スマホでもパソコンでも遊べる無料の隕石シューティング。デイリーとレース対戦つき。",
     },
+    ko: {
+      title: "운석 게임: 무료 우주 슈팅",
+      description: "우주선을 몰고 둘로 쪼개지는 운석을 부수고 비행접시를 피하세요. 폰과 컴퓨터용 무료 운석 슈팅 게임, 데일리와 대결 모드까지.",
+    },
   },
   minigolf: {
     en: {
@@ -1151,6 +1235,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ミニゴルフ：無料でオンラインプレイ",
       description: "無料の3Dミニゴルフ。生け垣の迷路、ネオンの迷路、渓谷の落下、雪の丘など、9ホールの4コース。デイリーコースと、最大8人のオンラインパーティーも。",
+    },
+    ko: {
+      title: "미니골프 게임: 무료 온라인 3D",
+      description: "무료 3D 미니골프: 생울타리 미로, 네온 미로, 협곡 낙차, 눈 덮인 언덕이 있는 9홀 코스 네 곳. 데일리 코스와 최대 8명 온라인 파티.",
     },
   },
   whackamole: {
@@ -1198,6 +1286,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "もぐらたたき：無料でオンラインプレイ",
       description: "無料で遊べるもぐらたたき。湖畔のもぐらをたたき、金のもぐらをねらい、眠そうなカメはよけよう。1ラウンド60秒、デイリー、オンラインレースも。ダウンロード不要。",
     },
+    ko: {
+      title: "두더지 게임: 무료 두더지 잡기",
+      description: "두더지 잡기를 무료로: 호숫가 두더지를 치고 황금 두더지를 잡고 졸린 거북이는 넘기세요. 60초 라운드, 데일리, 온라인 대결. 설치 없이.",
+    },
   },
   dinorun: {
     en: {
@@ -1243,6 +1335,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "恐竜ゲーム：無料オンラインで遊べるダイノラン",
       description: "葦をジャンプでかわし、トンボをしゃがんでよけて、どこまでも走ろう。スマホでもパソコンでも遊べる無料の恐竜ゲーム。デイリーランやレースもあります。",
+    },
+    ko: {
+      title: "공룡게임: 무료 공룡 달리기",
+      description: "갈대를 뛰어넘고 잠자리를 피해 최대한 멀리 달리세요. 폰과 컴퓨터용 무료 공룡게임, 매일 달리기와 대결까지.",
     },
   },
   mancala: {
@@ -1290,6 +1386,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "マンカラ無料オンライン｜Hopsや友だちと対戦",
       description: "無料のマンカラをオンラインで。石をまいて、自分のストアに入れば追加ターン、相手の石も取れます。Hopsとかんたん〜むずかしいで対戦、友だちとも遊べます。今日のパズルも。",
     },
+    ko: {
+      title: "만칼라 무료 온라인: 친구나 홉스와",
+      description: "만칼라를 무료로: 돌을 뿌리고 창고에서 끝나면 한 번 더, 상대 돌을 잡아요. 쉬움부터 어려움까지 홉스를 이기거나 친구와, 또는 데일리 퍼즐.",
+    },
   },
   spades: {
     en: {
@@ -1335,6 +1435,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "スペード：トランプゲームを無料でオンライン対戦",
       description: "無料でスペードをオンラインで。Hopsとチームを組んで、取るトリック数を宣言、ニルに挑戦、スペードを切り札に。かんたん〜むずかしい、デイリーディール、友だちとのオンライン卓も。",
+    },
+    ko: {
+      title: "스페이드 카드게임: 무료 온라인",
+      description: "스페이드를 무료로: 홉스와 팀을 이뤄 트릭을 비딩하고, 닐에 도전하고, 스페이드로 이기세요. 쉬움부터 어려움까지, 데일리 딜, 친구와 온라인 테이블.",
     },
   },
   pyramid: {
@@ -1382,6 +1486,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ピラミッドソリティア：無料でオンラインプレイ",
       description: "無料のピラミッドソリティア。足して13になるカードをペアにして、ピラミッドを崩そう。どのゲームも必ずクリアできます。かんたん〜むずかしい、デイリー、教えて機能つき。ダウンロード不要。",
     },
+    ko: {
+      title: "피라미드 솔리테어: 무료 온라인",
+      description: "피라미드 솔리테어를 무료로: 합이 13인 카드 짝을 지어 피라미드를 비우세요. 모든 판은 깰 수 있어요. 쉬움부터 어려움까지, 데일리 딜, 알려 줘. 설치 없이.",
+    },
   },
   toepen: {
     en: {"title": "Toepen: Play the Dutch Bluffing Card Game Online", "description": "Play Toepen free online: only the last trick counts. Knock to raise the stake, bluff, stay in or fold. Hops and friends at the table, or play with friends."},
@@ -1395,6 +1503,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     nl: {"title": "Toepen online: gratis kaartspel met bluf", "description": "Speel gratis Toepen online: alleen de laatste slag telt. Toep, bluf, ga mee of pas, met vuile was en strafpunten. Tegen Hops of online met vrienden."},
     sv: {"title": "Toepen: spela holländska bluffkortspelet online", "description": "Spela Toepen gratis online: bara sista sticket räknas. Knacka för att höja insatsen, bluffa, häng med eller lägg dig. Mot Hops eller med vänner."},
     ja: {"title": "トゥーペン：オランダのブラフ系トランプゲームをオンラインで", "description": "トゥーペンを無料でオンラインで。勝負は最後のトリックだけ。ノックでかけ金を上げて、ブラフ、勝負、降りるを選ぼう。Hopsや友だちと同じ卓で遊べます。"},
+    ko: {"title": "토펀: 네덜란드 블러핑 카드게임 온라인", "description": "토펀을 무료로: 마지막 트릭만 쳐요. 노크해서 판돈을 올리고, 블러핑하고, 남거나 접으세요. 홉스와 친구들, 또는 친구들과 함께."},
   },
   plump: {
     en: {"title": "Oh Hell Card Game: Play Free Online", "description": "Play Oh Hell free online: bid exactly how many tricks you'll take, from 10 cards down to 1 and back. Plump and Boerenbridge rules too, solo or with friends."},
@@ -1408,6 +1517,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     nl: {"title": "Boerenbridge online: gratis spelen", "description": "Speel gratis Boerenbridge online: bied precies hoeveel slagen je haalt, van 1 tot 10 kaarten en terug. Met gedraaide troef en scorelijst, ook met vrienden."},
     sv: {"title": "Plump kortspel: spela gratis online", "description": "Spela Plump gratis online: bjud exakt hur många stick du tar, från 10 kort ner till 1 och upp igen. Svenska regler, protokoll och spel med vänner."},
     ja: {"title": "オーヘル：トランプゲームを無料でオンライン", "description": "オーヘルを無料でオンラインで。取るトリック数をぴったり宣言しよう。10枚から1枚まで減らして、また10枚へ。プランプやボーレンブリッジのルールにも対応、ひとりでも友だちとも。"},
+    ko: {"title": "오 헬 카드게임: 무료 온라인", "description": "오 헬을 무료로: 10장부터 1장까지 내려갔다 올라오며 딸 트릭 수를 정확히 비딩하세요. 플럼프와 부렌브리지 규칙도, 혼자 또는 친구와."},
   },
   klaverjassen: {
     en: {"title": "Klaverjassen: Play the Dutch Card Game Free Online", "description": "Play Klaverjassen free online with Hops as your partner: roem, stuk, nat and pit, Rotterdam or Amsterdam rules. Easy to Hard and online tables with friends."},
@@ -1421,6 +1531,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     nl: {"title": "Klaverjassen online: gratis Rotterdams en Amsterdams", "description": "Klaverjassen online, gratis en zonder account: speel Rotterdams of Amsterdams met Hops als maat. Roem, stuk, nat en pit, 16 potjes, ook met vrienden."},
     sv: {"title": "Klaverjassen: spela holländskt kortspel gratis online", "description": "Spela Klaverjassen gratis online med Hops som partner: roem, stuk, nat och pit, Rotterdam- eller Amsterdamregler. Nivåer och bord med vänner."},
     ja: {"title": "クラバージャス：オランダのトランプゲームを無料で", "description": "Hopsをパートナーにクラバージャスを無料でオンラインで。ロエム、スタク、ナット、ピット、ロッテルダム式もアムステルダム式も。かんたん〜むずかしい、友だちとのオンライン卓も。"},
+    ko: {"title": "클라버야센: 네덜란드 카드게임 무료 온라인", "description": "클라버야센을 무료로 홉스와 파트너가 되어: 룸, 스튁, 낫, 핏, 로테르담 또는 암스테르담 규칙. 쉬움부터 어려움까지, 친구와 온라인 테이블."},
   },
   belote: {
     en: {
@@ -1466,6 +1577,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ブロット：フランスのトランプゲームを無料でオンライン",
       description: "ブロットを無料でオンラインで。Hopsとペアで切り札を決め、ベロートとルベロートを宣言、デダンに注意。かんたん〜むずかしい、友だちとのオンライン卓も。",
+    },
+    ko: {
+      title: "블로트: 프랑스 카드게임 무료 온라인",
+      description: "블로트를 무료로: 홉스와 파트너가 되어 으뜸패를 정하고 벨로트와 르벨로트를 외치세요. 쉬움부터 어려움까지, 친구와 온라인 테이블.",
     },
   },
   chinesecheckers: {
@@ -1513,6 +1628,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ダイヤモンドゲーム：友だちと無料オンライン対戦",
       description: "無料のダイヤモンドゲーム。ビー玉を跳ばして星の向こう側へ、Hopsと池の仲間たちに挑戦、または2〜6人でオンライン対戦。ダウンロード・登録不要。",
     },
+    ko: {
+      title: "다이아몬드 게임: 친구와 무료 온라인",
+      description: "다이아몬드 게임을 무료로: 홉스와 친구들을 상대로 별 모양 판 위에서 구슬을 건너뛰거나 2~6명의 친구와 온라인으로. 설치도 계정도 필요 없어요.",
+    },
   },
   batak: {
     en: {
@@ -1558,6 +1677,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "バタク：トランプゲームを無料でオンライン",
       description: "トルコ生まれのトリックテイキング、バタクを無料で。オークションで宣言し、切り札を決めてトリックを取ろう。パートナー制バタクも、かんたん〜むずかしい、オンライン卓も。",
+    },
+    ko: {
+      title: "바탁 카드게임: 무료 온라인",
+      description: "튀르키예 트릭 테이킹 게임 바탁을 무료로: 경매로 비딩하고 으뜸패를 정해 트릭을 따내세요. 파트너 바탁, 쉬움부터 어려움까지, 온라인 테이블.",
     },
   },
   farkle: {
@@ -1605,6 +1728,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ファークル：サイコロゲームを無料でオンライン",
       description: "ファークルを無料でオンラインで。サイコロ6個を振って、運試しで続けるか止めるか。Hopsと10,000点を競おう。1台で友だちとも、オンラインでも。デイリーと教えても。",
     },
+    ko: {
+      title: "파클: 주사위 게임 무료 온라인",
+      description: "파클을 무료로: 주사위 여섯 개를 굴리고 운을 시험하며 홉스보다 먼저 10,000점에. 한 폰이나 온라인으로 친구와, 데일리와 알려 줘까지.",
+    },
   },
   okey: {
     en: {
@@ -1650,6 +1777,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "オーケイ：トルコ生まれの牌ゲームを無料で",
       description: "トルコの牌ゲーム、オーケイを無料で。14枚の牌でランとグループを作り、オーケイを上手に使って一番に上がろう。Hopsのボットやオンラインで対戦。",
+    },
+    ko: {
+      title: "오케이 게임: 숫자 타일 게임 무료 온라인",
+      description: "튀르키예 타일 게임 오케이를 무료로: 타일 14개로 연속과 같은 숫자 묶음을 만들고 오케이를 잘 써서 먼저 끝내세요. 홉스의 봇이나 온라인으로.",
     },
   },
   golf: {
@@ -1697,6 +1828,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ゴルフソリティア：無料でオンラインプレイ",
       description: "無料のゴルフソリティア。1つ上か下のカードを出して、9ホールで7列すべてを片づけよう。どのゲームも必ずクリアできます。かんたん〜むずかしい、今日のホールも。",
     },
+    ko: {
+      title: "골프 솔리테어: 무료 온라인",
+      description: "골프 솔리테어를 무료로: 하나 높거나 낮은 카드를 옮겨 9홀 동안 일곱 열을 모두 비우세요. 모든 판은 깰 수 있어요. 쉬움부터 어려움까지, 데일리 홀.",
+    },
   },
   tripeaks: {
     en: {
@@ -1742,6 +1877,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "トライピークス：ソリティアを無料でオンライン",
       description: "無料のトライピークス。1つ上か下のカードを続けて出し、3つの山をすべて崩そう。どのゲームも必ずクリアできます。かんたん〜むずかしい、デイリーディールも。",
+    },
+    ko: {
+      title: "트라이픽스 솔리테어: 무료 온라인",
+      description: "트라이픽스 솔리테어를 무료로: 하나 높거나 낮은 카드를 길게 이어 세 봉우리를 모두 비우세요. 모든 판은 깰 수 있어요. 쉬움부터 어려움까지, 데일리 딜.",
     },
   },
   backgammon: {
@@ -1789,6 +1928,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "バックギャモン無料オンライン：Hopsや友だちと対戦",
       description: "バックギャモンを無料でオンラインで。ダブリングキューブつきの1・3・5ポイントマッチ。Hopsにかんたん〜むずかしいで挑戦、友だちとオンラインでも1台でも。",
     },
+    ko: {
+      title: "백가몬 무료 온라인: 홉스나 친구와",
+      description: "백가몬을 무료로: 더블링 큐브와 함께 1, 3, 5점 매치. 쉬움부터 어려움까지 홉스를 이기거나 친구와 온라인 또는 한 화면에서.",
+    },
   },
   shutthebox: {
     en: {
@@ -1834,6 +1977,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "シャットザボックス：サイコロゲームを無料で",
       description: "シャットザボックスを無料でオンラインで。サイコロ2個を振って、合計になるタイルを倒そう。ひとりで、Hopsと、スマホを回して、オンラインで。デイリーもあります。",
+    },
+    ko: {
+      title: "셧 더 박스: 주사위 게임 무료 온라인",
+      description: "셧 더 박스를 무료로: 주사위 두 개를 굴려 합이 맞는 타일을 닫으세요. 혼자, 홉스와, 폰 돌려 가며, 온라인, 그리고 데일리까지.",
     },
   },
   morris: {
@@ -1881,6 +2028,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ナインメンズモリス：無料でオンラインプレイ",
       description: "ナインメンズモリスを無料でオンラインで。ミルを作って駒を取り、3段階のHopsを封じ込めよう。1台でもオンラインでも友だちと対戦。ダウンロード不要。",
     },
+    ko: {
+      title: "나인 멘스 모리스: 무료 온라인",
+      description: "나인 멘스 모리스를 무료로: 밀을 만들어 말을 잡고 세 단계의 홉스를 막으세요. 한 기기로 친구와 또는 온라인으로. 설치 없이.",
+    },
   },  truco: {
     en: {
       title: "Truco: Play the Argentine Card Game Free Online",
@@ -1925,6 +2076,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "トゥルーコ：アルゼンチンのトランプゲームを無料で",
       description: "トゥルーコを無料でオンラインで。スペイン式デッキ、エンビドとトゥルーコのコール、3段階のHopsにブラフを。友だちとオンライン対戦も。遊びながら覚えられます。ダウンロード不要。",
+    },
+    ko: {
+      title: "트루코: 아르헨티나 카드게임 무료 온라인",
+      description: "트루코를 무료로: 스페인식 카드, 엔비도와 트루코 외치기, 세 단계의 홉스에게 블러핑하거나 친구와 온라인으로. 하면서 배워요. 설치 없이.",
     },
   },
 
@@ -1973,6 +2128,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ヤッツィー：サイコロゲームを無料でオンライン",
       description: "ヤッツィーを無料でオンラインで。サイコロ5個、振るのは3回、13個の役。3段階のHopsと対戦、2〜4人で1台でもオンラインでも。デイリーもあります。",
     },
+    ko: {
+      title: "야추: 주사위 게임 무료 온라인",
+      description: "야추를 무료로: 주사위 다섯 개, 세 번 굴리기, 13칸. 세 단계의 홉스를 이기거나 2~4명의 친구와 한 폰이나 온라인으로, 데일리까지.",
+    },
   },
   cribbage: {
     en: {
@@ -2018,6 +2177,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "クリベッジ無料オンライン：Hopsや友だちと対戦",
       description: "クリベッジを無料でオンラインで。6枚配りの121点勝負、フィフティーン・ペア・ランは自動で数えます。Hopsにかんたん〜むずかしいで挑戦、友だちとオンラインでも。",
+    },
+    ko: {
+      title: "크리비지 무료 온라인: 홉스나 친구와",
+      description: "크리비지를 무료로: 121점까지 하는 6장 크리비지, 15·페어·런은 자동으로 계산해 줘요. 쉬움부터 어려움까지 홉스를 이기거나 친구와 온라인으로.",
     },
   },
   pinochle: {
@@ -2065,6 +2228,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ピノクル：パートナー戦を無料でオンライン",
       description: "ピノクルを無料でオンラインで。宣言、切り札、ミールの公開、パートナーとカウンターを取ろう。1デッキの定番ルール、かんたん〜むずかしい、オンライン卓も。",
     },
+    ko: {
+      title: "피노클 온라인: 무료 파트너 피노클",
+      description: "피노클을 무료로: 비딩하고 으뜸패를 정하고 멜드를 보여 준 뒤 파트너와 점수 카드를 따내세요. 클래식 한 덱 규칙, 쉬움부터 어려움까지, 온라인 테이블.",
+    },
   },
   briscola: {
     en: {
@@ -2110,6 +2277,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ブリスコラ：イタリアのトランプゲームを無料で",
       description: "ブリスコラを無料でオンラインで。切り札でトリックを取り、エースと3を集めて61点を目指そう。1対1もペア戦（2対2）も、かんたん〜むずかしい、オンライン卓も。",
+    },
+    ko: {
+      title: "브리스콜라 온라인: 이탈리아 카드게임 무료",
+      description: "브리스콜라를 무료로: 으뜸패로 트릭을 이기고 에이스와 3을 챙겨 61점에 도달하세요. 2인 또는 2대2 파트너, 쉬움부터 어려움까지, 온라인 테이블.",
     },
   },
   scopa: {
@@ -2157,6 +2328,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "スコパ：イタリアのトランプゲームを無料で",
       description: "スコパを無料でオンラインで。場のカードと同じ数、または合計が合うカードを取り、場を一掃してボーナス、11点を目指そう。1対1も2対2も、オンライン卓も。",
     },
+    ko: {
+      title: "스코파 온라인: 이탈리아 카드게임 무료",
+      description: "스코파를 무료로: 같거나 합이 맞는 테이블 카드를 가져오고, 싹쓸이로 보너스를 얻어 11점까지. 2인 또는 2대2, 온라인 테이블.",
+    },
   },
   burraco: {
     en: {
@@ -2202,6 +2377,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "ブラッコ：イタリア生まれのラミーを無料で",
       description: "ブラッコを無料でオンラインで。セットとランを出し、7枚のブラッコを作ってポットを取ろう。1対1もペア戦もできるイタリアのラミー。かんたん〜むずかしい。",
+    },
+    ko: {
+      title: "부라코 온라인: 무료 이탈리아 러미",
+      description: "부라코를 무료로: 세트와 연속을 내려놓고 일곱 장짜리 부라코를 만들어 포트를 가져가세요. 2인 또는 파트너용 이탈리아 러미, 쉬움부터 어려움까지.",
     },
   },
   crazyeights: {
@@ -2249,6 +2428,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "クレイジーエイト：トランプゲームを無料でオンライン",
       description: "クレイジーエイトを無料でオンラインで。同じマークか数字を出し、ワイルドの8を使い、最後の1枚をコール。クラシック、アクション、マウマウ、マカオのルールでHopsや友だちと。",
     },
+    ko: {
+      title: "원카드: 카드게임 무료 온라인",
+      description: "원카드를 무료로: 무늬나 숫자를 맞추고, 8로 무늬를 바꾸고, 마지막 한 장을 외치세요. 클래식, 공격, 마우마우, 마카오 규칙으로 홉스나 친구와.",
+    },
   },
   scala40: {
     en: {
@@ -2294,6 +2477,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "スカラ40：無料で遊べるイタリア式ラミー",
       description: "スカラ40を無料でオンラインプレイ。40点以上で最初のメルドを出し、セットとランを作り、ジョーカーを活用して一番に上がろう。イタリア式ラミーをかんたん〜むずかしいで、オンライン対戦も。",
+    },
+    ko: {
+      title: "스칼라 40 온라인: 무료 이탈리아 러미",
+      description: "스칼라 40을 무료로: 40점으로 등록하고 세트와 연속을 내려놓고 조커를 써서 먼저 나가세요. 이탈리아 러미, 쉬움부터 어려움까지, 온라인 테이블.",
     },
   },
   machiavelli: {
@@ -2341,6 +2528,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "マキャベリ：無料で遊べるトランプゲーム",
       description: "マキャベリを無料でオンラインプレイ。場のセットやランを自由に組み替え、手札を足して一番に手札を出し切ろう。かんたん〜むずかしい、オンライン対戦もOK。",
     },
+    ko: {
+      title: "마키아벨리 온라인: 무료 카드게임",
+      description: "마키아벨리를 무료로: 테이블의 모든 세트와 연속을 다시 짜고 내 카드를 붙여 손패를 먼저 비우세요. 쉬움부터 어려움까지, 온라인 테이블.",
+    },
   },
   tressette: {
     en: {
@@ -2386,6 +2577,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "トレセッテ：無料で遊べるイタリアのトランプ",
       description: "トレセッテを無料でオンラインプレイ。切り札なし、3がAより強い、同じスートを出して最後のトリックを取ろう。2人対戦もペア戦（2対2）も、かんたん〜むずかしい、オンライン対戦も。",
+    },
+    ko: {
+      title: "트레세테 온라인: 무료 이탈리아 카드게임",
+      description: "트레세테를 무료로: 으뜸패 없이 3이 에이스를 이기고, 같은 무늬를 내고 마지막 트릭을 이기세요. 2인 또는 2대2 파트너, 쉬움부터 어려움까지, 온라인 테이블.",
     },
   },
   flags: {
@@ -2433,6 +2628,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "国旗クイズ：国旗から国名を当てよう",
       description: "世界の国旗クイズ。4択または入力で国名を当てよう、全194か国。無料のデイリーは、国の形から6回以内に国名を当てるチャレンジです。",
     },
+    ko: {
+      title: "국기 맞추기: 국기 퀴즈로 나라 맞히기",
+      description: "세계 국기를 맞혀 보세요: 4개 나라 중에서 고르거나 이름을 입력해요. 국기 194개. 무료 데일리도 있어요: 나라 모양을 보고 6번 안에 맞히기.",
+    },
   },
   mapquiz: {
     en: {
@@ -2478,6 +2677,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "地図クイズ：世界の国を当てる地図ゲーム",
       description: "地図上の国をタップ。ヨーロッパ、アフリカ、アジア、アメリカ、オセアニア、世界全体をレベル別に挑戦。むずかしいモード、ズーム、無料のデイリーもあります。",
+    },
+    ko: {
+      title: "나라 맞추기: 세계 지도 퀴즈 게임",
+      description: "지도에서 나라를 누르세요: 유럽, 아프리카, 아시아, 아메리카, 오세아니아, 전 세계를 레벨별로. 어려움 모드, 확대, 무료 데일리.",
     },
   },
   wordquad: {
@@ -2525,6 +2728,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ことば当て4：4つ同時に当てる無料ゲーム",
       description: "ひらがな5文字のことば4つを9回で同時に当てよう。8つなら13回。キーボードは1つで、推測はすべての盤面に反映。無料のデイリーと「教えて」ヒント付き。",
     },
+    ko: {
+      title: "단어 맞추기 쿼드: 무료 4단어 맞히기",
+      description: "숨은 단어 4개를 9번 안에, 또는 8개를 13번 안에 한꺼번에 맞히세요. 키보드 하나에 추측은 모든 판에. 무료 데일리와 알려 줘 힌트.",
+    },
   },
   snake: {
     en: {
@@ -2570,6 +2777,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     ja: {
       title: "スネークゲーム：無料で遊べる定番ヘビゲーム",
       description: "定番のスネークゲームを無料でオンラインプレイ。エサを食べて長くなり、しっぽにかみつかないように。スマホでもパソコンでもなめらか操作、ハイスコアを目指そう。",
+    },
+    ko: {
+      title: "스네이크 게임: 고전 뱀 게임 무료 온라인",
+      description: "고전 스네이크 게임을 무료로: 먹고 길어지고 꼬리는 물지 마세요. 폰과 컴퓨터에서 부드러운 조작, 최고 기록에 도전하세요.",
     },
   },
   blockpuzzle: {
@@ -2617,6 +2828,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "ブロックパズル：無料で遊べるブロックゲーム",
       description: "ブロックパズルを無料でオンラインプレイ。9×9のボードにブロックをドラッグして、行・列・四角を消してコンボをつなごう。ダウンロード不要、デイリーもあります。",
     },
+    ko: {
+      title: "블록 퍼즐: 무료 블록 게임 온라인",
+      description: "블록 퍼즐을 무료로: 9×9 판에 블록을 끌어 놓고 가로줄, 세로줄, 칸을 지워 콤보를 이으세요. 설치 없이, 데일리까지.",
+    },
   },
 };
 
@@ -2637,6 +2852,7 @@ const PLAY_FREE: Record<Exclude<Locale, "en">, (name: string) => string> = {
   nl: (n) => `${n}: gratis online spelen`,
   sv: (n) => `${n}: spela gratis online`,
   ja: (n) => `${n}｜無料オンラインゲーム`,
+  ko: (n) => `${n} - 무료 온라인 게임`,
 };
 const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
   es: "Juega gratis en el navegador, en el móvil o el ordenador, sin descargas.",
@@ -2649,6 +2865,7 @@ const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
   nl: "Speel gratis in je browser, op je telefoon of computer, zonder downloads.",
   sv: "Spela gratis i webbläsaren, på mobilen eller datorn, utan nedladdning.",
   ja: "ブラウザで無料で遊べます。スマホでもパソコンでも、ダウンロード不要。",
+  ko: "브라우저에서 무료로, 휴대폰이나 컴퓨터로 설치 없이 바로 즐겨요.",
 };
 export function defaultGameTitle(name: string, locale: Exclude<Locale, "en">) {
   const t = PLAY_FREE[locale](name);

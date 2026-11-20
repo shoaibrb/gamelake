@@ -103,6 +103,7 @@ const TITLE: Record<Locale, string> = {
   nl: "Galgje",
   sv: "Hänga gubbe",
   ja: "ハングマン",
+  ko: "행맨",
 };
 
 /** Word Guess's everyday words, loaded with the game (Normal's "Everyday words" and Teach me). */
@@ -118,6 +119,7 @@ const loadEveryday: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("../wordguess/words/nl.answers.json"),
   sv: () => import("../wordguess/words/sv.answers.json"),
   ja: () => import("../wordguess/words/ja.answers.json"),
+  ko: () => import("../wordguess/words/ko.answers.json"),
 };
 
 /** Short meanings of the theme words, shown on the end card (written for GameLake, 18 Nov 2026). */
@@ -133,6 +135,7 @@ const loadMeanings: Record<Locale, () => Promise<{ default: Record<string, strin
   nl: () => import("./meanings/nl.json"),
   sv: () => import("./meanings/sv.json"),
   ja: () => import("./meanings/ja.json"),
+  ko: () => import("./meanings/ko.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {

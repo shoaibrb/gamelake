@@ -25,8 +25,8 @@ import jaV from "../../../src/games/wordguess/words/ja.valid.json";
 import type { RacePlugin } from "./types";
 
 /** The game's own lists: answers (most common first) and every word it accepts as a guess. */
-const ANSWERS: Record<Locale, string[]> = { en: enA, es: esA, pt: ptA, tr: trA, fr: frA, de: deA, it: itA, pl: plA, nl: nlA, sv: svA, ja: jaA };
-const VALID: Record<Locale, string[]> = { en: enV, es: esV, pt: ptV, tr: trV, fr: frV, de: deV, it: itV, pl: plV, nl: nlV, sv: svV, ja: jaV };
+const ANSWERS: Record<Locale, string[]> = { en: enA, es: esA, pt: ptA, tr: trA, fr: frA, de: deA, it: itA, pl: plA, nl: nlA, sv: svA, ja: jaA, ko: koA };
+const VALID: Record<Locale, string[]> = { en: enV, es: esV, pt: ptV, tr: trV, fr: frV, de: deV, it: itV, pl: plV, nl: nlV, sv: svV, ja: jaV, ko: koV };
 const validSets = new Map<Locale, Set<string>>();
 const validSet = (l: Locale) => {
   let v = validSets.get(l);

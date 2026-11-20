@@ -6,7 +6,7 @@ import { visitSponsor } from "@/lib/visit";
 import type { Locale } from "@/lib/i18n";
 import s from "./site.module.css";
 
-const SPONSORED: Record<Locale, string> = { en: "Sponsored", es: "Patrocinado", pt: "Patrocinado", tr: "Sponsorlu", fr: "Sponsorisé", de: "Gesponsert", it: "Sponsorizzato", pl: "Sponsorowane", nl: "Gesponsord", sv: "Sponsrad", ja: "スポンサー" };
+const SPONSORED: Record<Locale, string> = { en: "Sponsored", es: "Patrocinado", pt: "Patrocinado", tr: "Sponsorlu", fr: "Sponsorisé", de: "Gesponsert", it: "Sponsorizzato", pl: "Sponsorowane", nl: "Gesponsord", sv: "Sponsrad", ja: "スポンサー", ko: "후원" };
 
 /** The sponsor's button under a game, when its deal has the button on (admin › Sponsors).
  * The small text above the label is the sponsor's own ("Presented by", "Sponsored by"…), or "Sponsored" in the page's language.

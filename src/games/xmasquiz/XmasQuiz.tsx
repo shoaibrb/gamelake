@@ -58,6 +58,7 @@ const loaders: Record<Locale, () => Promise<{ items: QuizItem[] }>> = {
   nl: () => import("./q/nl"),
   sv: () => import("./q/sv"),
   ja: () => import("./q/ja"),
+  ko: () => import("./q/ko"),
 };
 
 /** Today's five: a shuffled walk through every question, a new shuffle each lap, the same for everyone. */

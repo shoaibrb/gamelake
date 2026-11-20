@@ -25,6 +25,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een vakje en typ het antwoord.", "Tik nog een keer om te wisselen tussen horizontaal en verticaal.", "Vul het hele rooster goed in om de puzzel op te lossen."],
     sv: ["Tryck på en ruta och skriv svaret.", "Tryck igen för att växla mellan vågrätt och lodrätt.", "Fyll hela rutnätet rätt för att lösa korsordet."],
     ja: ["マスをタップして、答えを入力します。", "もう一度タップすると、タテとヨコが切り替わります。", "すべてのマスを正しく埋めればクリアです。"],
+    ko: ["칸을 누르고 답을 입력하세요.", "한 번 더 누르면 가로와 세로가 바뀌어요.", "모든 칸을 맞게 채우면 완성이에요."],
   },
   solitaire: {
     en: ["Build each suit from Ace to King at the top.", "In the columns, go down in alternating colours.", "Tap the deck for new cards. Tap or drag to move."],
@@ -38,6 +39,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Bouw bovenaan elke soort op van aas tot koning.", "In de kolommen bouw je omlaag, om en om rood en zwart.", "Tik op de stapel voor nieuwe kaarten. Tik of sleep om te verplaatsen."],
     sv: ["Bygg varje kortfärg från ess till kung högst upp.", "I kolumnerna lägger du nedåt och växlar mellan rött och svart.", "Tryck på leken för nya kort. Tryck eller dra för att flytta."],
     ja: ["上の場所に、同じマークをAからKまで順に積みます。", "場札は赤と黒を交互に、数字を小さくしながら並べます。", "山札をタップで新しいカード。タップかドラッグで移動します。"],
+    ko: ["위에서 무늬별로 A부터 K까지 쌓으세요.", "아래 열에서는 색을 번갈아 한 단계씩 낮게 놓아요.", "덱을 눌러 새 카드를 넘기고, 누르거나 끌어서 옮기세요."],
   },
   "solitaire-turn-3": {
     en: ["Build each suit from Ace to King at the top.", "Tap the deck to turn three. Only the top one plays.", "In the columns, go down in alternating colours."],
@@ -51,6 +53,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Bouw bovenaan elke soort op van aas tot koning.", "Tik op de stapel om er drie om te draaien. Alleen de bovenste mag je spelen.", "In de kolommen bouw je omlaag, om en om rood en zwart."],
     sv: ["Bygg varje kortfärg från ess till kung högst upp.", "Tryck på leken för att vända tre kort. Bara det översta går att spela.", "I kolumnerna lägger du nedåt och växlar mellan rött och svart."],
     ja: ["上の場所に、同じマークをAからKまで順に積みます。", "山札をタップすると3枚めくれます。使えるのは一番上の1枚だけです。", "場札は赤と黒を交互に、数字を小さくしながら並べます。"],
+    ko: ["위에서 무늬별로 A부터 K까지 쌓으세요.", "덱을 누르면 3장이 넘어가요. 맨 위 카드만 쓸 수 있어요.", "아래 열에서는 색을 번갈아 한 단계씩 낮게 놓아요."],
   },
   spider: {
     en: ["Put any card on a card one rank higher.", "Only runs of one suit move together.", "Finish King-to-Ace runs in one suit to clear them."],
@@ -64,6 +67,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Leg elke kaart op een kaart die één hoger is.", "Alleen rijtjes van één soort verplaats je samen.", "Maak een rij van koning tot aas in één soort om die weg te halen."],
     sv: ["Lägg valfritt kort på ett kort som är en rang högre.", "Bara sviter i samma färg flyttas tillsammans.", "Fullborda sviter från kung till ess i en färg för att rensa dem."],
     ja: ["好きなカードを、数字が1つ大きいカードの上に置けます。", "いっしょに動かせるのは、同じマークの並びだけです。", "同じマークでKからAまでそろえると消えます。"],
+    ko: ["아무 카드나 한 단계 높은 카드 위에 놓을 수 있어요.", "같은 무늬로 이어진 줄만 한꺼번에 옮겨져요.", "한 무늬로 K부터 A까지 이으면 사라져요."],
   },
   "spider-4-suits": {
     en: ["Put any card on a card one rank higher.", "Only runs of one suit move together.", "Finish King-to-Ace runs in one suit to clear them."],
@@ -77,6 +81,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Leg elke kaart op een kaart die één hoger is.", "Alleen rijtjes van één soort verplaats je samen.", "Maak een rij van koning tot aas in één soort om die weg te halen."],
     sv: ["Lägg valfritt kort på ett kort som är en rang högre.", "Bara sviter i samma färg flyttas tillsammans.", "Fullborda sviter från kung till ess i en färg för att rensa dem."],
     ja: ["好きなカードを、数字が1つ大きいカードの上に置けます。", "いっしょに動かせるのは、同じマークの並びだけです。", "同じマークでKからAまでそろえると消えます。"],
+    ko: ["아무 카드나 한 단계 높은 카드 위에 놓을 수 있어요.", "같은 무늬로 이어진 줄만 한꺼번에 옮겨져요.", "한 무늬로 K부터 A까지 이으면 사라져요."],
   },
   "spider-1-suit": {
     en: ["Put any card on the card one rank higher.", "Finish a King-to-Ace run and it leaves the table.", "Tap the deck to deal a card onto every column."],
@@ -90,6 +95,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Leg elke kaart op de kaart die één hoger is.", "Maak je een rij van koning tot aas, dan verdwijnt die van tafel.", "Tik op de stapel om op elke kolom een kaart te delen."],
     sv: ["Lägg valfritt kort på kortet som är en rang högre.", "Fullborda en svit från kung till ess så försvinner den från bordet.", "Tryck på leken för att dela ut ett kort på varje kolumn."],
     ja: ["好きなカードを、数字が1つ大きいカードの上に置けます。", "KからAまでそろうと、場から消えます。", "山札をタップすると、各列に1枚ずつ配られます。"],
+    ko: ["아무 카드나 한 단계 높은 카드 위에 놓을 수 있어요.", "K부터 A까지 이으면 테이블에서 사라져요.", "덱을 누르면 모든 열에 한 장씩 나눠 줘요."],
   },
   freecell: {
     en: ["Build each suit from Ace to King on the foundations.", "In the columns, go down in alternating colours.", "Park single cards in the four free cells."],
@@ -103,6 +109,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Bouw op de eindstapels elke soort op van aas tot koning.", "In de kolommen bouw je omlaag, om en om rood en zwart.", "Parkeer losse kaarten in de vier vrije cellen."],
     sv: ["Bygg varje kortfärg från ess till kung på målhögarna.", "I kolumnerna lägger du nedåt och växlar mellan rött och svart.", "Parkera enstaka kort i de fyra fria cellerna."],
     ja: ["上の組札に、同じマークをAからKまで積みます。", "場札は赤と黒を交互に、数字を小さくしながら並べます。", "4つのフリーセルに、カードを1枚ずつ置いておけます。"],
+    ko: ["파운데이션에 무늬별로 A부터 K까지 쌓으세요.", "아래 열에서는 색을 번갈아 한 단계씩 낮게 놓아요.", "카드 한 장은 프리셀 4칸에 잠시 둘 수 있어요."],
   },
   mahjong: {
     en: ["Tap two matching tiles to remove them.", "A tile is free with nothing on top and one side open.", "Clear every tile. Stuck? Shuffle the rest."],
@@ -116,6 +123,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op twee gelijke stenen om ze weg te halen.", "Een steen is vrij als er niets op ligt en één zijkant open is.", "Haal alle stenen weg. Zit je vast? Schud de rest."],
     sv: ["Tryck på två likadana brickor för att ta bort dem.", "En bricka är fri om inget ligger ovanpå och en sida är öppen.", "Rensa alla brickor. Kört fast? Blanda resten."],
     ja: ["同じ牌を2枚タップして消します。", "上に何もなく、左右どちらかが空いている牌が選べます。", "全部消せばクリア。動けないときはシャッフルしましょう。"],
+    ko: ["같은 패 두 개를 눌러 없애세요.", "위에 아무것도 없고 한쪽이 열린 패만 고를 수 있어요.", "패를 모두 없애세요. 막히면 섞기를 누르세요."],
   },
   jigsaw: {
     en: ["Drag pieces from the tray onto the board.", "Near its spot, a piece clicks into place.", "Stuck? Try Ghost, Edges or Teach me."],
@@ -129,6 +137,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Sleep stukjes van de bak naar het bord.", "In de buurt van de juiste plek klikt een stukje vast.", "Zit je vast? Probeer Spook, Randen of Leer het me."],
     sv: ["Dra bitar från facket till brädet.", "Nära rätt plats klickar biten på plats.", "Kört fast? Prova Spökbild, Kanter eller Lär mig."],
     ja: ["トレイからピースをボードへドラッグします。", "正しい場所の近くで、ピースがカチッとはまります。", "困ったら「ゴースト」「フチ」「教えて」を試してみてください。"],
+    ko: ["트레이의 조각을 판 위로 끌어 놓으세요.", "제자리 근처에 가면 딱 맞춰져요.", "막히면 그림 보기, 가장자리, 알려 줘를 써 보세요."],
   },
   "2048": {
     en: ["Swipe (or use the arrow keys) to slide all tiles.", "Two equal tiles that touch merge: 2+2 = 4.", "Make the 2048 tile to win."],
@@ -142,6 +151,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Veeg (of gebruik de pijltjestoetsen) om alle tegels te schuiven.", "Twee gelijke tegels die elkaar raken, smelten samen: 2+2 = 4.", "Maak de 2048-tegel om te winnen."],
     sv: ["Svep (eller använd piltangenterna) för att skjuta alla brickor.", "Två lika brickor som möts slås ihop: 2+2 = 4.", "Skapa 2048-brickan för att vinna."],
     ja: ["スワイプ（または矢印キー）で、すべてのタイルをスライドします。", "同じ数字のタイルがぶつかると合体します。2+2=4。", "2048のタイルを作れば勝ちです。"],
+    ko: ["밀거나 방향키로 모든 타일을 움직이세요.", "같은 숫자 두 개가 만나면 합쳐져요: 2+2 = 4.", "2048 타일을 만들면 이겨요."],
   },
   blockpuzzle: {
     en: ["Drag a piece onto the board. Pieces don't turn.", "Fill a row, column or 3×3 square to clear it.", "The game ends when no piece fits."],
@@ -155,6 +165,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Sleep een blok naar het bord. Blokken draaien niet.", "Vul een rij, kolom of vierkant van 3×3 om het leeg te maken.", "Het spel is voorbij als er geen blok meer past."],
     sv: ["Dra en bit till brädet. Bitarna går inte att vrida.", "Fyll en rad, kolumn eller 3×3-ruta för att rensa den.", "Spelet är slut när ingen bit får plats."],
     ja: ["ブロックをボードにドラッグします。回転はできません。", "タテかヨコの1列、または3×3のマスをそろえると消えます。", "置ける場所がなくなるとゲームオーバーです。"],
+    ko: ["블록을 판 위로 끌어 놓으세요. 블록은 돌아가지 않아요.", "가로줄, 세로줄, 3×3 칸을 채우면 지워져요.", "더 이상 놓을 곳이 없으면 끝나요."],
   },
   starbattle: {
     en: ["Tap once for a dot, twice for a star.", "One star in every row, column and colour.", "Stars never touch, not even at a corner."],
@@ -168,6 +179,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik één keer voor een stip, twee keer voor een ster.", "Eén ster per rij, kolom en kleur.", "Sterren raken elkaar nooit, ook niet schuin."],
     sv: ["Tryck en gång för en prick, två för en stjärna.", "En stjärna per rad, kolumn och färg.", "Stjärnor rör aldrig varandra, inte ens snett."],
     ja: ["1回タップで点、2回タップで星。", "行・列・色ごとに星を1つずつ置きます。", "星どうしは斜めでも隣り合いません。"],
+    ko: ["한 번 누르면 점, 두 번 누르면 별이에요.", "가로줄, 세로줄, 색 구역마다 별이 하나씩 있어요.", "별끼리는 모서리로도 닿지 않아요."],
   },
   wordhive: {
     en: ["Tap letters to spell a word, then press Enter.", "Every word uses the gold centre letter.", "Words need 4 letters or more; letters can repeat."],
@@ -181,6 +193,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik letters aan voor een woord en druk op Invoeren.", "Elk woord gebruikt de gouden letter in het midden.", "Minstens 4 letters; letters mogen vaker voorkomen."],
     sv: ["Tryck på bokstäver för att bilda ett ord och skicka.", "Varje ord har den gyllene bokstaven i mitten.", "Minst 4 bokstäver; bokstäver får upprepas."],
     ja: ["かなをタップしてことばを作り、決定を押します。", "まん中の金色のかなを必ず使います。", "3文字以上。同じかなは何回でも使えます。"],
+    ko: ["글자를 눌러 단어를 만들고 입력을 누르세요.", "모든 단어에 가운데 금색 글자가 들어가요.", "단어는 4글자 이상이고, 같은 글자를 또 써도 돼요."],
   },
   tangram: {
     en: ["Drag the pieces into the dark shape.", "Tap a piece to turn it; Flip mirrors the parallelogram.", "Use all seven pieces with no overlap."],
@@ -194,6 +207,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Sleep de stukken in de donkere vorm.", "Tik om te draaien; Spiegelen keert het parallellogram om.", "Gebruik alle zeven stukken zonder overlap."],
     sv: ["Dra in bitarna i den mörka formen.", "Tryck för att vrida; Spegla vänder parallellogrammen.", "Använd alla sju bitar utan överlapp."],
     ja: ["ピースを黒いかたちへドラッグします。", "タップで回転、「うら返す」で平行四辺形が裏返ります。", "7つ全部を重ねずに使います。"],
+    ko: ["조각을 어두운 모양 안으로 끌어 놓으세요.", "조각을 누르면 돌아가고, 뒤집기는 평행사변형을 뒤집어요.", "겹치지 않게 일곱 조각을 모두 쓰세요."],
   },
   fruitmerge: {
     en: ["Move and tap to drop a fruit.", "Two of the same merge into a bigger one.", "Keep the pile under the red line."],
@@ -207,6 +221,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Schuif en tik om een vrucht te laten vallen.", "Twee dezelfde smelten samen tot een grotere.", "Blijf onder de rode lijn."],
     sv: ["Flytta och tryck för att släppa en frukt.", "Två likadana slås ihop till en större.", "Håll högen under det röda strecket."],
     ja: ["動かしてタップでフルーツを落とします。", "同じもの2つで大きいフルーツに合体。", "赤い線をこえないようにしましょう。"],
+    ko: ["움직이다가 눌러서 과일을 떨어뜨리세요.", "같은 과일 두 개가 합쳐져 더 큰 과일이 돼요.", "빨간 선을 넘지 않게 쌓으세요."],
   },
   nonograms: {
     en: ["The numbers show the blocks to fill in each line.", "Tap or drag to fill. Use ✕ to mark empty squares.", "Match every clue to reveal the picture."],
@@ -220,6 +235,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["De cijfers laten zien welke blokken je op elke regel vult.", "Tik of sleep om te vullen. Met ✕ markeer je lege vakjes.", "Klopt elke aanwijzing? Dan verschijnt het plaatje."],
     sv: ["Siffrorna visar hur många block du ska fylla i varje rad.", "Tryck eller dra för att fylla. Använd ✕ för att markera tomma rutor.", "Matcha alla ledtrådar för att avslöja bilden."],
     ja: ["数字は、その列で塗るマスの連続数を表します。", "タップかドラッグで塗ります。空白のマスには✕を付けましょう。", "すべてのヒントに合わせると、絵が現れます。"],
+    ko: ["숫자는 그 줄에 칠할 덩어리를 알려 줘요.", "누르거나 끌어서 칠하세요. ✕로 빈칸을 표시해요.", "모든 힌트를 맞추면 그림이 나타나요."],
   },
   sudoku: {
     en: ["Fill each row, column and box with 1 to 9.", "Tap a square, then tap a number.", "Stuck? Teach me shows the next step and why."],
@@ -233,6 +249,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Vul elke rij, kolom en elk blok met 1 tot 9.", "Tik op een vakje en dan op een cijfer.", "Zit je vast? Leer het me laat de volgende stap zien, en waarom."],
     sv: ["Fyll varje rad, kolumn och ruta med 1 till 9.", "Tryck på en ruta och sedan på en siffra.", "Kört fast? Lär mig visar nästa steg och varför."],
     ja: ["各行・各列・各ブロックに、1から9を入れます。", "マスをタップして、数字をタップします。", "困ったら「教えて」で、次の一手と理由が見られます。"],
+    ko: ["가로줄, 세로줄, 상자마다 1부터 9까지 채우세요.", "칸을 누른 다음 숫자를 누르세요.", "막히면 알려 줘가 다음 수와 이유를 보여 줘요."],
   },
   minesweeper: {
     en: ["Tap a square to dig. Your first tap is always safe.", "A number counts the pufferfish touching that square.", "Long-press (or use Flag) to mark a pufferfish."],
@@ -246,6 +263,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een vakje om te graven. Je eerste tik is altijd veilig.", "Een cijfer telt de kogelvissen die dat vakje raken.", "Houd lang ingedrukt (of gebruik Vlag) om een kogelvis te markeren."],
     sv: ["Tryck på en ruta för att gräva. Ditt första tryck är alltid säkert.", "En siffra visar hur många blåsfiskar som rör rutan.", "Tryck och håll (eller använd Flagga) för att markera en blåsfisk."],
     ja: ["マスをタップして掘ります。最初の1回は必ず安全です。", "数字は、そのマスに隣り合うフグの数です。", "長押し（またはフラグ）で、フグに目印を付けます。"],
+    ko: ["칸을 눌러 파세요. 첫 번째 칸은 언제나 안전해요.", "숫자는 그 칸에 닿은 복어의 수예요.", "길게 누르거나 깃발로 복어를 표시하세요."],
   },
   chess: {
     en: ["You play white. Tap a piece, then a square, or drag it.", "Checkmate the enemy king to win.", "Stuck? Press Teach me for a hint."],
@@ -259,6 +277,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Jij speelt met wit. Tik op een stuk en dan op een vakje, of sleep het.", "Zet de vijandelijke koning schaakmat om te winnen.", "Zit je vast? Tik op Leer het me voor een hint."],
     sv: ["Du spelar vit. Tryck på en pjäs och sedan på en ruta, eller dra den.", "Sätt motståndarens kung i schackmatt för att vinna.", "Kört fast? Tryck på Lär mig för en ledtråd."],
     ja: ["あなたは白です。駒をタップしてからマスをタップするか、ドラッグで動かします。", "相手のキングをチェックメイトすれば勝ちです。", "困ったら「教えて」でヒントが出ます。"],
+    ko: ["나는 흰색이에요. 말을 누르고 칸을 누르거나 끌어서 옮기세요.", "상대 킹을 체크메이트하면 이겨요.", "막히면 알려 줘를 눌러 힌트를 받으세요."],
   },
   checkers: {
     en: ["Move one square diagonally forward. Tap or drag.", "Jump over a piece to capture it. You must capture.", "Reach the far row to crown a king."],
@@ -272,6 +291,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Zet één vakje diagonaal vooruit. Tik of sleep.", "Spring over een stuk om het te slaan. Slaan is verplicht.", "Bereik de overkant om een dam te kronen."],
     sv: ["Flytta en ruta diagonalt framåt. Tryck eller dra.", "Hoppa över en pjäs för att ta den. Du måste ta.", "Nå sista raden för att få en dam."],
     ja: ["斜め前に1マス進みます。タップかドラッグで動かせます。", "相手の駒を飛び越えて取ります。取れるときは必ず取ります。", "一番奥の段に着くと、キングになります。"],
+    ko: ["대각선 앞으로 한 칸 움직여요. 누르거나 끌어서요.", "말을 뛰어넘으면 잡아요. 잡을 수 있으면 꼭 잡아야 해요.", "맨 끝 줄에 닿으면 킹이 돼요."],
   },
   dominoes: {
     en: ["Play a tile that matches an open end of the line.", "No match? Draw from the boneyard, or pass.", "Empty your hand first to win the round."],
@@ -285,6 +305,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Leg een steen die past op een open uiteinde van de rij.", "Past er niets? Pak van de voorraad, of pas.", "Wie als eerste zijn hand leeg heeft, wint de ronde."],
     sv: ["Lägg en bricka som passar en öppen ände av raden.", "Ingen som passar? Dra från högen, eller passa.", "Töm handen först för att vinna ronden."],
     ja: ["列の端と同じ数のタイルを出します。", "出せないときは、山から引くかパスします。", "先に手札をなくすと、そのラウンドの勝ちです。"],
+    ko: ["줄의 열린 끝과 숫자가 맞는 패를 내세요.", "맞는 패가 없으면 더미에서 가져오거나 넘기세요.", "손패를 먼저 다 내면 그 판을 이겨요."],
   },
   snake: {
     en: ["Swipe, use the arrow keys or tap the pad to turn.", "Eat apples and berries to grow longer.", "Don't bite your own tail."],
@@ -298,6 +319,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Veeg, gebruik de pijltjestoetsen of tik op de pijltjes om te draaien.", "Eet appels en bessen om langer te worden.", "Bijt niet in je eigen staart."],
     sv: ["Svep, använd piltangenterna eller tryck på plattan för att svänga.", "Ät äpplen och bär för att bli längre.", "Bit dig inte själv i svansen."],
     ja: ["スワイプ、矢印キー、パッドのタップで曲がります。", "リンゴやベリーを食べると長くなります。", "自分のしっぽにかまないでください。"],
+    ko: ["밀거나 방향키, 패드를 눌러 방향을 바꾸세요.", "사과와 열매를 먹으면 길어져요.", "내 꼬리를 물면 안 돼요."],
   },
   bubbleshooter: {
     en: ["Drag to aim and let go to shoot, or slide on the bottom strip.", "Match 3 of a colour to pop; cut bunches loose to drop them.", "Meet the level's goal before your shots run out."],
@@ -311,6 +333,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Sleep om te richten en laat los om te schieten, of schuif over de onderste strook.", "Maak groepjes van 3 van dezelfde kleur om ze te laten knappen; knip trossen los om ze te laten vallen.", "Haal het doel van het level voordat je schoten op zijn."],
     sv: ["Dra för att sikta och släpp för att skjuta, eller glid på remsan längst ner.", "Matcha 3 i samma färg för att spräcka dem; kapa loss klasar så faller de.", "Nå nivåns mål innan skotten tar slut."],
     ja: ["ドラッグでねらって、離すと発射。下のバーをスライドしても動かせます。", "同じ色を3つそろえて消します。つながった塊を切り離すと落ちます。", "ショットがなくなる前に、レベルの目標を達成しましょう。"],
+    ko: ["끌어서 조준하고 놓으면 쏴요. 아래 띠를 밀어도 돼요.", "같은 색 3개를 맞추면 터지고, 매달린 덩어리는 떨어져요.", "쏠 기회가 끝나기 전에 레벨 목표를 이루세요."],
   },
   drawtogether: {
     en: ["Pick a tool and a colour, then draw with your finger, mouse or pen.", "Online, you both paint the same canvas and see each other's lines live.", "Tap Save to keep the picture on your device."],
@@ -324,6 +347,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Kies een stift en een kleur en teken met je vinger, muis of pen.", "Online tekenen jullie op hetzelfde doek en zien jullie elkaars lijnen live.", "Tik op Opslaan om de tekening op je apparaat te bewaren."],
     sv: ["Välj verktyg och färg och rita sedan med fingret, musen eller pennan.", "Online målar ni på samma duk och ser varandras streck direkt.", "Tryck på Spara för att behålla bilden på din enhet."],
     ja: ["ペンと色を選んで、指・マウス・ペンで描きます。", "オンラインなら、ふたりで同じキャンバスに描き、おたがいの線がリアルタイムで見えます。", "「保存」をタップすると、絵が端末に残ります。"],
+    ko: ["도구와 색을 고르고 손가락, 마우스, 펜으로 그리세요.", "온라인에서는 둘이 같은 캔버스에 그리고 서로의 선이 바로 보여요.", "저장을 누르면 그림이 기기에 남아요."],
   },
   bingo: {
     en: ["Hops calls a ball every few seconds.", "Tap the number on your card when it's called.", "Finish the prize shown and tap the big button first."],
@@ -337,6 +361,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Hops roept om de paar seconden een nummer om.", "Tik het nummer op je kaart aan als het wordt omgeroepen.", "Heb je de getoonde prijs te pakken? Tik als eerste op de grote knop."],
     sv: ["Hops ropar upp en kula med några sekunders mellanrum.", "Tryck på numret på din bricka när det ropas upp.", "Få det mönster som visas och tryck först på den stora knappen."],
     ja: ["Hopsが数秒ごとにボールを引きます。", "呼ばれた数字を、カードでタップします。", "表示された賞品のラインがそろったら、大きなボタンを先に押しましょう。"],
+    ko: ["홉스가 몇 초마다 공을 불러요.", "불린 숫자가 내 카드에 있으면 누르세요.", "표시된 상품을 채우고 큰 버튼을 먼저 누르세요."],
   },
   xmasquiz: {
     en: ["Pick a pack and how many questions.", "Tap one of four answers before the time runs out: faster is worth more.", "Every answer comes with a fun Christmas fact."],
@@ -350,6 +375,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Kies een pakket en het aantal vragen.", "Tik op een van de vier antwoorden voordat de tijd om is: sneller levert meer op.", "Bij elk antwoord hoort een leuk kerstweetje."],
     sv: ["Välj ett paket och antal frågor.", "Tryck på ett av fyra svar innan tiden går ut: snabbare ger mer poäng.", "Varje svar kommer med ett kul julfaktum."],
     ja: ["パックと問題数を選びます。", "制限時間内に4つの答えから1つをタップ。早いほど高得点です。", "どの答えにも、楽しいクリスマスの豆知識が付いています。"],
+    ko: ["주제와 문제 수를 고르세요.", "시간이 끝나기 전에 네 답 중 하나를 누르세요. 빠를수록 점수가 높아요.", "답마다 재미있는 크리스마스 이야기가 나와요."],
   },
   lovetester: {
     en: ["Each of you puts a thumb on your own pad.", "Tap when the ring reaches the heart, together.", "The closer your taps, the hotter the love meter."],
@@ -363,6 +389,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Jullie leggen allebei een duim op je eigen vlak.", "Tik samen precies als de ring het hart bereikt.", "Hoe dichter jullie tikken bij elkaar liggen, hoe heter de liefdesmeter."],
     sv: ["Var och en lägger tummen på sin egen platta.", "Tryck när ringen når hjärtat, tillsammans.", "Ju närmare era tryck, desto hetare kärleksmätare."],
     ja: ["ふたりとも、自分のパッドに親指をのせます。", "リングがハートに届いたら、いっしょにタップ。", "タップが近いほど、ラブメーターが熱くなります。"],
+    ko: ["둘이 각자 자기 패드에 엄지를 올려요.", "고리가 하트에 닿을 때 함께 누르세요.", "둘이 누른 때가 가까울수록 사랑 지수가 뜨거워져요."],
   },
   escaperoom: {
     en: ["Invite a friend: you're each locked in your own room.", "Your room holds the clues for their locks, so talk it through.", "Pass things through the hatch, then turn your door handles together."],
@@ -376,6 +403,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Nodig een vriend uit: jullie zitten ieder opgesloten in een eigen kamer.", "Jouw kamer heeft de aanwijzingen voor zijn sloten, dus praat erover.", "Geef dingen door het luikje en draai samen aan de klinken."],
     sv: ["Bjud in en vän: ni är inlåsta i varsitt rum.", "Ditt rum har ledtrådarna till den andras lås, så prata.", "Skicka saker genom luckan och vrid handtagen samtidigt."],
     ja: ["友だちを招待すると、ふたりは別々の部屋に閉じ込められます。", "自分の部屋には、相手の鍵のヒントがあります。話し合いましょう。", "小窓からアイテムを渡して、ふたりでいっしょにドアノブを回します。"],
+    ko: ["친구를 초대하세요. 둘은 각자 다른 방에 갇혀요.", "내 방에 친구 자물쇠의 단서가 있으니 이야기를 나누세요.", "해치로 물건을 건네고, 문손잡이를 함께 돌리세요."],
   },
   twotruths: {
     en: ["Write three things about yourself: two true, one a lie.", "Mark the lie, then hand the phone over (or send the link).", "Catch a lie for 10 points; fool someone for 10."],
@@ -389,6 +417,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Schrijf drie dingen over jezelf: twee waar, één gelogen.", "Kies de leugen en geef de telefoon door (of stuur de link).", "Een leugen vinden levert 10 punten op; iemand erin luizen ook."],
     sv: ["Skriv tre saker om dig själv: två sanna, en lögn.", "Markera lögnen och ge telefonen vidare (eller skicka länken).", "Hitta en lögn ger 10 poäng; lura någon ger också 10."],
     ja: ["自分についてのことを3つ書きます。本当が2つ、嘘が1つです。", "嘘に印を付けて、スマホを渡します（またはリンクを送ります）。", "嘘を見破ると10点、相手をだませば10点です。"],
+    ko: ["나에 대해 세 가지를 쓰세요: 둘은 진실, 하나는 거짓.", "거짓을 표시하고 폰을 넘기세요(또는 링크를 보내요).", "거짓을 찾으면 10점, 속이면 10점이에요."],
   },
   minddial: {
     en: ["One player sees the secret spot on the dial.", "They give a clue that points right at it.", "Everyone else turns the needle. Closer = more team points."],
@@ -402,6 +431,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Eén speler ziet de geheime plek op de schijf.", "Die geeft een hint die er recht naartoe wijst.", "De rest draait de wijzer. Dichterbij = meer teampunten."],
     sv: ["En spelare ser den hemliga punkten på ratten.", "Den spelaren ger en ledtråd som pekar rakt på den.", "Alla andra vrider visaren. Närmare = fler lagpoäng."],
     ja: ["ひとりだけ、ダイヤルの秘密の位置が見えます。", "その位置をぴったり示すヒントを出します。", "ほかの人は針を回します。近いほどチームポイントが増えます。"],
+    ko: ["한 사람만 다이얼의 비밀 지점을 봐요.", "그 지점을 딱 가리키는 힌트를 주세요.", "나머지가 바늘을 돌려요. 가까울수록 팀 점수가 커요."],
   },
   mash: {
     en: ["Fill in four options on each line, or keep our ideas.", "Draw the spiral and say stop: that's your magic number.", "MASH crosses options out until your future is left."],
@@ -415,6 +445,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Vul op elke regel vier opties in, of houd onze ideeën.", "Teken de spiraal en zeg stop: dat is je magische getal.", "MASH streept opties door tot alleen jouw toekomst overblijft."],
     sv: ["Fyll i fyra alternativ på varje rad, eller behåll våra förslag.", "Rita spiralen och säg stopp: det är ditt magiska tal.", "MASH stryker alternativ tills bara din framtid är kvar."],
     ja: ["各行に4つの選択肢を入れます。おすすめのままでもOKです。", "うずまきを描いて「ストップ」と言うと、それがあなたの魔法の数字です。", "MASH占いは、未来が1つ残るまで選択肢を消していきます。"],
+    ko: ["줄마다 네 가지를 채우거나 우리 아이디어를 그대로 쓰세요.", "나선을 그리다 멈추면 그게 마법의 숫자예요.", "MASH가 하나씩 지워서 미래만 남겨요."],
   },
   fortune: {
     en: ["One of you works the paper, the other picks a colour.", "It opens once per letter, then pick a number.", "Pick one more number and lift its flap: that's your fortune."],
@@ -428,6 +459,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Een van jullie bedient het papier, de ander kiest een kleur.", "Het gaat open en dicht voor elke letter, kies dan een getal.", "Kies nog een getal en til dat flapje op: dat is jouw voorspelling."],
     sv: ["En av er sköter pappret, den andra väljer en färg.", "Vik upp och ihop en gång per bokstav, välj sedan en siffra.", "Välj en siffra till och lyft luckan: där står din spådom."],
     ja: ["ひとりが紙を動かし、もうひとりが色を選びます。", "色の文字数の回数だけ開閉したら、数字を選びます。", "もう1つ数字を選んで、そのフラップをめくると、あなたの運勢です。"],
+    ko: ["한 사람은 종이를 움직이고, 한 사람은 색을 골라요.", "글자마다 한 번씩 열리고, 숫자를 고르세요.", "숫자를 하나 더 골라 날개를 들추면 그게 운세예요."],
   },
   coupleshow: {
     en: ["One of you secretly picks your own answer.", "Hand over the phone: your partner guesses it.", "A match scores points. Round 3 is worth triple!"],
@@ -441,6 +473,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Eén van jullie kiest stiekem het eigen antwoord.", "Geef de telefoon door: je partner raadt.", "Goed geraden levert punten op. Ronde 3 telt drie keer!"],
     sv: ["En av er väljer i hemlighet sitt eget svar.", "Ge mobilen vidare: partnern gissar.", "Rätt gissning ger poäng. Omgång 3 räknas tredubbelt!"],
     ja: ["ひとりが、こっそり自分の答えを選びます。", "スマホを渡すと、相手がその答えを当てます。", "当たるとポイント。3ラウンド目は3倍です！"],
+    ko: ["한 사람이 몰래 자기 답을 골라요.", "폰을 넘기면 상대가 그 답을 맞혀요.", "맞으면 점수! 3라운드는 세 배예요!"],
   },
   duet: {
     en: ["Pink plays the melody, blue plays the drums.", "Hit a lane's key as its note reaches the line.", "Gold notes: hit them together for Duet mode ×2."],
@@ -454,6 +487,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Roze speelt de melodie, blauw de drums.", "Druk de toets als de noot de lijn raakt.", "Gouden noten: samen raken voor Duetstand ×2."],
     sv: ["Rosa spelar melodin, blå trummorna.", "Tryck tangenten när tonen når linjen.", "Gyllene toner: träffa tillsammans för Duettläge ×2."],
     ja: ["ピンクがメロディ、ブルーがドラムです。", "音符がラインに来たら、そのレーンのキーを押します。", "金の音符はふたりで同時に。デュエットモードで×2です。"],
+    ko: ["분홍은 멜로디, 파랑은 드럼을 쳐요.", "음표가 선에 닿을 때 그 레인의 키를 누르세요.", "금색 음표를 함께 치면 듀엣 모드 ×2예요."],
   },
   pool: {
     en: ["Drag on the table to turn the cue; fine-tune with the strip below.", "Pull the power bar down and let go to shoot. Tap the cue ball for spin.", "Pot all your solids or stripes, then the 8 in the pocket you call."],
@@ -467,6 +501,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Sleep over de tafel om de keu te draaien; stel bij met de balk eronder.", "Trek de krachtbalk naar beneden en laat los om te stoten. Tik op de witte bal voor effect.", "Pot al je hele of halve ballen en daarna de 8 in het gat dat je aanwijst."],
     sv: ["Dra på bordet för att vrida kön, finjustera med remsan under.", "Dra ner kraftmätaren och släpp för att stöta. Tryck på vita för skruv.", "Sänk alla hela eller halva, sedan åttan i det hål du anropar."],
     ja: ["テーブルをドラッグしてキューを回します。下のバーで微調整できます。", "パワーバーを下に引いて離すと打てます。手球をタップするとスピンをかけられます。", "自分の柄（ソリッドかストライプ）をすべて落としてから、指定したポケットに8番を入れます。"],
+    ko: ["테이블을 끌어 큐를 돌리고, 아래 띠로 미세 조정하세요.", "파워 바를 끌어내렸다 놓으면 쳐요. 큐볼을 누르면 회전을 줘요.", "내 단색 공이나 줄무늬 공을 다 넣고, 지정한 포켓에 8번을 넣으세요."],
   },
   seesaw: {
     en: ["Stand on one end; your partner jumps on the other.", "The end you're on flies up and throws you.", "Collect every treat. Press down in the air to slam."],
@@ -480,6 +515,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Sta op het ene uiteinde; je maatje springt op het andere.", "Jouw kant schiet omhoog en lanceert je.", "Pak alle lekkernijen. Omlaag in de lucht: stampen."],
     sv: ["Stå på ena änden; din kompis hoppar på den andra.", "Din ände åker upp och kastar dig.", "Ta alla godbitar. Nedåt i luften: stampa."],
     ja: ["片方の端に立ち、相手はもう片方に飛び乗ります。", "乗っている側が跳ね上がり、あなたが飛びます。", "おやつを全部集めましょう。空中で下を押すと急降下します。"],
+    ko: ["한쪽 끝에 서 있으면 친구가 반대쪽에 뛰어내려요.", "내가 선 쪽이 튀어 올라 나를 던져요.", "간식을 모두 모으세요. 공중에서 아래를 누르면 내리찍어요."],
   },
   heartstring: {
     en: ["Rosa and Blu are tied by one string: move together.", "Rosa stands on pink, Blu on blue, both on stone.", "Stand firm and hold Pull to lift your partner. Both in the door wins."],
@@ -493,6 +529,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Rosa en Blu zijn met één touw verbonden: beweeg samen.", "Rosa staat op roze, Blu op blauw, allebei op steen.", "Sta stevig en houd Trekken ingedrukt om je partner op te tillen. Allebei bij de deur is winst."],
     sv: ["Rosa och Blu är bundna av ett snöre: rör er tillsammans.", "Rosa står på rosa, Blu på blått, båda på sten.", "Stå stadigt och håll in Dra för att lyfta din partner. Båda i dörren vinner."],
     ja: ["RosaとBluは1本のひもでつながっています。ふたりで力を合わせて動きましょう。", "Rosaはピンク、Bluは青、どちらも石の上に立てます。", "しっかり踏ん張って「引っぱる」を長押しすると、相手を引き上げます。ふたりともドアに入れば勝ちです。"],
+    ko: ["로사와 블루는 실 하나로 묶여 있어서 함께 움직여요.", "로사는 분홍 위에, 블루는 파랑 위에, 돌 위에는 둘 다 설 수 있어요.", "단단히 서서 당기기를 누르면 친구를 끌어올려요. 둘 다 문에 들어가면 성공!"],
   },
   thisorthat: {
     en: ["Pick the card you like more. Only you see it.", "Then guess which card your partner picked.", "See your matches, your surprises and what to ask each other."],
@@ -506,6 +543,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Kies de kaart die je het leukst vindt. Alleen jij ziet hem.", "Raad dan welke kaart je partner koos.", "Zie jullie matches, verrassingen en wat je elkaar kunt vragen."],
     sv: ["Välj kortet du gillar mest. Bara du ser det.", "Gissa sedan vilket kort din partner valde.", "Se era matchningar, era överraskningar och vad ni kan fråga varandra."],
     ja: ["好きなほうのカードを選びます。あなただけに見えます。", "次に、相手が選んだカードを予想します。", "一致した答えや意外な答え、おたがいに聞いてみたいことが見られます。"],
+    ko: ["더 마음에 드는 카드를 고르세요. 나만 볼 수 있어요.", "그다음 상대가 어떤 카드를 골랐을지 맞혀 보세요.", "통한 것, 의외인 것, 서로 물어볼 거리를 확인해요."],
   },
   watersort: {
     en: ["Tap a jar, then tap another jar to pour.", "Water only goes onto the same colour or an empty jar.", "Sort every colour into its own jar."],
@@ -519,6 +557,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een pot en dan op een andere pot om te gieten.", "Water kan alleen op dezelfde kleur of in een lege pot.", "Sorteer elke kleur in een eigen pot."],
     sv: ["Tryck på en burk och sedan på en annan för att hälla.", "Vatten kan bara hällas på samma färg eller i en tom burk.", "Sortera varje färg i sin egen burk."],
     ja: ["ビンをタップして、次に注ぎたいビンをタップします。", "水は、同じ色の上か空のビンにだけ注げます。", "すべての色を、それぞれ別のビンにそろえましょう。"],
+    ko: ["병을 누르고 다른 병을 눌러 부으세요.", "물은 같은 색 위나 빈 병에만 부을 수 있어요.", "모든 색을 각자 한 병에 모으세요."],
   },
   tictactoe: {
     en: ["Tap an empty square to place your X.", "Get three in a row: across, down or diagonal.", "A full board with no line is a draw."],
@@ -532,6 +571,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een leeg vakje om je X te zetten.", "Maak drie op een rij: horizontaal, verticaal of diagonaal.", "Een vol bord zonder lijn is gelijkspel."],
     sv: ["Tryck på en tom ruta för att placera ditt X.", "Få tre i rad: vågrätt, lodrätt eller diagonalt.", "Fullt bräde utan rad är oavgjort."],
     ja: ["空いているマスをタップして、×を置きます。", "タテ・ヨコ・ナナメのどれかに3つ並べると勝ちです。", "盤面が埋まっても並ばなければ、引き分けです。"],
+    ko: ["빈칸을 눌러 X를 놓으세요.", "가로, 세로, 대각선으로 셋을 이으세요.", "줄 없이 판이 다 차면 무승부예요."],
   },
   wordguess: {
     en: ["Find the hidden 5-letter word in 6 tries.", "Type a word and press Enter.", "Green: right spot. Gold: in the word, elsewhere."],
@@ -545,6 +585,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Vind het verborgen woord van 5 letters in 6 pogingen.", "Typ een woord en druk op Enter.", "Groen: juiste plek. Goud: in het woord, maar elders."],
     sv: ["Hitta det dolda ordet på 5 bokstäver på 6 försök.", "Skriv ett ord och tryck på Enter.", "Grön: rätt plats. Gul: finns i ordet, men på annan plats."],
     ja: ["6回以内に、隠れた5文字のひらがなを当てます。", "ことばを入力して、決定を押します。", "緑は位置も正解、金色はことばに含まれるけれど別の位置です。"],
+    ko: ["숨은 단어를 6번 안에 찾으세요.", "단어를 입력하고 입력 키를 누르세요.", "초록: 자리까지 맞음. 금색: 단어에 있지만 다른 자리."],
   },
   wordsearch: {
     en: ["Find each word from the list in the grid.", "Drag across a word, or tap its first and last letter.", "Find them all to finish."],
@@ -558,6 +599,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Zoek elk woord uit de lijst in het rooster.", "Sleep over een woord, of tik op de eerste en laatste letter.", "Vind ze allemaal om te winnen."],
     sv: ["Hitta varje ord från listan i rutnätet.", "Dra över ett ord, eller tryck på första och sista bokstaven.", "Hitta alla för att bli klar."],
     ja: ["リストのことばを、盤面から探します。", "ことばの上をドラッグするか、最初と最後の文字をタップします。", "全部見つければクリアです。"],
+    ko: ["목록의 단어를 판에서 찾으세요.", "단어를 따라 끌거나 첫 글자와 끝 글자를 누르세요.", "모두 찾으면 끝이에요."],
   },
   "wordsearch-hard": {
     en: ["Words run in all eight directions, even backwards.", "Drag across a word, or tap its first and last letter.", "Check the whole word: some starts are decoys."],
@@ -571,6 +613,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Woorden lopen in alle acht richtingen, ook achterstevoren.", "Sleep over een woord, of tik op de eerste en laatste letter.", "Check het hele woord: sommige beginletters zijn lokkertjes."],
     sv: ["Orden går i alla åtta riktningar, även baklänges.", "Dra över ett ord, eller tryck på första och sista bokstaven.", "Kolla hela ordet: vissa starter är falska spår."],
     ja: ["ことばは8方向に並んでいます。うしろ向きもあります。", "ことばの上をドラッグするか、最初と最後の文字をタップします。", "ことば全体を確認しましょう。まぎらわしい始まりもあります。"],
+    ko: ["단어가 거꾸로를 포함해 여덟 방향으로 숨어 있어요.", "단어를 따라 끌거나 첫 글자와 끝 글자를 누르세요.", "단어 전체를 확인하세요. 가짜 시작도 있어요."],
   },
   "wordsearch-kids": {
     en: ["Look at the words at the bottom. Pictures help.", "Slide across a word, or tap its first and last letter.", "Find them all to win!"],
@@ -584,6 +627,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Kijk naar de woorden onderaan. Plaatjes helpen.", "Veeg over een woord, of tik op de eerste en laatste letter.", "Vind ze allemaal om te winnen!"],
     sv: ["Titta på orden längst ner. Bilderna hjälper.", "Glid över ett ord, eller tryck på första och sista bokstaven.", "Hitta alla för att vinna!"],
     ja: ["下にあることばを見てみましょう。絵がヒントになります。", "ことばの上をなぞるか、最初と最後の文字をタップします。", "ぜんぶ見つければクリアです！"],
+    ko: ["아래의 단어를 보세요. 그림이 도와줘요.", "단어를 따라 밀거나 첫 글자와 끝 글자를 누르세요.", "모두 찾으면 이겨요!"],
   },
   scramble: {
     en: ["Unscramble the letters into a word on the theme.", "Tap the letters in order, or type them.", "Tap a placed letter to send it back."],
@@ -597,6 +641,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Maak van de door elkaar gehusselde letters een woord bij het thema.", "Tik de letters op volgorde aan, of typ ze.", "Tik op een geplaatste letter om hem terug te zetten."],
     sv: ["Ordna bokstäverna till ett ord som passar temat.", "Tryck på bokstäverna i ordning, eller skriv dem.", "Tryck på en placerad bokstav för att skicka tillbaka den."],
     ja: ["文字を並べ替えて、テーマに合うことばを作ります。", "文字を順番にタップするか、入力します。", "置いた文字をタップすると戻せます。"],
+    ko: ["뒤섞인 글자로 주제에 맞는 단어를 만드세요.", "글자를 순서대로 누르거나 입력하세요.", "놓은 글자를 누르면 되돌아가요."],
   },
   groups: {
     en: ["Find four words that share something.", "Tap four words, then Submit.", "A wrong guess costs one of your four tries."],
@@ -610,6 +655,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Zoek vier woorden die iets gemeen hebben.", "Tik vier woorden aan en dan op Bevestig.", "Een foute gok kost één van je vier pogingen."],
     sv: ["Hitta fyra ord som har något gemensamt.", "Tryck på fyra ord och sedan på Skicka.", "En felgissning kostar ett av dina fyra försök."],
     ja: ["共通点のある4つのことばを見つけます。", "ことばを4つタップして「決定」を押します。", "間違えると、4回のチャンスが1回減ります。"],
+    ko: ["공통점이 있는 단어 네 개를 찾으세요.", "단어 네 개를 누르고 제출하세요.", "틀리면 기회 네 번 중 하나가 줄어요."],
   },
   rivercrossing: {
     en: ["Get every animal across the river without anyone being eaten.", "Tap animals to load the boat, then press Cross the river.", "Never leave a bank with more foxes than chickens."],
@@ -623,6 +669,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Breng alle dieren over de rivier zonder dat iemand wordt opgegeten.", "Tik op dieren om de boot te laden en druk dan op Rivier oversteken.", "Laat op een oever nooit meer vossen dan kippen achter."],
     sv: ["Få över alla djur över floden utan att någon blir uppäten.", "Tryck på djuren för att lasta båten och tryck sedan på ”Åk över floden”.", "Lämna aldrig en strand med fler rävar än höns."],
     ja: ["川の向こう岸へ、食べられることなく動物をぜんぶ渡しましょう。", "動物をタップしてボートに乗せ、「川を渡る」を押します。", "どちらの岸も、キツネがニワトリより多くならないようにします。"],
+    ko: ["아무도 잡아먹히지 않게 모든 동물을 강 건너로 옮기세요.", "동물을 눌러 배에 태우고 강 건너기를 누르세요.", "어느 강가에도 여우가 닭보다 많으면 안 돼요."],
   },
   wordladder: {
     en: ["Change one letter at a time to reach the top word.", "Tap a letter, then its new letter on the keyboard.", "Every step must be a real word."],
@@ -636,6 +683,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Verander steeds één letter om bij het bovenste woord te komen.", "Tik op een letter en dan op de nieuwe letter op het toetsenbord.", "Elke stap moet een echt woord zijn."],
     sv: ["Byt en bokstav i taget för att nå det översta ordet.", "Tryck på en bokstav och sedan på den nya bokstaven på tangentbordet.", "Varje steg måste vara ett riktigt ord."],
     ja: ["1文字ずつ変えて、いちばん上のことばを目指します。", "文字をタップして、キーボードで新しい文字を選びます。", "1ステップごとに、実在することばにしましょう。"],
+    ko: ["한 번에 한 글자씩 바꿔 맨 위 단어까지 가세요.", "글자를 누르고 키보드에서 새 글자를 누르세요.", "모든 단계가 진짜 단어여야 해요."],
   },
   hopsketch: {
     en: ["One person draws a secret word; everyone else guesses it.", "Type guesses: letters in the right place fill in your blanks.", "The first to type the whole word wins the turn and the most points."],
@@ -649,6 +697,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Eén speler tekent een geheim woord; de rest raadt het.", "Typ gokjes: letters op de juiste plek vullen je streepjes in.", "Wie als eerste het hele woord typt, wint de beurt en de meeste punten."],
     sv: ["Någon ritar ett hemligt ord; alla andra gissar det.", "Skriv gissningar: bokstäver på rätt plats fylls i dina luckor.", "Den som först skriver hela ordet vinner rundan och får flest poäng."],
     ja: ["1人がお題のことばを絵に描き、ほかの人が当てます。", "答えを入力しましょう。合っている位置の文字が空欄に入ります。", "最初に正解を入力した人がそのターンの勝ちで、いちばん高い得点をもらえます。"],
+    ko: ["한 사람이 비밀 단어를 그리고, 나머지가 맞혀요.", "추측을 입력하세요. 자리가 맞은 글자는 빈칸에 채워져요.", "단어 전체를 가장 먼저 입력하면 그 차례에서 이기고 점수도 가장 많아요."],
   },
   hangman: {
     en: ["Guess the hidden word one letter at a time.", "Tap a letter or type it. The category is your hint.", "Find the word before the drawing is finished."],
@@ -662,6 +711,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Raad het verborgen woord letter voor letter.", "Tik op een letter of typ hem. De categorie is je hint.", "Vind het woord voordat de tekening af is."],
     sv: ["Gissa det dolda ordet en bokstav i taget.", "Tryck på en bokstav eller skriv den. Kategorin är din ledtråd.", "Hitta ordet innan teckningen är färdig."],
     ja: ["隠れていることばを1文字ずつ当てます。", "文字をタップするか入力します。カテゴリがヒントです。", "絵が完成する前に、ことばを見つけましょう。"],
+    ko: ["숨은 단어를 한 글자씩 맞혀 보세요.", "글자를 누르거나 입력하세요. 분류가 힌트예요.", "그림이 완성되기 전에 단어를 찾으세요."],
   },
   memory: {
     en: ["Tap a card to turn it over, then tap a second one.", "A matching pair is yours, and you go again.", "No match? Both turn back, so remember where they were."],
@@ -675,6 +725,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een kaart om hem om te draaien en dan op een tweede.", "Een passend paar is van jou, en je mag nog een keer.", "Geen paar? Beide kaarten draaien terug, dus onthoud waar ze lagen."],
     sv: ["Tryck på ett kort för att vända det och sedan på ett till.", "Ett par som matchar är ditt, och du får köra igen.", "Ingen match? Båda vänds tillbaka, så kom ihåg var de låg."],
     ja: ["カードをタップしてめくり、もう1枚タップします。", "同じ絵が揃ったらゲット。続けてもう一度めくれます。", "揃わなければ2枚とも裏に戻るので、場所を覚えておきましょう。"],
+    ko: ["카드를 눌러 뒤집고 다른 카드를 하나 더 누르세요.", "짝이 맞으면 내 것이 되고 한 번 더 해요.", "안 맞으면 둘 다 덮이니 자리를 기억하세요."],
   },
   battleship: {
     en: ["Shuffle your boats, then press Start battle.", "Tap a square on Hops' lake to fire.", "A hit gives you another shot. Sink every boat to win."],
@@ -688,6 +739,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Schud je boten door elkaar en druk op Start de strijd.", "Tik op een vakje in het meer van Hops om te schieten.", "Raak je een boot? Dan mag je nog een keer schieten. Zink alle boten om te winnen."],
     sv: ["Blanda om dina båtar och tryck sedan på Starta striden.", "Tryck på en ruta på Hops sjö för att skjuta.", "En träff ger dig ett skott till. Sänk alla båtar för att vinna."],
     ja: ["ボートをシャッフルして「バトル開始」を押します。", "Hopsの湖のマスをタップして攻撃します。", "命中するともう1回撃てます。ボートをぜんぶ沈めたら勝ちです。"],
+    ko: ["배를 섞고 전투 시작을 누르세요.", "홉스의 호수에서 칸을 눌러 쏘세요.", "맞히면 한 번 더 쏴요. 배를 모두 가라앉히면 이겨요."],
   },
   ludo: {
     en: ["Tap the die to roll. A 6 brings a token out.", "Tap a glowing token to move it.", "Get all four tokens home first to win."],
@@ -701,6 +753,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op de dobbelsteen om te gooien. Met een 6 komt een pion het veld op.", "Tik op een oplichtende pion om hem te verzetten.", "Wie als eerste alle vier de pionnen thuis heeft, wint."],
     sv: ["Tryck på tärningen för att slå. En sexa tar ut en pjäs.", "Tryck på en lysande pjäs för att flytta den.", "Först med alla fyra pjäser i mål vinner."],
     ja: ["サイコロをタップして振ります。6が出ると駒が出発できます。", "光っている駒をタップして動かします。", "4つの駒を先にゴールさせたら勝ちです。"],
+    ko: ["주사위를 눌러 굴리세요. 6이 나오면 말이 나와요.", "빛나는 말을 눌러 움직이세요.", "말 네 개를 가장 먼저 집에 넣으면 이겨요."],
   },
   chinesecheckers: {
     en: ["Tap a marble, then a glowing hole, or drag it.", "Step to a hole next to it, or jump over a marble.", "Fill the triangle opposite your start to win."],
@@ -714,6 +767,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een knikker en dan op een oplichtend gaatje, of sleep hem.", "Stap naar een gaatje ernaast of spring over een knikker heen.", "Vul de driehoek tegenover je startpunt om te winnen."],
     sv: ["Tryck på en kula och sedan på ett lysande hål, eller dra den.", "Gå till ett hål bredvid eller hoppa över en kula.", "Fyll triangeln mitt emot din start för att vinna."],
     ja: ["ビー玉をタップして、光っている穴をタップするか、ドラッグします。", "隣の穴に進むか、ビー玉を飛び越えます。", "スタートの反対側にある三角を埋めたら勝ちです。"],
+    ko: ["구슬을 누르고 빛나는 구멍을 누르거나 끌어 옮기세요.", "옆 구멍으로 가거나 구슬을 뛰어넘을 수 있어요.", "출발점 반대편 삼각형을 채우면 이겨요."],
   },
   connect4: {
     en: ["Tap a column to drop your disc.", "Get four in a row: across, down or diagonal.", "Stuck? Press Teach me for a hint."],
@@ -727,6 +781,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een kolom om je schijf te laten vallen.", "Maak vier op een rij: horizontaal, verticaal of diagonaal.", "Zit je vast? Tik op Leer het me voor een hint."],
     sv: ["Tryck på en kolumn för att släppa din bricka.", "Få fyra i rad: vågrätt, lodrätt eller diagonalt.", "Kört fast? Tryck på Lär mig för en ledtråd."],
     ja: ["列をタップしてコマを落とします。", "縦・横・斜めのどれかで4つ並べましょう。", "困ったら「教えて」でヒントが見られます。"],
+    ko: ["열을 눌러 원판을 떨어뜨리세요.", "가로, 세로, 대각선으로 넷을 이으세요.", "막히면 알려 줘를 눌러 힌트를 받으세요."],
   },
   gomoku: {
     en: ["Tap a point to place a stone (on a phone, tap twice).", "Get five in a row: across, down or diagonal.", "Stuck? Press Teach me for a hint."],
@@ -740,6 +795,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een punt om een steen te zetten (op je telefoon tik je twee keer).", "Maak vijf op een rij: horizontaal, verticaal of diagonaal.", "Zit je vast? Tik op Leer het me voor een hint."],
     sv: ["Tryck på en punkt för att lägga en sten (på mobilen trycker du två gånger).", "Få fem i rad: vågrätt, lodrätt eller diagonalt.", "Kört fast? Tryck på Lär mig för en ledtråd."],
     ja: ["点をタップして石を置きます（スマホでは2回タップ）。", "縦・横・斜めのどれかで5つ並べましょう。", "困ったら「教えて」でヒントが見られます。"],
+    ko: ["점을 눌러 돌을 놓으세요(폰에서는 두 번 눌러요).", "가로, 세로, 대각선으로 다섯을 이으세요.", "막히면 알려 줘를 눌러 힌트를 받으세요."],
   },
   reversi: {
     en: ["Tap a dot to place a disc.", "Trap Hops' discs in a line to flip them to your colour.", "Most discs at the end wins."],
@@ -753,6 +809,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een stip om een schijf te plaatsen.", "Sluit schijven van Hops in een rij in om ze om te draaien naar jouw kleur.", "Wie aan het eind de meeste schijven heeft, wint."],
     sv: ["Tryck på en punkt för att lägga en bricka.", "Fånga Hops brickor mellan dina på en rad så vänds de till din färg.", "Flest brickor i slutet vinner."],
     ja: ["点をタップして石を置きます。", "Hopsの石を一直線に挟むと、自分の色にひっくり返せます。", "最後に石が多いほうが勝ちです。"],
+    ko: ["점을 눌러 돌을 놓으세요.", "홉스의 돌을 줄로 사이에 끼우면 내 색으로 뒤집혀요.", "마지막에 돌이 가장 많으면 이겨요."],
   },
   spacerocks: {
     en: ["Turn with ← →, fly with ↑ and fire with Space.", "On a phone, pick Aim (touch to shoot) or Pad.", "Shoot the rocks and dodge them. Big ones split."],
@@ -766,6 +823,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Draai met ← →, vlieg met ↑ en schiet met spatie.", "Kies op een telefoon Richten (aanraken om te schieten) of Pad.", "Schiet de rotsen kapot en ontwijk ze. Grote rotsen splitsen zich."],
     sv: ["Sväng med ← →, flyg med ↑ och skjut med mellanslag.", "På mobilen väljer du Sikta (tryck för att skjuta) eller Styrplatta.", "Skjut sönder stenarna och undvik dem. De stora delar sig."],
     ja: ["← →で回転、↑で前進、スペースキーで発射します。", "スマホでは「エイム」（タッチで撃つ）か「パッド」を選びます。", "岩を撃ったりよけたりしましょう。大きい岩は分裂します。"],
+    ko: ["← →로 돌고 ↑로 날고 스페이스로 쏘세요.", "폰에서는 조준(터치해서 쏘기)이나 패드를 고르세요.", "운석을 쏘고 피하세요. 큰 운석은 쪼개져요."],
   },
   minigolf: {
     en: ["Drag back from your ball, then let go to putt.", "Drag anywhere else to turn the camera.", "Sink it in as few strokes as you can."],
@@ -779,6 +837,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Sleep achteruit vanaf je bal en laat los om te putten.", "Sleep ergens anders om de camera te draaien.", "Krijg de bal in zo weinig mogelijk slagen in het gat."],
     sv: ["Dra bakåt från bollen och släpp för att slå.", "Dra var som helst annars för att vrida kameran.", "Få ner bollen på så få slag som möjligt."],
     ja: ["ボールから後ろへドラッグして、離すとパットします。", "それ以外の場所をドラッグすると、カメラが回ります。", "なるべく少ない打数でカップインしましょう。"],
+    ko: ["공에서 뒤로 끌었다가 놓으면 퍼팅해요.", "다른 곳을 끌면 카메라가 돌아가요.", "최대한 적은 타수로 넣으세요."],
   },
   brickbreaker: {
     en: ["Drag to move the paddle. Tap to launch the ball.", "Break the bricks to reach the level's goal.", "Catch good capsules and don't let the ball drop."],
@@ -792,6 +851,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Sleep om het batje te bewegen. Tik om de bal te lanceren.", "Breek de stenen om het doel van het level te halen.", "Vang de goede capsules en laat de bal niet vallen."],
     sv: ["Dra för att flytta plattan. Tryck för att skjuta iväg bollen.", "Slå sönder klossarna för att nå nivåns mål.", "Fånga de bra kapslarna och låt inte bollen falla."],
     ja: ["ドラッグでパドルを動かし、タップでボールを発射します。", "ブロックを壊して、レベルの目標を達成しましょう。", "いいカプセルを取って、ボールを落とさないように。"],
+    ko: ["끌어서 패들을 움직이고, 누르면 공을 쏴요.", "벽돌을 깨서 레벨 목표를 이루세요.", "좋은 캡슐을 받고 공을 떨어뜨리지 마세요."],
   },
   pinball: {
     en: ["Drag down and let go to launch the ball.", "Tap the left or right half to flip that flipper.", "Keep the ball from draining past the flippers."],
@@ -805,6 +865,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Sleep omlaag en laat los om de bal te lanceren.", "Tik op de linker- of rechterhelft om die flipper te bedienen.", "Zorg dat de bal niet langs de flippers naar beneden valt."],
     sv: ["Dra neråt och släpp för att skjuta ut bollen.", "Tryck på vänster eller höger halva för att slå med den flippern.", "Låt inte bollen rulla förbi flipperarmarna."],
     ja: ["下へドラッグして離すと、ボールを発射します。", "画面の左右どちらかの半分をタップすると、そちら側のフリッパーが動きます。", "ボールをフリッパーの間から落とさないようにしましょう。"],
+    ko: ["아래로 끌었다 놓으면 공을 쏴요.", "왼쪽이나 오른쪽 절반을 누르면 그쪽 플리퍼가 움직여요.", "공이 플리퍼 사이로 빠지지 않게 하세요."],
   },
   whackamole: {
     en: ["Tap the moles while they're out of their holes.", "Golden moles are worth more, but hide faster.", "Leave the sleepy turtle alone: it costs points."],
@@ -818,6 +879,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op de mollen zodra ze uit hun gat komen.", "Gouden mollen leveren meer op, maar verdwijnen sneller.", "Blijf van de slaperige schildpad af: dat kost punten."],
     sv: ["Tryck på mullvadarna när de tittar upp ur hålen.", "Guldmullvadar ger mer poäng men gömmer sig snabbare.", "Lämna den sömniga sköldpaddan i fred: den kostar poäng."],
     ja: ["穴から出ているモグラをタップします。", "金のモグラは高得点ですが、すぐに隠れます。", "眠っているカメには触らないで。得点が減ります。"],
+    ko: ["두더지가 구멍 밖에 있을 때 누르세요.", "황금 두더지는 점수가 크지만 더 빨리 숨어요.", "졸린 거북이는 건드리지 마세요. 점수가 깎여요."],
   },
   airhockey: {
     en: ["Drag your mallet on your half of the table.", "Hit the pearl into Hops' goal at the far end.", "First to 7 goals wins."],
@@ -831,6 +893,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Sleep je maillet over jouw helft van de tafel.", "Sla de parel in het doel van Hops aan de overkant.", "Wie als eerste 7 doelpunten maakt, wint."],
     sv: ["Dra din klubba på din halva av bordet.", "Slå pärlan i Hops mål längst bort.", "Först till 7 mål vinner."],
     ja: ["テーブルの自分側で、マレットをドラッグします。", "パールを奥にあるHopsのゴールへ打ち込みます。", "先に7ゴール決めたら勝ちです。"],
+    ko: ["내 쪽 테이블에서 말렛을 끌어 움직이세요.", "퍽을 맞은편 홉스의 골대에 넣으세요.", "먼저 7골을 넣으면 이겨요."],
   },
   dinorun: {
     en: ["Tap (or press Space) to jump. Hold to jump higher.", "Swipe down (or press ↓) to duck.", "Dodge the obstacles and grab berries for points."],
@@ -844,6 +907,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik (of druk op spatie) om te springen. Houd vast om hoger te springen.", "Veeg omlaag (of druk op ↓) om te bukken.", "Ontwijk de obstakels en pak bessen voor punten."],
     sv: ["Tryck (eller tryck på mellanslag) för att hoppa. Håll in för att hoppa högre.", "Svep neråt (eller tryck ↓) för att ducka.", "Undvik hindren och ta bär för poäng."],
     ja: ["タップ（またはスペースキー）でジャンプ。長押しすると高く跳べます。", "下にスワイプ（または↓）でしゃがみます。", "障害物をよけて、ベリーを取って得点をかせぎましょう。"],
+    ko: ["누르거나 스페이스로 점프하세요. 길게 누르면 더 높이 뛰어요.", "아래로 밀거나 ↓를 누르면 숙여요.", "장애물을 피하고 열매를 모아 점수를 올리세요."],
   },
   pingpong: {
     en: ["Slide to move your paddle. Tap or press Space to serve.", "The edge of the paddle angles the ball; move as you hit to curve it.", "Get the ball past the other paddle. First to 11, win by 2."],
@@ -857,6 +921,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Schuif om je batje te bewegen. Tik of druk op spatie om te serveren.", "Met de rand van het batje bepaal je de hoek van de bal; beweeg mee tijdens de slag voor effect.", "Krijg de bal langs het andere batje. Wie als eerste 11 punten heeft met 2 punten verschil, wint."],
     sv: ["Dra för att flytta din racket. Tryck eller tryck på mellanslag för att serva.", "Racketens kant ändrar bollens vinkel. Rör dig när du slår för att skruva bollen.", "Få bollen förbi den andra racketen. Först till 11, med minst 2 i marginal."],
     ja: ["スライドでラケットを動かします。タップかスペースキーでサーブ。", "ラケットの端で当てると角度がつき、動きながら打つとカーブします。", "相手のラケットを抜けば得点。11点先取、2点差で勝ちです。"],
+    ko: ["밀어서 패들을 움직이세요. 누르거나 스페이스로 서브해요.", "패들 가장자리로 치면 각도가 생기고, 치면서 움직이면 휘어요.", "공을 상대 패들 너머로 보내세요. 11점 먼저, 2점 차로 이겨요."],
   },
   drift: {
     en: ["Steer with ◀ ▶ (← → on a computer); gas is automatic on phones.", "Steer into a bend at speed to slide; hold Drift (Space) for bigger points.", "Boost on straights, keep off the walls, and finish two laps first."],
@@ -870,6 +935,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Stuur met ◀ ▶ (← → op een computer); gas geven gaat op telefoons vanzelf.", "Stuur op snelheid een bocht in om te driften; houd Drift (spatie) ingedrukt voor meer punten.", "Gebruik boost op rechte stukken, blijf van de muren af en rond als eerste twee ronden af."],
     sv: ["Styr med ◀ ▶ (← → på dator). Gasen sköts automatiskt på mobil.", "Styr in i en kurva i fart för att sladda. Håll in Drift (mellanslag) för mer poäng.", "Använd turbon på raksträckor, håll dig från väggarna och kom först i mål efter två varv."],
     ja: ["◀ ▶（パソコンでは← →）でハンドル操作。スマホはアクセル自動です。", "スピードを出してカーブに入るとスライドします。「ドリフト」（スペース）を長押しすると高得点。", "直線でブーストし、壁を避けて、2周を先にゴールしましょう。"],
+    ko: ["◀ ▶로 조종하세요(컴퓨터는 ← →). 폰에서는 가속이 자동이에요.", "빠르게 커브에 꺾어 들어가면 미끄러져요. 드리프트(스페이스)를 누르면 점수가 더 커요.", "직선에서 부스트를 쓰고 벽을 피해 두 바퀴를 먼저 도세요."],
   },
   rooftop: {
     en: ["Swipe ◀ ▶ to change lane and to turn at corners; up jumps, down slides.", "Dodge the barriers, gaps and washing lines, and grab power-ups.", "Stay ahead of the pigeon flock: the last runner still going wins."],
@@ -883,6 +949,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Veeg ◀ ▶ om van baan te wisselen en om bochten te nemen; omhoog is springen, omlaag is glijden.", "Ontwijk de hekken, gaten en waslijnen en pak power-ups.", "Blijf voor de zwerm duiven uit: de laatste loper die nog overeind is, wint."],
     sv: ["Svep ◀ ▶ för att byta fil och svänga i kurvor. Upp hoppar du, ner glider du.", "Undvik hinder, luckor och tvättlinor och plocka upp power-ups.", "Håll dig före duvflocken: den sista löparen kvar vinner."],
     ja: ["◀ ▶にスワイプでレーン移動、角では曲がります。上でジャンプ、下でスライディング。", "バリア、穴、物干しロープをよけて、パワーアップを取りましょう。", "ハトの群れに追いつかれないように。最後まで走り続けた人の勝ちです。"],
+    ko: ["◀ ▶로 밀어 차선을 바꾸고 모퉁이에서 돌아요. 위는 점프, 아래는 슬라이드.", "장벽, 틈, 빨랫줄을 피하고 파워업을 챙기세요.", "비둘기 떼보다 앞서세요. 마지막까지 달리는 사람이 이겨요."],
   },
   stickragdoll: {
     en: ["Pick a fighter. Move, jump and hold back to block.", "Punch, kick and launch for combos; grab to throw or pick up weapons.", "Use your Special when the meter glows. Win 2 rounds."],
@@ -896,6 +963,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Kies een vechter. Beweeg, spring en houd achteruit ingedrukt om te blokkeren.", "Sla, trap en lanceer voor combo's; pak om te gooien of om wapens op te rapen.", "Gebruik je Special als de meter oplicht. Win 2 rondes."],
     sv: ["Välj en kämpe. Rör dig, hoppa och håll bakåt för att blockera.", "Slå, sparka och kasta upp för kombos. Ta tag för att kasta eller plocka upp vapen.", "Använd din Special när mätaren lyser. Vinn 2 ronder."],
     ja: ["ファイターを選びます。移動とジャンプができ、後ろを長押しするとガードします。", "パンチ、キック、打ち上げでコンボ。つかんで投げたり、武器を拾ったりもできます。", "ゲージが光ったら必殺技を出しましょう。2ラウンド先取で勝ちです。"],
+    ko: ["파이터를 고르세요. 움직이고 뛰고, 뒤로 누르면 막아요.", "주먹, 발차기, 띄우기로 콤보를 만들고, 잡아서 던지거나 무기를 주우세요.", "게이지가 빛나면 필살기를 쓰세요. 2라운드를 이기면 승리."],
   },
   tabletennis: {
     en: ["Slide to move your paddle. Tap or press Space to serve.", "Swipe up for topspin, down (even a little) for backspin, right or left to send it that way.", "Fill the power meter, then Smash. First to 11, win by 2."],
@@ -909,6 +977,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Schuif om je batje te bewegen. Tik of druk op spatie om te serveren.", "Veeg omhoog voor topspin, omlaag (al is het maar een beetje) voor backspin, naar rechts of links om de bal die kant op te sturen.", "Vul de krachtmeter en geef dan een Smash. Wie als eerste 11 punten heeft met 2 punten verschil, wint."],
     sv: ["Dra för att flytta din racket. Tryck eller tryck på mellanslag för att serva.", "Svep uppåt för överskruv, neråt (även lite) för underskruv, åt höger eller vänster för att skicka bollen dit.", "Fyll kraftmätaren och Smasha. Först till 11, med minst 2 i marginal."],
     ja: ["スライドでラケットを動かします。タップかスペースキーでサーブ。", "上にスワイプでトップスピン、下に（少しでも）スワイプでバックスピン、左右で打つ方向を変えられます。", "パワーメーターをためて「スマッシュ」。11点先取、2点差で勝ちです。"],
+    ko: ["밀어서 패들을 움직이세요. 누르거나 스페이스로 서브해요.", "위로 밀면 톱스핀, 아래로(살짝만) 밀면 백스핀, 좌우로 밀면 그쪽으로 가요.", "파워 게이지를 채우고 스매시! 11점 먼저, 2점 차로 이겨요."],
   },
 
   mancala: {
@@ -923,6 +992,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een van je kuiltjes om de stenen uit te delen.", "Eindig in je opslagkuil en je mag nog een keer.", "De meeste stenen in je opslagkuil aan het eind? Dan win je."],
     sv: ["Tryck på ett av dina hål för att så ut stenarna.", "Hamnar du i din kalaha får du slå igen.", "Flest stenar i din kalaha i slutet vinner."],
     ja: ["自分のポケットをタップして、石をまきます。", "最後の石が自分のストアに入ると、もう一度プレイできます。", "最後にストアの石が多いほうが勝ちです。"],
+    ko: ["내 구덩이 하나를 눌러 돌을 뿌리세요.", "내 창고에서 끝나면 한 번 더 해요.", "마지막에 창고에 돌이 가장 많으면 이겨요."],
   },
   hearts: {
     en: ["Pass 3 cards, then follow suit if you can.", "Avoid hearts (1 point) and the Queen of spades (13).", "When someone reaches 100, the lowest score wins."],
@@ -936,6 +1006,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Geef 3 kaarten door en beken daarna kleur als je kunt.", "Vermijd harten (1 punt) en de schoppenvrouw (13).", "Zodra iemand 100 bereikt, wint de laagste score."],
     sv: ["Lämna över 3 kort och följ sedan färg om du kan.", "Undvik hjärter (1 poäng) och spader dam (13).", "När någon når 100 vinner den med lägst poäng."],
     ja: ["3枚をパスして、できるだけマークを合わせて出します。", "ハート（1点）とスペードのクイーン（13点）は避けましょう。", "誰かが100点に達したら、いちばん点が低い人の勝ちです。"],
+    ko: ["카드 3장을 넘긴 뒤, 할 수 있으면 같은 무늬를 내세요.", "하트(1점)와 스페이드 퀸(13점)은 피하세요.", "누군가 100점에 닿으면 점수가 가장 낮은 사람이 이겨요."],
   },
   spades: {
     en: ["Bid how many tricks you'll win. Hops is your partner.", "Follow suit if you can. Spades are trumps.", "Make your team's bid to score points."],
@@ -949,6 +1020,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Bied hoeveel slagen je gaat halen. Hops is je partner.", "Beken kleur als je kunt. Schoppen is troef.", "Haal het bod van je team om punten te scoren."],
     sv: ["Bjud hur många stick du tar. Hops är din partner.", "Följ färg om du kan. Spader är trumf.", "Ta ditt lags budgivna stick för att få poäng."],
     ja: ["取れるトリック数を宣言します。Hopsがパートナーです。", "できればマークを合わせます。スペードが切り札です。", "チームの宣言を達成して得点しましょう。"],
+    ko: ["딸 트릭 수를 비딩하세요. 홉스가 내 파트너예요.", "할 수 있으면 같은 무늬를 내요. 스페이드가 으뜸패예요.", "팀의 비딩을 지키면 점수를 얻어요."],
   },
   pyramid: {
     en: ["Remove two free cards that add up to 13.", "A King is 13 on its own: tap it to clear it.", "Tap the deck for more cards. Clear the pyramid."],
@@ -962,6 +1034,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Haal twee vrije kaarten weg die samen 13 zijn.", "Een heer is in zijn eentje 13: tik erop om hem weg te halen.", "Tik op de stapel voor meer kaarten. Ruim de piramide op."],
     sv: ["Ta bort två fria kort som tillsammans blir 13.", "En kung är 13 på egen hand: tryck på den för att ta bort den.", "Tryck på leken för fler kort. Rensa pyramiden."],
     ja: ["合計が13になる、場に出ている2枚を取り除きます。", "Kは1枚で13です。タップして消せます。", "山札をタップして新しいカードを出し、ピラミッドをぜんぶ消しましょう。"],
+    ko: ["합이 13인 자유 카드 두 장을 없애세요.", "킹은 혼자서 13이라 누르면 사라져요.", "덱을 눌러 카드를 더 받고 피라미드를 비우세요."],
   },
   toepen: {
     en: ["Only the last of four tricks counts.", "Follow suit. 10 is high, the Jack is low.", "Toep! to raise the stake; the others stay in or fold."],
@@ -975,6 +1048,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Alleen de laatste van vier slagen telt.", "Beken kleur. De 10 is hoog, de boer laag.", "Toep om de inzet te verhogen; de rest gaat mee of past."],
     sv: ["Bara det sista av fyra stick räknas.", "Följ färg. Tian är högst, knekten lägst.", "Toep! höjer insatsen; de andra hänger med eller lägger sig."],
     ja: ["4回のトリックのうち、最後の1回だけが得点になります。", "マークを合わせます。10がいちばん強く、Jがいちばん弱いです。", "「トゥープ！」で賭けを上げ、ほかの人は受けるか降ります。"],
+    ko: ["네 트릭 중 마지막 트릭만 쳐요.", "같은 무늬를 내요. 10이 가장 높고 잭이 가장 낮아요.", "톱!을 외치면 판돈이 올라가고, 나머지는 남거나 접어요."],
   },
   plump: {
     en: ["Bid how many tricks you will take.", "Follow suit; otherwise play anything.", "Take exactly your bid to score."],
@@ -988,6 +1062,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Bied hoeveel slagen je haalt.", "Beken kleur; anders mag je alles spelen.", "Haal precies je bod om te scoren."],
     sv: ["Bjud hur många stick du tar.", "Följ färg, annars får du lägga vad du vill.", "Ta exakt ditt bud för att få poäng."],
     ja: ["取るトリック数を宣言します。", "マークを合わせ、出せなければ何を出してもOKです。", "宣言ぴったりに取れたら得点です。"],
+    ko: ["내가 딸 트릭 수를 비딩하세요.", "같은 무늬를 내고, 없으면 아무거나 내요.", "비딩한 수를 딱 맞춰야 점수를 얻어요."],
   },
   klaverjassen: {
     en: ["Play the drawn suit as trump, or pass.", "Follow suit. If you can't, trump and over-trump.", "Roem in a trick counts. Score more than half, or you're nat."],
@@ -1001,6 +1076,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Speel de gedraaide kleur als troef, of pas.", "Beken kleur. Kun je niet bekennen, troef en overtroef.", "Roem in de slag telt. Haal meer dan de helft, anders ben je nat."],
     sv: ["Spela den dragna färgen som trumf, eller passa.", "Bekänn färg. Kan du inte, trumfa och trumfa över.", "Roem i ett stick räknas. Få mer än hälften, annars går ni nat."],
     ja: ["めくられたマークを切り札にするか、パスします。", "マークを合わせ、出せなければ切り札で切ります（上切りも）。", "トリック内のロームも得点になります。半分より多く取れないと「ナット」です。"],
+    ko: ["뽑힌 무늬를 으뜸패로 하거나 넘기세요.", "같은 무늬를 내고, 없으면 으뜸패를 더 높게 내요.", "트릭 안의 룸도 점수예요. 절반보다 많이 따야 해요."],
   },
   "klaverjassen-amsterdam": {
     en: ["Play the drawn suit as trump, or pass.", "Follow suit. Partner winning? You needn't trump.", "Roem in a trick counts. Score more than half, or you're nat."],
@@ -1014,6 +1090,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Speel de gedraaide kleur als troef, of pas.", "Beken kleur. Gaat je maat, dan hoef je niet te troeven.", "Roem in de slag telt. Haal meer dan de helft, anders ben je nat."],
     sv: ["Spela den dragna färgen som trumf, eller passa.", "Bekänn färg. Tar partnern sticket? Då behöver du inte trumfa.", "Roem i ett stick räknas. Få mer än hälften, annars går ni nat."],
     ja: ["めくられたマークを切り札にするか、パスします。", "マークを合わせます。パートナーが勝っているなら、切り札は出さなくてOKです。", "トリック内のロームも得点になります。半分より多く取れないと「ナット」です。"],
+    ko: ["뽑힌 무늬를 으뜸패로 하거나 넘기세요.", "같은 무늬를 내요. 파트너가 이기고 있으면 으뜸패를 안 내도 돼요.", "트릭 안의 룸도 점수예요. 절반보다 많이 따야 해요."],
   },
   belote: {
     en: ["Take the turned card's suit as trumps, or pass.", "Follow suit. If you can't, trump (unless Hops is winning).", "With Hops, score more than the other team."],
@@ -1027,6 +1104,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Kies de kleur van de opengedraaide kaart als troef, of pas.", "Beken kleur. Kun je dat niet, troef dan (tenzij Hops de slag wint).", "Haal samen met Hops meer punten dan het andere team."],
     sv: ["Ta det uppvända kortets färg som trumf, eller passa.", "Följ färg. Kan du inte, trumfa (om inte Hops redan tar sticket).", "Gör fler poäng än det andra laget tillsammans med Hops."],
     ja: ["めくられたカードのマークを切り札にするか、パスします。", "マークを合わせ、出せなければ切り札を出します（Hopsが勝っているときは除く）。", "Hopsと組んで、相手チームより多く得点しましょう。"],
+    ko: ["뒤집힌 카드의 무늬를 으뜸패로 받거나 넘기세요.", "같은 무늬를 내고, 없으면 으뜸패를 내요(홉스가 이기고 있으면 빼고요).", "홉스와 함께 상대 팀보다 점수를 많이 내세요."],
   },
   batak: {
     en: ["Bid how many tricks you'll take, or pass.", "The top bidder picks trumps and leads.", "Follow suit and play higher if you can."],
@@ -1040,6 +1118,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Bied hoeveel slagen je gaat halen, of pas.", "De hoogste bieder kiest troef en komt uit.", "Beken kleur en speel hoger als je kunt."],
     sv: ["Bjud hur många stick du tar, eller passa.", "Den som bjuder högst väljer trumf och spelar ut.", "Följ färg och lägg ett högre kort om du kan."],
     ja: ["取れるトリック数を宣言するか、パスします。", "いちばん高く宣言した人が切り札を決めて、先に出します。", "マークを合わせ、できれば高いカードを出します。"],
+    ko: ["딸 트릭 수를 비딩하거나 넘기세요.", "가장 높게 비딩한 사람이 으뜸패를 정하고 먼저 내요.", "같은 무늬를 내고, 되도록 더 높은 카드를 내요."],
   },
   farkle: {
     en: ["Roll, then tap scoring dice: 1s, 5s, three of a kind.", "Roll the rest for more, or Bank your points.", "No scoring dice? That's a Farkle: you lose the turn."],
@@ -1053,6 +1132,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Gooi en tik op de dobbelstenen die punten opleveren: enen, vijven, drie gelijke.", "Gooi de rest voor meer punten, of bank je punten.", "Geen punten gegooid? Dan is het Farkle: je beurt is voorbij."],
     sv: ["Slå och tryck sedan på poängtärningarna: ettor, femmor, tretal.", "Slå resten för mer poäng, eller Spara dina poäng.", "Inga poängtärningar? Då är det en Farkle: du förlorar turen."],
     ja: ["サイコロを振って、得点になる目（1、5、スリーカード）をタップします。", "残りを振ってさらに稼ぐか、「確定」で得点を貯めます。", "得点になる目がなければファークル。そのターンは無効です。"],
+    ko: ["굴린 뒤 점수 주사위를 누르세요: 1, 5, 같은 숫자 셋.", "남은 주사위를 더 굴리거나 점수를 저장하세요.", "점수 주사위가 없으면 파클! 그 차례가 날아가요."],
   },
   shutthebox: {
     en: ["Roll the dice, then tap open tiles that add up to the roll.", "When nothing adds up, the open tiles are your score.", "Lowest score wins. Shut every tile to win at once."],
@@ -1066,6 +1146,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Gooi de dobbelstenen en tik op open tegels die samen de worp vormen.", "Past er niets meer, dan tellen de open tegels als je score.", "De laagste score wint. Sluit je alle tegels, dan win je meteen."],
     sv: ["Slå tärningarna och tryck sedan på öppna brickor som tillsammans blir summan.", "När inget går ihop är de öppna brickorna din poäng.", "Lägst poäng vinner. Stänger du alla brickor vinner du direkt."],
     ja: ["サイコロを振り、出目の合計になるように開いているタイルをタップします。", "合計できなくなったら、残ったタイルの数字がスコアです。", "スコアが低いほうが勝ち。ぜんぶ閉じればその場で勝利です。"],
+    ko: ["주사위를 굴리고 합이 맞는 열린 타일을 누르세요.", "맞출 수 없으면 남은 타일이 내 점수예요.", "점수가 가장 낮으면 이겨요. 타일을 다 닫으면 바로 승리!"],
   },
   morris: {
     en: ["Place your 9 pieces on the points, then slide them along the lines.", "Three in a row is a mill: tap one of the other side's pieces to take it.", "Win by leaving the other side with two pieces or no move."],
@@ -1079,6 +1160,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Plaats je 9 stukken op de punten en schuif ze daarna langs de lijnen.", "Drie op een rij is een molen: tik op een stuk van de tegenstander om het weg te nemen.", "Je wint als de tegenstander nog maar twee stukken heeft of niet meer kan zetten."],
     sv: ["Placera dina 9 pjäser på punkterna och flytta dem sedan längs linjerna.", "Tre i rad är en kvarn: tryck på en av motståndarens pjäser för att ta den.", "Vinn genom att lämna motståndaren med två pjäser eller utan möjliga drag."],
     ja: ["9個の駒を点に置き、そのあと線に沿って動かします。", "3つ並べるとミル。相手の駒を1つタップして取ります。", "相手の駒を2個にするか、動けなくすれば勝ちです。"],
+    ko: ["말 9개를 점 위에 놓은 뒤 선을 따라 미세요.", "셋을 한 줄로 만들면 밀이에요. 상대 말 하나를 눌러 가져와요.", "상대 말을 둘만 남기거나 못 움직이게 하면 이겨요."],
   },  truco: {
     en: ["Win two of three tricks: the 1 of swords beats every card, then the 1 of clubs and the 7s of swords and coins.", "Call Envido in the first trick for points on your two best cards of a suit.", "Call Truco to make the hand worth more. They say Quiero, No quiero or raise."],
     es: ["Gana dos de tres bazas: el ancho de espadas gana a todo, luego el de bastos y los sietes de espadas y de oros.", "Canta envido en la primera baza por tus dos mejores cartas de un palo.", "Canta truco para que la mano valga más. Responden quiero, no quiero o suben."],
@@ -1091,6 +1173,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Win twee van de drie slagen: de 1 van zwaarden verslaat elke kaart, daarna de 1 van knotsen en de 7 van zwaarden en van munten.", "Roep Envido in de eerste slag voor punten op je twee beste kaarten van één kleur.", "Roep Truco om de hand meer waard te maken. De ander zegt Quiero, No quiero of verhoogt."],
     sv: ["Vinn två av tre stick: 1:an i svärd slår alla kort, sedan 1:an i klubbor och sjuorna i svärd och mynt.", "Ropa Envido i första sticket för poäng på dina två bästa kort i en färg.", "Ropa Truco för att göra given mer värd. Motståndaren svarar Quiero, No quiero eller höjer."],
     ja: ["3回のトリックのうち2回取れば勝ちです。最強は剣の1、次に棍棒の1、そして剣とコインの7です。", "最初のトリックでエンビドを宣言すると、同じマークの強い2枚の合計点で勝負できます。", "トゥルーコを宣言するとその手の価値が上がります。相手は「キエロ」「ノ・キエロ」か、レイズで返します。"],
+    ko: ["트릭 셋 중 둘을 이기세요. 검 1이 가장 세고, 그다음 곤봉 1, 검 7과 동전 7이에요.", "첫 트릭에서 엔비도를 부르면 같은 무늬 두 장으로 점수를 겨뤄요.", "트루코를 부르면 판의 점수가 올라가요. 상대는 키에로, 노 키에로, 또는 더 올리기로 답해요."],
   },
 
   yatzy: {
@@ -1105,6 +1188,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Gooi vijf dobbelstenen, maximaal drie keer per beurt.", "Tik op dobbelstenen om ze te bewaren tussen de worpen.", "Tik op een vakje op je blad om de worp te scoren."],
     sv: ["Slå fem tärningar upp till tre gånger per tur.", "Tryck på tärningar för att spara dem mellan kasten.", "Tryck på en ruta i protokollet för att föra in poängen."],
     ja: ["1ターンにサイコロを最大3回まで振れます。", "振り直す前に、残したいサイコロをタップ。", "得点表のマスをタップして、出目の得点を記録します。"],
+    ko: ["한 차례에 주사위 다섯 개를 세 번까지 굴려요.", "주사위를 누르면 다음 굴림에서 남겨 둬요.", "점수표의 칸을 눌러 점수를 적으세요."],
   },
   okey: {
     en: ["Take a tile, then throw one into your corner.", "Make runs and groups of three or more tiles.", "When 14 tiles make sets, tap Finish."],
@@ -1118,6 +1202,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Pak een steen en leg er daarna een af in je hoek.", "Maak reeksen en groepen van drie of meer stenen.", "Vormen je 14 stenen sets? Tik op Klaar."],
     sv: ["Dra en bricka och släng sedan en i din hög.", "Bilda följder och grupper med tre eller fler brickor.", "När alla 14 brickor ingår i set trycker du på Klar."],
     ja: ["牌を1枚引いて、1枚を自分の捨て場に捨てます。", "3枚以上の連番やグループを作りましょう。", "14枚がそろったら「あがり」をタップ。"],
+    ko: ["타일을 하나 가져오고 하나를 내 구석에 버리세요.", "타일 세 개 이상으로 연속이나 같은 숫자 묶음을 만드세요.", "14개가 모두 세트가 되면 끝내기를 누르세요."],
   },
   golf: {
     en: ["Play a free card one higher or lower than the pile.", "Suits don't matter. Tap the stock when stuck.", "Clear the columns: fewer cards left, lower score."],
@@ -1131,6 +1216,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Speel een vrije kaart die één hoger of lager is dan de stapel.", "Kleur maakt niet uit. Tik op de voorraad als je vastzit.", "Ruim de kolommen op: hoe minder kaarten over, hoe lager je score."],
     sv: ["Spela ett fritt kort som är ett steg högre eller lägre än högen.", "Färg spelar ingen roll. Tryck på leken när du kört fast.", "Rensa kolumnerna: färre kort kvar ger lägre poäng."],
     ja: ["場札より1つ大きいか小さい、出せるカードを出します。", "マークは関係なし。出せないときは山札をタップ。", "列をすべて消そう。残りが少ないほどスコアが低くなります。"],
+    ko: ["더미보다 하나 높거나 낮은 자유 카드를 내세요.", "무늬는 상관없어요. 막히면 덱을 누르세요.", "열을 비우세요. 남은 카드가 적을수록 점수가 낮아요."],
   },
   tripeaks: {
     en: ["Play a free card one higher or lower than the pile.", "Long runs score big. Tap the stock when stuck.", "Clear all three peaks to win."],
@@ -1144,6 +1230,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Speel een vrije kaart die één hoger of lager is dan de stapel.", "Lange reeksen leveren veel op. Tik op de voorraad als je vastzit.", "Ruim alle drie de pieken op om te winnen."],
     sv: ["Spela ett fritt kort som är ett steg högre eller lägre än högen.", "Långa serier ger mycket poäng. Tryck på leken när du kört fast.", "Rensa alla tre topparna för att vinna."],
     ja: ["場札より1つ大きいか小さい、出せるカードを出します。", "長く続けると高得点。出せないときは山札をタップ。", "3つの山をすべて消せばクリアです。"],
+    ko: ["더미보다 하나 높거나 낮은 자유 카드를 내세요.", "길게 이으면 점수가 커요. 막히면 덱을 누르세요.", "세 봉우리를 모두 비우면 이겨요."],
   },
   backgammon: {
     en: ["Tap a checker, then a glowing point, or drag it.", "Hit a lone checker to send it to the bar.", "Bring all yours home, then bear them off first."],
@@ -1157,6 +1244,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik op een schijf en dan op een oplichtende punt, of sleep hem.", "Sla een losse schijf om hem naar de bar te sturen.", "Breng al je schijven thuis en haal ze als eerste van het bord."],
     sv: ["Tryck på en bricka och sedan på en lysande triangel, eller dra den.", "Slå ut en ensam bricka för att skicka den till mitten.", "Ta hem alla dina brickor och bär sedan ut dem först."],
     ja: ["チェッカーをタップして光るポイントをタップ。ドラッグでも動かせます。", "1つだけのチェッカーにぶつけると、バーに送れます。", "全部を自陣に戻したら、先にベアリングオフした人の勝ちです。"],
+    ko: ["말을 누르고 빛나는 자리를 누르거나 끌어 옮기세요.", "혼자 있는 상대 말을 치면 바로 보내요.", "내 말을 모두 집으로 모은 뒤 먼저 다 빼내세요."],
   },
   dotsandboxes: {
     en: ["Draw a line between two dots next to each other.", "Close a box to claim it and draw again.", "Most boxes at the end wins."],
@@ -1170,6 +1258,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Trek een lijn tussen twee stippen die naast elkaar liggen.", "Sluit een hokje om het te claimen en trek nog een lijn.", "Wie aan het eind de meeste hokjes heeft, wint."],
     sv: ["Dra en linje mellan två prickar som ligger bredvid varandra.", "Stäng en ruta för att ta den och rita igen.", "Flest rutor i slutet vinner."],
     ja: ["となり合う2つの点を線で結びます。", "四角を完成させると自分のものになり、もう一度線を引けます。", "最後に四角が多い人の勝ちです。"],
+    ko: ["이웃한 두 점 사이에 선을 그으세요.", "상자를 닫으면 내 것이 되고 한 번 더 그어요.", "마지막에 상자가 가장 많으면 이겨요."],
   },
   burraco: {
     en: ["Draw a card, or take the discard pile if its top card fits a meld.", "Lay down 3+ cards of one rank or one suit in a row. Jokers and 2s are wild.", "Make a burraco of 7 cards for a big bonus, then go out."],
@@ -1183,6 +1272,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Pak een kaart, of neem de aflegstapel als de bovenste kaart bij een combinatie past.", "Leg 3 of meer kaarten van dezelfde waarde neer, of een reeks van één kleur. Jokers en tweeën zijn joker.", "Maak een burraco van 7 kaarten voor een flinke bonus en ga dan uit."],
     sv: ["Dra ett kort, eller ta högen med kasserade kort om det översta passar i en nedläggning.", "Lägg ner 3 eller fler kort i samma valör eller i följd i en färg. Jokrar och tvåor kan ersätta andra kort.", "Gör en burraco på 7 kort för en stor bonus och gå sedan ut."],
     ja: ["山札から1枚引くか、一番上のカードが組に合うなら捨て札の山を全部取ります。", "同じ数字3枚以上、または同じマークの連番3枚以上を出します。ジョーカーと2はワイルドです。", "7枚以上のブラッコを作ると大ボーナス。そのあと上がりましょう。"],
+    ko: ["카드를 한 장 뽑거나, 맨 위 카드가 맞으면 버린 더미를 통째로 가져오세요.", "같은 숫자나 같은 무늬 연속으로 3장 이상을 내려놓으세요. 조커와 2는 만능이에요.", "7장짜리 부라코를 만들면 보너스가 크고, 그다음 나가세요."],
   },
   scopa: {
     en: ["Play one card per turn. If a table card has the same value, you must take it; otherwise you take table cards that add up to your card.", "If nothing can be taken, your card stays on the table. Clear the whole table and you score a scopa (a sweep).", "Each deal scores: most cards, most coins, the 7 of coins, the best primiera and every scopa. First to 11 wins."],
@@ -1196,6 +1286,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Speel per beurt één kaart. Ligt er een tafelkaart met dezelfde waarde, dan moet je die nemen; anders neem je tafelkaarten die samen jouw kaart opleveren.", "Kun je niets nemen, dan blijft je kaart liggen. Ruim je de hele tafel leeg, dan scoor je een scopa (een schone tafel).", "Elke deal levert punten op voor: de meeste kaarten, de meeste munten, de 7 van munten, de beste primiera en elke scopa. Wie als eerste 11 punten heeft, wint."],
     sv: ["Spela ett kort per tur. Finns det ett bordskort med samma värde måste du ta det. Annars tar du bordskort som tillsammans blir ditt kort.", "Kan du inte ta något ligger ditt kort kvar på bordet. Rensar du hela bordet får du en scopa (ett svep).", "Varje giv ger poäng: flest kort, flest mynt, myntsjuan, bästa primiera och varje scopa. Först till 11 vinner."],
     ja: ["毎ターン1枚出します。同じ数のカードが場にあれば必ず取り、なければ合計が出したカードと同じになる場札を取ります。", "取れない場合、そのカードは場に置いたままです。場札をすべて取るとスコパ（総取り）で得点になります。", "ラウンドごとに、カード枚数が最多、コインが最多、コインの7、最高のプリミエラ、スコパの数が得点です。先に11点取った人の勝ちです。"],
+    ko: ["한 차례에 카드 한 장을 내요. 같은 값의 카드가 테이블에 있으면 꼭 가져가고, 없으면 합이 맞는 카드들을 가져가요.", "가져갈 게 없으면 카드는 테이블에 남아요. 테이블을 다 비우면 스코파(싹쓸이)예요.", "판마다 가장 많은 카드, 가장 많은 동전, 동전 7, 최고의 프리미에라, 스코파마다 점수를 얻어요. 11점 먼저면 승리."],
   },
   tressette: {
     en: ["Play one card per turn. The highest card of the suit led wins the trick: 3, 2, Ace, King, Knight, Knave, 7, 6, 5, 4. There are no trumps.", "With two players you may play any card while the deck lasts; after that, and always with four, you must follow suit. The winner draws first and leads.", "Ace = 1 point; 3, 2, King, Knight and Knave = ⅓ each; the last trick = 1 point. Fractions are dropped each deal; first to 21 (or 11) wins."],
@@ -1209,6 +1300,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Speel elke beurt één kaart. De hoogste kaart van de uitgespeelde kleur wint de slag: 3, 2, aas, koning, ruiter, boer, 7, 6, 5, 4. Er zijn geen troeven.", "Met twee spelers mag je elke kaart spelen zolang er nog kaarten op de stapel liggen. Daarna, en altijd met vier spelers, moet je kleur bekennen. De winnaar pakt eerst en komt uit.", "Aas = 1 punt; 3, 2, koning, ruiter en boer = ⅓ punt elk; de laatste slag = 1 punt. Breuken worden elke ronde naar beneden afgerond. Wie als eerste 21 (of 11) haalt, wint."],
     sv: ["Spela ett kort per tur. Högsta kortet i den utspelade färgen tar sticket: 3, 2, ess, kung, ryttare, knekt, 7, 6, 5, 4. Det finns ingen trumf.", "Med två spelare får du lägga vilket kort som helst så länge leken räcker. Därefter, och alltid med fyra spelare, måste du bekänna färg. Vinnaren drar först och spelar ut.", "Ess = 1 poäng; 3, 2, kung, ryttare och knekt = ⅓ vardera; sista sticket = 1 poäng. Bråkdelarna tas bort varje giv. Först till 21 (eller 11) vinner."],
     ja: ["毎ターン1枚出します。最初に出されたマークで一番強いカードがトリックを取ります。強い順は3、2、A、K、ナイト、J、7、6、5、4。切り札はありません。", "2人のときは山札がある間はどのカードでも出せます。それ以降と4人のときは、同じマークを出さなければなりません。勝者が先に引き、次のリードをします。", "A＝1点、3・2・K・ナイト・J＝各⅓点、最後のトリック＝1点。端数はラウンドごとに切り捨て、21点（または11点）先取で勝ちです。"],
+    ko: ["한 차례에 카드 한 장을 내요. 먼저 낸 무늬의 가장 높은 카드가 트릭을 가져가요: 3, 2, 에이스, 킹, 기사, 하인, 7, 6, 5, 4. 으뜸패는 없어요.", "2인일 때는 덱이 남아 있는 동안 아무 카드나 낼 수 있고, 그 뒤와 4인일 때는 같은 무늬를 내야 해요. 이긴 사람이 먼저 뽑고 먼저 내요.", "에이스 = 1점, 3·2·킹·기사·하인 = 각 ⅓점, 마지막 트릭 = 1점. 판마다 분수는 버리고, 21점(또는 11점)을 먼저 내면 이겨요."],
   },
   wordquad: {
     en: ["Find 4 hidden 5-letter words at once in 9 tries.", "Every guess goes on all four boards.", "Each board colours it for its own word: orange = right spot, teal = elsewhere."],
@@ -1222,6 +1314,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Vind in 9 pogingen 4 verborgen woorden van 5 letters tegelijk.", "Elke gok komt op alle vier de borden.", "Elk bord kleurt je gok voor zijn eigen woord: oranje = juiste plek, turquoise = ergens anders."],
     sv: ["Hitta 4 dolda ord med 5 bokstäver på en gång, på 9 försök.", "Varje gissning läggs på alla fyra brädena.", "Varje bräda färgar gissningen för sitt eget ord: orange = rätt plats, blågrön = fel plats."],
     ja: ["隠れた5文字の言葉4つを、9回で同時に当てよう。", "予想は4つのボードすべてに入ります。", "ボードごとに、その言葉に合わせて色がつきます。オレンジ＝位置も正解、青緑＝別の位置にある。"],
+    ko: ["숨은 단어 4개를 9번 안에 한꺼번에 찾으세요.", "추측 하나가 네 판 모두에 들어가요.", "판마다 자기 단어로 색을 칠해요: 주황 = 자리 맞음, 청록 = 다른 자리."],
   },
   flags: {
     en: ["Name the country each flag belongs to.", "Easy and Medium give 4 choices; on Hard you type the name.", "Get 8 of 10 right to clear a level. The Daily: guess a country from its outline."],
@@ -1235,6 +1328,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Noem het land bij elke vlag.", "Bij Makkelijk en Gemiddeld kies je uit 4 opties; bij Moeilijk typ je de naam.", "Heb er 8 van 10 goed om een level te halen. Bij de dagelijkse puzzel raad je een land aan de hand van de omtrek."],
     sv: ["Ange vilket land varje flagga tillhör.", "Lätt och Medel ger 4 alternativ. På Svår skriver du namnet.", "Svara rätt på 8 av 10 för att klara en nivå. Dagens pussel: gissa ett land utifrån dess kontur."],
     ja: ["国旗を見て、どこの国かを当てよう。", "かんたん・ふつうは4択、むずかしいは国名を入力します。", "10問中8問正解でレベルクリア。デイリーは輪郭から国を当てます。"],
+    ko: ["국기가 어느 나라 것인지 맞히세요.", "쉬움과 보통은 보기 4개, 어려움은 이름을 입력해요.", "10개 중 8개를 맞히면 레벨 통과. 데일리: 나라 모양을 보고 맞혀요."],
   },
   mapquiz: {
     en: ["A country's name appears: tap it on the map.", "3 taps per country. Pinch or use + and − to zoom.", "Find 8 of 10 to clear a level. Hard: name the lit-up country."],
@@ -1248,6 +1342,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Er verschijnt een landnaam: tik het aan op de kaart.", "3 pogingen per land. Knijp of gebruik + en − om te zoomen.", "Vind er 8 van 10 om een level te halen. Moeilijk: noem het oplichtende land."],
     sv: ["Ett lands namn visas: tryck på det på kartan.", "3 tryck per land. Nyp eller använd + och − för att zooma.", "Hitta 8 av 10 för att klara en nivå. Svår: namnge det upplysta landet."],
     ja: ["国名が出るので、地図上でタップしよう。", "1か国につき3回までタップできます。ピンチか＋と−で拡大。", "10問中8問正解でクリア。むずかしい：光っている国の名前を答えます。"],
+    ko: ["나라 이름이 나오면 지도에서 누르세요.", "나라마다 세 번 누를 수 있어요. 두 손가락이나 +, −로 확대하세요.", "10개 중 8개를 찾으면 레벨 통과. 어려움: 빛나는 나라 이름을 맞혀요."],
   },
   "mapquiz-europe": {
     en: ["Tap the country of Europe whose name appears.", "3 taps each. Zoom in for Monaco or San Marino.", "Find 8 of 10 to clear a level."],
@@ -1261,6 +1356,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik het Europese land aan waarvan de naam verschijnt.", "3 pogingen per land. Zoom in voor Monaco of San Marino.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det europeiska land vars namn visas.", "3 tryck var. Zooma in för Monaco eller San Marino.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["表示されたヨーロッパの国をタップしよう。", "各3回まで。モナコやサンマリノは拡大して探そう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 유럽 나라를 누르세요.", "나라마다 세 번. 모나코나 산마리노는 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-africa": {
     en: ["Tap the country of Africa whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -1274,6 +1370,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik het Afrikaanse land aan waarvan de naam verschijnt.", "3 pogingen per land. Zoom in voor de kleine landen.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det afrikanska land vars namn visas.", "3 tryck var. Zooma in för de små länderna.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["表示されたアフリカの国をタップしよう。", "各3回まで。小さい国は拡大して探そう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 아프리카 나라를 누르세요.", "나라마다 세 번. 작은 나라는 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-asia": {
     en: ["Tap the country of Asia whose name appears.", "3 taps each. Zoom in for Singapore or Bahrain.", "Find 8 of 10 to clear a level."],
@@ -1287,6 +1384,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik het Aziatische land aan waarvan de naam verschijnt.", "3 pogingen per land. Zoom in voor Singapore of Bahrein.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det asiatiska land vars namn visas.", "3 tryck var. Zooma in för Singapore eller Bahrain.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["表示されたアジアの国をタップしよう。", "各3回まで。シンガポールやバーレーンは拡大して探そう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 아시아 나라를 누르세요.", "나라마다 세 번. 싱가포르나 바레인은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-middle-east": {
     en: ["Tap the Middle East country whose name appears.", "3 taps each. Zoom in for Bahrain.", "Find 8 of 10 to clear a level."],
@@ -1300,6 +1398,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik het land in het Midden-Oosten aan waarvan de naam verschijnt.", "3 pogingen per land. Zoom in voor Bahrein.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det land i Mellanöstern vars namn visas.", "3 tryck var. Zooma in för Bahrain.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["表示された中東の国をタップしよう。", "各3回まで。バーレーンは拡大して探そう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 중동 나라를 누르세요.", "나라마다 세 번. 바레인은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-north-america": {
     en: ["Tap the North American country whose name appears.", "3 taps each. Zoom in for the islands.", "Find 8 of 10 to clear a level."],
@@ -1313,6 +1412,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik het Noord-Amerikaanse land aan waarvan de naam verschijnt.", "3 pogingen per land. Zoom in voor de eilanden.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det nordamerikanska land vars namn visas.", "3 tryck var. Zooma in för öarna.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["表示された北アメリカの国をタップしよう。", "各3回まで。島々は拡大して探そう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 북아메리카 나라를 누르세요.", "나라마다 세 번. 섬나라는 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-central-america": {
     en: ["Tap the country or island whose name appears.", "3 taps each. Zoom in for the small islands.", "Find 8 of 10 to clear a level."],
@@ -1326,6 +1426,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik het land of eiland aan waarvan de naam verschijnt.", "3 pogingen per keer. Zoom in voor de kleine eilanden.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det land eller den ö vars namn visas.", "3 tryck var. Zooma in för de små öarna.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["表示された国や島をタップしよう。", "各3回まで。小さな島は拡大して探そう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 나라나 섬을 누르세요.", "나라마다 세 번. 작은 섬은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-south-america": {
     en: ["Tap the South American country whose name appears.", "3 taps each. Pinch or use + and − to zoom.", "Find 8 of 10 to clear a level."],
@@ -1339,6 +1440,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik het Zuid-Amerikaanse land aan waarvan de naam verschijnt.", "3 pogingen per land. Knijp of gebruik + en − om te zoomen.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det sydamerikanska land vars namn visas.", "3 tryck var. Nyp eller använd + och − för att zooma.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["表示された南アメリカの国をタップしよう。", "各3回まで。ピンチか＋と−で拡大。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 남아메리카 나라를 누르세요.", "나라마다 세 번. 두 손가락이나 +, −로 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-oceania": {
     en: ["Tap the country whose name appears.", "Most are islands: tap their circles.", "Find 8 of 10 to clear a level."],
@@ -1352,6 +1454,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik het land aan waarvan de naam verschijnt.", "De meeste landen zijn eilanden: tik op hun cirkels.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det land vars namn visas.", "De flesta är öar: tryck på deras cirklar.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["表示された国をタップしよう。", "ほとんどが島です。丸をタップしてね。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 나라를 누르세요.", "대부분 섬이라 동그라미를 누르면 돼요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-us-states": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -1365,6 +1468,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine staten.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["名前が出た場所をタップしよう。", "各3回まで。小さなところは拡大しよう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 곳을 누르세요.", "하나마다 세 번. 작은 곳은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-es-provinces": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -1378,6 +1482,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine provincies.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["名前が出た場所をタップしよう。", "各3回まで。小さなところは拡大しよう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 곳을 누르세요.", "하나마다 세 번. 작은 곳은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-tr-provinces": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -1391,6 +1496,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine provincies.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["名前が出た場所をタップしよう。", "各3回まで。小さなところは拡大しよう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 곳을 누르세요.", "하나마다 세 번. 작은 곳은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-br-states": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -1404,6 +1510,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine staten.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["名前が出た場所をタップしよう。", "各3回まで。小さなところは拡大しよう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 곳을 누르세요.", "하나마다 세 번. 작은 곳은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-fr-departments": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -1417,6 +1524,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine departementen.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["名前が出た場所をタップしよう。", "各3回まで。小さなところは拡大しよう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 곳을 누르세요.", "하나마다 세 번. 작은 곳은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-de-states": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -1430,6 +1538,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine deelstaten.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["名前が出た場所をタップしよう。", "各3回まで。小さなところは拡大しよう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 곳을 누르세요.", "하나마다 세 번. 작은 곳은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-it-regions": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -1443,6 +1552,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine regio’s.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["名前が出た場所をタップしよう。", "各3回まで。小さなところは拡大しよう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 곳을 누르세요.", "하나마다 세 번. 작은 곳은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "mapquiz-pl-voivodeships": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -1456,6 +1566,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine woiwodschappen.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["名前が出た場所をタップしよう。", "各3回まで。小さなところは拡大しよう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 곳을 누르세요.", "하나마다 세 번. 작은 곳은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },  "mapquiz-nl-provinces": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
     es: ["Toca el que aparece por su nombre.", "3 toques cada uno. Haz zoom para los pequeños.", "Acierta 8 de 10 para superar el nivel."],
@@ -1468,6 +1579,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine provincies.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["名前が出た場所をタップしよう。", "各3回まで。小さなところは拡大しよう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 곳을 누르세요.", "하나마다 세 번. 작은 곳은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },  "mapquiz-se-counties": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
     es: ["Toca el que aparece por su nombre.", "3 toques cada uno. Haz zoom para los pequeños.", "Acierta 8 de 10 para superar el nivel."],
@@ -1480,6 +1592,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine provincies.", "Vind er 8 van 10 om een level te halen."],
     sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
     ja: ["名前が出た場所をタップしよう。", "各3回まで。小さなところは拡大しよう。", "10問中8問正解でレベルクリア。"],
+    ko: ["이름이 나온 곳을 누르세요.", "하나마다 세 번. 작은 곳은 확대하세요.", "10개 중 8개를 찾으면 레벨 통과예요."],
   },
   "flags-capitals": {
     en: ["A country appears: name its capital.", "Easy and Medium give 4 choices; on Hard you type it.", "Get 8 of 10 right to clear a level."],
@@ -1493,6 +1606,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Er verschijnt een land: noem de hoofdstad.", "Bij Makkelijk en Gemiddeld kies je uit 4 opties; bij Moeilijk typ je de naam.", "Heb er 8 van 10 goed om een level te halen."],
     sv: ["Ett land visas: ange dess huvudstad.", "Lätt och Medel ger 4 alternativ. På Svår skriver du svaret.", "Svara rätt på 8 av 10 för att klara en nivå."],
     ja: ["国名が出るので、首都を答えよう。", "かんたん・ふつうは4択、むずかしいは入力します。", "10問中8問正解でレベルクリア。"],
+    ko: ["나라가 나오면 수도를 맞히세요.", "쉬움과 보통은 보기 4개, 어려움은 직접 입력해요.", "10개 중 8개를 맞히면 레벨 통과예요."],
   },
   "flags-capitals-europe": {
     en: ["A country appears: name its capital.", "Easy and Medium give 4 choices; on Hard you type it.", "Get 8 of 10 right to clear a level."],
@@ -1506,6 +1620,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Er verschijnt een land: noem de hoofdstad.", "Bij Makkelijk en Gemiddeld kies je uit 4 opties; bij Moeilijk typ je de naam.", "Heb er 8 van 10 goed om een level te halen."],
     sv: ["Ett land visas: ange dess huvudstad.", "Lätt och Medel ger 4 alternativ. På Svår skriver du svaret.", "Svara rätt på 8 av 10 för att klara en nivå."],
     ja: ["国名が出るので、首都を答えよう。", "かんたん・ふつうは4択、むずかしいは入力します。", "10問中8問正解でレベルクリア。"],
+    ko: ["나라가 나오면 수도를 맞히세요.", "쉬움과 보통은 보기 4개, 어려움은 직접 입력해요.", "10개 중 8개를 맞히면 레벨 통과예요."],
   },
   briscola: {
     en: ["Play one card per turn. The highest card of the led suit wins, unless someone plays a trump (the suit of the turned-up card).", "The winner takes both cards and draws first. Aces (11) and Threes (10) are the big prizes, then King 4, Knight 3, Knave 2.", "You need 61 of the 120 points to win. Tap a card to play it."],
@@ -1519,6 +1634,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Speel elke beurt één kaart. De hoogste kaart van de uitgespeelde kleur wint, tenzij iemand troef speelt (de kleur van de opengedraaide kaart).", "De winnaar pakt beide kaarten en trekt als eerste. Azen (11) en drieën (10) zijn de grote prijzen, daarna koning 4, ruiter 3 en boer 2.", "Je hebt 61 van de 120 punten nodig om te winnen. Tik op een kaart om die te spelen."],
     sv: ["Spela ett kort per tur. Högsta kortet i den utspelade färgen vinner, om inte någon spelar trumf (färgen på det uppvända kortet).", "Vinnaren tar båda korten och drar först. Ess (11) och treor (10) är de stora vinsterna, sedan kung 4, ryttare 3 och knekt 2.", "Du behöver 61 av 120 poäng för att vinna. Tryck på ett kort för att spela det."],
     ja: ["毎ターン1枚出します。最初に出されたマークで一番強いカードが勝ちますが、切り札（めくられたカードのマーク）が出ればそちらが勝ちます。", "勝者は2枚とも取り、先に山札を引きます。A（11点）と3（10点）が高得点で、次にK 4点、ナイト 3点、J 2点です。", "120点中61点を取れば勝ち。カードをタップして出します。"],
+    ko: ["한 차례에 카드 한 장을 내요. 먼저 낸 무늬의 가장 높은 카드가 이기지만, 으뜸패(뒤집힌 카드의 무늬)를 내면 그게 이겨요.", "이긴 사람이 두 장을 가져가고 먼저 뽑아요. 에이스(11)와 3(10)이 큰 점수이고, 킹 4, 기사 3, 하인 2예요.", "120점 중 61점을 내야 이겨요. 카드를 눌러 내세요."],
   },
   machiavelli: {
     en: ["Play at least one card from your hand each turn. You can take the whole table apart and rebuild it.", "Every meld must be valid when you finish: 3+ cards of one rank in different suits, or one suit in a row. Jokers are wild.", "Can't play? Draw a card. First to empty their hand wins."],
@@ -1532,6 +1648,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Speel elke beurt minstens één kaart uit je hand. Je mag de hele tafel uit elkaar halen en opnieuw opbouwen.", "Elke combinatie moet kloppen als je klaar bent: 3 of meer kaarten van dezelfde waarde in verschillende kleuren, of één kleur op volgorde. Jokers zijn wild.", "Kun je niet spelen? Pak een kaart. Wie als eerste geen kaarten meer heeft, wint."],
     sv: ["Spela minst ett kort från handen varje tur. Du får plocka isär hela bordet och bygga upp det igen.", "Alla kombinationer måste vara giltiga när du är klar: 3 eller fler kort med samma valör i olika färger, eller en färg i följd. Jokrar kan vara vad som helst.", "Kan du inte spela? Dra ett kort. Den som först blir av med alla kort vinner."],
     ja: ["毎ターン、手札から1枚以上出します。場のカードをすべてバラして組み直すこともできます。", "終わるときにはすべての組が成立している必要があります。マークの違う同じ数字3枚以上、または同じマークの連番です。ジョーカーはワイルドです。", "出せないときは1枚引きます。先に手札をなくした人の勝ちです。"],
+    ko: ["차례마다 손패에서 한 장 이상 내세요. 테이블의 조합을 다 풀어서 다시 짜도 돼요.", "차례가 끝날 때 모든 조합이 맞아야 해요: 무늬가 다른 같은 숫자 3장 이상, 또는 같은 무늬 연속. 조커는 만능이에요.", "낼 게 없으면 한 장 뽑아요. 손패를 먼저 비우면 이겨요."],
   },
   crazyeights: {
     en: ["Match the top card's suit or number. Can't? Tap the pile to draw.", "Wild cards change the suit; action cards make the next player draw or skip.", "Down to one card? Tap the last-card button first. Empty your hand to win."],
@@ -1545,6 +1662,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Speel dezelfde kleur of hetzelfde getal als de bovenste kaart. Lukt dat niet? Tik op de stapel om te pakken.", "Wilde kaarten veranderen de kleur. Actiekaarten laten de volgende speler pakken of overslaan.", "Nog één kaart over? Tik eerst op de knop voor de laatste kaart. Heb je geen kaarten meer, dan win je."],
     sv: ["Matcha översta kortets färg eller siffra. Kan du inte? Tryck på högen för att dra.", "Jokerkort byter färg. Actionkort gör att nästa spelare drar kort eller står över.", "Bara ett kort kvar? Tryck först på sista-kortet-knappen. Töm handen för att vinna."],
     ja: ["一番上のカードとマークか数字を合わせます。出せないときは山札をタップして引きます。", "ワイルドカードはマークを変え、アクションカードは次の人に引かせたりスキップさせたりします。", "残り1枚になったら、先にラスト1枚ボタンをタップ。手札をなくせば勝ちです。"],
+    ko: ["맨 위 카드와 무늬나 숫자를 맞추세요. 없으면 더미를 눌러 뽑아요.", "와일드 카드는 무늬를 바꾸고, 공격 카드는 다음 사람에게 카드를 먹이거나 건너뛰게 해요.", "한 장 남으면 원카드 버튼을 먼저 누르세요. 손패를 다 비우면 이겨요."],
   },
   scala40: {
     en: ["Draw a card, or take the top discard if you can use it right away.", "Open with 40 points in one lay-down: sets of one rank in different suits, or runs in one suit. Jokers are wild.", "Then add to any meld on the table, swap jokers, and discard to end your turn. Go out first."],
@@ -1558,6 +1676,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Pak een kaart, of neem de bovenste aflegkaart als je die meteen kunt gebruiken.", "Kom uit met 40 punten in één keer: sets van dezelfde waarde in verschillende kleuren, of reeksen in één kleur. Jokers zijn wild.", "Leg daarna kaarten aan bij combinaties op tafel, wissel jokers om en leg af om je beurt te beëindigen. Wie als eerste zijn kaarten kwijt is, wint."],
     sv: ["Dra ett kort, eller ta översta kastade kortet om du kan använda det direkt.", "Öppna med 40 poäng i en nedläggning: grupper med samma valör i olika färger, eller sviter i en färg. Jokrar kan vara vad som helst.", "Lägg sedan till på valfri kombination på bordet, byt ut jokrar och kasta ett kort för att avsluta din tur. Bli först att gå ut."],
     ja: ["山札から1枚引くか、すぐ使えるなら捨て札の一番上を取ります。", "最初に40点以上を一度に場に出します。同じ数字で違うスートの組、または同じスートの並びが使えます。ジョーカーは何にでもなります。", "そのあとは場のメルドにカードを足したり、ジョーカーを入れ替えたりして、1枚捨てて番を終えます。先に上がりましょう。"],
+    ko: ["카드를 한 장 뽑거나, 바로 쓸 수 있으면 버린 카드 맨 위를 가져오세요.", "한 번에 40점 이상을 내려놓아 등록하세요: 무늬가 다른 같은 숫자 묶음이나 같은 무늬 연속. 조커는 만능이에요.", "그다음 테이블의 조합에 붙이고 조커를 바꾸고, 한 장 버리면 차례가 끝나요. 먼저 나가세요."],
   },
   pinochle: {
     en: ["Bid what your team will score, or pass.", "The top bidder names trumps, then everyone shows meld.", "Follow suit and beat the winning card if you can."],
@@ -1571,6 +1690,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Bied wat jouw team gaat scoren, of pas.", "Het hoogste bod kiest troef, daarna laat iedereen zijn combinaties zien.", "Bekijk kleur te bekennen en sla de winnende kaart als je kunt."],
     sv: ["Buda vad ditt lag kommer att ta hem, eller passa.", "Den som budar högst väljer trumf, sedan visar alla sina kombinationer.", "Bekänn färg och slå det vinnande kortet om du kan."],
     ja: ["チームが取れそうな得点を宣言するか、パスします。", "一番高く宣言した人が切り札を決め、全員がメルドを見せます。", "同じスートを出し、できれば勝っているカードより強いカードを出します。"],
+    ko: ["우리 팀이 낼 점수를 비딩하거나 넘기세요.", "가장 높게 비딩한 사람이 으뜸패를 정하고, 모두 멜드를 보여 줘요.", "같은 무늬를 내고, 되도록 이기고 있는 카드보다 높게 내세요."],
   },
   cribbage: {
     en: ["Pick 2 cards for the crib, the dealer's extra hand.", "Lay cards in turn up to 31. Making 15 or 31 scores 2.", "Then count your hand. First to 121 wins."],
@@ -1584,6 +1704,7 @@ const QUICK: Record<string, Quick> = {
     nl: ["Kies 2 kaarten voor de crib, de extra hand van de gever.", "Leg om de beurt kaarten neer tot je 31 haalt. Met 15 of 31 scoor je 2 punten.", "Tel daarna je hand. Wie als eerste 121 haalt, wint."],
     sv: ["Välj 2 kort till kribben, givarens extrahand.", "Lägg kort i tur och ordning upp till 31. Att komma upp i 15 eller 31 ger 2 poäng.", "Räkna sedan din hand. Först till 121 vinner."],
     ja: ["クリブ用に2枚選びます。クリブは親の追加の手札です。", "順番にカードを出して、合計31までいきます。15か31にすると2点です。", "そのあと手札の得点を数えます。先に121点に届いた人の勝ちです。"],
+    ko: ["딜러의 덤 패인 크립에 넣을 카드 2장을 고르세요.", "차례로 카드를 내며 31까지 세요. 15나 31을 만들면 2점이에요.", "그다음 손패를 계산해요. 121점에 먼저 닿으면 이겨요."],
   },
 };
 

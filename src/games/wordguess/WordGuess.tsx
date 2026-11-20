@@ -68,6 +68,7 @@ const TITLE: Record<Locale, string> = {
   nl: "Woord raden",
   sv: "Gissa ordet",
   ja: "ことば当て",
+  ko: "단어 맞추기",
 };
 type Status = "playing" | "won" | "lost";
 /** Practice game in progress (one slot per language). */
@@ -114,6 +115,7 @@ const loadAnswers: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("./words/nl.answers.json"),
   sv: () => import("./words/sv.answers.json"),
   ja: () => import("./words/ja.answers.json"),
+  ko: () => import("./words/ko.answers.json"),
 };
 const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   en: () => import("./words/en.valid.json"),
@@ -127,6 +129,7 @@ const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("./words/nl.valid.json"),
   sv: () => import("./words/sv.valid.json"),
   ja: () => import("./words/ja.valid.json"),
+  ko: () => import("./words/ko.valid.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {

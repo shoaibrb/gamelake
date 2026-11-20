@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Korean word lists (built offline), like scripts/japanese/words.py:
   src/games/wordguess/words/ko.valid.json, ko.answers.json   Word Guess / Word Quad / Hangman (Medium): words of 5 jamo
-  src/games/wordladder/words/ko4.json, ko5.json, ko6.json    ladders of 4, 5, 6 jamo (change one jamo a step: 사랑 → 사람)
+  src/games/wordladder/words/ko3.json, ko4.json, ko5.json    ladders of 4, 5, 6 jamo (change one jamo a step: 사랑 → 사람);
+                                                             named by level like the other languages (Easy = ko3)
   src/games/wordhive/words/ko.json                           Word Hive: seven jamo, nouns of 2+ syllables (4+ jamo) made of them
 Words are stored as basic jamo (src/games/shared/hangul.ts toJamo; hangul.py here is the same split).
 Sources: wordfreq (Apache-2.0 code, CC BY-SA 4.0 data) for frequency, Kiwi (kiwipiepy) to keep common nouns (NNG) only,
@@ -100,7 +101,7 @@ def main():
         rng.shuffle(keep)
         data = {"words": accepted, "common": n_common, "answers": sorted(index[w] for w in answers_l),
                 "puzzles": [[index[s], index[t], d] for s, t, d in keep]}
-        path = os.path.join(WL, f"ko{L}.json")
+        path = os.path.join(WL, f"ko{L - 1}.json")
         json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print(f"ko{L}: {len(accepted)} words, {n_common} common, {len(keep)} puzzles {({p: len(by_par[p]) for p in pars})}")
 

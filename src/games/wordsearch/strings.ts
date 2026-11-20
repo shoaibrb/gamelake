@@ -280,6 +280,29 @@ const own: Record<Locale, Own> = {
       lost: ["別のでやってみよう。", "もう一回？"],
     },
   },
+  ko: {
+    won: "단어를 모두 찾았어요!",
+    help: "단어 위를 드래그해서 동그라미를 치거나, 첫 글자와 마지막 글자를 탭하세요. 어려움에서는 단어가 어느 방향으로든 놓일 수 있어요.",
+    dailyDone: "오늘의 단어 찾기를 끝냈어요. 자정에 새 퍼즐이 나와요.",
+    next: "다음 퍼즐",
+    words: "단어",
+    found: (n, of) => `${of}개 중 ${n}개 찾음`,
+    theme: "주제",
+    hintSay: "내가 가리키는 곳을 봐. 바로 거기서 단어가 시작해!",
+    shareText: (n, th, time, score, streak) => `GameLake 단어 찾기 데일리 #${n}: ${th}\n⏱ ${time} · ⭐ ${score}점 · 🔥 ${streak}일 연속\ngamelake.com/games/word-search/`,
+    race: {
+      intro: "두 사람 모두 같은 판, 같은 단어예요. 먼저 다 찾으면 이겨요!",
+      help: "단어 위를 드래그하거나 첫 글자와 마지막 글자를 탭하세요. 찾은 단어는 테이블이 확인하고, 모든 단어를 먼저 찾은 사람이 이겨요.",
+    },
+    hop: {
+      idle: ["갈대 사이에 단어가 숨어 있어. 찾아봐!", "어디 보자, 어디 숨었나…"],
+      think: ["긴 단어부터 찾아봐.", "흔하지 않은 글자를 먼저 찾아봐."],
+      nervous: ["음, 그건 아니야.", "아깝다!"],
+      happy: ["하나 찾았다!", "눈이 날카롭네!", "또 하나 잡았어!"],
+      win: ["단어를 다 찾았어! 연못 챔피언!", "독수리 눈이네! 아니, 거북이 눈인가."],
+      lost: ["다른 걸로 해 보자.", "한 번 더?"],
+    },
+  },
 };
 
 export const wsStrings: Record<Locale, WsStrings> = Object.fromEntries(
@@ -407,6 +430,17 @@ export const wsTeach: Record<Locale, (l: Lesson) => string> = {
       case "rare": return `${l.word}を探しましょう。最初の文字ではなく、いちばん数の少ない文字「${l.letter}」を探します。この文字は${n}あります。${each}「${l.letter}」のまわりを8方向すべて調べてみましょう。丸は${l.word}の始まり「${l.first}」の位置です。`;
       case "double": return `${l.word}を探しましょう。同じ文字が並ぶ「${l.letter}${l.letter}」に注目です。グリッドの中では目立ちます。見つけたら8方向を調べましょう。丸は最初の文字「${l.first}」の位置です。`;
       case "dir": return `まだ見つかりませんか？${l.word}は丸をつけた「${l.first}」から${fam}にのびています。その向きだけを、一文字ずつたどってみましょう！`;
+    }
+  },
+  ko: (l) => {
+    const n = l.count === 1 ? "딱 한 번" : `딱 ${l.count}번`;
+    const fam = { across: "가로(옆)", down: "위나 아래", diagonal: "대각선" }[l.family];
+    const each = l.count === 1 ? "그" : "각각의";
+    switch (l.kind) {
+      case "first": return `${l.word}을(를) 찾아봐. ${l.first}(으)로 시작하는데, ${l.first}은(는) 판에 ${n} 나와. ${each} ${l.first}을(를) 찾고 주변 8방향을 다 살펴봐. 시작하는 곳에 동그라미 쳐 뒀어!`;
+      case "rare": return `${l.word}을(를) 찾아봐. 첫 글자 말고 ${n} 나오는 가장 드문 글자 ${l.letter}을(를) 찾아. ${each} ${l.letter} 주변 8방향을 살펴봐. 동그라미는 ${l.word}이(가) 시작하는 ${l.first}에 쳐 뒀어.`;
+      case "double": return `${l.word}을(를) 찾아봐. 같은 글자가 두 번 이어진 ${l.letter}${l.letter}을(를) 찾아: 나란히 붙은 같은 글자는 판에서 눈에 잘 띄거든. 그다음 8방향을 다 살펴봐. 동그라미는 첫 글자 ${l.first}에 있어.`;
+      case "dir": return `아직 못 찾았어? ${l.word}은(는) 동그라미 친 ${l.first}에서 ${fam} 방향으로 이어져. 그쪽만 보고 한 글자씩 따라가 봐!`;
     }
   },
 };

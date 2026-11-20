@@ -128,6 +128,17 @@ export const crosswordTeach: Record<Locale, (l: Lesson) => string> = {
       case "short": return `まだ手がかりの文字がないので、短いところから始めましょう。${w}は${l.len}文字${l.crosses > 1 ? `で、ほかの${l.crosses}つのことばと交差しています` : "だけです"}。解けば、交差することばの手がかりになります。`;
     }
   },
+  ko: (l) => {
+    const w = `${l.entry.num}번 ${l.entry.dir === "across" ? "가로" : "세로"}`;
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `${w}은(는) 다 찼지만 틀린 글자가 있어요. 힌트를 다시 읽고 칸마다 교차하는 단어와 맞춰 보세요. 둘 다에 맞지 않는 칸이 틀린 곳이에요.`;
+      case "oneLeft": return `${w}에 한 칸만 남았어요: ${pat}. 힌트에 맞는 진짜 단어가 되는 글자를 떠올려 보세요.`;
+      case "pattern": return `${w}의 ${l.len}칸 중 ${l.have}칸은 교차하는 단어로 이미 채워졌어요. ${pat}에 맞고 힌트와도 맞는 ${l.len}글자 단어를 떠올려 보세요.`;
+      case "blank": return `${w}부터 시작하세요. 빈칸 채우기 힌트가 가장 쉬워요. 소리 내어 말하면 빠진 단어가 바로 떠오르곤 해요.`;
+      case "short": return `아직 실마리가 없으니 작게 시작하세요: ${w}은(는) ${l.len}글자뿐이고${l.crosses > 1 ? ` 다른 단어 ${l.crosses}개와 교차해요` : "예요"}. 풀면 교차하는 단어들의 글자도 생겨요.`;
+    }
+  },
 };
 
 /** "_A_E_" → "_ A _ E _", easier to count. */

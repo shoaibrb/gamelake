@@ -98,6 +98,7 @@ const TITLE: Record<Locale, string> = {
   nl: "Water Sort",
   sv: "Water Sort",
   ja: "ウォーターソートパズル",
+  ko: "워터 소트",
 };
 const solvedKey = (m: Mode) => `gl-watersort-solved-${m}`;
 const bestKey = (m: Mode, level: number) =>

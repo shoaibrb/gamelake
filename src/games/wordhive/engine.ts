@@ -2,6 +2,7 @@
 // the hive's letters and always the centre; letters may repeat. Lists in words/<locale>.json (scripts/wordhive-words.py).
 import type { Locale } from "@/lib/i18n";
 import { normalizeKey } from "../wordguess/engine";
+import { toJamo } from "../shared/hangul";
 
 export type HiveData = { words: string[]; puzzles: [string, number[]][] };
 export type Hive = { letters: string[]; centre: string; answers: string[]; total: number };
@@ -13,7 +14,8 @@ const SMALL: Record<string, string> = { ぁ: "あ", ぃ: "い", ぅ: "う", ぇ:
 export function norm(w: string, locale: Locale): string | null {
   // letter by letter: normalizeWord only takes 5-letter words (Word Guess), and the hive's words are any length
   let u = "";
-  for (const ch of w) {
+  // Korean hives are seven jamo: a typed syllable is split first (선택 → ㅅㅓㄴㅌㅐㄱ → ㅅㅓㄴㅌㅏㅣㄱ)
+  for (const ch of locale === "ko" ? toJamo(w) : w) {
     const k = normalizeKey(ch, locale);
     if (!k) return null;
     u += locale === "ja" ? (SMALL[k] ?? k) : k;

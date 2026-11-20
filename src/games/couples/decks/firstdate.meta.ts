@@ -3,8 +3,8 @@ import type { DeckMeta } from "../types";
 export const firstdate: DeckMeta = {
   id: "firstdate",
   kind: "talk",
-  name: { en: "First Date Questions", es: "Preguntas para una primera cita", pt: "Perguntas para o primeiro encontro", tr: "İlk Buluşma Soruları", fr: "Questions pour un premier rendez-vous", de: "Fragen fürs erste Date", it: "Domande per il primo appuntamento", pl: "Pytania na pierwszą randkę", nl: "Vragen voor een eerste date", sv: "Frågor till första dejten", ja: "初デートの質問" },
-  slug: { en: "first-date-questions", es: "preguntas-para-una-primera-cita", pt: "perguntas-para-o-primeiro-encontro", tr: "ilk-bulusma-sorulari", fr: "questions-premier-rendez-vous", de: "fragen-fuers-erste-date", it: "domande-per-il-primo-appuntamento", pl: "pytania-na-pierwsza-randke", nl: "eerste-date-vragen", sv: "forsta-dejten-fragor", ja: "hatsu-date-shitsumon" },
+  name: { en: "First Date Questions", es: "Preguntas para una primera cita", pt: "Perguntas para o primeiro encontro", tr: "İlk Buluşma Soruları", fr: "Questions pour un premier rendez-vous", de: "Fragen fürs erste Date", it: "Domande per il primo appuntamento", pl: "Pytania na pierwszą randkę", nl: "Vragen voor een eerste date", sv: "Frågor till första dejten", ja: "初デートの質問", ko: "첫 데이트 질문" },
+  slug: { en: "first-date-questions", es: "preguntas-para-una-primera-cita", pt: "perguntas-para-o-primeiro-encontro", tr: "ilk-bulusma-sorulari", fr: "questions-premier-rendez-vous", de: "fragen-fuers-erste-date", it: "domande-per-il-primo-appuntamento", pl: "pytania-na-pierwsza-randke", nl: "eerste-date-vragen", sv: "forsta-dejten-fragor", ja: "hatsu-date-shitsumon", ko: "first-date-questions" },
   blurb: {
     en: "Easy, fun and meaningful questions for getting to know someone new. Four packs, from icebreakers to something closer.",
     es: "Preguntas fáciles, divertidas y con sentido para conocer a alguien. Cuatro series, de romper el hielo a algo más cercano.",
@@ -17,6 +17,7 @@ export const firstdate: DeckMeta = {
     nl: "Makkelijke, leuke en betekenisvolle vragen om iemand nieuw te leren kennen. Vier sets, van ijsbrekers tot iets persoonlijkers.",
     sv: "Enkla, roliga och meningsfulla frågor för att lära känna någon ny. Fyra paket, från isbrytare till något lite närmare.",
     ja: "出会ったばかりの人を知るための、気軽で楽しくて意味のある質問集です。アイスブレイクから少し距離が縮まる質問まで、4つのパックがあります。",
+    ko: "새로운 사람을 알아가는 쉽고 재미있고 의미 있는 질문. 가벼운 아이스브레이커부터 조금 더 가까운 질문까지 네 묶음.",
   },
   quickstart: {
     en: ["Take turns reading a card out loud.", "Both of you answer, as much or as little as you like.", "Follow what's interesting: ask why."],
@@ -30,6 +31,7 @@ export const firstdate: DeckMeta = {
     nl: ["Lees om de beurt hardop een kaart voor.", "Jullie antwoorden allebei, zo kort of lang als je wilt.", "Volg wat interessant is: vraag door."],
     sv: ["Turas om att läsa upp ett kort.", "Svara båda två, så mycket eller lite du vill.", "Följ det som känns intressant: fråga varför."],
     ja: ["順番にカードを声に出して読みます。", "ふたりとも、話せる分だけ答えます。", "気になったら「どうして？」と聞いてみましょう。"],
+    ko: ["번갈아 카드를 소리 내어 읽으세요.", "둘 다 원하는 만큼 답하세요.", "흥미로운 이야기가 나오면 '왜?'라고 물어보세요."],
   },
   intro: {
     en: "Four packs of questions for a first date or any early get-to-know-you moment: light icebreakers, playful what-ifs, what matters to you, and a few sweet ones to end on. Pick a pack, read each card aloud and skip any you don't fancy.",
@@ -43,6 +45,7 @@ export const firstdate: DeckMeta = {
     nl: "Vier sets vragen voor een eerste date of elk ander moment waarop je elkaar leert kennen: luchtige ijsbrekers, speelse wat-als-vragen, wat jij belangrijk vindt en een paar lieve om mee af te sluiten. Kies een set, lees elke kaart hardop voor en sla over wat je niet leuk vindt.",
     sv: "Fyra paket med frågor till första dejten eller andra tidiga stunder när ni lär känna varandra: lätta isbrytare, lekfulla tänk-om-frågor, det som betyder något för dig och några söta att avsluta med. Välj ett paket, läs korten högt och hoppa över dem du inte gillar.",
     ja: "初デートや出会って間もないころにぴったりの質問が4パック。気軽なアイスブレイク、遊び心のある「もしも」、大切にしていること、最後を締める甘い質問がそろっています。パックを選んでカードを声に出して読み、答えたくない質問はスキップしてOKです。",
+    ko: "첫 데이트나 서로 알아가는 초반을 위한 네 묶음의 질문: 가벼운 아이스브레이커, 장난스러운 만약에, 중요하게 여기는 것, 마무리용 달콤한 질문. 묶음을 고르고 카드를 소리 내어 읽으세요. 내키지 않는 카드는 넘겨도 돼요.",
   },
   hint: {
     en: "Read it out loud, then each give your answer.",
@@ -56,27 +59,28 @@ export const firstdate: DeckMeta = {
     nl: "Lees hem hardop voor en geef dan allebei je antwoord.",
     sv: "Läs högt och svara sedan var och en.",
     ja: "声に出して読んで、それぞれ答えましょう。",
+    ko: "소리 내어 읽고 각자 답하세요.",
   },
   packs: [
     {
       id: "fd_easy",
-      name: { en: "Easy icebreakers", es: "Rompehielos fáciles", pt: "Quebra-gelos leves", tr: "Kolay buz kırıcılar", fr: "Brise-glaces faciles", de: "Leichte Eisbrecher", it: "Domande rompighiaccio", pl: "Przełamywanie lodów", nl: "Makkelijke ijsbrekers", sv: "Lätta isbrytare", ja: "かんたんアイスブレイク" },
-      eg: { en: "Work, weekends, food", es: "Trabajo, fines de semana, comida", pt: "Trabalho, fins de semana, comida", tr: "İş, hafta sonu, yemek", fr: "Travail, week-ends, cuisine", de: "Job, Wochenende, Essen", it: "Lavoro, weekend, cibo", pl: "Praca, weekendy, jedzenie", nl: "Werk, weekenden, eten", sv: "Jobb, helger, mat", ja: "仕事、休日、食べ物" },
+      name: { en: "Easy icebreakers", es: "Rompehielos fáciles", pt: "Quebra-gelos leves", tr: "Kolay buz kırıcılar", fr: "Brise-glaces faciles", de: "Leichte Eisbrecher", it: "Domande rompighiaccio", pl: "Przełamywanie lodów", nl: "Makkelijke ijsbrekers", sv: "Lätta isbrytare", ja: "かんたんアイスブレイク", ko: "쉬운 아이스브레이커" },
+      eg: { en: "Work, weekends, food", es: "Trabajo, fines de semana, comida", pt: "Trabalho, fins de semana, comida", tr: "İş, hafta sonu, yemek", fr: "Travail, week-ends, cuisine", de: "Job, Wochenende, Essen", it: "Lavoro, weekend, cibo", pl: "Praca, weekendy, jedzenie", nl: "Werk, weekenden, eten", sv: "Jobb, helger, mat", ja: "仕事、休日、食べ物", ko: "일, 주말, 음식" },
     },
     {
       id: "fd_fun",
-      name: { en: "Fun and what-ifs", es: "Diversión e hipótesis", pt: "Diversão e hipóteses", tr: "Eğlence ve hayaller", fr: "Fun et hypothèses", de: "Spaß und Was-wäre-wenn", it: "Giochi ed «e se...»", pl: "Zabawa i hipotezy", nl: "Leuk en wat-als", sv: "Roligt och tänk om", ja: "楽しい「もしも」" },
-      eg: { en: "Playful hypotheticals", es: "Hipótesis divertidas", pt: "Hipóteses divertidas", tr: "Eğlenceli senaryolar", fr: "Des « et si… ? » rigolos", de: "Spielerische Gedankenspiele", it: "Ipotesi giocose", pl: "Zabawne scenariusze", nl: "Speelse scenario's", sv: "Lekfulla tänk-om-frågor", ja: "遊び心のある「もしも」" },
+      name: { en: "Fun and what-ifs", es: "Diversión e hipótesis", pt: "Diversão e hipóteses", tr: "Eğlence ve hayaller", fr: "Fun et hypothèses", de: "Spaß und Was-wäre-wenn", it: "Giochi ed «e se...»", pl: "Zabawa i hipotezy", nl: "Leuk en wat-als", sv: "Roligt och tänk om", ja: "楽しい「もしも」", ko: "재미와 만약에" },
+      eg: { en: "Playful hypotheticals", es: "Hipótesis divertidas", pt: "Hipóteses divertidas", tr: "Eğlenceli senaryolar", fr: "Des « et si… ? » rigolos", de: "Spielerische Gedankenspiele", it: "Ipotesi giocose", pl: "Zabawne scenariusze", nl: "Speelse scenario's", sv: "Lekfulla tänk-om-frågor", ja: "遊び心のある「もしも」", ko: "장난스러운 가정" },
     },
     {
       id: "fd_values",
-      name: { en: "What matters", es: "Lo que importa", pt: "O que importa", tr: "Önemli olanlar", fr: "Ce qui compte", de: "Was zählt", it: "Ciò che conta", pl: "Co jest ważne", nl: "Wat telt", sv: "Det som betyder något", ja: "大切にしていること" },
-      eg: { en: "Goals, time, communication", es: "Metas, tiempo, comunicación", pt: "Metas, tempo, comunicação", tr: "Hedefler, zaman, iletişim", fr: "Projets, temps, communication", de: "Ziele, Zeit, Kommunikation", it: "Obiettivi, tempo, comunicazione", pl: "Cele, czas, komunikacja", nl: "Doelen, tijd, communicatie", sv: "Mål, tid, kommunikation", ja: "目標、時間、コミュニケーション" },
+      name: { en: "What matters", es: "Lo que importa", pt: "O que importa", tr: "Önemli olanlar", fr: "Ce qui compte", de: "Was zählt", it: "Ciò che conta", pl: "Co jest ważne", nl: "Wat telt", sv: "Det som betyder något", ja: "大切にしていること", ko: "중요한 것" },
+      eg: { en: "Goals, time, communication", es: "Metas, tiempo, comunicación", pt: "Metas, tempo, comunicação", tr: "Hedefler, zaman, iletişim", fr: "Projets, temps, communication", de: "Ziele, Zeit, Kommunikation", it: "Obiettivi, tempo, comunicazione", pl: "Cele, czas, komunikacja", nl: "Doelen, tijd, communicatie", sv: "Mål, tid, kommunikation", ja: "目標、時間、コミュニケーション", ko: "목표, 시간, 대화" },
     },
     {
       id: "fd_closer",
-      name: { en: "Getting closer", es: "Más cerca", pt: "Mais perto", tr: "Yakınlaşma", fr: "Se rapprocher", de: "Näherkommen", it: "Avvicinarsi", pl: "Bliżej siebie", nl: "Dichterbij komen", sv: "Komma närmare", ja: "もっと近づく" },
-      eg: { en: "Sweet and curious", es: "Tiernas y curiosas", pt: "Fofas e curiosas", tr: "Tatlı ve meraklı", fr: "Douces et curieuses", de: "Süß und neugierig", it: "Dolci e curiose", pl: "Słodko i z ciekawością", nl: "Lief en nieuwsgierig", sv: "Sött och nyfiket", ja: "甘くて気になる質問" },
+      name: { en: "Getting closer", es: "Más cerca", pt: "Mais perto", tr: "Yakınlaşma", fr: "Se rapprocher", de: "Näherkommen", it: "Avvicinarsi", pl: "Bliżej siebie", nl: "Dichterbij komen", sv: "Komma närmare", ja: "もっと近づく", ko: "가까워지기" },
+      eg: { en: "Sweet and curious", es: "Tiernas y curiosas", pt: "Fofas e curiosas", tr: "Tatlı ve meraklı", fr: "Douces et curieuses", de: "Süß und neugierig", it: "Dolci e curiose", pl: "Słodko i z ciekawością", nl: "Lief en nieuwsgierig", sv: "Sött och nyfiket", ja: "甘くて気になる質問", ko: "달콤하고 궁금한 것" },
     },
   ],
   rounds: [10, 20],

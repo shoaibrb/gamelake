@@ -42,12 +42,13 @@ export const guidesSegment: Record<Locale, string> = {
   nl: "uitleg",
   sv: "guider",
   ja: "guides",
+  ko: "guides",
 };
 
 /** A guide in one language. `source` is the English slug (equal to `slug` for English). */
 export type LocalizedArticle = Article & { locale: Locale; source: string };
 
-const registry: Record<Exclude<Locale, "en">, TranslatedArticle[]> = { es, pt, tr, fr, de, pl, it, nl, sv, ja };
+const registry: Record<Exclude<Locale, "en">, TranslatedArticle[]> = { es, pt, tr, fr, de, pl, it, nl, sv, ja, ko: [] };
 
 const englishOrder = new Map(articles.map((a, i) => [a.slug, i]));
 

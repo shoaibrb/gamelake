@@ -5,7 +5,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/content/legal/index.ts",
@@ -13,7 +14,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/bingo/strings.ts",
@@ -21,7 +23,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/chess/openings.ts",
@@ -29,7 +32,8 @@
   "shorthand": true,
   "nlId": "IT[en] ?? en",
   "svId": "IT[en] ?? en",
-  "itId": "IT[en] ?? en"
+  "itId": "IT[en] ?? en",
+  "koId": "IT[en] ?? en"
  },
  {
   "file": "src/games/chinesecheckers/strings.ts",
@@ -37,7 +41,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/couples/decks/compatibility.items.ts",
@@ -45,7 +50,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/couples/decks/knowme.items.ts",
@@ -53,7 +59,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/couples/matchStrings.ts",
@@ -61,7 +68,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/couples/strings.ts",
@@ -69,7 +77,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/coupleshow/questions.ts",
@@ -77,7 +86,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/coupleshow/strings.ts",
@@ -85,7 +95,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/crossword/clues.ts",
@@ -93,7 +104,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/dotsandboxes/strings.ts",
@@ -101,7 +113,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/drawtogether/strings.ts",
@@ -109,7 +122,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/duet/strings.ts",
@@ -117,7 +131,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/escaperoom/strings.ts",
@@ -125,7 +140,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/fortune/strings.ts",
@@ -133,7 +149,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/fruitmerge/strings.ts",
@@ -141,7 +158,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/heartstring/strings.ts",
@@ -149,7 +167,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/hopsketch/strings.ts",
@@ -157,7 +176,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/hopsketch/words.ts",
@@ -165,7 +185,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/jigsaw/strings.ts",
@@ -173,7 +194,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/klaverjassen/strings.ts",
@@ -181,7 +203,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/lovetester/strings.ts",
@@ -189,7 +212,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/mapquiz/strings.ts",
@@ -197,7 +221,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/mash/strings.ts",
@@ -205,7 +230,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/minddial/cards.ts",
@@ -213,7 +239,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/minddial/strings.ts",
@@ -221,7 +248,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/minesweeper/strings.ts",
@@ -229,7 +257,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/minigolf/lake/strings.ts",
@@ -237,7 +266,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/minigolf/strings.ts",
@@ -245,7 +275,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/plump/strings.ts",
@@ -253,7 +284,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/rivercrossing/strings.ts",
@@ -261,7 +293,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/seesaw/strings.ts",
@@ -269,7 +302,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/shared/chatStrings.ts",
@@ -277,7 +311,8 @@
   "shorthand": true,
   "nlId": "{\n    title: \"Chat\",\n    show: \"Mostra chat\",\n    hide: \"Nascondi chat\",\n    empty: \"Saluta i tuoi amici.\",\n    placeholder: \"Scrivi un messaggio…\",\n    send: \"Invia\",\n    rules: \"La chat è per chi ha 13 anni o più. Sii gentile; niente link né dati personali. I messaggi restano 30 giorni per sicurezza.\",\n    guest: \"Registrati per chattare con i tuoi amici a questo tavolo.\",\n    signUp: \"Registrati\",\n    otherAccount: \"Sei entrato con un altro account: la chat si apre al prossimo tavolo.\",\n    newbie: (n, need) => `La chat si apre dopo ${need} partite online (${n}/${need}).`,\n    mutedUntil: (w) => `Non puoi chattare fino a ${w}.`,\n    heldMute: \"Non puoi chattare finché un moderatore non ha visto le segnalazioni su di te.\",\n    banned: \"Non puoi chattare su GameLake.\",\n    why: \"Motivo:\",\n    autoFilter: \"messaggi fermati dal nostro filtro\",\n    autoReports: \"segnalazioni di altri giocatori\",\n    appeal: \"Fai ricorso\",\n    appealHint: \"Spiegaci perché è un errore (una volta, fino a 500 caratteri).\",\n    appealSend: \"Invia ricorso\",\n    appealSent: \"Ricorso inviato. Un moderatore lo leggerà.\",\n    appealDone: \"Hai già fatto ricorso.\",\n    appealFail: \"Invio non riuscito. Riprova più tardi.\",\n    notSentRude: \"Non inviato: sii gentile.\",\n    notSentSafety: \"Non inviato: niente link, contatti o dati personali.\",\n    slow: \"Rallenta un po'.\",\n    again: \"L'hai appena detto.\",\n    long: \"È troppo lungo.\",\n    reported: \"Grazie. Un moderatore controllerà.\",\n    dupe: \"L'hai già segnalato a questo tavolo.\",\n    limit: \"Troppe segnalazioni per ora. Riprova più tardi.\",\n    report: \"Segnala\",\n    reportWho: (n) => `Segnala ${n}`,\n    reasons: { rude: \"Maleducato o d'odio\", sexual: \"Sessuale\", personal: \"Chiede o condivide dati personali\", spam: \"Spam o pubblicità\", other: \"Altro\" },\n    reportSend: \"Invia segnalazione\",\n    hideThem: \"Nascondi i suoi messaggi\",\n    showThem: \"Mostra i suoi messaggi\",\n    hidden: \"Nascosto\",\n    cancel: \"Annulla\",\n    you: \"Tu\",\n  }",
   "svId": "{\n    title: \"Chat\",\n    show: \"Mostra chat\",\n    hide: \"Nascondi chat\",\n    empty: \"Saluta i tuoi amici.\",\n    placeholder: \"Scrivi un messaggio…\",\n    send: \"Invia\",\n    rules: \"La chat è per chi ha 13 anni o più. Sii gentile; niente link né dati personali. I messaggi restano 30 giorni per sicurezza.\",\n    guest: \"Registrati per chattare con i tuoi amici a questo tavolo.\",\n    signUp: \"Registrati\",\n    otherAccount: \"Sei entrato con un altro account: la chat si apre al prossimo tavolo.\",\n    newbie: (n, need) => `La chat si apre dopo ${need} partite online (${n}/${need}).`,\n    mutedUntil: (w) => `Non puoi chattare fino a ${w}.`,\n    heldMute: \"Non puoi chattare finché un moderatore non ha visto le segnalazioni su di te.\",\n    banned: \"Non puoi chattare su GameLake.\",\n    why: \"Motivo:\",\n    autoFilter: \"messaggi fermati dal nostro filtro\",\n    autoReports: \"segnalazioni di altri giocatori\",\n    appeal: \"Fai ricorso\",\n    appealHint: \"Spiegaci perché è un errore (una volta, fino a 500 caratteri).\",\n    appealSend: \"Invia ricorso\",\n    appealSent: \"Ricorso inviato. Un moderatore lo leggerà.\",\n    appealDone: \"Hai già fatto ricorso.\",\n    appealFail: \"Invio non riuscito. Riprova più tardi.\",\n    notSentRude: \"Non inviato: sii gentile.\",\n    notSentSafety: \"Non inviato: niente link, contatti o dati personali.\",\n    slow: \"Rallenta un po'.\",\n    again: \"L'hai appena detto.\",\n    long: \"È troppo lungo.\",\n    reported: \"Grazie. Un moderatore controllerà.\",\n    dupe: \"L'hai già segnalato a questo tavolo.\",\n    limit: \"Troppe segnalazioni per ora. Riprova più tardi.\",\n    report: \"Segnala\",\n    reportWho: (n) => `Segnala ${n}`,\n    reasons: { rude: \"Maleducato o d'odio\", sexual: \"Sessuale\", personal: \"Chiede o condivide dati personali\", spam: \"Spam o pubblicità\", other: \"Altro\" },\n    reportSend: \"Invia segnalazione\",\n    hideThem: \"Nascondi i suoi messaggi\",\n    showThem: \"Mostra i suoi messaggi\",\n    hidden: \"Nascosto\",\n    cancel: \"Annulla\",\n    you: \"Tu\",\n  }",
-  "itId": "{\n    title: \"Chat\",\n    show: \"Mostra chat\",\n    hide: \"Nascondi chat\",\n    empty: \"Saluta i tuoi amici.\",\n    placeholder: \"Scrivi un messaggio…\",\n    send: \"Invia\",\n    rules: \"La chat è per chi ha 13 anni o più. Sii gentile; niente link né dati personali. I messaggi restano 30 giorni per sicurezza.\",\n    guest: \"Registrati per chattare con i tuoi amici a questo tavolo.\",\n    signUp: \"Registrati\",\n    otherAccount: \"Sei entrato con un altro account: la chat si apre al prossimo tavolo.\",\n    newbie: (n, need) => `La chat si apre dopo ${need} partite online (${n}/${need}).`,\n    mutedUntil: (w) => `Non puoi chattare fino a ${w}.`,\n    heldMute: \"Non puoi chattare finché un moderatore non ha visto le segnalazioni su di te.\",\n    banned: \"Non puoi chattare su GameLake.\",\n    why: \"Motivo:\",\n    autoFilter: \"messaggi fermati dal nostro filtro\",\n    autoReports: \"segnalazioni di altri giocatori\",\n    appeal: \"Fai ricorso\",\n    appealHint: \"Spiegaci perché è un errore (una volta, fino a 500 caratteri).\",\n    appealSend: \"Invia ricorso\",\n    appealSent: \"Ricorso inviato. Un moderatore lo leggerà.\",\n    appealDone: \"Hai già fatto ricorso.\",\n    appealFail: \"Invio non riuscito. Riprova più tardi.\",\n    notSentRude: \"Non inviato: sii gentile.\",\n    notSentSafety: \"Non inviato: niente link, contatti o dati personali.\",\n    slow: \"Rallenta un po'.\",\n    again: \"L'hai appena detto.\",\n    long: \"È troppo lungo.\",\n    reported: \"Grazie. Un moderatore controllerà.\",\n    dupe: \"L'hai già segnalato a questo tavolo.\",\n    limit: \"Troppe segnalazioni per ora. Riprova più tardi.\",\n    report: \"Segnala\",\n    reportWho: (n) => `Segnala ${n}`,\n    reasons: { rude: \"Maleducato o d'odio\", sexual: \"Sessuale\", personal: \"Chiede o condivide dati personali\", spam: \"Spam o pubblicità\", other: \"Altro\" },\n    reportSend: \"Invia segnalazione\",\n    hideThem: \"Nascondi i suoi messaggi\",\n    showThem: \"Mostra i suoi messaggi\",\n    hidden: \"Nascosto\",\n    cancel: \"Annulla\",\n    you: \"Tu\",\n  }"
+  "itId": "{\n    title: \"Chat\",\n    show: \"Mostra chat\",\n    hide: \"Nascondi chat\",\n    empty: \"Saluta i tuoi amici.\",\n    placeholder: \"Scrivi un messaggio…\",\n    send: \"Invia\",\n    rules: \"La chat è per chi ha 13 anni o più. Sii gentile; niente link né dati personali. I messaggi restano 30 giorni per sicurezza.\",\n    guest: \"Registrati per chattare con i tuoi amici a questo tavolo.\",\n    signUp: \"Registrati\",\n    otherAccount: \"Sei entrato con un altro account: la chat si apre al prossimo tavolo.\",\n    newbie: (n, need) => `La chat si apre dopo ${need} partite online (${n}/${need}).`,\n    mutedUntil: (w) => `Non puoi chattare fino a ${w}.`,\n    heldMute: \"Non puoi chattare finché un moderatore non ha visto le segnalazioni su di te.\",\n    banned: \"Non puoi chattare su GameLake.\",\n    why: \"Motivo:\",\n    autoFilter: \"messaggi fermati dal nostro filtro\",\n    autoReports: \"segnalazioni di altri giocatori\",\n    appeal: \"Fai ricorso\",\n    appealHint: \"Spiegaci perché è un errore (una volta, fino a 500 caratteri).\",\n    appealSend: \"Invia ricorso\",\n    appealSent: \"Ricorso inviato. Un moderatore lo leggerà.\",\n    appealDone: \"Hai già fatto ricorso.\",\n    appealFail: \"Invio non riuscito. Riprova più tardi.\",\n    notSentRude: \"Non inviato: sii gentile.\",\n    notSentSafety: \"Non inviato: niente link, contatti o dati personali.\",\n    slow: \"Rallenta un po'.\",\n    again: \"L'hai appena detto.\",\n    long: \"È troppo lungo.\",\n    reported: \"Grazie. Un moderatore controllerà.\",\n    dupe: \"L'hai già segnalato a questo tavolo.\",\n    limit: \"Troppe segnalazioni per ora. Riprova più tardi.\",\n    report: \"Segnala\",\n    reportWho: (n) => `Segnala ${n}`,\n    reasons: { rude: \"Maleducato o d'odio\", sexual: \"Sessuale\", personal: \"Chiede o condivide dati personali\", spam: \"Spam o pubblicità\", other: \"Altro\" },\n    reportSend: \"Invia segnalazione\",\n    hideThem: \"Nascondi i suoi messaggi\",\n    showThem: \"Mostra i suoi messaggi\",\n    hidden: \"Nascosto\",\n    cancel: \"Annulla\",\n    you: \"Tu\",\n  }",
+  "koId": "{\n    title: \"Chat\",\n    show: \"Mostra chat\",\n    hide: \"Nascondi chat\",\n    empty: \"Saluta i tuoi amici.\",\n    placeholder: \"Scrivi un messaggio…\",\n    send: \"Invia\",\n    rules: \"La chat è per chi ha 13 anni o più. Sii gentile; niente link né dati personali. I messaggi restano 30 giorni per sicurezza.\",\n    guest: \"Registrati per chattare con i tuoi amici a questo tavolo.\",\n    signUp: \"Registrati\",\n    otherAccount: \"Sei entrato con un altro account: la chat si apre al prossimo tavolo.\",\n    newbie: (n, need) => `La chat si apre dopo ${need} partite online (${n}/${need}).`,\n    mutedUntil: (w) => `Non puoi chattare fino a ${w}.`,\n    heldMute: \"Non puoi chattare finché un moderatore non ha visto le segnalazioni su di te.\",\n    banned: \"Non puoi chattare su GameLake.\",\n    why: \"Motivo:\",\n    autoFilter: \"messaggi fermati dal nostro filtro\",\n    autoReports: \"segnalazioni di altri giocatori\",\n    appeal: \"Fai ricorso\",\n    appealHint: \"Spiegaci perché è un errore (una volta, fino a 500 caratteri).\",\n    appealSend: \"Invia ricorso\",\n    appealSent: \"Ricorso inviato. Un moderatore lo leggerà.\",\n    appealDone: \"Hai già fatto ricorso.\",\n    appealFail: \"Invio non riuscito. Riprova più tardi.\",\n    notSentRude: \"Non inviato: sii gentile.\",\n    notSentSafety: \"Non inviato: niente link, contatti o dati personali.\",\n    slow: \"Rallenta un po'.\",\n    again: \"L'hai appena detto.\",\n    long: \"È troppo lungo.\",\n    reported: \"Grazie. Un moderatore controllerà.\",\n    dupe: \"L'hai già segnalato a questo tavolo.\",\n    limit: \"Troppe segnalazioni per ora. Riprova più tardi.\",\n    report: \"Segnala\",\n    reportWho: (n) => `Segnala ${n}`,\n    reasons: { rude: \"Maleducato o d'odio\", sexual: \"Sessuale\", personal: \"Chiede o condivide dati personali\", spam: \"Spam o pubblicità\", other: \"Altro\" },\n    reportSend: \"Invia segnalazione\",\n    hideThem: \"Nascondi i suoi messaggi\",\n    showThem: \"Mostra i suoi messaggi\",\n    hidden: \"Nascosto\",\n    cancel: \"Annulla\",\n    you: \"Tu\",\n  }"
  },
  {
   "file": "src/games/starbattle/strings.ts",
@@ -285,7 +320,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/stickragdoll/strings.ts",
@@ -293,7 +329,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/tangram/strings.ts",
@@ -301,7 +338,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/thisorthat/strings.ts",
@@ -309,7 +347,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/toepen/strings.ts",
@@ -317,7 +356,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/truco/strings.ts",
@@ -325,7 +365,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/twotruths/strings.ts",
@@ -333,7 +374,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/watersort/strings.ts",
@@ -341,7 +383,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/wordhive/strings.ts",
@@ -349,7 +392,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/games/xmasquiz/strings.ts",
@@ -357,7 +401,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/lib/accountStrings.ts",
@@ -365,7 +410,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/lib/boardModes.ts",
@@ -373,7 +419,8 @@
   "shorthand": false,
   "nlId": "s",
   "svId": "s",
-  "itId": "s"
+  "itId": "s",
+  "koId": "s"
  },
  {
   "file": "src/lib/contributeStrings.ts",
@@ -381,7 +428,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/lib/developerStrings.ts",
@@ -389,7 +437,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/lib/i18n.ts",
@@ -397,7 +446,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/lib/meStrings.ts",
@@ -405,7 +455,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "src/lib/rewardsStrings.ts",
@@ -413,7 +464,8 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  },
  {
   "file": "tables/src/plugins/wordguess.ts",
@@ -421,7 +473,8 @@
   "shorthand": false,
   "nlId": "nlA",
   "svId": "svA",
-  "itId": "itA"
+  "itId": "itA",
+  "koId": "koA"
  },
  {
   "file": "tables/src/plugins/wordguess.ts",
@@ -429,7 +482,8 @@
   "shorthand": false,
   "nlId": "nlV",
   "svId": "svV",
-  "itId": "itV"
+  "itId": "itV",
+  "koId": "koV"
  },
  {
   "file": "tables/src/plugins/wordladder.ts",
@@ -437,6 +491,7 @@
   "shorthand": true,
   "nlId": "nl",
   "svId": "sv",
-  "itId": "it"
+  "itId": "it",
+  "koId": "ko"
  }
 ]

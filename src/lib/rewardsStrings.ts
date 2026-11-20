@@ -274,6 +274,37 @@ const it: RewardsStrings = {
   later: "Dopo",
 };
 
+const ko: RewardsStrings = {
+  title: "보상",
+  open: "모든 보상 보기",
+  sub: "레벨을 올리고 배지를 모아 잠금 해제하세요.",
+  tabs: { avatar: "아바타", back: "카드 뒷면", ball: "골프공", frame: "프레임", title: "칭호", table: "당구대" },
+  kindNote: { avatar: "리더보드와 온라인 테이블에 보이는 내 사진", back: "카드게임에서 사용돼요", ball: "미니 골프, 혼자 하기와 온라인", frame: "리더보드에서 내 이름을 둘러싸요", title: "내 이름 아래에 표시돼요", table: "당구에서 쓰는 내 테이블" },
+  on: "사용 중",
+  use: "사용",
+  level: (n) => `레벨 ${n}`,
+  earn: (b) => `배지: ${b}`,
+  toLevel: (need, n) => `레벨 ${n}까지 ${need} XP`,
+  newUnlock: "새 보상",
+  useNow: "지금 사용",
+  equipped: "사용 중",
+  next: (name, n) => `다음 보상: 레벨 ${n}에서 ${name}`,
+  lastWeek: "지난주 1위",
+  noTitle: "칭호 없음",
+  names: {
+    walnut: "호두나무 & 황동", tournament: "토너먼트 블랙", navy: "네이비 & 골드",
+    cane: "캔디 케인", flurry: "눈송이", ginger: "진저", "holiday-hero": "홀리데이 히어로",
+    letter: "글자", blob: "말랑이", bot: "볼트", cat: "모찌", ghost: "부", astro: "노바", fox: "러스티", dragon: "스파키", octo: "잉키", alien: "지브",
+    classic: "클래식", felt: "펠트 그린", ruby: "루비 크레스트", vinyl: "바이닐", starry: "별이 빛나는 밤", prism: "프리즘",
+    white: "클래식 화이트", sunny: "써니", candy: "캔디", mint: "민트", neon: "네온", galaxy: "갤럭시",
+    none: "프레임 없음", leaf: "나뭇잎", rose: "장미", ember: "불씨", sky: "하늘", violet: "바이올렛", aurora: "오로라",
+  },
+  tiers: { c: "일반", r: "레어", e: "에픽", l: "전설" },
+  seenAs: "다른 사람에게는 이렇게 보여요",
+  unlockedAt: (n) => `레벨 ${n}에서 잠금 해제`,
+  later: "나중에",
+};
+
 const ja: RewardsStrings = {
   title: "ごほうび",
   open: "ごほうびを見る",
@@ -367,7 +398,7 @@ const sv: RewardsStrings = {
   later: "Senare",
 };
 
-export const rewardsStrings: Record<Locale, RewardsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+export const rewardsStrings: Record<Locale, RewardsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };
 
 /** The display name of a reward: titles use the badge names (passed in), the rest come from `names`. */
 export function rewardName(s: RewardsStrings, kind: RewardKind, id: string, badges: Record<string, [string, string]>): string {

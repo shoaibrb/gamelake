@@ -901,6 +901,108 @@ const it: MsStrings = {
   },
 };
 
+const ko: MsStrings = {
+  easy: "쉬움",
+  medium: "보통",
+  hard: "어려움",
+  difficulty: "난이도",
+  mines: "남은 복어",
+  time: "시간",
+  best: "최고 기록",
+  dig: "파기",
+  flag: "깃발",
+  mode: "탭 모드",
+  newGame: "새 게임",
+  playAgain: "다시 하기",
+  seeBoard: "판 보기",
+  backToResults: "결과로 돌아가기",
+  won: "호수 정복!",
+  lost: "풍덩!",
+  wonBody: (t) => `${t} 만에 복어를 모두 찾았어요.`,
+  lostBody: "복어를 깨웠어요. 털고 일어나서 다시 뛰어들어요.",
+  newBest: "신기록!",
+  sound: "효과음",
+  music: "음악",
+  hint: "칸을 탭하면 파요. 길게 누르거나 깃발로 바꾸면 복어를 표시해요.",
+  daily: "데일리",
+  dailyTitle: (n) => `데일리 #${n}`,
+  dailyDone: "오늘의 호수를 정복했어요. 자정에 새 퍼즐이 나와요.",
+  score: "점수",
+  combo: "콤보",
+  streak: "연속",
+  level: "레벨",
+  hintBtn: "힌트",
+  hintsLeft: (n) => `${n}개 남음`,
+  teachBtn: "알려 줘",
+  moreBtn: "더 보기",
+  teach: {
+    start:
+      "아무 칸이나 탭해서 시작해. 첫 탭은 언제나 안전하고 넓은 곳이 열려. 가운데가 좋아!",
+    wrongFlag:
+      "쉿, 이 깃발은 안전한 칸에 꽂혀 있어서 주변 숫자가 안 맞아. 길게 눌러서 빼 줘.",
+    safe: (n) =>
+      `이 ${n}은(는) 벌써 복어 ${n}마리에 깃발이 다 꽂혀 있어. 그러니까 닿아 있는 나머지 칸은 전부 안전해. 빛나는 칸을 탭해!`,
+    mines: (n) =>
+      `이 ${n}은(는) 닫힌 칸 딱 ${n}개에 닿아 있으니까, 그 칸은 전부 복어야. 주황색 칸을 길게 눌러서 깃발을 꽂아!`,
+    pairSafe:
+      "A와 B를 비교해 봐. A 옆의 닫힌 칸은 전부 B에도 닿아 있고, 둘 다 필요한 복어 수가 같아. 그러니까 B의 나머지 칸은 비어 있어. 빛나는 칸을 탭해!",
+    pairMines: (k) =>
+      `A와 B를 비교해 봐. B는 A보다 복어가 ${k}마리 더 필요하고, A가 못 보는 닫힌 칸이 딱 ${k}개 있어. 그러니까 그 칸은 전부 복어야. 주황색 칸에 깃발을 꽂아!`,
+    peek: "여긴 까다로운 곳이야. 숫자 하나만으로는 답이 안 나와. 내가 살짝 봤는데, 빛나는 칸은 안전해.",
+  },
+  lifeRing: "구명 튜브",
+  lifeRingUsed: "구명 튜브 사용!",
+  lifeRingBody:
+    "홉스가 구해 줬어요. 그 복어에는 이제 깃발이 꽂혔어요. 한 게임에 한 번만!",
+  noGuess: "찍을 필요 없어요. 모든 칸을 논리로 풀 수 있어요.",
+  cleared: "정복",
+  xpGained: (n) => `+${n} XP`,
+  levelUp: (n) => `레벨 ${n}!`,
+  newHat: "홉스의 새 모자!",
+  nextHat: (g) => `다음 보상: ${g}`,
+  share: "공유",
+  copied: "복사했어요!",
+  shareText: (n, diff, time, score, streak) =>
+    `GameLake 지뢰찾기 데일리 #${n} (${diff})\n⏱ ${time} · ⭐ ${score}점 · 🔥 ${streak}일 연속\ngamelake.com/games/minesweeper/`,
+  stars: "별",
+  next: "다음 호수",
+  hats: {
+    none: "모자 없음",
+    party: "파티 모자",
+    shades: "선글라스",
+    crown: "왕관",
+    snorkel: "스노클",
+    wizard: "마법사 모자",
+  },
+  cell: (r, c) => `${r}행 ${c}열`,
+  race: {
+    intro: "두 사람 모두 같은 호수예요. 가운데는 이미 열려 있어요. 안전한 칸을 먼저 다 열면 이겨요!",
+    help: "복어 하나면 바로 탈락, 구명 튜브도 없어요. 칸은 테이블이 열고, 깃발은 직접 꽂아요.",
+    youOut: "풍덩! 이번 대결에서 탈락했어요. 상대가 끝낼 수 있을지 볼까요…",
+    theyOut: (n) => `${n}이(가) 복어를 깨웠어요! 호수를 정복하면 이겨요.`,
+    bothOut: "둘 다 복어를 깨웠어요. 이번 호수는 승자가 없어요!",
+  },
+  hop: {
+    idle: [
+      "아무 칸이나 골라. 첫 칸은 언제나 안전해!",
+      "준비되면 시작하자.",
+    ],
+    think: ["음… 숫자를 세어 봐.", "1은 근처에 복어가 한 마리라는 뜻이야."],
+    nervous: [
+      "조심해… 근처에 가시가 느껴져.",
+      "으아, 아슬아슬했어!",
+      "발가락이 찌릿찌릿해…",
+    ],
+    happy: [
+      "와, 엄청 시원하게 열렸다!",
+      "한 방에 쫙! 멋져!",
+      "최고야!",
+    ],
+    win: ["해냈어! 호수에서 파티하자!", "연못의 챔피언!"],
+    lost: ["으엑… 흠뻑 젖었어. 다시 할래?", "그 복어한테 당했네. 한 판 더?"],
+  },
+};
+
 const ja: MsStrings = {
   easy: "かんたん",
   medium: "ふつう",
@@ -1207,4 +1309,4 @@ const sv: MsStrings = {
   },
 };
 
-export const msStrings: Record<Locale, MsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+export const msStrings: Record<Locale, MsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };

@@ -168,6 +168,17 @@ const ordinalBoxes: Record<Locale, string[]> = {
     "下のボックス",
     "右下のボックス",
   ],
+  ko: [
+    "왼쪽 위 상자",
+    "위쪽 상자",
+    "오른쪽 위 상자",
+    "왼쪽 상자",
+    "가운데 상자",
+    "오른쪽 상자",
+    "왼쪽 아래 상자",
+    "아래쪽 상자",
+    "오른쪽 아래 상자",
+  ],
 };
 
 export const bpStrings: Record<Locale, BpStrings> = {
@@ -776,6 +787,62 @@ export const bpStrings: Record<Locale, BpStrings> = {
       over: "池がいっぱいになっちゃった！",
       undone: "よし、もう一回やってみよう！",
       noFit: "そこには置けないよ。",
+    },
+  },
+  ko: {
+    help: "블록을 판 위로 끌어 놓으세요. 가로줄, 세로줄, 3×3 상자를 채우면 지워져요. 놓을 곳이 없으면 끝나요.",
+    best: "최고",
+    target: "목표",
+    undo: "되돌리기",
+    undoLeft: "남은 되돌리기",
+    piece: (n, cells) => `${n}번 블록, ${cells}칸`,
+    board: "블록 퍼즐 판",
+    line: (l) =>
+      l.kind === "row"
+        ? `${l.i + 1}번째 가로줄`
+        : l.kind === "col"
+          ? `${l.i + 1}번째 세로줄`
+          : ordinalBoxes.ko[l.i],
+    and: "그리고",
+    combo: (n) => `콤보 ×${n}`,
+    streak: (n) => `연속 ×${n}`,
+    overTitle: "자리가 없어요",
+    overBody: "들어갈 블록이 없어요. 한 번 더 할까요?",
+    wonTitle: "목표 달성!",
+    wonBody: (t) =>
+      `판이 가득 차기 전에 ${t.toLocaleString("ko")}점을 넘었어요.`,
+    stuckTitle: "막혔어요!",
+    stuckBody:
+      "들어갈 블록이 없어요. 되돌리기가 한 번 남았어요. 마지막 수를 되돌리고 다른 자리에 놓아 보세요.",
+    finish: "게임 끝내기",
+    lines: "줄",
+    teach: {
+      clear: (lines, many) =>
+        `이렇게 놓으면 ${lines}이(가) 채워져 ${many ? "한꺼번에 지워지고 콤보 보너스를 받아요" : "지워져요"}.`,
+      almost: (line, gaps) =>
+        `아직 지워지진 않지만 ${line}이(가) ${gaps}칸만 남아요.`,
+      snug: "아직 지워지는 줄이 없으니 가장자리나 다른 블록에 딱 붙여서 외딴 구멍이 없게 놓으세요.",
+      bigFirst: "큰 블록은 자리가 있을 때 지금 놓으세요.",
+      middle: "큰 블록을 위해 가운데를 비워 두세요.",
+    },
+    hop: {
+      start: "블록을 판 위로 끌어 놓아 봐!",
+      daily: (t) =>
+        `오늘은 모두 같은 블록이야. ${t.toLocaleString("ko")}점까지 갈 수 있을까?`,
+      nice: ["펑!", "잘 지웠어!", "좋아!"],
+      double: ["두 줄 펑!", "한 번에 둘이라니!", "콤보!"],
+      big: [
+        "메가 펑!",
+        "와, 엄청나게 지웠다!",
+        "등껍질이 들썩이는 콤보야!",
+      ],
+      streak: (n) => `연속 ×${n}! 계속 가자!`,
+      target: "목표 달성! 최고 점수에 도전해!",
+      tight: "조심해, 판이 차고 있어!",
+      stuck: "어라, 들어갈 데가 없네…",
+      over: "판이 가득 찼어!",
+      undone: "좋아, 한 번 더!",
+      noFit: "그 블록은 거기 안 들어가.",
     },
   },
 };

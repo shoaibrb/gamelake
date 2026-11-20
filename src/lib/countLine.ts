@@ -26,6 +26,7 @@ const WORDS: Record<Locale, W> = {
   nl: { games: (n) => `${n} ${n === 1 ? "SPEL" : "SPELLEN"}`, online: (n, all) => (all && n > 1 ? `ALLE ${n} ONLINE` : `${n} ONLINE`), daily: (n) => `${n} DAGELIJKS`, players: (a, b) => `${a}–${b} SPELERS` },
   sv: { games: (n) => `${n} ${n === 1 ? "SPEL" : "SPEL"}`, online: (n, all) => (all && n > 1 ? `ALLA ${n} ONLINE` : `${n} ONLINE`), daily: (n) => `${n} DAGLIGA`, players: (a, b) => `${a}–${b} SPELARE` },
   ja: { games: (n) => `${n}ゲーム`, online: (n, all) => (all && n > 1 ? `全${n}オンライン対応` : `${n}オンライン対応`), daily: (n) => `${n}デイリー`, players: (a, b) => `${a}〜${b}人` },
+  ko: { games: (n) => `게임 ${n}개`, online: (n, all) => (all && n > 1 ? `${n}개 모두 온라인` : `온라인 ${n}`), daily: (n) => `데일리 ${n}`, players: (a, b) => `${a}–${b}인` },
 };
 
 /** "18 GAMES · 14 ONLINE · 4 DAILY" for a list of games (online and daily parts left out when 0; daily only when asked). */

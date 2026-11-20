@@ -3,8 +3,8 @@ import type { DeckMeta } from "../types";
 export const redgreen: DeckMeta = {
   id: "redgreen",
   kind: "guess",
-  name: { en: "Red Flag or Green Flag", es: "Bandera roja o verde", pt: "Bandeira vermelha ou verde", tr: "Kırmızı mı Yeşil mi Bayrak", fr: "Drapeau rouge ou vert", de: "Rote oder grüne Flagge", it: "Red flag o green flag", pl: "Red flag czy green flag", nl: "Rode vlag of groene vlag", sv: "Röd flagg eller grön flagg", ja: "レッドフラッグ・グリーンフラッグ" },
-  slug: { en: "red-flag-green-flag", es: "bandera-roja-o-verde", pt: "bandeira-vermelha-ou-verde", tr: "kirmizi-mi-yesil-mi-bayrak", fr: "drapeau-rouge-ou-vert", de: "rote-oder-gruene-flagge", it: "red-flag-green-flag", pl: "red-flag-green-flag", nl: "rode-vlag-groene-vlag", sv: "rod-flagg-gron-flagg", ja: "red-flag-green-flag" },
+  name: { en: "Red Flag or Green Flag", es: "Bandera roja o verde", pt: "Bandeira vermelha ou verde", tr: "Kırmızı mı Yeşil mi Bayrak", fr: "Drapeau rouge ou vert", de: "Rote oder grüne Flagge", it: "Red flag o green flag", pl: "Red flag czy green flag", nl: "Rode vlag of groene vlag", sv: "Röd flagg eller grön flagg", ja: "レッドフラッグ・グリーンフラッグ", ko: "레드 플래그 그린 플래그" },
+  slug: { en: "red-flag-green-flag", es: "bandera-roja-o-verde", pt: "bandeira-vermelha-ou-verde", tr: "kirmizi-mi-yesil-mi-bayrak", fr: "drapeau-rouge-ou-vert", de: "rote-oder-gruene-flagge", it: "red-flag-green-flag", pl: "red-flag-green-flag", nl: "rode-vlag-groene-vlag", sv: "rod-flagg-gron-flagg", ja: "red-flag-green-flag", ko: "red-flag-green-flag" },
   blurb: {
     en: "Is it a red flag or a green flag? Decide, guess your partner's call and talk about why.",
     es: "¿Bandera roja o verde? Decide, adivina qué ha dicho tu pareja y hablen de por qué.",
@@ -17,6 +17,7 @@ export const redgreen: DeckMeta = {
     nl: "Is het een rode of een groene vlag? Kies, raad wat je partner kiest en praat over het waarom.",
     sv: "Röd eller grön flagg? Bestäm dig, gissa vad din partner svarar och prata om varför.",
     ja: "これはレッドフラッグ？グリーンフラッグ？ 自分で決めて、パートナーの答えを予想して、理由を話してみましょう。",
+    ko: "레드 플래그일까, 그린 플래그일까? 정하고, 상대의 판단을 맞히고, 이유를 이야기해 보세요.",
   },
   quickstart: {
     en: ["Read the habit and call it: green flag or red flag.", "Then guess how your partner called it.", "Talk about the ones you saw differently."],
@@ -30,6 +31,7 @@ export const redgreen: DeckMeta = {
     nl: ["Lees de gewoonte en kies: groene vlag of rode vlag.", "Raad dan wat je partner koos.", "Praat over de keuzes waarin jullie verschillen."],
     sv: ["Läs vanan och bestäm dig: grön flagg eller röd flagg.", "Gissa sedan vad din partner valde.", "Prata om de gånger ni tyckte olika."],
     ja: ["お題を読んで、グリーンフラッグかレッドフラッグかを選びます。", "次に、パートナーがどちらを選んだか予想します。", "意見が分かれたお題について話してみましょう。"],
+    ko: ["습관을 읽고 판단하세요: 그린 플래그 또는 레드 플래그.", "그다음 상대가 어떻게 판단했을지 맞혀 보세요.", "다르게 본 것에 대해 이야기해요."],
   },
   intro: {
     en: "Each round shows a habit or situation. Call it a green flag or a red flag, then guess how your partner called it. Different answers are the interesting part.",
@@ -43,6 +45,7 @@ export const redgreen: DeckMeta = {
     nl: "Elke ronde zie je een gewoonte of situatie. Kies groene vlag of rode vlag en raad dan wat je partner koos. Het leukst zijn de antwoorden die verschillen.",
     sv: "Varje runda visar en vana eller situation. Välj grön eller röd flagg och gissa sedan vad din partner valde. Det mest intressanta är när ni svarar olika.",
     ja: "毎ラウンド、くせや場面のお題が出ます。グリーンフラッグかレッドフラッグかを選び、パートナーの答えを予想しましょう。答えが違ったときこそ盛り上がります。",
+    ko: "라운드마다 습관이나 상황이 나와요. 그린 플래그인지 레드 플래그인지 정하고, 상대가 어떻게 판단했을지 맞혀 보세요. 답이 다를 때가 제일 흥미로워요.",
   },
   hint: {
     en: "Is this a green flag or a red flag for you?",
@@ -56,6 +59,7 @@ export const redgreen: DeckMeta = {
     nl: "Is dit voor jou een groene of een rode vlag?",
     sv: "Är det här en grön eller röd flagg för dig?",
     ja: "あなたにとってはグリーンフラッグ？ レッドフラッグ？",
+    ko: "너에게 이건 그린 플래그야, 레드 플래그야?",
   },
   opts: {
     en: ["Green flag", "Red flag"],
@@ -69,28 +73,29 @@ export const redgreen: DeckMeta = {
     nl: ["Groene vlag", "Rode vlag"],
     sv: ["Grön flagg", "Röd flagg"],
     ja: ["グリーンフラッグ", "レッドフラッグ"],
+    ko: ["그린 플래그", "레드 플래그"],
   },
   optPics: ["/couples/flag-green.svg", "/couples/flag-red.svg"],
   packs: [
     {
       id: "rg_habits",
-      name: { en: "Habits", es: "Hábitos", pt: "Hábitos", tr: "Alışkanlıklar", fr: "Habitudes", de: "Gewohnheiten", it: "Abitudini", pl: "Nawyki", nl: "Gewoontes", sv: "Vanor", ja: "くせ・習慣" },
-      eg: { en: "Everyday quirks", es: "Manías del día a día", pt: "Manias do dia a dia", tr: "Günlük tuhaflıklar", fr: "Petites manies", de: "Alltägliche Macken", it: "Manie di tutti i giorni", pl: "Codzienne dziwactwa", nl: "Alledaagse eigenaardigheden", sv: "Egenheter i vardagen", ja: "日常のちょっとしたくせ" },
+      name: { en: "Habits", es: "Hábitos", pt: "Hábitos", tr: "Alışkanlıklar", fr: "Habitudes", de: "Gewohnheiten", it: "Abitudini", pl: "Nawyki", nl: "Gewoontes", sv: "Vanor", ja: "くせ・習慣", ko: "습관" },
+      eg: { en: "Everyday quirks", es: "Manías del día a día", pt: "Manias do dia a dia", tr: "Günlük tuhaflıklar", fr: "Petites manies", de: "Alltägliche Macken", it: "Manie di tutti i giorni", pl: "Codzienne dziwactwa", nl: "Alledaagse eigenaardigheden", sv: "Egenheter i vardagen", ja: "日常のちょっとしたくせ", ko: "일상의 버릇" },
     },
     {
       id: "rg_tech",
-      name: { en: "Phones and texts", es: "Móviles y mensajes", pt: "Celular e mensagens", tr: "Telefon ve mesaj", fr: "Téléphone et messages", de: "Handy und Nachrichten", it: "Telefono e messaggi", pl: "Telefony i wiadomości", nl: "Telefoon en appjes", sv: "Mobil och sms", ja: "スマホとメッセージ" },
-      eg: { en: "Replies and screens", es: "Respuestas y pantallas", pt: "Respostas e telas", tr: "Cevaplar ve ekranlar", fr: "Réponses et écrans", de: "Antworten und Bildschirme", it: "Risposte e schermi", pl: "Odpowiedzi i ekrany", nl: "Reacties en schermen", sv: "Svar och skärmar", ja: "返信とスマホ画面" },
+      name: { en: "Phones and texts", es: "Móviles y mensajes", pt: "Celular e mensagens", tr: "Telefon ve mesaj", fr: "Téléphone et messages", de: "Handy und Nachrichten", it: "Telefono e messaggi", pl: "Telefony i wiadomości", nl: "Telefoon en appjes", sv: "Mobil och sms", ja: "スマホとメッセージ", ko: "폰과 문자" },
+      eg: { en: "Replies and screens", es: "Respuestas y pantallas", pt: "Respostas e telas", tr: "Cevaplar ve ekranlar", fr: "Réponses et écrans", de: "Antworten und Bildschirme", it: "Risposte e schermi", pl: "Odpowiedzi i ekrany", nl: "Reacties en schermen", sv: "Svar och skärmar", ja: "返信とスマホ画面", ko: "답장과 화면" },
     },
     {
       id: "rg_love",
-      name: { en: "Dates and love", es: "Citas y amor", pt: "Encontros e amor", tr: "Randevu ve aşk", fr: "Sorties et amour", de: "Dates und Liebe", it: "Appuntamenti e amore", pl: "Randki i miłość", nl: "Dates en liefde", sv: "Dejter och kärlek", ja: "デートと恋愛" },
-      eg: { en: "Romance moments", es: "Momentos románticos", pt: "Momentos românticos", tr: "Romantik anlar", fr: "Moments romantiques", de: "Romantische Momente", it: "Momenti romantici", pl: "Romantyczne chwile", nl: "Romantische momenten", sv: "Romantiska stunder", ja: "ロマンチックな瞬間" },
+      name: { en: "Dates and love", es: "Citas y amor", pt: "Encontros e amor", tr: "Randevu ve aşk", fr: "Sorties et amour", de: "Dates und Liebe", it: "Appuntamenti e amore", pl: "Randki i miłość", nl: "Dates en liefde", sv: "Dejter och kärlek", ja: "デートと恋愛", ko: "데이트와 사랑" },
+      eg: { en: "Romance moments", es: "Momentos románticos", pt: "Momentos românticos", tr: "Romantik anlar", fr: "Moments romantiques", de: "Romantische Momente", it: "Momenti romantici", pl: "Romantyczne chwile", nl: "Romantische momenten", sv: "Romantiska stunder", ja: "ロマンチックな瞬間", ko: "로맨스의 순간" },
     },
     {
       id: "rg_life",
-      name: { en: "Life together", es: "Vida juntos", pt: "Vida a dois", tr: "Birlikte hayat", fr: "Vie à deux", de: "Leben zu zweit", it: "Vita insieme", pl: "Wspólne życie", nl: "Samen leven", sv: "Livet tillsammans", ja: "ふたりの暮らし" },
-      eg: { en: "Money, home, family", es: "Dinero, casa, familia", pt: "Dinheiro, casa, família", tr: "Para, ev, aile", fr: "Argent, maison, famille", de: "Geld, Zuhause, Familie", it: "Soldi, casa, famiglia", pl: "Pieniądze, dom, rodzina", nl: "Geld, huis, familie", sv: "Pengar, hem, familj", ja: "お金・家・家族" },
+      name: { en: "Life together", es: "Vida juntos", pt: "Vida a dois", tr: "Birlikte hayat", fr: "Vie à deux", de: "Leben zu zweit", it: "Vita insieme", pl: "Wspólne życie", nl: "Samen leven", sv: "Livet tillsammans", ja: "ふたりの暮らし", ko: "함께하는 삶" },
+      eg: { en: "Money, home, family", es: "Dinero, casa, familia", pt: "Dinheiro, casa, família", tr: "Para, ev, aile", fr: "Argent, maison, famille", de: "Geld, Zuhause, Familie", it: "Soldi, casa, famiglia", pl: "Pieniądze, dom, rodzina", nl: "Geld, huis, familie", sv: "Pengar, hem, familj", ja: "お金・家・家族", ko: "돈, 집, 가족" },
     },
   ],
   rounds: [10, 16],

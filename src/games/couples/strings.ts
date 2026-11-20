@@ -321,6 +321,41 @@ const it: typeof en = {
   },
 };
 
+const ko: typeof en = {
+  answerTitle: (n) => `${n}, 네 답은?`,
+  answerHint: "답을 눌러 줘. 너만 볼 수 있어.",
+  mixName: "섞기",
+  allName: "전부",
+  talk: {
+    help: "카드를 소리 내어 읽고 각자 자기 답을 말해요. 틀린 답은 없어요. 답하고 싶지 않은 카드는 넘겨도 돼요.",
+    reads: (n) => `이번엔 ${n}이(가) 읽어요`,
+    readsYou: "이번엔 내가 읽어요",
+    next: "다음 카드",
+    back: "뒤로",
+    finish: "끝내기",
+    start: "시작",
+    startAgain: "다시 하기",
+    card: (i, n) => `${i} / ${n}`,
+    both: "둘 다 소리 내어 답해 봐.",
+    hops: ["천천히 해. 서두를 거 없어.", "상대 답을 끝까지 들어 줘.", "그거에 대해 하나만 더 물어봐. 거기서부터 재밌어져.", "둘이 이야기하는 거 듣는 게 너무 좋아.", "이건 서로 눈을 보면서 답해 봐."],
+    startHint: "번갈아 가며 카드를 소리 내어 읽어요.",
+    waitMe: "둘 중 누구든 다음 카드로 넘어갈 수 있어요.",
+    cardsLabel: "나눈 카드",
+    doneLabel: "대화",
+    end: [
+      ["이야기해 줘서 고마워", "답 하나하나가 작은 선물이었어. 마음과 마음, 완료 ❤️"],
+      ["좋은 대화였어", "서로에게 온전히 집중했어. 그게 비밀의 전부야."],
+      ["전보다 더 가까워졌어", "솔직한 답 몇 개면 그렇게 돼. 홉스도 눈치챘어."],
+      ["사랑스러운 대화", "다른 날 새 카드로 또 와. 아니면 더 듣고 싶은 답 하나를 골라 봐."],
+      ["서로를 위해 시간을 냈어", "두 사람이 할 수 있는 가장 멋진 일 중 하나야."],
+      ["잘 묻고, 잘 답했어", "가장 놀라웠던 카드를 골라서 하나만 더 물어봐."],
+    ],
+    newDeck: "새 카드",
+    sizeTitle: "카드 수",
+    size: (n) => `${n}장`,
+  },
+};
+
 const ja: typeof en = {
   answerTitle: (n) => `${n}、あなたの答え`,
   answerHint: "答えをタップしてください。あなたにだけ見えます。",
@@ -426,7 +461,7 @@ const sv: typeof en = {
   },
 };
 
-const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };
 
 export function coupleStrings(locale: Locale): CoupleStrings {
   return { ...totStrings[locale], ...extra[locale] };

@@ -982,6 +982,7 @@ function exitLabel(locale: Locale): string {
       nl: "Volledig scherm sluiten",
       sv: "Avsluta helskärm",
       ja: "全画面を終了",
+      ko: "전체 화면 끝내기",
     } as Record<Locale, string>
   )[locale];
 }

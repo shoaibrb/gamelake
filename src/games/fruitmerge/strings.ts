@@ -248,6 +248,37 @@ const it: FmStrings = {
   fullOff: "Esci dallo schermo intero",
 };
 
+const ko: FmStrings = {
+  title: "수박게임",
+  tagline: "떨어뜨리고, 부딪히고, 합쳐서… 수박까지",
+  rules: ["움직이다가 눌러서 상자에 과일을 떨어뜨려요.", "같은 과일 두 개가 닿으면 다음 과일로 변해요.", "과일이 빨간 선을 넘지 않게 하세요."],
+  play: "플레이",
+  daily: "오늘의 상자",
+  dailyDone: "오늘 플레이함",
+  dailySub: "모두 같은 과일, 기회는 한 번",
+  menu: "메뉴",
+  score: "점수",
+  best: "최고",
+  next: "다음",
+  fruits: ["체리", "딸기", "포도", "레몬", "오렌지", "사과", "배", "복숭아", "파인애플", "멜론", "수박"],
+  lesson: { merge: (f) => `여기에 떨어뜨려. 다른 ${f} 위에 떨어져서 합쳐져.`, low: "여기에 떨어뜨려. 제일 낮은 틈에 넣어야 더미가 안 높아져.", side: "옆쪽에 떨어뜨려. 큰 과일은 가장자리에 두는 거야." },
+  quip: { start: "같은 거 두 개면 더 큰 게 돼!", danger: "조심해, 꽉 차고 있어!", big: (f) => `${f}다!`, melon: "수박이다!" },
+  overTitle: "상자가 꽉 찼어요!",
+  overBody: (score, f) => `${score}점, ${f}까지 만들었어요.`,
+  melonTitle: "수박 완성!",
+  biggest: "가장 큰 과일",
+  merges: "합치기",
+  again: "다시 하기",
+  newIn: (h, m) => `${h}시간 ${m}분 후 새 오늘의 상자가 열려요.`,
+  help: "상자 위를 따라 움직이다가 눌러서(또는 스페이스 키) 과일을 떨어뜨려요. 같은 과일 두 개가 닿으면 다음 과일로 합쳐져요: 체리, 딸기, 포도, 레몬, 오렌지, 사과, 배, 복숭아, 파인애플, 멜론, 수박. 큰 과일일수록 점수가 높아요. 과일이 빨간 선 위에 머물면 게임이 끝나요.",
+  crate: "과일 상자",
+  dropHere: "여기에 떨어뜨리기",
+  turnTitle: "폰을 세로로 돌려 주세요",
+  turnSub: "수박게임은 세로 화면으로 해요.",
+  fullOn: "전체 화면",
+  fullOff: "전체 화면 나가기",
+};
+
 const pl: FmStrings = {
   title: "Gra w Arbuza",
   tagline: "Upuść, zderz, połącz… aż do arbuza",
@@ -372,4 +403,4 @@ const ja: FmStrings = {
   fullOff: "全画面を終了",
 };
 
-export const fmStrings: Record<Locale, FmStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
+export const fmStrings: Record<Locale, FmStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };

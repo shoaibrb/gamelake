@@ -477,6 +477,59 @@ const it: S = {
   best: "Record",
 };
 
+const ko: S = {
+  game: "듀엣 리듬",
+  duo: "2인용",
+  songs: "곡",
+  songNames: ["랜턴 왈츠", "디스코 하트", "선셋 드라이브", "아일랜드 브리즈", "비 오는 창가", "카페 세레나데", "픽셀 하트", "달빛 보사", "피크닉 폴카", "펑키 셸", "별빛 발라드", "불꽃놀이 피날레", "옥상 록", "느긋한 라군", "한밤의 탱고", "반짝이는 썰매", "러브레터 왈츠", "롤러장", "네온 스카이라인", "보스 배틀", "핫초코 스윙", "공부 시간", "그루브 머신", "라스트 댄스"],
+  stage: "무대",
+  stageNames: ["나이트클럽", "노을 부두"],
+  stageLock: (n) => "★ {n}개로 열려요".replace("{n}", String(n)),
+  styles: ["왈츠", "디스코", "신스웨이브", "아일랜드", "로파이", "스윙", "칩튠", "보사노바", "폴카", "펑크", "발라드", "팝", "록", "레게", "탱고", "썰매 방울", "왈츠", "디스코", "신스웨이브", "칩튠", "스윙", "로파이", "펑크", "팝"],
+  diffs: { easy: "쉬움", medium: "보통", hard: "어려움" },
+  difficulty: "난이도",
+  band: "밴드",
+  bands: ["거북이", "토끼", "소금과 후추"],
+  who: [["셸리", "타이드"], ["클로버", "헤이즐"], ["소금", "후추"]],
+  setlist: "세트리스트",
+  original: "오리지널 음악",
+  playTogether: "같이 플레이",
+  harmony: "하모니",
+  duetMode: "듀엣 모드 ×2",
+  words: { perfect: "퍼펙트!", great: "그레이트", good: "굿", miss: "미스" },
+  hopsStart: "분홍은 멜로디, 파랑은 드럼! 금색 노트는 같이 쳐!",
+  hopsTogether: "딱 맞았어!",
+  hopsDuet: "듀엣 모드! 점수 두 배!",
+  hopsDone: (g) => (g === "S" || g === "A" ? "멋진 듀엣이야!" : g === "B" ? "좋은 합주였어! A 노려서 한 번 더?" : "같이 계속 연습하자!"),
+  inSync: (p) => `싱크 ${p}%`,
+  duetNotes: (n) => `함께 친 듀엣 노트 ${n}개`,
+  perfect: "퍼펙트",
+  miss: "미스",
+  bestCombo: "최고 콤보",
+  next: "다음 곡",
+  again: "다시 하기",
+  locked: "이전 곡을 플레이하면 열려요",
+  keysDuo: "플레이어 1: A S D · 플레이어 2: J K L (또는 ← ↓ →)",
+  teach: "노트가 링을 지날 때 쳐요. 하트가 있는 금색 노트는 양쪽에 동시에 내려와요. 같은 순간에 쳐서 하모니를 채우면 점수가 두 배가 돼요.",
+  onlineIntro: "두 기기에서 한 곡을 함께 연주해요. 각자 한 파트씩 맡아요. 파트너에게 링크를 보내세요.",
+  startSong: "첫 곡",
+  youAre: (n) => `나는 ${n}`,
+  quit: "곡 멈추기",
+  waiting: "준비하세요…",
+  volume: "곡 볼륨",
+  lanes: ["왼쪽", "가운데", "오른쪽"],
+  melody: "멜로디",
+  drums: "드럼",
+  great: "그레이트",
+  good: "굿",
+  getReady: "준비",
+  complete: "곡 완료",
+  newBest: "최고 기록!",
+  score: "점수",
+  accuracy: "정확도",
+  best: "최고",
+};
+
 const ja: S = {
   game: "デュエット・リズム",
   duo: "2人用",
@@ -636,5 +689,5 @@ const sv: S = {
   best: "Bäst",
 };
 
-const ALL: Record<Locale, S> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+const ALL: Record<Locale, S> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };
 export const duetStrings = (l: Locale): S => ALL[l] ?? en;

@@ -18,6 +18,7 @@ const LABEL: Record<Locale, [open: string, close: string]> = {
   nl: ["Volledig scherm", "Volledig scherm sluiten"],
   sv: ["Helskärm", "Avsluta helskärm"],
   ja: ["全画面", "全画面を終了"],
+  ko: ["전체 화면", "전체 화면 끝내기"],
 };
 
 /** The Android app's way out of a game, back to the game list. */
@@ -33,6 +34,7 @@ const LIBRARY: Record<Locale, string> = {
   nl: "Terug naar spellen",
   sv: "Tillbaka till spelen",
   ja: "ゲーム一覧へ戻る",
+  ko: "게임 목록으로",
 };
 
 /**

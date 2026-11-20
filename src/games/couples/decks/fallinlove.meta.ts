@@ -3,8 +3,8 @@ import type { DeckMeta } from "../types";
 export const fallinlove: DeckMeta = {
   id: "fallinlove",
   kind: "talk",
-  name: { en: "36 Questions to Fall in Love", es: "36 preguntas para enamorarse", pt: "36 perguntas para se apaixonar", tr: "Âşık Olmak İçin 36 Soru", fr: "36 questions pour tomber amoureux", de: "36 Fragen zum Verlieben", it: "36 domande per innamorarsi", pl: "36 pytań do zakochania", nl: "36 vragen om verliefd te worden", sv: "36 frågor för att bli kär", ja: "恋に落ちる36の質問" },
-  slug: { en: "36-questions-to-fall-in-love", es: "36-preguntas-para-enamorarse", pt: "36-perguntas-para-se-apaixonar", tr: "asik-olmak-icin-36-soru", fr: "36-questions-pour-tomber-amoureux", de: "36-fragen-zum-verlieben", it: "36-domande-per-innamorarsi", pl: "36-pytan-do-zakochania", nl: "36-vragen-om-verliefd-te-worden", sv: "36-fragor-for-att-bli-kar", ja: "36-shitsumon" },
+  name: { en: "36 Questions to Fall in Love", es: "36 preguntas para enamorarse", pt: "36 perguntas para se apaixonar", tr: "Âşık Olmak İçin 36 Soru", fr: "36 questions pour tomber amoureux", de: "36 Fragen zum Verlieben", it: "36 domande per innamorarsi", pl: "36 pytań do zakochania", nl: "36 vragen om verliefd te worden", sv: "36 frågor för att bli kär", ja: "恋に落ちる36の質問", ko: "사랑에 빠지는 36가지 질문" },
+  slug: { en: "36-questions-to-fall-in-love", es: "36-preguntas-para-enamorarse", pt: "36-perguntas-para-se-apaixonar", tr: "asik-olmak-icin-36-soru", fr: "36-questions-pour-tomber-amoureux", de: "36-fragen-zum-verlieben", it: "36-domande-per-innamorarsi", pl: "36-pytan-do-zakochania", nl: "36-vragen-om-verliefd-te-worden", sv: "36-fragor-for-att-bli-kar", ja: "36-shitsumon", ko: "36-questions-to-fall-in-love" },
   blurb: {
     en: "The famous 36 questions, one card at a time. Three sets that take you from small talk to something real.",
     es: "Las famosas 36 preguntas, carta a carta. Tres series que los llevan de la charla ligera a algo de verdad.",
@@ -17,6 +17,7 @@ export const fallinlove: DeckMeta = {
     nl: "De beroemde 36 vragen, kaart voor kaart. Drie sets die je van een praatje over koetjes en kalfjes naar iets echts brengen.",
     sv: "De berömda 36 frågorna, ett kort i taget. Tre delar som tar er från small talk till något på riktigt.",
     ja: "有名な36の質問を、1枚ずつ。軽いおしゃべりから本音の話まで、3つのセットで進みます。",
+    ko: "유명한 36가지 질문을 한 장씩. 가벼운 대화에서 진짜 이야기로 이끄는 세 묶음.",
   },
   quickstart: {
     en: ["Take turns reading each card out loud.", "Both of you answer, as openly as you like.", "Go in order: the questions get deeper as you go."],
@@ -30,6 +31,7 @@ export const fallinlove: DeckMeta = {
     nl: ["Lees om de beurt een kaart hardop voor.", "Jullie geven allebei antwoord, zo open als je wilt.", "Ga op volgorde: de vragen worden dieper naarmate je verder komt."],
     sv: ["Läs upp varsitt kort högt i tur och ordning.", "Ni svarar båda två, så öppet ni vill.", "Ta dem i ordning: frågorna blir djupare allt eftersom."],
     ja: ["交代でカードを声に出して読みます。", "2人とも、思うままに答えます。", "順番どおりに進めます。だんだん質問が深くなります。"],
+    ko: ["번갈아 카드를 소리 내어 읽으세요.", "둘 다 원하는 만큼 솔직하게 답하세요.", "순서대로 하세요. 갈수록 질문이 깊어져요."],
   },
   intro: {
     en: "The 36 questions made famous by a psychology study on closeness, in three sets of twelve. Read each card aloud, answer it, and move on. Play them in order.",
@@ -43,6 +45,7 @@ export const fallinlove: DeckMeta = {
     nl: "De 36 vragen die beroemd werden door een psychologisch onderzoek naar verbondenheid, in drie sets van twaalf. Lees elke kaart hardop voor, beantwoord hem en ga verder. Speel ze op volgorde.",
     sv: "De 36 frågorna som blev kända genom en psykologistudie om närhet, i tre delar med tolv kort vardera. Läs varje kort högt, svara och gå vidare. Spela dem i ordning.",
     ja: "親密さについての心理学の研究で有名になった36の質問を、12問ずつの3セットにしました。カードを声に出して読み、答えて、次へ進みます。順番どおりに遊んでください。",
+    ko: "친밀감에 관한 심리학 연구로 유명해진 36가지 질문을 12개씩 세 묶음으로 담았어요. 카드를 소리 내어 읽고 답한 뒤 넘어가세요. 순서대로 하세요.",
   },
   hint: {
     en: "Read it out loud, then each give your answer.",
@@ -56,23 +59,24 @@ export const fallinlove: DeckMeta = {
     nl: "Lees hem hardop voor en geef dan allebei antwoord.",
     sv: "Läs högt, och svara sedan var och en.",
     ja: "声に出して読んで、2人とも答えましょう。",
+    ko: "소리 내어 읽고 각자 답하세요.",
   },
   fixed: true,
   packs: [
     {
       id: "fl_1",
-      name: { en: "Set I", es: "Serie I", pt: "Série I", tr: "Set I", fr: "Série I", de: "Set I", it: "Set I", pl: "Zestaw I", nl: "Set I", sv: "Del I", ja: "セット1" },
-      eg: { en: "Warming up", es: "Para entrar en calor", pt: "Aquecendo", tr: "Isınma", fr: "Pour s'échauffer", de: "Aufwärmen", it: "Per rompere il ghiaccio", pl: "Na rozgrzewkę", nl: "Opwarmen", sv: "Värm upp", ja: "ウォームアップ" },
+      name: { en: "Set I", es: "Serie I", pt: "Série I", tr: "Set I", fr: "Série I", de: "Set I", it: "Set I", pl: "Zestaw I", nl: "Set I", sv: "Del I", ja: "セット1", ko: "1세트" },
+      eg: { en: "Warming up", es: "Para entrar en calor", pt: "Aquecendo", tr: "Isınma", fr: "Pour s'échauffer", de: "Aufwärmen", it: "Per rompere il ghiaccio", pl: "Na rozgrzewkę", nl: "Opwarmen", sv: "Värm upp", ja: "ウォームアップ", ko: "몸풀기" },
     },
     {
       id: "fl_2",
-      name: { en: "Set II", es: "Serie II", pt: "Série II", tr: "Set II", fr: "Série II", de: "Set II", it: "Set II", pl: "Zestaw II", nl: "Set II", sv: "Del II", ja: "セット2" },
-      eg: { en: "Getting closer", es: "Más cerca", pt: "Chegando mais perto", tr: "Yakınlaşma", fr: "Se rapprocher", de: "Näherkommen", it: "Più vicini", pl: "Coraz bliżej", nl: "Dichterbij komen", sv: "Närmare varandra", ja: "距離を縮める" },
+      name: { en: "Set II", es: "Serie II", pt: "Série II", tr: "Set II", fr: "Série II", de: "Set II", it: "Set II", pl: "Zestaw II", nl: "Set II", sv: "Del II", ja: "セット2", ko: "2세트" },
+      eg: { en: "Getting closer", es: "Más cerca", pt: "Chegando mais perto", tr: "Yakınlaşma", fr: "Se rapprocher", de: "Näherkommen", it: "Più vicini", pl: "Coraz bliżej", nl: "Dichterbij komen", sv: "Närmare varandra", ja: "距離を縮める", ko: "가까워지기" },
     },
     {
       id: "fl_3",
-      name: { en: "Set III", es: "Serie III", pt: "Série III", tr: "Set III", fr: "Série III", de: "Set III", it: "Set III", pl: "Zestaw III", nl: "Set III", sv: "Del III", ja: "セット3" },
-      eg: { en: "Going deep", es: "Ir a fondo", pt: "Indo fundo", tr: "Derine inmek", fr: "Aller au fond", de: "In die Tiefe", it: "Si va in profondità", pl: "Na głębię", nl: "De diepte in", sv: "På djupet", ja: "深く語る" },
+      name: { en: "Set III", es: "Serie III", pt: "Série III", tr: "Set III", fr: "Série III", de: "Set III", it: "Set III", pl: "Zestaw III", nl: "Set III", sv: "Del III", ja: "セット3", ko: "3세트" },
+      eg: { en: "Going deep", es: "Ir a fondo", pt: "Indo fundo", tr: "Derine inmek", fr: "Aller au fond", de: "In die Tiefe", it: "Si va in profondità", pl: "Na głębię", nl: "De diepte in", sv: "På djupet", ja: "深く語る", ko: "깊이 들어가기" },
     },
   ],
   rounds: [36],

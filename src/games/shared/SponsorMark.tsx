@@ -23,6 +23,7 @@ export const PRESENTED: Record<Locale, string> = {
   nl: "Aangeboden door",
   sv: "Presenteras av",
   ja: "提供",
+  ko: "제공",
 };
 /** The end card's link to the sponsor. */
 const VISIT: Record<Locale, string> = {
@@ -37,6 +38,7 @@ const VISIT: Record<Locale, string> = {
   nl: "Bezoek",
   sv: "Besök",
   ja: "サイトを見る",
+  ko: "방문",
 };
 export const SPONSOR_LOGO_ALT: Record<Locale, string> = {
   en: "Sponsor logo",
@@ -50,6 +52,7 @@ export const SPONSOR_LOGO_ALT: Record<Locale, string> = {
   nl: "Logo van sponsor",
   sv: "Sponsorlogotyp",
   ja: "スポンサーロゴ",
+  ko: "후원사 로고",
 };
 
 /** The sponsor for this game's end card: the game's own deal, else a bundle that covers this round. */

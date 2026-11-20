@@ -3,8 +3,8 @@ import type { DeckMeta } from "../types";
 export const wouldyourather: DeckMeta = {
   id: "wouldyourather",
   kind: "guess",
-  name: { en: "Would You Rather for Couples", es: "¿Qué prefieres? para parejas", pt: "Você Prefere para casais", tr: "Hangisini Seçerdin? Çiftler İçin", fr: "Tu préfères ? pour couples", de: "Würdest du eher? Für Paare", it: "Preferiresti? Per coppie", pl: "Wolałbyś? Dla par", nl: "Zou je liever? Voor koppels", sv: "Vad väljer du? För par", ja: "究極の選択 カップル編" },
-  slug: { en: "would-you-rather-for-couples", es: "que-prefieres-para-parejas", pt: "voce-prefere-para-casais", tr: "hangisini-secerdin-ciftler-icin", fr: "tu-preferes-pour-couples", de: "wuerdest-du-eher-fuer-paare", it: "preferiresti-per-coppie", pl: "wolalbys-dla-par", nl: "zou-je-liever-vragen", sv: "vad-valjer-du", ja: "kyukyoku-no-sentaku" },
+  name: { en: "Would You Rather for Couples", es: "¿Qué prefieres? para parejas", pt: "Você Prefere para casais", tr: "Hangisini Seçerdin? Çiftler İçin", fr: "Tu préfères ? pour couples", de: "Würdest du eher? Für Paare", it: "Preferiresti? Per coppie", pl: "Wolałbyś? Dla par", nl: "Zou je liever? Voor koppels", sv: "Vad väljer du? För par", ja: "究極の選択 カップル編", ko: "커플 밸런스 게임" },
+  slug: { en: "would-you-rather-for-couples", es: "que-prefieres-para-parejas", pt: "voce-prefere-para-casais", tr: "hangisini-secerdin-ciftler-icin", fr: "tu-preferes-pour-couples", de: "wuerdest-du-eher-fuer-paare", it: "preferiresti-per-coppie", pl: "wolalbys-dla-par", nl: "zou-je-liever-vragen", sv: "vad-valjer-du", ja: "kyukyoku-no-sentaku", ko: "would-you-rather-for-couples" },
   blurb: {
     en: "Pick the option you like more, guess your partner's pick and laugh at the differences. 80 sweet and silly dilemmas.",
     es: "Elige la opción que más te guste, adivina la de tu pareja y ríanse de las diferencias. 80 dilemas tiernos y divertidos.",
@@ -17,6 +17,7 @@ export const wouldyourather: DeckMeta = {
     nl: "Kies wat je liever hebt, raad de keuze van je partner en lach om de verschillen. 80 lieve en gekke dilemma's.",
     sv: "Välj det alternativ du gillar mest, gissa vad din partner väljer och skratta åt skillnaderna. 80 söta och knasiga dilemman.",
     ja: "好きなほうを選んで、パートナーの答えを予想。ちがいを笑い合おう。甘くて笑える80問です。",
+    ko: "더 끌리는 쪽을 고르고, 상대의 선택을 맞히고, 다른 점에 웃어 보세요. 달콤하고 엉뚱한 고민 80개.",
   },
   quickstart: {
     en: ["Read the question and pick the option you like more.", "Then guess which one your partner picked.", "Talk about the picks that surprised you."],
@@ -30,6 +31,7 @@ export const wouldyourather: DeckMeta = {
     nl: ["Lees de vraag en kies wat je liever hebt.", "Raad dan welke optie je partner koos.", "Praat na over de keuzes die je verrasten."],
     sv: ["Läs frågan och välj det alternativ du gillar mest.", "Gissa sedan vilket din partner valde.", "Prata om de val som överraskade dig."],
     ja: ["質問を読んで、好きなほうを選びます。", "次に、パートナーがどちらを選んだか予想しましょう。", "意外だった答えについて話してみましょう。"],
+    ko: ["질문을 읽고 더 끌리는 쪽을 고르세요.", "그다음 상대가 뭘 골랐을지 맞혀 보세요.", "의외였던 선택에 대해 이야기해요."],
   },
   intro: {
     en: "Each round gives you two options. Pick the one you would rather have, then guess what your partner picked. Silly or sweet, every answer tells you something new.",
@@ -43,6 +45,7 @@ export const wouldyourather: DeckMeta = {
     nl: "Elke ronde krijg je twee opties. Kies wat je liever hebt en raad dan wat je partner koos. Gek of lief, elk antwoord vertelt je iets nieuws.",
     sv: "Varje runda ger dig två alternativ. Välj det du hellre vill ha och gissa sedan vad din partner valde. Knasigt eller ljuvligt, varje svar berättar något nytt.",
     ja: "毎回2つの選択肢が出ます。どちらがいいか選んで、パートナーの答えを予想しましょう。おもしろい質問も甘い質問も、答えからお互いの新しい一面が見えてきます。",
+    ko: "라운드마다 두 가지 중 하나를 골라요. 더 원하는 쪽을 고르고 상대가 뭘 골랐을지 맞혀 보세요. 엉뚱하든 달콤하든 답마다 새로운 걸 알게 돼요.",
   },
   hint: {
     en: "Which would you rather?",
@@ -56,27 +59,28 @@ export const wouldyourather: DeckMeta = {
     nl: "Wat zou je liever willen?",
     sv: "Vad väljer du?",
     ja: "どっちがいい？",
+    ko: "어느 쪽이 더 좋아?",
   },
   packs: [
     {
       id: "wy_fun",
-      name: { en: "Silly and fun", es: "Tonto y divertido", pt: "Bobo e divertido", tr: "Komik ve eğlenceli", fr: "Fou et drôle", de: "Albern und lustig", it: "Buffo e divertente", pl: "Zwariowane i zabawne", nl: "Gek en grappig", sv: "Knasigt och kul", ja: "おもしろ系" },
-      eg: { en: "Food, powers, giggles", es: "Comida, poderes, risas", pt: "Comida, poderes, risadas", tr: "Yemek, güçler, kahkaha", fr: "Repas, pouvoirs, fous rires", de: "Essen, Kräfte, Kichern", it: "Cibo, superpoteri, risate", pl: "Jedzenie, supermoce, śmiechy", nl: "Eten, superkrachten, giechels", sv: "Mat, superkrafter, fniss", ja: "食べ物、超能力、笑い" },
+      name: { en: "Silly and fun", es: "Tonto y divertido", pt: "Bobo e divertido", tr: "Komik ve eğlenceli", fr: "Fou et drôle", de: "Albern und lustig", it: "Buffo e divertente", pl: "Zwariowane i zabawne", nl: "Gek en grappig", sv: "Knasigt och kul", ja: "おもしろ系", ko: "엉뚱하고 재미있게" },
+      eg: { en: "Food, powers, giggles", es: "Comida, poderes, risas", pt: "Comida, poderes, risadas", tr: "Yemek, güçler, kahkaha", fr: "Repas, pouvoirs, fous rires", de: "Essen, Kräfte, Kichern", it: "Cibo, superpoteri, risate", pl: "Jedzenie, supermoce, śmiechy", nl: "Eten, superkrachten, giechels", sv: "Mat, superkrafter, fniss", ja: "食べ物、超能力、笑い", ko: "음식, 초능력, 웃음" },
     },
     {
       id: "wy_love",
-      name: { en: "Love and dates", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et sorties", de: "Liebe und Dates", it: "Amore e appuntamenti", pl: "Miłość i randki", nl: "Liefde en dates", sv: "Kärlek och dejter", ja: "恋とデート" },
-      eg: { en: "Romance and gestures", es: "Romance y detalles", pt: "Romance e gestos", tr: "Romantizm ve jestler", fr: "Romance et attentions", de: "Romantik und Gesten", it: "Romanticismo e gesti dolci", pl: "Romantyzm i gesty", nl: "Romantiek en gebaren", sv: "Romantik och gester", ja: "ロマンスと愛情表現" },
+      name: { en: "Love and dates", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et sorties", de: "Liebe und Dates", it: "Amore e appuntamenti", pl: "Miłość i randki", nl: "Liefde en dates", sv: "Kärlek och dejter", ja: "恋とデート", ko: "사랑과 데이트" },
+      eg: { en: "Romance and gestures", es: "Romance y detalles", pt: "Romance e gestos", tr: "Romantizm ve jestler", fr: "Romance et attentions", de: "Romantik und Gesten", it: "Romanticismo e gesti dolci", pl: "Romantyzm i gesty", nl: "Romantiek en gebaren", sv: "Romantik och gester", ja: "ロマンスと愛情表現", ko: "로맨스와 표현" },
     },
     {
       id: "wy_life",
-      name: { en: "Life together", es: "Vida juntos", pt: "Vida a dois", tr: "Birlikte hayat", fr: "Vie à deux", de: "Leben zu zweit", it: "La vita insieme", pl: "Wspólne życie", nl: "Samen leven", sv: "Livet tillsammans", ja: "ふたりの暮らし" },
-      eg: { en: "Home, travel, balance", es: "Casa, viajes, equilibrio", pt: "Casa, viagens, equilíbrio", tr: "Ev, gezi, denge", fr: "Maison, voyages, équilibre", de: "Zuhause, Reisen, Balance", it: "Casa, viaggi, equilibrio", pl: "Dom, podróże, równowaga", nl: "Thuis, reizen, balans", sv: "Hem, resor, balans", ja: "家、旅行、バランス" },
+      name: { en: "Life together", es: "Vida juntos", pt: "Vida a dois", tr: "Birlikte hayat", fr: "Vie à deux", de: "Leben zu zweit", it: "La vita insieme", pl: "Wspólne życie", nl: "Samen leven", sv: "Livet tillsammans", ja: "ふたりの暮らし", ko: "함께하는 삶" },
+      eg: { en: "Home, travel, balance", es: "Casa, viajes, equilibrio", pt: "Casa, viagens, equilíbrio", tr: "Ev, gezi, denge", fr: "Maison, voyages, équilibre", de: "Zuhause, Reisen, Balance", it: "Casa, viaggi, equilibrio", pl: "Dom, podróże, równowaga", nl: "Thuis, reizen, balans", sv: "Hem, resor, balans", ja: "家、旅行、バランス", ko: "집, 여행, 균형" },
     },
     {
       id: "wy_wild",
-      name: { en: "Bold and wild", es: "Atrevido y salvaje", pt: "Ousado e radical", tr: "Cesur ve maceracı", fr: "Audacieux et fou", de: "Mutig und wild", it: "Audace e sfrenato", pl: "Odważne i szalone", nl: "Gedurfd en wild", sv: "Djärvt och vilt", ja: "大胆・ワイルド" },
-      eg: { en: "Big adventures", es: "Grandes aventuras", pt: "Grandes aventuras", tr: "Büyük maceralar", fr: "Grandes aventures", de: "Große Abenteuer", it: "Grandi avventure", pl: "Wielkie przygody", nl: "Grote avonturen", sv: "Stora äventyr", ja: "大冒険" },
+      name: { en: "Bold and wild", es: "Atrevido y salvaje", pt: "Ousado e radical", tr: "Cesur ve maceracı", fr: "Audacieux et fou", de: "Mutig und wild", it: "Audace e sfrenato", pl: "Odważne i szalone", nl: "Gedurfd en wild", sv: "Djärvt och vilt", ja: "大胆・ワイルド", ko: "대담하고 화끈하게" },
+      eg: { en: "Big adventures", es: "Grandes aventuras", pt: "Grandes aventuras", tr: "Büyük maceralar", fr: "Grandes aventures", de: "Große Abenteuer", it: "Grandi avventure", pl: "Wielkie przygody", nl: "Grote avonturen", sv: "Stora äventyr", ja: "大冒険", ko: "큰 모험" },
     },
   ],
   rounds: [10, 16],

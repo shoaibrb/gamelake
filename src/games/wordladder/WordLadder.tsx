@@ -87,6 +87,10 @@ const LOADERS: Record<`${Locale}${3 | 4 | 5}`, Loader> = {
   ja3: () => import("./words/ja3.json"),
   ja4: () => import("./words/ja4.json"),
   ja5: () => import("./words/ja5.json"),
+  // Korean: jamo ladders of 4, 5, 6 jamo for Easy, Medium, Hard (named by level like the others)
+  ko3: () => import("./words/ko3.json"),
+  ko4: () => import("./words/ko4.json"),
+  ko5: () => import("./words/ko5.json"),
 };
 const dicts = new Map<string, Promise<Dict>>();
 function getDict(locale: Locale, level: Level): Promise<Dict> {

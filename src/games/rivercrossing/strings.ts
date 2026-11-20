@@ -481,6 +481,59 @@ const it: RcStrings = {
   help: "Tutti partono dalla riva di partenza. Tocca un animale sulla riva della barca per metterlo a bordo, poi premi Attraversa il fiume. Se su una riva ci sono più volpi che galline, le galline vengono mangiate. Porta tutti sulla riva sicura con meno traversate che puoi.",
 };
 
+const ko: RcStrings = {
+  levelsMode: "레벨",
+  levelsBtn: "레벨",
+  levelN: (n) => `레벨 ${n}`,
+  name: { corn: "여우, 닭, 옥수수", two: "둘과 둘", three2: "닭 셋, 여우 둘", three: "셋과 셋", four: "넷과 넷", five: "다섯과 다섯", six: "여섯과 여섯" },
+  note: { corn: "농부가 노를 저어요. 한 번에 한 명만 태울 수 있어요", three: "고전 퍼즐" },
+  sub: (c, f, cap) => `닭 ${c}마리, 여우 ${f}마리 · 배 정원 ${cap}`,
+  moves: "건넌 횟수",
+  par: "기준",
+  bestMoves: "내 최고 기록",
+  startBank: "출발 강가",
+  safeBank: "안전한 강가",
+  boatHolds: (n) => `배 정원 ${n}`,
+  cross: "강 건너기",
+  undo: "되돌리기",
+  restart: "다시 시작",
+  nextLevel: "다음 레벨",
+  again: "별 3개 도전",
+  levelList: "모든 레벨",
+  ruleFox: "강가에 여우가 닭보다 많으면 안 돼요. 닭이 잡아먹혀요.",
+  ruleCorn: "농부가 노를 저어요. 여우와 닭, 닭과 옥수수를 함께 두면 안 돼요.",
+  intro: "동물을 눌러 배에 태우고 강을 건너세요.",
+  boatFull: (n) => `배에는 ${n}명까지만 탈 수 있어요.`,
+  boatEmpty: "누군가는 노를 저어야 해요. 먼저 동물을 배에 태우세요.",
+  otherBank: "배가 반대편 강가에 있어요.",
+  eaten: (s) => `${s ? "안전한" : "출발"} 강가에서 여우가 닭을 잡아먹을 거예요!`,
+  eatenCorn: (s) => `${s ? "안전한" : "출발"} 강가에 따로 남으면 누군가 먹혀요!`,
+  crossed: ["건너가자!", "순조로운 항해야.", "첨벙! 도착!", "천천히, 침착하게."],
+  nearly: "거의 다 건넜어요.",
+  stuck: "이 상태로는 풀 수 없어요. 되돌리기나 다시 시작을 눌러 보세요.",
+  undone: "되돌렸어요. 다른 방법을 써 보세요.",
+  teachMove: (p, toSafe) => {
+    const list = p.map((x) => (x.k === "corn" ? "옥수수" : `${x.k === "fox" ? "여우" : "닭"} ${x.n}마리`)).join("와 ");
+    return toSafe ? `${list}를 태우고 안전한 강가로 건너가세요.` : `${list}를 태우고 출발 강가로 돌아가세요.`;
+  },
+  teachAlone: (toSafe) => (toSafe ? "혼자 건너가고 모두 그 자리에 두세요." : "혼자 출발 강가로 돌아가세요."),
+  teachStuck: "여기서는 빠져나갈 길이 없어요. 몇 번 되돌려 보세요.",
+  wonPar: "완벽하게 건넜어요!",
+  wonNear: "모두 무사히 건넜어요!",
+  wonOver: "드디어 건넜어요!",
+  body: (s, p) => (s <= p ? `${s}번 만에 건넜어요. 가장 적은 횟수예요.` : `${s}번 만에 건넜어요. 최소 횟수는 ${p}번이에요.`),
+  unlocked: (n) => `레벨 ${n} 열림`,
+  allDone: "모든 레벨을 끝냈어요.",
+  dailyDone: "오늘의 강은 끝났어요. 내일 새 강으로 다시 오세요.",
+  dailyIntro: (p) => `오늘의 강이에요. 기준(${p}번) 안에 건널 수 있을까요?`,
+  animal: (k, w) => `${k === "fox" ? "여우" : k === "chicken" ? "닭" : "옥수수"}, ${w}`,
+  inBoat: "배 안",
+  scene: "왼쪽에 출발 강가, 오른쪽에 안전한 강가, 그리고 작은 배가 있는 강",
+  starsOf: (g, t) => `별 ${t}개 중 ${g}개`,
+  locked: "잠김",
+  help: "모두 출발 강가에서 시작해요. 배가 있는 쪽 강가의 동물을 눌러 배에 태우고 '강 건너기'를 누르세요. 어느 강가든 여우가 닭보다 많아지면 닭이 잡아먹혀요. 최대한 적은 횟수로 모두를 안전한 강가로 옮기세요.",
+};
+
 const ja: RcStrings = {
   levelsMode: "レベル",
   levelsBtn: "レベル",
@@ -640,4 +693,4 @@ const sv: RcStrings = {
   help: "Alla börjar på startstranden. Tryck på ett djur på båtens strand för att lägga det i båten och tryck sedan på Ro över floden. Om en strand någon gång har fler rävar än hönor blir hönorna uppätna. Få över alla till den säkra stranden med så få överfarter som möjligt.",
 };
 
-export const rcStrings: Record<Locale, RcStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja };
+export const rcStrings: Record<Locale, RcStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv, ja, ko };

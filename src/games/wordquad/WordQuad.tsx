@@ -49,6 +49,7 @@ const loadAnswers: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("../wordguess/words/nl.answers.json"),
   sv: () => import("../wordguess/words/sv.answers.json"),
   ja: () => import("../wordguess/words/ja.answers.json"),
+  ko: () => import("../wordguess/words/ko.answers.json"),
 };
 const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   en: () => import("../wordguess/words/en.valid.json"),
@@ -62,6 +63,7 @@ const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   nl: () => import("../wordguess/words/nl.valid.json"),
   sv: () => import("../wordguess/words/sv.valid.json"),
   ja: () => import("../wordguess/words/ja.valid.json"),
+  ko: () => import("../wordguess/words/ko.valid.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {

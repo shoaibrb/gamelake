@@ -22,6 +22,7 @@ const LABELS: Record<Locale, [string, string]> = {
   nl: ["Verberg Hops en Leer het me", "Toon Hops en Leer het me"],
   sv: ["Dölj Hops och Lär mig", "Visa Hops och Lär mig"],
   ja: ["Hopsと「教えて」を隠す", "Hopsと「教えて」を表示"],
+  ko: ["홉스와 알려 줘 숨기기", "홉스와 알려 줘 보이기"],
 };
 
 export function useHopFold(): [boolean, () => void] {

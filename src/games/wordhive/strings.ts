@@ -328,6 +328,47 @@ const it: WhStrings = {
   fullOff: "Esci dallo schermo intero",
 };
 
+const ko: WhStrings = {
+  title: "단어 벌집",
+  tagline: "글자 일곱 개, 단어가 가득한 벌집",
+  rules: ["벌집의 글자로 4글자 이상의 단어를 만드세요.", "모든 단어에 가운데 금색 글자가 들어가야 해요.", "같은 글자는 여러 번 써도 돼요. 일곱 글자를 모두 쓴 단어는 7점을 더 받아요."],
+  daily: "오늘의 벌집",
+  dailyDone: "오늘은 부지런한 꿀벌",
+  practice: "새 벌집",
+  practiceSub: "원하는 만큼",
+  play: "시작",
+  resume: "이어서 하기",
+  menu: "메뉴",
+  enter: "입력",
+  del: "지우기",
+  shuffle: "섞기",
+  points: "점",
+  wordsLabel: "단어",
+  found: (n, of) => `${of}개 중 ${n}개`,
+  ranks: ["첫 날갯짓", "일벌", "꿀 찾는 벌", "벌집 건축가", "꿀 장인", "부지런한 꿀벌", "벌집 영웅", "여왕벌"],
+  verdict: { short: (n) => `${n}글자 이상이어야 해요`, centre: "금색 글자를 쓰세요", letters: "벌집의 글자만 쓸 수 있어요", unknown: "단어 목록에 없어요", found: "이미 찾은 단어예요" },
+  cheer: ["좋아요!", "잘했어요!", "멋져요!", "훌륭해요!", "최고예요!"],
+  pangram: "일곱 글자 전부!",
+  hint: (start, len) => `${start}(으)로 시작하는 ${len}글자 단어를 찾아보세요…`,
+  noHint: "모든 단어를 찾았어요!",
+  nextRank: (name, pts) => `${name}까지 ${pts}점 남았어요`,
+  reachedTitle: (rank) => `${rank}!`,
+  reachedBody: (n, pts) => `단어 ${n}개, ${pts}점이에요. 계속해서 나머지 단어도 찾아보세요.`,
+  fullTitle: "벌집 완전 정복!",
+  keepGoing: "계속하기",
+  newHive: "새 벌집",
+  newIn: (h, m) => `${h}시간 ${m}분 뒤에 새 오늘의 벌집이 나와요.`,
+  help: "일곱 글자로 단어를 만드세요. 모든 단어에 가운데 금색 글자가 들어가야 하고 4글자 이상이어야 해요. 같은 글자는 여러 번 써도 돼요. 4글자 단어는 1점, 더 긴 단어는 글자마다 1점이고, 일곱 글자를 모두 쓴 단어는 7점을 더 받아요. '부지런한 꿀벌'에 오르면 벌집 완료이고, 그 뒤에도 계속할 수 있어요.",
+  hiveLabel: "일곱 글자",
+  letter: (ch, c) => (c ? `${ch}, 가운데 글자` : ch),
+  showAll: "모두 보기",
+  hideAll: "접기",
+  turnTitle: "폰을 세로로 돌려 주세요",
+  turnSub: "단어 벌집은 세로 화면으로 해요.",
+  fullOn: "전체 화면",
+  fullOff: "전체 화면 종료",
+};
+
 const pl: WhStrings = {
   title: "Słowa z liter",
   tagline: "Siedem liter, cały ul słów",
@@ -492,4 +533,4 @@ const ja: WhStrings = {
   fullOff: "全画面を終了",
 };
 
-export const whStrings: Record<Locale, WhStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
+export const whStrings: Record<Locale, WhStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };

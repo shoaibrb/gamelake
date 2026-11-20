@@ -572,6 +572,81 @@ const it: DtStrings = {
   help: "Disegna sulla tela. Strumenti, colori e dimensione sono qui sotto. Con due dita ingrandisci e sposti.",
 };
 
+const ko: DtStrings = {
+  here: "이 기기에서",
+  paintingWith: (n) => `${n}와(과) 함께 그리는 중`,
+  yourPainting: "내 그림",
+  waiting: "파트너를 기다리는 중",
+  partner: "파트너",
+  tools: { brush: "도구", colour: "색", more: "종이와 캔버스", undo: "실행 취소", redo: "다시 실행", idea: "아이디어가 필요해요?", save: "저장", fit: "맞추기", zoomIn: "확대", zoomOut: "축소", move: "이동과 확대" },
+  sheets: { brushes: "도구", colours: "색", canvas: "종이와 캔버스", save: "그림 저장", close: "닫기" },
+  partnerColour: (n) => `${n}의 색 쓰기`,
+  paper: "종이",
+  fresh: "새 캔버스로 시작",
+  freshConfirm: "캔버스를 전부 지울까요? 남겨 두고 싶다면 먼저 그림을 저장하세요.",
+  freshAsk: (n) => `${n}이(가) 새 캔버스에 동의하기를 기다리는 중이에요.`,
+  freshAsked: (n) => `${n}이(가) 새 캔버스를 원해요.`,
+  freshYes: "새 캔버스",
+  freshNo: "계속 그리기",
+  loading: (p) => `그림을 불러오는 중… ${p}%`,
+  full: "캔버스가 가득 찼어요. 그림을 저장하고 새 캔버스로 시작하세요.",
+  savePicture: "그림 저장",
+  share: "공유",
+  saved: "기기에 저장했어요",
+  keepPainting: "여기서 계속 그리기",
+  inviteAgain: "다시 초대",
+  saveNote: "그림은 내 기기에서 만들어져요. 아무것도 업로드되지 않아요.",
+  undoTooOld: "그 선은 너무 오래전 거라 취소할 수 없어요.",
+  hopsStart: "도구를 골라서 뭐든 그려 봐. 틀린 답도, 타이머도 없어. 딱 내 스타일이야.",
+  hopsOnline: "같이 그려 봐. 서로의 선이 그려지는 대로 바로 보여.",
+  hopsJoined: (n) => `${n} 왔어. 아무 데서나 시작해, 선 하나라도 좋아.`,
+  hopsSaved: "저장했어. 액자에 넣어 주고 싶은데, 지난번 그림 액자도 아직 만드는 중이야.",
+  ideas: [
+    "오늘 밤 떠날 수 있다면 가고 싶은 곳을 그려 봐.",
+    "우리의 꿈의 아침 식사, 위에서 본 모습.",
+    "같이 살고 싶은 집. 한 사람은 집 바깥을, 한 사람은 정원을.",
+    "물 위로 지는 노을. 한 사람은 하늘을, 한 사람은 물에 비친 모습을.",
+    "서로를 동물로 그려 봐.",
+    "잊을 수 없는 창밖 풍경.",
+    "필요한 건 다 있는 작은 섬.",
+    "같이 키우고 싶은 반려동물과 그 이름.",
+    "별이 가득한 밤하늘과 그걸 올려다보는 두 사람.",
+    "제일 좋아하는 음식을 정물화로.",
+    "꽃마다 색이 다른 정원.",
+    "비 오는 날의 아늑한 방.",
+    "좋아하는 장소의 지도, 기억에 의지해서.",
+    "기분을 그려 봐. 한 사람은 기분을, 다른 사람은 색을 골라.",
+    "배 한 척, 호수, 그리고 등대.",
+    "둘 다 좋아하는 걸, 글자 없이.",
+  ],
+  onlineIntro: "각자 자기 기기에서 그림 한 장을 함께 그려요. 파트너에게 링크를 보내면 서로의 선이 그려지는 대로 보여요.",
+  brushes: { pen: "펜", marker: "마커", crayon: "크레용", rainbow: "무지개", stamp: "스탬프", eraser: "지우개", fill: "채우기" },
+  brushNotes: {
+    pen: "깔끔한 선. 스타일러스는 세게 누를수록 굵게 그려져요.",
+    marker: "반투명이라 색이 겹쳐 보여요",
+    crayon: "진짜 크레용처럼 거칠거칠해요",
+    rainbow: "그리는 동안 색이 바뀌어요",
+    stamp: "선을 따라 하트, 별, 꽃이 찍혀요",
+    eraser: "종이를 다시 드러내요",
+    fill: "한 영역을 한 가지 색으로 채워요",
+  },
+  size: "크기",
+  stampNames: ["하트", "별", "꽃"],
+  paperNames: { paper: "크림", white: "흰색", night: "밤" },
+  customColour: "원하는 색",
+  tips: [
+    { text: "마커는 반투명이에요. 먼저 넓은 영역을 칠하고, 그 위에 펜으로 선을 그리세요.", on: "marker" },
+    { text: "펜으로 닫힌 도형을 그린 다음, 한 번 눌러 채우세요.", on: "fill" },
+    { text: "스탬프는 선을 따라 하트, 별, 꽃을 흩뿌려요. 크기 옆에서 모양을 고르세요.", on: "stamp" },
+    { text: "무지개는 그리는 동안 색이 바뀌어요. 크고 천천히 원을 그려 보세요.", on: "rainbow" },
+    { text: "크레용은 진짜 크레용처럼 작은 틈이 생겨요. 다른 색으로 덧칠하면 질감이 살아나요.", on: "crayon" },
+    { text: "두 손가락으로 확대해서 작은 부분을 그리세요. 퍼센트를 누르면 전체 그림이 다시 보여요.", on: "more" },
+    { text: "실행 취소는 내 선만 되돌려요. 파트너의 선은 절대 안 지워요.", on: "undo" },
+    { text: "마지막 색 칸에서 원하는 색을 섞을 수 있어요.", on: "colour" },
+  ],
+  help: "캔버스에 그리세요. 도구, 색, 크기는 아래에 있어요. 두 손가락으로 확대하고 이동해요.",
+};
+
 const ja: DtStrings = {
   here: "この端末で",
   paintingWith: (n) => `${n}と描いています`,
@@ -872,7 +947,7 @@ const pl: DtStrings = {
   help: "Rysuj na płótnie. Narzędzia, kolory i rozmiar są pod spodem. Dwoma palcami powiększasz i przesuwasz.",
 };
 
-export const dtStrings: Record<Locale, DtStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
+export const dtStrings: Record<Locale, DtStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };
 
 /** The colours to pick from (same in every language); the last button mixes any other. */
 export const COLOURS = [
@@ -895,4 +970,5 @@ export const COLOUR_NAMES: Record<Locale, string[]> = {
   nl: ["Zwart", "Wit", "Grijs", "Bruin", "Rood", "Oranje", "Amber", "Geel", "Lichtgroen", "Groen", "Turquoise", "Blauw", "Marineblauw", "Paars", "Roze", "Lichtroze"],
   sv: ["Svart", "Vit", "Grå", "Brun", "Röd", "Orange", "Bärnsten", "Gul", "Ljusgrön", "Grön", "Turkos", "Blå", "Marinblå", "Lila", "Rosa", "Ljusrosa"],
   ja: ["黒", "白", "グレー", "茶色", "赤", "オレンジ", "琥珀色", "黄色", "黄緑", "緑", "ターコイズ", "青", "紺", "紫", "ピンク", "薄いピンク"],
+  ko: ["검정", "흰색", "회색", "갈색", "빨강", "주황", "호박색", "노랑", "연두", "초록", "청록", "파랑", "남색", "보라", "분홍", "연분홍"],
 };

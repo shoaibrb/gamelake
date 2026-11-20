@@ -246,6 +246,7 @@ const goalText: Record<string, Record<GoalKind, (n: number, of: number) => strin
   nl: { wins: (n, of) => (of === 1 ? "Win je eerste spel" : `Win ${of} spellen (${n}/${of})`), daily: (n, of) => `Dagelijkse reeks van ${of} dagen (${n}/${of})`, level: (n, of) => `Bereik level ${of} (${n}/${of})` },
   sv: { wins: (n, of) => (of === 1 ? "Vinn ditt första spel" : `Vinn ${of} spel (${n}/${of})`), daily: (n, of) => `${of}-dagars daglig svit (${n}/${of})`, level: (n, of) => `Nå nivå ${of} (${n}/${of})` },
   ja: { wins: (n, of) => (of === 1 ? "はじめてのゲームに勝つ" : `${of}ゲームに勝つ（${n}/${of}）`), daily: (n, of) => `デイリーを${of}日連続でクリア（${n}/${of}）`, level: (n, of) => `レベル${of}に到達（${n}/${of}）` },
+  ko: { wins: (n, of) => (of === 1 ? "첫 승리 거두기" : `${of}번 이기기 (${n}/${of})`), daily: (n, of) => `데일리 ${of}일 연속 (${n}/${of})`, level: (n, of) => `레벨 ${of} 달성 (${n}/${of})` },
 };
 
 /** Hats unlock on milestones; the order matters for the "next hat" teaser. */
@@ -281,6 +282,7 @@ const togetherText: Record<string, (n: number, of: number) => string> = {
   nl: (n, of) => (of === 1 ? "Speel je eerste spel samen uit" : `Speel ${of} spellen samen (${n}/${of})`),
   sv: (n, of) => (of === 1 ? "Spela klart ditt första spel tillsammans" : `Spela ${of} spel tillsammans (${n}/${of})`),
   ja: (n, of) => (of === 1 ? "はじめてのゲームをいっしょに最後まで遊ぶ" : `いっしょに${of}ゲーム遊ぶ（${n}/${of}）`),
+  ko: (n, of) => (of === 1 ? "함께 첫 게임 끝내기" : `함께 ${of}판 하기 (${n}/${of})`),
 };
 
 /**

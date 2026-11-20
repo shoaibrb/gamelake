@@ -190,6 +190,20 @@ export const vsStrings: Record<Locale, VsStrings> = {
       lost: ["あーん、やられた！", "お見事！もう一回やる？"],
     },
   },
+  ko: {
+    twoPlayer: "2인용", youWin: "승리!", hopWins: "홉스 승리!", draw: "무승부!", p1Wins: "플레이어 1 승리!", p2Wins: "플레이어 2 승리!",
+    yourTurn: "내 차례", hopTurn: "홉스가 생각하는 중…", p1Turn: "플레이어 1 차례", p2Turn: "플레이어 2 차례",
+    wins: "승", losses: "패", draws: "무", undo: "되돌리기",
+    winBody: "홉스를 이겼어요. 한 판 더?", loseBody: "이번엔 홉스가 이겼어요. 다시 해 볼까요?", drawBody: "막상막하예요. 한 판 더?",
+    hop: {
+      idle: ["네 차례야, 친구!", "같이 하자!"],
+      think: ["음, 생각 좀 해 볼게…", "어디에 둘까…"],
+      nervous: ["어라, 좋은 수인데!", "잠깐, 그건 못 봤어!"],
+      happy: ["헤헤, 방금 수 괜찮았지!", "걸려들었다!"],
+      win: ["내가 이겼다!", "연못 챔피언은 바로 나야!"],
+      lost: ["으앙, 졌다!", "잘했어. 한 판 더?"],
+    },
+  },
 };
 
 /** Game-specific extras. */
@@ -206,6 +220,7 @@ export const extra = {
     nl: { help: "Krijg drie op een rij vóór Hops. Jij bent de koraalrode X, Hops speelt met de blauwgroene O." },
     sv: { help: "Få tre i rad före Hops. Du är det korallfärgade X:et och Hops spelar det blågröna O:et." },
     ja: { help: "Hopsより先に3つ並べましょう。あなたはコーラルの×、Hopsはティールの○です。" },
+    ko: { help: "홉스보다 먼저 셋을 한 줄로 이으세요. 나는 산호색 X, 홉스는 청록색 O예요." },
   },
   connect4: {
     en: { help: "Tap a column to drop a disc. Connect four in a row, column or diagonal." },
@@ -219,6 +234,7 @@ export const extra = {
     nl: { help: "Tik op een kolom om een schijf te laten vallen. Maak vier op een rij: horizontaal, verticaal of diagonaal." },
     sv: { help: "Tryck på en kolumn för att släppa en bricka. Få fyra i rad, i en kolumn eller diagonalt." },
     ja: { help: "列をタップしてコマを落とします。縦・横・斜めのどれかに4つ並べたら勝ちです。" },
+    ko: { help: "열을 눌러 원판을 떨어뜨리세요. 가로, 세로, 대각선으로 넷을 이으세요." },
   },
   chess: {
     en: { help: "Tap a piece, then a highlighted square, or drag it there. You play white.", check: "Check!", checkmate: "Checkmate", stalemate: "Stalemate", promote: "Promote to", white: "White", black: "Black" },
@@ -232,6 +248,7 @@ export const extra = {
     nl: { help: "Tik op een stuk en dan op een gemarkeerd vakje, of sleep het erheen. Jij speelt met wit.", check: "Schaak!", checkmate: "Schaakmat", stalemate: "Pat", promote: "Promoveren tot", white: "Wit", black: "Zwart" },
     sv: { help: "Tryck på en pjäs och sedan på en markerad ruta, eller dra dit den. Du spelar vit.", check: "Schack!", checkmate: "Schackmatt", stalemate: "Patt", promote: "Befordra till", white: "Vit", black: "Svart" },
     ja: { help: "駒をタップして、光っているマスをタップします。ドラッグでも動かせます。あなたは白です。", check: "チェック！", checkmate: "チェックメイト", stalemate: "ステイルメイト", promote: "昇格先", white: "白", black: "黒" },
+    ko: { help: "말을 누르고 표시된 칸을 누르거나 끌어 옮기세요. 나는 흰색이에요.", check: "체크!", checkmate: "체크메이트", stalemate: "스테일메이트", promote: "승격", white: "흰색", black: "검은색" },
   },
   snake: {
     en: { help: "Swipe, use the arrows or the pad to steer. Eat berries, don't bite your tail.", start: "Tap to start", over: "Splash!", overBody: "The snake tied itself in a knot.", length: "Length", paused: "Paused" },
@@ -245,6 +262,7 @@ export const extra = {
     nl: { help: "Veeg, gebruik de pijltjes of de pad om te sturen. Eet bessen en bijt niet in je eigen staart.", start: "Tik om te starten", over: "Plons!", overBody: "De slang heeft zichzelf in de knoop gelegd.", length: "Lengte", paused: "Gepauzeerd" },
     sv: { help: "Svep, använd pilarna eller riktningsknapparna för att styra. Ät bär, men bit inte dig själv i svansen.", start: "Tryck för att starta", over: "Plask!", overBody: "Ormen har knutit en knut på sig själv.", length: "Längd", paused: "Pausad" },
     ja: { help: "スワイプ、矢印キー、パッドで操作します。ベリーを食べて、しっぽはかまないように。", start: "タップでスタート", over: "ドボン！", overBody: "ヘビが結び目になってしまいました。", length: "長さ", paused: "一時停止中" },
+    ko: { help: "밀거나 방향키, 패드로 방향을 바꾸세요. 열매를 먹고 꼬리는 물지 마세요.", start: "눌러서 시작", over: "앗!", overBody: "뱀이 꼬여 버렸어요.", length: "길이", paused: "일시 정지" },
   },
   crossword: {
     en: { help: "Tap a square, then type. Tap it again to switch between across and down.", across: "Across", down: "Down", check: "Check", reveal: "Reveal", solved: "Solved!", solvedBody: "Every word in place.", notYet: "Something's not right yet. Try Check.", start: "First clue's waiting!", nice: "That word's right!" },
@@ -258,5 +276,6 @@ export const extra = {
     nl: { help: "Tik op een vakje en typ. Tik er nog eens op om te wisselen tussen horizontaal en verticaal.", across: "Horizontaal", down: "Verticaal", check: "Controleer", reveal: "Toon", solved: "Opgelost!", solvedBody: "Elk woord staat op zijn plek.", notYet: "Er klopt nog iets niet. Probeer Controleer.", start: "De eerste aanwijzing wacht op je!", nice: "Dat woord klopt!" },
     sv: { help: "Tryck på en ruta och skriv. Tryck på den igen för att växla mellan vågrätt och lodrätt.", across: "Vågrätt", down: "Lodrätt", check: "Kontrollera", reveal: "Visa", solved: "Löst!", solvedBody: "Alla ord är på plats.", notYet: "Något stämmer inte än. Prova Kontrollera.", start: "Första ledtråden väntar!", nice: "Rätt ord!" },
     ja: { help: "マスをタップして入力します。もう一度タップすると、ヨコとタテが切り替わります。", across: "ヨコ", down: "タテ", check: "チェック", reveal: "答えを見る", solved: "完成！", solvedBody: "すべてのことばが入りました。", notYet: "まだ違うところがあります。「チェック」を試してみましょう。", start: "最初のヒントが待っています！", nice: "正解です！" },
+    ko: { help: "칸을 누르고 입력하세요. 한 번 더 누르면 가로와 세로가 바뀌어요.", across: "가로", down: "세로", check: "확인", reveal: "공개", solved: "완성!", solvedBody: "모든 단어가 제자리에 있어요.", notYet: "아직 틀린 곳이 있어요. 확인을 눌러 보세요.", start: "첫 번째 힌트가 기다려요!", nice: "그 단어 맞았어요!" },
   },
 } as const;

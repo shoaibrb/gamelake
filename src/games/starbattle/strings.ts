@@ -345,6 +345,49 @@ const it: SbStrings = {
   fullOff: "Esci dallo schermo intero",
 };
 
+const ko: SbStrings = {
+  title: "스타 배틀",
+  tagline: "예배당 창문 속 논리 퍼즐",
+  rules: ["모든 가로줄과 세로줄에 별이 하나씩.", "유리 색깔마다 별이 하나씩.", "별끼리는 닿으면 안 돼요. 대각선으로도요."],
+  levels: { easy: "쉬움", medium: "보통", hard: "어려움" },
+  sizes: { easy: "6 × 6", medium: "8 × 8", hard: "10 × 10" },
+  daily: "오늘의 퍼즐",
+  dailyDone: "오늘 완료",
+  play: "시작",
+  resume: "이어 하기",
+  stars: "별",
+  time: "시간",
+  best: "최고 기록",
+  undo: "되돌리기",
+  clear: "지우기",
+  menu: "메뉴",
+  howTap: "한 번 누르면 점, 두 번 누르면 별. 드래그하면 줄에 점을 찍어요.",
+  group: { row: "가로줄", col: "세로줄", reg: "색깔 칸" },
+  lesson: {
+    touch: "별이 있으면 같은 가로줄, 세로줄, 색깔, 그리고 주변 여덟 칸에는 별이 올 수 없어요. 점을 찍으세요.",
+    single: (g) => `이 ${g}에는 별이 들어갈 수 있는 칸이 하나만 남았어요. 거기에 별을 놓으세요.`,
+    squeeze: (g) => `이 ${g}의 별이 어디에 가든 이 칸들에는 별이 올 수 없어요. 점을 찍으세요.`,
+    lines: (n, rows) => `색깔 ${n}개가 이 ${rows ? "가로줄" : "세로줄"} ${n}개 안에만 들어가요. 그래서 이 ${rows ? "가로줄" : "세로줄"}에는 다른 색깔의 별이 들어갈 자리가 없어요. 나머지에 점을 찍으세요.`,
+    wrong: "이 별은 규칙에 어긋나요. 눌러서 치우세요.",
+    done: "모든 별이 제자리에 있어요.",
+  },
+  quip: { start: "가로줄, 세로줄, 색깔마다 별 하나씩!", won: "창문 전체가 반짝여!", clash: "저 두 별은 같이 있을 수 없어." },
+  won: ["창문에 불이 켜졌어요!", "별빛 가득!", "멋지게 풀었어요!"],
+  wonBody: (t) => `${t} 만에 모든 별을 놓았어요.`,
+  next: "다음 퍼즐",
+  again: "다시 하기",
+  changeLevel: "난이도 바꾸기",
+  newIn: (h, m) => `${h}시간 ${m}분 후에 새 퍼즐이 나와요.`,
+  help: "모든 가로줄, 모든 세로줄, 모든 색깔에 별을 하나씩 놓으세요. 별끼리는 대각선으로도 닿으면 안 돼요. 칸을 한 번 누르면 점(별 없음), 두 번 누르면 별이에요.",
+  board: (n) => `스타 배틀 보드, ${n} × ${n}`,
+  cell: (r, c, m) => `${r}행 ${c}열: ${m}`,
+  marks: { empty: "빈칸", dot: "점", star: "별" },
+  turnTitle: "휴대폰을 세로로 돌려 주세요",
+  turnSub: "스타 배틀은 세로 화면으로 플레이해요.",
+  fullOn: "전체 화면",
+  fullOff: "전체 화면 종료",
+};
+
 /** Polish "in this row / column / colour" (the locative and the gender differ). */
 const pl6 = (g: string) => (g === "kolumna" ? "W tej kolumnie" : g === "wiersz" ? "W tym wierszu" : "W tym kolorze");
 
@@ -520,4 +563,4 @@ const ja: SbStrings = {
   fullOff: "全画面を終了",
 };
 
-export const sbStrings: Record<Locale, SbStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
+export const sbStrings: Record<Locale, SbStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };

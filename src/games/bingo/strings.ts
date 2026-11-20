@@ -358,6 +358,50 @@ const it: BingoStrings = {
   winnersTitle: "Vincitori",
 };
 
+const ko: BingoStrings = {
+  play: "플레이",
+  caller: "번호 뽑기",
+  styleTitle: "게임",
+  style: { "75": { name: "75볼", eg: "5 × 5 카드, 미국식" }, "90": { name: "90볼", eg: "3줄 티켓, 영국식" } },
+  cardsTitle: "카드",
+  speedTitle: "속도",
+  speed: { slow: "느리게", normal: "보통", fast: "빠르게" },
+  autoDab: "자동 체크",
+  start: "빙고 시작",
+  intro: "홉스가 번호를 불러요. 카드에서 번호를 체크하고, 상을 따면 가장 먼저 외치세요.",
+  prize: prize("한 줄", "두 줄", "풀하우스", "한 줄", "전체 카드"),
+  claim: (p) => `${p}!`,
+  notYet: "아직이에요! 카드를 확인하세요.",
+  youWon: (p) => `${p} 달성!`,
+  theyWon: (w, p) => `${w} 님이 ${p} 달성`,
+  playingFor: (p) => `목표: ${p}`,
+  ballsOut: (n, of) => `${of}개 중 ${n}개`,
+  you: "나",
+  hopsFriend: (n) => ["홉스", "셸리", "핍"][n % 3],
+  hopsStart: "집중! 첫 번째 공 나간다.",
+  hopsCall: (c) => `${c}!`,
+  teach: (n) => `다음 상까지 ${n}만 있으면 돼요.`,
+  teachDab: "빛나는 번호를 체크하세요. 이미 불린 번호예요.",
+  endWon: "빙고! 풀하우스를 완성했어요",
+  endLost: "좋은 게임이었어요! 카드 한 장 더 할까요?",
+  prizesWon: "받은 상",
+  balls: "불린 공",
+  playAgain: "다시 하기",
+  newGame: "새 게임",
+  next: "다음 공",
+  auto: "자동 호출",
+  pause: "일시정지",
+  voice: "소리 내어 읽기",
+  printCards: (n) => `카드 ${n}장 인쇄`,
+  printTitle: "GameLake 빙고 카드",
+  resetCaller: "새 게임",
+  callerIntro: "집에서 빙고를 진행하나요? 여기서 공을 뽑고, TV나 노트북에 판을 띄우고, 모두에게 줄 카드를 인쇄하세요.",
+  onlineIntro: "친구 최대 8명과 온라인 빙고를 즐기세요. 테이블이 번호를 부르고 모든 당첨을 확인해요.",
+  help: "홉스가 부른 번호가 카드에 있으면 체크하세요. 표시된 상을 완성하면 누구보다 먼저 큰 버튼을 누르세요.",
+  cardN: (n) => `카드 ${n}`,
+  winnersTitle: "당첨자",
+};
+
 const ja: BingoStrings = {
   play: "遊ぶ",
   caller: "コール係",
@@ -534,8 +578,8 @@ const pl: BingoStrings = {
   winnersTitle: "Zwycięzcy",
 };
 
-export const bingoStrings: Record<Locale, BingoStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja };
+export const bingoStrings: Record<Locale, BingoStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };
 /** The style a page opens with in each language (US and Brazil play 75 balls; Europe 90). */
-export const defaultStyle: Record<Locale, Style> = { en: "75", pt: "75", es: "90", tr: "90", fr: "90", de: "90", it: "90", pl: "90", nl: "75", sv: "75", ja: "75" };
+export const defaultStyle: Record<Locale, Style> = { en: "75", pt: "75", es: "90", tr: "90", fr: "90", de: "90", it: "90", pl: "90", nl: "75", sv: "75", ja: "75", ko: "75" };
 /** Speech synthesis language per locale. */
-export const speechLang: Record<Locale, string> = { en: "en-US", es: "es-ES", pt: "pt-BR", tr: "tr-TR", fr: "fr-FR", de: "de-DE", it: "it-IT", pl: "pl-PL", nl: "nl-NL", sv: "sv-SE", ja: "ja-JP" };
+export const speechLang: Record<Locale, string> = { en: "en-US", es: "es-ES", pt: "pt-BR", tr: "tr-TR", fr: "fr-FR", de: "de-DE", it: "it-IT", pl: "pl-PL", nl: "nl-NL", sv: "sv-SE", ja: "ja-JP", ko: "ko-KR" };

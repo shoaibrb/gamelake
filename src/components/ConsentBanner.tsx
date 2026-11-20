@@ -96,6 +96,14 @@ const TEXT: Record<Locale, { title: string; body: string; accept: string; declin
     more: "プライバシーポリシー",
     settings: "Cookie設定",
   },
+  ko: {
+    title: "쿠키",
+    body: "어떤 게임이 사랑받는지 보려고 분석 쿠키를 사용해요. 어느 쪽을 고르든 괜찮아요.",
+    accept: "허용",
+    decline: "거부",
+    more: "개인정보 처리방침",
+    settings: "쿠키 설정",
+  },
 };
 
 /** The footer link that reopens the choice. */
