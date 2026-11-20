@@ -1,7 +1,7 @@
 /**
- * Model cars (playtest, `?playtest=cars`): the three bodies as glTF models made in Blender from CC0 /
- * free-for-commercial-use sources (sources and licences in public/drift/cars/SOURCES.md), instead of the cars
- * built in code (car.ts). Until they pass the playtest, the code-built cars stay the default, and they are
+ * Model cars (playtest, `?playtest=cars`): one glTF car (made in Blender from a free model, source and licence
+ * in public/drift/cars/SOURCES.md) for every body, each in its own paint, instead of the cars built in code (car.ts).
+ * The garage bodies keep their own speed / acceleration / grip; only the look is shared. Until they pass the playtest, the code-built cars stay the default, and they are
  * also the fallback when a model doesn't load.
  *
  * What a model file must look like (the Blender export script makes it so):
@@ -15,30 +15,25 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import { contactShadow, setModelBuilder, shapeOf, type Body, type CarLook, type CarMesh } from "./car";
-import { CAR_BODIES } from "./carPick";
+import { contactShadow, setModelBuilder, shapeOf, type CarLook, type CarMesh } from "./car";
 
-const FILE = (b: Body) => `/drift/cars/${b}.glb`;
+const FILE = "/drift/cars/car.glb";
 const WHEELS = ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"] as const;
 
 /** The loaded models, one per body (each race clones them). */
-const src: Partial<Record<Body, THREE.Object3D>> = {};
+let model: THREE.Object3D | null = null;
 let loading: Promise<boolean> | null = null;
 
-/** Load all three bodies; resolves true when they all loaded (then buildCar uses them), false otherwise. */
+/** Load the car; resolves true when it loaded (then buildCar uses it), false otherwise. */
 export function loadCarModels(): Promise<boolean> {
   if (loading) return loading;
   const ld = new GLTFLoader();
   ld.setMeshoptDecoder(MeshoptDecoder);
-  loading = Promise.all(
-    CAR_BODIES.map((b) =>
-      ld.loadAsync(FILE(b)).then((g) => {
-        if (!WHEELS.every((n) => g.scene.getObjectByName(n))) throw new Error(`drift car ${b}: wheel nodes missing`);
-        src[b] = g.scene;
-      }),
-    ),
-  )
-    .then(() => {
+  loading = ld
+    .loadAsync(FILE)
+    .then((g) => {
+      if (!WHEELS.every((n) => g.scene.getObjectByName(n))) throw new Error("drift car: wheel nodes missing");
+      model = g.scene;
       setModelBuilder(buildModelCar);
       return true;
     })
@@ -51,7 +46,7 @@ export function loadCarModels(): Promise<boolean> {
 }
 
 function buildModelCar(look: CarLook): CarMesh | null {
-  const base = src[look.body];
+  const base = model;
   if (!base) return null;
   const root = new THREE.Group();
   const car = base.clone(true);
@@ -92,6 +87,11 @@ function buildModelCar(look: CarLook): CarMesh | null {
   car.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
+    // inner black filler panels (`blockers*`) sit just under the slimmed body and flicker through it
+    if (!Array.isArray(mesh.material) && mesh.material.name.toLowerCase().startsWith("blockers")) {
+      mesh.visible = false;
+      return;
+    }
     mesh.castShadow = true;
     mesh.material = Array.isArray(mesh.material) ? mesh.material.map(swap) : swap(mesh.material);
   });
