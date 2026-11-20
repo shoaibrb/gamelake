@@ -28,6 +28,7 @@ export const AD_LOCALES = [
   "nl",
   "sv",
   "ja",
+  "ko",
 ] as const;
 
 export type AdSettings = {
