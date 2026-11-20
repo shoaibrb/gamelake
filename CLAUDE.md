@@ -60,8 +60,8 @@ split: ㄲ = ㄱㄱ, ㅘ = ㅗㅏ, ㅐ = ㅏㅣ):
   Red/Green Flag built cards from a short language list (ja and ko showed English); Hangul kept in Hopsketch/Flag/Map Quiz matching and in
   guide heading anchors (ja anchors were empty too); chat filter checks Korean words inside words; Korean nickname filter.
   Audit tools: /home/claude/tools/ko/audit.mjs (locale objects), htmlscan.py (built pages), tests/ko/crawl.py (every /ko/ game page).
-- Not done yet: the new games of the plan (사과게임, 반응속도 테스트, 타자연습 …); 36 Questions / Hot Takes cards are still English in
-  pl, nl, sv and ja (Korean done).
+- Not done yet: the new games of the plan (사과게임, 반응속도 테스트, 타자연습 …). 36 Questions / Hot Takes cards got pl, nl, sv and ja on
+  20 Nov (hand-written; Polish kept gender-neutral like the other decks), so every couples deck is now in all 12 languages.
 
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays
