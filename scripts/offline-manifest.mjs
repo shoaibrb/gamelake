@@ -49,9 +49,25 @@ for (const id of Object.keys(src.games)) {
       }
   }
 }
+// What a game loads later (chunks/game-<folder>[_<folder>]__<piece>, see next.config.ts "gameLazy": a word list,
+// a couples deck, a 3D scene) goes with every game whose page loads that folder's own code (game-<folder>.… / -…).
+const mainFolder = (f) => /\/chunks\/game-([a-z0-9]+)[.-]/.exec(f)?.[1];
+const lazyFolders = (f) => /\/chunks\/game-([a-z0-9_]+)__/.exec(f)?.[1].split("_");
+const byFolder = {}; // folder → game ids whose pages load its own code
+for (const [id, files] of Object.entries(gameCode))
+  for (const f of files) {
+    const folder = mainFolder(f);
+    if (folder) (byFolder[folder] ??= new Set()).add(id);
+  }
+for (const f of allStatic) {
+  const owners = lazyFolders(f);
+  if (!owners) continue;
+  const ids = owners.flatMap((o) => [...(byFolder[o] ?? [])]);
+  if (ids.length) for (const id of ids) gameCode[id].add(f);
+}
 const claimed = new Set(Object.values(gameCode).flatMap((s) => [...s]));
 for (const f of allStatic) {
-  // chunks no page names are loaded on demand (a game's word list, a couples deck): every game may need them
+  // chunks no game claims are loaded on demand by shared code: every game may need them
   if (isGameCode(f) && claimed.has(f)) continue;
   if (f.startsWith("/_next/static/chunks/") || f.startsWith("/_next/static/media/")) common.add(f);
 }

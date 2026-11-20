@@ -819,10 +819,22 @@ piles take `slotName` for that (the pile `key` stays the logic id). Never hard-c
 
 ## Page weight
 Keep pages light: client code must never import `SiteShell`/guides/articles just for a small piece (`LogoMark` lives in its own
-file for that reason). Games are picked by `src/components/GameSwitch.tsx` (client, `next/dynamic` per game) and `next.config.ts`
-puts each `src/games/<id>/` folder in its own `chunks/game-<id>` file, so a game page loads only its game (about 1.6 MB, was
-12.8 MB). A new game needs a line in `GameSwitch`, not `GameBody`. Offline downloads save each game's own code with that game.
-Check `out/games/<slug>/index.html` script sizes after big changes.
+file for that reason). Games are picked by `src/components/GameSwitch.tsx` (client, `next/dynamic` per game). A new game needs a
+line in `GameSwitch`, not `GameBody`.
+Split rules in `next.config.ts` (rewritten 21 Nov 2026: until then every page, home and admin included, loaded eight couples games,
+all 17 decks' cards in 12 languages and Minesweeper, ~2.4 MB, and Word Guess pages every language's word lists):
+- `perGame`: a game folder's modules go in `chunks/game-<id>` only when they sit in that one game's GameSwitch chunk. Anything
+  shared code also imports (couples metadata via `lib/coupleGames.ts`, a strings file) stays with the shared code, and a file two
+  games use (Word Guess parts in Hangman) goes to webpack's shared chunks, so a page never pulls another game's file.
+- `gameLazy`: what a game loads later (`import()` of one language's word list, one couples deck, a 3D scene) is its own
+  `game-<owners>__<piece>` file (owners = every game folder that asks for it, `_`-joined), never glued into the main file.
+  Keep per-language data behind `import()` like that. Web Workers (bots) stay one self-contained file.
+- Site-wide code importing from `src/games/<id>/` is fine for small leaf files (it no longer drags the game in), but use the
+  shared copy where one exists (`todayKey` from `games/shared/dailies`, not minesweeper/engine).
+Offline downloads: `scripts/offline-manifest.mjs` gives each game the `game-*` files its pages name plus every `game-<owners>__*`
+file whose owners include a folder its pages load. After big changes check the built pages: `grep -o 'chunks/game-[^".]*'
+out/index.html out/games/<slug>/index.html | sort -u` must show no game on home and only that game on its page (scripts named in
+a page: home ~1.7 MB, a game page ~2.4 MB).
 
 ## Offline downloads and the Android app
 Any game can be downloaded for offline play, on the website and in the Android app (corner button on the player,

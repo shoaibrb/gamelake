@@ -15,7 +15,7 @@ import { accountStrings } from "@/lib/accountStrings";
 import { FramedAvatar, frameOf, nameClass, nameColour } from "./Flair";
 import { parseFlair } from "@/lib/rewards";
 import { localePath, type Locale } from "@/lib/i18n";
-import { todayKey } from "@/games/minesweeper/engine";
+import { todayKey } from "@/games/shared/dailies";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import { DAILY_BITS } from "@/games/shared/dailies";
 import { BOARD_TABS, NO_ONLINE_BOARD, type BoardTab } from "@/lib/boardModes";
