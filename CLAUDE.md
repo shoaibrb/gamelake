@@ -277,6 +277,9 @@ clean code. Every chat follows this before anything reaches `main`:
 3. **`node scripts/release-check.mjs` must say READY** (types for site + tables Worker, lint errors, secrets, eval, SQL built from
    request values, raw HTML, AI/Claude footprint, content rules, trademarks, privacy-page upkeep, production dependency advisories,
    commit identity, production build). Read every WARN: fix it or say why in the commit message. `--quick` skips the build while working.
+   It is the ONLY type and lint check: `next build` skips its own (`ignoreBuildErrors` / `ignoreDuringBuilds` in next.config.ts, 20 Nov
+   2026) because with twelve locales it pushed the build past the 8 GB of Cloudflare's build machines (and this workspace). Never push
+   to `main` without it saying READY. Peak build memory is ~4.9 GB; kill leftover `jest-worker` processes before building again.
 4. **Then the browser tests**, by hand with Playwright: 390×844 phone and desktop, a full game to the end card, no console errors or
    failed requests on the pages you touched; online games with two browsers (or the latency sims). Look at the screenshots.
 4b. **After the push, don't sit watching the deploy** (Shoaib, 18 Nov 2026: four chats were stuck on "checking deploy" at once).

@@ -14,6 +14,11 @@ function buildId() {
  * so it can be served from a CDN with no server to scale.
  */
 const nextConfig: NextConfig = {
+  // Types and lint are checked by scripts/release-check.mjs (tsc + eslint) before every push to main. Next's own pass repeated
+  // them inside the build and, with twelve locales, pushed it past 8 GB, the memory of Cloudflare's build machines (20 Nov 2026:
+  // the build was OOM-killed at "checking validity of types"; without it the build peaks at ~4.9 GB).
+  typescript: { ignoreBuildErrors: true },
+  eslint: { ignoreDuringBuilds: true },
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
