@@ -55,7 +55,7 @@ export const reactionStrings: Record<Locale, ReactionStrings> = {
     },
   },
   es: {
-    title: "Test de Reacción",
+    title: "Test de Reflejos",
     help: "Espera la señal y toca lo más rápido que puedas. Cinco intentos; tu tiempo de reacción medio en milisegundos es tu resultado. Tocar antes de la señal te cuesta el intento.",
     testLabel: "Prueba",
     tests: {
@@ -83,7 +83,7 @@ export const reactionStrings: Record<Locale, ReactionStrings> = {
     },
   },
   pt: {
-    title: "Teste de Reação",
+    title: "Teste de Reflexo",
     help: "Espere o sinal e toque o mais rápido que puder. Cinco tentativas; seu tempo de reação médio em milissegundos é o resultado. Tocar antes do sinal gasta a tentativa.",
     testLabel: "Teste",
     tests: {
@@ -111,7 +111,7 @@ export const reactionStrings: Record<Locale, ReactionStrings> = {
     },
   },
   tr: {
-    title: "Reaksiyon Testi",
+    title: "Refleks Testi",
     help: "İşareti bekle, sonra olabildiğince hızlı dokun. Beş deneme; milisaniye cinsinden ortalama tepki süren sonucundur. İşaretten önce dokunursan o deneme yanar.",
     testLabel: "Test",
     tests: {
@@ -195,7 +195,7 @@ export const reactionStrings: Record<Locale, ReactionStrings> = {
     },
   },
   pl: {
-    title: "Test Refleksu",
+    title: "Test Reakcji",
     help: "Poczekaj na sygnał i dotknij najszybciej, jak potrafisz. Pięć prób; twój średni czas reakcji w milisekundach to wynik. Dotknięcie przed sygnałem kosztuje próbę.",
     testLabel: "Test",
     tests: {
@@ -223,7 +223,7 @@ export const reactionStrings: Record<Locale, ReactionStrings> = {
     },
   },
   it: {
-    title: "Test di Reazione",
+    title: "Test dei Riflessi",
     help: "Aspetta il segnale, poi tocca più veloce che puoi. Cinque tentativi; il tuo tempo di reazione medio in millisecondi è il risultato. Toccare prima del segnale ti fa perdere il tentativo.",
     testLabel: "Test",
     tests: {
@@ -251,7 +251,7 @@ export const reactionStrings: Record<Locale, ReactionStrings> = {
     },
   },
   nl: {
-    title: "Reactietest",
+    title: "Reactiesnelheid Test",
     help: "Wacht op het signaal en tik zo snel als je kunt. Vijf pogingen; je gemiddelde reactietijd in milliseconden is je uitslag. Wie vóór het signaal tikt, verliest die poging.",
     testLabel: "Test",
     tests: {
@@ -307,7 +307,7 @@ export const reactionStrings: Record<Locale, ReactionStrings> = {
     },
   },
   ja: {
-    title: "反応速度テスト",
+    title: "反射神経テスト",
     help: "合図を待って、できるだけ速くタップします。5回測って、平均の反応時間（ミリ秒）が結果です。合図の前にタップするとその回は無効です。",
     testLabel: "テスト",
     tests: {

@@ -591,9 +591,11 @@ export const games: Game[] = [
     id: "reaction",
     art: "reaction",
     category: "arcade",
-    // Ahrefs KR 21 Nov 2026: 반응속도 테스트 80K a month (KD 6), 반응속도 9.7K
-    name: { en: "Reaction Time Test", es: "Test de Reacción", pt: "Teste de Reação", tr: "Reaksiyon Testi", fr: "Test de Réaction", de: "Reaktionstest", it: "Test di Reazione", pl: "Test Refleksu", nl: "Reactietest", sv: "Reaktionstest", ja: "反応速度テスト", ko: "반응속도 테스트" },
-    slug: { en: "reaction-time-test", es: "test-de-reaccion", pt: "teste-de-reacao", tr: "reaksiyon-testi", fr: "test-de-reaction", de: "reaktionstest", it: "test-di-reazione", pl: "test-refleksu", nl: "reactietest", sv: "reaktionstest", ja: "hannou-sokudo-test", ko: "reaction-time-test" },
+    // Ahrefs 21 Nov 2026: KR 반응속도 테스트 80K (KD 6); US reaction time test 82K; BR teste de reflexo 2.7K (reação 1.3K); DE reaktionstest 4.1K;
+    // JP 反射神経テスト 9.8K (反応速度テスト 8.4K); TR refleks testi 800; IT test riflessi 800; PL test reakcji 700; FR test de réaction 400;
+    // ES test de reflejos 250 (MX 200); NL reactiesnelheid test 150; SE reaktionstest 70
+    name: { en: "Reaction Time Test", es: "Test de Reflejos", pt: "Teste de Reflexo", tr: "Refleks Testi", fr: "Test de Réaction", de: "Reaktionstest", it: "Test dei Riflessi", pl: "Test Reakcji", nl: "Reactiesnelheid Test", sv: "Reaktionstest", ja: "反射神経テスト", ko: "반응속도 테스트" },
+    slug: { en: "reaction-time-test", es: "test-de-reflejos", pt: "teste-de-reflexo", tr: "refleks-testi", fr: "test-de-reaction", de: "reaktionstest", it: "test-riflessi", pl: "test-reakcji", nl: "reactiesnelheid-test", sv: "reaktionstest", ja: "hansha-shinkei-test", ko: "reaction-time-test" },
     blurb: {
       en: "Wait for green, tap fast. Your reaction time in milliseconds.",
       es: "Espera el verde y toca rápido. Tu tiempo de reacción en milisegundos.",
@@ -614,9 +616,11 @@ export const games: Game[] = [
     art: "typing",
     category: "word",
     daily: true,
-    // Ahrefs KR 21 Nov 2026: 타자연습 164K a month (KD 55), 타자 연습 12K
-    name: { en: "Typing Practice", es: "Práctica de Mecanografía", pt: "Treino de Digitação", tr: "Klavye Hız Testi", fr: "Exercice de Dactylographie", de: "Tipptrainer", it: "Esercizi di Dattilografia", pl: "Nauka Pisania na Klawiaturze", nl: "Typen Oefenen", sv: "Skrivträning", ja: "タイピング練習", ko: "타자연습" },
-    slug: { en: "typing-practice", es: "practica-de-mecanografia", pt: "treino-de-digitacao", tr: "klavye-hiz-testi", fr: "exercice-de-dactylographie", de: "tipptrainer", it: "esercizi-di-dattilografia", pl: "nauka-pisania-na-klawiaturze", nl: "typen-oefenen", sv: "skrivtraning", ja: "typing-renshu", ko: "typing-practice" },
+    // Ahrefs 21 Nov 2026: KR 타자연습 164K (KD 55) + 타자 연습 12K; US typing test 429K, typing practice 116K; BR teste de digitação 40K KD 15;
+    // TR klavye hız testi 43K KD 2; FR dactylographie 14K, test de dactylographie 3.5K; DE 10 finger schreiben 9.3K (tipptrainer 400);
+    // ES mecanografía 6K; IT dattilografia 3.9K; PL test szybkiego pisania 1.4K; NL typetest 2.1K; SE tangentbordsträning 800; JP タイピング練習 83K
+    name: { en: "Typing Practice", es: "Práctica de Mecanografía", pt: "Teste de Digitação", tr: "Klavye Hız Testi", fr: "Test de Dactylographie", de: "10 Finger Schreiben", it: "Esercizi di Dattilografia", pl: "Test Szybkiego Pisania", nl: "Typetest", sv: "Tangentbordsträning", ja: "タイピング練習", ko: "타자연습" },
+    slug: { en: "typing-practice", es: "practica-de-mecanografia", pt: "teste-de-digitacao", tr: "klavye-hiz-testi", fr: "test-de-dactylographie", de: "10-finger-schreiben", it: "esercizi-di-dattilografia", pl: "test-szybkiego-pisania", nl: "typetest", sv: "tangentbordstraning", ja: "typing-renshu", ko: "typing-practice" },
     blurb: {
       en: "Type the line on the paper: key positions, words, sentences and long passages. Speed and accuracy.",
       es: "Escribe la línea del papel: teclas, palabras, frases y textos largos. Velocidad y precisión.",

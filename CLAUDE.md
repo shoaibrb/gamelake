@@ -64,7 +64,11 @@ split: ㄲ = ㄱㄱ, ㅘ = ㅗㅏ, ㅐ = ㅏㅣ):
 - Korean new games (Ahrefs KR, 21 Nov 2026, the 900 rule applied): 사과게임 102K KD 5, 반응속도 테스트 80K KD 6 (+반응속도 9.7K),
   타자연습 164K KD 55 (+타자 연습 12K), 바둑 4.9K KD 65, 윷놀이 3.9K KD 13, 틀린그림찾기 3.0K KD 0, 숨은그림찾기 2.4K KD 0,
   끝말잇기 1.3K KD 7, 미로찾기 1.3K KD 0, 고스톱 1.2K KD 49, 장기 1.0K KD 40, 공기놀이 900. Dropped (<900): 초성퀴즈 600, 숫자야구 350,
-  맞고 200, 피아노 타일 100, 단어 게임 100. Already ours: 지뢰찾기 58K, 솔리테어 22K, 오목 10K, 마작 7.5K, 수박게임 6.6K, 스도쿠 4.0K. 36 Questions / Hot Takes cards got pl, nl, sv and ja on
+  맞고 200, 피아노 타일 100, 단어 게임 100.
+- Other markets for the next Korean games (Ahrefs, Iftikhar profile, 21 Nov 2026): maze = TR labirent 26K KD 0, FR labyrinthe 22K, BR
+  labirinto 14K KD 1, PL labirynt 13K, DE labyrinth 11K (+ labyrinth spiel 1.2K), IT labirinto 6.7K, JP 迷路 6.4K, MX laberintos 4.4K
+  (ES 1.8K), SE labyrint 4.0K, NL doolhof 2.8K (+ spel 1.3K), US mazes 4.6K + maze game 2.7K, KR 미로 3.9K; word chain = US word chain
+  game 12K KD 12, JP しりとり 11K KD 5 (elsewhere under 900); yut nori US 700; janggi US 50 (Korea only). Already ours: 지뢰찾기 58K, 솔리테어 22K, 오목 10K, 마작 7.5K, 수박게임 6.6K, 스도쿠 4.0K. 36 Questions / Hot Takes cards got pl, nl, sv and ja on
   20 Nov (hand-written; Polish kept gender-neutral like the other decks), so every couples deck is now in all 12 languages.
 
 ## Apple Game (사과게임, 21 Nov 2026)

@@ -105,7 +105,7 @@ export const typingStrings: Record<Locale, TypingStrings> = {
     newBest: "¡Nuevo récord!",
   },
   pt: {
-    title: "Treino de digitação",
+    title: "Teste de Digitação",
     help: "Digite a linha que aparece, o mais rápido e certo que puder. O relógio começa na primeira tecla. A velocidade é em palavras por minuto (5 toques = 1 palavra).",
     kindLabel: "Treino",
     keys: "Posição das teclas",
@@ -173,7 +173,7 @@ export const typingStrings: Record<Locale, TypingStrings> = {
     newBest: "Yeni rekor!",
   },
   fr: {
-    title: "Exercice de dactylographie",
+    title: "Test de Dactylographie",
     help: "Tapez la ligne affichée, aussi vite et aussi juste que possible. Le chrono démarre à la première touche. La vitesse est en mots par minute (5 frappes = 1 mot).",
     kindLabel: "Exercice",
     keys: "Position des touches",
@@ -207,7 +207,7 @@ export const typingStrings: Record<Locale, TypingStrings> = {
     newBest: "Nouveau record !",
   },
   de: {
-    title: "Tipptrainer",
+    title: "10 Finger Schreiben",
     help: "Tippe die angezeigte Zeile so schnell und genau wie möglich. Die Zeit läuft ab der ersten Taste. Das Tempo ist in Wörtern pro Minute (5 Anschläge = 1 Wort).",
     kindLabel: "Übung",
     keys: "Tastenpositionen",
@@ -275,7 +275,7 @@ export const typingStrings: Record<Locale, TypingStrings> = {
     newBest: "Nuovo record!",
   },
   pl: {
-    title: "Nauka pisania na klawiaturze",
+    title: "Test Szybkiego Pisania",
     help: "Przepisz pokazaną linijkę jak najszybciej i najdokładniej. Czas rusza z pierwszym klawiszem. Szybkość to słowa na minutę (5 uderzeń = 1 słowo).",
     kindLabel: "Ćwiczenie",
     keys: "Położenie klawiszy",
@@ -309,7 +309,7 @@ export const typingStrings: Record<Locale, TypingStrings> = {
     newBest: "Nowy rekord!",
   },
   nl: {
-    title: "Typen oefenen",
+    title: "Typetest",
     help: "Typ de regel die je ziet, zo snel en precies als je kunt. De tijd loopt vanaf je eerste toets. Snelheid is in woorden per minuut (5 aanslagen = 1 woord).",
     kindLabel: "Oefening",
     keys: "Toetsposities",
@@ -343,7 +343,7 @@ export const typingStrings: Record<Locale, TypingStrings> = {
     newBest: "Nieuw record!",
   },
   sv: {
-    title: "Skrivträning",
+    title: "Tangentbordsträning",
     help: "Skriv raden som visas så snabbt och exakt du kan. Tiden startar vid första tangenten. Farten är ord per minut (5 tangenttryck = 1 ord).",
     kindLabel: "Övning",
     keys: "Tangenternas platser",

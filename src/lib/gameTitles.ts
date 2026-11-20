@@ -161,8 +161,8 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   // Typing Practice (21 Nov 2026): Korea searches 타자연습 164K a month (KD 55)
   typing: {
     en: {
-      title: "Typing Practice: Free Typing Test, Words a Minute",
-      description: "Practise typing free: type the line, see your speed in words a minute and your accuracy. Key positions, words, sentences, long passages and a daily test.",
+      title: "Typing Test & Typing Practice: Free, Words a Minute",
+      description: "Free typing test and typing practice: type the line, see your speed in words a minute and your accuracy. Key positions, words, sentences, long passages and a daily test.",
     },
     ja: {
       title: "タイピング練習：無料でできるタイピングゲーム",
@@ -172,6 +172,42 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "타자연습: 무료 한글 타자 연습, 타수 측정",
       description: "타자연습을 무료로 해 보세요. 문장을 치면 타수와 정확도를 바로 알려 줘요. 자리 연습, 낱말 연습, 짧은 글, 긴 글, 오늘의 타자와 친구 대결까지. 설치 없이 바로.",
     },
+    es: {
+      title: "Mecanografía: test de mecanografía gratis online",
+      description: "Practica mecanografía gratis: escribe la línea y mira tu velocidad en palabras por minuto y tu precisión. Teclas, palabras, frases, textos largos y un reto diario.",
+    },
+    pt: {
+      title: "Teste de Digitação Grátis: treino e jogo de digitação",
+      description: "Faça o teste de digitação grátis: digite a linha e veja sua velocidade em palavras por minuto e sua precisão. Teclas, palavras, frases, textos longos e desafio diário.",
+    },
+    tr: {
+      title: "Klavye Hız Testi: Ücretsiz Hızlı Yazma Testi",
+      description: "Ücretsiz klavye hız testi ve 10 parmak klavye çalışması: satırı yaz, dakikadaki kelime hızını ve doğruluğunu gör. Tuşlar, kelimeler, cümleler ve günlük test.",
+    },
+    fr: {
+      title: "Test de Dactylographie gratuit : dactylographie en ligne",
+      description: "Test de dactylographie gratuit : tapez la ligne, voyez votre vitesse en mots par minute et votre précision. Touches, mots, phrases, longs textes et défi du jour.",
+    },
+    de: {
+      title: "10 Finger Schreiben: kostenloser Tipptrainer & Schreibtest",
+      description: "10 Finger Schreiben kostenlos üben: tippe die Zeile und sieh dein Tempo in Wörtern pro Minute und deine Genauigkeit. Tasten, Wörter, Sätze, lange Texte, Tagestest.",
+    },
+    it: {
+      title: "Dattilografia: test di dattilografia gratis online",
+      description: "Esercizi di dattilografia gratis: scrivi la riga e guarda velocità in parole al minuto e precisione. Tasti, parole, frasi, testi lunghi e sfida del giorno.",
+    },
+    pl: {
+      title: "Test Szybkiego Pisania: darmowy test pisania online",
+      description: "Darmowy test szybkiego pisania: przepisz linijkę i sprawdź szybkość w słowach na minutę oraz dokładność. Klawisze, słowa, zdania, długie teksty i test dnia.",
+    },
+    nl: {
+      title: "Typetest: gratis typen oefenen en typsnelheid meten",
+      description: "Gratis typetest: typ de regel en zie je snelheid in woorden per minuut en je nauwkeurigheid. Toetsen, woorden, zinnen, lange teksten en een dagtest.",
+    },
+    sv: {
+      title: "Tangentbordsträning: gratis skrivtest online",
+      description: "Gratis tangentbordsträning och skrivtest: skriv raden och se din fart i ord per minut och din träffsäkerhet. Tangenter, ord, meningar, långa texter och dagens test.",
+    },
   },
   // Reaction Time (21 Nov 2026): Korea searches 반응속도 테스트 80K a month (KD 6)
   reaction: {
@@ -180,12 +216,48 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Test your reaction time free: wait for green, tap fast. Five tries give your average in milliseconds. Sight, sound and aim tests, plus online challenges.",
     },
     ja: {
-      title: "反応速度テスト：あなたの反射神経をミリ秒で測定【無料】",
+      title: "反射神経テスト：反応速度をミリ秒で測定【無料】",
       description: "反応速度テストを無料で。緑になった瞬間にタップして、5回の平均をミリ秒で表示。視覚・聴覚・エイムの3種類、友だちとのオンライン対戦も。",
     },
     ko: {
       title: "반응속도 테스트: 내 반응속도 몇 ms? 무료로 바로 측정",
       description: "반응속도 테스트를 무료로 해 보세요. 초록색이 되는 순간 탭하면 5번 평균을 밀리초로 알려 줘요. 시각·청각·에임 테스트와 친구 대결까지. 설치 없이 바로.",
+    },
+    es: {
+      title: "Test de Reflejos: mide tu tiempo de reacción gratis",
+      description: "Test de reflejos gratis: espera el verde y toca rápido. Cinco intentos dan tu tiempo de reacción medio en milisegundos. Pruebas de vista, sonido y puntería.",
+    },
+    pt: {
+      title: "Teste de Reflexo: teste de reação grátis online",
+      description: "Teste de reflexo grátis: espere o verde e toque rápido. Cinco tentativas dão seu tempo de reação médio em milissegundos. Testes de visão, som e mira.",
+    },
+    tr: {
+      title: "Refleks Testi: Ücretsiz Reaksiyon Süresi Testi",
+      description: "Ücretsiz refleks testi: yeşili bekle, hızlı dokun. Beş deneme milisaniye cinsinden ortalama tepki süreni verir. Görme, ses ve nişan testleri.",
+    },
+    fr: {
+      title: "Test de Réaction gratuit : mesurez vos réflexes",
+      description: "Test de réaction gratuit : attendez le vert et touchez vite. Cinq essais donnent votre temps de réaction moyen en millisecondes. Vue, son et visée.",
+    },
+    de: {
+      title: "Reaktionstest: Reaktionszeit kostenlos testen",
+      description: "Kostenloser Reaktionstest: Warte auf Grün und tippe schnell. Fünf Versuche ergeben deine Reaktionszeit in Millisekunden. Sehen, Hören und Zielen.",
+    },
+    it: {
+      title: "Test dei Riflessi: tempo di reazione gratis online",
+      description: "Test dei riflessi gratis: aspetta il verde e tocca veloce. Cinque prove danno il tuo tempo di reazione medio in millisecondi. Vista, suono e mira.",
+    },
+    pl: {
+      title: "Test Reakcji: sprawdź czas reakcji za darmo",
+      description: "Darmowy test reakcji: poczekaj na zielony i dotknij szybko. Pięć prób daje średni czas reakcji w milisekundach. Wzrok, słuch i celność.",
+    },
+    nl: {
+      title: "Reactiesnelheid Test: gratis reactietest online",
+      description: "Gratis reactiesnelheid test: wacht op groen en tik snel. Vijf pogingen geven je gemiddelde reactietijd in milliseconden. Zien, horen en mikken.",
+    },
+    sv: {
+      title: "Reaktionstest: testa din reaktionstid gratis",
+      description: "Gratis reaktionstest: vänta på grönt och tryck snabbt. Fem försök ger din genomsnittliga reaktionstid i millisekunder. Syn, ljud och sikte.",
     },
   },
   // Apple Game (21 Nov 2026): Korea searches 사과게임 102K a month (KD 5)
