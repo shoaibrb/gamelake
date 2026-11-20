@@ -10,7 +10,7 @@ import { openSession, dbUse, withBookmark } from "../../server/d1session";
 import { nameAllowed } from "../../server/names";
 import { allowedEndpoint, sendDueReminders, vapidKeys } from "../../server/push";
 import { isTableGame } from "../../src/games/shared/tableProtocol";
-import { scoreGames, vsGames } from "../../src/lib/boardGames";
+import { scoreGames, serverBoards, vsGames } from "../../src/lib/boardGames";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCounters, recordEvent } from "../../server/analytics";
@@ -740,11 +740,13 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const period = url.searchParams.get("period") ?? "all";
       // "online" boards are read-only here: the table server writes those results, never the browser
       const online = mode === "online" && isTableGame(game);
-      if (!online && (!(SCORE_GAMES.has(game) || VS_GAMES.has(game)) || !MODES.has(mode)))
+      // a board the table writes (Escape Room: one per case, its mode is the case id)
+      const served = !!serverBoards[game]?.includes(mode);
+      if (!online && !served && (!(SCORE_GAMES.has(game) || VS_GAMES.has(game)) || !MODES.has(mode)))
         return fail(400, "bad_board");
       const vs = VS_GAMES.has(game) || online;
       // a time board keeps each player's fastest (fewest seconds, or milliseconds for Reaction Time) and ranks the smallest first
-      const time = !vs && (mode === "time" || mode === "ms");
+      const time = !vs && (mode === "time" || mode === "ms" || served);
       const agg = vs ? "SUM(won)" : time ? "MIN(score)" : "MAX(score)";
       let where = "game = ? AND mode = ?";
       const args: (string | number)[] = [game, mode];
@@ -1232,6 +1234,8 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const score = Math.round(Number(b.score));
       if (
         !(SCORE_GAMES.has(game) || VS_GAMES.has(game)) ||
+        // these boards are written by the table server only (a time the browser reports can't be trusted)
+        serverBoards[game] ||
         !MODES.has(mode) ||
         !Number.isFinite(score) ||
         score < 0 ||

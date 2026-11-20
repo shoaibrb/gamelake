@@ -1602,3 +1602,73 @@ button.slot {
   padding-right: env(safe-area-inset-right);
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+/* solo (21 Nov 2026): one person plays both rooms */
+.soloGo {
+  flex: none;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 22px;
+  color: var(--paperInk);
+  box-shadow: inset 0 0 0 1.5px var(--brass2);
+}
+.folderBody .soloGo + .soft {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.switchRoom {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 34%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(214, 169, 78, 0.18);
+  box-shadow: inset 0 0 0 1.5px var(--brass2);
+  color: var(--ink);
+  font: 700 13px var(--font-sans, Figtree, sans-serif);
+  cursor: pointer;
+}
+.switchRoom svg {
+  flex: none;
+}
+.switchRoom span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.boardNote {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.opening {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 220px;
+  padding: 24px;
+  color: var(--ink);
+  font: 600 16px var(--font-sans, Figtree, sans-serif);
+  text-align: center;
+}
+/* phones: the room switch shares the bar with the clock and four buttons, so everything tightens a little */
+@media (max-width: 440px) {
+  .top {
+    gap: 6px;
+    padding: 8px;
+  }
+  .top .fsBtn {
+    width: 38px;
+  }
+  .switchRoom {
+    max-width: 112px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}

@@ -994,7 +994,7 @@ the API's own copy had drifted, so Pool and Tressette scores were refused). A ga
 (the talk/write-your-own couples games have none). A recorded difficulty must be `<game>-<mode>` (a bare "easy" is read as Minesweeper:
 Pool's wins went to Minesweeper's boards, and MASH/Fortune Teller/Couple Show counted as Minesweeper in stats). Co-op boards: Duet
 (song score by difficulty), Heartstring and Seesaw (mode `stars`: stars collected over all levels, `GameResult.board`), Escape Room
-(mode `time`: seconds, `MIN` and smallest first; `Board.kind` "time" shows m:ss); none has an Online board (`NO_ONLINE_BOARD`).
+(one board per case since 21 Nov 2026, written by the table only: see Escape Room "Solo and the boards"; seconds, `MIN`, smallest first, `Board.kind` "time"); none has an Online board (`NO_ONLINE_BOARD`).
 River Crossing's tabs are its level groups (1–2, 3–4, 5+); Shut the Box has no Solo tab (solo rounds stay off the boards).
 Only people with an account show on any leaderboard (Shoaib, 14 Nov: `ON_BOARDS` in the API); guests get the sign-up sheet
 (`SignUpSheet.tsx`, username + password, no email) on Me and Leaderboard, "Not now" holds for the browser session
@@ -1402,6 +1402,22 @@ on phones), the partner, the sound card, `?` (hints and leave; it left the botto
 screens. The Night Gallery plays in navy (`.stage[data-case="gallery"]`). Each case has its own quiet track (`escaperoom/music.ts`:
 `caseTrack`, romance specs at gain ~0.3, names per locale in `TUNE`); the gallery's is a drone (`RomanceSpec.drone`: intensity 0.5–0.98
 plays only the pad and low note), set to 0.6 while the lights are out (flag `dark`).
+Solo and the boards (21 Nov 2026, Shoaib: "solo works"; mockup canvas https://claude.ai/artifact/HqaR68m69jZ7wz49zhmnJc, option B):
+one person plays both rooms on a TABLE FOR ONE (not in the browser, so the time is the table's). `GameMeta.solo` names the option
+(`solo: "1"`, `hidden` so the invite card never shows it; `soloTable()`): /init makes a 1-seat table that starts when its person sits
+down; while they're away it waits `SOLO_AWAY_MS` 30 min (never `seatLost`), then closes; useTable sends no invite act for it. Engine:
+`s.solo`, every message carries `r` (the room it's done in; a seat-only lock in the shared room passes its own seat), the two door
+handles may be turned `SOLO_PULL_MS` 15 s apart (Case 4: one pull at the shared door turns both). Page: "Play solo" on the case file
+(`mode` "solo", `table.invite(1, {case, solo: "1"})`), `room` state = `me`, the bar's partner avatar becomes the room switch
+(`.switchRoom`), the hatch's Put in = carry it to the other room (hatch + take), no chat; seat-only spots/layers all show in solo.
+Boards: ONE PER CASE (mode = case id, `serverBoards` in src/lib/boardGames.ts, tabs in BOARD_TABS), seconds incl. hint costs (every case
+now: `hintCost` 1:00 on Cases 1–3, 2:00 on hard ones). Written ONLY by the table (`LivePlugin.board`/`boarded`, `writeBoard` in
+tables/src/index.ts): signed-in people only, and only when NOBODY at the table has a row on that case yet (a replay, or a run guided by
+someone who knows the answers, counts for no one); the end card says which (`st.rec` on / again / guest). The API refuses every browser
+post for these games; the page records XP with `practice: true`. The old mixed "time" board is retired (rows left in D1). Pairs and solo
+share each case's board. Tests: `/home/claude/tools/er/solosim.ts` (every case solo through the plugin; `DUMP=<case>` writes the moves),
+`/home/claude/tests/er/solo.py` (phone + desktop on wrangler dev + pages dev; the tables Worker's local D1 needs a `scores` and `users`
+table to see the write).
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.

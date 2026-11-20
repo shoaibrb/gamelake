@@ -20,6 +20,10 @@ export const LOCKOUT_MS = 20_000;
 /** Hard cases: a lock's hints open this long after it can first be worked, and each hint shown adds this to the time */
 export const HINT_DELAY_MS = 180_000;
 export const HINT_COST_MS = 120_000;
+/** Cases 1–3: each hint shown adds this to the time (the boards would otherwise reward hints) */
+export const HINT_COST_EASY_MS = 60_000;
+/** Solo: turning one room's door handle holds it this long while you get to the other room's */
+export const SOLO_PULL_MS = 15_000;
 
 /** What the code pad can send: digits, a clock's colon, compass points, lever arrows and the dial symbols. */
 export const TELL = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ":", "N", "E", "S", "W", "U", "D", "moon", "star", "club", "diamond", "heart", "spade", "crown", "eye", "sun", "feather"] as const;
@@ -49,6 +53,11 @@ export type ErState = {
   v: number;
   /** a quick-match table (two strangers): no free text, only pings and the code pad */
   q?: 1;
+  /** solo: one person plays both rooms; every message says which room it acts in (`r`) */
+  solo?: 1;
+  /** the boards' answer, set by the table once the escape is written down: "on" counted, "again" someone at the
+   *  table had escaped this case before, "guest" nobody signed in */
+  rec?: "on" | "again" | "guest";
   /* hard cases only (absent in the others, so their state is exactly as before) */
   /** wrong codes in a row per lock */
   miss?: Record<string, number>;
@@ -97,8 +106,9 @@ export const inShared = (s: ErState, c: CaseDef, seat: number) => !!c.shared && 
 /** The seat can work this lock: its own room's, or the shared room's once inside (and the lock isn't the other seat's). */
 export const canWork = (s: ErState, c: CaseDef, l: LockDef, seat: number) =>
   l.room === 2 ? inShared(s, c, seat) && (l.seat === undefined || l.seat === seat) : l.room === seat;
-/** Hard cases: the time on the end card and the boards = the real time plus HINT_COST_MS per hint shown. */
-export const penaltyMs = (s: ErState) => (caseOf(s.c).hard ? hintsUsed(s) * HINT_COST_MS : 0);
+/** The time on the end card and the boards = the real time plus a cost per hint shown (2:00 on hard cases, 1:00 on the others). */
+export const hintCost = (c: CaseDef) => (c.hard ? HINT_COST_MS : HINT_COST_EASY_MS);
+export const penaltyMs = (s: ErState) => hintsUsed(s) * hintCost(caseOf(s.c));
 export const finalMs = (s: ErState) => (s.done ? s.done - s.t0 : 0) + penaltyMs(s);
 /** Hard cases: when a lock's hints open (table time), or 0 if it can't be worked yet. */
 export const hintsAt = (s: ErState, l: LockDef) => (s.seen?.[l.id] ? s.seen[l.id] + HINT_DELAY_MS : 0);
@@ -128,9 +138,11 @@ function give(s: ErState, l: LockDef, seat: Room) {
 
 /** Apply a player's message. Returns a private reply (right/wrong answer) or null. Mutates `s`. */
 export function input(s: ErState, seat: number, d: unknown, now: number): ErReply {
-  if (seat !== 0 && seat !== 1) return null;
   const m = d as Partial<ErIn> & Record<string, unknown>;
   if (!m || typeof m !== "object") return null;
+  // solo: the one player says which room (seat) they act in
+  if (s.solo) seat = m.r === 0 || m.r === 1 ? m.r : -1;
+  if (seat !== 0 && seat !== 1) return null;
   const c = caseOf(s.c);
   const me = seat as 0 | 1;
   const bump = () => {
@@ -244,9 +256,11 @@ export function input(s: ErState, seat: number, d: unknown, now: number): ErRepl
     if (!(c.final.needs ?? []).every((f) => has(s, f))) return null;
     if (c.shared && !inShared(s, c, me)) return null;
     s.pull[me] = now;
+    // solo in a shared room: one person at the one door turns both handles
+    if (s.solo && c.shared && inShared(s, c, 1 - me)) s.pull[1 - me] = now;
     const other = s.pull[1 - me];
     // the table's clock decides (never the page's), so a slow pull can't be passed off as together
-    if (other && now - other <= (c.final.ms ?? TOGETHER_MS)) s.done = now;
+    if (other && now - other <= (s.solo ? SOLO_PULL_MS : (c.final.ms ?? TOGETHER_MS))) s.done = now;
     bump();
     return null;
   }

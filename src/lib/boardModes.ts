@@ -19,7 +19,6 @@ const SLOW: L = { en: "Slow", es: "Lenta", pt: "Lenta", tr: "Yavaş", fr: "Lente
 const NORMAL: L = { en: "Normal", es: "Normal", pt: "Normal", tr: "Normal", fr: "Normale", de: "Normal", pl: "Normalnie", it: "Normale", nl: "Normaal", sv: "Normalt", ja: "ふつう", ko: "보통" };
 const FAST: L = { en: "Fast", es: "Rápida", pt: "Rápida", tr: "Hızlı", fr: "Rapide", de: "Schnell", pl: "Szybko", it: "Veloce", nl: "Snel", sv: "Snabbt", ja: "はやい", ko: "빠르게" };
 const STARS: L = { en: "★ Stars", es: "★ Estrellas", pt: "★ Estrelas", tr: "★ Yıldız", fr: "★ Étoiles", de: "★ Sterne", pl: "★ Gwiazdki", it: "★ Stelle", nl: "★ Sterren", sv: "★ Stjärnor", ja: "★ スター", ko: "★ 별" };
-const FASTEST: L = { en: "⏱ Fastest escape", es: "⏱ Fuga más rápida", pt: "⏱ Fuga mais rápida", tr: "⏱ En hızlı kaçış", fr: "⏱ Évasion la plus rapide", de: "⏱ Schnellste Flucht", pl: "⏱ Najszybsza ucieczka", it: "⏱ Fuga più veloce", nl: "⏱ Snelste ontsnapping", sv: "⏱ Snabbaste flykten", ja: "⏱ 最速脱出", ko: "⏱ 최단 탈출" };
 /** River Crossing has no difficulty to pick: its boards are its level groups (tierOf: 1–2, 3–4, 5 and up). */
 const LEVELS = (from: number, to?: number): L => {
   const r = to ? `${from}–${to}` : `${from}+`;
@@ -48,7 +47,14 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   // co-op games for two (17 Nov 2026): stars collected over all levels, the fastest escape (seconds, fewest first)
   heartstring: [{ id: "stars", label: STARS }],
   seesaw: [{ id: "stars", label: STARS }],
-  escaperoom: [{ id: "time", label: FASTEST }],
+  // Escape Room: one board per case (fastest first escape, written by the table; serverBoards in boardGames.ts). The old mixed
+  // "time" board (browser-reported, every case together) is retired.
+  escaperoom: [
+    { id: "clockmaker", label: { en: "1 · The Clockmaker's House", es: "1 · La casa del relojero", pt: "1 · A casa do relojoeiro", tr: "1 · Saatçinin Evi", fr: "1 · La maison de l'horloger", de: "1 · Das Haus des Uhrmachers", pl: "1 · Dom zegarmistrza", it: "1 · La casa dell'orologiaio", nl: "1 · Het huis van de klokkenmaker", sv: "1 · Urmakarens hus", ja: "1 · 時計職人の家", ko: "1 · 시계공의 집" } },
+    { id: "sleeper", label: { en: "2 · The Night Sleeper", es: "2 · El coche cama", pt: "2 · O vagão-leito", tr: "2 · Gece Treni", fr: "2 · Le Train de nuit", de: "2 · Der Nachtzug", pl: "2 · Wagon sypialny", it: "2 · Il vagone letto", nl: "2 · De Nachttrein", sv: "2 · Nattåget", ja: "2 · 夜行寝台", ko: "2 · 야간 침대열차" } },
+    { id: "suite", label: { en: "3 · Suite 214", es: "3 · Suite 214", pt: "3 · Suíte 214", tr: "3 · Süit 214", fr: "3 · Suite 214", de: "3 · Suite 214", pl: "3 · Apartament 214", it: "3 · Suite 214", nl: "3 · Suite 214", sv: "3 · Svit 214", ja: "3 · スイート214", ko: "3 · 스위트 214" } },
+    { id: "gallery", label: { en: "4 · The Night Gallery", es: "4 · La galería nocturna", pt: "4 · A Galeria Noturna", tr: "4 · Gece Galerisi", fr: "4 · La Galerie de nuit", de: "4 · Die Nachtgalerie", pl: "4 · Nocna galeria", it: "4 · La Galleria di notte", nl: "4 · De Nachtgalerie", sv: "4 · Nattgalleriet", ja: "4 · 夜の美術館", ko: "4 · 한밤의 미술관" } },
+  ],
   // Mini Golf: the three difficulties, the party with Hops and the Daily
   minigolf: [...EMH, { id: "party", label: PARTY }, { id: "daily" }],
   // Hopsketch has no bots: only the online board

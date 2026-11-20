@@ -1,4 +1,4 @@
-import { input, newState, type ErState } from "../../../src/games/escaperoom/engine";
+import { finalMs, input, newState, type ErState } from "../../../src/games/escaperoom/engine";
 import { CASES } from "../../../src/games/escaperoom/cases";
 import type { LivePlugin } from "./types";
 
@@ -18,6 +18,7 @@ export const escaperoom: LivePlugin<S> = {
   init: (_n, _rand, _round, now, ctx) => {
     const s: S = newState(caseId(ctx?.options?.case), now);
     if (ctx && !ctx.invite) s.q = 1;
+    if (ctx?.invite && ctx.options?.solo === "1") s.solo = 1;
     return s;
   },
   input: (s, seat, d, now) => {
@@ -28,7 +29,10 @@ export const escaperoom: LivePlugin<S> = {
       delete s.out;
       delete s.seen;
       delete s.at;
-      Object.assign(s, newState(caseId(m.c ?? s.c), now), { v: s.v + 1, q: s.q });
+      delete s.rec;
+      Object.assign(s, newState(caseId(m.c ?? s.c), now), { v: s.v + 1, q: s.q, solo: s.solo });
+      if (!s.q) delete s.q;
+      if (!s.solo) delete s.solo;
       return null;
     }
     return input(s, seat, d, now);
@@ -39,6 +43,12 @@ export const escaperoom: LivePlugin<S> = {
     return true;
   },
   snap: () => null,
+  // one board per case, in seconds with the hint costs; only a first escape counts (the table checks that)
+  board: (s) => (s.done && !s.rec ? { mode: s.c, score: Math.max(1, Math.round(finalMs(s) / 1000)), key: s.t0 } : null),
+  boarded: (s, how) => {
+    s.rec = how;
+    s.v++;
+  },
   result: () => null,
   view: (s) => {
     const { sv: _sv, ...rest } = s;

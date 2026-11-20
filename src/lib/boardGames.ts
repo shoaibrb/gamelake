@@ -54,3 +54,12 @@ export const vsGames = ["tictactoe", "connect4", "gomoku", "chess", "battleship"
 export const boardGames = new Set<string>([...scoreGames, ...vsGames]);
 /** Does this game have leaderboards at all? Games that never send a score show none (no empty Easy/Medium/Hard boards). */
 export const hasBoards = (game: string) => boardGames.has(game);
+
+/**
+ * Boards the table server writes itself, never the browser (functions/api refuses posts for these games): Escape Room keeps one
+ * board per case (mode = the case id, fastest escape in seconds with the hint costs), and only a first escape counts, so a
+ * replay or a run guided by someone who knows the answers stays off it (tables/src/index.ts `writeBoard`).
+ */
+export const serverBoards: Record<string, readonly string[]> = {
+  escaperoom: ["clockmaker", "sleeper", "suite", "gallery"],
+};

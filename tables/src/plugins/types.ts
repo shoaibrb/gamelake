@@ -117,6 +117,11 @@ export interface LivePlugin<S = unknown> {
   result(s: S): { winner: number | "draw" } | null;
   /** What goes into the table view (score etc.), sent with the normal state messages. */
   view(s: S, seat: number): unknown;
+  /** Games whose board the table writes itself, never the browser (Escape Room's fastest escapes): once a round has a
+   *  result for it, its board (`mode`) and `score`; null before that and after `boarded`. The table writes it only when
+   *  nobody at the table has a row on that board yet (a first try), then calls `boarded` with what happened. `key` names the round (a new round = a new key). */
+  board?(s: S): { mode: string; score: number; key: number } | null;
+  boarded?(s: S, how: "on" | "again" | "guest"): void;
 }
 
 export type Plugin = TurnPlugin<any, any> | RacePlugin<any, any> | LivePlugin<any>; // eslint-disable-line @typescript-eslint/no-explicit-any

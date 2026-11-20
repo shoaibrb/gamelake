@@ -64,6 +64,9 @@ export type GameMeta = {
   pickSeats?: boolean;
   /** Hops never takes an empty seat at the start: the table plays with the people at it (Mind Dial, Two Truths and a Lie). */
   noHops?: boolean;
+  /** The option that, set to "1" on a private table, makes it a table for one (Escape Room's solo game): one seat, it starts
+   *  as soon as its person sits down and stays open while their phone sleeps. */
+  solo?: string;
 };
 
 /** Every game that can be played at an online table. */
@@ -230,7 +233,14 @@ export const TABLE_GAMES = {
   // Two Truths and a Lie: 2 to 8 friends by invite (players write about themselves, so never with strangers)
   // Escape room for two: two people, two rooms, one shared case; invite only. The host picks the case.
   // quick match pairs strangers too (18 Nov 2026): they talk with pings and the code pad only, never free text (engine `q`)
-  escaperoom: { kind: "live", seats: { min: 2, max: 2 }, noHops: true, options: { case: { values: ["clockmaker", "sleeper", "suite", "gallery"], default: "clockmaker" } } },
+  // `solo` "1": a private table for one person who plays both rooms (never offered in the invite card: `hidden`)
+  escaperoom: {
+    kind: "live",
+    seats: { min: 2, max: 2 },
+    noHops: true,
+    solo: "solo",
+    options: { case: { values: ["clockmaker", "sleeper", "suite", "gallery"], default: "clockmaker" }, solo: { values: ["0", "1"], default: "0", hidden: ["1"] } },
+  },
   twotruths: {
     kind: "turn",
     seats: { min: 2, max: 8 },
@@ -512,3 +522,9 @@ export const validCode = (c: string) => /^[A-HJ-NP-Z2-9]{6}$/.test(c);
 export const cleanCode = (input: string) => input.toUpperCase().replace(/[^A-Z0-9]/g, "");
 /** "K7QM2X" → "K7Q M2X": easier to read out loud and to copy by eye. */
 export const showCode = (c: string) => (c.length === 6 ? `${c.slice(0, 3)} ${c.slice(3)}` : c);
+
+/** A private table made for one person (`GameMeta.solo`). */
+export const soloTable = (g: TableGame, invite: boolean, options: TableOptions | null | undefined) => {
+  const k = metaOf(g).solo;
+  return !!(k && invite && options?.[k] === "1");
+};

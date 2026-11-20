@@ -6,6 +6,7 @@ import { visitAct } from "@/lib/visit";
 import type { Locale } from "@/lib/i18n";
 import {
   hostOf,
+  soloTable,
   validCode,
   WAIT_FOR_PLAYER_S,
   LONG_WAIT_S,
@@ -251,9 +252,11 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       try {
         const r = await rt<{ code: string; host?: boolean }>(path, { game, locale, size, ...(options ? { options } : {}), ...(realOnly ? { wait: LONG_WAIT_S } : {}) });
         quick.current = path === "match";
-        visitAct(path === "match" ? "quick" : "invite", game);
+        // a table for one (Escape Room solo) invites nobody
+        const alone = path === "new" && soloTable(game, true, options);
+        if (!alone) visitAct(path === "match" ? "quick" : "invite", game);
         connect(r.code);
-        if (path === "new") {
+        if (path === "new" && !alone) {
           const ask = takeRematch(game);
           if (ask) {
             visitAct("rematch", game);

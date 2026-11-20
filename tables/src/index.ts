@@ -10,6 +10,7 @@ import { DurableObject } from "cloudflare:workers";
 import {
   AWAY_S,
   checkOptions,
+  soloTable,
   COUNTDOWN_S,
   defaultOptions,
   EMOTES,
@@ -86,6 +87,8 @@ const CHAT_KEEP = 30;
 const WAIT_AWAY_MS = 15 * 60 * 1000;
 /** How long a closed private table remembers its game and host for old invite links. */
 const TOMB_MS = 24 * 60 * 60 * 1000;
+/** A table for one (Escape Room solo) keeps its case this long after its person's connection drops. */
+const SOLO_AWAY_MS = 30 * 60 * 1000;
 /** What a closed private table leaves behind (storage key "tomb"). */
 type Tomb = { game: TableGame; locale: Locale; until: number };
 
@@ -251,6 +254,8 @@ export class Table extends DurableObject<Env> {
       }
     }
     if (changed) {
+      const b = plug.board?.(s.g);
+      if (b) this.writeBoard(s, plug, b);
       const res = plug.result(s.g);
       if (res) this.finish(s, res.winner, res.winner === "draw" ? "draw" : "win");
       void this.save();
@@ -274,9 +279,9 @@ export class Table extends DurableObject<Env> {
       if ((await this.load()) && this.s!.status !== "closed") return json({ ok: true, existed: true });
       await this.ctx.storage.delete("tomb");
       const meta = metaOf(b.game);
-      let size = Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
+      let size = soloTable(b.game, !!b.invite, options) ? 1 : Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
       // games that only work at some sizes (Chinese Checkers: 2, 3, 4 or 6): the largest allowed size that fits
-      if (meta.sizes && !meta.sizes.includes(size)) size = Math.max(meta.seats.min, ...meta.sizes.filter((n) => n <= size));
+      if (size > 1 && meta.sizes && !meta.sizes.includes(size)) size = Math.max(meta.seats.min, ...meta.sizes.filter((n) => n <= size));
       this.s = {
         code: b.code,
         game: b.game,
@@ -504,6 +509,58 @@ export class Table extends DurableObject<Env> {
         .bind(p!.uid, s.game, score, won, day, at, p!.uid);
     });
     this.ctx.waitUntil(db.batch(rows).then(() => undefined, () => undefined));
+  }
+
+  /**
+   * A board the table keeps itself (Escape Room): the round's score goes on it for every signed-in person at the table, but
+   * only when it's a first try for all of them. Anyone who already has a row there knows the answers, so a run with them in
+   * it counts for nobody. The browser can't post these scores at all (functions/api refuses them).
+   */
+  private boardBusy = false;
+  private writeBoard(s: State, plug: LivePlugin, b: { mode: string; score: number; key: number }) {
+    const db = this.env.DB;
+    if (!db || this.boardBusy) return;
+    const done = (how: "on" | "again" | "guest") => {
+      // the players may have started the next round meanwhile: the answer belongs to the round it was for
+      if (plug.board?.(s.g)?.key !== b.key) return;
+      plug.boarded?.(s.g, how);
+      void this.save();
+      this.broadcast();
+    };
+    const people = s.seats.filter((p): p is NonNullable<typeof p> => !!p && !p.bot && !p.uid.startsWith("hop-") && !!p.acct);
+    if (!people.length) return done("guest");
+    this.boardBusy = true;
+    const at = Math.floor(Date.now() / 1000);
+    const day = new Date().toISOString().slice(0, 10);
+    const work = (async () => {
+      // one indexed look per person (scores_user starts with user_id), then the rows in one batch
+      const seen = await db.batch(
+        people.map((p) => db.prepare("SELECT 1 AS x FROM scores WHERE user_id = ? AND game = ? AND mode = ? LIMIT 1").bind(p.uid, s.game, b.mode)),
+      );
+      if (seen.some((r) => (r.results ?? []).length)) return "again" as const;
+      await db.batch(
+        people.map((p) =>
+          db
+            .prepare(
+              "INSERT INTO scores (user_id, game, mode, score, won, day, created_at) SELECT ?, ?, ?, ?, 1, ?, ? WHERE NOT EXISTS (SELECT 1 FROM users WHERE id = ? AND banned = 1)",
+            )
+            .bind(p.uid, s.game, b.mode, b.score, day, at, p.uid),
+        ),
+      );
+      return "on" as const;
+    })();
+    this.ctx.waitUntil(
+      work.then(
+        (how) => {
+          this.boardBusy = false;
+          done(how);
+        },
+        () => {
+          // D1 trouble: try again on the next change rather than telling the players it didn't count
+          this.boardBusy = false;
+        },
+      ),
+    );
   }
 
   /** Hops plays `seat`'s turn. Returns false if the plug-in has no move for him. */
@@ -982,7 +1039,7 @@ export class Table extends DurableObject<Env> {
     if (s.status === "playing") {
       if (s.turnEnds) t.push(s.turnEnds);
       if (s.botAt) t.push(s.botAt);
-      for (const p of s.seats) if (p?.awaySince && !p.bot) t.push(p.awaySince + AWAY_S * 1000);
+      for (const p of s.seats) if (p?.awaySince && !p.bot) t.push(p.awaySince + (s.size === 1 ? SOLO_AWAY_MS : AWAY_S * 1000));
       if (s.race?.endsAt) t.push(s.race.endsAt);
       if (s.race && !s.race.endsAt) t.push(s.race.startsAt + 60 * 60 * 1000);
       // a live game without a clock: save what's waiting a little later
@@ -1008,8 +1065,12 @@ export class Table extends DurableObject<Env> {
     const now = Date.now();
     if (s.status === "playing") {
       const meta = metaOf(s.game);
-      const away = s.seats.findIndex((p) => p && !p.bot && !p.gone && p.awaySince && now >= p.awaySince + AWAY_S * 1000);
-      if (away >= 0) {
+      // a table for one waits for its person (a phone sleeping mid-case) for SOLO_AWAY_MS, then closes
+      const away = s.size === 1 ? -1 : s.seats.findIndex((p) => p && !p.bot && !p.gone && p.awaySince && now >= p.awaySince + AWAY_S * 1000);
+      const p0 = s.seats[0];
+      if (s.size === 1 && p0?.awaySince && now >= p0.awaySince + SOLO_AWAY_MS) {
+        s.status = "closed";
+      } else if (away >= 0) {
         const p = s.seats[away]!;
         p.awaySince = null;
         this.seatLost(s, away, "left");
