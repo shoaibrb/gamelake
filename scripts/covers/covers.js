@@ -6295,6 +6295,65 @@ function typingDesk() {
   return o;
 }
 
+function mazeGarden() {
+  // a hedge maze at night (the game's own "Lantern Garden"): gravel paths, the glowing trail, the lantern, the moon gate, fireflies
+  const cols = 8, rows = 8, cell = 40, ox = 40, oy = 40, wall = cell * 0.34;
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const open = new Array(cols * rows).fill(0);
+  const seen = new Array(cols * rows).fill(false);
+  const st = [0];
+  seen[0] = true;
+  const nb = (c) => {
+    const x = c % cols, y = (c / cols) | 0, out = [];
+    if (y > 0) out.push([c - cols, 1, 4]);
+    if (x < cols - 1) out.push([c + 1, 2, 8]);
+    if (y < rows - 1) out.push([c + cols, 4, 1]);
+    if (x > 0) out.push([c - 1, 8, 2]);
+    return out;
+  };
+  while (st.length) {
+    const c = st[st.length - 1];
+    const n = nb(c).filter(([k]) => !seen[k]);
+    if (!n.length) { st.pop(); continue; }
+    const [k, a, b] = n[(rnd() * n.length) | 0];
+    open[c] |= a; open[k] |= b; seen[k] = true; st.push(k);
+  }
+  const prev = { 0: -1 }, q = [0];
+  while (q.length) { const c = q.shift(); for (const [k, a] of nb(c)) if (open[c] & a && !(k in prev)) { prev[k] = c; q.push(k); } }
+  const way = []; for (let c = cols * rows - 1; c !== -1; c = prev[c]) way.unshift(c);
+  const mid = (c) => [ox + (c % cols) * cell + cell / 2, oy + ((c / cols) | 0) * cell + cell / 2];
+  const glow = U("mzg"), lamp = U("mzl"), sky = U("mzs");
+  let o = `<defs><filter id="${glow}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>`;
+  o += `<radialGradient id="${lamp}"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset=".5" stop-color="#ffb84a" stop-opacity=".2"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>`;
+  o += `<radialGradient id="${sky}" cx=".3" cy=".2" r=".9"><stop offset="0" stop-color="#1d3a2b"/><stop offset="1" stop-color="#08120d"/></radialGradient></defs>`;
+  o += `<rect width="400" height="400" fill="url(#${sky})"/>`;
+  o += `<rect x="${ox - wall}" y="${oy - wall}" width="${cols * cell + wall * 2}" height="${rows * cell + wall * 2}" rx="12" fill="#1f4a32"/>`;
+  for (let i = 0; i < 260; i++) o += `<circle cx="${ox - wall + rnd() * (cols * cell + wall * 2)}" cy="${oy - wall + rnd() * (rows * cell + wall * 2)}" r="${1.5 + rnd() * 2}" fill="${rnd() < 0.5 ? "#173d29" : "#28583b"}"/>`;
+  o += `<g fill="#d9c9a3">`;
+  for (let c = 0; c < cols * rows; c++) {
+    const x = ox + (c % cols) * cell, y = oy + ((c / cols) | 0) * cell;
+    o += `<rect x="${x + wall / 2}" y="${y + wall / 2}" width="${cell - wall}" height="${cell - wall}"/>`;
+    if (open[c] & 2) o += `<rect x="${x + cell - wall / 2 - 0.5}" y="${y + wall / 2}" width="${wall + 1}" height="${cell - wall}"/>`;
+    if (open[c] & 4) o += `<rect x="${x + wall / 2}" y="${y + cell - wall / 2 - 0.5}" width="${cell - wall}" height="${wall + 1}"/>`;
+  }
+  o += `</g>`;
+  const pts = way.slice(0, Math.ceil(way.length * 0.62)).map((c) => mid(c).join(",")).join(" ");
+  o += `<polyline points="${pts}" fill="none" stroke="#ffd36b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#${glow})"/>`;
+  o += `<polyline points="${pts}" fill="none" stroke="#ffd36b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`;
+  o += `<polyline points="${pts}" fill="none" stroke="#fff3c4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const ends = []; for (let c = 1; c < cols * rows - 1; c++) { const d = (open[c] & 1) + ((open[c] >> 1) & 1) + ((open[c] >> 2) & 1) + ((open[c] >> 3) & 1); if (d === 1 && !way.includes(c)) ends.push(c); }
+  for (const c of ends.slice(0, 4)) { const [x, y] = mid(c); o += `<circle cx="${x}" cy="${y}" r="15" fill="#d8ff7a" opacity=".18"/><circle cx="${x}" cy="${y}" r="5" fill="#d8ff7a"/>`; }
+  const [gx, gy] = mid(cols * rows - 1);
+  o += `<circle cx="${gx}" cy="${gy}" r="30" fill="#ffe3a1" opacity=".2"/><circle cx="${gx}" cy="${gy}" r="14" fill="none" stroke="#ffe3a1" stroke-width="4.5"/>`;
+  const [sx, sy] = mid(0);
+  o += `<rect x="${sx - 8}" y="${sy - 8}" width="16" height="16" rx="3" fill="#8a8f86"/>`;
+  const [lx, ly] = mid(way[Math.ceil(way.length * 0.62) - 1]);
+  o += `<circle cx="${lx}" cy="${ly}" r="95" fill="url(#${lamp})"/>`;
+  o += `<circle cx="${lx}" cy="${ly}" r="12" fill="#fff7d6" stroke="#e0a93d" stroke-width="3.5"/>`;
+  return o;
+}
+
 const COVERS = {
   starbattle: starbattleChapel,
   wordhive: wordhiveNight,
@@ -6303,6 +6362,7 @@ const COVERS = {
   applegame: applegameCrate,
   reaction: reactionLab,
   typing: typingDesk,
+  maze: mazeGarden,
   gomoku: gomokuSumi,
   mapquiz,
   scopa,

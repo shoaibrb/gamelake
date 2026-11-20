@@ -260,6 +260,57 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Gratis reaktionstest: vänta på grönt och tryck snabbt. Fem försök ger din genomsnittliga reaktionstid i millisekunder. Syn, ljud och sikte.",
     },
   },
+  // Maze (21 Nov 2026): TR labirent 26K, FR labyrinthe 22K, BR labirinto 14K, PL labirynt 13K, DE labyrinth 11K, JP 迷路 6.4K, US mazes 4.6K
+  maze: {
+    en: {
+      title: "Maze Game: Play Free Online Mazes",
+      description: "Play free online mazes: lead the lantern through a hedge maze at night to the moon gate. Easy, Normal and a dark Hard maze, a daily maze and online races. No download.",
+    },
+    es: {
+      title: "Laberintos: juega gratis online",
+      description: "Juega gratis a laberintos online: lleva el farol por un laberinto de setos hasta la puerta de la luna. Tres tamaños, un laberinto del día y retos online. Sin descargas.",
+    },
+    pt: {
+      title: "Labirinto: jogue grátis online",
+      description: "Jogue labirinto grátis online: leve a lanterna por um labirinto de sebes até o portão da lua. Três tamanhos, labirinto do dia e desafios online. Sem download.",
+    },
+    tr: {
+      title: "Labirent Oyunu: Ücretsiz Online Oyna",
+      description: "Ücretsiz labirent oyunu: feneri çit labirentinden ay kapısına götür. Üç boyut, günün labirenti ve online yarışlar. İndirme yok.",
+    },
+    fr: {
+      title: "Labyrinthe : jeu gratuit en ligne",
+      description: "Joue gratuitement au labyrinthe en ligne : mène la lanterne à travers un labyrinthe de haies jusqu'à la porte de lune. Trois tailles, un labyrinthe du jour et des défis en ligne.",
+    },
+    de: {
+      title: "Labyrinth Spiel: kostenlos online spielen",
+      description: "Labyrinth Spiel kostenlos online: Bring die Laterne durch ein Heckenlabyrinth zum Mondtor. Drei Größen, ein Labyrinth des Tages und Online-Duelle. Ohne Download.",
+    },
+    it: {
+      title: "Labirinto: gioca gratis online",
+      description: "Gioca gratis al labirinto online: porta la lanterna in un labirinto di siepi fino alla porta della luna. Tre dimensioni, un labirinto del giorno e sfide online.",
+    },
+    pl: {
+      title: "Labirynt: graj za darmo online",
+      description: "Zagraj w labirynt za darmo online: przenieś latarnię przez labirynt z żywopłotów do księżycowej bramy. Trzy rozmiary, labirynt dnia i wyzwania online.",
+    },
+    nl: {
+      title: "Doolhof spel: gratis online spelen",
+      description: "Speel gratis een doolhof spel online: breng de lantaarn door een heggendoolhof naar de maanpoort. Drie maten, een doolhof van de dag en online duels.",
+    },
+    sv: {
+      title: "Labyrint: spela gratis online",
+      description: "Spela labyrint gratis online: bär lyktan genom en häcklabyrint till måneporten. Tre storlekar, dagens labyrint och utmaningar online. Ingen nedladdning.",
+    },
+    ja: {
+      title: "迷路ゲーム：無料で遊べるオンライン迷路",
+      description: "無料の迷路ゲーム。ちょうちんを持って生け垣の迷路を月の門まで進もう。3つの大きさ、毎日の迷路、オンライン対戦。ダウンロード不要。",
+    },
+    ko: {
+      title: "미로찾기: 무료로 바로 하는 미로 게임",
+      description: "미로찾기를 무료로 즐겨요. 등불을 들고 정원 미로를 지나 달빛 문까지 가요. 세 가지 크기, 오늘의 미로, 친구와 대결까지. 설치 없이 바로.",
+    },
+  },
   // Apple Game (21 Nov 2026): Korea searches 사과게임 102K a month (KD 5)
   applegame: {
     en: {

@@ -113,6 +113,28 @@ const fr: GuideSet = {
         ["Puis-je affronter un ami ?", "Oui. Défiez un ami en ligne : vous recevez tous les deux les cinq mêmes signaux au même moment, et les touches les plus rapides gagnent."],
       ],
     },
+    maze: {
+      intro:
+        "Joue gratuitement à un labyrinthe en ligne : mène la lanterne à travers un labyrinthe de haies la nuit, de la lanterne de pierre d'un coin jusqu'à la porte de lune de l'autre. Chaque labyrinthe a une seule sortie. Choisis Facile, Normal ou Difficile (une nuit noire où seule ta lanterne éclaire), essaie le labyrinthe du jour ou affronte un ami dans le même labyrinthe.",
+      howTo: [
+        "Choisis une taille sur la carte de départ et appuie sur Jouer.",
+        "Glisse ton doigt ou ta souris le long des allées. La lanterne suit l'allée sous ton doigt et ne traverse jamais une haie. Au clavier, une flèche te mène jusqu'au prochain carrefour.",
+        "Trouve la porte de lune dans le coin opposé. Le chrono démarre à ton premier mouvement et s'arrête à la porte.",
+        "Des lucioles attendent dans certaines impasses. Attrapes-en la moitié pour une deuxième étoile et toutes pour la troisième.",
+      ],
+      tips: [
+        "Regarde avant d'avancer : suis une allée des yeux et vérifie qu'elle mène à la porte avant de la prendre.",
+        "Dans une impasse, reviens au dernier carrefour. La traînée lumineuse raccourcit quand tu reviens, tu vois donc toujours d'où tu viens.",
+        "En Difficile, la nuit est noire. Avance par petits pas et guette le bord de la lumière de la lanterne pour voir les ouvertures.",
+        "Bloqué ? Apprends-moi éclaire les prochains pas vers la sortie, mais cette partie ne compte pas au classement.",
+      ],
+      faq: [
+        ["Y a-t-il toujours une sortie ?", "Oui. Chaque labyrinthe est fait pour qu'il y ait un seul chemin entre deux endroits, donc il y a toujours un chemin du départ à la porte."],
+        ["Le labyrinthe du jour est-il le même pour tous ?", "Oui. Tout le monde a le même labyrinthe Normal chaque jour, avec un seul essai. Ton temps va au classement du jour."],
+        ["À quoi servent les lucioles ?", "Elles sont facultatives. Sortir donne une étoile, la moitié des lucioles une deuxième et toutes la troisième. Les classements ne comptent que ton temps."],
+        ["Puis-je jouer contre un ami ?", "Oui. Défie un ami en ligne : vous recevez le même labyrinthe au même moment, et le premier à la porte de lune gagne."],
+      ],
+    },
     typing: {
       intro:
         "Entraînez-vous à taper gratuitement : tapez la ligne sur le papier aussi vite et aussi juste que possible, et voyez votre vitesse en mots par minute et votre précision. Choisissez la position des touches, des mots courants, des phrases courtes ou des textes longs, et essayez le défi du jour : cinq phrases, les mêmes pour tous.",

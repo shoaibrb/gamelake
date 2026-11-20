@@ -416,7 +416,7 @@ export const GENRES: Genre[] = [
     name: { en: "Co-op adventures", es: "Aventuras cooperativas", pt: "Aventuras cooperativas", tr: "Ortak maceralar", fr: "Aventures en coop", de: "Koop-Abenteuer", it: "Avventure cooperative", pl: "Przygody w kooperacji", nl: "Samen op avontuur", sv: "Samarbetsäventyr", ja: "協力アドベンチャー", ko: "협동 모험" } },
   { id: "create", category: "couples", games: ["drawtogether"],
     name: { en: "Create together", es: "Crear juntos", pt: "Criar juntos", tr: "Birlikte yaratın", fr: "Créer à deux", de: "Gemeinsam gestalten", it: "Creare insieme", pl: "Twórzcie razem", nl: "Samen creëren", sv: "Skapa tillsammans", ja: "いっしょに作る", ko: "함께 만들기" } },
-  { id: "logic", category: "puzzle", games: ["escaperoom", "sudoku", "nonograms", "starbattle", "minesweeper", "rivercrossing"],
+  { id: "logic", category: "puzzle", games: ["escaperoom", "sudoku", "nonograms", "starbattle", "maze", "minesweeper", "rivercrossing"],
     name: { en: "Logic puzzles", es: "Puzles de lógica", pt: "Quebra-cabeças de lógica", tr: "Mantık bulmacaları", fr: "Casse-tête logiques", de: "Logikrätsel", it: "Giochi di logica", pl: "Łamigłówki logiczne", nl: "Logicapuzzels", sv: "Logikpussel", ja: "ロジックパズル", ko: "논리 퍼즐" } },
   { id: "match", category: "puzzle", games: ["mahjong", "memory", "watersort"],
     name: { en: "Match and sort", es: "Emparejar y ordenar", pt: "Combinar e ordenar", tr: "Eşleştir ve sırala", fr: "Associer et trier", de: "Zuordnen und sortieren", it: "Abbina e ordina", pl: "Dopasuj i sortuj", nl: "Combineren en sorteren", sv: "Para ihop och sortera", ja: "そろえて仕分け", ko: "맞추고 정리하기" } },

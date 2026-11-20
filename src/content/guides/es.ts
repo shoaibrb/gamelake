@@ -113,6 +113,28 @@ const es: GuideSet = {
         ["¿Puedo competir con un amigo?", "Sí. Reta a un amigo online: los dos recibís las mismas cinco señales a la vez y ganan los toques más rápidos."],
       ],
     },
+    maze: {
+      intro:
+        "Juega gratis a un laberinto online: lleva el farol por un laberinto de setos de noche, desde el farol de piedra de una esquina hasta la puerta de la luna de la otra. Cada laberinto tiene una sola salida. Elige Fácil, Normal o Difícil (una noche oscura en la que solo tu farol ilumina), prueba el laberinto del día o compite con un amigo en el mismo laberinto.",
+      howTo: [
+        "Elige un tamaño en la tarjeta de inicio y pulsa Jugar.",
+        "Arrastra el dedo o el ratón por los caminos. El farol sigue el camino bajo tu dedo y nunca atraviesa un seto. Con teclado, una flecha te lleva hasta el siguiente cruce.",
+        "Encuentra la puerta de la luna en la esquina opuesta. El reloj empieza con tu primer movimiento y se para en la puerta.",
+        "En algunos callejones sin salida esperan luciérnagas. Atrapa la mitad para la segunda estrella y todas para la tercera.",
+      ],
+      tips: [
+        "Mira antes de moverte: sigue un camino con la vista y comprueba si llega a la puerta antes de recorrerlo.",
+        "Si llegas a un callejón sin salida, vuelve al último cruce. El rastro de luz se acorta al volver, así siempre ves por dónde viniste.",
+        "En Difícil la noche es oscura. Avanza a pasos cortos y fíjate en el borde de la luz del farol para ver las aberturas.",
+        "¿Atascado? Enséñame ilumina los siguientes pasos hacia la salida, pero esa partida no cuenta para la clasificación.",
+      ],
+      faq: [
+        ["¿Siempre hay una salida?", "Sí. Cada laberinto está hecho para que haya un único camino entre dos puntos cualesquiera, así que siempre hay un camino del inicio a la puerta."],
+        ["¿El laberinto del día es igual para todos?", "Sí. Todos tienen el mismo laberinto Normal cada día y hay un solo intento. Tu tiempo va a la clasificación diaria."],
+        ["¿Para qué sirven las luciérnagas?", "Son opcionales. Salir da una estrella, la mitad de las luciérnagas otra y todas la tercera. Las clasificaciones solo cuentan tu tiempo."],
+        ["¿Puedo jugar contra un amigo?", "Sí. Reta a un amigo online: los dos recibís el mismo laberinto a la vez y gana quien llegue antes a la puerta de la luna."],
+      ],
+    },
     typing: {
       intro:
         "Practica mecanografía gratis: escribe la línea del papel lo más rápido y preciso que puedas y mira tu velocidad en palabras por minuto y tu precisión. Elige posición de las teclas, palabras comunes, frases cortas o textos largos, y prueba el reto diario: cinco frases, las mismas para todos.",

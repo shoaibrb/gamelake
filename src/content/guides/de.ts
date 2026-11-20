@@ -113,6 +113,28 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde antreten?", "Ja. Fordere online einen Freund heraus: Ihr bekommt beide die gleichen fünf Signale im gleichen Moment, und die schnelleren Tipper gewinnen."],
       ],
     },
+    maze: {
+      intro:
+        "Spiel kostenlos ein Labyrinth online: Trag die Laterne nachts durch ein Heckenlabyrinth, von der Steinlaterne in einer Ecke zum leuchtenden Mondtor in der anderen. Jedes Labyrinth hat genau einen Weg nach draußen. Wähle Leicht, Normal oder Schwer (eine dunkle Nacht, in der nur deine Laterne leuchtet), probier das Labyrinth des Tages oder tritt gegen einen Freund im selben Labyrinth an.",
+      howTo: [
+        "Wähle auf der Startkarte eine Größe und tippe auf Spielen.",
+        "Zieh den Finger oder die Maus die Wege entlang. Die Laterne folgt dem Weg unter deinem Finger und geht nie durch eine Hecke. Mit der Tastatur gleitet dich eine Pfeiltaste bis zur nächsten Abzweigung.",
+        "Finde das Mondtor in der anderen Ecke. Die Uhr startet mit deinem ersten Zug und stoppt am Tor.",
+        "In manchen Sackgassen warten Glühwürmchen. Fang die Hälfte für den zweiten Stern und alle für den dritten.",
+      ],
+      tips: [
+        "Schau, bevor du gehst: Folge einem Weg mit den Augen und prüfe, ob er zum Tor führt, bevor du ihn nimmst.",
+        "In einer Sackgasse geh zur letzten Abzweigung zurück. Die Lichtspur wird kürzer, wenn du zurückgehst, so siehst du immer, woher du kommst.",
+        "Auf Schwer ist die Nacht dunkel. Geh in kurzen Schritten und achte auf den Rand des Laternenlichts, um Öffnungen zu sehen.",
+        "Festgefahren? Zeig's mir leuchtet die nächsten Schritte zum Ausgang aus, aber dieser Lauf kommt nicht in die Bestenliste.",
+      ],
+      faq: [
+        ["Gibt es immer einen Ausgang?", "Ja. Jedes Labyrinth ist so gebaut, dass es zwischen zwei Stellen genau einen Weg gibt, also immer einen Weg vom Start zum Tor."],
+        ["Ist das Labyrinth des Tages für alle gleich?", "Ja. Alle bekommen jeden Tag dasselbe normale Labyrinth und haben einen Versuch. Deine Zeit kommt in die Tagesbestenliste."],
+        ["Wozu sind die Glühwürmchen?", "Sie sind freiwillig. Rauskommen bringt einen Stern, die Hälfte der Glühwürmchen einen zweiten und alle einen dritten. Die Bestenlisten zählen nur deine Zeit."],
+        ["Kann ich gegen einen Freund spielen?", "Ja. Fordere einen Freund online heraus: Ihr bekommt im selben Moment dasselbe Labyrinth, und wer zuerst am Mondtor ist, gewinnt."],
+      ],
+    },
     typing: {
       intro:
         "Übe kostenlos Tippen: Tippe die Zeile auf dem Papier so schnell und genau wie möglich und sieh dein Tempo in Wörtern pro Minute und deine Genauigkeit. Wähle Tastenpositionen, häufige Wörter, kurze Sätze oder lange Texte, und probier die Tagesaufgabe: fünf Sätze, für alle gleich.",

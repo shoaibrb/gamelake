@@ -113,6 +113,28 @@ const en: GuideSet = {
         ["Can I race a friend?", "Yes. Challenge a friend online: you both get the same five signals at the same moments, and the faster taps win."],
       ],
     },
+    maze: {
+      intro:
+        "Play a free maze game online: carry the lantern through a hedge maze at night, from the stone lantern in one corner to the glowing moon gate in the other. Every maze has exactly one way out. Pick Easy, Normal or Hard (a dark night where only your lantern lights the way), try the Daily maze or race a friend through the same maze.",
+      howTo: [
+        "Choose a size on the start card and press Play.",
+        "Drag your finger or mouse along the paths. The lantern follows the path under your finger and never goes through a hedge. On a keyboard, an arrow key glides you to the next turning.",
+        "Find the moon gate in the far corner. The clock starts with your first move and stops at the gate.",
+        "Fireflies wait in some dead ends. Catch half of them for a second star and all of them for three.",
+      ],
+      tips: [
+        "Glance ahead before you move: follow a path with your eyes and see whether it reaches the gate before you walk it.",
+        "When you hit a dead end, walk back to the last fork. The glowing trail shortens as you go back, so you always see the way you came.",
+        "On Hard the night is dark. Move in short steps and watch the edge of the lantern's light for openings.",
+        "Stuck? Teach me lights the next steps of the way out, but that run then stays off the leaderboard.",
+      ],
+      faq: [
+        ["Is there always a way out?", "Yes. Every maze is made so that there is exactly one way between any two places, so there is always one way from the start to the gate."],
+        ["Is the Daily maze the same for everyone?", "Yes. Everyone gets the same Normal maze each day, and you have one try. Your time goes on the Daily leaderboard."],
+        ["What do the fireflies do?", "They are optional. Getting out earns one star, half the fireflies a second, and all of them a third. The leaderboards rank only your time."],
+        ["Can I play against a friend?", "Yes. Challenge a friend online: you both get the same maze at the same moment, and whoever reaches the moon gate first wins."],
+      ],
+    },
     typing: {
       intro:
         "Practise typing free online: type the line on the paper as quickly and accurately as you can, and see your speed in words a minute and your accuracy. Choose key positions, common words, short sentences or long passages, and try the Daily: five sentences, the same for everyone.",

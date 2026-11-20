@@ -1,0 +1,63 @@
+/* Lantern Garden (Shoaib approved the Korean set-2 mockup, 21 Nov 2026): a hedge maze at night, deep green cards with a gold
+   edge, gold buttons, lantern-light accents. The maze itself is drawn on the canvas (draw.ts). */
+.look {
+  --cz-ink: #f4eedb;
+  --cz-sub: #b9cbb9;
+  --cz-card: linear-gradient(180deg, rgba(23, 51, 39, 0.94), rgba(16, 36, 27, 0.94));
+  --cz-line: rgba(233, 196, 106, 0.22);
+  --cz-tool: rgba(255, 255, 255, 0.08);
+  --cz-btn: linear-gradient(180deg, #f3d27c, #e0a93d);
+  --cz-btn-ink: #1a1305;
+  --cz-btn-shadow: 0 5px 0 #8f6514;
+  --cz-on: #e9c46a;
+  --cz-on-ink: #1a1305;
+  --cz-accent: #e9c46a;
+  --cz-card-a: #2f6b47;
+  --cz-card-b: #e9c46a;
+  --cz-title: var(--font-display);
+  --cz-num: var(--font-display);
+  --cz-full-bg: #0d1a14;
+  --cz-end: linear-gradient(180deg, #173327, #10241b);
+  --cz-end-shadow: 0 0 0 2px rgba(233, 196, 106, 0.35), 0 24px 60px rgba(0, 0, 0, 0.55);
+  --cz-star: #ffe3a1;
+  --cz-star-off: rgba(255, 255, 255, 0.14);
+  --cz-go-radius: 999px;
+  background: #0d1a14;
+  color: #f4eedb;
+}
+
+.field {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.hero {
+  width: min(260px, 70%);
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+}
+
+.hint {
+  margin: 0;
+  color: #b9cbb9;
+  font-size: 13px;
+  text-align: center;
+}
+
+.raceBox {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 560px);
+}

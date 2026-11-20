@@ -81,6 +81,8 @@ const SPECS: Record<string, S> = {
   tangram: s("folk", 51, 74, "box", "flute", "none", { pad: true }),
   fruitmerge: s("bright", 57, 108, "nylon", "whistle", "shaker"),
   applegame: s("folk", 55, 104, "nylon", "whistle", "shaker"),
+  // Maze: a slow night garden, bells over a held pad with a low flute
+  maze: s("dusk", 44, 62, "bell", "flute", "none", { pad: true }),
   sudoku: s("float", 48, 70, "piano", "none", "none", { pad: true }),
   minesweeper: s("drive", 45, 90, "ep", "bell", "rim", { minor: true, pad: true }),
   rivercrossing: s("folk", 50, 84, "harp", "flute", "shaker"),

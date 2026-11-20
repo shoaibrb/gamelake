@@ -113,6 +113,28 @@ const pl: GuideSet = {
         ["Czy mogę zmierzyć się ze znajomym?", "Tak. Wyzwij znajomego online: oboje dostajecie te same pięć sygnałów w tej samej chwili, a wygrywają szybsze dotknięcia."],
       ],
     },
+    maze: {
+      intro:
+        "Zagraj za darmo w labirynt online: przenieś latarnię nocą przez labirynt z żywopłotów, od kamiennej latarni w jednym rogu do świecącej księżycowej bramy w drugim. Każdy labirynt ma dokładnie jedno wyjście. Wybierz Łatwy, Normalny lub Trudny (ciemna noc, w której świeci tylko twoja latarnia), spróbuj labiryntu dnia albo zmierz się z przyjacielem w tym samym labiryncie.",
+      howTo: [
+        "Wybierz rozmiar na karcie startowej i naciśnij Graj.",
+        "Przeciągaj palcem lub myszą po ścieżkach. Latarnia idzie ścieżką pod twoim palcem i nigdy nie przechodzi przez żywopłot. Na klawiaturze strzałka prowadzi cię do następnego rozwidlenia.",
+        "Znajdź księżycową bramę w przeciwnym rogu. Zegar rusza z pierwszym ruchem i staje przy bramie.",
+        "W niektórych ślepych zaułkach czekają świetliki. Złap połowę, a dostaniesz drugą gwiazdkę, wszystkie — trzecią.",
+      ],
+      tips: [
+        "Patrz, zanim ruszysz: prześledź ścieżkę wzrokiem i sprawdź, czy prowadzi do bramy.",
+        "W ślepym zaułku wróć do ostatniego rozwidlenia. Świecący ślad skraca się, gdy się cofasz, więc zawsze widzisz, skąd przyszedłeś.",
+        "Na Trudnym noc jest ciemna. Idź krótkimi krokami i patrz na brzeg światła latarni, by znaleźć przejścia.",
+        "Utknąłeś? Naucz mnie oświetla kolejne kroki do wyjścia, ale ta gra nie trafia do rankingu.",
+      ],
+      faq: [
+        ["Czy zawsze jest wyjście?", "Tak. Każdy labirynt jest zrobiony tak, by między dwoma miejscami była dokładnie jedna droga, więc zawsze jest droga od startu do bramy."],
+        ["Czy labirynt dnia jest dla wszystkich ten sam?", "Tak. Każdego dnia wszyscy dostają ten sam labirynt Normalny i jedną próbę. Twój czas trafia do rankingu dnia."],
+        ["Do czego służą świetliki?", "Są nieobowiązkowe. Wyjście daje jedną gwiazdkę, połowa świetlików drugą, a wszystkie trzecią. Rankingi liczą tylko czas."],
+        ["Czy mogę zagrać z przyjacielem?", "Tak. Wyzwij przyjaciela online: oboje dostajecie ten sam labirynt w tej samej chwili, a wygrywa ten, kto pierwszy dotrze do bramy."],
+      ],
+    },
     typing: {
       intro:
         "Ćwicz pisanie na klawiaturze za darmo: przepisz linijkę z kartki jak najszybciej i najdokładniej i sprawdź szybkość w słowach na minutę oraz dokładność. Wybierz położenie klawiszy, częste słowa, krótkie zdania albo długie teksty i spróbuj zadania dnia: pięć zdań, takich samych dla wszystkich.",

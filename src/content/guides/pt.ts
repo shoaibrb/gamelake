@@ -113,6 +113,28 @@ const pt: GuideSet = {
         ["Posso competir com um amigo?", "Sim. Desafie um amigo online: os dois recebem os mesmos cinco sinais ao mesmo tempo e os toques mais rápidos vencem."],
       ],
     },
+    maze: {
+      intro:
+        "Jogue labirinto grátis online: leve a lanterna por um labirinto de sebes à noite, da lanterna de pedra de um canto até o portão da lua do outro. Todo labirinto tem uma única saída. Escolha Fácil, Normal ou Difícil (uma noite escura em que só a sua lanterna ilumina), tente o labirinto do dia ou dispute com um amigo no mesmo labirinto.",
+      howTo: [
+        "Escolha um tamanho no cartão inicial e toque em Jogar.",
+        "Arraste o dedo ou o mouse pelos caminhos. A lanterna segue o caminho sob o seu dedo e nunca atravessa uma sebe. No teclado, uma seta leva você até a próxima curva.",
+        "Encontre o portão da lua no canto oposto. O relógio começa no primeiro movimento e para no portão.",
+        "Vaga-lumes esperam em alguns becos sem saída. Pegue metade para a segunda estrela e todos para a terceira.",
+      ],
+      tips: [
+        "Olhe antes de andar: siga um caminho com os olhos e veja se ele chega ao portão antes de percorrê-lo.",
+        "Num beco sem saída, volte até a última bifurcação. O rastro de luz diminui quando você volta, então você sempre vê por onde veio.",
+        "No Difícil a noite é escura. Ande em passos curtos e observe a borda da luz da lanterna para achar aberturas.",
+        "Travou? Me ensina ilumina os próximos passos até a saída, mas essa partida não vai para o ranking.",
+      ],
+      faq: [
+        ["Sempre existe uma saída?", "Sim. Cada labirinto é feito para ter um único caminho entre dois pontos quaisquer, então sempre há um caminho do início ao portão."],
+        ["O labirinto do dia é igual para todos?", "Sim. Todos recebem o mesmo labirinto Normal por dia, com uma tentativa. Seu tempo vai para o ranking diário."],
+        ["Para que servem os vaga-lumes?", "São opcionais. Sair vale uma estrela, metade dos vaga-lumes outra e todos a terceira. Os rankings contam só o seu tempo."],
+        ["Posso jogar contra um amigo?", "Sim. Desafie um amigo online: vocês recebem o mesmo labirinto ao mesmo tempo e vence quem chegar primeiro ao portão da lua."],
+      ],
+    },
     typing: {
       intro:
         "Treine digitação grátis: digite a linha do papel o mais rápido e certo que puder e veja sua velocidade em palavras por minuto e sua precisão. Escolha posição das teclas, palavras comuns, frases curtas ou textos longos, e faça o desafio diário: cinco frases, as mesmas para todos.",

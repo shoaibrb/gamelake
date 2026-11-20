@@ -28,6 +28,7 @@ export const scoreGames = [
   "applegame",
   "reaction",
   "typing",
+  "maze",
   "spacerocks",
   "minigolf",
   "brickbreaker",

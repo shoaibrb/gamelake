@@ -113,6 +113,28 @@ const tr: GuideSet = {
         ["Bir arkadaşımla yarışabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı beş sinyali aynı anda alırsınız, daha hızlı dokunuşlar kazanır."],
       ],
     },
+    maze: {
+      intro:
+        "Ücretsiz online labirent oyna: feneri gece çit labirentinde, bir köşedeki taş fenerden diğer köşedeki parlayan ay kapısına götür. Her labirentin tek bir çıkış yolu vardır. Kolay, Normal ya da Zor seç (sadece fenerinin aydınlattığı karanlık bir gece), günün labirentini dene ya da aynı labirentte bir arkadaşınla yarış.",
+      howTo: [
+        "Başlangıç kartında bir boyut seç ve Oyna'ya bas.",
+        "Parmağını ya da fareni yollar boyunca sürükle. Fener parmağının altındaki yolu izler, asla çitin içinden geçmez. Klavyede bir ok tuşu seni bir sonraki dönemece kadar götürür.",
+        "Karşı köşedeki ay kapısını bul. Süre ilk hamlende başlar, kapıda durur.",
+        "Bazı çıkmaz sokaklarda ateş böcekleri bekler. Yarısını yakala, ikinci yıldızı al; hepsini yakala, üçüncüyü al.",
+      ],
+      tips: [
+        "Yürümeden önce bak: bir yolu gözünle takip et ve kapıya varıp varmadığını gör.",
+        "Çıkmaz sokağa girersen son ayrıma geri dön. Geri döndükçe ışıklı iz kısalır, böylece geldiğin yolu hep görürsün.",
+        "Zor'da gece karanlıktır. Kısa adımlarla ilerle ve açıklıklar için fenerin ışığının kenarına bak.",
+        "Takıldın mı? Öğret bana çıkışa giden sonraki adımları aydınlatır, ama o oyun sıralamaya girmez.",
+      ],
+      faq: [
+        ["Her zaman bir çıkış var mı?", "Evet. Her labirent, iki nokta arasında tam bir yol olacak şekilde yapılır; yani başlangıçtan kapıya her zaman bir yol vardır."],
+        ["Günün labirenti herkes için aynı mı?", "Evet. Herkes her gün aynı Normal labirenti alır ve tek deneme hakkı vardır. Süren günlük sıralamaya girer."],
+        ["Ateş böcekleri ne işe yarar?", "İsteğe bağlıdır. Çıkmak bir yıldız, ateş böceklerinin yarısı ikinci, hepsi üçüncü yıldızı verir. Sıralamalar yalnızca süreni sayar."],
+        ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Bir arkadaşına online meydan oku: ikiniz aynı anda aynı labirenti alırsınız, ay kapısına ilk ulaşan kazanır."],
+      ],
+    },
     typing: {
       intro:
         "Klavye hız testini ücretsiz yap: kâğıttaki satırı olabildiğince hızlı ve doğru yaz, dakikadaki kelime hızını ve doğruluğunu gör. Tuş yerleri, sık kelimeler, kısa cümleler ya da uzun metinler arasından seç ve günlük testi dene: herkes için aynı beş cümle.",

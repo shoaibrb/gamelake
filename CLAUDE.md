@@ -28,6 +28,8 @@ bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words 
 are blanked to "###" in place (indexes and dailies stay put; `/home/claude/tools/nopig_ladder.py` fixed the puzzles that used them),
 Word Guess answers are swapped in place. Jigsaw's farm picture was cropped on 21 Nov 2026 to cut out its pig pen (same file and id,
 so dailies stay put): check every new picture for the content rules before adding it. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
+**Content rule (Shoaib, 21 Nov 2026): no gambling games** (Go-Stop/고스톱, slots, betting, anything played for stakes or money).
+Luck and dice games are fine (Yut Nori stays in the batch: "we do have dice games too"). Poker: skipped (simulated gambling, 12+/17+ store ratings, real-money sites own the results; Shoaib left it to the recommendation).
 
 ## Japanese word games (17 Nov 2026)
 Japanese word games play in kana (`src/games/shared/kana.ts`): Word Guess / Word Quad (5 hiragana; small kana count), Hangman and
@@ -116,6 +118,23 @@ typing scores above `TYPING_MAX`, same number). Daily = 5 sentences per language
 DAILY_BITS. Challenge = race plugin `tables/src/plugins/typing.ts` ("first", byLocale): the seed picks 3 sentences on each page, the
 browser reports sentences done (`n`), the table only takes n+1 and ≥ 1.5 s apart. Tests: `/home/claude/tools/typing/plugsim.ts`,
 `/home/claude/tests/typing/play.py` (ko phone through CDP IME composition, en with a typo, ja romaji words, key positions) and `audio.py`.
+
+## Maze (미로찾기, 21 Nov 2026)
+`src/games/maze/` (id `maze`, /games/maze/; names from Ahrefs in games.ts: tr labirent 26K, fr labyrinthe 22K, pt labirinto 14K, pl labirynt
+13K, de labyrinth 11K, ja 迷路 (slug meiro), ko 미로찾기 1.3K KD 0; "Lantern Garden" look from the approved Korean set-2 mockup
+https://claude.ai/artifact/AjCvvJC7VQWLjNNX3JMunJ; own Cozy frame). `engine.ts` (shared with the table): a perfect maze carved from a seed
+(`makeMaze`: depth-first walk, `open[i]` bits N1 E2 S4 W8, row-major, held upright; start top-left, exit bottom-right), `dist` = steps to the
+exit, fireflies in dead ends ≥3 steps off the way (`flies`, spread out), sizes `SIZES` Easy 10×14 (3 flies), Normal 16×22, Hard 24×34
+in the dark; `route` (drag never jumps more than 5 cells), `walk` (N E S W letters), `starsOf` (1 out, 2 half the fireflies, 3 all).
+`draw.ts`: wide screens draw the maze turned (`layout` picks the bigger cell; `screenDir` maps arrow keys), the hedges/gravel are painted
+once per size (`paintStatic`), each frame draws the trail (the way from the start: stepping back shortens it), fireflies, Teach me's lit
+steps, the moon gate, the lantern and Hard's dark. Keys glide along corridors to the next junction, dead end, firefly or the gate.
+Boards: every board is a TIME (seconds, fewest first): API `TIME_GAMES` = maze, modes easy/medium/hard/daily, `board: secs`; Teach me
+makes the run `practice`. Daily = today's Normal maze (`maze-<day>` seed), one go (ONE_SHOT, bit appended to DAILY_BITS). Challenge =
+race plugin `tables/src/plugins/maze.ts` ("first"): the browser sends its whole trail (≤4/s), the table walks it, refuses hedges and
+trails longer than 4 + 24 steps a second, done at the gate. Music: gameMusic `maze` (dusk, bells, low flute, pad). Cover `mazeGarden`.
+Tests: `/home/claude/tools/maze/plugsim.ts` (plugin + 300 seeds a size), `/home/claude/tests/maze/play.py` (phone drags / desktop keys
+today's Daily to the end card; `daily.ts` prints the maze), `hard.py` (dark night, phone full screen).
 
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays

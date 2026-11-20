@@ -13,6 +13,7 @@ export type GameArt =
   | "applegame"
   | "reaction"
   | "typing"
+  | "maze"
   | "crossword"
   | "sudoku"
   | "minesweeper"
@@ -122,7 +123,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -634,6 +635,31 @@ export const games: Game[] = [
       sv: "Skriv raden på papperet: tangenter, ord, meningar och långa texter. Fart och träffsäkerhet.",
       ja: "紙に書かれた文を打ちます。ホームポジション、単語、短文、長文。速さと正確さ。",
       ko: "종이에 적힌 문장을 쳐 보세요. 자리 연습, 낱말, 짧은 글, 긴 글. 타수와 정확도.",
+    },
+  },
+  {
+    id: "maze",
+    art: "maze",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs 21 Nov 2026: KR 미로찾기 1.3K KD 0 (+ 미로 3.9K); TR labirent 26K KD 0; FR labyrinthe 22K; BR labirinto 14K KD 1;
+    // PL labirynt 13K; DE labyrinth 11K (+ labyrinth spiel 1.2K); IT labirinto 6.7K; JP 迷路 6.4K; MX laberintos 4.4K (ES 1.8K);
+    // SE labyrint 4.0K; NL doolhof 2.8K (+ doolhof spel 1.3K); US mazes 4.6K + maze game 2.7K
+    name: { en: "Maze", es: "Laberinto", pt: "Labirinto", tr: "Labirent", fr: "Labyrinthe", de: "Labyrinth", it: "Labirinto", pl: "Labirynt", nl: "Doolhof", sv: "Labyrint", ja: "迷路", ko: "미로찾기" },
+    slug: { en: "maze", es: "laberinto", pt: "labirinto", tr: "labirent", fr: "labyrinthe", de: "labyrinth", it: "labirinto", pl: "labirynt", nl: "doolhof", sv: "labyrint", ja: "meiro", ko: "maze" },
+    blurb: {
+      en: "Carry the lantern through a hedge maze at night to the moon gate. Fireflies hide in the dead ends.",
+      es: "Lleva el farol por un laberinto de setos de noche hasta la puerta de la luna. Hay luciérnagas en los callejones sin salida.",
+      pt: "Leve a lanterna por um labirinto de sebes à noite até o portão da lua. Há vaga-lumes nos becos sem saída.",
+      tr: "Feneri gece çit labirentinden ay kapısına götür. Çıkmaz sokaklarda ateş böcekleri saklanıyor.",
+      fr: "Mène la lanterne à travers un labyrinthe de haies la nuit jusqu'à la porte de lune. Des lucioles se cachent dans les impasses.",
+      de: "Trag die Laterne nachts durch ein Heckenlabyrinth zum Mondtor. In den Sackgassen warten Glühwürmchen.",
+      it: "Porta la lanterna in un labirinto di siepi di notte fino alla porta della luna. Nei vicoli ciechi ci sono lucciole.",
+      pl: "Przenieś latarnię nocą przez labirynt z żywopłotów do księżycowej bramy. W ślepych zaułkach czekają świetliki.",
+      nl: "Breng de lantaarn 's nachts door een heggendoolhof naar de maanpoort. In doodlopende paden zitten vuurvliegjes.",
+      sv: "Bär lyktan genom en häcklabyrint i natten till måneporten. Eldflugor gömmer sig i återvändsgränderna.",
+      ja: "夜の生け垣の迷路を、ちょうちんを持って月の門まで進もう。行き止まりにはホタルがいます。",
+      ko: "밤의 정원 미로를 등불을 들고 지나 달빛 문까지 가요. 막다른 길에 반딧불이 숨어 있어요.",
     },
   },
   {

@@ -112,6 +112,28 @@ const it: GuideSet = {
         ["Posso sfidare un amico?", "Sì. Sfida un amico online: ricevete entrambi gli stessi cinque segnali nello stesso momento e vincono i tocchi più veloci."],
       ],
     },
+    maze: {
+      intro:
+        "Gioca gratis a un labirinto online: porta la lanterna in un labirinto di siepi di notte, dalla lanterna di pietra in un angolo fino alla porta della luna nell'altro. Ogni labirinto ha una sola uscita. Scegli Facile, Normale o Difficile (una notte buia in cui solo la tua lanterna fa luce), prova il labirinto del giorno o sfida un amico nello stesso labirinto.",
+      howTo: [
+        "Scegli una dimensione nella scheda iniziale e premi Gioca.",
+        "Trascina il dito o il mouse lungo i sentieri. La lanterna segue il sentiero sotto il dito e non passa mai attraverso una siepe. Con la tastiera, una freccia ti porta fino al bivio successivo.",
+        "Trova la porta della luna nell'angolo opposto. Il tempo parte alla prima mossa e si ferma alla porta.",
+        "In alcuni vicoli ciechi ci sono lucciole. Prendine metà per la seconda stella e tutte per la terza.",
+      ],
+      tips: [
+        "Guarda prima di muoverti: segui un sentiero con gli occhi e controlla che arrivi alla porta prima di percorrerlo.",
+        "In un vicolo cieco, torna all'ultimo bivio. La scia di luce si accorcia quando torni indietro, così vedi sempre da dove sei venuto.",
+        "In Difficile la notte è buia. Muoviti a piccoli passi e guarda il bordo della luce della lanterna per trovare le aperture.",
+        "Bloccato? Insegnami illumina i prossimi passi verso l'uscita, ma quella partita non va in classifica.",
+      ],
+      faq: [
+        ["C'è sempre un'uscita?", "Sì. Ogni labirinto è fatto in modo che tra due punti ci sia un solo percorso, quindi c'è sempre una strada dall'inizio alla porta."],
+        ["Il labirinto del giorno è uguale per tutti?", "Sì. Ogni giorno tutti ricevono lo stesso labirinto Normale, con un solo tentativo. Il tuo tempo va nella classifica del giorno."],
+        ["A cosa servono le lucciole?", "Sono facoltative. Uscire vale una stella, metà delle lucciole un'altra e tutte la terza. Le classifiche contano solo il tuo tempo."],
+        ["Posso giocare contro un amico?", "Sì. Sfida un amico online: ricevete lo stesso labirinto nello stesso momento e vince chi arriva prima alla porta della luna."],
+      ],
+    },
     typing: {
       intro:
         "Esercitati a scrivere gratis: scrivi la riga sul foglio più veloce e preciso che puoi e guarda la tua velocità in parole al minuto e la precisione. Scegli posizione dei tasti, parole comuni, frasi brevi o testi lunghi, e prova la sfida del giorno: cinque frasi, uguali per tutti.",

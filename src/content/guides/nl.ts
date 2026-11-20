@@ -112,6 +112,28 @@ const nl: GuideSet = {
         ["Kan ik het tegen een vriend opnemen?", "Ja. Daag online een vriend uit: jullie krijgen allebei dezelfde vijf signalen op hetzelfde moment, en de snelste tikken winnen."],
       ],
     },
+    maze: {
+      intro:
+        "Speel gratis een doolhof online: breng de lantaarn 's nachts door een heggendoolhof, van de stenen lantaarn in de ene hoek naar de lichtende maanpoort in de andere. Elk doolhof heeft precies één weg naar buiten. Kies Makkelijk, Normaal of Moeilijk (een donkere nacht waarin alleen je lantaarn licht geeft), probeer het doolhof van de dag of speel tegen een vriend in hetzelfde doolhof.",
+      howTo: [
+        "Kies een grootte op de startkaart en druk op Spelen.",
+        "Sleep je vinger of muis langs de paden. De lantaarn volgt het pad onder je vinger en gaat nooit door een heg. Met het toetsenbord glijdt een pijltjestoets je naar de volgende afslag.",
+        "Vind de maanpoort in de andere hoek. De klok start bij je eerste stap en stopt bij de poort.",
+        "In sommige doodlopende paden wachten vuurvliegjes. Vang de helft voor een tweede ster en ze allemaal voor de derde.",
+      ],
+      tips: [
+        "Kijk voor je loopt: volg een pad met je ogen en kijk of het bij de poort komt.",
+        "Loop je vast, ga dan terug naar de laatste splitsing. Het lichtspoor wordt korter als je teruggaat, dus je ziet altijd waar je vandaan kwam.",
+        "Op Moeilijk is de nacht donker. Loop in korte stappen en let op de rand van het lantaarnlicht voor openingen.",
+        "Vast? Leer het me verlicht de volgende stappen naar de uitgang, maar die ronde telt niet mee voor de ranglijst.",
+      ],
+      faq: [
+        ["Is er altijd een uitgang?", "Ja. Elk doolhof is zo gemaakt dat er tussen twee plekken precies één weg is, dus er is altijd een weg van de start naar de poort."],
+        ["Is het doolhof van de dag voor iedereen hetzelfde?", "Ja. Iedereen krijgt elke dag hetzelfde Normale doolhof en één poging. Je tijd gaat naar de dagranglijst."],
+        ["Waar zijn de vuurvliegjes voor?", "Ze zijn niet verplicht. Eruit komen geeft één ster, de helft van de vuurvliegjes een tweede en allemaal een derde. De ranglijsten tellen alleen je tijd."],
+        ["Kan ik tegen een vriend spelen?", "Ja. Daag een vriend online uit: jullie krijgen op hetzelfde moment hetzelfde doolhof, en wie het eerst bij de maanpoort is, wint."],
+      ],
+    },
     typing: {
       intro:
         "Oefen typen gratis: typ de regel op het papier zo snel en precies als je kunt en zie je snelheid in woorden per minuut en je nauwkeurigheid. Kies toetsposities, veelgebruikte woorden, korte zinnen of lange teksten, en probeer de dagopdracht: vijf zinnen, voor iedereen hetzelfde.",

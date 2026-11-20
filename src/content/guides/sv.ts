@@ -112,6 +112,28 @@ const sv: GuideSet = {
         ["Kan jag tävla mot en kompis?", "Ja. Utmana en kompis online: ni får båda samma fem signaler i samma ögonblick, och de snabbaste trycken vinner."],
       ],
     },
+    maze: {
+      intro:
+        "Spela labyrint gratis online: bär lyktan genom en häcklabyrint i natten, från stenlyktan i ena hörnet till den lysande måneporten i det andra. Varje labyrint har exakt en väg ut. Välj Lätt, Normal eller Svår (en mörk natt där bara din lykta lyser), testa dagens labyrint eller tävla mot en vän i samma labyrint.",
+      howTo: [
+        "Välj en storlek på startkortet och tryck på Spela.",
+        "Dra fingret eller musen längs gångarna. Lyktan följer gången under fingret och går aldrig genom en häck. Med tangentbordet glider en piltangent dig till nästa korsning.",
+        "Hitta måneporten i andra hörnet. Klockan startar vid ditt första steg och stannar vid porten.",
+        "I vissa återvändsgränder väntar eldflugor. Fånga hälften för en andra stjärna och alla för den tredje.",
+      ],
+      tips: [
+        "Titta innan du går: följ en gång med blicken och se om den når porten.",
+        "Hamnar du i en återvändsgränd, gå tillbaka till den senaste korsningen. Ljusspåret blir kortare när du går tillbaka, så du ser alltid var du kom ifrån.",
+        "På Svår är natten mörk. Gå i korta steg och håll koll på kanten av lyktans ljus för att se öppningar.",
+        "Fast? Lär mig lyser upp nästa steg mot utgången, men den omgången hamnar inte på topplistan.",
+      ],
+      faq: [
+        ["Finns det alltid en väg ut?", "Ja. Varje labyrint görs så att det finns exakt en väg mellan två platser, så det finns alltid en väg från starten till porten."],
+        ["Är dagens labyrint likadan för alla?", "Ja. Alla får samma Normala labyrint varje dag, med ett försök. Din tid hamnar på dagens topplista."],
+        ["Vad gör eldflugorna?", "De är frivilliga. Att komma ut ger en stjärna, hälften av eldflugorna en andra och alla en tredje. Topplistorna räknar bara din tid."],
+        ["Kan jag spela mot en vän?", "Ja. Utmana en vän online: ni får samma labyrint i samma stund, och den som når måneporten först vinner."],
+      ],
+    },
     typing: {
       intro:
         "Träna skrivning gratis: skriv raden på papperet så snabbt och exakt du kan och se din fart i ord per minut och din träffsäkerhet. Välj tangenternas platser, vanliga ord, korta meningar eller långa texter, och prova dagens utmaning: fem meningar, samma för alla.",
