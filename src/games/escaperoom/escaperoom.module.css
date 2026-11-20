@@ -214,6 +214,7 @@
   min-height: 320px;
 }
 .stage {
+  container: erstage / inline-size;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas: "top" "main" "side";
@@ -629,7 +630,7 @@
 }
 .inv {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
 }
 .slot {
@@ -1647,18 +1648,24 @@ button.slot {
   font-weight: 700;
   opacity: 0.85;
 }
+/* laid over the case files while the table for one opens (as a plain sibling it sat beside them and pushed them off the screen) */
 .opening {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
   gap: 12px;
-  min-height: 220px;
   padding: 24px;
+  background: rgba(6, 14, 10, 0.88);
   color: var(--ink);
   font: 600 16px var(--font-sans, Figtree, sans-serif);
   text-align: center;
 }
-/* phones: the room switch shares the bar with the clock and four buttons, so everything tightens a little */
-@media (max-width: 440px) {
+/* a narrow stage (a phone, and above all the game inside the page, ~330 px): the bar must keep every button, the full-screen one
+   included, so it tightens and the room switch shows only its icon (its label stays for screen readers) */
+@container erstage (max-width: 440px) {
   .top {
     gap: 6px;
     padding: 8px;
@@ -1670,5 +1677,27 @@ button.slot {
     max-width: 112px;
     padding: 0 8px;
     font-size: 12px;
+  }
+}
+@container erstage (max-width: 360px) {
+  .top {
+    gap: 4px;
+    padding: 6px;
+  }
+  .top .fsBtn {
+    width: 36px;
+    height: 40px;
+  }
+  .switchRoom {
+    width: 44px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .switchRoom span {
+    display: none;
+  }
+  .inv {
+    gap: 6px;
   }
 }

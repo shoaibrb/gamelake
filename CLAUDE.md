@@ -1422,6 +1422,11 @@ post for these games; the page records XP with `practice: true`. The old mixed "
 share each case's board. Tests: `/home/claude/tools/er/solosim.ts` (every case solo through the plugin; `DUMP=<case>` writes the moves),
 `/home/claude/tests/er/solo.py` (phone + desktop on wrangler dev + pages dev; the tables Worker's local D1 needs a `scores` and `users`
 table to see the write).
+Phones outside full screen (21 Nov 2026, Shoaib): the game inside the page is ~330 px wide, so `.stage` is a size container
+(`erstage`) and below 360 px the bar tightens and the room switch is icon-only, keeping the full-screen button on screen; the
+"Opening the case" card is laid over the files (`.opening`, absolute) or it pushed them off the left edge. Case 4's office: the plan's
+frame hung below the chair rail and the render drew the rail across it; `/home/claude/tools/er/planrail.py` mended `office.webp` and
+`office_dark.webp` (the frame now in front of the rail). Escape Room left `TWO_PLUS` (homeSpotlight.ts), so its card says 1–2.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.
