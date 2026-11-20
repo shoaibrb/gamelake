@@ -159,6 +159,11 @@ const HERO: [string, string][] = [
   ["BLOOM", "caccc"],
   ["BROOM", "ccccc"],
 ];
+/** Languages whose game isn't played in Latin letters show their own tiles (words from their answer lists, marks as the game scores them). */
+const HERO_BY: Partial<Record<Locale, [string, string][]>> = {
+  ja: [["しゅうかん", "aacaa"], ["りょうほう", "acccc"], ["じょうほう", "ccccc"]],
+  ko: [["ㅎㅏㄱㄱㅛ", "acaaa"], ["ㅅㅏㄹㅏㅇ", "cccca"], ["ㅅㅏㄹㅏㅁ", "ccccc"]],
+};
 const HERO_MARK: Record<string, string> = { a: "absent", p: "present", c: "correct" };
 
 export function WordGuess({ locale }: { locale: Locale }) {
@@ -945,7 +950,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
               hero={
                 <div className={`${s.cafe} ${s.hero}`} aria-hidden="true">
                   <div className={s.board} style={{ "--tile": "40px", "--gap": "6px" } as CSSProperties}>
-                    {HERO.map(([w, m], r) => (
+                    {(HERO_BY[locale] ?? HERO).map(([w, m], r) => (
                       <div key={r} className={s.row}>
                         {Array.from(w).map((ch, i) => (
                           <span key={i} className={s.tile} data-mark={HERO_MARK[m[i]]}>
