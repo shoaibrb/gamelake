@@ -35,6 +35,7 @@ import {
   randomAnswer,
   score,
   suggest,
+  wordText,
   type Mark,
   type Row,
 } from "./engine";
@@ -323,11 +324,11 @@ export function WordGuess({ locale }: { locale: Locale }) {
       return {
         result: won ? "won" : "lost",
         title: won ? t.wonTitles[Math.min(n, ROWS) - 1] : t.lostTitle,
-        body: won ? t.wonBody(n) : t.lostBody(ans),
+        body: won ? t.wonBody(n) : t.lostBody(wordText(ans, locale)),
         stars: won ? (n <= 3 ? 3 : n <= 5 ? 2 : 1) : undefined,
         cells: [
           { label: t.guesses, value: won ? `${n}/${ROWS}` : `X/${ROWS}` },
-          { label: t.word, value: ans },
+          { label: t.word, value: wordText(ans, locale) },
           m === "daily"
             ? { label: t.streak, value: String(p?.dailyStreak ?? 0) }
             : { label: c.streak, value: String(p?.streak ?? 0) },
@@ -536,7 +537,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
         sfx.boom();
         haptic(30);
         say("lost", mode === "daily" ? untilTomorrow() : t.hop.lost);
-        flash(answer);
+        flash(wordText(answer, locale));
       }
       later(
         () =>
@@ -724,7 +725,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
     const w = (view.race?.reveal as { answer?: string } | undefined)?.answer ?? null;
     revealed.current = w;
     setStatus(view.winner === view.you ? "won" : "lost");
-    if (w && view.winner !== view.you) flash(w, 2400);
+    if (w && view.winner !== view.you) flash(wordText(w, locale), 2400);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [race, view?.status, view?.round]);
   // left the table (or it closed): back to a blank board for the next opponent

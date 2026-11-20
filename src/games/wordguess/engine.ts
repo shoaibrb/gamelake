@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import { hashSeed, mulberry32 } from "../minesweeper/engine";
 import { HIRAGANA, toHiragana } from "../shared/kana";
-import { keyJamo, toJamo } from "../shared/hangul";
+import { fromJamo, keyJamo, toJamo } from "../shared/hangul";
 
 /**
  * Word Guess: find the hidden 5-letter word in 6 tries.
@@ -53,6 +53,9 @@ export const keyboards: Record<Locale, string[]> = {
 };
 
 export const letters = (w: string) => Array.from(w);
+
+/** A word as people read it: Korean words are kept as jamo (ㅅㅏㄱㅗㅏ) and shown joined (사과). */
+export const wordText = (w: string, locale: Locale) => (locale === "ko" ? fromJamo(w) : w);
 
 /** Bring any typed word into the game's alphabet, or null if it can't be played. */
 export function normalizeWord(w: string, locale: Locale): string | null {

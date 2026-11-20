@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import { keyEventJamo } from "../shared/hangul";
+import { fromJamo, keyEventJamo } from "../shared/hangul";
 import type { Locale } from "@/lib/i18n";
 import { keyboards } from "../wordguess/engine";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
@@ -411,7 +411,9 @@ export function Hangman({ locale }: { locale: Locale }) {
   /** The word and its meaning (or its category, for words without one). */
   const wordLine = (w: string, catName: string | null) => {
     const mean = meanings?.[w];
-    return mean ? `${w}: ${mean}` : catName ? `${w} · ${catName}` : w;
+    // Korean words are played as jamo and shown joined (ㅅㅏㄱㅗㅏ → 사과)
+    const text = locale === "ko" ? fromJamo(w) : w;
+    return mean ? `${text}: ${mean}` : catName ? `${text} · ${catName}` : text;
   };
 
   const toMenu = useCallback(() => {
@@ -669,7 +671,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       const p = profile ?? loadProfile();
       const r = recordGame(p, { won: true, score: 0, difficulty: "hangman-2p" });
       setProfile({ ...p });
-      say(won ? "win" : "happy", won ? t.two.found(guesser) : t.hop.splash(word));
+      say(won ? "win" : "happy", won ? t.two.found(guesser) : t.hop.splash(locale === "ko" ? fromJamo(word) : word));
       later(
         () =>
           setEnd({
@@ -712,7 +714,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       noteDaily(won);
       setDailyDone(true);
     } else store(saveKey(locale), null);
-    say(won ? "win" : "lost", won ? t.wonTitles[3 - starsFor(miss, mx)] : t.hop.splash(word));
+    say(won ? "win" : "lost", won ? t.wonTitles[3 - starsFor(miss, mx)] : t.hop.splash(locale === "ko" ? fromJamo(word) : word));
     later(() => {
       setEnd({ ...endCard(m, word, cat, g, won, r.xpGained, r.newHats, r.leveledUp), newBest: r.newBestScore });
       setEndNote(m === "daily" ? untilTomorrow() : null);
@@ -1240,7 +1242,7 @@ export function Hangman({ locale }: { locale: Locale }) {
             )}
             {online && pv?.phase === "guess" && pv.word && (
               <span className={s.yourWord}>
-                {t.party.yourWord}: <b>{pv.word}</b>
+                {t.party.yourWord}: <b>{locale === "ko" ? fromJamo(pv.word) : pv.word}</b>
               </span>
             )}
           </div>

@@ -14,7 +14,7 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
 import sh from "../shared/shell.module.css";
-import { LEN, fits, isWin, keyStates, keyboards, knowledge, letters, normalizeKey, score, suggest, type Mark, type Row } from "../wordguess/engine";
+import { LEN, fits, isWin, keyStates, keyboards, knowledge, letters, normalizeKey, score, suggest, type Mark, type Row, wordText } from "../wordguess/engine";
 import KanaPad, { kanaMark, type KanaMod } from "../shared/KanaPad";
 import { flushRomaji, romaji } from "../shared/kana";
 import { wgStrings } from "../wordguess/strings";
@@ -210,7 +210,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
         stars: won ? (n <= ws.length + 2 ? 3 : n <= triesOf(ws.length) - 1 ? 2 : 1) : undefined,
         cells: [
           { label: w.guesses, value: won ? `${n}/${triesOf(ws.length)}` : `X/${triesOf(ws.length)}` },
-          { label: t.words, value: ws.join(" · ") },
+          { label: t.words, value: ws.map((x) => wordText(x, locale)).join(" · ") },
           m === "daily" ? { label: w.streak, value: String(p?.dailyStreak ?? 0) } : { label: c.streak, value: String(p?.streak ?? 0) },
         ],
         share: shareGrid(gs, ws, won),
