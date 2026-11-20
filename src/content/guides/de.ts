@@ -91,6 +91,28 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde spielen?", "Ja. Fordere online jemanden heraus: Ihr bekommt dieselbe Kiste, und wer in 2 Minuten mehr Äpfel pflückt, gewinnt."],
       ],
     },
+    reaction: {
+      intro:
+        "Teste deine Reaktionszeit kostenlos: Warte, bis der Bildschirm von Rot auf Grün springt, und tippe dann so schnell du kannst. Nach fünf Versuchen siehst du deine durchschnittliche Reaktionszeit in Millisekunden. Die meisten Menschen liegen zwischen 200 und 300 ms.",
+      howTo: [
+        "Tippe, um zu starten. Der Bildschirm wird rot: halt still und warte.",
+        "Nach einer zufälligen Wartezeit wird er grün. Tippe (oder drück eine Taste), sobald du es siehst.",
+        "Tippst du, solange er noch rot ist, zählt der Versuch als zu früh. Fünf Versuche ergeben einen Test, dein Durchschnitt ist das Ergebnis.",
+        "Wähle den Test auf der Startkarte: Sehen (Rot zu Grün), Hören (tippe beim Piepton) oder Zielen (tippe ein Ziel an, das irgendwo auf dem Bildschirm erscheint).",
+      ],
+      tips: [
+        "Schau auf die Mitte des Bildschirms, nicht auf deinen Finger, und halte den Finger knapp über dem Glas.",
+        "Versuch nicht, den Moment zu erraten: Die Wartezeit ist jedes Mal anders, und zu frühes Tippen kostet den Versuch.",
+        "Ein Computer mit Maus oder Tastatur ist meist ein paar Millisekunden schneller als ein Touchscreen.",
+        "Die meisten reagieren auf Töne schneller als auf Bilder. Probier beides und vergleiche.",
+      ],
+      faq: [
+        ["Was ist eine gute Reaktionszeit?", "Beim Sehtest ist unter 200 ms sehr schnell, 200 bis 250 ms schnell, und die meisten haben einen Schnitt zwischen 250 und 300 ms."],
+        ["Warum ändert sich meine Zeit von Versuch zu Versuch?", "Aufmerksamkeit, Müdigkeit und das Gerät spielen mit. Deshalb nimmt der Test den Durchschnitt aus fünf Versuchen, nicht den besten."],
+        ["Beeinflusst mein Handy das Ergebnis?", "Ein wenig. Bildschirme und Touch-Panels kosten ein paar Millisekunden. Vergleiche deine Zeiten auf demselben Gerät."],
+        ["Kann ich gegen Freunde antreten?", "Ja. Fordere online einen Freund heraus: Ihr bekommt beide die gleichen fünf Signale im gleichen Moment, und die schnelleren Tipper gewinnen."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Spiel das Wassermelonen-Spiel kostenlos online: Lass Früchte in die Kiste fallen; berühren sich zwei gleiche, verschmelzen sie zu einer größeren, von der Kirsche bis zur Wassermelone. Halte die Früchte so lange wie möglich unter der roten Linie.",

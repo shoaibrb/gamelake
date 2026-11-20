@@ -375,8 +375,8 @@ export type BoardRow = {
   me: boolean;
 };
 export type Board = {
-  /** `time`: seconds, fewest first (Escape Room); `stars`: stars collected (Heartstring, Seesaw). */
-  kind: "score" | "wins" | "time" | "stars";
+  /** `time`: seconds, fewest first (Escape Room); `ms`: milliseconds, fewest first (Reaction Time); `stars`: stars collected (Heartstring, Seesaw). */
+  kind: "score" | "wins" | "time" | "ms" | "stars";
   rows: BoardRow[];
   me: { rank: number; value: number } | null;
 };

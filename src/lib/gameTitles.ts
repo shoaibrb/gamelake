@@ -158,6 +158,21 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "칠교놀이를 온라인에서 무료로: 일곱 조각으로 모양을 채우세요. 수백 개의 탱그램 퍼즐, 세 단계 난이도, 매일 새 퍼즐. 설치 없이 바로.",
     },
   },
+  // Reaction Time (21 Nov 2026): Korea searches 반응속도 테스트 80K a month (KD 6)
+  reaction: {
+    en: {
+      title: "Reaction Time Test: How Fast Are You? Free Online",
+      description: "Test your reaction time free: wait for green, tap fast. Five tries give your average in milliseconds. Sight, sound and aim tests, plus online challenges.",
+    },
+    ja: {
+      title: "反応速度テスト：あなたの反射神経をミリ秒で測定【無料】",
+      description: "反応速度テストを無料で。緑になった瞬間にタップして、5回の平均をミリ秒で表示。視覚・聴覚・エイムの3種類、友だちとのオンライン対戦も。",
+    },
+    ko: {
+      title: "반응속도 테스트: 내 반응속도 몇 ms? 무료로 바로 측정",
+      description: "반응속도 테스트를 무료로 해 보세요. 초록색이 되는 순간 탭하면 5번 평균을 밀리초로 알려 줘요. 시각·청각·에임 테스트와 친구 대결까지. 설치 없이 바로.",
+    },
+  },
   // Apple Game (21 Nov 2026): Korea searches 사과게임 102K a month (KD 5)
   applegame: {
     en: {

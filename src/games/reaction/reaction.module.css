@@ -1,0 +1,196 @@
+/* Signal Lab (Shoaib approved the mockup, 21 Nov 2026): the whole field is one big signal. Ink between tries, deep red while
+   waiting, bright green on the signal, amber when too soon; a ring lamp in the middle, numbers in the display face, the five
+   tries as pills along the bottom. The colour change is the measurement, so it is instant (no transition). */
+.look {
+  --cz-ink: #eef0f4;
+  --cz-sub: #9aa1ad;
+  --cz-card: rgba(255, 255, 255, 0.06);
+  --cz-line: rgba(255, 255, 255, 0.12);
+  --cz-tool: rgba(255, 255, 255, 0.08);
+  --cz-btn: linear-gradient(180deg, #2fe08a, #16b765);
+  --cz-btn-ink: #06281a;
+  --cz-btn-shadow: 0 8px 22px rgba(34, 210, 122, 0.3);
+  --cz-on: #22d27a;
+  --cz-on-ink: #06281a;
+  --cz-accent: #22d27a;
+  --cz-card-a: #22d27a;
+  --cz-card-b: #e3263c;
+  --cz-full-bg: #0f1218;
+  --cz-end: linear-gradient(180deg, #161b24, #0f1218);
+  --cz-end-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  --cz-star: #22d27a;
+  --cz-star-off: rgba(255, 255, 255, 0.1);
+  --cz-go-radius: 16px;
+}
+.look :global(h2) {
+  letter-spacing: -0.02em;
+}
+
+.field {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #fff;
+  background: #0f1218;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  outline: none;
+}
+.field:focus-visible {
+  box-shadow: 0 0 0 3px #22d27a;
+}
+.field[data-step="ready"],
+.field[data-step="shown"] {
+  background: radial-gradient(120% 90% at 50% 40%, #1d2633, #0f1218);
+}
+.field[data-step="wait"] {
+  background: radial-gradient(120% 80% at 50% 40%, #e3263c, #8f0d1f);
+}
+.field[data-step="go"] {
+  background: radial-gradient(120% 80% at 50% 40%, #22d27a, #0b7a45);
+}
+/* the Sound test never changes colour on the signal (that would be a second cue): the beep is the only one */
+.field[data-test="sound"][data-step="wait"],
+.field[data-test="sound"][data-step="go"] {
+  background: radial-gradient(120% 80% at 50% 40%, #3a2a6a, #17112e);
+}
+.field[data-test="aim"][data-step="wait"],
+.field[data-test="aim"][data-step="go"] {
+  background: radial-gradient(120% 90% at 50% 40%, #1d2633, #0f1218);
+}
+.field[data-step="early"] {
+  background: radial-gradient(120% 80% at 50% 40%, #f0a020, #a35a06);
+}
+
+.mid {
+  position: absolute;
+  inset: 0 0 56px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  padding: 0 20px;
+  text-align: center;
+  pointer-events: none;
+}
+.bigLamp {
+  width: clamp(96px, 22vmin, 170px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid rgba(255, 255, 255, 0.35);
+  position: relative;
+}
+.bigLamp::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+.field[data-step="go"]:not([data-test="sound"]) .bigLamp {
+  border-color: #fff;
+  box-shadow: 0 0 60px #b9ffd8;
+}
+.field[data-step="go"]:not([data-test="sound"]) .bigLamp::after {
+  background: #fff;
+}
+/* sound: the lamp is a speaker ring that stays still */
+.bigLamp[data-sound]::after {
+  inset: 30%;
+  border-radius: 12px 50% 50% 12px;
+}
+.big {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(34px, 9vmin, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.big[data-num] {
+  font-size: clamp(56px, 16vmin, 128px);
+  color: #22d27a;
+  font-variant-numeric: tabular-nums;
+}
+.small {
+  font-size: 15px;
+  opacity: 0.85;
+  max-width: 34ch;
+}
+
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.dots span {
+  min-width: 52px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.dots span[data-empty] {
+  background: transparent;
+  outline: 1px dashed rgba(255, 255, 255, 0.4);
+}
+.dots span[data-early] {
+  background: rgba(240, 160, 32, 0.35);
+}
+
+.target {
+  position: absolute;
+  width: clamp(68px, 18vmin, 120px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 14%, #e3263c 15% 32%, #fff 33% 50%, #e3263c 51% 70%, #fff 71%);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25), 0 10px 30px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.hero {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: #22d27a;
+}
+.hero b {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1;
+}
+.hero small {
+  color: #9aa1ad;
+  font-size: 18px;
+}
+.lamp {
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  background: #22d27a;
+  box-shadow: 0 0 24px #22d27a;
+}
+
+.raceBox {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 560px);
+}

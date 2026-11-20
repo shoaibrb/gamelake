@@ -118,6 +118,8 @@ export const TABLE_GAMES = {
   whackamole: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 61 },
   // Apple Game: a 2-minute round on the same crate, plus a second for the last box to arrive
   applegame: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 121 },
+  // Reaction Time: five signals at fixed moments (at most ~35 s), then a second for the last tap to arrive
+  reaction: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 37 },
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
   airhockey: { kind: "live", seats: { min: 2, max: 2 } },

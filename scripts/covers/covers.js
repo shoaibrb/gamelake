@@ -6227,12 +6227,39 @@ function applegameCrate() {
   return o;
 }
 
+function reactionLab() {
+  const glow = U("rgl"), panel = U("rpa"), blur = U("rbl");
+  let o = `<defs>
+<radialGradient id="${glow}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5dffa8"/><stop offset=".55" stop-color="#22d27a"/><stop offset="1" stop-color="#0c7a43"/></radialGradient>
+<linearGradient id="${panel}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2330"/><stop offset="1" stop-color="#0d1118"/></linearGradient>
+<filter id="${blur}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${panel})"/>`;
+  for (let y = 20; y < 400; y += 20) o += `<path d="M0 ${y} H400" stroke="#ffffff" stroke-width="1" opacity=".03"/>`;
+  // the big green lamp with its rings
+  o += `<circle cx="200" cy="178" r="120" fill="#22d27a" opacity=".35" filter="url(#${blur})"/>`;
+  for (const [r, a] of [[150, 0.08], [128, 0.14], [106, 0.22]]) o += `<circle cx="200" cy="178" r="${r}" fill="none" stroke="#3bf09a" stroke-width="3" opacity="${a}"/>`;
+  o += `<circle cx="200" cy="178" r="86" fill="url(#${glow})"/>`;
+  o += `<ellipse cx="172" cy="146" rx="30" ry="16" fill="#fff" opacity=".35" transform="rotate(-30 172 146)"/>`;
+  o += `<path d="M214 118 L170 190 H198 L184 240 L232 162 H204 Z" fill="#06331c" opacity=".9"/>`;
+  // the red lamp it came from, dimmed, top left; a stopwatch tick bar below
+  o += `<circle cx="64" cy="62" r="22" fill="#4a1418" stroke="#7a2026" stroke-width="3"/>`;
+  o += `<circle cx="64" cy="62" r="12" fill="#a8232c" opacity=".55"/>`;
+  // the reading
+  o += `<rect x="96" y="296" width="208" height="66" rx="16" fill="#0a0e14" stroke="#2a3446" stroke-width="2"/>`;
+  o += `<text x="200" y="331" text-anchor="middle" dominant-baseline="central" font-family="Grotesk" font-weight="700" font-size="44" fill="#eafff3" letter-spacing="1">187<tspan font-size="24" fill="#5dffa8" dx="6">ms</tspan></text>`;
+  // five try dots
+  for (let i = 0; i < 5; i++) o += `<circle cx="${152 + i * 24}" cy="380" r="6" fill="${i < 4 ? "#22d27a" : "#2a3446"}"/>`;
+  return o;
+}
+
 const COVERS = {
   starbattle: starbattleChapel,
   wordhive: wordhiveNight,
   tangram: tangramPaper,
   fruitmerge: fruitmergeCrate,
   applegame: applegameCrate,
+  reaction: reactionLab,
   gomoku: gomokuSumi,
   mapquiz,
   scopa,

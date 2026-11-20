@@ -77,6 +77,8 @@ export function Leaderboard({
   const shown = (n: number) =>
     board?.kind === "time" ? (
       `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`
+    ) : board?.kind === "ms" ? (
+      `${n.toLocaleString(locale)} ms`
     ) : board?.kind === "stars" ? (
       `${n.toLocaleString(locale)} ★`
     ) : (

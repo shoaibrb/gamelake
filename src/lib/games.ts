@@ -11,6 +11,7 @@ export type GameArt =
   | "tangram"
   | "fruitmerge"
   | "applegame"
+  | "reaction"
   | "crossword"
   | "sudoku"
   | "minesweeper"
@@ -120,7 +121,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -583,6 +584,28 @@ export const games: Game[] = [
       sv: "Rama in äpplen som blir 10. Två minuter på klockan.",
       ja: "合計10になるりんごを囲もう。制限時間は2分。",
       ko: "합이 10이 되는 사과를 묶어요. 제한 시간 2분.",
+    },
+  },
+  {
+    id: "reaction",
+    art: "reaction",
+    category: "arcade",
+    // Ahrefs KR 21 Nov 2026: 반응속도 테스트 80K a month (KD 6), 반응속도 9.7K
+    name: { en: "Reaction Time Test", es: "Test de Reacción", pt: "Teste de Reação", tr: "Reaksiyon Testi", fr: "Test de Réaction", de: "Reaktionstest", it: "Test di Reazione", pl: "Test Refleksu", nl: "Reactietest", sv: "Reaktionstest", ja: "反応速度テスト", ko: "반응속도 테스트" },
+    slug: { en: "reaction-time-test", es: "test-de-reaccion", pt: "teste-de-reacao", tr: "reaksiyon-testi", fr: "test-de-reaction", de: "reaktionstest", it: "test-di-reazione", pl: "test-refleksu", nl: "reactietest", sv: "reaktionstest", ja: "hannou-sokudo-test", ko: "reaction-time-test" },
+    blurb: {
+      en: "Wait for green, tap fast. Your reaction time in milliseconds.",
+      es: "Espera el verde y toca rápido. Tu tiempo de reacción en milisegundos.",
+      pt: "Espere o verde e toque rápido. Seu tempo de reação em milissegundos.",
+      tr: "Yeşili bekle, hızlı dokun. Milisaniye cinsinden tepki süren.",
+      fr: "Attendez le vert, touchez vite. Votre temps de réaction en millisecondes.",
+      de: "Warte auf Grün, tippe schnell. Deine Reaktionszeit in Millisekunden.",
+      it: "Aspetta il verde, tocca veloce. Il tuo tempo di reazione in millisecondi.",
+      pl: "Czekaj na zielony, dotknij szybko. Twój czas reakcji w milisekundach.",
+      nl: "Wacht op groen, tik snel. Je reactietijd in milliseconden.",
+      sv: "Vänta på grönt, tryck snabbt. Din reaktionstid i millisekunder.",
+      ja: "緑になったらすばやくタップ。反応時間をミリ秒で測ります。",
+      ko: "초록색이 되면 빠르게 탭! 반응속도를 밀리초로 재요.",
     },
   },
   {

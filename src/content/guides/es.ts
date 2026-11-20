@@ -91,6 +91,28 @@ const es: GuideSet = {
         ["¿Puedo jugar contra un amigo?", "Sí. Reta a un amigo online: los dos tenéis la misma caja y gana quien recoja más manzanas en 2 minutos."],
       ],
     },
+    reaction: {
+      intro:
+        "Mide tu tiempo de reacción gratis: espera a que la pantalla pase de rojo a verde y toca lo más rápido que puedas. Tras cinco intentos verás tu tiempo de reacción medio en milisegundos. La mayoría de la gente queda entre 200 y 300 ms.",
+      howTo: [
+        "Toca para empezar. La pantalla se pone roja: quédate quieto y espera.",
+        "Tras una espera al azar se pone verde. Toca (o pulsa una tecla) en cuanto lo veas.",
+        "Si tocas mientras sigue en rojo, ese intento cuenta como demasiado pronto. Cinco intentos forman una prueba y tu media es el resultado.",
+        "Elige la prueba al empezar: Vista (de rojo a verde), Sonido (toca al oír un pitido) o Puntería (toca un blanco que aparece en cualquier parte).",
+      ],
+      tips: [
+        "Mira al centro de la pantalla, no a tu dedo, y deja el dedo justo encima del cristal.",
+        "No intentes adivinar el momento: la espera cambia cada vez y tocar antes de tiempo te cuesta el intento.",
+        "Un ordenador con ratón o teclado suele ser unos milisegundos más rápido que una pantalla táctil.",
+        "Para casi todo el mundo el oído es más rápido que la vista. Prueba las dos y compara.",
+      ],
+      faq: [
+        ["¿Cuál es un buen tiempo de reacción?", "En la prueba de Vista, menos de 200 ms es muy rápido, de 200 a 250 ms es rápido y la mayoría promedia entre 250 y 300 ms."],
+        ["¿Por qué cambia mi tiempo en cada intento?", "Influyen la atención, el cansancio y el dispositivo. Por eso la prueba usa la media de cinco intentos y no el mejor."],
+        ["¿Influye mi móvil en el resultado?", "Un poco. Las pantallas y los paneles táctiles añaden unos milisegundos. Compara tus tiempos en el mismo dispositivo."],
+        ["¿Puedo competir con un amigo?", "Sí. Reta a un amigo online: los dos recibís las mismas cinco señales a la vez y ganan los toques más rápidos."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Juega gratis al juego de la sandía online: suelta fruta en la caja y, cuando dos iguales se tocan, se fusionan en una más grande, desde una cereza hasta la sandía. Mantén la fruta por debajo de la línea roja todo lo que puedas.",

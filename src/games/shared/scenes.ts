@@ -961,6 +961,16 @@ export const SCENES: Record<string, Scene> = {
       ["tans", 94, 12, 100, 170, 0.07],
     ],
   },
+  // Reaction Time: a dark lab panel, a signal ring at two corners
+  reaction: {
+    c: ["#161b24", "#10141b", "#0b0e13"],
+    ink: "#22d27a",
+    a: 0.07,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
   // Apple Game: orchard linen, an apple at two corners
   applegame: {
     c: ["#f6ead2", "#eedcba", "#e3cb9f"],

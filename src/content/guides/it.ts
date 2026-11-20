@@ -90,6 +90,28 @@ const it: GuideSet = {
         ["Posso giocare contro un amico?", "Sì. Sfida un amico online: avete la stessa cassetta e vince chi raccoglie più mele in 2 minuti."],
       ],
     },
+    reaction: {
+      intro:
+        "Misura il tuo tempo di reazione gratis: aspetta che lo schermo passi dal rosso al verde, poi tocca più veloce che puoi. Dopo cinque prove vedi il tuo tempo di reazione medio in millisecondi. La maggior parte delle persone sta tra 200 e 300 ms.",
+      howTo: [
+        "Tocca per iniziare. Lo schermo diventa rosso: resta fermo e aspetta.",
+        "Dopo un'attesa a caso diventa verde. Tocca (o premi un tasto) appena lo vedi.",
+        "Se tocchi mentre è ancora rosso, la prova conta come troppo presto. Cinque prove fanno un test e la tua media è il risultato.",
+        "Scegli il test all'inizio: Vista (dal rosso al verde), Suono (tocca quando senti un bip) o Mira (tocca un bersaglio che compare in un punto qualsiasi dello schermo).",
+      ],
+      tips: [
+        "Guarda il centro dello schermo, non il dito, e tieni il dito appena sopra il vetro.",
+        "Non cercare di indovinare il momento: l'attesa cambia ogni volta e toccare troppo presto ti costa la prova.",
+        "Un computer con mouse o tastiera di solito è qualche millisecondo più veloce di un touchscreen.",
+        "Per quasi tutti l'udito è più veloce della vista. Prova entrambi e confronta.",
+      ],
+      faq: [
+        ["Qual è un buon tempo di reazione?", "Nel test Vista, sotto i 200 ms è velocissimo, da 200 a 250 ms è veloce e quasi tutti hanno una media tra 250 e 300 ms."],
+        ["Perché il mio tempo cambia a ogni prova?", "Contano attenzione, stanchezza e dispositivo. Per questo il test usa la media di cinque prove e non la migliore."],
+        ["Il telefono influisce sul risultato?", "Un po'. Schermi e pannelli touch aggiungono qualche millisecondo. Confronta i tempi sullo stesso dispositivo."],
+        ["Posso sfidare un amico?", "Sì. Sfida un amico online: ricevete entrambi gli stessi cinque segnali nello stesso momento e vincono i tocchi più veloci."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Gioca al gioco dell'anguria gratis online: lascia cadere la frutta nella cassetta e, quando due frutti uguali si toccano, diventano uno più grande, dalla ciliegia fino all'anguria. Tieni la frutta sotto la linea rossa il più a lungo possibile.",

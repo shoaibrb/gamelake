@@ -91,6 +91,28 @@ const en: GuideSet = {
         ["Can I play against a friend?", "Yes. Challenge a friend online: you both get the same crate, and whoever picks more apples in 2 minutes wins."],
       ],
     },
+    reaction: {
+      intro:
+        "Test your reaction time free online: wait for the screen to turn from red to green, then tap as fast as you can. After five tries you get your average reaction time in milliseconds. Most people land between 200 and 300 ms.",
+      howTo: [
+        "Tap to start. The screen turns red: keep still and wait.",
+        "After a random wait it turns green. Tap (or press any key) the moment you see it.",
+        "Tap while it's still red and that try counts as too soon. Five tries make one test, and your average is the result.",
+        "Pick a test on the start card: Sight (red to green), Sound (tap when you hear a beep) or Aim (tap a target that pops up somewhere on the screen).",
+      ],
+      tips: [
+        "Watch the middle of the screen, not your finger, and keep your finger resting just above the glass.",
+        "Don't try to guess the moment: the wait is different every time, and an early tap costs the whole try.",
+        "A computer with a wired mouse or keyboard is usually a few milliseconds quicker than a touch screen.",
+        "Sound is quicker than sight for most people. Try both and compare.",
+      ],
+      faq: [
+        ["What is a good reaction time?", "For the Sight test, under 200 ms is very fast, 200 to 250 ms is quick and most people average between 250 and 300 ms."],
+        ["Why does my time change from try to try?", "Attention, tiredness and the device all play a part. That's why the test takes the average of five tries rather than the best one."],
+        ["Does my phone affect the result?", "A little. Screens and touch panels add a few milliseconds. Compare your times on the same device."],
+        ["Can I race a friend?", "Yes. Challenge a friend online: you both get the same five signals at the same moments, and the faster taps win."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Play Fruit Merge free online: drop fruit into the crate, and when two of the same touch they merge into a bigger one, from a cherry all the way to a watermelon. Keep the pile under the red line for as long as you can.",

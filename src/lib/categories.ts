@@ -440,7 +440,7 @@ export const GENRES: Genre[] = [
     name: { en: "Racing games", es: "Juegos de carreras", pt: "Jogos de corrida", tr: "Yarış oyunları", fr: "Jeux de course", de: "Rennspiele", it: "Giochi di corse", pl: "Gry wyścigowe", nl: "Racespellen", sv: "Racingspel", ja: "レーシングゲーム", ko: "레이싱 게임" } },
   { id: "fighting", category: "arcade", games: ["stickragdoll"],
     name: { en: "Fighting games", es: "Juegos de peleas", pt: "Jogos de luta", tr: "Dövüş oyunları", fr: "Jeux de combat", de: "Kampfspiele", it: "Giochi di combattimento", pl: "Gry bijatyki", nl: "Vechtspellen", sv: "Fightingspel", ja: "格闘ゲーム", ko: "격투 게임" } },
-  { id: "reflex", category: "arcade", games: ["whackamole", "dinorun"],
+  { id: "reflex", category: "arcade", games: ["reaction", "whackamole", "dinorun"],
     name: { en: "Quick reflexes", es: "Reflejos rápidos", pt: "Reflexos rápidos", tr: "Hızlı refleksler", fr: "Réflexes", de: "Reaktionsspiele", it: "Riflessi veloci", pl: "Szybki refleks", nl: "Snelle reflexen", sv: "Snabba reflexer", ja: "反射神経ゲーム", ko: "순발력 게임" } },
 ];
 

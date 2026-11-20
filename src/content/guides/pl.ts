@@ -91,6 +91,28 @@ const pl: GuideSet = {
         ["Czy mogę zagrać ze znajomym?", "Tak. Wyzwij znajomego online: oboje dostajecie tę samą skrzynkę, a wygrywa ten, kto zbierze więcej jabłek w 2 minuty."],
       ],
     },
+    reaction: {
+      intro:
+        "Sprawdź swój czas reakcji za darmo: poczekaj, aż ekran zmieni się z czerwonego na zielony, i dotknij jak najszybciej. Po pięciu próbach zobaczysz swój średni czas reakcji w milisekundach. Większość ludzi mieści się między 200 a 300 ms.",
+      howTo: [
+        "Dotknij, aby zacząć. Ekran robi się czerwony: nie ruszaj się i czekaj.",
+        "Po losowym czasie zmienia się na zielony. Dotknij (albo naciśnij klawisz), gdy tylko to zobaczysz.",
+        "Jeśli dotkniesz, gdy ekran jest jeszcze czerwony, próba liczy się jako za wcześnie. Pięć prób to jeden test, a wynikiem jest twoja średnia.",
+        "Wybierz test na karcie startowej: Wzrok (z czerwonego na zielony), Słuch (dotknij, gdy usłyszysz sygnał) albo Celność (dotknij celu, który pojawia się gdzieś na ekranie).",
+      ],
+      tips: [
+        "Patrz na środek ekranu, nie na palec, i trzymaj palec tuż nad szybką.",
+        "Nie zgaduj momentu: czas oczekiwania za każdym razem jest inny, a za wczesne dotknięcie kosztuje próbę.",
+        "Komputer z myszką lub klawiaturą jest zwykle o kilka milisekund szybszy niż ekran dotykowy.",
+        "Większość ludzi szybciej reaguje na dźwięk niż na obraz. Spróbuj obu i porównaj.",
+      ],
+      faq: [
+        ["Jaki czas reakcji jest dobry?", "W teście Wzrok poniżej 200 ms to bardzo szybko, 200–250 ms szybko, a większość ludzi ma średnią między 250 a 300 ms."],
+        ["Dlaczego mój czas zmienia się z próby na próbę?", "Wpływ mają uwaga, zmęczenie i urządzenie. Dlatego test bierze średnią z pięciu prób, a nie najlepszą."],
+        ["Czy telefon wpływa na wynik?", "Trochę. Ekrany i panele dotykowe dodają kilka milisekund. Porównuj czasy na tym samym urządzeniu."],
+        ["Czy mogę zmierzyć się ze znajomym?", "Tak. Wyzwij znajomego online: oboje dostajecie te same pięć sygnałów w tej samej chwili, a wygrywają szybsze dotknięcia."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Graj w grę w arbuza za darmo online: upuszczaj owoce do skrzynki, a gdy dwa takie same się zetkną, łączą się w większy, od wiśni aż do arbuza. Trzymaj owoce pod czerwoną linią jak najdłużej.",

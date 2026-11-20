@@ -90,6 +90,28 @@ const sv: GuideSet = {
         ["Kan jag spela mot en kompis?", "Ja. Utmana en kompis online: ni får samma låda, och den som plockar flest äpplen på 2 minuter vinner."],
       ],
     },
+    reaction: {
+      intro:
+        "Testa din reaktionstid gratis: vänta tills skärmen slår om från rött till grönt och tryck sedan så snabbt du kan. Efter fem försök får du din genomsnittliga reaktionstid i millisekunder. De flesta hamnar mellan 200 och 300 ms.",
+      howTo: [
+        "Tryck för att börja. Skärmen blir röd: håll dig still och vänta.",
+        "Efter en slumpad väntan blir den grön. Tryck (eller tryck på en tangent) så fort du ser det.",
+        "Trycker du medan den fortfarande är röd räknas försöket som för tidigt. Fem försök blir ett test, och ditt snitt är resultatet.",
+        "Välj test på startkortet: Syn (rött till grönt), Ljud (tryck när du hör ett pip) eller Sikte (tryck på ett mål som dyker upp någonstans på skärmen).",
+      ],
+      tips: [
+        "Titta på mitten av skärmen, inte på fingret, och håll fingret precis ovanför glaset.",
+        "Försök inte gissa ögonblicket: väntan är olika lång varje gång och ett för tidigt tryck kostar försöket.",
+        "En dator med mus eller tangentbord är oftast några millisekunder snabbare än en pekskärm.",
+        "De flesta reagerar snabbare på ljud än på bild. Prova båda och jämför.",
+      ],
+      faq: [
+        ["Vad är en bra reaktionstid?", "I Syn-testet är under 200 ms mycket snabbt, 200 till 250 ms snabbt, och de flesta har ett snitt mellan 250 och 300 ms."],
+        ["Varför ändras min tid mellan försöken?", "Uppmärksamhet, trötthet och enheten spelar in. Därför tar testet snittet av fem försök och inte det bästa."],
+        ["Påverkar mobilen resultatet?", "Lite. Skärmar och pekpaneler lägger till några millisekunder. Jämför dina tider på samma enhet."],
+        ["Kan jag tävla mot en kompis?", "Ja. Utmana en kompis online: ni får båda samma fem signaler i samma ögonblick, och de snabbaste trycken vinner."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Spela vattenmelonspelet gratis online: släpp frukt i lådan och när två likadana nuddar slås de ihop till en större, från körsbär hela vägen till vattenmelon. Håll frukten under det röda strecket så länge du kan.",

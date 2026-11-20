@@ -80,6 +80,20 @@ turned a quarter (10 × 17; drawing only). Numbers in Lilita One (`/fonts/appleg
 Relax to the end card with Hops' hints), `classic.py` (2-minute clock with Playwright's clock, Daily's golden apples).
 The Cozy bar now sits above the board (`z-index: 5`), so Hops' bubble is never hidden under a big board.
 
+## Reaction Time Test (반응속도 테스트, 21 Nov 2026)
+`src/games/reaction/` (id `reaction`, /games/reaction-time-test/, ko 반응속도 테스트 80K KD 6 + 반응속도 9.7K; "Signal Lab" look, own Cozy frame).
+`engine.ts` (shared with the table): five tries (`TRIES`), seeded waits 1.5–4.5 s and Aim spots (`plan(seed)`), times clamped 100–1500 ms
+(`clampMs`), a too-soon tap = `EARLY` (0, costs the try, left out of `average`), points 500 − ms (`pointsOf`), words from fixed
+thresholds (`tierOf`, sound ×0.88, aim ×1.9; never a claim about other players). Tests: Sight (red → green; the field's `data-step` is
+set straight on the element and the clock starts at the rAF of the frame that shows it), Sound (`beep()` on audioCtx, its output
+latency added) and Aim (target at `spot`, rendered with `flushSync` before that frame; only a tap on it counts). Tap times use
+`e.timeStamp`; any key works for Sight/Sound (not Tab/Escape/F-keys). Board: only Sight, recorded `reaction-ms` with `board: avg`
+(API mode `ms`, MIN board, kind "ms" shows "n ms"; a score under 100 ms is refused); Sound/Aim are `practice`. Bests
+`gl-reaction-best-<test>`, pick `gl-reaction-pick`. Challenge = race plugin `tables/src/plugins/reaction.ts`: both get the same signals at
+fixed moments (`signalAt`, `RACE_LEAD`, `RACE_GAP`), the browser sends its tries so far, the table refuses a try before its signal
+(1.5 s slack) and scores the points (duration 37 s; worst case 33.3 s). Tests: `/home/claude/tools/reaction/plugsim.ts`,
+`/home/claude/tests/reaction/play.py` (phone + desktop, Sight with an early tap, Aim). Content: `/home/claude/tools/reaction/content.py`.
+
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays
 standard, the stage, board, keys and cover take the game's own look. Fonts load with `addFontCss` (`src/games/shared/fontLink.ts`).

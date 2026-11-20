@@ -90,6 +90,28 @@ const nl: GuideSet = {
         ["Kan ik tegen een vriend spelen?", "Ja. Daag iemand online uit: jullie krijgen dezelfde kist en wie in 2 minuten de meeste appels plukt, wint."],
       ],
     },
+    reaction: {
+      intro:
+        "Test je reactietijd gratis: wacht tot het scherm van rood naar groen springt en tik dan zo snel je kunt. Na vijf pogingen zie je je gemiddelde reactietijd in milliseconden. De meeste mensen zitten tussen 200 en 300 ms.",
+      howTo: [
+        "Tik om te beginnen. Het scherm wordt rood: blijf stil en wacht.",
+        "Na een willekeurige wachttijd wordt het groen. Tik (of druk op een toets) zodra je het ziet.",
+        "Tik je terwijl het nog rood is, dan telt die poging als te vroeg. Vijf pogingen vormen één test en je gemiddelde is de uitslag.",
+        "Kies de test op de startkaart: Zien (rood naar groen), Horen (tik als je een piep hoort) of Mikken (tik op een doel dat ergens op het scherm verschijnt).",
+      ],
+      tips: [
+        "Kijk naar het midden van het scherm, niet naar je vinger, en houd je vinger net boven het glas.",
+        "Probeer het moment niet te raden: de wachttijd is elke keer anders en te vroeg tikken kost de poging.",
+        "Een computer met muis of toetsenbord is meestal een paar milliseconden sneller dan een touchscreen.",
+        "De meeste mensen reageren sneller op geluid dan op beeld. Probeer beide en vergelijk.",
+      ],
+      faq: [
+        ["Wat is een goede reactietijd?", "Bij Zien is onder 200 ms heel snel, 200 tot 250 ms snel, en de meeste mensen halen gemiddeld tussen 250 en 300 ms."],
+        ["Waarom verandert mijn tijd per poging?", "Aandacht, vermoeidheid en het apparaat spelen mee. Daarom neemt de test het gemiddelde van vijf pogingen en niet de beste."],
+        ["Maakt mijn telefoon uit?", "Een beetje. Schermen en aanraakpanelen voegen een paar milliseconden toe. Vergelijk je tijden op hetzelfde apparaat."],
+        ["Kan ik het tegen een vriend opnemen?", "Ja. Daag online een vriend uit: jullie krijgen allebei dezelfde vijf signalen op hetzelfde moment, en de snelste tikken winnen."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Speel het watermeloen spel gratis online: laat fruit in de kist vallen en als twee dezelfde elkaar raken, smelten ze samen tot een grotere, van kers tot watermeloen. Houd het fruit zo lang mogelijk onder de rode lijn.",

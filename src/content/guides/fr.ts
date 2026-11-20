@@ -91,6 +91,28 @@ const fr: GuideSet = {
         ["Puis-je jouer contre un ami ?", "Oui. Défiez un ami en ligne : vous avez la même caisse, et celui qui cueille le plus de pommes en 2 minutes gagne."],
       ],
     },
+    reaction: {
+      intro:
+        "Testez votre temps de réaction gratuitement : attendez que l'écran passe du rouge au vert, puis touchez le plus vite possible. Après cinq essais, vous obtenez votre temps de réaction moyen en millisecondes. La plupart des gens se situent entre 200 et 300 ms.",
+      howTo: [
+        "Touchez pour commencer. L'écran devient rouge : ne bougez pas et attendez.",
+        "Après une attente au hasard, il passe au vert. Touchez (ou appuyez sur une touche) dès que vous le voyez.",
+        "Si vous touchez alors qu'il est encore rouge, l'essai compte comme trop tôt. Cinq essais font un test, et votre moyenne est le résultat.",
+        "Choisissez le test au départ : Vue (rouge puis vert), Son (touchez quand vous entendez un bip) ou Visée (touchez une cible qui apparaît n'importe où à l'écran).",
+      ],
+      tips: [
+        "Regardez le centre de l'écran, pas votre doigt, et gardez le doigt juste au-dessus de la vitre.",
+        "N'essayez pas de deviner l'instant : l'attente change à chaque fois et toucher trop tôt coûte l'essai.",
+        "Un ordinateur avec souris ou clavier est en général quelques millisecondes plus rapide qu'un écran tactile.",
+        "Pour la plupart des gens, l'ouïe est plus rapide que la vue. Essayez les deux et comparez.",
+      ],
+      faq: [
+        ["Quel est un bon temps de réaction ?", "Au test Vue, moins de 200 ms est très rapide, 200 à 250 ms est rapide, et la plupart des gens ont une moyenne entre 250 et 300 ms."],
+        ["Pourquoi mon temps change-t-il d'un essai à l'autre ?", "L'attention, la fatigue et l'appareil jouent tous un rôle. C'est pour cela que le test prend la moyenne de cinq essais et non le meilleur."],
+        ["Mon téléphone change-t-il le résultat ?", "Un peu. Les écrans et les dalles tactiles ajoutent quelques millisecondes. Comparez vos temps sur le même appareil."],
+        ["Puis-je affronter un ami ?", "Oui. Défiez un ami en ligne : vous recevez tous les deux les cinq mêmes signaux au même moment, et les touches les plus rapides gagnent."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Jouez au jeu de la pastèque gratuitement : lâchez des fruits dans la caisse ; quand deux fruits pareils se touchent, ils fusionnent en un plus gros, de la cerise jusqu'à la pastèque. Gardez les fruits sous la ligne rouge le plus longtemps possible.",

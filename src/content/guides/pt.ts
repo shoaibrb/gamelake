@@ -91,6 +91,28 @@ const pt: GuideSet = {
         ["Posso jogar contra um amigo?", "Sim. Desafie um amigo online: os dois recebem a mesma caixa e ganha quem pegar mais maçãs em 2 minutos."],
       ],
     },
+    reaction: {
+      intro:
+        "Teste seu tempo de reação grátis: espere a tela passar de vermelho para verde e toque o mais rápido que puder. Depois de cinco tentativas você vê seu tempo de reação médio em milissegundos. A maioria das pessoas fica entre 200 e 300 ms.",
+      howTo: [
+        "Toque para começar. A tela fica vermelha: fique parado e espere.",
+        "Depois de uma espera aleatória ela fica verde. Toque (ou aperte uma tecla) assim que ver.",
+        "Se tocar enquanto ainda está vermelha, a tentativa conta como cedo demais. Cinco tentativas formam um teste e a sua média é o resultado.",
+        "Escolha o teste no início: Visão (vermelho para verde), Som (toque ao ouvir um bipe) ou Mira (toque num alvo que aparece em qualquer lugar da tela).",
+      ],
+      tips: [
+        "Olhe para o centro da tela, não para o dedo, e deixe o dedo logo acima do vidro.",
+        "Não tente adivinhar o momento: a espera muda toda vez e um toque antes da hora custa a tentativa.",
+        "Um computador com mouse ou teclado costuma ser alguns milissegundos mais rápido que uma tela de toque.",
+        "Para quase todo mundo o som é mais rápido que a visão. Teste os dois e compare.",
+      ],
+      faq: [
+        ["Qual é um bom tempo de reação?", "No teste de Visão, menos de 200 ms é muito rápido, de 200 a 250 ms é rápido e a maioria fica entre 250 e 300 ms de média."],
+        ["Por que meu tempo muda a cada tentativa?", "Atenção, cansaço e o aparelho influenciam. Por isso o teste usa a média de cinco tentativas, e não a melhor."],
+        ["O celular muda o resultado?", "Um pouco. Telas e painéis de toque somam alguns milissegundos. Compare seus tempos no mesmo aparelho."],
+        ["Posso competir com um amigo?", "Sim. Desafie um amigo online: os dois recebem os mesmos cinco sinais ao mesmo tempo e os toques mais rápidos vencem."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Jogue o jogo da melancia grátis online: solte frutas na caixa e, quando duas iguais se encostam, viram uma maior, da cereja até a melancia. Mantenha as frutas abaixo da linha vermelha o máximo que puder.",

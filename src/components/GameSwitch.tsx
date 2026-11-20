@@ -32,6 +32,7 @@ const Jigsaw = dynamic(() => import("@/games/jigsaw/Jigsaw").then((m) => m.Jigsa
 const StarBattle = dynamic(() => import("@/games/starbattle/StarBattle").then((m) => m.StarBattle));
 const WordHive = dynamic(() => import("@/games/wordhive/WordHive").then((m) => m.WordHive));
 const Tangram = dynamic(() => import("@/games/tangram/Tangram").then((m) => m.Tangram));
+const Reaction = dynamic(() => import("@/games/reaction/Reaction").then((m) => m.Reaction));
 const AppleGame = dynamic(() => import("@/games/applegame/AppleGame").then((m) => m.AppleGame));
 const FruitMerge = dynamic(() => import("@/games/fruitmerge/FruitMerge").then((m) => m.FruitMerge));
 const Nonograms = dynamic(() => import("@/games/nonograms/Nonograms").then((m) => m.Nonograms));
@@ -166,6 +167,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <FruitMerge locale={locale} />
       ) : id === "applegame" ? (
         <AppleGame locale={locale} />
+      ) : id === "reaction" ? (
+        <Reaction locale={locale} />
       ) : id === "battleship" ? (
         <Battleship locale={locale} />
       ) : id === "ludo" ? (

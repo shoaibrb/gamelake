@@ -190,7 +190,7 @@ const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
   )`;
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
-const PAGES = new Set(["home", "duet", "me", "leaderboard", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "gomoku", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "dominoes", "spacerocks", "minigolf", "pool", "brickbreaker", "pinball", "whackamole", "fireworks", "airhockey", "dinorun", "pingpong", "tabletennis", "drift", "rooftop", "stickragdoll", "mancala", "scramble", "groups", "hearts", "crazyeights", "spades", "pyramid", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "thisorthat", "drawtogether", "hopsketch", "xmasquiz", "bingo", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage", "compatibility", "twentyone", "lovetester", "minddial", "mash", "fortune", "coupleshow", "twotruths", "escaperoom", "heartstring", "seesaw", "daily", "couples", "christmas", "newyear", "valentine", "parkour", "friends", "guide", "guides", "legal", "contribute", "developers"]);
+const PAGES = new Set(["home", "duet", "me", "leaderboard", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "gomoku", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "dominoes", "spacerocks", "minigolf", "pool", "brickbreaker", "pinball", "whackamole", "fireworks", "airhockey", "dinorun", "pingpong", "tabletennis", "drift", "rooftop", "stickragdoll", "mancala", "scramble", "groups", "hearts", "crazyeights", "spades", "pyramid", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "thisorthat", "drawtogether", "hopsketch", "xmasquiz", "bingo", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage", "compatibility", "twentyone", "lovetester", "minddial", "mash", "fortune", "coupleshow", "twotruths", "escaperoom", "heartstring", "seesaw", "daily", "couples", "christmas", "newyear", "valentine", "parkour", "friends", "guide", "guides", "legal", "contribute", "developers"]);
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
@@ -205,7 +205,7 @@ const VS_GAMES = new Set<string>(vsGames);
 // solo and party: Memory / Shut the Box solo games, the Christmas Quiz solo and party, Mini Golf's party (17 Nov 2026: their
 // scores used to be refused, so their boards were always empty); stars: Heartstring and Seesaw (stars collected); time: Escape Room
 // (seconds, the fewest first)
-const MODES = new Set(["easy", "medium", "hard", "daily", "solo", "party", "stars", "time"]);
+const MODES = new Set(["easy", "medium", "hard", "daily", "solo", "party", "stars", "time", "ms"]);
 const MAX_SCORE = 1_000_000;
 const GUEST_WORDS = [
   "Lily",
@@ -745,8 +745,8 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       if (!online && (!(SCORE_GAMES.has(game) || VS_GAMES.has(game)) || !MODES.has(mode)))
         return fail(400, "bad_board");
       const vs = VS_GAMES.has(game) || online;
-      // a time board keeps each player's fastest (fewest seconds) and ranks the smallest first
-      const time = !vs && mode === "time";
+      // a time board keeps each player's fastest (fewest seconds, or milliseconds for Reaction Time) and ranks the smallest first
+      const time = !vs && (mode === "time" || mode === "ms");
       const agg = vs ? "SUM(won)" : time ? "MIN(score)" : "MAX(score)";
       let where = "game = ? AND mode = ?";
       const args: (string | number)[] = [game, mode];
@@ -798,7 +798,7 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       }
       return json(
         {
-          kind: vs ? "wins" : time ? "time" : mode === "stars" ? "stars" : "score",
+          kind: vs ? "wins" : mode === "ms" ? "ms" : time ? "time" : mode === "stars" ? "stars" : "score",
           rows: rows.map((r, i) => ({
             rank: i + 1,
             name: r.name,
@@ -1235,7 +1235,9 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         !MODES.has(mode) ||
         !Number.isFinite(score) ||
         score < 0 ||
-        score > MAX_SCORE
+        score > MAX_SCORE ||
+        // a reaction under 100 ms is a guess (or a forged score), never a reaction
+        (mode === "ms" && score < 100)
       )
         return fail(400, "bad_score");
       if (!(await allow(db, `score:${user.id}`, 120, 3600)))

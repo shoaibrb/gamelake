@@ -91,6 +91,28 @@ const tr: GuideSet = {
         ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı kasayı alırsınız, 2 dakikada daha çok elma toplayan kazanır."],
       ],
     },
+    reaction: {
+      intro:
+        "Reaksiyon süreni ücretsiz ölç: ekranın kırmızıdan yeşile dönmesini bekle, sonra olabildiğince hızlı dokun. Beş denemeden sonra ortalama tepki süreni milisaniye cinsinden görürsün. Çoğu kişi 200 ile 300 ms arasındadır.",
+      howTo: [
+        "Başlamak için dokun. Ekran kırmızı olur: kıpırdama ve bekle.",
+        "Rastgele bir beklemeden sonra yeşile döner. Gördüğün an dokun (ya da bir tuşa bas).",
+        "Ekran hâlâ kırmızıyken dokunursan o deneme erken sayılır. Beş deneme bir test eder, sonucun ortalamandır.",
+        "Başlangıç kartında testi seç: Görme (kırmızıdan yeşile), Ses (bip sesini duyunca dokun) ya da Nişan (ekranda bir yerde çıkan hedefe dokun).",
+      ],
+      tips: [
+        "Parmağına değil ekranın ortasına bak ve parmağını camın hemen üstünde tut.",
+        "Anı tahmin etmeye çalışma: bekleme her seferinde değişir ve erken dokunmak denemeyi yakar.",
+        "Kablolu fare ya da klavyeli bir bilgisayar genelde dokunmatik ekrandan birkaç milisaniye hızlıdır.",
+        "Çoğu insan sese görüntüden daha hızlı tepki verir. İkisini de dene ve karşılaştır.",
+      ],
+      faq: [
+        ["İyi bir reaksiyon süresi kaç ms?", "Görme testinde 200 ms altı çok hızlı, 200–250 ms hızlıdır; çoğu kişinin ortalaması 250 ile 300 ms arasındadır."],
+        ["Sürem neden her denemede değişiyor?", "Dikkat, yorgunluk ve cihaz etkiler. Bu yüzden test en iyi denemeyi değil, beş denemenin ortalamasını alır."],
+        ["Telefonum sonucu etkiler mi?", "Biraz. Ekranlar ve dokunmatik paneller birkaç milisaniye ekler. Sürelerini aynı cihazda karşılaştır."],
+        ["Bir arkadaşımla yarışabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı beş sinyali aynı anda alırsınız, daha hızlı dokunuşlar kazanır."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Karpuz Oyunu'nu ücretsiz oyna: kasaya meyve bırak; aynı iki meyve değince daha büyüğüne dönüşür, kirazdan karpuza kadar. Meyveleri olabildiğince uzun kırmızı çizginin altında tut.",
