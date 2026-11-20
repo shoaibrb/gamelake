@@ -1,0 +1,1495 @@
+[
+ {
+  "id": "call0",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 607,
+  "en": "[\"Cold\", \"Hot\"]"
+ },
+ {
+  "id": "call1",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 1034,
+  "en": "[\"Terrible date\", \"Perfect date\"]"
+ },
+ {
+  "id": "call2",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 1387,
+  "en": "[\"Overrated\", \"Underrated\"]"
+ },
+ {
+  "id": "call3",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 1667,
+  "en": "[\"Boring\", \"Exciting\"]"
+ },
+ {
+  "id": "call4",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 1903,
+  "en": "[\"Cheap\", \"Expensive\"]"
+ },
+ {
+  "id": "call5",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 2146,
+  "en": "[\"Easy\", \"Hard\"]"
+ },
+ {
+  "id": "call6",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 2436,
+  "en": "[\"Unhealthy\", \"Healthy\"]"
+ },
+ {
+  "id": "call7",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 2863,
+  "en": "[\"Not romantic\", \"Very romantic\"]"
+ },
+ {
+  "id": "call8",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 3136,
+  "en": "[\"Useless\", \"Useful\"]"
+ },
+ {
+  "id": "call9",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 3393,
+  "en": "[\"Quiet\", \"Loud\"]"
+ },
+ {
+  "id": "call10",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 3644,
+  "en": "[\"Ugly\", \"Beautiful\"]"
+ },
+ {
+  "id": "call11",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 3893,
+  "en": "[\"Normal\", \"Weird\"]"
+ },
+ {
+  "id": "call12",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 4158,
+  "en": "[\"Tiny\", \"Huge\"]"
+ },
+ {
+  "id": "call13",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 4446,
+  "en": "[\"Old-fashioned\", \"Modern\"]"
+ },
+ {
+  "id": "call14",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 4830,
+  "en": "[\"Sad song\", \"Happy song\"]"
+ },
+ {
+  "id": "call15",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 5208,
+  "en": "[\"Bad gift\", \"Great gift\"]"
+ },
+ {
+  "id": "call16",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 5463,
+  "en": "[\"Scary\", \"Cute\"]"
+ },
+ {
+  "id": "call17",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 5779,
+  "en": "[\"Relaxing\", \"Stressful\"]"
+ },
+ {
+  "id": "call18",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 6119,
+  "en": "[\"Smells bad\", \"Smells great\"]"
+ },
+ {
+  "id": "call19",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 6336,
+  "en": "[\"Soft\", \"Hard\"]"
+ },
+ {
+  "id": "call20",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 6557,
+  "en": "[\"Sweet\", \"Salty\"]"
+ },
+ {
+  "id": "call21",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 6842,
+  "en": "[\"Rare\", \"Everywhere\"]"
+ },
+ {
+  "id": "call22",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 7198,
+  "en": "[\"Passing trend\", \"Timeless\"]"
+ },
+ {
+  "id": "call23",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 7580,
+  "en": "[\"Bad habit\", \"Good habit\"]"
+ },
+ {
+  "id": "call24",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 8105,
+  "en": "[\"Introvert's dream\", \"Extrovert's dream\"]"
+ },
+ {
+  "id": "call25",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 8546,
+  "en": "[\"Worst chore\", \"Best chore\"]"
+ },
+ {
+  "id": "call26",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 8907,
+  "en": "[\"Forgettable\", \"Unforgettable\"]"
+ },
+ {
+  "id": "call27",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 9247,
+  "en": "[\"Bad movie\", \"Great movie\"]"
+ },
+ {
+  "id": "call28",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 9716,
+  "en": "[\"Bad superpower\", \"Great superpower\"]"
+ },
+ {
+  "id": "call29",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 10118,
+  "en": "[\"Weeknight food\", \"Party food\"]"
+ },
+ {
+  "id": "call30",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 10351,
+  "en": "[\"Mild\", \"Spicy\"]"
+ },
+ {
+  "id": "call31",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 10583,
+  "en": "[\"Slow\", \"Fast\"]"
+ },
+ {
+  "id": "call32",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 10864,
+  "en": "[\"Safe\", \"Dangerous\"]"
+ },
+ {
+  "id": "call33",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 11121,
+  "en": "[\"Calm\", \"Chaotic\"]"
+ },
+ {
+  "id": "call34",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 11490,
+  "en": "[\"Underdressed\", \"Overdressed\"]"
+ },
+ {
+  "id": "call35",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 11788,
+  "en": "[\"Childish\", \"Grown-up\"]"
+ },
+ {
+  "id": "call36",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 12044,
+  "en": "[\"Cringe\", \"Cool\"]"
+ },
+ {
+  "id": "call37",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 12340,
+  "en": "[\"Mainstream\", \"Niche\"]"
+ },
+ {
+  "id": "call38",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 12713,
+  "en": "[\"Tiny problem\", \"Huge problem\"]"
+ },
+ {
+  "id": "call39",
+  "kind": "call",
+  "file": "src/games/minddial/cards.ts",
+  "keyPath": "card",
+  "insertAt": 13301,
+  "en": "[\"Bad first impression\", \"Great first impression\"]"
+ },
+ {
+  "id": "call40",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 1287,
+  "en": "[\"My favourite season is…\", \"Spring\", \"Summer\", \"Autumn\", \"Winter\"]"
+ },
+ {
+  "id": "call41",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 2427,
+  "en": "[\"My perfect pizza is…\", \"Just cheese\", \"Loaded with meat\", \"Packed with veggies\", \"With pineapple, yes\"]"
+ },
+ {
+  "id": "call42",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 3449,
+  "en": "[\"I could happily eat this every week:\", \"Pasta\", \"Curry\", \"Burgers\", \"A big salad\"]"
+ },
+ {
+  "id": "call43",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 4514,
+  "en": "[\"My favourite hot drink is…\", \"Coffee\", \"Tea\", \"Hot chocolate\", \"Just water, thanks\"]"
+ },
+ {
+  "id": "call44",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 5718,
+  "en": "[\"For a cosy movie night I pick…\", \"A rom-com\", \"A thriller\", \"An animated film\", \"A comedy\"]"
+ },
+ {
+  "id": "call45",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 6985,
+  "en": "[\"My favourite kind of dessert is…\", \"Chocolate anything\", \"Fruity and fresh\", \"Ice cream\", \"Warm and baked\"]"
+ },
+ {
+  "id": "call46",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 7938,
+  "en": "[\"At the cinema I'm buying…\", \"Popcorn\", \"Sweets\", \"Nachos\", \"Nothing, just the film\"]"
+ },
+ {
+  "id": "call47",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 9351,
+  "en": "[\"The colours I love most are…\", \"Warm reds and oranges\", \"Cool blues and greens\", \"Soft pastels\", \"Black, white and grey\"]"
+ },
+ {
+  "id": "call48",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 10714,
+  "en": "[\"My favourite way to have breakfast:\", \"Eggs, any style\", \"Cereal or porridge\", \"Pancakes or toast\", \"Fruit and yoghurt\"]"
+ },
+ {
+  "id": "call49",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 12020,
+  "en": "[\"My favourite place to eat is…\", \"At home\", \"A street food stall\", \"A cosy café\", \"A fancy restaurant\"]"
+ },
+ {
+  "id": "call50",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 13414,
+  "en": "[\"The music that makes me sing along:\", \"Old classics\", \"Current pop hits\", \"Rock or metal\", \"Songs from my childhood\"]"
+ },
+ {
+  "id": "call51",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 14646,
+  "en": "[\"I love getting a gift that is…\", \"Handmade\", \"Really useful\", \"An experience\", \"A surprise treat\"]"
+ },
+ {
+  "id": "call52",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 15742,
+  "en": "[\"My favourite kind of weather:\", \"Hot and sunny\", \"Crisp and cool\", \"Rainy and cosy\", \"Snowy\"]"
+ },
+ {
+  "id": "call53",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 16807,
+  "en": "[\"If I could only eat one cuisine:\", \"Italian\", \"Asian\", \"Mexican\", \"Home-style cooking\"]"
+ },
+ {
+  "id": "call54",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 17891,
+  "en": "[\"My favourite time of day is…\", \"Early morning\", \"Afternoon\", \"Evening\", \"Late at night\"]"
+ },
+ {
+  "id": "call55",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 19266,
+  "en": "[\"On screen I love stories that are…\", \"Really funny\", \"Full of mystery\", \"Heart-warming\", \"Epic adventures\"]"
+ },
+ {
+  "id": "call56",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 20242,
+  "en": "[\"My go-to takeaway night is…\", \"Pizza\", \"Sushi\", \"Burgers\", \"Something spicy\"]"
+ },
+ {
+  "id": "call57",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 21731,
+  "en": "[\"On a rainy day I most want to…\", \"Read with a warm drink\", \"Binge a series\", \"Cook something yummy\", \"Take a long nap\"]"
+ },
+ {
+  "id": "call58",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 23064,
+  "en": "[\"The kind of snack I can't resist:\", \"Salty and crunchy\", \"Sweet and sticky\", \"Cheesy anything\", \"Fresh fruit\"]"
+ },
+ {
+  "id": "call59",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 24592,
+  "en": "[\"The way I like to enjoy music:\", \"Headphones on a walk\", \"Loud in the car\", \"Live at a concert\", \"Background while I cook\"]"
+ },
+ {
+  "id": "call60",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 25959,
+  "en": "[\"My perfect Sunday morning is…\", \"Sleeping in\", \"A long walk\", \"A big brunch\", \"Getting things done\"]"
+ },
+ {
+  "id": "call61",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 27189,
+  "en": "[\"When I'm stressed I usually…\", \"Go quiet\", \"Talk it all out\", \"Clean or organise\", \"Reach for a snack\"]"
+ },
+ {
+  "id": "call62",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 28523,
+  "en": "[\"In the morning I am…\", \"Up at the first alarm\", \"A dedicated snoozer\", \"Slow, needs coffee first\", \"Annoyingly chirpy\"]"
+ },
+ {
+  "id": "call63",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 29824,
+  "en": "[\"My phone battery is usually…\", \"Nicely full\", \"Under 20 percent\", \"Dead by evening\", \"Always on the charger\"]"
+ },
+ {
+  "id": "call64",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 31153,
+  "en": "[\"When I can't sleep I…\", \"Scroll my phone\", \"Let my thoughts run\", \"Read a little\", \"Go find a snack\"]"
+ },
+ {
+  "id": "call65",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 32581,
+  "en": "[\"After a long day I most want…\", \"Couch and a series\", \"A walk or workout\", \"To cook a nice dinner\", \"To see friends\"]"
+ },
+ {
+  "id": "call66",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 33811,
+  "en": "[\"When I'm lost, I…\", \"Check the map\", \"Ask someone\", \"Trust my gut\", \"Wander and hope\"]"
+ },
+ {
+  "id": "call67",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 34975,
+  "en": "[\"My usual bedtime is…\", \"Before 10\", \"Around 11\", \"Past midnight\", \"Whenever I drop off\"]"
+ },
+ {
+  "id": "call68",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 36066,
+  "en": "[\"I spend money most easily on…\", \"Food and drinks\", \"Clothes\", \"Gadgets\", \"Experiences\"]"
+ },
+ {
+  "id": "call69",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 37578,
+  "en": "[\"When plans change last minute I…\", \"Roll with it\", \"Need a moment\", \"Make a new plan fast\", \"Secretly love it\"]"
+ },
+ {
+  "id": "call70",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 38814,
+  "en": "[\"My texting style is…\", \"Instant replies\", \"I reply when I can\", \"Voice notes\", \"Memes and emojis\"]"
+ },
+ {
+  "id": "call71",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 40118,
+  "en": "[\"My desk or room is usually…\", \"Spotless\", \"Organised chaos\", \"A bit messy\", \"Depends on the week\"]"
+ },
+ {
+  "id": "call72",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 41399,
+  "en": "[\"Getting ready to go out takes me…\", \"10 minutes\", \"About 30 minutes\", \"An hour or more\", \"Depends on the plan\"]"
+ },
+ {
+  "id": "call73",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 42692,
+  "en": "[\"When I'm really happy I…\", \"Sing or hum\", \"Laugh out loud\", \"Tell everyone\", \"Smile quietly\"]"
+ },
+ {
+  "id": "call74",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 43898,
+  "en": "[\"My ideal weekend is…\", \"Out and about\", \"Home and cosy\", \"A bit of both\", \"No plans at all\"]"
+ },
+ {
+  "id": "call75",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 45097,
+  "en": "[\"When I'm waiting in line I…\", \"Scroll my phone\", \"People-watch\", \"Daydream\", \"Get fidgety\"]"
+ },
+ {
+  "id": "call76",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 46349,
+  "en": "[\"To recharge I need…\", \"Time alone\", \"Time with you\", \"Time with friends\", \"Time in nature\"]"
+ },
+ {
+  "id": "call77",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 47717,
+  "en": "[\"In a disagreement I tend to…\", \"Say it right away\", \"Cool off first\", \"Think, then talk\", \"Lighten it with a joke\"]"
+ },
+ {
+  "id": "call78",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 48982,
+  "en": "[\"In the kitchen I am…\", \"A proper chef\", \"Pretty decent\", \"Toast and eggs level\", \"Delivery app champion\"]"
+ },
+ {
+  "id": "call79",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 50370,
+  "en": "[\"When I get home I first…\", \"Change into comfy clothes\", \"Check the fridge\", \"Flop on the sofa\", \"Put on some music\"]"
+ },
+ {
+  "id": "call80",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 51526,
+  "en": "[\"My dream holiday is…\", \"A beach\", \"A city break\", \"A mountain trek\", \"A road trip\"]"
+ },
+ {
+  "id": "call81",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 53070,
+  "en": "[\"If I won the lottery, first I'd…\", \"Travel the world\", \"Buy a dream home\", \"Share it with family\", \"Save most of it\"]"
+ },
+ {
+  "id": "call82",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 54374,
+  "en": "[\"I'd love to learn…\", \"A new language\", \"An instrument\", \"To cook like a chef\", \"A sport or craft\"]"
+ },
+ {
+  "id": "call83",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 55691,
+  "en": "[\"My dream home is…\", \"A house by the sea\", \"A cottage in the woods\", \"A city apartment\", \"A farm in the countryside\"]"
+ },
+ {
+  "id": "call84",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 57149,
+  "en": "[\"If I could live anywhere for a year:\", \"A tropical island\", \"A big world city\", \"A quiet village\", \"Somewhere snowy\"]"
+ },
+ {
+  "id": "call85",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 58266,
+  "en": "[\"The superpower I'd pick:\", \"Flying\", \"Invisibility\", \"Reading minds\", \"Time travel\"]"
+ },
+ {
+  "id": "call86",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 59576,
+  "en": "[\"I'd most love to see…\", \"The northern lights\", \"Ancient ruins\", \"A famous world city\", \"A giant waterfall\"]"
+ },
+ {
+  "id": "call87",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 60721,
+  "en": "[\"A little fear I have is…\", \"Heights\", \"Spiders and bugs\", \"Deep water\", \"Speaking in public\"]"
+ },
+ {
+  "id": "call88",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 61953,
+  "en": "[\"The adventure I'd try is…\", \"Skydiving\", \"Scuba diving\", \"A hot-air balloon\", \"A big hiking trail\"]"
+ },
+ {
+  "id": "call89",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 63310,
+  "en": "[\"With a free year I'd…\", \"Travel everywhere\", \"Study something new\", \"Create something\", \"Rest and recharge\"]"
+ },
+ {
+  "id": "call90",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 64717,
+  "en": "[\"On my bucket list is…\", \"A wonder of the world\", \"Running a race\", \"Writing or making something\", \"Learning to dance\"]"
+ },
+ {
+  "id": "call91",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 65760,
+  "en": "[\"My dream pet would be…\", \"A dog\", \"A cat\", \"Something exotic\", \"No pets, thanks\"]"
+ },
+ {
+  "id": "call92",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 66793,
+  "en": "[\"As a kid I wanted to be…\", \"A vet\", \"An astronaut\", \"A teacher\", \"A performer\"]"
+ },
+ {
+  "id": "call93",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 68230,
+  "en": "[\"In five years I hope to be…\", \"Somewhere new\", \"Settled and happy\", \"Growing my career\", \"Doing what I love\"]"
+ },
+ {
+  "id": "call94",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 69185,
+  "en": "[\"I'd love to be great at…\", \"Singing\", \"Painting\", \"Playing the piano\", \"Dancing\"]"
+ },
+ {
+  "id": "call95",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 70387,
+  "en": "[\"My dream retirement is…\", \"Travelling nonstop\", \"A garden and quiet\", \"By the sea\", \"Busy with hobbies\"]"
+ },
+ {
+  "id": "call96",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 71697,
+  "en": "[\"I'd love to have dinner with…\", \"A hero from history\", \"A favourite singer\", \"A famous chef\", \"A comedian\"]"
+ },
+ {
+  "id": "call97",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 73290,
+  "en": "[\"One day I'd love us to…\", \"Take a huge trip\", \"Build a cosy home\", \"Learn something new\", \"Watch a sunrise abroad\"]"
+ },
+ {
+  "id": "call98",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 74708,
+  "en": "[\"The trip I'd take tomorrow:\", \"A week on a beach\", \"Island hopping\", \"Trains across a country\", \"A cabin in the snow\"]"
+ },
+ {
+  "id": "call99",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 75617,
+  "en": "[\"The thing I most want to feel:\", \"Free\", \"Proud\", \"Calm\", \"Excited\"]"
+ },
+ {
+  "id": "call100",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 77025,
+  "en": "[\"My favourite thing about us is…\", \"How we laugh\", \"How we talk\", \"How we relax together\", \"How we back each other up\"]"
+ },
+ {
+  "id": "call101",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 78099,
+  "en": "[\"My first impression of you was…\", \"Funny\", \"Calm\", \"Confident\", \"Mysterious\"]"
+ },
+ {
+  "id": "call102",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 79122,
+  "en": "[\"The first thing I noticed about you:\", \"Your smile\", \"Your eyes\", \"Your voice\", \"Your style\"]"
+ },
+ {
+  "id": "call103",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 80450,
+  "en": "[\"My favourite time with you is…\", \"Cooking together\", \"Walking and talking\", \"A movie night\", \"Trying new things\"]"
+ },
+ {
+  "id": "call104",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 81804,
+  "en": "[\"The way I feel loved most is…\", \"Kind words\", \"Time together\", \"Thoughtful gifts\", \"Hugs and touch\"]"
+ },
+ {
+  "id": "call105",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 83357,
+  "en": "[\"The nicest thing you do for me:\", \"Make me laugh\", \"Make my coffee or tea\", \"Remember small things\", \"Say it will be okay\"]"
+ },
+ {
+  "id": "call106",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 84817,
+  "en": "[\"My idea of a perfect date with you:\", \"A picnic outdoors\", \"A candlelit dinner\", \"An adventure day\", \"A cosy night in\"]"
+ },
+ {
+  "id": "call107",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 86023,
+  "en": "[\"When we're apart I miss…\", \"Your voice\", \"Your hugs\", \"Our jokes\", \"Our little routines\"]"
+ },
+ {
+  "id": "call108",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 87471,
+  "en": "[\"I feel closest to you when we…\", \"Laugh together\", \"Talk late at night\", \"Sit in comfy silence\", \"Do nothing at all\"]"
+ },
+ {
+  "id": "call109",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 88845,
+  "en": "[\"A small thing I adore about you:\", \"Your laugh\", \"Your goofy dances\", \"Your good-morning texts\", \"The way you listen\"]"
+ },
+ {
+  "id": "call110",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 90316,
+  "en": "[\"I'd happily relive one thing with you:\", \"Our first date\", \"A favourite trip\", \"A lazy random day\", \"Our first hello\"]"
+ },
+ {
+  "id": "call111",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 91618,
+  "en": "[\"Our theme song would be…\", \"Slow and romantic\", \"Fun and upbeat\", \"Calm and chill\", \"Dramatic and epic\"]"
+ },
+ {
+  "id": "call112",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 92851,
+  "en": "[\"I'd describe us as…\", \"Best friends\", \"Partners in crime\", \"A cosy team\", \"An ongoing adventure\"]"
+ },
+ {
+  "id": "call113",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 94147,
+  "en": "[\"I say 'I love you' most by…\", \"Saying it out loud\", \"Giving hugs\", \"Doing little favours\", \"Surprising you\"]"
+ },
+ {
+  "id": "call114",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 95618,
+  "en": "[\"I'm proudest of you when you…\", \"Chase a goal\", \"Stay kind\", \"Try something scary\", \"Make others laugh\"]"
+ },
+ {
+  "id": "call115",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 96840,
+  "en": "[\"The best part of coming home to you:\", \"The hug\", \"The chat\", \"The comfy quiet\", \"The smell of food\"]"
+ },
+ {
+  "id": "call116",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 98014,
+  "en": "[\"If we were a movie, we'd be a…\", \"Rom-com\", \"Adventure\", \"Comedy\", \"Feel-good drama\"]"
+ },
+ {
+  "id": "call117",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 99492,
+  "en": "[\"A tradition I'd love for us:\", \"A weekly date\", \"A yearly trip\", \"Sunday breakfast\", \"Sunset walks\"]"
+ },
+ {
+  "id": "call118",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 101022,
+  "en": "[\"With you, I laugh most at…\", \"Silly inside jokes\", \"Your terrible puns\", \"Our little mishaps\", \"Your dramatic stories\"]"
+ },
+ {
+  "id": "call119",
+  "kind": "call",
+  "file": "src/games/couples/decks/knowme.items.ts",
+  "keyPath": "card",
+  "insertAt": 102183,
+  "en": "[\"What I admire most in you:\", \"Your kindness\", \"Your humour\", \"Your determination\", \"Your calm\"]"
+ },
+ {
+  "id": "call120",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 2228,
+  "en": "[\"A free Sunday together. What sounds best?\", \"Brunch and a long walk\", \"Couch, blanket, a series\", \"A project at home\", \"Friends over\"]"
+ },
+ {
+  "id": "call121",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 3352,
+  "en": "[\"Pick a holiday.\", \"Beach and sunshine\", \"Mountains and hiking\", \"A big city\", \"A road trip\"]"
+ },
+ {
+  "id": "call122",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 4479,
+  "en": "[\"Game night. What do you reach for?\", \"A board game\", \"A video game\", \"A deck of cards\", \"A quiz\"]"
+ },
+ {
+  "id": "call123",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 5805,
+  "en": "[\"Best way to end a long day?\", \"Cook something together\", \"Order in\", \"A walk outside\", \"An early night\"]"
+ },
+ {
+  "id": "call124",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 7060,
+  "en": "[\"The perfect birthday is…\", \"A big party\", \"Dinner for two\", \"A surprise trip\", \"Quiet, at home\"]"
+ },
+ {
+  "id": "call125",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 8114,
+  "en": "[\"Movie night. You pick…\", \"A comedy\", \"A thriller\", \"A romance\", \"An animated film\"]"
+ },
+ {
+  "id": "call126",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 9234,
+  "en": "[\"Music on a car trip?\", \"Singing along loudly\", \"A podcast\", \"A calm playlist\", \"Silence\"]"
+ },
+ {
+  "id": "call127",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 10670,
+  "en": "[\"A weekend away. How do you pack?\", \"The night before, with a list\", \"In ten minutes\", \"Far too much\", \"One small backpack\"]"
+ },
+ {
+  "id": "call128",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 11788,
+  "en": "[\"A rainy afternoon is for…\", \"Baking\", \"Reading\", \"A nap\", \"A long chat over tea\"]"
+ },
+ {
+  "id": "call129",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 13220,
+  "en": "[\"New food on the menu?\", \"Always, the stranger the better\", \"Sometimes\", \"I stick to my favourites\", \"Only if you pick it\"]"
+ },
+ {
+  "id": "call130",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 14497,
+  "en": "[\"Your dream home is…\", \"A flat in the city\", \"A house with a garden\", \"A cottage in the country\", \"By the sea\"]"
+ },
+ {
+  "id": "call131",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 15876,
+  "en": "[\"Mornings at home look like…\", \"Up early and busy\", \"A slow coffee start\", \"Snooze, snooze, snooze\", \"Depends on the day\"]"
+ },
+ {
+  "id": "call132",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 17290,
+  "en": "[\"Chores are best split how?\", \"Each has our own jobs\", \"Do them together\", \"Whoever has time\", \"Take turns each week\"]"
+ },
+ {
+  "id": "call133",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 18596,
+  "en": "[\"The heating should be…\", \"Warm and cosy\", \"Cool and fresh\", \"Off, windows open\", \"We'll never agree\"]"
+ },
+ {
+  "id": "call134",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 19624,
+  "en": "[\"Dinner on a weeknight?\", \"Cooked from scratch\", \"Something quick\", \"Leftovers\", \"Takeaway\"]"
+ },
+ {
+  "id": "call135",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 21095,
+  "en": "[\"Money for fun things…\", \"Plan and save for it\", \"Spend a little, often\", \"Treat ourselves now\", \"Talk first, then decide\"]"
+ },
+ {
+  "id": "call136",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 22237,
+  "en": "[\"How tidy is home?\", \"Spotless\", \"Tidy enough\", \"Organised chaos\", \"What mess?\"]"
+ },
+ {
+  "id": "call137",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 23085,
+  "en": "[\"Pets at home?\", \"A dog\", \"A cat\", \"Both\", \"No pets for me\"]"
+ },
+ {
+  "id": "call138",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 24472,
+  "en": "[\"Guests staying over?\", \"The more the merrier\", \"Now and then\", \"Short visits only\", \"There's a hotel down the road\"]"
+ },
+ {
+  "id": "call139",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 25570,
+  "en": "[\"Lights out at…\", \"Before ten\", \"Around eleven\", \"After midnight\", \"Whenever we fall asleep\"]"
+ },
+ {
+  "id": "call140",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 27003,
+  "en": "[\"In five years, you see us…\", \"Settled, right here\", \"Somewhere new\", \"Travelling a lot\", \"Wherever life takes us\"]"
+ },
+ {
+  "id": "call141",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 28397,
+  "en": "[\"A big dream to share?\", \"See the world\", \"Build a home\", \"Start something of our own\", \"Learn something new together\"]"
+ },
+ {
+  "id": "call142",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 29844,
+  "en": "[\"Retirement looks like…\", \"A little house by the sea\", \"Travelling non-stop\", \"Close to family and friends\", \"A busy hobby every day\"]"
+ },
+ {
+  "id": "call143",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 30943,
+  "en": "[\"A year off would be for…\", \"Travelling\", \"Learning\", \"Building a project\", \"Resting, finally\"]"
+ },
+ {
+  "id": "call144",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 32215,
+  "en": "[\"Moving abroad one day?\", \"Yes, let's go\", \"Maybe for a while\", \"Only on holiday\", \"Home is home\"]"
+ },
+ {
+  "id": "call145",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 33704,
+  "en": "[\"Work and life…\", \"Work hard now, relax later\", \"Balance every day\", \"Life first, always\", \"It changes year to year\"]"
+ },
+ {
+  "id": "call146",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 34752,
+  "en": "[\"Saving up for…\", \"A home\", \"Travel\", \"A rainy day\", \"Something we've always wanted\"]"
+ },
+ {
+  "id": "call147",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 35784,
+  "en": "[\"Something to learn together?\", \"A new language\", \"Cooking\", \"Dancing\", \"An instrument\"]"
+ },
+ {
+  "id": "call148",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 36977,
+  "en": "[\"Our someday trip is…\", \"A safari\", \"The northern lights\", \"Island hopping\", \"A long train journey\"]"
+ },
+ {
+  "id": "call149",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 38318,
+  "en": "[\"Celebrating a big win?\", \"A fancy dinner\", \"A trip\", \"A party with friends\", \"A quiet night, just us\"]"
+ },
+ {
+  "id": "call150",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 39824,
+  "en": "[\"You feel most loved when…\", \"We spend time together\", \"I hear it out loud\", \"I get a helping hand\", \"I get a hug\"]"
+ },
+ {
+  "id": "call151",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 41176,
+  "en": "[\"After a disagreement you need…\", \"To talk it out right away\", \"Some space first\", \"A hug\", \"Time and a snack\"]"
+ },
+ {
+  "id": "call152",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 42610,
+  "en": "[\"The best surprise is…\", \"A handwritten note\", \"A planned date\", \"A small gift\", \"Breakfast made for me\"]"
+ },
+ {
+  "id": "call153",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 43869,
+  "en": "[\"Saying \\\"I love you\\\"…\", \"Every single day\", \"Often, at the right moments\", \"Through what I do\", \"With little looks\"]"
+ },
+ {
+  "id": "call154",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 45118,
+  "en": "[\"Anniversaries are…\", \"A big deal\", \"Nice, but low-key\", \"Just another day together\", \"Every day counts\"]"
+ },
+ {
+  "id": "call155",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 46281,
+  "en": "[\"On a bad day you want…\", \"Advice\", \"Just to be heard\", \"A distraction\", \"Quiet company\"]"
+ },
+ {
+  "id": "call156",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 47492,
+  "en": "[\"Affection in public?\", \"Holding hands is perfect\", \"Love it\", \"Keep it at home\", \"A little is fine\"]"
+ },
+ {
+  "id": "call157",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 48879,
+  "en": "[\"The best date is…\", \"Dinner and a long talk\", \"Something active\", \"Something we've never tried\", \"A night in\"]"
+ },
+ {
+  "id": "call158",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 49982,
+  "en": "[\"Pet names?\", \"Yes, lots of them\", \"One special one\", \"Just our names\", \"Depends on the mood\"]"
+ },
+ {
+  "id": "call159",
+  "kind": "call",
+  "file": "src/games/couples/decks/compatibility.items.ts",
+  "keyPath": "card",
+  "insertAt": 51220,
+  "en": "[\"What keeps love strong?\", \"Laughing together\", \"Trust\", \"Small daily gestures\", \"Adventures together\"]"
+ },
+ {
+  "id": "call160",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 1824,
+  "en": "[\"At 2 a.m. in a diner, I order…\", \"Pancakes\", \"Fries and a shake\", \"Just coffee\", \"The biggest burger\"]"
+ },
+ {
+  "id": "call161",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 2998,
+  "en": "[\"My alarm goes off. I…\", \"Get up at once\", \"Snooze once\", \"Snooze five times\", \"Never set one\"]"
+ },
+ {
+  "id": "call162",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 4128,
+  "en": "[\"My phone battery is usually at…\", \"Always charged\", \"Around half\", \"Red, 5%\", \"Already dead\"]"
+ },
+ {
+  "id": "call163",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 5162,
+  "en": "[\"My go-to snack is…\", \"Something salty\", \"Chocolate\", \"Fruit\", \"Leftovers from the fridge\"]"
+ },
+ {
+  "id": "call164",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 6429,
+  "en": "[\"On a free Saturday, I'd rather…\", \"Sleep in\", \"Go on an adventure\", \"See friends\", \"Do chores, honestly\"]"
+ },
+ {
+  "id": "call165",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 7603,
+  "en": "[\"When I'm stressed, I…\", \"Go for a walk\", \"Clean everything\", \"Eat something sweet\", \"Talk it all out\"]"
+ },
+ {
+  "id": "call166",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 8461,
+  "en": "[\"My favourite way to travel is…\", \"Plane\", \"Train\", \"Road trip\", \"Boat\"]"
+ },
+ {
+  "id": "call167",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 9608,
+  "en": "[\"In a film, I'd most like to be…\", \"The hero\", \"The funny sidekick\", \"The mastermind\", \"The one who survives\"]"
+ },
+ {
+  "id": "call168",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 10950,
+  "en": "[\"If I won the lottery, I'd first…\", \"Travel the world\", \"Buy a house\", \"Quit my job\", \"Give a lot away\"]"
+ },
+ {
+  "id": "call169",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 11984,
+  "en": "[\"My dream holiday is…\", \"A beach\", \"A big city\", \"Mountains\", \"A cosy cabin\"]"
+ },
+ {
+  "id": "call170",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 13078,
+  "en": "[\"The superpower I'd pick is…\", \"Flying\", \"Being invisible\", \"Teleporting\", \"Reading minds\"]"
+ },
+ {
+  "id": "call171",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 14100,
+  "en": "[\"My favourite kind of music to sing along to…\", \"Pop\", \"Rock\", \"Old classics\", \"Film songs\"]"
+ },
+ {
+  "id": "call172",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 15513,
+  "en": "[\"If I could have dinner with anyone, it'd be…\", \"A famous chef\", \"A great artist\", \"Someone from history\", \"My younger self\"]"
+ },
+ {
+  "id": "call173",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 16546,
+  "en": "[\"My favourite dessert is…\", \"Ice cream\", \"Cake\", \"Something fruity\", \"Anything chocolate\"]"
+ },
+ {
+  "id": "call174",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 18022,
+  "en": "[\"If I had a free day alone, I'd…\", \"Binge a show\", \"Read for hours\", \"Go somewhere new\", \"Nap all day\"]"
+ },
+ {
+  "id": "call175",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 18977,
+  "en": "[\"The animal I'm most like is…\", \"A cat\", \"A dog\", \"An owl\", \"A dolphin\"]"
+ },
+ {
+  "id": "call176",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 20087,
+  "en": "[\"My favourite thing we do together is…\", \"Cook\", \"Travel\", \"Watch shows\", \"Just talk\"]"
+ },
+ {
+  "id": "call177",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 21402,
+  "en": "[\"The way I most like to show love is…\", \"Kind words\", \"A long hug\", \"Doing something for you\", \"A little gift\"]"
+ },
+ {
+  "id": "call178",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 22618,
+  "en": "[\"Our perfect evening in is…\", \"Movie and blankets\", \"Cooking together\", \"Board games\", \"Music and talking\"]"
+ },
+ {
+  "id": "call179",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 23942,
+  "en": "[\"When we argue, I usually…\", \"Need some space\", \"Want to talk now\", \"Make a joke\", \"Say sorry first\"]"
+ },
+ {
+  "id": "call180",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 25393,
+  "en": "[\"Our next big adventure should be…\", \"A trip abroad\", \"Learning something new\", \"A new home\", \"A wild road trip\"]"
+ },
+ {
+  "id": "call181",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 26809,
+  "en": "[\"The thing I'd never let you forget is…\", \"How we met\", \"Our first trip\", \"A funny fail\", \"Our first date\"]"
+ },
+ {
+  "id": "call182",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 27883,
+  "en": "[\"Our song is more…\", \"Slow and sweet\", \"Loud and happy\", \"Silly\", \"Still to be found\"]"
+ },
+ {
+  "id": "call183",
+  "kind": "call",
+  "file": "src/games/coupleshow/questions.ts",
+  "keyPath": "card",
+  "insertAt": 29317,
+  "en": "[\"If we had a free weekend tomorrow, I'd plan…\", \"A city break\", \"A lazy weekend at home\", \"Something active\", \"A surprise\"]"
+ },
+ {
+  "id": "chess0",
+  "kind": "chess",
+  "file": "src/games/chess/openings.ts",
+  "keyPath": "chess opening names",
+  "en": "[\"King's Pawn Opening\", \"King's Pawn Game\", \"Queen's Pawn Opening\", \"Queen's Pawn Game\", \"Scholar's Mate attempt\", \"Scholar's Mate\", \"Bishop's Opening\", \"Italian Game\", \"Evans Gambit\", \"Two Knights Defense\", \"Ruy Lopez\", \"Scotch Game\", \"Scotch Gambit\", \"Petrov's Defense\", \"Philidor Defense\", \"Four Knights Game\", \"Vienna Game\", \"King's Gambit\", \"Sicilian Defense\", \"French Defense\", \"Caro-Kann Defense\", \"Pirc Defense\", \"Modern Defense\", \"Alekhine's Defense\", \"Queen's Gambit\", \"Queen's Gambit Declined\", \"Slav Defense\", \"London System\", \"Catalan Opening\", \"Indian Defense\", \"King's Indian Defense\", \"Grünfeld Defense\", \"Nimzo-Indian Defense\", \"Benoni Defense\", \"English Opening\", \"Réti Opening\", \"Bird's Opening\", \"Exchange Variation\", \"Classical Variation\", \"Advance Variation\", \"Closed Variation\", \"Open Variation\", \"Four Pawns Attack\", \"Giuoco Piano\", \"Giuoco Pianissimo\", \"Hungarian Defense\", \"Traxler Counterattack\", \"Fried Liver Attack\", \"Berlin Defense\", \"Morphy Defense\"]"
+ },
+ {
+  "id": "chess50",
+  "kind": "chess",
+  "file": "src/games/chess/openings.ts",
+  "keyPath": "chess opening names",
+  "en": "[\"Marshall Attack\", \"Göring Gambit\", \"Ponziani Opening\", \"Spanish Variation\", \"Stafford Gambit\", \"Latvian Gambit\", \"Vienna Gambit\", \"King's Gambit Accepted\", \"King's Gambit Declined\", \"Falkbeer Countergambit\", \"Danish Gambit\", \"Najdorf Variation\", \"Dragon Variation\", \"Scheveningen Variation\", \"Sveshnikov Variation\", \"Accelerated Dragon\", \"Taimanov Variation\", \"Rossolimo Variation\", \"Moscow Variation\", \"Alapin Variation\", \"Grand Prix Attack\", \"Smith-Morra Gambit\", \"Winawer Variation\", \"Tarrasch Variation\", \"Panov-Botvinnik Attack\", \"Austrian Attack\", \"Scandinavian Defense\", \"Owen's Defense\", \"Nimzowitsch Defense\", \"Queen's Gambit Accepted\", \"Tarrasch Defense\", \"Albin Countergambit\", \"Chigorin Defense\", \"Semi-Slav Defense\", \"Colle System\", \"Blackmar-Diemer Gambit\", \"Trompowsky Attack\", \"Sämisch Variation\", \"Rubinstein Variation\", \"Queen's Indian Defense\", \"Bogo-Indian Defense\", \"Modern Benoni\", \"Benko Gambit\", \"Budapest Gambit\", \"Dutch Defense\", \"Englund Gambit\", \"Reversed Sicilian\", \"Symmetrical Variation\", \"Nimzo-Larsen Attack\", \"From's Gambit\"]"
+ },
+ {
+  "id": "rooftop",
+  "kind": "rooftop",
+  "file": "src/games/rooftoprush/strings.ts",
+  "keyPath": "Lang (written from the Spanish version: write it in the target language with the same keys and function shapes)",
+  "en": "{\n  someone: \"Alguien\",\n  items: { shield: \"un escudo\", speed: \"un turbo\", double: \"doble salto\", goo: \"baba pegajosa\", ice: \"una placa de hielo\", bread: \"una bolsa de pan\", balloon: \"un globo de agua\" },\n  feed: {\n    shieldBounced: (a, b, A, B) => (A ? `Tu escudo rechaza a ${b}` : B ? `El escudo de ${a} te rechaza` : `El escudo de ${a} rechaza a ${b}`),\n    shieldBlockedPush: (a, b, A, B) => (A ? `Tu escudo para el empujón de ${b}` : B ? `El escudo de ${a} para tu empujón` : `El escudo de ${a} para el empujón de ${b}`),\n    shieldShook: (a, b, A, B) => (A ? `Tu escudo te libra de ${b}` : B ? `El escudo de ${a} se libra de ti` : `El escudo de ${a} se libra de ${b}`),\n    shieldBlockedIt: (a, _b, A) => (A ? \"Tu escudo lo para\" : `El escudo de ${a} lo para`),\n    shieldHit: (a, _b, A) => (A ? \"Tu escudo aguanta un golpe\" : `El escudo de ${a} aguanta un golpe`),\n    breadGot: (a, b, A, B) => (A ? `Tu bolsa de pan alcanza a ${b}` : B ? `La bolsa de pan de ${a} te alcanza` : `La bolsa de pan de ${a} alcanza a ${b}`),\n    balloonHit: (a, b, A, B) => (A ? `Tu globo de agua alcanza a ${b}` : B ? `El globo de agua de ${a} te alcanza` : `El globo de agua de ${a} alcanza a ${b}`),\n    bumped: (a, b, A, B) => (A ? `Chocas con ${b}` : B ? `${a} choca contigo` : `${a} choca con ${b}`),\n    knockedBy: (a, b, A, B) => (A ? `${b} te tira del tejado` : B ? `Tiras a ${a} del tejado` : `${b} tira a ${a} del tejado`),\n    zipBy: (a, b, A, B) => (A ? `${b} te tira de la tirolina` : B ? `Tiras a ${a} de la tirolina` : `${b} tira a ${a} de la tirolina`),\n    zip: (a, _b, A) => (A ? \"Caes de la tirolina\" : `${a} cae de la tirolina`),\n    gap: (a, _b, A) => (A ? \"Caes por el hueco\" : `${a} cae por el hueco`),\n    floor: (a, _b, A) => (A ? \"El suelo se hunde bajo tus pies\" : `El suelo se hunde bajo ${a}`),\n    wall: (a, _b, A) => (A ? \"Chocas contra el muro\" : `${a} choca contra el muro`),\n    launched: (a, b, A, B) => (A ? `Lanzas a ${b}` : B ? `${a} te lanza` : `${a} lanza a ${b}`),\n    countered: (a, b, A, B) => (A ? `Contraatacas a ${b}` : B ? `${a} te contraataca` : `${a} contraataca a ${b}`),\n    pushed: (a, b, A, B) => (A ? `Empujas a ${b}` : B ? `${a} te empuja` : `${a} empuja a ${b}`),\n    grabbed: (a, b, A, B) => (A ? `Agarras a ${b}` : B ? `${a} te agarra` : `${a} agarra a ${b}`),\n    brokeFree: (a, b, A, B) => (A ? `Te sueltas de ${b}` : B ? `${a} se suelta de ti` : `${a} se suelta de ${b}`),\n    freed: (a, b, A, B) => (A ? `Liberas a ${b}` : B ? `${a} te libera` : `${a} libera a ${b}`),\n    wriggled: (a, _b, A) => (A ? \"Te liberas\" : `${a} se libera`),\n    gave: (a, b, A, B, x) => (A ? `Das ${x} a ${b}` : B ? `${a} te da ${x}` : `${a} da ${x} a ${b}`),\n    dropped: (a, _b, A, _B, x) => (A ? `Sueltas ${x}` : `${a} suelta ${x}`),\n    threwAt: (a, b, A, B, x) => (A ? `Lanzas ${x} a ${b}` : B ? `${a} te lanza ${x}` : `${a} lanza ${x} a ${b}`),\n    threw: (a, _b, A, _B, x) => (A ? `Lanzas ${x}` : `${a} lanza ${x}`),\n    caught: (a, _b, A) => (A ? \"La bandada te atrapa\" : `La bandada atrapa a ${a}`),\n    hatch: (a, _b, A) => (A ? \"Caes por una trampilla\" : `${a} cae por una trampilla`),\n    trapped: (a, _b, A) => (A ? \"La colada te atrapa\" : `La colada atrapa a ${a}`),\n  },\n  ev: {\n    bumpedBy: (a) => `¡${a} choca contigo!`, launchedYou: (a) => `¡${a} te lanza!`, pushingYou: (a) => `¡${a} te empuja, contraataca!`,\n    counteredYou: (a) => `¡${a} contraataca y caes!`, pushedYou: (a) => `¡${a} te empuja!`, grabbedYou: (a) => `¡${a} te agarra!`,\n    brokeFreeYou: (a) => `¡${a} se suelta y caes!`, intoBarrier: () => \"¡Contra la valla!\", intoWall: () => \"¡Contra el muro!\",\n    turnL: () => \"¡Te pasaste el giro, ve a la izquierda!\", turnR: () => \"¡Te pasaste el giro, ve a la derecha!\",\n  },\n  fixed: [\n    \"¡Globo de agua! ¡Contra el muro!\", \"¡Splash! ¡Globo de agua!\", \"¡Palomas! ¡Migas de pan!\", \"¡Trepa!\", \"¡Splash! ¡Resbalas!\", \"¡Baba pegajosa!\", \"¡Resbalas!\",\n    \"¡Te da la bola de demolición!\", \"¡Deslizas sobre el cristal!\", \"¡Resbalas en el cristal!\", \"¡Te aplasta el palé!\", \"¡Te arrolla un bidón!\", \"¡La turbina te hace tropezar!\",\n    \"¡Chocas con la turbina!\", \"¡Chocas con los bidones!\", \"¡Te golpea el cartel!\", \"¡Chorro de vapor!\", \"¡Caes por una trampilla!\", \"¡La colada te atrapa!\",\n    \"¡Tropiezas!\", \"¡Te chocas!\",\n  ],\n}"
+ }
+]
