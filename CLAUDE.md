@@ -884,6 +884,16 @@ sidebar is sticky 16 px under the header and scrolls on its own when taller than
 thin scrollbar; `.layout` / `.side` in `home.module.css`); home has the same 32 px top gap (`--page-top`) as other pages;
 `.homeTop > :first-child { margin-top: 0 }` lines the friend-code box up with the filters (previews have no online tables,
 so check that on the live site); phone swipe rows keep the 16 px page padding (`scroll-padding-inline` on `.shelfRow`, `.quick`).
+Home spotlight (21 Nov 2026, Shoaib picked option A of the canvas "GameLake home: get new visitors playing faster": visitors from search
+and social landed on "Play with friends" and half never started a game): under the friend-code box, only with no filter picked
+(`spotlight` prop of HomeBrowser), `HomeSpotlight.tsx` shows a counted line, a headline, one big game with Play now and four quick
+games (phones stacked / 2×2, wide screens side by side; minutes from real rounds). Picking (`src/lib/homeSpotlight.ts`, no imports so the
+page and the API share it): Admin › Settings › Home spotlight (perm `home`, `admin/Home.tsx`, D1 `settings` key `home`, rules per
+language or "*" with optional UTC dates; `cleanHome` in `src/lib/homeSettings.ts`, which holds the games list and `soloGame`) beats the
+automatic pick: the tables cron's `refreshHomeAuto` (server/insights.ts, at most every 6 h) writes `home_auto` (last 7 days per game:
+rounds, % finished, average seconds) and `autoPick` takes the most played games one person can start alone with 5+ rounds and half
+finished. Both go out in /api/config `home`; the built page shows the build-time popular order until it answers. Games that need two
+people (`TWO_PLUS`, couples) never show. Test: `/home/claude/tests/spot/run.py` (routes /api/config: none, auto, pinned).
 Own-frame games (Minesweeper, Sudoku, Word Search: `data-gl-frame`, `useFullFit`, sharing `minesweeper.module.css`) are centred
 below their top row in upright full screen (portrait rule in `globals.css`). Minesweeper: Dig/Flag are icon buttons
 (`.iconSwitch`) and there is no New game button (Play again or a mode starts a board).

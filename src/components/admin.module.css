@@ -2196,3 +2196,42 @@ button.tr:hover {
 .excluded button:hover {
   color: #ff9a6e;
 }
+
+/* Admin › Home spotlight */
+.homeRule {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.homeRule legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+.homeRule > button {
+  align-self: flex-start;
+}
+.homeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+.homeRow .field {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.homeRow select,
+.homeRow input {
+  width: 100%;
+}
+.homePreview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-left: 22px;
+}

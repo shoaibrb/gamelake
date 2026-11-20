@@ -33,6 +33,7 @@ import {
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
 import { indexNow } from "../../server/indexnow";
+import { refreshHomeAuto } from "../../server/insights";
 import { addAction, AUTO_FILTER, AUTO_NETWORK, AUTO_REPORTS, bannedNetwork, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, noteNetwork, REPORT_REASONS } from "../../server/chat";
 import { checkChat } from "../../server/chatFilter";
 import { sendDueReminders } from "../../server/push";
@@ -1270,6 +1271,8 @@ export default {
         await cleanChat(db).catch((e) => console.error("chat clean", e));
         // Admin › Inbox: trash and spam older than 30 days
         await cleanMail(db).catch((e) => console.error("mail clean", e));
+        // the home page's automatic spotlight (last 7 days per game), at most every 6 hours
+        await refreshHomeAuto(db).catch((e) => console.error("home auto", e));
       })(),
     );
   },

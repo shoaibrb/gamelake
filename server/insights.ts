@@ -627,3 +627,34 @@ export async function sourceList(db: D1Database, range: number) {
     rows: rows.map((r) => ({ ...r, players: pl.get(r.source)?.n ?? 0, rounds: pl.get(r.source)?.rounds ?? 0, prev: pv.get(r.source) ?? 0, landings: lands.get(r.source) ?? [] })),
   };
 }
+
+/**
+ * Home spotlight's automatic pick (src/lib/homeSpotlight.ts): per game over the last 7 days, real people only, rounds started,
+ * the share finished and the average round. Run by the tables cron at most every 6 hours (`refreshHomeAuto`), never per request.
+ */
+export async function homeAuto(db: D1Database): Promise<{ at: number; games: { id: string; n: number; fin: number; sec: number }[] }> {
+  const since = dayOf(now() - 6 * 86400);
+  const rows =
+    (
+      await db
+        .prepare(
+          `SELECT r.game AS id, SUM(r.started) AS n, SUM(r.result = 'finish') AS f, AVG(CASE WHEN r.started = 1 THEN r.active_s END) AS sec
+           FROM rounds r JOIN visits v ON v.sid = r.sid WHERE ${REAL} AND r.day >= ? GROUP BY r.game HAVING n > 0 ORDER BY n DESC LIMIT 60`,
+        )
+        .bind(since)
+        .all<{ id: string; n: number; f: number; sec: number | null }>()
+    ).results ?? [];
+  return { at: now(), games: rows.map((r) => ({ id: r.id, n: r.n, fin: Math.round((r.f / r.n) * 100), sec: Math.round(r.sec ?? 0) })) };
+}
+
+/** Recompute `home_auto` when it is older than 6 hours (called every 15 minutes by the tables cron). */
+export async function refreshHomeAuto(db: D1Database) {
+  const row = await db.prepare("SELECT updated_at FROM settings WHERE key = 'home_auto'").first<{ updated_at: number }>();
+  if (row && now() - row.updated_at < 6 * 3600) return;
+  const auto = await homeAuto(db);
+  await db
+    .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('home_auto', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+    .bind(JSON.stringify(auto), auto.at)
+    .run();
+}
+

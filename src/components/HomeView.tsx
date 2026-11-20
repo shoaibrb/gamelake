@@ -1,4 +1,4 @@
-import { categoryNames, games, type Category } from "@/lib/games";
+import { categoryNames, coverAlt, coverUrl, games, gamesSegment, type Category } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameCard } from "./GameCard";
 import { InstallCard } from "./Pwa";
@@ -17,13 +17,14 @@ import { TABLE_GAMES } from "@/games/shared/tableProtocol";
 import { togetherStrings } from "@/lib/togetherStrings";
 import { OCCASIONS } from "@/lib/occasions";
 import { variantById } from "@/lib/variants";
+import { HomeSpotlight, type SpotGame } from "./HomeSpotlight";
+import { pickSpot, TWO_PLUS } from "@/lib/homeSpotlight";
+import { soloGame } from "@/lib/homeSettings";
+import { popularIds } from "@/lib/popular";
 import s from "./site.module.css";
 
 /** Games with a same-device mode (two or more people on one screen). */
 const LOCAL_PLAY = new Set(["heartstring", "seesaw", "duet", "airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "gomoku", "coupleshow", "twotruths", "dotsandboxes", "drawtogether", "farkle", "fortune", "hangman", "hopsketch", "lovetester", "ludo", "mash", "minddial", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
-/** Games that need at least two people. */
-/** Games that need at least two people (couples games count as two already). Escape Room is two players online only. */
-const TWO_PLUS = new Set(["twotruths", "minddial", "hopsketch", "drawtogether", "thisorthat", "escaperoom"]);
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
@@ -80,6 +81,22 @@ export function HomeView({ locale }: { locale: Locale }) {
   }));
   const genreNames = Object.fromEntries(GENRES.filter((x) => items.some((i) => i.genre === x.id)).map((x) => [x.id, x.name[locale]]));
   const genreCat = Object.fromEntries(GENRES.map((x) => [x.id, x.category])) as Record<string, Category>;
+  // the spotlight's games: every game one person can start alone, in this page's language (Admin › Home spotlight picks among them)
+  const spotInfo: Record<string, SpotGame> = Object.fromEntries(
+    games
+      .filter((g) => soloGame(g.id))
+      .map((g) => [
+        g.id,
+        {
+          name: g.name[locale],
+          href: localePath(locale, `${gamesSegment[locale]}/${g.slug[locale]}/`),
+          cover: coverUrl(g.art),
+          alt: coverAlt(locale, g.name[locale]),
+          kind: g.category === "board" ? t.nav.board : categoryNames[g.category][locale],
+        },
+      ]),
+  );
+  const firstSpot = pickSpot(null, null, locale, "", popularIds, soloGame);
 
   return (
     <SiteShell locale={locale} alternates={alternates}>
@@ -108,6 +125,7 @@ export function HomeView({ locale }: { locale: Locale }) {
               <JoinWithCode locale={locale} />
             </div>
           }
+          spotlight={<HomeSpotlight locale={locale} first={firstSpot} info={spotInfo} total={games.length} popular={popularIds} />}
         />
 
         <div className={s.installSlot} data-app-hide>

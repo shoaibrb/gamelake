@@ -23,6 +23,8 @@ import { chatAppeal, moderationRoutes } from "../../server/moderation";
 import { mailRoutes } from "../../server/mail";
 import { cleanAds, parseAds, publicAds, type AdSettings } from "../../src/lib/adSettings";
 import { FLOOR, advertiseOn, advertiseStats, publicStats, setAdvertise } from "../../server/advertise";
+import { cleanHome, parseHome } from "../../src/lib/homeSettings";
+import type { HomeAuto, HomeSetting } from "../../src/lib/homeSpotlight";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 
@@ -1035,12 +1037,13 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     if (path === "config" && method === "GET") {
       // every page asks for this, so the answer is kept 30 s per data centre (an admin change shows within about a minute)
       const conf = await edgeCached(ctx, `config/${utcDay()}`, 30, async () => {
-        const [ads, sp, health, adv] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db)]);
+        const [ads, sp, health, adv, home] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db), readHome(db)]);
         const sponsors = publicSponsors(sp, utcDay());
         // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
         // ads = guide ads (null while off) and cmp = Google's consent banner (src/lib/adSettings.ts)
         const pub = publicAds(ads);
-        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv };
+        // home = the home page's spotlight: Admin › Home spotlight rules + the automatic pick (src/lib/homeSpotlight.ts)
+        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv, home };
       });
       return json(conf, 200, { "cache-control": "public, max-age=60" });
     }
@@ -1344,6 +1347,20 @@ async function migrateEmbedSites(db: D1Database) {
     await db.prepare("DELETE FROM settings WHERE key = ?").bind(flag).run();
     throw e;
   }
+}
+
+/** Admin › Home spotlight's rules and the cron's automatic pick, as /api/config sends them. */
+async function readHome(db: D1Database): Promise<{ set: HomeSetting; auto: HomeAuto | null }> {
+  const rows = (await db.prepare("SELECT key, value FROM settings WHERE key IN ('home', 'home_auto')").all<{ key: string; value: string }>()).results ?? [];
+  const val = (k: string) => rows.find((r) => r.key === k)?.value;
+  let auto: HomeAuto | null = null;
+  try {
+    const a = JSON.parse(val("home_auto") ?? "null") as HomeAuto | null;
+    if (a && Array.isArray(a.games)) auto = a;
+  } catch {
+    /* not computed yet */
+  }
+  return { set: parseHome(val("home")), auto };
 }
 
 async function readAds(db: D1Database): Promise<AdSettings> {
@@ -1714,6 +1731,18 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     }
     invalidateEmbedBlocks();
     return json({ ok: true, host });
+  }
+
+  // ---- home spotlight (src/lib/homeSpotlight.ts) ----
+  if (path === "home" && method === "GET") return json(await readHome(db));
+  if (path === "home" && method === "PUT") {
+    const home = cleanHome(await req.json().catch(() => null));
+    if (typeof home === "string") return fail(400, home);
+    await db
+      .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('home', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+      .bind(JSON.stringify(home), now())
+      .run();
+    return json(await readHome(db));
   }
 
   // ---- guide ads (src/lib/adSettings.ts) ----

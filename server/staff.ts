@@ -7,7 +7,7 @@
  * served to owners and staff (functions/admin/_middleware.ts).
  */
 
-export const PERMS = ["overview", "players", "scores", "developers", "contributions", "ads", "sponsors", "staff", "health", "moderation", "mail"] as const;
+export const PERMS = ["overview", "players", "scores", "developers", "contributions", "ads", "sponsors", "staff", "health", "moderation", "mail", "home"] as const;
 export type Perm = (typeof PERMS)[number];
 export type Role = "owner" | "admin" | "moderator";
 export type Staff = { role: Role; perms: Perm[] };
@@ -72,5 +72,6 @@ export function permFor(path: string): Perm | null {
   if (path === "health" || path.startsWith("health/")) return "health";
   if (path === "moderation" || path.startsWith("moderation/")) return "moderation";
   if (path === "mail" || path.startsWith("mail/")) return "mail";
+  if (path === "home") return "home";
   return null;
 }

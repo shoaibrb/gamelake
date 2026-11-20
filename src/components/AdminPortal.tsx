@@ -17,6 +17,7 @@ import { SwitchRow } from "./admin/Controls";
 import { SponsorsPanel } from "./admin/Sponsors";
 import { ModerationPanel } from "./admin/Moderation";
 import { MailPanel } from "./admin/Mail";
+import { HomePanel } from "./admin/Home";
 
 
 
@@ -53,17 +54,17 @@ const ago = (t: number) => {
   return `${Math.round(d / 86400)} d ago`;
 };
 
-type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
+type Tab = "overview" | "games" | "people" | "health" | "inbox" | "moderation" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "home" | "team";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
-const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "inbox", "moderation", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", games: "overview", people: "overview", health: "health", inbox: "mail", moderation: "moderation", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", home: "home", team: "staff" };
+const TAB_ORDER: Tab[] = ["overview", "games", "people", "health", "inbox", "moderation", "players", "scores", "contributions", "sponsors", "ads", "developers", "home", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
   { group: "Insights", tabs: ["overview", "games", "people"] },
   { group: "Live", tabs: ["health", "inbox"] },
   { group: "Community", tabs: ["moderation", "players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "ads", "developers"] },
-  { group: "Settings", tabs: ["team"] },
+  { group: "Settings", tabs: ["home", "team"] },
 ];
 /** Phones: these sit in the tab bar; everything else is under More. */
 const PHONE_TABS: Tab[] = ["overview", "games", "inbox", "health"];
@@ -80,6 +81,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   sponsors: ["Sponsors", "Who sponsors what, where it shows, and what it earned them. Shown on gamelake.com only, never in embeds."],
   ads: ["Ads", "AdSense on guide pages: switches, ad units, languages and guides left out."],
   developers: ["Developers", "Game submissions and the sites that embed our games."],
+  home: ["Home spotlight", "The big game and the four quick games on the home page: picked here per language, or automatic."],
   team: ["Team", "Who can use this portal, and what each person may do."],
 };
 /** The period choices on the insight pages (days; 1 = today). */
@@ -101,6 +103,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   health: ["Health", "See errors, switch games off for repairs, turn on detailed logging"],
   moderation: ["Moderation", "Read chat reports and logs, mute, ban and answer appeals"],
   mail: ["Inbox", "Read and answer hello@gamelake.com, edit the email template"],
+  home: ["Home spotlight", "Pick the games at the top of the home page"],
 };
 
 const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
@@ -316,6 +319,7 @@ export function AdminPortal() {
         {tab === "ads" && <AdsPanel />}
         {tab === "developers" && <DevelopersPanel />}
         {tab === "sponsors" && <SponsorsPanel />}
+        {tab === "home" && <HomePanel />}
         {tab === "team" && <TeamPanel />}
         {me && !me.perms.length && <p className={s.muted}>Your account has no admin sections yet. Ask an owner to give you access.</p>}
         {openPlayer && <PlayerDrawer id={openPlayer} onClose={() => setOpenPlayer(null)} />}
@@ -1390,7 +1394,7 @@ const teamError = (x: unknown) => (x instanceof ApiError && TEAM_ERRORS[x.code])
 /** Moderators start with the day-to-day tools; admins with everything except managing the team. */
 const ROLE_PRESET: Record<"admin" | "moderator", string[]> = {
   moderator: ["players", "scores", "contributions"],
-  admin: ["overview", "players", "scores", "contributions", "developers", "ads", "sponsors"],
+  admin: ["overview", "players", "scores", "contributions", "developers", "ads", "sponsors", "home"],
 };
 
 function PermBoxes({ all, value, mine, onChange }: { all: string[]; value: string[]; mine: string[]; onChange: (v: string[]) => void }) {

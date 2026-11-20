@@ -9,6 +9,9 @@ import data from "@/data/popular.json";
 const ids: string[] = Array.isArray(data.ids) ? (data.ids as string[]) : [];
 const RANK = new Map(ids.map((id, i) => [id, i]));
 
+/** The ranking itself, most played first (empty without data). */
+export const popularIds: readonly string[] = ids;
+
 /** True once there is a real ranking to show. */
 export const hasPopular = ids.length > 0;
 
