@@ -17,6 +17,7 @@
  */
 import type { Lobby, Table } from "../../tables/src/index";
 import { checkOptions, isTableGame, metaOf, newCode, validCode, TABLE_GAMES, type TableGame } from "../../src/games/shared/tableProtocol";
+import { tableHint, type CfPlace } from "../../server/placement";
 
 interface Env {
   DB?: D1Database;
@@ -236,6 +237,13 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   const locale = String(b.locale ?? "");
   if (!isTableGame(game) || !LOCALES.has(locale)) return json({ error: "bad_game" }, 400);
 
+  // A new table opens near the player who creates it (Durable Objects take a location hint only on their first get(),
+  // so only `create` passes it; every later lookup by code is the plain tableStub). No hint for unknown places.
+  const hint = tableHint((req as unknown as { cf?: CfPlace }).cf);
+  const newTableStub = (code: string) => {
+    const id = env.TABLE!.idFromName(code);
+    return hint ? env.TABLE!.get(id, { locationHint: hint }) : env.TABLE!.get(id);
+  };
   const create = async (size?: number, invite?: { options: unknown }) => {
     // a code still in use by an open table is never handed out again: draw another (1 in ~9,000 at 100k open tables).
     // A brand-new table that doesn't answer within INIT_MS is given up on and another code (another table) is tried:
@@ -243,7 +251,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     for (let tries = 0, slow = 0; tries < 5 && slow < INIT_TRIES; tries++) {
       const code = newCode();
       const r = await withTimeout(
-        tableStub(code).fetch("https://table/init", {
+        newTableStub(code).fetch("https://table/init", {
           method: "POST",
           body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}) }),
         }),

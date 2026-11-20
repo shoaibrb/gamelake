@@ -61,6 +61,7 @@ const nl: LegalSet = {
         heading: "Wat er op je apparaat wordt opgeslagen",
         body: [
           "Om de spellen te laten werken, bewaren we een paar dingen in de lokale opslag van je browser: je voortgang en opgeslagen spellen, instellingen zoals geluid, je level, XP en de beloningen die je gebruikt, en, zodra je een spel hebt uitgespeeld, een willekeurige sessiesleutel die dit apparaat koppelt aan je gastspeler of account.",
+          "Zolang een tabblad open is, bewaart het ook een korte markering van de nieuwste gegevens die het van onze database heeft gekregen, zodat de pagina's die je daarna opent je nieuwste scores en instellingen tonen. Er staat niets over jou in en hij verdwijnt als je het tabblad sluit.",
           "Dit blijft op je apparaat. Je kunt het op elk moment verwijderen door de gegevens van deze site in je browser te wissen.",
         ],
       },
