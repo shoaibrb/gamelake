@@ -693,6 +693,10 @@ rails `rail_walnut_*` (dark_wood), `rail_ebony_*` (lacquered_cherry_wood), `rail
 `/home/claude/tools/pool/model/prep.py`, which drops everything above −0.035). The engine's cushion ends, jaws and pockets were
 measured off that model (`buildTable`; a ball whose centre is over a hole drops): bar-table pockets, a little more generous than WPA.
 Check with `/home/claude/tools/pool/fuzz/fuzz.ts` (no ball off the table) after any change.
+Online mode (20 Nov 2026 fix, branch `fix-pool-online`): the game's own mode (`g.current.mode`) must follow the page's `mode`. The Online tile
+shows the online card at once, and joining from it (Quick match, a code, an invite) used to skip `goOnline()`, so the game kept its offline
+match vs Hops (both players saw "Hops · Medium", Hops played the other seat locally and no shot reached the table). An effect on `online`
+and a check in the table-view effect now call `goOnline()`; any new way into online play gets it for free.
 SEO (18 Nov 2026, Ahrefs via Chrome, Iftikhar profile; full list in the project doc gamelake-pool-seo; Shoaib: only terms of 1K+ are worth
 a guide): guides how-to-play-pool (8-ball rules; translated as de billard-regeln, tr bilardo-nasil-oynanir, pt como-jogar-sinuca,
 es reglas-bola-8, fr regles-billard-americain, pl bilard-zasady) and how-to-rack-pool-balls (en only, 6K). Search titles/descriptions per locale in `gameSeo.pool` (src/lib/gameTitles.ts: en "Pool Game: Play 8-Ball Pool Online Free", each locale on its head term). Name stays "Pool" (Shoaib, 18 Nov). ja guide billiards-rules (ビリヤード ルール
