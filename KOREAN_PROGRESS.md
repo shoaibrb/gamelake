@@ -29,7 +29,7 @@ Delete `scripts/korean/work/` and this file before the branch is merged.
 ## Steps
 - [x] 0. Branch, pipeline extraction, tools, this file
 - [ ] 1. Inline items (1963 / 2036 on 20 Nov; the last 73 handed to helper agents writing /tmp/ko/<a..h>/<id>.ts with the brief /tmp/ko/BRIEF.md: merge each folder with mergedir.py; if /tmp was lost, redo the ids missing from res_inline_ko.json (show.py <id>); the 130 left are the big strings objects, item 18 = variantGuides 65K, do it last)
-- [ ] 2. Blocks (0 / 41) + maps + misc (extract_misc.mjs) + per-locale imports listed by extract_blocks
+- [ ] 2. Blocks (41 / 41 done in work/res_blocks_ko.json; misc 187/187 in work/res_misc_ko.json, applied by apply_misc.mjs LANGS=ko MISC=misc.json) + maps + misc (extract_misc.mjs) + per-locale imports listed by extract_blocks
 - [ ] 3. Per-language files: guides/ko.ts, legal/ko.ts, stickragdoll dict, xmasquiz q, thisorthat q, hopsketch words,
         crossword bank ko, hangman meanings (gen_files.py has the jobs: adapt it for ko)
 - [ ] 4. Hangul word games: kana.ts-style helper for jamo, Korean keyboard pad (composes syllables), word lists
@@ -38,3 +38,7 @@ Delete `scripts/korean/work/` and this file before the branch is merged.
         html[lang="ko"] system font, LangFlag, Map Quiz Korea pack, glossary scripts/korean/glossary.json
 - [ ] 6. Type check, release-check READY, Playwright phone + desktop in ko, fix
 - [ ] 7. Remove work files, update CLAUDE.md (Korean section) and the project doc, hand over to the chat that pushes main
+
+## 20 Nov afternoon
+- Inline left: 18 (variantGuides; partial draft in work/partial/18.ts), 1275, 1279.
+- Page guides: per-game Korean objects in work/guides/<gameId>.ts (groups in /tmp/ko/guide_groups.json; games not yet there still to write). Assemble into src/content/guides/ko.ts at splice time.

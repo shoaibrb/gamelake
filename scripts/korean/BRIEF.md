@@ -39,3 +39,12 @@ Style:
 - Korean typography: plain quotes "…" are fine inside strings (escape them properly in TS), use · and … as English does.
 
 When done, reply with: the ids written, any `.ko` constant references, and anything you were unsure about. Be brief.
+
+## Page guides (only if your task says "guides")
+Print a game's English page guide with `node /home/claude/gamelake/scripts/korean/show_guide.mjs <gameId> […]` (run from
+/home/claude/gamelake). Write `<folder>/<gameId>.ts` = the Korean object expression for that game (same keys: intro, howTo,
+tips, faq, and any controls/modes etc.; same array lengths; faq entries stay [question, answer] pairs). Polite 해요체
+throughout, natural Korean web copy (this is SEO text: the intro's first sentence should contain the game's Korean name,
+e.g. "지뢰찾기를 무료로 즐겨 보세요."). Mention Hops as 홉스, "Teach me" as "알려 줘" (the button's Korean label).
+Keep facts exactly as the English says (sizes, rules, modes). If the English names a Japanese term (五目並べ) you may give the
+Korean term instead (오목). Look at /home/claude/gamelake/src/content/guides/ja.ts for the same game if useful.
