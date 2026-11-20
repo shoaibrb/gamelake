@@ -81,6 +81,10 @@ const CHAT_KEEP = 30;
 
 /** A waiting private table whose people have all dropped off (phones asleep while sharing the link) closes after this long. */
 const WAIT_AWAY_MS = 15 * 60 * 1000;
+/** How long a closed private table remembers its game and host for old invite links. */
+const TOMB_MS = 24 * 60 * 60 * 1000;
+/** What a closed private table leaves behind (storage key "tomb"). */
+type Tomb = { game: TableGame; locale: Locale; until: number };
 
 type Race = {
   pub: unknown;
@@ -265,6 +269,7 @@ export class Table extends DurableObject<Env> {
       const options = b.invite ? checkOptions(b.game, b.options, defaultOptions(b.game, true, b.locale)) : defaultOptions(b.game, false, b.locale);
       if (!options) return json({ error: "bad_options" }, 400);
       if ((await this.load()) && this.s!.status !== "closed") return json({ ok: true, existed: true });
+      await this.ctx.storage.delete("tomb");
       const meta = metaOf(b.game);
       let size = Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
       // games that only work at some sizes (Chinese Checkers: 2, 3, 4 or 6): the largest allowed size that fits
@@ -295,7 +300,11 @@ export class Table extends DurableObject<Env> {
     }
     if (url.pathname === "/info") {
       const s = await this.load();
-      if (!s || s.status === "closed") return json({ ok: false }, 404);
+      if (!s) {
+        const tomb = await this.ctx.storage.get<Tomb>("tomb");
+        return json(tomb ? { ok: false, closed: true, game: tomb.game, locale: tomb.locale } : { ok: false }, 404);
+      }
+      if (s.status === "closed") return json({ ok: false, closed: true, game: s.game, locale: s.locale, host: s.host >= 0 ? (s.seats[s.host]?.name ?? null) : null }, 404);
       const host = s.host >= 0 ? s.seats[s.host] : null;
       return json({
         ok: true,
@@ -389,7 +398,7 @@ export class Table extends DurableObject<Env> {
     if (comeback || returned) this.notice({ t: "back", name: p.name }, uid);
     if (!p.gone) p.bot = false;
     if ((comeback || returned) && s.status === "playing") this.seatBack(s, seat);
-    if (s.status === "waiting" && s.seats.every((x) => x)) this.start(s);
+    if (s.status === "waiting" && s.seats.every((x) => x) && !this.someoneAway(s)) this.start(s);
     await this.save();
     this.broadcast();
     if (s.invite && s.chat?.length) server.send(JSON.stringify({ t: "chatlog", items: s.chat } satisfies ServerMsg));
@@ -785,6 +794,15 @@ export class Table extends DurableObject<Env> {
   }
 
   /** A waiting table where every person has dropped off: when it gives up on them (Infinity while anyone is here). */
+  /**
+   * A private table waits while someone in a seat is away: the host sends the link, their phone drops the socket, and
+   * a friend opening it used to start the game against an empty chair and get "has left the table" 30 s later. The game
+   * starts the moment they reconnect (join() runs this check again). Quick-match seats are freed when they drop.
+   */
+  private someoneAway(s: State): boolean {
+    return s.invite && s.seats.some((p) => p && !p.bot && !p.gone && !!p.awaySince);
+  }
+
   private allAwayUntil(s: State): number {
     const people = s.seats.filter((p): p is Player => !!p && !p.bot);
     if (!people.length || people.some((p) => !p.awaySince)) return Infinity;
@@ -964,7 +982,13 @@ export class Table extends DurableObject<Env> {
 
   async alarm() {
     const s = await this.load();
-    if (!s) return;
+    if (!s) {
+      // a closed table's note has had its day
+      const tomb = await this.ctx.storage.get<Tomb>("tomb");
+      if (tomb && Date.now() >= tomb.until) await this.ctx.storage.deleteAll();
+      else if (tomb) await this.ctx.storage.setAlarm(tomb.until);
+      return;
+    }
     const now = Date.now();
     if (s.status === "playing") {
       const meta = metaOf(s.game);
@@ -1021,9 +1045,16 @@ export class Table extends DurableObject<Env> {
     }
     if (s.status === "waiting" && (now >= s.createdAt + 60 * 60 * 1000 || this.allAwayUntil(s) <= now)) s.status = "closed";
     if ((s.status === "over" || s.status === "closed") && this.ctx.getWebSockets().length === 0) {
-      // nobody's here any more: forget the table entirely
+      // nobody's here any more: forget the table entirely, but a private table leaves a note for a day so its
+      // invite link still lands on the right game ("This table has closed") instead of the home page
+      // (no names: only which game, so nothing about the players outlives the table)
+      const tomb: Tomb | null = s.invite ? { game: s.game, locale: s.locale, until: now + TOMB_MS } : null;
       await this.ctx.storage.deleteAll();
       this.s = null;
+      if (tomb) {
+        await this.ctx.storage.put("tomb", tomb);
+        await this.ctx.storage.setAlarm(tomb.until);
+      }
       return;
     }
     await this.save();

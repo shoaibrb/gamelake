@@ -188,7 +188,8 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   if (info && req.method === "GET") {
     if (!validCode(info[1])) return json({ error: "bad_code" }, 400);
     const r = await tableStub(info[1]).fetch("https://table/info");
-    return json(await r.json(), r.status);
+    // a closed or unknown table is an answer ({ ok: false }), not an error: browsers log every 404 as a console error
+    return json(await r.json(), r.status === 404 ? 200 : r.status);
   }
 
   if (req.method !== "POST") return json({ error: "not_found" }, 404);

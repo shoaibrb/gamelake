@@ -36,7 +36,11 @@ export type InsightsData = {
   cohorts: { wk: string; n: number; w1: number; w2: number; w3: number; w4: number }[];
   newBack: { fresh: N; ret: N; median: N };
   accounts: number;
+  /** Who leaves fast, per page language and per country (visits, not people). */
+  byLang?: LeaveRow[];
+  byCountry?: LeaveRow[];
 };
+type LeaveRow = { k: string; visits: N; short: N; played: N; started: N; quit: N };
 type Health = { open: number; newToday: number; off: string[] };
 
 export const n0 = (x: N | undefined) => Number(x ?? 0);
@@ -628,6 +632,44 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
 
 type PersonRow = { who: string; last_at: number; first_at: number; visits: number; days: number; active: number; country: string; device: string; uid: string | null; rounds: number; name: string | null; account: boolean };
 
+const LANG_NAME: Record<string, string> = {
+  en: "English", es: "Spanish", pt: "Portuguese", tr: "Turkish", fr: "French", de: "German",
+  pl: "Polish", it: "Italian", nl: "Dutch", sv: "Swedish", ja: "Japanese", ko: "Korean",
+};
+
+/** Visits, share gone in under a minute, share that played, and the quit rate of the games they started. */
+function LeaveTable({ title, rows, label }: { title: string; rows?: LeaveRow[]; label: (k: string) => string }) {
+  return (
+    <table className={s.cohort} style={{ flex: "1 1 320px" }}>
+      <thead>
+        <tr>
+          <th scope="col" style={{ textAlign: "left" }}>{title}</th>
+          <th scope="col">VISITS</th>
+          <th scope="col">UNDER 1 MIN</th>
+          <th scope="col">PLAYED</th>
+          <th scope="col">QUIT</th>
+        </tr>
+      </thead>
+      <tbody>
+        {(rows ?? []).map((r) => (
+          <tr key={r.k}>
+            <th scope="row" style={{ textAlign: "left" }}>{label(r.k)}</th>
+            <td style={{ fontWeight: 400 }}>{fmt(r.visits)}</td>
+            <td>{pct(r.short, r.visits)}%</td>
+            <td>{pct(r.played, r.visits)}%</td>
+            <td>{n0(r.started) ? `${pct(r.quit, r.started)}%` : "–"}</td>
+          </tr>
+        ))}
+        {rows && !rows.length && (
+          <tr>
+            <td colSpan={5} className={s.muted13}>No visits yet in this period.</td>
+          </tr>
+        )}
+      </tbody>
+    </table>
+  );
+}
+
 export function PeopleInsights({ range, openWho, country, setCountry, openCountries, openCountry }: { range: number; openWho?: string | null; country: string; setCountry: (cc: string) => void; openCountries: () => void; openCountry: (cc: string) => void }) {
   const { d, err } = useInsights(range);
   const [q, setQ] = useState("");
@@ -802,6 +844,18 @@ export function PeopleInsights({ range, openWho, country, setCountry, openCountr
           {d && !d.countries.length && <p className={s.muted13}>No players yet in this period.</p>}
         </section>
       </div>
+
+      <section className={`${s.card} ${s.tableBox}`} style={{ padding: 20 }} aria-label="Who leaves fast">
+        <h2>Who leaves fast</h2>
+        <p className={s.muted}>
+          By the page&apos;s language and by country. One language far worse than the others points at its translation; every
+          language alike points at the games. Counted per visit.
+        </p>
+        <div className={`${s.cols} ${s.even}`}>
+          <LeaveTable title="PAGE LANGUAGE" rows={d?.byLang} label={(k) => LANG_NAME[k] ?? k} />
+          <LeaveTable title="COUNTRY" rows={d?.byCountry} label={(k) => countryName(k)} />
+        </div>
+      </section>
 
       <section className={s.card} aria-label="Players">
         <div className={s.top} style={{ marginBottom: 12 }}>

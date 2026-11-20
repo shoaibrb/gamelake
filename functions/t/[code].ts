@@ -234,7 +234,7 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
   const home = new URL("/", url).toString();
   if (!validCode(code) || !env.TABLE) return Response.redirect(home, 302);
 
-  let info: { ok: boolean; game?: string; locale?: string; host?: string | null; options?: Record<string, string> } = { ok: false };
+  let info: { ok: boolean; closed?: boolean; game?: string; locale?: string; host?: string | null; options?: Record<string, string> } = { ok: false };
   try {
     const r = await env.TABLE.get(env.TABLE.idFromName(code)).fetch("https://table/info");
     info = await r.json();
@@ -242,9 +242,16 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
     /* table server unreachable */
   }
   const game = games.find((g) => g.id === info.game);
-  if (!info.ok || !game) return Response.redirect(home, 302);
+  if (!game) return Response.redirect(home, 302);
 
   const locale: Locale = info.locale && isLocale(info.locale) ? info.locale : "en";
+  // a table that has closed since the link was sent: its game page says so ("{host}'s table has closed") and offers
+  // a new table, Hops or a quick match, instead of dropping the friend on the home page
+  if (!info.ok) {
+    const back = new URL(localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`), url);
+    back.searchParams.set("table", code);
+    return Response.redirect(back.toString(), 302);
+  }
   const t = T[locale];
   const name = game.name[locale];
   const who = info.host || t.someone;

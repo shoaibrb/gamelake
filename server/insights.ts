@@ -270,6 +270,27 @@ export async function insights(db: D1Database, range: number) {
     first<{ n: number }>(`SELECT COUNT(*) AS n ${rv} AND v.source = 'shared'`, since),
   ]);
 
+  // who leaves fast, by page language and by country: tells a translation problem (one language much worse than the
+  // others) from a game problem (every language alike). Counted per visit, so one person's ten visits count ten times.
+  const leaving = async (col: "locale" | "country") => {
+    const [v, r] = await Promise.all([
+      all<{ k: string; visits: number; short: number; played: number }>(
+        `SELECT v.${col} AS k, COUNT(*) AS visits, SUM(v.active_s < 60) AS short,
+                SUM(EXISTS (SELECT 1 FROM rounds r WHERE r.sid = v.sid AND r.started = 1)) AS played
+         ${rv} AND v.country <> 'IL' GROUP BY v.${col} ORDER BY visits DESC LIMIT 12`,
+        since,
+      ),
+      all<{ k: string; started: number; quit: number }>(
+        `SELECT v.${col} AS k, SUM(r.started) AS started, SUM(r.started = 1 AND r.result <> 'finish') AS quit
+         FROM rounds r JOIN visits v ON v.sid = r.sid WHERE ${REAL} AND r.day >= ? AND v.country <> 'IL' GROUP BY v.${col}`,
+        since,
+      ),
+    ]);
+    const q = new Map(r.map((x) => [x.k, x]));
+    return v.map((x) => ({ ...x, started: q.get(x.k)?.started ?? 0, quit: q.get(x.k)?.quit ?? 0 }));
+  };
+  const [byLang, byCountry] = await Promise.all([leaving("locale"), leaving("country")]);
+
   // weekly return grid (always the last 6 weeks, Monday weeks)
   const cohorts = await all<{ wk: string; n: number; w1: number; w2: number; w3: number; w4: number }>(
     `WITH f AS (SELECT ${WHO} AS who, MIN(v.day) AS d0 FROM visits v WHERE ${REAL} AND (v.uid IS NOT NULL OR v.vid IS NOT NULL) GROUP BY who),
@@ -294,7 +315,7 @@ export async function insights(db: D1Database, range: number) {
   // accounts with a username whose player first came in the period (admin only, so a plain count is fine)
   const accounts = await first<{ n: number }>("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL AND created_at >= ?", Math.floor(Date.parse(`${since}T00:00:00Z`) / 1000));
 
-  return { range, since, today, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, cohorts, newBack, accounts: accounts.n ?? 0 };
+  return { range, since, today, kpi, prev, perDay, funnel, games, sources, countries, devices, filtered, lengths, acts, shareTop, came, sharedVisits: sharedVisits.n ?? 0, cohorts, newBack, accounts: accounts.n ?? 0, byLang, byCountry };
 }
 
 /* ---------------------------------------------------- one game, countries, one country (approved boards 13–16) */

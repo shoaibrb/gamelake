@@ -244,6 +244,13 @@ the end card switches back to Rematch, `useOnlineRound` `here` effect), and ever
 kept when its socket drops while waiting (phones sleep while the host sends the link; that used to close the table and kill the code):
 it closes when everyone has been away `WAIT_AWAY_MS` (15 min) or after the hour; quick-match tables still free the seat at once.
 `useTable` reconnects as soon as the page is visible again.
+Invited friends (21 Nov 2026, Shoaib: invited friends left within a minute): a private table no longer starts while someone
+seated is away (`someoneAway` in tables/src/index.ts): the host sends the link, their phone drops the socket, and the friend used to
+start a game against an empty chair and get "has left the table" 30 s later. The friend now sees "{host} stepped away" (`away` card in
+Online.tsx: send them the link again, Play Hops instead where the game has `onNoOpponent` = `table.canHops`, Cancel) and the game starts
+when the host reconnects. A closed private table leaves a note (storage key `tomb`: game + locale only, no names, `TOMB_MS` 24 h), so
+/t/<code> sends an old invite to its game page (it used to go to the home page) and the online card says "This table has closed" with
+Start a new table, Hops, Quick match (`table.closedInvite`). /rt/info answers 200 with `{ ok: false, closed }` (a 404 logged a console error).
 Stalls (19 Nov 2026 outage: requests to D1 and to brand-new tables sometimes hung 10–20 s, players sat on "waiting for friend" /
 "joining table" forever): `rt()` in useTable gives up after `RT_TIMEOUT_MS` 12 s (shows "unavailable", press again); `create` in
 functions/rt drops a new table that doesn't answer `/init` within `INIT_MS` 3.5 s and tries another code (at most `INIT_TRIES` 3 slow
@@ -993,6 +1000,9 @@ finish (`afterGame` → `visitFinish`), quit (left mid-round), again (a round af
 (tab visible + input in the last 60 s). Acts: share (navigator.share or copying a gamelake.com link), invite / quick /
 rematch / join (`useTable`). Admin API `insights?range=`, `people?q=`, `person?who=u:|v:|s:` (perm `overview`), UI in
 `src/components/admin/Insights.tsx`. The privacy page describes all of this in 11 locales: change it with the code.
+"Who leaves fast" (21 Nov 2026) on Players and returns: per page language and per country (top 12, per visit): visits, share under
+1 min, share that played, quit rate of started rounds (`byLang`/`byCountry` from `leaving()` in insights()); a translation problem
+shows as one language far worse than the rest.
 Detail pages (17 Nov 2026, boards 13–16 of the admin canvas): `src/components/admin/Detail.tsx` = one game (`#games/<id>`, from the Games
 side panel's "All details"), every country (`#people/countries`) and one country (`#people/countries/<CC>`); API `insights/game`,
 `insights/countries`, `insights/country` (perm `overview`, the hidden country refused), `people?country=` filters the Players list (chip).

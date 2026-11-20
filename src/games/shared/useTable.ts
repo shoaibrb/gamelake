@@ -81,6 +81,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const [phase, setPhase] = useState<TablePhase>("idle");
   const [view, setView] = useState<TableView | null>(null);
   const [problem, setProblem] = useState<TableProblem>(null);
+  /** An invite link whose table has closed: who sent it (null = unknown, undefined = not that case). */
+  const [closedInvite, setClosedInvite] = useState<{ host: string | null } | null>(null);
   const [connected, setConnected] = useState(true);
   const [code, setCode] = useState<string | null>(null);
   /** The options of the table being joined from a link or code, shown while joining (Chess: its time control). */
@@ -330,13 +332,16 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       setPhase("joining");
       try {
         const info = await fetch(`/rt/info/${c}`, { cache: "no-store" }).then(
-          (r) => r.json() as Promise<{ ok: boolean; game?: string; options?: TableOptions }>,
+          (r) => r.json() as Promise<{ ok: boolean; closed?: boolean; game?: string; host?: string | null; options?: TableOptions }>,
         );
         if (!info.ok) {
           setProblem("gone");
           reset();
+          // an invite for this game that has closed since it was sent: the card names who sent it
+          if (info.closed && info.game === game && !opts?.anyGame) setClosedInvite({ host: typeof info.host === "string" ? info.host : null });
           return false;
         }
+        setClosedInvite(null);
         if (info.game !== game) {
           if (opts?.anyGame) {
             window.location.assign(`/t/${c}`);
@@ -411,6 +416,11 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     connect(c);
   }, [connect]);
 
+  const clearableProblem = useCallback((p: TableProblem) => {
+    setProblem(p);
+    if (!p) setClosedInvite(null);
+  }, []);
+
   // invites go through /t/<code>, whose link preview names the host and the game
   const inviteUrl = code ? `${window.location.origin}/t/${code}` : null;
 
@@ -422,7 +432,11 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     phase,
     view,
     problem,
-    setProblem,
+    setProblem: clearableProblem,
+    /** Opened from an invite whose table has closed (see /t/<code>): who sent it. */
+    closedInvite: problem === "gone" ? closedInvite : null,
+    /** This game has a game against Hops to fall back on (`onNoOpponent`). */
+    canHops: !!onNoOpponent,
     connected,
     waitLeft,
     waitedOut,
