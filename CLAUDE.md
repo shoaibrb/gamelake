@@ -719,6 +719,12 @@ defender's `goal` message or after `GRACE_MS` of the table's own glide going in.
 small and fades fast (`SPIN_K`, `SPIN_MAX`, `SPIN_FADE`, shared by `predict` and `glide`). Test protocol changes with a two-client latency
 simulation (bots, 1–200 ms) before shipping.
 
+## Screen-reader labels (20 Nov 2026)
+Labels nobody sees are still read aloud, so they follow the page's language too: a game board's `aria-label` is
+`gameName(id, locale)` (src/lib/games.ts), shared ones (on-screen keyboard, delete key, clue arrows, arrow pads, pause/play,
+card piles "Column n" / "Foundation n" / "Free cell n") come from `src/games/shared/a11yStrings.ts` (11 locales). CardBoard
+piles take `slotName` for that (the pile `key` stays the logic id). Never hard-code an English aria-label in a game.
+
 ## Page weight
 Keep pages light: client code must never import `SiteShell`/guides/articles just for a small piece (`LogoMark` lives in its own
 file for that reason). Games are picked by `src/components/GameSwitch.tsx` (client, `next/dynamic` per game) and `next.config.ts`
