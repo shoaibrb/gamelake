@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 import { ApiError, api } from "@/lib/account";
 import { games } from "@/lib/games";
 import { Kpi } from "./Insights";
+import { useCanExport } from "./exportAccess";
 import s from "./insights.module.css";
 import m from "./moderation.module.css";
 
@@ -317,6 +318,7 @@ function AppealRow({ a, onDone, onWho }: { a: Action; onDone: () => void; onWho:
 
 /** One player: everything kept about their chat, the steps to take, and the case file to print. */
 function CaseFile({ uid, onClose }: { uid: string; onClose: () => void }) {
+  const canExport = useCanExport();
   const [c, setC] = useState<Case | null>(null);
   const [snap, setSnap] = useState<{ id: number; s: Snapshot | null } | null>(null);
   const [reason, setReason] = useState("");
@@ -425,9 +427,11 @@ function CaseFile({ uid, onClose }: { uid: string; onClose: () => void }) {
                 Dismiss {openReports.length} report{openReports.length > 1 ? "s" : ""}
               </button>
             )}
-            <button type="button" className={s.outline} onClick={printCase}>
-              Download case file (PDF)
-            </button>
+            {canExport && (
+              <button type="button" className={s.outline} onClick={printCase}>
+                Download case file (PDF)
+              </button>
+            )}
           </div>
           {err && <p className={m.err}>{err}</p>}
         </div>

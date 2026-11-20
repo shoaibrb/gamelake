@@ -499,3 +499,22 @@ html[data-app] [data-app-hide] {
   font: 800 11px/18px var(--font-sans);
   text-align: center;
 }
+
+/* Admin without the "export" permission (AdminPortal sets data-noexport): printing / Save as PDF gives a blank page
+   with one line, drawers and case files included (Shoaib, 21 Nov 2026: export off for everyone unless ticked). */
+@media print {
+  html[data-noexport],
+  html[data-noexport] body {
+    background: #fff !important;
+  }
+  html[data-noexport] body > * {
+    display: none !important;
+  }
+  html[data-noexport] body::before {
+    content: "Exporting from the GameLake admin is turned off for your account.";
+    display: block;
+    padding: 40px;
+    color: #000;
+    font: 16px/1.5 system-ui, sans-serif;
+  }
+}

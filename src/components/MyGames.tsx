@@ -42,6 +42,15 @@ export function GearIcon() {
   );
 }
 
+function ShieldIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>
+  );
+}
+
 function Shelf({ title, link, children }: { title: string; link?: ReactNode; children: ReactNode }) {
   return (
     <section className={m.section}>
@@ -178,6 +187,13 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
             {rewardsStrings[locale].title}
             {fresh > 0 && <span className={rwc.rwDot}>{fresh}</span>}
           </button>
+        )}
+        {/* owners, admins and moderators: one tap to the admin (Cloudflare Access still asks for its code first) */}
+        {user?.staff && (
+          // eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load, so Cloudflare Access can ask for its code
+          <a href="/admin/" className={m.iconBtn} aria-label={t.admin} title={t.admin}>
+            <ShieldIcon />
+          </a>
         )}
         <button type="button" className={m.iconBtn} onClick={() => setSettings(true)} aria-label={t.settings} title={t.settings}>
           <GearIcon />

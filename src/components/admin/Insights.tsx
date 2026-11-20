@@ -10,6 +10,7 @@ import { categoryNames, coverUrl, games, type Category } from "@/lib/games";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import { createPortal } from "react-dom";
 import { useReport, type CsvRow } from "./Report";
+import { useCan } from "./exportAccess";
 import { CHANNELS, CHANNEL_COLOR, classify, pageName, sourceName, type Channel } from "./sources";
 import s from "./insights.module.css";
 
@@ -169,9 +170,11 @@ export const change = (now: N | undefined, before: N | undefined) => (n0(before)
 export function InsightsOverview({ range, onGo, openSources }: { range: number; onGo: (tab: "games" | "people" | "health", game?: string) => void; openSources: () => void }) {
   const { d, err } = useInsights(range);
   const [h, setH] = useState<Health | null>(null);
+  // the health cards need the health permission (asking without it was a 403 in the console)
+  const seesHealth = useCan("health");
   useEffect(() => {
-    api<Health>("admin/health").then(setH).catch(() => {});
-  }, []);
+    if (seesHealth) api<Health>("admin/health").then(setH).catch(() => {});
+  }, [seesHealth]);
   // the Export button sits in the section header, next to the period
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   useEffect(() => setSlot(document.getElementById("admin-head-actions")), []);
@@ -316,6 +319,7 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
         </div>
 
         <div className={s.aside}>
+          {seesHealth && (
           <button type="button" className={`${s.card} ${s.o1} ${s.phoneOnly} ${s.siteUp} ${s.skip}`} onClick={() => onGo("health")}>
             <span>
               <span className={s.dot} />
@@ -323,6 +327,8 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
             </span>
             {h && h.newToday > 0 ? <b className={s.hot}>{h.newToday} new errors ›</b> : <span className={s.muted}>No new errors ›</span>}
           </button>
+          )}
+          {seesHealth && (
           <section className={`${s.card} ${s.o1} ${s.notPhone} ${s.skip}`} aria-label="Health">
             <div className={s.top}>
               <h2>Health</h2>
@@ -347,6 +353,7 @@ export function InsightsOverview({ range, onGo, openSources }: { range: number; 
               Open Health
             </button>
           </section>
+          )}
 
           <section className={`${s.card} ${s.o2} ${rep.sec("top")}`} aria-label="Most played">
             <div className={s.top}>
@@ -408,7 +415,9 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
   const [cat, setCat] = useState<Category | "all" | "online">("all");
   const [picked, setPick] = useState<string | null>(initial ?? null);
   const [sort, setSort] = useState<SortKey>("started");
+  const seesHealth = useCan("health");
   const load = useCallback(() => {
+    if (!seesHealth) return;
     api<{ errors: { game: string; n: number; msg: string; status: string }[]; off: string[] }>("admin/health")
       .then((r) => {
         const m: Record<string, number> = {};
@@ -423,7 +432,7 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
         setOff(r.off);
       })
       .catch(() => {});
-  }, []);
+  }, [seesHealth]);
   useEffect(load, [load]);
 
   const shares = useMemo(() => Object.fromEntries((d?.shareTop ?? []).map((x) => [x.game, x.n])), [d]);

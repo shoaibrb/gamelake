@@ -4,6 +4,8 @@ import type { Locale } from "./i18n";
 export type MeStrings = {
   title: string;
   settings: string;
+  /** the Admin button beside the gear, shown only to owners, admins and moderators */
+  admin: string;
   close: string;
   hello: (name: string) => string;
   streak: (n: number) => string;
@@ -74,6 +76,7 @@ const n = (v: number, one: string, many: string) => `${v} ${v === 1 ? one : many
 const en: MeStrings = {
   title: "Your games",
   settings: "Settings",
+  admin: "Admin panel",
   close: "Close",
   hello: (name) => `Hi, ${name}!`,
   streak: (d) => `Day ${d} of your streak.`,
@@ -143,6 +146,7 @@ const en: MeStrings = {
 const es: MeStrings = {
   title: "Tus juegos",
   settings: "Ajustes",
+  admin: "Panel de administración",
   close: "Cerrar",
   hello: (name) => `¡Hola, ${name}!`,
   streak: (d) => `Día ${d} de tu racha.`,
@@ -212,6 +216,7 @@ const es: MeStrings = {
 const pt: MeStrings = {
   title: "Seus jogos",
   settings: "Configurações",
+  admin: "Painel de administração",
   close: "Fechar",
   hello: (name) => `Oi, ${name}!`,
   streak: (d) => `Dia ${d} da sua sequência.`,
@@ -281,6 +286,7 @@ const pt: MeStrings = {
 const tr: MeStrings = {
   title: "Oyunların",
   settings: "Ayarlar",
+  admin: "Yönetim paneli",
   close: "Kapat",
   hello: (name) => `Merhaba ${name}!`,
   streak: (d) => `Serinin ${d}. günü.`,
@@ -350,6 +356,7 @@ const tr: MeStrings = {
 const fr: MeStrings = {
   title: "Tes jeux",
   settings: "Réglages",
+  admin: "Panneau d’administration",
   close: "Fermer",
   hello: (name) => `Salut ${name} !`,
   streak: (d) => `Jour ${d} de ta série.`,
@@ -419,6 +426,7 @@ const fr: MeStrings = {
 const de: MeStrings = {
   title: "Deine Spiele",
   settings: "Einstellungen",
+  admin: "Admin-Bereich",
   close: "Schließen",
   hello: (name) => `Hallo, ${name}!`,
   streak: (d) => `Tag ${d} deiner Serie.`,
@@ -488,6 +496,7 @@ const de: MeStrings = {
 const pl: MeStrings = {
   title: "Twoje gry",
   settings: "Ustawienia",
+  admin: "Panel administracyjny",
   close: "Zamknij",
   hello: (name) => `Cześć, ${name}!`,
   streak: (d) => `Dzień ${d} twojej serii.`,
@@ -557,6 +566,7 @@ const pl: MeStrings = {
 const it: MeStrings = {
   title: "I tuoi giochi",
   settings: "Impostazioni",
+  admin: "Pannello di amministrazione",
   close: "Chiudi",
   hello: (name) => `Ciao, ${name}!`,
   streak: (d) => `Giorno ${d} della tua serie.`,
@@ -626,6 +636,7 @@ const it: MeStrings = {
 const ko: MeStrings = {
   title: "내 게임",
   settings: "설정",
+  admin: "관리자 패널",
   close: "닫기",
   hello: (name) => `안녕하세요, ${name}님!`,
   streak: (d) => `연속 기록 ${d}일째예요.`,
@@ -695,6 +706,7 @@ const ko: MeStrings = {
 const ja: MeStrings = {
   title: "あなたのゲーム",
   settings: "設定",
+  admin: "管理パネル",
   close: "閉じる",
   hello: (name) => `こんにちは、${name}さん！`,
   streak: (d) => `連続${d}日目です。`,
@@ -764,6 +776,7 @@ const ja: MeStrings = {
 const nl: MeStrings = {
   title: "Jouw spellen",
   settings: "Instellingen",
+  admin: "Beheerpaneel",
   close: "Sluiten",
   hello: (name) => `Hoi, ${name}!`,
   streak: (d) => `Dag ${d} van je reeks.`,
@@ -833,6 +846,7 @@ const nl: MeStrings = {
 const sv: MeStrings = {
   title: "Dina spel",
   settings: "Inställningar",
+  admin: "Adminpanel",
   close: "Stäng",
   hello: (name) => `Hej, ${name}!`,
   streak: (d) => `Dag ${d} i din svit.`,

@@ -12,6 +12,7 @@ import { categoryNames, coverUrl, games } from "@/lib/games";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import { assess, type SiteError } from "./Health";
 import { useReport, type CsvRow } from "./Report";
+import { useCan } from "./exportAccess";
 import { CHANNELS, CHANNEL_COLOR, classify, pageName, type Channel } from "./sources";
 import { Flag, Kpi, ago, change, countryName, dur, fmt, gameName, gameOf, knownCountry, n0, pct, sourceName, type N } from "./Insights";
 import s from "./insights.module.css";
@@ -362,11 +363,13 @@ export function GameDetail({
   const [err, setErr] = useState(false);
   const [deal, setDeal] = useState<{ name: string; to?: string } | null | undefined>(undefined);
   const [off, setOff] = useState<boolean | null>(null);
+  const seesHealth = useCan("health");
   useEffect(() => {
+    if (!seesHealth) return;
     api<{ off: string[] }>("admin/health")
       .then((h) => setOff(h.off.includes(id)))
       .catch(() => setOff(null));
-  }, [id]);
+  }, [id, seesHealth]);
   useEffect(() => {
     let live = true;
     setD(null);
@@ -487,9 +490,11 @@ export function GameDetail({
             <a className={s.outline} href={`/games/${g?.slug.en ?? ""}/`} target="_blank" rel="noopener">
               Open game page
             </a>
-            <button type="button" className={`${s.outline} ${s.warnOutline}`} onClick={health}>
-              {off ? "Switched off: open Health" : "Switch off for repairs"}
-            </button>
+            {seesHealth && (
+              <button type="button" className={`${s.outline} ${s.warnOutline}`} onClick={health}>
+                {off ? "Switched off: open Health" : "Switch off for repairs"}
+              </button>
+            )}
           </>
         }
       />

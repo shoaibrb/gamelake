@@ -254,11 +254,6 @@ async function schemaUpToDate(db: D1Database) {
   }
 }
 
-/** Owners (ADMIN_USERNAMES) and staff (admins and moderators) may open the admin portal. */
-async function isStaff(db: D1Database, env: Env, user: { id: string; username: string | null; banned?: number }) {
-  return !!(await staffFor(db, env.ADMIN_USERNAMES, user));
-}
-
 /**
  * Admins also get an HttpOnly cookie scoped to /admin, so the server can refuse
  * to serve the admin page itself to anyone else (functions/admin/_middleware.ts).
@@ -652,15 +647,16 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         ]);
       }
       const token = await newSession(db, row.id);
+      const team = await staffFor(db, env.ADMIN_USERNAMES, row);
       return json(
         {
           token,
-          user: publicUser(row),
+          user: { ...publicUser(row), ...(team ? { staff: team.role } : {}) },
           profile: row.profile ? JSON.parse(row.profile) : null,
           profileAt: row.profile_at,
         },
         200,
-        (await isStaff(db, env, row)) ? adminCookie(token) : clearAdminCookie,
+        team ? adminCookie(token) : clearAdminCookie,
       );
     }
 
@@ -1114,15 +1110,17 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         .prepare("SELECT profile, profile_at, wall FROM users WHERE id = ?")
         .bind(user.id)
         .first<{ profile: string | null; profile_at: number | null; wall: number | null }>();
+      const team = await staffFor(db, env.ADMIN_USERNAMES, user);
       return json(
         {
-          user: publicUser(user),
+          // `staff` (only ever sent to the person themself) puts the Admin button on their Me page
+          user: { ...publicUser(user), ...(team ? { staff: team.role } : {}) },
           profile: row?.profile ? JSON.parse(row.profile) : null,
           profileAt: row?.profile_at ?? null,
           wall: !!row?.wall,
         },
         200,
-        (await isStaff(db, env, user)) ? adminCookie(bearer(req)) : clearAdminCookie,
+        team ? adminCookie(bearer(req)) : clearAdminCookie,
       );
     }
 
@@ -1388,7 +1386,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ on, floor: FLOOR, raw: s, shown: publicStats(s) });
   }
   // ---- sponsors: card backs and buttons ----
-  if (path.startsWith("sponsors")) return await sponsorRoutes(db, path, method, req);
+  if (path.startsWith("sponsors")) return await sponsorRoutes(db, path, method, req, staff);
 
   // ---- inbox: hello@gamelake.com (server/mail.ts) ----
   if (path === "mail" || path.startsWith("mail/")) {
@@ -1593,6 +1591,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   }
   // approved translation fixes not yet applied, as { es: { "ui:footer.about": "…" } } for the locale files
   if (path === "contributions/export" && method === "GET") {
+    if (!staff.perms.includes("export")) return fail(403, "no_permission");
     const rows = await db
       .prepare("SELECT target, ref, text FROM contributions WHERE kind = 'translation' AND vote = 'fix' AND approved = 1 AND status = 'progress' ORDER BY created_at")
       .all<{ target: string; ref: string; text: string }>();
@@ -1859,7 +1858,7 @@ function safeParse(raw: string): unknown {
 
 /* ---------------- sponsors (server/sponsors.ts) ---------------- */
 
-async function sponsorRoutes(db: D1Database, path: string, method: string, req: Request): Promise<Response> {
+async function sponsorRoutes(db: D1Database, path: string, method: string, req: Request, staff: Staff): Promise<Response> {
   const v = await readSponsors(db);
   const save = async () => {
     await writeSponsors(db, v, now());
@@ -2033,8 +2032,12 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
     const sid = u.searchParams.get("s") ?? "";
     const from = u.searchParams.get("from") ?? "";
     const to = u.searchParams.get("to") ?? "";
+    // a share link takes the numbers out of the admin: needs the export permission
+    if (u.searchParams.get("link") === "1" && !staff.perms.includes("export")) return fail(403, "no_permission");
     if (!isSponsorId(sid) || !isDay(from) || !isDay(to) || to < from) return fail(400, "bad_report");
-    if (u.searchParams.get("link") === "1") return json({ token: await reportToken(db, sid, from, to) });
+    if (u.searchParams.get("link") === "1") {
+      return json({ token: await reportToken(db, sid, from, to) });
+    }
     return json(await sponsorReport(db, sid, from, to));
   }
   return fail(404, "not_found");

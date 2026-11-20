@@ -1009,6 +1009,14 @@ A new team member must be added to that policy as well as to Team, or they can't
 the D1 `staff` table with permissions (`server/staff.ts`: overview, players, scores, developers, ads, sponsors, staff);
 every admin API path maps to one permission (`permFor`) and is checked per request. New admin API routes must be added
 to `permFor`; new portal sections go in `NAV`/`TAB_INFO`/`TAB_PERM` in `AdminPortal.tsx`.
+Export (21 Nov 2026, Shoaib: "keep export data disabled for all"): `export` is a permission, not a section. Owners have it;
+nobody else unless an owner ticks it in Team (no role preset includes it). Without it: no Export report (PDF/CSV, `useReport`),
+no Download case file, no sponsor Download PDF / Copy share link, no Export approved fixes (`useCanExport()` from
+`admin/exportAccess.ts`, provided by AdminPortal), the API refuses `sponsors/report?link=1` and `contributions/export`, and
+printing the admin is blank (`html[data-noexport]` print rule in globals.css). Any new download/print/share-out button in the
+admin goes behind `useCanExport()` and its API behind the `export` check.
+Admin button on Me (21 Nov 2026): `me` and sign-in return `user.staff` (role) to the person themself; Me shows a shield icon
+beside the gear linking to `/admin/` (a plain `<a>`: a full page load, so Cloudflare Access can ask for its code).
 Sponsors v2 (17 Nov 2026, Shoaib approved boards 9–12 of "GameLake admin redesign"; `server/sponsors.ts`, settings key `sponsors`
 `v: 2`, public via `/api/config` filtered to deals running that day, gamelake.com only, never in embeds). A sponsor (name, link, label,
 tag, end-card line, contact, logo) is kept once and picked per deal. Per game (`GameDeal`, dates from/to): End card (`SponsorEndBrand`

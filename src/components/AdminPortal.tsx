@@ -18,6 +18,7 @@ import { SponsorsPanel } from "./admin/Sponsors";
 import { ModerationPanel } from "./admin/Moderation";
 import { MailPanel } from "./admin/Mail";
 import { HomePanel } from "./admin/Home";
+import { AdminPerms, useCanExport } from "./admin/exportAccess";
 
 
 
@@ -91,6 +92,7 @@ const isTab = (x: string): x is Tab => (TAB_ORDER as string[]).includes(x);
 /** Only detail pages that exist: a known game under Games, the country list or one country under Players and returns. */
 const cleanSub = (t: Tab, x: string) =>
   t === "inbox" && /^(new|template|new\/\d{1,9}|t\/\d{1,9})$/.test(x) ? x : t === "games" && isGameId(x) ? x : t === "overview" && x === "sources" ? x : t === "people" && (x === "countries" || /^countries\/[A-Z]{2}$/.test(x)) && x !== "countries/IL" ? x : "";
+const NO_PERMS: string[] = [];
 const PERM_INFO: Record<string, [string, string]> = {
   overview: ["Overview", "Visitors, plays and per-game numbers"],
   players: ["Players", "Find, rename, ban and delete players"],
@@ -104,6 +106,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   moderation: ["Moderation", "Read chat reports and logs, mute, ban and answer appeals"],
   mail: ["Inbox", "Read and answer hello@gamelake.com, edit the email template"],
   home: ["Home spotlight", "Pick the games at the top of the home page"],
+  export: ["Export data", "Download reports (PDF/CSV), print case files, sponsor PDFs and share links. Off unless ticked"],
 };
 
 const TAB_ICON: Partial<Record<Tab | "more", ReactNode>> = {
@@ -193,6 +196,16 @@ export function AdminPortal() {
     return () => window.removeEventListener("popstate", pop);
   }, []);
 
+  const canExport = !!me?.perms.includes("export");
+  // without the export permission the admin prints blank (globals.css, html[data-noexport])
+  useEffect(() => {
+    if (canExport) delete document.documentElement.dataset.noexport;
+    else document.documentElement.dataset.noexport = "1";
+    return () => {
+      delete document.documentElement.dataset.noexport;
+    };
+  }, [canExport]);
+
   // Anyone who isn't a signed-in admin sees an ordinary "not found" page.
   if (access === "loading") return <div className={s.shell} />;
   if (access !== "ok")
@@ -231,6 +244,7 @@ export function AdminPortal() {
   const phoneTabs = PHONE_TABS.filter(can);
 
   return (
+    <AdminPerms.Provider value={me?.perms ?? NO_PERMS}>
     <div className={s.shell}>
       <nav aria-label="Admin sections" className={s.side}>
         <Link href="/" className={s.brand}>
@@ -355,6 +369,7 @@ export function AdminPortal() {
         </div>
       )}
     </div>
+    </AdminPerms.Provider>
   );
 }
 
@@ -849,6 +864,7 @@ function ContributionsPanel() {
   const [rows, setRows] = useState<Contribution[] | null>(null);
   const [newBy, setNewBy] = useState<Record<string, number>>({});
   const [exportText, setExportText] = useState("");
+  const canExport = useCanExport();
   const [notes, setNotes] = useState<Record<number, string>>({});
   const [openNote, setOpenNote] = useState<number | null>(null);
   const [head, setHead] = useState<HTMLElement | null>(null);
@@ -874,6 +890,7 @@ function ContributionsPanel() {
   return (
     <div className={s.contrib}>
       {head &&
+        canExport &&
         kind === "translation" &&
         createPortal(
           <button type="button" className={s.btnGhost} onClick={showExport}>

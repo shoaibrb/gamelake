@@ -19,6 +19,8 @@ export type AccountUser = {
   claimed: boolean;
   hat: string;
   level: number;
+  /** owners, admins and moderators only (from `me` / sign-in): shows the Admin button on Me */
+  staff?: "owner" | "admin" | "moderator";
 };
 type Stored = { token: string; user: AccountUser };
 type Pending = {

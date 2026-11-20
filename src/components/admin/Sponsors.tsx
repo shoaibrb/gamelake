@@ -11,6 +11,7 @@ import { categoryNames, coverUrl, games } from "@/lib/games";
 import { byPopularity } from "@/lib/popular";
 import { AdvertiseBody, type AdvertiseData, type GameNames } from "../AdvertiseBody";
 import { Drop, Switch, SwitchRow } from "./Controls";
+import { useCanExport } from "./exportAccess";
 import s from "../admin.module.css";
 
 type Pic = { key: string; v: number };
@@ -866,6 +867,7 @@ const rangeName = (a: string, b: string) => {
 };
 
 function Report({ v }: { v: State }) {
+  const canExport = useCanExport();
   const list = Object.values(v.sponsors).sort((a, b) => a.name.localeCompare(b.name));
   const [sid, setSid] = useState(list[0]?.id ?? "");
   // the periods to pick: this sponsor's own deal dates first, then the usual ones, then custom
@@ -925,6 +927,8 @@ function Report({ v }: { v: State }) {
             <input type="date" value={custom[1]} min={custom[0]} onChange={(e) => setCustom([custom[0], e.target.value])} aria-label="Until" />
           </>
         )}
+        {/* taking the numbers out (PDF, share link) needs the "export" permission; the API checks the link too */}
+        {canExport && (
         <span className={s.itemActions} style={{ marginLeft: "auto" }}>
           <button
             type="button"
@@ -946,6 +950,7 @@ function Report({ v }: { v: State }) {
             Download PDF
           </button>
         </span>
+        )}
       </div>
       {msg && <p className={`${s.msg} ${s.noPrint}`}>{msg}</p>}
       <ReportView name={v.sponsors[sid]?.name ?? ""} from={from} to={to} d={d} reward={reward} printHead />
