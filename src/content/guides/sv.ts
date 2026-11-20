@@ -112,6 +112,28 @@ const sv: GuideSet = {
         ["Kan jag tävla mot en kompis?", "Ja. Utmana en kompis online: ni får båda samma fem signaler i samma ögonblick, och de snabbaste trycken vinner."],
       ],
     },
+    typing: {
+      intro:
+        "Träna skrivning gratis: skriv raden på papperet så snabbt och exakt du kan och se din fart i ord per minut och din träffsäkerhet. Välj tangenternas platser, vanliga ord, korta meningar eller långa texter, och prova dagens utmaning: fem meningar, samma för alla.",
+      howTo: [
+        "Välj en sorts övning på startkortet och tryck på Spela.",
+        "Skriv raden från papperet i rutan under. Tiden startar vid första tangenten.",
+        "Rätt bokstäver blir gröna, fel blir röda. Du kan rätta med backsteg, men felet räknas mot träffsäkerheten.",
+        "När en rad är klar kommer nästa. På slutet ser du fart, träffsäkerhet, tid och de bokstäver du missade oftast.",
+      ],
+      tips: [
+        "Lägg pekfingrarna på F och J; de små upphöjningarna på de tangenterna hjälper dig hitta dem utan att titta.",
+        "Titta på skärmen, inte på tangentbordet. På datorn tänder kartan under papperet nästa tangent och fingret som ska trycka.",
+        "Sakta ner tills du nästan inte gör fel. Träffsäkerhet bygger vanorna som gör dig snabb.",
+        "Tittar du på tangentbordet när du skriver, börja med Tangenternas platser.",
+      ],
+      faq: [
+        ["Vad är en bra skrivhastighet?", "Runt 40 ord per minut är genomsnittet. 60 eller mer är snabbt, och många proffs når 70 till 90."],
+        ["Hur räknas farten?", "Varje rätt tangenttryck räknas, och 5 tryck blir ett ord. Fel som blir kvar på en rad räknas inte in i farten."],
+        ["Fungerar det på mobilen?", "Ja. Mobilens eget tangentbord skriver i rutan. Tangentbordskartan visas bara på dator, och Tangenternas platser kräver ett riktigt tangentbord."],
+        ["Kan jag tävla mot en kompis?", "Ja. Utmana en kompis online: ni skriver samma tre meningar och den som blir klar först vinner."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Spela vattenmelonspelet gratis online: släpp frukt i lådan och när två likadana nuddar slås de ihop till en större, från körsbär hela vägen till vattenmelon. Håll frukten under det röda strecket så länge du kan.",

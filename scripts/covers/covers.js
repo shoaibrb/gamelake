@@ -6253,6 +6253,48 @@ function reactionLab() {
   return o;
 }
 
+function typingDesk() {
+  const blur = U("tbl");
+  let o = `<defs><filter id="${blur}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter></defs>`;
+  o += `<rect width="400" height="400" fill="#dfe9e2"/>`;
+  // the sheet of paper, a little turned, with a typed line (green), a mistake (red), the caret and the rest (grey)
+  o += `<g transform="rotate(-4 200 150)">`;
+  o += `<rect x="46" y="48" width="308" height="196" rx="12" fill="#1f3a33" opacity=".25" filter="url(#${blur})" transform="translate(0 12)"/>`;
+  o += `<rect x="46" y="48" width="308" height="196" rx="12" fill="#fffdf7"/>`;
+  for (let y = 96; y < 240; y += 36) o += `<path d="M66 ${y + 14} H334" stroke="#c9d7cd" stroke-width="1.5"/>`;
+  const bars = (y, segs) => {
+    let x = 70;
+    for (const [w, col] of segs) {
+      if (col) o += `<rect x="${x}" y="${y}" width="${w}" height="14" rx="7" fill="${col}"/>`;
+      x += w + 8;
+    }
+  };
+  bars(90, [[46, "#2a8a5f"], [30, "#2a8a5f"], [58, "#2a8a5f"], [22, "#d63a3a"], [40, "#a8b8ae"]]);
+  o += `<path d="M228 110 q3 3 5.5 0 t5.5 0 t5.5 0 t5.5 0" stroke="#d63a3a" stroke-width="2" fill="none"/>`;
+  o += `<rect x="252" y="84" width="4" height="26" rx="2" fill="#1f3a33"/>`;
+  bars(126, [[64, "#a8b8ae"], [38, "#a8b8ae"], [52, "#a8b8ae"], [44, "#a8b8ae"]]);
+  bars(162, [[30, "#a8b8ae"], [70, "#a8b8ae"], [40, "#a8b8ae"]]);
+  bars(198, [[56, "#d5ded8"], [34, "#d5ded8"]]);
+  o += `</g>`;
+  // the keyboard: three rows of keys with a coloured edge per finger, the home keys with their bumps, the next key lit
+  const fing = ["#f39aa5", "#f7c58b", "#9dd6a8", "#9cc4f2", "#9cc4f2", "#9cc4f2", "#9cc4f2", "#9dd6a8", "#f7c58b", "#f39aa5"];
+  o += `<rect x="20" y="262" width="360" height="124" rx="18" fill="#1f3a33"/>`;
+  for (let r = 0; r < 3; r++) {
+    const n = 10 - r;
+    const kw = 30, gap = 4.5;
+    const x0 = 200 - (n * kw + (n - 1) * gap) / 2;
+    for (let i = 0; i < n; i++) {
+      const x = x0 + i * (kw + gap), y = 274 + r * 36;
+      const next = r === 0 && i === 6;
+      o += `<rect x="${x}" y="${y + 3}" width="${kw}" height="${kw - 2}" rx="6" fill="${next ? "#c9971a" : "#b5c8bb"}"/>`;
+      o += `<rect x="${x}" y="${y}" width="${kw}" height="${kw - 2}" rx="6" fill="${next ? "#ffcf4a" : "#fff"}"/>`;
+      o += `<rect x="${x + 4}" y="${y + kw - 6}" width="${kw - 8}" height="3" rx="1.5" fill="${fing[Math.min(i + (r === 2 ? 1 : 0), 9)]}"/>`;
+      if (r === 1 && (i === 3 || i === 6)) o += `<rect x="${x + kw / 2 - 5}" y="${y + 18}" width="10" height="2.5" rx="1.25" fill="#1f3a33" opacity=".5"/>`;
+    }
+  }
+  return o;
+}
+
 const COVERS = {
   starbattle: starbattleChapel,
   wordhive: wordhiveNight,
@@ -6260,6 +6302,7 @@ const COVERS = {
   fruitmerge: fruitmergeCrate,
   applegame: applegameCrate,
   reaction: reactionLab,
+  typing: typingDesk,
   gomoku: gomokuSumi,
   mapquiz,
   scopa,

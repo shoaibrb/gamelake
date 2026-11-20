@@ -120,6 +120,8 @@ export const TABLE_GAMES = {
   applegame: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 121 },
   // Reaction Time: five signals at fixed moments (at most ~35 s), then a second for the last tap to arrive
   reaction: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 37 },
+  // Typing: the same three sentences, first to finish; only people reading the same language are paired
+  typing: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
   airhockey: { kind: "live", seats: { min: 2, max: 2 } },

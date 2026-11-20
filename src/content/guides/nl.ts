@@ -112,6 +112,28 @@ const nl: GuideSet = {
         ["Kan ik het tegen een vriend opnemen?", "Ja. Daag online een vriend uit: jullie krijgen allebei dezelfde vijf signalen op hetzelfde moment, en de snelste tikken winnen."],
       ],
     },
+    typing: {
+      intro:
+        "Oefen typen gratis: typ de regel op het papier zo snel en precies als je kunt en zie je snelheid in woorden per minuut en je nauwkeurigheid. Kies toetsposities, veelgebruikte woorden, korte zinnen of lange teksten, en probeer de dagopdracht: vijf zinnen, voor iedereen hetzelfde.",
+      howTo: [
+        "Kies een soort oefening op de startkaart en druk op Spelen.",
+        "Typ de regel van het papier in het vak eronder. De tijd loopt vanaf je eerste toets.",
+        "Goede letters worden groen, foute rood. Met Backspace kun je verbeteren, maar de fout telt mee voor je nauwkeurigheid.",
+        "Is een regel klaar, dan komt de volgende. Aan het eind zie je je snelheid, nauwkeurigheid, tijd en de letters die je het vaakst miste.",
+      ],
+      tips: [
+        "Leg je wijsvingers op de F en de J; de bobbeltjes op die toetsen helpen je ze te vinden zonder te kijken.",
+        "Kijk naar het scherm, niet naar het toetsenbord. Op de computer licht de kaart onder het papier de volgende toets op en de vinger die hem indrukt.",
+        "Ga langzamer tot je bijna geen fouten meer maakt. Nauwkeurigheid bouwt de gewoontes op die je snel maken.",
+        "Kijk je naar het toetsenbord tijdens het typen, begin dan met Toetsposities.",
+      ],
+      faq: [
+        ["Wat is een goede typsnelheid?", "Zo'n 40 woorden per minuut is gemiddeld. 60 of meer is snel, en veel professionals halen 70 tot 90."],
+        ["Hoe wordt de snelheid geteld?", "Elke goede aanslag telt, en 5 aanslagen zijn één woord. Fouten die in een regel blijven tellen niet mee voor je snelheid."],
+        ["Werkt het op een telefoon?", "Ja. Het toetsenbord van je telefoon typt in het vak. De toetsenbordkaart zie je alleen op een computer, en Toetsposities heeft een echt toetsenbord nodig."],
+        ["Kan ik het tegen een vriend opnemen?", "Ja. Daag online een vriend uit: jullie typen dezelfde drie zinnen en wie het eerst klaar is, wint."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Speel het watermeloen spel gratis online: laat fruit in de kist vallen en als twee dezelfde elkaar raken, smelten ze samen tot een grotere, van kers tot watermeloen. Houd het fruit zo lang mogelijk onder de rode lijn.",

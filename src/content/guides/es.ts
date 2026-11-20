@@ -113,6 +113,28 @@ const es: GuideSet = {
         ["¿Puedo competir con un amigo?", "Sí. Reta a un amigo online: los dos recibís las mismas cinco señales a la vez y ganan los toques más rápidos."],
       ],
     },
+    typing: {
+      intro:
+        "Practica mecanografía gratis: escribe la línea del papel lo más rápido y preciso que puedas y mira tu velocidad en palabras por minuto y tu precisión. Elige posición de las teclas, palabras comunes, frases cortas o textos largos, y prueba el reto diario: cinco frases, las mismas para todos.",
+      howTo: [
+        "Elige un tipo de práctica en la tarjeta de inicio y pulsa Jugar.",
+        "Escribe la línea del papel en el cuadro de abajo. El reloj empieza con tu primera tecla.",
+        "Las letras correctas se ponen verdes y las incorrectas, rojas. Puedes corregir con Retroceso, pero el error cuenta en tu precisión.",
+        "Al completar una línea aparece la siguiente. Al final verás tu velocidad, precisión, tiempo y las letras que más fallaste.",
+      ],
+      tips: [
+        "Apoya los índices en la F y la J; los relieves de esas teclas te ayudan a encontrarlas sin mirar.",
+        "Mira la pantalla, no el teclado. En el ordenador, el mapa bajo el papel ilumina la siguiente tecla y el dedo que la pulsa.",
+        "Ve más despacio hasta casi no fallar. La precisión crea los hábitos que te hacen rápido.",
+        "Si miras el teclado al escribir, empieza por Posición de las teclas.",
+      ],
+      faq: [
+        ["¿Cuál es una buena velocidad de escritura?", "Unas 40 palabras por minuto es lo normal. 60 o más es rápido, y muchos profesionales llegan a 70 o 90."],
+        ["¿Cómo se cuenta la velocidad?", "Cuenta cada pulsación correcta, y 5 pulsaciones son una palabra. Los errores que dejes en una línea no suman velocidad."],
+        ["¿Funciona en el móvil?", "Sí. El teclado del móvil escribe en el cuadro. El mapa del teclado solo aparece en el ordenador, y Posición de las teclas necesita un teclado real."],
+        ["¿Puedo competir con un amigo?", "Sí. Reta a un amigo online: los dos escribís las mismas tres frases y gana quien termine primero."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Juega gratis al juego de la sandía online: suelta fruta en la caja y, cuando dos iguales se tocan, se fusionan en una más grande, desde una cereza hasta la sandía. Mantén la fruta por debajo de la línea roja todo lo que puedas.",

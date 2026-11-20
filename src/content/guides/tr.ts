@@ -113,6 +113,28 @@ const tr: GuideSet = {
         ["Bir arkadaşımla yarışabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı beş sinyali aynı anda alırsınız, daha hızlı dokunuşlar kazanır."],
       ],
     },
+    typing: {
+      intro:
+        "Klavye hız testini ücretsiz yap: kâğıttaki satırı olabildiğince hızlı ve doğru yaz, dakikadaki kelime hızını ve doğruluğunu gör. Tuş yerleri, sık kelimeler, kısa cümleler ya da uzun metinler arasından seç ve günlük testi dene: herkes için aynı beş cümle.",
+      howTo: [
+        "Başlangıç kartında bir çalışma türü seç ve Oyna'ya bas.",
+        "Kâğıttaki satırı altındaki kutuya yaz. Süre ilk tuşla başlar.",
+        "Doğru harfler yeşil, yanlışlar kırmızı olur. Hatayı geri tuşuyla düzeltebilirsin ama doğruluğuna sayılır.",
+        "Bir satır bitince sıradaki gelir. Sonunda hızını, doğruluğunu, süreni ve en çok yanlış yaptığın harfleri görürsün.",
+      ],
+      tips: [
+        "İşaret parmaklarını F ve J'ye koy; bu tuşlardaki küçük çıkıntılar bakmadan bulmanı sağlar.",
+        "Klavyeye değil ekrana bak. Bilgisayarda kâğıdın altındaki klavye haritası sıradaki tuşu ve hangi parmağın basacağını gösterir.",
+        "Neredeyse hiç hata yapmayana kadar yavaşla. Doğruluk, seni hızlandıran alışkanlıkları kurar.",
+        "Yazarken klavyeye bakıyorsan Tuş yerleri ile başla.",
+      ],
+      faq: [
+        ["İyi bir yazma hızı kaç?", "Dakikada 40 kelime ortalamadır. 60 ve üstü hızlıdır, birçok profesyonel 70 ile 90 arasına ulaşır."],
+        ["Hız nasıl hesaplanıyor?", "Her doğru tuş sayılır ve 5 tuş bir kelime eder. Satırda bıraktığın hatalar hıza eklenmez."],
+        ["Telefonda çalışır mı?", "Evet. Telefonun kendi klavyesi kutuya yazar. Klavye haritası yalnızca bilgisayarda görünür, Tuş yerleri gerçek bir klavyeyle anlamlıdır."],
+        ["Bir arkadaşımla yarışabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı üç cümleyi yazarsınız, ilk bitiren kazanır."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Karpuz Oyunu'nu ücretsiz oyna: kasaya meyve bırak; aynı iki meyve değince daha büyüğüne dönüşür, kirazdan karpuza kadar. Meyveleri olabildiğince uzun kırmızı çizginin altında tut.",

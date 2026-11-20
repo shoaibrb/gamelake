@@ -113,6 +113,28 @@ const pt: GuideSet = {
         ["Posso competir com um amigo?", "Sim. Desafie um amigo online: os dois recebem os mesmos cinco sinais ao mesmo tempo e os toques mais rápidos vencem."],
       ],
     },
+    typing: {
+      intro:
+        "Treine digitação grátis: digite a linha do papel o mais rápido e certo que puder e veja sua velocidade em palavras por minuto e sua precisão. Escolha posição das teclas, palavras comuns, frases curtas ou textos longos, e faça o desafio diário: cinco frases, as mesmas para todos.",
+      howTo: [
+        "Escolha um tipo de treino no cartão inicial e toque em Jogar.",
+        "Digite a linha do papel na caixa abaixo dela. O relógio começa na primeira tecla.",
+        "Letras certas ficam verdes e erradas ficam vermelhas. Dá para corrigir com Backspace, mas o erro conta na precisão.",
+        "Quando uma linha termina, aparece a próxima. No fim você vê velocidade, precisão, tempo e as letras que mais errou.",
+      ],
+      tips: [
+        "Apoie os indicadores no F e no J; os relevos dessas teclas ajudam a achá-las sem olhar.",
+        "Olhe para a tela, não para o teclado. No computador, o mapa embaixo do papel acende a próxima tecla e o dedo certo.",
+        "Vá mais devagar até quase não errar. A precisão cria os hábitos que deixam você rápido.",
+        "Se você olha para o teclado ao digitar, comece por Posição das teclas.",
+      ],
+      faq: [
+        ["Qual é uma boa velocidade de digitação?", "Cerca de 40 palavras por minuto é a média. 60 ou mais é rápido, e muitos profissionais chegam a 70 ou 90."],
+        ["Como a velocidade é contada?", "Conta cada toque certo, e 5 toques valem uma palavra. Erros deixados na linha não somam velocidade."],
+        ["Funciona no celular?", "Sim. O teclado do celular digita na caixa. O mapa do teclado só aparece no computador, e Posição das teclas precisa de um teclado de verdade."],
+        ["Posso competir com um amigo?", "Sim. Desafie um amigo online: os dois digitam as mesmas três frases e vence quem terminar primeiro."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Jogue o jogo da melancia grátis online: solte frutas na caixa e, quando duas iguais se encostam, viram uma maior, da cereja até a melancia. Mantenha as frutas abaixo da linha vermelha o máximo que puder.",

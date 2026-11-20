@@ -113,6 +113,28 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde antreten?", "Ja. Fordere online einen Freund heraus: Ihr bekommt beide die gleichen fünf Signale im gleichen Moment, und die schnelleren Tipper gewinnen."],
       ],
     },
+    typing: {
+      intro:
+        "Übe kostenlos Tippen: Tippe die Zeile auf dem Papier so schnell und genau wie möglich und sieh dein Tempo in Wörtern pro Minute und deine Genauigkeit. Wähle Tastenpositionen, häufige Wörter, kurze Sätze oder lange Texte, und probier die Tagesaufgabe: fünf Sätze, für alle gleich.",
+      howTo: [
+        "Wähle auf der Startkarte eine Übung und drück auf Spielen.",
+        "Tippe die Zeile vom Papier in das Feld darunter. Die Zeit läuft ab der ersten Taste.",
+        "Richtige Buchstaben werden grün, falsche rot. Mit der Rücktaste kannst du korrigieren, aber der Fehler zählt bei der Genauigkeit.",
+        "Ist eine Zeile fertig, kommt die nächste. Am Ende siehst du Tempo, Genauigkeit, Zeit und die Buchstaben, die du am häufigsten verfehlt hast.",
+      ],
+      tips: [
+        "Leg die Zeigefinger auf F und J; die kleinen Erhebungen auf diesen Tasten helfen dir, sie ohne Hinsehen zu finden.",
+        "Schau auf den Bildschirm, nicht auf die Tastatur. Am Computer zeigt die Karte unter dem Papier die nächste Taste und den Finger dafür.",
+        "Werde langsamer, bis du kaum noch Fehler machst. Genauigkeit baut die Gewohnheiten auf, die dich schnell machen.",
+        "Wenn du beim Tippen auf die Tastatur schaust, fang mit Tastenpositionen an.",
+      ],
+      faq: [
+        ["Was ist eine gute Tippgeschwindigkeit?", "Etwa 40 Wörter pro Minute sind Durchschnitt. 60 oder mehr ist schnell, und viele Profis schaffen 70 bis 90."],
+        ["Wie wird das Tempo gezählt?", "Jeder richtige Anschlag zählt, und 5 Anschläge sind ein Wort. Fehler, die in einer Zeile bleiben, zählen nicht zum Tempo."],
+        ["Geht das auch am Handy?", "Ja. Die Tastatur des Handys tippt ins Feld. Die Tastaturkarte zeigt sich nur am Computer, und Tastenpositionen braucht eine echte Tastatur."],
+        ["Kann ich gegen Freunde antreten?", "Ja. Fordere online einen Freund heraus: Ihr tippt dieselben drei Sätze, und wer zuerst fertig ist, gewinnt."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Spiel das Wassermelonen-Spiel kostenlos online: Lass Früchte in die Kiste fallen; berühren sich zwei gleiche, verschmelzen sie zu einer größeren, von der Kirsche bis zur Wassermelone. Halte die Früchte so lange wie möglich unter der roten Linie.",

@@ -158,6 +158,21 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "칠교놀이를 온라인에서 무료로: 일곱 조각으로 모양을 채우세요. 수백 개의 탱그램 퍼즐, 세 단계 난이도, 매일 새 퍼즐. 설치 없이 바로.",
     },
   },
+  // Typing Practice (21 Nov 2026): Korea searches 타자연습 164K a month (KD 55)
+  typing: {
+    en: {
+      title: "Typing Practice: Free Typing Test, Words a Minute",
+      description: "Practise typing free: type the line, see your speed in words a minute and your accuracy. Key positions, words, sentences, long passages and a daily test.",
+    },
+    ja: {
+      title: "タイピング練習：無料でできるタイピングゲーム",
+      description: "タイピング練習を無料で。表示された文の読みを打って、1分あたりの打鍵数と正確さをチェック。ホームポジション、単語、短文、長文、毎日の課題も。",
+    },
+    ko: {
+      title: "타자연습: 무료 한글 타자 연습, 타수 측정",
+      description: "타자연습을 무료로 해 보세요. 문장을 치면 타수와 정확도를 바로 알려 줘요. 자리 연습, 낱말 연습, 짧은 글, 긴 글, 오늘의 타자와 친구 대결까지. 설치 없이 바로.",
+    },
+  },
   // Reaction Time (21 Nov 2026): Korea searches 반응속도 테스트 80K a month (KD 6)
   reaction: {
     en: {

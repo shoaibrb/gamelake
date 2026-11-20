@@ -113,6 +113,28 @@ const pl: GuideSet = {
         ["Czy mogę zmierzyć się ze znajomym?", "Tak. Wyzwij znajomego online: oboje dostajecie te same pięć sygnałów w tej samej chwili, a wygrywają szybsze dotknięcia."],
       ],
     },
+    typing: {
+      intro:
+        "Ćwicz pisanie na klawiaturze za darmo: przepisz linijkę z kartki jak najszybciej i najdokładniej i sprawdź szybkość w słowach na minutę oraz dokładność. Wybierz położenie klawiszy, częste słowa, krótkie zdania albo długie teksty i spróbuj zadania dnia: pięć zdań, takich samych dla wszystkich.",
+      howTo: [
+        "Wybierz rodzaj ćwiczenia na karcie startowej i naciśnij Graj.",
+        "Przepisz linijkę z kartki do pola pod nią. Czas rusza z pierwszym klawiszem.",
+        "Dobre litery robią się zielone, złe czerwone. Błąd możesz poprawić Backspace'em, ale liczy się do dokładności.",
+        "Gdy skończysz linijkę, pojawia się następna. Na końcu widzisz szybkość, dokładność, czas i litery, w których myliłeś się najczęściej.",
+      ],
+      tips: [
+        "Połóż palce wskazujące na F i J; małe wypustki na tych klawiszach pozwalają znaleźć je bez patrzenia.",
+        "Patrz na ekran, nie na klawiaturę. Na komputerze mapa pod kartką podświetla następny klawisz i palec, którym go naciskasz.",
+        "Zwolnij, aż prawie przestaniesz się mylić. Dokładność buduje nawyki, które dają szybkość.",
+        "Jeśli patrzysz na klawiaturę podczas pisania, zacznij od Położenia klawiszy.",
+      ],
+      faq: [
+        ["Jaka szybkość pisania jest dobra?", "Około 40 słów na minutę to średnia. 60 i więcej to szybko, a wielu zawodowców osiąga 70–90."],
+        ["Jak liczona jest szybkość?", "Liczy się każde dobre uderzenie, a 5 uderzeń to jedno słowo. Błędy zostawione w linijce nie liczą się do szybkości."],
+        ["Czy działa na telefonie?", "Tak. Klawiatura telefonu pisze w polu. Mapa klawiatury pokazuje się tylko na komputerze, a Położenie klawiszy wymaga prawdziwej klawiatury."],
+        ["Czy mogę zmierzyć się ze znajomym?", "Tak. Wyzwij znajomego online: piszecie te same trzy zdania, a wygrywa ten, kto skończy pierwszy."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Graj w grę w arbuza za darmo online: upuszczaj owoce do skrzynki, a gdy dwa takie same się zetkną, łączą się w większy, od wiśni aż do arbuza. Trzymaj owoce pod czerwoną linią jak najdłużej.",

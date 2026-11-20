@@ -466,7 +466,7 @@ export function AppleGame({ locale }: { locale: Locale }) {
       overlay={
         phase === "play" && race && !raceEnd ? (
           table.phase !== "live" ? (
-            <OnlineOverlay table={table} locale={locale} game="applegame" />
+            <OnlineOverlay table={table} locale={locale} game="applegame" look={cz.online} />
           ) : (
             <RaceCountdown table={table} locale={locale} game="applegame" />
           )

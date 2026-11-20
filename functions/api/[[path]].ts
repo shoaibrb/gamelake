@@ -190,7 +190,7 @@ const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
   )`;
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
-const PAGES = new Set(["home", "duet", "me", "leaderboard", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "gomoku", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "dominoes", "spacerocks", "minigolf", "pool", "brickbreaker", "pinball", "whackamole", "fireworks", "airhockey", "dinorun", "pingpong", "tabletennis", "drift", "rooftop", "stickragdoll", "mancala", "scramble", "groups", "hearts", "crazyeights", "spades", "pyramid", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "thisorthat", "drawtogether", "hopsketch", "xmasquiz", "bingo", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage", "compatibility", "twentyone", "lovetester", "minddial", "mash", "fortune", "coupleshow", "twotruths", "escaperoom", "heartstring", "seesaw", "daily", "couples", "christmas", "newyear", "valentine", "parkour", "friends", "guide", "guides", "legal", "contribute", "developers"]);
+const PAGES = new Set(["home", "duet", "me", "leaderboard", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "gomoku", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "dominoes", "spacerocks", "minigolf", "pool", "brickbreaker", "pinball", "whackamole", "fireworks", "airhockey", "dinorun", "pingpong", "tabletennis", "drift", "rooftop", "stickragdoll", "mancala", "scramble", "groups", "hearts", "crazyeights", "spades", "pyramid", "belote", "klaverjassen", "toepen", "plump", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "thisorthat", "drawtogether", "hopsketch", "xmasquiz", "bingo", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage", "compatibility", "twentyone", "lovetester", "minddial", "mash", "fortune", "coupleshow", "twotruths", "escaperoom", "heartstring", "seesaw", "daily", "couples", "christmas", "newyear", "valentine", "parkour", "friends", "guide", "guides", "legal", "contribute", "developers"]);
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
@@ -205,6 +205,8 @@ const VS_GAMES = new Set<string>(vsGames);
 // solo and party: Memory / Shut the Box solo games, the Christmas Quiz solo and party, Mini Golf's party (17 Nov 2026: their
 // scores used to be refused, so their boards were always empty); stars: Heartstring and Seesaw (stars collected); time: Escape Room
 // (seconds, the fewest first)
+/** Typing Practice: the highest believable speed, keystrokes a minute (also checked in the game before it records). */
+const TYPING_MAX = 1800;
 const MODES = new Set(["easy", "medium", "hard", "daily", "solo", "party", "stars", "time", "ms"]);
 const MAX_SCORE = 1_000_000;
 const GUEST_WORDS = [
@@ -1237,7 +1239,9 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
         score < 0 ||
         score > MAX_SCORE ||
         // a reaction under 100 ms is a guess (or a forged score), never a reaction
-        (mode === "ms" && score < 100)
+        (mode === "ms" && score < 100) ||
+        // typing speed in keystrokes a minute: past the fastest typists on record (Korean 타수 included) is pasted text
+        (game === "typing" && score > TYPING_MAX)
       )
         return fail(400, "bad_score");
       if (!(await allow(db, `score:${user.id}`, 120, 3600)))

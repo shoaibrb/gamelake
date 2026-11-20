@@ -94,6 +94,25 @@ fixed moments (`signalAt`, `RACE_LEAD`, `RACE_GAP`), the browser sends its tries
 (1.5 s slack) and scores the points (duration 37 s; worst case 33.3 s). Tests: `/home/claude/tools/reaction/plugsim.ts`,
 `/home/claude/tests/reaction/play.py` (phone + desktop, Sight with an early tap, Aim). Content: `/home/claude/tools/reaction/content.py`.
 
+## Typing Practice (타자연습, 21 Nov 2026)
+`src/games/typing/` (id `typing`, /games/typing-practice/, ko 타자연습 164K KD 55 + 타자 연습 12K; "Study Desk" look from the approved Korean
+mockups, own Cozy frame). The line sits on paper and is typed into a REAL text box under it, so every input method works (Korean IME,
+phones' keyboards): composition is never judged until it ends (`compFrom`, `marks` shows composing letters as `pend`, never red).
+`engine.ts` (shared with the table): speed = keystrokes a minute (`keystrokes`: Hangul by 두벌식 keys, `hangulKeys`, shifted doubles 1 key,
+compound vowels/finals 2; Japanese = romaji letters of the reading, `toRomaji`; else 1 a character), shown as 타 (ko), 打/分 (ja) or WPM
+(÷5, `shown`); Japanese types the READING (`Item.r`, hiragana, no punctuation; `normalize` turns romaji/katakana into hiragana and keeps
+the half-typed romaji as `pending`; words lines are typed without spaces, `wordStarts` keeps the gaps on paper). Kinds: Key positions
+(`keyLines` from the layout rows; Korean keys space-separated so the IME types each jamo alone), Words (`words/<l>.json`, top 500 from
+wordfreq spelling kept only when Word Hive's filtered list has the word; ja from Word Ladder's kana lists; `/home/claude/tools/typing/words.py`),
+Short sentences (`text/<l>.ts`: old proverbs + lines written for GameLake; `/home/claude/tools/typing/texts.py` writes the Latin ones),
+Long passages (written for GameLake; Japanese split into lines with "\n"). Texts and words load per language with `import()`.
+`layouts.ts`: the keyboard map on computers only (next key yellow, finger colour per key, `fingerOf`, `nextKey`; ko 두벌식, fr AZERTY, de
+QWERTZ, tr Q). Paste and drop are blocked; boards (Sentences `solo` and Daily) need 95% accuracy and ≤ `MAX_KPM` 1800 (the API refuses
+typing scores above `TYPING_MAX`, same number). Daily = 5 sentences per language per day (`dailyPicks`), one go (ONE_SHOT), bit appended to
+DAILY_BITS. Challenge = race plugin `tables/src/plugins/typing.ts` ("first", byLocale): the seed picks 3 sentences on each page, the
+browser reports sentences done (`n`), the table only takes n+1 and ≥ 1.5 s apart. Tests: `/home/claude/tools/typing/plugsim.ts`,
+`/home/claude/tests/typing/play.py` (ko phone through CDP IME composition, en with a typo, ja romaji words, key positions) and `audio.py`.
+
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays
 standard, the stage, board, keys and cover take the game's own look. Fonts load with `addFontCss` (`src/games/shared/fontLink.ts`).
@@ -129,7 +148,8 @@ standard, the stage, board, keys and cover take the game's own look. Fonts load 
 
 - Own frame for all four (18 Nov 2026, Shoaib: "like Ragdoll Ruckus / Rooftop Scramble", built as the phone + PC mockups on the canvas):
   kit `src/games/shared/cozy/` (`Cozy.tsx`, `cozy.module.css`, strings in `strings.ts`, 11 locales). GameShell `edge noCoach hideModes
-  stats={null} hopInside noAudio look endSkin`; the game's own bar `CozyBar` (Menu, title + mode, stats, sound, music, `HopChip quiet`,
+  stats={null} hopInside noAudio look endSkin`; the game's own bar `CozyBar` (Menu, title + mode, stats, ONE sound button = the shared
+  `AudioMenu` with Sound and Music switches, coloured from the game's --cz-* via --am-* in cozy.module.css (21 Nov 2026, Shoaib), `HopChip quiet`,
   full screen enter/exit via `gl-want-full`/`gl-want-exit`); start card `CozyStart` first (difficulty tiles, Daily and Challenge cards,
   Play; the pick is saved in `gl-wg-pick`/`gl-mj-pick`/`gl-2048-pick`/`gl-watersort-pick`), a `?table=` code, `#daily` or a Together
   `?play=` link skips it; end card `cozyEnd` (Water Sort keeps `atelierEnd`); full screen is edge to edge (`useCozy().rootProps` puts

@@ -456,7 +456,7 @@ export function Reaction({ locale }: { locale: Locale }) {
       overlay={
         phase === "play" && race && !raceEnd ? (
           table.phase !== "live" ? (
-            <OnlineOverlay table={table} locale={locale} game="reaction" />
+            <OnlineOverlay table={table} locale={locale} game="reaction" look={cz.online} />
           ) : (
             <RaceCountdown table={table} locale={locale} game="reaction" />
           )

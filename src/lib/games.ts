@@ -12,6 +12,7 @@ export type GameArt =
   | "fruitmerge"
   | "applegame"
   | "reaction"
+  | "typing"
   | "crossword"
   | "sudoku"
   | "minesweeper"
@@ -121,7 +122,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -606,6 +607,29 @@ export const games: Game[] = [
       sv: "Vänta på grönt, tryck snabbt. Din reaktionstid i millisekunder.",
       ja: "緑になったらすばやくタップ。反応時間をミリ秒で測ります。",
       ko: "초록색이 되면 빠르게 탭! 반응속도를 밀리초로 재요.",
+    },
+  },
+  {
+    id: "typing",
+    art: "typing",
+    category: "word",
+    daily: true,
+    // Ahrefs KR 21 Nov 2026: 타자연습 164K a month (KD 55), 타자 연습 12K
+    name: { en: "Typing Practice", es: "Práctica de Mecanografía", pt: "Treino de Digitação", tr: "Klavye Hız Testi", fr: "Exercice de Dactylographie", de: "Tipptrainer", it: "Esercizi di Dattilografia", pl: "Nauka Pisania na Klawiaturze", nl: "Typen Oefenen", sv: "Skrivträning", ja: "タイピング練習", ko: "타자연습" },
+    slug: { en: "typing-practice", es: "practica-de-mecanografia", pt: "treino-de-digitacao", tr: "klavye-hiz-testi", fr: "exercice-de-dactylographie", de: "tipptrainer", it: "esercizi-di-dattilografia", pl: "nauka-pisania-na-klawiaturze", nl: "typen-oefenen", sv: "skrivtraning", ja: "typing-renshu", ko: "typing-practice" },
+    blurb: {
+      en: "Type the line on the paper: key positions, words, sentences and long passages. Speed and accuracy.",
+      es: "Escribe la línea del papel: teclas, palabras, frases y textos largos. Velocidad y precisión.",
+      pt: "Digite a linha do papel: teclas, palavras, frases e textos longos. Velocidade e precisão.",
+      tr: "Kâğıttaki satırı yaz: tuş yerleri, kelimeler, cümleler ve uzun metinler. Hız ve doğruluk.",
+      fr: "Tapez la ligne sur le papier : touches, mots, phrases et longs textes. Vitesse et précision.",
+      de: "Tippe die Zeile auf dem Papier: Tasten, Wörter, Sätze und lange Texte. Tempo und Genauigkeit.",
+      it: "Scrivi la riga sul foglio: tasti, parole, frasi e testi lunghi. Velocità e precisione.",
+      pl: "Przepisz linijkę z kartki: klawisze, słowa, zdania i długie teksty. Szybkość i dokładność.",
+      nl: "Typ de regel op het papier: toetsen, woorden, zinnen en lange teksten. Snelheid en nauwkeurigheid.",
+      sv: "Skriv raden på papperet: tangenter, ord, meningar och långa texter. Fart och träffsäkerhet.",
+      ja: "紙に書かれた文を打ちます。ホームポジション、単語、短文、長文。速さと正確さ。",
+      ko: "종이에 적힌 문장을 쳐 보세요. 자리 연습, 낱말, 짧은 글, 긴 글. 타수와 정확도.",
     },
   },
   {

@@ -961,6 +961,16 @@ export const SCENES: Record<string, Scene> = {
       ["tans", 94, 12, 100, 170, 0.07],
     ],
   },
+  // Typing Practice: a mint study desk, faint ruled-paper lines at two corners
+  typing: {
+    c: ["#e8efe9", "#dce7df", "#d5e2d9"],
+    ink: "#2a8a5f",
+    a: 0.06,
+    marks: [
+      ["rings", 4, 90, 110, 0],
+      ["rings", 96, 10, 90, 0, 0.05],
+    ],
+  },
   // Reaction Time: a dark lab panel, a signal ring at two corners
   reaction: {
     c: ["#161b24", "#10141b", "#0b0e13"],

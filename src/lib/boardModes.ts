@@ -28,6 +28,7 @@ const LEVELS = (from: number, to?: number): L => {
 const PRACTICE: L = { en: "Practice", es: "Práctica", pt: "Treino", tr: "Pratik", fr: "Entraînement", de: "Training", pl: "Trening", it: "Allenamento", nl: "Oefenen", sv: "Övning", ja: "練習", ko: "연습" };
 const CLASSIC: L = { en: "Classic", es: "Clásico", pt: "Clássico", tr: "Klasik", fr: "Classique", de: "Klassisch", pl: "Klasyczny", it: "Classica", nl: "Klassiek", sv: "Klassisk", ja: "クラシック", ko: "클래식" };
 const FASTEST_MS: L = { en: "⚡ Fastest", es: "⚡ Más rápidos", pt: "⚡ Mais rápidos", tr: "⚡ En hızlılar", fr: "⚡ Les plus rapides", de: "⚡ Am schnellsten", pl: "⚡ Najszybsi", it: "⚡ I più veloci", nl: "⚡ Snelste", sv: "⚡ Snabbast", ja: "⚡ 最速", ko: "⚡ 최고 기록" };
+const TYPING_SHORT: L = { en: "Sentences", es: "Frases", pt: "Frases", tr: "Cümleler", fr: "Phrases", de: "Sätze", pl: "Zdania", it: "Frasi", nl: "Zinnen", sv: "Meningar", ja: "短文", ko: "짧은 글" };
 const EMH: BoardTab[] = [{ id: "easy" }, { id: "medium" }, { id: "hard" }];
 
 export const BOARD_TABS: Record<string, BoardTab[]> = {
@@ -59,6 +60,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   applegame: [{ id: "solo", label: CLASSIC }, { id: "daily" }],
   // Reaction Time: the Sight test's average in milliseconds, fastest first (Sound and Aim keep no board)
   reaction: [{ id: "ms", label: FASTEST_MS }],
+  // Typing: keystrokes a minute (Korean 타수) on Short sentences and the Daily, at 95% accuracy or better
+  typing: [{ id: "solo", label: TYPING_SHORT }, { id: "daily" }],
 };
 
 /** Co-op games: the table names no winner, so there is no Online board of wins. */

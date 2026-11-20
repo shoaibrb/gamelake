@@ -113,6 +113,28 @@ const fr: GuideSet = {
         ["Puis-je affronter un ami ?", "Oui. Défiez un ami en ligne : vous recevez tous les deux les cinq mêmes signaux au même moment, et les touches les plus rapides gagnent."],
       ],
     },
+    typing: {
+      intro:
+        "Entraînez-vous à taper gratuitement : tapez la ligne sur le papier aussi vite et aussi juste que possible, et voyez votre vitesse en mots par minute et votre précision. Choisissez la position des touches, des mots courants, des phrases courtes ou des textes longs, et essayez le défi du jour : cinq phrases, les mêmes pour tous.",
+      howTo: [
+        "Choisissez un type d'exercice sur la carte de départ et appuyez sur Jouer.",
+        "Tapez la ligne du papier dans la case en dessous. Le chrono démarre à la première touche.",
+        "Les lettres justes deviennent vertes, les fausses rouges. Vous pouvez corriger avec Retour arrière, mais l'erreur compte dans votre précision.",
+        "Une ligne finie, la suivante apparaît. À la fin, vous voyez votre vitesse, votre précision, votre temps et les lettres les plus ratées.",
+      ],
+      tips: [
+        "Posez les index sur le F et le J ; les petits reliefs de ces touches permettent de les trouver sans regarder.",
+        "Regardez l'écran, pas le clavier. Sur ordinateur, la carte sous le papier allume la touche suivante et le doigt qui l'appuie.",
+        "Ralentissez jusqu'à ne presque plus faire d'erreurs. La précision crée les habitudes qui rendent rapide.",
+        "Si vous regardez le clavier en tapant, commencez par Position des touches.",
+      ],
+      faq: [
+        ["Quelle est une bonne vitesse de frappe ?", "Environ 40 mots par minute, c'est la moyenne. 60 ou plus, c'est rapide, et beaucoup de professionnels atteignent 70 à 90."],
+        ["Comment la vitesse est-elle comptée ?", "Chaque frappe juste compte, et 5 frappes font un mot. Les erreurs laissées dans une ligne ne comptent pas pour la vitesse."],
+        ["Ça marche sur téléphone ?", "Oui. Le clavier du téléphone tape dans la case. La carte du clavier ne s'affiche que sur ordinateur, et Position des touches demande un vrai clavier."],
+        ["Puis-je affronter un ami ?", "Oui. Défiez un ami en ligne : vous tapez les trois mêmes phrases et le premier qui finit gagne."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Jouez au jeu de la pastèque gratuitement : lâchez des fruits dans la caisse ; quand deux fruits pareils se touchent, ils fusionnent en un plus gros, de la cerise jusqu'à la pastèque. Gardez les fruits sous la ligne rouge le plus longtemps possible.",

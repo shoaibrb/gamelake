@@ -112,6 +112,28 @@ const it: GuideSet = {
         ["Posso sfidare un amico?", "Sì. Sfida un amico online: ricevete entrambi gli stessi cinque segnali nello stesso momento e vincono i tocchi più veloci."],
       ],
     },
+    typing: {
+      intro:
+        "Esercitati a scrivere gratis: scrivi la riga sul foglio più veloce e preciso che puoi e guarda la tua velocità in parole al minuto e la precisione. Scegli posizione dei tasti, parole comuni, frasi brevi o testi lunghi, e prova la sfida del giorno: cinque frasi, uguali per tutti.",
+      howTo: [
+        "Scegli un tipo di esercizio nella scheda iniziale e premi Gioca.",
+        "Scrivi la riga del foglio nella casella sotto. Il tempo parte dal primo tasto.",
+        "Le lettere giuste diventano verdi, quelle sbagliate rosse. Puoi correggere con Backspace, ma l'errore conta nella precisione.",
+        "Finita una riga arriva la successiva. Alla fine vedi velocità, precisione, tempo e le lettere più sbagliate.",
+      ],
+      tips: [
+        "Appoggia gli indici sulla F e sulla J; i piccoli rilievi su quei tasti ti aiutano a trovarli senza guardare.",
+        "Guarda lo schermo, non la tastiera. Al computer, la mappa sotto il foglio illumina il tasto successivo e il dito giusto.",
+        "Rallenta finché non sbagli quasi più. La precisione crea le abitudini che ti rendono veloce.",
+        "Se guardi la tastiera mentre scrivi, comincia da Posizione dei tasti.",
+      ],
+      faq: [
+        ["Qual è una buona velocità di scrittura?", "Circa 40 parole al minuto è la media. 60 o più è veloce, e molti professionisti arrivano a 70-90."],
+        ["Come si conta la velocità?", "Conta ogni battuta giusta, e 5 battute fanno una parola. Gli errori lasciati in una riga non contano per la velocità."],
+        ["Funziona sul telefono?", "Sì. La tastiera del telefono scrive nella casella. La mappa della tastiera appare solo al computer, e Posizione dei tasti richiede una tastiera vera."],
+        ["Posso sfidare un amico?", "Sì. Sfida un amico online: scrivete le stesse tre frasi e vince chi finisce per primo."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Gioca al gioco dell'anguria gratis online: lascia cadere la frutta nella cassetta e, quando due frutti uguali si toccano, diventano uno più grande, dalla ciliegia fino all'anguria. Tieni la frutta sotto la linea rossa il più a lungo possibile.",
