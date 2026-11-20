@@ -48,3 +48,13 @@ throughout, natural Korean web copy (this is SEO text: the intro's first sentenc
 e.g. "지뢰찾기를 무료로 즐겨 보세요."). Mention Hops as 홉스, "Teach me" as "알려 줘" (the button's Korean label).
 Keep facts exactly as the English says (sizes, rules, modes). If the English names a Japanese term (五目並べ) you may give the
 Korean term instead (오목). Look at /home/claude/gamelake/src/content/guides/ja.ts for the same game if useful.
+
+## Whole per-language files (only if your task says "file")
+You write a new Korean file `ko.ts` (or `.json`) next to the existing `ja.ts`, from the ENGLISH source (`en.ts`, or the
+file the task names), keeping exactly the same exports, types, order and number of entries. Look at `ja.ts` for how
+the file is wired (imports, export names, any locale-specific helpers) and copy that wiring with `ko` names (e.g. `const ko:` /
+`export default ko`). Write it to the OUTPUT path you are given (under /tmp/ko/files/, mirroring the repo path), NOT into
+the repo. Check it parses: `node /tmp/ko/check.mjs` only checks single expressions, so instead run
+`npx -y tsc --noEmit --allowJs false --skipLibCheck --target es2022 --module esnext --moduleResolution bundler <file>` from
+/home/claude/gamelake if it has no repo imports, or simply check brackets carefully and compare entry counts with a small
+node/python script against en.ts.
