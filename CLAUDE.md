@@ -469,7 +469,12 @@ Shared effects and the ambient lake music live in `src/games/shared/sfx.ts` (syn
 have its own music: `setMusicTrack(track)` on mount and `setMusicTrack(null)` on unmount, `setMusicIntensity(0–1)`
 for busier moments, and `sfxOut()` for its own effects (respects mute). Pinball does this in `src/games/pinball/audio.ts`;
 Air Hockey does the same in `src/games/airhockey/audio.ts` (arena loop + its own effects); the synth helpers `osc`/`hiss`/`noiseBuffer`
-are shared in `src/games/shared/synth.ts`. Every other game still uses the lake music and the shared effects. Only give a game its own sound when asked.
+are shared in `src/games/shared/synth.ts`. Every game has its OWN music (Shoaib, 21 Nov 2026: "each game needs its own suitable unique music, not the standard GameLake one"):
+games without a soundtrack of their own get one from `src/games/shared/gameMusic.ts` (`SPECS`: game id → a spec for the shared
+synthesized band `romanceTrack`, picked to suit the game: lounge piano for cards, harp/bells for calm puzzles, a café trio for word games;
+the band's code loads on the first bar). GameShell sets it (`gameTrack(useGameId())`) in an effect declared BEFORE the one that asks for
+music, and only when the game hasn't set its own track; the old lake tune plays only for a game missing from `SPECS`. A new game gets
+an entry there (or its own track). Music stays off until the player turns it on. Gomoku, Hangman and Pool stay without music (`noMusic`).
 Sound and music start OFF on gamelake.com (Nov 14 2026): `prefs` default `{ sfx: false, music: false }`; embeds (`/embed/<id>/`)
 start with both ON (Shoaib, 14 Nov); a stored choice wins either way. Storage keys `gl-sound-on` / `gl-music-on` ("1" = on, "0" = off). The old `gl-muted` / `gl-music` keys are ignored on purpose: don't bring them back.
 `setMuted` / `setMusic` fire the `gl-audio` window event; `useAudioSync.ts` keeps switches in step (GameShell, `AudioMenu`,

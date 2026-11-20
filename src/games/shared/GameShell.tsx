@@ -36,13 +36,17 @@ import {
   type Profile,
 } from "./profile";
 import {
+  currentMusicTrack,
   isMuted,
   isMusicOn,
   releaseMusic,
   requestMusic,
   setMuted,
   setMusic,
+  setMusicTrack,
 } from "./sfx";
+import { gameTrack } from "./gameMusic";
+import { useGameId } from "./SponsorContext";
 import s from "./shell.module.css";
 import { ModeSeg } from "./ModeSeg";
 import { HopsBadge } from "@/components/HopsBadge";
@@ -160,6 +164,18 @@ export function GameShell(p: Props) {
   const [music, setMusicState] = useState(false);
   useAudioSync(setMutedState, setMusicState);
   const [phone, setPhone] = useState(false);
+  // the game's own music instead of the old lake tune (games with a soundtrack of their own set it first, in their own effects);
+  // declared before the effect that asks for music, so no lake bar ever starts
+  const gid = useGameId();
+  useEffect(() => {
+    if (noMusic || !gid || currentMusicTrack()) return;
+    const own = gameTrack(gid) ?? gameTrack(gid.split("-")[0]);
+    if (!own) return;
+    setMusicTrack(own);
+    return () => {
+      if (currentMusicTrack() === own) setMusicTrack(null);
+    };
+  }, [gid, noMusic]);
   useEffect(() => {
     setMutedState(isMuted());
     setMusicState(isMusicOn());

@@ -148,6 +148,8 @@ export type MusicTrack = {
 };
 let track: MusicTrack | null = null;
 let intensity = 0;
+/** The game music set now (null = none yet). */
+export const currentMusicTrack = () => track;
 /** Use a game's own music while its screen is open (null: back to the lake music). */
 export function setMusicTrack(t: MusicTrack | null) {
   if (track === t) return;

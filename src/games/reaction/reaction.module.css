@@ -194,3 +194,13 @@
   gap: 8px;
   width: min(100%, 560px);
 }
+
+/* full screen: the field is the whole screen under the bar, square corners touching every edge (Shoaib, 21 Nov 2026) */
+:global(html.gl-full) .field {
+  border-radius: 0;
+  margin: 0 calc(-1 * max(10px, env(safe-area-inset-right))) calc(-1 * max(10px, env(safe-area-inset-bottom))) calc(-1 * max(10px, env(safe-area-inset-left)));
+  flex: 1 1 auto;
+  width: auto;
+  height: auto;
+  align-self: stretch;
+}
