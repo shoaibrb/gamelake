@@ -37,7 +37,7 @@ async function allowUser(db: D1Database, key: string, max: number, windowSec: nu
   return true;
 }
 
-const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja"]);
+const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {

@@ -219,6 +219,8 @@ export function coverAlt(locale: Locale, name: string): string {
       return `Omslagsbild för spelet ${name}`;
     case "ja":
       return `${name}のカバー画像`;
+    case "ko":
+      return `${name} 게임 표지`;
     default:
       return `${name} game cover`;
   }

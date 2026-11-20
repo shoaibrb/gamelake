@@ -22,6 +22,8 @@ import svA from "../../../src/games/wordguess/words/sv.answers.json";
 import svV from "../../../src/games/wordguess/words/sv.valid.json";
 import jaA from "../../../src/games/wordguess/words/ja.answers.json";
 import jaV from "../../../src/games/wordguess/words/ja.valid.json";
+import koA from "../../../src/games/wordguess/words/ko.answers.json";
+import koV from "../../../src/games/wordguess/words/ko.valid.json";
 import type { RacePlugin } from "./types";
 
 /** The game's own lists: answers (most common first) and every word it accepts as a guess. */
