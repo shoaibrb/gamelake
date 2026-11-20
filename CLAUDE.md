@@ -126,7 +126,7 @@ portrait lock; phones upright only), `daily: true`, appended to `DAILY_BITS` (no
   `/home/claude/tools/tangram/gen.ts` + `build.py` (hole/hull/aspect filter), entries `[piece, rot, flip, x, y]`; solved = ≥98.5% filled,
   ≤1.5% spill. Easy shows seams, Hard turns the tray; Teach me shows one piece's ghost.
 - Fruit Merge (`src/games/fruitmerge/`, names follow the "watermelon game" searches per locale): canvas, deterministic `engine.ts`
-  (11 fruits, lose after 2 s over the line), `draw.ts` fruit faces. Classic (best `gl-fruitmerge-best`) and a one-try Daily
+  (11 fruits, lose after 2 s over the line), `draw.ts` fruit faces. Spin (20 Nov 2026, Shoaib: fruit sped up spinning until the screen was hard to look at): contacts use a real friction impulse (`MU`, discs I = m r²/2) that only removes slip, never a per-contact spin push; check with `/home/claude/tools/fm/spin2.ts` (resting fruit must not spin). Classic (best `gl-fruitmerge-best`) and a one-try Daily
   (`ONE_SHOT`, seed `fruitmerge-<day>`, `gl-fruitmerge-daily-<day>` set at the start).
 Board tabs in boardModes (Word Hive Daily/Practice, Fruit Merge Classic/Daily).
 18 Nov (Shoaib): sound and music live INSIDE each game's bar: GameShell `noAudio` + the shared `AudioMenu` (`src/games/shared/AudioMenu.tsx`:

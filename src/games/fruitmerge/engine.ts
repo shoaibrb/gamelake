@@ -11,7 +11,7 @@ export const W = 100, H = 132;
 /** Fruit resting above this line for LOSE_S ends the game. */
 export const TOP = 22;
 export const LOSE_S = 2;
-const G = 260, DT = 1 / 120, PASSES = 6, BOUNCE = 0.12, FRICTION = 0.985, ROLL = 0.995;
+const G = 260, DT = 1 / 120, PASSES = 6, BOUNCE = 0.12, FRICTION = 0.985, ROLL = 0.995, MU = 0.4;
 /** The four smallest can come next. */
 export const DROPS = 5;
 
@@ -141,11 +141,18 @@ function tick(g: Game, dt: number, ev: Events) {
           const jn = (-(1 + BOUNCE) * rv) / (1 / ma + 1 / mb);
           a.vx -= (jn / ma) * nx; a.vy -= (jn / ma) * ny;
           b.vx += (jn / mb) * nx; b.vy += (jn / mb) * ny;
-          // rolling: tangential speed turns into spin
-          const tx = -ny, ty = nx;
-          const rt = (b.vx - a.vx) * tx + (b.vy - a.vy) * ty;
-          a.va += (rt / RADIUS[a.k]) * 0.05;
-          b.va -= (rt / RADIUS[b.k]) * 0.05;
+          // Friction at the contact point (fruits are discs, I = m r² / 2), capped by MU × the push.
+          // It only ever takes slip away, so spin comes from real rolling and dies out once the
+          // pile settles. (The old rule added spin on every contact and never removed it, so
+          // resting fruit spun up to ~90 turns a second.)
+          const ra = RADIUS[a.k], rb = RADIUS[b.k], tx = -ny, ty = nx;
+          const vt = (b.vx - a.vx) * tx + (b.vy - a.vy) * ty - b.va * rb - a.va * ra;
+          const lim = MU * jn;
+          const jt = Math.max(-lim, Math.min(lim, -vt / (3 * (1 / ma + 1 / mb))));
+          a.vx -= (jt / ma) * tx; a.vy -= (jt / ma) * ty;
+          b.vx += (jt / mb) * tx; b.vy += (jt / mb) * ty;
+          a.va -= (2 * jt) / (ma * ra);
+          b.va -= (2 * jt) / (mb * rb);
         }
       }
     }
