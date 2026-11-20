@@ -1022,6 +1022,14 @@ export const SCENES: Record<string, Scene> = {
       ["piece", 98, 4, 70, 40, 0.04],
     ],
   },
+  /* Jigsaw · The Gallery: a teal gallery wall lit from above, a darker wainscot along the bottom */
+  jigsawGallery: {
+    c: ["#22423d", "#1b3531", "#152b27"],
+    ink: "#ecd08a",
+    a: 0.08,
+    blobs: [[50, 6, 300, "rgba(255, 226, 170, 0.12)"]],
+    strip: ["#122521", 120],
+  },
   /* Perfume Atelier: a blush atelier lit from above, a gold arch and soft light at the edges */
   watersort: {
     c: ["#fbf3ef", "#f3e1dc", "#e8cfcb"],
@@ -1035,6 +1043,35 @@ export const SCENES: Record<string, Scene> = {
     marks: [["arch", 50, 52, 300, 0]],
   },
 
+  /* Water Sort · Matcha Café: a warm café counter, cup rings in two corners */
+  watersortMatcha: {
+    c: ["#f7efe3", "#ead9c0", "#d8bf9c"],
+    ink: "#8a5a36",
+    a: 0.12,
+    blobs: [
+      [50, -6, 360, "rgba(255, 255, 255, 0.55)"],
+      [8, 92, 240, "rgba(141, 181, 128, 0.16)"],
+    ],
+    marks: [
+      ["cupring", 4, 6, 120, -10],
+      ["cupring", 96, 94, 110, 20],
+    ],
+  },
+  /* Water Sort · Moonlit Apothecary: a night sky over the shelves, stars at the top and a faint arch */
+  watersortMoon: {
+    c: ["#4a3a78", "#2a2350", "#17132e"],
+    ink: "#e9dcff",
+    a: 0.5,
+    blobs: [
+      [50, -8, 380, "rgba(192, 139, 255, 0.18)"],
+      [90, 10, 160, "rgba(255, 240, 200, 0.10)"],
+    ],
+    marks: [
+      ["stars", 0, 0, 260, 0, 0.7],
+      ["stars", 100, 0, 220, 90, 0.6],
+      ["arch", 50, 52, 300, 0, 0.18],
+    ],
+  },
   crossword: {
     c: ["#1f2a44", "#151d31", "#0f1524"],
     marks: [

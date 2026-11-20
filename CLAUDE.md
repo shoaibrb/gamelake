@@ -77,13 +77,24 @@ standard, the stage, board, keys and cover take the game's own look. Fonts load 
 - 2048 "Terrazzo": speckled stone per value (sand → terracotta → olive → teal → indigo → plum → brass 2048) on a slate board, numbers in
   Space Grotesk (`/fonts/terrazzo.css`), brass Teach me; diagrams (GridDiagrams `TILE`) use the same stones.
 - Covers `wordguessCafe`, `mahjongPorcelain` (and the Christmas Mahjong cover's faces), `g2048Terrazzo` in covers.js (fonts Fraunces and
-  Space Grotesk added to scripts/covers/fonts). Still open on the canvas: Jigsaw (Summit / Pressed Flowers), and each game's own start card,
-  end card and full screen (mockups in rows at the bottom of the canvas, waiting for Shoaib).
+  Space Grotesk added to scripts/covers/fonts).
+- Jigsaw "The Gallery" (20 Nov 2026, Shoaib picked B of three on the canvas, boards JigsawGallery / JigsawGalleryPc): own frame (Cozy kit:
+  CozyBar with time / pieces / moves, CozyStart with piece counts per difficulty, Daily and Challenge cards, `cozyEnd`), teal gallery wall
+  (scene `jigsawGallery`), the canvas draws the gilded frame round the board (`FRAME_PHONE`/`FRAME_WIDE` in table.ts, the layout leaves room
+  for it) and a velvet bench as the tray; a brass picture light above and a brass plaque (picture name, sponsor link, Christmas caption)
+  under the canvas; Ghost / Edges / Picture in the dock; gold for Teach me and the snap glow. The canvas stays mounted behind the start
+  card (`hidden`; the Table lives on it), Play carries on with the game in progress if it's the mode picked. The Christmas page uses it too.
 - Water Sort "Perfume Atelier" (approved mockup on https://claude.ai/artifact/1XcA8dzx55NgJd2HsrnTn1): crystal flacons (`.glass` + `.cap` =
   stopper, gold collar, neck) on white glass shelves (`.row::after`), 12 scents as light/mid/deep gradients (`COLOURS` light/fill/deep,
   symbols kept), gold ring when picked, gold stopper + glow when finished (the lily cork is gone, words in all languages say gold stopper),
   plum arrow for Teach me, blush scene with a gold `arch`, its own win card (`atelierEnd` via `endSkin`, Cormorant from `/fonts/cormorant.css`).
-  Diagrams (Diagram.tsx `WS`) use the same scents. The Matcha Café / Moonlit Apothecary looks from the Themes board are not built yet.
+  Diagrams (Diagram.tsx `WS`) use the same scents.
+- Water Sort looks (20 Nov 2026, Shoaib approved the Themes board): rewards of kind `sort` (`SORT_LOOKS` in rewards.ts: atelier for everyone,
+  matcha at level 20, moonlit for the 7-day-streak badge; tab "Water Sort looks" in Me → Rewards, swatch `rwSort`). `watersort/looks.ts`:
+  per-look palettes in the SAME colour order (names and symbols never change), own music (`musicFor`, the Velvet romance band) and pour sound
+  (`pourSound`). WaterSort.tsx reads `equippedOf(profile).sort`; the start card's Look row (`LookPicker`, CozyStart's new `extra` slot)
+  equips it; vessels, shelf, end card and --cz colours change under `.matcha` / `.moonlit`; backdrops `watersortMatcha` / `watersortMoon`
+  (passed as `sceneGame`, which wins over the page's own scene).
 
 - Own frame for all four (18 Nov 2026, Shoaib: "like Ragdoll Ruckus / Rooftop Scramble", built as the phone + PC mockups on the canvas):
   kit `src/games/shared/cozy/` (`Cozy.tsx`, `cozy.module.css`, strings in `strings.ts`, 11 locales). GameShell `edge noCoach hideModes
@@ -321,6 +332,13 @@ No more lake/pond theme: no lakes, lily pads or eggs in new games, covers, guide
 like a swamp. "No animals" means no Hops (or turtles/frogs) dropped into covers and games: games about real creatures are fine
 (Shoaib, 12 Nov). Each game gets its own high-quality, polished look (like Neon Club, Sunset Arcade, Soft Midnight). Hops stays as
 the mascot beside the games.
+
+## Every game in its own frame (Shoaib, 20 Nov 2026)
+New games (and revamps) get their OWN frame, like Ragdoll Ruckus, Rooftop Scramble, Pool, Gomoku and the Cozy games: no container inside
+the GameLake container with the standard Hops line, mode row and full-screen button. The game draws its own bar (menu, title + mode, its
+stats, sound/music, Hops' face as Teach me, its own full screen enter/exit), its own start card and end card, and goes edge to edge in
+full screen (GameShell `edge noCoach hideModes stats={null} hopInside noAudio look endSkin`; the Cozy kit `src/games/shared/cozy/` is the
+quickest way). Only the download button stays outside the game for now (it will move later).
 
 ## Checklist for every new game
 1. Engine + component + strings (all 12 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.

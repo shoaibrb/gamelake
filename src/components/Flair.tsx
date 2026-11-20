@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties } from "react";
-import { BALL_LOOK, FRAME_LOOK, REWARDS, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
+import { BALL_LOOK, FRAME_LOOK, REWARDS, SORT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
 import { avatarSvg } from "@/lib/avatarArt";
 import { ACHIEVEMENTS } from "@/games/shared/achievements";
 import m from "./rewards.module.css";
@@ -102,6 +102,19 @@ export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: s
     return (
       <span className={m.rwTable} style={{ width: 64 * size, height: 38 * size, background: t.rail, ["--metal" as string]: t.metal, ["--felt" as string]: t.felt }}>
         <i />
+      </span>
+    );
+  }
+  if (r.kind === "sort") {
+    // Water Sort's look: its backdrop with one vessel holding three of its colours
+    const l = SORT_LOOK[r.id] ?? SORT_LOOK.atelier;
+    return (
+      <span className={m.rwSort} style={{ width: 52 * size, height: 52 * size, background: l.bg }}>
+        <i style={{ background: l.glass, ["--cap" as string]: l.cap }}>
+          {l.c.map((c) => (
+            <b key={c} style={{ background: c, boxShadow: l.glow ? `0 0 8px ${c}` : undefined }} />
+          ))}
+        </i>
       </span>
     );
   }

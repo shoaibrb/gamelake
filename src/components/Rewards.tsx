@@ -23,7 +23,7 @@ const m = { ...me, ...rw };
 
 /** Sponsored rewards (admin › Sponsors): the tag, who offers it, and how to earn it. */
 
-const KINDS: RewardKind[] = ["avatar", "frame", "title", "back", "ball", ...(POOL_LIVE ? (["table"] as const) : [])];
+const KINDS: RewardKind[] = ["avatar", "frame", "title", "back", "ball", ...(POOL_LIVE ? (["table"] as const) : []), "sort"];
 
 /** Me → Rewards: the level track and everything you can wear, by kind. Tap one you own to use it. */
 export function RewardsSheet({

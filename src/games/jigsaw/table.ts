@@ -58,6 +58,9 @@ type Layout = {
 const TRAY_PAD = 8;
 const GAP = 6;
 const SHADOW = 5;
+/** The Gallery (Shoaib picked it 20 Nov 2026): the board hangs in a gilded frame this thick (phone, computer). */
+const FRAME_PHONE = 10;
+const FRAME_WIDE = 16;
 
 export class Table {
   private c: HTMLCanvasElement;
@@ -66,6 +69,7 @@ export class Table {
   private p: Puzzle | null = null;
   private L: Layout | null = null;
   private dpr = 1;
+  private frameW = FRAME_WIDE;
   private n = 0;
   locked: boolean[] = [];
   private groupOf: number[] = [];
@@ -243,6 +247,8 @@ export class Table {
   /** Sizes the table to the space available. Picks a tray below the board or beside it, whichever lets pieces be bigger. */
   resize(W: number, Hmax: number, phone: boolean) {
     if (!this.p) return;
+    const FR = phone ? FRAME_PHONE : FRAME_WIDE;
+    this.frameW = FR;
     const { cols, rows } = this.p.cut;
     const ra = (this.p.aspect * rows) / cols; // cell width / height
     const fit = (ch: number, side: boolean, want: number) => {
@@ -259,14 +265,14 @@ export class Table {
       if (!side) {
         const lines = want;
         // the board's outer edges are flat, so it needs no margin for tabs above it either
-        const H = bh + 14 + lines * slotH + 2 * TRAY_PAD;
-        // the board's outer edges are flat, so it may run almost to the sides (tabs only stick out inside)
-        const ok = bw + 8 <= W && H <= Hmax;
+        const H = bh + 2 * FR + 14 + lines * slotH + 2 * TRAY_PAD;
+        // the board's outer edges are flat, so it may run almost to the sides (tabs only stick out inside); its frame goes round it
+        const ok = bw + 2 * FR + 8 <= W && H <= Hmax;
         return { ok, H, lines, slotW, slotH, bw, bh, m, cw, ts };
       }
-      const trayW = W - bw - 26;
+      const trayW = W - bw - 2 * FR - 26;
       const lines = Math.floor((trayW - 2 * TRAY_PAD) / slotW);
-      const H = bh + 12;
+      const H = bh + 2 * FR + 12;
       const ok = lines >= 2 && H <= Hmax;
       return { ok, H, lines, slotW, slotH, bw, bh, m, cw, ts };
     };
@@ -297,8 +303,8 @@ export class Table {
     if (!side) {
       const H = Math.ceil(f.H);
       const bx = Math.round((W - f.bw) / 2);
-      const by = 4;
-      const ty = Math.round(by + f.bh + 10);
+      const by = FR + 4;
+      const ty = Math.round(by + f.bh + FR + 10);
       L = {
         W,
         H,
@@ -319,9 +325,9 @@ export class Table {
       };
     } else {
       const H = Math.ceil(f.H);
-      const bx = 6;
+      const bx = FR + 6;
       const by = Math.round((H - f.bh) / 2);
-      const tx = Math.round(bx + f.bw + 14);
+      const tx = Math.round(bx + f.bw + FR + 14);
       L = {
         W,
         H,
@@ -580,14 +586,39 @@ export class Table {
     const bw = cols * L.cw;
     const bh = rows * L.ch;
 
-    // the board: a dark inset on the lake, with the faint picture when the ghost is on
-    g.fillStyle = "rgba(6, 21, 30, 0.5)";
-    g.beginPath();
-    g.roundRect(L.bx - 3, L.by - 3, bw + 6, bh + 6, 8);
-    g.fill();
-    g.strokeStyle = "rgba(238, 246, 238, 0.28)";
+    // the board hangs in a gilded frame on the gallery wall: gold with a dark lip, a deep green matte inside
+    const F = this.frameW;
+    g.save();
+    g.shadowColor = "rgba(0, 0, 0, 0.5)";
+    g.shadowBlur = 18;
+    g.shadowOffsetY = 8;
+    const gold = g.createLinearGradient(L.bx - F, L.by - F, L.bx + bw + F, L.by + bh + F);
+    gold.addColorStop(0, "#f3dc9a");
+    gold.addColorStop(0.22, "#c99a45");
+    gold.addColorStop(0.42, "#f6e2a7");
+    gold.addColorStop(0.64, "#a8782f");
+    gold.addColorStop(0.84, "#e9cd83");
+    gold.addColorStop(1, "#9c6e2b");
+    g.fillStyle = gold;
+    g.fillRect(L.bx - F, L.by - F, bw + 2 * F, bh + 2 * F);
+    g.restore();
+    g.strokeStyle = "rgba(80, 50, 10, 0.55)";
     g.lineWidth = 1.5;
-    g.stroke();
+    g.strokeRect(L.bx - F + 0.75, L.by - F + 0.75, bw + 2 * F - 1.5, bh + 2 * F - 1.5);
+    g.strokeStyle = "rgba(255, 240, 200, 0.55)";
+    g.lineWidth = 1;
+    g.strokeRect(L.bx - F * 0.55, L.by - F * 0.55, bw + F * 1.1, bh + F * 1.1);
+    g.fillStyle = "#0f1d1a";
+    g.fillRect(L.bx - 2, L.by - 2, bw + 4, bh + 4);
+    g.strokeStyle = "rgba(60, 35, 5, 0.7)";
+    g.lineWidth = 2;
+    g.strokeRect(L.bx - 2, L.by - 2, bw + 4, bh + 4);
+    // the frame's shadow falling on the top of the matte
+    const lip = g.createLinearGradient(0, L.by, 0, L.by + 12);
+    lip.addColorStop(0, "rgba(0, 0, 0, 0.45)");
+    lip.addColorStop(1, "rgba(0, 0, 0, 0)");
+    g.fillStyle = lip;
+    g.fillRect(L.bx, L.by, bw, 12);
     if (this.ghost && this.ghostBmp) {
       g.globalAlpha = 0.26;
       g.drawImage(this.ghostBmp, L.bx, L.by, bw, bh);
@@ -623,7 +654,7 @@ export class Table {
       g.globalAlpha = 1 - t;
       g.strokeStyle = "#ffffff";
       g.lineWidth = 3;
-      g.shadowColor = "#C8F53B";
+      g.shadowColor = "#ecd08a";
       g.shadowBlur = 12;
       g.stroke(this.paths[id]);
       g.restore();
@@ -636,22 +667,33 @@ export class Table {
       const { col, row } = this.colRow(this.teach);
       g.save();
       g.translate(L.bx + col * L.cw - m, L.by + row * L.ch - m);
-      g.fillStyle = `rgba(200, 245, 59, ${0.18 * pulse})`;
+      g.fillStyle = `rgba(236, 208, 138, ${0.18 * pulse})`;
       g.fill(this.paths[this.teach]);
       g.setLineDash([6, 4]);
       g.lineWidth = 2.5;
-      g.strokeStyle = `rgba(200, 245, 59, ${0.6 + 0.4 * pulse})`;
+      g.strokeStyle = `rgba(236, 208, 138, ${0.6 + 0.4 * pulse})`;
       g.stroke(this.paths[this.teach]);
       g.restore();
     }
 
-    // the tray
+    // the tray: the gallery's velvet bench
     g.save();
-    g.fillStyle = "rgba(6, 21, 30, 0.55)";
+    const velvet = L.axis === "x" ? g.createLinearGradient(0, L.ty, 0, L.ty + L.th) : g.createLinearGradient(L.tx, 0, L.tx + L.tw, 0);
+    velvet.addColorStop(0, "#8e2f3b");
+    velvet.addColorStop(0.6, "#6e1f2a");
+    velvet.addColorStop(1, "#561722");
+    g.fillStyle = velvet;
+    g.shadowColor = "rgba(0, 0, 0, 0.4)";
+    g.shadowBlur = 14;
+    g.shadowOffsetY = 6;
     g.beginPath();
-    if (L.axis === "x") g.roundRect(L.tx + 2, L.ty, L.tw - 4, L.th - 2, 14);
-    else g.roundRect(L.tx, L.ty + 2, L.tw - 2, L.th - 4, 14);
+    if (L.axis === "x") g.roundRect(L.tx + 2, L.ty, L.tw - 4, L.th - 2, 16);
+    else g.roundRect(L.tx, L.ty + 2, L.tw - 2, L.th - 4, 16);
     g.fill();
+    g.shadowColor = "transparent";
+    g.strokeStyle = "rgba(255, 255, 255, 0.12)";
+    g.lineWidth = 1;
+    g.stroke();
     g.clip();
     const vis = this.visibleTray();
     for (let i = 0; i < vis.length; i++) {
@@ -676,7 +718,7 @@ export class Table {
     if (len > view + 1) {
       const frac = view / len;
       const pos = this.scroll / (len - view);
-      g.fillStyle = "rgba(238, 246, 238, 0.45)";
+      g.fillStyle = "rgba(243, 236, 223, 0.5)";
       g.beginPath();
       if (L.axis === "x") {
         const w = Math.max(30, (L.tw - 28) * frac);
@@ -719,8 +761,8 @@ export class Table {
     g.translate(x, y);
     g.scale(scale, scale);
     g.lineWidth = 3;
-    g.strokeStyle = `rgba(200, 245, 59, ${0.6 + 0.4 * pulse})`;
-    g.shadowColor = "#C8F53B";
+    g.strokeStyle = `rgba(236, 208, 138, ${0.6 + 0.4 * pulse})`;
+    g.shadowColor = "#ecd08a";
     g.shadowBlur = 10;
     g.stroke(this.paths[id]);
     g.restore();

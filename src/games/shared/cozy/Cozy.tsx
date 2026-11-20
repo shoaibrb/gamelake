@@ -237,6 +237,7 @@ export function CozyStart({
   diff,
   onDiff,
   cards,
+  extra,
   playLabel,
   onPlay,
 }: {
@@ -249,6 +250,8 @@ export function CozyStart({
   diff?: string;
   onDiff?: (id: string) => void;
   cards: CozyCard[];
+  /** Anything the game adds under the difficulty (Water Sort's look picker). */
+  extra?: ReactNode;
   playLabel?: string;
   onPlay: () => void;
 }) {
@@ -284,6 +287,7 @@ export function CozyStart({
             </div>
           </>
         )}
+        {extra}
         {cards.map((c) => (
           <button key={c.id} type="button" className={cz.card} onClick={c.onClick}>
             <span className={cz.cardIcon} data-k={c.id}>

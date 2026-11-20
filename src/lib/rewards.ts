@@ -6,6 +6,7 @@
  *  - balls: your Mini Golf ball
  *  - avatars: animated characters (src/lib/avatarArt.ts) in place of your letter
  *  - tables: the Pool table's finish (walnut & brass, tournament black, navy & gold); listed once Pool is out (`POOL_LIVE`)
+ *  - sort: Water Sort's look (Perfume Atelier, Matcha Café, Moonlit Apothecary), each with its own music and pour sounds
  * Each has a tier (common, rare, epic, legendary) that sets how much it moves and shines.
  * What you own is worked out from your level and achievements (nothing to store or sync); only what you
  * wear is saved (`Profile.eq`). The server checks the same rules before it shows a frame or title to others,
@@ -13,7 +14,7 @@
  * The gold frame and crown are not in the catalogue: the leaderboard gives them to last week's top 3.
  */
 
-export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table";
+export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table" | "sort";
 
 /** Pool's table skins are in the catalogue (and the Rewards sheet) since Pool went live (17 Nov 2026). */
 export const POOL_LIVE = true;
@@ -24,6 +25,20 @@ export const TABLE_SKINS: Reward[] = [
   { id: "tournament", kind: "table", unlock: { level: 6 }, tier: "r" },
   { id: "navy", kind: "table", unlock: { level: 14 }, tier: "e" },
 ];
+
+/** Water Sort's looks (Shoaib approved the Themes board, 20 Nov 2026): the same puzzles in three moods. */
+export const SORT_LOOKS: Reward[] = [
+  { id: "atelier", kind: "sort", unlock: { start: true } },
+  { id: "matcha", kind: "sort", unlock: { level: 20 }, tier: "e" },
+  { id: "moonlit", kind: "sort", unlock: { ach: "streak-7" }, tier: "e" },
+];
+
+/** How each Water Sort look shows in the Rewards sheet: backdrop, vessel glass and three of its colours. */
+export const SORT_LOOK: Record<string, { bg: string; glass: string; cap: string; c: [string, string, string]; glow?: boolean }> = {
+  atelier: { bg: "linear-gradient(180deg,#fbf3ef,#e8cfcb)", glass: "rgba(255,255,255,.45)", cap: "#c9a46a", c: ["#e895ad", "#b6a0e2", "#f3ad80"] },
+  matcha: { bg: "linear-gradient(180deg,#f7efe3,#d8bf9c)", glass: "rgba(255,255,255,.4)", cap: "#e9dcc6", c: ["#8db580", "#b9a0d6", "#f6c35e"] },
+  moonlit: { bg: "linear-gradient(180deg,#4a3a78,#17132e)", glass: "rgba(255,255,255,.1)", cap: "#8a6440", c: ["#7ee0c3", "#c08bff", "#ff8fb1"], glow: true },
+};
 
 /** How each table skin looks in the Rewards sheet: rail, felt and metal. */
 export const TABLE_LOOK: Record<string, { rail: string; metal: string; felt: string }> = {
@@ -49,9 +64,9 @@ export type Reward = {
   limited?: string;
 };
 
-export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string };
+export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string; sort: string };
 
-export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut" };
+export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut", sort: "atelier" };
 
 /** How rare each badge's title is (the rest are common). */
 const TITLE_TIER: Record<string, Tier> = {
@@ -110,6 +125,7 @@ export const REWARDS: Reward[] = [
   { id: "holiday-hero", kind: "title", unlock: { event: "holiday2026", days: 7 }, tier: "e", limited: "holiday2026" },
 
   ...(POOL_LIVE ? TABLE_SKINS : []),
+  ...SORT_LOOKS,
 ];
 
 export const tierOf = (r: Reward | undefined): Tier => r?.tier ?? "c";
@@ -182,7 +198,7 @@ export const rewardOf = (kind: RewardKind, id: string) => REWARDS.find((r) => r.
 /** What you wear, with anything you don't own (or that doesn't exist) put back to the default. */
 export function cleanEquip(eq: Partial<Equipped> | null | undefined, e: Earned): Equipped {
   const out = { ...NO_EQUIP };
-  for (const k of ["avatar", "frame", "title", "back", "ball", "table"] as const) {
+  for (const k of ["avatar", "frame", "title", "back", "ball", "table", "sort"] as const) {
     const id = eq?.[k];
     // a sponsored back or ball you earned
     if (typeof id === "string" && (k === "back" || k === "ball") && e.sp?.[id]?.kind === k) {
