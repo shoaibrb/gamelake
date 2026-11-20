@@ -1,0 +1,1 @@
+inline:142 (backgammon doubles: array instead of DOUBLE_EN)
