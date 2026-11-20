@@ -1053,9 +1053,17 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     st.you = tv.you;
     st.names = [0, 1].map((i) => round.nameOf(i));
   });
+  // The Online tile shows the online card at once, and a table can be joined from that card (Quick match, a code) without
+  // the Find game button: put the game itself into online mode whenever the page is, or it keeps playing Hops locally
+  // (Hops took the other seat's shots here and ours were never sent to the table).
+  useEffect(() => {
+    if (online && g.current.mode.kind !== "online") goOnline();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online]);
   useEffect(() => {
     if (!online || !gv || !tv) return;
     const st = g.current;
+    if (st.mode.kind !== "online") goOnline();
     st.you = tv.you;
     st.names = [0, 1].map((i) => round.nameOf(i));
     const sc = sceneRef.current;

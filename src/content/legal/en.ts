@@ -45,12 +45,12 @@ const en: LegalSet = {
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores on your device and our servers, why, how long we keep it, your choices and rights, and how to delete it.",
-    updated: "2026-11-18",
+    updated: "2026-11-20",
     sections: [
       {
         heading: "The short version",
         body: [
-          "GameLake collects as little as possible. You don't need to give us your name or email to play. We don't sell your data, we don't use advertising or tracking cookies, and you can delete your account and scores at any time.",
+          "GameLake collects as little as possible. You don't need to give us your name or email to play. We don't sell your data, and you can delete your account and scores at any time. Games never show ads; our guide pages may show ads from Google, which use cookies only with your consent where the law requires it.",
         ],
       },
       {
@@ -108,13 +108,21 @@ const en: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake does not use cookies for playing. We set one security cookie for site administrators. We also use Google Analytics (Google Ireland Limited and Google LLC), which sets the cookies _ga and _ga_ followed by a code. They last up to 2 years and help us see which pages and games people use, with your IP address anonymised. Where the law requires your consent (the EU/EEA, the UK, Switzerland, Türkiye and Brazil) we ask once, with a small notice, and nothing from Google loads unless you accept; \"Decline\" works as well as \"Accept\". Elsewhere, including the United States, Google Analytics runs unless you opt out. Everywhere you can change your choice at any time with \"Cookie settings\" in the footer (declining deletes the cookies), and we honour the Global Privacy Control signal from your browser. If we add advertising in the future, we will ask for your consent where the law requires it and update this policy first. Our own visit counter also sets one cookie, gl_v (a random code for counting returning visitors, 13 months), under the same consent rules.",
+          "GameLake does not use cookies for playing. We set one security cookie for site administrators. We also use Google Analytics (Google Ireland Limited and Google LLC), which sets the cookies _ga and _ga_ followed by a code. They last up to 2 years and help us see which pages and games people use, with your IP address anonymised. Where the law requires your consent (the EU/EEA, the UK, Switzerland, Türkiye and Brazil) we ask once, with a small notice, and nothing from Google loads unless you accept; \"Decline\" works as well as \"Accept\". Elsewhere, including the United States, Google Analytics runs unless you opt out. Everywhere you can change your choice at any time with \"Cookie settings\" in the footer (declining deletes the cookies), and we honour the Global Privacy Control signal from your browser. In the EU/EEA, the UK and Switzerland, this notice may be Google's consent message, which also asks about ads on our guide pages (see \"Ads on guide pages\"). Our own visit counter also sets one cookie, gl_v (a random code for counting returning visitors, 13 months), under the same consent rules.",
+        ],
+      },
+      {
+        heading: "Ads on guide pages",
+        body: [
+          "Our strategy guides may show ads from Google AdSense (Google Ireland Limited and Google LLC). Games, game pages and the home page never show ads. On guide pages, Google and its ad partners may use cookies and similar technologies to show ads, limit how often you see them, measure them and prevent fraud, and, if you allow it, to choose ads based on your interests. Google acts as a separate controller for this; you can read how Google uses data at [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "In the EU/EEA, the UK and Switzerland we ask for your consent with Google's consent message, which lists the purposes and ad partners; you can accept, refuse or choose, and change your mind at any time with \"Cookie settings\" in the footer. If you refuse, guide pages may still show basic ads that don't use cookies to profile you. In the United States you can turn off personalised ads with the privacy link Google shows on guide pages, or at any time at [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Who else processes data",
         body: [
           "The site is hosted by Cloudflare, which delivers the pages and stores the database. Like any web host, Cloudflare processes your IP address to deliver the site and protect it from attacks. If you accept analytics cookies, Google (Google Analytics) also receives your page views and an anonymised IP address, and acts as our processor; data may be transferred outside your country under Google's standard safeguards. Otherwise we don't share your data with anyone else.",
+          "On guide pages, Google (AdSense) and the ad partners listed in Google's consent message receive data such as your IP address and device information to show and measure ads, as described in \"Ads on guide pages\".",
         ],
       },
       {

@@ -45,12 +45,12 @@ const sv: LegalSet = {
   privacy: {
     title: "Integritetspolicy",
     description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",
-    updated: "2026-11-18",
+    updated: "2026-11-20",
     sections: [
       {
         heading: "Kort version",
         body: [
-          "GameLake samlar in så lite som möjligt. Du behöver inte uppge ditt namn eller din e-postadress för att spela. Vi säljer inte dina uppgifter, vi använder varken reklam- eller spårningscookies, och du kan när som helst radera ditt konto och dina poäng.",
+          "GameLake samlar in så lite som möjligt. Du behöver inte ge oss ditt namn eller din e-postadress för att spela. Vi säljer inte dina uppgifter, och du kan radera ditt konto och dina poäng när du vill. Spelen visar aldrig reklam; våra guider kan visa annonser från Google, som bara använder kakor med ditt samtycke där lagen kräver det.",
         ],
       },
       {
@@ -108,13 +108,21 @@ const sv: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake använder inga cookies för att du ska kunna spela. Vi sätter en säkerhetscookie för sajtens administratörer. Vi använder också Google Analytics (Google Ireland Limited och Google LLC), som sätter cookies med namnen _ga och _ga_ följt av en kod. De gäller i upp till 2 år och hjälper oss att se vilka sidor och spel folk använder, med anonymiserad IP-adress. Där lagen kräver ditt samtycke (EU/EES, Storbritannien, Schweiz, Turkiet och Brasilien) frågar vi en gång med en liten ruta, och inget från Google laddas om du inte godkänner. ”Neka” fungerar lika bra som ”Godkänn”. På andra håll, bland annat i USA, körs Google Analytics om du inte väljer bort det. Överallt kan du ändra ditt val när som helst med ”Cookieinställningar” i sidfoten (om du nekar raderas cookiesen), och vi respekterar signalen Global Privacy Control från din webbläsare. Om vi i framtiden lägger till reklam frågar vi efter ditt samtycke där lagen kräver det och uppdaterar den här policyn först. Vår egen besöksräknare sätter också en cookie, gl_v (en slumpmässig kod för att räkna återkommande besökare, 13 månader), med samma regler för samtycke.",
+          "GameLake använder inga cookies för att du ska kunna spela. Vi sätter en säkerhetscookie för sajtens administratörer. Vi använder också Google Analytics (Google Ireland Limited och Google LLC), som sätter cookies med namnen _ga och _ga_ följt av en kod. De gäller i upp till 2 år och hjälper oss att se vilka sidor och spel folk använder, med anonymiserad IP-adress. Där lagen kräver ditt samtycke (EU/EES, Storbritannien, Schweiz, Turkiet och Brasilien) frågar vi en gång med en liten ruta, och inget från Google laddas om du inte godkänner. ”Neka” fungerar lika bra som ”Godkänn”. På andra håll, bland annat i USA, körs Google Analytics om du inte väljer bort det. Överallt kan du ändra ditt val när som helst med ”Cookieinställningar” i sidfoten (om du nekar raderas cookiesen), och vi respekterar signalen Global Privacy Control från din webbläsare. I EU/EES, Storbritannien och Schweiz kan den här rutan vara Googles samtyckesmeddelande, som också frågar om annonserna i våra guider (se \"Annonser i guider\"). Vår egen besöksräknare sätter också en cookie, gl_v (en slumpmässig kod för att räkna återkommande besökare, 13 månader), med samma regler för samtycke.",
+        ],
+      },
+      {
+        heading: "Annonser i guider",
+        body: [
+          "Våra strategiguider kan visa annonser från Google AdSense (Google Ireland Limited och Google LLC). Spel, spelsidor och startsidan visar aldrig reklam. I guiderna kan Google och dess annonspartner använda kakor och liknande tekniker för att visa annonser, begränsa hur ofta du ser dem, mäta dem och förhindra bedrägerier, och om du tillåter det välja annonser efter dina intressen. Google är självständigt personuppgiftsansvarigt för detta; hur Google använder uppgifter kan du läsa på [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites).",
+          "I EU/EES, Storbritannien och Schweiz ber vi om ditt samtycke med Googles meddelande, som listar ändamålen och annonspartnerna; du kan godkänna, avvisa eller välja, och ändra dig när som helst via \"Cookie-inställningar\" längst ner på sidan. Om du avvisar kan guiderna fortfarande visa enkla annonser som inte använder kakor för att skapa en profil av dig. I USA kan du stänga av anpassade annonser via integritetslänken som Google visar i guiderna, eller när som helst på [myadcenter.google.com](https://myadcenter.google.com).",
         ],
       },
       {
         heading: "Vilka andra som behandlar uppgifter",
         body: [
           "Sajten hostas av Cloudflare, som levererar sidorna och lagrar databasen. Precis som alla webbhotell behandlar Cloudflare din IP-adress för att leverera sajten och skydda den mot attacker. Om du godkänner analyscookies får även Google (Google Analytics) dina sidvisningar och en anonymiserad IP-adress, och fungerar som vårt personuppgiftsbiträde. Uppgifter kan föras över till länder utanför ditt eget enligt Googles standardskydd. I övrigt delar vi inte dina uppgifter med någon annan.",
+          "I guiderna får Google (AdSense) och annonspartnerna i Googles samtyckesmeddelande uppgifter som din IP-adress och information om din enhet för att visa och mäta annonser, enligt \"Annonser i guider\".",
         ],
       },
       {

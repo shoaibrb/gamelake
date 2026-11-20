@@ -475,32 +475,6 @@ button.tr:hover {
 }
 
 /* ads form */
-.master,
-.slotOn {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  cursor: pointer;
-}
-.master input,
-.slotOn input {
-  width: 22px;
-  height: 22px;
-  margin-top: 2px;
-  accent-color: var(--splash);
-  flex: none;
-}
-.master span,
-.slotOn span {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.master small,
-.slotOn small {
-  color: var(--ink-muted);
-  font-size: 13px;
-}
 .field {
   display: flex;
   flex-direction: column;
@@ -2141,4 +2115,84 @@ button.tr:hover {
   border-radius: 12px;
   background: #0d1420;
   zoom: 0.8;
+}
+
+/* Ads: the three switches, Languages and Guides without ads */
+.adSwitches {
+  display: grid;
+  gap: 16px;
+}
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lang {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #3a4d68;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink-muted);
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+}
+.lang[aria-pressed="true"] {
+  border-color: var(--splash);
+  background: rgba(200, 245, 59, 0.12);
+  color: #eef3fa;
+}
+.lang:focus-visible {
+  outline: 2px solid var(--splash);
+  outline-offset: 2px;
+}
+.addRow {
+  display: flex;
+  gap: 8px;
+}
+.addRow input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #26364d;
+  border-radius: 12px;
+  background: #0a0f19;
+  color: #eef3fa;
+  font: 400 15px var(--font-sans);
+}
+.excluded {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.excluded li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.excluded a {
+  flex: 1;
+  color: #eef3fa;
+}
+.excluded button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 18px;
+  cursor: pointer;
+}
+.excluded button:hover {
+  color: #ff9a6e;
 }

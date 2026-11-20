@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
-import { CONSENT_EVENT, getConsent, isIgnored, loadAnalytics, mustAsk, openConsent, setConsent } from "@/lib/consent";
+import { CONSENT_EVENT, getConsent, isIgnored, loadAnalytics, openConsent, region, setConsent, startGoogleCmp } from "@/lib/consent";
+import { loadSiteConfig } from "@/lib/siteConfig";
 import s from "./consent.module.css";
 
 const TEXT: Record<Locale, { title: string; body: string; accept: string; decline: string; more: string; settings: string }> = {
@@ -118,6 +119,8 @@ export function CookieSettingsLink({ locale }: { locale: Locale }) {
 /**
  * Asks once whether Google Analytics may be used. Accept and Decline look the same;
  * nothing from Google is loaded before "Accept". Not shown to the owner's own browser.
+ * In the EU/EEA, UK and Switzerland Google's own banner (AdSense › Privacy & messaging) takes over when Admin › Ads
+ * switches it on, since the ads on guides need its consent; this one stays for Türkiye and Brazil.
  */
 export function ConsentBanner({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
@@ -126,14 +129,20 @@ export function ConsentBanner({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (isIgnored()) return;
     let alive = true;
-    // asked once per browser: after any choice this never shows again (except via the footer link)
-    if (getConsent() === null) {
-      mustAsk().then((ask) => {
-        if (!alive) return;
-        if (ask) setOpen(true);
+    // EU/EEA, UK, Switzerland: Google's banner instead of this one once Admin › Ads switches it on (src/lib/adSettings.ts)
+    Promise.all([region(), loadSiteConfig()]).then(([r, cfg]) => {
+      if (!alive) return;
+      if (r.gdpr && cfg.cmp) {
+        startGoogleCmp(cfg.cmp.client);
+        loadAnalytics();
+        return;
+      }
+      // asked once per browser: after any choice this never shows again (except via the footer link)
+      if (getConsent() === null) {
+        if (r.ask) setOpen(true);
         else loadAnalytics(true);
-      });
-    } else loadAnalytics();
+      } else loadAnalytics();
+    });
     const reopen = () => setOpen(true);
     window.addEventListener(CONSENT_EVENT, reopen);
     return () => {

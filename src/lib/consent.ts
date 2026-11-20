@@ -63,26 +63,35 @@ export function setConsent(value: "yes" | "no") {
   else clearGoogleCookies();
 }
 
+type Region = { ask: boolean; gdpr: boolean };
+
 /**
- * Does this visitor need to be asked? Only where the law requires an opt-in (EU/EEA, UK, Switzerland, Türkiye,
- * Brazil). Elsewhere, including the US, analytics runs unless they opt out (footer "Cookie settings") or send the
- * Global Privacy Control signal. If the country can't be worked out we ask, to be safe. Cached for a day.
+ * Where is this visitor? `ask`: the law requires an opt-in before analytics (EU/EEA, UK, Switzerland, Türkiye, Brazil);
+ * elsewhere, including the US, analytics runs unless they opt out (footer "Cookie settings") or send the Global Privacy
+ * Control signal. `gdpr`: EU/EEA, UK, Switzerland, where Google's consent banner takes over once Admin › Ads switches it on.
+ * If the country can't be worked out we ask, to be safe. Cached for a day.
  */
-export async function mustAsk(): Promise<boolean> {
+export async function region(): Promise<Region> {
   try {
-    const c = JSON.parse(read(REGION_KEY) || "null") as { ask: boolean; at: number } | null;
-    if (c && Date.now() - c.at < 864e5) return c.ask;
+    const c = JSON.parse(read(REGION_KEY) || "null") as (Region & { at: number }) | null;
+    if (c && typeof c.gdpr === "boolean" && Date.now() - c.at < 864e5) return { ask: c.ask, gdpr: c.gdpr };
   } catch {
     /* fetch below */
   }
   try {
     const r = await fetch("/api/region", { cache: "no-store" });
-    const ask = !!(await r.json()).ask;
-    write(REGION_KEY, JSON.stringify({ ask, at: Date.now() }));
-    return ask;
+    const j = (await r.json()) as Partial<Region>;
+    const out = { ask: !!j.ask, gdpr: !!j.gdpr };
+    write(REGION_KEY, JSON.stringify({ ...out, at: Date.now() }));
+    return out;
   } catch {
-    return true;
+    return { ask: true, gdpr: false };
   }
+}
+
+/** Does this visitor need to be asked before analytics? */
+export async function mustAsk(): Promise<boolean> {
+  return (await region()).ask;
 }
 
 export function globalPrivacyControl(): boolean {
@@ -131,7 +140,62 @@ function clearGoogleCookies() {
   }
 }
 
-/** Opens the banner again (footer link "Cookie settings"). */
+/* ---- Google's consent banner (AdSense › Privacy & messaging) in the EU/EEA, UK and Switzerland ---- */
+
+type TcData = { eventStatus?: string; gdprApplies?: boolean; purpose?: { consents?: Record<string, boolean> } };
+type TcfApi = (cmd: string, version: number, cb: (d: TcData, ok: boolean) => void) => void;
+type GoogleFc = { callbackQueue?: (() => void)[]; showRevocationMessage?: () => void };
+
+let cmpOn = false;
+
+/**
+ * Loads Google's consent message (its consent-only tag, so it also asks on pages without ads) and follows the choice:
+ * our analytics (Google Analytics and the visit counter's cookie, src/lib/visit.ts) run when the visitor allows storing
+ * information on the device (IAB purpose 1) and measuring content (purpose 8). The ads read the same choice themselves.
+ */
+export function startGoogleCmp(client: string) {
+  if (cmpOn || typeof window === "undefined") return;
+  cmpOn = true;
+  const el = document.createElement("script");
+  el.async = true;
+  el.src = `https://fundingchoicesmessages.google.com/i/${encodeURIComponent(client.replace(/^ca-/, ""))}?ers=1`;
+  document.head.appendChild(el);
+  // Google's tag looks for this empty frame to know the page carries its message tag (their standard snippet)
+  const mark = () => {
+    if (document.querySelector('iframe[name="googlefcPresent"]')) return;
+    if (!document.body) return void setTimeout(mark, 0);
+    const f = document.createElement("iframe");
+    f.name = "googlefcPresent";
+    f.title = "";
+    f.setAttribute("aria-hidden", "true");
+    f.style.cssText = "display:none;width:0;height:0;border:none";
+    document.body.appendChild(f);
+  };
+  mark();
+  let tries = 0;
+  const hook = () => {
+    const api = (window as unknown as { __tcfapi?: TcfApi }).__tcfapi;
+    if (!api) {
+      if (++tries < 60) setTimeout(hook, 500);
+      return;
+    }
+    api("addEventListener", 2, (d, ok) => {
+      if (!ok || (d.eventStatus !== "tcloaded" && d.eventStatus !== "useractioncomplete")) return;
+      const p = d.purpose?.consents ?? {};
+      const v = d.gdprApplies === false || (p["1"] && p["8"]) ? "yes" : "no";
+      if (getConsent() !== v) setConsent(v);
+    });
+  };
+  hook();
+}
+
+/** Opens the choice again (footer link "Cookie settings"): Google's banner where it runs, else ours. */
 export function openConsent() {
+  if (cmpOn) {
+    const w = window as unknown as { googlefc?: GoogleFc };
+    w.googlefc = w.googlefc || {};
+    (w.googlefc.callbackQueue = w.googlefc.callbackQueue || []).push(() => w.googlefc?.showRevocationMessage?.());
+    return;
+  }
   window.dispatchEvent(new Event(CONSENT_EVENT));
 }

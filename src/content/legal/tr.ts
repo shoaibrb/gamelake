@@ -45,12 +45,12 @@ const tr: LegalSet = {
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake cihazınızda ve sunucularında neleri, neden ve ne kadar süre saklar; seçimleriniz, haklarınız ve bunları nasıl silebileceğiniz.",
-    updated: "2026-11-18",
+    updated: "2026-11-20",
     sections: [
       {
         heading: "Kısaca",
         body: [
-          "GameLake mümkün olduğunca az veri toplar. Oynamak için bize adınızı veya e-posta adresinizi vermeniz gerekmez. Verilerinizi satmayız, reklam veya izleme çerezleri kullanmayız ve hesabınızı ve skorlarınızı istediğiniz zaman silebilirsiniz.",
+          "GameLake mümkün olduğunca az veri toplar. Oynamak için bize adınızı veya e-posta adresinizi vermeniz gerekmez. Verilerinizi satmayız ve hesabınızı ve skorlarınızı istediğiniz zaman silebilirsiniz. Oyunlarda asla reklam gösterilmez; rehber sayfalarımızda Google reklamları gösterilebilir ve bu reklamlar, yasanın gerektirdiği yerlerde çerezleri yalnızca onayınızla kullanır.",
         ],
       },
       {
@@ -108,13 +108,21 @@ const tr: LegalSet = {
       {
         heading: "Çerezler",
         body: [
-          "GameLake oynamak için çerez kullanmaz. Site yöneticileri için tek bir güvenlik çerezi yerleştiririz. Ayrıca Google Analytics'i (Google Ireland Limited ve Google LLC) kullanırız; bu hizmet _ga ve _ga_ ile başlayıp bir kodla devam eden çerezleri yerleştirir. En fazla 2 yıl kalırlar ve IP adresiniz anonimleştirilerek hangi sayfaların ve oyunların kullanıldığını görmemize yardımcı olurlar. Yasanın onayınızı gerektirdiği yerlerde (AB/AEA, Birleşik Krallık, İsviçre, Türkiye ve Brezilya) küçük bir bildirimle yalnızca bir kez sorarız ve kabul etmezseniz Google'dan hiçbir şey yüklenmez; \"Reddet\", \"Kabul et\" kadar geçerlidir. Diğer yerlerde, Amerika Birleşik Devletleri dahil, siz reddetmedikçe Google Analytics çalışır. Her yerde seçiminizi alt bilgideki \"Çerez ayarları\" ile istediğiniz zaman değiştirebilirsiniz (reddetmek çerezleri siler) ve tarayıcınızın Global Privacy Control sinyaline uyarız. Gelecekte reklam eklersek, yasanın gerektirdiği durumlarda onayınızı isteyecek ve önce bu politikayı güncelleyeceğiz. Kendi ziyaret sayacımız da aynı onay kurallarıyla bir çerez kullanır: gl_v (geri dönen ziyaretçileri saymak için rastgele bir kod, 13 ay).",
+          "GameLake oynamak için çerez kullanmaz. Site yöneticileri için tek bir güvenlik çerezi yerleştiririz. Ayrıca Google Analytics'i (Google Ireland Limited ve Google LLC) kullanırız; bu hizmet _ga ve _ga_ ile başlayıp bir kodla devam eden çerezleri yerleştirir. En fazla 2 yıl kalırlar ve IP adresiniz anonimleştirilerek hangi sayfaların ve oyunların kullanıldığını görmemize yardımcı olurlar. Yasanın onayınızı gerektirdiği yerlerde (AB/AEA, Birleşik Krallık, İsviçre, Türkiye ve Brezilya) küçük bir bildirimle yalnızca bir kez sorarız ve kabul etmezseniz Google'dan hiçbir şey yüklenmez; \"Reddet\", \"Kabul et\" kadar geçerlidir. Diğer yerlerde, Amerika Birleşik Devletleri dahil, siz reddetmedikçe Google Analytics çalışır. Her yerde seçiminizi alt bilgideki \"Çerez ayarları\" ile istediğiniz zaman değiştirebilirsiniz (reddetmek çerezleri siler) ve tarayıcınızın Global Privacy Control sinyaline uyarız. AB/AEA, Birleşik Krallık ve İsviçre'de bu bildirim, rehber sayfalarımızdaki reklamlar için de onay isteyen Google onay mesajı olabilir (bkz. \"Rehber sayfalarındaki reklamlar\"). Kendi ziyaret sayacımız da aynı onay kurallarıyla bir çerez kullanır: gl_v (geri dönen ziyaretçileri saymak için rastgele bir kod, 13 ay).",
+        ],
+      },
+      {
+        heading: "Rehber sayfalarındaki reklamlar",
+        body: [
+          "Strateji rehberlerimizde Google AdSense (Google Ireland Limited ve Google LLC) reklamları gösterilebilir. Oyunlarda, oyun sayfalarında ve ana sayfada asla reklam gösterilmez. Rehber sayfalarında Google ve reklam ortakları; reklam göstermek, bir reklamı kaç kez gördüğünüzü sınırlamak, reklamları ölçmek, dolandırıcılığı önlemek ve izin verirseniz ilgi alanlarınıza göre reklam seçmek için çerezler ve benzer teknolojiler kullanabilir. Google bu işlemde bağımsız veri sorumlusu olarak hareket eder; Google'ın verileri nasıl kullandığını [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites) adresinde görebilirsiniz.",
+          "AB/AEA, Birleşik Krallık ve İsviçre'de onayınızı, amaçları ve reklam ortaklarını listeleyen Google mesajıyla isteriz; kabul edebilir, reddedebilir veya seçim yapabilir, fikrinizi istediğiniz zaman sayfanın altındaki \"Çerez ayarları\" bağlantısından değiştirebilirsiniz. Reddederseniz rehberlerde, sizi profillemek için çerez kullanmayan temel reklamlar gösterilmeye devam edebilir. Amerika Birleşik Devletleri'nde kişiselleştirilmiş reklamları, Google'ın rehber sayfalarında gösterdiği gizlilik bağlantısıyla veya istediğiniz zaman [myadcenter.google.com](https://myadcenter.google.com) adresinden kapatabilirsiniz.",
         ],
       },
       {
         heading: "Verileri başka kimler işler",
         body: [
           "Site, sayfaları sunan ve veritabanını saklayan Cloudflare tarafından barındırılmaktadır. Her web barındırma hizmeti gibi Cloudflare da siteyi sunmak ve saldırılara karşı korumak için IP adresinizi işler. Analiz çerezlerini kabul ederseniz Google (Google Analytics) de sayfa görüntülemelerinizi ve anonimleştirilmiş bir IP adresini alır ve veri işleyicimiz olarak hareket eder; veriler Google'ın standart güvenceleriyle ülkeniz dışına aktarılabilir. Bunun dışında verilerinizi başka hiç kimseyle paylaşmayız.",
+          "Rehber sayfalarında Google (AdSense) ve Google onay mesajında listelenen reklam ortakları, \"Rehber sayfalarındaki reklamlar\" bölümünde açıklandığı gibi reklam göstermek ve ölçmek için IP adresiniz ve cihaz bilgileri gibi verileri alır.",
         ],
       },
       {

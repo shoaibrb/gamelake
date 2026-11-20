@@ -714,6 +714,10 @@ rails `rail_walnut_*` (dark_wood), `rail_ebony_*` (lacquered_cherry_wood), `rail
 `/home/claude/tools/pool/model/prep.py`, which drops everything above −0.035). The engine's cushion ends, jaws and pockets were
 measured off that model (`buildTable`; a ball whose centre is over a hole drops): bar-table pockets, a little more generous than WPA.
 Check with `/home/claude/tools/pool/fuzz/fuzz.ts` (no ball off the table) after any change.
+Online mode (20 Nov 2026 fix, branch `fix-pool-online`): the game's own mode (`g.current.mode`) must follow the page's `mode`. The Online tile
+shows the online card at once, and joining from it (Quick match, a code, an invite) used to skip `goOnline()`, so the game kept its offline
+match vs Hops (both players saw "Hops · Medium", Hops played the other seat locally and no shot reached the table). An effect on `online`
+and a check in the table-view effect now call `goOnline()`; any new way into online play gets it for free.
 SEO (18 Nov 2026, Ahrefs via Chrome, Iftikhar profile; full list in the project doc gamelake-pool-seo; Shoaib: only terms of 1K+ are worth
 a guide): guides how-to-play-pool (8-ball rules; translated as de billard-regeln, tr bilardo-nasil-oynanir, pt como-jogar-sinuca,
 es reglas-bola-8, fr regles-billard-americain, pl bilard-zasady) and how-to-rack-pool-balls (en only, 6K). Search titles/descriptions per locale in `gameSeo.pool` (src/lib/gameTitles.ts: en "Pool Game: Play 8-Ball Pool Online Free", each locale on its head term). Name stays "Pool" (Shoaib, 18 Nov). ja guide billiards-rules (ビリヤード ルール
@@ -883,6 +887,27 @@ Off = `functions/advertise/_middleware.ts` serves the 404 page and `/api/adverti
 (`advertiseStats`), hidden entirely below `FLOOR` (1,000 players), big ones rounded DOWN (`floorTo2`); cached an hour. The contact form
 only builds a mailto to hello@gamelake.com, so nothing typed is stored. Not in the sitemap.
 
+## Ads on guide pages and Google's consent banner (20 Nov 2026)
+Shoaib: ads ONLY on guide pages (en /guides/ and every translated guide path); never on the home page, game pages, inside games, in
+embeds or the app; no rewarded/full-screen (H5 Games) ads for now. Approved canvas "GameLake guide ads and consent banner"
+(https://claude.ai/artifact/JtTvDDcDSVPvc8KAWzynvu); project doc gamelake-guide-ads (slot IDs). `public/ads.txt` holds the AdSense line.
+Settings: `src/lib/adSettings.ts` (no imports, the API uses it too): D1 `settings` key `ads` (`v: 2`; older home/game slot settings read as
+the defaults, switched off), `cleanAds` validates, `publicAds` → `/api/config` `ads` (null while off) + `cmp`. Admin › Partners › Ads
+(`AdsPanel` in AdminPortal.tsx, perm `ads`): master switch (off until AdSense approves the site), Test mode (`data-adtest="on"`), Google's
+consent banner, publisher ID, the four units with on/off + ID, languages off (`offLocales`), guides without ads (`exclude`, page paths via
+`adPath`). Site: `src/components/GuideAd.tsx` loads adsbygoogle.js only when a unit is about to show; `ArticleView` places `g1` after the
+2nd section (guides with 3+ sections), `g2` after the 5th (6+ sections), `g3` after the FAQ, and `GuideRail` (300×600) in the right
+margin of `.body` (TOC to FAQ) at ≥1440 px only, so the article never moves. Every unit is labelled `advertisement` (guideStrings,
+11 locales) and keeps a section between it and the Play buttons. Keep it that way: no ads above the first Play button, none next to the
+play card, no sticky/anchor or full-screen ads on phones.
+Consent: `/api/region` returns `gdpr` (EU/EEA, UK, Switzerland) besides `ask`. With Admin › Ads › Google's consent banner on, gdpr
+visitors get Google's message (consent-only Funding Choices tag + `googlefcPresent` frame, `startGoogleCmp` in consent.ts) instead of
+`ConsentBanner`; our analytics follow its TCF answer (purposes 1 and 8 → `setConsent("yes")`, else "no"), and footer "Cookie settings"
+reopens Google's message (`googlefc.showRevocationMessage`). Türkiye and Brazil keep our banner. Leave the switch off until Shoaib has
+published the European regulations message in AdSense › Privacy & messaging. Privacy page section "Ads on guide pages" (11 languages,
+text in `/home/claude/tools/ads/privacy_text.py`). CSP report-only lists Google's ad and consent hosts. Test:
+`/home/claude/tests/ads/play.py` (serve `out/` on 8790; uses host gamelake.test because local hosts never show the banner).
+
 ## Admin › Inbox: hello@gamelake.com (18 Nov 2026)
 Built to Shoaib's approved canvas "GameLake admin Inbox mockup" (https://claude.ai/artifact/796VsXf4M6qvuW2kB1sv9j). Mail lives
 only here (Shoaib: no Gmail copy). In: Cloudflare Email Routing rule hello@gamelake.com → Send to a Worker → `gamelake-tables`,
@@ -992,7 +1017,8 @@ D1 `settings` `games_off` (game ids → `GameOff` shows "Back soon" + three game
 Registering sets the visible name to the username (`register` in functions/api; it used to keep the random guest name).
 Admin › Health (perm `health`): each error gets a severity and a Check / Ignore advice from `assess()` in Health.tsx (rules of thumb:
 browser extensions, dropped connections, analytics blocked by ad blockers, ResizeObserver notices = ignore; content-policy reports = low,
-check; errors on several devices or 20+ times = high). Statuses open / ignored / fixed: a fixed error that comes back reopens, an
+check, except Google Fonts ones (`GOOGLE_FONTS`: we never load them, so an extension did) = ignore; React's removeChild/insertBefore
+NotFoundError (`DOM_MOVED`: page translation or an extension rewrote the text) = ignore once, check at 5+ or several devices; errors on several devices or 20+ times = high). Statuses open / ignored / fixed: a fixed error that comes back reopens, an
 ignored one stays ignored. The content policy is report-only (`Content-Security-Policy-Report-Only` in `public/_headers`); its reports
 arrive here as "CSP would block …": add what's ours to the policy, change code that loads anything else. Fonts and files are
 self-hosted (release-check fails on Google Fonts and CDNs; Escape Room's Cormorant Garamond is `public/fonts/escaperoom.css`).

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import type { PublicAds } from "./adSettings";
 import type { BundleId, PublicGameSponsor, PublicReward, PublicSponsors } from "./sponsorTypes";
 
 /** Sponsor settings from /api/config (cached a minute at the edge); see server/sponsors.ts. */
@@ -12,22 +13,25 @@ export type { BundleId, PublicReward };
 export type SponsorJigsawPic = { id: string; title: string; url: string; src: string; dates?: string[]; s?: string };
 /** Detailed logging (admin Health): `game` is a game id or "*" for every page; `until` unix seconds. */
 export type DebugLog = { game: string; until: number };
-/** `adv`: the Advertise page is switched on (Admin › Sponsors), so the footer links to it. */
-type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null; adv: boolean };
+/** `adv`: the Advertise page is switched on (Admin › Sponsors), so the footer links to it. `ads` / `cmp`: guide ads and Google's
+ * consent banner (Admin › Ads, src/lib/adSettings.ts), null while off. */
+type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null; adv: boolean; ads: PublicAds["ads"]; cmp: PublicAds["cmp"] };
 
-const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], debug: null, adv: false };
+const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], debug: null, adv: false, ads: null, cmp: null };
 let pending: Promise<SiteConfig> | null = null;
 function load(): Promise<SiteConfig> {
   if (!pending)
     pending = fetch("/api/config")
       .then((r) => (r.ok ? r.json() : {}))
-      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null; adv?: boolean }) => ({
+      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null; adv?: boolean } & Partial<PublicAds>) => ({
         games: j.sponsors?.games ?? {},
         bundles: j.sponsors?.bundles ?? {},
         jigsaw: j.sponsors?.jigsaw ?? [],
         off: Array.isArray(j.off) ? j.off : [],
         debug: j.debug ?? null,
         adv: j.adv === true,
+        ads: j.ads ?? null,
+        cmp: j.cmp ?? null,
       }))
       .catch(() => EMPTY);
   return pending;
@@ -44,6 +48,11 @@ function useConfig(on: boolean): SiteConfig | null {
     };
   }, [on]);
   return c;
+}
+
+/** Guide ads settings (null while off or until loaded). */
+export function useGuideAdSettings(on = true): PublicAds["ads"] {
+  return useConfig(on)?.ads ?? null;
 }
 
 /** Is the Advertise page switched on? false until the settings are loaded. */
