@@ -45,7 +45,7 @@ const nl: LegalSet = {
   privacy: {
     title: "Privacybeleid",
     description: "Wat GameLake opslaat op je apparaat en onze servers, waarom, hoe lang we het bewaren, je keuzes en rechten, en hoe je alles verwijdert.",
-    updated: "2026-11-20",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "De korte versie",
@@ -81,8 +81,9 @@ const nl: LegalSet = {
         heading: "Chatten aan privétafels",
         body: [
           "Aan tafels die je opent met de link van een vriend kunnen spelers met een account die 3 online spellen hebben uitgespeeld berichten typen; aan snel-spelen-tafels zijn er alleen vaste emotes. De chat is voor 13 jaar en ouder.",
-          "Elk getypt bericht bewaren we met je speler-ID, gebruikersnaam, de tafelcode, het spel en het tijdstip, ook berichten die ons automatische filter tegenhield (die ziet niemand). We bewaren ze 30 dagen om meldingen te kunnen bekijken en spelers te beschermen, en verwijderen ze daarna.",
+          "Elk getypt bericht bewaren we met je speler-ID, gebruikersnaam, de tafelcode, het spel en het tijdstip, ook berichten die ons automatische filter tegenhield (die ziet niemand). We bewaren ze 30 dagen om meldingen te kunnen bekijken en spelers te beschermen, en verwijderen ze daarna. Wordt een speler gemeld, gewaarschuwd, gedempt of geblokkeerd, dan bewaren we zijn berichten bij die zaak tot 1 jaar.",
           "Als iemand een speler meldt, bewaart de melding een kopie van de laatste berichten aan de tafel. Meldingen, dempingen en blokkades, en een bezwaar dat je stuurt, bewaren we 1 jaar als verslag van hoe we ze hebben afgehandeld; als de wet dat eist, kunnen ze met de autoriteiten worden gedeeld. Iemands berichten verbergen verandert alleen je eigen scherm en wordt niet bewaard.",
+          "Zodat geblokkeerde spelers niet gewoon een nieuw account kunnen maken, bewaren we ook een gecodeerde vingerafdruk van het netwerk waarvandaan je typt: een onomkeerbare hash met een sleutel van je IP-adres (het adres zelf bewaren we nooit). Die wordt na 30 dagen verwijderd. Wordt een account geblokkeerd, dan bewaren we de vingerafdrukken van zijn netwerken zolang de blokkade duurt, hooguit 30 dagen, en een nieuw account dat na de blokkade is gemaakt en vanaf een daarvan typt, wordt vastgehouden tot wij ernaar hebben gekeken. Accounts van vóór de blokkade merken er nooit iets van.",
           "Het filter en de automatische dempingen draaien op onze servers; een mens uit ons team bekijkt meldingen en bezwaren. Je kunt één keer vanuit de chat bezwaar maken tegen een demping of blokkade.",
         ],
       },
@@ -153,7 +154,7 @@ const nl: LegalSet = {
   terms: {
     title: "Gebruiksvoorwaarden",
     description: "De simpele regels voor het gebruik van GameLake: accounts en bijnamen, eerlijk spelen, onze content, onze spellen insluiten, ingezonden spellen en wijzigingen.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "GameLake gebruiken",
@@ -177,7 +178,7 @@ const nl: LegalSet = {
         heading: "Chat",
         body: [
           "Wees aardig. Geen beledigingen, haat, seksuele praat, bedreigingen, spam of reclame, en vraag of deel nooit persoonlijke gegevens (echte namen, adressen, telefoonnummers, social media of andere apps). Probeer het filter niet te omzeilen.",
-          "Berichten die deze regels breken worden automatisch tegengehouden, en wie ze herhaalt wordt gedempt: 2 binnen 10 minuten voor een uur, een derde op dezelfde dag voor 24 uur. Meldingen van 2 mensen dempen je tot wij ernaar hebben gekeken. We kunnen iedereen waarschuwen, dempen, uit de chat weren of het account sluiten; 3 bevestigde waarschuwingen of dempingen in een jaar betekenen een chatblokkade van 7 dagen. Je kunt één keer vanuit de chat bezwaar maken.",
+          "Berichten die deze regels breken worden automatisch tegengehouden, en wie ze herhaalt wordt gedempt: 2 binnen 10 minuten voor een uur, een derde op dezelfde dag voor 24 uur. Meldingen van 2 mensen dempen je tot wij ernaar hebben gekeken. We kunnen iedereen waarschuwen, dempen, uit de chat weren of het account sluiten; 3 bevestigde waarschuwingen of dempingen in een jaar betekenen een chatblokkade van 7 dagen. Je kunt één keer vanuit de chat bezwaar maken. Een nieuw account maken om een blokkade te omzeilen mag niet: nieuwe accounts die chatten vanaf het netwerk van een geblokkeerde speler worden vastgehouden tot wij ernaar hebben gekeken.",
         ],
       },
       {

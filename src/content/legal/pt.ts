@@ -45,7 +45,7 @@ const pt: LegalSet = {
   privacy: {
     title: "Política de Privacidade",
     description: "O que o GameLake armazena no seu dispositivo e nos servidores, por quê, por quanto tempo, suas opções e direitos, e como apagar.",
-    updated: "2026-11-20",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Resumindo",
@@ -81,8 +81,9 @@ const pt: LegalSet = {
         heading: "Chat em mesas privadas",
         body: [
           "Nas mesas abertas pelo link de um amigo, jogadores com conta que já terminaram 3 partidas online podem escrever mensagens; as mesas de partida rápida só têm emotes prontos. O chat é para maiores de 13 anos.",
-          "Guardamos cada mensagem escrita com seu ID de jogador, nome de usuário, código da mesa, jogo e horário, incluindo as mensagens que nosso filtro automático bloqueou (nunca mostradas a ninguém). Elas ficam guardadas por 30 dias para analisarmos denúncias e proteger os jogadores, e depois são apagadas.",
+          "Guardamos cada mensagem escrita com seu ID de jogador, nome de usuário, código da mesa, jogo e horário, incluindo as mensagens que nosso filtro automático bloqueou (nunca mostradas a ninguém). Elas ficam guardadas por 30 dias para analisarmos denúncias e proteger os jogadores, e depois são apagadas. Se um jogador for denunciado, advertido, silenciado ou bloqueado, as mensagens dele ficam guardadas com esse caso por até 1 ano.",
           "Se alguém denunciar um jogador, a denúncia guarda uma cópia das mensagens recentes da mesa. Denúncias, silenciamentos e banimentos, e qualquer recurso que você enviar, ficam guardados por 1 ano como registro de como os tratamos, e podem ser compartilhados com as autoridades se a lei exigir. Ocultar as mensagens de alguém muda só a sua tela e não é guardado.",
+          "Para que jogadores bloqueados não possam simplesmente criar outra conta, também guardamos uma impressão codificada da rede de onde você escreve: um hash de mão única, com chave, do seu endereço IP (o endereço em si nunca é guardado). Ela é apagada após 30 dias. Se uma conta for bloqueada, as impressões das redes dela ficam guardadas enquanto o bloqueio durar, no máximo 30 dias, e uma conta nova criada depois do bloqueio que escreva de uma delas fica retida até analisarmos. Contas criadas antes do bloqueio nunca são afetadas.",
           "O filtro e os silenciamentos automáticos rodam nos nossos servidores; uma pessoa da nossa equipe analisa denúncias e recursos. Você pode recorrer de um silenciamento ou banimento uma vez pelo chat.",
         ],
       },
@@ -153,7 +154,7 @@ const pt: LegalSet = {
   terms: {
     title: "Termos de Uso",
     description: "As regras simples para usar o GameLake: contas e apelidos, jogo limpo, nosso conteúdo, incorporar nossos jogos, envio de jogos e mudanças.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Usando o GameLake",
@@ -177,7 +178,7 @@ const pt: LegalSet = {
         heading: "Chat",
         body: [
           "Seja gentil. Nada de insultos, ódio, conversa sexual, ameaças, spam ou anúncios, e nunca peça nem compartilhe dados pessoais (nomes reais, endereços, telefones, redes sociais ou outros apps). Não tente burlar o filtro.",
-          "Mensagens que quebram essas regras são bloqueadas automaticamente, e repeti-las silencia você: 2 em 10 minutos, uma hora; uma terceira no mesmo dia, 24 horas. Denúncias de 2 pessoas silenciam você até analisarmos. Podemos advertir, silenciar ou banir qualquer pessoa do chat, ou encerrar a conta; 3 advertências ou silenciamentos confirmados em um ano dão um banimento de 7 dias do chat. Você pode recorrer uma vez pelo chat.",
+          "Mensagens que quebram essas regras são bloqueadas automaticamente, e repeti-las silencia você: 2 em 10 minutos, uma hora; uma terceira no mesmo dia, 24 horas. Denúncias de 2 pessoas silenciam você até analisarmos. Podemos advertir, silenciar ou banir qualquer pessoa do chat, ou encerrar a conta; 3 advertências ou silenciamentos confirmados em um ano dão um banimento de 7 dias do chat. Você pode recorrer uma vez pelo chat. Não é permitido criar uma conta nova para driblar um bloqueio: contas novas que conversam pela rede de um jogador bloqueado ficam retidas até analisarmos.",
         ],
       },
       {

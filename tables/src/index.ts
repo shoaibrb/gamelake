@@ -33,7 +33,7 @@ import {
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
 import { indexNow } from "../../server/indexnow";
-import { addAction, AUTO_FILTER, AUTO_REPORTS, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, REPORT_REASONS } from "../../server/chat";
+import { addAction, AUTO_FILTER, AUTO_NETWORK, AUTO_REPORTS, bannedNetwork, CHAT_MIN_GAMES, cleanChat, ensureChat, FOREVER_S, muteOf, noteNetwork, REPORT_REASONS } from "../../server/chat";
 import { checkChat } from "../../server/chatFilter";
 import { sendDueReminders } from "../../server/push";
 import { cleanMail, receiveMail, sendWithBinding, type OutMail } from "../../server/mail";
@@ -74,6 +74,8 @@ type Player = {
   loc?: Locale;
   /** May this person type here (private tables), worked out when they sit down and on every message. */
   chat?: ChatGate;
+  /** Keyed hash of the network they joined from (accounts only, from functions/rt), for the ban-evasion check. */
+  ih?: string;
 };
 
 /** Chat lines a table keeps (sent to whoever sits down, and copied into a report). */
@@ -376,6 +378,8 @@ export class Table extends DurableObject<Env> {
       p.acct = req.headers.get("x-acct") === "1";
       const loc = req.headers.get("x-loc");
       if (loc) p.loc = loc as Locale;
+      const ih = req.headers.get("x-ih");
+      p.ih = ih && /^[A-Za-z0-9_-]{24}$/.test(ih) ? ih : undefined;
       if (s.invite) await this.gate(p).catch(() => undefined);
     }
     // one live connection per player: a new tab replaces the old one
@@ -819,6 +823,12 @@ export class Table extends DurableObject<Env> {
     await ensureChat(db);
     const mute = await muteOf(db, p.uid);
     if (mute) return (p.chat = { can: "muted", until: mute.until, reason: mute.reason, action: mute.action });
+    // a new account typing from the network of a banned one: held until a moderator looks (they can appeal)
+    if (p.ih && (await bannedNetwork(db, p.uid, p.ih))) {
+      const until = Math.floor(Date.now() / 1000) + FOREVER_S;
+      const action = await addAction(db, { uid: p.uid, name: p.name, kind: "held", until, reason: AUTO_NETWORK, by: "auto" });
+      return (p.chat = { can: "muted", until, reason: AUTO_NETWORK, action });
+    }
     if (p.chat?.can !== "ok") {
       const r = await db.prepare("SELECT COUNT(*) AS n FROM scores WHERE user_id = ? AND mode = 'online'").bind(p.uid).first<{ n: number }>();
       const games = r?.n ?? 0;
@@ -862,7 +872,7 @@ export class Table extends DurableObject<Env> {
     if (!verdict.ok) {
       const why = verdict.why === "words" || verdict.why === "insult" || verdict.why === "rule" ? "rude" : "safety";
       note({ k: "blocked", why });
-      await log(verdict.why, 0).run();
+      await (p.ih ? db.batch([log(verdict.why, 0), noteNetwork(db, p.uid, p.ih, at)]) : log(verdict.why, 0).run());
       // strict auto-mutes: 2 stopped lines in 10 minutes = an hour; a 3rd in a day = a day
       const r = await db
         .prepare("SELECT SUM(at >= ?) AS m10, COUNT(*) AS d FROM chat_log WHERE uid = ? AND shown = 0 AND at >= ?")
@@ -882,7 +892,12 @@ export class Table extends DurableObject<Env> {
     const item: ChatItem = { id: (s.chatN = (s.chatN ?? 0) + 1), seat, name: p.name, text, at: now };
     s.chat = [...(s.chat ?? []), item].slice(-CHAT_KEEP);
     this.notice({ t: "chat", m: item });
-    this.ctx.waitUntil(log("", 1).run().then(() => undefined, () => undefined));
+    // shown lines are logged after they go out (no wait for the table); a failed write is retried once and then reported
+    const write = async (): Promise<void> => {
+      if (p.ih) await db.batch([log("", 1), noteNetwork(db, p.uid, p.ih, at)]);
+      else await log("", 1).run();
+    };
+    this.ctx.waitUntil(write().catch(() => write()).then(() => undefined, (e) => console.error("chat_log write failed", s.code, e)));
     await this.ctx.storage.put("s", s);
   }
 

@@ -21,6 +21,7 @@ export type ChatStrings = {
   why: string;
   autoFilter: string;
   autoReports: string;
+  autoNetwork: string;
   appeal: string;
   appealHint: string;
   appealSend: string;
@@ -64,6 +65,7 @@ const en: ChatStrings = {
   why: "Why:",
   autoFilter: "messages our filter stopped",
   autoReports: "reports from other players",
+  autoNetwork: "a new account on the network of a banned player (waiting for review)",
   appeal: "Appeal",
   appealHint: "Tell us why this was a mistake (once, up to 500 characters).",
   appealSend: "Send appeal",
@@ -109,6 +111,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "Motivo:",
     autoFilter: "mensajes que nuestro filtro bloqueó",
     autoReports: "reportes de otros jugadores",
+    autoNetwork: "una cuenta nueva en la red de un jugador bloqueado (pendiente de revisión)",
     appeal: "Apelar",
     appealHint: "Cuéntanos por qué es un error (una vez, hasta 500 caracteres).",
     appealSend: "Enviar apelación",
@@ -151,6 +154,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "Motivo:",
     autoFilter: "mensagens que nosso filtro bloqueou",
     autoReports: "denúncias de outros jogadores",
+    autoNetwork: "uma conta nova na rede de um jogador bloqueado (aguardando análise)",
     appeal: "Recorrer",
     appealHint: "Conte por que foi um engano (uma vez, até 500 caracteres).",
     appealSend: "Enviar recurso",
@@ -193,6 +197,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "Neden:",
     autoFilter: "filtremizin durdurduğu mesajlar",
     autoReports: "diğer oyuncuların şikâyetleri",
+    autoNetwork: "engellenmiş bir oyuncunun ağında yeni bir hesap (inceleme bekliyor)",
     appeal: "İtiraz et",
     appealHint: "Bunun neden hata olduğunu yaz (bir kez, en fazla 500 karakter).",
     appealSend: "İtirazı gönder",
@@ -235,6 +240,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "Motif :",
     autoFilter: "des messages bloqués par notre filtre",
     autoReports: "des signalements d'autres joueurs",
+    autoNetwork: "un nouveau compte sur le réseau d'un joueur banni (en attente de vérification)",
     appeal: "Faire appel",
     appealHint: "Expliquez pourquoi c'est une erreur (une fois, 500 caractères max).",
     appealSend: "Envoyer l'appel",
@@ -277,6 +283,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "Grund:",
     autoFilter: "Nachrichten, die unser Filter gestoppt hat",
     autoReports: "Meldungen anderer Spieler",
+    autoNetwork: "ein neues Konto im Netzwerk eines gesperrten Spielers (wird geprüft)",
     appeal: "Einspruch",
     appealHint: "Schreib uns, warum das ein Fehler ist (einmal, bis 500 Zeichen).",
     appealSend: "Einspruch senden",
@@ -319,6 +326,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "Powód:",
     autoFilter: "wiadomości zatrzymane przez nasz filtr",
     autoReports: "zgłoszenia innych graczy",
+    autoNetwork: "nowe konto w sieci zablokowanego gracza (czeka na sprawdzenie)",
     appeal: "Odwołaj się",
     appealHint: "Napisz, dlaczego to pomyłka (raz, do 500 znaków).",
     appealSend: "Wyślij odwołanie",
@@ -361,6 +369,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "Motivo:",
     autoFilter: "messaggi fermati dal nostro filtro",
     autoReports: "segnalazioni di altri giocatori",
+    autoNetwork: "un nuovo account sulla rete di un giocatore bloccato (in attesa di controllo)",
     appeal: "Fai ricorso",
     appealHint: "Spiegaci perché è un errore (una volta, fino a 500 caratteri).",
     appealSend: "Invia ricorso",
@@ -403,6 +412,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "Reden:",
     autoFilter: "berichten die ons filter tegenhield",
     autoReports: "meldingen van andere spelers",
+    autoNetwork: "een nieuw account op het netwerk van een geblokkeerde speler (wacht op controle)",
     appeal: "Bezwaar maken",
     appealHint: "Vertel ons waarom dit een vergissing is (één keer, max. 500 tekens).",
     appealSend: "Bezwaar sturen",
@@ -445,6 +455,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "Varför:",
     autoFilter: "meddelanden som vårt filter stoppade",
     autoReports: "anmälningar från andra spelare",
+    autoNetwork: "ett nytt konto på en avstängd spelares nätverk (väntar på granskning)",
     appeal: "Överklaga",
     appealHint: "Berätta varför det här är fel (en gång, högst 500 tecken).",
     appealSend: "Skicka överklagan",
@@ -487,6 +498,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "理由：",
     autoFilter: "フィルターが止めたメッセージ",
     autoReports: "ほかのプレイヤーからの報告",
+    autoNetwork: "利用停止中のプレイヤーのネットワークで作られた新しいアカウント（確認待ち）",
     appeal: "異議を申し立てる",
     appealHint: "間違いだと思う理由を書いてください（1回のみ、500文字まで）。",
     appealSend: "送信する",
@@ -529,6 +541,7 @@ export const chatStrings: Record<Locale, ChatStrings> = {
     why: "이유:",
     autoFilter: "필터가 막은 메시지",
     autoReports: "다른 플레이어의 신고",
+    autoNetwork: "이용 정지된 플레이어의 네트워크에서 만든 새 계정(검토 대기 중)",
     appeal: "이의 제기",
     appealHint: "왜 잘못된 조치인지 알려 주세요 (한 번, 500자까지).",
     appealSend: "이의 제기 보내기",
@@ -559,5 +572,6 @@ export const chatStrings: Record<Locale, ChatStrings> = {
 export function muteReason(t: ChatStrings, reason: string): string {
   if (reason === "auto:filter") return t.autoFilter;
   if (reason === "auto:reports") return t.autoReports;
+  if (reason === "auto:network") return t.autoNetwork;
   return reason;
 }

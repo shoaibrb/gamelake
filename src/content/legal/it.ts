@@ -45,7 +45,7 @@ const it: LegalSet = {
   privacy: {
     title: "Informativa sulla privacy",
     description: "Cosa conserva GameLake sul tuo dispositivo e sui nostri server, perché e per quanto tempo, le tue scelte e i tuoi diritti, e come cancellarlo.",
-    updated: "2026-11-20",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "In breve",
@@ -81,8 +81,9 @@ const it: LegalSet = {
         heading: "Chat ai tavoli privati",
         body: [
           "Ai tavoli aperti con il link di un amico, i giocatori con un account che hanno finito 3 partite online possono scrivere messaggi; ai tavoli della partita rapida ci sono solo emote già pronte. La chat è per chi ha almeno 13 anni.",
-          "Ogni messaggio scritto viene conservato con il tuo ID giocatore, il nome utente, il codice del tavolo, il gioco e l'ora, compresi i messaggi fermati dal nostro filtro automatico (mai mostrati a nessuno). Li conserviamo 30 giorni per poter verificare le segnalazioni e proteggere i giocatori, poi li cancelliamo.",
+          "Ogni messaggio scritto viene conservato con il tuo ID giocatore, il nome utente, il codice del tavolo, il gioco e l'ora, compresi i messaggi fermati dal nostro filtro automatico (mai mostrati a nessuno). Li conserviamo 30 giorni per poter verificare le segnalazioni e proteggere i giocatori, poi li cancelliamo. Se un giocatore viene segnalato, avvisato, silenziato o bloccato, i suoi messaggi restano conservati con quel caso fino a 1 anno.",
           "Se qualcuno segnala un giocatore, la segnalazione conserva una copia degli ultimi messaggi del tavolo. Segnalazioni, silenziamenti e ban, e gli eventuali ricorsi che invii, sono conservati 1 anno come registro di come li abbiamo gestiti e possono essere condivisi con le autorità se la legge lo richiede. Nascondere i messaggi di qualcuno cambia solo il tuo schermo e non viene salvato.",
+          "Perché i giocatori bloccati non possano semplicemente creare un altro account, conserviamo anche un'impronta codificata della rete da cui scrivi: un hash a senso unico, con chiave, del tuo indirizzo IP (l'indirizzo in sé non viene mai conservato). Viene cancellata dopo 30 giorni. Se un account viene bloccato, le impronte delle sue reti restano conservate finché dura il blocco, al massimo 30 giorni, e un nuovo account creato dopo il blocco che scrive da una di esse viene trattenuto finché non abbiamo controllato. Gli account creati prima del blocco non vengono mai toccati.",
           "Il filtro e i silenziamenti automatici funzionano sui nostri server; una persona del nostro team esamina segnalazioni e ricorsi. Puoi fare ricorso contro un silenziamento o un ban una volta dalla chat.",
         ],
       },
@@ -153,7 +154,7 @@ const it: LegalSet = {
   terms: {
     title: "Termini di utilizzo",
     description: "Le semplici regole per usare GameLake: account e soprannomi, gioco corretto, i nostri contenuti, incorporare i giochi, proposte di giochi e modifiche.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Usare GameLake",
@@ -177,7 +178,7 @@ const it: LegalSet = {
         heading: "Chat",
         body: [
           "Sii gentile. Niente insulti, odio, contenuti sessuali, minacce, spam o pubblicità, e non chiedere né condividere mai dati personali (nomi veri, indirizzi, numeri di telefono, social o altre app). Non cercare di aggirare il filtro.",
-          "I messaggi che violano queste regole vengono fermati automaticamente, e ripeterli ti silenzia: 2 in 10 minuti per un'ora, un terzo nello stesso giorno per 24 ore. Le segnalazioni di 2 persone ti silenziano finché non controlliamo. Possiamo avvisare, silenziare o bannare chiunque dalla chat, o chiuderne l'account; 3 avvisi o silenziamenti confermati in un anno comportano un ban dalla chat di 7 giorni. Puoi fare ricorso una volta dalla chat.",
+          "I messaggi che violano queste regole vengono fermati automaticamente, e ripeterli ti silenzia: 2 in 10 minuti per un'ora, un terzo nello stesso giorno per 24 ore. Le segnalazioni di 2 persone ti silenziano finché non controlliamo. Possiamo avvisare, silenziare o bannare chiunque dalla chat, o chiuderne l'account; 3 avvisi o silenziamenti confermati in un anno comportano un ban dalla chat di 7 giorni. Puoi fare ricorso una volta dalla chat. Non è permesso creare un nuovo account per aggirare un blocco: i nuovi account che chattano dalla rete di un giocatore bloccato vengono trattenuti finché non abbiamo controllato.",
         ],
       },
       {

@@ -45,7 +45,7 @@ const fr: LegalSet = {
   privacy: {
     title: "Politique de confidentialité",
     description: "Ce que GameLake enregistre sur votre appareil et nos serveurs, pourquoi, combien de temps, vos choix et vos droits, et comment le supprimer.",
-    updated: "2026-11-20",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "En bref",
@@ -81,8 +81,9 @@ const fr: LegalSet = {
         heading: "Chat aux tables privées",
         body: [
           "Aux tables ouvertes avec le lien d'un ami, les joueurs qui ont un compte et ont terminé 3 parties en ligne peuvent écrire ; les tables de partie rapide n'ont que des émotes toutes prêtes. Le chat est réservé aux 13 ans et plus.",
-          "Chaque message écrit est conservé avec votre identifiant de joueur, votre nom d'utilisateur, le code de la table, le jeu et l'heure, y compris les messages bloqués par notre filtre automatique (jamais montrés à personne). Nous les gardons 30 jours pour pouvoir vérifier les signalements et protéger les joueurs, puis nous les supprimons.",
+          "Chaque message écrit est conservé avec votre identifiant de joueur, votre nom d'utilisateur, le code de la table, le jeu et l'heure, y compris les messages bloqués par notre filtre automatique (jamais montrés à personne). Nous les gardons 30 jours pour pouvoir vérifier les signalements et protéger les joueurs, puis nous les supprimons. Si un joueur est signalé, averti, rendu muet ou banni, ses messages sont conservés avec ce dossier jusqu'à 1 an.",
           "Quand quelqu'un signale un joueur, le signalement garde une copie des derniers messages de la table. Les signalements, mises en sourdine et bannissements, ainsi que vos éventuels appels, sont conservés 1 an pour garder trace de leur traitement, et peuvent être transmis aux autorités si la loi l'exige. Masquer les messages de quelqu'un ne change que votre écran et n'est pas conservé.",
+          "Pour qu'un joueur banni ne puisse pas simplement créer un autre compte, nous conservons aussi une empreinte codée du réseau depuis lequel tu écris : un hachage à sens unique, avec clé, de ton adresse IP (l'adresse elle-même n'est jamais conservée). Elle est supprimée après 30 jours. Si un compte est banni, les empreintes de ses réseaux sont conservées tant que dure le bannissement, 30 jours au plus, et un nouveau compte créé après le bannissement qui écrit depuis l'un d'eux est mis en attente jusqu'à notre vérification. Les comptes créés avant le bannissement ne sont jamais concernés.",
           "Le filtre et les mises en sourdine automatiques fonctionnent sur nos serveurs ; une personne de notre équipe examine les signalements et les appels. Vous pouvez faire appel d'une mise en sourdine ou d'un bannissement une fois depuis le chat.",
         ],
       },
@@ -153,7 +154,7 @@ const fr: LegalSet = {
   terms: {
     title: "Conditions d'utilisation",
     description: "Les règles simples pour utiliser GameLake : comptes et pseudos, fair-play, notre contenu, intégration de nos jeux, jeux proposés et modifications.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Utiliser GameLake",
@@ -177,7 +178,7 @@ const fr: LegalSet = {
         heading: "Chat",
         body: [
           "Restez courtois. Pas d'insultes, de haine, de propos sexuels, de menaces, de spam ni de publicité, et ne demandez ni ne partagez jamais d'informations personnelles (vrais noms, adresses, numéros, réseaux sociaux ou autres applications). N'essayez pas de contourner le filtre.",
-          "Les messages qui enfreignent ces règles sont bloqués automatiquement, et les répéter vous met en sourdine : 2 en 10 minutes, une heure ; un troisième dans la journée, 24 heures. Les signalements de 2 personnes vous mettent en sourdine jusqu'à notre vérification. Nous pouvons avertir, mettre en sourdine ou bannir quiconque du chat, ou fermer son compte ; 3 avertissements ou mises en sourdine confirmés en un an entraînent un bannissement du chat de 7 jours. Vous pouvez faire appel une fois depuis le chat.",
+          "Les messages qui enfreignent ces règles sont bloqués automatiquement, et les répéter vous met en sourdine : 2 en 10 minutes, une heure ; un troisième dans la journée, 24 heures. Les signalements de 2 personnes vous mettent en sourdine jusqu'à notre vérification. Nous pouvons avertir, mettre en sourdine ou bannir quiconque du chat, ou fermer son compte ; 3 avertissements ou mises en sourdine confirmés en un an entraînent un bannissement du chat de 7 jours. Vous pouvez faire appel une fois depuis le chat. Créer un nouveau compte pour contourner un bannissement est interdit : les nouveaux comptes qui discutent depuis le réseau d'un joueur banni sont mis en attente jusqu'à notre vérification.",
         ],
       },
       {

@@ -45,7 +45,7 @@ const tr: LegalSet = {
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake cihazınızda ve sunucularında neleri, neden ve ne kadar süre saklar; seçimleriniz, haklarınız ve bunları nasıl silebileceğiniz.",
-    updated: "2026-11-20",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Kısaca",
@@ -81,8 +81,9 @@ const tr: LegalSet = {
         heading: "Özel masalarda sohbet",
         body: [
           "Bir arkadaşınızın bağlantısıyla açılan masalarda, hesabı olan ve 3 çevrim içi oyunu bitirmiş oyuncular mesaj yazabilir; hızlı eşleşme masalarında yalnızca hazır ifadeler vardır. Sohbet 13 yaş ve üzeri içindir.",
-          "Yazılan her mesajı oyuncu kimliğiniz, kullanıcı adınız, masa kodu, oyun ve saatle birlikte saklarız; otomatik filtremizin durdurduğu mesajlar da buna dahildir (bunlar kimseye gösterilmez). Şikâyetleri inceleyebilmek ve oyuncuları korumak için 30 gün saklar, sonra sileriz.",
+          "Yazılan her mesajı oyuncu kimliğiniz, kullanıcı adınız, masa kodu, oyun ve saatle birlikte saklarız; otomatik filtremizin durdurduğu mesajlar da buna dahildir (bunlar kimseye gösterilmez). Şikâyetleri inceleyebilmek ve oyuncuları korumak için 30 gün saklar, sonra sileriz. Bir oyuncu şikâyet edilir, uyarılır, susturulur ya da engellenirse mesajları bu vakayla birlikte en fazla 1 yıl saklanır.",
           "Biri bir oyuncuyu şikâyet ederse, şikâyet masadaki son mesajların bir kopyasını saklar. Şikâyetler, susturmalar, yasaklar ve gönderdiğiniz itirazlar, nasıl ele aldığımızın kaydı olarak 1 yıl saklanır ve yasa gerektirirse yetkililerle paylaşılabilir. Birinin mesajlarını gizlemek yalnızca sizin ekranınızı değiştirir ve saklanmaz.",
+          "Engellenen oyuncular yeni bir hesap açıp geri dönemesin diye yazdığın ağın şifreli bir parmak izini de saklarız: IP adresinin anahtarlı, tek yönlü bir özeti (adresin kendisi asla saklanmaz). 30 gün sonra silinir. Bir hesap engellenirse ağlarının parmak izleri engel sürdüğü sürece, en fazla 30 gün saklanır; engelden sonra açılıp bu ağlardan birinden yazan yeni bir hesap biz bakana kadar bekletilir. Engelden önce açılmış hesaplar hiçbir zaman etkilenmez.",
           "Filtre ve otomatik susturmalar sunucularımızda çalışır; şikâyetleri ve itirazları ekibimizden bir kişi inceler. Bir susturmaya veya yasağa sohbet kutusundan bir kez itiraz edebilirsiniz.",
         ],
       },
@@ -153,7 +154,7 @@ const tr: LegalSet = {
   terms: {
     title: "Kullanım Koşulları",
     description: "GameLake'i kullanmanın basit kuralları: hesaplar ve takma adlar, adil oyun, içeriğimiz, oyunlarımızı gömme, oyun gönderimleri ve değişiklikler.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "GameLake'i kullanmak",
@@ -177,7 +178,7 @@ const tr: LegalSet = {
         heading: "Sohbet",
         body: [
           "Nazik olun. Hakaret, nefret, cinsel konuşma, tehdit, spam veya reklam yasaktır; kişisel bilgi (gerçek ad, adres, telefon, sosyal medya veya başka uygulamalar) asla istemeyin ve paylaşmayın. Filtreyi atlatmaya çalışmayın.",
-          "Bu kuralları çiğneyen mesajlar otomatik olarak durdurulur ve tekrarlamak sizi susturur: 10 dakikada 2 tane bir saat, aynı gün üçüncüsü 24 saat. 2 kişinin şikâyeti, biz bakana kadar sizi susturur. Herkesi uyarabilir, susturabilir, sohbetten yasaklayabilir veya hesabını kapatabiliriz; bir yılda onaylanmış 3 uyarı veya susturma 7 günlük sohbet yasağı demektir. Sohbet kutusundan bir kez itiraz edebilirsiniz.",
+          "Bu kuralları çiğneyen mesajlar otomatik olarak durdurulur ve tekrarlamak sizi susturur: 10 dakikada 2 tane bir saat, aynı gün üçüncüsü 24 saat. 2 kişinin şikâyeti, biz bakana kadar sizi susturur. Herkesi uyarabilir, susturabilir, sohbetten yasaklayabilir veya hesabını kapatabiliriz; bir yılda onaylanmış 3 uyarı veya susturma 7 günlük sohbet yasağı demektir. Sohbet kutusundan bir kez itiraz edebilirsiniz. Bir engeli aşmak için yeni hesap açmak yasaktır: engellenmiş bir oyuncunun ağından sohbet eden yeni hesaplar biz bakana kadar bekletilir.",
         ],
       },
       {

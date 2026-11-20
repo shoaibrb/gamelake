@@ -45,7 +45,7 @@ const en: LegalSet = {
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores on your device and our servers, why, how long we keep it, your choices and rights, and how to delete it.",
-    updated: "2026-11-20",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "The short version",
@@ -81,8 +81,9 @@ const en: LegalSet = {
         heading: "Chat at private tables",
         body: [
           "At tables you open with a friend's link, players with an account who have finished 3 online games can type messages; quick-match tables only have preset emotes. Chat is for people aged 13 and over.",
-          "Every typed message is kept with your player ID, username, the table code, the game and the time, including messages our automatic filter stopped (never shown to anyone). We keep them for 30 days so we can check reports and keep players safe, then delete them.",
+          "Every typed message is kept with your player ID, username, the table code, the game and the time, including messages our automatic filter stopped (never shown to anyone). We keep them for 30 days so we can check reports and keep players safe, then delete them. If a player is reported, warned, muted or banned, their messages are kept with that case for up to 1 year instead.",
           "If someone reports a player, the report keeps a copy of the table's recent messages. Reports, mutes and bans, and any appeal you send, are kept for 1 year, as a record of how we handled them, and may be shared with the authorities if the law requires it. Hiding someone's messages only changes your own screen and isn't stored.",
+          "So that banned players can't just make a new account, we also keep a coded fingerprint of the network you type from: a one-way, keyed hash of your IP address (the address itself is never stored). It is deleted after 30 days. If an account is banned, the fingerprints of its networks are kept while the ban lasts, at most 30 days, and a new account made after the ban that types from one of them is held until we have looked. Accounts made before the ban are never affected.",
           "The filter and the automatic mutes run on our servers; a person on our team reviews reports and appeals. You can appeal a mute or ban from the chat box once.",
         ],
       },
@@ -153,7 +154,7 @@ const en: LegalSet = {
   terms: {
     title: "Terms of Use",
     description: "The simple rules for using GameLake: accounts and nicknames, playing fair, our content, embedding our games, game submissions and changes.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Using GameLake",
@@ -177,7 +178,7 @@ const en: LegalSet = {
         heading: "Chat",
         body: [
           "Be kind. No insults, hate, sexual talk, threats, spam or ads, and never ask for or share personal details (real names, addresses, phone numbers, social media or other apps). Don't try to get around the filter.",
-          "Messages that break these rules are stopped automatically, and repeating them mutes you: 2 in 10 minutes for an hour, a third in a day for 24 hours. Reports from 2 people mute you until we have looked. We may warn, mute or ban anyone from chat, or close their account; 3 confirmed warnings or mutes in a year mean a 7-day chat ban. You can appeal once from the chat box.",
+          "Messages that break these rules are stopped automatically, and repeating them mutes you: 2 in 10 minutes for an hour, a third in a day for 24 hours. Reports from 2 people mute you until we have looked. We may warn, mute or ban anyone from chat, or close their account; 3 confirmed warnings or mutes in a year mean a 7-day chat ban. You can appeal once from the chat box. Making a new account to get around a ban isn't allowed: new accounts that chat from a banned player's network are held until we have looked.",
         ],
       },
       {

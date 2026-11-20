@@ -26,7 +26,7 @@ export async function moderationRoutes(db: D1Database, path: string, method: str
            FROM chat_reports r WHERE r.status = 'open' ORDER BY r.at DESC LIMIT 200`,
         )
         .all(),
-      db.prepare("SELECT id, at, tbl, game, uid, name, text, flag FROM chat_log WHERE shown = 0 AND at >= ? ORDER BY at DESC LIMIT 200").bind(t - 7 * 86400).all<Line>(),
+      db.prepare("SELECT id, at, tbl, game, uid, name, text, flag FROM chat_log WHERE shown = 0 AND at >= ? ORDER BY at DESC LIMIT 200").bind(t - 30 * 86400).all<Line>(),
       db.prepare("SELECT uid, until, kind, reason, action_id FROM chat_mutes WHERE kind = 'held' AND until > ? ORDER BY action_id DESC").bind(t).all(),
       db.prepare("SELECT id, at, uid, name, kind, until, reason, by, appeal, appeal_at FROM chat_actions WHERE appeal_status = 'open' ORDER BY appeal_at ASC LIMIT 200").all(),
       db.prepare("SELECT m.uid, m.until, m.kind, m.reason, m.action_id, u.name FROM chat_mutes m LEFT JOIN users u ON u.id = m.uid WHERE m.until > ? ORDER BY m.until DESC LIMIT 200").bind(t).all(),
@@ -76,7 +76,7 @@ export async function moderationRoutes(db: D1Database, path: string, method: str
     }
     if (!conds.length) {
       conds.push("at >= ?");
-      args.push(t - 86400);
+      args.push(t - 7 * 86400);
     }
     const where = conds.join(" AND ");
     const r = await db

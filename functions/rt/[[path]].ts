@@ -25,6 +25,31 @@ interface Env {
   LOBBY?: DurableObjectNamespace<Lobby>;
   /** Quick-match queues per game (Pages env var, default 1). Raise it only when one game's queue gets very busy. */
   LOBBY_SHARDS?: string;
+  /** Secret for the chat's ban-evasion check (Pages env var, encrypted): the network a player types from is kept only as an
+   *  HMAC with this key. Without it the check is simply off. */
+  IP_KEY?: string;
+}
+
+/** The first four groups (/64) of an IPv6 address, with "::" filled in so every spelling of one address agrees. */
+function v6Prefix(ip: string): string {
+  const [head, tail] = ip.toLowerCase().split("%")[0].split("::");
+  const h = head ? head.split(":") : [];
+  const t = tail === undefined ? [] : tail ? tail.split(":") : [];
+  const full = tail === undefined ? h : [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t];
+  return full.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":");
+}
+
+let netKey: { raw: string; key: Promise<CryptoKey> } | null = null;
+/** A keyed hash of the network a request comes from (IPv4 address, or an IPv6 /64, since one home's devices share it).
+ *  The address itself goes nowhere: only this hash reaches the table, and only typed chat lines keep it (30 days). */
+async function networkHash(req: Request, secret: string | undefined): Promise<string | null> {
+  const ip = req.headers.get("cf-connecting-ip");
+  if (!secret || secret.length < 16 || !ip) return null;
+  const net = ip.includes(":") ? v6Prefix(ip) : ip;
+  if (netKey?.raw !== secret)
+    netKey = { raw: secret, key: crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]) };
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", await netKey.key, new TextEncoder().encode(net)));
+  return btoa(String.fromCharCode(...mac.slice(0, 18))).replace(/\+/g, "-").replace(/\//g, "_");
 }
 
 type Me = { id: string; name: string; hat: string; level: number; banned: number; username: string | null };
@@ -130,6 +155,9 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     // which page holds the seat (random per page load): the table tells the same account on a second device that the code is for a friend
     const dev = url.searchParams.get("d");
     if (dev && /^[a-z0-9]{8,24}$/.test(dev)) headers.set("x-dev", dev);
+    // only signed-up accounts can type, so only they get the network check
+    const ih = user.username ? await networkHash(req, env.IP_KEY).catch(() => null) : null;
+    if (ih) headers.set("x-ih", ih);
     return tableStub(ws[1]).fetch("https://table/ws", { headers });
   }
 

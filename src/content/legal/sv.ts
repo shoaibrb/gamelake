@@ -45,7 +45,7 @@ const sv: LegalSet = {
   privacy: {
     title: "Integritetspolicy",
     description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",
-    updated: "2026-11-20",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Kort version",
@@ -81,8 +81,9 @@ const sv: LegalSet = {
         heading: "Chatt vid privata bord",
         body: [
           "Vid bord som öppnas med en väns länk kan spelare med konto som har spelat klart 3 onlinespel skriva meddelanden; vid snabbmatchningsbord finns bara färdiga emotes. Chatten är för dig som är 13 år eller äldre.",
-          "Varje skrivet meddelande sparas med ditt spelar-id, ditt användarnamn, bordets kod, spelet och tiden, även meddelanden som vårt automatiska filter stoppade (de visas aldrig för någon). Vi sparar dem i 30 dagar så att vi kan granska anmälningar och skydda spelarna, och raderar dem sedan.",
+          "Varje skrivet meddelande sparas med ditt spelar-id, ditt användarnamn, bordets kod, spelet och tiden, även meddelanden som vårt automatiska filter stoppade (de visas aldrig för någon). Vi sparar dem i 30 dagar så att vi kan granska anmälningar och skydda spelarna, och raderar dem sedan. Om en spelare anmäls, varnas, tystas eller stängs av sparas spelarens meddelanden med det ärendet i upp till 1 år.",
           "Om någon anmäler en spelare sparas en kopia av bordets senaste meddelanden med anmälan. Anmälningar, tystningar och avstängningar, och överklaganden du skickar, sparas i 1 år som underlag för hur vi hanterade dem och kan lämnas till myndigheter om lagen kräver det. Att dölja någons meddelanden ändrar bara din egen skärm och sparas inte.",
+          "För att avstängda spelare inte bara ska kunna skapa ett nytt konto sparar vi också ett kodat fingeravtryck av nätverket du skriver från: en envägs-hash med nyckel av din IP-adress (själva adressen sparas aldrig). Det raderas efter 30 dagar. Om ett konto stängs av sparas fingeravtrycken av dess nätverk så länge avstängningen pågår, högst 30 dagar, och ett nytt konto som skapats efter avstängningen och skriver från något av dem hålls kvar tills vi har tittat. Konton som skapades före avstängningen påverkas aldrig.",
           "Filtret och de automatiska tystningarna körs på våra servrar; en person i vårt team granskar anmälningar och överklaganden. Du kan överklaga en tystning eller avstängning en gång från chatten.",
         ],
       },
@@ -153,7 +154,7 @@ const sv: LegalSet = {
   terms: {
     title: "Användarvillkor",
     description: "De enkla reglerna för GameLake: konton och smeknamn, fair play, vårt innehåll, inbäddning av våra spel, spelinskick och ändringar.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Så använder du GameLake",
@@ -177,7 +178,7 @@ const sv: LegalSet = {
         heading: "Chatt",
         body: [
           "Var snäll. Inga förolämpningar, inget hat, inget sexuellt prat, inga hot, ingen spam eller reklam, och fråga aldrig efter eller dela personuppgifter (riktiga namn, adresser, telefonnummer, sociala medier eller andra appar). Försök inte ta dig runt filtret.",
-          "Meddelanden som bryter mot reglerna stoppas automatiskt, och upprepar du dem blir du tystad: 2 på 10 minuter i en timme, ett tredje samma dag i 24 timmar. Anmälningar från 2 personer tystar dig tills vi har tittat. Vi kan varna, tysta eller stänga av vem som helst från chatten, eller stänga kontot; 3 bekräftade varningar eller tystningar på ett år ger 7 dagars avstängning från chatten. Du kan överklaga en gång från chatten.",
+          "Meddelanden som bryter mot reglerna stoppas automatiskt, och upprepar du dem blir du tystad: 2 på 10 minuter i en timme, ett tredje samma dag i 24 timmar. Anmälningar från 2 personer tystar dig tills vi har tittat. Vi kan varna, tysta eller stänga av vem som helst från chatten, eller stänga kontot; 3 bekräftade varningar eller tystningar på ett år ger 7 dagars avstängning från chatten. Du kan överklaga en gång från chatten. Det är inte tillåtet att skapa ett nytt konto för att komma runt en avstängning: nya konton som chattar från en avstängd spelares nätverk hålls kvar tills vi har tittat.",
         ],
       },
       {

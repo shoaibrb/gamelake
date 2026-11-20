@@ -45,7 +45,7 @@ const pl: LegalSet = {
   privacy: {
     title: "Polityka prywatności",
     description: "Jakie dane GameLake przechowuje na twoim urządzeniu i naszych serwerach, po co i jak długo, jakie masz wybory i prawa oraz jak je usunąć.",
-    updated: "2026-11-20",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "W skrócie",
@@ -81,8 +81,9 @@ const pl: LegalSet = {
         heading: "Czat przy prywatnych stołach",
         body: [
           "Przy stołach otwartych z linku od znajomego gracze z kontem, którzy ukończyli 3 gry online, mogą pisać wiadomości; przy stołach z szybkiego dobierania są tylko gotowe emotki. Czat jest dla osób w wieku 13+.",
-          "Każdą napisaną wiadomość przechowujemy z twoim identyfikatorem gracza, nazwą użytkownika, kodem stołu, grą i godziną, także te zatrzymane przez nasz automatyczny filtr (nikt ich nie widzi). Trzymamy je 30 dni, żeby móc sprawdzać zgłoszenia i chronić graczy, a potem usuwamy.",
+          "Każdą napisaną wiadomość przechowujemy z twoim identyfikatorem gracza, nazwą użytkownika, kodem stołu, grą i godziną, także te zatrzymane przez nasz automatyczny filtr (nikt ich nie widzi). Trzymamy je 30 dni, żeby móc sprawdzać zgłoszenia i chronić graczy, a potem usuwamy. Jeśli gracz zostanie zgłoszony, ostrzeżony, wyciszony lub zablokowany, jego wiadomości są przechowywane razem z tą sprawą do 1 roku.",
           "Gdy ktoś zgłosi gracza, zgłoszenie zachowuje kopię ostatnich wiadomości przy stole. Zgłoszenia, wyciszenia i blokady oraz twoje odwołania przechowujemy przez 1 rok jako zapis tego, jak je rozpatrzyliśmy; jeśli wymaga tego prawo, możemy je przekazać władzom. Ukrycie czyichś wiadomości zmienia tylko twój ekran i nie jest zapisywane.",
+          "Żeby zablokowani gracze nie mogli po prostu założyć nowego konta, przechowujemy też zakodowany odcisk sieci, z której piszesz: jednokierunkowy skrót Twojego adresu IP utworzony z tajnym kluczem (sam adres nigdy nie jest przechowywany). Usuwamy go po 30 dniach. Jeśli konto zostanie zablokowane, odciski jego sieci są przechowywane, dopóki trwa blokada, najwyżej 30 dni, a nowe konto założone po blokadzie, które pisze z jednej z nich, jest wstrzymane, dopóki tego nie sprawdzimy. Konta założone przed blokadą nigdy nie są objęte tym sprawdzeniem.",
           "Filtr i automatyczne wyciszenia działają na naszych serwerach; zgłoszenia i odwołania sprawdza człowiek z naszego zespołu. Od wyciszenia lub blokady możesz raz odwołać się z okna czatu.",
         ],
       },
@@ -153,7 +154,7 @@ const pl: LegalSet = {
   terms: {
     title: "Regulamin",
     description: "Proste zasady korzystania z GameLake: konta i pseudonimy, uczciwa gra, nasze treści, osadzanie gier, zgłaszanie gier oraz zmiany.",
-    updated: "2026-11-18",
+    updated: "2026-11-21",
     sections: [
       {
         heading: "Korzystanie z GameLake",
@@ -177,7 +178,7 @@ const pl: LegalSet = {
         heading: "Czat",
         body: [
           "Bądź miły. Żadnych obelg, nienawiści, treści seksualnych, gróźb, spamu ani reklam i nigdy nie pytaj o dane osobowe ani ich nie podawaj (prawdziwe imiona, adresy, telefony, media społecznościowe czy inne aplikacje). Nie próbuj obchodzić filtra.",
-          "Wiadomości łamiące te zasady są zatrzymywane automatycznie, a powtarzanie ich cię wycisza: 2 w 10 minut na godzinę, trzecia tego samego dnia na 24 godziny. Zgłoszenia od 2 osób wyciszają cię do czasu, aż to sprawdzimy. Możemy każdego ostrzec, wyciszyć, zablokować na czacie lub zamknąć jego konto; 3 potwierdzone ostrzeżenia lub wyciszenia w ciągu roku oznaczają 7 dni blokady czatu. Możesz raz odwołać się z okna czatu.",
+          "Wiadomości łamiące te zasady są zatrzymywane automatycznie, a powtarzanie ich cię wycisza: 2 w 10 minut na godzinę, trzecia tego samego dnia na 24 godziny. Zgłoszenia od 2 osób wyciszają cię do czasu, aż to sprawdzimy. Możemy każdego ostrzec, wyciszyć, zablokować na czacie lub zamknąć jego konto; 3 potwierdzone ostrzeżenia lub wyciszenia w ciągu roku oznaczają 7 dni blokady czatu. Możesz raz odwołać się z okna czatu. Zakładanie nowego konta, żeby obejść blokadę, jest zabronione: nowe konta, które piszą z sieci zablokowanego gracza, są wstrzymane, dopóki tego nie sprawdzimy.",
         ],
       },
       {

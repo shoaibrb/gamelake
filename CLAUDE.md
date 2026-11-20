@@ -60,7 +60,10 @@ split: ㄲ = ㄱㄱ, ㅘ = ㅗㅏ, ㅐ = ㅏㅣ):
   Red/Green Flag built cards from a short language list (ja and ko showed English); Hangul kept in Hopsketch/Flag/Map Quiz matching and in
   guide heading anchors (ja anchors were empty too); chat filter checks Korean words inside words; Korean nickname filter.
   Audit tools: /home/claude/tools/ko/audit.mjs (locale objects), htmlscan.py (built pages), tests/ko/crawl.py (every /ko/ game page).
-- Not done yet: the new games of the plan (사과게임, 반응속도 테스트, 타자연습 …). 36 Questions / Hot Takes cards got pl, nl, sv and ja on
+- Korean new games (Ahrefs KR, 21 Nov 2026, the 900 rule applied): 사과게임 102K KD 5, 반응속도 테스트 80K KD 6 (+반응속도 9.7K),
+  타자연습 164K KD 55 (+타자 연습 12K), 바둑 4.9K KD 65, 윷놀이 3.9K KD 13, 틀린그림찾기 3.0K KD 0, 숨은그림찾기 2.4K KD 0,
+  끝말잇기 1.3K KD 7, 미로찾기 1.3K KD 0, 고스톱 1.2K KD 49, 장기 1.0K KD 40, 공기놀이 900. Dropped (<900): 초성퀴즈 600, 숫자야구 350,
+  맞고 200, 피아노 타일 100, 단어 게임 100. Already ours: 지뢰찾기 58K, 솔리테어 22K, 오목 10K, 마작 7.5K, 수박게임 6.6K, 스도쿠 4.0K. 36 Questions / Hot Takes cards got pl, nl, sv and ja on
   20 Nov (hand-written; Polish kept gender-neutral like the other decks), so every couples deck is now in all 12 languages.
 
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
@@ -339,6 +342,12 @@ No more lake/pond theme: no lakes, lily pads or eggs in new games, covers, guide
 like a swamp. "No animals" means no Hops (or turtles/frogs) dropped into covers and games: games about real creatures are fine
 (Shoaib, 12 Nov). Each game gets its own high-quality, polished look (like Neon Club, Sunset Arcade, Soft Midnight). Hops stays as
 the mascot beside the games.
+
+## Hard rule: 900 searches a month (Shoaib, 21 Nov 2026)
+No new game, variant page or guide for a language unless its main term has at least **900 monthly searches in that
+language's market** (Ahrefs, checked before any work starts; note the term, volume and KD in the code next to it).
+Below 900 = we don't build it, however easy. This replaces the older "about 1K for guides" note. Existing pages under
+900 stay until Shoaib decides otherwise.
 
 ## Every game in its own frame (Shoaib, 20 Nov 2026)
 New games (and revamps) get their OWN frame, like Ragdoll Ruckus, Rooftop Scramble, Pool, Gomoku and the Cozy games: no container inside
@@ -1060,8 +1069,16 @@ automatic side is strict:
 - Every other typed text others see goes through the same filter (18 Nov 2026): Hopsketch wrong guesses (`input(..., shown)`: a
   stopped guess is shown only to the guesser), Two Truths statements (the plugin refuses the tale and `view.stop` = which statement
   to rewrite, `rewrite` string), Escape Room (above). A new game where people type to each other must do the same.
-- Not built: the keyed IP hash for ban evasion (decided earlier: HMAC with a secret env var, kept with a ban ≤30 days, never the raw IP,
-  never `gl_v`). The account gate + 3 online games is the barrier for now.
+- Ban evasion (21 Nov 2026): functions/rt hashes the player's network (IPv4, or IPv6 /64 via `v6Prefix`) with HMAC-SHA-256 and the
+  Pages secret `IP_KEY` (`networkHash`; no key = check off) and passes it as `x-ih`, accounts only; the raw IP goes nowhere. The table keeps
+  it on the Player (`ih`) and writes `chat_ips` (uid, hash, last seen; 30 days) with every logged line. A ban (`addAction` kind ban, staff
+  or the automatic 7-day one) copies that account's hashes into `chat_ban_ips` for the ban's length, at most `NET_DAYS` 30; lift drops them.
+  `gate()` holds (`held`, reason `auto:network`, "New account on a banned player's network") an account CREATED after that ban that
+  joins from such a network, unless a moderator already lifted/dismissed it since (`bannedNetwork`). Test: `/home/claude/tools/chat/nettest.mts`.
+- Keeping lines (21 Nov 2026, Shoaib: "chat history gets deleted"): `cleanChat` keeps chat_log 30 days, but a year for anyone with a
+  report or a warn/mute/ban/held step in the last year (their case evidence). Admin › Search chat with no terms shows the last 7 days
+  (was 24 h, which looked like deletion), Stopped lines 30 days (was 7). A shown line's log write is retried once and logged if it fails.
+  Privacy page and terms (12 languages, `/home/claude/tools/chat/netlegal.mjs`) say all of this.
 
 ## IndexNow (17 Nov 2026)
 No GitHub Actions any more (Shoaib's account ran out of its 3,000 monthly Actions minutes: the old `indexnow.yml` polled for every
