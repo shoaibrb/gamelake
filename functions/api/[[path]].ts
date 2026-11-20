@@ -44,6 +44,7 @@ type User = {
   hat: string;
   level: number;
   created_at: number;
+  country?: string | null;
 };
 
 /** Two-letter country from Cloudflare for a player's profile (never the IP or a city); null when unknown. */
@@ -399,7 +400,7 @@ async function currentUser(db: D1Database, req: Request): Promise<User | null> {
   if (!m) return null;
   const row = await db
     .prepare(
-      "SELECT u.id, u.name, u.username, u.banned, u.hat, u.level, u.created_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
+      "SELECT u.id, u.name, u.username, u.banned, u.hat, u.level, u.created_at, u.country FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
     )
     .bind(await sha256(m[1]))
     .first<User>();
@@ -415,6 +416,30 @@ async function newSession(db: D1Database, userId: string) {
     .bind(await sha256(token), userId, now())
     .run();
   return token;
+}
+
+/**
+ * Public data that is the same for everyone (leaderboard rows, site config) is kept in this data centre's edge cache
+ * for a few seconds, so most visitors get an answer without waiting on the database at all. The key is a made-up URL
+ * on our own site; the stored copy is internal (it may hold ids) and never goes to a browser as it is.
+ */
+async function edgeCached<T>(ctx: EventContext<Env, string, unknown>, key: string, ttl: number, make: () => Promise<T>): Promise<T> {
+  const cache = (caches as unknown as { default?: Cache }).default;
+  const req = new Request(new URL(`/api/_c/${key}`, ctx.request.url).toString());
+  if (cache) {
+    try {
+      const hit = await cache.match(req);
+      if (hit) return (await hit.json()) as T;
+    } catch {
+      /* no cache here (local dev): work it out */
+    }
+  }
+  const data = await make();
+  if (cache) {
+    const res = new Response(JSON.stringify(data), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${ttl}` } });
+    ctx.waitUntil(cache.put(req, res).catch(() => {}));
+  }
+  return data;
 }
 
 /** Sliding-window limit stored in D1; returns false once `max` hits happen within `windowSec`. */
@@ -494,8 +519,16 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const { request: req, env } = ctx;
   const primary = env.DB;
   if (!primary) return fail(503, "accounts_offline");
-  // the start-up schema check and set-up always talk to the primary
-  if (!ready) ready = await schemaUpToDate(primary);
+  // the start-up schema check and set-up always talk to the primary. A server copy that starts fresh first asks this
+  // data centre's cache whether this exact schema was already confirmed (the key is the schema's print, so new code
+  // with new tables never matches an old answer), which saves a trip to the primary on most cold starts.
+  const schemaKey = ready ? null : new Request(new URL(`/api/_c/schema/${await schemaPrint()}`, req.url).toString());
+  const edge = (caches as unknown as { default?: Cache }).default;
+  if (!ready && schemaKey && edge) ready = !!(await edge.match(schemaKey).catch(() => undefined));
+  if (!ready) {
+    ready = await schemaUpToDate(primary);
+    if (ready && schemaKey && edge) ctx.waitUntil(edge.put(schemaKey, new Response("ok", { headers: { "cache-control": "public, max-age=86400" } })).catch(() => {}));
+  }
   if (!ready) {
     const db = primary;
     await db.batch(ALL_SCHEMA.map((s) => db.prepare(s)));
@@ -636,49 +669,64 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const src = week
         ? `SELECT u.id, u.name, u.hat, u.level, u.country, (w.xp - w.base) AS v FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.xp > w.base`
         : `SELECT u.id, u.name, u.hat, u.level, u.country, u.xp AS v FROM users u WHERE ${ON_BOARDS_U} AND u.xp > 0`;
-      const args = week ? [wk] : [];
-      const me = await currentUser(db, req);
+      // the week's key once per copy of `src` in a statement
+      const wks = (n: number) => (week ? Array<string>(n).fill(wk) : []);
       const reset = Date.parse(`${wk}T00:00:00Z`) + 7 * 86_400_000;
-      if (board === "countries") {
-        const rows = await db
+      const lastWk = weekKey(Date.now() - 7 * 86_400_000);
+      type Top = { id: string; name: string; hat: string; level: number; country: string | null; v: number };
+      const topQ = () => db.prepare(`SELECT * FROM (${src}) ORDER BY v DESC, id ASC LIMIT 20`).bind(...wks(1));
+      // last week's top 3 wear the crown (gold frame) this week
+      const crownQ = () =>
+        db
+          .prepare(`SELECT w.user_id AS id FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.xp > w.base ORDER BY (w.xp - w.base) DESC, w.user_id ASC LIMIT 3`)
+          .bind(lastWk);
+      const countriesQ = () =>
+        db
           .prepare(`SELECT country, SUM(v) AS v, COUNT(*) AS n FROM (${src}) WHERE country IS NOT NULL AND country NOT IN (${HIDDEN_COUNTRIES}) GROUP BY country ORDER BY v DESC LIMIT 30`)
-          .bind(...args)
-          .all<{ country: string; v: number; n: number }>();
-        const mine = me ? shownCountry((await db.prepare("SELECT country FROM users WHERE id = ?").bind(me.id).first<{ country: string | null }>())?.country ?? null) : null;
+          .bind(...wks(1));
+      // Guests never appear on these boards, so everyone who isn't signed in shares one copy for 30 s. A signed-in player
+      // gets the boards read fresh (with their bookmark), so their own new points show at once.
+      const pub = edgeCached(ctx, `ranks/${board}/${week ? wk : "all"}`, 30, async () => {
+        if (board === "countries") return { countries: (await countriesQ().all<{ country: string; v: number; n: number }>()).results ?? [], top: [] as Top[], crown: [] as string[] };
+        const [t, c] = await db.batch([topQ(), crownQ()]);
+        return { countries: [], top: (t.results ?? []) as Top[], crown: ((c.results ?? []) as { id: string }[]).map((r) => r.id) };
+      });
+      pub.catch(() => {}); // a signed-in player never waits on it
+      const me = await currentUser(db, req);
+      if (board === "countries") {
+        const rows = me?.username ? (await countriesQ().all<{ country: string; v: number; n: number }>()).results ?? [] : (await pub).countries;
+        const mine = me ? shownCountry(me.country ?? null) : null;
         return json({
-          rows: (rows.results ?? []).map((r, i) => ({ rank: i + 1, country: r.country, value: r.v, players: r.n, me: r.country === mine })),
+          rows: rows.map((r, i) => ({ rank: i + 1, country: r.country, value: r.v, players: r.n, me: r.country === mine })),
           country: mine,
           reset: week ? reset : null,
         });
       }
-      const top = await db
-        .prepare(`SELECT * FROM (${src}) ORDER BY v DESC, id ASC LIMIT 20`)
-        .bind(...args)
-        .all<{ id: string; name: string; hat: string; level: number; country: string | null; v: number }>();
+      let top: Top[];
+      let crown: string[];
       let mine: { rank: number; value: number; level: number; country: string | null; next: { name: string; value: number } | null } | null = null;
       if (me?.username) {
-        const my = await db.prepare(`SELECT * FROM (${src}) WHERE id = ?`).bind(...args, me.id).first<{ v: number; level: number; country: string | null }>();
-        if (my) {
-          const above = await db.prepare(`SELECT COUNT(*) AS n FROM (${src}) WHERE v > ?`).bind(...args, my.v).first<{ n: number }>();
-          const next = await db
-            .prepare(`SELECT name, v FROM (${src}) WHERE v > ? ORDER BY v ASC LIMIT 1`)
-            .bind(...args, my.v)
-            .first<{ name: string; v: number }>();
-          mine = { rank: (above?.n ?? 0) + 1, value: my.v, level: my.level, country: shownCountry(my.country), next: next ? { name: next.name, value: next.v } : null };
-        }
+        // one round trip: the board, the crowns, and where this player stands
+        const myV = `(SELECT v FROM (${src}) WHERE id = ?)`;
+        const [t, c, my, above, next] = await db.batch([
+          topQ(),
+          crownQ(),
+          db.prepare(`SELECT * FROM (${src}) WHERE id = ?`).bind(...wks(1), me.id),
+          db.prepare(`SELECT COUNT(*) AS n FROM (${src}) WHERE v > ${myV}`).bind(...wks(2), me.id),
+          db.prepare(`SELECT name, v FROM (${src}) WHERE v > ${myV} ORDER BY v ASC LIMIT 1`).bind(...wks(2), me.id),
+        ]);
+        top = (t.results ?? []) as Top[];
+        crown = ((c.results ?? []) as { id: string }[]).map((r) => r.id);
+        const m = (my.results?.[0] ?? null) as { v: number; level: number; country: string | null } | null;
+        const a = (above.results?.[0] ?? null) as { n: number } | null;
+        const nx = (next.results?.[0] ?? null) as { name: string; v: number } | null;
+        if (m) mine = { rank: (a?.n ?? 0) + 1, value: m.v, level: m.level, country: shownCountry(m.country), next: nx ? { name: nx.name, value: nx.v } : null };
+      } else {
+        ({ top, crown } = await pub);
       }
-      // last week's top 3 wear the crown (gold frame) this week
-      const lastWk = weekKey(Date.now() - 7 * 86_400_000);
-      const crowned = new Set(
-        ((
-          await db
-            .prepare(`SELECT w.user_id AS id FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.xp > w.base ORDER BY (w.xp - w.base) DESC, w.user_id ASC LIMIT 3`)
-            .bind(lastWk)
-            .all<{ id: string }>()
-        ).results ?? []).map((r) => r.id),
-      );
+      const crowned = new Set(crown);
       return json({
-        rows: (top.results ?? []).map((r, i) => ({ rank: i + 1, name: r.name, hat: r.hat, crown: crowned.has(r.id), level: r.level, country: shownCountry(r.country), value: r.v, me: r.id === me?.id })),
+        rows: top.map((r, i) => ({ rank: i + 1, name: r.name, hat: r.hat, crown: crowned.has(r.id), level: r.level, country: shownCountry(r.country), value: r.v, me: r.id === me?.id })),
         me: mine,
         claimed: !!me?.username,
         reset: week ? reset : null,
@@ -700,53 +748,56 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
       const agg = vs ? "SUM(won)" : time ? "MIN(score)" : "MAX(score)";
       let where = "game = ? AND mode = ?";
       const args: (string | number)[] = [game, mode];
+      let span = "all"; // the cache key's time part (a week board's cut-off moves every second, its key doesn't)
       if (mode === "daily" || period === "today") {
         const day = url.searchParams.get("day") ?? utcDay();
         if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return fail(400, "bad_day");
         where += " AND day = ?";
         args.push(day);
+        span = day;
       } else if (period === "week") {
         where += " AND created_at > ?";
         args.push(now() - 7 * 86_400);
+        span = "week";
       }
       if (vs) where += " AND won = 1";
       where += ` AND user_id IN (SELECT id FROM users WHERE ${ON_BOARDS})`;
-      const top = await db
-        .prepare(
-          `SELECT b.user_id, b.v, u.name, u.hat, u.level FROM (SELECT user_id, ${agg} AS v, MIN(created_at) AS t FROM scores WHERE ${where} GROUP BY user_id) b
+      type Row = { user_id: string; v: number; name: string; hat: string; level: number };
+      const topQ = () =>
+        db
+          .prepare(
+            `SELECT b.user_id, b.v, u.name, u.hat, u.level FROM (SELECT user_id, ${agg} AS v, MIN(created_at) AS t FROM scores WHERE ${where} GROUP BY user_id) b
            JOIN users u ON u.id = b.user_id WHERE b.v > 0 ORDER BY b.v ${time ? "ASC" : "DESC"}, b.t ASC LIMIT 20`,
-        )
-        .bind(...args)
-        .all<{
-          user_id: string;
-          v: number;
-          name: string;
-          hat: string;
-          level: number;
-        }>();
+          )
+          .bind(...args);
+      // Same as the site-wide boards: guests share one copy per data centre for 30 s, signed-in players read fresh.
+      const key = `lb/${encodeURIComponent(game)}/${encodeURIComponent(mode)}/${span}`;
+      const pub = edgeCached(ctx, key, 30, async () => (await topQ().all<Row>()).results ?? []);
+      pub.catch(() => {});
       const me = await currentUser(db, req);
+      let rows: Row[];
       let mine: { rank: number; value: number } | null = null;
       if (me?.username) {
-        const my = await db
-          .prepare(
-            `SELECT ${agg} AS v FROM scores WHERE ${where} AND user_id = ?`,
-          )
-          .bind(...args, me.id)
-          .first<{ v: number | null }>();
-        if (my?.v) {
-          const above = await db
+        // one round trip: the board, this player's best and how many are ahead of it
+        const myV = `(SELECT ${agg} FROM scores WHERE ${where} AND user_id = ?)`;
+        const [t, my] = await db.batch([
+          topQ(),
+          db
             .prepare(
-              `SELECT COUNT(*) AS n FROM (SELECT user_id, ${agg} AS v FROM scores WHERE ${where} GROUP BY user_id) WHERE ${time ? "v > 0 AND v < ?" : "v > ?"}`,
+              `SELECT ${myV} AS v, (SELECT COUNT(*) FROM (SELECT user_id, ${agg} AS v FROM scores WHERE ${where} GROUP BY user_id) WHERE ${time ? `v > 0 AND v < ${myV}` : `v > ${myV}`}) AS n`,
             )
-            .bind(...args, my.v)
-            .first<{ n: number }>();
-          mine = { rank: (above?.n ?? 0) + 1, value: my.v };
-        }
+            .bind(...args, me.id, ...args, ...args, me.id),
+        ]);
+        rows = (t.results ?? []) as Row[];
+        const m = (my.results?.[0] ?? null) as { v: number | null; n: number } | null;
+        if (m?.v) mine = { rank: (m.n ?? 0) + 1, value: m.v };
+      } else {
+        rows = await pub;
       }
       return json(
         {
           kind: vs ? "wins" : time ? "time" : mode === "stars" ? "stars" : "score",
-          rows: (top.results ?? []).map((r, i) => ({
+          rows: rows.map((r, i) => ({
             rank: i + 1,
             name: r.name,
             hat: r.hat,
@@ -982,12 +1033,16 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
 
     // ---- public site config (ad placements) ----------------------------------
     if (path === "config" && method === "GET") {
-      const [ads, sp, health, adv] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db)]);
-      const sponsors = publicSponsors(sp, utcDay());
-      // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
-      // ads = guide ads (null while off) and cmp = Google's consent banner (src/lib/adSettings.ts)
-      const pub = publicAds(ads);
-      return json({ ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv }, 200, { "cache-control": "public, max-age=60" });
+      // every page asks for this, so the answer is kept 30 s per data centre (an admin change shows within about a minute)
+      const conf = await edgeCached(ctx, `config/${utcDay()}`, 30, async () => {
+        const [ads, sp, health, adv] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db)]);
+        const sponsors = publicSponsors(sp, utcDay());
+        // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
+        // ads = guide ads (null while off) and cmp = Google's consent banner (src/lib/adSettings.ts)
+        const pub = publicAds(ads);
+        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv };
+      });
+      return json(conf, 200, { "cache-control": "public, max-age=60" });
     }
     // This week's most played games, ranked by game starts (no counts are shared). Read before every build
     // (scripts/popular.mjs) to order category pages; cached for an hour.

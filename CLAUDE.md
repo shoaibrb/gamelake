@@ -263,6 +263,14 @@ at once. `me` GET writes last-seen with `ctx.waitUntil` on the primary, so its r
 is the primary, so the dashboard switch (D1 → gamelake → Settings → Read replication) is the on/off. Local: wrangler 3's miniflare has no
 `withSession` (the code falls back to env.DB); test sessions with wrangler 4 from outside the repo.
 
+Speed (20 Nov 2026, after replication went on): public answers that are the same for everyone sit in the data centre's edge cache
+for 30 s (`edgeCached` in functions/api, keys under `/api/_c/`): `ranks`, `leaderboard` (week boards keyed "week", not by the moving
+cut-off) and `config`. Only people who aren't signed in get the cached boards (guests never appear on them); a signed-in player reads
+fresh and gets the board, the crowns and their own place in ONE `db.batch` round trip, so their new points still show at once. A cold
+server copy skips the schema trip when the edge cache holds `/api/_c/schema/<print>`. IndexNow compares a SHA-256 of the sitemap (the
+HEAD ETag changed between data centres, so the whole `indexnow_seen` list was read ~70 times a day). Admin › Players counts rounds only
+for the 50 people on the page (the old per-person subquery scanned all visits: 3.4M rows a day).
+
 ## Release rules: quality, security, law, efficiency (Shoaib, 17 Nov 2026)
 Shoaib's bar: the highest quality games, 0 bugs, 0 security holes, 0 broken laws, nothing negative shipped; scalable, efficient,
 clean code. Every chat follows this before anything reaches `main`:

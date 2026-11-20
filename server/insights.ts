@@ -503,13 +503,39 @@ export async function people(db: D1Database, q: string, page: number, country = 
   const rows = await db
     .prepare(
       `SELECT ${WHO} AS who, MAX(v.last_at) AS last_at, MIN(v.started_at) AS first_at, COUNT(*) AS visits, COUNT(DISTINCT v.day) AS days,
-              SUM(v.active_s) AS active, MAX(v.country) AS country, MAX(v.device) AS device, MAX(v.uid) AS uid,
-              (SELECT COUNT(*) FROM rounds r WHERE r.sid IN (SELECT sid FROM visits x WHERE COALESCE('u:' || x.uid, 'v:' || x.vid, 's:' || x.sid) = ${WHO}) AND r.started = 1) AS rounds
+              SUM(v.active_s) AS active, MAX(v.country) AS country, MAX(v.device) AS device, MAX(v.uid) AS uid
        FROM visits v WHERE ${where} GROUP BY who ORDER BY last_at DESC LIMIT 50 OFFSET ?`,
     )
     .bind(...args, page * 50)
-    .all<{ who: string; last_at: number; first_at: number; visits: number; days: number; active: number; country: string; device: string; uid: string | null; rounds: number }>();
-  const list = rows.results ?? [];
+    .all<{ who: string; last_at: number; first_at: number; visits: number; days: number; active: number; country: string; device: string; uid: string | null }>();
+  const page50 = rows.results ?? [];
+  // Rounds for just these 50 people, in one indexed query. (It used to be worked out inside the list query for every
+  // person on the site, by scanning all visits per person: millions of rows read each time the Players list opened.)
+  const ids = { u: [] as string[], v: [] as string[], s: [] as string[] };
+  for (const r of page50) {
+    const k = r.who.slice(0, 1) as "u" | "v" | "s";
+    if (ids[k]) ids[k].push(r.who.slice(2));
+  }
+  const ors: string[] = [];
+  const orArgs: string[] = [];
+  const inList = (col: string, list: string[], extra: string) => {
+    if (!list.length) return;
+    ors.push(`(${extra}v.${col} IN (${list.map(() => "?").join(",")}))`);
+    orArgs.push(...list);
+  };
+  inList("uid", ids.u, "");
+  inList("vid", ids.v, "v.uid IS NULL AND ");
+  inList("sid", ids.s, "v.uid IS NULL AND v.vid IS NULL AND ");
+  const counts = ors.length
+    ? ((
+        await db
+          .prepare(`SELECT ${WHO} AS who, COUNT(*) AS n FROM visits v JOIN rounds r ON r.sid = v.sid AND r.started = 1 WHERE ${ors.join(" OR ")} GROUP BY who`)
+          .bind(...orArgs)
+          .all<{ who: string; n: number }>()
+      ).results ?? [])
+    : [];
+  const roundsOf = new Map(counts.map((c) => [c.who, c.n]));
+  const list = page50.map((r) => ({ ...r, rounds: roundsOf.get(r.who) ?? 0 }));
   const uids = list.map((r) => r.uid).filter((x): x is string => !!x);
   const names = uids.length
     ? ((await db.prepare(`SELECT id, name, username FROM users WHERE id IN (${uids.map(() => "?").join(",")})`).bind(...uids).all<{ id: string; name: string; username: string | null }>()).results ?? [])
