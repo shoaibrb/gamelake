@@ -2423,14 +2423,14 @@ export const variants: Variant[] = [
     seo: {
       en: {
         title: "South Korea Provinces Quiz: All 17 on the Map",
-        description: "Find South Korea's 17 provinces and metropolitan cities on the map, from Seoul to Jeju. Tap them level by level, or type the names on Hard. A free map game.",
+        description: "Find South Korea's 17 provinces and cities on the map, from Seoul to Jeju. Tap them level by level, or type the names on Hard. A free map game.",
       },
       es: {
         title: "Provincias de Corea del Sur: las 17 en el mapa",
         description: "Encuentra las 17 provincias y ciudades de Corea del Sur en el mapa, de Seúl a Jeju. Tócalas nivel a nivel o escribe los nombres en Difícil. Gratis.",
       },
       pt: {
-        title: "Províncias da Coreia do Sul: quiz com as 17 no mapa",
+        title: "Províncias da Coreia do Sul: as 17 no mapa",
         description: "Encontre as 17 províncias e cidades da Coreia do Sul no mapa, de Seul a Jeju. Toque nelas fase por fase ou digite os nomes no Difícil. Grátis.",
       },
       tr: {
@@ -2438,7 +2438,7 @@ export const variants: Variant[] = [
         description: "Seul'den Jeju'ya, Güney Kore'nin 17 il ve büyükşehrini haritada bul. Seviye seviye dokun ya da Zor modda adlarını yaz. Ücretsiz harita oyunu.",
       },
       fr: {
-        title: "Quiz provinces de Corée du Sud : les 17 sur la carte",
+        title: "Provinces de Corée du Sud : les 17 sur la carte",
         description: "Trouvez les 17 provinces et grandes villes de Corée du Sud sur la carte, de Séoul à Jeju. Touchez-les niveau par niveau, ou tapez leur nom en Difficile.",
       },
       de: {
@@ -2450,7 +2450,7 @@ export const variants: Variant[] = [
         description: "Trova le 17 province e città della Corea del Sud sulla cartina, da Seul a Jeju. Toccale livello per livello o scrivi i nomi in Difficile. Gioco gratis.",
       },
       pl: {
-        title: "Prowincje Korei Południowej: wszystkie 17 na mapie",
+        title: "Prowincje Korei Południowej: 17 na mapie",
         description: "Znajdź 17 prowincji i miast Korei Południowej na mapie, od Seulu po Czedżu. Wskazuj je poziom po poziomie albo wpisuj nazwy na poziomie Trudny.",
       },
       nl: {

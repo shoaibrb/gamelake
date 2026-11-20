@@ -55,8 +55,13 @@ split: ㄲ = ㄱㄱ, ㅘ = ㅗㅏ, ㅐ = ㅏㅣ):
 - Map Quiz pack `kr-provinces` (대한민국 시·도, `scripts/mapquiz/packs.mjs` + names in pack-names.json); Korean place names in the
   flag/capital/pack data by `scripts/korean/geo.mjs` (i18n-iso-countries, Natural Earth NAME_KO). No variant page for it yet.
 - One name per game: `games.ts` ko names are the source; `scripts/korean/names.py` rewrote helpers' other spellings; Teach me = 알려 줘.
-- Not done yet: Korean articles (only for terms Korea searches, like ja), a /ko/ variant page for the Korea pack, the new games of the
-  plan (사과게임, 반응속도 테스트, 타자연습 …).
+- 20 Nov evening: 10 Korean guides (`src/content/articles/ko/`, Ahrefs KR list in its index.ts), variant page `mapquiz-kr-provinces`
+  (ko 대한민국 지도 퀴즈, on 대한민국 지도 4.3K KD 0), 밸런스게임 title (gameSeo thisorthat ko). Fixed on the way: 21 Questions, First Date and
+  Red/Green Flag built cards from a short language list (ja and ko showed English); Hangul kept in Hopsketch/Flag/Map Quiz matching and in
+  guide heading anchors (ja anchors were empty too); chat filter checks Korean words inside words; Korean nickname filter.
+  Audit tools: /home/claude/tools/ko/audit.mjs (locale objects), htmlscan.py (built pages), tests/ko/crawl.py (every /ko/ game page).
+- Not done yet: the new games of the plan (사과게임, 반응속도 테스트, 타자연습 …); 36 Questions / Hot Takes cards are still English in
+  pl, nl, sv and ja (Korean done).
 
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays
