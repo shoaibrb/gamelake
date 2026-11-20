@@ -686,7 +686,7 @@ const ko: ToepStrings = {
   stakeIs: (n) => `판돈 ${n}`,
   trickOf: (n) => `트릭 ${n}/4`,
   lastTrick: "마지막 트릭!",
-  setupTitle: "토펜 새 게임",
+  setupTitle: "토펀 새 게임",
   setupBody: "핍, 홉스, 셸리와 겨뤄요. 한도에 닿은 사람은 탈락이에요.",
   limit: (n) => `${n}점에 탈락`,
   laundryOpt: "더러운 빨래",
@@ -743,7 +743,7 @@ const ko: ToepStrings = {
     knock: (p) => `노크해! 이 패면 대략 ${p}% 확률로 이겨.`,
     stay: (p) => `계속해: 이길 확률이 대략 ${p}%라서 더 큰 판돈을 걸 만해.`,
     fold: (p) => `포기해: 이길 확률이 대략 ${p}%밖에 안 돼.`,
-    wash: "바꿔: 그림 카드 네 장(A K Q J)은 토펜에서 제일 약한 카드야.",
+    wash: "바꿔: 그림 카드 네 장(A K Q J)은 토펀에서 제일 약한 카드야.",
   },
   quips: {
     hopWin: ["끝까지 버텼네!", "마지막 생존자야!"],

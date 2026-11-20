@@ -178,7 +178,7 @@ export const snakeTeach: Record<Locale, SnakeTeachStrings> = {
   },
   ko: {
     hello: "내가 속도를 조금 늦추고 먹이까지 가는 안전한 길을 보여 줄게. 화살표를 따라가!",
-    practice: "가르쳐 줘가 켜져 있어서 이 점수는 연습용이야. 순위표에는 안 올라가.",
+    practice: "알려 줘가 켜져 있어서 이 점수는 연습용이야. 순위표에는 안 올라가.",
     on: (k) =>
       ({
         food: "먹이까지 가는 길이 뻥 뚫렸어. 점을 따라가.",

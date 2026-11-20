@@ -540,7 +540,7 @@ const ko: DBStrings = {
   changePlayers: "새 설정",
   boxes: "상자",
   bestTurn: "최고의 턴",
-  board: "점과 상자 게임판",
+  board: "점 잇기 땅따먹기 게임판",
   line: "선",
   onlineStart: "선을 긋고 상자를 닫아요. 세 번째 변은 내주지 마세요!",
   onlineGrid: "온라인 게임은 5×5 판에서 해요.",

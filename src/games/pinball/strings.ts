@@ -1278,7 +1278,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     missionLabel: "미션",
     teach: {
       hello:
-        "가르쳐 줘가 켜졌어. 어디를 노리고 언제 플리퍼를 칠지 보여 줄게. 코치받은 게임은 최고 점수에 안 들어가.",
+        "알려 줘가 켜졌어. 어디를 노리고 언제 플리퍼를 칠지 보여 줄게. 코치받은 게임은 최고 점수에 안 들어가.",
       practice:
         "코치받은 게임이라 최고 점수나 순위표에 안 들어가.",
       flip: "지금!",

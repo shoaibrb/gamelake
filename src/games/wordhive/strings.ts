@@ -329,7 +329,7 @@ const it: WhStrings = {
 };
 
 const ko: WhStrings = {
-  title: "단어 벌집",
+  title: "워드 하이브",
   tagline: "글자 일곱 개, 단어가 가득한 벌집",
   rules: ["벌집의 글자로 4글자 이상의 단어를 만드세요.", "모든 단어에 가운데 금색 글자가 들어가야 해요.", "같은 글자는 여러 번 써도 돼요. 일곱 글자를 모두 쓴 단어는 7점을 더 받아요."],
   daily: "오늘의 벌집",
@@ -364,7 +364,7 @@ const ko: WhStrings = {
   showAll: "모두 보기",
   hideAll: "접기",
   turnTitle: "폰을 세로로 돌려 주세요",
-  turnSub: "단어 벌집은 세로 화면으로 해요.",
+  turnSub: "워드 하이브은 세로 화면으로 해요.",
   fullOn: "전체 화면",
   fullOff: "전체 화면 종료",
 };

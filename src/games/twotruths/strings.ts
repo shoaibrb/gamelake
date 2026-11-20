@@ -1234,7 +1234,7 @@ const it: TtStrings = {
 
 const ko: TtStrings = {
   same: "한 폰으로",
-  title: "두 개의 진실과 하나의 거짓말",
+  title: "진실 둘 거짓 하나",
   tagline: "나에 대해 세 가지를 말해요. 두 개는 진실이에요. 거짓말을 잡아낼 수 있을까요?",
   caseFile: "사건 파일 nº 001",
   meter: ["침착", "긴장", "거짓말?"],
@@ -1297,7 +1297,7 @@ const ko: TtStrings = {
   again: "다시 하기",
   newPack: "새 팩",
   share: "공유",
-  shareText: "GameLake에서 두 개의 진실과 하나의 거짓말을 했어요. 우리 거짓말을 잡아낼 수 있을까요?",
+  shareText: "GameLake에서 진실 둘 거짓 하나을 했어요. 우리 거짓말을 잡아낼 수 있을까요?",
   copied: "복사했어요!",
   waitWrite: (n) => `${n}명이 더 확정하기를 기다리는 중…`,
   writeOnline: "모두 동시에 써요. 아무도 내 답을 볼 수 없어요.",

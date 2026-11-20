@@ -346,7 +346,7 @@ const it: SbStrings = {
 };
 
 const ko: SbStrings = {
-  title: "스타 배틀",
+  title: "스타배틀",
   tagline: "예배당 창문 속 논리 퍼즐",
   rules: ["모든 가로줄과 세로줄에 별이 하나씩.", "유리 색깔마다 별이 하나씩.", "별끼리는 닿으면 안 돼요. 대각선으로도요."],
   levels: { easy: "쉬움", medium: "보통", hard: "어려움" },
@@ -379,11 +379,11 @@ const ko: SbStrings = {
   changeLevel: "난이도 바꾸기",
   newIn: (h, m) => `${h}시간 ${m}분 후에 새 퍼즐이 나와요.`,
   help: "모든 가로줄, 모든 세로줄, 모든 색깔에 별을 하나씩 놓으세요. 별끼리는 대각선으로도 닿으면 안 돼요. 칸을 한 번 누르면 점(별 없음), 두 번 누르면 별이에요.",
-  board: (n) => `스타 배틀 보드, ${n} × ${n}`,
+  board: (n) => `스타배틀 보드, ${n} × ${n}`,
   cell: (r, c, m) => `${r}행 ${c}열: ${m}`,
   marks: { empty: "빈칸", dot: "점", star: "별" },
   turnTitle: "휴대폰을 세로로 돌려 주세요",
-  turnSub: "스타 배틀은 세로 화면으로 플레이해요.",
+  turnSub: "스타배틀은 세로 화면으로 플레이해요.",
   fullOn: "전체 화면",
   fullOff: "전체 화면 종료",
 };
