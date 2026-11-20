@@ -1,0 +1,304 @@
+"use client";
+
+/**
+ * The card games' own frame (Shoaib approved the "Card games: own frame" canvas, 21 Nov 2026).
+ * GameShell draws it for any game that passes `room`: a walnut bar (Menu, Hops,
+ * the game's name and mode, its stats, its actions, the one sound button with the table's own track, full screen), the start card
+ * (how hard, the daily deal, online / challenge, Play) over the dealt table, the table itself in a wooden rail on the game's own felt,
+ * and the end card in the same wood and brass. The games keep their modes, stats and buttons; this only places them.
+ */
+
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import type { Locale } from "@/lib/i18n";
+import type { EndParts } from "../GameShell";
+import { AudioMenu } from "../AudioMenu";
+import { HopChip } from "../HopChip";
+import { addFontCss } from "../fontLink";
+import { setMusicTrack } from "../sfx";
+import { COZY, cozyEnd, Icon, ICONS, useCozy } from "../cozy/Cozy";
+import { ROOMS, XMAS_FELT, type RoomId } from "./rooms";
+import { ROOM_STRINGS } from "./strings";
+import { tableTrack } from "./tunes";
+import r from "./room.module.css";
+
+export { r as roomCss };
+
+export type RoomSpec = {
+  id: RoomId;
+  /** The game's name, in the page's language. */
+  title: string;
+  /** The game's `below` (Undo, New game …) goes in the bar instead of under the table (the patience games). */
+  barBelow?: boolean;
+  /** A Christmas page: the festive felt. */
+  xmas?: boolean;
+  /** The game's own setup choices (players, game length …), shown on the start card under How hard. */
+  options?: RoomOption[];
+  /** Deals with the picked mode and options (the games with a setup step); without it Play switches mode. */
+  onPlay?: (mode: string) => void;
+  /** A hand is going: Play with the same mode and options just goes back to it. */
+  inPlay?: boolean;
+  /** The game wants its setup (after New game, or at the end of a match): the start card opens. */
+  ask?: boolean;
+};
+export type RoomOption = { label: string; items: { id: string; label: string }[]; value: string; onPick: (id: string) => void };
+
+type Mode = { id: string; label: string; daily?: boolean; done?: boolean };
+const SPECIAL = new Set(["online", "race"]);
+
+/** One track a table, made once. */
+const tracks = new Map<RoomId, ReturnType<typeof tableTrack>>();
+const trackOf = (id: RoomId) => {
+  let t = tracks.get(id);
+  if (!t) tracks.set(id, (t = tableTrack(ROOMS[id].tune)));
+  return t;
+};
+
+/** The felt colours as CSS variables, set on the shell's root with the look class. */
+export function roomStyle(room: RoomSpec): CSSProperties {
+  const [a, b] = room.xmas ? XMAS_FELT : ROOMS[room.id].felt;
+  return { ["--felt-a" as string]: a, ["--felt-b" as string]: b };
+}
+
+/** The end card in wood and brass, Hops cheering (or not) over it. */
+export function roomEnd(kicker: string) {
+  return (p: EndParts) => {
+    const face = p.end.result === "won" ? "win" : p.end.result === "lost" ? "lost" : "think";
+    return cozyEnd({
+      kicker,
+      // eslint-disable-next-line @next/next/no-img-element
+      stamp: <img className={r.endHops} src={`/hop/${face}.webp`} alt="" width={84} height={84} />,
+    })(p);
+  };
+}
+
+/** Links that open a game straight into a mode (a table code, the daily from the hub, a Together invite) skip the start card. */
+function linkedIn() {
+  if (typeof window === "undefined") return false;
+  const q = new URLSearchParams(window.location.search);
+  return q.has("table") || q.has("play") || window.location.hash === "#daily";
+}
+
+export function RoomFrame({
+  locale,
+  room,
+  modes,
+  mode,
+  onMode,
+  stats,
+  below,
+  ended,
+  help,
+  children,
+}: {
+  locale: Locale;
+  room: RoomSpec;
+  modes: Mode[];
+  mode: string;
+  onMode: (id: string) => void;
+  stats: ReactNode;
+  below: ReactNode;
+  /** The end card is up (the start card never shows over it). */
+  ended: boolean;
+  help: string;
+  children: ReactNode;
+}) {
+  const t = ROOM_STRINGS[locale];
+  const c = COZY[locale];
+  const ctl = useCozy();
+
+  // the table's own music (heard only once the player turns music on)
+  useEffect(() => {
+    addFontCss("/fonts/cardroom.css");
+    setMusicTrack(trackOf(room.id));
+    return () => setMusicTrack(null);
+  }, [room.id]);
+
+  const plain = useMemo(() => modes.filter((m) => !m.daily && !SPECIAL.has(m.id)), [modes]);
+  const daily = modes.find((m) => m.daily);
+  const online = modes.find((m) => m.id === "online");
+  const race = modes.find((m) => m.id === "race");
+  const current = modes.find((m) => m.id === mode);
+
+  // the start card: first thing on the page, and again from Menu
+  const [open, setOpen] = useState(true);
+  const pickKey = `gl-room-pick-${room.id}`;
+  const [pick, setPick] = useState(() => plain.find((m) => m.id === mode)?.id ?? plain.find((m) => m.id === "medium")?.id ?? plain[0]?.id ?? mode);
+  useEffect(() => {
+    if (linkedIn()) setOpen(false);
+    try {
+      const saved = localStorage.getItem(pickKey);
+      if (saved && plain.some((m) => m.id === saved)) setPick(saved);
+    } catch {
+      /* private mode: the pick just isn't kept */
+    }
+    // the first paint only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // a mode switched from outside the card (an online invite, the daily from the hub) closes it
+  const lastMode = useRef(mode);
+  useEffect(() => {
+    if (mode !== lastMode.current && (SPECIAL.has(mode) || daily?.id === mode)) setOpen(false);
+    lastMode.current = mode;
+  }, [mode, daily]);
+  useEffect(() => {
+    if (room.ask) setOpen(true);
+  }, [room.ask]);
+  const showStart = open && !ended;
+
+  const go = (id: string) => {
+    setOpen(false);
+    if (id !== mode) onMode(id);
+  };
+  // the game's own choices changed on the card: Play deals again even in the same mode
+  const [changed, setChanged] = useState(false);
+  useEffect(() => {
+    if (open) setChanged(false);
+  }, [open]);
+  const play = () => {
+    const id = plain.some((m) => m.id === pick) ? pick : mode;
+    setOpen(false);
+    const same = id === mode && !changed;
+    if (room.onPlay && !(same && room.inPlay)) room.onPlay(id);
+    else if (id !== mode) onMode(id);
+  };
+  const choose = (id: string) => {
+    setPick(id);
+    try {
+      localStorage.setItem(pickKey, id);
+    } catch {
+      /* not kept */
+    }
+  };
+
+  const modeLabel = current?.label ?? "";
+  return (
+    <div {...ctl.rootProps} className={r.room} data-room={room.id}>
+      <header className={r.bar}>
+        <div className={r.brand}>
+          <button type="button" className={r.tool} onClick={() => setOpen(true)} aria-label={c.menu} title={c.menu} disabled={showStart}>
+            <Icon d={ICONS.menu} />
+          </button>
+          <HopChip className={r.hop} quiet />
+          <div className={r.titles}>
+            <span className={r.title}>{room.title}</span>
+            {modeLabel && <span className={r.mode}>{modeLabel}</span>}
+          </div>
+        </div>
+        {!showStart && stats ? <div className={r.stats}>{stats}</div> : null}
+        {!showStart && room.barBelow && below ? <div className={r.acts}>{below}</div> : null}
+        <div className={r.tools}>
+          <AudioMenu locale={locale} className={r.tool} track={t.tracks[room.id]} />
+          <button type="button" className={`${r.tool} ${r.fullBtn}`} onClick={ctl.toggleFull} aria-label={ctl.full ? c.exitFull : c.full} title={ctl.full ? c.exitFull : c.full}>
+            <Icon d={ctl.full ? ICONS.exitFull : ICONS.full} />
+          </button>
+        </div>
+      </header>
+
+      <div className={r.rail}>
+        <div className={r.felt} data-start={showStart || undefined}>
+          <div className={r.table} data-room-table inert={showStart || undefined}>
+            {children}
+          </div>
+          {showStart && (
+            <div className={r.startLayer}>
+              <section className={r.start} aria-label={room.title}>
+                <div className={r.startHead}>
+                  <span className={r.fan} aria-hidden="true">
+                    <span className={r.mini} data-s="s">
+                      A<i>♠&#xFE0E;</i>
+                    </span>
+                    <span className={r.mini} data-s="h">
+                      K<i>♥&#xFE0E;</i>
+                    </span>
+                  </span>
+                  <div>
+                    <h2 className={r.startTitle}>{room.title}</h2>
+                    <p className={r.blurb}>{help}</p>
+                  </div>
+                </div>
+                {plain.length > 1 && (
+                  <div className={r.group}>
+                    <span className={r.label}>{c.howHard}</span>
+                    <div className={r.tiles} role="radiogroup" aria-label={c.howHard}>
+                      {plain.map((m) => (
+                        <button key={m.id} type="button" role="radio" aria-checked={pick === m.id} className={r.tile} onClick={() => choose(m.id)}>
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {room.options?.map((o) => (
+                  <div key={o.label} className={r.group}>
+                    <span className={r.label}>{o.label}</span>
+                    <div className={r.tiles} role="radiogroup" aria-label={o.label}>
+                      {o.items.map((it) => (
+                        <button
+                          key={it.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={o.value === it.id}
+                          className={r.tile}
+                          onClick={() => {
+                            o.onPick(it.id);
+                            setChanged(true);
+                          }}
+                        >
+                          {it.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                {(daily || online || race) && (
+                  <div className={r.sides}>
+                    {daily && (
+                      <button type="button" className={r.side} onClick={() => go(daily.id)}>
+                        <span className={r.sideIcon}>
+                          <Icon d={ICONS.cal} />
+                        </span>
+                        <span className={r.sideText}>
+                          <b>{t.daily}</b>
+                          <small>{t.dailySub}</small>
+                        </span>
+                        {daily.done && <span className={r.badge}>{c.dailyDone}</span>}
+                      </button>
+                    )}
+                    {online && (
+                      <button type="button" className={r.side} onClick={() => go("online")}>
+                        <span className={r.sideIcon}>
+                          <Icon d={ICONS.users} />
+                        </span>
+                        <span className={r.sideText}>
+                          <b>{t.online}</b>
+                          <small>{t.onlineSub}</small>
+                        </span>
+                      </button>
+                    )}
+                    {race && (
+                      <button type="button" className={r.side} onClick={() => go("race")}>
+                        <span className={r.sideIcon}>
+                          <Icon d={ICONS.users} />
+                        </span>
+                        <span className={r.sideText}>
+                          <b>{race.label}</b>
+                          <small>{t.raceSub}</small>
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                )}
+                <button type="button" className={r.play} onClick={play}>
+                  <Icon d={ICONS.play} size={16} />
+                  {c.play}
+                </button>
+              </section>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {!room.barBelow && below ? <div className={r.dock}>{below}</div> : null}
+    </div>
+  );
+}

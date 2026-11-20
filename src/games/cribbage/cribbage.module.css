@@ -258,7 +258,7 @@
 }
 .picked {
   box-shadow:
-    0 0 0 3px #c8f53b,
+    0 0 0 3px var(--splash),
     0 8px 14px rgba(2, 18, 26, 0.45);
 }
 .hinted {
@@ -267,7 +267,7 @@
 @keyframes hinted {
   50% {
     box-shadow:
-      0 0 0 4px #c8f53b,
+      0 0 0 4px var(--splash),
       0 0 20px rgba(200, 245, 59, 0.9);
   }
 }
@@ -382,7 +382,7 @@
 .lit {
   transform: translateY(-8px);
   box-shadow:
-    0 0 0 3px #c8f53b,
+    0 0 0 3px var(--splash),
     0 0 16px rgba(200, 245, 59, 0.75);
 }
 .lines {
@@ -406,7 +406,7 @@
   text-transform: uppercase;
 }
 .lineNew {
-  background: #c8f53b !important;
+  background: var(--splash) !important;
   color: #0a1f2b;
   animation: bump 0.3s ease-out;
 }
@@ -516,7 +516,7 @@
   }
   .hinted {
     animation: none;
-    box-shadow: 0 0 0 4px #c8f53b;
+    box-shadow: 0 0 0 4px var(--splash);
   }
 }
 

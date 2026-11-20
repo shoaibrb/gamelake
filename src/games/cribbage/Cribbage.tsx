@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as RKeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -986,6 +987,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "cribbage", title: gameName("cribbage", locale) }}
       scene="solitaire"
       modes={modes}
       mode={mode}

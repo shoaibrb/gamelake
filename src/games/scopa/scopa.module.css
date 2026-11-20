@@ -38,7 +38,7 @@
   min-width: 0;
 }
 .opp[data-turn="true"] {
-  border-color: var(--lime, #c8f53b);
+  border-color: var(--lime, var(--splash));
 }
 .opp small {
   font-weight: 600;
@@ -117,16 +117,16 @@
 }
 .tc[data-cand="true"] {
   cursor: pointer;
-  outline: 3px dashed #c8f53b;
+  outline: 3px dashed var(--splash);
   outline-offset: 2px;
 }
 .tc[data-pick="true"] {
-  outline: 3px solid #c8f53b;
+  outline: 3px solid var(--splash);
   outline-offset: 2px;
   transform: translateY(-5px);
 }
 .tc[data-hint="true"] {
-  outline: 3px solid #c8f53b;
+  outline: 3px solid var(--splash);
   outline-offset: 2px;
 }
 .tc[data-take="true"] {
@@ -195,7 +195,7 @@
 }
 .hc[data-sel="true"] {
   transform: translateY(-12px);
-  outline: 3px solid #c8f53b;
+  outline: 3px solid var(--splash);
   outline-offset: 2px;
 }
 .hc:disabled {
@@ -260,7 +260,7 @@
   opacity: 0.85;
 }
 .sumRow b {
-  color: #c8f53b;
+  color: var(--splash);
   font-weight: 800;
   margin-left: 4px;
 }
@@ -303,7 +303,7 @@
   border: 0;
   cursor: pointer;
   font: 800 14px var(--font-sans);
-  background: #c8f53b;
+  background: var(--splash);
   color: #12310f;
 }
 .btn:disabled {

@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as RKeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -728,6 +729,7 @@ export function CrazyEights({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "crazyeights", title: gameName("crazyeights", locale) }}
       scene="crazyeights"
       modes={modes}
       mode={mode}

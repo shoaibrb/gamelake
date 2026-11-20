@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -562,6 +563,7 @@ export function TriPeaks({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "tripeaks", title: gameName("tripeaks", locale), barBelow: true }}
       scene="solitaire"
       modes={modes}
       mode={mode}

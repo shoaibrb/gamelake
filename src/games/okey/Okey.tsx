@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import {
   useCallback,
   useEffect,
@@ -1104,6 +1105,7 @@ export function Okey({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "okey", title: gameName("okey", locale) }}
       scene="mahjong"
       modes={modes}
       mode={mode}

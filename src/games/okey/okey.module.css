@@ -188,7 +188,7 @@
 }
 .seatTurn .avatar {
   transform: scale(1.14);
-  filter: drop-shadow(0 0 7px var(--pc, #c8f53b));
+  filter: drop-shadow(0 0 7px var(--pc, var(--splash)));
 }
 .seatTurn .who,
 .mePlate.seatTurn {
@@ -487,7 +487,7 @@
 }
 .sel .tile {
   box-shadow:
-    0 0 0 3px #c8f53b,
+    0 0 0 3px var(--splash),
     0 8px 12px rgba(2, 18, 26, 0.45);
 }
 .fresh .tile {
@@ -498,7 +498,7 @@
 }
 .sel.fresh .tile {
   box-shadow:
-    0 0 0 3px #c8f53b,
+    0 0 0 3px var(--splash),
     0 8px 12px rgba(2, 18, 26, 0.45);
 }
 .flash .tile {
@@ -530,7 +530,7 @@
 .teach.can {
   animation: teachPulse 1.1s ease-in-out infinite;
   box-shadow:
-    0 0 0 3px #c8f53b,
+    0 0 0 3px var(--splash),
     0 0 16px rgba(200, 245, 59, 0.8);
   border-radius: 12px;
 }
@@ -540,7 +540,7 @@
 @keyframes teachPulse {
   50% {
     box-shadow:
-      0 0 0 5px #c8f53b,
+      0 0 0 5px var(--splash),
       0 0 24px rgba(200, 245, 59, 0.9);
   }
 }

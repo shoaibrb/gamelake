@@ -31,7 +31,7 @@
   pointer-events: none;
 }
 .runBadge {
-  background: #c8f53b;
+  background: var(--splash);
   color: #14303a;
 }
 /* points rising from the pile */
@@ -48,7 +48,7 @@
 }
 .popBig {
   font-size: 20px;
-  color: #c8f53b;
+  color: var(--splash);
 }
 @keyframes rise {
   0% {

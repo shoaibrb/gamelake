@@ -50,7 +50,7 @@
 }
 .holeTag b {
   font: 800 22px/1.1 var(--font-display);
-  color: #c8f53b;
+  color: var(--splash);
 }
 /* end of a hole: the result, over the bottom of the table */
 .holeCard {
@@ -77,7 +77,7 @@
   font: 800 26px/1.1 var(--font-display);
 }
 .holeCard strong.under {
-  color: #c8f53b;
+  color: var(--splash);
 }
 .holeCard strong.over {
   color: #ffb38a;
@@ -96,7 +96,7 @@
   padding: 0 18px;
   border: 0;
   border-radius: 999px;
-  background: #c8f53b;
+  background: var(--splash);
   color: #14303a;
   font: 800 15px var(--font-sans);
   cursor: pointer;
@@ -151,9 +151,9 @@
   font: 800 13px/1 var(--font-display);
 }
 .scorecard li.under b {
-  border: 2px solid #c8f53b;
+  border: 2px solid var(--splash);
   border-radius: 50%;
-  color: #c8f53b;
+  color: var(--splash);
 }
 .scorecard li.over b {
   border: 2px solid #ffb38a;

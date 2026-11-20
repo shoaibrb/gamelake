@@ -1,5 +1,7 @@
 "use client";
 
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { gameName } from "@/lib/games";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { mulberry32, suitOf, type Card } from "../cards/cards";
@@ -170,6 +172,10 @@ export function Batak({ locale }: { locale: Locale }) {
   const [m, setMState] = useState<Match | null>(null);
   const [rules, setRules] = useState<Rules>({ variant: "solo", hands: 5 });
   const [setup, setSetup] = useState(false);
+  const setRule = (r: Rules) => {
+    setRules(r);
+    store(RULES, r);
+  };
   const [sel, setSel] = useState<Card | null>(null);
   const [sweep, setSweep] = useState<"show" | "sweeping" | "gone">("gone");
   /** "Teach me" was asked for this position (the game state object); it goes once you act. */
@@ -390,7 +396,7 @@ export function Batak({ locale }: { locale: Locale }) {
     const st = stage.current?.getBoundingClientRect();
     const b = el?.getBoundingClientRect();
     if (!st || !b) return;
-    particles.current?.ripple(b.left - st.left + b.width / 2, b.top - st.top + b.height / 2, 26, "#C8F53B");
+    particles.current?.ripple(b.left - st.left + b.width / 2, b.top - st.top + b.height / 2, 26, "#E2B464");
   };
 
   /** One event just happened (offline, or revealed from the table's log). */
@@ -989,6 +995,22 @@ export function Batak({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "batak",
+        title: gameName("batak", locale),
+        options: online ? undefined : [
+              { label: ROOM_STRINGS[locale].game, items: [{ id: "solo", label: t.solo }, { id: "partners", label: t.partners }], value: rules.variant, onPick: (id) => setRule({ ...rules, variant: id === "partners" ? "partners" : "solo" }) },
+              { label: t.handsLabel, items: HAND_CHOICES.map((x) => ({ id: String(x), label: t.hands(x) })), value: String(rules.hands), onPick: (id) => setRule({ ...rules, hands: HAND_CHOICES.find((x) => String(x) === id) ?? rules.hands }) },
+            ],
+        onPlay: online
+          ? undefined
+          : (md) => {
+              setMode(md as Mode);
+              begin(md as Mode);
+            },
+        inPlay: !!m && !setup,
+        ask: setup && !online,
+      }}
       scene="solitaire"
       modes={modes}
       mode={mode}
@@ -1085,61 +1107,6 @@ export function Batak({ locale }: { locale: Locale }) {
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game="batak" />
           )
-        ) : setup ? (
-          <div className={s.layer}>
-            <div className={`${s.panel} ${s.setup}`} role="dialog" aria-label={t.setupTitle}>
-              <h2>{t.setupTitle}</h2>
-              <p>{t.setupBody}</p>
-              <div className={s.variants} role="group" aria-label={t.setupTitle}>
-                {(["solo", "partners"] as const).map((x) => (
-                  <button
-                    key={x}
-                    type="button"
-                    aria-pressed={rules.variant === x}
-                    className={s.varBtn}
-                    onClick={() => {
-                      const r = { ...rules, variant: x };
-                      setRules(r);
-                      store(RULES, r);
-                      sfx.tap();
-                    }}
-                  >
-                    <b>{x === "solo" ? t.solo : t.partners}</b>
-                    <small>{x === "solo" ? t.soloBody : t.partnersBody}</small>
-                  </button>
-                ))}
-              </div>
-              <p className={s.optLabel}>{t.handsLabel}</p>
-              <div className={s.lengths} role="group" aria-label={t.handsLabel}>
-                {HAND_CHOICES.map((x) => (
-                  <button
-                    key={x}
-                    type="button"
-                    aria-pressed={rules.hands === x}
-                    className={s.lenBtn}
-                    onClick={() => {
-                      const r = { ...rules, hands: x };
-                      setRules(r);
-                      store(RULES, r);
-                      sfx.tap();
-                    }}
-                  >
-                    {t.hands(x)}
-                  </button>
-                ))}
-              </div>
-              <span className={s.team} aria-hidden="true">
-                {(rules.variant === "partners" ? [0, 2, 1, 3] : [0, 1, 2, 3]).map((k) => (
-                  <span key={k} className={s.teamFace}>
-                    <TokenArt char={CHAR[k]} />
-                  </span>
-                ))}
-              </span>
-              <button type="button" className={s.go} onClick={() => begin(modeRef.current)} autoFocus>
-                {t.deal}
-              </button>
-            </div>
-          </div>
         ) : null
       }
     >

@@ -6434,6 +6434,8 @@ const COVERS = {
   "xmasquiz-newyear": xmasquizNyN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
+  // the card games in their card-room frame (cardroom.js) replace the older covers above
+  ...(window.ROOM_COVERS || {}),
 };
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
 // earlier designs kept for reference, and drafts not yet chosen

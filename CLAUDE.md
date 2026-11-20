@@ -181,6 +181,33 @@ standard, the stage, board, keys and cover take the game's own look. Fonts load 
   navy/lime card). In full screen `.look.look` sets `--scene-radius: 0` (the scene layer was rounded and navy showed in the corners
   on phones) and paints `--cz-full-bg` itself (the fixed `[data-player]` can't read the game's variables).
 
+## Card games: the card-room frame (21 Nov 2026)
+Shoaib approved the canvas "Card games: own frame" (https://claude.ai/artifact/TkijpPaaaaHvCZhoNRKsrY): all 21 card games (Solitaire, Spider,
+FreeCell, Pyramid, TriPeaks, Golf, Hearts, Spades, Batak, Pinochle, Belote, Crazy Eights, Cribbage, Okey, Scopa, Briscola, Tressette, Scala 40,
+Burraco, Machiavelli, Truco) sit in one shared frame drawn by GameShell when a game passes `room={{ id, title }}` (kit `src/games/shared/cardroom/`):
+- `inRoom()` in GameShell turns on `edge noCoach hideModes hopInside noAudio`, takes `stats`/`below` off the shell and hands them, the modes and
+  the game's children to `RoomFrame.tsx`: walnut bar (Menu = start card, `HopChip quiet`, title + mode, the game's stats, `AudioMenu` with the
+  table's track, full screen; phones put stats and buttons on a second row), the table in a wooden rail on the game's own felt (`--felt-a/b`
+  from `rooms.ts`), the game's `below` in a dock under it (`barBelow: true` puts it in the bar instead: the patience games' Undo/New game),
+  the start card (How hard tiles from the game's own modes, Daily deal / Online / Challenge cards, Play; pick kept in `gl-room-pick-<id>`;
+  a `?table=`, `?play=` or `#daily` link skips it) and `roomEnd` (cozyEnd in wood and brass, Hops' face as the stamp). Site tokens
+  (`--splash` brass, `--surface*` walnut, `--ink` cream) are set on the look, so each game's own buttons and the online card follow; hard-coded
+  lime in the card games was replaced by `var(--splash)` (21 Nov). Full screen is edge to edge like the Cozy kit (`useCozy().rootProps`).
+- Games with their own setup step pass `options` (groups of choices shown on the start card, e.g. players 2/4, game length, Blind Nil on/off),
+  `onPlay(mode)` (deals with them), `inPlay` (Play with the same mode just goes back to the hand) and `ask` (the game wants its setup: the
+  start card opens again). Spades, Batak, Pinochle and Belote lost their own "New game of …" boxes; the Italian games and Burraco keep their
+  in-table panel only as a fallback. Strings in `cardroom/strings.ts` (12 locales; the rest from the Cozy kit's strings).
+- Music: each table its own track (`tunes.ts`: `tableTrack(spec)`, one synthesized band with comp patterns block/arp/strum/waltz/stride/
+  offbeat/trem/milonga/sparse, basses walk/pluck/oompah/habanera, grooves brush/swing/waltz/tarantella/milonga/darbuka/shuffle/bossa/folk/
+  polka/pop/shaker, leads with their own scales; voices and reverb from velvet/romance.ts). Specs and gains in `rooms.ts` (rendered RMS
+  ~0.028 like the Velvet tracks, peaks < 0.3; check with an OfflineAudioContext render), names per locale in `ROOM_STRINGS.tracks`. Off until
+  the player turns music on, like every game.
+- The default card back `/cards/back.svg` is navy with a brass lattice (the lily pad is gone). Covers: `scripts/covers/cardroom.js`
+  (`window.ROOM_COVERS`, loaded before covers.js and spread last into `COVERS`): the game's felt in a walnut rail with a brass line under a
+  warm light, French cards drawn there, Italian/Spanish cards from covers.js's `itCard3` / `spCard`.
+- A new card game: add a `RoomId`, its felt and tune to `rooms.ts`, its track names to `strings.ts`, pass `room` to GameShell, and a cover
+  function in cardroom.js. Fonts: DM Serif Display self-hosted (`/fonts/cardroom.css`).
+
 ## Hangman: gallows look (18 Nov 2026)
 `src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"
 (https://claude.ai/artifact/NrKLLVaEH2PALcnC5HgH1Y): its own standing like Gomoku/Pool (GameShell `edge noCoach hideModes stats={null}
@@ -437,7 +464,8 @@ for every game." (12 locales, in AudioMenu). `track` names the music now playing
 look); `noMusic` gives a Sound-only card for games without music (Hangman, Gomoku, Pool). Music and sound start OFF in every game until
 the player turns them on. Hops' face (`HopChip quiet`) and the game's own full-screen button sit in the same bar. Done 21 Nov 2026 for
 the Cozy kit (Word Guess, Mahjong, 2048, Water Sort, Jigsaw, Apple Game), Hangman, Gomoku, Pool, Ragdoll Ruckus (title bar and pause
-menu), Rooftop Scramble, Minesweeper, Sudoku, Word Search, Escape Room, and already Star Battle, Word Hive, Tangram, Fruit Merge.
+menu), Rooftop Scramble, Minesweeper, Sudoku, Word Search, Escape Room, the 21 card games (card-room frame, each with its own track), and
+already Star Battle, Word Hive, Tangram, Fruit Merge.
 Duet Rhythm keeps its volume button (the song IS the game, it plays with music off).
 
 ## Checklist for every new game

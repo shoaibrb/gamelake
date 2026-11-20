@@ -1,0 +1,111 @@
+/**
+ * The card games' own tables (Shoaib approved the "Card games: own frame" canvas, 21 Nov 2026):
+ * every card game shares the walnut bar, Hops, the sound card and full screen,
+ * and keeps its own felt and its own music. `felt` = [light middle, deep edge]. No browser code here.
+ */
+import type { TableSpec } from "./tunes";
+
+export type RoomId =
+  | "solitaire" | "spider" | "freecell" | "pyramid" | "tripeaks" | "golf"
+  | "hearts" | "spades" | "batak" | "pinochle" | "belote" | "crazyeights" | "cribbage" | "okey"
+  | "scopa" | "briscola" | "tressette" | "scala40" | "burraco" | "machiavelli" | "truco";
+
+const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
+const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
+const HARMONIC = [0, 2, 3, 5, 7, 8, 11];
+const MINOR_PENT = [0, 3, 5, 7, 10];
+const MAJOR = [0, 2, 4, 5, 7, 9, 11];
+const DORIAN = [0, 2, 3, 5, 7, 9, 10];
+
+export const ROOMS: Record<RoomId, { felt: [string, string]; tune: TableSpec }> = {
+  // patience: calm, one player
+  solitaire: {
+    felt: ["#2a7350", "#173f2c"],
+    tune: { key: 53, prog: [[0, "maj7"], [5, "maj9"], [2, "m7"], [7, "9"]], bpm: 72, meter: 4, comp: "piano", pat: "block", bass: "sub", groove: "brush", lead: "flute", pad: true, seed: 11, busy: 0.45, gain: 0.68 },
+  },
+  spider: {
+    felt: ["#3a4790", "#1b2050"],
+    tune: { key: 50, prog: [[0, "m9"], [5, "m7"], [10, "maj7"], [7, "7"]], bpm: 88, meter: 4, comp: "vibes", pat: "sparse", bass: "walk", groove: "swing", lead: "trumpet", swing: true, scale: MINOR_PENT, seed: 23, busy: 0.5, gain: 2.19 },
+  },
+  freecell: {
+    felt: ["#2a6f76", "#123a3f"],
+    tune: { key: 57, prog: [[0, "maj7"], [9, "m7"], [2, "m9"], [7, "sus"]], bpm: 76, meter: 4, comp: "guitar", pat: "arp", bass: "pluck", groove: "shaker", lead: "whistle", seed: 37, busy: 0.4, gain: 2.44 },
+  },
+  pyramid: {
+    felt: ["#9a5233", "#4a2212"],
+    tune: { key: 52, prog: [[0, "7"], [1, "maj7"], [10, "m7"], [0, "7"]], bpm: 92, meter: 4, comp: "kanun", pat: "arp", bass: "pluck", groove: "darbuka", lead: "ney", scale: HIJAZ, seed: 41, busy: 0.5, gain: 1.67 },
+  },
+  tripeaks: {
+    felt: ["#3f6585", "#1b3247"],
+    tune: { key: 55, prog: [[0, "add9"], [5, "add9"], [9, "m7"], [7, "sus"]], bpm: 108, meter: 3, comp: "guitar", pat: "strum", bass: "oompah", groove: "waltz", lead: "flute", seed: 53, busy: 0.55, gain: 1.44 },
+  },
+  golf: {
+    felt: ["#6a7b30", "#30380f"],
+    tune: { key: 48, prog: [[0, "6"], [9, "7"], [2, "m7"], [7, "7"]], bpm: 116, meter: 4, comp: "piano", pat: "stride", bass: "oompah", groove: "shuffle", lead: "clarinet", swing: true, scale: MAJOR, seed: 61, busy: 0.6, gain: 1.84 },
+  },
+  // trick-taking and shedding games against Hops or people
+  hearts: {
+    felt: ["#7a2a3a", "#3e121c"],
+    tune: { key: 45, prog: [[0, "m7"], [5, "m7"], [10, "maj7"], [7, "7"]], bpm: 96, meter: 3, comp: "piano", pat: "waltz", bass: "oompah", groove: "waltz", lead: "violin", pad: true, scale: HARMONIC, seed: 71, busy: 0.55, gain: 1.94 },
+  },
+  spades: {
+    felt: ["#2b4170", "#121d38"],
+    tune: { key: 46, prog: [[0, "maj7"], [9, "7"], [2, "m7"], [7, "7"]], bpm: 132, meter: 4, comp: "piano", pat: "stride", bass: "walk", groove: "swing", lead: "trumpet", swing: true, seed: 83, busy: 0.55, gain: 1.72 },
+  },
+  batak: {
+    felt: ["#8a2a24", "#40100c"],
+    tune: { key: 50, prog: [[0, "7"], [5, "m7"], [3, "maj7"], [0, "7"]], bpm: 104, meter: 4, comp: "saz", pat: "strum", bass: "pluck", groove: "darbuka", lead: "clarinet", scale: HIJAZ, seed: 97, busy: 0.6, gain: 1.68 },
+  },
+  pinochle: {
+    felt: ["#2f5a3d", "#14301d"],
+    tune: { key: 46, prog: [[0, "6"], [7, "7"], [7, "7"], [0, "6"], [5, "6"], [0, "6"], [7, "7"], [0, "6"]], bpm: 120, meter: 4, comp: "accordion", pat: "offbeat", bass: "oompah", groove: "polka", lead: "clarinet", scale: MAJOR, seed: 101, busy: 0.6, gain: 2.01 },
+  },
+  belote: {
+    felt: ["#2b5a86", "#112a44"],
+    tune: { key: 52, prog: [[0, "m6"], [7, "7"], [7, "7"], [0, "m6"], [5, "m6"], [0, "m6"], [7, "7"], [0, "m6"]], bpm: 150, meter: 3, comp: "guitar", pat: "waltz", bass: "oompah", groove: "waltz", lead: "accordion", scale: HARMONIC, seed: 113, busy: 0.6, gain: 1.8 },
+  },
+  crazyeights: {
+    felt: ["#5a2f72", "#28123a"],
+    tune: { key: 52, prog: [[0, "6"], [5, "9"], [9, "m7"], [7, "9"]], bpm: 128, meter: 4, comp: "marimba", pat: "offbeat", bass: "pluck", groove: "pop", lead: "whistle", seed: 127, busy: 0.6, gain: 1.85 },
+  },
+  cribbage: {
+    felt: ["#46603a", "#1f2f18"],
+    tune: { key: 50, prog: [[0, "add9"], [7, "add9"], [9, "m7"], [5, "add9"]], bpm: 120, meter: 3, comp: "guitar", pat: "strum", bass: "pluck", groove: "folk", lead: "violin", scale: DORIAN, seed: 131, busy: 0.65, gain: 1.42 },
+  },
+  okey: {
+    felt: ["#2a6a62", "#11332f"],
+    tune: { key: 45, prog: [[0, "m7"], [1, "maj7"], [10, "m7"], [0, "m7"]], bpm: 84, meter: 4, comp: "kanun", pat: "arp", bass: "pluck", groove: "darbuka", lead: "ney", scale: PHRYGIAN, seed: 149, busy: 0.45, gain: 1.56 },
+  },
+  // the Italian table
+  scopa: {
+    felt: ["#666230", "#2f2d10"],
+    tune: { key: 45, prog: [[0, "m6"], [0, "m6"], [7, "7"], [7, "7"], [0, "m6"], [5, "m6"], [7, "7"], [0, "m6"]], bpm: 300, meter: 6, comp: "mandolin", pat: "strum", bass: "oompah", groove: "tarantella", lead: "accordion", scale: HARMONIC, seed: 151, busy: 0.65, gain: 2.03 },
+  },
+  briscola: {
+    felt: ["#9a4a30", "#461c0f"],
+    tune: { key: 50, prog: [[0, "6"], [7, "7"], [7, "7"], [0, "6"], [5, "6"], [0, "6"], [7, "7"], [0, "6"]], bpm: 120, meter: 3, comp: "mandolin", pat: "waltz", bass: "oompah", groove: "waltz", lead: "accordion", scale: MAJOR, seed: 163, busy: 0.55, gain: 2.07 },
+  },
+  tressette: {
+    felt: ["#6a2438", "#2e0c18"],
+    tune: { key: 50, prog: [[0, "m7"], [5, "m7"], [7, "7"], [0, "m7"]], bpm: 76, meter: 4, comp: "guitar", pat: "arp", bass: "pluck", groove: "none", lead: "mandolin", scale: HARMONIC, seed: 173, busy: 0.4, gain: 2.55 },
+  },
+  scala40: {
+    felt: ["#36573f", "#16281b"],
+    tune: { key: 55, prog: [[0, "maj7"], [4, "m7"], [9, "7"], [2, "m7"], [7, "9"], [0, "6"], [2, "m7"], [7, "7"]], bpm: 112, meter: 4, comp: "piano", pat: "block", bass: "walk", groove: "swing", lead: "clarinet", swing: true, scale: MAJOR, seed: 181, busy: 0.55, gain: 1.6 },
+  },
+  burraco: {
+    felt: ["#296778", "#0f303a"],
+    tune: { key: 48, prog: [[0, "maj9"], [2, "m9"], [4, "m7"], [5, "maj7"]], bpm: 98, meter: 4, comp: "ep", pat: "block", bass: "pluck", groove: "bossa", lead: "flute", seed: 191, busy: 0.45, gain: 0.89 },
+  },
+  machiavelli: {
+    felt: ["#8a6a2a", "#3d2c0c"],
+    tune: { key: 50, prog: [[0, "min"], [10, "maj"], [8, "maj"], [7, "maj"], [0, "min"], [5, "min"], [7, "7"], [0, "min"]], bpm: 100, meter: 4, comp: "harpsi", pat: "arp", bass: "pluck", groove: "none", lead: "violin", scale: HARMONIC, seed: 197, busy: 0.6, gain: 2.69 },
+  },
+  truco: {
+    felt: ["#4f6a2c", "#222f10"],
+    tune: { key: 52, prog: [[0, "min"], [0, "min"], [7, "7"], [7, "7"], [0, "min"], [5, "min"], [7, "7"], [0, "min"]], bpm: 112, meter: 4, comp: "guitar", pat: "milonga", bass: "habanera", groove: "milonga", lead: "accordion", scale: HARMONIC, seed: 211, busy: 0.55, gain: 1.66 },
+  },
+};
+
+/** The festive table for the Christmas pages (Christmas Solitaire …). */
+export const XMAS_FELT: [string, string] = ["#2c6b45", "#123323"];

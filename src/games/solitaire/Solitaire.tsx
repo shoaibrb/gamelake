@@ -587,6 +587,7 @@ export function Solitaire({ locale, turn3 = false, xmas = false }: { locale: Loc
       locale={locale}
       scene="solitaire"
       sceneGame={xmas ? "solitaire-christmas" : undefined}
+      room={{ id: "solitaire", title: gameName("solitaire", locale), barBelow: true, xmas }}
       modes={modes}
       mode={mode}
       onMode={(m) => begin(m as Mode)}

@@ -54,6 +54,7 @@ import { HopsBubble } from "./HopsBubble";
 import { RewardUnlock, newRewards } from "./RewardUnlock";
 import { HopHide, HopShow, useHopFold } from "./HopFold";
 import { HopChipContext } from "./HopChip";
+import { RoomFrame, roomCss, roomEnd, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -125,7 +126,47 @@ type Props = {
    * rewards, share and the sponsor line and hands them over as ready-made parts.
    */
   endSkin?: (parts: EndParts) => ReactNode;
+  /**
+   * A card game in the card-room frame (cardroom/RoomFrame.tsx): the shell draws the walnut bar, start card, felt and end card
+   * round the game, from its own modes, stats and `below`, and plays the table's own music.
+   */
+  room?: RoomSpec;
 };
+
+/** A card game's props as the frame needs them: own bar, own start and end cards, everything inside the felt. */
+function inRoom(q: Props): Props {
+  const room = q.room;
+  if (!room) return q;
+  const label = q.modes.find((m) => m.id === q.mode)?.label ?? "";
+  return {
+    ...q,
+    edge: true,
+    noCoach: true,
+    hideModes: true,
+    hopInside: true,
+    noAudio: true,
+    stats: null,
+    below: undefined,
+    look: `${roomCss.look}${q.look ? ` ${q.look}` : ""}`,
+    lookStyle: { ...roomStyle(room), ...q.lookStyle },
+    endSkin: q.endSkin ?? roomEnd(label),
+    children: (
+      <RoomFrame
+        locale={q.locale}
+        room={room}
+        modes={q.modes}
+        mode={q.mode}
+        onMode={q.onMode}
+        stats={q.stats}
+        below={q.below}
+        ended={!!q.end}
+        help={q.help}
+      >
+        {q.children}
+      </RoomFrame>
+    ),
+  };
+}
 
 /** The pieces of the end card for a game that draws its own (`endSkin`). */
 export type EndParts = {
@@ -157,7 +198,8 @@ function safeInsets(): number {
 /** The smallest a game is shrunk to in full screen; below this the page scrolls instead. */
 const MIN_FIT = 0.6;
 
-export function GameShell(p: Props) {
+export function GameShell(props: Props) {
+  const p = inRoom(props);
   const t = chrome(p.locale);
   const noMusic = !!p.noMusic;
   const [muted, setMutedState] = useState(false);

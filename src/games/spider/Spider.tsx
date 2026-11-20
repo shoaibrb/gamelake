@@ -415,6 +415,7 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "spider", title: gameName("spider", locale), barBelow: true }}
       scene="solitaire"
       modes={modes}
       mode={mode}

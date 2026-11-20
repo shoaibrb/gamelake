@@ -459,6 +459,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "freecell", title: gameName("freecell", locale), barBelow: true }}
       scene="solitaire"
       modes={modes}
       mode={mode}

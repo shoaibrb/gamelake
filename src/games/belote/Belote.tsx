@@ -1,5 +1,7 @@
 "use client";
 
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { gameName } from "@/lib/games";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { isRed, mulberry32, suitOf, type Card } from "../cards/cards";
@@ -183,6 +185,10 @@ export function Belote({ locale }: { locale: Locale }) {
   const [m, setMState] = useState<Match | null>(null);
   const [rules, setRules] = useState<Rules>({ target: 1000, annonces: false });
   const [setup, setSetup] = useState(false);
+  const setRule = (r: Rules) => {
+    setRules(r);
+    store(RULES, r);
+  };
   const [sel, setSel] = useState<Card | null>(null);
   const [sweep, setSweep] = useState<"show" | "sweeping" | "gone">("gone");
   /** The turned card flying to the taker: "show" in the middle, "go" on its way. */
@@ -373,7 +379,7 @@ export function Belote({ locale }: { locale: Locale }) {
     const x = b.left - st.left + b.width / 2;
     const y = b.top - st.top + b.height / 2;
     if (burst) particles.current?.burst(x, y);
-    else particles.current?.ripple(x, y, 26, "#C8F53B");
+    else particles.current?.ripple(x, y, 26, "#E2B464");
   };
 
   const annText = (anns: Annonce[]) => anns.map((a) => `${t.ann[a.k]} (${a.cards.map(cardText).join(" ")})`).join(", ");
@@ -939,6 +945,22 @@ export function Belote({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "belote",
+        title: gameName("belote", locale),
+        options: online ? undefined : [
+              { label: ROOM_STRINGS[locale].length, items: TARGETS.map((x) => ({ id: String(x), label: t.lengths(x) })), value: String(rules.target), onPick: (id) => setRule({ ...rules, target: Number(id) }) },
+              { label: t.annOpt, items: [{ id: "0", label: ROOM_STRINGS[locale].off }, { id: "1", label: ROOM_STRINGS[locale].on }], value: rules.annonces ? "1" : "0", onPick: (id) => setRule({ ...rules, annonces: id === "1" }) },
+            ],
+        onPlay: online
+          ? undefined
+          : (md) => {
+              setMode(md as Mode);
+              begin(md as Mode);
+            },
+        inPlay: !!m && !setup,
+        ask: setup && !online,
+      }}
       scene="solitaire"
       modes={modes}
       mode={mode}
@@ -1015,56 +1037,6 @@ export function Belote({ locale }: { locale: Locale }) {
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game="belote" />
           )
-        ) : setup ? (
-          <div className={s.layer}>
-            <div className={`${s.panel} ${s.setup}`} role="dialog" aria-label={t.setupTitle}>
-              <h2>{t.setupTitle}</h2>
-              <p>{t.setupBody}</p>
-              <div className={s.lengths} role="group" aria-label={t.setupBody}>
-                {TARGETS.map((x) => (
-                  <button
-                    key={x}
-                    type="button"
-                    aria-pressed={rules.target === x}
-                    className={s.lenBtn}
-                    onClick={() => {
-                      const r = { ...rules, target: x };
-                      setRules(r);
-                      store(RULES, r);
-                      sfx.tap();
-                    }}
-                  >
-                    {t.lengths(x)}
-                  </button>
-                ))}
-              </div>
-              <label className={s.toggle}>
-                <input
-                  type="checkbox"
-                  checked={rules.annonces}
-                  onChange={(e) => {
-                    const r = { ...rules, annonces: e.target.checked };
-                    setRules(r);
-                    store(RULES, r);
-                  }}
-                />
-                <span>
-                  <b>{t.annOpt}</b>
-                  <small>{t.annOptBody}</small>
-                </span>
-              </label>
-              <span className={s.team} aria-hidden="true">
-                {[0, 2, 1, 3].map((k) => (
-                  <span key={k} className={s.teamFace}>
-                    <TokenArt char={CHAR[k]} />
-                  </span>
-                ))}
-              </span>
-              <button type="button" className={s.go} onClick={() => begin(modeRef.current)} autoFocus>
-                {t.deal}
-              </button>
-            </div>
-          </div>
         ) : null
       }
     >

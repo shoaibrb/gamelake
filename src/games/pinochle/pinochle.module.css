@@ -108,11 +108,11 @@
   color: #ff9a6b;
 }
 .bidderMark {
-  color: #c8f53b;
+  color: var(--splash);
 }
 .active .avatar {
   transform: scale(1.12);
-  filter: drop-shadow(0 0 8px #c8f53b);
+  filter: drop-shadow(0 0 8px var(--splash));
 }
 .active .seatText {
   box-shadow: 0 0 0 2px var(--splash);
@@ -129,7 +129,7 @@
   border-radius: 3px;
   border: 1.5px solid #f4ecd8;
   background:
-    radial-gradient(circle at 50% 50%, #c8f53b 0 14%, transparent 15%),
+    radial-gradient(circle at 50% 50%, var(--splash) 0 14%, transparent 15%),
     linear-gradient(160deg, #22b3a4 0%, #127a74 100%);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
@@ -249,7 +249,7 @@
   animation: in3 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .winner {
-  box-shadow: 0 0 0 3px #c8f53b, 0 0 18px rgba(200, 245, 59, 0.7);
+  box-shadow: 0 0 0 3px var(--splash), 0 0 18px rgba(200, 245, 59, 0.7);
 }
 .to0 {
   transform: translate(-50%, 220%) scale(0.6);
@@ -314,10 +314,10 @@
   filter: brightness(0.6) saturate(0.7);
 }
 .raised {
-  box-shadow: 0 0 0 3px #c8f53b, 0 10px 16px rgba(2, 18, 26, 0.5);
+  box-shadow: 0 0 0 3px var(--splash), 0 10px 16px rgba(2, 18, 26, 0.5);
 }
 .hinted {
-  box-shadow: 0 0 0 3px #c8f53b, 0 0 14px rgba(200, 245, 59, 0.7);
+  box-shadow: 0 0 0 3px var(--splash), 0 0 14px rgba(200, 245, 59, 0.7);
   animation: hinted 0.9s ease-in-out infinite;
 }
 .shake {
@@ -567,7 +567,7 @@
 }
 @keyframes hinted {
   50% {
-    box-shadow: 0 0 0 4px #c8f53b, 0 0 20px rgba(200, 245, 59, 0.9);
+    box-shadow: 0 0 0 4px var(--splash), 0 0 20px rgba(200, 245, 59, 0.9);
   }
 }
 /* `translate` adds to the card's own position (set inline as a transform) instead of replacing it */
@@ -729,7 +729,7 @@
 /* Hops' hint stays visible without the pulse too (reduced motion) */
 .passBtn.hinted,
 .trumpBtn.hinted {
-  box-shadow: 0 0 0 3px #c8f53b, 0 0 14px rgba(200, 245, 59, 0.7);
+  box-shadow: 0 0 0 3px var(--splash), 0 0 14px rgba(200, 245, 59, 0.7);
 }
 
 /* ---------- Pinochle: the bid stepper ---------- */
@@ -794,7 +794,7 @@
   box-shadow: none;
 }
 .bidGo.hinted {
-  box-shadow: 0 0 0 3px #c8f53b, 0 0 14px rgba(200, 245, 59, 0.7);
+  box-shadow: 0 0 0 3px var(--splash), 0 0 14px rgba(200, 245, 59, 0.7);
 }
 .trumpBtn small {
   color: #5a6f5a;

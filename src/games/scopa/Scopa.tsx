@@ -1,5 +1,7 @@
 "use client";
 
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { gameName } from "@/lib/games";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { celebrate } from "../cards/Cascade";
@@ -570,6 +572,13 @@ export function Scopa({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "scopa",
+        title: gameName("scopa", locale),
+        options: online ? undefined : [{ label: ROOM_STRINGS[locale].players, items: [2, 4].map((n) => ({ id: String(n), label: n === 2 ? t.players2 : t.players4 })), value: String(players), onPick: (id) => setPlayers(Number(id)) }],
+        onPlay: online ? undefined : (md) => begin(md as Mode, players),
+        inPlay: showTable,
+      }}
       scene="scopa"
       modes={modes}
       mode={mode}
@@ -580,7 +589,7 @@ export function Scopa({ locale }: { locale: Locale }) {
       stats={
         <>
           <span className={sh.turn}>
-            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "#c8f53b" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
+            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "var(--splash)" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
             {turnLabel}
           </span>
           <Stat label={`${t.pointsLabel} (${TARGET})`}>

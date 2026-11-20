@@ -1,5 +1,7 @@
 "use client";
 
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { gameName } from "@/lib/games";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { RANKS } from "../cards/cards";
@@ -178,6 +180,7 @@ export function Burraco({ locale }: { locale: Locale }) {
 
   const [mode, setModeState] = useState<Mode>("easy");
   const [players, setPlayers] = useState<2 | 4>(2);
+  const [target, setTarget] = useState<1005 | 2005>(1005);
   const [mLocal, setMState] = useState<Match | null>(null);
   const [setup, setSetup] = useState(false);
   const [sel, setSel] = useState<Card[]>([]);
@@ -731,6 +734,18 @@ export function Burraco({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "burraco",
+        title: gameName("burraco", locale),
+        options: online
+          ? undefined
+          : [
+              { label: ROOM_STRINGS[locale].players, items: [{ id: "2", label: t.players2 }, { id: "4", label: t.players4 }], value: String(players), onPick: (id) => setPlayers(id === "4" ? 4 : 2) },
+              { label: ROOM_STRINGS[locale].length, items: [{ id: "1005", label: t.quick }, { id: "2005", label: t.full }], value: String(target), onPick: (id) => setTarget(id === "2005" ? 2005 : 1005) },
+            ],
+        onPlay: online ? undefined : (md) => begin(md as Mode, target),
+        inPlay: showTable,
+      }}
       scene="burraco"
       modes={modes}
       mode={mode}
@@ -741,7 +756,7 @@ export function Burraco({ locale }: { locale: Locale }) {
       stats={
         <>
           <span className={sh.turn}>
-            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "#c8f53b" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
+            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "var(--splash)" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
             {turnLabel}
           </span>
           <Stat label={`${v.wins} / ${v.losses}`}>

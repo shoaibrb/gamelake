@@ -71,7 +71,7 @@
   min-height: 150px;
 }
 .trick[data-w="me"] {
-  box-shadow: inset 0 0 0 2px #c8f53b;
+  box-shadow: inset 0 0 0 2px var(--splash);
 }
 .trick[data-w="them"] {
   box-shadow: inset 0 0 0 2px rgba(255, 140, 120, 0.8);
@@ -167,7 +167,7 @@
   filter: saturate(0.75) brightness(0.92);
 }
 .handCard:focus-visible {
-  outline: 3px solid #c8f53b;
+  outline: 3px solid var(--splash);
   outline-offset: 2px;
 }
 
@@ -208,7 +208,7 @@
   background: #ffc93c;
 }
 .yes {
-  background: #c8f53b;
+  background: var(--splash);
 }
 .no {
   background: #ffb4a8;
@@ -218,7 +218,7 @@
   color: #eaf6ef;
 }
 .hinted {
-  outline: 3px solid #c8f53b;
+  outline: 3px solid var(--splash);
   outline-offset: 3px;
   animation: hint 0.8s ease-in-out infinite alternate;
 }
@@ -270,7 +270,7 @@
   padding: 0 22px;
   border: 0;
   border-radius: 14px;
-  background: #c8f53b;
+  background: var(--splash);
   color: #10252e;
   font: 800 16px/1 var(--font-display);
   cursor: pointer;
@@ -297,7 +297,7 @@
   cursor: pointer;
 }
 .targetBtn[aria-pressed="true"] {
-  background: #c8f53b;
+  background: var(--splash);
   color: #10252e;
 }
 
