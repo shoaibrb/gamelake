@@ -23,7 +23,10 @@ import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
 import g from "./guides.module.css";
 
-/** Heading anchor: "Cómo jugar: fichas" -> "como-jugar-fichas" (accents dropped, ASCII only). */
+/**
+ * Heading anchor: "Cómo jugar: fichas" -> "como-jugar-fichas" (accents dropped). Kana, kanji and Hangul stay ("체스-규칙"):
+ * they used to be dropped too, which left Japanese and Korean headings with an empty id and the contents links dead.
+ */
 export function slugify(text: string) {
   return text
     .toLowerCase()
@@ -31,7 +34,8 @@ export function slugify(text: string) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/ı/g, "i")
     .replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, "-")
+    .normalize("NFC")
+    .replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3]+/g, "-")
     .replace(/^-|-$/g, "");
 }
 

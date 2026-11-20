@@ -5,6 +5,7 @@
  * one game (Games › a game), every country (Players and returns › Countries) and one country.
  * Data from server/insights.ts (`insights/game`, `insights/countries`, `insights/country`), real people only.
  */
+import { locales } from "@/lib/i18n";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "@/lib/account";
 import { categoryNames, coverUrl, games } from "@/lib/games";
@@ -212,7 +213,7 @@ const langName = (code: string) => {
 };
 const deviceName = (d: string) => (d === "desktop" ? "Computer" : d ? d[0].toUpperCase() + d.slice(1) : "Unknown");
 const modeName = (m: string) => (!m ? "Standard" : m === "race" ? "Challenge" : m[0].toUpperCase() + m.slice(1));
-const SITE_LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv"]);
+const SITE_LOCALES = new Set<string>(locales);
 /** A country's main language, for "no GameLake page in … yet" (only where it isn't one of the site's 10). */
 const MAIN_LANG: Record<string, string> = {
   PK: "ur",

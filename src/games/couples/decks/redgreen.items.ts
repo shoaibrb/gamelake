@@ -1,5 +1,5 @@
 import type { Item } from "../types";
-import type { Locale } from "@/lib/i18n";
+import { locales, type Locale } from "@/lib/i18n";
 
 type Pack = Record<Locale, string[]>;
 
@@ -1072,7 +1072,8 @@ const LIFE: Pack = {
   ],
 };
 
-const locs: Locale[] = ["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv"];
+// every language (the card text exists in all of them; a shorter list here left ja and ko on English cards)
+const locs: readonly Locale[] = locales;
 const build = (p: string, d: Pack): Item[] =>
   d.en.map((_, i) => ({ p, t: Object.fromEntries(locs.map((l) => [l, [d[l][i]]])) as Item["t"] }));
 

@@ -110,8 +110,9 @@ export function norm(t: string): string {
     .replace(/ı/g, "i")
     .replace(/ł/g, "l")
     .replace(/ß/g, "ss")
-    .replace(/[^a-z0-9\u3040-\u309f\u30fc\u4e00-\u9fff]+/g, " ")
     .normalize("NFC")
+    // Hangul syllables are kept whole (NFD had split them into jamo, which the line below used to throw away)
+    .replace(/[^a-z0-9\u3040-\u309f\u30fc\u4e00-\u9fff\uac00-\ud7a3]+/g, " ")
     .trim();
 }
 const squash = (t: string) => norm(t).replace(/ /g, "");

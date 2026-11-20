@@ -6,6 +6,7 @@
  * DAILY_BITS must never change: only append new games at the end.
  * DAILY_IDS is the shorter list of dailies actually offered and counted today.
  */
+import { locales } from "@/lib/i18n";
 import type { Profile } from "./profile";
 import { noteEventDay } from "@/lib/events";
 
@@ -190,7 +191,7 @@ export function legacyDone(game: string, day: string): boolean {
   };
   if (own[game]) return stored(`gl-${own[game]}-daily-${day}`);
   if (game === "wordguess") {
-    for (const l of ["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja"]) {
+    for (const l of locales) {
       try {
         const raw = localStorage.getItem(`gl-wg-daily-${l}-${day}`);
         if (raw && (JSON.parse(raw) as { done?: boolean }).done) return true;

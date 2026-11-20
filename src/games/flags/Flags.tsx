@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import type { Locale } from "@/lib/i18n";
+import { locales, type Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -68,7 +68,7 @@ export type Kind = "flags" | "capitals" | "capitals-eu";
 /** A capital's names per language (without the aliases). */
 function pickLocales(c?: Record<string, unknown>): Partial<Record<Locale, string>> {
   const o: Partial<Record<Locale, string>> = {};
-  if (c) for (const l of ["en", "es", "pt", "tr", "fr", "de", "it", "pl"] as Locale[]) if (typeof c[l] === "string") o[l] = c[l] as string;
+  if (c) for (const l of locales) if (typeof c[l] === "string") o[l] = c[l] as string;
   return o;
 }
 const levelKey = (l: Level, k: Kind = "flags") => (k === "flags" ? `gl-flags-level-${l}` : `gl-${k}-level-${l}`);

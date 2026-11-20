@@ -29,7 +29,9 @@ export function norm(s: string): string {
     .replace(/ø/g, "o")
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
-    .replace(/[^a-z0-9\u3041-\u3096\u30fc\u4e00-\u9fff]/g, "");
+    // Korean names: put the syllables back together (NFD split them) and keep them
+    .normalize("NFC")
+    .replace(/[^a-z0-9\u3041-\u3096\u30fc\u4e00-\u9fff\uac00-\ud7a3]/g, "");
 }
 
 export type Index = { byKey: Map<string, Country>; list: { key: string; name: string; c: Country }[] };

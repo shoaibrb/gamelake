@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/i18n";
+import { locales, type Locale } from "@/lib/i18n";
 import type { Item } from "../types";
 
 /** 21 Questions: four jars of 21 notes each, written side by side so the arrays stay the same length. */
@@ -1117,7 +1117,8 @@ const D: Record<string, Record<Locale, string[]>> = {
   },
 };
 
-const LOCALES: Locale[] = ["en", "es", "pt", "tr", "fr", "de", "pl", "it"];
+// every language (the card text exists in all of them; a shorter list here left ja and ko on English cards)
+const LOCALES: readonly Locale[] = locales;
 
 export const ITEMS: Item[] = Object.entries(D).flatMap(([p, byLang]) =>
   byLang.en.map((_, i) => ({
