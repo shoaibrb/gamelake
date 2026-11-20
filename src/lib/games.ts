@@ -10,6 +10,7 @@ export type GameArt =
   | "wordhive"
   | "tangram"
   | "fruitmerge"
+  | "applegame"
   | "crossword"
   | "sudoku"
   | "minesweeper"
@@ -119,7 +120,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -559,6 +560,29 @@ export const games: Game[] = [
       sv: "Släpp frukt, slå ihop två likadana, odla en vattenmelon.",
       ja: "フルーツを落として同じもの同士を合体、すいかを目指そう。",
       ko: "과일을 떨어뜨리고 같은 둘을 합쳐 수박을 만들어요.",
+    },
+  },
+  {
+    id: "applegame",
+    art: "applegame",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs KR 21 Nov 2026: 사과게임 102K a month, KD 5
+    name: { en: "Apple Game", es: "Juego de las Manzanas", pt: "Jogo da Maçã", tr: "Elma Oyunu", fr: "Jeu des Pommes", de: "Apfelspiel", it: "Gioco delle Mele", pl: "Gra w Jabłka", nl: "Appelspel", sv: "Äppelspelet", ja: "りんごゲーム", ko: "사과게임" },
+    slug: { en: "apple-game", es: "juego-de-las-manzanas", pt: "jogo-da-maca", tr: "elma-oyunu", fr: "jeu-des-pommes", de: "apfelspiel", it: "gioco-delle-mele", pl: "gra-w-jablka", nl: "appelspel", sv: "appelspelet", ja: "ringo-game", ko: "apple-game" },
+    blurb: {
+      en: "Box apples that add up to 10. Two minutes on the clock.",
+      es: "Encierra manzanas que sumen 10. Dos minutos de reloj.",
+      pt: "Marque maçãs que somem 10. Dois minutos no relógio.",
+      tr: "Toplamı 10 olan elmaları kutula. Süre iki dakika.",
+      fr: "Encadrez des pommes qui font 10. Deux minutes au chrono.",
+      de: "Rahme Äpfel ein, die zusammen 10 ergeben. Zwei Minuten Zeit.",
+      it: "Racchiudi mele che fanno 10. Due minuti sull'orologio.",
+      pl: "Obrysuj jabłka, które dają 10. Dwie minuty na zegarze.",
+      nl: "Omkader appels die samen 10 zijn. Twee minuten op de klok.",
+      sv: "Rama in äpplen som blir 10. Två minuter på klockan.",
+      ja: "合計10になるりんごを囲もう。制限時間は2分。",
+      ko: "합이 10이 되는 사과를 묶어요. 제한 시간 2분.",
     },
   },
   {

@@ -68,6 +68,28 @@ const nl: GuideSet = {
         ["Is tangram goed voor kinderen?", "Ja. Het traint vormgevoel en ruimtelijk inzicht, en op Makkelijk helpen lijnen in de vorm."],
       ],
     },
+    applegame: {
+      intro:
+        "Speel gratis het Appelspel: trek een kader over appels waarvan de getallen samen precies 10 zijn en ze vallen uit de kist. Je hebt 2 minuten om zoveel mogelijk appels te plukken uit een kist van 170.",
+      howTo: [
+        "Druk op de kist en sleep om een kader te trekken. Elke appel waarvan het midden in het kader ligt, telt mee.",
+        "Zijn de getallen in het kader samen precies 10, dan vallen de appels eruit en is elke appel een punt. Elk ander totaal doet niets.",
+        "Een kader kan twee appels of tien bevatten: 1 + 9, 2 + 3 + 5 en 1 + 1 + 2 + 2 + 4 werken allemaal. Lege plekken tellen niet.",
+        "Klassiek geeft je 2 minuten. Rustig heeft geen klok en eindigt als geen kader meer 10 is. De dagpuzzel is voor iedereen dezelfde kist, met gouden appels die dubbel tellen.",
+      ],
+      tips: [
+        "Grote kaders met veel kleine getallen leveren het meest op: pak ze terwijl de kleine getallen nog naast elkaar liggen.",
+        "Bewaar de makkelijke paren (9 + 1, 8 + 2) voor later; ze zitten zelden in de weg.",
+        "Geplukte appels laten gaten achter, en een kader kan over een gat heen appels verbinden die ver uit elkaar lagen.",
+        "Tik op Hops voor Leer het me: hij tekent een kader dat 10 is en leest de som voor.",
+      ],
+      faq: [
+        ["Hoe speel je het appelspel?", "Trek een kader over appels zodat hun getallen samen precies 10 zijn. Die appels verdwijnen en elke appel is een punt. Haal er zoveel mogelijk in 2 minuten."],
+        ["Wat is een goede score?", "60 appels geven één ster, 90 twee en 120 drie. De hele kist leeg krijgen is heel zeldzaam."],
+        ["Mag een kader over lege plekken gaan?", "Ja. Alleen de appels die nog in het kader liggen tellen mee, dus een kader mag over gaten heen."],
+        ["Kan ik tegen een vriend spelen?", "Ja. Daag iemand online uit: jullie krijgen dezelfde kist en wie in 2 minuten de meeste appels plukt, wint."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Speel het watermeloen spel gratis online: laat fruit in de kist vallen en als twee dezelfde elkaar raken, smelten ze samen tot een grotere, van kers tot watermeloen. Houd het fruit zo lang mogelijk onder de rode lijn.",

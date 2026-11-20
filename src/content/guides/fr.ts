@@ -69,6 +69,28 @@ const fr: GuideSet = {
         ["Le tangram est-il bien pour les enfants ?", "Oui. Il développe le sens des formes et de l'espace, et le niveau Facile montre des traits d'aide."],
       ],
     },
+    applegame: {
+      intro:
+        "Jouez gratuitement au Jeu des Pommes : tracez un cadre sur des pommes dont les nombres font exactement 10 et elles sortent de la caisse. Vous avez 2 minutes pour en cueillir le plus possible, dans une caisse de 170.",
+      howTo: [
+        "Appuyez sur la caisse et glissez pour tracer un cadre. Chaque pomme dont le centre est dans le cadre compte.",
+        "Si les nombres du cadre font exactement 10, les pommes sortent et chacune rapporte un point. Tout autre total ne fait rien.",
+        "Un cadre peut contenir deux pommes ou dix : 1 + 9, 2 + 3 + 5 et 1 + 1 + 2 + 2 + 4 marchent. Les cases vides ne comptent pas.",
+        "Classique dure 2 minutes. Détente n'a pas de chrono et s'arrête quand plus aucun cadre ne fait 10. Le défi du jour est la même caisse pour tous, avec des pommes dorées qui comptent double.",
+      ],
+      tips: [
+        "Les grands cadres avec beaucoup de petits nombres rapportent le plus : prenez-les tant que les petits nombres sont encore voisins.",
+        "Gardez les paires faciles (9 + 1, 8 + 2) pour plus tard ; elles bloquent rarement quoi que ce soit.",
+        "Retirer des pommes ouvre des trous, et un cadre peut enjamber un trou pour réunir des pommes éloignées.",
+        "Touchez Hops pour Apprends-moi : il entoure un cadre qui fait 10 et lit l'addition.",
+      ],
+      faq: [
+        ["Comment jouer au jeu des pommes ?", "Tracez un cadre sur des pommes pour que leurs nombres fassent exactement 10. Ces pommes disparaissent et chacune rapporte un point. Faites-en le plus possible en 2 minutes."],
+        ["Quel est un bon score ?", "60 pommes donnent une étoile, 90 deux et 120 trois. Vider toute la caisse est très rare."],
+        ["Un cadre peut-il passer sur des cases vides ?", "Oui. Seules les pommes encore dans le cadre sont additionnées : un cadre peut enjamber des trous."],
+        ["Puis-je jouer contre un ami ?", "Oui. Défiez un ami en ligne : vous avez la même caisse, et celui qui cueille le plus de pommes en 2 minutes gagne."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Jouez au jeu de la pastèque gratuitement : lâchez des fruits dans la caisse ; quand deux fruits pareils se touchent, ils fusionnent en un plus gros, de la cerise jusqu'à la pastèque. Gardez les fruits sous la ligne rouge le plus longtemps possible.",

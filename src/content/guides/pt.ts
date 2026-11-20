@@ -69,6 +69,28 @@ const pt: GuideSet = {
         ["Tangram é bom para crianças?", "Sim. Desenvolve noção de formas e espaço, e no Fácil aparecem linhas de ajuda."],
       ],
     },
+    applegame: {
+      intro:
+        "Jogue grátis o Jogo da Maçã: arraste um quadro sobre maçãs cujos números somem exatamente 10 e elas saem da caixa. Você tem 2 minutos para pegar o máximo de maçãs de uma caixa com 170.",
+      howTo: [
+        "Toque na caixa e arraste para desenhar um quadro. Conta cada maçã cujo centro fica dentro dele.",
+        "Se os números do quadro somarem exatamente 10, as maçãs saem e cada uma vale um ponto. Qualquer outra soma não faz nada.",
+        "Um quadro pode ter duas maçãs ou dez: 1 + 9, 2 + 3 + 5 e 1 + 1 + 2 + 2 + 4 valem. Espaços vazios não contam.",
+        "O Clássico dá 2 minutos. O Tranquilo não tem relógio e acaba quando nenhum quadro soma 10. O desafio diário é a mesma caixa para todos, com maçãs douradas que valem o dobro.",
+      ],
+      tips: [
+        "Quadros grandes com muitos números pequenos valem mais: faça-os enquanto os números pequenos ainda estão juntos.",
+        "Guarde os pares fáceis (9 + 1, 8 + 2) para depois; eles quase nunca atrapalham.",
+        "Tirar maçãs abre espaços, e um quadro pode atravessar um espaço para juntar maçãs que estavam longe.",
+        "Toque no Hops para usar Me ensina: ele marca um quadro que soma 10 e diz a conta.",
+      ],
+      faq: [
+        ["Como se joga o jogo da maçã?", "Arraste um quadro sobre maçãs para que os números somem exatamente 10. Essas maçãs somem e cada uma vale um ponto. Faça o máximo em 2 minutos."],
+        ["Qual é uma boa pontuação?", "60 maçãs dão uma estrela, 90 dão duas e 120 dão três. Esvaziar a caixa toda é muito raro."],
+        ["Um quadro pode passar por espaços vazios?", "Sim. Só as maçãs que ainda estão dentro são somadas, então o quadro pode atravessar espaços."],
+        ["Posso jogar contra um amigo?", "Sim. Desafie um amigo online: os dois recebem a mesma caixa e ganha quem pegar mais maçãs em 2 minutos."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Jogue o jogo da melancia grátis online: solte frutas na caixa e, quando duas iguais se encostam, viram uma maior, da cereja até a melancia. Mantenha as frutas abaixo da linha vermelha o máximo que puder.",

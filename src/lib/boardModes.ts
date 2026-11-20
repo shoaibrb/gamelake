@@ -54,6 +54,8 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   // Word Hive and Fruit Merge have no difficulty: the daily and the free game
   wordhive: [{ id: "daily" }, { id: "solo", label: PRACTICE }],
   fruitmerge: [{ id: "solo", label: CLASSIC }, { id: "daily" }],
+  // Apple Game: Classic rounds and the Daily (Relax games keep no board)
+  applegame: [{ id: "solo", label: CLASSIC }, { id: "daily" }],
 };
 
 /** Co-op games: the table names no winner, so there is no Online board of wins. */

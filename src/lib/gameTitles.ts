@@ -158,6 +158,21 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "칠교놀이를 온라인에서 무료로: 일곱 조각으로 모양을 채우세요. 수백 개의 탱그램 퍼즐, 세 단계 난이도, 매일 새 퍼즐. 설치 없이 바로.",
     },
   },
+  // Apple Game (21 Nov 2026): Korea searches 사과게임 102K a month (KD 5)
+  applegame: {
+    en: {
+      title: "Apple Game: Make 10 Puzzle, Play Free Online",
+      description: "Play the apple game free: drag a box over apples that add up to 10 and they drop out. Two minutes, a daily crate and online challenges. No download.",
+    },
+    ja: {
+      title: "りんごゲーム：合計10を作るパズルを無料でプレイ",
+      description: "りんごゲームを無料で。合計10になるりんごを枠で囲むと消えます。制限時間2分、毎日のりんご箱、オンライン対戦も。ダウンロード不要。",
+    },
+    ko: {
+      title: "사과게임: 무료로 바로 하는 합 10 사과 게임",
+      description: "사과게임을 무료로 즐겨요. 합이 10이 되는 사과를 드래그해서 묶으면 사라져요. 2분 클래식, 오늘의 사과 상자, 친구와 대결까지. 설치 없이 바로.",
+    },
+  },
   fruitmerge: {
     en: {
       title: "Fruit Merge: Play the Watermelon Game Free",

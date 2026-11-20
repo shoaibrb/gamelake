@@ -116,6 +116,8 @@ export const TABLE_GAMES = {
   pinball: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   // a 60-second round, plus a second for the last hits to arrive
   whackamole: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 61 },
+  // Apple Game: a 2-minute round on the same crate, plus a second for the last box to arrive
+  applegame: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 121 },
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
   airhockey: { kind: "live", seats: { min: 2, max: 2 } },

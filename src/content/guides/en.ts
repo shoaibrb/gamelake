@@ -69,6 +69,28 @@ const en: GuideSet = {
         ["Is Tangram good for kids?", "Yes. It builds shape sense and spatial thinking, and Easy shows the lines inside the shape as a help."],
       ],
     },
+    applegame: {
+      intro:
+        "Play the Apple Game free online: drag a box over apples whose numbers add up to exactly 10 and they drop out of the crate. You have 2 minutes to pick as many apples as you can, in a crate of 170.",
+      howTo: [
+        "Press on the crate and drag to draw a box. Every apple whose middle is inside the box is counted.",
+        "If the numbers in the box add up to exactly 10, the apples drop out and each one is a point. Any other total does nothing.",
+        "A box can hold two apples or ten: 1 + 9, 2 + 3 + 5 and 1 + 1 + 2 + 2 + 4 all work. Empty spaces in a box don't count.",
+        "Classic gives you 2 minutes. Relax has no clock and ends when no box can make 10. The Daily is the same crate for everyone, with golden apples worth double.",
+      ],
+      tips: [
+        "Big boxes with many small numbers are worth the most: take them while the small numbers are still next to each other.",
+        "Save the easy pairs (9 + 1, 8 + 2) for later; they rarely block anything.",
+        "Clearing apples opens gaps, and a box can reach across a gap to pair apples that were far apart.",
+        "Tap Hops for Teach me: he outlines a box that makes 10 and reads the sum out.",
+      ],
+      faq: [
+        ["How do you play the apple game?", "Drag a box over apples so the numbers inside add up to exactly 10. Those apples disappear and each one scores a point. Score as many as you can in 2 minutes."],
+        ["What is a good score?", "60 apples earns one star, 90 two and 120 three. Clearing the whole crate is very rare."],
+        ["Can a box go over empty spaces?", "Yes. Only the apples still in the box are added up, so a box can reach over gaps."],
+        ["Can I play against a friend?", "Yes. Challenge a friend online: you both get the same crate, and whoever picks more apples in 2 minutes wins."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Play Fruit Merge free online: drop fruit into the crate, and when two of the same touch they merge into a bigger one, from a cherry all the way to a watermelon. Keep the pile under the red line for as long as you can.",

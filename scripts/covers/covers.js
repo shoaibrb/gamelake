@@ -6176,11 +6176,63 @@ function watersortAtelier() {
   return o;
 }
 
+/** Apple Game: the orchard crate seen from above, a gold box round 3 + 7 just picked, its apples hopping out. */
+function applegameCrate() {
+  const wood = U("awo"), blur = U("abl");
+  let o = `<defs>
+<linearGradient id="${wood}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c88b4b"/><stop offset="1" stop-color="#a96c33"/></linearGradient>
+<filter id="${blur}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="#efdfbf"/>`;
+  for (let i = 0; i < 400; i += 8) o += `<path d="M${i} 0 V400" stroke="#d9c39a" stroke-width="1" opacity=".35"/>`;
+  o += `<rect x="18" y="40" width="364" height="330" rx="18" fill="#4a2a12" opacity=".35" filter="url(#${blur})" transform="translate(0 14)"/>`;
+  o += `<rect x="18" y="40" width="364" height="330" rx="18" fill="url(#${wood})"/>`;
+  for (let x = 18 + 72; x < 382; x += 72) o += `<rect x="${x - 1.5}" y="40" width="3" height="330" fill="#5c3412" opacity=".25"/>`;
+  o += `<rect x="18" y="40" width="364" height="330" rx="18" fill="none" stroke="#8d5526" stroke-width="16"/>`;
+  o += `<rect x="28" y="50" width="344" height="310" rx="8" fill="none" stroke="#6e3f17" stroke-width="3"/>`;
+  // 6 × 5 apples; the picked pair (row 2, columns 2 and 3) sits in the gold box
+  const nums = [
+    [4, 1, 6, 2, 8, 3],
+    [2, 5, 9, 3, 1, 7],
+    [6, 4, 3, 7, 5, 2],
+    [1, 8, 2, 6, 4, 9],
+    [3, 7, 5, 1, 2, 6],
+  ];
+  const cell = 54, x0 = 47, y0 = 68;
+  const apple = (cx, cy, n, gold = false, r = 23, lift = 0) => {
+    const g = U("ag");
+    const [hi, mid, lo] = gold ? ["#fff3b0", "#f2c230", "#b78414"] : ["#ff9a90", "#e3262e", "#a5121a"];
+    let s = `<radialGradient id="${g}" cx=".34" cy=".3" r=".8"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient>`;
+    s += `<ellipse cx="${f(cx + 2)}" cy="${f(cy + r * 0.92 + lift)}" rx="${f(r * 0.8)}" ry="${f(r * 0.2)}" fill="#3a1a08" opacity="${lift ? 0.18 : 0.28}"/>`;
+    s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="url(#${g})"/>`;
+    s += `<ellipse cx="${f(cx - r * 0.38)}" cy="${f(cy - r * 0.42)}" rx="${f(r * 0.24)}" ry="${f(r * 0.13)}" fill="#fff" opacity=".6" transform="rotate(-35 ${f(cx - r * 0.38)} ${f(cy - r * 0.42)})"/>`;
+    s += `<path d="M${f(cx)} ${f(cy - r * 0.9)} q${f(r * 0.04)} ${f(-r * 0.3)} ${f(r * 0.18)} ${f(-r * 0.42)}" stroke="#5a3a18" stroke-width="${f(r * 0.12)}" fill="none" stroke-linecap="round"/>`;
+    s += `<path d="M${f(cx + r * 0.1)} ${f(cy - r * 1.12)} q${f(r * 0.4)} ${f(-r * 0.24)} ${f(r * 0.62)} ${f(r * 0.06)} q${f(-r * 0.32)} ${f(r * 0.24)} ${f(-r * 0.62)} ${f(-r * 0.06)}Z" fill="#4fae3c"/>`;
+    s += `<text x="${f(cx)}" y="${f(cy + r * 0.12)}" text-anchor="middle" dominant-baseline="central" font-family="Lilita" font-size="${f(r * 1.05)}" fill="${gold ? "#4a2a12" : "#fff"}" stroke="${gold ? "none" : "#7b0a10"}" stroke-width="${gold ? 0 : 1.2}" paint-order="stroke">${n}</text>`;
+    return s;
+  };
+  for (let r = 0; r < 5; r++)
+    for (let c = 0; c < 6; c++) {
+      if (r === 2 && (c === 2 || c === 3)) continue;
+      if ((r === 0 && c === 4) || (r === 3 && c === 0) || (r === 4 && c === 5)) continue; // already picked
+      o += apple(x0 + c * cell + cell / 2, y0 + r * cell + cell / 2, nums[r][c], r === 4 && c === 1);
+    }
+  // the gold box and the two apples hopping out of it
+  const bx = x0 + 2 * cell - 4, by = y0 + 2 * cell - 4;
+  o += `<rect x="${bx}" y="${by}" width="${cell * 2 + 8}" height="${cell + 8}" rx="12" fill="#ffd34d" opacity=".28" stroke="#ffd34d" stroke-width="4"/>`;
+  o += apple(x0 + 2.5 * cell - 4, y0 + 2.5 * cell - 12, 3, false, 26, 12);
+  o += apple(x0 + 3.5 * cell + 4, y0 + 2.5 * cell - 16, 7, false, 26, 16);
+  // the total chip
+  o += `<g transform="translate(${bx + cell - 35} ${by + cell + 2}) rotate(-4)"><rect x="0" y="0" width="78" height="40" rx="20" fill="#ffd34d"/><rect x="0" y="4" width="78" height="40" rx="20" fill="#c99a14" opacity=".55" transform="translate(0 0)"/><rect x="0" y="0" width="78" height="40" rx="20" fill="#ffd34d"/><text x="39" y="21" text-anchor="middle" dominant-baseline="central" font-family="Lilita" font-size="25" fill="#4a2a12">= 10</text></g>`;
+  return o;
+}
+
 const COVERS = {
   starbattle: starbattleChapel,
   wordhive: wordhiveNight,
   tangram: tangramPaper,
   fruitmerge: fruitmergeCrate,
+  applegame: applegameCrate,
   gomoku: gomokuSumi,
   mapquiz,
   scopa,

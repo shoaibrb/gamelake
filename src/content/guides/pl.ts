@@ -69,6 +69,28 @@ const pl: GuideSet = {
         ["Czy tangram jest dobry dla dzieci?", "Tak. Rozwija wyobraźnię przestrzenną, a na Łatwym poziomie widać linie pomocnicze."],
       ],
     },
+    applegame: {
+      intro:
+        "Zagraj za darmo w Grę w Jabłka: przeciągnij ramkę nad jabłkami, których liczby dają razem dokładnie 10, a wypadną ze skrzynki. Masz 2 minuty, by zebrać jak najwięcej jabłek ze skrzynki ze 170 sztukami.",
+      howTo: [
+        "Naciśnij skrzynkę i przeciągnij, by narysować ramkę. Liczy się każde jabłko, którego środek jest w ramce.",
+        "Jeśli liczby w ramce dają dokładnie 10, jabłka wypadają, a każde jest punktem. Każda inna suma nic nie robi.",
+        "Ramka może objąć dwa jabłka albo dziesięć: 1 + 9, 2 + 3 + 5 i 1 + 1 + 2 + 2 + 4 są w porządku. Puste miejsca się nie liczą.",
+        "Tryb klasyczny daje 2 minuty. Na luzie nie ma zegara i kończy się, gdy żadna ramka nie daje 10. Wyzwanie dnia to ta sama skrzynka dla wszystkich, a złote jabłka liczą się podwójnie.",
+      ],
+      tips: [
+        "Najwięcej dają duże ramki z wieloma małymi liczbami: bierz je, póki małe liczby są obok siebie.",
+        "Łatwe pary (9 + 1, 8 + 2) zostaw na później; rzadko w czymś przeszkadzają.",
+        "Zebrane jabłka zostawiają luki, a ramka może przejść nad luką i połączyć jabłka, które były daleko.",
+        "Dotknij Hopsa, by użyć Naucz mnie: obrysuje ramkę, która daje 10, i powie sumę.",
+      ],
+      faq: [
+        ["Jak grać w grę w jabłka?", "Przeciągnij ramkę nad jabłkami tak, by ich liczby dawały dokładnie 10. Te jabłka znikają, a każde daje punkt. Zbierz jak najwięcej w 2 minuty."],
+        ["Jaki wynik jest dobry?", "60 jabłek daje jedną gwiazdkę, 90 dwie, a 120 trzy. Opróżnienie całej skrzynki zdarza się bardzo rzadko."],
+        ["Czy ramka może przechodzić przez puste miejsca?", "Tak. Liczą się tylko jabłka, które są jeszcze w ramce, więc może ona przechodzić nad lukami."],
+        ["Czy mogę zagrać ze znajomym?", "Tak. Wyzwij znajomego online: oboje dostajecie tę samą skrzynkę, a wygrywa ten, kto zbierze więcej jabłek w 2 minuty."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Graj w grę w arbuza za darmo online: upuszczaj owoce do skrzynki, a gdy dwa takie same się zetkną, łączą się w większy, od wiśni aż do arbuza. Trzymaj owoce pod czerwoną linią jak najdłużej.",

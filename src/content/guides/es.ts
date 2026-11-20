@@ -69,6 +69,28 @@ const es: GuideSet = {
         ["¿Es bueno para niños?", "Sí. Ayuda a entender las formas y el espacio, y en Fácil se ven las líneas de ayuda."],
       ],
     },
+    applegame: {
+      intro:
+        "Juega gratis al Juego de las Manzanas: arrastra un recuadro sobre manzanas cuyos números sumen exactamente 10 y saldrán de la caja. Tienes 2 minutos para recoger todas las que puedas de una caja de 170.",
+      howTo: [
+        "Pulsa en la caja y arrastra para dibujar un recuadro. Cuenta cada manzana cuyo centro quede dentro.",
+        "Si los números del recuadro suman exactamente 10, las manzanas salen y cada una vale un punto. Cualquier otra suma no hace nada.",
+        "Un recuadro puede tener dos manzanas o diez: 1 + 9, 2 + 3 + 5 y 1 + 1 + 2 + 2 + 4 valen. Los huecos vacíos no cuentan.",
+        "Clásico te da 2 minutos. Tranquilo no tiene reloj y acaba cuando ningún recuadro suma 10. El reto diario es la misma caja para todos, con manzanas doradas que valen doble.",
+      ],
+      tips: [
+        "Los recuadros grandes con muchos números pequeños son los que más valen: hazlos mientras los números pequeños sigan juntos.",
+        "Deja para el final las parejas fáciles (9 + 1, 8 + 2); casi nunca estorban.",
+        "Al quitar manzanas se abren huecos, y un recuadro puede cruzar un hueco para unir manzanas que estaban lejos.",
+        "Toca a Hops para usar Enséñame: rodea un recuadro que suma 10 y te dice la suma.",
+      ],
+      faq: [
+        ["¿Cómo se juega al juego de las manzanas?", "Arrastra un recuadro sobre manzanas para que sus números sumen exactamente 10. Esas manzanas desaparecen y cada una suma un punto. Consigue todas las que puedas en 2 minutos."],
+        ["¿Qué es una buena puntuación?", "60 manzanas dan una estrella, 90 dos y 120 tres. Vaciar la caja entera es muy raro."],
+        ["¿Puede un recuadro pasar por huecos vacíos?", "Sí. Solo se suman las manzanas que siguen dentro, así que un recuadro puede cruzar huecos."],
+        ["¿Puedo jugar contra un amigo?", "Sí. Reta a un amigo online: los dos tenéis la misma caja y gana quien recoja más manzanas en 2 minutos."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Juega gratis al juego de la sandía online: suelta fruta en la caja y, cuando dos iguales se tocan, se fusionan en una más grande, desde una cereza hasta la sandía. Mantén la fruta por debajo de la línea roja todo lo que puedas.",

@@ -65,6 +65,9 @@
 
 /* ---------- the bar ---------- */
 .bar {
+  /* above the board, so Hops' bubble and the bar's menus are never covered by it */
+  position: relative;
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 10px;

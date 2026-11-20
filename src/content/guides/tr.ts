@@ -69,6 +69,28 @@ const tr: GuideSet = {
         ["Tangram çocuklar için iyi mi?", "Evet. Şekil ve uzam algısını geliştirir; Kolay seviyede yardımcı çizgiler de görünür."],
       ],
     },
+    applegame: {
+      intro:
+        "Elma Oyunu'nu ücretsiz oyna: sayılarının toplamı tam 10 olan elmaların üzerine kutu çiz, kasadan çıksınlar. 170 elmalık kasadan toplayabildiğin kadar elma toplamak için 2 dakikan var.",
+      howTo: [
+        "Kasaya bas ve sürükleyerek bir kutu çiz. Ortası kutunun içinde kalan her elma sayılır.",
+        "Kutudaki sayıların toplamı tam 10 ise elmalar çıkar ve her biri bir puan olur. Başka bir toplam hiçbir şey yapmaz.",
+        "Bir kutuda iki elma da olabilir on elma da: 1 + 9, 2 + 3 + 5 ve 1 + 1 + 2 + 2 + 4 olur. Boş yerler sayılmaz.",
+        "Klasik modda 2 dakikan var. Rahat modda süre yoktur, hiçbir kutu 10 etmeyince biter. Günlük oyun herkese aynı kasadır, altın elmalar çift sayılır.",
+      ],
+      tips: [
+        "İçinde çok küçük sayı olan büyük kutular en çok puanı getirir: küçük sayılar hâlâ yan yanayken onları al.",
+        "Kolay ikilileri (9 + 1, 8 + 2) sona bırak; nadiren bir şeyi engellerler.",
+        "Elma aldıkça boşluklar açılır; bir kutu boşluğun üzerinden geçip uzaktaki elmaları eşleştirebilir.",
+        "Öğret için Hops'a dokun: 10 eden bir kutuyu çizer ve toplamı söyler.",
+      ],
+      faq: [
+        ["Elma oyunu nasıl oynanır?", "Elmaların üzerine, içindeki sayıların toplamı tam 10 olacak şekilde bir kutu çiz. O elmalar kaybolur ve her biri bir puan kazandırır. 2 dakikada olabildiğince çok topla."],
+        ["İyi bir skor kaç?", "60 elma bir yıldız, 90 iki, 120 üç yıldız. Bütün kasayı boşaltmak çok nadirdir."],
+        ["Kutu boş yerlerin üzerinden geçebilir mi?", "Evet. Sadece kutuda kalan elmalar toplanır, yani kutu boşlukların üzerinden geçebilir."],
+        ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı kasayı alırsınız, 2 dakikada daha çok elma toplayan kazanır."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Karpuz Oyunu'nu ücretsiz oyna: kasaya meyve bırak; aynı iki meyve değince daha büyüğüne dönüşür, kirazdan karpuza kadar. Meyveleri olabildiğince uzun kırmızı çizginin altında tut.",

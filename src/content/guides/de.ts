@@ -69,6 +69,28 @@ const de: GuideSet = {
         ["Ist Tangram gut für Kinder?", "Ja. Es schult Formgefühl und räumliches Denken, und auf Leicht helfen Linien in der Form."],
       ],
     },
+    applegame: {
+      intro:
+        "Spiel das Apfelspiel kostenlos online: Zieh einen Rahmen über Äpfel, deren Zahlen zusammen genau 10 ergeben, und sie fallen aus der Kiste. Du hast 2 Minuten, um aus einer Kiste mit 170 Äpfeln so viele wie möglich zu pflücken.",
+      howTo: [
+        "Drück auf die Kiste und zieh einen Rahmen auf. Jeder Apfel, dessen Mitte im Rahmen liegt, zählt.",
+        "Ergeben die Zahlen im Rahmen genau 10, fallen die Äpfel heraus und jeder bringt einen Punkt. Jede andere Summe bewirkt nichts.",
+        "Ein Rahmen kann zwei oder zehn Äpfel fassen: 1 + 9, 2 + 3 + 5 und 1 + 1 + 2 + 2 + 4 gehen alle. Leere Stellen zählen nicht.",
+        "Klassisch gibt dir 2 Minuten. Entspannt hat keine Uhr und endet, wenn kein Rahmen mehr 10 ergibt. Das Tagesrätsel ist für alle dieselbe Kiste, goldene Äpfel zählen doppelt.",
+      ],
+      tips: [
+        "Große Rahmen mit vielen kleinen Zahlen bringen am meisten: Nimm sie, solange die kleinen Zahlen noch nebeneinander liegen.",
+        "Heb dir die leichten Paare (9 + 1, 8 + 2) für später auf; sie stören selten.",
+        "Gepflückte Äpfel hinterlassen Lücken, und ein Rahmen kann über eine Lücke greifen und weit entfernte Äpfel verbinden.",
+        "Tipp auf Hops für Zeig's mir: Er zeichnet einen Rahmen, der 10 ergibt, und sagt die Rechnung.",
+      ],
+      faq: [
+        ["Wie spielt man das Apfelspiel?", "Zieh einen Rahmen über Äpfel, sodass ihre Zahlen genau 10 ergeben. Diese Äpfel verschwinden und jeder bringt einen Punkt. Schaff so viele wie möglich in 2 Minuten."],
+        ["Was ist ein guter Punktestand?", "60 Äpfel geben einen Stern, 90 zwei und 120 drei. Die ganze Kiste zu leeren ist sehr selten."],
+        ["Darf ein Rahmen über leere Stellen gehen?", "Ja. Gezählt werden nur die Äpfel, die noch im Rahmen liegen, also darf er Lücken überspannen."],
+        ["Kann ich gegen Freunde spielen?", "Ja. Fordere online jemanden heraus: Ihr bekommt dieselbe Kiste, und wer in 2 Minuten mehr Äpfel pflückt, gewinnt."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Spiel das Wassermelonen-Spiel kostenlos online: Lass Früchte in die Kiste fallen; berühren sich zwei gleiche, verschmelzen sie zu einer größeren, von der Kirsche bis zur Wassermelone. Halte die Früchte so lange wie möglich unter der roten Linie.",

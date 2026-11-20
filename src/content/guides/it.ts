@@ -68,6 +68,28 @@ const it: GuideSet = {
         ["Il tangram va bene per i bambini?", "Sì. Allena il senso delle forme e dello spazio, e in Facile si vedono le linee di aiuto."],
       ],
     },
+    applegame: {
+      intro:
+        "Gioca gratis al Gioco delle Mele: trascina un riquadro su mele i cui numeri fanno esattamente 10 e usciranno dalla cassetta. Hai 2 minuti per raccoglierne il più possibile da una cassetta di 170.",
+      howTo: [
+        "Premi sulla cassetta e trascina per disegnare un riquadro. Conta ogni mela il cui centro è nel riquadro.",
+        "Se i numeri nel riquadro fanno esattamente 10, le mele escono e ognuna vale un punto. Qualsiasi altra somma non fa niente.",
+        "Un riquadro può contenere due mele o dieci: 1 + 9, 2 + 3 + 5 e 1 + 1 + 2 + 2 + 4 vanno bene. Gli spazi vuoti non contano.",
+        "Classica dura 2 minuti. Relax non ha orologio e finisce quando nessun riquadro fa 10. La sfida del giorno è la stessa cassetta per tutti, con mele d'oro che valgono doppio.",
+      ],
+      tips: [
+        "I riquadri grandi con tanti numeri piccoli valgono di più: prendili finché i numeri piccoli sono ancora vicini.",
+        "Tieni per dopo le coppie facili (9 + 1, 8 + 2); raramente danno fastidio.",
+        "Togliendo mele si aprono vuoti, e un riquadro può scavalcare un vuoto per unire mele lontane.",
+        "Tocca Hops per Insegnami: disegna un riquadro che fa 10 e legge la somma.",
+      ],
+      faq: [
+        ["Come si gioca al gioco delle mele?", "Trascina un riquadro sulle mele in modo che i numeri facciano esattamente 10. Quelle mele spariscono e ognuna vale un punto. Fanne più che puoi in 2 minuti."],
+        ["Qual è un buon punteggio?", "60 mele valgono una stella, 90 due e 120 tre. Svuotare tutta la cassetta è rarissimo."],
+        ["Un riquadro può passare sopra gli spazi vuoti?", "Sì. Si sommano solo le mele ancora dentro, quindi un riquadro può scavalcare i vuoti."],
+        ["Posso giocare contro un amico?", "Sì. Sfida un amico online: avete la stessa cassetta e vince chi raccoglie più mele in 2 minuti."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Gioca al gioco dell'anguria gratis online: lascia cadere la frutta nella cassetta e, quando due frutti uguali si toccano, diventano uno più grande, dalla ciliegia fino all'anguria. Tieni la frutta sotto la linea rossa il più a lungo possibile.",

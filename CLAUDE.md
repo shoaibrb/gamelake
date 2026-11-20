@@ -66,6 +66,19 @@ split: ㄲ = ㄱㄱ, ㅘ = ㅗㅏ, ㅐ = ㅏㅣ):
   맞고 200, 피아노 타일 100, 단어 게임 100. Already ours: 지뢰찾기 58K, 솔리테어 22K, 오목 10K, 마작 7.5K, 수박게임 6.6K, 스도쿠 4.0K. 36 Questions / Hot Takes cards got pl, nl, sv and ja on
   20 Nov (hand-written; Polish kept gender-neutral like the other decks), so every couples deck is now in all 12 languages.
 
+## Apple Game (사과게임, 21 Nov 2026)
+`src/games/applegame/` (id `applegame`, /games/apple-game/, ko 사과게임 102K KD 5; Shoaib approved the "Orchard Crate" mockup on
+https://claude.ai/artifact/E7AdH1j3t796udetfcGSdf). `engine.ts` (shared with the table): a 17 × 10 crate of apples 1–9 from a seed
+(`deal`, small numbers a little likelier, the crate adds up to a multiple of 10; `golden` = 8 golden apples worth 2, Daily only), `pick` a box
+that adds up to exactly 10, `findTen` (summed-area table, the tightest box hugging its apples: Teach me and the end of a Relax game), boxes
+encoded as 4 base-36 chars. Own frame (Cozy kit; CozyStart got `diffLabel`): Classic 2 min (board `solo`), Relax no clock (recorded as
+`easy`, no tab), Daily one try a day (board `daily`, starting it counts), Challenge = race plugin `tables/src/plugins/applegame.ts`
+(same crate, the browser sends every box so far, the table replays them; ≤ 1 box per 200 ms; 121 s). Phones held upright see the crate
+turned a quarter (10 × 17; drawing only). Numbers in Lilita One (`/fonts/applegame.css`). Stars at 60/90/120 apples. Tests:
+`/home/claude/tools/apple/sim.ts` (greedy bot ~128 apples with no clock), `plugsim.ts`, `/home/claude/tests/apple/play.py` (phone + desktop
+Relax to the end card with Hops' hints), `classic.py` (2-minute clock with Playwright's clock, Daily's golden apples).
+The Cozy bar now sits above the board (`z-index: 5`), so Hops' bubble is never hidden under a big board.
+
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays
 standard, the stage, board, keys and cover take the game's own look. Fonts load with `addFontCss` (`src/games/shared/fontLink.ts`).

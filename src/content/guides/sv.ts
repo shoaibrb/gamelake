@@ -68,6 +68,28 @@ const sv: GuideSet = {
         ["Passar tangram för barn?", "Ja. Det tränar formkänsla och rumsuppfattning, och på Lätt hjälper linjer i formen."],
       ],
     },
+    applegame: {
+      intro:
+        "Spela Äppelspelet gratis: dra en ruta över äpplen vars tal blir exakt 10 tillsammans, så faller de ur lådan. Du har 2 minuter på dig att plocka så många äpplen du kan ur en låda med 170.",
+      howTo: [
+        "Tryck på lådan och dra för att rita en ruta. Varje äpple vars mitt är inne i rutan räknas.",
+        "Blir talen i rutan exakt 10 faller äpplena ut och varje äpple är ett poäng. Alla andra summor gör ingenting.",
+        "En ruta kan rymma två äpplen eller tio: 1 + 9, 2 + 3 + 5 och 1 + 1 + 2 + 2 + 4 fungerar. Tomma platser räknas inte.",
+        "Klassisk ger dig 2 minuter. Lugnt har ingen klocka och slutar när ingen ruta blir 10. Dagens pussel är samma låda för alla, och guldäpplen räknas dubbelt.",
+      ],
+      tips: [
+        "Stora rutor med många små tal ger mest: ta dem medan de små talen fortfarande ligger bredvid varandra.",
+        "Spara de lätta paren (9 + 1, 8 + 2) till senare; de står sällan i vägen.",
+        "Plockade äpplen lämnar luckor, och en ruta kan nå över en lucka och para ihop äpplen som låg långt ifrån varandra.",
+        "Tryck på Hops för Lär mig: han ritar en ruta som blir 10 och läser upp summan.",
+      ],
+      faq: [
+        ["Hur spelar man äppelspelet?", "Dra en ruta över äpplen så att talen blir exakt 10. De äpplena försvinner och varje äpple ger ett poäng. Ta så många du kan på 2 minuter."],
+        ["Vad är ett bra resultat?", "60 äpplen ger en stjärna, 90 två och 120 tre. Att tömma hela lådan är mycket ovanligt."],
+        ["Får en ruta gå över tomma platser?", "Ja. Bara äpplena som är kvar i rutan räknas, så en ruta kan gå över luckor."],
+        ["Kan jag spela mot en kompis?", "Ja. Utmana en kompis online: ni får samma låda, och den som plockar flest äpplen på 2 minuter vinner."],
+      ],
+    },
     fruitmerge: {
       intro:
         "Spela vattenmelonspelet gratis online: släpp frukt i lådan och när två likadana nuddar slås de ihop till en större, från körsbär hela vägen till vattenmelon. Håll frukten under det röda strecket så länge du kan.",

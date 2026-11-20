@@ -236,6 +236,7 @@ export function CozyStart({
   diffs,
   diff,
   onDiff,
+  diffLabel,
   cards,
   extra,
   playLabel,
@@ -249,6 +250,8 @@ export function CozyStart({
   diffs?: { id: string; label: string; sub?: string; art?: ReactNode }[];
   diff?: string;
   onDiff?: (id: string) => void;
+  /** The picker's label when it isn't a difficulty (Apple Game: Mode). */
+  diffLabel?: string;
   cards: CozyCard[];
   /** Anything the game adds under the difficulty (Water Sort's look picker). */
   extra?: ReactNode;
@@ -267,8 +270,8 @@ export function CozyStart({
       <div className={cz.startPick}>
         {diffs && diffs.length > 0 && (
           <>
-            <span className={cz.label}>{t.howHard}</span>
-            <div className={cz.diffs} role="radiogroup" aria-label={t.howHard}>
+            <span className={cz.label}>{diffLabel ?? t.howHard}</span>
+            <div className={cz.diffs} role="radiogroup" aria-label={diffLabel ?? t.howHard}>
               {diffs.map((d) => (
                 <button
                   key={d.id}

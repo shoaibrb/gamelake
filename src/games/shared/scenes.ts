@@ -961,6 +961,17 @@ export const SCENES: Record<string, Scene> = {
       ["tans", 94, 12, 100, 170, 0.07],
     ],
   },
+  // Apple Game: orchard linen, an apple at two corners
+  applegame: {
+    c: ["#f6ead2", "#eedcba", "#e3cb9f"],
+    tex: "weave",
+    ink: "#c4262e",
+    a: 0.09,
+    marks: [
+      ["fruit", 6, 86, 120, -12],
+      ["fruit", 94, 12, 90, 14, 0.07],
+    ],
+  },
   // Fruit Merge: a picnic cloth
   fruitmerge: {
     c: ["#fff3e0", "#fbe6c8", "#f3d6ad"],
