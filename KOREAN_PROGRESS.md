@@ -28,7 +28,7 @@ Delete `scripts/korean/work/` and this file before the branch is merged.
 
 ## Steps
 - [x] 0. Branch, pipeline extraction, tools, this file
-- [ ] 1. Inline items (work/res_inline_ko.json: 0 / 2036)
+- [ ] 1. Inline items (work/res_inline_ko.json: 1906 / 2036 on 20 Nov 07:00; the 130 left are the big strings objects, item 18 = variantGuides 65K, do it last)
 - [ ] 2. Blocks (0 / 41) + maps + misc (extract_misc.mjs) + per-locale imports listed by extract_blocks
 - [ ] 3. Per-language files: guides/ko.ts, legal/ko.ts, stickragdoll dict, xmasquiz q, thisorthat q, hopsketch words,
         crossword bank ko, hangman meanings (gen_files.py has the jobs: adapt it for ko)
