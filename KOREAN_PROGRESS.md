@@ -41,4 +41,5 @@ Delete `scripts/korean/work/` and this file before the branch is merged.
 
 ## 20 Nov afternoon
 - Inline left: 18 (variantGuides; partial draft in work/partial/18.ts), 1275, 1279.
-- Page guides: per-game Korean objects in work/guides/<gameId>.ts (groups in /tmp/ko/guide_groups.json; games not yet there still to write). Assemble into src/content/guides/ko.ts at splice time.
+- Page guides: ALL 95 written, per-game Korean objects in work/guides/<gameId>.ts (groups in /tmp/ko/guide_groups.json; games not yet there still to write). Assemble into src/content/guides/ko.ts at splice time.
+- Next: consistency pass (one Korean name per game across games.ts names, strings and guides; button labels in guides must match each game's ko strings, e.g. Farkle Bank = 챙기기; Teach me = 알려 줘), then Step 3 files.
