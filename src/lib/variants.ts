@@ -37,6 +37,7 @@ export type VariantId =
   | "mapquiz-nl-provinces"
   | "mapquiz-se-counties"
   | "mapquiz-jp-prefectures"
+  | "mapquiz-kr-provinces"
   | "flags-capitals"
   | "flags-capitals-europe"
   | "wordsearch-christmas"
@@ -2370,6 +2371,103 @@ export const variants: Variant[] = [
       ko: {
         title: "일본 도도부현 퀴즈: 지도에서 47개 전부",
         description: "홋카이도부터 오키나와까지 일본 47개 도도부현을 지도에서 찾아보세요. 레벨별로 누르거나 어려움에서 입력해요. 브라우저에서 바로 하는 무료 지도 게임.",
+      },
+    },
+  },
+
+  {
+    id: "mapquiz-kr-provinces",
+    parent: "mapquiz",
+    name: {
+      en: "South Korea Provinces Quiz",
+      es: "Provincias de Corea del Sur: juego",
+      pt: "Quiz das Províncias da Coreia do Sul",
+      tr: "Güney Kore İlleri Oyunu",
+      fr: "Quiz des provinces de Corée du Sud",
+      de: "Südkorea-Provinzen-Quiz",
+      it: "Quiz delle province della Corea del Sud",
+      pl: "Prowincje Korei Południowej quiz",
+      nl: "Provincies van Zuid-Korea quiz",
+      sv: "Sydkoreas provinser quiz",
+      ja: "韓国の道・広域市クイズ",
+      ko: "대한민국 지도 퀴즈",
+    },
+    slug: {
+      en: "south-korea-provinces-quiz",
+      es: "provincias-de-corea-del-sur-juego",
+      pt: "provincias-da-coreia-do-sul-quiz",
+      tr: "guney-kore-illeri-oyunu",
+      fr: "quiz-provinces-coree-du-sud",
+      de: "suedkorea-provinzen-quiz",
+      it: "quiz-province-corea-del-sud",
+      pl: "prowincje-korei-poludniowej-quiz",
+      nl: "provincies-zuid-korea-quiz",
+      sv: "sydkoreas-provinser-quiz",
+      ja: "kankoku-chizu-quiz",
+      ko: "south-korea-provinces-quiz",
+    },
+    blurb: {
+      en: "Tap South Korea's 17 provinces and cities on the map.",
+      es: "Toca las 17 provincias y ciudades de Corea del Sur en el mapa.",
+      pt: "Toque nas 17 províncias e cidades da Coreia do Sul no mapa.",
+      tr: "Güney Kore'nin 17 il ve şehrini haritada bul.",
+      fr: "Touchez les 17 provinces et villes de Corée du Sud sur la carte.",
+      de: "Tippe die 17 Provinzen und Städte Südkoreas auf der Karte an.",
+      it: "Tocca le 17 province e città della Corea del Sud sulla cartina.",
+      pl: "Wskaż na mapie 17 prowincji i miast Korei Południowej.",
+      nl: "Tik de 17 provincies en steden van Zuid-Korea aan op de kaart.",
+      sv: "Tryck på Sydkoreas 17 provinser och städer på kartan.",
+      ja: "韓国の17の道と広域市を地図でタップしよう。",
+      ko: "대한민국 17개 시·도를 지도에서 눌러요.",
+    },
+    seo: {
+      en: {
+        title: "South Korea Provinces Quiz: All 17 on the Map",
+        description: "Find South Korea's 17 provinces and metropolitan cities on the map, from Seoul to Jeju. Tap them level by level, or type the names on Hard. A free map game.",
+      },
+      es: {
+        title: "Provincias de Corea del Sur: las 17 en el mapa",
+        description: "Encuentra las 17 provincias y ciudades de Corea del Sur en el mapa, de Seúl a Jeju. Tócalas nivel a nivel o escribe los nombres en Difícil. Gratis.",
+      },
+      pt: {
+        title: "Províncias da Coreia do Sul: quiz com as 17 no mapa",
+        description: "Encontre as 17 províncias e cidades da Coreia do Sul no mapa, de Seul a Jeju. Toque nelas fase por fase ou digite os nomes no Difícil. Grátis.",
+      },
+      tr: {
+        title: "Güney Kore İlleri: 17'sini Haritada Bul",
+        description: "Seul'den Jeju'ya, Güney Kore'nin 17 il ve büyükşehrini haritada bul. Seviye seviye dokun ya da Zor modda adlarını yaz. Ücretsiz harita oyunu.",
+      },
+      fr: {
+        title: "Quiz provinces de Corée du Sud : les 17 sur la carte",
+        description: "Trouvez les 17 provinces et grandes villes de Corée du Sud sur la carte, de Séoul à Jeju. Touchez-les niveau par niveau, ou tapez leur nom en Difficile.",
+      },
+      de: {
+        title: "Südkorea-Provinzen-Quiz: alle 17 auf der Karte",
+        description: "Finde die 17 Provinzen und Großstädte Südkoreas auf der Karte, von Seoul bis Jeju. Tippe sie Level für Level an oder schreibe die Namen auf Schwer. Gratis.",
+      },
+      it: {
+        title: "Province della Corea del Sud: le 17 sulla cartina",
+        description: "Trova le 17 province e città della Corea del Sud sulla cartina, da Seul a Jeju. Toccale livello per livello o scrivi i nomi in Difficile. Gioco gratis.",
+      },
+      pl: {
+        title: "Prowincje Korei Południowej: wszystkie 17 na mapie",
+        description: "Znajdź 17 prowincji i miast Korei Południowej na mapie, od Seulu po Czedżu. Wskazuj je poziom po poziomie albo wpisuj nazwy na poziomie Trudny.",
+      },
+      nl: {
+        title: "Provincies van Zuid-Korea: alle 17 op de kaart",
+        description: "Vind de 17 provincies en grote steden van Zuid-Korea op de kaart, van Seoel tot Jeju. Tik ze aan per level of typ de namen op Moeilijk. Gratis.",
+      },
+      sv: {
+        title: "Sydkoreas provinser: alla 17 på kartan",
+        description: "Hitta Sydkoreas 17 provinser och storstäder på kartan, från Seoul till Jeju. Tryck på dem nivå för nivå eller skriv namnen på Svår. Gratis kartspel.",
+      },
+      ja: {
+        title: "韓国の地図クイズ：17の道・広域市を地図で",
+        description: "ソウルから済州まで、韓国の17の道・広域市を地図で探そう。レベルごとにタップするか、むずかしいでは名前を入力。無料の地図ゲームです。",
+      },
+      ko: {
+        title: "대한민국 지도 퀴즈: 17개 시·도 맞추기",
+        description: "서울부터 제주도까지 대한민국 지도에서 17개 시·도를 찾아보세요. 레벨마다 지도를 누르거나, 어려움에서는 이름을 직접 입력해요. 무료 지도 게임이에요.",
       },
     },
   },

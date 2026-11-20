@@ -22,7 +22,7 @@ export function developersMetadata(locale: Locale) {
 }
 
 const PARAMS: { key: "lang" | "theme" | "accent" | "bg" | "radius" | "mode"; values: string }[] = [
-  { key: "lang", values: "en, es, pt, tr, fr, de" },
+  { key: "lang", values: locales.join(", ") },
   { key: "theme", values: "auto, dark, light" },
   { key: "accent", values: "ff6b2c" },
   { key: "bg", values: "transparent, ffffff" },

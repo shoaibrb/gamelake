@@ -991,6 +991,13 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "오목을 무료로: 세 단계의 홉스보다 먼저 다섯 개를 이으세요. 한 기기로 친구와 두거나 링크를 보내 온라인 대국. 설치 없이.",
     },
   },
+  // Korea searches "밸런스게임" (written together, 11K a month, KD 8: Ahrefs KR, 20 Nov 2026)
+  thisorthat: {
+    ko: {
+      title: "밸런스게임: 둘이 하는 무료 밸런스 게임 질문",
+      description: "밸런스게임을 무료로 즐겨 보세요. 둘 중 하나를 고르는 밸런스 게임 질문에 각자 답하고 얼마나 잘 맞는지 확인해요. 한 휴대폰으로 하거나 링크로 친구와 함께.",
+    },
+  },
   connect4: {
     en: {
       title: "4 in a Row: Play Online with Friends, Free",
