@@ -369,5 +369,6 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     inEnglish: "(영어)",
     breadcrumb: "이동 경로",
     dateLocale: "ko-KR",
+    advertisement: "광고",
   },
 };
