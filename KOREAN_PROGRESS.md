@@ -29,8 +29,8 @@ Delete `scripts/korean/work/` and this file before the branch is merged.
 ## Steps
 - [x] 0. Branch, pipeline extraction, tools, this file
 - [x] 1. Inline items (2036 / 2036, 20 Nov)
-- [ ] 2. Blocks (41 / 41 done in work/res_blocks_ko.json; misc 187/187 in work/res_misc_ko.json, applied by apply_misc.mjs LANGS=ko MISC=misc.json) + maps + misc (extract_misc.mjs) + per-locale imports listed by extract_blocks
-- [ ] 3. Per-language files: guides/ko.ts, legal/ko.ts, stickragdoll dict, xmasquiz q, thisorthat q, hopsketch words,
+- [x] 2. Blocks (41 / 41 done in work/res_blocks_ko.json; misc 187/187 in work/res_misc_ko.json, applied by apply_misc.mjs LANGS=ko MISC=misc.json) + maps + misc (extract_misc.mjs) + per-locale imports listed by extract_blocks
+- [x] 3. Per-language files: guides/ko.ts, legal/ko.ts, stickragdoll dict, xmasquiz q, thisorthat q, hopsketch words,
         crossword bank ko, hangman meanings (gen_files.py has the jobs: adapt it for ko)
 - [ ] 4. Hangul word games: kana.ts-style helper for jamo, Korean keyboard pad (composes syllables), word lists
         (wordguess, wordladder, wordhive, crossword, wordsearch, scramble), table plugins
@@ -43,3 +43,9 @@ Delete `scripts/korean/work/` and this file before the branch is merged.
 - Inline left: 18 (variantGuides; partial draft in work/partial/18.ts), 1275, 1279.
 - Page guides: ALL 95 written, per-game Korean objects in work/guides/<gameId>.ts (groups in /tmp/ko/guide_groups.json; games not yet there still to write). Assemble into src/content/guides/ko.ts at splice time.
 - Next: consistency pass (one Korean name per game across games.ts names, strings and guides; button labels in guides must match each game's ko strings, e.g. Farkle Bank = 챙기기; Teach me = 알려 줘), then Step 3 files.
+
+## 20 Nov evening: spliced
+- `ko` is in `locales`; apply.mjs ran with FORCE=$(cat work/force.txt) (all 72 forced items reviewed: plural/ordinal rewrites, shorthand refs), apply_misc.mjs for the card calls, chess KO map and Rooftop; c()/q() signatures in the card files got `ko` by hand. Types (site + tables) pass, release-check --quick READY.
+- Word games (jamo letters, src/games/shared/hangul.ts): Word Guess/Quad 5 jamo, Hangman jamo, Word Ladder 4/5/6 jamo (files ko3/ko4/ko5 by level), Word Hive 7 jamo; lists by `PYTHONHASHSEED=0 python3 scripts/korean/words.py <LDNOOBW ko>` (kiwipiepy + wordfreq). Crossword bank ko = syllables.
+- Map Quiz pack kr-provinces built (packs.mjs + pack-names.json), Korean place names by scripts/korean/geo.mjs.
+- NEXT (step 4 UI): on-screen jamo keyboard + physical-key handling (O/P type two jamo, IME composition) in Word Guess, Word Quad, Hangman, Word Ladder, Word Hive; show jamo answers as words (fromJamo) on end cards; crossword syllable input (compose jamo into the cell); tsconfig excludes scripts/korean/work (remove with the work dir). Consistency pass of names/labels; guides that say syllables for Word Ladder/Hive → jamo.
