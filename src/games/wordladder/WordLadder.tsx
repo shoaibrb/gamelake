@@ -1,6 +1,7 @@
 "use client";
 
 import { a11yStrings } from "@/games/shared/a11yStrings";
+import { keyEventJamo } from "../shared/hangul";
 import { HintIcon } from "../shared/HintIcon";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -655,6 +656,15 @@ export function WordLadder({ locale }: { locale: Locale }) {
     if (e.metaKey || e.ctrlKey || e.altKey || end) return;
     const tag = (e.target as HTMLElement)?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (locale === "ko") {
+      // 두벌식 keys type jamo (with or without the Korean input method)
+      const j = keyEventJamo(e);
+      if (j) {
+        e.preventDefault();
+        Array.from(j).forEach(type);
+        return;
+      }
+    }
     if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
       e.preventDefault();
       const r = romaji(roma.current, e.key);

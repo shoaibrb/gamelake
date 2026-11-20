@@ -1,6 +1,7 @@
 "use client";
 
 import { a11yStrings } from "@/games/shared/a11yStrings";
+import { keyEventJamo } from "../shared/hangul";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
@@ -391,6 +392,15 @@ export function WordQuad({ locale }: { locale: Locale }) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (locale === "ko") {
+        // 두벌식 keys type jamo (with or without the Korean input method)
+        const j = keyEventJamo(e);
+        if (j) {
+          e.preventDefault();
+          Array.from(j).forEach((ch) => keyRef.current.type(ch));
+          return;
+        }
+      }
       if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
         // romaji on a physical keyboard: ka → か
         e.preventDefault();

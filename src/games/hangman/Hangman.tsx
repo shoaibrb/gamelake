@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { keyEventJamo } from "../shared/hangul";
 import type { Locale } from "@/lib/i18n";
 import { keyboards } from "../wordguess/engine";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
@@ -832,6 +833,15 @@ export function Hangman({ locale }: { locale: Locale }) {
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       // a focused button keeps Enter and Space for itself
       if (tag === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
+      if (locale === "ko") {
+        // 두벌식 keys type jamo (with or without the Korean input method)
+        const j = keyEventJamo(e);
+        if (j) {
+          e.preventDefault();
+          if (j.length === 1) onLetterRef.current(j);
+          return;
+        }
+      }
       if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
         e.preventDefault();
         const r = romaji(roma.current, e.key);

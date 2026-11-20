@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { keyEventJamo } from "../shared/hangul";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
@@ -271,6 +272,13 @@ export function WordHive({ locale }: { locale: Locale }) {
       } else if (e.key === " ") {
         e.preventDefault();
         shuffle();
+      } else if (locale === "ko") {
+        // 두벌식 keys type jamo; a key that types two (ㅐ = ㅏㅣ) adds both if the hive has them
+        const j = keyEventJamo(e);
+        if (j && Array.from(j).every((c) => hive.letters.includes(c))) {
+          e.preventDefault();
+          Array.from(j).forEach(add);
+        }
       } else if (locale === "ja") {
         const r = romaji(kbuf.current, e.key);
         kbuf.current = r.buf;

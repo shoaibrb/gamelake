@@ -111,3 +111,16 @@ export function codeJamo(code: string, shift: boolean): string {
   if (!m) return "";
   return keyJamo(shift ? m[1] : m[1].toLowerCase());
 }
+
+/**
+ * A physical key press → the jamo it types in a Korean game (one or two: the ㅐ key types ㅏㅣ). Read from the key's
+ * position (KeyboardEvent.code) on the 두벌식 layout, so it works with or without the Korean input method (which
+ * reports "Process" as the key); "" for keys that type no jamo.
+ */
+export function keyEventJamo(e: { key: string; code: string; shiftKey: boolean }): string {
+  const byCode = codeJamo(e.code, e.shiftKey);
+  if (byCode) return byCode;
+  if (/^[a-zA-Z]$/.test(e.key)) return keyJamo(e.key);
+  const j = toJamo(e.key);
+  return Array.from(j).every((c) => JAMO.includes(c)) ? j : "";
+}
