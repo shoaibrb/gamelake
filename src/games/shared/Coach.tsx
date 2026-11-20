@@ -151,8 +151,10 @@ export function CoachHelp({
     setMounted(true);
     if (!key) return;
     try {
-      // a Together link (?play=…) goes straight to the online card
-      if (!localStorage.getItem(key) && !peekPlayLink()) setOpen(true);
+      // a Together link (?play=…) and an invite (?table=…) go straight to the online card: a friend opening a link wants the
+      // table, and the card hid it (it opens on their next visit instead)
+      const invited = new URLSearchParams(window.location.search).has("table");
+      if (!localStorage.getItem(key) && !peekPlayLink() && !invited) setOpen(true);
     } catch {
       /* storage unavailable */
     }

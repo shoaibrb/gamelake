@@ -9,6 +9,7 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink, todayKey } from "../shared/dailies";
+import { gameName } from "@/lib/games";
 import { dailyNumber } from "../minesweeper/engine";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
@@ -458,7 +459,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
             play={{ label: t.start, onClick: () => start("daily") }}
           />
         ) : (
-          <VelvetTitle locale={locale} title={t.newGame} tagline={t.introSame} steps={VSTEPS.thisorthat[locale]} play={{ label: t.start, onClick: () => start("same") }}>
+          <VelvetTitle locale={locale} title={gameName("thisorthat", locale)} tagline={t.introSame} steps={VSTEPS.thisorthat[locale]} play={{ label: t.start, onClick: () => start("same") }}>
             <VGroup label={t.packTitle}>
               {(["everyday", "date", "travel", "food", "dreams", "mix"] as PackChoice[]).map((p) => (
                 <VChoice key={p} on={pack === p} onClick={() => { setPack(p); vel.sfx.pick(); }} title={t.packs[p].name} sub={t.packs[p].eg} />
