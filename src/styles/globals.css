@@ -54,6 +54,17 @@ html[lang="ja"] {
   word-break: auto-phrase;
 }
 
+/* Korean pages: the same idea with the reader's Korean system font (Apple SD Gothic Neo, Noto Sans KR / CJK on Android,
+   Malgun Gothic on Windows); Korean breaks lines between words (keep-all), never inside one. */
+html[lang="ko"] {
+  --font-display: "Bricolage Grotesque", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic",
+    system-ui, sans-serif;
+  --font-sans: "Figtree", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui,
+    -apple-system, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 *,
 *::before,
 *::after {

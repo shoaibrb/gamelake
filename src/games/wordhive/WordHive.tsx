@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { keyEventJamo } from "../shared/hangul";
+import { fromJamo, keyEventJamo } from "../shared/hangul";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
@@ -507,7 +507,7 @@ export function WordHive({ locale }: { locale: Locale }) {
               <div className={s.chips}>
                 {shownWords.map((w) => (
                   <span key={w} className={s.chip} data-pan={isPangram(hive, w) || undefined}>
-                    {w}
+                    {locale === "ko" ? fromJamo(w) : w}
                   </span>
                 ))}
               </div>

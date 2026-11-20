@@ -29,6 +29,7 @@ import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
 import { keyboards, normalizeKey, valClues, xmasClues } from "./clues";
 import KanaPad, { type KanaMod } from "../shared/KanaPad";
+import { fromJamo, keyEventJamo, toJamo } from "../shared/hangul";
 import { romaji, toKatakana } from "../shared/kana";
 import {
   dailyPuzzle,
@@ -323,6 +324,8 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
   const keyHandler = useRef<(e: KeyboardEvent) => void>(() => {});
   const roma = useRef("");
   const lastTyped = useRef<number | null>(null);
+  /** Korean: the jamo typed into the square being composed (ㄱ ㅏ ㄴ → 간), and which square that is. */
+  const jamoBuf = useRef<{ cell: number; jamo: string } | null>(null);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => keyHandler.current(e);
     window.addEventListener("keydown", onKey);
@@ -484,6 +487,43 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
     afterChange(next);
   };
 
+  /**
+   * Korean: squares hold syllables, typed jamo by jamo the way a Korean input method joins them. A jamo goes into the
+   * square being composed (ㄱ → 가 → 간); when it starts the next syllable (간 + ㅏ = 가나) the first one stays and the
+   * rest moves on to the next square of the word.
+   */
+  const typeJamo = (key: string) => {
+    if (status !== "playing" || !active || counting) return;
+    unlock();
+    const b = jamoBuf.current && jamoBuf.current.cell === cursor && input[cursor] ? jamoBuf.current.jamo : "";
+    const joined = Array.from(fromJamo(b + toJamo(key)));
+    const next = input.slice();
+    const k = active.cells.indexOf(cursor);
+    let at = cursor;
+    if (joined.length > 1 && k < active.cells.length - 1 && !revealed.has(active.cells[k + 1])) {
+      next[cursor] = joined[0];
+      at = active.cells[k + 1];
+      const rest = joined.slice(1).join("");
+      next[at] = fromJamo(toJamo(rest));
+      jamoBuf.current = { cell: at, jamo: toJamo(rest) };
+      setCursor(at);
+    } else {
+      next[cursor] = joined.length > 1 ? joined[0] : joined[0] ?? "";
+      jamoBuf.current = { cell: cursor, jamo: toJamo(next[cursor]) };
+    }
+    lastTyped.current = at;
+    if (wrong.has(at) || wrong.has(cursor)) {
+      const w = new Set(wrong);
+      w.delete(at);
+      w.delete(cursor);
+      setWrong(w);
+    }
+    setInput(next);
+    sfx.tap();
+    haptic(4);
+    afterChange(next);
+  };
+
   /** Japanese ゛ ゜ 小: change the kana just typed (か → が), or the one under the cursor. */
   const mod = (fn: KanaMod) => {
     if (status !== "playing" || !active || counting) return;
@@ -506,6 +546,18 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
   const backspace = () => {
     lastTyped.current = null;
     if (status !== "playing" || !active || counting) return;
+    // Korean: take back the last jamo of the syllable being composed (간 → 가)
+    const jb = jamoBuf.current;
+    if (locale === "ko" && jb && jb.cell === cursor && jb.jamo.length > 1 && input[cursor] && !revealed.has(cursor)) {
+      const j = Array.from(jb.jamo).slice(0, -1).join("");
+      jamoBuf.current = { cell: cursor, jamo: j };
+      const nx = input.slice();
+      nx[cursor] = fromJamo(j);
+      setInput(nx);
+      sfx.unflag();
+      return;
+    }
+    jamoBuf.current = null;
     const next = input.slice();
     if (next[cursor] && !revealed.has(cursor)) next[cursor] = "";
     else {
@@ -601,6 +653,10 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
       e.preventDefault();
     } else if (e.key === " ") {
       setDir(dir === "across" ? "down" : "across");
+      e.preventDefault();
+    } else if (locale === "ko" && keyEventJamo(e)) {
+      // 두벌식 keys build the syllable in the square
+      typeJamo(keyEventJamo(e));
       e.preventDefault();
     } else if (locale === "ja" && /^[a-zA-Z-]$/.test(e.key)) {
       // romaji, with - for ー; the grid is katakana
@@ -735,7 +791,7 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
                     key={ch}
                     type="button"
                     className={s.key}
-                    onClick={() => type(ch)}
+                    onClick={() => (locale === "ko" ? typeJamo(ch) : type(ch))}
                   >
                     {ch}
                   </button>

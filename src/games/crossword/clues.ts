@@ -575,7 +575,9 @@ function wordList(l: Locale, base: [string, string][], bank: string): [string, s
     .map(([w, c]) => [w.trim(), c.trim()] as [string, string]);
   for (const [w, c] of [...base, ...extra]) {
     const L = Array.from(w);
-    if (L.length < 3 || L.length > 11 || !L.every((ch) => allowed.has(ch)) || seen.has(w)) continue;
+    // Korean squares hold whole syllables (가–힣) and most words are 2–4 of them; typed with the jamo keyboard, which builds the syllable
+    const ok = l === "ko" ? L.length >= 2 && L.length <= 6 && L.every((ch) => ch >= "가" && ch <= "힣") : L.length >= 3 && L.length <= 11 && L.every((ch) => allowed.has(ch));
+    if (!ok || seen.has(w)) continue;
     seen.add(w);
     out.push([w, c]);
   }

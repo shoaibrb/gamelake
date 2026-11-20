@@ -381,3 +381,12 @@
     animation-iteration-count: 1;
   }
 }
+
+/* Korean: the rung's jamo joined into the word, beside the tiles */
+.joined {
+  margin-left: 8px;
+  font-weight: 700;
+  font-size: 0.95em;
+  opacity: 0.85;
+  white-space: nowrap;
+}

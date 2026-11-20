@@ -1,7 +1,7 @@
 "use client";
 
 import { a11yStrings } from "@/games/shared/a11yStrings";
-import { keyEventJamo } from "../shared/hangul";
+import { fromJamo, keyEventJamo } from "../shared/hangul";
 import { HintIcon } from "../shared/HintIcon";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
@@ -736,7 +736,9 @@ export function WordLadder({ locale }: { locale: Locale }) {
   const rung = (word: string, prev: string | null, kind: "step" | "start" | "target", idx: number) => {
     const a = letters(word);
     const diff = prev ? changed(prev, word) : [];
-    const label = kind === "target" ? `${t.target}: ${word}` : kind === "start" ? `${t.startWord}: ${word}` : t.stepN(idx + 1, word);
+    // Korean ladders are jamo: the rung also shows the word joined (ㅅㅏㄹㅏㅇ → 사랑)
+    const said = locale === "ko" ? fromJamo(word) : word;
+    const label = kind === "target" ? `${t.target}: ${said}` : kind === "start" ? `${t.startWord}: ${said}` : t.stepN(idx + 1, said);
     return (
       <div
         key={kind === "step" ? `s${idx}-${word}` : kind}
@@ -758,6 +760,11 @@ export function WordLadder({ locale }: { locale: Locale }) {
             </span>
           ))}
         </span>
+        {locale === "ko" && (
+          <span className={s.joined} aria-hidden="true">
+            {said}
+          </span>
+        )}
       </div>
     );
   };
