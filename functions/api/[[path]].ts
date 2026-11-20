@@ -6,6 +6,7 @@
  * and password, which lets the same progress load on any device.
  */
 
+import { openSession, dbUse, withBookmark } from "../../server/d1session";
 import { nameAllowed } from "../../server/names";
 import { allowedEndpoint, sendDueReminders, vapidKeys } from "../../server/push";
 import { isTableGame } from "../../src/games/shared/tableProtocol";
@@ -491,10 +492,12 @@ function profileColumns(
 
 export const onRequest: PagesFunction<Env> = async (ctx) => {
   const { request: req, env } = ctx;
-  const db = env.DB;
-  if (!db) return fail(503, "accounts_offline");
-  if (!ready) ready = await schemaUpToDate(db);
+  const primary = env.DB;
+  if (!primary) return fail(503, "accounts_offline");
+  // the start-up schema check and set-up always talk to the primary
+  if (!ready) ready = await schemaUpToDate(primary);
   if (!ready) {
+    const db = primary;
     await db.batch(ALL_SCHEMA.map((s) => db.prepare(s)));
     for (const m of MIGRATIONS) {
       try {
@@ -524,6 +527,15 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\/?/, "").replace(/\/$/, "");
   const method = req.method;
+  // Reads may come from a nearby read-only copy of D1 (server/d1session.ts); writes, admin and the cron key stay on the
+  // primary. The bookmark that comes back keeps a player's own latest writes in view on their next call.
+  const session = openSession(primary, req, dbUse(path, method));
+  const res = await handle(ctx, session.db, url, path, method);
+  return withBookmark(res, session);
+};
+
+async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, url: URL, path: string, method: string): Promise<Response> {
+  const { request: req, env } = ctx;
   const ip = req.headers.get("cf-connecting-ip") ?? "local";
 
   // Only same-origin browsers may write.
@@ -1031,10 +1043,13 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     if (!user) return fail(401, "no_session");
 
     if (path === "me" && method === "GET") {
-      await db
-        .prepare("UPDATE users SET seen_at = ?, country = COALESCE(?, country) WHERE id = ?")
-        .bind(now(), playerCountry(req), user.id)
-        .run();
+      // last seen is bookkeeping: written to the primary after the answer, so this read can come from a nearby copy
+      ctx.waitUntil(
+        env.DB!.prepare("UPDATE users SET seen_at = ?, country = COALESCE(?, country) WHERE id = ?")
+          .bind(now(), playerCountry(req), user.id)
+          .run()
+          .catch(() => {}),
+      );
       const row = await db
         .prepare("SELECT profile, profile_at, wall FROM users WHERE id = ?")
         .bind(user.id)
