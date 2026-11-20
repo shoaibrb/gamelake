@@ -10,8 +10,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, isMuted, noise, setMuted, sfx, tone, unlock } from "../shared/sfx";
-import { useAudioSync } from "../shared/useAudioSync";
+import { AudioMenu } from "../shared/AudioMenu";
+import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
 import { dayBefore, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
@@ -256,8 +256,6 @@ export function Hangman({ locale }: { locale: Locale }) {
   const [setupErr, setSetupErr] = useState(false);
   /** Slots just turned over (they flip in). */
   const [fresh, setFresh] = useState<number[]>([]);
-  const [muted, setMutedState] = useState(true);
-  useAudioSync(setMutedState, () => {});
   const full = useFull();
   const { touch, sideways } = useSideways();
   // full screen is edge to edge (Shoaib, 18 Nov: "inside the navy container"): the shell stops scaling us (data-gl-whole)
@@ -567,7 +565,6 @@ export function Hangman({ locale }: { locale: Locale }) {
     let live = true;
     deepLink.current ??= takeDailyLink();
     setProfile(loadProfile());
-    setMutedState(isMuted());
     const mp = store<MenuPrefs>(menuKey(locale));
     if (mp && isLevel(mp.lv)) setPrefs({ lv: mp.lv, cat: typeof mp.cat === "string" ? mp.cat : "" });
     loadEveryday[locale]()
@@ -914,11 +911,6 @@ export function Hangman({ locale }: { locale: Locale }) {
     sfx.flag();
   };
 
-  const toggleSound = () => {
-    unlock();
-    setMuted(!muted);
-    setMutedState(!muted);
-  };
   const toggleFull = () => {
     window.dispatchEvent(new Event(full ? "gl-want-exit" : "gl-want-full"));
     // phones play upright: full screen also locks the screen that way where the browser allows it (Android; iOS ignores it)
@@ -1049,11 +1041,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       </div>
       {phase === "play" && !setup && n > 0 && <div className={s.barMid}>{knots}</div>}
       <div className={s.tools}>
-        <button type="button" className={s.tool} onClick={toggleSound} aria-pressed={!muted} aria-label={c.sound} title={c.sound}>
-          {muted
-            ? icon(<path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />)
-            : icon(<path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />)}
-        </button>
+        <AudioMenu locale={locale} className={s.tool} noMusic />
         <HopChip className={s.hop} quiet />
         <button type="button" className={s.tool} onClick={toggleFull} aria-label={full ? u.exitFull : u.full} title={full ? u.exitFull : u.full}>
           {full ? icon(<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />) : icon(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />)}

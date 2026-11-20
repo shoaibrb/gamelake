@@ -1,7 +1,7 @@
 "use client";
 
 import { gameName } from "@/lib/games";
-import { useAudioSync } from "../shared/useAudioSync";
+import { AudioMenu } from "../shared/AudioMenu";
 
 import { ModeSeg } from "../shared/ModeSeg";
 import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
@@ -37,12 +37,8 @@ import {
 } from "../shared/profile";
 import {
   haptic,
-  isMuted,
-  isMusicOn,
   releaseMusic,
   requestMusic,
-  setMuted,
-  setMusic,
   sfx,
   unlock,
 } from "../shared/sfx";
@@ -140,9 +136,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [elapsed, setElapsed] = useState(0);
   const [best, setBest] = useState<number | null>(null);
   const [newBest, setNewBest] = useState(false);
-  const [muted, setMutedState] = useState(false);
-  const [music, setMusicState] = useState(false);
-  useAudioSync(setMutedState, setMusicState);
   const [delays, setDelays] = useState<Record<number, number>>({});
   const [boom, setBoom] = useState<number | null>(null);
   const [shake, setShake] = useState(false);
@@ -187,8 +180,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const onReply = useRef<(d: unknown) => void>(() => {});
 
   useEffect(() => {
-    setMutedState(isMuted());
-    setMusicState(isMusicOn());
     setBest(readBest("easy"));
     const p = loadProfile();
     setProfile(p);
@@ -811,77 +802,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [hopOff, toggleHop] = useHopFold();
 
   // sound and music: under the game, and in full screen on wider screens in the top row
-  const audio = (
-    <>
-      <button
-        type="button"
-        className={s.icon}
-        aria-pressed={!muted}
-        aria-label={t.sound}
-        onClick={() => {
-          setMuted(!muted);
-          setMutedState(!muted);
-        }}
-      >
-        {muted ? (
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />
-          </svg>
-        ) : (
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />
-          </svg>
-        )}
-      </button>
-      <button
-        type="button"
-        className={s.icon}
-        aria-pressed={music}
-        aria-label={t.music}
-        onClick={() => {
-          setMusic(!music);
-          setMusicState(!music);
-        }}
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M9 18 V6 L20 4 V16" />
-          <circle cx="6.5" cy="18" r="2.5" />
-          <circle cx="17.5" cy="16" r="2.5" />
-          {!music && <path d="M3 3 L21 21" />}
-        </svg>
-      </button>
-    </>
-  );
+  const audio = <AudioMenu locale={locale} className={s.icon} />;
 
   return (
     <div ref={fullFitRef} data-gl-fit data-gl-frame className={s.root} data-hop-off={hopOff || undefined}>

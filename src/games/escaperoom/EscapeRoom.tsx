@@ -14,7 +14,9 @@ import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, unlock } from "../shared/sfx";
+import { AudioMenu } from "../shared/AudioMenu";
+import { HopChip } from "../shared/HopChip";
+import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { TableChat } from "../shared/TableChat";
@@ -23,6 +25,7 @@ import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
 import { CASES, type LockDef, type Spot, type View } from "./cases";
+import { caseTrack, TUNE } from "./music";
 import {
   canWork,
   caseOf,
@@ -191,6 +194,15 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     if (first) setPicked(first.id);
   }, []);
   const c = st ? caseOf(st.c) : caseOf(picked);
+  // each case plays its own quiet track (music stays off until the player turns it on); the gallery keeps only its drone in the dark
+  const dark = !!st?.f.includes("dark");
+  useEffect(() => {
+    setMusicTrack(caseTrack(c.id));
+  }, [c.id]);
+  useEffect(() => {
+    setMusicIntensity(c.id === "gallery" && dark ? 0.6 : 0);
+    return () => setMusicIntensity(0);
+  }, [c.id, dark]);
   // a case may rename the shared parts (the train: "Knock on the wall", "Under the door")
   const x: ErStrings = { ...x0, ...(x0.cases[c.id]?.over ?? {}) };
   const nameOf = (k: number) =>
@@ -669,14 +681,6 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             <span className={e.badge}>{hatchMine.length}</span>
           )}
         </button>
-        <button
-          type="button"
-          className={`${e.btn} ${e.btnRound}`}
-          onClick={() => setSheet({ k: "hints" })}
-          aria-label={x.hints}
-        >
-          ?
-        </button>
       </div>
     </div>
   );
@@ -1046,26 +1050,9 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   }, []);
   const toggleFull = () =>
     window.dispatchEvent(new Event(isFull ? "gl-want-exit" : "gl-want-full"));
-  const top = st && (
-    <div className={e.top}>
-      <span className={e.timer}>
-        {fmt((st.done || now) - st.t0 + penaltyMs(st))}
-      </span>
-      <span className={e.room}>
-        <small>{x.youAreIn}</small>
-        <strong>{roomName}</strong>
-      </span>
-      <span
-        className={e.partner}
-        title={x.partnerIn(nameOf(other), x.cases[c.id]?.rooms[other] ?? "")}
-      >
-        <span className={e.av} style={{ background: SEAT_COLORS[other] }}>
-          {(nameOf(other).trim()[0] ?? "?").toUpperCase()}
-          <span className={e.dot} />
-        </span>
-      </span>
-      {!inApp && (
-        <button
+  const tune = TUNE[locale][c.id];
+  const fullBtn = !inApp && (
+      <button
           type="button"
           className={e.fsBtn}
           onClick={toggleFull}
@@ -1087,7 +1074,38 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
             />
           </svg>
         </button>
-      )}
+  );
+  const top = st && (
+    <div className={e.top}>
+      <HopChip className={e.hop} quiet />
+      <span className={e.where}>
+        <span className={e.timer}>
+          {fmt((st.done || now) - st.t0 + penaltyMs(st))}
+        </span>
+        <span className={e.room}>
+          <small>{x.youAreIn}</small>
+          <strong>{roomName}</strong>
+        </span>
+      </span>
+      <span
+        className={e.partner}
+        title={x.partnerIn(nameOf(other), x.cases[c.id]?.rooms[other] ?? "")}
+      >
+        <span className={e.av} style={{ background: SEAT_COLORS[other] }}>
+          {(nameOf(other).trim()[0] ?? "?").toUpperCase()}
+          <span className={e.dot} />
+        </span>
+      </span>
+      <AudioMenu locale={locale} className={e.fsBtn} track={tune} />
+      <button
+        type="button"
+        className={`${e.fsBtn} ${e.helpBtn}`}
+        onClick={() => setSheet({ k: "hints" })}
+        aria-label={x.hints}
+      >
+        ?
+      </button>
+      {fullBtn}
     </div>
   );
 
@@ -1113,6 +1131,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
   const stageEl = playing && (
     <div
       className={`${e.vars} ${e.stage} ${covering ? e.cover : e.inline}`}
+      data-case={c.id}
       style={vel.style as CSSProperties}
     >
       {top}
@@ -1170,11 +1189,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
         setSheet(null);
         setHeld(null);
       }}
-      stats={
-        <span className={e.stat}>
-          {st ? fmt((st.done || now) - st.t0 + penaltyMs(st)) : x.title}
-        </span>
-      }
+      stats={null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -1186,6 +1201,9 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       together
       edge
       noCoach
+      hideModes
+      hopInside
+      noAudio
       look={`${vel.look} ${e.look}`}
       lookStyle={vel.style}
       overlay={
@@ -1214,7 +1232,36 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
       }
     >
       {/* while a case is played its bar has the full-screen button, so the frame's own one hides (Shoaib, 19 Nov: two buttons) */}
-      <div className={`${e.vars} ${e.root}`} ref={stage} data-own-full={playing && !inApp ? "" : undefined}>
+      <div className={`${e.vars} ${e.root}`} ref={stage}>
+        {!playing && (
+          <header className={e.head}>
+            {mode !== "files" && (
+              <button
+                type="button"
+                className={e.fsBtn}
+                onClick={() => {
+                  if (online) table.leave();
+                  setMode("files");
+                  setSheet(null);
+                  setHeld(null);
+                }}
+                aria-label={x.caseFiles}
+                title={x.caseFiles}
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </button>
+            )}
+            <HopChip className={e.hop} quiet />
+            <span className={e.headTitle}>
+              <strong>{x.title}</strong>
+              <small>{mode === "files" ? x.caseFiles : o.online}</small>
+            </span>
+            <AudioMenu locale={locale} className={e.fsBtn} track={tune} />
+            {fullBtn}
+          </header>
+        )}
         {playing ? (
           covering ? (
             <div className={e.playing} />

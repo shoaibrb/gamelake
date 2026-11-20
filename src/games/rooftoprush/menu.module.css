@@ -1,5 +1,12 @@
 /* Menu, party lobby and Looks shop: see-through layers over the live 3D scene (no boxes). */
 .layer {
+  /* the sound card: the menu's glass with the lime accent */
+  --am-bg: #0a1f2b;
+  --am-ink: #ffffff;
+  --am-muted: #a9c2cf;
+  --am-line: rgba(255, 255, 255, 0.22);
+  --am-accent: #c8f53b;
+  --am-on: #0a1f2b;
   position: absolute;
   inset: 0;
   pointer-events: none;

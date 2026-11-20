@@ -1,4 +1,11 @@
 .root {
+  /* the sound card: arena night with the poster's gold */
+  --am-bg: #140b1c;
+  --am-ink: #fff3e2;
+  --am-muted: #cdb9a6;
+  --am-line: rgba(255, 243, 226, 0.3);
+  --am-accent: #ffcf5a;
+  --am-on: #140b1c;
   position: fixed;
   inset: 0;
   overflow: hidden;

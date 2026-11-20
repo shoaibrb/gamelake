@@ -11,8 +11,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObjec
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../GameShell";
 import { HopChip } from "../HopChip";
-import { isMusicOn, isMuted, setMusic, setMuted, unlock } from "../sfx";
-import { useAudioSync } from "../useAudioSync";
+import { AudioMenu } from "../AudioMenu";
 import { COZY } from "./strings";
 import cz from "./cozy.module.css";
 
@@ -57,20 +56,13 @@ export function useBoxSize(ref: RefObject<HTMLElement | null>, ready = true) {
 }
 
 /**
- * Full screen, sound and music for the game's own bar. In full screen the root takes exactly the stage's height (the whole screen):
+ * Full screen for the game's own bar (sound and music are the shared AudioMenu in the bar). In full screen the root takes exactly the stage's height (the whole screen):
  * the shell stops scaling it (`data-gl-whole`) and its own bar and Hops' line are hidden by `cz.look`.
  */
 export function useCozy() {
   const full = useFull();
   const rootRef = useRef<HTMLDivElement>(null);
   const [fullH, setFullH] = useState<number | null>(null);
-  const [muted, setMutedState] = useState(true);
-  const [music, setMusicState] = useState(false);
-  useAudioSync(setMutedState, setMusicState);
-  useEffect(() => {
-    setMutedState(isMuted());
-    setMusicState(isMusicOn());
-  }, []);
   useEffect(() => {
     if (!full) {
       setFullH(null);
@@ -90,16 +82,6 @@ export function useCozy() {
       window.visualViewport?.removeEventListener("resize", measure);
     };
   }, [full]);
-  const toggleSound = useCallback(() => {
-    unlock();
-    setMuted(!isMuted());
-    setMutedState(isMuted());
-  }, []);
-  const toggleMusic = useCallback(() => {
-    unlock();
-    setMusic(!isMusicOn());
-    setMusicState(isMusicOn());
-  }, []);
   const toggleFull = useCallback(() => {
     window.dispatchEvent(new Event(document.documentElement.classList.contains("gl-full") ? "gl-want-exit" : "gl-want-full"));
   }, []);
@@ -111,10 +93,6 @@ export function useCozy() {
       "data-gl-whole": full || undefined,
       style: full && fullH ? { height: fullH } : undefined,
     },
-    muted,
-    music,
-    toggleSound,
-    toggleMusic,
     toggleFull,
   };
 }
@@ -126,23 +104,6 @@ const icon = (d: ReactNode, size = 20) => (
 );
 export const ICONS = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
-  soundOn: <path d="M4 9H8L13 5V19L8 15H4ZM17 9C18.5 10.5 18.5 13.5 17 15M19.5 6.5C22.5 9.5 22.5 14.5 19.5 17.5" />,
-  soundOff: <path d="M4 9H8L13 5V19L8 15H4ZM17 9L22 14M22 9L17 14" />,
-  music: (
-    <>
-      <path d="M9 18V6l11-2v12" />
-      <circle cx="6.5" cy="18" r="2.5" />
-      <circle cx="17.5" cy="16" r="2.5" />
-    </>
-  ),
-  musicOff: (
-    <>
-      <path d="M9 18V6l11-2v12" />
-      <circle cx="6.5" cy="18" r="2.5" />
-      <circle cx="17.5" cy="16" r="2.5" />
-      <path d="M3 3L21 21" />
-    </>
-  ),
   full: <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />,
   exitFull: <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />,
   cal: (
@@ -171,6 +132,7 @@ export function CozyBar({
   onMenu,
   stats,
   ctl,
+  track,
 }: {
   locale: Locale;
   title: string;
@@ -179,6 +141,8 @@ export function CozyBar({
   onMenu?: () => void;
   stats?: ReactNode;
   ctl: ReturnType<typeof useCozy>;
+  /** The music this game plays, named in the sound card (Water Sort's looks). */
+  track?: string;
 }) {
   const t = COZY[locale];
   return (
@@ -196,12 +160,7 @@ export function CozyBar({
       </div>
       {stats && <div className={cz.stats}>{stats}</div>}
       <div className={cz.tools}>
-        <button type="button" className={cz.tool} onClick={ctl.toggleSound} aria-pressed={!ctl.muted} aria-label={t.sound} title={t.sound}>
-          {icon(ctl.muted ? ICONS.soundOff : ICONS.soundOn)}
-        </button>
-        <button type="button" className={`${cz.tool} ${cz.wide}`} onClick={ctl.toggleMusic} aria-pressed={ctl.music} aria-label={t.music} title={t.music}>
-          {icon(ctl.music ? ICONS.music : ICONS.musicOff)}
-        </button>
+        <AudioMenu locale={locale} className={cz.tool} track={track} />
         <HopChip className={cz.hop} quiet />
         <button type="button" className={cz.tool} onClick={ctl.toggleFull} aria-label={ctl.full ? t.exitFull : t.full} title={ctl.full ? t.exitFull : t.full}>
           {icon(ctl.full ? ICONS.exitFull : ICONS.full)}

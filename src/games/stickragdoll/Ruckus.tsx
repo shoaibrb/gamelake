@@ -8,8 +8,8 @@ import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, isMusicOn, isMuted, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
-import { useAudioSync } from "../shared/useAudioSync";
+import { AudioMenu } from "../shared/AudioMenu";
+import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
 import { finishVs, readTally } from "../shared/vs";
 import { useTableSize } from "../cards/useTableSize";
 import { useEmbed } from "../shared/EmbedContext";
@@ -178,9 +178,6 @@ export function Ruckus({ locale }: { locale: Locale }) {
   const [app, setApp] = useState(false);
   const [menu, setMenu] = useState(true);
   const [vp, setVp] = useState({ w: 0, h: 0 });
-  const [muted, setMutedState] = useState(false);
-  const [musicOn, setMusicState] = useState(false);
-  useAudioSync(setMutedState, setMusicState);
   const [livePick, setLivePick] = useState<{ left: number; mine: number; theirs: boolean } | null>(null);
 
   const wrap = useRef<HTMLDivElement>(null);
@@ -378,8 +375,6 @@ export function Ruckus({ locale }: { locale: Locale }) {
     setProfile(loadProfile());
     const tc = !!window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
     setTouch(tc);
-    setMutedState(isMuted());
-    setMusicState(isMusicOn());
     try {
       if (localStorage.getItem("gl-stick-weapons") === "0") {
         setWeapons(false);
@@ -940,20 +935,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
               </div>
               {showMoves && <MovesCard t={t} touch={touch} onClose={() => setShowMoves(false)} />}
               <div className={s.titleBar}>
-                <button type="button" className={s.roundBtn} aria-pressed={!muted} aria-label={t.app.sound} onClick={() => setMuted(!muted)}>
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-                    {muted ? <path d="M17 9l5 6M22 9l-5 6" /> : <path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" />}
-                  </svg>
-                </button>
-                <button type="button" className={s.roundBtn} aria-pressed={musicOn} aria-label={t.app.music} onClick={() => setMusic(!musicOn)}>
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M9 18V5l11-2v13" />
-                    <circle cx="6.5" cy="18" r="2.5" fill="currentColor" />
-                    <circle cx="17.5" cy="16" r="2.5" fill="currentColor" />
-                    {!musicOn && <path d="M3 3l18 18" />}
-                  </svg>
-                </button>
+                <AudioMenu locale={locale} className={s.roundBtn} />
                 {app ? (
                   <button type="button" className={s.backBtn} onClick={toLibrary}>
                     ‹ {t.app.back}
@@ -1112,12 +1094,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
               {(
                 <>
                   <div className={s.titleBar}>
-                    <button type="button" className={s.roundBtn} aria-pressed={!muted} aria-label={t.app.sound} onClick={() => setMuted(!muted)}>
-                      {t.app.sound}: {muted ? t.off : t.on}
-                    </button>
-                    <button type="button" className={s.roundBtn} aria-pressed={musicOn} aria-label={t.app.music} onClick={() => setMusic(!musicOn)}>
-                      {t.app.music}: {musicOn ? t.on : t.off}
-                    </button>
+                    <AudioMenu locale={locale} className={s.roundBtn} />
                     {!online && (
                       <button type="button" className={s.roundBtn} aria-pressed={teachOn} onClick={toggleTeach}>
                         {t.app.coach}: {teachOn ? t.on : t.off}

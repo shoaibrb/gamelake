@@ -17,6 +17,13 @@
   --cz-full-bg: #f3eadb;
   --cz-end: linear-gradient(180deg, #fffcf6, #f6eddf);
   --cz-end-shadow: 0 24px 60px rgba(60, 40, 20, 0.28);
+  /* the sound card (AudioMenu) in the game's colours */
+  --am-bg: var(--cz-full-bg);
+  --am-ink: var(--cz-ink);
+  --am-muted: var(--cz-sub);
+  --am-line: var(--cz-line);
+  --am-accent: var(--cz-accent);
+  --am-on: var(--cz-on-ink);
 }
 
 .root {

@@ -26,10 +26,6 @@ export type RoofStrings = {
   full: string;
   gone: string;
   offline: string;
-  sfxOn: string;
-  sfxOff: string;
-  musicOn: string;
-  musicOff: string;
   back: string;
   spin: string;
   tabs: { char: string; hoodie: string; shoes: string };
@@ -125,7 +121,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "You", hops: "Hops", runner: "Runner", looks: "Looks", solo: "Solo", duos: "Duos", mode: "Mode", runners: "Runners",
     nRunners: (n) => `${n} runners`, play: "▶ PLAY", friends: "Friends", playFriends: "Play with friends", haveCode: "Have a party code?", join: "Join",
     partyCode: "Party code", full: "That party is full or already running.", gone: "That party has ended.", offline: "Online play isn't available right now.",
-    sfxOn: "Sound effects on", sfxOff: "Sound effects off", musicOn: "Music on", musicOff: "Music off", back: "Back", spin: "↻ drag to spin",
+    back: "Back", spin: "↻ drag to spin",
     tabs: { char: "Runner", hoodie: "Hoodies", shoes: "Shoes" }, wearing: "WEARING", owned: "OWNED", tapTry: "Tap something to try it on. Coins come from your runs.",
     wear: (x) => `WEAR ${x.toUpperCase()}`, need: (n) => `${n} MORE COINS NEEDED`, buy: (x, p) => `BUY ${x.toUpperCase()} · ${p}`,
     making: "Making your party…", joining: "Joining the party…", sitIn: (n) => `Sit in seat ${n}`, team: (n) => `TEAM ${n}`,
@@ -156,7 +152,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "Tú", hops: "Hops", runner: "Corredor", looks: "Estilos", solo: "Solo", duos: "Dúos", mode: "Modo", runners: "Corredores",
     nRunners: (n) => `${n} corredores`, play: "▶ JUGAR", friends: "Amigos", playFriends: "Jugar con amigos", haveCode: "¿Tienes un código de grupo?", join: "Unirse",
     partyCode: "Código de grupo", full: "Ese grupo está lleno o ya está jugando.", gone: "Ese grupo ya terminó.", offline: "El juego online no está disponible ahora.",
-    sfxOn: "Efectos activados", sfxOff: "Efectos desactivados", musicOn: "Música activada", musicOff: "Música desactivada", back: "Volver", spin: "↻ arrastra para girar",
+    back: "Volver", spin: "↻ arrastra para girar",
     tabs: { char: "Corredor", hoodie: "Sudaderas", shoes: "Zapatillas" }, wearing: "PUESTO", owned: "TUYO", tapTry: "Toca algo para probártelo. Las monedas salen de tus carreras.",
     wear: (x) => `PONERTE ${x.toUpperCase()}`, need: (n) => `TE FALTAN ${n} MONEDAS`, buy: (x, p) => `COMPRAR ${x.toUpperCase()} · ${p}`,
     making: "Creando tu grupo…", joining: "Entrando al grupo…", sitIn: (n) => `Sentarte en el sitio ${n}`, team: (n) => `EQUIPO ${n}`,
@@ -187,7 +183,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "Você", hops: "Hops", runner: "Corredor", looks: "Visual", solo: "Solo", duos: "Duplas", mode: "Modo", runners: "Corredores",
     nRunners: (n) => `${n} corredores`, play: "▶ JOGAR", friends: "Amigos", playFriends: "Jogar com amigos", haveCode: "Tem um código de grupo?", join: "Entrar",
     partyCode: "Código do grupo", full: "Esse grupo está cheio ou já começou.", gone: "Esse grupo já acabou.", offline: "O jogo online não está disponível agora.",
-    sfxOn: "Efeitos ligados", sfxOff: "Efeitos desligados", musicOn: "Música ligada", musicOff: "Música desligada", back: "Voltar", spin: "↻ arraste para girar",
+    back: "Voltar", spin: "↻ arraste para girar",
     tabs: { char: "Corredor", hoodie: "Moletons", shoes: "Tênis" }, wearing: "USANDO", owned: "SEU", tapTry: "Toque em algo para experimentar. As moedas vêm das suas corridas.",
     wear: (x) => `USAR ${x.toUpperCase()}`, need: (n) => `FALTAM ${n} MOEDAS`, buy: (x, p) => `COMPRAR ${x.toUpperCase()} · ${p}`,
     making: "Criando seu grupo…", joining: "Entrando no grupo…", sitIn: (n) => `Ficar na vaga ${n}`, team: (n) => `TIME ${n}`,
@@ -218,7 +214,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "Sen", hops: "Hops", runner: "Koşucu", looks: "Görünüm", solo: "Tek", duos: "İkili", mode: "Mod", runners: "Koşucu",
     nRunners: (n) => `${n} koşucu`, play: "▶ OYNA", friends: "Arkadaşlar", playFriends: "Arkadaşlarla oyna", haveCode: "Parti kodun mu var?", join: "Katıl",
     partyCode: "Parti kodu", full: "Bu parti dolu ya da başladı.", gone: "Bu parti bitti.", offline: "Çevrimiçi oyun şu an kullanılamıyor.",
-    sfxOn: "Ses efektleri açık", sfxOff: "Ses efektleri kapalı", musicOn: "Müzik açık", musicOff: "Müzik kapalı", back: "Geri", spin: "↻ çevirmek için sürükle",
+    back: "Geri", spin: "↻ çevirmek için sürükle",
     tabs: { char: "Koşucu", hoodie: "Kapüşonlular", shoes: "Ayakkabılar" }, wearing: "GİYİLİ", owned: "SENİN", tapTry: "Denemek için bir şeye dokun. Altınlar koşularından gelir.",
     wear: (x) => `GİY: ${x.toLocaleUpperCase("tr")}`, need: (n) => `${n} ALTIN DAHA LAZIM`, buy: (x, p) => `SATIN AL: ${x.toLocaleUpperCase("tr")} · ${p}`,
     making: "Partin kuruluyor…", joining: "Partiye katılıyorsun…", sitIn: (n) => `${n}. yere geç`, team: (n) => `TAKIM ${n}`,
@@ -249,7 +245,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "Toi", hops: "Hops", runner: "Coureur", looks: "Looks", solo: "Solo", duos: "Duos", mode: "Mode", runners: "Coureurs",
     nRunners: (n) => `${n} coureurs`, play: "▶ JOUER", friends: "Amis", playFriends: "Jouer avec des amis", haveCode: "Tu as un code de groupe ?", join: "Rejoindre",
     partyCode: "Code du groupe", full: "Ce groupe est complet ou déjà en course.", gone: "Ce groupe est terminé.", offline: "Le jeu en ligne n'est pas disponible pour l'instant.",
-    sfxOn: "Effets sonores activés", sfxOff: "Effets sonores coupés", musicOn: "Musique activée", musicOff: "Musique coupée", back: "Retour", spin: "↻ fais glisser pour tourner",
+    back: "Retour", spin: "↻ fais glisser pour tourner",
     tabs: { char: "Coureur", hoodie: "Sweats", shoes: "Baskets" }, wearing: "PORTÉ", owned: "À TOI", tapTry: "Touche un article pour l'essayer. Les pièces viennent de tes courses.",
     wear: (x) => `PORTER ${x.toUpperCase()}`, need: (n) => `ENCORE ${n} PIÈCES`, buy: (x, p) => `ACHETER ${x.toUpperCase()} · ${p}`,
     making: "Création de ton groupe…", joining: "Tu rejoins le groupe…", sitIn: (n) => `Prendre la place ${n}`, team: (n) => `ÉQUIPE ${n}`,
@@ -280,7 +276,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "Du", hops: "Hops", runner: "Läufer", looks: "Looks", solo: "Solo", duos: "Duos", mode: "Modus", runners: "Läufer",
     nRunners: (n) => `${n} Läufer`, play: "▶ SPIELEN", friends: "Freunde", playFriends: "Mit Freunden spielen", haveCode: "Hast du einen Partycode?", join: "Beitreten",
     partyCode: "Partycode", full: "Diese Party ist voll oder läuft schon.", gone: "Diese Party ist vorbei.", offline: "Online-Spiel ist gerade nicht verfügbar.",
-    sfxOn: "Soundeffekte an", sfxOff: "Soundeffekte aus", musicOn: "Musik an", musicOff: "Musik aus", back: "Zurück", spin: "↻ ziehen zum Drehen",
+    back: "Zurück", spin: "↻ ziehen zum Drehen",
     tabs: { char: "Läufer", hoodie: "Hoodies", shoes: "Schuhe" }, wearing: "AN", owned: "GEHÖRT DIR", tapTry: "Tipp etwas an, um es anzuprobieren. Münzen bekommst du beim Laufen.",
     wear: (x) => `${x.toUpperCase()} ANZIEHEN`, need: (n) => `NOCH ${n} MÜNZEN NÖTIG`, buy: (x, p) => `${x.toUpperCase()} KAUFEN · ${p}`,
     making: "Deine Party wird erstellt…", joining: "Du trittst der Party bei…", sitIn: (n) => `Auf Platz ${n} setzen`, team: (n) => `TEAM ${n}`,
@@ -311,7 +307,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "Tu", hops: "Hops", runner: "Corridore", looks: "Look", solo: "Singolo", duos: "Coppie", mode: "Modalità", runners: "Corridori",
     nRunners: (n) => `${n} corridori`, play: "▶ GIOCA", friends: "Amici", playFriends: "Gioca con gli amici", haveCode: "Hai un codice del gruppo?", join: "Entra",
     partyCode: "Codice del gruppo", full: "Quel gruppo è pieno o sta già giocando.", gone: "Quel gruppo è finito.", offline: "Il gioco online non è disponibile ora.",
-    sfxOn: "Effetti sonori attivi", sfxOff: "Effetti sonori spenti", musicOn: "Musica attiva", musicOff: "Musica spenta", back: "Indietro", spin: "↻ trascina per girare",
+    back: "Indietro", spin: "↻ trascina per girare",
     tabs: { char: "Corridore", hoodie: "Felpe", shoes: "Scarpe" }, wearing: "INDOSSATO", owned: "TUO", tapTry: "Tocca qualcosa per provarlo. Le monete arrivano dalle tue corse.",
     wear: (x) => `INDOSSA ${x.toUpperCase()}`, need: (n) => `SERVONO ALTRE ${n} MONETE`, buy: (x, p) => `COMPRA ${x.toUpperCase()} · ${p}`,
     making: "Creo il tuo gruppo…", joining: "Entri nel gruppo…", sitIn: (n) => `Prendi il posto ${n}`, team: (n) => `SQUADRA ${n}`,
@@ -342,7 +338,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "Ty", hops: "Hops", runner: "Biegacz", looks: "Wygląd", solo: "Solo", duos: "Duety", mode: "Tryb", runners: "Biegacze",
     nRunners: (n) => `Biegacze: ${n}`, play: "▶ GRAJ", friends: "Znajomi", playFriends: "Graj ze znajomymi", haveCode: "Masz kod drużyny?", join: "Dołącz",
     partyCode: "Kod drużyny", full: "Ta drużyna jest pełna albo już gra.", gone: "Ta drużyna już się skończyła.", offline: "Gra online jest teraz niedostępna.",
-    sfxOn: "Efekty dźwiękowe włączone", sfxOff: "Efekty dźwiękowe wyłączone", musicOn: "Muzyka włączona", musicOff: "Muzyka wyłączona", back: "Wstecz", spin: "↻ przeciągnij, by obrócić",
+    back: "Wstecz", spin: "↻ przeciągnij, by obrócić",
     tabs: { char: "Biegacz", hoodie: "Bluzy", shoes: "Buty" }, wearing: "NA TOBIE", owned: "TWOJE", tapTry: "Dotknij czegoś, żeby przymierzyć. Monety zdobywasz w biegach.",
     wear: (x) => `ZAŁÓŻ: ${x.toUpperCase()}`, need: (n) => `BRAKUJE ${n} MONET`, buy: (x, p) => `KUP: ${x.toUpperCase()} · ${p}`,
     making: "Tworzę twoją drużynę…", joining: "Dołączasz do drużyny…", sitIn: (n) => `Zajmij miejsce ${n}`, team: (n) => `DRUŻYNA ${n}`,
@@ -373,7 +369,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "Jij", hops: "Hops", runner: "Loper", looks: "Uiterlijk", solo: "Solo", duos: "Duo's", mode: "Modus", runners: "Lopers",
     nRunners: (n) => `${n} ${n === 1 ? "loper" : "lopers"}`, play: "▶ SPELEN", friends: "Vrienden", playFriends: "Speel met vrienden", haveCode: "Heb je een partycode?", join: "Meedoen",
     partyCode: "Partycode", full: "Die party zit vol of is al bezig.", gone: "Die party is afgelopen.", offline: "Online spelen kan nu even niet.",
-    sfxOn: "Geluidseffecten aan", sfxOff: "Geluidseffecten uit", musicOn: "Muziek aan", musicOff: "Muziek uit", back: "Terug", spin: "↻ sleep om te draaien",
+    back: "Terug", spin: "↻ sleep om te draaien",
     tabs: { char: "Loper", hoodie: "Hoodies", shoes: "Schoenen" }, wearing: "AAN", owned: "IN BEZIT", tapTry: "Tik op iets om het te passen. Munten verdien je met je runs.",
     wear: (x) => `DRAAG ${x.toUpperCase()}`, need: (n) => `NOG ${n} ${n === 1 ? "MUNT" : "MUNTEN"} NODIG`, buy: (x, p) => `KOOP ${x.toUpperCase()} · ${p}`,
     making: "Je party wordt gemaakt…", joining: "Je sluit aan bij de party…", sitIn: (n) => `Ga op plek ${n} zitten`, team: (n) => `TEAM ${n}`,
@@ -404,7 +400,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "Du", hops: "Hops", runner: "Löpare", looks: "Utseende", solo: "Solo", duos: "Duo", mode: "Läge", runners: "Löpare",
     nRunners: (n) => `${n} löpare`, play: "▶ SPELA", friends: "Vänner", playFriends: "Spela med vänner", haveCode: "Har du en partykod?", join: "Gå med",
     partyCode: "Partykod", full: "Partyt är fullt eller har redan startat.", gone: "Partyt har tagit slut.", offline: "Onlinespel är inte tillgängligt just nu.",
-    sfxOn: "Ljudeffekter på", sfxOff: "Ljudeffekter av", musicOn: "Musik på", musicOff: "Musik av", back: "Tillbaka", spin: "↻ dra för att snurra",
+    back: "Tillbaka", spin: "↻ dra för att snurra",
     tabs: { char: "Löpare", hoodie: "Luvtröjor", shoes: "Skor" }, wearing: "PÅ DIG", owned: "DU HAR", tapTry: "Tryck på något för att prova det. Mynt får du av dina lopp.",
     wear: (x) => `TA PÅ ${x.toUpperCase()}`, need: (n) => `${n} MYNT TILL BEHÖVS`, buy: (x, p) => `KÖP ${x.toUpperCase()} · ${p}`,
     making: "Skapar ditt party…", joining: "Går med i partyt…", sitIn: (n) => `Sätt dig på plats ${n}`, team: (n) => `LAG ${n}`,
@@ -435,7 +431,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "あなた", hops: "Hops", runner: "ランナー", looks: "見た目", solo: "ソロ", duos: "デュオ", mode: "モード", runners: "ランナー数",
     nRunners: (n) => `${n}人`, play: "▶ スタート", friends: "友だち", playFriends: "友だちと遊ぶ", haveCode: "パーティーコードをお持ちですか？", join: "参加",
     partyCode: "パーティーコード", full: "そのパーティーは満員か、すでに開始しています。", gone: "そのパーティーは終了しました。", offline: "現在オンラインプレイはご利用いただけません。",
-    sfxOn: "効果音オン", sfxOff: "効果音オフ", musicOn: "音楽オン", musicOff: "音楽オフ", back: "戻る", spin: "↻ ドラッグで回転",
+    back: "戻る", spin: "↻ ドラッグで回転",
     tabs: { char: "ランナー", hoodie: "パーカー", shoes: "シューズ" }, wearing: "着用中", owned: "所持済み", tapTry: "タップして試着できます。コインはレースで貯まります。",
     wear: (x) => `${x}を着る`, need: (n) => `あと${n}コイン必要`, buy: (x, p) => `${x}を買う · ${p}`,
     making: "パーティーを作成中…", joining: "パーティーに参加中…", sitIn: (n) => `席${n}に座る`, team: (n) => `チーム${n}`,
@@ -466,7 +462,7 @@ export const roofStrings: Record<Locale, RoofStrings> = {
     you: "나", hops: "홉스", runner: "러너", looks: "꾸미기", solo: "혼자", duos: "2인 팀", mode: "모드", runners: "러너 수",
     nRunners: (n) => `러너 ${n}명`, play: "▶ 플레이", friends: "친구", playFriends: "친구와 플레이", haveCode: "파티 코드가 있나요?", join: "참가",
     partyCode: "파티 코드", full: "파티가 꽉 찼거나 이미 진행 중이에요.", gone: "파티가 끝났어요.", offline: "지금은 온라인 플레이를 할 수 없어요.",
-    sfxOn: "효과음 켜짐", sfxOff: "효과음 꺼짐", musicOn: "음악 켜짐", musicOff: "음악 꺼짐", back: "뒤로", spin: "↻ 드래그해서 돌리기",
+    back: "뒤로", spin: "↻ 드래그해서 돌리기",
     tabs: { char: "러너", hoodie: "후드티", shoes: "신발" }, wearing: "착용 중", owned: "보유", tapTry: "아이템을 탭해서 입어 보세요. 코인은 달리기로 모을 수 있어요.",
     wear: (x) => `${x} 착용`, need: (n) => `코인 ${n}개 더 필요`, buy: (x, p) => `${x} 구매 · ${p}`,
     making: "파티를 만드는 중…", joining: "파티에 참가하는 중…", sitIn: (n) => `${n}번 자리에 앉기`, team: (n) => `${n}팀`,

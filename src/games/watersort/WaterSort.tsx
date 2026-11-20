@@ -1058,6 +1058,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
           mode={phase === "play" ? (race ? o.race : kicker) : undefined}
           onMenu={phase === "play" ? toMenu : undefined}
           ctl={ctl}
+          track={rewardsStrings[locale].names[look]}
           stats={
             phase === "play" ? (
               <>

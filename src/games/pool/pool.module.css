@@ -1,4 +1,11 @@
 .wrap {
+  /* the sound card: the HUD's navy glass with brass */
+  --am-bg: #0a111c;
+  --am-ink: #f4eedf;
+  --am-muted: #a9b4c4;
+  --am-line: rgba(226, 180, 100, 0.45);
+  --am-accent: #e2b464;
+  --am-on: #1b1206;
   container-type: size;
   container-name: pool;
   position: relative;

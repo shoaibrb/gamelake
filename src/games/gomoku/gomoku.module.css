@@ -5,6 +5,13 @@
   --gm-ink: #1d1a16;
   --gm-paper: #f4eddd;
   --gm-red: #c2352b;
+  /* the sound card: washi paper with a vermilion switch */
+  --am-bg: #f4eddd;
+  --am-ink: #1d1a16;
+  --am-muted: #6b6052;
+  --am-line: rgba(29, 26, 22, 0.25);
+  --am-accent: #c2352b;
+  --am-on: #f4eddd;
 }
 
 .root {

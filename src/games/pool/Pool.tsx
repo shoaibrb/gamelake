@@ -13,7 +13,10 @@ import { decide, type Level } from "./ai";
 import type { PoolScene, CamMode, ClothColor, TableSkin } from "./scene";
 import type { Locale } from "@/lib/i18n";
 import { fill, poolStrings } from "./strings";
+import { AudioMenu } from "../shared/AudioMenu";
 import { HopChip } from "../shared/HopChip";
+import { isMuted } from "../shared/sfx";
+import { useAudioSync } from "../shared/useAudioSync";
 import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
@@ -145,6 +148,8 @@ const CLOTH_SWATCH: Record<ClothColor, string> = { green: "#1f6b3f", blue: "#1d5
 
 
 
+const NO_MUSIC = () => {};
+
 export default function Pool({ locale = "en" }: { locale?: Locale }) {
   const t = poolStrings[locale] ?? poolStrings.en;
   const [no3d, setNo3d] = useState(false);
@@ -154,15 +159,11 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState<Mode>({ kind: "bot", level: "medium" });
   const [cloth, setCloth] = useState<ClothColor>("green");
-  // sound starts off on the site (like every game) unless you switched it on before
+  // the site's sound switch (off until the player turns it on), changed from the sound card in the bar
   const [sound, setSound] = useState(false);
-  useEffect(() => {
-    try {
-      if (localStorage.getItem("gl-sound-on") === "1") setSound(true);
-    } catch {
-      /* private mode */
-    }
-  }, []);
+  const syncSound = useCallback((muted: boolean) => setSound(!muted), []);
+  useAudioSync(syncSound, NO_MUSIC);
+  useEffect(() => setSound(!isMuted()), []);
   const [mood, setMood] = useState<Mood>("happy");
   const [quip, setQuip] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -1244,9 +1245,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         <button type="button" className={s.tool} onClick={toggleView} aria-label={hud.view === "top" ? t.view3d : t.viewTop} title={hud.view === "top" ? `${t.view3d} (V)` : `${t.viewTop} (V)`}>
           {hud.view === "top" ? "3D" : "2D"}
         </button>
-        <button type="button" className={s.tool} onClick={() => setSound((v) => { try { localStorage.setItem("gl-sound-on", v ? "0" : "1"); } catch { /* private mode */ } return !v; })} aria-label={sound ? t.soundOn : t.soundOff} aria-pressed={sound} title={sound ? t.soundOn : t.soundOff}>
-          <SoundIcon on={sound} />
-        </button>
+        <AudioMenu locale={locale} className={s.tool} noMusic />
         <button type="button" className={s.tool} onClick={toggleFull} aria-label={full ? t.exitFull : t.fullScreen} title={full ? `${t.exitFull} (Esc)` : t.fullScreen}>
           <FullIcon on={full} />
         </button>
@@ -1455,15 +1454,6 @@ function FullIcon({ on }: { on: boolean }) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-4px" }}>
       {on ? <path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" /> : <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" />}
-    </svg>
-  );
-}
-
-function SoundIcon({ on }: { on: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-4px" }}>
-      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-      {on ? <path d="M16.5 8.5a5 5 0 0 1 0 7 M19 6a8.5 8.5 0 0 1 0 12" /> : <path d="M17 9l5 6 M22 9l-5 6" />}
     </svg>
   );
 }
