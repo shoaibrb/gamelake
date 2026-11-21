@@ -458,7 +458,8 @@ export function WhackAMole({ locale }: { locale: Locale }) {
     const sr = stage.current?.getBoundingClientRect();
     if (!cv || !sr) return { x: 0, y: 0 };
     return {
-      x: cv.left - sr.left + (x / WORLD) * cv.width,
+      // the square board is as tall as the canvas, centred in its width
+      x: cv.left - sr.left + (cv.width - cv.height) / 2 + (x / WORLD) * cv.height,
       y: cv.top - sr.top + (y / WORLD) * cv.height,
     };
   };
@@ -680,10 +681,11 @@ export function WhackAMole({ locale }: { locale: Locale }) {
       if (!cv || !st) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const W = cv.clientWidth;
+      const Hc = Math.min(cv.clientHeight || W, W);
       if (!W) return;
-      if (cv.width !== Math.round(W * dpr)) {
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hc * dpr)) {
         cv.width = Math.round(W * dpr);
-        cv.height = Math.round(W * dpr);
+        cv.height = Math.round(Hc * dpr);
       }
       const fdt = Math.min(100, now - lastFrame);
       lastFrame = now;
@@ -730,7 +732,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
         st,
         gt: gg.gt,
         now,
-        px: (W * dpr) / WORLD,
+        px: (Hc * dpr) / WORLD,
         bits: gg.bits,
         mallet: gg.mallet,
         hover: gg.touch ? null : gg.hover,
@@ -848,7 +850,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
   const toWorld = (e: RPointerEvent) => {
     const r = canvas.current!.getBoundingClientRect();
     return {
-      x: ((e.clientX - r.left) / r.width) * WORLD,
+      x: ((e.clientX - r.left - (r.width - r.height) / 2) / r.height) * WORLD,
       y: ((e.clientY - r.top) / r.height) * WORLD,
     };
   };

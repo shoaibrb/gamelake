@@ -243,16 +243,17 @@ function rngFrom(seed: number) {
 }
 
 /** The stall: night sky over the fair, a striped awning with bulbs, striped posts, the green felt counter. */
-function drawFairBg(ctx: CanvasRenderingContext2D, level: Level) {
+/** The stall from world x0 to x1 (the board is 0…WORLD; a wide frame runs the awning, sky and felt past it on both sides). */
+function drawFairBg(ctx: CanvasRenderingContext2D, level: Level, x0 = 0, x1 = WORLD) {
   const rand = rngFrom(7);
   // night sky
   const sky = ctx.createLinearGradient(0, 0, 0, 300);
   sky.addColorStop(0, "#1d1a3a");
   sky.addColorStop(1, "#3a2a5a");
   ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, WORLD, 300);
-  for (let k = 0; k < 40; k++)
-    ellipse(ctx, rand() * WORLD, rand() * 120, 2 + rand() * 2, 2 + rand() * 2, `rgba(255,248,220,${0.3 + rand() * 0.6})`);
+  ctx.fillRect(x0, 0, x1 - x0, 300);
+  for (let k = 0; k < 40 * Math.ceil((x1 - x0) / WORLD); k++)
+    ellipse(ctx, x0 + rand() * (x1 - x0), rand() * 120, 2 + rand() * 2, 2 + rand() * 2, `rgba(255,248,220,${0.3 + rand() * 0.6})`);
   // a big wheel turning far behind, lit
   ctx.save();
   ctx.translate(800, 170);
@@ -285,26 +286,26 @@ function drawFairBg(ctx: CanvasRenderingContext2D, level: Level) {
   const top = 0;
   const h = 150;
   ctx.fillStyle = "#fff4e0";
-  ctx.fillRect(0, top, WORLD, h);
-  for (let x = 0; x < WORLD; x += 100) {
+  ctx.fillRect(x0, top, x1 - x0, h);
+  for (let x = Math.floor(x0 / 100) * 100; x < x1; x += 100) {
     ctx.fillStyle = "#b8282f";
     ctx.fillRect(x, top, 50, h);
   }
-  for (let i = 0; i <= WORLD / 50; i++) {
-    ctx.fillStyle = i % 2 ? "#fff4e0" : "#b8282f";
+  for (let i = Math.floor(x0 / 50) - 1; i <= Math.ceil(x1 / 50); i++) {
+    ctx.fillStyle = ((i % 2) + 2) % 2 ? "#fff4e0" : "#b8282f";
     ctx.beginPath();
     ctx.arc(i * 50 + 25, top + h, 25, 0, Math.PI);
     ctx.fill();
   }
   ctx.fillStyle = "rgba(0,0,0,0.18)";
-  ctx.fillRect(0, top + h - 8, WORLD, 8);
-  for (let i = 0; i < WORLD / 50; i++) {
+  ctx.fillRect(x0, top + h - 8, x1 - x0, 8);
+  for (let i = Math.floor(x0 / 50) - 1; i < Math.ceil(x1 / 50); i++) {
     const x = i * 50 + 25;
     ellipse(ctx, x, top + 26, 16, 16, "rgba(255,226,122,0.25)");
     ellipse(ctx, x, top + 26, 8, 8, "#ffe27a");
   }
   // striped posts at the sides
-  for (const x of [22, WORLD - 22]) {
+  for (const x of [x0 + 22, x1 - 22]) {
     ctx.save();
     ctx.beginPath();
     ctx.rect(x - 18, h, 36, WORLD - h);
@@ -328,27 +329,27 @@ function drawFairBg(ctx: CanvasRenderingContext2D, level: Level) {
   felt.addColorStop(0, "#245f3a");
   felt.addColorStop(1, "#2f7a4a");
   ctx.fillStyle = felt;
-  ctx.fillRect(40, 290, WORLD - 80, WORLD - 290);
+  ctx.fillRect(x0 + 40, 290, x1 - x0 - 80, WORLD - 290);
   ctx.fillStyle = "rgba(0,0,0,0.08)";
   for (let y = 296; y < WORLD; y += 8)
-    for (let x = 44 + ((y / 8) % 2) * 4; x < WORLD - 40; x += 8) ctx.fillRect(x, y, 2, 2);
+    for (let x = x0 + 44 + ((y / 8) % 2) * 4; x < x1 - 40; x += 8) ctx.fillRect(x, y, 2, 2);
   // brass trim at the back edge of the counter
   ctx.fillStyle = "#c99a3e";
-  ctx.fillRect(40, 286, WORLD - 80, 8);
+  ctx.fillRect(x0 + 40, 286, x1 - x0 - 80, 8);
   ctx.fillStyle = "#ffe27a";
-  ctx.fillRect(40, 286, WORLD - 80, 2);
+  ctx.fillRect(x0 + 40, 286, x1 - x0 - 80, 2);
   // a soft light from above, warm in the middle
   const glow = ctx.createRadialGradient(WORLD / 2, 420, 60, WORLD / 2, 520, 620);
   glow.addColorStop(0, "rgba(255,226,140,0.14)");
   glow.addColorStop(1, "rgba(0,0,0,0.22)");
   ctx.fillStyle = glow;
-  ctx.fillRect(40, 290, WORLD - 80, WORLD - 290);
+  ctx.fillRect(x0 + 40, 290, x1 - x0 - 80, WORLD - 290);
   // tickets and a few stars painted on the felt, kept away from the holes
   const holes = layout(level);
   const clear = (x: number, y: number) =>
     holes.every((hh) => Math.abs(x - hh.x) > 170 * hh.s || Math.abs(y - hh.y + 40) > 130 * hh.s);
-  for (let k = 0; k < 24; k++) {
-    const x = 80 + rand() * (WORLD - 160);
+  for (let k = 0; k < 24 * Math.ceil((x1 - x0) / WORLD); k++) {
+    const x = x0 + 80 + rand() * (x1 - x0 - 160);
     const y = 320 + rand() * 650;
     if (!clear(x, y)) continue;
     ctx.fillStyle = "rgba(255,226,122,0.22)";
@@ -357,16 +358,20 @@ function drawFairBg(ctx: CanvasRenderingContext2D, level: Level) {
   }
 }
 
-function background(level: Level, size: number): HTMLCanvasElement {
-  const key = `${level}|${size}`;
+/** The whole canvas (cw × ch pixels): the square board is `size` pixels tall, centred, the stall running out to both sides. */
+function background(level: Level, size: number, cw: number, ch: number): HTMLCanvasElement {
+  const key = `${level}|${size}|${cw}|${ch}`;
   let c = bgCache.get(key);
   if (c) return c;
   c = document.createElement("canvas");
-  c.width = size;
-  c.height = size;
+  c.width = cw;
+  c.height = ch;
   const ctx = c.getContext("2d")!;
+  const ox = (cw - size) / 2;
+  ctx.translate(ox, 0);
   ctx.scale(size / WORLD, size / WORLD);
-  drawFairBg(ctx, level);
+  const extra = (ox / size) * WORLD;
+  drawFairBg(ctx, level, -extra, WORLD + extra);
   // the hole openings (behind the moles)
   for (const h of layout(level)) {
     ctx.save();
@@ -703,11 +708,14 @@ export type Frame = {
 export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
   const { st, gt, now, px } = f;
   const size = Math.round(WORLD * px);
+  const cw = ctx.canvas.width;
+  const ch = ctx.canvas.height;
+  const ox = Math.round((cw - size) / 2);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const sx = f.shake && !f.reduced ? (Math.random() - 0.5) * f.shake * px : 0;
   const sy = f.shake && !f.reduced ? (Math.random() - 0.5) * f.shake * px : 0;
-  ctx.drawImage(background(st.level, size), sx, sy);
-  ctx.setTransform(px, 0, 0, px, sx, sy);
+  ctx.drawImage(background(st.level, size, cw, ch), sx, sy);
+  ctx.setTransform(px, 0, 0, px, ox + sx, sy);
 
   const holes = layout(st.level);
 

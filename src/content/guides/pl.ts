@@ -1740,9 +1740,9 @@ const pl: GuideSet = {
     },
     dinorun: {
       intro:
-        "Zagraj w grę dinozaur online za darmo: Dino Run to niekończący się bieg, w którym mały dinozaur pędzi wzdłuż brzegu jeziora. Przeskakuj trzciny, kamienie i kłody, schylaj się przed ważkami i sprawdź, jak daleko dobiegniesz, gdy tempo rośnie, a dzień zmienia się w noc. Działa na telefonie i komputerze.",
+        "Zagraj w grę dinozaur online za darmo: Dino Run to niekończący się bieg, w którym mały dinozaur pędzi wulkaniczną ścieżką. Przeskakuj trzciny, kamienie i kłody, schylaj się przed ważkami i sprawdź, jak daleko dobiegniesz, gdy tempo rośnie, a dzień zmienia się w noc. Działa na telefonie i komputerze.",
       howTo: [
-        "Stuknij w brzeg (albo naciśnij spację lub ↑), żeby skoczyć. Przytrzymaj, a skok będzie wyższy i dłuższy. Przyda się przy długich kłodach i dwóch przeszkodach pod rząd.",
+        "Stuknij w ścieżkę (albo naciśnij spację lub ↑), żeby skoczyć. Przytrzymaj, a skok będzie wyższy i dłuższy. Przyda się przy długich kłodach i dwóch przeszkodach pod rząd.",
         "Przesuń palcem w dół (albo naciśnij ↓, a na telefonie przycisk schylania), żeby się schylić. Schylaj się przed ważkami lecącymi na wysokości głowy. Niskie przeskakujesz, a wysokie przelatują nad tobą.",
         "Schylenie w powietrzu sprawia, że dino szybko opada. Ratuje, gdy skoczysz za wcześnie.",
         "Twój wynik to przebiegnięte metry plus 10 punktów za każdą jagodę. Część jagód wisi wysoko, więc trzeba po nie skoczyć.",

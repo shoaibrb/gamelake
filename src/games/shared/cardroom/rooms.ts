@@ -18,7 +18,8 @@ export type RoomId =
   | "flags" | "mapquiz" | "xmasquiz" | "xmasquizNy"
   | "bubbleshooter"
   | "blockpuzzle"
-  | "whackamole";
+  | "whackamole"
+  | "dinorun";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -348,9 +349,15 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   },
   // Whack-a-Mole "County Fair": red-and-gold stall bar, Rye, a fairground polka on accordion and trumpet
   whackamole: {
-    felt: ["#3a2a5a", "#1d1a3a"],
+    felt: ["#2a2048", "#1d1a3a"],
     theme: { bar: ["#b8282f", "#9a1f26"], line: "#ffe27a", ink: "#fff8ec", muted: "#ffd0c8", card: ["#9a1f26", "#5a1216"], serif: '"Rye", Georgia, serif', font: "/fonts/hangman.css" },
     tune: { key: 57, prog: [[0, "maj"], [0, "maj"], [7, "7"], [7, "7"], [5, "maj"], [0, "maj"], [7, "7"], [0, "maj"]], bpm: 138, meter: 4, comp: "accordion", pat: "offbeat", bass: "oompah", groove: "polka", lead: "trumpet", scale: MAJOR, seed: 241, busy: 0.6, gain: 2.1 },
+  },
+  // Dino Run "Volcano Sunset": plum bar, amber line, Fredoka; keeps its own gameMusic track (ownMusic)
+  dinorun: {
+    felt: ["#3a1d40", "#2a1428"],
+    theme: { bar: ["#3a1f3f", "#2c1630"], line: "#ffb347", ink: "#fff3e6", muted: "#f0c6b8", card: ["#3a1f3f", "#24122a"], serif: '"Fredoka", system-ui, sans-serif', font: "/fonts/huddleup.css" },
+    ownMusic: true,
   },
 };
 

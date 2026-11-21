@@ -1739,7 +1739,7 @@ const sv: GuideSet = {
     },
     dinorun: {
       intro:
-        "Spela dinospelet gratis online: Dino Run är ett oändligt löparspel där en söt liten dinosaurie springer längs sjöstranden. Hoppa över vass, stenar och stockar, huka dig under trollsländorna och se hur långt du kommer medan farten ökar och dagen blir till natt. Fungerar på mobilen och datorn.",
+        "Spela dinospelet gratis online: Dino Run är ett oändligt löparspel där en söt liten dinosaurie springer längs en vulkanstig. Hoppa över vass, stenar och stockar, huka dig under trollsländorna och se hur långt du kommer medan farten ökar och dagen blir till natt. Fungerar på mobilen och datorn.",
       howTo: [
         "Tryck på skärmen (eller tryck Space eller ↑) för att hoppa. Håll nere för ett högre och längre hopp: det behöver du för långa stockar och för två hinder i rad.",
         "Svep nedåt (eller tryck ↓, eller använd huka-knappen på mobilen) för att huka dig. Huka under trollsländor som flyger i huvudhöjd. Låga hoppar du över, och höga flyger över dig.",

@@ -7,15 +7,11 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  width: min(100%, 600px, max(320px, calc(100dvh - 350px)));
-  min-width: min(100%, 280px);
-  margin: 4px auto;
-  border-radius: 10px;
+  /* the whole width of the frame: the square board in the middle, the stall running out to both sides */
+  width: 100%;
+  margin: 0 auto;
+  /* no box of its own: the stall stands in the frame's night sky (the felt is the same sky) */
   overflow: hidden;
-  box-shadow:
-    0 0 0 4px #ffe27a,
-    0 0 0 9px #9a1f26,
-    0 14px 30px rgba(10, 4, 20, 0.55);
   transition: filter 0.3s;
 }
 /* with a mouse the mallet follows the pointer, so the arrow is hidden */
@@ -26,6 +22,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 1;
+  max-height: min(600px, max(320px, calc(100dvh - 350px)));
   touch-action: none;
 }
 .startHint {
@@ -153,13 +150,13 @@
 }
 
 /* full screen: the stall grows to the room the frame has left (RoomFrame sets --room-w / --room-h) */
-:global(html.gl-full) [data-room-table] .field {
-  width: min(calc(var(--room-w, 100vw) - 24px), calc(var(--room-h, 100vh) - 110px));
-  max-width: none;
+:global(html.gl-full) [data-room-table] .canvas {
+  max-height: var(--room-h, 100vh);
 }
-/* the stall sits in the middle of the frame's table (phones: the table is taller than the square field) */
+/* the table hugs the stall (phones: no empty felt under the square board) */
 :global([data-room-table]):has(.field) {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-height: 0;
 }

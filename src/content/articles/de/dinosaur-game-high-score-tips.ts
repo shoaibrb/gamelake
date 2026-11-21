@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Jedes Hindernis hat ein **Fenster**: ein Stück Ufer davor, auf dem der Absprung klappt. Springst du vor dem Fenster ab, landest du auf dem Hindernis; springst du danach ab, läufst du hinein. Das Fenster ist schmal, etwa eine Drittelsekunde für einen getippten Sprung, also ziel auf seine **Mitte**, nicht auf seinen Anfang.",
+          text: "Jedes Hindernis hat ein **Fenster**: ein Stück Pfad davor, auf dem der Absprung klappt. Springst du vor dem Fenster ab, landest du auf dem Hindernis; springst du danach ab, läufst du hinein. Das Fenster ist schmal, etwa eine Drittelsekunde für einen getippten Sprung, also ziel auf seine **Mitte**, nicht auf seinen Anfang.",
         },
         {
           type: "diagram",
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
             jumps: [{ x: 62, v: 7, color: "orange" }],
             dino: { x: 62, h: 0, pose: "run" },
           },
-          alt: "Eine hohe, orange eingekreiste Libelle über dem Ufer, dahinter schwebende Beeren. Ein orange gepunkteter Sprungbogen vom Dino führt mitten durch die Libelle.",
+          alt: "Eine hohe, orange eingekreiste Libelle über dem Pfad, dahinter schwebende Beeren. Ein orange gepunkteter Sprungbogen vom Dino führt mitten durch die Libelle.",
           caption:
             "Die Falle: Beeren, die hinter einer hohen Libelle schweben. Springst du jetzt danach, fliegst du direkt in sie hinein. Bleibst du unten, fliegt sie über deinen Kopf hinweg.",
         },
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Jede Beere bringt **10 Punkte**, so viel wie 10 Meter, ein paar Büschel können deine Punktzahl also schön anheben. Tiefe Beeren sammelst du einfach im Durchlaufen ein; die, die hoch schweben, brauchen einen Sprung. Schnapp sie dir, wenn das Ufer vor dir frei ist, und lass sie liegen, wenn eine Libelle in der Nähe ist oder direkt dahinter ein Hindernis kommt. Ein gieriger Sprung kostet viel mehr, als irgendeine Beere wert ist.",
+          text: "Jede Beere bringt **10 Punkte**, so viel wie 10 Meter, ein paar Büschel können deine Punktzahl also schön anheben. Tiefe Beeren sammelst du einfach im Durchlaufen ein; die, die hoch schweben, brauchen einen Sprung. Schnapp sie dir, wenn der Pfad vor dir frei ist, und lass sie liegen, wenn eine Libelle in der Nähe ist oder direkt dahinter ein Hindernis kommt. Ein gieriger Sprung kostet viel mehr, als irgendeine Beere wert ist.",
         },
       ],
     },
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Alle 700 Meter wird das Ufer eine Weile lang Nacht. An den Hindernissen ändert sich nichts, aber die neuen Farben sind ein klassischer Moment, die Konzentration zu verlieren. Rechne damit und behalte den rechten Rand im Blick.",
+          text: "Alle 700 Meter wird es auf dem Pfad eine Weile lang Nacht. An den Hindernissen ändert sich nichts, aber die neuen Farben sind ein klassischer Moment, die Konzentration zu verlieren. Rechne damit und behalte den rechten Rand im Blick.",
         },
         {
           type: "p",

@@ -103,7 +103,8 @@ const SPECS: Record<string, S> = {
   snake: s("drive", 48, 112, "ep", "bell", "rim", { minor: true }),
   spacerocks: s("float", 43, 96, "bell", "none", "rim", { pad: true, minor: true }),
   whackamole: s("bright", 55, 120, "box", "whistle", "rim"),
-  dinorun: s("drive", 52, 116, "nylon", "whistle", "shaker"),
+  // Dino Run: a warm sunset groove, bells and flute over a pad, driving along the lava trail
+  dinorun: s("drive", 50, 118, "bell", "flute", "shaker", { pad: true, minor: true }),
   pingpong: s("bright", 50, 112, "ep", "bell", "rim"),
   // board games: a quiet study, a cosy parlour
   dominoes: s("bossa", 48, 94, "nylon", "hum", "bossa", { upright: true }),

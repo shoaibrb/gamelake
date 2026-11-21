@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ogni ostacolo ha una **finestra**: un tratto di riva davanti a lui in cui lo stacco funziona. Se stacchi prima della finestra, atterri sopra l'ostacolo; se stacchi dopo, ci vai a sbattere. La finestra è stretta, circa un terzo di secondo per un tocco, quindi punta al suo **centro**, non all'inizio.",
+          text: "Ogni ostacolo ha una **finestra**: un tratto di sentiero davanti a lui in cui lo stacco funziona. Se stacchi prima della finestra, atterri sopra l'ostacolo; se stacchi dopo, ci vai a sbattere. La finestra è stretta, circa un terzo di secondo per un tocco, quindi punta al suo **centro**, non all'inizio.",
         },
         {
           type: "diagram",
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
             jumps: [{ x: 62, v: 7, color: "orange" }],
             dino: { x: 62, h: 0, pose: "run" },
           },
-          alt: "Una libellule alta cerchiata di arancione sopra la riva, con delle bacche che fluttuano dietro di lei. Un arco di salto tratteggiato arancione del dinosauro attraversa in pieno la libellula.",
+          alt: "Una libellule alta cerchiata di arancione sopra il sentiero, con delle bacche che fluttuano dietro di lei. Un arco di salto tratteggiato arancione del dinosauro attraversa in pieno la libellula.",
           caption:
             "La trappola: bacche che fluttuano dietro una libellula alta. Se salti ora per prenderle, voli dritto contro di lei. Restando a terra, ti passa sopra la testa.",
         },
@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ogni bacca aggiunge **10 punti**, come 10 metri, quindi qualche grappolo può alzare bene il punteggio. Le bacche basse si prendono semplicemente correndoci attraverso; quelle che fluttuano in alto richiedono un salto. Prendile quando la riva davanti è libera, e lasciale perdere se c'è una libellula vicina o un ostacolo subito dietro. Un salto per ingordigia costa molto più di quanto valga qualsiasi bacca.",
+          text: "Ogni bacca aggiunge **10 punti**, come 10 metri, quindi qualche grappolo può alzare bene il punteggio. Le bacche basse si prendono semplicemente correndoci attraverso; quelle che fluttuano in alto richiedono un salto. Prendile quando il sentiero davanti è libero, e lasciale perdere se c'è una libellula vicina o un ostacolo subito dietro. Un salto per ingordigia costa molto più di quanto valga qualsiasi bacca.",
         },
       ],
     },
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ogni 700 metri la riva diventa notte per un po'. Gli ostacoli non cambiano, ma i nuovi colori sono un classico momento in cui si perde la concentrazione. Aspettatelo e tieni gli occhi sul bordo destro.",
+          text: "Ogni 700 metri sul sentiero si fa notte per un po'. Gli ostacoli non cambiano, ma i nuovi colori sono un classico momento in cui si perde la concentrazione. Aspettatelo e tieni gli occhi sul bordo destro.",
         },
         {
           type: "p",

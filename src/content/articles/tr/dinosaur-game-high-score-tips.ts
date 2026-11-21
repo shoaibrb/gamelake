@@ -36,7 +36,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Her engelin bir **aralığı** vardır: önündeki, havalanmanın işe yaradığı bir kıyı parçası. Aralıktan önce havalanırsan engelin üstüne inersin; sonra havalanırsan ona çarparsın. Aralık dardır, dokunarak zıplamada yaklaşık saniyenin üçte biri, o yüzden başına değil **ortasına** nişan al.",
+          text: "Her engelin bir **aralığı** vardır: önündeki, havalanmanın işe yaradığı bir patika parçası. Aralıktan önce havalanırsan engelin üstüne inersin; sonra havalanırsan ona çarparsın. Aralık dardır, dokunarak zıplamada yaklaşık saniyenin üçte biri, o yüzden başına değil **ortasına** nişan al.",
         },
         {
           type: "diagram",
@@ -102,7 +102,7 @@ const article: TranslatedArticle = {
             jumps: [{ x: 62, v: 7, color: "orange" }],
             dino: { x: 62, h: 0, pose: "run" },
           },
-          alt: "Kıyının üstünde turuncu halkalı yüksek bir yusufçuk ve arkasında süzülen böğürtlenler. Dinozordan çıkan turuncu noktalı zıplama yayı tam yusufçuğun içinden geçiyor.",
+          alt: "Patikanın üstünde turuncu halkalı yüksek bir yusufçuk ve arkasında süzülen böğürtlenler. Dinozordan çıkan turuncu noktalı zıplama yayı tam yusufçuğun içinden geçiyor.",
           caption:
             "Tuzak: yüksek bir yusufçuğun arkasında süzülen böğürtlenler. Onlar için şimdi zıplarsan dosdoğru yusufçuğa uçarsın. Yerde kalırsan başının üstünden geçer.",
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Her böğürtlen **10 puan**, yani 10 metre değerindedir; birkaç salkım puanını güzelce yükseltebilir. Alçaktakiler sadece içlerinden koşarak toplanır, yukarıda süzülenler için zıplamak gerekir. Önündeki kıyı boşken onları kap, yakınlarında bir yusufçuk ya da hemen arkalarında bir engel varsa bırak gitsin. Açgözlü tek bir zıplama, herhangi bir böğürtlenin değerinden çok daha pahalıya patlar.",
+          text: "Her böğürtlen **10 puan**, yani 10 metre değerindedir; birkaç salkım puanını güzelce yükseltebilir. Alçaktakiler sadece içlerinden koşarak toplanır, yukarıda süzülenler için zıplamak gerekir. Önündeki patika boşken onları kap, yakınlarında bir yusufçuk ya da hemen arkalarında bir engel varsa bırak gitsin. Açgözlü tek bir zıplama, herhangi bir böğürtlenin değerinden çok daha pahalıya patlar.",
         },
       ],
     },
@@ -126,7 +126,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Her 700 metrede kıyı bir süreliğine geceye döner. Engellerde hiçbir şey değişmez ama yeni renkler dikkatin dağılması için klasik bir andır. Bunu bekle ve gözünü sağ kenardan ayırma.",
+          text: "Her 700 metrede patika bir süreliğine geceye döner. Engellerde hiçbir şey değişmez ama yeni renkler dikkatin dağılması için klasik bir andır. Bunu bekle ve gözünü sağ kenardan ayırma.",
         },
         {
           type: "p",

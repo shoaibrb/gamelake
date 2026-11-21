@@ -1742,9 +1742,9 @@ const en: GuideSet = {
     },
     dinorun: {
       intro:
-        "Play the dinosaur game free online: Dino Run is an endless runner where a cute little dino races along the lakeshore. Jump the reeds, rocks and logs, duck under the dragonflies and see how far you can go as the speed climbs and day turns to night. Works on phones and computers.",
+        "Play the dinosaur game free online: Dino Run is an endless runner where a cute little dino races along a volcano trail. Jump the reeds, rocks and logs, duck under the dragonflies and see how far you can go as the speed climbs and day turns to night. Works on phones and computers.",
       howTo: [
-        "Tap the shore (or press Space or ↑) to jump. Hold it down for a higher, longer jump: you'll need that for long logs and for two obstacles in a row.",
+        "Tap the trail (or press Space or ↑) to jump. Hold it down for a higher, longer jump: you'll need that for long logs and for two obstacles in a row.",
         "Swipe down (or press ↓, or the duck button on phones) to duck. Duck under dragonflies flying at head height; low ones you jump, high ones fly over you.",
         "Ducking in the air makes the dino drop fast, handy when you jumped too early.",
         "Your score is the metres you run plus 10 points for every berry you grab. Some berries float up high, so you have to jump for them.",

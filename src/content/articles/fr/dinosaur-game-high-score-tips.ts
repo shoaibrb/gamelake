@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Chaque obstacle a sa **fenêtre** : un bout de rive devant lui d'où le saut fonctionne. Sautez avant la fenêtre et vous retombez sur l'obstacle ; après, et vous le percutez. La fenêtre est étroite, environ un tiers de seconde pour un petit saut : visez donc son **milieu**, pas son début.",
+          text: "Chaque obstacle a sa **fenêtre** : un bout de sentier devant lui d'où le saut fonctionne. Sautez avant la fenêtre et vous retombez sur l'obstacle ; après, et vous le percutez. La fenêtre est étroite, environ un tiers de seconde pour un petit saut : visez donc son **milieu**, pas son début.",
         },
         {
           type: "diagram",
@@ -100,7 +100,7 @@ const article: TranslatedArticle = {
             jumps: [{ x: 62, v: 7, color: "orange" }],
             dino: { x: 62, h: 0, pose: "run" },
           },
-          alt: "Une libellule haute entourée d'orange au-dessus de la rive, avec des baies qui flottent derrière elle. Un arc de saut orange en pointillés part du dino et traverse la libellule.",
+          alt: "Une libellule haute entourée d'orange au-dessus du sentier, avec des baies qui flottent derrière elle. Un arc de saut orange en pointillés part du dino et traverse la libellule.",
           caption:
             "Le piège : des baies qui flottent derrière une libellule haute. Sautez pour les prendre maintenant et vous foncez droit dedans. Sans bouger, elle passe au-dessus de votre tête.",
         },
@@ -115,7 +115,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Chaque baie rapporte **10 points**, autant que 10 mètres : quelques grappes peuvent bien gonfler votre score. Les baies basses se ramassent juste en courant dedans ; celles qui flottent en hauteur demandent un saut. Prenez-les quand la rive devant est dégagée, et laissez-les quand une libellule est tout près ou qu'un obstacle suit juste derrière. Un saut gourmand coûte bien plus que n'importe quelle baie.",
+          text: "Chaque baie rapporte **10 points**, autant que 10 mètres : quelques grappes peuvent bien gonfler votre score. Les baies basses se ramassent juste en courant dedans ; celles qui flottent en hauteur demandent un saut. Prenez-les quand le sentier devant est dégagé, et laissez-les quand une libellule est tout près ou qu'un obstacle suit juste derrière. Un saut gourmand coûte bien plus que n'importe quelle baie.",
         },
       ],
     },
@@ -124,7 +124,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tous les 700 mètres, la rive passe à la nuit pendant un moment. Rien ne change pour les obstacles, mais les nouvelles couleurs sont un moment classique pour perdre sa concentration. Attendez-vous-y, et gardez les yeux sur le bord droit.",
+          text: "Tous les 700 mètres, le sentier passe à la nuit pendant un moment. Rien ne change pour les obstacles, mais les nouvelles couleurs sont un moment classique pour perdre sa concentration. Attendez-vous-y, et gardez les yeux sur le bord droit.",
         },
         {
           type: "p",

@@ -21,7 +21,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le jeu du dinosaure est un **jeu de course infinie**. Pas de niveaux ni de ligne d'arrivée : la rive défile sans fin, et la seule question est jusqu'où vous irez. Dans la version de GameLake, le [Jeu du dinosaure](/fr/jeux/jeu-du-dinosaure/) (Dino Run), un adorable dino corail court au bord d'un lac entre roseaux, rochers, rondins et libellules. Il s'inspire du célèbre jeu du dinosaure hors ligne qui apparaît dans les navigateurs quand Internet est coupé, et il se joue de la même façon : tout ce qui suit marche aussi là-bas.",
+          text: "Le jeu du dinosaure est un **jeu de course infinie**. Pas de niveaux ni de ligne d'arrivée : le sentier défile sans fin, et la seule question est jusqu'où vous irez. Dans la version de GameLake, le [Jeu du dinosaure](/fr/jeux/jeu-du-dinosaure/) (Dino Run), un adorable dino vert court sur un sentier volcanique entre roseaux, rochers, rondins et libellules. Il s'inspire du célèbre jeu du dinosaure hors ligne qui apparaît dans les navigateurs quand Internet est coupé, et il se joue de la même façon : tout ce qui suit marche aussi là-bas.",
         },
         {
           type: "p",
@@ -36,14 +36,14 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Pour…", "Sur téléphone ou tablette", "Au clavier"],
           rows: [
-            ["Commencer à courir", "Touchez la rive", "Espace"],
+            ["Commencer à courir", "Touchez le sentier", "Espace"],
             ["Sauter", "Touchez", "Espace, ↑ ou W"],
             ["Sauter plus haut", "Gardez le doigt appuyé", "Maintenez Espace"],
             ["Se baisser", "Glissez vers le bas, ou maintenez le bouton ↓", "Maintenez ↓ ou S"],
             ["Redescendre vite d'un saut", "Glissez vers le bas en l'air", "↓ en l'air"],
             ["Pause", "Le bouton pause", "P ou Échap"],
           ],
-          caption: "À la souris, cliquez sur la rive pour sauter.",
+          caption: "À la souris, cliquez sur le sentier pour sauter.",
         },
         {
           type: "p",
@@ -72,7 +72,7 @@ const article: TranslatedArticle = {
             ],
             dino: { x: 135, h: 87, pose: "air" },
           },
-          alt: "La rive vue de côté. Le dino saute un peu avant un groupe de deux roseaux, suit un arc en pointillés au-dessus d'eux et atterrit bien après.",
+          alt: "Le sentier vu de côté. Le dino saute un peu avant un groupe de deux roseaux, suit un arc en pointillés au-dessus d'eux et atterrit bien après.",
           caption:
             "Un petit saut au-dessus de deux roseaux. Les pointillés montrent le trajet des pattes du dino, calculé avec la vraie physique de saut du jeu.",
         },
@@ -107,7 +107,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Après le premier bout de rive, des **libellules** arrivent en flèche, un peu plus vite que le sol ne défile. Elles volent à trois hauteurs, et chacune demande un geste différent :",
+          text: "Après le premier bout de sentier, des **libellules** arrivent en flèche, un peu plus vite que le sol ne défile. Elles volent à trois hauteurs, et chacune demande un geste différent :",
         },
         {
           type: "diagrams",
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Tout ce qu'on croise sur la rive, et quoi faire",
+      heading: "Tout ce qu'on croise sur le sentier, et quoi faire",
       blocks: [
         {
           type: "table",
@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Tous les **700 mètres**, le soir tombe et la rive passe à la nuit pendant un moment, avec des étoiles, la lune et des couleurs plus sombres ; puis le soleil revient. Rien d'autre ne change la nuit, mais c'est un moment classique pour perdre sa concentration.",
+          text: "Tous les **700 mètres**, le soir tombe et le sentier passe à la nuit pendant un moment, avec des étoiles, la lune et des couleurs plus sombres ; puis le soleil revient. Rien d'autre ne change la nuit, mais c'est un moment classique pour perdre sa concentration.",
         },
         {
           type: "p",

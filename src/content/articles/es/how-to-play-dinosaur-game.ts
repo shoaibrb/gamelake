@@ -21,7 +21,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El juego del dinosaurio es un **juego de correr infinito**. No hay niveles ni línea de meta: la orilla no se acaba nunca y lo único que importa es hasta dónde llegas. En la versión de GameLake, el [juego del dinosaurio](/es/juegos/juego-del-dinosaurio/), un dino de color coral muy simpático corre por la orilla de un lago entre juncos, rocas, troncos y libélulas. Está inspirado en el famoso juego del dinosaurio sin conexión que aparece en los navegadores cuando se cae internet, y se juega igual, así que todo lo que lees aquí también sirve allí.",
+          text: "El juego del dinosaurio es un **juego de correr infinito**. No hay niveles ni línea de meta: el sendero no se acaba nunca y lo único que importa es hasta dónde llegas. En la versión de GameLake, el [juego del dinosaurio](/es/juegos/juego-del-dinosaurio/), un dino verde muy simpático corre por un sendero volcánico entre juncos, rocas, troncos y libélulas. Está inspirado en el famoso juego del dinosaurio sin conexión que aparece en los navegadores cuando se cae internet, y se juega igual, así que todo lo que lees aquí también sirve allí.",
         },
         {
           type: "p",
@@ -36,7 +36,7 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Para…", "En el móvil o la tableta", "Con teclado"],
           rows: [
-            ["Empezar a correr", "Toca la orilla", "Espacio"],
+            ["Empezar a correr", "Toca el sendero", "Espacio"],
             ["Saltar", "Toca", "Espacio, ↑ o W"],
             ["Saltar más alto", "Deja el dedo apoyado", "Mantén Espacio"],
             [
@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
             ["Bajar rápido de un salto", "Desliza hacia abajo en el aire", "↓ en el aire"],
             ["Pausa", "El botón de pausa", "P o Esc"],
           ],
-          caption: "Con ratón, también puedes hacer clic en la orilla para saltar.",
+          caption: "Con ratón, también puedes hacer clic en el sendero para saltar.",
         },
         {
           type: "p",
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
             ],
             dino: { x: 135, h: 87, pose: "air" },
           },
-          alt: "Vista lateral de la orilla. El dino despega un poco antes de un grupo de dos juncos, sigue un arco de puntos por encima de ellos y aterriza bastante más allá.",
+          alt: "Vista lateral del sendero. El dino despega un poco antes de un grupo de dos juncos, sigue un arco de puntos por encima de ellos y aterriza bastante más allá.",
           caption:
             "Un salto con un toque por encima de dos juncos. La línea de puntos es el camino de los pies del dino, calculado con la física de salto real del juego.",
         },
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Pasado el primer tramo de orilla empiezan a llegar **libélulas**, un poco más rápidas que el suelo. Vuelan a tres alturas, y cada una pide algo distinto:",
+          text: "Pasado el primer tramo de sendero empiezan a llegar **libélulas**, un poco más rápidas que el suelo. Vuelan a tres alturas, y cada una pide algo distinto:",
         },
         {
           type: "diagrams",
@@ -156,7 +156,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Todo lo que hay en la orilla y qué hacer",
+      heading: "Todo lo que hay en el sendero y qué hacer",
       blocks: [
         {
           type: "table",
@@ -199,7 +199,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Cada **700 metros** atardece y la orilla se hace de noche durante un rato, con estrellas, la luna y colores más oscuros; luego vuelve el sol. Por la noche no cambia nada más, pero es un momento clásico para despistarse.",
+          text: "Cada **700 metros** atardece y el sendero se hace de noche durante un rato, con estrellas, la luna y colores más oscuros; luego vuelve el sol. Por la noche no cambia nada más, pero es un momento clásico para despistarse.",
         },
         {
           type: "p",

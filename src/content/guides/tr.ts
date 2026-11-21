@@ -1741,9 +1741,9 @@ const tr: GuideSet = {
     },
     dinorun: {
       intro:
-        "Dinozor oyununu ücretsiz oyna: Dino Run'da sevimli küçük bir dinozor göl kıyısında durmadan koşar. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından eğilerek geç; hız arttıkça ve gündüz geceye dönerken olabildiğince uzağa git. Telefonda ve bilgisayarda çalışır.",
+        "Dinozor oyununu ücretsiz oyna: Dino Run'da sevimli küçük bir dinozor volkanik bir patikada durmadan koşar. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından eğilerek geç; hız arttıkça ve gündüz geceye dönerken olabildiğince uzağa git. Telefonda ve bilgisayarda çalışır.",
       howTo: [
-        "Zıplamak için kıyıya dokun (ya da Boşluk veya ↑ tuşuna bas). Daha yüksek ve uzun bir zıplama için basılı tut: uzun kütüklerde ve arka arkaya iki engelde buna ihtiyacın olacak.",
+        "Zıplamak için patikaya dokun (ya da Boşluk veya ↑ tuşuna bas). Daha yüksek ve uzun bir zıplama için basılı tut: uzun kütüklerde ve arka arkaya iki engelde buna ihtiyacın olacak.",
         "Eğilmek için aşağı kaydır (ya da ↓ tuşuna veya telefondaki eğil düğmesine bas). Baş hizasındaki yusufçukların altından eğilerek geç; alçaktakilerin üstünden atla, yüksektekiler zaten üstünden geçer.",
         "Havadayken eğilirsen dinozor hızla iner; erken zıpladığında çok işe yarar.",
         "Puanın koştuğun metre artı her böğürtlen için 10 puandır. Bazı böğürtlenler yukarıda durur, onları almak için zıplaman gerekir.",

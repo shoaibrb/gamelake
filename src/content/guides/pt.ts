@@ -1741,9 +1741,9 @@ const pt: GuideSet = {
     },
     dinorun: {
       intro:
-        "Jogue o jogo do dinossauro grátis: em Dino Run um dino fofo corre sem parar pela margem do lago. Pule juncos, pedras e troncos, abaixe sob as libélulas e vá o mais longe que puder enquanto a velocidade sobe e o dia vira noite. Funciona no celular e no computador.",
+        "Jogue o jogo do dinossauro grátis: em Dino Run um dino fofo corre sem parar por uma trilha vulcânica. Pule juncos, pedras e troncos, abaixe sob as libélulas e vá o mais longe que puder enquanto a velocidade sobe e o dia vira noite. Funciona no celular e no computador.",
       howTo: [
-        "Toque na margem (ou aperte Espaço ou ↑) para pular. Segure para um pulo mais alto e mais longo: você vai precisar dele nos troncos compridos e em dois obstáculos seguidos.",
+        "Toque na trilha (ou aperte Espaço ou ↑) para pular. Segure para um pulo mais alto e mais longo: você vai precisar dele nos troncos compridos e em dois obstáculos seguidos.",
         "Deslize para baixo (ou aperte ↓, ou o botão de abaixar no celular) para abaixar. Abaixe sob as libélulas na altura da cabeça; as baixas você pula e as altas passam por cima.",
         "Abaixar no ar faz o dino descer rápido, ótimo quando você pulou cedo demais.",
         "Sua pontuação é a distância em metros mais 10 pontos por frutinha. Algumas frutinhas flutuam no alto, então é preciso pular para pegá-las.",

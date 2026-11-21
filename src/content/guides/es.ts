@@ -1742,9 +1742,9 @@ const es: GuideSet = {
     },
     dinorun: {
       intro:
-        "Juega gratis al juego del dinosaurio: en Dino Run un dino muy simpático corre por la orilla del lago sin parar. Salta juncos, rocas y troncos, agáchate bajo las libélulas y llega lo más lejos posible mientras sube la velocidad y el día se hace noche. Funciona en el móvil y en el ordenador.",
+        "Juega gratis al juego del dinosaurio: en Dino Run un dino muy simpático corre por un sendero volcánico sin parar. Salta juncos, rocas y troncos, agáchate bajo las libélulas y llega lo más lejos posible mientras sube la velocidad y el día se hace noche. Funciona en el móvil y en el ordenador.",
       howTo: [
-        "Toca la orilla (o pulsa Espacio o ↑) para saltar. Mantén pulsado para un salto más alto y largo: lo necesitarás para los troncos largos y para dos obstáculos seguidos.",
+        "Toca el sendero (o pulsa Espacio o ↑) para saltar. Mantén pulsado para un salto más alto y largo: lo necesitarás para los troncos largos y para dos obstáculos seguidos.",
         "Desliza hacia abajo (o pulsa ↓, o el botón de agacharse en el móvil) para agacharte. Agáchate bajo las libélulas que vuelan a la altura de la cabeza; las bajas se saltan y las altas pasan por encima.",
         "Si te agachas en el aire, el dino baja rápido: muy útil si saltaste demasiado pronto.",
         "Tu puntuación son los metros recorridos más 10 puntos por cada baya. Algunas bayas flotan en lo alto y hay que saltar para cogerlas.",

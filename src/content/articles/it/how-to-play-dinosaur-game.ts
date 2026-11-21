@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Il gioco del dinosauro è un **endless runner**, cioè una corsa senza fine. Non ci sono livelli né traguardo: la riva continua ad arrivare e l'unica domanda è fin dove riesci ad andare. Nella versione di GameLake, il [Gioco del dinosauro](/it/giochi/gioco-del-dinosauro/), un simpatico dino corallo corre lungo la riva di un lago tra canne, sassi, tronchi e libellule. Si ispira al famoso gioco offline del dinosauro che compare nei browser quando salta internet, e si gioca allo stesso modo, quindi tutto quello che leggi qui vale anche per quello.",
+          text: "Il gioco del dinosauro è un **endless runner**, cioè una corsa senza fine. Non ci sono livelli né traguardo: il sentiero continua ad arrivare e l'unica domanda è fin dove riesci ad andare. Nella versione di GameLake, il [Gioco del dinosauro](/it/giochi/gioco-del-dinosauro/), un simpatico dino verde corre lungo un sentiero vulcanico tra canne, sassi, tronchi e libellule. Si ispira al famoso gioco offline del dinosauro che compare nei browser quando salta internet, e si gioca allo stesso modo, quindi tutto quello che leggi qui vale anche per quello.",
         },
         {
           type: "p",
@@ -33,14 +33,14 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Per…", "Su telefono o tablet", "Con la tastiera"],
           rows: [
-            ["Iniziare a correre", "Tocca la riva", "Spazio"],
+            ["Iniziare a correre", "Tocca il sentiero", "Spazio"],
             ["Saltare", "Tocca", "Spazio, ↑ o W"],
             ["Saltare più in alto", "Tieni il dito premuto", "Tieni premuto Spazio"],
             ["Abbassarti", "Scorri in giù, o tieni premuto il pulsante ↓", "Tieni premuto ↓ o S"],
             ["Scendere in fretta da un salto", "Scorri in giù in aria", "↓ in aria"],
             ["Mettere in pausa", "Il pulsante di pausa", "P o Esc"],
           ],
-          caption: "Chi gioca con il mouse può cliccare sulla riva per saltare.",
+          caption: "Chi gioca con il mouse può cliccare sul sentiero per saltare.",
         },
         {
           type: "p",
@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
             ],
             dino: { x: 135, h: 87, pose: "air" },
           },
-          alt: "Una vista laterale della riva. Il dino salta poco prima di un gruppo di due canne, segue un arco tratteggiato sopra di esse e atterra ben oltre.",
+          alt: "Una vista laterale del sentiero. Il dino salta poco prima di un gruppo di due canne, segue un arco tratteggiato sopra di esse e atterra ben oltre.",
           caption:
             "Un salto con un semplice tocco sopra due canne. La linea tratteggiata è il percorso dei piedi del dino, calcolato con la vera fisica del salto del gioco.",
         },
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dopo il primo tratto di riva arrivano le **libellule**, un po' più veloci del terreno. Volano a tre altezze diverse e ognuna richiede una mossa diversa:",
+          text: "Dopo il primo tratto di sentiero arrivano le **libellule**, un po' più veloci del terreno. Volano a tre altezze diverse e ognuna richiede una mossa diversa:",
         },
         {
           type: "diagrams",
@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Tutto quello che c'è sulla riva e cosa fare",
+      heading: "Tutto quello che c'è sul sentiero e cosa fare",
       blocks: [
         {
           type: "table",
@@ -188,7 +188,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Ogni **700 metri** cala il crepuscolo e la riva si fa notte per un po', con stelle, luna e colori più scuri; poi torna il sole. Di notte non cambia nient'altro, ma è un classico momento in cui si perde la concentrazione.",
+          text: "Ogni **700 metri** cala il crepuscolo e sul sentiero si fa notte per un po', con stelle, luna e colori più scuri; poi torna il sole. Di notte non cambia nient'altro, ma è un classico momento in cui si perde la concentrazione.",
         },
         {
           type: "p",

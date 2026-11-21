@@ -1739,9 +1739,9 @@ const it: GuideSet = {
     },
     dinorun: {
       intro:
-        "Gioca al gioco del dinosauro online gratis: Dino Run è un endless runner in cui un simpatico dinosauro corre lungo la riva del lago. Salta canne, sassi e tronchi, abbassati sotto le libellule e scopri fin dove riesci ad arrivare mentre la velocità sale e il giorno diventa notte. Funziona su telefono e computer.",
+        "Gioca al gioco del dinosauro online gratis: Dino Run è un endless runner in cui un simpatico dinosauro corre lungo un sentiero vulcanico. Salta canne, sassi e tronchi, abbassati sotto le libellule e scopri fin dove riesci ad arrivare mentre la velocità sale e il giorno diventa notte. Funziona su telefono e computer.",
       howTo: [
-        "Tocca la riva (o premi Spazio o ↑) per saltare. Tieni premuto per un salto più alto e più lungo: ti servirà per i tronchi lunghi e per due ostacoli di fila.",
+        "Tocca il sentiero (o premi Spazio o ↑) per saltare. Tieni premuto per un salto più alto e più lungo: ti servirà per i tronchi lunghi e per due ostacoli di fila.",
         "Scorri verso il basso (o premi ↓, o il pulsante per abbassarti sul telefono) per abbassarti. Abbassati sotto le libellule che volano all'altezza della testa; quelle basse le salti, quelle alte ti passano sopra.",
         "Se ti abbassi in aria, il dinosauro scende di colpo: utile quando hai saltato troppo presto.",
         "Il punteggio sono i metri che corri più 10 punti per ogni bacca che raccogli. Alcune bacche sono in alto, quindi devi saltare per prenderle.",

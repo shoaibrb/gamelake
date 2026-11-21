@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada obstáculo tiene una **ventana**: un tramo de orilla delante de él desde el que el salto funciona. Si despegas antes de la ventana, caes encima del obstáculo; si despegas después, chocas con él. La ventana es estrecha, alrededor de un tercio de segundo para un toque, así que apunta a su **mitad**, no a su principio.",
+          text: "Cada obstáculo tiene una **ventana**: un tramo de sendero delante de él desde el que el salto funciona. Si despegas antes de la ventana, caes encima del obstáculo; si despegas después, chocas con él. La ventana es estrecha, alrededor de un tercio de segundo para un toque, así que apunta a su **mitad**, no a su principio.",
         },
         {
           type: "diagram",
@@ -100,7 +100,7 @@ const article: TranslatedArticle = {
             jumps: [{ x: 62, v: 7, color: "orange" }],
             dino: { x: 62, h: 0, pose: "run" },
           },
-          alt: "Una libélula alta rodeada de naranja sobre la orilla, con bayas flotando detrás. Un arco de salto de puntos naranja sale del dino y atraviesa la libélula.",
+          alt: "Una libélula alta rodeada de naranja sobre el sendero, con bayas flotando detrás. Un arco de salto de puntos naranja sale del dino y atraviesa la libélula.",
           caption:
             "La trampa: bayas flotando detrás de una libélula alta. Si saltas a por ellas ahora, chocas de lleno con ella. Si te quedas en el suelo, te pasa por encima.",
         },
@@ -115,7 +115,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada baya suma **10 puntos**, lo mismo que 10 metros, así que unos cuantos racimos pueden subir bien tu puntuación. Las bayas bajas se recogen solo con pasar corriendo; las que flotan en lo alto piden un salto. Cógelas cuando la orilla de delante esté despejada y déjalas cuando haya una libélula cerca o un obstáculo justo detrás. Un salto por avaricia cuesta mucho más de lo que vale cualquier baya.",
+          text: "Cada baya suma **10 puntos**, lo mismo que 10 metros, así que unos cuantos racimos pueden subir bien tu puntuación. Las bayas bajas se recogen solo con pasar corriendo; las que flotan en lo alto piden un salto. Cógelas cuando el sendero de delante esté despejado y déjalas cuando haya una libélula cerca o un obstáculo justo detrás. Un salto por avaricia cuesta mucho más de lo que vale cualquier baya.",
         },
       ],
     },
@@ -124,7 +124,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada 700 metros la orilla se hace de noche durante un rato. Los obstáculos no cambian, pero los colores nuevos son un momento clásico para despistarse. Espéralo y no apartes la vista del borde derecho.",
+          text: "Cada 700 metros el sendero se hace de noche durante un rato. Los obstáculos no cambian, pero los colores nuevos son un momento clásico para despistarse. Espéralo y no apartes la vista del borde derecho.",
         },
         {
           type: "p",

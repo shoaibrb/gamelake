@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Das Dino-Spiel ist ein **Endless Runner**. Es gibt keine Level und keine Ziellinie: Das Ufer hört nie auf, und die einzige Frage ist, wie weit du kommst. In der Version von GameLake, dem [Dino-Spiel](/de/spiele/dino-spiel/), läuft ein niedlicher korallenroter Dino an einem Seeufer vorbei an Schilf, Steinen, Baumstämmen und Libellen. Es ist inspiriert vom berühmten Offline-Dinosaurierspiel, das in Webbrowsern erscheint, wenn das Internet ausfällt, und es spielt sich genauso, alles hier funktioniert also auch dort.",
+          text: "Das Dino-Spiel ist ein **Endless Runner**. Es gibt keine Level und keine Ziellinie: Der Pfad hört nie auf, und die einzige Frage ist, wie weit du kommst. In der Version von GameLake, dem [Dino-Spiel](/de/spiele/dino-spiel/), läuft ein niedlicher grüner Dino einen Vulkanpfad entlang, vorbei an Schilf, Steinen, Baumstämmen und Libellen. Es ist inspiriert vom berühmten Offline-Dinosaurierspiel, das in Webbrowsern erscheint, wenn das Internet ausfällt, und es spielt sich genauso, alles hier funktioniert also auch dort.",
         },
         {
           type: "p",
@@ -37,14 +37,14 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Um…", "Auf Handy oder Tablet", "Auf der Tastatur"],
           rows: [
-            ["Loszulaufen", "Aufs Ufer tippen", "Leertaste"],
+            ["Loszulaufen", "Auf den Pfad tippen", "Leertaste"],
             ["Zu springen", "Tippen", "Leertaste, ↑ oder W"],
             ["Höher zu springen", "Finger draufhalten", "Leertaste halten"],
             ["Dich zu ducken", "Nach unten wischen oder die ↓-Taste halten", "↓ oder S halten"],
             ["Aus dem Sprung schnell zu landen", "In der Luft nach unten wischen", "↓ in der Luft"],
             ["Zu pausieren", "Die Pause-Taste", "P oder Esc"],
           ],
-          caption: "Mit der Maus kannst du zum Springen aufs Ufer klicken.",
+          caption: "Mit der Maus kannst du zum Springen auf den Pfad klicken.",
         },
         {
           type: "p",
@@ -73,7 +73,7 @@ const article: TranslatedArticle = {
             ],
             dino: { x: 135, h: 87, pose: "air" },
           },
-          alt: "Das Ufer von der Seite. Der Dino springt kurz vor zwei Schilfrohren ab, folgt einem gepunkteten Bogen darüber und landet ein gutes Stück dahinter.",
+          alt: "Der Pfad von der Seite. Der Dino springt kurz vor zwei Schilfrohren ab, folgt einem gepunkteten Bogen darüber und landet ein gutes Stück dahinter.",
           caption:
             "Ein getippter Sprung über zwei Schilfrohre. Die gepunktete Linie ist der Weg der Dino-Füße, berechnet mit der echten Sprungphysik des Spiels.",
         },
@@ -108,7 +108,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nach dem ersten Stück Ufer flitzen **Libellen** heran, etwas schneller, als sich der Boden bewegt. Sie fliegen in drei Höhen, und jede braucht etwas anderes:",
+          text: "Nach dem ersten Stück Pfad flitzen **Libellen** heran, etwas schneller, als sich der Boden bewegt. Sie fliegen in drei Höhen, und jede braucht etwas anderes:",
         },
         {
           type: "diagrams",
@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Alles am Ufer und was du tun musst",
+      heading: "Alles auf dem Pfad und was du tun musst",
       blocks: [
         {
           type: "table",
@@ -192,7 +192,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Alle **700 Meter** bricht die Dämmerung herein, und das Ufer wird eine Weile lang Nacht, mit Sternen, Mond und dunkleren Farben; dann kommt die Sonne zurück. Sonst ändert sich nachts nichts, aber es ist ein klassischer Moment, die Konzentration zu verlieren.",
+          text: "Alle **700 Meter** bricht die Dämmerung herein, und auf dem Pfad wird es eine Weile lang Nacht, mit Sternen, Mond und dunkleren Farben; dann kommt die Sonne zurück. Sonst ändert sich nachts nichts, aber es ist ein klassischer Moment, die Konzentration zu verlieren.",
         },
         {
           type: "p",

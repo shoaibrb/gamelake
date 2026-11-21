@@ -1739,9 +1739,9 @@ const nl: GuideSet = {
     },
     dinorun: {
       intro:
-        "Speel Dino Run gratis online in je browser: een endless runner waarin een schattige dino langs de oever van het meer rent. Spring over riet, stenen en boomstammen, buk onder de libellen door en kijk hoe ver je komt terwijl het tempo oploopt en de dag overgaat in nacht. Werkt op telefoon en computer.",
+        "Speel Dino Run gratis online in je browser: een endless runner waarin een schattige dino over een vulkaanpad rent. Spring over riet, stenen en boomstammen, buk onder de libellen door en kijk hoe ver je komt terwijl het tempo oploopt en de dag overgaat in nacht. Werkt op telefoon en computer.",
       howTo: [
-        "Tik op de oever (of druk op spatie of ↑) om te springen. Houd ingedrukt voor een hogere, langere sprong: die heb je nodig voor lange boomstammen en voor twee obstakels achter elkaar.",
+        "Tik op het pad (of druk op spatie of ↑) om te springen. Houd ingedrukt voor een hogere, langere sprong: die heb je nodig voor lange boomstammen en voor twee obstakels achter elkaar.",
         "Veeg omlaag (of druk op ↓, of op de bukknop op telefoons) om te bukken. Buk onder libellen door die op hoofdhoogte vliegen; lage libellen spring je over, hoge vliegen gewoon over je heen.",
         "Bukken in de lucht laat de dino snel zakken, handig als je te vroeg sprong.",
         "Je score is het aantal meters dat je rent plus 10 punten voor elke bes die je pakt. Sommige bessen zweven hoog, dus daar moet je voor springen.",

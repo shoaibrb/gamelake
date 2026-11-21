@@ -4,9 +4,9 @@ import type { TipKind } from "./teach";
 export type DinoRunStrings = {
   help: string;
   helpTouch: string;
-  /** One short line under the shore on phones. */
+  /** One short line under the trail on phones. */
   hint: string;
-  /** Start button over the shore. */
+  /** Start button over the trail. */
   start: string;
   startTouch: string;
   paused: string;
@@ -68,7 +68,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     overBody: "Your dino tripped. Run again?",
     tags: { jump: "JUMP!", hold: "HOLD!", duck: "DUCK!" },
     race: {
-      intro: "Same shore for both of you. Go furthest to win!",
+      intro: "Same trail for both of you. Go furthest to win!",
       help: "You both run the same course at the same speed. The ghost dino is your opponent. Whoever runs furthest wins (3 minutes at most).",
       ghostOut: (m) => `out at ${m} m`,
     },
@@ -125,7 +125,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     overBody: "Tu dino se tropezó. ¿Otra carrera?",
     tags: { jump: "¡SALTA!", hold: "¡MANTÉN!", duck: "¡ABAJO!" },
     race: {
-      intro: "La misma orilla para los dos. ¡Gana quien llegue más lejos!",
+      intro: "El mismo sendero para los dos. ¡Gana quien llegue más lejos!",
       help: "Los dos corren el mismo recorrido a la misma velocidad. El dino fantasma es tu rival. Gana quien llegue más lejos (3 minutos como máximo).",
       ghostOut: (m) => `fuera a los ${m} m`,
     },
@@ -188,7 +188,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     overBody: "Seu dino tropeçou. Correr de novo?",
     tags: { jump: "PULE!", hold: "SEGURE!", duck: "ABAIXE!" },
     race: {
-      intro: "A mesma margem para os dois. Quem for mais longe vence!",
+      intro: "A mesma trilha para os dois. Quem for mais longe vence!",
       help: "Vocês correm o mesmo percurso na mesma velocidade. O dino fantasma é o seu rival. Vence quem for mais longe (no máximo 3 minutos).",
       ghostOut: (m) => `caiu em ${m} m`,
     },
@@ -251,7 +251,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     overBody: "Dinozorun tökezledi. Yeniden koşalım mı?",
     tags: { jump: "ZIPLA!", hold: "BASILI TUT!", duck: "EĞİL!" },
     race: {
-      intro: "İkiniz için aynı kıyı. En uzağa giden kazanır!",
+      intro: "İkiniz için aynı patika. En uzağa giden kazanır!",
       help: "İkiniz aynı parkurda aynı hızla koşuyorsunuz. Hayalet dinozor rakibin. En uzağa koşan kazanır (en fazla 3 dakika).",
       ghostOut: (m) => `${m} m'de elendi`,
     },
@@ -308,7 +308,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     overBody: "Votre dino a trébuché. On recourt ?",
     tags: { jump: "SAUTEZ !", hold: "TENEZ !", duck: "BAISSEZ-VOUS !" },
     race: {
-      intro: "La même rive pour vous deux. Le plus loin gagne !",
+      intro: "Le même sentier pour vous deux. Le plus loin gagne !",
       help: "Vous courez tous les deux le même parcours à la même vitesse. Le dino fantôme est votre adversaire. Celui qui va le plus loin gagne (3 minutes au maximum).",
       ghostOut: (m) => `tombé à ${m} m`,
     },
@@ -372,7 +372,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     overBody: "Dein Dino ist gestolpert. Noch ein Lauf?",
     tags: { jump: "SPRING!", hold: "HALTEN!", duck: "DUCKEN!" },
     race: {
-      intro: "Dasselbe Ufer für euch beide. Wer am weitesten kommt, gewinnt!",
+      intro: "Derselbe Pfad für euch beide. Wer am weitesten kommt, gewinnt!",
       help: "Ihr lauft dieselbe Strecke mit demselben Tempo. Der Geister-Dino ist dein Gegner. Wer am weitesten läuft, gewinnt (höchstens 3 Minuten).",
       ghostOut: (m) => `raus bei ${m} m`,
     },
@@ -435,7 +435,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     overBody: "Il tuo dino è inciampato. Corri ancora?",
     tags: { jump: "SALTA!", hold: "TIENI!", duck: "ABBASSATI!" },
     race: {
-      intro: "Stessa riva per tutti e due. Chi arriva più lontano vince!",
+      intro: "Stesso sentiero per tutti e due. Chi arriva più lontano vince!",
       help: "Correte entrambi sullo stesso percorso alla stessa velocità. Il dino fantasma è il tuo avversario. Vince chi corre più lontano (massimo 3 minuti).",
       ghostOut: (m) => `fuori a ${m} m`,
     },
@@ -492,7 +492,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     overBody: "Twój dino się potknął. Biegniesz jeszcze raz?",
     tags: { jump: "SKOK!", hold: "TRZYMAJ!", duck: "SCHYL SIĘ!" },
     race: {
-      intro: "Ten sam brzeg dla was obojga. Kto dobiegnie dalej, wygrywa!",
+      intro: "Ta sama ścieżka dla was obojga. Kto dobiegnie dalej, wygrywa!",
       help: "Oboje biegniecie po tej samej trasie w tym samym tempie. Dino-duch to twój rywal. Wygrywa ten, kto dobiegnie dalej (maksymalnie 3 minuty).",
       ghostOut: (m) => `odpada na ${m} m`,
     },
@@ -549,7 +549,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     overBody: "Je dino struikelde. Nog een keer rennen?",
     tags: { jump: "SPRING!", hold: "HOUD VAST!", duck: "BUK!" },
     race: {
-      intro: "Jullie rennen langs dezelfde oever. Wie het verst komt, wint!",
+      intro: "Jullie rennen over hetzelfde pad. Wie het verst komt, wint!",
       help: "Jullie rennen allebei hetzelfde parcours met dezelfde snelheid. De spookdino is je tegenstander. Wie het verst rent, wint (maximaal 3 minuten).",
       ghostOut: (m) => `uit op ${m} m`,
     },
@@ -606,7 +606,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     overBody: "Din dino snubblade. Vill du springa igen?",
     tags: { jump: "HOPPA!", hold: "HÅLL!", duck: "DUCKA!" },
     race: {
-      intro: "Samma strand för er båda. Kom längst för att vinna!",
+      intro: "Samma stig för er båda. Kom längst för att vinna!",
       help: "Ni springer samma bana i samma fart. Spökdinon är din motståndare. Den som springer längst vinner (max 3 minuter).",
       ghostOut: (m) => `ute vid ${m} m`,
     },

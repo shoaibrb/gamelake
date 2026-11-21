@@ -844,6 +844,11 @@ deal runs; in the app's full screen it stays in the bar (`place="bar"`). Nothing
 screen marks its slot `data-player-tools data-page-tools` and PlayerFrame puts the full-screen button there on the page too (Rooftop
 Scramble). Own-frame games (`noCoach` + `noAudio`) show no line under the game (GameShell's footer row): help lives on the start card
 and in How to play below; controls belong inside the game. Phones: "Back to games" has its own row above the game.
+**No container inside the container (Shoaib, 21 Nov 2026: "dino game is a container inside its container, that's wrong").** The
+play field IS the frame's table: it fills it edge to edge, with no border, ring, rounded box or padding of its own inside the frame
+(Dino Run, Whack-a-Mole had gold rings). Where the field has a fixed shape, the table hugs it (`min-height: 0`), and in full screen
+it fills the width and trims only scenery that never holds play (Dino Run trims the top of its sky), or stands in a background
+that matches its own art (Whack-a-Mole's stall in the night sky).
 **HARD RULE: full screen has NO rounded corners (Shoaib, 21 Nov 2026).** In full screen every game (new games and revamps) fills the
 screen edge to edge with square corners: no `border-radius` on the root, the scene layer or any wrapper while `html.gl-full` is set
 (`--scene-radius: 0`, `.look.look` rules), or the navy page colour leaks through the corners. Check a full-screen phone and desktop
@@ -1005,9 +1010,21 @@ big wheel and tents, a striped awning with bulbs, striped posts, a green felt co
 with cream ends, and a gold arrow for Teach me (no Hops drawn on the field). The sleepy turtle is now a SLEEPING BABY MOLE (paler,
 smaller, eyes shut, blue nightcap, `drawBaby`); its id stays `turtle` in the engine, the table plugin and diagram specs. Strings,
 quick start, blurbs, gameSeo, page guides and the two articles in every language say baby mole and fairground stall
-(`/home/claude/tools/arcade/wam_text.py`). The field sits centred in the room's table and grows in full screen (`--room-w/h`).
+(`/home/claude/tools/arcade/wam_text.py`). The canvas is as wide as the frame's table: the square board (WORLD 1000) is as tall as
+the canvas and centred, and `drawFairBg(ctx, level, x0, x1)` runs the awning, sky, felt and posts out to both edges (taps and
+`toStage` subtract the centring offset); its height is capped (page 600 px, full screen `--room-h`).
 Diagram `whackamole` draws the felt and brass holes (ring colours lime/orange kept: the articles name them). Cover
 `/home/claude/tools/arcade/cover_wam.py`. Test `/home/claude/tests/wam/play.py pc|ph` (a 60 s round to the end card).
+
+## Dino Run "Volcano Sunset" (21 Nov 2026)
+Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room` with `board: true` so phones may play it sideways
+too; `ROOMS.dinorun`: plum bar, amber line, Fredoka from `/fonts/huddleup.css`, `ownMusic` = gameMusic `dinorun`, track "Lava Trail").
+draw.ts: a sunset sky that deepens to night (stars, a pale moon), a far smoking volcano with a lava crater and streak, three plum hill
+layers, fern silhouettes, a stone marker with a burning torch every 100 m (Hops on his lily pad is gone), a dark volcanic trail with
+embers. The dino is GREEN with orange spikes (`DINO_PAL`); obstacle names stay (reeds, rocks, logs, dragonflies, berries) with volcano
+colours (basalt rock with a lava crack, charred log). Texts say "volcano trail" / "green dino" instead of lakeshore / coral dino in every
+language (`/home/claude/tools/arcade/dino_text.py`). Diagram `dinorun` uses the same colours. Cover `/home/claude/tools/arcade/cover_dino.py`.
+Test `/home/claude/tests/dino/play.py pc|ph|side` (a run to the end card).
 
 ## Brick Breaker levels
 Sunset Arcade look (Nov 2026: `draw.ts`, own music and effects in `audio.ts`). Endless levels per difficulty (`gen.ts`:

@@ -24,7 +24,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The dinosaur game is an **endless runner**. There are no levels and no finish line: the shore keeps coming, and the only question is how far you get. In GameLake's version, [Dino Run](/games/dinosaur-game/), a cute coral dino runs along a lakeshore past reeds, rocks, logs and dragonflies. It's inspired by the famous offline dinosaur game that appears in web browsers when the internet goes down, and it plays the same way, so everything here works there too.",
+          text: "The dinosaur game is an **endless runner**. There are no levels and no finish line: the trail keeps coming, and the only question is how far you get. In GameLake's version, [Dino Run](/games/dinosaur-game/), a cute green dino runs along a volcano trail past reeds, rocks, logs and dragonflies. It's inspired by the famous offline dinosaur game that appears in web browsers when the internet goes down, and it plays the same way, so everything here works there too.",
         },
         {
           type: "p",
@@ -39,14 +39,14 @@ const article: Article = {
           type: "table",
           head: ["To…", "On a phone or tablet", "On a keyboard"],
           rows: [
-            ["Start running", "Tap the shore", "Space"],
+            ["Start running", "Tap the trail", "Space"],
             ["Jump", "Tap", "Space, ↑ or W"],
             ["Jump higher", "Keep your finger down", "Hold Space"],
             ["Duck", "Swipe down, or hold the ↓ button", "Hold ↓ or S"],
             ["Drop fast from a jump", "Swipe down in the air", "↓ in the air"],
             ["Pause", "The pause button", "P or Esc"],
           ],
-          caption: "Mouse players can click the shore to jump.",
+          caption: "Mouse players can click the trail to jump.",
         },
         {
           type: "p",
@@ -75,7 +75,7 @@ const article: Article = {
             ],
             dino: { x: 135, h: 87, pose: "air" },
           },
-          alt: "A side view of the shore. The dino takes off a little before a cluster of two reeds, follows a dotted arc over them and lands well past them.",
+          alt: "A side view of the trail. The dino takes off a little before a cluster of two reeds, follows a dotted arc over them and lands well past them.",
           caption:
             "A tap jump over a pair of reeds. The dotted line is the path of the dino's feet, worked out with the game's real jump physics.",
         },
@@ -110,7 +110,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "After the first stretch of shore, **dragonflies** start to zip in, a little faster than the ground moves. They fly at three heights, and each one needs something different:",
+          text: "After the first stretch of trail, **dragonflies** start to zip in, a little faster than the ground moves. They fly at three heights, and each one needs something different:",
         },
         {
           type: "diagrams",
@@ -155,7 +155,7 @@ const article: Article = {
       ],
     },
     {
-      heading: "Everything on the shore, and what to do",
+      heading: "Everything on the trail, and what to do",
       blocks: [
         {
           type: "table",
@@ -194,7 +194,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Every **700 metres** dusk falls and the shore turns to night for a while, with stars, the moon and darker colours; then the sun comes back. Nothing else changes at night, but it's a classic moment to lose concentration.",
+          text: "Every **700 metres** dusk falls and the trail turns to night for a while, with stars, the moon and darker colours; then the sun comes back. Nothing else changes at night, but it's a classic moment to lose concentration.",
         },
         {
           type: "p",

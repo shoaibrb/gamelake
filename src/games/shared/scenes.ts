@@ -1447,7 +1447,7 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   dinorun: {
-    c: ["#3b2f45", "#2a2236", "#1d1826"],
+    c: ["#4a2450", "#2c1630", "#1d1020"],
     a: 0.07,
     marks: [
       ["hills", 0, 100, 240, 0, 0.06],

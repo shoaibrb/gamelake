@@ -23,7 +23,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dinozor oyunu bir **sonsuz koşu** oyunudur. Bölüm de bitiş çizgisi de yoktur: kıyı gelmeye devam eder ve tek soru ne kadar uzağa gidebileceğindir. GameLake'in sürümü olan [Dinozor Oyunu](/tr/oyunlar/dinozor-oyunu/)'nda (Dino Run) mercan renkli sevimli bir dinozor sazların, kayaların, kütüklerin ve yusufçukların arasından bir göl kıyısı boyunca koşar. İnternet kesildiğinde web tarayıcılarında çıkan ünlü internetsiz dinozor oyunundan esinlenmiştir ve aynı şekilde oynanır, yani burada anlatılan her şey orada da işe yarar.",
+          text: "Dinozor oyunu bir **sonsuz koşu** oyunudur. Bölüm de bitiş çizgisi de yoktur: patika gelmeye devam eder ve tek soru ne kadar uzağa gidebileceğindir. GameLake'in sürümü olan [Dinozor Oyunu](/tr/oyunlar/dinozor-oyunu/)'nda (Dino Run) yeşil, sevimli bir dinozor sazların, kayaların, kütüklerin ve yusufçukların arasından volkanik bir patika boyunca koşar. İnternet kesildiğinde web tarayıcılarında çıkan ünlü internetsiz dinozor oyunundan esinlenmiştir ve aynı şekilde oynanır, yani burada anlatılan her şey orada da işe yarar.",
         },
         {
           type: "p",
@@ -38,14 +38,14 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Ne için", "Telefonda ya da tablette", "Klavyede"],
           rows: [
-            ["Koşmaya başla", "Kıyıya dokun", "Boşluk"],
+            ["Koşmaya başla", "Patikaya dokun", "Boşluk"],
             ["Zıpla", "Dokun", "Boşluk, ↑ ya da W"],
             ["Daha yükseğe zıpla", "Parmağını basılı tut", "Boşluk'u basılı tut"],
             ["Eğil", "Aşağı kaydır ya da ↓ düğmesini basılı tut", "↓ ya da S'yi basılı tut"],
             ["Zıplarken hızla in", "Havada aşağı kaydır", "Havada ↓"],
             ["Duraklat", "Duraklatma düğmesi", "P ya da Esc"],
           ],
-          caption: "Fareyle oynayanlar zıplamak için kıyıya tıklayabilir.",
+          caption: "Fareyle oynayanlar zıplamak için patikaya tıklayabilir.",
         },
         {
           type: "p",
@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
             ],
             dino: { x: 135, h: 87, pose: "air" },
           },
-          alt: "Kıyının yandan görünümü. Dinozor iki sazdan oluşan bir öbeğin biraz önünde havalanıyor, onların üstünden noktalı bir yay çiziyor ve epey ötesine iniyor.",
+          alt: "Patikanın yandan görünümü. Dinozor iki sazdan oluşan bir öbeğin biraz önünde havalanıyor, onların üstünden noktalı bir yay çiziyor ve epey ötesine iniyor.",
           caption:
             "Bir çift sazın üstünden dokunarak zıplama. Noktalı çizgi dinozorun ayaklarının yolu; oyunun gerçek zıplama fiziğiyle hesaplandı.",
         },
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Kıyının ilk kısmından sonra, yerden biraz daha hızlı giden **yusufçuklar** vınlamaya başlar. Üç farklı yükseklikte uçarlar ve her biri farklı bir hareket ister:",
+          text: "Patikanın ilk kısmından sonra, yerden biraz daha hızlı giden **yusufçuklar** vınlamaya başlar. Üç farklı yükseklikte uçarlar ve her biri farklı bir hareket ister:",
         },
         {
           type: "diagrams",
@@ -154,7 +154,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Kıyıdaki her şey ve ne yapmalı",
+      heading: "Patikadaki her şey ve ne yapmalı",
       blocks: [
         {
           type: "table",
@@ -193,7 +193,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Her **700 metrede** akşam olur ve kıyı bir süreliğine yıldızlar, ay ve koyu renklerle geceye döner; sonra güneş geri gelir. Gece başka hiçbir şey değişmez, ama dikkatin dağılması için klasik bir andır.",
+          text: "Her **700 metrede** akşam olur ve patika bir süreliğine yıldızlar, ay ve koyu renklerle geceye döner; sonra güneş geri gelir. Gece başka hiçbir şey değişmez, ama dikkatin dağılması için klasik bir andır.",
         },
         {
           type: "p",

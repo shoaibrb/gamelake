@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Todo obstáculo tem uma **janela**: um trecho de margem na frente dele de onde o pulo funciona. Pule antes da janela e você cai em cima do obstáculo; pule depois dela e bate nele. A janela é estreita, cerca de um terço de segundo para um toque, então mire no **meio** dela, não no começo.",
+          text: "Todo obstáculo tem uma **janela**: um trecho de trilha na frente dele de onde o pulo funciona. Pule antes da janela e você cai em cima do obstáculo; pule depois dela e bate nele. A janela é estreita, cerca de um terço de segundo para um toque, então mire no **meio** dela, não no começo.",
         },
         {
           type: "diagram",
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
             jumps: [{ x: 62, v: 7, color: "orange" }],
             dino: { x: 62, h: 0, pose: "run" },
           },
-          alt: "Uma libélula alta com um anel laranja acima da margem, com frutinhas flutuando atrás dela. Um arco de pulo pontilhado laranja saindo do dino passa direto pela libélula.",
+          alt: "Uma libélula alta com um anel laranja acima da trilha, com frutinhas flutuando atrás dela. Um arco de pulo pontilhado laranja saindo do dino passa direto pela libélula.",
           caption:
             "A armadilha: frutinhas flutuando atrás de uma libélula alta. Pule para pegá-las agora e você voa direto nela. Sem pular, ela passa por cima da sua cabeça.",
         },
@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada frutinha soma **10 pontos**, o mesmo que 10 metros, então alguns cachos dão um bom empurrão na pontuação. As frutinhas baixas você pega só passando por elas; as que flutuam no alto pedem um pulo. Pegue quando a margem à frente estiver livre e deixe passar quando houver uma libélula perto delas ou um obstáculo logo atrás. Um pulo guloso custa muito mais do que qualquer frutinha vale.",
+          text: "Cada frutinha soma **10 pontos**, o mesmo que 10 metros, então alguns cachos dão um bom empurrão na pontuação. As frutinhas baixas você pega só passando por elas; as que flutuam no alto pedem um pulo. Pegue quando a trilha à frente estiver livre e deixe passar quando houver uma libélula perto delas ou um obstáculo logo atrás. Um pulo guloso custa muito mais do que qualquer frutinha vale.",
         },
       ],
     },
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A cada 700 metros a margem fica noturna por um tempo. Nada muda nos obstáculos, mas as cores novas são um momento clássico para perder o foco. Esteja preparado e mantenha os olhos na borda direita.",
+          text: "A cada 700 metros a trilha fica noturna por um tempo. Nada muda nos obstáculos, mas as cores novas são um momento clássico para perder o foco. Esteja preparado e mantenha os olhos na borda direita.",
         },
         {
           type: "p",

@@ -39,7 +39,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every obstacle has a **window**: a stretch of shore in front of it where taking off works. Take off before the window and you come down on the obstacle; take off after it and you run into it. The window is narrow, about a third of a second for a tap, so aim for its **middle**, not its start.",
+          text: "Every obstacle has a **window**: a stretch of trail in front of it where taking off works. Take off before the window and you come down on the obstacle; take off after it and you run into it. The window is narrow, about a third of a second for a tap, so aim for its **middle**, not its start.",
         },
         {
           type: "diagram",
@@ -105,7 +105,7 @@ const article: Article = {
             jumps: [{ x: 62, v: 7, color: "orange" }],
             dino: { x: 62, h: 0, pose: "run" },
           },
-          alt: "A high dragonfly ringed in orange above the shore, with berries floating behind it. An orange dotted jump arc from the dino passes straight through the dragonfly.",
+          alt: "A high dragonfly ringed in orange above the trail, with berries floating behind it. An orange dotted jump arc from the dino passes straight through the dragonfly.",
           caption:
             "The trap: berries floating behind a high dragonfly. Jump for them now and you fly straight into it. Standing still, it passes over your head.",
         },
@@ -120,7 +120,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Each berry adds **10 points**, the same as 10 metres, so a few bunches can lift your score nicely. Low berries are collected just by running through them; the ones floating up high need a jump. Grab them when the shore ahead is clear, and let them go when there's a dragonfly near them or an obstacle right behind. One greedy jump costs far more than any berry is worth.",
+          text: "Each berry adds **10 points**, the same as 10 metres, so a few bunches can lift your score nicely. Low berries are collected just by running through them; the ones floating up high need a jump. Grab them when the trail ahead is clear, and let them go when there's a dragonfly near them or an obstacle right behind. One greedy jump costs far more than any berry is worth.",
         },
       ],
     },
@@ -129,7 +129,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every 700 metres the shore turns to night for a while. Nothing about the obstacles changes, but the new colours are a classic moment to lose focus. Expect it, and keep your eyes on the right edge.",
+          text: "Every 700 metres the trail turns to night for a while. Nothing about the obstacles changes, but the new colours are a classic moment to lose focus. Expect it, and keep your eyes on the right edge.",
         },
         {
           type: "p",
