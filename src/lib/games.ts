@@ -3,6 +3,7 @@ import { coupleGames, coupleIds } from "./coupleGames";
 
 export type GameArt =
   | "karuta"
+  | "shogi"
   | "daifugo"
   | "koikoi"
   | "drift"
@@ -20,6 +21,7 @@ export type GameArt =
   | "wordchain"
   | "yutnori"
   | "janggi"
+  | "shogi"
   | "crossword"
   | "sudoku"
   | "minesweeper"
@@ -130,7 +132,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
+  "crossword", "sudoku", "minesweeper", "chess", "shogi", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -1287,6 +1289,29 @@ export const games: Game[] = [
       sv: "Koreanskt schack på ett träbräde: kanoner som hoppar, ett palats med diagonaler och Hops på tre nivåer.",
       ja: "木の盤で遊ぶ韓国の将棋。駒を飛び越える包、斜めに動ける宮、3つの強さのHops。",
       ko: "나뭇결 장기판에서 두는 장기. 포는 넘어 다니고, 궁성은 대각선으로. 홉스와 세 단계로 겨뤄요.",
+    },
+  },
+  {
+    id: "shogi",
+    art: "shogi",
+    category: "board",
+    // Ahrefs 21 Nov 2026: JP 将棋 178K KD 35, 将棋ゲーム 82K KD 33, 無料将棋 13K, 将棋 無料 9.2K; US shogi 9.7K KD 72, shogi game 2.7K;
+    // UK 2.2K, CA 1.9K, BR 1.4K, FR 1.4K (project doc gamelake-ja-ko-game-demand)
+    name: { en: "Shogi", es: "Shogi", pt: "Shogi", tr: "Shogi", fr: "Shogi", de: "Shogi", it: "Shogi", pl: "Shogi", nl: "Shogi", sv: "Shogi", ja: "将棋", ko: "쇼기" },
+    slug: { en: "shogi", es: "shogi", pt: "shogi", tr: "shogi", fr: "shogi", de: "shogi", it: "shogi", pl: "shogi", nl: "shogi", sv: "shogi", ja: "shogi", ko: "shogi" },
+    blurb: {
+      en: "Japanese chess on a kaya-wood board: drop the pieces you capture, promote in the far rows, and play Hops on three levels.",
+      es: "Ajedrez japonés en un tablero de madera: suelta las piezas que capturas, promueve al fondo y juega contra Hops en tres niveles.",
+      pt: "Xadrez japonês num tabuleiro de madeira: solte as peças que capturar, promova no fundo e jogue contra o Hops em três níveis.",
+      tr: "Ahşap tahtada Japon satrancı: aldığın taşları geri koy, son sıralarda terfi et ve üç seviyede Hops'la oyna.",
+      fr: "Les échecs japonais sur un plateau en bois : parachutez les pièces prises, promouvez au fond et jouez contre Hops sur trois niveaux.",
+      de: "Japanisches Schach auf einem Holzbrett: Setz geschlagene Figuren wieder ein, befördere in den hinteren Reihen und spiel gegen Hops auf drei Stufen.",
+      it: "Scacchi giapponesi su una scacchiera di legno: paracaduta i pezzi catturati, promuovi in fondo e sfida Hops su tre livelli.",
+      pl: "Japońskie szachy na drewnianej planszy: stawiaj zbite bierki, awansuj w ostatnich rzędach i graj z Hopsem na trzech poziomach.",
+      nl: "Japans schaken op een houten bord: plaats geslagen stukken terug, promoveer achteraan en speel tegen Hops op drie niveaus.",
+      sv: "Japanskt schack på ett träbräde: sätt ut pjäser du slagit, befordra längst bak och spela mot Hops på tre nivåer.",
+      ja: "榧の盤で指す本格将棋。持ち駒を打ち、敵陣で成る。Hopsと3つの強さで対局、ふたりでもオンラインでも。",
+      ko: "나무 판에서 두는 일본 장기. 잡은 말을 내려놓고, 상대 진영에서 승격해요. Hops와 세 단계로 겨뤄요.",
     },
   },
   {

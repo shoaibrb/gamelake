@@ -156,6 +156,29 @@ const it: GuideSet = {
         ["È giusto?", "Ogni lancio è casuale. Online i bastoncini li lancia il tavolo, quindi nessuno può scegliere il proprio lancio."],
       ],
     },
+    shogi: {
+      intro:
+        "Gioca gratis a shogi online, gli scacchi giapponesi. Ogni giocatore ha un re, due ori, due argenti, due cavalli, due lance, una torre, un alfiere e nove pedoni su una scacchiera 9 per 9. La differenza: i pezzi catturati cambiano schieramento e si possono paracadutare di nuovo. Gioca contro Hops a Facile, Normale o Difficile, in due su un dispositivo o online con un amico.",
+      howTo: [
+        "Scegli il livello di Hops e premi Gioca. Sei sente (▲) e muovi per primo dal basso.",
+        "Tocca un tuo pezzo: le case verdi mostrano dove può andare. Toccane una per muovere.",
+        "I pezzi catturati vanno sul tuo supporto (komadai). Al tuo turno toccane uno e poi una casa vuota per paracadutarlo.",
+        "Quando un pezzo entra, si muove o esce dalle ultime tre righe può promuovere: la scacchiera te lo chiede. Pedoni, lance e cavalli che resterebbero senza mosse devono promuovere.",
+        "Dai scacco matto al re per vincere. Non puoi lasciare il re sotto scacco, avere due pedoni non promossi sulla stessa colonna né dare matto paracadutando un pedone.",
+      ],
+      tips: [
+        "Costruisci un castello: porta il re su un lato dietro ori e argenti prima di attaccare.",
+        "Torre e alfiere sono i pezzi più forti; promossi diventano drago e cavallo drago, che muovono anche di una casa in ogni direzione.",
+        "Un pezzo in mano spesso vale più di uno sulla scacchiera: lo paracaduti proprio dove fa male.",
+        "Usa il Suggerimento mentre impari: Hops mostra una buona mossa e spiega perché. Annulla toglie la tua ultima mossa.",
+      ],
+      faq: [
+        ["In cosa lo shogi è diverso dagli scacchi?", "I pezzi catturati tornano come tuoi, quasi tutti promuovono nelle ultime tre righe e non c'è arrocco né stallo: chi non ha mosse legali perde."],
+        ["A cosa serve la promozione?", "Pedone, lancia, cavallo e argento promossi si muovono come l'oro. La torre aggiunge un passo in diagonale (drago), l'alfiere un passo dritto (cavallo drago). Oro e re non promuovono."],
+        ["Che cos'è il nifu?", "Non puoi avere due tuoi pedoni non promossi sulla stessa colonna, quindi non puoi paracadutare un pedone dove ne hai già uno."],
+        ["E se la posizione si ripete?", "Quattro volte la stessa posizione è sennichite, patta, salvo che un giocatore abbia dato scacco a ogni mossa: allora perde lui."],
+      ],
+    },
     janggi: {
       intro:
         "Gioca gratis a Janggi online, gli scacchi coreani. Ogni schieramento ha un generale in un palazzo, due guardie, due elefanti, due cavalli, due carri, due cannoni e cinque soldati su una scacchiera di 9 per 10 punti. Intrappola il generale avversario prima che cada il tuo. Sfida Hops in Facile, Normale o Difficile, gioca in due sullo stesso dispositivo o con un amico online.",

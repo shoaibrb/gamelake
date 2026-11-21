@@ -156,6 +156,29 @@ const sv: GuideSet = {
         ["Är det rättvist?", "Varje kast är slumpmässigt. Online kastar bordet pinnarna, så ingen kan välja sitt kast."],
       ],
     },
+    shogi: {
+      intro:
+        "Spela shogi gratis online, japanskt schack. Varje sida har en kung, två guld- och två silvergeneraler, två springare, två lansar, ett torn, en löpare och nio bönder på ett bräde med 9 gånger 9 rutor. Det som gör shogi speciellt: pjäser du slår byter sida och kan sättas ut på brädet igen. Spela mot Hops på Lätt, Normal eller Svår, två spelare på en enhet eller med en vän online.",
+      howTo: [
+        "Välj Hops nivå och tryck på Spela. Du är sente (▲) och drar först nerifrån.",
+        "Tryck på en av dina pjäser: gröna rutor visar vart den kan gå. Tryck på en för att flytta.",
+        "Slagna pjäser hamnar på ditt ställ (komadai). På ditt drag trycker du på en och sedan på en tom ruta för att sätta ut den.",
+        "När en pjäs går in i, inom eller ut ur de tre sista raderna får den befordras: brädet frågar. Bönder, lansar och springare som annars inte skulle ha något drag kvar måste befordras.",
+        "Gör kungen schack matt för att vinna. Du får inte lämna kungen i schack, ha två obefordrade bönder på samma linje eller göra matt genom att sätta ut en bonde.",
+      ],
+      tips: [
+        "Bygg en borg: flytta kungen åt sidan bakom guld och silver innan du anfaller.",
+        "Torn och löpare är dina starkaste pjäser; befordrade blir de drake och drakhäst, som också går en ruta åt alla håll.",
+        "En pjäs i handen är ofta värd mer än en på brädet: du sätter ut den precis där det gör ont.",
+        "Använd Tips medan du lär dig: Hops visar ett bra drag och säger varför. Ta tillbaka ångrar ditt senaste drag.",
+      ],
+      faq: [
+        ["Hur skiljer sig shogi från schack?", "Slagna pjäser kommer tillbaka som dina, de flesta befordras på de tre sista raderna och det finns ingen rockad eller patt: den som saknar lagligt drag har förlorat."],
+        ["Vad gör en befordran?", "Bonde, lans, springare och silver går som guld när de befordrats. Tornet får ett diagonalsteg (drake) och löparen ett rakt steg (drakhäst). Guld och kung befordras aldrig."],
+        ["Vad är nifu?", "Du får inte ha två egna obefordrade bönder på samma linje, så du kan inte sätta ut en bonde där du redan har en."],
+        ["Vad händer om ställningen upprepas?", "Fyra gånger samma ställning är sennichite, remi, om inte ena sidan gav schack med varje drag: då förlorar den sidan."],
+      ],
+    },
     janggi: {
       intro:
         "Spela Janggi gratis online, det koreanska schacket. Varje sida har en general i ett palats, två vakter, två elefanter, två hästar, två vagnar, två kanoner och fem soldater på ett bräde med 9 gånger 10 punkter. Fånga den andra generalen innan din faller. Spela mot Hops på Lätt, Normal eller Svår, två på en enhet eller online med en vän.",

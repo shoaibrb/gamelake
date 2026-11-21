@@ -6516,6 +6516,40 @@ function janggiWood() {
   return o;
 }
 
+function shogiKaya() {
+  // the game's own 「榧と墨」: a kaya board in its golden frame on washi, pentagon pieces with ink kanji (a red と), a green move square and a komadai with captured pieces
+  const sh = U("sgs");
+  const kw = U("sgk");
+  const fr = U("sgf");
+  let o = `<defs><filter id="${sh}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#503214" flood-opacity=".38"/></filter>`;
+  o += `<linearGradient id="${kw}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efc67e"/><stop offset=".55" stop-color="#e9bd73"/><stop offset="1" stop-color="#e0ae62"/></linearGradient>`;
+  o += `<linearGradient id="${fr}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b86c"/><stop offset="1" stop-color="#d29a4a"/></linearGradient>`;
+  o += `<pattern id="${sh}d" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#785a32" opacity=".12"/></pattern></defs>`;
+  o += `<rect width="400" height="400" fill="#efe6d4"/><rect width="400" height="400" fill="url(#${sh}d)"/>`;
+  o += `<g transform="rotate(-7 210 190)" filter="url(#${sh})"><rect x="40" y="20" width="330" height="330" rx="8" fill="url(#${fr})"/><rect x="55" y="35" width="300" height="300" fill="url(#${kw})"/>`;
+  for (let i = 0; i < 16; i++) o += `<path d="M55 ${44 + i * 19} Q 205 ${40 + i * 19 + (i % 3) * 2} 355 ${46 + i * 19}" fill="none" stroke="#c99550" stroke-width=".8" opacity=".45"/>`;
+  const c = 60, ox = 55, oy = 35;
+  o += `<rect x="${ox + 2 * c}" y="${oy + 2 * c}" width="${c}" height="${c}" fill="rgba(80,180,120,.32)"/><rect x="${ox + 2 * c}" y="${oy + 3 * c}" width="${c}" height="${c}" fill="rgba(80,180,120,.32)"/><rect x="${ox + 3 * c}" y="${oy + 1 * c}" width="${c}" height="${c}" fill="rgba(240,170,60,.38)"/>`;
+  o += `<g stroke="#6b4416" stroke-width="1.6"><rect x="${ox}" y="${oy}" width="300" height="300" fill="none" stroke-width="2.4"/>`;
+  for (let k = 1; k < 5; k++) o += `<line x1="${ox + k * c}" y1="${oy}" x2="${ox + k * c}" y2="${oy + 300}"/><line x1="${ox}" y1="${oy + k * c}" x2="${ox + 300}" y2="${oy + k * c}"/>`;
+  o += `</g><circle cx="${ox + 3 * c}" cy="${oy + 3 * c}" r="3.5" fill="#6b4416"/>`;
+  const PATH = "M28 2 L48.16 12.4 L53.76 60 L2.24 60 L7.84 12.4Z";
+  const piece = (f, r, ch, up, red, k = 1) => {
+    const x = ox + f * c + 30, y = oy + r * c + 30;
+    const t = `translate(${x} ${y}) scale(${k}) ${up ? "" : "rotate(180)"} translate(-28 -31)`;
+    return `<g transform="${t}"><path d="${PATH}" fill="#7a4d1e" opacity=".35" transform="translate(0 3)"/><path d="${PATH}" fill="#f0cf8e" stroke="#8a5a28" stroke-width="1.6"/><text x="28" y="43" text-anchor="middle" font-family="Noto Serif CJK JP, Noto Serif CJK KR, serif" font-weight="700" font-size="28" fill="${red ? "#b8302e" : "#2a1a0e"}">${ch}</text></g>`;
+  };
+  o += piece(1, 0, "王", false, false) + piece(0, 0, "香", false, false) + piece(2, 0, "金", false, false) + piece(1, 1, "銀", false, false) + piece(0, 1, "歩", false, false);
+  o += piece(3, 1, "と", true, true) + piece(2, 4, "飛", true, false) + piece(4, 3, "角", true, false) + piece(3, 4, "歩", true, false) + piece(4, 4, "金", true, false);
+  o += `</g>`;
+  // komadai with the pieces in hand
+  o += `<g transform="rotate(-7 300 360)"><rect x="236" y="318" width="150" height="66" rx="8" fill="#d9a960" stroke="#8a5a28" stroke-width="2"/>`;
+  const hp = (x, ch) => `<g transform="translate(${x} 326) scale(.82)"><path d="${PATH}" fill="#f0cf8e" stroke="#8a5a28" stroke-width="1.8"/><text x="28" y="43" text-anchor="middle" font-family="Noto Serif CJK JP, Noto Serif CJK KR, serif" font-weight="700" font-size="28" fill="#2a1a0e">${ch}</text></g>`;
+  o += hp(248, "銀") + hp(294, "桂") + hp(340, "歩");
+  o += `<circle cx="378" cy="378" r="10" fill="#1f1a14"/><text x="378" y="382.5" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="12" fill="#fbf6ea">2</text></g>`;
+  return o;
+}
+
 function mazeGarden() {
   // a hedge maze at night (the game's own "Lantern Garden"): gravel paths, the glowing trail, the lantern, the moon gate, fireflies
   const cols = 8, rows = 8, cell = 40, ox = 40, oy = 40, wall = cell * 0.34;
@@ -6587,6 +6621,7 @@ const COVERS = {
   wordchain: wordchainHanji,
   yutnori: yutnoriMat,
   janggi: janggiWood,
+  shogi: shogiKaya,
   gomoku: gomokuSumi,
   koikoi: koikoiLacquer,
   karuta: karutaTatami,

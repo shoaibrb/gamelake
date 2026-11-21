@@ -2668,6 +2668,26 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "百人一首のかるたを無料で。読み上げられた上の句を聞いて、下の句の札をHopsより先に取ろう。決まり字の表示、お手つき・送り札あり。札は8枚・12枚・15枚の3段階。",
     },
   },
+  shogi: {
+    // Ahrefs 21 Nov 2026: JP 将棋 178K KD 35, 将棋ゲーム 82K, 無料将棋 13K, 将棋 無料 9.2K, 将棋ゲーム 無料 2人 1.8K; US shogi 9.7K, shogi game 2.7K;
+    // BR 1.4K, FR 1.4K (the term is "shogi" in every market)
+    ja: {
+      title: "将棋 無料ゲーム：Hopsと対局・ふたりでも遊べるオンライン将棋",
+      description: "将棋を無料で。榧の盤で、やさしい・ふつう・むずかしいのHopsと対局。1台でふたり対局、友だちとオンライン対局も。持ち駒・成り・二歩・打ち歩詰めまで本格ルール、待ったとヒントつき。",
+    },
+    en: {
+      title: "Shogi Game: Play Japanese Chess Online Free",
+      description: "Play shogi free online: Japanese chess with drops and promotion on a kaya-wood board. Play Hops on three levels, two players on one device, or a friend online. Hints and take-backs for beginners.",
+    },
+    pt: {
+      title: "Shogi: jogue xadrez japonês grátis online",
+      description: "Jogue shogi grátis: o xadrez japonês com peças que voltam ao jogo e promoção. Contra o Hops em três níveis, a dois num aparelho ou online.",
+    },
+    fr: {
+      title: "Shogi : jouez aux échecs japonais en ligne gratuitement",
+      description: "Jouez au shogi gratuitement : les échecs japonais avec parachutages et promotions. Contre Hops sur trois niveaux, à deux sur un appareil ou en ligne.",
+    },
+  },
   daifugo: {
     // Ahrefs 21 Nov 2026: JP 大富豪 32K KD 8, 大富豪 オンライン 2.9K KD 8, 大富豪 無料 1.6K KD 2; US president card game 1.1K KD 4
     ja: {

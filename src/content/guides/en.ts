@@ -157,6 +157,29 @@ const en: GuideSet = {
         ["Is it fair?", "Every throw is random. Online, the table throws the sticks, so nobody can pick a throw."],
       ],
     },
+    shogi: {
+      intro:
+        "Play shogi free online, the Japanese form of chess. Each side has a king, two golds, two silvers, two knights, two lances, a rook, a bishop and nine pawns on a 9 by 9 board. What makes shogi different: pieces you capture change sides and can be dropped back onto the board. Play Hops on Easy, Normal or Hard, two players on one device, or a friend online.",
+      howTo: [
+        "Pick Hops' level and press Play. You are sente (▲) and move first from the bottom.",
+        "Tap one of your pieces: green squares show where it can go. Tap one to move there.",
+        "Captured pieces go to your stand (komadai). On your turn, tap one there and then any empty square to drop it.",
+        "When a piece moves into, within or out of the far three rows, you may promote it: the board asks. Pawns, lances and knights that would have no move left must promote.",
+        "Checkmate the king to win. You can't leave your king in check, have two unpromoted pawns on one file, or checkmate with a pawn drop.",
+      ],
+      tips: [
+        "Build a castle: move your king to one side behind golds and silvers before you attack.",
+        "The rook and bishop are your strongest pieces; promoted they become the dragon and the horse, which also move one square in every direction.",
+        "A piece in hand is often worth more than one on the board: it can be dropped right where it hurts.",
+        "Use Hint while you learn: Hops shows a good move and says why. Take back undoes your last move.",
+      ],
+      faq: [
+        ["How is shogi different from chess?", "Captured pieces come back as your own (drops), most pieces promote in the far three rows, and there is no castling or stalemate: a side with no legal move has lost."],
+        ["What does promotion do?", "Pawn, lance, knight and silver move like a gold once promoted. The rook adds one diagonal step (dragon) and the bishop one straight step (horse). Gold and king never promote."],
+        ["What is nifu?", "You may not have two unpromoted pawns of your own on the same file, so a pawn can't be dropped onto a file where you already have one."],
+        ["What happens if the same position repeats?", "Four times the same position is sennichite, a draw, unless one side gave check with every move: then that side loses."],
+      ],
+    },
     janggi: {
       intro:
         "Play Janggi free online, the Korean form of chess. Each side has a general in a palace, two guards, two elephants, two horses, two chariots, two cannons and five soldiers on a board of 9 by 10 points. Trap the other general before yours is caught. Play Hops on Easy, Normal or Hard, two players on one device, or a friend online.",

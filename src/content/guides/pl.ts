@@ -157,6 +157,29 @@ const pl: GuideSet = {
         ["Czy to uczciwe?", "Każdy rzut jest losowy. Online patyczkami rzuca stół, więc nikt nie wybiera rzutu."],
       ],
     },
+    shogi: {
+      intro:
+        "Zagraj w shogi za darmo online: japońskie szachy. Każda strona ma króla, dwa złote i dwa srebrne generały, dwa skoczki, dwie lance, wieżę, gońca i dziewięć pionów na planszy 9 na 9. Wyjątkowe jest to, że zbite bierki zmieniają stronę i można je postawić z powrotem na planszy. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym urządzeniu albo ze znajomym online.",
+      howTo: [
+        "Wybierz poziom Hopsa i naciśnij Graj. Jesteś sente (▲) i zaczynasz od dołu.",
+        "Dotknij swojej bierki: zielone pola pokazują, dokąd może iść. Dotknij jednego, żeby wykonać ruch.",
+        "Zbite bierki trafiają na twoją podstawkę (komadai). W swoim ruchu dotknij jednej, a potem pustego pola, żeby ją postawić.",
+        "Gdy bierka wchodzi w trzy ostatnie rzędy, porusza się w nich lub z nich wychodzi, może awansować: plansza zapyta. Piony, lance i skoczki, które nie miałyby już ruchu, muszą awansować.",
+        "Zamatuj króla, żeby wygrać. Nie wolno zostawić króla w szachu, mieć dwóch nieawansowanych pionów w jednej kolumnie ani matować postawieniem piona.",
+      ],
+      tips: [
+        "Zbuduj zamek: przed atakiem schowaj króla z boku za złotymi i srebrnymi.",
+        "Wieża i goniec to twoje najsilniejsze bierki; po awansie stają się smokiem i smoczym koniem, które ruszają się też o jedno pole w każdą stronę.",
+        "Bierka w ręce często jest warta więcej niż na planszy: postawisz ją tam, gdzie najbardziej zaboli.",
+        "Ucz się z Podpowiedzią: Hops pokazuje dobry ruch i mówi dlaczego. Cofnij anuluje twój ostatni ruch.",
+      ],
+      faq: [
+        ["Czym shogi różni się od szachów?", "Zbite bierki wracają jako twoje, większość awansuje w trzech ostatnich rzędach, nie ma roszady ani pata: kto nie ma legalnego ruchu, przegrywa."],
+        ["Co daje awans?", "Pion, lanca, skoczek i srebrny ruszają się po awansie jak złoty. Wieża zyskuje krok po skosie (smok), goniec krok prosto (smoczy koń). Złoty i król nie awansują."],
+        ["Co to jest nifu?", "Nie możesz mieć dwóch swoich nieawansowanych pionów w jednej kolumnie, więc nie postawisz piona tam, gdzie już jakiś masz."],
+        ["Co jeśli pozycja się powtarza?", "Cztery razy ta sama pozycja to sennichite, remis, chyba że jedna strona dawała szacha każdym ruchem: wtedy ona przegrywa."],
+      ],
+    },
     janggi: {
       intro:
         "Zagraj za darmo w Janggi online, czyli koreańskie szachy. Każda strona ma generała w pałacu, dwóch strażników, dwa słonie, dwa konie, dwa rydwany, dwie armaty i pięciu żołnierzy na planszy 9 na 10 punktów. Osacz generała przeciwnika, zanim padnie twój. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym urządzeniu albo online ze znajomym.",

@@ -157,6 +157,29 @@ const es: GuideSet = {
         ["¿Es justo?", "Cada tirada es al azar. Online los palos los lanza la mesa, así que nadie puede elegir su tirada."],
       ],
     },
+    shogi: {
+      intro:
+        "Juega gratis al shogi online, el ajedrez japonés. Cada bando tiene un rey, dos oros, dos platas, dos caballos, dos lanzas, una torre, un alfil y nueve peones en un tablero de 9 por 9. Lo que lo hace distinto: las piezas que capturas cambian de bando y puedes volver a soltarlas en el tablero. Juega contra Hops en Fácil, Normal o Difícil, dos jugadores en un dispositivo o con un amigo online.",
+      howTo: [
+        "Elige el nivel de Hops y pulsa Jugar. Eres sente (▲) y empiezas desde abajo.",
+        "Toca una de tus piezas: las casillas verdes muestran adónde puede ir. Toca una para mover.",
+        "Las piezas capturadas van a tu soporte (komadai). En tu turno, toca una y luego cualquier casilla vacía para soltarla.",
+        "Cuando una pieza entra, se mueve o sale de las tres últimas filas, puedes promoverla: el tablero te pregunta. Peones, lanzas y caballos que se quedarían sin movimiento deben promover.",
+        "Da jaque mate al rey para ganar. No puedes dejar tu rey en jaque, tener dos peones sin promover en la misma columna ni dar mate soltando un peón.",
+      ],
+      tips: [
+        "Construye un castillo: lleva tu rey a un lado detrás de oros y platas antes de atacar.",
+        "La torre y el alfil son tus piezas más fuertes; promovidos se convierten en dragón y caballo dragón, que además mueven una casilla en cualquier dirección.",
+        "Una pieza en la mano suele valer más que una en el tablero: puedes soltarla justo donde duele.",
+        "Usa Pista mientras aprendes: Hops te muestra una buena jugada y te dice por qué. Deshacer anula tu última jugada.",
+      ],
+      faq: [
+        ["¿En qué se diferencia el shogi del ajedrez?", "Las piezas capturadas vuelven como tuyas, casi todas promueven en las tres últimas filas y no hay enroque ni ahogado: quien no tiene jugada legal pierde."],
+        ["¿Qué hace la promoción?", "Peón, lanza, caballo y plata se mueven como un oro al promover. La torre suma un paso en diagonal (dragón) y el alfil un paso recto (caballo dragón). El oro y el rey no promueven."],
+        ["¿Qué es el nifu?", "No puedes tener dos peones propios sin promover en la misma columna, así que no puedes soltar un peón donde ya tienes uno."],
+        ["¿Y si se repite la posición?", "Cuatro veces la misma posición es sennichite, empate, salvo que un bando diera jaque en cada jugada: entonces ese bando pierde."],
+      ],
+    },
     janggi: {
       intro:
         "Juega gratis al Janggi online, el ajedrez coreano. Cada bando tiene un general en un palacio, dos guardias, dos elefantes, dos caballos, dos carros, dos cañones y cinco soldados en un tablero de 9 por 10 puntos. Atrapa al otro general antes de que caiga el tuyo. Juega contra Hops en Fácil, Normal o Difícil, en un dispositivo entre dos o con un amigo online.",

@@ -115,6 +115,8 @@ const SPECS: Record<string, S> = {
   // Yut Nori: a light 풍물 groove under a bamboo flute (the mockup's note)
   yutnori: s("folk", 48, 100, "harp", "flute", "rim"),
   // Janggi: a slow plucked line like a geomungo over a low pad
+  // Shogi: a quiet koto-like harp and shakuhachi-ish flute over a pad, slow, in a minor-ish key
+  shogi: s("float", 50, 58, "harp", "flute", "none", { pad: true }),
   janggi: s("dusk", 43, 64, "nylon", "none", "none", { pad: true }),
   connect4: s("drive", 50, 100, "ep", "bell", "rim"),
   farkle: s("bright", 52, 102, "nylon", "whistle", "rim"),

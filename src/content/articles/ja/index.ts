@@ -21,6 +21,8 @@ import t_daifugo_rules from "./president-card-game-rules";
 // 百人一首一覧 13K KD 8 (+一覧 5.7K), 百人一首 覚え方 6.9K KD 0 (+暗記 2.3K, 覚え方 1.8K)
 import t_hyakunin_list from "./hyakunin-isshu-list";
 import t_hyakunin_memorize from "./how-to-memorize-hyakunin-isshu";
+import t_shogi_rules from "./shogi-rules";
+import t_shogi_koma from "./shogi-no-koma";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_play_pool,
@@ -35,4 +37,6 @@ export const translations: TranslatedArticle[] = [
   t_daifugo_rules,
   t_hyakunin_list,
   t_hyakunin_memorize,
+  t_shogi_rules,
+  t_shogi_koma,
 ];
