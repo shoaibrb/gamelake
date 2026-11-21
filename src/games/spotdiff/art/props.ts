@@ -7,6 +7,7 @@
  */
 import type { Item, PropDef, Role, Shape } from "./types";
 import { MORE_PROPS } from "./props2";
+import { PROPS3 } from "./props3";
 
 const ROW: Role[] = ["red", "blue", "yellow", "green", "purple", "orange", "teal", "pink"];
 /** The n-th colour after `c` (books, blocks). */
@@ -554,7 +555,7 @@ const BASE_PROPS: Record<string, PropDef> = {
   },
 };
 
-export const PROPS: Record<string, PropDef> = { ...BASE_PROPS, ...MORE_PROPS };
+export const PROPS: Record<string, PropDef> = { ...BASE_PROPS, ...MORE_PROPS, ...PROPS3 };
 
 /** A fresh item of a kind (the builder fills colour, variant and count from `rand`). */
 export function makeItem(k: string, x: number, y: number, s: number, rand: () => number): Item {

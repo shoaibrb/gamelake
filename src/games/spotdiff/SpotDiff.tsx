@@ -45,6 +45,7 @@ const SEAT_TONES = ["#2f7fd8", "#8a5cc2", "#e0812f", "#1f9d8f"];
 /** What the table sends (tables/src/plugins/spotdiff.ts `view`). */
 type OV = {
   seed: number;
+  scene?: string;
   found: number[];
   frozen: number[];
   misses: number[];
@@ -72,7 +73,8 @@ const bestKey = (k: string) => `gl-spotdiff-best-${k}`;
 const dailyKey = () => `gl-spotdiff-daily-${todayKey()}`;
 const fmt = (secs: number) => `${Math.floor(secs / 60)}:${String(Math.floor(secs % 60)).padStart(2, "0")}`;
 
-export function SpotDiff({ locale }: { locale: Locale }) {
+/** `hard`: the Hard page (間違い探し 難しい, jogo dos 7 erros difícil) opens on Hard whatever was picked before. */
+export function SpotDiff({ locale, hard = false }: { locale: Locale; hard?: boolean }) {
   const c = chrome(locale);
   const t = spotStrings[locale];
   const o = onlineStrings[locale];
@@ -85,7 +87,7 @@ export function SpotDiff({ locale }: { locale: Locale }) {
   const [phase, setPhase] = useState<"menu" | "play">("menu");
   const [mode, setMode] = useState<Mode>("levels");
   const online = mode === "online";
-  const [pick, setPick] = useState<Difficulty>("medium");
+  const [pick, setPick] = useState<Difficulty>(hard ? "hard" : "medium");
   const [diff, setDiff] = useState<Difficulty>("medium");
   const [levelNo, setLevelNo] = useState(1);
   const [found, setFound] = useState<boolean[]>([]);
@@ -145,10 +147,10 @@ export function SpotDiff({ locale }: { locale: Locale }) {
   const me = online ? (round.view?.you ?? 0) : 0;
 
   const level: Level | null = useMemo(() => {
-    if (online) return ov ? onlineLevel(ov.seed) : null;
+    if (online) return ov ? onlineLevel(ov.seed, ov.scene) : null;
     if (mode === "daily") return dailyLevel(todayKey());
     return levelFor(diff, levelNo);
-  }, [online, ov?.seed, mode, diff, levelNo]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [online, ov?.seed, ov?.scene, mode, diff, levelNo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Who found each difference (online: seat; solo: 0 = you). */
   const owner: number[] = online ? (ov?.found ?? []) : found.map((f) => (f ? 0 : -1));
@@ -224,7 +226,7 @@ export function SpotDiff({ locale }: { locale: Locale }) {
     setProfile(p);
     setDailyDone(!!store(dailyKey()));
     const saved = store<Difficulty>(PICK);
-    if (saved && DIFFS.includes(saved)) setPick(saved);
+    if (!hard && saved && DIFFS.includes(saved)) setPick(saved);
     const deep = takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {

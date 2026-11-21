@@ -1,4 +1,4 @@
-import { hit, onlineLevel, TAP_PAD, type Level } from "../../../src/games/spotdiff/engine";
+import { hit, onlineLevel, onlineScene, TAP_PAD, type Level } from "../../../src/games/spotdiff/engine";
 import { H, W } from "../../../src/games/spotdiff/art/types";
 import type { LivePlugin, Rand, TableCtx } from "./types";
 
@@ -11,6 +11,8 @@ import type { LivePlugin, Rand, TableCtx } from "./types";
  */
 type S = {
   seed: number;
+  /** The scene (tables made before there were 30 scenes have none: the engine falls back to the first 12). */
+  scene?: string;
   /** Who found each difference (-1 = nobody yet). */
   found: number[];
   /** Per seat: frozen until (table time). */
@@ -37,13 +39,14 @@ const ROUND_MS = 180_000;
 const BOT_MIN = 9000;
 const BOT_SPAN = 8000;
 
-const levels = new Map<number, Level>();
-function levelOf(seed: number): Level {
-  let lv = levels.get(seed);
+const levels = new Map<string, Level>();
+function levelOf(seed: number, scene?: string): Level {
+  const key = `${seed}:${scene ?? ""}`;
+  let lv = levels.get(key);
   if (!lv) {
-    lv = onlineLevel(seed);
+    lv = onlineLevel(seed, scene);
     if (levels.size > 64) levels.clear();
-    levels.set(seed, lv);
+    levels.set(key, lv);
   }
   return lv;
 }
@@ -66,9 +69,11 @@ export const spotdiff: LivePlugin<S> = {
   hz: 0,
   init(seats, rand: Rand, _round, now, ctx?: TableCtx) {
     const seed = Math.floor(rand() * 2 ** 31);
-    const lv = levelOf(seed);
+    const scene = onlineScene(seed);
+    const lv = levelOf(seed, scene);
     const s: S = {
       seed,
+      scene,
       found: lv.diffs.map(() => -1),
       frozen: new Array(seats).fill(0),
       misses: new Array(seats).fill(0),
@@ -90,7 +95,7 @@ export const spotdiff: LivePlugin<S> = {
     if (typeof m.x !== "number" || typeof m.y !== "number" || !Number.isFinite(m.x) || !Number.isFinite(m.y)) return null;
     if (m.x < -TAP_PAD || m.x > W + TAP_PAD || m.y < -TAP_PAD || m.y > H + TAP_PAD) return null;
     if (now < s.frozen[seat]) return { frozen: s.frozen[seat] };
-    const i = hit(levelOf(s.seed), s.found.map((f) => f >= 0), m.x, m.y);
+    const i = hit(levelOf(s.seed, s.scene), s.found.map((f) => f >= 0), m.x, m.y);
     s.n++;
     if (i < 0) {
       s.frozen[seat] = now + FREEZE_MS;
@@ -126,7 +131,7 @@ export const spotdiff: LivePlugin<S> = {
       const open = s.found.map((f, i) => (f < 0 ? i : -1)).filter((i) => i >= 0);
       if (open.length) {
         const i = open[Math.floor(r01(s) * open.length)];
-        const b = levelOf(s.seed).diffs[i].box;
+        const b = levelOf(s.seed, s.scene).diffs[i].box;
         s.found[i] = seat;
         s.n++;
         s.last = { seat, i, x: Math.round((b[0] + b[2]) / 2), y: Math.round((b[1] + b[3]) / 2), n: s.n };
@@ -151,6 +156,6 @@ export const spotdiff: LivePlugin<S> = {
     return { winner: top.length === 1 ? top[0] : "draw" };
   },
   view(s) {
-    return { seed: s.seed, found: s.found, frozen: s.frozen, misses: s.misses, startAt: s.startAt, endAt: s.endAt, last: s.last, done: s.done };
+    return { seed: s.seed, scene: s.scene, found: s.found, frozen: s.frozen, misses: s.misses, startAt: s.startAt, endAt: s.endAt, last: s.last, done: s.done };
   },
 };

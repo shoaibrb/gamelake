@@ -66,8 +66,8 @@ function pick<T>(list: T[], rand: () => number): T {
 }
 
 /** Colours of the things drawn under a box (earlier slots it overlaps): a cushion on a sofa of its own colour would vanish. */
-function under(items: (Item | null)[], before: number, b: Box): Role[] {
-  const out: Role[] = [];
+function under(items: (Item | null)[], before: number, b: Box, avoid: Role[] = []): Role[] {
+  const out: Role[] = avoid.slice();
   for (let j = 0; j < before; j++) {
     const o = items[j];
     if (o && overlaps(boxOf(o), b, 0)) out.push(o.c);
@@ -75,10 +75,10 @@ function under(items: (Item | null)[], before: number, b: Box): Role[] {
   return out;
 }
 /** `it` in a colour that stands out from what lies beneath it (unchanged when it already does, or has no choice). */
-function standOut(it: Item, items: (Item | null)[], slot: number, rand: () => number): Item {
+function standOut(it: Item, items: (Item | null)[], slot: number, rand: () => number, avoid?: Role[]): Item {
   const cols = PROPS[it.k].colours;
   if (!cols) return it;
-  const bad = under(items, slot, boxOf(it));
+  const bad = under(items, slot, boxOf(it), avoid);
   if (!bad.some((c) => apart(c, it.c) < 55)) return it;
   const ok = cols.filter((c) => !bad.some((u) => apart(u, c) < 55));
   return ok.length ? { ...it, c: pick(ok, rand) } : it;
@@ -95,7 +95,7 @@ export function layoutOf(sceneId: string, rand: () => number): Layout {
     }
     const k = pick(sl.kinds, rand);
     const [lo, hi] = sl.s ?? [1, 1];
-    items.push(standOut(makeItem(k, sl.x, sl.y, +(lo + rand() * (hi - lo)).toFixed(2), rand), items, i, rand));
+    items.push(standOut(makeItem(k, sl.x, sl.y, +(lo + rand() * (hi - lo)).toFixed(2), rand), items, i, rand, sl.avoid));
   });
   return { scene: scene.id, bg: Math.floor(rand() * scene.bgVariants), items };
 }
@@ -128,7 +128,7 @@ function candidates(a: Layout, d: Difficulty, rand: () => number): Cand[] {
     const it = a.items[i];
     if (!sl.fixed) {
       // something there in one picture only
-      const there = it ?? standOut(makeItem(pick(sl.kinds, rand), sl.x, sl.y, sl.s ? sl.s[0] : 1, rand), a.items, i, rand);
+      const there = it ?? standOut(makeItem(pick(sl.kinds, rand), sl.x, sl.y, sl.s ? sl.s[0] : 1, rand), a.items, i, rand, sl.avoid);
       if (!hidden(i, boxOf(there))) out.push({ slot: i, op: "presence", next: it ? null : there, box: boxOf(there) });
     }
     if (!it) return;
@@ -140,7 +140,7 @@ function candidates(a: Layout, d: Difficulty, rand: () => number): Cand[] {
       if (op === "colour" && def.colours && def.colours.length > 1) {
         const near = hard ? (NEAR[it.c] ?? []).filter((c) => def.colours!.includes(c)) : [];
         // every colour change must show in every look (Watercolour's white and cream are nearly the same paper)
-        const beneath = under(a.items, i, boxOf(it));
+        const beneath = under(a.items, i, boxOf(it), sl.avoid);
         const pool = (near.length ? near : def.colours.filter((c) => c !== it.c && apart(it.c, c) >= 55)).filter(
           (c) => !beneath.some((u) => apart(u, c) < 55),
         );

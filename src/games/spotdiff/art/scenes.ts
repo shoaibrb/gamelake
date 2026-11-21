@@ -5,6 +5,7 @@
  */
 import type { Role, SceneDef, Shape } from "./types";
 import { MORE_SCENES } from "./scenes2";
+import { SCENES3 } from "./scenes3";
 
 const wallOf = (v: number, list: Role[]): Role => list[v % list.length];
 
@@ -116,6 +117,6 @@ const BASE_SCENES: SceneDef[] = [
   },
 ];
 
-export const SCENES: SceneDef[] = [...BASE_SCENES, ...MORE_SCENES];
+export const SCENES: SceneDef[] = [...BASE_SCENES, ...MORE_SCENES, ...SCENES3];
 
 export const sceneById = (id: string) => SCENES.find((s) => s.id === id) ?? SCENES[0];

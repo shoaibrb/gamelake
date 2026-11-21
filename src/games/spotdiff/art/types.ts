@@ -81,6 +81,8 @@ export type Slot = {
   fixed?: boolean;
   /** How far it may move as a difference (px). */
   room?: number;
+  /** Colours of the ground behind it (a grey rock on the grey moon would vanish): the thing never takes them. */
+  avoid?: Role[];
 };
 
 export type SceneDef = {

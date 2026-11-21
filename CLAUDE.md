@@ -65,7 +65,7 @@ split: ㄲ = ㄱㄱ, ㅘ = ㅗㅏ, ㅐ = ㅏㅣ):
   Audit tools: /home/claude/tools/ko/audit.mjs (locale objects), htmlscan.py (built pages), tests/ko/crawl.py (every /ko/ game page).
 - Korean new games (Ahrefs KR, 21 Nov 2026, the 900 rule applied): 사과게임 102K KD 5, 반응속도 테스트 80K KD 6 (+반응속도 9.7K),
   타자연습 164K KD 55 (+타자 연습 12K), 바둑 4.9K KD 65, 윷놀이 3.9K KD 13, 틀린그림찾기 3.0K KD 0, 숨은그림찾기 2.4K KD 0,
-  끝말잇기 1.3K KD 7, 미로찾기 1.3K KD 0, 고스톱 1.2K KD 49, 장기 1.0K KD 40, 공기놀이 900. Dropped (<900): 초성퀴즈 600, 숫자야구 350,
+  끝말잇기 1.3K KD 7, 미로찾기 1.3K KD 0, 고스톱 1.2K KD 49, 장기 1.0K KD 40; 공기놀이 900 scrapped (Shoaib, 21 Nov 2026). Dropped (<900): 초성퀴즈 600, 숫자야구 350,
   맞고 200, 피아노 타일 100, 단어 게임 100.
 - Other markets for the next Korean games (Ahrefs, Iftikhar profile, 21 Nov 2026): maze = TR labirent 26K KD 0, FR labyrinthe 22K, BR
   labirinto 14K KD 1, PL labirynt 13K, DE labyrinth 11K (+ labyrinth spiel 1.2K), IT labirinto 6.7K, JP 迷路 6.4K, MX laberintos 4.4K
@@ -90,15 +90,17 @@ The Cozy bar now sits above the board (`z-index: 5`), so Hops' bubble is never h
 `src/games/spotdiff/` (id `spotdiff`; slugs on each market's term, Ahrefs in games.ts and the project doc gamelake-spot-difference-hidden-objects:
 en spot-the-difference, pt jogo-dos-7-erros, de suchbilder, ja machigai-sagashi …). Shoaib approved the looks canvas
 (https://claude.ai/artifact/AMcz6oJSxbJ1nHRSt3v7vZ) and the picture preview (https://claude.ai/artifact/N5AzcvmFgFpJhBQSBAdSkA).
-- Pictures are DESCRIBED, not drawn: `art/props.ts` + `art/props2.ts` (~90 props: shapes with colour roles, `ops` they can change by),
-  `art/scenes.ts` + `art/scenes2.ts` (12 scenes of 400 × 280 with slots), `art/build.ts` (`buildLevel(scene, seed, d)`: picture A from
+- Pictures are DESCRIBED, not drawn: `art/props.ts` + `art/props2.ts` + `art/props3.ts` (~150 props: shapes with colour roles, `ops`
+  they can change by), `art/scenes.ts` + `art/scenes2.ts` + `art/scenes3.ts` (30 scenes of 400 × 280 with slots; a slot's `avoid`
+  lists the ground's colours, so a grey rock never stands on the grey moon), `art/build.ts` (`buildLevel(scene, seed, d)`: picture A from
   the slots, then 5/7/9 differences of presence/colour/variant/count/flip/size/move, one per slot, boxes apart, big enough for the
   difficulty, inside the frame; `hit` with `TAP_PAD`), `art/render.ts` (the same layout in three looks as an `El` tree: `ink` Funny
   Pages, `wash` Watercolour Atelier, `clay` Clay Diorama; `toSvg` for tools). Content rules hold in the props (no pigs, flags, text,
   brands, alcohol). Check new props/scenes with `/home/claude/tools/spot/lint.ts` (every scene reaches its count, nothing out of
   frame), `same.ts` (A and B really differ at every difference) and `pixgen.ts` + `pixcheck.py` (renders A and B in all three looks
   and counts changed pixels inside each difference's box: anything near 0 is a difference nobody can see), and look at `preview.ts`
-  (`ONE=1` = one picture per scene and look). Rules learned (21 Nov 2026, Shoaib found a ruler and a paper plane "moved" a few pixels
+  (`ONE=1` = one picture per scene and look), or `sheet.ts` + `sheet.py` (`ONLY=`, `LOOK=`, `SEED=`: A and B of each scene, 4 to a PNG).
+  `bounds.ts` + `bounds.py` check every prop's drawing stays inside its `box` (all variants and counts). Rules learned (21 Nov 2026, Shoaib found a ruler and a paper plane "moved" a few pixels
   that looked identical): a move is at least 40% of the thing's width (a third on Hard) and only where the slot's `room` allows it and
   it lands clear of its neighbours; a shrink is ×0.66 (Hard ×0.74) and never on things under 18 px; every colour change keeps ≥ 55
   RGB apart in every look (`apart`; Watercolour's white and cream are nearly one colour) and a thing never takes the colour of what
@@ -120,7 +122,9 @@ en spot-the-difference, pt jogo-dos-7-erros, de suchbilder, ja machigai-sagashi 
 - Guide diagram kind `spotdiff` (`SpotDiffDiagram.tsx`: a real level, `marks`, `hint`, `look`); en how-to-play-spot-the-difference.
   Cover rendered from the real art: `/home/claude/tools/spot/cover/make.ts`. Tests: `/home/claude/tests/spot/play.py` (desktop Normal +
   phone Easy to the end card with a miss), `looks.py` (wash/clay + Teach me), `net.py` (two browsers on one table to both end cards).
-- Next (project doc): ~30 scenes; hidden objects later for en/de/fr/ko only.
+- Variant page `spotdiff-hard` (Ahrefs 21 Nov 2026: JP 間違い探し 難しい 2.9K KD 0, BR jogo dos 7 erros difícil 1.1K; `<SpotDiff hard>` opens on
+  Hard). No guide articles: no question term reaches 900 in any market (US "can you spot the difference" 200 is the biggest).
+- Next (project doc): hidden objects for en/de/fr/ko only, on the same prop kit.
 
 ## Koi-Koi (花札 こいこい, 21 Nov 2026)
 `src/games/koikoi/` (id `koikoi`, /games/koi-koi/, ja /ja/games/hanafuda/; Ahrefs JP 花札 58K KD 10, こいこい 10K KD 10; look A 「漆と金」 of the

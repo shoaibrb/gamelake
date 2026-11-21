@@ -63,9 +63,14 @@ export function dailyLevel(day: string): Level {
   return buildLevel(sceneAt("spotdiff-daily", i), seedOf(`spotdiff-daily-${day}`), "medium");
 }
 
-/** An online round's level, from the table's seed. */
-export function onlineLevel(seed: number, d: Difficulty = "medium"): Level {
-  return buildLevel(IDS[seed % IDS.length], seed, d);
+/** The scenes the first online tables chose from: a table that doesn't name its scene picked from these. */
+const FIRST = IDS.slice(0, 12);
+/** The scene a new online table plays (the table names it in its view, so pages and table always agree). */
+export const onlineScene = (seed: number) => IDS[seed % IDS.length];
+
+/** An online round's level, from the table's seed and scene. */
+export function onlineLevel(seed: number, scene?: string, d: Difficulty = "medium"): Level {
+  return buildLevel(scene && IDS.includes(scene) ? scene : FIRST[seed % FIRST.length], seed, d);
 }
 
 export function starsFor(d: Difficulty, secs: number): 1 | 2 | 3 {

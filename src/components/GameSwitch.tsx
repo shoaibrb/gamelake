@@ -206,7 +206,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "applegame" ? (
         <AppleGame locale={locale} />
       ) : id === "spotdiff" ? (
-        <SpotDiff locale={locale} />
+        <SpotDiff locale={locale} hard={v === "spotdiff-hard"} />
       ) : id === "reaction" ? (
         <Reaction locale={locale} />
       ) : id === "typing" ? (
