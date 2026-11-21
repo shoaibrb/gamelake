@@ -1373,7 +1373,7 @@ Quits (21 Nov 2026, admin audit: question decks quit ~75%, mostly visitors from 
 alone, before seeing a question): `VelvetTitle` on narrow frames puts a second Start (`quickGo`) right under the tagline (clamped to
 4 lines) and moves the steps after the options (`stepsNarrow`/`stepsWide`); `alone` adds "Partner not with you?" (12 locales in
 Velvet.tsx `T`), which sets `setPlayLink({kind:"invite"})` (playLink.ts) and switches to Online, so the invite step opens at once
-(talk, guess decks and This or That; only where an online mode exists). Talk decks show "We're done for now" (`doneNow`, couples
+(talk, guess decks, This or That and Draw Together; only where an online mode exists). Talk decks show "We're done for now" (`doneNow`, couples
 strings) from the 5th card: the end card with the cards talked through so far. `useCozy` (Cozy, room and Velvet frames) scrolls the
 game's top back into view when a button that swapped the screen leaves it above the window (page view only).
 Counting: a tap on an end card (`[role="dialog"]`) or the peek bar (`data-end-peek`) no longer starts a new round in visit.ts.
@@ -1500,6 +1500,13 @@ file (`src/lib/couplePackNames.ts`, imported only by onlineStrings) because thro
 Escape Room's text in the shared chunk on every page (home scripts 574 → 413 KB gzip). Keep `coupleGames.ts` free of strings imports.
 Links: every site link is `IntentLink` (`src/components/IntentLink.tsx`, imported `as Link`): no prefetch while scrolling (a card
 grid fetched 30–70 pages on a phone), the page is fetched on touch, hover or focus instead. New components import it, not next/link.
+three.js and clipper-lib (21 Nov 2026): their own chunks, `game-drift_escaperoom_minigolf_pool_rooftoprush__three` and
+`game-minigolf_pool__clipper` (next.config.ts `groups.three` / `groups.clipper`): every 3D game used to download all of Mini Golf
+(1.3 MB) because three sat in its chunk. A new three.js game adds its folder to that chunk name. offline-manifest puts a lazy file
+whose owner pages don't name it (Rooftop, Drift) in the shared files.
+Pool's start card shows before the 3D code arrives (Break reads "Racking the balls…" and waits for `ready`; the cloth picked meanwhile
+goes to the scene through `clothRef`), and the room models and hall.hdr load only after the table's files
+(`DefaultLoadingManager.onLoad`, or 6 s): on a 9 Mbps phone the card came at 6 s, now at 2 s.
 Offline downloads: `scripts/offline-manifest.mjs` gives each game the `game-*` files its pages name plus every `game-<owners>__*`
 file whose owners include a folder its pages load. After big changes check the built pages: `grep -o 'chunks/game-[^".]*'
 out/index.html out/games/<slug>/index.html | sort -u` must show no game on home and only that game on its page (scripts named in
@@ -2039,6 +2046,8 @@ frame hung below the chair rail and the render drew the rail across it; `/home/c
 Full screen outside a case (case files, online card, end card): the root carries `data-gl-whole` and the stage's height (`useFullHeight`)
 and scrolls itself, and the frame's own row is hidden (`.look > :first-child`, like Hangman): the shell used to shrink the files to fit,
 narrow and off-centre, with the frame's row and a second exit button over the game's bar. Page guide FAQ "Can I play … alone?" (12 locales).
+Phones (≤620 px, 21 Nov 2026: 21 of 23 phone visits quit) show Play online and Play solo side by side right under the case name
+(`.plays`, CSS `order` on `.folderBody`); the story and steps follow.
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.

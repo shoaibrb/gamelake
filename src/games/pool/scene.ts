@@ -275,6 +275,7 @@ export class PoolScene {
   private ray = new THREE.Raycaster();
   private clothPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -R);
   private disposed = false;
+  private unhook = () => {};
   phone: boolean;
   private orbit = 0;
 
@@ -293,21 +294,37 @@ export class PoolScene {
     this.scene.background = this.bg;
     this.scene.fog = this.fog;
 
-    new RGBELoader().load(`${A}hall.hdr`, (t) => {
-      if (this.disposed) return;
-      t.mapping = THREE.EquirectangularReflectionMapping;
-      const pm = new THREE.PMREMGenerator(r);
-      this.scene.environment = pm.fromEquirectangular(t).texture;
-      this.scene.environmentIntensity = 0.45;
-      t.dispose();
-      pm.dispose();
-    });
-
     this.lights();
     this.modelTable(opts.cloth ?? "green");
     this.lamp();
-    this.room();
     this.scene.add(this.roomGroup);
+
+    // the room around the table (walls, rugs, furniture: ~5 MB) and the reflections file (1.6 MB) wait until the table's own files
+    // are in, so a phone on mobile data gets a playable table first (21 Nov 2026: every phone visitor in a month left early)
+    let extras = false;
+    const mgr = THREE.DefaultLoadingManager;
+    const prev = mgr.onLoad;
+    const loadExtras = () => {
+      if (extras || this.disposed) return;
+      extras = true;
+      if (mgr.onLoad === loadExtras) mgr.onLoad = prev;
+      this.room();
+      new RGBELoader().load(`${A}hall.hdr`, (t) => {
+        if (this.disposed) return;
+        t.mapping = THREE.EquirectangularReflectionMapping;
+        const pm = new THREE.PMREMGenerator(r);
+        this.scene.environment = pm.fromEquirectangular(t).texture;
+        this.scene.environmentIntensity = 0.45;
+        t.dispose();
+        pm.dispose();
+      });
+    };
+    mgr.onLoad = loadExtras;
+    this.unhook = () => {
+      if (mgr.onLoad === loadExtras) mgr.onLoad = prev;
+    };
+    // cached files may never raise onLoad again: start anyway after a while
+    setTimeout(loadExtras, 6000);
     this.makeCue();
     this.scene.add(this.cue, this.aimGroup);
     const ring = new THREE.RingGeometry(R * 0.92, R, 48);
@@ -1558,6 +1575,7 @@ export class PoolScene {
 
   dispose() {
     this.disposed = true;
+    this.unhook();
     releaseGL(this.renderer);
     this.scene.traverse((o) => {
       const m = o as THREE.Mesh;

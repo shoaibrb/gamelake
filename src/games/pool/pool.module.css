@@ -799,6 +799,10 @@
 .swatch.on {
   box-shadow: 0 0 0 2px #0a111c, 0 0 0 4px #e2b464;
 }
+.play:disabled {
+  filter: saturate(0.4) brightness(0.8);
+  cursor: progress;
+}
 .play {
   display: inline-flex;
   align-items: center;

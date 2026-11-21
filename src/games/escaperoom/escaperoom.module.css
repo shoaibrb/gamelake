@@ -1622,9 +1622,37 @@ button.slot {
   color: var(--paperInk);
   box-shadow: inset 0 0 0 1.5px var(--brass2);
 }
-.folderBody .soloGo + .soft {
-  margin: 6px 0 0;
+.plays {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.folderBody .soloNote {
+  margin: -2px 0 0;
   font-size: 13px;
+}
+@media (max-width: 620px) {
+  .folderBody > * {
+    order: 2;
+  }
+  .folderBody > .stamp,
+  .folderBody > .hard,
+  .folderBody > .h2 {
+    order: 0;
+  }
+  .folderBody > .plays {
+    order: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .plays > button {
+    min-width: 0;
+    margin: 0;
+    padding: 0 10px;
+  }
+  .folderBody > .soloNote {
+    order: 1;
+  }
 }
 .switchRoom {
   flex: 0 1 auto;

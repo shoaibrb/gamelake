@@ -1,5 +1,6 @@
 "use client";
 
+import { setPlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -1170,6 +1171,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
                 locale={locale}
                 title={DRAW_TITLE[locale].name}
                 steps={VSTEPS.drawtogether[locale]}
+                alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined}
                 play={{
                   label: DRAW_TITLE[locale].go,
                   onClick: () => {

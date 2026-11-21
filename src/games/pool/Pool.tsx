@@ -160,6 +160,8 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState<Mode>({ kind: "bot", level: "medium" });
   const [cloth, setCloth] = useState<ClothColor>("green");
+  const clothRef = useRef(cloth);
+  clothRef.current = cloth;
   // the site's sound switch (off until the player turns it on), changed from the sound card in the bar
   const [sound, setSound] = useState(false);
   const syncSound = useCallback((muted: boolean) => setSound(!muted), []);
@@ -550,6 +552,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         return;
       }
       sc.setSkin(readSkin());
+      sc.setCloth(clothRef.current); // picked on the start card while the scene was loading
       sceneRef.current = sc;
       sc.resize();
       fitHud(sc, canvasRef.current);
@@ -1231,7 +1234,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     >
     <div ref={wrapRef} data-own-full={full || undefined} className={`${s.wrap} ${full ? s.full : ""} ${land ? s.land : ""} ${hud.phase === "menu" || hud.phase === "over" ? s.menuOn : ""}`} onContextMenu={(e) => e.preventDefault()}>
       <canvas ref={canvasRef} className={s.canvas} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
-      {!ready && !no3d && <div className={s.loading}>{t.loading}</div>}
+      {!ready && !no3d && hud.phase !== "menu" && <div className={s.loading}>{t.loading}</div>}
       {no3d && <No3d locale={locale} />}
 
       {/* top: the two players either side of the 8 */}
@@ -1332,7 +1335,9 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
         </div>
       )}
 
-      {hud.phase === "menu" && ready && (
+      {/* the start card shows while the 3D code is still on its way (it was the first ~6 s on a slow phone);
+          only Break waits for the table */}
+      {hud.phase === "menu" && !no3d && (
         <div className={s.lobby}>
           <div className={s.lobbyIn}>
             <div className={s.lobbyHead}>
@@ -1382,8 +1387,8 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
                 ))}
               </div>
             </div>
-            <button type="button" className={s.play} onClick={() => (mode.kind === "online" ? goOnline() : newGame(mode))}>
-              {mode.kind === "online" ? t.findGame : t.break}
+            <button type="button" className={s.play} disabled={!ready} onClick={() => (mode.kind === "online" ? goOnline() : newGame(mode))}>
+              {!ready ? t.loading : mode.kind === "online" ? t.findGame : t.break}
             </button>
           </div>
         </div>

@@ -80,10 +80,21 @@ const nextConfig: NextConfig = {
   webpack(config, { isServer }) {
     if (!isServer) {
       const groups = config.optimization.splitChunks.cacheGroups;
-      // Mini Golf's 3D libraries go with Mini Golf (its own download, nothing else loads them)
-      groups.golf3d = {
-        test: /[\\/]node_modules[\\/](three|clipper-lib)[\\/]/,
-        name: "game-minigolf",
+      // three.js is its own file, loaded only by the 3D games (named like a lazy piece, so scripts/offline-manifest.mjs saves it
+      // with each of them). It used to be named "game-minigolf": webpack glued it into Mini Golf's own file, and Pool, Rooftop
+      // Scramble, Drift and Escape Room each downloaded all of Mini Golf (1.3 MB) to get it (21 Nov 2026). Keep the list in step
+      // with the game folders that import "three".
+      groups.three = {
+        test: /[\\/]node_modules[\\/]three[\\/]/,
+        name: "game-drift_escaperoom_minigolf_pool_rooftoprush__three",
+        chunks: "all",
+        enforce: true,
+        priority: 60,
+      };
+      // clipper-lib (Mini Golf's course outlines, Pool's pocket cuts) is its own file too, for the same reason
+      groups.clipper = {
+        test: /[\\/]node_modules[\\/]clipper-lib[\\/]/,
+        name: "game-minigolf_pool__clipper",
         chunks: "all",
         enforce: true,
         priority: 60,

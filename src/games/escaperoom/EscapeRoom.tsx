@@ -935,44 +935,47 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
                   <li key={k}>{t}</li>
                 ))}
               </ol>
-              <button
-                type="button"
-                className={e.go}
-                onClick={() => {
-                  unlock();
-                  vel.sfx.pick();
-                  if (!onlineMode(table, embedded, "online", o.online).length)
-                    return flash(x.needOnline, "no");
-                  table.setProblem(null);
-                  setPicked(cs.id);
-                  setMode("online");
-                  // phones play the room full screen; ask now, while we have the click (the page frame does the rest)
-                  if (window.matchMedia("(pointer: coarse)").matches)
-                    window.dispatchEvent(new Event("gl-want-full"));
-                }}
-              >
-                {x.invite}
-              </button>
-              <button
-                type="button"
-                className={`${e.btn} ${e.btnAlt} ${e.soloGo}`}
-                onClick={() => {
-                  unlock();
-                  vel.sfx.pick();
-                  if (!onlineMode(table, embedded, "online", o.online).length)
-                    return flash(x.needOnline, "no");
-                  table.setProblem(null);
-                  setPicked(cs.id);
-                  setRoom(0);
-                  setMode("solo");
-                  void table.invite(1, { case: cs.id, solo: "1" });
-                  if (window.matchMedia("(pointer: coarse)").matches)
-                    window.dispatchEvent(new Event("gl-want-full"));
-                }}
-              >
-                {x.playSolo}
-              </button>
-              <p className={e.soft}>{x.soloBlurb}</p>
+              {/* both ways in side by side (phones: right under the case's name; most phone visitors left without seeing that one person can play) */}
+              <div className={e.plays}>
+                <button
+                  type="button"
+                  className={e.go}
+                  onClick={() => {
+                    unlock();
+                    vel.sfx.pick();
+                    if (!onlineMode(table, embedded, "online", o.online).length)
+                      return flash(x.needOnline, "no");
+                    table.setProblem(null);
+                    setPicked(cs.id);
+                    setMode("online");
+                    // phones play the room full screen; ask now, while we have the click (the page frame does the rest)
+                    if (window.matchMedia("(pointer: coarse)").matches)
+                      window.dispatchEvent(new Event("gl-want-full"));
+                  }}
+                >
+                  {x.invite}
+                </button>
+                <button
+                  type="button"
+                  className={`${e.btn} ${e.btnAlt} ${e.soloGo}`}
+                  onClick={() => {
+                    unlock();
+                    vel.sfx.pick();
+                    if (!onlineMode(table, embedded, "online", o.online).length)
+                      return flash(x.needOnline, "no");
+                    table.setProblem(null);
+                    setPicked(cs.id);
+                    setRoom(0);
+                    setMode("solo");
+                    void table.invite(1, { case: cs.id, solo: "1" });
+                    if (window.matchMedia("(pointer: coarse)").matches)
+                      window.dispatchEvent(new Event("gl-want-full"));
+                  }}
+                >
+                  {x.playSolo}
+                </button>
+              </div>
+              <p className={`${e.soft} ${e.soloNote}`}>{x.soloBlurb}</p>
             </div>
           </article>
         );

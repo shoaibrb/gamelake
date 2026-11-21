@@ -64,6 +64,9 @@ for (const f of allStatic) {
   if (!owners) continue;
   const ids = owners.flatMap((o) => [...(byFolder[o] ?? [])]);
   if (ids.length) for (const id of ids) gameCode[id].add(f);
+  // an owner whose page doesn't name its own file (Rooftop Scramble, Drift) can't be matched: keep the piece in the shared files
+  // so its offline copy still has it (three.js for those two)
+  if (owners.some((o) => !byFolder[o])) common.add(f);
 }
 const claimed = new Set(Object.values(gameCode).flatMap((s) => [...s]));
 for (const f of allStatic) {
