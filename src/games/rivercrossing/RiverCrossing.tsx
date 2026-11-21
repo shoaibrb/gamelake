@@ -1,18 +1,20 @@
 "use client";
 
-import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { addFontCss } from "../shared/fontLink";
+import { useFull } from "../shared/edgeFrame";
+import { gameName } from "@/lib/games";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
-import sh from "../shared/shell.module.css";
-import { Backdrop, FEET, H, Hull, RcDefs, SIZE, Sprite, W } from "./Art";
+import { FEET, Hull, Scene, Sprite } from "./Art";
+import { boatOf, boxOf, slotOf } from "./geo";
 import {
   LEVELS,
   apply,
@@ -102,27 +104,6 @@ function posOf(spec: Spec, animals: Animal[], side: Bank): Pos {
   return { l, r, side };
 }
 
-/** Sprite size for this many animals. */
-const spriteScale = (total: number) => (total <= 3 ? 1.2 : total <= 5 ? 1 : total <= 8 ? 0.82 : total <= 10 ? 0.7 : 0.62);
-const PASSENGER_SCALE: Record<number, number> = { 1: 0.8, 2: 0.72, 3: 0.62, 4: 0.55 };
-const boatWidth = (cap: number) => 82 + (cap - 1) * 14;
-const DOCK_L = 152;
-const DOCK_R = 326;
-
-/** Where an animal stands on a bank: the left of its box and its feet line, in picture units. */
-function slotOf(total: number, bank: Bank, index: number) {
-  const sc = spriteScale(total);
-  const cell = 66 * sc;
-  const x0 = bank === 0 ? 8 : 338;
-  const cols = Math.max(2, Math.floor(134 / cell));
-  const row = Math.floor(index / cols);
-  const col = index % cols;
-  const stagger = row % 2 ? cell / 2 : 0;
-  const x = x0 + col * cell + stagger * 0.8;
-  const y = 214 + row * 40 * sc;
-  return { x, y, sc };
-}
-
 export function RiverCrossing({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = rcStrings[locale];
@@ -155,6 +136,27 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
   const boatRef = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const full = useFull();
+  const [dims, setDims] = useState({ w: 360, h: 520, vh: 800 });
+  // the picture fills the table: measure it (the page sizes the table from its width, full screen gives it a fixed height)
+  useEffect(() => {
+    addFontCss("/fonts/letterpress.css");
+    addFontCss("/fonts/velvet.css");
+    const el = rootRef.current?.parentElement;
+    if (!el) return;
+    const read = () => setDims({ w: el.clientWidth || 360, h: el.clientHeight, vh: window.innerHeight });
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    window.addEventListener("resize", read);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", read);
+    };
+  }, []);
+  const land = dims.w >= 720 && (!full || dims.w > dims.h * 0.9);
+  const rootH = full ? Math.max(300, dims.h) : land ? Math.round(Math.min(dims.w * (664 / 1280), Math.max(420, dims.vh - 200))) : Math.round(Math.min(dims.w * (600 / 390), Math.max(480, dims.vh - 190)));
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(setTimeout(fn, ms));
@@ -485,7 +487,7 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
             aria-label={`${t.levelN(lv.n)}: ${t.name[lv.id]}. ${open ? t.starsOf(st, 3) : t.locked}`}
           >
             <span className={s.lvlNum} aria-hidden="true">
-              {open ? lv.n : "🔒"}
+              {open ? lv.n : <LockIcon />}
             </span>
             <span className={s.lvlText}>
               <b>{t.name[lv.id]}</b>
@@ -505,41 +507,53 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
   );
 
   // ---- the board ----
-  const bw = boatWidth(cap);
-  const boatX = side === 0 ? DOCK_L : DOCK_R - bw;
-  const ps = PASSENGER_SCALE[cap] ?? 0.55;
-  const facing = side === 0 ? false : true; // going right = as drawn; going left = flipped
-  const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+  const bx = boxOf(land);
+  const scale = Math.min(dims.w / bx.w, rootH / bx.h);
+  const boxW = Math.floor(bx.w * scale);
+  const boxH = Math.floor(bx.h * scale);
+  const boat = boatOf(land, cap, spec.farmer);
+  const pctX = (v: number) => `${(v / bx.w) * 100}%`;
+  const pctY = (v: number) => `${(v / bx.h) * 100}%`;
   const teachGlow = glow && playing;
+  const facing = side === 1; // rowing right (or arrived on the right) = as drawn; the animals on the far bank face back across
+  const boatLeft = boat.x(side);
+  const boatTop = boat.y(side);
+  /** The picture's seats: who sits where along the hull (the farmer, when there is one, takes the first). */
+  const seatX = (i: number) => ((i + 0.5) / boat.seats) * boat.bw;
+  const boatH = 90 * boat.k;
 
-  const board = (
-    <div className={`${s.board} ${shake ? s.shake : ""}`} role="group" aria-label={t.scene}>
-      <RcDefs />
-      <Backdrop warn={warn ? warn.bank : null} key={warn ? warn.n : "calm"} />
-      <div className={s.mark}>
-      </div>
-      <span className={s.holds}>⛵ {t.boatHolds(cap)}</span>
-      <span className={`${s.bankName} ${s.bankL}`} aria-hidden="true">
+  const field = (
+    <div className={`${s.box} ${shake ? s.shake : ""}`} style={{ width: boxW, height: boxH, ["--u" as string]: `${scale}px` }} role="group" aria-label={t.scene}>
+      <Scene land={land} />
+      {warn && (
+        <i
+          key={warn.n}
+          className={s.warn}
+          style={
+            land
+              ? { left: warn.bank === 0 ? "-300%" : pctX(850), width: warn.bank === 0 ? `calc(300% + ${pctX(440)})` : "300%", top: "-100%", height: "300%" }
+              : { top: warn.bank === 1 ? "-300%" : pctY(446), height: warn.bank === 1 ? `calc(300% + ${pctY(244)})` : "300%", left: "-300%", width: "700%" }
+          }
+        />
+      )}
+      <span className={s.tag} style={land ? { left: pctX(30), top: pctY(290) } : { right: "2%", top: pctY(384) }} aria-hidden="true">
         {t.startBank}
       </span>
-      <span className={`${s.bankName} ${s.bankR}`} aria-hidden="true">
+      <span className={s.tag} style={land ? { left: pctX(884), top: pctY(290) } : { right: "3%", top: pctY(258) }} aria-hidden="true">
         {t.safeBank}
       </span>
       {animals
         .filter((a) => a.at !== "b")
         .map((a) => {
           const bank = a.at as Bank;
-          const slot = slotOf(total, bank, a.id);
-          const [w, h] = SIZE[a.kind];
-          const wUnits = w * slot.sc;
-          const hUnits = h * slot.sc;
+          const slot = slotOf(land, total, bank, a.id);
           const clickable = playing && a.at === side;
           return (
             <button
               key={a.id}
               type="button"
               className={`${s.animal} ${clickable ? s.canTap : ""} ${teachGlow ? s.dim : ""} ${eaten?.ids.includes(a.id) ? s.eaten : ""}`}
-              style={{ left: pct(slot.x, W), top: pct(slot.y - hUnits * FEET, H), width: pct(wUnits, W) }}
+              style={{ left: pctX(slot.x), top: pctY(slot.feet - slot.size * FEET), width: pctX(slot.size) }}
               onClick={() => tapAnimal(a)}
               aria-label={t.animal(a.kind, bank === 0 ? t.startBank : t.safeBank)}
               disabled={!playing}
@@ -551,26 +565,45 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
       <div
         ref={boatRef}
         className={`${s.boat} ${sailing ? s.sailing : ""}`}
-        style={{ left: pct(boatX, W), width: pct(bw, W), top: pct(190, H) }}
+        style={{ left: pctX(boatLeft), top: pctY(boatTop), width: pctX(boat.bw), aspectRatio: `${boat.bw} / ${boatH}` }}
       >
-        <Hull bw={bw} />
-        {onBoat.map((a, i) => {
-          const [w] = SIZE[a.kind];
-          const seatC = ((i + 0.5) / cap) * 100;
-          return (
-            <button
-              key={a.id}
-              type="button"
-              className={`${s.passenger} ${teachGlow ? s.lit : ""}`}
-              style={{ left: `${seatC}%`, width: `${((w * ps) / bw) * 100}%` }}
-              onClick={() => tapAnimal(a)}
-              aria-label={`${t.animal(a.kind, t.inBoat)}`}
-              disabled={!playing}
-            >
-              <Sprite kind={a.kind} flip={facing} />
-            </button>
-          );
-        })}
+        <Hull />
+        {spec.farmer && (
+          <span className={s.passenger} style={{ left: `${(seatX(0) / boat.bw) * 100}%`, top: `${((boat.deck - boat.people * FEET) / boatH) * 100}%`, width: `${(boat.people / boat.bw) * 100}%`, pointerEvents: "none" }} aria-hidden="true">
+            <Sprite kind="farmer" flip={facing} shadow={false} />
+          </span>
+        )}
+        {onBoat.map((a, i) => (
+          <button
+            key={a.id}
+            type="button"
+            className={`${s.passenger} ${teachGlow ? s.lit : ""}`}
+            style={{ left: `${(seatX(i + (spec.farmer ? 1 : 0)) / boat.bw) * 100}%`, top: `${((boat.deck - boat.people * FEET) / boatH) * 100}%`, width: `${(boat.people / boat.bw) * 100}%` }}
+            onClick={() => tapAnimal(a)}
+            aria-label={t.animal(a.kind, t.inBoat)}
+            disabled={!playing}
+          >
+            <Sprite kind={a.kind} flip={facing} shadow={false} />
+          </button>
+        ))}
+      </div>
+      <aside className={s.note} style={land ? { left: pctX(34), top: pctY(24), width: pctX(262), ["--nt" as string]: 22 } : { left: pctX(8), top: pctY(6), width: pctX(136), ["--nt" as string]: 14 }}>
+        <i className={s.pin} aria-hidden="true" />
+        <b className={s.noteTitle}>{t.rules}</b>
+        <p>{spec.farmer ? t.ruleCorn : t.ruleFox}</p>
+        <small>{t.boatHolds(cap)}</small>
+      </aside>
+      <div className={s.row} style={land ? { left: pctX(392), top: pctY(588), width: pctX(496), height: pctY(64), ["--rw" as string]: 112, ["--cf" as string]: 22 } : { left: pctX(14), top: pctY(542), width: pctX(362), height: pctY(52), ["--rw" as string]: 56, ["--cf" as string]: 19 }}>
+        <button aria-label={t.undo} title={t.undo} type="button" className={s.round} onClick={undo} disabled={!(playing || !!eaten) || !history.length} data-act="undo">
+          <UndoSvg />
+        </button>
+        <button type="button" className={`${s.cross} ${teachGlow ? s.crossGlow : ""}`} onClick={cross} disabled={!playing} data-act="cross">
+          {t.cross}
+          <ArrowSvg back={side === 1} />
+        </button>
+        <button aria-label={t.restart} title={t.restart} type="button" className={s.round} onClick={restart} disabled={sailing || (status === "won" && mode === "daily")} data-act="restart">
+          <ResetSvg />
+        </button>
       </div>
       <div className="sr-only" role="status">
         {quip}
@@ -581,6 +614,7 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "rivercrossing", title: gameName("rivercrossing", locale), board: true }}
       scene="rivercrossing"
       modes={modes}
       mode={mode}
@@ -591,18 +625,13 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
       stats={
         <>
           <Stat label={t.moves}>
-            <span aria-hidden="true">⛵</span>
             <b>{steps}</b>
           </Stat>
           <Stat label={t.par}>
-            <span className={s.parTag} aria-hidden="true">
-              {t.par}
-            </span>
             <b>{best}</b>
           </Stat>
           <Stat label={mode === "daily" ? c.daily : t.levelN(levelN)}>
-            <span aria-hidden="true">{mode === "daily" ? "📅" : "🏞️"}</span>
-            <b>{mode === "daily" ? `#${dailyNumber()}` : levelN}</b>
+            <b>{mode === "daily" ? `#${dailyNumber()}` : `${levelN}/${LEVELS.length}`}</b>
           </Stat>
         </>
       }
@@ -617,45 +646,87 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
       lesson={lesson}
       teach={{ onClick: teach, disabled: !playing || picking }}
       below={
-        <div className={s.below}>
-          <div className={sh.controls}>
-            <button aria-label={t.undo} data-tip={t.undo} type="button" className={`${sh.btn} ${s.ctl}`} onClick={undo} disabled={!(playing || !!eaten) || !history.length} data-act="undo">
-              <UndoIcon />
-            </button>
-            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={restart} disabled={sailing || (status === "won" && mode === "daily")} data-act="restart">
-              ↺ {t.restart}
-            </button>
-            {mode === "levels" && (
-              <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => setPicking((p) => !p)} data-act="levels">
-                ☰ {t.levelsBtn}
+        <div className={s.below} role="group" aria-label={t.levelList}>
+          {LEVELS.map((lv) => {
+            const open = lv.n <= unlockedUpTo;
+            const st = progressMap[lv.n]?.stars ?? 0;
+            return (
+              <button
+                key={lv.n}
+                type="button"
+                className={`${s.token} ${lv.n === levelN && mode === "levels" ? s.tokenHere : ""}`}
+                disabled={!open || sailing}
+                onClick={() => startLevel(lv.n)}
+                aria-label={`${t.levelN(lv.n)}. ${open ? t.starsOf(st, 3) : t.locked}`}
+                aria-current={lv.n === levelN && mode === "levels" ? "true" : undefined}
+              >
+                {open ? lv.n : <LockIcon />}
+                {open && st > 0 && <small aria-hidden="true">{"★".repeat(st)}</small>}
               </button>
-            )}
-          </div>
+            );
+          })}
+          <button type="button" className={`${s.token} ${s.tokenList}`} onClick={() => setPicking((p) => !p)} aria-label={t.levelsBtn} aria-pressed={picking} data-act="levels">
+            <ListSvg />
+          </button>
         </div>
       }
     >
-      <div className={s.wrap}>
-        {picking ? (
-          picker
-        ) : (
-          <>
-            <div className={s.rules}>
-              <span className={s.rule}>{spec.farmer ? t.ruleCorn : t.ruleFox}</span>
-            </div>
-            {board}
-            <button
-              type="button"
-              className={`${s.cross} ${teachGlow ? s.crossGlow : ""}`}
-              onClick={cross}
-              disabled={!playing}
-              data-act="cross"
-            >
-              {t.cross} {side === 0 ? "➜" : "⬅"}
-            </button>
-          </>
-        )}
+      <div ref={rootRef} className={s.root} style={{ height: rootH }}>
+        <div className={s.field}>
+          {picking ? (
+            <>
+              <div className={s.sceneOnly}>
+                <div className={s.box} style={{ width: boxW, height: boxH }}>
+                  <Scene land={land} />
+                </div>
+              </div>
+              <div className={s.pickWrap}>{picker}</div>
+            </>
+          ) : (
+            <div className={s.centre}>{field}</div>
+          )}
+        </div>
       </div>
       <Particles ref={particles} />
     </GameShell>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <rect x="5" y="11" width="14" height="9" rx="2" />
+      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+function UndoSvg() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M9 14 4 9l5-5" />
+      <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+    </svg>
+  );
+}
+function ResetSvg() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+      <path d="M20 4v5h-5" />
+    </svg>
+  );
+}
+function ListSvg() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true" focusable="false">
+      <path d="M5 7h14M5 12h14M5 17h14" />
+    </svg>
+  );
+}
+function ArrowSvg({ back }: { back: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{ transform: back ? "scaleX(-1)" : undefined }}>
+      <path d="M4 12h15M13 6l6 6-6 6" />
+    </svg>
   );
 }

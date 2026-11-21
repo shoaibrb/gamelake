@@ -25,6 +25,8 @@ export type RcStrings = {
   levelList: string;
   ruleFox: string;
   ruleCorn: string;
+  /** Title of the pinned note. */
+  rules: string;
   /** Hops at the start of a level. */
   intro: string;
   boatFull: (n: number) => string;
@@ -78,6 +80,7 @@ const en: RcStrings = {
   levelList: "All levels",
   ruleFox: "Never leave a bank with more foxes than chickens, or the chickens are gone.",
   ruleCorn: "The farmer rows. Never leave the fox with the chicken, or the chicken with the corn.",
+  rules: "The rules",
   intro: "Tap animals to load the boat, then cross the river.",
   boatFull: (n) => `The boat only holds ${n}.`,
   boatEmpty: "Someone has to row. Put an animal in the boat first.",
@@ -131,6 +134,7 @@ const es: RcStrings = {
   levelList: "Todos los niveles",
   ruleFox: "Nunca dejes en una orilla más zorros que gallinas, o se comen a las gallinas.",
   ruleCorn: "El granjero rema. Nunca dejes al zorro con la gallina, ni a la gallina con el maíz.",
+  rules: "Las reglas",
   intro: "Toca los animales para subirlos a la barca y cruza el río.",
   boatFull: (n) => `La barca solo lleva ${n}.`,
   boatEmpty: "Alguien tiene que remar. Sube primero un animal a la barca.",
@@ -184,6 +188,7 @@ const pt: RcStrings = {
   levelList: "Todas as fases",
   ruleFox: "Nunca deixe numa margem mais raposas que galinhas, ou as galinhas são comidas.",
   ruleCorn: "O fazendeiro rema. Nunca deixe a raposa com a galinha, nem a galinha com o milho.",
+  rules: "As regras",
   intro: "Toque nos animais para pô-los no barco e atravesse o rio.",
   boatFull: (n) => `O barco só leva ${n}.`,
   boatEmpty: "Alguém precisa remar. Ponha um animal no barco primeiro.",
@@ -237,6 +242,7 @@ const tr: RcStrings = {
   levelList: "Tüm seviyeler",
   ruleFox: "Tavukların olduğu bir kıyıda tilkiler tavuklardan fazla olmasın, yoksa tavuklar yenir.",
   ruleCorn: "Çiftçi kürek çeker. Tilkiyi tavukla, tavuğu da mısırla yalnız bırakma.",
+  rules: "Kurallar",
   intro: "Hayvanlara dokunup tekneye bindir, sonra nehri geç.",
   boatFull: (n) => `Tekneye en fazla ${n} hayvan binebilir.`,
   boatEmpty: "Birinin kürek çekmesi lazım. Önce tekneye bir hayvan bindir.",
@@ -290,6 +296,7 @@ const fr: RcStrings = {
   levelList: "Tous les niveaux",
   ruleFox: "Ne laissez jamais sur une rive plus de renards que de poules, sinon les poules sont mangées.",
   ruleCorn: "Le fermier rame. Ne laissez jamais le renard avec la poule, ni la poule avec le maïs.",
+  rules: "Les règles",
   intro: "Touchez les animaux pour les mettre dans la barque, puis traversez le fleuve.",
   boatFull: (n) => `La barque ne porte que ${n}.`,
   boatEmpty: "Il faut quelqu'un pour ramer. Mettez d'abord un animal dans la barque.",
@@ -343,6 +350,7 @@ const de: RcStrings = {
   levelList: "Alle Level",
   ruleFox: "Lass an keinem Ufer mehr Füchse als Hühner zurück, sonst werden die Hühner gefressen.",
   ruleCorn: "Der Bauer rudert. Lass nie den Fuchs mit dem Huhn allein, und nie das Huhn mit dem Mais.",
+  rules: "Die Regeln",
   intro: "Tippe Tiere an, um sie ins Boot zu setzen, und überquere dann den Fluss.",
   boatFull: (n) => `Das Boot fasst nur ${n}.`,
   boatEmpty: "Jemand muss rudern. Setz zuerst ein Tier ins Boot.",
@@ -396,6 +404,7 @@ const pl: RcStrings = {
   levelList: "Wszystkie poziomy",
   ruleFox: "Nigdy nie zostawiaj na brzegu więcej lisów niż kur, bo kury znikną.",
   ruleCorn: "Wiosłuje rolnik. Nie zostawiaj lisa z kurą ani kury z kukurydzą.",
+  rules: "Zasady",
   intro: "Stuknij zwierzęta, żeby załadować łódź, i przepłyń rzekę.",
   boatFull: (n) => `Limit łodzi: ${n}.`,
   boatEmpty: "Ktoś musi wiosłować. Najpierw wsadź zwierzę do łodzi.",
@@ -449,6 +458,7 @@ const it: RcStrings = {
   levelList: "Tutti i livelli",
   ruleFox: "Non lasciare mai su una riva più volpi che galline, o le galline sono perse.",
   ruleCorn: "Il contadino rema. Non lasciare mai la volpe con la gallina, né la gallina con il granoturco.",
+  rules: "Le regole",
   intro: "Tocca gli animali per caricarli sulla barca, poi attraversa il fiume.",
   boatFull: (n) => `La barca ne porta solo ${n}.`,
   boatEmpty: "Qualcuno deve remare. Metti prima un animale sulla barca.",
@@ -502,6 +512,7 @@ const ko: RcStrings = {
   levelList: "모든 레벨",
   ruleFox: "강가에 여우가 닭보다 많으면 안 돼요. 닭이 잡아먹혀요.",
   ruleCorn: "농부가 노를 저어요. 여우와 닭, 닭과 옥수수를 함께 두면 안 돼요.",
+  rules: "규칙",
   intro: "동물을 눌러 배에 태우고 강을 건너세요.",
   boatFull: (n) => `배에는 ${n}명까지만 탈 수 있어요.`,
   boatEmpty: "누군가는 노를 저어야 해요. 먼저 동물을 배에 태우세요.",
@@ -555,6 +566,7 @@ const ja: RcStrings = {
   levelList: "レベル一覧",
   ruleFox: "どちらかの岸でキツネがニワトリより多くなると、ニワトリが食べられてしまいます。",
   ruleCorn: "農夫がボートを漕ぎます。キツネとニワトリ、ニワトリとトウモロコシだけを岸に残してはいけません。",
+  rules: "ルール",
   intro: "動物をタップしてボートに乗せ、川を渡りましょう。",
   boatFull: (n) => `ボートの定員は${n}です。`,
   boatEmpty: "ボートを漕ぐ動物が必要です。先に乗せてください。",
@@ -608,6 +620,7 @@ const nl: RcStrings = {
   levelList: "Alle levels",
   ruleFox: "Laat nooit een oever achter met meer vossen dan kippen, anders zijn de kippen weg.",
   ruleCorn: "De boer roeit. Laat de vos nooit alleen met de kip, en de kip nooit alleen met het graan.",
+  rules: "De regels",
   intro: "Tik op dieren om ze in de boot te zetten en steek dan de rivier over.",
   boatFull: (n) => `In de boot is maar plaats voor ${n}.`,
   boatEmpty: "Iemand moet roeien. Zet eerst een dier in de boot.",
@@ -661,6 +674,7 @@ const sv: RcStrings = {
   levelList: "Alla nivåer",
   ruleFox: "Lämna aldrig en strand med fler rävar än hönor, annars är hönorna borta.",
   ruleCorn: "Bonden ror. Lämna aldrig räven med hönan, eller hönan med majsen.",
+  rules: "Reglerna",
   intro: "Tryck på djuren för att lasta båten och ro sedan över floden.",
   boatFull: (n) => `Båten rymmer bara ${n}.`,
   boatEmpty: "Någon måste ro. Lägg först ett djur i båten.",

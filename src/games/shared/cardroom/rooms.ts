@@ -20,7 +20,8 @@ export type RoomId =
   | "blockpuzzle"
   | "whackamole"
   | "dinorun"
-  | "spacerocks";
+  | "spacerocks"
+  | "rivercrossing";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -364,6 +365,12 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   spacerocks: {
     felt: ["#0b1030", "#05060f"],
     theme: { bar: ["#0d0f24", "#090a1a"], line: "#38f2ff", ink: "#e8fbff", muted: "#9fb8dd", card: ["#0d0f24", "#070818"], serif: '"Orbitron", system-ui, sans-serif', font: "/fonts/orbitron.css" },
+    ownMusic: true,
+  },
+  // River Crossing "Storybook": meadow-green bar, gold line, Fraunces; keeps its own gameMusic track (ownMusic)
+  rivercrossing: {
+    felt: ["#5a8a47", "#3c6234"],
+    theme: { bar: ["#3d5a3a", "#324b30"], line: "#e9b04a", ink: "#fbf5e6", muted: "#d7e0bd", card: ["#3f5e3b", "#2f4a2d"], serif: '"Fraunces", Georgia, serif', font: "/fonts/letterpress.css" },
     ownMusic: true,
   },
 };
