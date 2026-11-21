@@ -76,9 +76,9 @@ const article: TranslatedArticle = {
             danger: { seat: 1, p: [3, 4, 5, 6, 7] },
             window: { c: 0, r: 0, w: 9, h: 8 },
           },
-          alt: "L'angolo in alto a sinistra del tabellone. Una pedina lime è sul percorso; le cinque caselle normali davanti a lei sono cerchiate di arancione, e la sesta è una stella. Una pedina rosa è su una casella arancione, 4 caselle avanti alla pedina lime; un'altra pedina rosa è 7 caselle avanti.",
+          alt: "L'angolo in alto a sinistra del tabellone. Una pedina verde è sul percorso; le cinque caselle normali davanti a lei sono cerchiate di arancione, e la sesta è una stella. Una pedina rossa è su una casella arancione, 4 caselle avanti alla pedina verde; un'altra pedina rossa è 7 caselle avanti.",
           caption:
-            "La pedina lime minaccia le caselle arancioni. La pedina rosa a 4 caselle viene mangiata da qualsiasi 4. Quella a 7 caselle richiede un 6 e poi un 1. La stella in mezzo è sicura.",
+            "La pedina verde minaccia le caselle arancioni. La pedina rossa a 4 caselle viene mangiata da qualsiasi 4. Quella a 7 caselle richiede un 6 e poi un 1. La stella in mezzo è sicura.",
         },
         {
           type: "p",
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
             showSafe: true,
             window: { c: 0, r: 5, w: 8, h: 10 },
           },
-          alt: "Il lato sinistro del tabellone con tutte le caselle sicure cerchiate di lime. Una pedina rosa è su una stella; dei puntini lime portano per cinque caselle lungo il percorso fino alla casella di partenza lime, cerchiata.",
+          alt: "Il lato sinistro del tabellone con tutte le caselle sicure cerchiate di lime. Una pedina rossa è su una stella; dei puntini lime portano per cinque caselle lungo il percorso fino alla casella di partenza verde, cerchiata.",
           caption:
-            "Caselle sicure cerchiate di lime. Da questa stella, un 5 porta la pedina rosa dritta alla casella di partenza successiva.",
+            "Caselle sicure cerchiate di lime. Da questa stella, un 5 porta la pedina rossa dritta alla casella di partenza successiva.",
         },
         {
           type: "p",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 5, w: 9, h: 10 },
           },
-          alt: "La parte bassa del tabellone. Una pedina rosa è nel corridoio finale rosa, con dei puntini lime che portano al centro, a tre passi. Un'altra pedina rosa è fuori sul percorso.",
+          alt: "La parte bassa del tabellone. Una pedina rossa è nel corridoio finale rosso, con dei puntini lime che portano al centro, a tre passi. Un'altra pedina rossa è fuori sul percorso.",
           caption:
             "La pedina nel corridoio ha bisogno esattamente di un 3 ed è al sicuro mentre aspetta. La pedina sul percorso può usare tutti gli altri tiri.",
         },
@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "In [Non t'arrabbiare su GameLake](/it/giochi/non-ti-arrabbiare/) sei il rosa, e parti in basso a sinistra. In una partita a due il tuo rivale parte dall'angolo opposto, a mezzo giro (26 caselle) dalla tua casella di partenza. Con tre o quattro giocatori ogni casella di partenza ha qualcuno vicino alle spalle, quindi le regole sul pericolo contano fin dal primo tiro.",
+          text: "In [Non t'arrabbiare su GameLake](/it/giochi/non-ti-arrabbiare/) sei il rosso, e parti in basso a sinistra. In una partita a due il tuo rivale parte dall'angolo opposto, a mezzo giro (26 caselle) dalla tua casella di partenza. Con tre o quattro giocatori ogni casella di partenza ha qualcuno vicino alle spalle, quindi le regole sul pericolo contano fin dal primo tiro.",
         },
         {
           type: "ul",

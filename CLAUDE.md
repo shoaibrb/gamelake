@@ -327,7 +327,9 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   "Your waters" etc. Checkers: red and cream squares, mahogany frame (pieces stay teal/cream: the guides name them). Backgammon:
   mahogany case, green field, cream/red points (checkers stay green/wood: guides and diagrams name them).
 - Covers: one scene each, rendered from the canvas generator (`/home/claude/tools/boards/covers/themes.py`, `LOCAL=1`), not covers.js.
-- Still to do: the Ludo and Sea Battle ARTICLES (3 each × 9 languages) and their diagrams still describe ponds/lakes and a pink token.
+- Ludo and Sea Battle articles (21 Nov 2026): yards/bases, red token (you), green token, sea charts and waters in every language
+  (`/home/claude/tools/boards/arts.py` + per-language maps); the Sea Battle diagrams are the parchment chart (`SEA` in Diagram.tsx).
+  The guest names (`GUEST_WORDS` in functions/api, e.g. Lily557) still lean on the old pond words.
 - `Particles` maps a stage point onto its canvas by both rects (the room frame puts the canvas under its bar): ripples land on the piece.
 - Full screen (21 Nov 2026, Shoaib: boards sat small with "so much space"): RoomFrame measures its table (ResizeObserver) and sets
   `--room-w`/`--room-h` on `[data-room-table]`; each board game's CSS has a `:global(html.gl-full) [data-room-table] …` rule sizing the

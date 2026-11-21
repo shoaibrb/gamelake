@@ -76,9 +76,9 @@ const article: TranslatedArticle = {
             danger: { seat: 1, p: [3, 4, 5, 6, 7] },
             window: { c: 0, r: 0, w: 9, h: 8 },
           },
-          alt: "O canto superior esquerdo do tabuleiro de Ludo. Uma peça verde-limão está na pista; as cinco casas comuns à frente dela estão marcadas em laranja, e a sexta é uma estrela. Uma peça rosa está numa casa laranja quatro casas à frente da peça verde-limão, e outra peça rosa está sete casas à frente.",
+          alt: "O canto superior esquerdo do tabuleiro de Ludo. Uma peça verde está na pista; as cinco casas comuns à frente dela estão marcadas em laranja, e a sexta é uma estrela. Uma peça vermelha está numa casa laranja quatro casas à frente da peça verde, e outra peça vermelha está sete casas à frente.",
           caption:
-            "A peça verde-limão ameaça as casas laranja. A peça rosa 4 casas à frente é pega por qualquer 4. A peça rosa 7 casas à frente precisa de um 6 e depois de um 1. A estrela no meio é segura.",
+            "A peça verde ameaça as casas laranja. A peça vermelha 4 casas à frente é pega por qualquer 4. A peça vermelha 7 casas à frente precisa de um 6 e depois de um 1. A estrela no meio é segura.",
         },
         {
           type: "p",
@@ -86,7 +86,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "As peças rivais que ainda estão na lagoa também contam. A casa de saída é segura para elas, então o perigo são as seis casas **depois** dela: um rival que tira 6 sai, joga de novo e pode cair bem em cima de você.",
+          text: "As peças rivais que ainda estão na base também contam. A casa de saída é segura para elas, então o perigo são as seis casas **depois** dela: um rival que tira 6 sai, joga de novo e pode cair bem em cima de você.",
         },
       ],
     },
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
             showSafe: true,
             window: { c: 0, r: 5, w: 8, h: 10 },
           },
-          alt: "O lado esquerdo do tabuleiro de Ludo com todas as casas seguras marcadas em verde-limão. Uma peça rosa está numa estrela; pontos verde-limão levam cinco casas pela pista até a casa de saída verde-limão, que está marcada.",
+          alt: "O lado esquerdo do tabuleiro de Ludo com todas as casas seguras marcadas em verde-limão. Uma peça vermelha está numa estrela; pontos verde-limão levam cinco casas pela pista até a casa de saída verde, que está marcada.",
           caption:
-            "Casas seguras marcadas em verde-limão. Desta estrela, um 5 leva a peça rosa direto para a próxima casa de saída.",
+            "Casas seguras marcadas em verde-limão. Desta estrela, um 5 leva a peça vermelha direto para a próxima casa de saída.",
         },
         {
           type: "p",
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Uma captura manda a peça de volta para a lagoa, então o dono dela perde todas as casas que ela andou mais a espera por outro 6. Capturar uma peça que acabou de sair quase não custa nada a ele. Capturar uma que já andou 40 casas custa quase uma volta. Quando puder escolher, **pegue a que andou mais**.",
+          text: "Uma captura manda a peça de volta para a base, então o dono dela perde todas as casas que ela andou mais a espera por outro 6. Capturar uma peça que acabou de sair quase não custa nada a ele. Capturar uma que já andou 40 casas custa quase uma volta. Quando puder escolher, **pegue a que andou mais**.",
         },
         {
           type: "p",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 5, w: 9, h: 10 },
           },
-          alt: "A parte de baixo do tabuleiro de Ludo. Uma peça rosa está na reta final rosa, com pontos verde-limão levando ao centro, a três passos. Outra peça rosa está na pista.",
+          alt: "A parte de baixo do tabuleiro de Ludo. Uma peça vermelha está na reta final vermelha, com pontos verde-limão levando ao centro, a três passos. Outra peça vermelha está na pista.",
           caption:
             "A peça da reta final precisa exatamente de 3 e está segura enquanto espera. A peça da pista pode usar todos os outros números.",
         },
@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No [Ludo do GameLake](/pt/jogos/ludo/) você é o rosa e começa embaixo à esquerda. Numa partida de dois jogadores, o seu rival começa no canto oposto, a meia volta (26 casas) da sua casa de saída. Com três ou quatro jogadores, toda casa de saída tem alguém logo atrás, então as regras de perigo acima valem desde a primeira jogada.",
+          text: "No [Ludo do GameLake](/pt/jogos/ludo/) você é o vermelho e começa embaixo à esquerda. Numa partida de dois jogadores, o seu rival começa no canto oposto, a meia volta (26 casas) da sua casa de saída. Com três ou quatro jogadores, toda casa de saída tem alguém logo atrás, então as regras de perigo acima valem desde a primeira jogada.",
         },
         {
           type: "ul",

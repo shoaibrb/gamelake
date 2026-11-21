@@ -76,9 +76,9 @@ const article: TranslatedArticle = {
             danger: { seat: 1, p: [3, 4, 5, 6, 7] },
             window: { c: 0, r: 0, w: 9, h: 8 },
           },
-          alt: "La parte de arriba a la izquierda del tablero de Ludo. Una ficha verde está en el recorrido; las cinco casillas normales que tiene delante están rodeadas en naranja, y la sexta es una estrella. Una ficha rosa está en una casilla naranja cuatro por delante de la verde, y otra ficha rosa está siete casillas por delante.",
+          alt: "La parte de arriba a la izquierda del tablero de Ludo. Una ficha verde está en el recorrido; las cinco casillas normales que tiene delante están rodeadas en naranja, y la sexta es una estrella. Una ficha roja está en una casilla naranja cuatro por delante de la verde, y otra ficha roja está siete casillas por delante.",
           caption:
-            "La ficha verde amenaza las casillas naranjas. A la ficha rosa que está 4 por delante la come cualquier 4. A la que está 7 por delante le hace falta un 6 y luego un 1. La estrella de en medio es segura.",
+            "La ficha verde amenaza las casillas naranjas. A la ficha roja que está 4 por delante la come cualquier 4. A la que está 7 por delante le hace falta un 6 y luego un 1. La estrella de en medio es segura.",
         },
         {
           type: "p",
@@ -86,7 +86,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Las fichas rivales que siguen en su charca también cuentan. Su casilla de salida es segura para ellas, así que el peligro son las seis casillas **siguientes**: un rival que saca un 6 sale, vuelve a tirar y puede caer justo encima de ti.",
+          text: "Las fichas rivales que siguen en su base también cuentan. Su casilla de salida es segura para ellas, así que el peligro son las seis casillas **siguientes**: un rival que saca un 6 sale, vuelve a tirar y puede caer justo encima de ti.",
         },
       ],
     },
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
             showSafe: true,
             window: { c: 0, r: 5, w: 8, h: 10 },
           },
-          alt: "El lado izquierdo del tablero de Ludo con todas las casillas seguras rodeadas en verde. Una ficha rosa está en una estrella; unos puntos verdes la llevan cinco casillas por el recorrido hasta la casilla de salida verde, que está rodeada.",
+          alt: "El lado izquierdo del tablero de Ludo con todas las casillas seguras rodeadas en verde. Una ficha roja está en una estrella; unos puntos verdes la llevan cinco casillas por el recorrido hasta la casilla de salida verde, que está rodeada.",
           caption:
-            "Casillas seguras rodeadas en verde. Desde esta estrella, un 5 lleva la ficha rosa directamente a la siguiente casilla de salida.",
+            "Casillas seguras rodeadas en verde. Desde esta estrella, un 5 lleva la ficha roja directamente a la siguiente casilla de salida.",
         },
         {
           type: "p",
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Una captura manda la ficha de vuelta a su charca, así que su dueño pierde todas las casillas que había recorrido más la espera hasta otro 6. Comer una ficha que acaba de salir no le cuesta casi nada. Comer una que lleva 40 casillas le cuesta casi una vuelta entera. Cuando puedas elegir, **come la que más haya avanzado**.",
+          text: "Una captura manda la ficha de vuelta a su base, así que su dueño pierde todas las casillas que había recorrido más la espera hasta otro 6. Comer una ficha que acaba de salir no le cuesta casi nada. Comer una que lleva 40 casillas le cuesta casi una vuelta entera. Cuando puedas elegir, **come la que más haya avanzado**.",
         },
         {
           type: "p",
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 5, w: 9, h: 10 },
           },
-          alt: "La parte de abajo del tablero de Ludo. Una ficha rosa está en el pasillo final rosa, con puntos verdes que llevan al centro, a tres pasos. Otra ficha rosa está fuera, en el recorrido.",
+          alt: "La parte de abajo del tablero de Ludo. Una ficha roja está en el pasillo final rojo, con puntos verdes que llevan al centro, a tres pasos. Otra ficha roja está fuera, en el recorrido.",
           caption:
             "La ficha del pasillo necesita exactamente un 3 y está a salvo mientras espera. La ficha del recorrido puede usar cualquier otra tirada.",
         },
@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En el [Ludo de GameLake](/es/juegos/ludo/) juegas con las rosas y empiezas abajo a la izquierda. En una partida de dos jugadores, tu rival empieza en la esquina opuesta, a media vuelta (26 casillas) de tu salida. Con tres o cuatro jugadores, cada casilla de salida tiene a alguien cerca por detrás, así que las reglas de peligro de arriba importan desde la primera tirada.",
+          text: "En el [Ludo de GameLake](/es/juegos/ludo/) juegas con las rojas y empiezas abajo a la izquierda. En una partida de dos jugadores, tu rival empieza en la esquina opuesta, a media vuelta (26 casillas) de tu salida. Con tres o cuatro jugadores, cada casilla de salida tiene a alguien cerca por detrás, así que las reglas de peligro de arriba importan desde la primera tirada.",
         },
         {
           type: "ul",

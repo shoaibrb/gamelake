@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Amiral Battı, pek çok kişinin Battleship kutu oyunundan da bildiği klasik deniz tahmin oyunudur. GameLake'te sen ve Hops, A'dan J'ye sıralar ve 1'den 10'a sütunlardan oluşan 10×10'luk bir göle beşer tekne saklarsınız:",
+          text: "Amiral Battı, pek çok kişinin Battleship kutu oyunundan da bildiği klasik deniz tahmin oyunudur. GameLake'te sen ve Hops, A'dan J'ye sıralar ve 1'den 10'a sütunlardan oluşan 10×10'luk bir deniz haritasına beşer tekne saklarsınız:",
         },
         {
           type: "table",
@@ -66,14 +66,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Gölü bir satranç tahtası gibi düşün. Yatay ya da dikey duran, iki ya da daha uzun bir tekne her zaman en az bir koyu kareyi **ve** bir açık kareyi kaplar. Yani yalnızca koyu karelere ateş edersen her tekneyi en az bir kez vurmayı garantilersin; **100 yerine** en fazla **50 atışla**.",
+          text: "Deniz haritasını bir satranç tahtası gibi düşün. Yatay ya da dikey duran, iki ya da daha uzun bir tekne her zaman en az bir koyu kareyi **ve** bir açık kareyi kaplar. Yani yalnızca koyu karelere ateş edersen her tekneyi en az bir kez vurmayı garantilersin; **100 yerine** en fazla **50 atışla**.",
         },
         {
           type: "diagram",
           diagram: { kind: "seagrid", rows: CHECKER },
           alt: "Dama tahtası deseninde her ikinci karesi turkuaz boyalı, toplam 50 karelik 10'a 10'luk bir tablo.",
           caption:
-            "50 turkuaz kare: göldeki her tekne bunlardan en az birine değmek zorunda.",
+            "50 turkuaz kare: haritadaki her tekne bunlardan en az birine değmek zorunda.",
         },
         {
           type: "p",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
             heat: true,
             numbers: true,
           },
-          alt: "Boş 10'a 10'luk gölün ısı haritası. Her kare beş teknenin onu kaç şekilde kaplayabileceğini gösteriyor: köşelerde 10, ortadaki dört karede 34'e kadar çıkıyor.",
+          alt: "Boş 10'a 10'luk deniz haritasının ısı haritası. Her kare beş teknenin onu kaç şekilde kaplayabileceğini gösteriyor: köşelerde 10, ortadaki dört karede 34'e kadar çıkıyor.",
           caption:
-            "Boş bir gölde: beş teknenin her kareyi kaç şekilde kaplayabileceği. Koyu turuncu daha olası demek.",
+            "Boş bir haritada: beş teknenin her kareyi kaç şekilde kaplayabileceği. Koyu turuncu daha olası demek.",
         },
         {
           type: "p",

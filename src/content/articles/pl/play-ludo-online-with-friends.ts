@@ -1,17 +1,17 @@
 import type { TranslatedArticle, LudoDiagram } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
-/** Czterech graczy przy jednym stole: każdy zaczyna w swoim stawie. */
+/** Czterech graczy przy jednym stole: każdy zaczyna w swoim domku. */
 export const LUDO_FOUR: LudoDiagram = {
   kind: "ludo",
-  tokens: [...pond(0), ...pond(1), ...pond(2), ...pond(3)],
+  tokens: [...yard(0), ...yard(1), ...yard(2), ...yard(3)],
 };
 
 /** Pola bezpieczne: gwiazdki i pola startowe. */
 export const LUDO_SAFE: LudoDiagram = {
   kind: "ludo",
-  tokens: [{ seat: 0, p: 8 }, { seat: 2, p: 34 }, { seat: 1, p: 4 }, ...pond(3)],
+  tokens: [{ seat: 0, p: 8 }, { seat: 2, p: 34 }, { seat: 1, p: 4 }, ...yard(3)],
   showSafe: true,
 };
 
@@ -44,7 +44,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_FOUR,
-          alt: "Plansza Chińczyka z czterema kolorowymi stawami w rogach, w każdym po cztery pionki: różowy w lewym dolnym rogu, limonkowy w lewym górnym, żółty w prawym górnym i niebieski w prawym dolnym.",
+          alt: "Plansza Chińczyka z czterema kolorowymi domkami w rogach, w każdym po cztery pionki: czerwony w lewym dolnym rogu, zielony w lewym górnym, żółty w prawym górnym i niebieski w prawym dolnym.",
           caption: "Do czterech graczy przy jednym stole online, każdy w swoim kolorze.",
         },
         {
@@ -58,7 +58,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Zasady są klasyczne, takie jak przy planszy: żeby wyjść ze stawu, musisz wyrzucić **szóstkę**, szóstka daje dodatkowy rzut, ale **trzy szóstki z rzędu** kończą kolejkę, wejście na pole rywala odsyła jego pionek do domu, gwiazdki i pola startowe są bezpieczne, a do mety trzeba dojść **dokładną liczbą oczek**. Online kostką rzuca serwer GameLake, więc nikt nie oszuka przy rzucie.",
+          text: "Zasady są klasyczne, takie jak przy planszy: żeby wyjść z domku, musisz wyrzucić **szóstkę**, szóstka daje dodatkowy rzut, ale **trzy szóstki z rzędu** kończą kolejkę, wejście na pole rywala odsyła jego pionek do domu, gwiazdki i pola startowe są bezpieczne, a do mety trzeba dojść **dokładną liczbą oczek**. Online kostką rzuca serwer GameLake, więc nikt nie oszuka przy rzucie.",
         },
         {
           type: "table",
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_SAFE,
-          alt: "Plansza Chińczyka z ośmioma polami obwiedzionymi na limonkowo: czterema kolorowymi polami startowymi i czterema gwiazdkami. Różowy i żółty pionek stoją na jednej gwiazdce.",
+          alt: "Plansza Chińczyka z ośmioma polami obwiedzionymi na limonkowo: czterema kolorowymi polami startowymi i czterema gwiazdkami. Czerwony i żółty pionek stoją na jednej gwiazdce.",
           caption: "Pola bezpieczne (obwiedzione): cztery pola startowe i cztery gwiazdki. Nikt nie może tam zostać zbity.",
         },
       ],

@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_FOUR,
-          alt: "Ein Ludo-Brett mit vier farbigen Teichen in den Ecken, in jedem vier Figuren: Rosa unten links, Limettengrün oben links, Gelb oben rechts und Blau unten rechts.",
+          alt: "Ein Ludo-Brett mit vier farbigen Häusern in den Ecken, in jedem vier Figuren: Rot unten links, Grün oben links, Gelb oben rechts und Blau unten rechts.",
           caption: "Bis zu vier Spieler an einem Online-Tisch, jeder mit seiner Farbe.",
         },
         {
@@ -48,7 +48,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Es gelten die klassischen Regeln: Mit einer **6** kommst du aus dem Teich, eine 6 würfelt noch einmal, aber **drei 6en hintereinander** kosten den Zug, wer auf einem Gegner landet, schickt ihn zurück, Sterne und Startfelder sind sicher, und ins Ziel geht es nur mit der **genauen Zahl**. Online wird auf dem Server von GameLake gewürfelt, beim Würfel kann also niemand schummeln.",
+          text: "Es gelten die klassischen Regeln: Mit einer **6** kommst du aus dem Haus, eine 6 würfelt noch einmal, aber **drei 6en hintereinander** kosten den Zug, wer auf einem Gegner landet, schickt ihn zurück, Sterne und Startfelder sind sicher, und ins Ziel geht es nur mit der **genauen Zahl**. Online wird auf dem Server von GameLake gewürfelt, beim Würfel kann also niemand schummeln.",
         },
         {
           type: "table",
@@ -66,7 +66,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_SAFE,
-          alt: "Das Ludo-Brett mit acht limettengrün markierten Feldern: die vier farbigen Startfelder und die vier Sterne. Eine rosa und eine gelbe Figur teilen sich einen Stern.",
+          alt: "Das Ludo-Brett mit acht limettengrün markierten Feldern: die vier farbigen Startfelder und die vier Sterne. Eine rote und eine gelbe Figur teilen sich einen Stern.",
           caption: "Sichere Felder (markiert): vier Startfelder und vier Sterne. Dort wird niemand geschlagen.",
         },
       ],

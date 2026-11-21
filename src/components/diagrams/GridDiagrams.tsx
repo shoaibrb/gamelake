@@ -6,7 +6,7 @@ import type {
   SnakeDiagram,
   WordSearchDiagram,
 } from "@/content/articles/types";
-import { Arrow, C, Svg } from "./Diagram";
+import { Arrow, C, SEA, Svg } from "./Diagram";
 
 /*
  * Grid diagrams for 2048, Sea Battle, Snake, Word Search and the Crossword,
@@ -209,7 +209,17 @@ export function SeaBattle({ d, alt }: { d: SeaBattleDiagram; alt: string }) {
         width={W - off}
         height={H - off}
         rx={14}
-        fill={C.deep}
+        fill={SEA.night}
+      />
+      <rect
+        x={x0}
+        y={y0}
+        width={cols * S}
+        height={rows * S}
+        rx={4}
+        fill={SEA.paper}
+        stroke={SEA.gold}
+        strokeWidth={3}
       />
       {d.coords &&
         Array.from({ length: cols }, (_, c) => (
@@ -220,7 +230,7 @@ export function SeaBattle({ d, alt }: { d: SeaBattleDiagram; alt: string }) {
             textAnchor="middle"
             fontSize={13}
             fontWeight={700}
-            fill={C.muted}
+            fill={SEA.label}
           >
             {String.fromCharCode(65 + c)}
           </text>
@@ -235,7 +245,7 @@ export function SeaBattle({ d, alt }: { d: SeaBattleDiagram; alt: string }) {
             textAnchor="middle"
             fontSize={13}
             fontWeight={700}
-            fill={C.muted}
+            fill={SEA.label}
           >
             {r + 1}
           </text>
@@ -247,7 +257,7 @@ export function SeaBattle({ d, alt }: { d: SeaBattleDiagram; alt: string }) {
           x2={x0 + cols * S}
           y1={y0 + r * S}
           y2={y0 + r * S}
-          stroke={C.line}
+          stroke={SEA.line}
           strokeWidth={1.5}
         />
       ))}
@@ -258,7 +268,7 @@ export function SeaBattle({ d, alt }: { d: SeaBattleDiagram; alt: string }) {
           y2={y0 + rows * S}
           x1={x0 + c * S}
           x2={x0 + c * S}
-          stroke={C.line}
+          stroke={SEA.line}
           strokeWidth={1.5}
         />
       ))}
@@ -326,16 +336,16 @@ export function SeaBattle({ d, alt }: { d: SeaBattleDiagram; alt: string }) {
                   cy={cy}
                   r={7}
                   fill="none"
-                  stroke={C.cream}
+                  stroke={SEA.white}
                   strokeWidth={2.5}
-                  opacity={0.85}
+                  style={{ filter: "drop-shadow(0 0 1px #3c505a)" }}
                 />
               );
             case "e":
               return (
                 <g
                   key={k}
-                  stroke={C.muted}
+                  stroke={SEA.mark}
                   strokeWidth={2}
                   strokeLinecap="round"
                   opacity={0.6}
@@ -346,18 +356,13 @@ export function SeaBattle({ d, alt }: { d: SeaBattleDiagram; alt: string }) {
               );
             case "t":
               return (
-                <circle
-                  key={k}
-                  cx={cx}
-                  cy={cy}
-                  r={12}
-                  fill="none"
-                  stroke={C.lime}
-                  strokeWidth={3.5}
-                />
+                <g key={k}>
+                  <circle cx={cx} cy={cy} r={12} fill="none" stroke={SEA.night} strokeWidth={6} />
+                  <circle cx={cx} cy={cy} r={12} fill="none" stroke={C.lime} strokeWidth={3.5} />
+                </g>
               );
             case "c":
-              return <circle key={k} cx={cx} cy={cy} r={4} fill={C.ripple} />;
+              return <circle key={k} cx={cx} cy={cy} r={4} fill={SEA.teal} />;
             default:
               return null;
           }

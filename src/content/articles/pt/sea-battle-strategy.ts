@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A Batalha Naval é o clássico jogo naval de adivinhação que todo mundo conhece do papel quadriculado. No GameLake você e o Hops escondem cada um cinco barcos num lago de 10×10, com linhas de A a J e colunas de 1 a 10:",
+          text: "A Batalha Naval é o clássico jogo naval de adivinhação que todo mundo conhece do papel quadriculado. No GameLake você e o Hops escondem cada um cinco barcos numa carta náutica de 10×10, com linhas de A a J e colunas de 1 a 10:",
         },
         {
           type: "table",
@@ -66,14 +66,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Imagine o lago como um tabuleiro de xadrez. Um barco de duas casas ou mais, na horizontal ou na vertical, sempre cobre pelo menos uma casa escura **e** uma clara. Então, se você só atirar nas casas escuras, tem a garantia de acertar todos os barcos pelo menos uma vez, usando no máximo **50 tiros em vez de 100**.",
+          text: "Imagine a carta náutica como um tabuleiro de xadrez. Um barco de duas casas ou mais, na horizontal ou na vertical, sempre cobre pelo menos uma casa escura **e** uma clara. Então, se você só atirar nas casas escuras, tem a garantia de acertar todos os barcos pelo menos uma vez, usando no máximo **50 tiros em vez de 100**.",
         },
         {
           type: "diagram",
           diagram: { kind: "seagrid", rows: CHECKER },
           alt: "Uma grade 10 por 10 com casas alternadas pintadas de turquesa num padrão de tabuleiro de xadrez, 50 casas no total.",
           caption:
-            "As 50 casas turquesa: todo barco do lago precisa encostar em pelo menos uma delas.",
+            "As 50 casas turquesa: todo barco da carta precisa encostar em pelo menos uma delas.",
         },
         {
           type: "p",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
             heat: true,
             numbers: true,
           },
-          alt: "Um mapa de calor do lago 10 por 10 vazio. Cada casa mostra de quantos jeitos os cinco barcos poderiam cobri-la: 10 nos cantos, subindo até 34 nas quatro casas do centro.",
+          alt: "Um mapa de calor da carta náutica 10 por 10 vazia. Cada casa mostra de quantos jeitos os cinco barcos poderiam cobri-la: 10 nos cantos, subindo até 34 nas quatro casas do centro.",
           caption:
-            "Num lago vazio: de quantos jeitos os cinco barcos poderiam passar por cada casa. Laranja mais escuro quer dizer mais provável.",
+            "Numa carta vazia: de quantos jeitos os cinco barcos poderiam passar por cada casa. Laranja mais escuro quer dizer mais provável.",
         },
         {
           type: "p",

@@ -1981,10 +1981,10 @@ function Ludo({ d, alt }: { d: LudoDiagram; alt: string }) {
   const tokens = d.tokens ?? [];
   // tokens sharing a square sit side by side
   const placed = tokens.map((t, i) => {
-    const pondIndex = tokens
+    const yardIndex = tokens
       .slice(0, i)
       .filter((o) => o.seat === t.seat && o.p < 0).length;
-    const [x, y] = xy(t.seat, t.p, t.p < 0 ? pondIndex : 0);
+    const [x, y] = xy(t.seat, t.p, t.p < 0 ? yardIndex : 0);
     const same = tokens.filter(
       (o, j) =>
         j < i &&
@@ -2013,15 +2013,11 @@ function Ludo({ d, alt }: { d: LudoDiagram; alt: string }) {
       </svg>
       {d.showSafe &&
         safe.map(([x, y]) => (
-          <circle
-            key={`s${x},${y}`}
-            cx={x}
-            cy={y}
-            r={0.47}
-            fill="none"
-            stroke={C.lime}
-            strokeWidth={0.1}
-          />
+          // an ink edge under the lime ring keeps it readable on the cream board
+          <g key={`s${x},${y}`}>
+            <circle cx={x} cy={y} r={0.47} fill="none" stroke={C.ink} strokeWidth={0.18} />
+            <circle cx={x} cy={y} r={0.47} fill="none" stroke={C.lime} strokeWidth={0.1} />
+          </g>
         ))}
       {d.danger?.p.map((p) => {
         const [x, y] = xy(d.danger!.seat, p);
@@ -2041,15 +2037,10 @@ function Ludo({ d, alt }: { d: LudoDiagram; alt: string }) {
       })}
       {route.map(([x, y], k) =>
         k === route.length - 1 ? (
-          <circle
-            key={`r${k}`}
-            cx={x}
-            cy={y}
-            r={0.42}
-            fill="none"
-            stroke={C.lime}
-            strokeWidth={0.12}
-          />
+          <g key={`r${k}`}>
+            <circle cx={x} cy={y} r={0.42} fill="none" stroke={C.ink} strokeWidth={0.2} />
+            <circle cx={x} cy={y} r={0.42} fill="none" stroke={C.lime} strokeWidth={0.12} />
+          </g>
         ) : (
           <circle
             key={`r${k}`}
@@ -3219,6 +3210,18 @@ function Mahjong({ d, alt }: { d: MahjongDiagram; alt: string }) {
 
 /* ---------------- Sea Battle ---------------- */
 
+/** Sea Battle's "Night Watch" chart (21 Nov 2026): parchment with a gold rim on the night frame, as in the game. */
+export const SEA = {
+  night: "#22313f",
+  paper: "#ece0c2",
+  gold: "#c9a45a",
+  label: "#e6d6b2",
+  line: "rgba(74,96,100,0.38)",
+  mark: "#3c505a",
+  white: "#fffdf6",
+  teal: "#2f8f8a",
+};
+
 function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
   const R = d.rows.length;
   const K = d.rows[0].length;
@@ -3262,8 +3265,8 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
       viewBox={`0 0 ${w} ${h}`}
       maxWidth={Math.min(440, Math.round(w * 1.2))}
     >
-      <rect width={w} height={h} rx={16} fill={C.water} />
-      <rect x={gx} y={gy} width={K * S} height={R * S} rx={8} fill="#145a70" />
+      <rect width={w} height={h} rx={16} fill={SEA.night} />
+      <rect x={gx} y={gy} width={K * S} height={R * S} rx={6} fill={SEA.paper} stroke={SEA.gold} strokeWidth={3} />
       {Array.from({ length: K }, (_, c) => (
         <text
           key={`c${c}`}
@@ -3272,7 +3275,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
           textAnchor="middle"
           fontSize={10}
           fontWeight={700}
-          fill={C.muted}
+          fill={SEA.label}
         >
           {c + 1}
         </text>
@@ -3285,7 +3288,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
           textAnchor="middle"
           fontSize={10}
           fontWeight={700}
-          fill={C.muted}
+          fill={SEA.label}
         >
           {String.fromCharCode(65 + r)}
         </text>
@@ -3313,15 +3316,15 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
                   y={y}
                   width={S}
                   height={S}
-                  fill={C.ripple}
-                  opacity={0.3}
+                  fill={SEA.teal}
+                  opacity={0.35}
                 />
               )}
               {ch === "-" && (
                 <g
-                  stroke={C.muted}
+                  stroke={SEA.mark}
                   strokeWidth={1.5}
-                  opacity={0.55}
+                  opacity={0.6}
                   strokeLinecap="round"
                 >
                   <line
@@ -3349,7 +3352,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
           y1={gy}
           x2={gx + (c + 1) * S}
           y2={gy + R * S}
-          stroke="rgba(255,255,255,0.1)"
+          stroke={SEA.line}
         />
       ))}
       {Array.from({ length: R - 1 }, (_, r) => (
@@ -3359,7 +3362,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
           y1={gy + (r + 1) * S}
           x2={gx + K * S}
           y2={gy + (r + 1) * S}
-          stroke="rgba(255,255,255,0.1)"
+          stroke={SEA.line}
         />
       ))}
       {d.boats?.map((b, i) => {
@@ -3394,8 +3397,9 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
                 cy={cy}
                 r={S * 0.2}
                 fill="none"
-                stroke="rgba(238,246,238,0.8)"
+                stroke={SEA.white}
                 strokeWidth={2}
+                style={{ filter: "drop-shadow(0 0 1px #3c505a)" }}
               />
             );
           if (ch === "x")
@@ -3408,6 +3412,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
           if (ch === "*")
             return (
               <g key={k}>
+                <circle cx={cx} cy={cy} r={S * 0.36} fill="none" stroke={SEA.night} strokeWidth={5} />
                 <circle
                   cx={cx}
                   cy={cy}
@@ -3428,7 +3433,7 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
                 textAnchor="middle"
                 fontSize={11}
                 fontWeight={700}
-                fill={C.text}
+                fill={SEA.night}
               >
                 {heat[r][c]}
               </text>

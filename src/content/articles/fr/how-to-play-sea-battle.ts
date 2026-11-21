@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En ligne, le jeu tient les comptes pour vous. Sur GameLake, vous jouez contre **Hops la tortue** : votre lac s'affiche avec vos bateaux, celui de Hops est caché, et chaque tir touché ou à l'eau est noté automatiquement.",
+          text: "En ligne, le jeu tient les comptes pour vous. Sur GameLake, vous jouez contre **Hops la tortue** : vos eaux s'affichent avec vos bateaux, celles de Hops sont cachées, et chaque tir touché ou à l'eau est noté automatiquement.",
         },
       ],
     },
@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "À votre tour, **annoncez une case** de la grille adverse (sur GameLake, touchez-la).",
             "L'adversaire répond **à l'eau** s'il n'y a que de l'eau, ou **touché** si une partie de bateau s'y trouve. Notez le résultat : GameLake affiche un bateau touché avec un marqueur orange et un tir à l'eau avec un anneau blanc.",
             "Quand toutes les cases d'un bateau ont été touchées, le défenseur annonce **coulé**. GameLake dévoile alors le bateau coulé sur la grille.",
-            "Sur GameLake, **un tir touché ou coulé fait rejouer**. Après un tir à l'eau, c'est au tour de Hops de tirer sur votre lac.",
+            "Sur GameLake, **un tir touché ou coulé fait rejouer**. Après un tir à l'eau, c'est au tour de Hops de tirer sur vos eaux.",
             "Vous tirez en premier. La partie continue jusqu'à ce qu'une flotte ait disparu.",
           ],
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "Le lac de Hops en cours de partie. Un bateau de 3 cases coulé va de B5 à D5, et les cases autour sont barrées car vides. Deux tirs touchés sont l'un au-dessus de l'autre en I5 et I6, et les cases au-dessus et en dessous, I4 et I7, sont entourées comme prochains tirs. Des anneaux blancs marquent les tirs à l'eau ailleurs.",
+          alt: "Les eaux de Hops en cours de partie. Un bateau de 3 cases coulé va de B5 à D5, et les cases autour sont barrées car vides. Deux tirs touchés sont l'un au-dessus de l'autre en I5 et I6, et les cases au-dessus et en dessous, I4 et I7, sont entourées comme prochains tirs. Des anneaux blancs marquent les tirs à l'eau ailleurs.",
           caption:
             "En cours de partie : un bateau coulé (les cases barrées autour sont forcément de l'eau) et deux touchés dans une colonne. Tirez ensuite en I4 ou en I7.",
         },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
     ],
     [
       "La bataille navale, c'est le même jeu que le jeu en boîte « touché-coulé » ?",
-      "C'est le même grand classique du jeu de devinette naval que beaucoup connaissent en boîte, joué ici sur un lac avec des bateaux en bois. La grille, la flotte et le principe sont les mêmes ; quelques petites règles changent.",
+      "C'est le même grand classique du jeu de devinette naval que beaucoup connaissent en boîte, joué ici sur une carte marine avec des bateaux en bois. La grille, la flotte et le principe sont les mêmes ; quelques petites règles changent.",
     ],
     [
       "Qui commence à la bataille navale ?",

@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: ONLINE_FLEET,
-          alt: "Um lago de 10 por 10 com letras de A a J e números de 1 a 10, com cinco barcos de madeira de 5, 4, 3, 3 e 2 casas. Nenhum barco encosta em outro, nem pelas pontas.",
+          alt: "Uma carta náutica de 10 por 10 com letras de A a J e números de 1 a 10, com cinco barcos de madeira de 5, 4, 3, 3 e 2 casas. Nenhum barco encosta em outro, nem pelas pontas.",
           caption: "Uma frota válida: cinco barcos retos que nunca se encostam. Embaralhe até gostar e toque em Pronto!",
         },
         {
@@ -71,7 +71,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Sem amigo por perto? Escolha **Partida rápida**. O GameLake junta você com a próxima pessoa que estiver procurando uma partida de batalha naval. Se ninguém aparecer em **20 segundos**, o Hops senta no lugar e você joga contra ele, então nunca fica olhando para um lago vazio.",
+          text: "Sem amigo por perto? Escolha **Partida rápida**. O GameLake junta você com a próxima pessoa que estiver procurando uma partida de batalha naval. Se ninguém aparecer em **20 segundos**, o Hops senta no lugar e você joga contra ele, então nunca fica olhando para um mar vazio.",
         },
         {
           type: "p",
@@ -95,7 +95,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: ONLINE_MIDGAME,
-          alt: "O lago do adversário no meio da partida. Um barco de 3 casas afundado de B5 a D5, com as casas em volta riscadas. Dois acertos empilhados em I5 e I6, com I4 e I7 marcadas como próximos tiros.",
+          alt: "As águas do adversário no meio da partida. Um barco de 3 casas afundado de B5 a D5, com as casas em volta riscadas. Dois acertos empilhados em I5 e I6, com I4 e I7 marcadas como próximos tiros.",
           caption: "Um barco afundado (as casas riscadas só podem ser água) e dois acertos numa coluna: atire em I4 ou I7.",
         },
         {

@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
 const article: TranslatedArticle = {
   source: "how-to-play-ludo",
@@ -20,7 +20,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Il tabellone è un percorso a croce di **52 caselle** che gira intorno a quattro basi colorate (su GameLake, quattro stagni). Ogni giocatore ha quattro pedine che aspettano nella propria base. Accanto a ogni base c'è la **casella di partenza** di quel colore, e dal bordo del tabellone una **corsia finale** di cinque caselle del tuo colore porta al triangolo al centro.",
+          text: "Il tabellone è un percorso a croce di **52 caselle** che gira intorno a quattro basi colorate. Ogni giocatore ha quattro pedine che aspettano nella propria base. Accanto a ogni base c'è la **casella di partenza** di quel colore, e dal bordo del tabellone una **corsia finale** di cinque caselle del tuo colore porta al triangolo al centro.",
         },
         {
           type: "p",
@@ -35,15 +35,15 @@ const article: TranslatedArticle = {
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
-              ...pond(1),
-              ...pond(2),
-              ...pond(3),
+              ...yard(1),
+              ...yard(2),
+              ...yard(3),
             ],
             route: { seat: 0, from: 0, to: 55 },
           },
-          alt: "Un tabellone di Non t'arrabbiare con quattro stagni colorati. Una pedina rosa è sulla casella di partenza rosa sotto il centro, e dei puntini verde lime tracciano il suo percorso: in senso orario intorno a tutto il tracciato, poi su per la corsia rosa verso il centro.",
+          alt: "Un tabellone di Non t'arrabbiare con quattro basi colorate. Una pedina rossa è sulla casella di partenza rossa sotto il centro, e dei puntini verde lime tracciano il suo percorso: in senso orario intorno a tutto il tracciato, poi su per la corsia rossa verso il centro.",
           caption:
-            "Il viaggio del rosa: dalla casella di partenza, in senso orario per tutto il giro, poi su per la corsia rosa fino al centro.",
+            "Il viaggio del rosso: dalla casella di partenza, in senso orario per tutto il giro, poi su per la corsia rossa fino al centro.",
         },
       ],
     },
@@ -70,13 +70,13 @@ const article: TranslatedArticle = {
               { seat: 0, p: 8 },
               { seat: 2, p: 34 },
               { seat: 1, p: 4 },
-              ...pond(3),
+              ...yard(3),
             ],
             showSafe: true,
           },
-          alt: "Il tabellone di Non t'arrabbiare con otto caselle cerchiate di verde lime: le quattro caselle di partenza colorate e le quattro stelle. Una pedina rosa e una gialla condividono la stella sul braccio sinistro del tabellone.",
+          alt: "Il tabellone di Non t'arrabbiare con otto caselle cerchiate di verde lime: le quattro caselle di partenza colorate e le quattro stelle. Una pedina rossa e una gialla condividono la stella sul braccio sinistro del tabellone.",
           caption:
-            "Le otto caselle sicure: quattro partenze e quattro stelle. Rosa e giallo possono condividere la stella e lì nessuno dei due può essere catturato.",
+            "Le otto caselle sicure: quattro partenze e quattro stelle. Rosso e giallo possono condividere la stella e lì nessuno dei due può essere catturato.",
         },
       ],
     },
@@ -124,9 +124,9 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 7, to: 8 },
             window: { c: 0, r: 5, w: 9, h: 7 },
           },
-          alt: "Una parte del tabellone di Non t'arrabbiare. Una pedina blu è sul percorso e le cinque caselle normali davanti a lei sono cerchiate di arancione. Una pedina rosa si trova su una di esse, e un cerchio verde lime segna la stella subito più avanti.",
+          alt: "Una parte del tabellone di Non t'arrabbiare. Una pedina blu è sul percorso e le cinque caselle normali davanti a lei sono cerchiate di arancione. Una pedina rossa si trova su una di esse, e un cerchio verde lime segna la stella subito più avanti.",
           caption:
-            "La pedina blu raggiunge le caselle arancioni con un solo tiro, quindi il rosa è in pericolo. Con un 1 il rosa salirebbe sulla stella (cerchio lime), dove il blu non può toccarlo.",
+            "La pedina blu raggiunge le caselle arancioni con un solo tiro, quindi il rosso è in pericolo. Con un 1 il rosso salirebbe sulla stella (cerchio lime), dove il blu non può toccarlo.",
         },
         {
           type: "h3",
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 6, w: 9, h: 9 },
           },
-          alt: "La parte bassa del tabellone di Non t'arrabbiare. Una pedina rosa è a due caselle di distanza dall'inizio della corsia finale rosa, con puntini verde lime e un cerchio che segnano gli ultimi tre passi verso il centro.",
+          alt: "La parte bassa del tabellone di Non t'arrabbiare. Una pedina rossa è a due caselle di distanza dall'inizio della corsia finale rossa, con puntini verde lime e un cerchio che segnano gli ultimi tre passi verso il centro.",
           caption:
             "Questa pedina ha bisogno esattamente di un 3 per arrivare a casa. Qualsiasi altro tiro è meglio usarlo per una pedina ancora sul percorso.",
         },

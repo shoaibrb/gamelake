@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_FOUR,
-          alt: "Köşelerinde dört renkli göl olan bir Kızma Birader tahtası, her gölde dört taş: sol altta pembe, sol üstte açık yeşil, sağ üstte sarı ve sağ altta mavi.",
+          alt: "Köşelerinde dört renkli başlangıç alanı olan bir Kızma Birader tahtası, her alanda dört taş: sol altta kırmızı, sol üstte yeşil, sağ üstte sarı ve sağ altta mavi.",
           caption: "Online bir masada en fazla dört oyuncu, her birine bir renk.",
         },
         {
@@ -44,7 +44,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Kurallar, kutu oyunundan bildiğin klasik kurallar: taşı gölünden çıkarmak için **6** gerekir, 6 atınca tekrar atarsın ama **üst üste üç 6** sırayı kaybettirir, bir rakibin üstüne gelirsen onu evine yollarsın, yıldızlar ve başlangıç kareleri güvenlidir, eve girmek için de **tam sayı** gerekir. Online oyunda zar GameLake'in sunucusunda atılır, yani kimse zara hile karıştıramaz.",
+          text: "Kurallar, kutu oyunundan bildiğin klasik kurallar: taşı başlangıç alanından çıkarmak için **6** gerekir, 6 atınca tekrar atarsın ama **üst üste üç 6** sırayı kaybettirir, bir rakibin üstüne gelirsen onu evine yollarsın, yıldızlar ve başlangıç kareleri güvenlidir, eve girmek için de **tam sayı** gerekir. Online oyunda zar GameLake'in sunucusunda atılır, yani kimse zara hile karıştıramaz.",
         },
         {
           type: "table",
@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_SAFE,
-          alt: "Sekiz karesi açık yeşil halkalı bir Kızma Birader tahtası: dört renkli başlangıç karesi ve dört yıldız. Pembe ve sarı birer taş aynı yıldızı paylaşıyor.",
+          alt: "Sekiz karesi açık yeşil halkalı bir Kızma Birader tahtası: dört renkli başlangıç karesi ve dört yıldız. Kırmızı ve sarı birer taş aynı yıldızı paylaşıyor.",
           caption: "Güvenli kareler (halkalı): dört başlangıç karesi ve dört yıldız. Buradaki taşlar yenmez.",
         },
       ],

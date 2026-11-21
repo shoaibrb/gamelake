@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
 const article: TranslatedArticle = {
   source: "how-to-play-ludo",
@@ -20,7 +20,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Plansza to tor w kształcie krzyża z **52 polami**, który okrąża cztery kolorowe bazy (w GameLake to cztery stawy). Każda osoba ma cztery pionki czekające w bazie. Obok każdej bazy leży **pole startowe** danego koloru, a od brzegu planszy prowadzi pięciopolowy **tor domowy** w twoim kolorze, który kończy się trójkątem na środku.",
+          text: "Plansza to tor w kształcie krzyża z **52 polami**, który okrąża cztery kolorowe bazy. Każda osoba ma cztery pionki czekające w bazie. Obok każdej bazy leży **pole startowe** danego koloru, a od brzegu planszy prowadzi pięciopolowy **tor domowy** w twoim kolorze, który kończy się trójkątem na środku.",
         },
         {
           type: "p",
@@ -35,15 +35,15 @@ const article: TranslatedArticle = {
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
-              ...pond(1),
-              ...pond(2),
-              ...pond(3),
+              ...yard(1),
+              ...yard(2),
+              ...yard(3),
             ],
             route: { seat: 0, from: 0, to: 55 },
           },
-          alt: "Plansza Chińczyka z czterema kolorowymi stawami. Różowy pionek stoi na różowym polu startowym pod środkiem planszy, a limonkowe kropki pokazują jego trasę: w górę i zgodnie z ruchem wskazówek zegara dookoła całego toru, a potem różowym torem domowym do środka.",
+          alt: "Plansza Chińczyka z czterema kolorowymi domkami. Czerwony pionek stoi na czerwonym polu startowym pod środkiem planszy, a limonkowe kropki pokazują jego trasę: w górę i zgodnie z ruchem wskazówek zegara dookoła całego toru, a potem czerwonym torem domowym do środka.",
           caption:
-            "Droga różowego: od pola startowego zgodnie z ruchem wskazówek zegara dookoła planszy, a potem różowym torem do środka.",
+            "Droga czerwonego: od pola startowego zgodnie z ruchem wskazówek zegara dookoła planszy, a potem czerwonym torem do środka.",
         },
       ],
     },
@@ -70,13 +70,13 @@ const article: TranslatedArticle = {
               { seat: 0, p: 8 },
               { seat: 2, p: 34 },
               { seat: 1, p: 4 },
-              ...pond(3),
+              ...yard(3),
             ],
             showSafe: true,
           },
-          alt: "Plansza Chińczyka z ośmioma polami obwiedzionymi na limonkowo: czterema kolorowymi polami startowymi i czterema gwiazdami. Różowy i żółty pionek dzielą gwiazdę na lewym ramieniu planszy.",
+          alt: "Plansza Chińczyka z ośmioma polami obwiedzionymi na limonkowo: czterema kolorowymi polami startowymi i czterema gwiazdami. Czerwony i żółty pionek dzielą gwiazdę na lewym ramieniu planszy.",
           caption:
-            "Osiem bezpiecznych pól: cztery startowe i cztery z gwiazdą. Różowy i żółty mogą dzielić gwiazdę i żaden nie może tam zostać zbity.",
+            "Osiem bezpiecznych pól: cztery startowe i cztery z gwiazdą. Czerwony i żółty mogą dzielić gwiazdę i żaden nie może tam zostać zbity.",
         },
       ],
     },
@@ -124,9 +124,9 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 7, to: 8 },
             window: { c: 0, r: 5, w: 9, h: 7 },
           },
-          alt: "Fragment planszy Chińczyka. Niebieski pionek stoi na torze, a pięć zwykłych pól przed nim jest obwiedzionych na pomarańczowo. Na jednym z nich stoi różowy pionek, a tuż przed nim limonkowa obwódka oznacza gwiazdę.",
+          alt: "Fragment planszy Chińczyka. Niebieski pionek stoi na torze, a pięć zwykłych pól przed nim jest obwiedzionych na pomarańczowo. Na jednym z nich stoi czerwony pionek, a tuż przed nim limonkowa obwódka oznacza gwiazdę.",
           caption:
-            "Niebieski dosięgnie pomarańczowych pól jednym rzutem, więc różowy jest w niebezpieczeństwie. Jedynka przeniosłaby różowego na gwiazdę (limonkowa obwódka), gdzie niebieski go nie ruszy.",
+            "Niebieski dosięgnie pomarańczowych pól jednym rzutem, więc czerwony jest w niebezpieczeństwie. Jedynka przeniosłaby czerwonego na gwiazdę (limonkowa obwódka), gdzie niebieski go nie ruszy.",
         },
         {
           type: "h3",
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 6, w: 9, h: 9 },
           },
-          alt: "Dolna część planszy Chińczyka. Różowy pionek stoi dwa pola w górę różowego toru domowego, a limonkowe kropki i obwódka pokazują ostatnie trzy kroki do środka.",
+          alt: "Dolna część planszy Chińczyka. Czerwony pionek stoi dwa pola w górę czerwonego toru domowego, a limonkowe kropki i obwódka pokazują ostatnie trzy kroki do środka.",
           caption:
             "Ten pionek potrzebuje dokładnie 3, żeby wejść do domku. Każdy inny rzut lepiej wykorzystać na pionek, który wciąż jest na torze.",
         },

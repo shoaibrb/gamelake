@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Giocando online, i conti li fa il gioco per te. Su GameLake giochi contro **Hops la tartaruga**: vedi il tuo lago con le tue navi, il lago di Hops resta nascosto e ogni colpo e ogni acqua vengono segnati in automatico.",
+          text: "Giocando online, i conti li fa il gioco per te. Su GameLake giochi contro **Hops la tartaruga**: vedi il tuo mare con le tue navi, il mare di Hops resta nascosto e ogni colpo e ogni acqua vengono segnati in automatico.",
         },
       ],
     },
@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "Al tuo turno **chiami una casella** sulla griglia dell'avversario (su GameLake la tocchi).",
             "L'avversario risponde **acqua** se la casella è vuota o **colpito** se c'è un pezzo di nave. Segna il risultato: GameLake mostra un colpo con un segno arancione e l'acqua con un anello bianco.",
             "Quando tutte le caselle di una nave sono state colpite, chi difende dice **affondata**. GameLake rivela la nave affondata sulla griglia.",
-            "Su GameLake, un **colpo o un affondamento ti dà un altro tiro**. Dopo un'acqua tocca a Hops sparare sul tuo lago.",
+            "Su GameLake, un **colpo o un affondamento ti dà un altro tiro**. Dopo un'acqua tocca a Hops sparare sul tuo mare.",
             "Spari per primo tu. Si va avanti finché una flotta non è distrutta.",
           ],
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "Il lago di Hops a metà partita. Una nave affondata da 3 caselle è in orizzontale da B5 a D5, e le caselle attorno sono barrate perché vuote. Due colpi sono in colonna su I5 e I6, con le caselle sopra e sotto, I4 e I7, cerchiate come prossimi tiri. Anelli bianchi segnano l'acqua altrove.",
+          alt: "Il mare di Hops a metà partita. Una nave affondata da 3 caselle è in orizzontale da B5 a D5, e le caselle attorno sono barrate perché vuote. Due colpi sono in colonna su I5 e I6, con le caselle sopra e sotto, I4 e I7, cerchiate come prossimi tiri. Anelli bianchi segnano l'acqua altrove.",
           caption:
             "A metà partita: una nave affondata (le caselle barrate attorno sono per forza acqua) e due colpi in colonna. Il prossimo tiro va su I4 o I7.",
         },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Battaglia navale è lo stesso gioco di Battleship?",
-      "È lo stesso classico gioco navale di intuito che molti conoscono con il nome del gioco da tavolo americano, qui giocato su un lago con barche di legno. Griglia, flotta e idea sono le stesse; cambiano solo poche regole.",
+      "È lo stesso classico gioco navale di intuito che molti conoscono con il nome del gioco da tavolo americano, qui giocato su una carta nautica con barche di legno. Griglia, flotta e idea sono le stesse; cambiano solo poche regole.",
     ],
     [
       "Chi comincia a Battaglia navale?",

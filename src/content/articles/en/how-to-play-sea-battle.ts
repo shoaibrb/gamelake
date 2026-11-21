@@ -29,7 +29,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Playing online does the bookkeeping for you. On GameLake you play against **Hops the turtle**: your lake is shown with your boats, Hops' lake is hidden, and every hit and miss is marked automatically.",
+          text: "Playing online does the bookkeeping for you. On GameLake you play against **Hops the turtle**: your waters are shown with your boats, Hops' waters are hidden, and every hit and miss is marked automatically.",
         },
       ],
     },
@@ -93,7 +93,7 @@ const article: Article = {
             "On your turn, **call a square** on your opponent's grid (on GameLake, tap it).",
             "Your opponent answers **miss** if it's water or **hit** if part of a boat is there. Mark the result: GameLake shows a hit as an orange marker and a miss as a white ring.",
             "When every square of a boat has been hit, the defender says **sunk**. GameLake reveals the sunk boat on the grid.",
-            "On GameLake, a **hit or a sink earns another shot**. After a miss, it's Hops' turn to fire at your lake.",
+            "On GameLake, a **hit or a sink earns another shot**. After a miss, it's Hops' turn to fire at your waters.",
             "You fire first. Play continues until one fleet is gone.",
           ],
         },
@@ -116,7 +116,7 @@ const article: Article = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "Hops' lake partway through a game. A sunk 3-square boat lies across B5 to D5, and the squares around it are crossed out as empty. Two hits are stacked at I5 and I6, with the squares above and below them, I4 and I7, ringed as the next shots. White rings mark misses elsewhere.",
+          alt: "Hops' waters partway through a game. A sunk 3-square boat lies across B5 to D5, and the squares around it are crossed out as empty. Two hits are stacked at I5 and I6, with the squares above and below them, I4 and I7, ringed as the next shots. White rings mark misses elsewhere.",
           caption:
             "Mid-game: one boat sunk (the crossed squares around it must be water), and two hits in a column. Fire at I4 or I7 next.",
         },
@@ -238,7 +238,7 @@ const article: Article = {
     ],
     [
       "Is Sea Battle the same as Battleship?",
-      "It's the same classic naval guessing game that many people know by that board game's name, played here on a lake with wooden boats. The grid, fleet and idea are the same; a few small rules differ.",
+      "It's the same classic naval guessing game that many people know by that board game's name, played here on a sea chart with wooden boats. The grid, fleet and idea are the same; a few small rules differ.",
     ],
     [
       "Who goes first in Sea Battle?",

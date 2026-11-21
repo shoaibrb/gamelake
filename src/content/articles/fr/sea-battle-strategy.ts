@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La bataille navale est le grand classique du jeu de devinette naval. Sur GameLake, Hops et vous cachez chacun cinq bateaux sur un lac de 10×10, rangées A à J et colonnes 1 à 10 :",
+          text: "La bataille navale est le grand classique du jeu de devinette naval. Sur GameLake, Hops et vous cachez chacun cinq bateaux sur une carte marine de 10×10, rangées A à J et colonnes 1 à 10 :",
         },
         {
           type: "table",
@@ -66,14 +66,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Imaginez le lac comme un échiquier. Un bateau de deux cases ou plus, posé à l'horizontale ou à la verticale, couvre toujours au moins une case foncée **et** une case claire. Si vous ne tirez que sur les cases foncées, vous êtes donc sûr de toucher chaque bateau au moins une fois, en **50 tirs au plus au lieu de 100**.",
+          text: "Imaginez la carte marine comme un échiquier. Un bateau de deux cases ou plus, posé à l'horizontale ou à la verticale, couvre toujours au moins une case foncée **et** une case claire. Si vous ne tirez que sur les cases foncées, vous êtes donc sûr de toucher chaque bateau au moins une fois, en **50 tirs au plus au lieu de 100**.",
         },
         {
           type: "diagram",
           diagram: { kind: "seagrid", rows: CHECKER },
           alt: "Une grille de 10 sur 10 avec une case sur deux teintée en turquoise, en damier, soit 50 cases.",
           caption:
-            "Les 50 cases turquoise : chaque bateau du lac en touche forcément au moins une.",
+            "Les 50 cases turquoise : chaque bateau de la carte en touche forcément au moins une.",
         },
         {
           type: "p",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
             heat: true,
             numbers: true,
           },
-          alt: "Une carte de chaleur du lac vide de 10 sur 10. Chaque case indique de combien de façons les cinq bateaux pourraient la couvrir : 10 dans les coins, jusqu'à 34 dans les quatre cases centrales.",
+          alt: "Une carte de chaleur de la carte marine vide de 10 sur 10. Chaque case indique de combien de façons les cinq bateaux pourraient la couvrir : 10 dans les coins, jusqu'à 34 dans les quatre cases centrales.",
           caption:
-            "Sur un lac vide : de combien de façons les cinq bateaux pourraient couvrir chaque case. Plus l'orange est foncé, plus c'est probable.",
+            "Sur une carte vide : de combien de façons les cinq bateaux pourraient couvrir chaque case. Plus l'orange est foncé, plus c'est probable.",
         },
         {
           type: "p",

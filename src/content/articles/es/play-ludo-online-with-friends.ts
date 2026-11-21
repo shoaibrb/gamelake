@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_FOUR,
-          alt: "Un tablero de Ludo con cuatro charcas de colores en las esquinas, cada una con cuatro fichas: rosa abajo a la izquierda, verde lima arriba a la izquierda, amarilla arriba a la derecha y azul abajo a la derecha.",
+          alt: "Un tablero de Ludo con cuatro bases de colores en las esquinas, cada una con cuatro fichas: roja abajo a la izquierda, verde arriba a la izquierda, amarilla arriba a la derecha y azul abajo a la derecha.",
           caption: "Hasta cuatro jugadores en una misma mesa online, cada uno con su color.",
         },
         {
@@ -44,7 +44,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Se juega con las reglas clásicas del Ludo, primo cercano del parchís: necesitas un **6** para sacar una ficha de tu charca; con un 6 vuelves a tirar, pero **tres 6 seguidos** te hacen perder el turno; si caes sobre un rival, lo devuelves a su charca; las estrellas y las salidas son seguras, y hace falta el **número exacto** para llegar a casa. En las partidas online el dado se tira en el servidor de GameLake, así que nadie puede hacer trampas con la tirada.",
+          text: "Se juega con las reglas clásicas del Ludo, primo cercano del parchís: necesitas un **6** para sacar una ficha de tu base; con un 6 vuelves a tirar, pero **tres 6 seguidos** te hacen perder el turno; si caes sobre un rival, lo devuelves a su base; las estrellas y las salidas son seguras, y hace falta el **número exacto** para llegar a casa. En las partidas online el dado se tira en el servidor de GameLake, así que nadie puede hacer trampas con la tirada.",
         },
         {
           type: "table",
@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_SAFE,
-          alt: "El tablero de Ludo con ocho casillas rodeadas por un aro verde lima: las cuatro salidas de colores y las cuatro estrellas. Una ficha rosa y una amarilla comparten una estrella.",
+          alt: "El tablero de Ludo con ocho casillas rodeadas por un aro verde lima: las cuatro salidas de colores y las cuatro estrellas. Una ficha roja y una amarilla comparten una estrella.",
           caption: "Casillas seguras (con aro): las cuatro salidas y las cuatro estrellas. Ahí no te pueden comer.",
         },
       ],
@@ -84,8 +84,8 @@ const article: TranslatedArticle = {
           items: [
             "**Saca fichas pronto.** Cuantas más fichas tengas en el recorrido, más opciones tendrás con cada tirada.",
             "**No te pares entre una y seis casillas por delante de un rival.** Justo ahí te puede alcanzar con cualquier tirada.",
-            "**Aprovecha las estrellas.** A una ficha que está en una estrella o en una salida nadie la puede devolver a su charca.",
-            "**Come la ficha que más ha avanzado.** Mandarla de vuelta a la charca es lo que más le duele a tu amigo.",
+            "**Aprovecha las estrellas.** A una ficha que está en una estrella o en una salida nadie la puede devolver a su base.",
+            "**Come la ficha que más ha avanzado.** Mandarla de vuelta a la base es lo que más le duele a tu amigo.",
             "**Ojo con el reloj de 20 segundos.** Decide rápido: en una mesa grande, si se te acaba el tiempo, Hops mueve por ti, y en una partida a dos pierdes.",
           ],
         },

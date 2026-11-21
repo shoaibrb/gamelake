@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
               { seat: 3, p: -1 }, { seat: 3, p: -1 }, { seat: 3, p: -1 }, { seat: 3, p: -1 },
             ],
           },
-          alt: "Un tabellone di Non t'arrabbiare con quattro basi colorate negli angoli, ognuna con quattro pedine: rosa in basso a sinistra, lime in alto a sinistra, giallo in alto a destra e blu in basso a destra.",
+          alt: "Un tabellone di Non t'arrabbiare con quattro basi colorate negli angoli, ognuna con quattro pedine: rosso in basso a sinistra, verde in alto a sinistra, giallo in alto a destra e blu in basso a destra.",
           caption: "Fino a quattro giocatori allo stesso tavolo online, uno per colore.",
         },
         {
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
             ],
             showSafe: true,
           },
-          alt: "Il tabellone di Non t'arrabbiare con otto caselle cerchiate in lime: le quattro caselle di partenza colorate e le quattro stelle. Una pedina rosa e una gialla condividono la stessa stella.",
+          alt: "Il tabellone di Non t'arrabbiare con otto caselle cerchiate in lime: le quattro caselle di partenza colorate e le quattro stelle. Una pedina rossa e una gialla condividono la stessa stella.",
           caption: "Caselle sicure (cerchiate): quattro caselle di partenza e quattro stelle. Lì nessuno può essere catturato.",
         },
       ],

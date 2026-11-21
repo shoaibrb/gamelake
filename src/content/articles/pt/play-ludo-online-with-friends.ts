@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_FOUR,
-          alt: "Um tabuleiro de Ludo com quatro lagoas coloridas nos cantos, cada uma com quatro peças: rosa embaixo à esquerda, verde-limão em cima à esquerda, amarela em cima à direita e azul embaixo à direita.",
+          alt: "Um tabuleiro de Ludo com quatro bases coloridas nos cantos, cada uma com quatro peças: vermelha embaixo à esquerda, verde em cima à esquerda, amarela em cima à direita e azul embaixo à direita.",
           caption: "Até quatro jogadores numa mesa online, uma cor para cada um.",
         },
         {
@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: LUDO_SAFE,
-          alt: "O tabuleiro de Ludo com oito casas marcadas em verde-limão: as quatro casas de saída coloridas e as quatro estrelas. Uma peça rosa e uma amarela dividem a mesma estrela.",
+          alt: "O tabuleiro de Ludo com oito casas marcadas em verde-limão: as quatro casas de saída coloridas e as quatro estrelas. Uma peça vermelha e uma amarela dividem a mesma estrela.",
           caption: "Casas seguras (marcadas): quatro casas de saída e quatro estrelas. Ali ninguém é capturado.",
         },
       ],

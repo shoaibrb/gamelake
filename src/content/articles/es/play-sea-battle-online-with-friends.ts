@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: ONLINE_FLEET,
-          alt: "Un lago de 10 por 10 con letras de la A a la J y números del 1 al 10, con cinco barcos de madera de 5, 4, 3, 3 y 2 casillas. Ningún barco toca a otro, ni siquiera por las esquinas.",
+          alt: "Una carta náutica de 10 por 10 con letras de la A a la J y números del 1 al 10, con cinco barcos de madera de 5, 4, 3, 3 y 2 casillas. Ningún barco toca a otro, ni siquiera por las esquinas.",
           caption: "Una flota válida: cinco barcos rectos que nunca se tocan. Mezcla hasta que te guste y pulsa ¡Listo!",
         },
         {
@@ -71,7 +71,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "¿No tienes ningún amigo a mano? Elige **Partida rápida**. GameLake te empareja con la próxima persona que busque partida de Hundir la flota. Si nadie aparece en **20 segundos**, Hops ocupa el asiento y juegas contra él, así que nunca te quedas mirando un lago vacío.",
+          text: "¿No tienes ningún amigo a mano? Elige **Partida rápida**. GameLake te empareja con la próxima persona que busque partida de Hundir la flota. Si nadie aparece en **20 segundos**, Hops ocupa el asiento y juegas contra él, así que nunca te quedas mirando un mar vacío.",
         },
         {
           type: "p",
@@ -95,7 +95,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: ONLINE_MIDGAME,
-          alt: "El lago del rival a mitad de partida. Un barco hundido de 3 casillas ocupa de B5 a D5, con las casillas de alrededor tachadas. Hay dos tocados uno encima del otro en I5 e I6, e I4 e I7 llevan un aro como próximos disparos.",
+          alt: "Las aguas del rival a mitad de partida. Un barco hundido de 3 casillas ocupa de B5 a D5, con las casillas de alrededor tachadas. Hay dos tocados uno encima del otro en I5 e I6, e I4 e I7 llevan un aro como próximos disparos.",
           caption: "Un barco hundido (las casillas tachadas tienen que ser agua) y dos tocados en columna: el siguiente disparo, a I4 o a I7.",
         },
         {

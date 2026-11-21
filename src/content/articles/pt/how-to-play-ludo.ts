@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-const pond = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
+const yard = (seat: number) => [-1, -1, -1, -1].map((p) => ({ seat, p }));
 
 const article: TranslatedArticle = {
   source: "how-to-play-ludo",
@@ -20,7 +20,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O tabuleiro é uma pista em forma de cruz com **52 casas**, que passa em volta de quatro bases coloridas (no GameLake, quatro lagoas). Cada jogador tem quatro peças esperando na sua base. Ao lado de cada base fica a **casa de saída** daquela cor e, a partir da borda do tabuleiro, uma **reta final** de cinco casas da sua cor leva ao triângulo do meio.",
+          text: "O tabuleiro é uma pista em forma de cruz com **52 casas**, que passa em volta de quatro bases coloridas. Cada jogador tem quatro peças esperando na sua base. Ao lado de cada base fica a **casa de saída** daquela cor e, a partir da borda do tabuleiro, uma **reta final** de cinco casas da sua cor leva ao triângulo do meio.",
         },
         {
           type: "p",
@@ -35,15 +35,15 @@ const article: TranslatedArticle = {
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
               { seat: 0, p: -1 },
-              ...pond(1),
-              ...pond(2),
-              ...pond(3),
+              ...yard(1),
+              ...yard(2),
+              ...yard(3),
             ],
             route: { seat: 0, from: 0, to: 55 },
           },
-          alt: "Um tabuleiro de Ludo com quatro lagoas coloridas. Uma peça rosa está na casa de saída rosa, abaixo do centro, e pontos verde-limão traçam o caminho dela para cima e no sentido horário pela pista inteira, depois subindo pela reta rosa até o centro.",
+          alt: "Um tabuleiro de Ludo com quatro bases coloridas. Uma peça vermelha está na casa de saída vermelha, abaixo do centro, e pontos verde-limão traçam o caminho dela para cima e no sentido horário pela pista inteira, depois subindo pela reta vermelha até o centro.",
           caption:
-            "A viagem do rosa: da casa de saída, no sentido horário, a volta inteira, e depois pela reta rosa até o centro.",
+            "A viagem do vermelho: da casa de saída, no sentido horário, a volta inteira, e depois pela reta vermelha até o centro.",
         },
       ],
     },
@@ -70,13 +70,13 @@ const article: TranslatedArticle = {
               { seat: 0, p: 8 },
               { seat: 2, p: 34 },
               { seat: 1, p: 4 },
-              ...pond(3),
+              ...yard(3),
             ],
             showSafe: true,
           },
-          alt: "O tabuleiro de Ludo com oito casas marcadas em verde-limão: as quatro casas de saída coloridas e as quatro estrelas. Uma peça rosa e uma peça amarela dividem a estrela do braço esquerdo do tabuleiro.",
+          alt: "O tabuleiro de Ludo com oito casas marcadas em verde-limão: as quatro casas de saída coloridas e as quatro estrelas. Uma peça vermelha e uma peça amarela dividem a estrela do braço esquerdo do tabuleiro.",
           caption:
-            "As oito casas seguras: quatro de saída e quatro estrelas. O rosa e o amarelo podem dividir a estrela, e nenhum dos dois pode ser capturado ali.",
+            "As oito casas seguras: quatro de saída e quatro estrelas. O vermelho e o amarelo podem dividir a estrela, e nenhum dos dois pode ser capturado ali.",
         },
       ],
     },
@@ -124,9 +124,9 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 7, to: 8 },
             window: { c: 0, r: 5, w: 9, h: 7 },
           },
-          alt: "Parte do tabuleiro de Ludo. Uma peça azul está na pista e as cinco casas comuns à frente dela estão marcadas em laranja. Uma peça rosa está numa delas, e um círculo verde-limão marca a estrela logo à frente.",
+          alt: "Parte do tabuleiro de Ludo. Uma peça azul está na pista e as cinco casas comuns à frente dela estão marcadas em laranja. Uma peça vermelha está numa delas, e um círculo verde-limão marca a estrela logo à frente.",
           caption:
-            "A peça azul alcança as casas laranja com uma jogada, então o rosa está em perigo. Um 1 levaria o rosa para a estrela (círculo verde), onde o azul não pode tocá-lo.",
+            "A peça azul alcança as casas laranja com uma jogada, então o vermelho está em perigo. Um 1 levaria o vermelho para a estrela (círculo verde), onde o azul não pode tocá-lo.",
         },
         {
           type: "h3",
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
             route: { seat: 0, from: 53, to: 56 },
             window: { c: 3, r: 6, w: 9, h: 9 },
           },
-          alt: "A parte de baixo do tabuleiro de Ludo. Uma peça rosa está duas casas acima na reta final rosa, com pontos e um círculo verde-limão marcando os três últimos passos até o centro.",
+          alt: "A parte de baixo do tabuleiro de Ludo. Uma peça vermelha está duas casas acima na reta final vermelha, com pontos e um círculo verde-limão marcando os três últimos passos até o centro.",
           caption:
             "Esta peça precisa exatamente de 3 para chegar em casa. Qualquer outro número rende mais numa peça que ainda está na pista.",
         },
