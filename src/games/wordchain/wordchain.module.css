@@ -22,6 +22,10 @@
   --cz-star: #b3261e;
   --cz-star-off: rgba(43, 33, 24, 0.14);
   --cz-go-radius: 14px;
+  /* site tokens, so the online seats under the chain read on hanji like the rest of the game */
+  --surface-raised: #fffbf2;
+  --ink: #2b2118;
+  --ink-muted: #7a5d3b;
   background: radial-gradient(120% 80% at 50% 0%, #f8efdc, #ead9b6 70%, #dcc69b);
   color: #2b2118;
 }
@@ -171,6 +175,7 @@
   align-items: center;
   gap: 8px;
   width: min(100%, 560px);
+  margin-inline: auto;
   padding: 6px;
   border-radius: 16px;
   background: #fffbf2;
@@ -228,6 +233,7 @@
   justify-content: space-between;
   gap: 12px;
   width: min(100%, 560px);
+  margin-inline: auto;
   color: #7a5d3b;
   font-size: 12px;
 }

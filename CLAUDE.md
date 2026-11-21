@@ -249,7 +249,10 @@ picks the word leaving you the fewest answers; Easy/Normal sometimes "can't thin
 LDNOOBW + every language's pork words + the English ones; SOURCES.md). Modes: vs Hops Easy/Normal/Hard (boards easy/medium/hard = your
 points), Same device 2–4 players (out on time-out, last one standing; not recorded), Daily (today's start word per language, 60 s alone,
 ONE_SHOT, board daily). 15 s a turn on the incense stick. Real text input (IMEs work; Enter while composing sends after compositionend).
-Teach me = Hops whispers a word (run becomes practice). No online table yet (it would need the dictionaries on the table to judge words).
+Teach me = Hops whispers a word (run becomes practice). Online 2–4 (21 Nov 2026): turn plugin `tables/src/plugins/wordchain.ts`
+(the tables Worker imports all 12 dictionaries, ~0.8 MB gzip, and judges every word at Normal; `{word}` / `{give}`; time-out, give up
+or a ん word puts that seat out, the chain carries on, last one standing wins; Hops = Normal for empty seats; `turnS` 15, `byLocale`);
+the page draws the table's chain (`links`), other people's cards in Hops' colours. Sim `/home/claude/tools/wordchain/plugsim.ts`.
 Music gameMusic `wordchain` (harp, rim). Cover `wordchainHanji`. Tests: `/home/claude/tools/wordchain/sim.ts` (Hops vs Hops in 12 languages,
 두음법칙, ん, romaji), `/home/claude/tests/wordchain_play.py` (desktop vs Hops, phone Korean Daily to the end card).
 

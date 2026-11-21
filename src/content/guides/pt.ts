@@ -133,6 +133,7 @@ const pt: GuideSet = {
         ["Acentos importam?", "Não. O é conta como e, então depois de \"café\" vale uma palavra começando com e."],
         ["O que é uma palavra-armadilha?", "Uma palavra que nenhuma outra do dicionário consegue continuar. No Fácil e no Normal ela é recusada para o jogo ser justo; no Difícil vale."],
         ["Tem desafio diário?", "Sim. Todo dia todos recebem a mesma palavra inicial e você encadeia sozinho por 60 segundos. Seus pontos vão para o ranking diário."],
+        ["Posso jogar corrente de palavras online com amigos?", "Sim. Toque em Online no cartão inicial para criar uma mesa e mandar o link aos amigos, ou use Partida rápida para jogar com alguém que joga no seu idioma. De 2 a 4 pessoas jogam por vez; se o tempo acabar ou você desistir, sai do jogo, e vence quem ficar por último. O Hops ocupa os lugares vazios."],
       ],
     },
     yutnori: {

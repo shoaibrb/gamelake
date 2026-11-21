@@ -133,6 +133,7 @@ const fr: GuideSet = {
         ["Les accents comptent-ils ?", "Non. é compte comme e : après « café », un mot commençant par e est valable."],
         ["Qu'est-ce qu'un mot piège ?", "Un mot qu'aucun mot du dictionnaire ne peut suivre. En Facile et Normal il est refusé pour que la partie reste équitable ; en Difficile on peut le jouer."],
         ["Y a-t-il un défi du jour ?", "Oui. Chaque jour, tout le monde a le même mot de départ et tu enchaînes seul pendant 60 secondes. Tes points vont au classement du jour."],
+        ["Peut-on jouer à la chaîne de mots en ligne avec des amis ?", "Oui. Appuie sur En ligne sur la carte de départ pour créer une table et envoyer le lien à tes amis, ou utilise Partie rapide pour jouer avec quelqu’un qui joue dans ta langue. De 2 à 4 personnes jouent chacune leur tour ; si ton temps est écoulé ou si tu abandonnes, tu es éliminé, et le dernier en jeu gagne. Hops prend les places vides."],
       ],
     },
     yutnori: {

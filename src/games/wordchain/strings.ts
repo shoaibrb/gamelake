@@ -40,6 +40,10 @@ type WcStrings = {
   longest: string;
   next: string;
   time: string;
+  /** The online card under the start card. */
+  onlineSub: string;
+  /** Online: someone is out (ran out of time, gave up, said a word ending in ん). */
+  out: { time: (name: string) => string; give: (name: string) => string; n: (name: string, w: string) => string };
 };
 
 const L = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -90,6 +94,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "Longest",
     next: "Play again",
     time: "Time",
+    onlineSub: "2–4 people · 15 seconds a word",
+    out: { time: (n) => `${n} ran out of time and is out.`, give: (n) => `${n} gave up and is out.`, n: (n, w) => `${n} said "${w}", which ends in ん, and is out.` },
   },
   es: {
     title: "Cadena de Palabras",
@@ -136,6 +142,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "La más larga",
     next: "Jugar otra vez",
     time: "Tiempo",
+    onlineSub: "De 2 a 4 personas · 15 segundos por palabra",
+    out: { time: (n) => `A ${n} se le acabó el tiempo y queda fuera.`, give: (n) => `${n} se rinde y queda fuera.`, n: (n, w) => `${n} dijo «${w}», que termina en ん, y queda fuera.` },
   },
   pt: {
     title: "Corrente de Palavras",
@@ -182,6 +190,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "Mais longa",
     next: "Jogar de novo",
     time: "Tempo",
+    onlineSub: "De 2 a 4 pessoas · 15 segundos por palavra",
+    out: { time: (n) => `O tempo de ${n} acabou e saiu do jogo.`, give: (n) => `${n} desistiu e saiu do jogo.`, n: (n, w) => `${n} disse "${w}", que termina em ん, e saiu do jogo.` },
   },
   tr: {
     title: "Kelime Zinciri",
@@ -228,6 +238,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "En uzun",
     next: "Tekrar oyna",
     time: "Süre",
+    onlineSub: "2–4 kişi · kelime başına 15 saniye",
+    out: { time: (n) => `${n} süreyi doldurdu ve oyun dışı kaldı.`, give: (n) => `${n} pes etti ve oyun dışı kaldı.`, n: (n, w) => `${n} ん ile biten "${w}" dedi ve oyun dışı kaldı.` },
   },
   fr: {
     title: "Chaîne de Mots",
@@ -274,6 +286,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "Le plus long",
     next: "Rejouer",
     time: "Temps",
+    onlineSub: "De 2 à 4 personnes · 15 secondes par mot",
+    out: { time: (n) => `${n} n’a plus de temps et est éliminé.`, give: (n) => `${n} abandonne et est éliminé.`, n: (n, w) => `${n} a dit « ${w} », qui finit par ん, et est éliminé.` },
   },
   de: {
     title: "Wortkette",
@@ -320,6 +334,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "Längstes",
     next: "Nochmal",
     time: "Zeit",
+    onlineSub: "2–4 Personen · 15 Sekunden pro Wort",
+    out: { time: (n) => `${n} ist die Zeit ausgegangen und ist raus.`, give: (n) => `${n} gibt auf und ist raus.`, n: (n, w) => `${n} hat „${w}“ gesagt, das auf ん endet, und ist raus.` },
   },
   it: {
     title: "Catena di Parole",
@@ -366,6 +382,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "La più lunga",
     next: "Gioca ancora",
     time: "Tempo",
+    onlineSub: "Da 2 a 4 persone · 15 secondi a parola",
+    out: { time: (n) => `${n} ha finito il tempo ed è fuori.`, give: (n) => `${n} si arrende ed è fuori.`, n: (n, w) => `${n} ha detto «${w}», che finisce in ん, ed è fuori.` },
   },
   pl: {
     title: "Łańcuch Słów",
@@ -412,6 +430,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "Najdłuższe",
     next: "Zagraj jeszcze raz",
     time: "Czas",
+    onlineSub: "2–4 osoby · 15 sekund na słowo",
+    out: { time: (n) => `${n}: koniec czasu, odpada z gry.`, give: (n) => `${n} poddaje się i odpada z gry.`, n: (n, w) => `${n} mówi „${w}”, które kończy się na ん, i odpada z gry.` },
   },
   nl: {
     title: "Woordketting",
@@ -458,6 +478,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "Langste",
     next: "Nog een keer",
     time: "Tijd",
+    onlineSub: "2–4 mensen · 15 seconden per woord",
+    out: { time: (n) => `De tijd van ${n} is op: die ligt eruit.`, give: (n) => `${n} geeft op en ligt eruit.`, n: (n, w) => `${n} zei "${w}", dat op ん eindigt, en ligt eruit.` },
   },
   sv: {
     title: "Ordkedja",
@@ -504,6 +526,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "Längsta",
     next: "Spela igen",
     time: "Tid",
+    onlineSub: "2–4 personer · 15 sekunder per ord",
+    out: { time: (n) => `${n} fick slut på tid och åker ut.`, give: (n) => `${n} ger upp och åker ut.`, n: (n, w) => `${n} sa "${w}", som slutar på ん, och åker ut.` },
   },
   ja: {
     title: "しりとり",
@@ -550,6 +574,8 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "いちばん長い",
     next: "もう一度",
     time: "タイム",
+    onlineSub: "2〜4人 · 1語15秒",
+    out: { time: (n) => `${n}は時間切れで脱落です。`, give: (n) => `${n}はあきらめて脱落です。`, n: (n, w) => `${n}は「ん」で終わる「${w}」を言って脱落です。` },
   },
   ko: {
     title: "끝말잇기",
@@ -596,5 +622,7 @@ export const wcStrings: Record<Locale, WcStrings> = {
     longest: "가장 긴 낱말",
     next: "다시 하기",
     time: "시간",
+    onlineSub: "2~4명 · 낱말마다 15초",
+    out: { time: (n) => `${n}, 시간 초과로 탈락했어요.`, give: (n) => `${n}, 포기해서 탈락했어요.`, n: (n, w) => `${n}, ん으로 끝나는 "${w}"을(를) 말해서 탈락했어요.` },
   },
 };

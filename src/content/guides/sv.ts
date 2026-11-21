@@ -132,6 +132,7 @@ const sv: GuideSet = {
         ["Räknas å, ä och ö?", "De räknas som a och o, så efter ett ord på ä kan nästa börja på a."],
         ["Vad är ett stoppord?", "Ett ord som inget ord i ordlistan kan följa. På Lätt och Normal nekas det så att spelet blir rättvist; på Svår får man spela det."],
         ["Finns det en daglig utmaning?", "Ja. Varje dag får alla samma startord och du kedjar ensam i 60 sekunder. Dina poäng hamnar på dagens topplista."],
+        ["Kan jag spela ordkedja online med vänner?", "Ja. Tryck på Online på startkortet för att öppna ett bord och skicka länken till dina vänner, eller använd Snabbmatch för att möta någon som spelar på ditt språk. 2–4 personer turas om; får du slut på tid eller ger upp åker du ut, och den som är kvar sist vinner. Hops tar de tomma platserna."],
       ],
     },
     yutnori: {

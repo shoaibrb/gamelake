@@ -132,6 +132,7 @@ const it: GuideSet = {
         ["Contano gli accenti?", "No. à conta come a, quindi dopo «città» vale una parola che inizia con a."],
         ["Cos'è una parola trappola?", "Una parola a cui nessuna parola del dizionario può seguire. In Facile e Normale viene rifiutata perché il gioco resti giusto; in Difficile si può giocare."],
         ["C'è una sfida del giorno?", "Sì. Ogni giorno tutti hanno la stessa parola iniziale e tu concateni da solo per 60 secondi. I tuoi punti vanno nella classifica del giorno."],
+        ["Posso giocare a catena di parole online con gli amici?", "Sì. Tocca Online sulla scheda iniziale per aprire un tavolo e mandare il link agli amici, oppure usa Partita veloce per giocare con qualcuno che gioca nella tua lingua. Da 2 a 4 persone giocano a turno; se finisci il tempo o ti arrendi sei fuori, e vince l’ultimo rimasto. Hops prende i posti liberi."],
       ],
     },
     yutnori: {

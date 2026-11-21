@@ -134,6 +134,8 @@ export const TABLE_GAMES = {
   // Janggi (Korean chess): 1v1, a minute a move
   janggi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
   go: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 45, options: { size: { values: ["9", "13", "19"], default: "9", tag: true } } },
+  // Word Chain: 2–4 people in the table's language (quick match pairs the same language), 15 s a word, last one standing wins
+  wordchain: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 15, byLocale: true },
   // Shogi: 1v1, a minute a move (resigning is an act)
   shogi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
   // Koi-Koi: 1v1, a match of 3 / 6 / 12 months (the table hides the other hand and the pile)

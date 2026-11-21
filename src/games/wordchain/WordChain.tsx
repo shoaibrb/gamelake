@@ -4,7 +4,8 @@
  * Word Chain (끝말잇기 / しりとり, "Hanji Scroll" from Shoaib's approved Korean set-2 mockup, 21 Nov 2026): say a word that starts
  * with the end of the word before (Korean with 두음법칙, Japanese in kana where ん loses), no repeats, 15 seconds a turn on the
  * incense stick. Modes: against Hops (Easy / Normal / Hard: his vocabulary grows, and Hard allows killer words nobody can
- * follow), 2–4 players on one device, and a Daily (one start word for everyone, chain alone for 60 seconds). The chain runs as
+ * follow), 2–4 players on one device, online for 2–4 (the table judges every word, Hops fills empty seats at Normal, last one
+ * standing wins: tables/src/plugins/wordchain.ts), and a Daily (one start word for everyone, chain alone for 60 seconds). The chain runs as
  * hanji cards tied with red string; the letter to start with is red. Own frame (Cozy kit). Typing goes into a real text box,
  * so every input method works (Korean and Japanese IMEs, phone keyboards).
  */
@@ -20,11 +21,18 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { peekPlayLink } from "../shared/playLink";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import type { WcState } from "../../../tables/src/plugins/wordchain";
 import { DAILY_MS, TURN_MS, dailyStart, endOf, hopsWord, judge, loses, makeDict, normalize, pointsOf, startsFor, type Dict, type Level } from "./engine";
 import { wcStrings } from "./strings";
 import s from "./wordchain.module.css";
 
-type Mode = Level | "local" | "daily";
+type Mode = Level | "local" | "daily" | "online";
 /** A link in the chain: the word and who said it (-1 = Hops, 0… = a player). */
 type Link = { w: string; by: number };
 type Phase = "menu" | "play";
@@ -92,26 +100,76 @@ export function WordChain({ locale }: { locale: Locale }) {
   const taught = useRef(false);
   const hopsTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const composing = useRef(false);
+  const started = useRef(false);
   /** Enter pressed while an input method was still composing: send once the composition ends. */
   const wantSend = useRef(false);
   const rand = useRef(Math.random);
   const level: Level = mode === "easy" || mode === "hard" ? mode : "medium";
+  const online = mode === "online";
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
+  const [emote, setEmote] = useState<{ text: string | null; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    let live = true;
-    void loadDict(locale).then((d) => live && setDict(d));
-    return () => {
-      live = false;
-    };
-  }, [locale]);
 
   const say = useCallback((m: Mood, q: string) => {
     setMood(m);
     setQuip(q);
   }, []);
 
-  const keyOf = (w: string) => (locale === "ko" || locale === "ja" ? w : w.toLocaleLowerCase(locale));
-  const nameOf = (by: number) => (by < 0 ? t.hops : mode === "local" ? t.player(by + 1) : t.you);
+
+  // ---- online --------------------------------------------------------------------------------
+  const table = useTable({
+    game: "wordchain",
+    locale,
+    onNoOpponent: () => {
+      setPhase("play");
+      started.current = true;
+      begin("medium");
+      setTimeout(() => say("happy", o.hopSits), 80);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "wordchain",
+    active: online,
+    profile,
+    setProfile,
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const tv = online ? (view?.g as WcState | undefined) : undefined;
+  const me = view?.you ?? 0;
+  /** The chain on screen: the table's online, else this page's. */
+  /** The words' language: the table's online (a link can bring someone from a page in another language), else the page's. */
+  const wl: Locale = online && tv ? tv.locale : locale;
+  useEffect(() => {
+    let live = true;
+    setDict((d) => (d && d.lang === wl ? d : null));
+    void loadDict(wl).then((d) => live && setDict(d));
+    return () => {
+      live = false;
+    };
+  }, [wl]);
+  const keyOf = (w: string) => (wl === "ko" || wl === "ja" ? w : w.toLocaleLowerCase(wl));
+  const tvChain = tv?.chain;
+  const links: Link[] = useMemo(() => (online ? (tvChain ?? []) : chain), [online, tvChain, chain]);
+  const myTurn = online && !!tv && view?.status === "playing" && table.phase === "live" && tv.winner === null && tv.turn === me;
+
+  const nameOf = (by: number) => {
+    if (online) return by === me ? t.you : round.nameOf(by) || t.player(by + 1);
+    return by < 0 ? t.hops : mode === "local" ? t.player(by + 1) : t.you;
+  };
 
   const clearHops = () => {
     if (hopsTimer.current) clearTimeout(hopsTimer.current);
@@ -144,7 +202,7 @@ export function WordChain({ locale }: { locale: Locale }) {
       } else {
         setChain([]);
         setTurn(0);
-        say("idle", m === "local" ? t.turnOf(t.player(1)) : t.hop.start);
+        if (m !== "online") say("idle", m === "local" ? t.turnOf(t.player(1)) : t.hop.start);
       }
       setTimeout(() => input.current?.focus(), 60);
     },
@@ -159,14 +217,19 @@ export function WordChain({ locale }: { locale: Locale }) {
     if (saved && ["easy", "medium", "hard", "local"].includes(saved)) setPick(saved);
     const n = store<number>(PLAYERS);
     if (n && n >= 2 && n <= 4) setPlayers(n);
-    if (takeDailyLink()) {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      setPhase("play");
+      started.current = true;
+      begin("online");
+      void table.join(code.toUpperCase());
+    } else if (takeDailyLink()) {
       setPhase("play");
       setMode(store(dailyKey()) ? "medium" : "daily");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // a #daily link waits for the dictionary before it starts
-  const started = useRef(false);
   useEffect(() => {
     if (!dict || phase !== "play" || started.current) return;
     started.current = true;
@@ -174,8 +237,35 @@ export function WordChain({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dict, phase]);
 
-  const prev = chain.length ? chain[chain.length - 1].w : null;
-  const need = prev ? startsFor(locale, endOf(locale, prev)) : null;
+  useEffect(() => {
+    if (phase !== "menu" || !table.available || embedded) return;
+    if (peekPlayLink()) play("online");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
+
+  // online: a new word clicks; someone going out gets Hops' line
+  const seenLinks = useRef(0);
+  const seenOut = useRef("");
+  useEffect(() => {
+    if (!online || !tv) return;
+    if (tv.chain.length > seenLinks.current) {
+      const w = tv.chain[tv.chain.length - 1];
+      sfx.pop(Math.min(6, Array.from(w.w).length));
+      if (w.by !== me) haptic(8);
+    }
+    seenLinks.current = tv.chain.length;
+    const outKey = tv.last ? `${view?.round}:${tv.out.join()}` : "";
+    if (tv.last && outKey !== seenOut.current && tv.winner === null) {
+      const who = nameOf(tv.last.seat);
+      say(tv.last.seat === me ? "lost" : "think", tv.last.why === "n" ? t.out.n(who, tv.last.w ?? "") : t.out[tv.last.why](who));
+    }
+    seenOut.current = outKey;
+    if (myTurn) setTimeout(() => input.current?.focus(), 30);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, tv, view?.round]);
+
+  const prev = links.length ? links[links.length - 1].w : null;
+  const need = prev ? startsFor(wl, endOf(wl, prev)) : null;
 
   /** The game ends: `loser` broke the chain (-1 Hops, else a player), or the Daily's clock ran out. */
   const finish = useCallback(
@@ -292,14 +382,15 @@ export function WordChain({ locale }: { locale: Locale }) {
   const acceptRef = useRef(accept);
   acceptRef.current = accept;
 
-  const playing = phase === "play" && !!dict && !over && !end && turn >= 0;
+  const playing = phase === "play" && !!dict && !end && (online ? myTurn : !over && turn >= 0);
 
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
     if (!playing || !dict || composing.current) return;
-    const w = normalize(locale, text);
+    const w = normalize(wl, text);
     if (!w) return;
-    const v = judge(locale, dict, used.current, prev, w, mode === "local" || mode === "daily" ? "medium" : level);
+    const usedNow = online ? new Set(links.map((l) => keyOf(l.w))) : used.current;
+    const v = judge(wl, dict, usedNow, prev, w, mode === "local" || mode === "daily" || online ? "medium" : level);
     if (v !== "ok") {
       setShake((x) => x + 1);
       haptic([10, 30, 10]);
@@ -310,12 +401,23 @@ export function WordChain({ locale }: { locale: Locale }) {
     unlock();
     setText("");
     setLesson(null);
+    if (online) {
+      table.send({ t: "move", m: { word: w } });
+      return;
+    }
     accept(w, turn, chain);
   };
 
   // the incense stick: the turn's 15 seconds (the Daily's 60 for the whole chain)
+  const turnEnds = online ? (view?.turnEnds ?? null) : null;
   useEffect(() => {
-    if (phase !== "play" || over || end || !dict) return;
+    if (!online || phase !== "play" || end) return;
+    const id = setInterval(() => setLeft(turnEnds ? Math.max(0, table.local(turnEnds) - Date.now()) : TURN_MS), 100);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, phase, end, turnEnds]);
+  useEffect(() => {
+    if (online || phase !== "play" || over || end || !dict) return;
     const id = setInterval(() => {
       if (mode === "daily") {
         const l = Math.max(0, DAILY_MS - (performance.now() - dailyAt.current));
@@ -346,17 +448,23 @@ export function WordChain({ locale }: { locale: Locale }) {
       finishRef.current("time", turn, chain);
     }, 100);
     return () => clearInterval(id);
-  }, [phase, over, end, dict, mode, turn, out, players, chain, say, t]);
+  }, [online, phase, over, end, dict, mode, turn, out, players, chain, say, t]);
 
-  useEffect(() => () => clearHops(), []);
+  useEffect(
+    () => () => {
+      clearHops();
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+    },
+    [],
+  );
   // keep the newest card in view
   useEffect(() => {
     const el = list.current;
     if (el) el.scrollTo({ top: el.scrollHeight, left: el.scrollWidth, behavior: "smooth" });
-  }, [chain.length]);
+  }, [links.length]);
 
   const teach = () => {
-    if (!dict || !playing || mode === "local") return;
+    if (!dict || !playing || mode === "local" || online) return;
     unlock();
     const w = hopsWord(locale, dict, used.current, prev, "medium", rand.current);
     if (!w) return;
@@ -368,6 +476,10 @@ export function WordChain({ locale }: { locale: Locale }) {
 
   const giveUp = () => {
     if (!playing) return;
+    if (online) {
+      table.send({ t: "move", m: { give: true } });
+      return;
+    }
     if (mode === "local") {
       // giving up on one device = running out of time at once
       turnAt.current = performance.now() - TURN_MS;
@@ -378,6 +490,14 @@ export function WordChain({ locale }: { locale: Locale }) {
 
   const play = (m: Mode) => {
     unlock();
+    if (online && m !== "online") table.leave();
+    if (m === "online") {
+      table.setProblem(null);
+      setPhase("play");
+      started.current = true;
+      begin("online");
+      return;
+    }
     if (m === "daily" && store(dailyKey()) && !(mode === "daily" && !over)) {
       setPhase("play");
       started.current = true;
@@ -397,28 +517,30 @@ export function WordChain({ locale }: { locale: Locale }) {
   };
   const toMenu = () => {
     clearHops();
+    if (online) table.leave();
     setPhase("menu");
   };
+  useOnlineClose(toMenu);
 
-  const modeLabel = mode === "daily" ? c.dailyTitle(dailyNumber()) : mode === "local" ? `${t.local} · ${t.players(players)}` : t[mode];
+  const modeLabel = mode === "daily" ? c.dailyTitle(dailyNumber()) : mode === "local" ? `${t.local} · ${t.players(players)}` : online ? o.online : t[mode];
   const endSkin = useMemo(
     () =>
       cozyEnd({
         kicker: modeLabel,
         extra: () => (
           <p className={s.endChain}>
-            {chain.slice(-10).map((l, i) => (
-              <span key={i} data-hops={l.by === -1 || undefined}>
+            {links.slice(-10).map((l, i) => (
+              <span key={i} data-hops={(online ? l.by !== me : l.by === -1) || undefined}>
                 {l.w}
               </span>
             ))}
           </p>
         ),
       }),
-    [modeLabel, chain],
+    [modeLabel, links, online, me],
   );
   const total = mode === "daily" ? DAILY_MS : TURN_MS;
-  const whoseTurn = turn < 0 ? t.hops : nameOf(turn);
+  const whoseTurn = online ? (tv && tv.winner === null ? nameOf(tv.turn) : "") : turn < 0 ? t.hops : nameOf(turn);
   const prompt = need ? t.startWith(need[0], need[1]) : t.anyWord;
 
   return (
@@ -444,7 +566,8 @@ export function WordChain({ locale }: { locale: Locale }) {
       endSkin={endSkin}
       help={t.help}
       lesson={lesson}
-      teach={phase === "play" && mode !== "local" ? { onClick: teach, disabled: !playing } : null}
+      teach={phase === "play" && mode !== "local" && !online ? { onClick: teach, disabled: !playing } : null}
+      overlay={online && phase === "play" && !end && view?.status !== "playing" ? <OnlineOverlay table={table} locale={locale} game="wordchain" look={cz.online} /> : undefined}
     >
       <div {...ctl.rootProps} className={cz.root}>
         <CozyBar
@@ -456,7 +579,7 @@ export function WordChain({ locale }: { locale: Locale }) {
           stats={
             phase === "play" ? (
               <>
-                <CozyStat label={t.words} value={chain.filter((l) => l.by >= 0).length} />
+                <CozyStat label={t.words} value={links.filter((l) => (online ? l.by === me : l.by >= 0)).length} />
                 <CozyStat label={t.time} value={Math.ceil(left / 1000)} />
               </>
             ) : undefined
@@ -466,7 +589,7 @@ export function WordChain({ locale }: { locale: Locale }) {
           <div className={cz.body}>
             <CozyStart
               locale={locale}
-              kicker={pick === "local" ? t.local : t[pick === "daily" ? "medium" : pick]}
+              kicker={pick === "local" ? t.local : t[pick === "daily" || pick === "online" ? "medium" : pick]}
               title={t.title}
               blurb={t.help}
               hero={
@@ -514,6 +637,9 @@ export function WordChain({ locale }: { locale: Locale }) {
                   badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
                   onClick: () => play("daily"),
                 },
+                ...(onlineMode(table, embedded, "online", o.online).length
+                  ? [{ id: "online", icon: <Icon d={ICONS.play} />, title: o.online, sub: t.onlineSub, badge: "2–4", onClick: () => play("online") }]
+                  : []),
               ]}
               onPlay={() => play(pick)}
             />
@@ -525,20 +651,20 @@ export function WordChain({ locale }: { locale: Locale }) {
                 <i style={{ width: `${(left / total) * 100}%` }} data-low={left < 5000 || undefined} />
               </div>
               <div ref={list} className={s.chain} aria-live="polite">
-                {chain.map((l, i) => {
+                {links.map((l, i) => {
                   const chars = Array.from(l.w);
                   const lastIdx = (() => {
-                    if (locale !== "ja") return chars.length - 1;
+                    if (wl !== "ja") return chars.length - 1;
                     let k = chars.length - 1;
                     while (k > 0 && chars[k] === "ー") k--;
                     return k;
                   })();
                   return (
-                    <div key={i} className={s.card} data-hops={l.by === -1 || undefined} data-start={l.by === -2 || undefined}>
+                    <div key={i} className={s.card} data-hops={(online ? l.by !== me : l.by === -1) || undefined} data-start={l.by === -2 || undefined}>
                       <small>{l.by === -2 ? "" : nameOf(l.by)}</small>
                       <b>
                         {chars.map((ch, k) => (
-                          <span key={k} data-end={(i === chain.length - 1 && k === lastIdx) || undefined}>
+                          <span key={k} data-end={(i === links.length - 1 && k === lastIdx) || undefined}>
                             {ch}
                           </span>
                         ))}
@@ -547,12 +673,13 @@ export function WordChain({ locale }: { locale: Locale }) {
                     </div>
                   );
                 })}
-                {!chain.length && <p className={s.empty}>{t.anyWord}</p>}
+                {!links.length && <p className={s.empty}>{t.anyWord}</p>}
               </div>
             </div>
             <div className={cz.dock}>
+              {online && <OnlineBar table={table} locale={locale} />}
               <form ref={formRef} className={s.form} onSubmit={submit} data-shake={shake % 2 || undefined} key={shake}>
-                <span className={s.who}>{turn < 0 ? t.hop.thinking : whoseTurn}</span>
+                <span className={s.who}>{!online && turn < 0 ? t.hop.thinking : whoseTurn}</span>
                 <input
                   ref={input}
                   className={s.input}
@@ -578,7 +705,7 @@ export function WordChain({ locale }: { locale: Locale }) {
                   autoCapitalize="off"
                   spellCheck={false}
                   enterKeyHint="send"
-                  lang={locale}
+                  lang={wl}
                 />
                 <button type="submit" className={s.send} disabled={!playing || !text.trim()}>
                   {t.send}
@@ -596,6 +723,7 @@ export function WordChain({ locale }: { locale: Locale }) {
           </>
         )}
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

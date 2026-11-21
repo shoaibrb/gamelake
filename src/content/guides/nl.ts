@@ -132,6 +132,7 @@ const nl: GuideSet = {
         ["Tellen accenten?", "Nee. é telt als e, dus na \"café\" mag een woord met e."],
         ["Wat is een killerwoord?", "Een woord waar geen enkel woord uit het woordenboek op kan volgen. Op Makkelijk en Normaal wordt het geweigerd zodat het eerlijk blijft; op Moeilijk mag het."],
         ["Is er een dagopdracht?", "Ja. Elke dag krijgt iedereen hetzelfde startwoord en maak je 60 seconden lang alleen een ketting. Je punten gaan naar de dagranglijst."],
+        ["Kan ik woordketting online spelen met vrienden?", "Ja. Tik op Online op de startkaart om een tafel te openen en je vrienden de link te sturen, of gebruik Snel spelen om iemand te treffen die in jouw taal speelt. 2 tot 4 mensen zijn om de beurt; is je tijd op of geef je op, dan lig je eruit, en wie als laatste over is wint. Hops neemt lege plekken in."],
       ],
     },
     yutnori: {

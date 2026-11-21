@@ -133,6 +133,7 @@ const es: GuideSet = {
         ["¿Importan las tildes?", "No. La é cuenta como e, así que tras «café» vale una palabra que empiece por e."],
         ["¿Qué es una palabra trampa?", "Una palabra a la que no sigue ninguna del diccionario. En Fácil y Normal no se aceptan para que el juego sea justo; en Difícil se pueden jugar."],
         ["¿Hay reto diario?", "Sí. Cada día todos tienen la misma palabra inicial y encadenas solo durante 60 segundos. Tus puntos van a la clasificación diaria."],
+        ["¿Puedo jugar a la cadena de palabras online con amigos?", "Sí. Pulsa En línea en la tarjeta de inicio para crear una mesa y mandar el enlace a tus amigos, o usa Partida rápida para jugar con alguien que juegue en tu idioma. Juegan de 2 a 4 personas por turnos; si se te acaba el tiempo o te rindes, quedas fuera, y gana el último que queda. Hops ocupa los asientos libres."],
       ],
     },
     yutnori: {

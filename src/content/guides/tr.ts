@@ -133,6 +133,7 @@ const tr: GuideSet = {
         ["ğ ile biten kelimeler ne olur?", "ğ ile başlayan kelime olmadığı için ondan önceki harf geçerlidir: dağ'dan sonra a ile başlayan bir kelime söylenir."],
         ["Bitirici kelime nedir?", "Sözlükte hiçbir kelimenin devam ettiremediği kelime. Oyun adil kalsın diye Kolay ve Normal'de kabul edilmez; Zor'da oynanabilir."],
         ["Günlük bir meydan okuma var mı?", "Evet. Her gün herkes aynı başlangıç kelimesini alır ve 60 saniye boyunca tek başına zincir kurarsın. Puanların günlük sıralamaya girer."],
+        ["Kelime zincirini arkadaşlarımla online oynayabilir miyim?", "Evet. Başlangıç kartında Çevrimiçi'ne bas, bir masa aç ve bağlantıyı arkadaşlarına gönder ya da kendi dilinde oynayan biriyle eşleşmek için Hızlı eşleşme'yi kullan. 2–4 kişi sırayla oynar; süren biter ya da pes edersen oyun dışı kalırsın, son kalan kazanır. Boş koltuklara Hops oturur."],
       ],
     },
     yutnori: {

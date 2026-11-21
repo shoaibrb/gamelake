@@ -133,6 +133,7 @@ const de: GuideSet = {
         ["Zählen Umlaute?", "ä, ö und ü zählen wie a, o und u, und ß wie ss."],
         ["Was ist ein Killerwort?", "Ein Wort, auf das kein Wort im Wörterbuch folgen kann. Auf Leicht und Normal wird es abgelehnt, damit es fair bleibt; auf Schwer darf es jeder spielen."],
         ["Gibt es eine Tagesaufgabe?", "Ja. Jeden Tag bekommen alle dasselbe Startwort, und du verkettest 60 Sekunden lang allein. Deine Punkte kommen in die Tagesbestenliste."],
+        ["Kann ich Wortkette online mit Freunden spielen?", "Ja. Tippe auf der Startkarte auf Online, um einen Tisch zu öffnen und deinen Freunden den Link zu schicken, oder nutze Schnelles Spiel, um jemanden zu treffen, der in deiner Sprache spielt. 2 bis 4 Personen sind abwechselnd dran; läuft deine Zeit ab oder gibst du auf, bist du raus, und wer zuletzt übrig ist, gewinnt. Hops setzt sich auf freie Plätze."],
       ],
     },
     yutnori: {

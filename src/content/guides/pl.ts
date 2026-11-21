@@ -133,6 +133,7 @@ const pl: GuideSet = {
         ["Czy polskie znaki mają znaczenie?", "Nie. ą liczy się jak a, ł jak l, więc po słowie na ą można zacząć od a."],
         ["Co to jest słowo-pułapka?", "Słowo, po którym nie pasuje żadne słowo ze słownika. Na Łatwym i Normalnym jest odrzucane, żeby gra była uczciwa; na Trudnym wolno nim zagrać."],
         ["Czy jest wyzwanie dnia?", "Tak. Każdego dnia wszyscy dostają to samo słowo startowe, a ty układasz łańcuch sam przez 60 sekund. Twoje punkty trafiają do rankingu dnia."],
+        ["Czy mogę grać w łańcuch słów online ze znajomymi?", "Tak. Na karcie startowej wybierz Online, aby otworzyć stół i wysłać znajomym link, albo wybierz Szybka gra, żeby zagrać z kimś, kto gra w twoim języku. Od 2 do 4 osób gra po kolei; gdy skończy ci się czas albo się poddasz, odpadasz, a wygrywa ostatnia osoba w grze. Hops zajmuje wolne miejsca."],
       ],
     },
     yutnori: {

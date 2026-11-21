@@ -133,6 +133,7 @@ const en: GuideSet = {
         ["Do accents matter?", "No. é counts as e, so café can be followed by a word starting with e."],
         ["What is a killer word?", "A word that no word in the dictionary can follow. On Easy and Normal they are refused so the game stays fair; on Hard anyone can play them."],
         ["Is there a daily challenge?", "Yes. Everyone gets the same start word each day, and you chain alone for 60 seconds. Your points go on the Daily leaderboard."],
+        ["Can I play word chain online with friends?", "Yes. Press Online on the start card to make a table and send your friends the link, or use Quick match to meet someone playing in your language. 2 to 4 people take turns; run out of time or give up and you are out, and the last one standing wins. Hops fills any empty seat."],
       ],
     },
     yutnori: {

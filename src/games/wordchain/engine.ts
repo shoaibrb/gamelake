@@ -105,7 +105,7 @@ export const loses = (locale: Locale, word: string) => locale === "ja" && word.e
 export const longEnough = (locale: Locale, word: string) => Array.from(word).length >= (locale === "ko" || locale === "ja" ? 2 : 3);
 
 /** A language's dictionary, indexed by start for Hops and by spelling for checking. */
-export type Dict = { words: string[]; has: Set<string>; byStart: Map<string, number[]> };
+export type Dict = { lang: Locale; words: string[]; has: Set<string>; byStart: Map<string, number[]> };
 export function makeDict(locale: Locale, words: string[]): Dict {
   const has = new Set<string>();
   const byStart = new Map<string, number[]>();
@@ -116,9 +116,11 @@ export function makeDict(locale: Locale, words: string[]): Dict {
     if (list) list.push(i);
     else byStart.set(s, [i]);
   });
-  return { words, has, byStart };
+  return { lang: locale, words, has, byStart };
 }
-const key = (locale: Locale, w: string) => (locale === "ko" || locale === "ja" ? w : fold(locale, w));
+/** How a word is kept in the used set (folded, so "Café" and "cafe" are the same word). */
+export const wordKey = (locale: Locale, w: string) => (locale === "ko" || locale === "ja" ? w : fold(locale, w));
+const key = wordKey;
 
 export type Verdict = "ok" | "short" | "start" | "used" | "unknown" | "dead";
 
