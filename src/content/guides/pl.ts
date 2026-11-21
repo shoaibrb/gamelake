@@ -1711,7 +1711,7 @@ const pl: GuideSet = {
       howTo: [
         "Przeciągaj swój odbijak (ten limonkowy) po swojej połowie stołu: na telefonie to dolna połowa, na komputerze lewa. Myszką po prostu go przesuwaj. Możesz też sterować klawiszami W A S D albo strzałkami. Na telefonie pełny ekran powiększa stół.",
         "Uderz perłę (krążek) w bramkę Hopsa, czyli przerwę na drugim końcu stołu. Hops gra różowym odbijakiem. Nie możesz przekroczyć linii środkowej, więc poczekaj, aż perła przyjedzie na twoją stronę.",
-        "Uderzaj z zamachem, zamiast tylko dotykać perły: prędkość odbijaka przechodzi na perłę. Bardzo mocne uderzenie to mocny strzał: perła świeci na bursztynowo, zostawia smugę, a jej prędkość pojawia się w km/h. Wskaźnik na prawej bandzie pokazuje siłę uderzenia, a wynik jest na lewej bandzie.",
+        "Uderzaj z zamachem, zamiast tylko dotykać perły: prędkość odbijaka przechodzi na perłę. Bardzo mocne uderzenie to mocny strzał: perła świeci na bursztynowo, zostawia smugę, a jej prędkość pojawia się w km/h. Wskaźnik na prawej bandzie pokazuje siłę uderzenia, a wynik świeci na tabliczkach graczy obok stołu.",
         "Uderzaj ruchem w bok, żeby podkręcić perłę: wtedy leci łukiem. Podkręcenie słabnie w locie, a odbicie od bandy zabiera prawie całe.",
         "Pilnuj własnej bramki między strzałami. Stań na linii między perłą a środkiem bramki, trochę przed nią.",
         "Każdy gol to punkt, a po straconym golu serwuje ten, kto go stracił. Mecz wygrywa pierwszy, kto zdobędzie 7 goli, a zwycięski gol wraca w zwolnionym tempie (dotknij, by pominąć).",

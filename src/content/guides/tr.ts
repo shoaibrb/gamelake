@@ -1712,7 +1712,7 @@ const tr: GuideSet = {
       howTo: [
         "Raketini (açık yeşil olanı) masanın kendi yarında sürükle: telefonda alt yarı, bilgisayarda sol yarı. Fareyle sadece oynatman yeter; W A S D ya da ok tuşlarıyla da yönetebilirsin. Telefonda tam ekran masayı büyütür.",
         "İnciyi (diski) masanın öbür ucundaki boşluğa, Hops'un kalesine at. Hops pembe raketle oynar. Orta çizgiyi geçemezsin, o yüzden incinin senin tarafına gelmesini bekle.",
-        "İnciye sadece dokunma, içinden geçerek vur: raketinin hızı inciye geçer. Çok sert bir vuruş güçlü şut olur: inci kehribar rengi parlar, arkasında iz bırakır ve hızı km/sa olarak görünür. Sağ banttaki gösterge vuruşunun gücünü, sol banttaki ışıklı tabela skoru gösterir.",
+        "İnciye sadece dokunma, içinden geçerek vur: raketinin hızı inciye geçer. Çok sert bir vuruş güçlü şut olur: inci kehribar rengi parlar, arkasında iz bırakır ve hızı km/sa olarak görünür. Sağ banttaki gösterge vuruşunun gücünü, masanın yanındaki oyuncu panoları da skoru gösterir.",
         "Vururken raketi yana doğru kaydırırsan inciye falso verirsin ve inci yolda kavis çizer. Falso yol boyunca azalır, banda çarpınca da neredeyse tamamen gider.",
         "Şutların arasında kaleni koru. İnciyle kalenin ortası arasındaki çizgide, biraz önde dur.",
         "Her gol bir sayıdır ve golü yiyen oyuncu sıradaki servisi yapar. 7 gole ilk ulaşan maçı kazanır; maçı bitiren gol ağır çekimde yeniden oynatılır (geçmek için dokun).",

@@ -1713,7 +1713,7 @@ const es: GuideSet = {
       howTo: [
         "Arrastra tu mazo (el verde lima) por tu mitad de la mesa: la de abajo en el móvil, la izquierda en el ordenador. Con ratón, basta con moverlo; también puedes usar W A S D o las flechas. En el móvil, la pantalla completa hace la mesa más grande.",
         "Mete la perla (el disco) en la portería de Hops, el hueco al otro lado de la mesa. Hops juega con el mazo rosa. No puedes pasar de la línea central, así que espera a que la perla llegue a tu lado.",
-        "Golpea a través de la perla en lugar de solo tocarla: la velocidad de tu mazo pasa a la perla. Un golpe muy fuerte es un tiro potente: la perla brilla en ámbar, deja una estela y su velocidad aparece en km/h. El medidor de la banda derecha muestra la fuerza del golpe; el marcador está en la banda izquierda.",
+        "Golpea a través de la perla en lugar de solo tocarla: la velocidad de tu mazo pasa a la perla. Un golpe muy fuerte es un tiro potente: la perla brilla en ámbar, deja una estela y su velocidad aparece en km/h. El medidor de la banda derecha muestra la fuerza del golpe; el marcador brilla en las placas de los jugadores junto a la mesa.",
         "Golpea con un movimiento lateral para darle efecto a la perla y que haga una curva. El efecto se va perdiendo por el camino, y al chocar con una banda desaparece casi del todo.",
         "Protege tu portería entre tiro y tiro. Colócate en la línea entre la perla y el centro de tu portería, un poco por delante.",
         "Cada gol es un punto, y saca el jugador que ha encajado el gol. Gana el partido quien llegue antes a 7 goles, y el gol de la victoria se repite a cámara lenta (toca para saltarlo).",

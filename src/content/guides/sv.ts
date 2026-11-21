@@ -1710,7 +1710,7 @@ const sv: GuideSet = {
       howTo: [
         "Dra din klubba (den limegröna) på din halva av bordet: nedre halvan på mobil, vänstra halvan på dator. Med mus flyttar du den bara runt, och du kan också styra med W A S D eller piltangenterna. På mobil blir bordet större i helskärm.",
         "Slå pucken i Hops mål, öppningen i andra änden av bordet. Hops spelar med den rosa klubban. Du kan inte gå över mittlinjen, så vänta tills pucken kommer till din sida.",
-        "Svinga genom pucken i stället för att bara nudda den: farten i din klubba går över i pucken. Ett riktigt hårt slag är ett kraftskott: pucken lyser bärnstensgul, drar en svans efter sig och farten blinkar upp i km/h. Mätaren på högra kanten visar hur hårt du slog, och poängen står på den vänstra.",
+        "Svinga genom pucken i stället för att bara nudda den: farten i din klubba går över i pucken. Ett riktigt hårt slag är ett kraftskott: pucken lyser bärnstensgul, drar en svans efter sig och farten blinkar upp i km/h. Mätaren på högra kanten visar hur hårt du slog, och poängen lyser på spelarskyltarna bredvid bordet.",
         "Svep åt sidan när du slår för att ge pucken skruv, så kurvar den på vägen. Skruven avtar ju längre pucken rullar, och en kant tar bort det mesta av den.",
         "Skydda ditt eget mål mellan skotten. Ställ dig på linjen mellan pucken och mitten av ditt mål, en bit ut framför.",
         "Varje mål är en poäng, och den som fick bollen i mål serverar nästa gång. Först till 7 mål vinner matchen, och det vinnande målet spelas upp igen i slow motion (tryck för att hoppa över).",

@@ -24,7 +24,8 @@ export type RoomId =
   | "rivercrossing"
   | "snake"
   | "brickbreaker"
-  | "pinball";
+  | "pinball"
+  | "airhockey";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -380,6 +381,13 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   pinball: {
     felt: ["#1a2140", "#0f1428"],
     theme: { bar: ["#1a2140", "#141a33"], line: "#c9a35c", ink: "#f4ead2", muted: "#b9b2a0", card: ["#1a2140", "#10152a"], serif: '"Cinzel", Georgia, serif', font: "/fonts/boardroom.css" },
+    ownMusic: true,
+  },
+  // Air Hockey "Midnight Arena" (Shoaib picked B, 22 Nov 2026: a frame round the table as it is, glowing player plates beside it):
+  // night bar, lime line, Orbitron; keeps its own arena music (airMusic)
+  airhockey: {
+    felt: ["#0f2230", "#08121a"],
+    theme: { bar: ["#0f1c26", "#0a141c"], line: "#c8f03c", ink: "#e8f3f6", muted: "#8fb3bd", card: ["#0f1c26", "#08121a"], serif: '"Orbitron", system-ui, sans-serif', font: "/fonts/orbitron.css" },
     ownMusic: true,
   },
   // Space Rocks "Vector Arcade": deep-space navy bar, cyan line, Orbitron; keeps its own gameMusic track (ownMusic)

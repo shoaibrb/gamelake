@@ -1713,7 +1713,7 @@ const en: GuideSet = {
       howTo: [
         "Drag your mallet (the lime one) on your half of the table: the bottom half on a phone, the left half on a computer. With a mouse, just move it; you can also steer with W A S D or the arrow keys. On a phone, full screen makes the table bigger.",
         "Hit the pearl (the puck) into Hops' goal, the gap at the far end of the table. Hops plays the pink mallet. You can't cross the centre line, so wait for the pearl to come to your side.",
-        "Swing through the pearl instead of just touching it: the speed of your mallet goes into the pearl. A really hard hit is a power shot: the pearl glows amber, leaves a trail and its speed flashes up in km/h. The meter on the right rail shows how hard you hit; the score is on the left rail.",
+        "Swing through the pearl instead of just touching it: the speed of your mallet goes into the pearl. A really hard hit is a power shot: the pearl glows amber, leaves a trail and its speed flashes up in km/h. The meter on the right rail shows how hard you hit; the score glows on the player plates beside the table.",
         "Swipe sideways as you hit to put spin on the pearl, and it curves on its way. The spin fades as it travels, and a rail takes most of it off.",
         "Guard your own goal between shots. Stand on the line between the pearl and the middle of your goal, a little way out in front.",
         "Every goal is a point, and the player who was scored on serves next. The first to 7 goals wins the match, and the winning goal plays again in slow motion (tap to skip it).",

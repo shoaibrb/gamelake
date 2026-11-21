@@ -1,4 +1,4 @@
-/* The table takes every touch: fingers steer lily pads, and the page never scrolls or zooms. */
+/* The table takes every touch: fingers steer the mallets, and the page never scrolls or zooms. */
 .wrap {
   position: relative;
   z-index: 1;
@@ -17,9 +17,8 @@
   overflow: hidden;
   touch-action: none;
   cursor: none;
-  box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.16),
-    0 12px 26px rgba(2, 20, 26, 0.45);
+  flex: none;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
 }
 .canvas {
   display: block;
@@ -71,10 +70,10 @@
   box-shadow: 0 8px 22px rgba(2, 20, 26, 0.35);
 }
 .bannerYou {
-  background: #c8f53b;
+  background: #c8f03c;
 }
 .bannerHop {
-  background: #ff8a57;
+  background: #ff7aa8;
 }
 @keyframes goalPop {
   0% {
@@ -115,121 +114,124 @@
   }
 }
 
-/* 2 players on a phone: who's who at each end */
-.sideTag {
-  position: absolute;
-  left: 50%;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: rgba(6, 21, 30, 0.55);
-  color: #eef6ee;
-  font: 800 12px var(--font-sans);
-  pointer-events: none;
-}
-.sideTop {
-  top: 50%;
-  transform: translate(-50%, -150%) rotate(180deg);
-}
-.sideBottom {
-  top: 50%;
-  transform: translate(-50%, 50%);
-}
-
-/* ---------- score in the stats row ---------- */
-.score {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.score b {
-  font-size: 1.15em;
-}
-.dotYou,
-.dotHop {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 2px rgba(10, 31, 43, 0.25);
-}
-.dotYou {
-  background: #c8f53b;
-}
-.dotHop {
-  background: #ff8a57;
-}
-.who {
-  font-size: 13px;
-  font-weight: 700;
-  opacity: 0.8;
-}
-
-/* ---------- "Teach me": a toggle in the stats row ---------- */
-.teachBtn {
-  min-height: 36px;
-  margin-left: auto;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 14px;
-  white-space: nowrap;
-}
-.teachBtn.teachOn {
-  background: #c8f53b;
-  color: #0a1f2b;
-  box-shadow: inset 0 0 0 2px rgba(10, 31, 43, 0.25);
-}
-.teachLabel {
-  margin-left: 6px;
-}
-@media (max-width: 440px) {
-  .teachBtn {
-    min-width: 44px;
-    padding: 0 10px;
-    font-size: 18px;
-  }
-  .teachLabel {
-    display: none;
-  }
-  .who {
-    display: none;
-  }
-}
-
-/* ---------- the row under the table ---------- */
-.bar {
+/* ---------- the player plates (Shoaib picked B of the "Air Hockey: own frame" canvas, 22 Nov 2026) ---------- */
+.wrapSide {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
+}
+.wrapUp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.plate {
+  --c: #c8f03c;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--c);
+  border-radius: 18px;
+  background: rgba(10, 20, 28, 0.85);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c) 28%, transparent), inset 0 0 14px color-mix(in srgb, var(--c) 14%, transparent);
+  color: #e8f3f6;
+  pointer-events: none;
+}
+.plateYou {
+  --c: #c8f03c;
+}
+.plateHop {
+  --c: #ff7aa8;
+}
+.plateDot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+.plateName {
+  font: 700 14px/1.15 "Orbitron", system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plateScore {
+  /* the display font, not Orbitron: its slashed zero reads as a "no" sign at this size */
+  font: 800 34px/1 var(--font-display);
+  color: var(--c);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--c) 65%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+.plateSub {
+  font: 500 12px/1.3 var(--font-sans);
+  color: #8fb3bd;
+}
+/* upright table: a wide plate above (Hops) and below (you) */
+.wrapUp .plate {
   width: 100%;
+  max-width: 560px;
+  min-height: 52px;
+  padding: 6px 16px;
+}
+.wrapUp .plateName {
+  flex: 1;
+}
+.wrapUp .plateSub {
+  display: none;
+}
+.wrapUp .plateScore {
+  order: 3;
+}
+/* table on its side: a tall plate either side */
+.wrapSide .plate {
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  width: 92px;
+  padding: 16px 8px;
+  text-align: center;
+}
+.wrapSide .plateName {
   max-width: 100%;
-  margin: 10px auto 0;
-  user-select: none;
-  -webkit-user-select: none;
+  font-size: 12px;
 }
-.bar > :last-child {
-  margin-left: auto;
+.wrapSide .plateScore {
+  font-size: 48px;
 }
-.keys,
-.firstTo {
-  color: var(--ink);
-  font: 700 13px var(--font-sans);
-  opacity: 0.75;
+.wrapSide .big {
+  width: 124px;
+  padding: 20px 10px;
 }
+.wrapSide .big .plateName {
+  font-size: 14px;
+}
+.wrapSide .big .plateScore {
+  font-size: 64px;
+}
+
+/* Pause in the room's bar */
 .pause {
   flex: none;
-  min-width: 48px;
-  min-height: 40px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--surface-sunken);
-  color: var(--ink);
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(127, 231, 214, 0.35);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8f3f6;
   font: 800 14px var(--font-sans);
   cursor: pointer;
 }
 .pause:disabled {
   opacity: 0.4;
 }
-
 
 /* the replay's "tap to skip", low on the table */
 .skipHint {

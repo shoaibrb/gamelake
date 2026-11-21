@@ -1712,7 +1712,7 @@ const pt: GuideSet = {
       howTo: [
         "Arraste seu rebatedor (o verde-limão) na sua metade da mesa: a de baixo no celular, a esquerda no computador. Com mouse, é só mover; também dá para usar W A S D ou as setas. No celular, a tela cheia deixa a mesa maior.",
         "Acerte a pérola (o disco) no gol do Hops, a abertura do outro lado da mesa. O Hops joga com o rebatedor rosa. Você não pode passar da linha do meio, então espere a pérola vir para o seu lado.",
-        "Bata atravessando a pérola em vez de só encostar: a velocidade do rebatedor passa para a pérola. Um golpe muito forte vira um chute potente: a pérola brilha em âmbar, deixa um rastro e a velocidade aparece em km/h. O medidor na borda direita mostra a força do golpe; o placar fica na borda esquerda.",
+        "Bata atravessando a pérola em vez de só encostar: a velocidade do rebatedor passa para a pérola. Um golpe muito forte vira um chute potente: a pérola brilha em âmbar, deixa um rastro e a velocidade aparece em km/h. O medidor na borda direita mostra a força do golpe; o placar brilha nas placas dos jogadores ao lado da mesa.",
         "Faça um movimento de lado ao bater para dar efeito à pérola, e ela faz uma curva no caminho. O efeito vai sumindo, e uma batida na borda tira quase todo ele.",
         "Proteja o seu gol entre os chutes. Fique na linha entre a pérola e o meio do seu gol, um pouco à frente.",
         "Cada gol vale um ponto, e quem sofreu o gol saca em seguida. Quem fizer 7 gols primeiro vence a partida, e o gol da vitória passa de novo em câmera lenta (toque para pular).",

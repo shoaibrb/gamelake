@@ -908,7 +908,7 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
-Need a new mockup canvas first: Air Hockey, Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
+Need a new mockup canvas first: Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
 Remove a game from this list when its revamp ships.
 
 ## Space Rocks "Vector Arcade" (21 Nov 2026)
@@ -1615,6 +1615,20 @@ guess, never the last letter); the FIRST person to type the whole word wins the 
 and the turn ends; the artist gets half the winner's points. Same device: guessers tap their name and type (`guessFrom`). Strokes reuse Draw Together's fast engine and protocol, wiped every turn (`tn`). Same device mode runs the same engine
 in the browser. Word lists in `words/<locale>.ts` (family-friendly, no brands, no frog words,
 nothing Israel-related). Table options `laps` (turns each) and `secs`.
+
+## Air Hockey "Midnight Arena" frame and hit fix (22 Nov 2026)
+Shoaib wanted the table kept as it is and a frame round it; he picked B of the canvas "Air Hockey: own frame"
+(https://claude.ai/artifact/1s1hXJbyY22YbqFthS4NHX): the room frame (GameShell `room` with `board: true`, `barBelow: !online`, Party as a side
+card `sides`; `ROOMS.airhockey` night bar, lime line, Orbitron, `ownMusic` = airMusic, track "Arena Pulse"), a glowing plate per player
+(`.plate`: beside the table when it lies on its side, above (Hops) and below (you) when upright; names, score, keys or level), your hardest
+shot (km/h) in the bar, Pause in the bar. The rail's LED score is gone (the plates show it); the speed meter stays. Scene `airhockey`.
+Hit fix (Shoaib: "shoots in the direction it's meant to without multiple shots in one hit"): the mallet's follow-through used to catch
+the puck again every sub-step (the puck is capped below the hand's speed), each time a new hit with its own sound and spin, pushed out
+along a drifting normal so it squirted sideways. `Puck.touch` (bit per seat) marks a puck still touching a mallet from the step before;
+then the mallet only carries it along its own line (`touching` branch in movePuck), or, at a glancing angle, takes away the inward speed
+without a new hit. Touches within `RATTLE_T` ticks that are gentle or against a rail make no new hit event (`hitAt`). Check with
+`/home/claude/tools/airhockey/hit.ts` (swings through a resting puck: multi-hits and turn after the hit) and `bots.ts` (Hops vs Hops,
+old engine with `OLD=1`).
 
 ## Air Hockey online
 Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is

@@ -1426,6 +1426,13 @@ export const SCENES: Record<string, Scene> = {
       ["flag", 97, 4, 90, 6, 0.045],
     ],
   },
+  // Air Hockey "Midnight Arena" frame (Shoaib picked B, 22 Nov 2026): the dark arena, aqua on your side, pink on Hops'
+  airhockey: {
+    c: ["#0f2230", "#0b1820", "#08121a"],
+    blobs: [[8, 50, 320, "rgba(127, 231, 214, 0.09)"], [92, 50, 320, "rgba(255, 122, 168, 0.09)"]],
+    a: 0.06,
+    marks: [],
+  },
   pinball: {
     c: ["#1a2140", "#141a33", "#0f1428"],
     blobs: [[50, -8, 300, "rgba(233, 199, 127, 0.07)"]],
@@ -1450,13 +1457,6 @@ export const SCENES: Record<string, Scene> = {
     marks: [
       ["mound", 2, 100, 150, 0],
       ["mound", 98, 100, 150, 0, 0.045],
-    ],
-  },
-  airhockey: {
-    c: ["#1f3a4f", "#142838", "#0e1e2a"],
-    marks: [
-      ["rink", 0, 0, 220, 0],
-      ["rink", 100, 100, 220, 180],
     ],
   },
   dinorun: {
