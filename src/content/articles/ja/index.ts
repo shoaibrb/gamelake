@@ -23,6 +23,7 @@ import t_hyakunin_list from "./hyakunin-isshu-list";
 import t_hyakunin_memorize from "./how-to-memorize-hyakunin-isshu";
 import t_shogi_rules from "./shogi-rules";
 import t_shogi_koma from "./shogi-no-koma";
+import t_tsume from "./tsume-shogi-toha";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_play_pool,
@@ -39,4 +40,5 @@ export const translations: TranslatedArticle[] = [
   t_hyakunin_memorize,
   t_shogi_rules,
   t_shogi_koma,
+  t_tsume,
 ];

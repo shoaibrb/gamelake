@@ -212,7 +212,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "janggi" ? (
         <Janggi locale={locale} />
       ) : id === "shogi" ? (
-        <Shogi locale={locale} />
+        <Shogi locale={locale} tsume={v === "shogi-tsume"} />
       ) : id === "battleship" ? (
         <Battleship locale={locale} />
       ) : id === "ludo" ? (

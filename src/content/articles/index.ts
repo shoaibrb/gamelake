@@ -20,6 +20,7 @@ import hyakuninList from "./en/hyakunin-isshu-list";
 import hyakuninMemorize from "./en/how-to-memorize-hyakunin-isshu";
 import shogiHowToPlay from "./en/how-to-play-shogi";
 import shogiPieces from "./en/shogi-pieces";
+import tsumeShogi from "./en/what-is-tsume-shogi";
 import starBattleSolve from "./en/how-to-solve-star-battle";
 import logicPuzzlesAdults from "./en/logic-puzzles-for-adults";
 import tangramWhat from "./en/what-is-a-tangram";
@@ -290,6 +291,7 @@ export const articles: Article[] = [
   hyakuninMemorize,
   shogiHowToPlay,
   shogiPieces,
+  tsumeShogi,
   starBattleSolve,
   logicPuzzlesAdults,
   tangramWhat,
