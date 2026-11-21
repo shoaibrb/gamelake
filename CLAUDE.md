@@ -935,8 +935,7 @@ muted green snake with a cream dashed stripe, dusty-coral apple, slate blueberri
 hedge-green wall line; Teach me in cream/honey. The lawn is the table's floor (no ring, radius or shadow). Pad buttons are sage SVG arrows; on phones
 `.pad > .mid` hides pause; computers (hover + fine pointer) get no pad or dock and a bigger lawn (Shoaib: keys only on PC). End title "Ouch!" (was "Splash!") in 12 locales. Guides, both articles (7 languages) and the `snake` diagram say
 garden lawn / golden pear / blueberries. Cover from `/home/claude/snakemock/cover.py` (draws with the canvas generator `gen2.py`, saved in the
-project docs as `claude/snake-canvas-gen2.py`). No Daily or Challenge yet: the engine uses Math.random for food, so both need a seeded engine
-first (the mockup shows the cards). Test `/home/claude/tests/snake/play.py` (phone + desktop to the end card, sideways card, full-screen corners).
+project docs as `claude/snake-canvas-gen2.py`). No Daily and no Challenge (Shoaib, 22 Nov 2026: Snake doesn't need them; the mockup's cards were dropped). Test `/home/claude/tests/snake/play.py` (phone + desktop to the end card, sideways card, full-screen corners).
 
 ## Checklist for every new game
 **Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game
