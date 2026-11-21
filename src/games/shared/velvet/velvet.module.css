@@ -272,41 +272,6 @@
   background: var(--v-accent);
   box-shadow: 0 0 14px color-mix(in srgb, var(--v-accent) 50%, transparent);
 }
-.switches {
-  display: flex;
-  gap: 8px;
-  margin-top: 6px;
-  flex-wrap: wrap;
-}
-.switch {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--v-ink) 22%, transparent);
-  background: transparent;
-  color: var(--v-soft);
-  font: 700 0.84rem/1 var(--font-sans, Figtree, system-ui, sans-serif);
-  cursor: pointer;
-}
-.switch svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.switch[aria-pressed="true"] {
-  color: var(--v-on-accent);
-  background: var(--v-accent);
-  border-color: transparent;
-}
-
 /* the menu panel */
 .menu {
   position: relative;
@@ -545,8 +510,7 @@
 }
 .go:focus-visible,
 .ghost:focus-visible,
-.choice:focus-visible,
-.switch:focus-visible {
+.choice:focus-visible {
   outline: 3px solid var(--v-accent2);
   outline-offset: 2px;
 }

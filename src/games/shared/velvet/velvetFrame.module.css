@@ -1,0 +1,209 @@
+/* The couples games' own bar and frame (VelvetFrame.tsx), in each game's Velvet colours (--v-* from themes.ts). */
+.look {
+  --vf-bar: color-mix(in srgb, color-mix(in srgb, var(--v-bg1) 50%, var(--v-bg3)) 82%, #000);
+  /* the shared Cozy kit's buttons and the sound card read these */
+  --cz-ink: var(--v-ink);
+  --cz-sub: var(--v-soft);
+  --cz-line: color-mix(in srgb, var(--v-ink) 18%, transparent);
+  --cz-tool: color-mix(in srgb, var(--v-ink) 10%, transparent);
+  --cz-accent: var(--v-accent);
+  --cz-full-bg: var(--v-bg3);
+  --am-bg: var(--vf-bar);
+  --am-ink: var(--v-ink);
+  --am-muted: var(--v-soft);
+  --am-line: color-mix(in srgb, var(--v-ink) 18%, transparent);
+  --am-accent: var(--v-accent);
+  --am-on: var(--v-on-accent);
+}
+
+.frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  background: var(--v-bg3);
+}
+
+.bar {
+  container-type: inline-size;
+  position: relative;
+  /* above the game, so Hops' bubble and the sound card are never covered */
+  z-index: 8;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  box-sizing: border-box;
+  padding: 8px 14px;
+  background: var(--vf-bar);
+  color: var(--v-ink);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--v-accent) 55%, transparent);
+  font-family: var(--font-sans);
+}
+.titles {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.title {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.modeWrap {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+}
+.modeWrap::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -5px;
+  border: solid var(--v-accent);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.mode {
+  flex: 0 0 auto;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  min-height: 28px;
+  padding: 2px 26px 2px 11px;
+  border: 1.2px solid color-mix(in srgb, var(--v-accent) 60%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--v-accent);
+  font: 700 12.5px/1.2 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mode option {
+  background: var(--vf-bar);
+  color: var(--v-ink);
+}
+.mode:focus-visible {
+  outline: 3px solid var(--v-accent);
+  outline-offset: 2px;
+}
+.modeOne {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 11px;
+  cursor: default;
+}
+.stats {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--v-ink) 78%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.stats > * {
+  color: inherit;
+  background: none;
+  font-size: inherit;
+}
+.tools {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.tools > button,
+.tools > div > button,
+.bar > button {
+  width: 38px;
+  height: 38px;
+}
+
+/* phones: the title over the mode, no stats */
+@container (max-width: 520px) {
+  .bar {
+    gap: 7px;
+  }
+  .titles {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .title {
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.15;
+  }
+  .mode {
+    min-height: 0;
+    padding: 0 16px 0 0;
+    border: 0;
+    font-size: 11.5px;
+  }
+  .modeWrap::after {
+    right: 2px;
+    width: 5px;
+    height: 5px;
+    margin-top: -4px;
+  }
+  .modeOne {
+    padding: 0;
+  }
+  .stats {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .bar {
+    min-height: 52px;
+    padding: 7px 10px;
+  }
+  .tools > button,
+  .tools > div > button,
+  .bar > button {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.body > * {
+  flex: 1 1 auto;
+}
+
+/* full screen: edge to edge, the bar under the notch, the game takes exactly what's left (its root sizes from --gl-avail-h) */
+:global(html.gl-full) .frame {
+  height: 100%;
+}
+:global(html.gl-full) .bar {
+  padding-top: calc(env(safe-area-inset-top) + 8px);
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+}
+:global(html.gl-full) .body {
+  --gl-avail-h: 100%;
+  overflow: auto;
+  padding-bottom: env(safe-area-inset-bottom);
+}

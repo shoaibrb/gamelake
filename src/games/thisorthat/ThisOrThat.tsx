@@ -637,7 +637,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
       onMode={(m) => toMode(m as Mode)}
       stats={
         <>
-          <span className={s.count}>{counter || (online ? o.online : t.same)}</span>
+          <span className={s.count}>{counter}</span>
           <span className={s.hearts} aria-label={t.inSync}>
             {topHearts}
           </span>
@@ -652,6 +652,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
       endSkin={velvetEnd(locale)}
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{}}
       noCoach
       edge
       help={t.help}

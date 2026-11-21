@@ -673,7 +673,7 @@ export function LoveTester({ locale }: { locale: Locale }) {
       modes={modes}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
-      stats={<span className={l.stat}>{screen === "play" ? x.inSync(live.sync) : x.marquee}</span>}
+      stats={screen === "play" ? <span className={l.stat}>{x.inSync(live.sync)}</span> : null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -687,6 +687,7 @@ export function LoveTester({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{}}
       overlay={online && screen !== "result" ? <OnlineOverlay table={table} locale={locale} game="lovetester" intro={x.readyBody} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF4F86", "#6FD3FF"]} /> : undefined}
     >

@@ -1288,7 +1288,7 @@ Every couples game (the 16 decks, This or That, Draw Together, Love Tester, Mind
 cards and music instead of GameLake's standard ones (Shoaib: "like Ragdoll Ruckus and Rooftop Scramble"). Kit in `src/games/shared/velvet/`:
 `themes.ts` (`VELVET[id]`: material `arch` satin/letter/candle/neon/film/blossom/starlight, colours, floating motif, music spec),
 `Velvet.tsx` (`useVelvet(id)` → theme, `look`/`style` for GameShell, soft `sfx`, plays the game's track; `VelvetRoot` (full-frame backdrop
-+ motif), `VelvetTitle` (the pre-game card and menu: title, tagline, 3 steps, Music/Sound switches, `VGroup`/`VChoice` options, Play),
++ motif), `VelvetTitle` (the pre-game card and menu: title, tagline, 3 steps, `VGroup`/`VChoice` options, Play),
 `velvetEnd(locale)` for GameShell's new `endSkin` prop (the shell still supplies XP, badges, rewards, share, sponsor), `velvetCss.online`
 for OnlineOverlay's `look`), `romance.ts` (`romanceTrack(spec)`: one synthesized band with a long soft reverb; each game its own key,
 chords, tempo, metre, comp instrument, lead and groove; intensity 1 = rest, used by Love Tester's rounds), `vsfx.ts` (pick, next, reveal,
@@ -1298,6 +1298,16 @@ variables and `composes` the Velvet buttons. Own-look games (Love Tester, Mind D
 setup/result screens and get the music, effects, no coach and themed online cards (`/home/claude/tools/velvetize.py` did that).
 A new couples game = an entry in `VELVET` (+ its own music spec) and the kit. Check tracks with an OfflineAudioContext render (no NaN,
 RMS about 0.03 like the other games' music).
+Own frame (21 Nov 2026, Shoaib approved option A of the canvas "Couples games: own frame"): every couples game except Escape Room
+passes `velvet` to GameShell (`velvet={{ onMenu }}`, like `room`): `inVelvet` turns on edge/noCoach/hideModes/hopInside/noAudio and wraps
+the game in `VelvetFrame` (`velvet/VelvetFrame.tsx`, `velvetFrame.module.css`): one bar in the game's colours (bar = a dark mix of its
+`bg`, accent line under it): Menu (= `onMenu`, else the current mode again, which resets most games; hidden online), the game's name with
+the mode as a pill (a native select when there are several; phones stack it under the name), the game's `stats` (computers only; never
+repeat the title or mode there), Hops' face, one AudioMenu, full screen. The title card lost its Music/Sound chips. The frame reuses the
+Cozy kit (`cz.look`, `useCozy`, its buttons through `--cz-*` set from `--v-*`); in full screen its body sets `--gl-avail-h: 100%`, so
+game roots sized from it fill exactly the room under the bar. It also follows Together `?play=` links (the mode row that did is hidden).
+Scan: `/home/claude/tests/vframe/scan.py <slugs>` (bar present, full-screen corners, root fills the screen), `play.py` (21 Questions to
+the end card, Menu), `ol.py` (online pill on wrangler dev + pages dev).
 Full screen (all games): GameShell sets `--gl-avail-h` on the fit box (the exact room under the bar); edge games size their root with
 `:global(html.gl-full) .root { min-height: var(--gl-avail-h, …) }` so they fill the frame instead of being shrunk with a gap round them,
 and long screens (MASH, Heartstring's level list) set `height` to it and scroll inside.
@@ -1467,8 +1477,7 @@ automatic pick: the tables cron's `refreshHomeAuto` (server/insights.ts, at most
 rounds, % finished, average seconds) and `autoPick` takes the most played games one person can start alone with 5+ rounds and half
 finished. Both go out in /api/config `home`; the built page shows the build-time popular order until it answers. Games that need two
 people (`TWO_PLUS`, couples) never show. Test: `/home/claude/tests/spot/run.py` (routes /api/config: none, auto, pinned).
-Own-frame games (Minesweeper, Sudoku, Word Search: `data-gl-frame`, `useFullFit`, sharing `minesweeper.module.css`) are centred
-below their top row in upright full screen (portrait rule in `globals.css`). Minesweeper: Dig/Flag are icon buttons
+Minesweeper: Dig/Flag are icon buttons
 (`.iconSwitch`) and there is no New game button (Play again or a mode starts a board).
 Desktop header (16 Nov 2026, Shoaib approved the mockup; Couples pill removed 17 Nov: only seasonal pills now, Christmas/New Year by
 `christmasSeason()`, Valentine's 15 Jan–15 Feb (pt 20 May–13 Jun) by `seasonScript` → `<html data-val>`): Play together ·

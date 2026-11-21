@@ -464,6 +464,7 @@ export function Fortune({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{}}
     >
       <div className={f.root} data-mode={mode}>
         {stage}

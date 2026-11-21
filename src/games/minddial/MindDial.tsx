@@ -691,7 +691,7 @@ export function MindDial({ locale }: { locale: Locale }) {
       modes={modes}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
-      stats={<span className={d.stat}>{g && !online && g.step !== "end" ? x.card(g.i + 1, g.deals.length) : "Mind Dial"}</span>}
+      stats={g && !online && g.step !== "end" ? <span className={d.stat}>{x.card(g.i + 1, g.deals.length)}</span> : null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -705,6 +705,7 @@ export function MindDial({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{}}
       overlay={online && !ov?.done ? <OnlineOverlay table={table} locale={locale} game="minddial" intro={x.setupBody} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={SEAT_COLORS} /> : undefined}
     >

@@ -280,7 +280,7 @@ export function CoupleShow({ locale }: { locale: Locale }) {
       modes={[{ id: "same", label: x.play }]}
       mode="same"
       onMode={() => undefined}
-      stats={<span className={c.stat}>{step === "setup" ? x.play : step === "end" ? x.finish : x.roundOf(r + 1)}</span>}
+      stats={step === "setup" ? null : <span className={c.stat}>{step === "end" ? x.finish : x.roundOf(r + 1)}</span>}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -293,6 +293,12 @@ export function CoupleShow({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{
+        onMenu: () => {
+          setStep("setup");
+          setNames(["", ""]);
+        },
+      }}
     >
       <div className={c.root} data-step={step}>
         <div className={c.marquee}>

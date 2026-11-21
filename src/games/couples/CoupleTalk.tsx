@@ -286,7 +286,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
       modes={modes}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
-      stats={<span className={s.count}>{counter || (online ? o.online : t.same)}</span>}
+      stats={<span className={s.count}>{counter}</span>}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -296,6 +296,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
       endSkin={velvetEnd(locale)}
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{}}
       noCoach
       edge
       help={x.help}

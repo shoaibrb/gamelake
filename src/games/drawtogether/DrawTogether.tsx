@@ -1156,6 +1156,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       endSkin={velvetEnd(locale)}
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{ onMenu: () => setIntro(true) }}
       noCoach
       help={t.help}
       lesson={lesson}

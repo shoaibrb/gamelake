@@ -871,6 +871,7 @@ export function Duet({ locale }: { locale: Locale }) {
       noAudio
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{ onMenu: quit }}
     >
       <div className={s.root} data-coarse={coarse ? "1" : undefined}>
         {online ? poster : songsScreen}

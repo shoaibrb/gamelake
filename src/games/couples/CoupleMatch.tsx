@@ -683,7 +683,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
       modes={modes}
       mode={mode}
       onMode={(md) => toMode(md as Mode)}
-      stats={<span className={m.count}>{counter || (online ? o.online : t.same)}</span>}
+      stats={<span className={m.count}>{counter}</span>}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -697,6 +697,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{}}
       overlay={online && !(ov?.done && screen !== "play") ? <OnlineOverlay table={table} locale={locale} game={meta.id as TableGame} intro={t.onlineIntro} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF7AA2", "#9ED9FF"]} /> : undefined}
     >

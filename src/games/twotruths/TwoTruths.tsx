@@ -909,7 +909,7 @@ export function TwoTruths({ locale }: { locale: Locale }) {
       modes={modes}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
-      stats={<span className={t.stat}>{x.title}</span>}
+      stats={null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -923,6 +923,7 @@ export function TwoTruths({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{}}
       overlay={online && !ov?.done ? <OnlineOverlay table={table} locale={locale} game="twotruths" intro={x.tagline} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={SEAT_COLORS} /> : undefined}
     >

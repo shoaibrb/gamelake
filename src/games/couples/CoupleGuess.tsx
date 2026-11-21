@@ -536,7 +536,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
       onMode={(m) => toMode(m as Mode)}
       stats={
         <>
-          <span className={s.count}>{counter || (online ? o.online : t.same)}</span>
+          <span className={s.count}>{counter}</span>
           <span className={s.hearts} aria-label={t.inSync}>
             {topHearts}
           </span>
@@ -551,6 +551,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
       endSkin={velvetEnd(locale)}
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{}}
       noCoach
       edge
       help={meta.intro[locale]}

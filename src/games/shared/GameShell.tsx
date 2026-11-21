@@ -56,6 +56,8 @@ import { RewardUnlock, newRewards } from "./RewardUnlock";
 import { HopHide, HopShow, useHopFold } from "./HopFold";
 import { HopChipContext } from "./HopChip";
 import { RoomFrame, roomCss, roomEnd, roomQuiet, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
+import { VelvetFrame, velvetFrameCss, type VelvetFrameSpec } from "./velvet/VelvetFrame";
+import { cz } from "./cozy/Cozy";
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -132,6 +134,11 @@ type Props = {
    * round the game, from its own modes, stats and `below`, and plays the table's own music.
    */
   room?: RoomSpec;
+  /**
+   * A couples game in its own Velvet frame (velvet/VelvetFrame.tsx): one bar inside the game with the title, the mode, the stats,
+   * Hops, sound and full screen; no mode row, Hops line or level bar above it. `onMenu` = back to the game's start card.
+   */
+  velvet?: VelvetFrameSpec;
 };
 
 /** A card game's props as the frame needs them: own bar, own start and end cards, everything inside the felt. */
@@ -170,6 +177,26 @@ function inRoom(q: Props): Props {
   };
 }
 
+/** A couples game's props as its own frame needs them (see `velvet`). */
+function inVelvet(q: Props, gameId: string): Props {
+  if (!q.velvet) return q;
+  return {
+    ...q,
+    edge: true,
+    noCoach: true,
+    hideModes: true,
+    hopInside: true,
+    noAudio: true,
+    stats: null,
+    look: `${cz.look} ${velvetFrameCss.look}${q.look ? ` ${q.look}` : ""}`,
+    children: (
+      <VelvetFrame locale={q.locale} gameId={gameId} modes={q.modes} mode={q.mode} onMode={q.onMode} stats={q.stats} spec={q.velvet}>
+        {q.children}
+      </VelvetFrame>
+    ),
+  };
+}
+
 /** The pieces of the end card for a game that draws its own (`endSkin`). */
 export type EndParts = {
   end: EndCard;
@@ -201,7 +228,8 @@ function safeInsets(): number {
 const MIN_FIT = 0.6;
 
 export function GameShell(props: Props) {
-  const p = inRoom(props);
+  const gid = useGameId();
+  const p = inVelvet(inRoom(props), gid ?? "");
   const t = chrome(p.locale);
   const noMusic = !!p.noMusic;
   const [muted, setMutedState] = useState(false);
@@ -210,7 +238,6 @@ export function GameShell(props: Props) {
   const [phone, setPhone] = useState(false);
   // the game's own music instead of the old lake tune (games with a soundtrack of their own set it first, in their own effects);
   // declared before the effect that asks for music, so no lake bar ever starts
-  const gid = useGameId();
   useEffect(() => {
     if (noMusic || !gid || currentMusicTrack()) return;
     const own = gameTrack(gid) ?? gameTrack(gid.split("-")[0]);

@@ -333,7 +333,7 @@ export function Mash({ locale }: { locale: Locale }) {
       modes={[{ id: "play", label: x.play }]}
       mode="play"
       onMode={() => undefined}
-      stats={<span className={m.stat}>MASH</span>}
+      stats={null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -346,6 +346,14 @@ export function Mash({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{
+        onMenu: () => {
+          setScreen("setup");
+          setOut(new Set());
+          setLeft(null);
+          setName("");
+        },
+      }}
     >
       <div className={m.root} data-screen={screen}>
         <div className={m.paper}>{body}</div>

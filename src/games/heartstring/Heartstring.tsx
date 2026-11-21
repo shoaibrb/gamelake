@@ -759,6 +759,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
+      velvet={{ onMenu: () => setScreen("levels") }}
     >
       <div className={s.root} data-screen={screen} data-coarse={coarse ? "1" : undefined}>
         {screen === "levels" && !online ? levelsScreen : playScreen}
