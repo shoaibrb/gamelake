@@ -12,7 +12,6 @@ export type BingoStrings = {
   speedTitle: string;
   speed: { slow: string; normal: string; fast: string };
   autoDab: string;
-  start: string;
   intro: string;
   prize: Record<Style, Record<Prize, string>>;
   claim: (p: string) => string;
@@ -62,7 +61,6 @@ const en: BingoStrings = {
   speedTitle: "Speed",
   speed: { slow: "Slow", normal: "Normal", fast: "Fast" },
   autoDab: "Auto-dab",
-  start: "Start bingo",
   intro: "Hops calls the numbers. Dab them on your card and shout first when you win a prize.",
   prize: prize("One line", "Two lines", "Full house", "Line", "Full card"),
   claim: (p) => `${p}!`,
@@ -107,7 +105,6 @@ const es: BingoStrings = {
   speedTitle: "Velocidad",
   speed: { slow: "Lenta", normal: "Normal", fast: "Rápida" },
   autoDab: "Marcar solo",
-  start: "Empezar bingo",
   intro: "Hops canta los números. Márcalos en tu cartón y canta el primero cuando ganes un premio.",
   prize: prize("Línea", "Doble línea", "¡Bingo!", "Línea", "¡Bingo!"),
   claim: (p) => (p.startsWith("¡") ? p : `¡${p}!`),
@@ -152,7 +149,6 @@ const pt: BingoStrings = {
   speedTitle: "Velocidade",
   speed: { slow: "Lenta", normal: "Normal", fast: "Rápida" },
   autoDab: "Marcar sozinho",
-  start: "Começar bingo",
   intro: "O Hops canta os números. Marque na sua cartela e grite primeiro quando ganhar um prêmio.",
   prize: prize("Linha", "Duas linhas", "Cartela cheia", "Linha", "Bingo!"),
   claim: (p) => (p.endsWith("!") ? p : `${p}!`),
@@ -197,7 +193,6 @@ const tr: BingoStrings = {
   speedTitle: "Hız",
   speed: { slow: "Yavaş", normal: "Normal", fast: "Hızlı" },
   autoDab: "Otomatik işaretle",
-  start: "Tombalaya başla",
   intro: "Hops torbadan sayıları çeker. Kartındakileri işaretle, bir ödülü tamamlayınca ilk sen bağır.",
   prize: prize("1. Çinko", "2. Çinko", "Tombala", "Çinko", "Tombala"),
   claim: (p) => `${p}!`,
@@ -242,7 +237,6 @@ const fr: BingoStrings = {
   speedTitle: "Vitesse",
   speed: { slow: "Lente", normal: "Normale", fast: "Rapide" },
   autoDab: "Marquer tout seul",
-  start: "Commencer",
   intro: "Hops tire les numéros. Marquez-les sur votre carton et criez le premier quand vous gagnez.",
   prize: prize("Quine", "Double quine", "Carton plein", "Ligne", "Carton plein"),
   claim: (p) => `${p} !`,
@@ -287,7 +281,6 @@ const de: BingoStrings = {
   speedTitle: "Tempo",
   speed: { slow: "Langsam", normal: "Normal", fast: "Schnell" },
   autoDab: "Automatisch markieren",
-  start: "Bingo starten",
   intro: "Hops zieht die Zahlen. Markiere sie auf deiner Karte und ruf als Erster, wenn du gewinnst.",
   prize: prize("Eine Reihe", "Zwei Reihen", "Bingo", "Reihe", "Volle Karte"),
   claim: (p) => `${p}!`,
@@ -332,7 +325,6 @@ const it: BingoStrings = {
   speedTitle: "Velocità",
   speed: { slow: "Lenta", normal: "Normale", fast: "Veloce" },
   autoDab: "Segna da solo",
-  start: "Inizia la tombola",
   intro: "Hops estrae i numeri. Segnali sulla cartella e grida per primo quando vinci un premio.",
   prize: prize("Cinquina", "Doppia cinquina", "Tombola", "Linea", "Bingo"),
   claim: (p) => `${p}!`,
@@ -377,7 +369,6 @@ const ko: BingoStrings = {
   speedTitle: "속도",
   speed: { slow: "느리게", normal: "보통", fast: "빠르게" },
   autoDab: "자동 체크",
-  start: "빙고 시작",
   intro: "홉스가 번호를 불러요. 카드에서 번호를 체크하고, 상을 따면 가장 먼저 외치세요.",
   prize: prize("한 줄", "두 줄", "풀하우스", "한 줄", "전체 카드"),
   claim: (p) => `${p}!`,
@@ -422,7 +413,6 @@ const ja: BingoStrings = {
   speedTitle: "スピード",
   speed: { slow: "ゆっくり", normal: "ふつう", fast: "はやい" },
   autoDab: "自動でマーク",
-  start: "ビンゴを始める",
   intro: "Hopsが番号を読み上げます。カードの番号にマークして、賞品がそろったら誰よりも早くコールしましょう。",
   prize: prize("1ライン", "2ライン", "フルハウス", "ライン", "全マス"),
   claim: (p) => `${p}！`,
@@ -467,7 +457,6 @@ const nl: BingoStrings = {
   speedTitle: "Snelheid",
   speed: { slow: "Langzaam", normal: "Normaal", fast: "Snel" },
   autoDab: "Automatisch afvinken",
-  start: "Start bingo",
   intro: "Hops roept de nummers. Vink ze af op je kaart en roep als eerste als je een prijs wint.",
   prize: prize("Eén rij", "Twee rijen", "Volle kaart", "Rij", "Volle kaart"),
   claim: (p) => `${p}!`,
@@ -512,7 +501,6 @@ const sv: BingoStrings = {
   speedTitle: "Tempo",
   speed: { slow: "Långsamt", normal: "Normalt", fast: "Snabbt" },
   autoDab: "Automarkera",
-  start: "Starta bingo",
   intro: "Hops ropar upp numren. Markera dem på din bricka och ropa först när du vinner ett pris.",
   prize: prize("En rad", "Två rader", "Full bricka", "Rad", "Hel bricka"),
   claim: (p) => `${p}!`,
@@ -557,7 +545,6 @@ const pl: BingoStrings = {
   speedTitle: "Tempo",
   speed: { slow: "Wolno", normal: "Normalnie", fast: "Szybko" },
   autoDab: "Zaznaczaj samo",
-  start: "Zacznij bingo",
   intro: "Hops losuje liczby. Zaznaczaj je na karcie i krzyknij pierwszy, gdy wygrasz nagrodę.",
   prize: prize("Linia", "Dwie linie", "Bingo", "Linia", "Pełna karta"),
   claim: (p) => `${p}!`,

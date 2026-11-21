@@ -122,16 +122,27 @@
   :global(html.gl-full) [data-room-table] .pier .num, :global(html.gl-full) [data-room-table] .pier .free { font-size: 1.5rem; }
 }
 
-/* Christmas Bingo: red and gold balls, pine-green free space, holly-red dabs */
-.xmas { --dab: #c0303e; --ball: #d23a48; --ball-d: #7a1622; }
-.xmas .card { background: #fffaf0; box-shadow: 0 5px 0 #d8c39a; }
-.xmas .head span { color: #1f6b4a; }
-.xmas .board span.out { background: #1f6b4a; }
-/* New Year Bingo: gold dabs and balls on cream cards, midnight-violet headings */
-.ny { --dab: #c99a1e; --ball: #e2b23a; --ball-d: #2a2466; }
-.ny .card { background: #fff8e1; box-shadow: 0 5px 0 #d9bf7a; }
-.ny .head span { color: #2a2466; }
-.ny .board span.out { background: #2a2466; }
+/* The festive versions of the pier (the Christmas and New Year Bingo pages): the same layout on a pine-green or midnight felt,
+   with red-and-green or gold-and-violet balls (Bingo.tsx PALETTES), cream cards and the room's own bar. */
+.pier.xmas { --dab: rgba(192, 48, 62, 0.55); --coral: #c0303e; color: #fbf3e6; }
+.pier.xmas .prize { background: rgba(255, 255, 255, 0.12); color: #f3e3d0; }
+.pier.xmas .prize.now { background: #e2b23a; color: #3a0e14; }
+.pier.xmas .prize.taken { background: rgba(255, 255, 255, 0.06); color: #b9a99a; }
+.pier.xmas .free { background: #2f7a52; }
+.pier.xmas .claim, .pier.xmas .go { color: #fff; box-shadow: 0 5px 0 #7a1622; }
+.pier.xmas .claim:active:not(:disabled), .pier.xmas .go:active:not(:disabled) { box-shadow: 0 3px 0 #7a1622; }
+.pier.xmas .board span.out { background: #c0303e; color: #fff; }
+.pier.xmas .ghost.on { color: #ffb3b8; }
+.pier.ny { --dab: rgba(226, 178, 58, 0.6); --coral: #e2b23a; color: #fbf6e6; }
+.pier.ny .prize { background: rgba(255, 255, 255, 0.12); color: #e4e0f4; }
+.pier.ny .prize.now { background: #e2b23a; color: #1c1840; }
+.pier.ny .prize.taken { background: rgba(255, 255, 255, 0.06); color: #9a95b8; }
+.pier.ny .free { background: #4f5fb8; }
+.pier.ny .claim, .pier.ny .go { color: #1c1840; box-shadow: 0 5px 0 #9a7418; }
+.pier.ny .claim:active:not(:disabled), .pier.ny .go:active:not(:disabled) { box-shadow: 0 3px 0 #9a7418; }
+.pier.ny .board span.out { background: #e2b23a; color: #1c1840; }
+.pier.ny .ghost.on { color: #f6d98a; }
+.pier.xmas .ghost, .pier.ny .ghost { border-color: rgba(255, 255, 255, 0.25); color: inherit; }
 
 @media (max-width: 420px) {
   .ball { width: 80px; height: 80px; }
