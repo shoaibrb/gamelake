@@ -8,7 +8,8 @@ import type { TableSpec } from "./tunes";
 export type RoomId =
   | "solitaire" | "spider" | "freecell" | "pyramid" | "tripeaks" | "golf"
   | "hearts" | "spades" | "batak" | "pinochle" | "belote" | "crazyeights" | "cribbage" | "okey"
-  | "scopa" | "briscola" | "tressette" | "scala40" | "burraco" | "machiavelli" | "truco";
+  | "scopa" | "briscola" | "tressette" | "scala40" | "burraco" | "machiavelli" | "truco"
+  | "klaverjassen" | "toepen" | "plump";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -104,6 +105,19 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune: TableSpec }> 
   truco: {
     felt: ["#4f6a2c", "#222f10"],
     tune: { key: 52, prog: [[0, "min"], [0, "min"], [7, "7"], [7, "7"], [0, "min"], [5, "min"], [7, "7"], [0, "min"]], bpm: 112, meter: 4, comp: "guitar", pat: "milonga", bass: "habanera", groove: "milonga", lead: "accordion", scale: HARMONIC, seed: 211, busy: 0.55, gain: 1.66 },
+  },
+  // the Dutch and Swedish tables (bruin café baize, the oak bar, a birch table with a blue runner)
+  klaverjassen: {
+    felt: ["#2f6a42", "#13311d"],
+    tune: { key: 53, prog: [[0, "6"], [7, "7"], [7, "7"], [0, "6"], [5, "6"], [0, "6"], [7, "7"], [0, "6"]], bpm: 132, meter: 3, comp: "accordion", pat: "waltz", bass: "oompah", groove: "waltz", lead: "clarinet", scale: MAJOR, seed: 211, busy: 0.55, gain: 2.07 },
+  },
+  toepen: {
+    felt: ["#7a4e2a", "#36210e"],
+    tune: { key: 55, prog: [[0, "maj"], [7, "7"], [7, "7"], [0, "maj"], [5, "maj"], [0, "maj"], [7, "7"], [0, "maj"]], bpm: 116, meter: 4, comp: "accordion", pat: "offbeat", bass: "oompah", groove: "polka", lead: "trumpet", scale: MAJOR, seed: 223, busy: 0.5, gain: 2.13 },
+  },
+  plump: {
+    felt: ["#4d6a86", "#1e2c3c"],
+    tune: { key: 50, prog: [[0, "min"], [10, "maj"], [3, "maj"], [7, "7"], [0, "min"], [5, "min"], [7, "7"], [0, "min"]], bpm: 126, meter: 3, comp: "guitar", pat: "strum", bass: "pluck", groove: "folk", lead: "violin", scale: DORIAN, seed: 227, busy: 0.6, gain: 1.5 },
   },
 };
 

@@ -151,8 +151,12 @@
     batak: ["#8a2a24", "#40100c"], pinochle: ["#2f5a3d", "#14301d"], belote: ["#2b5a86", "#112a44"], crazyeights: ["#5a2f72", "#28123a"],
     cribbage: ["#46603a", "#1f2f18"], okey: ["#2a6a62", "#11332f"], scopa: ["#666230", "#2f2d10"], briscola: ["#9a4a30", "#461c0f"],
     tressette: ["#6a2438", "#2e0c18"], scala40: ["#36573f", "#16281b"], burraco: ["#296778", "#0f303a"], machiavelli: ["#8a6a2a", "#3d2c0c"],
-    truco: ["#4f6a2c", "#222f10"],
+    truco: ["#4f6a2c", "#222f10"], klaverjassen: ["#2f6a42", "#13311d"], toepen: ["#7a4e2a", "#36210e"], plump: ["#4d6a86", "#1e2c3c"],
   };
+  /** A round beer mat with a printed number. */
+  const mat = (K, cx, cy, r, text, ink) =>
+    `<g filter="url(#${K.shadow})"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#F4ECDA"/><circle cx="${cx}" cy="${cy}" r="${R(r * 0.86)}" fill="none" stroke="${ink}" stroke-width="3"/>` +
+    `<text x="${cx}" y="${cy + 1}" text-anchor="middle" dominant-baseline="central" font-family="Fraunces" font-weight="800" font-size="${R(r * 0.8)}" fill="${ink}">${text}</text></g>`;
 
   const C = {};
 
@@ -423,6 +427,39 @@
       `<path d="M296 300 C290 324 300 340 320 340 C340 340 350 324 344 300Z" fill="none" stroke="#4E3016" stroke-width="2"/><rect x="292" y="292" width="56" height="10" rx="5" fill="url(#${K.gold})"/>` +
       `<ellipse cx="320" cy="294" rx="22" ry="4" fill="#3E5A1A"/><path d="M326 294 L344 250" stroke="url(#${K.gold})" stroke-width="4" stroke-linecap="round"/></g>`;
     return scene(K, F.truco, o, { light: [200, 160] });
+  };
+
+  // Klaverjassen: the two top trumps (Jack and Nine of clubs) lit, the Ace beside, and the roem on a beer mat
+  C.klaverjassen = () => {
+    const K = kit();
+    let o = "";
+    o += face(K, 70, 112, 84, "Ac", -14) + face(K, 150, 96, 92, "Jc", -2, { glow: "#FFD98A" }) + face(K, 230, 108, 92, "9c", 12, { glow: "#FFD98A" });
+    o += mat(K, 96, 318, 34, "+50", "#B8262F");
+    o += back(K, 300, 280, 54, 12) + back(K, 304, 276, 54, 12);
+    return scene(K, F.klaverjassen, o, { light: [200, 150] });
+  };
+  // Toepen: the last trick decides: a Ten (the top card) played, three more in hand, the stake on a beer mat
+  C.toepen = () => {
+    const K = kit();
+    let o = "";
+    ["Jh", "Qh", "Kh"].forEach((c, i) => (o += face(K, 58 + i * 46, 196 + Math.abs(i - 1) * 8, 70, c, (i - 1) * 9)));
+    o += face(K, 214, 80, 96, "10h", 8, { glow: "#FFD98A" });
+    o += mat(K, 318, 318, 36, "3", "#1D4E8F");
+    o += glint(96, 84, 8) + glint(330, 120, 6);
+    return scene(K, F.toepen, o, { light: [210, 150] });
+  };
+  // Plump: a bid kept: the score sheet with the rounds and a winning trick on the blue runner
+  C.plump = () => {
+    const K = kit();
+    let o = "";
+    o += `<g filter="url(#${K.shadow})" transform="rotate(-6 92 250)"><rect x="34" y="176" width="118" height="152" rx="6" fill="#FBF7EC"/>`;
+    for (let i = 0; i < 7; i++) o += `<line x1="44" y1="${206 + i * 17}" x2="142" y2="${206 + i * 17}" stroke="#9DB3CF" stroke-width="1"/>`;
+    o += `<line x1="92" y1="186" x2="92" y2="318" stroke="#C9483F" stroke-width="1.4"/>`;
+    [["2", "12"], ["0", "5"], ["3", "13"], ["1", "11"], ["2", "0"]].forEach(([b, sc], i) => (o += `<text x="66" y="${222 + i * 17}" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="13" fill="#2A3A5A">${b}</text><text x="118" y="${222 + i * 17}" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="13" fill="${sc === "0" ? "#B8262F" : "#2A3A5A"}">${sc}</text>`));
+    o += `</g>`;
+    o += face(K, 184, 86, 84, "Qs", -8) + face(K, 250, 98, 92, "As", 8, { glow: "#FFD98A" });
+    o += face(K, 232, 226, 74, "7d", -4) + face(K, 292, 232, 74, "Kd", 10);
+    return scene(K, F.plump, o, { light: [200, 150] });
   };
 
   window.ROOM_COVERS = C;

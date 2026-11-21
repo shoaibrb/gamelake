@@ -38,7 +38,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "Quiet Hand", spider: "Night Web", freecell: "Harbour Lights", pyramid: "Sand Steps", tripeaks: "Mountain Air",
       golf: "Clubhouse Rag", hearts: "Parlour Waltz", spades: "Midnight Club", batak: "Bosphorus Nights", pinochle: "Beer Garden Polka",
       belote: "Café Musette", crazyeights: "Wild Card Bounce", cribbage: "Pub Fiddle", okey: "Tea Garden", scopa: "Piazza Tarantella",
-      briscola: "Sunday Waltz", tressette: "Serenata", scala40: "Riviera Swing", burraco: "Aperitivo", machiavelli: "Palazzo", truco: "Corner Milonga",
+      briscola: "Sunday Waltz", tressette: "Serenata", scala40: "Riviera Swing", burraco: "Aperitivo", machiavelli: "Palazzo", truco: "Corner Milonga", klaverjassen: "Café Waltz", toepen: "Bar Polka", plump: "Midsummer Polska",
     },
   },
   es: {
@@ -58,7 +58,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "Mano tranquila", spider: "Telaraña nocturna", freecell: "Luces del puerto", pyramid: "Escalones de arena", tripeaks: "Aire de montaña",
       golf: "Rag del club", hearts: "Vals de salón", spades: "Club de medianoche", batak: "Noches del Bósforo", pinochle: "Polca de jardín",
       belote: "Café musette", crazyeights: "Rebote comodín", cribbage: "Violín de taberna", okey: "Jardín de té", scopa: "Tarantela de plaza",
-      briscola: "Vals de domingo", tressette: "Serenata", scala40: "Swing de la Riviera", burraco: "Aperitivo", machiavelli: "Palacio", truco: "Milonga de esquina",
+      briscola: "Vals de domingo", tressette: "Serenata", scala40: "Swing de la Riviera", burraco: "Aperitivo", machiavelli: "Palacio", truco: "Milonga de esquina", klaverjassen: "Vals del café", toepen: "Polca de bar", plump: "Polska de verano",
     },
   },
   pt: {
@@ -78,7 +78,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "Mão tranquila", spider: "Teia da noite", freecell: "Luzes do porto", pyramid: "Degraus de areia", tripeaks: "Ar da montanha",
       golf: "Rag do clube", hearts: "Valsa de salão", spades: "Clube da meia-noite", batak: "Noites do Bósforo", pinochle: "Polca do jardim",
       belote: "Café musette", crazyeights: "Pulo do curinga", cribbage: "Rabeca da taberna", okey: "Jardim de chá", scopa: "Tarantela da praça",
-      briscola: "Valsa de domingo", tressette: "Serenata", scala40: "Swing da Riviera", burraco: "Aperitivo", machiavelli: "Palácio", truco: "Milonga da esquina",
+      briscola: "Valsa de domingo", tressette: "Serenata", scala40: "Swing da Riviera", burraco: "Aperitivo", machiavelli: "Palácio", truco: "Milonga da esquina", klaverjassen: "Valsa do café", toepen: "Polca do bar", plump: "Polska de verão",
     },
   },
   tr: {
@@ -98,7 +98,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "Sakin El", spider: "Gece Ağı", freecell: "Liman Işıkları", pyramid: "Kum Basamakları", tripeaks: "Dağ Havası",
       golf: "Kulüp Ragtime'ı", hearts: "Salon Valsi", spades: "Gece Yarısı Kulübü", batak: "Boğaz Geceleri", pinochle: "Bahçe Polkası",
       belote: "Kafe Müzet", crazyeights: "Joker Sekmesi", cribbage: "Meyhane Kemanı", okey: "Çay Bahçesi", scopa: "Meydan Tarantellası",
-      briscola: "Pazar Valsi", tressette: "Serenat", scala40: "Riviera Swingi", burraco: "Aperatif", machiavelli: "Saray", truco: "Köşe Milongası",
+      briscola: "Pazar Valsi", tressette: "Serenat", scala40: "Riviera Swingi", burraco: "Aperatif", machiavelli: "Saray", truco: "Köşe Milongası", klaverjassen: "Kafe Valsi", toepen: "Bar Polkası", plump: "Yaz Polskası",
     },
   },
   fr: {
@@ -118,7 +118,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "Main tranquille", spider: "Toile de nuit", freecell: "Lumières du port", pyramid: "Marches de sable", tripeaks: "Air de montagne",
       golf: "Rag du club", hearts: "Valse de salon", spades: "Club de minuit", batak: "Nuits du Bosphore", pinochle: "Polka du jardin",
       belote: "Café musette", crazyeights: "Rebond du joker", cribbage: "Violon de taverne", okey: "Jardin de thé", scopa: "Tarentelle de la piazza",
-      briscola: "Valse du dimanche", tressette: "Sérénade", scala40: "Swing de la Riviera", burraco: "Apéritif", machiavelli: "Palazzo", truco: "Milonga du coin",
+      briscola: "Valse du dimanche", tressette: "Sérénade", scala40: "Swing de la Riviera", burraco: "Apéritif", machiavelli: "Palazzo", truco: "Milonga du coin", klaverjassen: "Valse du café", toepen: "Polka du comptoir", plump: "Polska de la Saint-Jean",
     },
   },
   de: {
@@ -138,7 +138,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "Ruhige Hand", spider: "Nachtnetz", freecell: "Hafenlichter", pyramid: "Sandstufen", tripeaks: "Bergluft",
       golf: "Clubhaus-Rag", hearts: "Salonwalzer", spades: "Mitternachtsclub", batak: "Bosporusnächte", pinochle: "Gartenpolka",
       belote: "Café Musette", crazyeights: "Jokersprung", cribbage: "Kneipenfiedel", okey: "Teegarten", scopa: "Piazza-Tarantella",
-      briscola: "Sonntagswalzer", tressette: "Serenata", scala40: "Riviera-Swing", burraco: "Aperitivo", machiavelli: "Palazzo", truco: "Eck-Milonga",
+      briscola: "Sonntagswalzer", tressette: "Serenata", scala40: "Riviera-Swing", burraco: "Aperitivo", machiavelli: "Palazzo", truco: "Eck-Milonga", klaverjassen: "Kaffeehaus-Walzer", toepen: "Kneipen-Polka", plump: "Mittsommer-Polska",
     },
   },
   pl: {
@@ -158,7 +158,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "Spokojna ręka", spider: "Nocna sieć", freecell: "Światła portu", pyramid: "Piaskowe stopnie", tripeaks: "Górskie powietrze",
       golf: "Klubowy rag", hearts: "Walc salonowy", spades: "Klub o północy", batak: "Noce nad Bosforem", pinochle: "Polka w ogrodzie",
       belote: "Kawiarniane musette", crazyeights: "Skok dżokera", cribbage: "Skrzypce z tawerny", okey: "Herbaciany ogród", scopa: "Tarantela na placu",
-      briscola: "Niedzielny walc", tressette: "Serenada", scala40: "Swing z Riwiery", burraco: "Aperitivo", machiavelli: "Pałac", truco: "Milonga zza rogu",
+      briscola: "Niedzielny walc", tressette: "Serenada", scala40: "Swing z Riwiery", burraco: "Aperitivo", machiavelli: "Pałac", truco: "Milonga zza rogu", klaverjassen: "Kawiarniany walc", toepen: "Barowa polka", plump: "Świętojańska polska",
     },
   },
   it: {
@@ -178,7 +178,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "Mano tranquilla", spider: "Ragnatela di notte", freecell: "Luci del porto", pyramid: "Gradini di sabbia", tripeaks: "Aria di montagna",
       golf: "Rag del circolo", hearts: "Valzer da salotto", spades: "Club di mezzanotte", batak: "Notti sul Bosforo", pinochle: "Polka in giardino",
       belote: "Café musette", crazyeights: "Rimbalzo del jolly", cribbage: "Violino da taverna", okey: "Giardino del tè", scopa: "Tarantella in piazza",
-      briscola: "Valzer della domenica", tressette: "Serenata", scala40: "Swing della Riviera", burraco: "Aperitivo", machiavelli: "Palazzo", truco: "Milonga d'angolo",
+      briscola: "Valzer della domenica", tressette: "Serenata", scala40: "Swing della Riviera", burraco: "Aperitivo", machiavelli: "Palazzo", truco: "Milonga d'angolo", klaverjassen: "Valzer del caffè", toepen: "Polka del bar", plump: "Polska di mezza estate",
     },
   },
   nl: {
@@ -198,7 +198,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "Rustige hand", spider: "Nachtweb", freecell: "Havenlichtjes", pyramid: "Zandtreden", tripeaks: "Berglucht",
       golf: "Clubhuisrag", hearts: "Salonwals", spades: "Middernachtclub", batak: "Bosporusnachten", pinochle: "Tuinpolka",
       belote: "Café musette", crazyeights: "Jokersprong", cribbage: "Kroegviool", okey: "Theetuin", scopa: "Pleintarantella",
-      briscola: "Zondagswals", tressette: "Serenade", scala40: "Rivièraswing", burraco: "Aperitivo", machiavelli: "Palazzo", truco: "Hoekmilonga",
+      briscola: "Zondagswals", tressette: "Serenade", scala40: "Rivièraswing", burraco: "Aperitivo", machiavelli: "Palazzo", truco: "Hoekmilonga", klaverjassen: "Bruine-kroegwals", toepen: "Kroegpolka", plump: "Midzomerpolska",
     },
   },
   sv: {
@@ -218,7 +218,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "Lugn hand", spider: "Nattnät", freecell: "Hamnens ljus", pyramid: "Sandtrappor", tripeaks: "Fjälluft",
       golf: "Klubbhusrag", hearts: "Salongsvals", spades: "Midnattsklubben", batak: "Bosporennätter", pinochle: "Trädgårdspolka",
       belote: "Kafémusette", crazyeights: "Jokerstuds", cribbage: "Krogfiol", okey: "Teträdgården", scopa: "Torgets tarantella",
-      briscola: "Söndagsvals", tressette: "Serenad", scala40: "Rivieraswing", burraco: "Aperitivo", machiavelli: "Palatset", truco: "Gathörnsmilonga",
+      briscola: "Söndagsvals", tressette: "Serenad", scala40: "Rivieraswing", burraco: "Aperitivo", machiavelli: "Palatset", truco: "Gathörnsmilonga", klaverjassen: "Kafévals", toepen: "Krogpolka", plump: "Midsommarpolska",
     },
   },
   ja: {
@@ -238,7 +238,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "静かな手", spider: "夜のくもの巣", freecell: "港のあかり", pyramid: "砂の階段", tripeaks: "山の風",
       golf: "クラブハウス・ラグ", hearts: "サロンのワルツ", spades: "真夜中のクラブ", batak: "ボスポラスの夜", pinochle: "庭のポルカ",
       belote: "カフェ・ミュゼット", crazyeights: "ワイルドカード・バウンス", cribbage: "酒場のフィドル", okey: "チャイの庭", scopa: "広場のタランテラ",
-      briscola: "日曜のワルツ", tressette: "セレナータ", scala40: "リヴィエラ・スウィング", burraco: "アペリティーヴォ", machiavelli: "パラッツォ", truco: "街角のミロンガ",
+      briscola: "日曜のワルツ", tressette: "セレナータ", scala40: "リヴィエラ・スウィング", burraco: "アペリティーヴォ", machiavelli: "パラッツォ", truco: "街角のミロンガ", klaverjassen: "カフェ・ワルツ", toepen: "酒場のポルカ", plump: "夏至のポルスカ",
     },
   },
   ko: {
@@ -258,7 +258,7 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
       solitaire: "고요한 손", spider: "밤의 거미줄", freecell: "항구의 불빛", pyramid: "모래 계단", tripeaks: "산바람",
       golf: "클럽하우스 래그", hearts: "응접실 왈츠", spades: "한밤의 클럽", batak: "보스포루스의 밤", pinochle: "정원 폴카",
       belote: "카페 뮈제트", crazyeights: "와일드카드 바운스", cribbage: "선술집 피들", okey: "찻집 정원", scopa: "광장의 타란텔라",
-      briscola: "일요일 왈츠", tressette: "세레나타", scala40: "리비에라 스윙", burraco: "아페리티보", machiavelli: "팔라초", truco: "골목 밀롱가",
+      briscola: "일요일 왈츠", tressette: "세레나타", scala40: "리비에라 스윙", burraco: "아페리티보", machiavelli: "팔라초", truco: "골목 밀롱가", klaverjassen: "카페 왈츠", toepen: "바 폴카", plump: "한여름 폴스카",
     },
   },
 };

@@ -1,5 +1,7 @@
 "use client";
 
+import { gameName } from "@/lib/games";
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { RANKS, isRed, mulberry32, suitOf, type Card } from "../cards/cards";
@@ -261,6 +263,12 @@ export function Toepen({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const setRule = (r: Rules) => {
+    setRules(r);
+    store(RULES, r);
+    sfx.tap();
+  };
+
   const begin = (md: Mode, r: Rules = rules) => {
     unlock();
     clearTimers();
@@ -323,7 +331,7 @@ export function Toepen({ locale }: { locale: Locale }) {
     const x = b.left - st.left + b.width / 2;
     const y = b.top - st.top + b.height / 2;
     if (burst) particles.current?.burst(x, y);
-    else particles.current?.ripple(x, y, 26, "#C8F53B");
+    else particles.current?.ripple(x, y, 26, "#E2B464");
   };
   const call = (seat: number, text: string) => {
     setCallout({ seat, text, key: Date.now() + seat });
@@ -790,6 +798,22 @@ export function Toepen({ locale }: { locale: Locale }) {
       <GameShell
         locale={locale}
         scene="toepen"
+        room={{
+          id: "toepen",
+          title: gameName("toepen", locale),
+          options: online ? undefined : [
+              { label: ROOM_STRINGS[locale].length, items: ([10, 15] as const).map((x) => ({ id: String(x), label: t.limit(x) })), value: String(rules.limit), onPick: (id) => setRule({ ...rules, limit: id === "15" ? 15 : 10 }) },
+              { label: t.laundryOpt, items: [{ id: "0", label: ROOM_STRINGS[locale].off }, { id: "1", label: ROOM_STRINGS[locale].on }], value: rules.laundry ? "1" : "0", onPick: (id) => setRule({ ...rules, laundry: id === "1" }) },
+            ],
+          onPlay: online
+            ? undefined
+            : (md) => {
+                setMode(md as Mode);
+                begin(md as Mode);
+              },
+          inPlay: !!m && !setup,
+          ask: setup && !online,
+        }}
         edge
         modes={modes}
         mode={mode}
@@ -813,7 +837,10 @@ export function Toepen({ locale }: { locale: Locale }) {
             </Stat>
             {mode !== "online" && (
               <Stat label={`${v.wins} / ${v.losses}`}>
-                <span className="sr-only">{`${tally.w}–${tally.l}`}</span>
+                <span className={s.stakeStat}>
+                  <small>{`${v.wins} / ${v.losses}`}</small>
+                  <b>{`${tally.w}–${tally.l}`}</b>
+                </span>
               </Stat>
             )}
           </>
@@ -858,49 +885,6 @@ export function Toepen({ locale }: { locale: Locale }) {
             end ? null : (
               <OnlineOverlay table={table} locale={locale} game="toepen" />
             )
-          ) : setup ? (
-            <div className={k.layer}>
-              <div className={`${k.panel} ${k.setup}`} role="dialog" aria-label={t.setupTitle}>
-                <h2>{t.setupTitle}</h2>
-                <p>{t.setupBody}</p>
-                <div className={k.lengths} role="group" aria-label={t.limit(10)}>
-                  {([10, 15] as const).map((x) => (
-                    <button
-                      key={x}
-                      type="button"
-                      aria-pressed={rules.limit === x}
-                      className={k.lenBtn}
-                      onClick={() => {
-                        const r = { ...rules, limit: x };
-                        setRules(r);
-                        store(RULES, r);
-                        sfx.tap();
-                      }}
-                    >
-                      {t.limit(x)}
-                    </button>
-                  ))}
-                </div>
-                <label className={k.toggle}>
-                  <input
-                    type="checkbox"
-                    checked={rules.laundry}
-                    onChange={(e) => {
-                      const r = { ...rules, laundry: e.target.checked };
-                      setRules(r);
-                      store(RULES, r);
-                    }}
-                  />
-                  <span>
-                    <b>{t.laundryOpt}</b>
-                    <small>{t.laundryOptBody}</small>
-                  </span>
-                </label>
-                <button type="button" className={k.go} onClick={() => begin(modeRef.current)} autoFocus>
-                  {t.start}
-                </button>
-              </div>
-            </div>
           ) : null
         }
       >

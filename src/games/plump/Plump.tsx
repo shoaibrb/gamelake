@@ -1,5 +1,7 @@
 "use client";
 
+import { gameName } from "@/lib/games";
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { RANKS, isRed, mulberry32, suitOf, type Card } from "../cards/cards";
@@ -235,6 +237,12 @@ export function Plump({ locale }: { locale: Locale }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const setRule = (r: Rules) => {
+    setRules(r);
+    store(RULES, r);
+    sfx.tap();
+  };
 
   const begin = (md: Mode, r: Rules = rules) => {
     unlock();
@@ -762,6 +770,22 @@ export function Plump({ locale }: { locale: Locale }) {
       <GameShell
         locale={locale}
         scene="plump"
+        room={{
+          id: "plump",
+          title: gameName("plump", locale),
+          options: online ? undefined : [
+              { label: t.rulesTitle, items: (["plump", "ohhell", "boeren"] as const).map((x) => ({ id: x, label: t.presetName[x] })), value: rules.preset, onPick: (id) => setRule({ ...rules, preset: id as Rules["preset"] }) },
+              { label: t.lengthTitle, items: [{ id: "full", label: t.full(sequence({ ...rules, length: "full" }).length) }, { id: "short", label: t.short(sequence({ ...rules, length: "short" }).length) }], value: rules.length, onPick: (id) => setRule({ ...rules, length: id === "short" ? "short" : "full" }) },
+            ],
+          onPlay: online
+            ? undefined
+            : (md) => {
+                setMode(md as Mode);
+                begin(md as Mode);
+              },
+          inPlay: !!m && !setup,
+          ask: setup && !online,
+        }}
         edge
         modes={modes}
         mode={mode}
@@ -785,7 +809,10 @@ export function Plump({ locale }: { locale: Locale }) {
             </Stat>
             {mode !== "online" && (
               <Stat label={`${v.wins} / ${v.losses}`}>
-                <span className="sr-only">{`${tally.w}–${tally.l}`}</span>
+                <span className={s.trumpStat}>
+                  <small>{`${v.wins} / ${v.losses}`}</small>
+                  <b>{`${tally.w}–${tally.l}`}</b>
+                </span>
               </Stat>
             )}
           </>
@@ -833,57 +860,6 @@ export function Plump({ locale }: { locale: Locale }) {
             end ? null : (
               <OnlineOverlay table={table} locale={locale} game="plump" />
             )
-          ) : setup ? (
-            <div className={k.layer}>
-              <div className={`${k.panel} ${k.setup}`} role="dialog" aria-label={t.setupTitle}>
-                <h2>
-                  {t.setupTitle}: {t.presetName[rules.preset]}
-                </h2>
-                <p>{t.setupBody}</p>
-                <p className={k.optHead}>{t.rulesTitle}</p>
-                <div className={s.presets} role="group" aria-label={t.rulesTitle}>
-                  {(["plump", "ohhell", "boeren"] as const).map((x) => (
-                    <button
-                      key={x}
-                      type="button"
-                      aria-pressed={rules.preset === x}
-                      className={k.optBtn}
-                      onClick={() => {
-                        const r = { ...rules, preset: x };
-                        setRules(r);
-                        store(RULES, r);
-                        sfx.tap();
-                      }}
-                    >
-                      <b>{t.presetName[x]}</b>
-                      <small>{t.presetBody[x]}</small>
-                    </button>
-                  ))}
-                </div>
-                <p className={k.optHead}>{t.lengthTitle}</p>
-                <div className={k.lengths} role="group" aria-label={t.lengthTitle}>
-                  {(["full", "short"] as const).map((x) => (
-                    <button
-                      key={x}
-                      type="button"
-                      aria-pressed={rules.length === x}
-                      className={k.lenBtn}
-                      onClick={() => {
-                        const r = { ...rules, length: x };
-                        setRules(r);
-                        store(RULES, r);
-                        sfx.tap();
-                      }}
-                    >
-                      {x === "full" ? t.full(sequence({ ...rules, length: "full" }).length) : t.short(sequence({ ...rules, length: "short" }).length)}
-                    </button>
-                  ))}
-                </div>
-                <button type="button" className={k.go} onClick={() => begin(modeRef.current)} autoFocus>
-                  {t.start}
-                </button>
-              </div>
-            </div>
           ) : null
         }
       >

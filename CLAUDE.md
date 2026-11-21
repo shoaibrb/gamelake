@@ -254,6 +254,9 @@ Burraco, Machiavelli, Truco) sit in one shared frame drawn by GameShell when a g
 - Phones on their side (21 Nov 2026, Shoaib: Cribbage and Pyramid were cut off sideways; "if a game is better played in portrait, skip landscape"):
   every card game shows RoomFrame's "Turn your phone upright" card (`useSideways`, `.turnCard`, `turnTitle`/`turnSub` in 12 locales) and full screen
   locks portrait on touch screens (`toggleFull` from edgeFrame). Computers with a short window are not affected.
+- Klaverjassen, Toepen and Plump joined the room (21 Nov 2026, Shoaib: "you missed these 2"): felts bruin-café baize, oak bar, Nordic blue;
+  tracks Café Waltz / Bar Polka / Midsummer Polska; their own setup boxes moved onto the start card (`options`: deals/limit, rules,
+  trump choice, laundry, preset, length; `setRule` saves them); covers in cardroom.js (beer mats `mat()`). 24 card games in the room now.
 - A new card game: add a `RoomId`, its felt and tune to `rooms.ts`, its track names to `strings.ts`, pass `room` to GameShell, and a cover
   function in cardroom.js. Fonts: DM Serif Display self-hosted (`/fonts/cardroom.css`).
 
