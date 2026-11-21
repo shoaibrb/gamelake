@@ -3,7 +3,7 @@
  * The garage, shown over the 3D view before a race (and again after one): pick a circuit and a car, then race.
  * Circuit cards show the real track outline; car cards show the body's speed, acceleration and grip.
  */
-import { useMemo } from "react";
+import { useMemo, type CSSProperties } from "react";
 import { SPECS } from "./engine";
 import { CAR_BODIES, CAR_PAINTS, type CarPick } from "./carPick";
 import type { DriftStrings } from "./strings";
@@ -57,6 +57,7 @@ export function Garage({
   pick,
   onPick,
   onRace,
+  loading = null,
   hint,
 }: {
   t: DriftStrings["garage"];
@@ -66,6 +67,8 @@ export function Garage({
   pick: CarPick;
   onPick: (p: Partial<CarPick>) => void;
   onRace: () => void;
+  /** 0–1 while the 3D scene is still loading (the Race button fills), null once it's in */
+  loading?: number | null;
   hint: string;
 }) {
   const tracks = useMemo(trackOutlines, []);
@@ -145,8 +148,14 @@ export function Garage({
             />
           ))}
         </div>
-        <button type="button" className={s.gRace} onClick={onRace}>
-          {t.race}
+        <button
+          type="button"
+          className={`${s.gRace} ${loading == null ? "" : "gl-fill"}`}
+          style={loading == null ? undefined : ({ "--p": loading } as CSSProperties)}
+          aria-busy={loading != null || undefined}
+          onClick={onRace}
+        >
+          {loading == null ? t.race : `${t.race} ${Math.round(loading * 100)}%`}
           <small>{hint}</small>
         </button>
       </div>

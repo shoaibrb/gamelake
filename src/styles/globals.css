@@ -365,3 +365,26 @@ html[data-app] [data-app-hide] {
     font: 16px/1.5 system-ui, sans-serif;
   }
 }
+
+/* the link someone just tapped, while its page loads (NavProgress) */
+[data-nav-busy] {
+  opacity: 0.72;
+  transition: opacity 0.12s;
+  cursor: progress;
+}
+
+/* a start button that fills while its game's files load (loadProgress.ts): set --p from 0 to 1 */
+.gl-fill {
+  position: relative;
+  overflow: hidden;
+}
+.gl-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.28);
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+  transition: transform 0.35s ease-out;
+  pointer-events: none;
+}

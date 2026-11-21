@@ -29,3 +29,12 @@
   min-height: 0;
   border-radius: 0;
 }
+
+/* while the game's code comes in (Playtest.tsx) */
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 30%, #6fb3d6, #2a6f93 60%, #0a1f2b);
+}

@@ -98,6 +98,46 @@ for (const [id, g] of Object.entries(src.games)) {
 const enc = (f) => f.replace(/\[/g, "%5B").replace(/\]/g, "%5D");
 for (const g of Object.values(games)) for (const l of Object.values(g)) l.files = l.files.map(enc);
 
+// nav-warm.json: what a tap on a game needs beyond the page it's on (src/lib/navWarm.ts). `shared` per language = the code every game
+// page names and that language's home page doesn't (the game page's frame, ~280 KB gz), warmed once the page is idle; `games` = each game's
+// own extra files, warmed when a finger or pointer lands on its card. Without them a tap waited ~2 s on a phone with nothing moving.
+const refsOf = (p) => [...staticRefs(read(`${p}index.html`))].map((r) => r.replace(/[?#].*$/, "")).filter((r) => /\.(js|css)$/.test(r));
+const short = (f) => f.replace("/_next/static/", "");
+const warmShared = {};
+const warmGames = {};
+const locales = [...new Set(Object.values(src.games).flatMap((g) => Object.keys(g.pages)))];
+for (const locale of locales) {
+  const home = new Set(refsOf(locale === "en" ? "/" : `/${locale}/`));
+  const pages = Object.values(src.games).map((g) => g.pages[locale]?.[0]).filter(Boolean);
+  const count = new Map();
+  for (const p of pages) for (const r of new Set(refsOf(p))) if (!home.has(r)) count.set(r, (count.get(r) ?? 0) + 1);
+  warmShared[locale] = [...count].filter(([, n]) => n >= pages.length * 0.9).map(([r]) => short(r));
+}
+const sharedEn = new Set([...Object.values(warmShared)].flat());
+const homeEn = new Set(refsOf("/").map(short));
+for (const [id, g] of Object.entries(src.games)) {
+  const p = g.pages.en?.[0];
+  if (!p) continue;
+  // plus the 3D games' big lazy code (three.js, the scene), so it is on its way before the page even asks for it
+  // (Rooftop and Drift load with ssr: false, so their pages name none of their own code: found by folder instead)
+  const folder = { rooftop: "rooftoprush" }[id] ?? id;
+  const heavy = allStatic
+    .filter((f) => gameCode[id].has(f) || mainFolder(f) === folder || lazyFolders(f)?.includes(folder))
+    .filter((f) => mainFolder(f) === folder || /__(three|clipper|scene|RooftopRush)\.[0-9a-f]+\.js$/.test(f))
+    .map(short);
+  warmGames[id] = [...new Set([...refsOf(p).map(short).filter((r) => !sharedEn.has(r) && !homeEn.has(r)), ...heavy])];
+}
+const shared = {};
+for (const [l, list] of Object.entries(warmShared)) {
+  const k = JSON.stringify(list);
+  shared[l] = Object.entries(shared).find(([, v]) => JSON.stringify(v) === k)?.[0] ?? list; // same list → name the first language
+}
+// sizes for the loading bars of the 3D games (src/games/shared/loadProgress.ts): their big code and their art folders
+const sizes = {};
+for (const list of Object.values(warmGames)) for (const f of list) if (f.includes("__")) sizes[f] = size(`_next/static/${f}`);
+for (const dir of ["pool", "rooftop"]) for (const f of walk(dir)) sizes[`/${f}`] = size(f);
+writeFileSync(join(OUT, "nav-warm.json"), JSON.stringify({ v: buildId, shared, games: warmGames, sizes }));
+
 writeFileSync(join(OUT, "offline.json"), JSON.stringify({ v: buildId, common: known.map(enc), commonBytes, games }));
 unlinkSync(join(OUT, "offline-games.json"));
 console.log(

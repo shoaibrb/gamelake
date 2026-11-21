@@ -175,11 +175,11 @@ export function CategoryHero({
           {first && (
             <div className={x.card}>
               {hasPopular && <p className={x.cardHead}>{mostPlayed}</p>}
-              <IntentLink href={gameHref(locale, first)} className={x.feature}>
+              <IntentLink href={gameHref(locale, first)} className={x.feature} data-game={first.id}>
                 <Cover game={first} locale={locale} className={x.featureImg} />
                 {hasPopular && <span className={x.rank}>1</span>}
               </IntentLink>
-              <IntentLink href={gameHref(locale, first)} className={x.cta}>
+              <IntentLink href={gameHref(locale, first)} className={x.cta} data-game={first.id}>
                 <svg
                   width="18"
                   height="18"
@@ -195,7 +195,7 @@ export function CategoryHero({
                 <ol className={x.next} start={2}>
                   {next.map((gm, i) => (
                     <li key={gm.id}>
-                      <IntentLink href={gameHref(locale, gm)} className={x.nextRow}>
+                      <IntentLink href={gameHref(locale, gm)} className={x.nextRow} data-game={gm.id}>
                         <span className={x.nextRank}>{i + 2}</span>
                         <Cover game={gm} locale={locale} className={x.thumb} />
                         <span className={x.nextName}>{gm.name[locale]}</span>

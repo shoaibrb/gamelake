@@ -16,6 +16,7 @@ import { HeaderMe } from "./HeaderMe";
 import { RematchInbox } from "./RematchInbox";
 import { TableNotices } from "./TableNotices";
 import { ErrorLogger } from "./ErrorLogger";
+import { NavProgress } from "./NavProgress";
 import { OfflineWatcher } from "./Offline";
 import { AppLinks } from "./AppMode";
 import { HeaderSearch } from "./HeaderSearch";
@@ -268,6 +269,7 @@ export function SiteShell({
       <RematchInbox locale={locale} />
       <TableNotices locale={locale} />
       <ErrorLogger />
+      <NavProgress />
       <ConsentBanner locale={locale} />
       <TabBar locale={locale} />
     </>

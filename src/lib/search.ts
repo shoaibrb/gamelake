@@ -10,6 +10,8 @@ export type SearchGame = {
   /** Set on a result found by one of its other names: the name that matched. */
   also?: string;
   slug: string;
+  /** Game id (a variation page's parent game): warms its code when a finger lands on the row. */
+  id?: string;
   /** Category name in the page's language. */
   cat: string;
   href: string;

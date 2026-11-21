@@ -91,6 +91,8 @@ export function HeaderSearch({ locale, action, t }: { locale: string; action: st
   const go = (href: string) => {
     setOpen(false);
     setActive(-1);
+    // Enter on a highlighted row: the bar starts here (a tap on a row is a link click, which NavProgress sees itself)
+    window.dispatchEvent(new Event("gl-nav-start"));
     router.push(href);
   };
 
@@ -199,7 +201,7 @@ export function HeaderSearch({ locale, action, t }: { locale: string; action: st
                 {t.games}
               </div>
               {games.map((g, i) => (
-                <a key={g.href} {...row(i)}>
+                <a key={g.href} {...row(i)} data-game={g.id}>
                   <span className={s.sThumb} aria-hidden="true">
                     {g.cover && (
                       // eslint-disable-next-line @next/next/no-img-element -- static export, tiny thumbnail

@@ -43,7 +43,7 @@ export function HomeSpotlight({ locale, first, info, total, popular }: { locale:
       </div>
       <div className={s.grid}>
         <div className={s.hero}>
-          <Link href={hero.href} className={s.heroPic} tabIndex={-1} aria-hidden="true">
+          <Link href={hero.href} className={s.heroPic} tabIndex={-1} aria-hidden="true" data-game={spot.hero}>
             {hero.cover && (
               // eslint-disable-next-line @next/next/no-img-element -- static export
               <img src={hero.cover} alt="" width={720} height={720} decoding="async" fetchPriority="high" />
@@ -55,7 +55,7 @@ export function HomeSpotlight({ locale, first, info, total, popular }: { locale:
               <b>{hero.name}</b>
               <span>{sub(spot.hero)}</span>
             </div>
-            <Link href={hero.href} className={s.play}>
+            <Link href={hero.href} className={s.play} data-game={spot.hero}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M7 4.5v15l13-7.5z" />
               </svg>
@@ -69,7 +69,7 @@ export function HomeSpotlight({ locale, first, info, total, popular }: { locale:
           <ul className={s.quick}>
             {spot.quick.map((id) => (
               <li key={id}>
-                <Link href={info[id].href} className={s.item}>
+                <Link href={info[id].href} className={s.item} data-game={id}>
                   {info[id].cover && (
                     // eslint-disable-next-line @next/next/no-img-element -- static export
                     <img src={info[id].cover!} alt="" width={64} height={64} loading="lazy" decoding="async" />

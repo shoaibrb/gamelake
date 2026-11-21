@@ -1511,6 +1511,19 @@ file (`src/lib/couplePackNames.ts`, imported only by onlineStrings) because thro
 Escape Room's text in the shared chunk on every page (home scripts 574 → 413 KB gzip). Keep `coupleGames.ts` free of strings imports.
 Links: every site link is `IntentLink` (`src/components/IntentLink.tsx`, imported `as Link`): no prefetch while scrolling (a card
 grid fetched 30–70 pages on a phone), the page is fetched on touch, hover or focus instead. New components import it, not next/link.
+Taps that answer at once (21 Nov 2026, Shoaib: "tapping a game does nothing unless you wait a few seconds"): `NavProgress`
+(SiteShell) dims a tapped link (`data-nav-busy`) and runs a thin bar along the top until the new page's path is in; search's Enter
+sends `gl-nav-start`. It also warms the next page (`src/lib/navWarm.ts` + `out/nav-warm.json`, written by offline-manifest.mjs): the
+game page's frame per language once the page is idle (~280 KB gz, skipped on data saver/2G), and a game's own files, 3D code
+included, on pointerdown/hover over any link with `data-game="<id>"` (GameCard, CategoryHero, HomeSpotlight, GameView rows, search
+rows: give new game links that attribute). A phone tap went from ~2.3 s to ~1.3 s to the game (9 Mbps, CPU ×4).
+Taps before a game page has woken up: `earlyTapScript` (inline in <head>, `src/lib/earlyTap.ts`) remembers a tap on a button inside
+`[data-player]` that React doesn't run yet (SSR start cards: Sudoku, Pool …) and NavProgress plays it once React has the button.
+3D start buttons fill with what has really arrived (`useLoadProgress` in `src/games/shared/loadProgress.ts`: Resource Timing, files
+weighted by the sizes in nav-warm.json; `.gl-fill` + `--p` in globals.css, `LoadRing`): Pool's Break ("Racking the balls… 45%",
+pressing it early breaks as soon as the code is in), Rooftop's code ring (Playtest) and menu ring + Play, Drift's Race (early press
+starts the countdown when the scene is in). The art is already compressed (webp, meshopt, RLE HDR): smaller files would mean lower
+resolution, which needs Shoaib's eye first.
 three.js and clipper-lib (21 Nov 2026): their own chunks, `game-drift_escaperoom_minigolf_pool_rooftoprush__three` and
 `game-minigolf_pool__clipper` (next.config.ts `groups.three` / `groups.clipper`): every 3D game used to download all of Mini Golf
 (1.3 MB) because three sat in its chunk. A new three.js game adds its folder to that chunk name. offline-manifest puts a lazy file

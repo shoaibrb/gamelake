@@ -30,6 +30,7 @@ import { CAR_BODIES, loadPick, lookOf, packPick, savePick, seatPick, unpackPick,
 import { Garage } from "./Garage";
 import type { CarLook } from "./car";
 import { driftStrings } from "./strings";
+import { useLoadProgress } from "../shared/loadProgress";
 import s from "./drift.module.css";
 
 type Mode = "easy" | "medium" | "hard" | "online";
@@ -75,6 +76,11 @@ export function Drift({ locale }: { locale: Locale }) {
   const [lesson, setLesson] = useState<string | null>(null);
   const [pop, setPop] = useState<{ text: string; good: boolean; key: number } | null>(null);
   const [failed, setFailed] = useState(false);
+  // the 3D scene's code (three.js + the scene): Race waits for it, filling with how much has arrived;
+  // a Race pressed before it is in starts the countdown as soon as it is
+  const [sceneIn, setSceneIn] = useState(false);
+  const [raceQueued, setRaceQueued] = useState(false);
+  const loadFrac = useLoadProgress({ game: "drift", on: !sceneIn });
   const [onlineEnd, setOnlineEnd] = useState<EndCard | null>(null);
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
@@ -409,6 +415,7 @@ export function Drift({ locale }: { locale: Locale }) {
         if (off || !canvas.current || !gg.T) return;
         try {
           gg.scene = new DriftScene(canvas.current, gg.T, soloLooks(), sceneOpts());
+          setSceneIn(true);
           // an online race already under way: colour the seats
           if (gg.mode === "online" && gg.live) {
             gg.lkKey = "";
@@ -795,6 +802,12 @@ export function Drift({ locale }: { locale: Locale }) {
   };
   const startRef = useRef(start);
   startRef.current = start;
+  useEffect(() => {
+    if (sceneIn && raceQueued) {
+      setRaceQueued(false);
+      startRef.current();
+    }
+  }, [sceneIn, raceQueued]);
 
   // keyboard
   useEffect(() => {
@@ -1000,7 +1013,8 @@ export function Drift({ locale }: { locale: Locale }) {
               onCircuit={(id) => switchCircuit(id, true)}
               pick={carPick}
               onPick={choosePick}
-              onRace={start}
+              onRace={sceneIn ? start : () => setRaceQueued(true)}
+              loading={sceneIn ? null : loadFrac ?? 0}
               hint={touch ? "" : t.keyStart}
             />
           )}

@@ -28,7 +28,7 @@ export function GameCard({
   playersLabel?: string;
 }) {
   return (
-    <IntentLink href={variant ? variantHref(locale, variant) : gameHref(locale, game)} className={s.card}>
+    <IntentLink href={variant ? variantHref(locale, variant) : gameHref(locale, game)} className={s.card} data-game={game.id}>
       <div className={s.thumb}>
         {variantCoverUrl(variant) ? (
           // eslint-disable-next-line @next/next/no-img-element -- static export

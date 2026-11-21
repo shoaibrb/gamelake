@@ -1,0 +1,40 @@
+/* NavProgress: a thin bar along the top while the next page loads, and the tapped link dimmed. */
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2147483000;
+  pointer-events: none;
+  background: var(--splash, #c8f05a);
+  box-shadow: 0 0 8px var(--splash, #c8f05a);
+  transform-origin: left center;
+  /* quick to a third, then creeps towards the end: it never claims the page is in before it is */
+  animation: run 12s cubic-bezier(0.08, 0.7, 0.2, 1) forwards;
+}
+.end {
+  animation: none;
+  transform: scaleX(1);
+  opacity: 0;
+  transition:
+    transform 0.2s ease-out,
+    opacity 0.3s ease 0.15s;
+}
+@keyframes run {
+  0% {
+    transform: scaleX(0.04);
+  }
+  8% {
+    transform: scaleX(0.35);
+  }
+  100% {
+    transform: scaleX(0.92);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+    transform: scaleX(0.6);
+  }
+}

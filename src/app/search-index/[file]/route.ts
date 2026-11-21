@@ -36,6 +36,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
         // the game's names in the other languages, so "plump" or "boerenbridge" finds Oh Hell on any page
         ...aka(g.name, locale),
         slug: g.slug[locale],
+        id: g.id,
         cat: categoryNames[g.category][locale],
         href: gameHref(locale, g),
         cover: coverUrl(g.art),
@@ -48,6 +49,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
           name: v.name[locale],
           en: v.name.en,
           slug: v.slug[locale],
+          id: g.id,
           cat: categoryNames[g.category][locale],
           href: variantHref(locale, v),
           cover: coverUrl(g.art),

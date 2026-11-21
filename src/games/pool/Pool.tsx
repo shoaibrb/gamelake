@@ -29,6 +29,7 @@ import { useOnlineRound } from "../shared/useOnlineRound";
 import { useEmbed } from "../shared/EmbedContext";
 import type { PoolShot } from "../../../tables/src/plugins/pool";
 import { clack, cueHit, pocketDrop, poolSound, thump, unlockAudio } from "./audio";
+import { pct, useLoadProgress } from "../shared/loadProgress";
 import s from "./pool.module.css";
 
 type Mode = { kind: "bot"; level: Level } | { kind: "two" } | { kind: "online" };
@@ -158,6 +159,9 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<PoolScene | null>(null);
   const [ready, setReady] = useState(false);
+  // Break pressed before the 3D code is in: it breaks as soon as it is (the button shows how much has arrived)
+  const [queued, setQueued] = useState(false);
+  const loadFrac = useLoadProgress({ game: "pool", on: !ready });
   const [mode, setMode] = useState<Mode>({ kind: "bot", level: "medium" });
   const [cloth, setCloth] = useState<ClothColor>("green");
   const clothRef = useRef(cloth);
@@ -1143,6 +1147,15 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     setMode({ kind: "online" });
     pushHud({ phase: "wait", winner: null, why: "", msg: "" });
   };
+  const breakNow = () => (mode.kind === "online" ? goOnline() : newGame(mode));
+  const breakRef = useRef(breakNow);
+  breakRef.current = breakNow;
+  useEffect(() => {
+    if (ready && queued) {
+      setQueued(false);
+      breakRef.current();
+    }
+  }, [ready, queued]);
   const leaveOnline = () => {
     table.leave();
     setEnd(null);
@@ -1387,8 +1400,14 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
                 ))}
               </div>
             </div>
-            <button type="button" className={s.play} disabled={!ready} onClick={() => (mode.kind === "online" ? goOnline() : newGame(mode))}>
-              {!ready ? t.loading : mode.kind === "online" ? t.findGame : t.break}
+            <button
+              type="button"
+              className={`${s.play} ${ready ? "" : "gl-fill"}`}
+              style={ready ? undefined : ({ "--p": loadFrac ?? 0 } as React.CSSProperties)}
+              aria-busy={!ready || undefined}
+              onClick={() => (ready ? breakNow() : setQueued(true))}
+            >
+              {ready ? (mode.kind === "online" ? t.findGame : t.break) : `${t.loading} ${pct(loadFrac)}`.trim()}
             </button>
           </div>
         </div>
