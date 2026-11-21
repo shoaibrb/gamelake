@@ -17,6 +17,8 @@ import { R, HALF_L, HALF_W, TABLE, FOOT_X, LONG_JAW, SHORT_JAW, SIDE_JAW, type B
 
 import { texPath } from "../shared/phoneTex";
 import { PHONE_TEX } from "./phoneTex";
+import { saveTier, type Tier } from "../shared/gpuTier";
+import { POOL_TIER_KEY } from "./tier";
 
 const A = "/pool/";
 /** A texture's address: the half-size copy on phones (shared/phoneTex.ts). */
@@ -282,18 +284,30 @@ export class PoolScene {
   private disposed = false;
   private unhook = () => {};
   phone: boolean;
+  /**
+   * Graphics level, picked before the table is built: 2 = everything; 1 = sharper shadows
+   * and ≤ 1.5× pixels; 0 = budget phones (a Redmi Note 11's Adreno 610 drew 2 frames a second): also no panel light,
+   * no room fill lights, no coat/sheen/iridescence/transmission on any material and no furniture models.
+   */
+  tier: Tier;
+  /** The level the scene was BUILT at (materials and lights never change mid-game, only the resolution). */
+  private readonly lite: boolean;
+  private ratio: number;
   private orbit = 0;
 
-  constructor(canvas: HTMLCanvasElement, opts: { phone: boolean; cloth?: ClothColor }) {
+  constructor(canvas: HTMLCanvasElement, opts: { phone: boolean; cloth?: ClothColor; tier?: Tier }) {
     this.phone = opts.phone;
+    this.tier = opts.tier ?? 2;
+    this.lite = this.tier === 0;
     const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-    r.setPixelRatio(Math.min(window.devicePixelRatio, opts.phone ? 2 : 2));
+    this.ratio = Math.min(window.devicePixelRatio, this.tier === 2 ? 2 : 1.5);
+    r.setPixelRatio(this.ratio);
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 0.95;
     r.shadowMap.enabled = true;
     r.localClippingEnabled = true;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.type = this.tier === 2 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     this.renderer = r;
     this.camera = new THREE.PerspectiveCamera(40, 1, 0.02, 60);
     this.scene.background = this.bg;
@@ -341,13 +355,23 @@ export class PoolScene {
 
   private lights() {
     const s = this.scene;
-    RectAreaLightUniformsLib.init();
-    s.add(new THREE.HemisphereLight(0xffe7c4, 0x1a120c, 0.22));
-    // the lamp: one long soft panel of light over the whole bed, so the cloth is lit evenly with no bands
-    const panel = new THREE.RectAreaLight(0xfff0d8, 6, 2.1, 0.55);
-    panel.position.set(0, 0.98, 0);
-    panel.lookAt(0, 0, 0);
-    s.add(panel);
+    const lite = this.lite;
+    s.add(new THREE.HemisphereLight(0xffe7c4, 0x1a120c, lite ? 0.3 : 0.22));
+    if (lite) {
+      // the panel's light from straight above, without the area light's per-pixel cost
+      // off vertical, on the other side from the shadow light: straight overhead its glare off the lacquer washes the rails out
+      const top = new THREE.DirectionalLight(0xfff0d8, 1.7);
+      top.position.set(-1.1, 1.6, -0.8);
+      top.target.position.set(0, 0, 0);
+      s.add(top, top.target);
+    } else {
+      RectAreaLightUniformsLib.init();
+      // the lamp: one long soft panel of light over the whole bed, so the cloth is lit evenly with no bands
+      const panel = new THREE.RectAreaLight(0xfff0d8, 6, 2.1, 0.55);
+      panel.position.set(0, 0.98, 0);
+      panel.lookAt(0, 0, 0);
+      s.add(panel);
+    }
     // shadows straight down from the lamp, framed to the table
     const sun = new THREE.DirectionalLight(0xfff3e0, 0.9);
     sun.position.set(0.55, 2, 0.4); // a little off vertical: overhead, its glare on the lacquer would wash the rails out in the top view
@@ -365,6 +389,7 @@ export class PoolScene {
     sh.normalBias = 0.002;
     sh.radius = 3;
     s.add(sun, sun.target);
+    if (lite) return;
     // the room: warm, low fills so the walls and furniture read but stay dim
     const fill = new THREE.PointLight(0xffc98a, 2.2, 9, 1.4);
     fill.position.set(-2.4, 2.2, 1.8);
@@ -1107,6 +1132,7 @@ export class PoolScene {
     const ld = new GLTFLoader();
     ld.setMeshoptDecoder(MeshoptDecoder);
     const place = (name: string, x: number, z: number, ry: number, sc = 1, y = FLOOR) => {
+      if (this.lite) return; // budget phones: the room stays, its furniture doesn't
       ld.load(`${A}m_${name}.glb`, (gl) => {
         if (this.disposed) return;
         const o = gl.scene;
@@ -1475,10 +1501,8 @@ export class PoolScene {
     this.mode = mode;
     // straight down a long lens keeps the pockets and rails square (a wide one shows the pocket throats off to the side)
     const fov = mode === "top" || !focus ? 22 : 40;
-    if (this.camera.fov !== fov) {
-      this.camera.fov = fov;
-      this.camera.updateProjectionMatrix();
-    }
+    // the lens eases to its new angle in render() with the camera's move (it used to snap, so a view change jumped)
+    this.fovWant = fov;
     const want = this.camWant;
     const w = this.renderer.domElement.clientWidth || 1;
     const h = this.renderer.domElement.clientHeight || 1;
@@ -1486,7 +1510,7 @@ export class PoolScene {
     if (mode === "top" || !focus) {
       // the whole table, long side along the screen's long side
       this.portrait = aspect < 1;
-      const vfov = (this.camera.fov * Math.PI) / 180;
+      const vfov = (fov * Math.PI) / 180;
       const tableL = (HALF_L + this.frameW + 0.035) * 2;
       const tableW = (HALF_W + this.frameW + 0.035) * 2;
       const spanV = this.portrait ? tableL : tableW;
@@ -1558,9 +1582,63 @@ export class PoolScene {
     this.offset();
   }
 
+  private fovWant = 40;
+  private frames = 0;
+  private slowSum = 0;
+  private slowN = 0;
+  private born = performance.now();
+  /** Budget phones: no coat, sheen, iridescence or transmission on any material (each one is a second lighting pass, and
+   * transmission draws the whole scene again every frame). Run every half second, so late-loading parts are caught too. */
+  private thin() {
+    this.scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material;
+      if (!m) return;
+      for (const mt of Array.isArray(m) ? m : [m]) {
+        const p = mt as THREE.MeshPhysicalMaterial;
+        if (!p.isMeshPhysicalMaterial || (!p.clearcoat && !p.sheen && !p.iridescence && !p.transmission)) continue;
+        p.clearcoat = 0;
+        p.sheen = 0;
+        p.iridescence = 0;
+        p.transmission = 0;
+        p.needsUpdate = true;
+      }
+    });
+  }
+  /**
+   * Too slow during play: only the resolution drops here (never materials or lights mid-game: every shader would
+   * recompile at once), and a lower level is saved for the next visit.
+   */
+  private watch(dt: number) {
+    this.frames++;
+    // not while the files are still coming in (texture uploads stall a few frames on any phone), nor paused or hidden
+    if (dt <= 0 || dt > 0.25 || performance.now() - this.born < 10000) return;
+    this.slowSum += dt;
+    if (++this.slowN < 120) return;
+    const mean = this.slowSum / this.slowN;
+    this.slowSum = 0;
+    this.slowN = 0;
+    if (mean < 0.045) return; // 22+ frames a second is playable
+    if (this.tier > 0) {
+      this.tier = (this.tier - 1) as Tier;
+      saveTier(POOL_TIER_KEY, this.tier);
+    }
+    if (this.ratio > 1) {
+      this.ratio = Math.max(1, this.ratio - 0.25);
+      this.renderer.setPixelRatio(this.ratio);
+      this.lastSize = "";
+      this.resize();
+    }
+  }
+
   render(dt: number, snap = false) {
+    if (this.lite && this.frames % 30 === 0) this.thin();
+    this.watch(dt);
     const k = snap ? 1 : 1 - Math.exp(-dt * 6);
     this.camPos.lerp(this.camWant.pos, k);
+    if (Math.abs(this.camera.fov - this.fovWant) > 0.01) {
+      this.camera.fov += (this.fovWant - this.camera.fov) * k;
+      this.camera.updateProjectionMatrix();
+    }
     this.camLook.lerp(this.camWant.look, k);
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);

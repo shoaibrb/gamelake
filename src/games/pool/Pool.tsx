@@ -12,6 +12,8 @@ import { type Ball, R, MAX_SPEED, castAim, clone, simulate, strike, TABLE, HALF_
 import { type Match, type Outcome, apply, groupOf, judge, left, newMatch, onEight, placeOk, targets } from "./rules";
 import { decide, type Level } from "./ai";
 import type { PoolScene, CamMode, ClothColor, TableSkin } from "./scene";
+import { POOL_TIER_KEY } from "./tier";
+import { tierFor } from "../shared/gpuTier";
 import type { Locale } from "@/lib/i18n";
 import { fill, poolStrings } from "./strings";
 import { AudioMenu } from "../shared/AudioMenu";
@@ -96,9 +98,9 @@ function fitHud(sc: { setInsets: (t: number, r: number, b: number, l: number) =>
   const h = el?.clientHeight || window.innerHeight;
   const ins =
     h <= 480 && w > h * 1.3 ? [46, 60, 30, 42]
-    // narrow frames: Hops' chip sits above the tools at the bottom left
-    : w <= 560 ? [56, 50, 104, 28]
-    : w <= 820 ? [76, 66, 108, 48]
+    // narrow frames: the tools top left above the players, Hops' chip and the fine-aim strip at the bottom
+    : w <= 560 ? [100, 50, 64, 28]
+    : w <= 820 ? [116, 66, 68, 48]
     : [74, 68, 62, 46];
   let [t, , b] = ins;
   const [, r, , l] = ins;
@@ -245,6 +247,22 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
   });
 
   const cueBall = () => g.current.m.balls.find((b) => b.id === 0)!;
+  /**
+   * The camera while it isn't your aim: the top view in 2D, and in 3D a high view over the table from the cue ball's side
+   * (22 Nov 2026, Shoaib: in 3D the view jumped to 2D for every turn of Hops or the other player and back).
+   */
+  const restCam = (sc: PoolScene) => {
+    const st = g.current;
+    if (st.view === "top" || st.phase === "menu" || st.phase === "over") {
+      sc.setCamera("top");
+      return;
+    }
+    const c = st.m.balls.find((b) => b.id === 0);
+    const x = c?.x ?? 0;
+    const y = c?.y ?? 0;
+    const n = Math.hypot(x, y);
+    sc.setCamera("watch", { x, y, dx: n > 0.05 ? -x / n : 1, dy: n > 0.05 ? -y / n : 0 });
+  };
 
   const human = useCallback(() => {
     const st = g.current;
@@ -410,12 +428,12 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       // the other player's turn: their shot arrives from the table and is replayed here
       st.phase = "wait";
       pushHud();
-      sceneRef.current?.setCamera("top");
+      if (sceneRef.current) restCam(sceneRef.current);
       drawAim();
     } else {
       st.phase = "bot";
       pushHud();
-      sceneRef.current?.setCamera("top");
+      if (sceneRef.current) restCam(sceneRef.current);
       // think on the next tick so the frame paints first
       st.botTimer = setTimeout(() => {
         const lvl = (st.mode as { level: Level }).level;
@@ -550,7 +568,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     import("./scene").then(({ PoolScene }) => {
       if (!alive || !canvasRef.current) return;
       try {
-        sc = new PoolScene(canvasRef.current, { phone, cloth });
+        sc = new PoolScene(canvasRef.current, { phone, cloth, tier: tierFor(POOL_TIER_KEY, phone) });
       } catch {
         setNo3d(true); // WebGL couldn't start (GPU off or blocked, too many 3D tabs)
         return;
@@ -627,8 +645,8 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       const c = canvasRef.current;
       if (c) setLand(c.clientHeight <= 480 && c.clientWidth > c.clientHeight * 1.3);
       const st = g.current;
-      if (st.view === "top" || st.phase !== "aim") s2.setCamera("top");
-      else drawAim();
+      if (st.view === "aim" && st.phase === "aim") drawAim();
+      else if (st.phase !== "roll") restCam(s2); // a rolling shot keeps its own view
     });
     if (wrapRef.current) ro.observe(wrapRef.current);
     return () => {
@@ -650,7 +668,7 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
       if (!sc) return;
       fitHud(sc, canvasRef.current);
       const st = g.current;
-      if (st.view === "top" || st.phase !== "aim") sc.setCamera("top");
+      if (st.view === "top" || (st.phase !== "aim" && st.phase !== "roll")) restCam(sc);
     });
     return () => cancelAnimationFrame(id);
   }, [inMenu, full, land]);
@@ -933,8 +951,8 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     st.view = st.view === "top" ? "aim" : "top";
     const sc = sceneRef.current;
     if (sc) {
-      if (st.view === "top" || st.phase !== "aim") sc.setCamera("top");
-      else drawAim();
+      if (st.view === "aim" && st.phase === "aim") drawAim();
+      else restCam(sc);
     }
     pushHud();
   };

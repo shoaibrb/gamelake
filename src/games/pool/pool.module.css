@@ -286,7 +286,7 @@
 /* narrow frames: the chip sits right above the tools, lined up with them, and Hops' line opens upward over the table */
 @container pool (max-width: 820px) {
   .hopChip {
-    bottom: 56px;
+    bottom: 10px;
     left: 8px;
   }
   .hopChip [role="status"] {
@@ -1036,12 +1036,16 @@
 }
 
 @container pool (max-width: 820px) {
-  /* narrow frames: tools bottom left, spin bottom right, the players get the whole top */
+  /* narrow frames: the tools (3D/2D, sound, full screen) top left, where a phone sees them as the page opens (22 Nov 2026,
+     Shoaib: at the bottom they sat below the screen and a swipe on the table aims instead of scrolling); the players one
+     row lower, spin and the fine-aim strip at the bottom */
   .tools {
-    top: auto;
-    bottom: 10px;
+    top: 8px;
     left: 8px;
     gap: 5px;
+  }
+  .hud {
+    top: 52px;
   }
 
   .tool {
@@ -1055,14 +1059,16 @@
     width: 42px;
     height: 42px;
   }
-  .full .tools,
   .full .spinBtn {
     margin-top: 0;
     margin-bottom: env(safe-area-inset-bottom);
   }
+  .full .tools {
+    margin-top: env(safe-area-inset-top);
+  }
   .bottom {
     bottom: 10px;
-    left: 136px;
+    left: 60px;
     right: 58px;
     width: auto;
     transform: none;
@@ -1086,7 +1092,7 @@
     max-width: calc(100% - 40px);
   }
   .hud {
-    top: 8px;
+    top: 50px;
     gap: 4px;
   }
   .plate {
@@ -1437,12 +1443,7 @@
 .play {
   height: 54px;
 }
-@container pool (max-width: 820px) {
-  /* the tools sit at the bottom left over the card: keep Break above them */
-  .menuOn .lobbyIn {
-    padding-bottom: 64px;
-  }
-}
+
 @container pool (max-height: 620px) {
   .sub {
     display: none;
@@ -1540,4 +1541,11 @@
 .olLook :global([data-ol="pill"][aria-checked="true"]) {
   background: linear-gradient(180deg, #f6d891, #d8a64f);
   color: #1b1206;
+}
+
+@container pool (max-width: 820px) {
+  /* the tools sit at the top left over the card: keep the title below them */
+  .menuOn .lobbyIn {
+    padding-top: 58px;
+  }
 }

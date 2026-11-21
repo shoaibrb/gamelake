@@ -1537,6 +1537,14 @@ Online mode (20 Nov 2026 fix, branch `fix-pool-online`): the game's own mode (`g
 shows the online card at once, and joining from it (Quick match, a code, an invite) used to skip `goOnline()`, so the game kept its offline
 match vs Hops (both players saw "Hops · Medium", Hops played the other seat locally and no shot reached the table). An effect on `online`
 and a check in the table-view effect now call `goOnline()`; any new way into online play gets it for free.
+Budget phones and the 3D camera (22 Nov 2026, Shoaib: a Redmi Note 11 drew ~2 frames a second; in 3D the view jumped to 2D for every
+turn of the other side): the scene is built at a graphics level from `src/games/shared/gpuTier.ts` (`tierFor("gl-pool-q", touch)`, the
+chip guess Drift uses too; `?q=0|1|2` to test): 2 everything; 1 ≤ 1.5× pixels and plain PCF shadows; 0 also drops the area light (an
+off-vertical directional light instead: straight overhead its glare washed the rails out), the room's fill lights, every coat/sheen/
+iridescence/transmission (`thin()`) and the furniture models. During play `watch` only lowers the resolution and saves a lower level for
+the next visit (never after the first 10 s of loading). Phones' tools (3D/2D, sound, full screen) sit top left above the players, so
+full screen is on screen when the page opens (a swipe on the table aims, it doesn't scroll). In 3D the other side's turn uses
+`restCam` (a high 3D view from the cue ball's side), never the top view; the lens angle eases (`fovWant`).
 SEO (18 Nov 2026, Ahrefs via Chrome, Iftikhar profile; full list in the project doc gamelake-pool-seo; Shoaib: only terms of 1K+ are worth
 a guide): guides how-to-play-pool (8-ball rules; translated as de billard-regeln, tr bilardo-nasil-oynanir, pt como-jogar-sinuca,
 es reglas-bola-8, fr regles-billard-americain, pl bilard-zasady) and how-to-rack-pool-balls (en only, 6K). Search titles/descriptions per locale in `gameSeo.pool` (src/lib/gameTitles.ts: en "Pool Game: Play 8-Ball Pool Online Free", each locale on its head term). Name stays "Pool" (Shoaib, 18 Nov). ja guide billiards-rules (ビリヤード ルール
