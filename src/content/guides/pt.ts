@@ -180,6 +180,29 @@ const pt: GuideSet = {
         ["E se a posição se repetir?", "Quatro vezes a mesma posição é sennichite, empate, a não ser que um lado tenha dado xeque em todos os lances: aí esse lado perde."],
       ],
     },
+    go: {
+      intro:
+        "Jogue Go grátis online, o antigo jogo de tabuleiro do território. Dois jogadores colocam em turnos pedras pretas e brancas nas interseções; as pedras não se movem, mas um grupo sem pontos vazios ao lado é capturado. Vence quem cercar mais tabuleiro. Jogue em 9×9, 13×13 ou 19×19 contra o Hops no Fácil, Normal ou Difícil, a dois num aparelho ou com um amigo online.",
+      howTo: [
+        "Escolha o tamanho do tabuleiro e o nível do Hops e toque em Jogar. Você joga com as pretas e começa.",
+        "Toque numa interseção para colocar uma pedra (no celular o primeiro toque mostra a pedra e o segundo a coloca).",
+        "Os pontos vazios ao lado de um grupo são suas liberdades. Ocupe a última e o grupo é capturado: as pedras vão para a sua tigela como prisioneiros.",
+        "Não pode jogar uma pedra que fique sem liberdades, a menos que capture, nem recapturar uma única pedra na hora (ko): jogue em outro lugar antes.",
+        "Quando não sobrar nada grande, passe. Dois passes seguidos encerram a partida: contam território e prisioneiros, e as brancas ganham 6,5 pontos de komi por jogarem depois.",
+      ],
+      tips: [
+        "Comece pelos cantos e depois pelas laterais: ali as pedras fazem território com menos esforço.",
+        "Mantenha seus grupos ligados e dê a cada um espaço para dois olhos separados: um grupo com dois olhos nunca pode ser capturado.",
+        "Antes de atacar, conte as liberdades. Quem tem mais costuma vencer a corrida de capturas.",
+        "Use a Dica enquanto aprende: o Hops marca um bom ponto e explica por quê. Desfazer volta sua última jogada. Comece no 9×9.",
+      ],
+      faq: [
+        ["Como se vence no Go?", "Tendo mais pontos no fim: os pontos vazios cercados pelas suas pedras (território) mais as pedras capturadas. As brancas somam 6,5 de komi, então não há empate."],
+        ["O que é ko?", "Quando uma pedra captura uma única pedra e poderia ser recapturada na hora, o adversário tem de jogar em outro lugar antes. Assim a partida não se repete para sempre."],
+        ["Em que tabuleiro começo?", "O 9×9 leva uns dez minutos e ensina as regras rápido. O 13×13 é o passo seguinte e o 19×19 é o tabuleiro inteiro dos torneios."],
+        ["Como as pedras mortas são contadas?", "Quando os dois passam, o GameLake conta o tabuleiro: as pedras que não conseguem escapar saem como prisioneiros e seus pontos contam como território. A tela final mostra o território de cada lado."],
+      ],
+    },
     janggi: {
       intro:
         "Jogue Janggi grátis online, o xadrez coreano. Cada lado tem um general num palácio, dois guardas, dois elefantes, dois cavalos, dois carros, dois canhões e cinco soldados num tabuleiro de 9 por 10 pontos. Encurrale o outro general antes que o seu caia. Jogue contra o Hops no Fácil, Normal ou Difícil, a dois num aparelho ou com um amigo online.",

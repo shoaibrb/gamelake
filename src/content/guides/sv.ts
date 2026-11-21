@@ -179,6 +179,29 @@ const sv: GuideSet = {
         ["Vad händer om ställningen upprepas?", "Fyra gånger samma ställning är sennichite, remi, om inte ena sidan gav schack med varje drag: då förlorar den sidan."],
       ],
     },
+    go: {
+      intro:
+        "Spela Go gratis online, det urgamla brädspelet om område. Två spelare lägger i tur och ordning svarta och vita stenar på skärningspunkterna; stenarna flyttas aldrig, men en grupp utan tomma punkter bredvid tas. Den som ringar in mest av brädet vinner. Spela på 9×9, 13×13 eller 19×19 mot Hops på Lätt, Normal eller Svår, två på en enhet eller med en vän online.",
+      howTo: [
+        "Välj brädets storlek och Hops nivå och tryck på Spela. Du har Svart och börjar.",
+        "Tryck på en punkt för att lägga en sten (på mobilen visar första trycket stenen och det andra lägger den).",
+        "De tomma punkterna bredvid en grupp är dess friheter. Fyller du den sista tas gruppen och stenarna hamnar som fångar i din skål.",
+        "Du får inte lägga en sten utan friheter om den inte tar något, och inte ta tillbaka en ensam sten direkt (ko): spela någon annanstans först.",
+        "När inget stort är kvar passar du. Två pass i rad avslutar spelet: område och fångar räknas, och Vit får 6,5 poäng komi för att den spelar sist.",
+      ],
+      tips: [
+        "Börja i hörnen och sedan längs kanterna: där gör stenarna område billigast.",
+        "Håll ihop dina grupper och ge var och en plats för två skilda ögon: en grupp med två ögon kan aldrig tas.",
+        "Räkna friheterna innan du anfaller. Den som har flest vinner oftast kapplöpningen.",
+        "Använd tipset medan du lär dig: Hops markerar en bra punkt och säger varför. Ångra tar tillbaka ditt senaste drag. Börja på 9×9.",
+      ],
+      faq: [
+        ["Hur vinner man i Go?", "Med flest poäng på slutet: de tomma punkter dina stenar ringar in (område) plus stenarna du tagit. Vit lägger till 6,5 poäng komi, så det blir aldrig oavgjort."],
+        ["Vad är ko?", "När en ensam sten tar en ensam sten och kunde tas tillbaka direkt måste den andra spela någon annanstans först. Så upprepas spelet inte i all evighet."],
+        ["Vilken brädstorlek ska jag börja med?", "9×9 tar ungefär tio minuter och lär ut reglerna snabbt. 13×13 är nästa steg och 19×19 är det fulla turneringsbrädet."],
+        ["Hur räknas döda stenar?", "När båda passar räknar GameLake brädet åt er: stenar som inte kan fly tas bort som fångar och deras punkter räknas som område. Slutskärmen visar båda sidornas område."],
+      ],
+    },
     janggi: {
       intro:
         "Spela Janggi gratis online, det koreanska schacket. Varje sida har en general i ett palats, två vakter, två elefanter, två hästar, två vagnar, två kanoner och fem soldater på ett bräde med 9 gånger 10 punkter. Fånga den andra generalen innan din faller. Spela mot Hops på Lätt, Normal eller Svår, två på en enhet eller online med en vän.",

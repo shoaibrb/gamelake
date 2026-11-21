@@ -179,6 +179,29 @@ const it: GuideSet = {
         ["E se la posizione si ripete?", "Quattro volte la stessa posizione è sennichite, patta, salvo che un giocatore abbia dato scacco a ogni mossa: allora perde lui."],
       ],
     },
+    go: {
+      intro:
+        "Gioca gratis a Go online, l'antico gioco del territorio. Due giocatori posano a turno pietre nere e bianche sulle intersezioni; le pietre non si muovono mai, ma un gruppo senza punti vuoti accanto viene catturato. Vince chi circonda più goban. Gioca su 9×9, 13×13 o 19×19 contro Hops a livello Facile, Normale o Difficile, in due su un dispositivo o con un amico online.",
+      howTo: [
+        "Scegli la dimensione del goban e il livello di Hops, poi premi Gioca. Hai il Nero e inizi tu.",
+        "Tocca un'intersezione per posare una pietra (sul telefono il primo tocco la mostra e il secondo la posa).",
+        "I punti vuoti accanto a un gruppo sono le sue libertà. Occupa l'ultima e il gruppo è catturato: le pietre vanno nella tua ciotola come prigionieri.",
+        "Non puoi giocare una pietra senza libertà a meno che non catturi, né ricatturare subito una pietra singola (ko): gioca prima altrove.",
+        "Quando non resta niente di grande, passa. Due passaggi di fila chiudono la partita: contano territorio e prigionieri, e il Bianco riceve 6,5 punti di komi perché gioca per secondo.",
+      ],
+      tips: [
+        "Inizia dagli angoli, poi dai bordi: lì le pietre fanno territorio con meno fatica.",
+        "Tieni uniti i tuoi gruppi e lascia a ciascuno spazio per due occhi separati: un gruppo con due occhi non può mai essere catturato.",
+        "Prima di attaccare, conta le libertà. Chi ne ha di più di solito vince la corsa alla cattura.",
+        "Usa il Suggerimento mentre impari: Hops segna un buon punto e ti dice perché. Annulla toglie la tua ultima mossa. Comincia dal 9×9.",
+      ],
+      faq: [
+        ["Come si vince a Go?", "Con più punti alla fine: i punti vuoti circondati dalle tue pietre (territorio) più le pietre catturate. Il Bianco aggiunge 6,5 di komi, quindi non ci sono pareggi."],
+        ["Cos'è il ko?", "Quando una pietra singola ne cattura una sola e potrebbe essere ricatturata subito, l'avversario deve prima giocare altrove. Così la partita non si ripete all'infinito."],
+        ["Con quale goban comincio?", "Il 9×9 dura una decina di minuti e insegna le regole in fretta. Il 13×13 è il passo successivo e il 19×19 è il goban intero dei tornei."],
+        ["Come si contano le pietre morte?", "Quando entrambi passano, GameLake conta il goban per te: le pietre che non possono scappare vengono tolte come prigionieri e i loro punti contano come territorio. La schermata finale mostra il territorio di ciascuno."],
+      ],
+    },
     janggi: {
       intro:
         "Gioca gratis a Janggi online, gli scacchi coreani. Ogni schieramento ha un generale in un palazzo, due guardie, due elefanti, due cavalli, due carri, due cannoni e cinque soldati su una scacchiera di 9 per 10 punti. Intrappola il generale avversario prima che cada il tuo. Sfida Hops in Facile, Normale o Difficile, gioca in due sullo stesso dispositivo o con un amico online.",

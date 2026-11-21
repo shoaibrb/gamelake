@@ -179,6 +179,29 @@ const nl: GuideSet = {
         ["En als de stelling zich herhaalt?", "Vier keer dezelfde stelling is sennichite, remise, tenzij één kant elke zet schaak gaf: dan verliest die kant."],
       ],
     },
+    go: {
+      intro:
+        "Speel gratis Go online, het eeuwenoude bordspel om gebied. Twee spelers leggen om de beurt zwarte en witte stenen op de snijpunten; stenen bewegen nooit, maar een groep zonder leeg punt ernaast wordt geslagen. Wie meer van het bord omsluit, wint. Speel op 9×9, 13×13 of 19×19 tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één apparaat of online met een vriend.",
+      howTo: [
+        "Kies de bordgrootte en het niveau van Hops en druk op Spelen. Jij bent Zwart en begint.",
+        "Tik op een punt om een steen te leggen (op een telefoon toont de eerste tik de steen en legt de tweede hem neer).",
+        "De lege punten naast een groep zijn haar vrijheden. Bezet je de laatste, dan wordt de groep geslagen en gaan de stenen als gevangenen in je kom.",
+        "Je mag geen steen leggen die geen vrijheden heeft, tenzij hij slaat, en een losse steen niet meteen terugslaan (ko): speel eerst ergens anders.",
+        "Is er niets groots meer over, pas dan. Twee keer achter elkaar passen beëindigt het spel: gebied en gevangenen tellen, en Wit krijgt 6,5 punt komi omdat het als tweede speelt.",
+      ],
+      tips: [
+        "Begin in de hoeken en daarna langs de randen: daar maken stenen het goedkoopst gebied.",
+        "Houd je groepen verbonden en geef elke groep ruimte voor twee losse ogen: een groep met twee ogen kan nooit geslagen worden.",
+        "Tel de vrijheden voor je aanvalt. Wie er meer heeft, wint meestal de race.",
+        "Gebruik de tip terwijl je leert: Hops wijst een goed punt aan en zegt waarom. Terugnemen draait je laatste zet terug. Begin op 9×9.",
+      ],
+      faq: [
+        ["Hoe win je bij Go?", "Met de meeste punten aan het eind: de lege punten die je stenen omsluiten (gebied) plus de geslagen stenen. Wit telt 6,5 punt komi mee, dus gelijkspel bestaat niet."],
+        ["Wat is ko?", "Als een losse steen één steen slaat en meteen teruggeslagen kan worden, moet de ander eerst ergens anders spelen. Zo herhaalt het spel zich niet eindeloos."],
+        ["Met welk bord begin ik?", "9×9 duurt ongeveer tien minuten en leert je snel de regels. 13×13 is de volgende stap en 19×19 is het volle toernooibord."],
+        ["Hoe worden dode stenen geteld?", "Als jullie allebei passen, telt GameLake het bord: stenen die niet kunnen ontsnappen gaan eraf als gevangenen en hun punten tellen als gebied. Het eindscherm laat het gebied van beide kanten zien."],
+      ],
+    },
     janggi: {
       intro:
         "Speel Janggi gratis online, het Koreaanse schaken. Elke kant heeft een generaal in een paleis, twee wachters, twee olifanten, twee paarden, twee wagens, twee kanonnen en vijf soldaten op een bord van 9 bij 10 punten. Zet de andere generaal klem voordat de jouwe valt. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één apparaat of online met een vriend.",

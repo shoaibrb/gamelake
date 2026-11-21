@@ -180,6 +180,29 @@ const pl: GuideSet = {
         ["Co jeśli pozycja się powtarza?", "Cztery razy ta sama pozycja to sennichite, remis, chyba że jedna strona dawała szacha każdym ruchem: wtedy ona przegrywa."],
       ],
     },
+    go: {
+      intro:
+        "Zagraj w go za darmo online, starożytną grę o terytorium. Dwóch graczy na zmianę kładzie czarne i białe kamienie na przecięciach linii; kamienie się nie ruszają, ale grupa bez pustych punktów obok zostaje zbita. Wygrywa ten, kto otoczy więcej planszy. Graj na planszy 9×9, 13×13 lub 19×19 z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym urządzeniu albo ze znajomym online.",
+      howTo: [
+        "Wybierz rozmiar planszy i poziom Hopsa, a potem naciśnij Graj. Grasz czarnymi i zaczynasz.",
+        "Dotknij przecięcia, żeby położyć kamień (na telefonie pierwsze dotknięcie go pokazuje, a drugie kładzie).",
+        "Puste punkty obok grupy to jej oddechy. Zajmij ostatni, a grupa zostanie zbita: kamienie trafią do twojej miseczki jako jeńcy.",
+        "Nie możesz położyć kamienia bez oddechów, chyba że coś zbija, ani od razu odbić pojedynczego kamienia (ko): najpierw zagraj gdzie indziej.",
+        "Gdy nic dużego nie zostało, spasuj. Dwa pasy z rzędu kończą grę: liczy się terytorium i jeńcy, a białe dostają 6,5 punktu komi za grę jako drugie.",
+      ],
+      tips: [
+        "Zacznij od rogów, potem przejdź na brzegi: tam kamienie najtaniej robią terytorium.",
+        "Trzymaj grupy połączone i daj każdej miejsce na dwa oddzielne oczy: grupy z dwoma oczami nie da się zbić.",
+        "Zanim zaatakujesz, policz oddechy. Strona z większą liczbą zwykle wygrywa wyścig.",
+        "Ucząc się, korzystaj z podpowiedzi: Hops zaznacza dobry punkt i mówi dlaczego. Cofnij cofa twój ostatni ruch. Zacznij od 9×9.",
+      ],
+      faq: [
+        ["Jak wygrać w go?", "Mając więcej punktów na końcu: puste punkty otoczone twoimi kamieniami (terytorium) plus zbite kamienie. Białe dodają 6,5 punktu komi, więc nie ma remisów."],
+        ["Co to jest ko?", "Gdy pojedynczy kamień zbija jeden kamień i mógłby zostać od razu odbity, przeciwnik musi najpierw zagrać gdzie indziej. Dzięki temu gra się w kółko nie powtarza."],
+        ["Od jakiej planszy zacząć?", "9×9 zajmuje około dziesięciu minut i szybko uczy zasad. 13×13 to kolejny krok, a 19×19 to pełna plansza turniejowa."],
+        ["Jak liczy się martwe kamienie?", "Gdy obaj gracze spasują, GameLake liczy planszę za was: kamienie, które nie uciekną, schodzą jako jeńcy, a ich punkty liczą się jako terytorium. Ekran końcowy pokazuje terytorium obu stron."],
+      ],
+    },
     janggi: {
       intro:
         "Zagraj za darmo w Janggi online, czyli koreańskie szachy. Każda strona ma generała w pałacu, dwóch strażników, dwa słonie, dwa konie, dwa rydwany, dwie armaty i pięciu żołnierzy na planszy 9 na 10 punktów. Osacz generała przeciwnika, zanim padnie twój. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym urządzeniu albo online ze znajomym.",

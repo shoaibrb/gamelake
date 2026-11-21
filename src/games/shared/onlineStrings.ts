@@ -167,6 +167,8 @@ export type OnlineStrings = {
     /** Yut Nori: pieces each, and 빽도 on or off */
     pieces: { label: string; about: (n: number) => string };
     backdo: { label: string; names: Record<string, string> };
+    /** Go: lines on the board */
+    board: { label: string; about: (n: number) => string };
   };
 };
 
@@ -300,6 +302,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "Balls" },
       pace: { label: "Speed", names: { slow: "Slow", normal: "Normal", fast: "Fast" } },
       pieces: { label: "Pieces", about: (n) => `${n} pieces each` },
+      board: { label: "Board", about: (n) => `${n} × ${n} lines` },
       backdo: { label: "Back-do", names: { on: "On", off: "Off" } },
       words: {
         label: "Words",
@@ -439,6 +442,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "Bolas" },
       pace: { label: "Velocidad", names: { slow: "Lenta", normal: "Normal", fast: "Rápida" } },
       pieces: { label: "Fichas", about: (n) => `${n} fichas cada uno` },
+      board: { label: "Tablero", about: (n) => `${n} × ${n} líneas` },
       backdo: { label: "Back-do", names: { on: "Sí", off: "No" } },
       words: {
         label: "Palabras",
@@ -578,6 +582,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "Bolas" },
       pace: { label: "Velocidade", names: { slow: "Lenta", normal: "Normal", fast: "Rápida" } },
       pieces: { label: "Peças", about: (n) => `${n} peças cada um` },
+      board: { label: "Tabuleiro", about: (n) => `${n} × ${n} linhas` },
       backdo: { label: "Back-do", names: { on: "Sim", off: "Não" } },
       words: {
         label: "Palavras",
@@ -717,6 +722,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "Top" },
       pace: { label: "Hız", names: { slow: "Yavaş", normal: "Normal", fast: "Hızlı" } },
       pieces: { label: "Taşlar", about: (n) => `Herkese ${n} taş` },
+      board: { label: "Tahta", about: (n) => `${n} × ${n} çizgi` },
       backdo: { label: "Back-do", names: { on: "Açık", off: "Kapalı" } },
       words: {
         label: "Kelimeler",
@@ -856,6 +862,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "Boules" },
       pace: { label: "Vitesse", names: { slow: "Lente", normal: "Normale", fast: "Rapide" } },
       pieces: { label: "Pions", about: (n) => `${n} pions chacun` },
+      board: { label: "Goban", about: (n) => `${n} × ${n} lignes` },
       backdo: { label: "Back-do", names: { on: "Oui", off: "Non" } },
       words: {
         label: "Mots",
@@ -995,6 +1002,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "Kugeln" },
       pace: { label: "Tempo", names: { slow: "Langsam", normal: "Normal", fast: "Schnell" } },
       pieces: { label: "Figuren", about: (n) => `${n} Figuren pro Person` },
+      board: { label: "Brett", about: (n) => `${n} × ${n} Linien` },
       backdo: { label: "Back-do", names: { on: "An", off: "Aus" } },
       words: {
         label: "Wörter",
@@ -1134,6 +1142,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "Numeri" },
       pace: { label: "Velocità", names: { slow: "Lenta", normal: "Normale", fast: "Veloce" } },
       pieces: { label: "Pedine", about: (n) => `${n} pedine a testa` },
+      board: { label: "Goban", about: (n) => `${n} × ${n} linee` },
       backdo: { label: "Back-do", names: { on: "Sì", off: "No" } },
       words: {
         label: "Parole",
@@ -1273,6 +1282,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "Kule" },
       pace: { label: "Tempo", names: { slow: "Wolno", normal: "Normalnie", fast: "Szybko" } },
       pieces: { label: "Pionki", about: (n) => `${n} pionki na osobę` },
+      board: { label: "Plansza", about: (n) => `${n} × ${n} linii` },
       backdo: { label: "Back-do", names: { on: "Tak", off: "Nie" } },
       words: {
         label: "Słowa",
@@ -1412,6 +1422,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "Ballen" },
       pace: { label: "Tempo", names: { slow: "Langzaam", normal: "Normaal", fast: "Snel" } },
       pieces: { label: "Pionnen", about: (n) => `${n} pionnen per persoon` },
+      board: { label: "Bord", about: (n) => `${n} × ${n} lijnen` },
       backdo: { label: "Back-do", names: { on: "Aan", off: "Uit" } },
       words: {
         label: "Woorden",
@@ -1551,6 +1562,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "Bollar" },
       pace: { label: "Fart", names: { slow: "Långsam", normal: "Normal", fast: "Snabb" } },
       pieces: { label: "Pjäser", about: (n) => `${n} pjäser var` },
+      board: { label: "Bräde", about: (n) => `${n} × ${n} linjer` },
       backdo: { label: "Back-do", names: { on: "På", off: "Av" } },
       words: {
         label: "Ord",
@@ -1690,6 +1702,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "ボール" },
       pace: { label: "スピード", names: { slow: "ゆっくり", normal: "ふつう", fast: "速い" } },
       pieces: { label: "コマ", about: (n) => `ひとり${n}個` },
+      board: { label: "盤", about: (n) => `${n}路盤` },
       backdo: { label: "ペクト", names: { on: "あり", off: "なし" } },
       words: {
         label: "言葉",
@@ -1829,6 +1842,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       style: { label: "공" },
       pace: { label: "속도", names: { slow: "느리게", normal: "보통", fast: "빠르게" } },
       pieces: { label: "말", about: (n) => `한 사람에 말 ${n}개` },
+      board: { label: "판", about: (n) => `${n}줄 바둑판` },
       backdo: { label: "빽도", names: { on: "있음", off: "없음" } },
       words: {
         label: "단어",
@@ -1874,12 +1888,13 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
   if (key === "pace") return { pill: t.opt.pace.names[value] ?? value, about: "" };
   if (key === "pieces") return { pill: value, about: t.opt.pieces.about(Number(value)) };
   if (key === "backdo") return { pill: t.opt.backdo.names[value] ?? value, about: "" };
+  if (key === "size") return { pill: `${value}×${value}`, about: t.opt.board.about(Number(value)) };
   if (key === "theme") return { pill: t.opt.theme.names[value] ?? value, about: "" };
   return { pill: value, about: "" };
 }
 /** An option's name ("Time", "Words"). */
 export const optionLabel = (t: OnlineStrings, key: string) =>
-  key === "track" ? (t.opt.pack.names.lt_label ?? key) : key === "level" ? (t.opt.pack.names.hs_label ?? key) : key === "world" ? (t.opt.pack.names.ss_label ?? key) : key === "song" ? (t.opt.pack.names.du_label ?? key) : key === "diff" ? (t.opt.pack.names.dd_label ?? key) : key === "cards" ? (t.opt.pack.names.md_label ?? key) : key === "tells" ? (t.opt.pack.names.tt_label ?? key) : key === "case" ? (t.opt.pack.names.er_label ?? key) : key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "circuit" ? t.opt.circuit.label : key === "rules" ? t.opt.rules.label : key === "deals" ? t.opt.deals.label : key === "length" ? t.opt.length.label : key === "limit" ? t.opt.limit.label : key === "stage" ? t.opt.stage.label : key === "weapons" ? t.opt.weapons.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key === "style" ? t.opt.style.label : key === "pace" ? t.opt.pace.label : key === "theme" ? t.opt.theme.label : key === "pieces" ? t.opt.pieces.label : key === "backdo" ? t.opt.backdo.label : key;
+  key === "track" ? (t.opt.pack.names.lt_label ?? key) : key === "level" ? (t.opt.pack.names.hs_label ?? key) : key === "world" ? (t.opt.pack.names.ss_label ?? key) : key === "song" ? (t.opt.pack.names.du_label ?? key) : key === "diff" ? (t.opt.pack.names.dd_label ?? key) : key === "cards" ? (t.opt.pack.names.md_label ?? key) : key === "tells" ? (t.opt.pack.names.tt_label ?? key) : key === "case" ? (t.opt.pack.names.er_label ?? key) : key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "circuit" ? t.opt.circuit.label : key === "rules" ? t.opt.rules.label : key === "deals" ? t.opt.deals.label : key === "length" ? t.opt.length.label : key === "limit" ? t.opt.limit.label : key === "stage" ? t.opt.stage.label : key === "weapons" ? t.opt.weapons.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key === "style" ? t.opt.style.label : key === "pace" ? t.opt.pace.label : key === "theme" ? t.opt.theme.label : key === "pieces" ? t.opt.pieces.label : key === "backdo" ? t.opt.backdo.label : key === "size" ? t.opt.board.label : key;
 
 export function fmtTime(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));

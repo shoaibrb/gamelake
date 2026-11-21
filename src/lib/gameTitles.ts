@@ -2788,6 +2788,21 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Jouez au shogi gratuitement : les échecs japonais avec parachutages et promotions. Contre Hops sur trois niveaux, à deux sur un appareil ou en ligne.",
     },
   },
+  go: {
+    // JP 囲碁 28K KD 30, KR 바둑 4.9K KD 65 (project doc gamelake-ja-ko-game-demand)
+    ja: {
+      title: "囲碁 無料ゲーム：Hopsと対局・ふたりでも遊べるオンライン囲碁",
+      description: "囲碁を無料で。淡い桐の盤で、9路・13路・19路をやさしい・ふつう・むずかしいのHopsと対局。1台でふたり対局、友だちとオンライン対局も。日本ルール・コミ6目半、待ったとヒントつき。",
+    },
+    ko: {
+      title: "바둑 게임 무료: Hops와 대국, 둘이서도 온라인으로도",
+      description: "무료로 바둑을 둬요. 9줄·13줄·19줄 바둑판에서 쉬움·보통·어려움 Hops와 대국하거나, 기기 하나로 둘이서, 친구와 온라인으로. 덤 6.5집, 무르기와 힌트까지.",
+    },
+    en: {
+      title: "Go Game: Play the Board Game Online Free",
+      description: "Play Go free online on a 9×9, 13×13 or 19×19 board. Play Hops on three levels, two players on one device, or a friend online. Japanese rules, komi 6.5, hints and take-backs for beginners.",
+    },
+  },
   daifugo: {
     // Ahrefs 21 Nov 2026: JP 大富豪 32K KD 8, 大富豪 オンライン 2.9K KD 8, 大富豪 無料 1.6K KD 2; US president card game 1.1K KD 4
     ja: {

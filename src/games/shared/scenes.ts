@@ -1050,6 +1050,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // Go: hanji paper in pale celadon, faint rings at two corners
+  go: {
+    c: ["#f2f5ef", "#eef1ea", "#e2e9e1"],
+    ink: "#3f8f73",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
   // Janggi: a dark study desk, faint rings at two corners
   janggi: {
     c: ["#3a2a1c", "#2a1d13", "#1d140d"],

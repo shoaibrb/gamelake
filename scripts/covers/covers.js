@@ -6550,6 +6550,46 @@ function shogiKaya() {
   return o;
 }
 
+function goCeladon() {
+  // the game's own 「白磁と青磁」: a pale paulownia board on celadon hanji, flat matte stones in a fight, the last move ringed in
+  // celadon, a celadon bowl of white stones and a black stone about to land
+  const sh = U("gos");
+  const bd = U("gob");
+  const bs = U("gobs");
+  const ws = U("gows");
+  let o = `<defs><filter id="${sh}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#28463a" flood-opacity=".28"/></filter>`;
+  o += `<linearGradient id="${bd}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2dfb6"/><stop offset="1" stop-color="#e6cb95"/></linearGradient>`;
+  o += `<radialGradient id="${bs}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#3a3d3f"/><stop offset="1" stop-color="#1c1f20"/></radialGradient>`;
+  o += `<radialGradient id="${ws}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fdfdfb"/><stop offset="1" stop-color="#e6e5df"/></radialGradient>`;
+  o += `<pattern id="${sh}d" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#3c5a46" opacity=".1"/></pattern></defs>`;
+  o += `<rect width="400" height="400" fill="#eef1ea"/><rect width="400" height="400" fill="url(#${sh}d)"/>`;
+  const c = 36, n = 9, ox = 52, oy = 40;
+  o += `<g transform="rotate(-6 200 200)"><g filter="url(#${sh})"><rect x="${ox - 22}" y="${oy - 22}" width="${c * (n - 1) + 44}" height="${c * (n - 1) + 44}" rx="14" fill="url(#${bd})"/></g>`;
+  for (let i = 0; i < 40; i++) o += `<path d="M${ox - 22} ${oy - 20 + i * 8.6} Q ${ox + 144} ${oy - 23 + i * 8.6 + (i % 5) * 0.7} ${ox + 310} ${oy - 19 + i * 8.6}" fill="none" stroke="#d8bd86" stroke-width=".7" opacity=".45"/>`;
+  o += `<g stroke="#7a6142" stroke-width="1.3">`;
+  for (let k = 0; k < n; k++) o += `<line x1="${ox}" y1="${oy + k * c}" x2="${ox + (n - 1) * c}" y2="${oy + k * c}"/><line x1="${ox + k * c}" y1="${oy}" x2="${ox + k * c}" y2="${oy + (n - 1) * c}"/>`;
+  o += `</g>`;
+  for (const [r, q] of [[2, 2], [2, 6], [4, 4], [6, 2], [6, 6]]) o += `<circle cx="${ox + q * c}" cy="${oy + r * c}" r="3.6" fill="#7a6142"/>`;
+  const stone = (r, q, w) =>
+    `<circle cx="${ox + q * c + 2}" cy="${oy + r * c + 3}" r="16.6" fill="#000" opacity=".24"/><circle cx="${ox + q * c}" cy="${oy + r * c}" r="16.6" fill="url(#${w ? ws : bs})" stroke="${w ? "#c9c8c1" : "#111"}" stroke-width=".8"/>`;
+  const B = [[2, 2], [3, 2], [2, 6], [3, 5], [4, 4], [5, 3], [6, 6], [5, 6], [6, 3], [2, 4]];
+  const W = [[3, 3], [4, 3], [3, 6], [4, 5], [5, 4], [5, 5], [6, 2], [4, 6], [2, 7]];
+  for (const [r, q] of B) o += stone(r, q, false);
+  for (const [r, q] of W) o += stone(r, q, true);
+  o += `<circle cx="${ox + 4 * c}" cy="${oy + 4 * c}" r="7" fill="none" stroke="#3f8f73" stroke-width="2.6"/>`;
+  // territory marks along the bottom-left
+  for (const [r, q] of [[7, 0], [8, 0], [8, 1], [7, 1], [8, 2]]) o += `<rect x="${ox + q * c - 4.5}" y="${oy + r * c - 4.5}" width="9" height="9" rx="1.5" fill="#fdfdfb" stroke="#9a998f" stroke-width=".8"/>`;
+  for (const [r, q] of [[0, 2], [0, 3], [1, 3], [0, 4], [1, 4]]) o += `<rect x="${ox + q * c - 4.5}" y="${oy + r * c - 4.5}" width="9" height="9" rx="1.5" fill="#1c1f20"/>`;
+  o += `</g>`;
+  // the celadon bowl of white stones, bottom right
+  o += `<g transform="translate(262 300)"><ellipse cx="60" cy="58" rx="72" ry="40" fill="#5f8c78" opacity=".35"/><ellipse cx="60" cy="50" rx="70" ry="40" fill="#7fa794"/><ellipse cx="60" cy="40" rx="70" ry="34" fill="#a9c7b8"/><ellipse cx="60" cy="38" rx="56" ry="23" fill="#7fa794" opacity=".55"/>`;
+  for (const [x, y] of [[28, 36], [46, 30], [64, 34], [84, 30], [38, 44], [58, 44], [78, 42], [96, 38]]) o += `<ellipse cx="${x}" cy="${y}" rx="12" ry="8" fill="url(#${ws})" stroke="#b9b8b0" stroke-width=".8"/>`;
+  o += `</g>`;
+  // a black stone about to land, with its shadow on the board
+  o += `<ellipse cx="292" cy="236" rx="18" ry="7" fill="#1d2a24" opacity=".18"/><circle cx="306" cy="196" r="19" fill="url(#${bs})" stroke="#111" stroke-width=".8"/><ellipse cx="300" cy="189" rx="6" ry="3.5" fill="#fff" opacity=".12"/>`;
+  return o;
+}
+
 function mazeGarden() {
   // a hedge maze at night (the game's own "Lantern Garden"): gravel paths, the glowing trail, the lantern, the moon gate, fireflies
   const cols = 8, rows = 8, cell = 40, ox = 40, oy = 40, wall = cell * 0.34;
@@ -6622,6 +6662,7 @@ const COVERS = {
   yutnori: yutnoriMat,
   janggi: janggiWood,
   shogi: shogiKaya,
+  go: goCeladon,
   gomoku: gomokuSumi,
   koikoi: koikoiLacquer,
   karuta: karutaTatami,

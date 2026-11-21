@@ -47,6 +47,7 @@ import { Gomoku } from "./GomokuDiagram";
 import { Hanafuda } from "./HanafudaDiagram";
 import { DaifugoCards } from "./DaifugoDiagram";
 import { ShogiBoard } from "./ShogiDiagram";
+import { GoBoard } from "./GoDiagram";
 import { FruitMerge, StarBattle, Tangram, WordHive } from "./PuzzleDiagrams";
 import { Pool } from "./PoolDiagram";
 import { DotsBoxes } from "./DotsBoxesDiagram";
@@ -3733,6 +3734,8 @@ export function Diagram({
       return <DaifugoCards d={spec} alt={alt} />;
     case "shogi":
       return <ShogiBoard d={spec} alt={alt} />;
+    case "go":
+      return <GoBoard d={spec} alt={alt} />;
     case "starbattle":
       return <StarBattle d={spec} alt={alt} />;
     case "tangram":

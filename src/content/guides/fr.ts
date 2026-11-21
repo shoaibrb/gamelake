@@ -180,6 +180,29 @@ const fr: GuideSet = {
         ["Et si la même position revient ?", "Quatre fois la même position, c'est le sennichite, une nulle, sauf si un camp a donné échec à chaque coup : ce camp perd."],
       ],
     },
+    go: {
+      intro:
+        "Jouez au go gratuitement en ligne, l'ancien jeu de territoire. Deux joueurs posent tour à tour des pierres noires et blanches sur les intersections ; les pierres ne bougent jamais, mais un groupe sans point vide à côté est capturé. Celui qui entoure le plus de goban gagne. Jouez en 9×9, 13×13 ou 19×19 contre Hops en Facile, Normal ou Difficile, à deux sur un appareil ou avec un ami en ligne.",
+      howTo: [
+        "Choisissez la taille du goban et le niveau de Hops, puis appuyez sur Jouer. Vous avez Noir et commencez.",
+        "Touchez une intersection pour poser une pierre (sur téléphone, le premier toucher la montre et le second la pose).",
+        "Les points vides autour d'un groupe sont ses libertés. Occupez la dernière et le groupe est capturé : ses pierres vont dans votre bol comme prisonniers.",
+        "Vous ne pouvez pas jouer une pierre sans liberté sauf si elle capture, ni reprendre aussitôt une pierre seule (ko) : jouez d'abord ailleurs.",
+        "Quand il ne reste rien de gros, passez. Deux passes de suite terminent la partie : territoire et prisonniers comptent, et Blanc reçoit 6,5 points de komi pour jouer en second.",
+      ],
+      tips: [
+        "Commencez par les coins, puis les bords : c'est là que les pierres font du territoire au moindre effort.",
+        "Gardez vos groupes reliés et laissez à chacun la place de deux yeux séparés : un groupe à deux yeux ne peut jamais être capturé.",
+        "Avant d'attaquer, comptez les libertés. Le camp qui en a le plus gagne en général la course aux libertés.",
+        "Utilisez l'indice pour apprendre : Hops marque un bon point et explique pourquoi. Annuler reprend votre dernier coup. Commencez en 9×9.",
+      ],
+      faq: [
+        ["Comment gagne-t-on au go ?", "Avec le plus de points à la fin : les points vides entourés par vos pierres (territoire) plus les pierres capturées. Blanc ajoute 6,5 points de komi, donc pas d'égalité."],
+        ["Qu'est-ce que le ko ?", "Quand une pierre seule en capture une seule et pourrait être reprise aussitôt, l'adversaire doit d'abord jouer ailleurs. La partie ne peut ainsi pas tourner en rond."],
+        ["Sur quel goban commencer ?", "Le 9×9 dure une dizaine de minutes et apprend vite les règles. Le 13×13 est l'étape suivante, et le 19×19 est le grand goban des tournois."],
+        ["Comment compte-t-on les pierres mortes ?", "Quand les deux joueurs passent, GameLake compte le goban : les pierres qui ne peuvent pas s'échapper sont retirées comme prisonniers et leurs points comptent comme territoire. L'écran de fin montre le territoire de chacun."],
+      ],
+    },
     janggi: {
       intro:
         "Joue gratuitement au Janggi en ligne, les échecs coréens. Chaque camp a un général dans un palais, deux gardes, deux éléphants, deux chevaux, deux chars, deux canons et cinq soldats sur un plateau de 9 sur 10 points. Coince le général adverse avant que le tien tombe. Affronte Hops en Facile, Normal ou Difficile, joue à deux sur un appareil ou avec un ami en ligne.",

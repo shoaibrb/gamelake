@@ -180,6 +180,29 @@ const es: GuideSet = {
         ["¿Y si se repite la posición?", "Cuatro veces la misma posición es sennichite, empate, salvo que un bando diera jaque en cada jugada: entonces ese bando pierde."],
       ],
     },
+    go: {
+      intro:
+        "Juega gratis al Go online, el antiguo juego de tablero del territorio. Dos jugadores colocan por turnos piedras negras y blancas en las intersecciones; las piedras no se mueven, pero un grupo sin puntos vacíos al lado queda capturado. Gana quien rodee más tablero. Juega en 9×9, 13×13 o 19×19 contra Hops en Fácil, Normal o Difícil, a dos en un dispositivo o con un amigo online.",
+      howTo: [
+        "Elige el tamaño del tablero y el nivel de Hops, y pulsa Jugar. Eres Negro y empiezas.",
+        "Toca una intersección para poner una piedra (en el móvil el primer toque la muestra y el segundo la coloca).",
+        "Los puntos vacíos junto a un grupo son sus libertades. Si ocupas la última, el grupo queda capturado y sus piedras van a tu cuenco como prisioneros.",
+        "No puedes jugar una piedra que quede sin libertades salvo que capture, ni recapturar una sola piedra al instante (ko): juega antes en otro sitio.",
+        "Cuando no quede nada grande, pasa. Dos pases seguidos terminan la partida: cuentan territorio y prisioneros, y Blanco recibe 6,5 puntos de komi por jugar segundo.",
+      ],
+      tips: [
+        "Empieza por las esquinas y luego los lados: ahí las piedras hacen territorio con menos esfuerzo.",
+        "Mantén tus grupos conectados y dale a cada uno espacio para dos ojos separados: un grupo con dos ojos nunca puede ser capturado.",
+        "Antes de atacar, cuenta libertades. Quien tiene más suele ganar la carrera de capturas.",
+        "Usa Pista mientras aprendes: Hops marca un buen punto y te dice por qué. Deshacer anula tu última jugada. Empieza en 9×9.",
+      ],
+      faq: [
+        ["¿Cómo se gana al Go?", "Con más puntos al final: los puntos vacíos que rodean tus piedras (territorio) más las piedras capturadas. Blanco suma 6,5 de komi, así que no hay empates."],
+        ["¿Qué es el ko?", "Cuando una piedra captura una sola piedra y podría ser recapturada en el acto, el rival debe jugar antes en otro sitio. Así la partida no se repite sin fin."],
+        ["¿Con qué tablero empiezo?", "El 9×9 dura unos diez minutos y enseña las reglas rápido. El 13×13 es el siguiente paso y el 19×19 es el tablero completo de los torneos."],
+        ["¿Cómo se cuentan las piedras muertas?", "Cuando ambos pasan, GameLake cuenta el tablero: las piedras que no pueden escapar salen como prisioneros y sus puntos cuentan como territorio. La pantalla final muestra el territorio de cada uno."],
+      ],
+    },
     janggi: {
       intro:
         "Juega gratis al Janggi online, el ajedrez coreano. Cada bando tiene un general en un palacio, dos guardias, dos elefantes, dos caballos, dos carros, dos cañones y cinco soldados en un tablero de 9 por 10 puntos. Atrapa al otro general antes de que caiga el tuyo. Juega contra Hops en Fácil, Normal o Difícil, en un dispositivo entre dos o con un amigo online.",

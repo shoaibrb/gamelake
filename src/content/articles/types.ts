@@ -117,6 +117,20 @@ export type ShogiDiagram = {
   files?: number[];
   hand?: string[];
 };
+/**
+ * A piece of a Go board in the game's 「白磁と青磁」 look. `rows` are space-separated points, top row first: "." empty, "X" black,
+ * "O" white, "b"/"w" dead black/white (faded), "x"/"o" black/white territory, "*" a point to play (celadon ring), "!" a point that
+ * may not be played (red cross). `labels` [row, col, text] go on stones (move numbers) or empty points (letters). `edges` false
+ * on a side means the board carries on past it (lines run out). `last` rings the last stone; `stars` draws star points.
+ */
+export type GoDiagram = {
+  kind: "go";
+  rows: string[];
+  labels?: [number, number, string][];
+  edges?: { top?: boolean; bottom?: boolean; left?: boolean; right?: boolean };
+  last?: [number, number];
+  stars?: [number, number][];
+};
 export type GomokuDiagram = {
   kind: "gomoku";
   rows: string[];
@@ -692,6 +706,7 @@ export type DiagramSpec =
   | HanafudaDiagram
   | DaifugoDiagram
   | ShogiDiagram
+  | GoDiagram
   | HeartsDiagram
   | PyramidDiagram
   | LettersDiagram

@@ -133,6 +133,7 @@ export const TABLE_GAMES = {
   yutnori: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 25, options: { pieces: { values: ["4", "2"], default: "4", tag: true }, backdo: { values: ["on", "off"], default: "on" } } },
   // Janggi (Korean chess): 1v1, a minute a move
   janggi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
+  go: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 45, options: { size: { values: ["9", "13", "19"], default: "9", tag: true } } },
   // Shogi: 1v1, a minute a move (resigning is an act)
   shogi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
   // Koi-Koi: 1v1, a match of 3 / 6 / 12 months (the table hides the other hand and the pile)

@@ -180,6 +180,29 @@ const en: GuideSet = {
         ["What happens if the same position repeats?", "Four times the same position is sennichite, a draw, unless one side gave check with every move: then that side loses."],
       ],
     },
+    go: {
+      intro:
+        "Play Go free online, the ancient board game of territory. Two players take turns placing black and white stones on the points of the grid; stones never move, but a group with no empty points next to it is captured. Surround more of the board than your opponent to win. Play on a 9×9, 13×13 or 19×19 board against Hops on Easy, Normal or Hard, with two players on one device, or with a friend online.",
+      howTo: [
+        "Pick a board size and Hops' level, then press Play. You are Black and move first.",
+        "Tap a point to place a stone (on a phone the first tap shows it, the second places it).",
+        "The empty points next to a group are its liberties. Fill the last liberty of a group and it is captured: the stones go into your bowl as prisoners.",
+        "You may not play a stone that would have no liberties unless it captures, and you may not retake a single stone straight back (ko): play elsewhere first.",
+        "When nothing big is left, pass. Two passes in a row end the game: territory plus prisoners counts, and White gets 6.5 points of komi for moving second.",
+      ],
+      tips: [
+        "Start in the corners, then the sides: walls of stones make territory most cheaply there.",
+        "Keep your groups connected and give each one room for two separate eyes: a group with two eyes can never be captured.",
+        "Before attacking, count liberties. The side with more liberties usually wins a capturing race.",
+        "Use Hint while you learn: Hops marks a good point and says why. Take back undoes your last move. Start on 9×9.",
+      ],
+      faq: [
+        ["How do you win at Go?", "Have more points at the end: the empty points your stones surround (territory) plus the stones you captured. White adds 6.5 points of komi, so there are no ties."],
+        ["What is ko?", "When a single stone captures a single stone and could be taken straight back, the other player must play somewhere else first. This stops the game from repeating forever."],
+        ["Which board size should I start on?", "9×9 takes about ten minutes and teaches the rules fast. 13×13 is a good next step, and 19×19 is the full board that tournaments use."],
+        ["How are dead stones counted?", "When both players pass, GameLake counts the board for you: stones that can't escape are taken off as prisoners and their points count as territory. The end screen shows each side's territory and the dead stones."],
+      ],
+    },
     janggi: {
       intro:
         "Play Janggi free online, the Korean form of chess. Each side has a general in a palace, two guards, two elephants, two horses, two chariots, two cannons and five soldiers on a board of 9 by 10 points. Trap the other general before yours is caught. Play Hops on Easy, Normal or Hard, two players on one device, or a friend online.",

@@ -180,6 +180,29 @@ const tr: GuideSet = {
         ["Aynı pozisyon tekrar ederse?", "Aynı pozisyon dört kez gelirse sennichite olur, berabere; ancak bir taraf her hamlede şah çektiyse o taraf kaybeder."],
       ],
     },
+    go: {
+      intro:
+        "Go'yu ücretsiz online oyna: kadim bölge oyunu. İki oyuncu sırayla ızgaranın noktalarına siyah ve beyaz taş koyar; taşlar hiç hareket etmez ama yanında boş nokta kalmayan grup alınır. Rakibinden daha çok yeri çeviren kazanır. 9×9, 13×13 ya da 19×19 tahtada Kolay, Normal ya da Zor Hops'a karşı, tek cihazda iki kişi ya da bir arkadaşınla online oyna.",
+      howTo: [
+        "Tahta boyutunu ve Hops'un seviyesini seç, Oyna'ya bas. Sen Siyahsın ve ilk sen oynarsın.",
+        "Taş koymak için bir noktaya dokun (telefonda ilk dokunuş taşı gösterir, ikincisi koyar).",
+        "Bir grubun yanındaki boş noktalar onun nefesleridir. Son nefesi doldurursan grup alınır ve taşlar esir olarak kâsene gider.",
+        "Bir şey almadıkça nefessiz kalacak bir taş koyamazsın, tek bir taşı da hemen geri alamazsın (ko): önce başka bir yere oyna.",
+        "Büyük bir şey kalmayınca pas geç. Art arda iki pas oyunu bitirir: bölge ve esirler sayılır, Beyaz ikinci oynadığı için 6,5 puan komi alır.",
+      ],
+      tips: [
+        "Köşelerden başla, sonra kenarlara geç: orada taşlar en az çabayla bölge yapar.",
+        "Gruplarını bağlı tut ve her birine iki ayrı göz için yer bırak: iki gözü olan grup asla alınamaz.",
+        "Saldırmadan önce nefesleri say. Nefesi çok olan taraf genelde alma yarışını kazanır.",
+        "Öğrenirken İpucu'nu kullan: Hops iyi bir noktayı işaretler ve nedenini söyler. Geri al son hamleni geri alır. 9×9 ile başla.",
+      ],
+      faq: [
+        ["Go nasıl kazanılır?", "Sonunda daha çok puana sahip olarak: taşlarının çevirdiği boş noktalar (bölge) artı aldığın taşlar. Beyaz 6,5 komi ekler, bu yüzden beraberlik olmaz."],
+        ["Ko nedir?", "Tek bir taş tek bir taşı alıp hemen geri alınabilecekse, rakip önce başka bir yere oynamak zorundadır. Böylece oyun sonsuza kadar tekrarlanmaz."],
+        ["Hangi tahtayla başlamalıyım?", "9×9 yaklaşık on dakika sürer ve kuralları hızlı öğretir. 13×13 sonraki adım, 19×19 ise turnuvalarda kullanılan tam tahtadır."],
+        ["Ölü taşlar nasıl sayılır?", "İkiniz de pas geçince GameLake tahtayı senin için sayar: kaçamayacak taşlar esir olarak kaldırılır ve yerleri bölge sayılır. Son ekran iki tarafın bölgesini gösterir."],
+      ],
+    },
     janggi: {
       intro:
         "Kore satrancı Janggi'yi ücretsiz online oyna. Her tarafın 9'a 10 noktalı tahtada sarayında bir generali, iki muhafızı, iki fili, iki atı, iki arabası, iki topu ve beş askeri var. Seninki yakalanmadan rakip generali sıkıştır. Hops'a karşı Kolay, Normal ya da Zor oyna, aynı cihazda iki kişi ya da online bir arkadaşla.",

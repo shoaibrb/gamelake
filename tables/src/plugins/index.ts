@@ -32,6 +32,7 @@ import { maze } from "./maze";
 import { yutnori } from "./yutnori";
 import { karuta } from "./karuta";
 import { janggi } from "./janggi";
+import { go } from "./go";
 import { shogi } from "./shogi";
 import { koikoi } from "./koikoi";
 import { daifugo } from "./daifugo";
@@ -121,6 +122,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   yutnori,
   karuta,
   janggi,
+  go,
   shogi,
   koikoi,
   daifugo,

@@ -167,6 +167,24 @@ practice (no board, not in DAILY_BITS). `engine.inCheck` is false for a side wit
 tsume-shogi-toha (English source `what-is-tsume-shogi` is `noEn`), examples cut from tsume.json by `/home/claude/tools/shogi/tsume_article.py`
 (indexes 1:0, 1:3, 3:3: keep those problems in place if the file is regenerated, or re-run the script). Test `/home/claude/tests/shogi/tsume.py`.
 
+## Go (囲碁 / 바둑, 21 Nov 2026)
+`src/games/go/` (id `go`; slugs go-game, juego-de-go, jogo-de-go, go-oyunu, jeu-de-go, go-spiel, gioco-del-go, gra-go, go-spel, ja igo, ko baduk;
+names Go / 囲碁 / 바둑; JP 囲碁 28K KD 30, KR 바둑 4.9K KD 65). Look C 「白磁と青磁」 of the approved Go canvas (pale paulownia board, celadon
+cards and bowls, flat matte stones, move numbers on demand; own Cozy frame, upright only). `engine.ts` (pure, shared with the worker and
+the table): 9/13/19 lines, index = row × n + col, cells 0/1/2, simple ko, no suicide, two passes or `maxPlies` end it and `finish` counts
+the Japanese way (`count`: territory + prisoners, komi 6.5); dead stones by `deadStones` (play-outs from the end position, SEEDED from the
+game so the table and both pages agree). `Fast` = padded board with chains and pseudo-liberties (atari test count × sumSq = sum²) for
+play-outs; Hops = UCT + RAVE (`search`, ~12K play-outs/s on 9×9, 3.5K on 19×19): Easy 0.15 s + noise, Normal 0.55 s, Hard 1.6 s (× 1.25 / 1.5
+on bigger boards). He passes when the other side passed and he leads on the count, or when no empty point touches both colours
+(`openPoints`) and nothing live can be taken. Sims `/home/claude/tools/go/sim.ts` (9×9: Normal beat Easy 4–0, Hard beat Normal 5–1),
+`plugsim.ts`, `dead.ts`. Page: touch screens tap twice (ghost then stone), Pass, Take back (vs Hops two plies), Resign, Hint via Hops'
+face; the end shows territory squares and faded dead stones. Online 1v1: turn plugin `tables/src/plugins/go.ts` (option `size` 9/13/19,
+label `opt.board`; Black swaps by round, `{at}` with −1 = pass, resign act, Hops = Normal at 200 ms, `turnS` 45). Diagram kind `go`
+(`GoDiagram.tsx`: X/O stones, b/w dead, x/o territory, * ring, ! no-play, labels). Guides (`/home/claude/tools/go/articles.py`): en
+how-to-play-go, ja igo-rules (囲碁 ルール 3.9K KD 0 + 囲碁ルール 1.8K); KR 바둑 두는법 30, so no Korean guide. Page guides
+`/home/claude/tools/go/guides.py`. Cover `goCeladon`. Music gameMusic `go`. Tests `/home/claude/tests/go/play.py` (desktop ja to a count,
+phone en resign, 19×19/13×13 shots), `net.py` (two browsers to a counted end).
+
 ## Daifugō / President (大富豪, 21 Nov 2026)
 `src/games/daifugo/` (id `daifugo`, /games/president-card-game/, ja /ja/games/daifugo/; Ahrefs JP 大富豪 32K KD 8 (shared with TV dramas),
 大富豪 ルール 6.0K KD 1 (+ ルール 一覧 2.0K), 大富豪 オンライン 2.9K, 無料 1.6K; US president card game 1.1K KD 4; everywhere else under 900.

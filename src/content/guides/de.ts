@@ -180,6 +180,29 @@ const de: GuideSet = {
         ["Was, wenn sich die Stellung wiederholt?", "Viermal dieselbe Stellung ist Sennichite, ein Remis, außer eine Seite hat mit jedem Zug Schach gegeben: Dann verliert sie."],
       ],
     },
+    go: {
+      intro:
+        "Spiele Go kostenlos online, das uralte Brettspiel um Gebiet. Zwei Spieler setzen abwechselnd schwarze und weiße Steine auf die Schnittpunkte; Steine ziehen nie, aber eine Gruppe ohne freien Nachbarpunkt wird geschlagen. Wer mehr vom Brett umschließt, gewinnt. Spiele auf 9×9, 13×13 oder 19×19 gegen Hops auf Leicht, Normal oder Schwer, zu zweit an einem Gerät oder mit Freunden online.",
+      howTo: [
+        "Wähle die Brettgröße und Hops' Stufe und tippe auf Spielen. Du hast Schwarz und beginnst.",
+        "Tippe einen Punkt an, um einen Stein zu setzen (auf dem Handy zeigt der erste Tipp den Stein, der zweite setzt ihn).",
+        "Die freien Punkte neben einer Gruppe sind ihre Freiheiten. Besetzt du die letzte, wird die Gruppe geschlagen und ihre Steine kommen als Gefangene in deine Schale.",
+        "Du darfst keinen Stein ohne Freiheiten setzen, außer er schlägt etwas, und einen einzelnen Stein nicht sofort zurückschlagen (Ko): spiel erst woanders.",
+        "Wenn nichts Großes mehr übrig ist, passe. Zweimal Passen hintereinander beendet das Spiel: Gebiet und Gefangene zählen, Weiß bekommt 6,5 Punkte Komi, weil es als Zweiter zieht.",
+      ],
+      tips: [
+        "Beginne in den Ecken, dann an den Rändern: Dort machen Steine am günstigsten Gebiet.",
+        "Halte deine Gruppen verbunden und gib jeder Platz für zwei getrennte Augen: Eine Gruppe mit zwei Augen kann nie geschlagen werden.",
+        "Zähle vor dem Angriff die Freiheiten. Wer mehr hat, gewinnt meist das Rennen ums Schlagen.",
+        "Nutze den Tipp beim Lernen: Hops markiert einen guten Punkt und sagt warum. Zurück nimmt deinen letzten Zug zurück. Fang mit 9×9 an.",
+      ],
+      faq: [
+        ["Wie gewinnt man Go?", "Mit mehr Punkten am Ende: die freien Punkte, die deine Steine umschließen (Gebiet), plus die geschlagenen Steine. Weiß bekommt 6,5 Punkte Komi, daher gibt es kein Unentschieden."],
+        ["Was ist Ko?", "Wenn ein einzelner Stein einen einzelnen Stein schlägt und sofort zurückgeschlagen werden könnte, muss der andere erst woanders spielen. So wiederholt sich das Spiel nicht endlos."],
+        ["Mit welcher Brettgröße fange ich an?", "9×9 dauert etwa zehn Minuten und bringt dir die Regeln schnell bei. 13×13 ist der nächste Schritt, 19×19 das volle Turnierbrett."],
+        ["Wie werden tote Steine gezählt?", "Wenn beide passen, zählt GameLake das Brett für euch: Steine, die nicht entkommen können, werden als Gefangene entfernt und ihre Punkte zählen als Gebiet. Die Schlussansicht zeigt das Gebiet jeder Seite."],
+      ],
+    },
     janggi: {
       intro:
         "Spiel Janggi kostenlos online, das koreanische Schach. Jede Seite hat einen General im Palast, zwei Wächter, zwei Elefanten, zwei Pferde, zwei Wagen, zwei Kanonen und fünf Soldaten auf einem Brett mit 9 mal 10 Punkten. Setz den anderen General fest, bevor deiner fällt. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit an einem Gerät oder online mit einem Freund.",

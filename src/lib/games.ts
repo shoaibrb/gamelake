@@ -4,6 +4,7 @@ import { coupleGames, coupleIds } from "./coupleGames";
 export type GameArt =
   | "karuta"
   | "shogi"
+  | "go"
   | "daifugo"
   | "koikoi"
   | "drift"
@@ -134,7 +135,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "shogi", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
+  "crossword", "sudoku", "minesweeper", "chess", "shogi", "go", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -1316,6 +1317,28 @@ export const games: Game[] = [
       sv: "Japanskt schack på ett träbräde: sätt ut pjäser du slagit, befordra längst bak och spela mot Hops på tre nivåer.",
       ja: "榧の盤で指す本格将棋。持ち駒を打ち、敵陣で成る。Hopsと3つの強さで対局、ふたりでもオンラインでも。",
       ko: "나무 판에서 두는 일본 장기. 잡은 말을 내려놓고, 상대 진영에서 승격해요. Hops와 세 단계로 겨뤄요.",
+    },
+  },
+  {
+    id: "go",
+    art: "go",
+    category: "board",
+    // Ahrefs (project doc gamelake-ja-ko-game-demand): JP 囲碁 28K KD 30, 詰碁 1.7K; KR 바둑 4.9K KD 65
+    name: { en: "Go", es: "Go", pt: "Go", tr: "Go", fr: "Go", de: "Go", it: "Go", pl: "Go", nl: "Go", sv: "Go", ja: "囲碁", ko: "바둑" },
+    slug: { en: "go-game", es: "juego-de-go", pt: "jogo-de-go", tr: "go-oyunu", fr: "jeu-de-go", de: "go-spiel", it: "gioco-del-go", pl: "gra-go", nl: "go-spel", sv: "go-spel", ja: "igo", ko: "baduk" },
+    blurb: {
+      en: "The ancient game of territory on a pale wooden board: 9, 13 or 19 lines, Hops on three levels, a friend or online.",
+      es: "El antiguo juego del territorio en un tablero de madera clara: 9, 13 o 19 líneas, Hops en tres niveles, un amigo u online.",
+      pt: "O antigo jogo de território num tabuleiro de madeira clara: 9, 13 ou 19 linhas, Hops em três níveis, um amigo ou online.",
+      tr: "Açık renkli ahşap tahtada kadim bölge oyunu: 9, 13 ya da 19 çizgi, üç seviyede Hops, bir arkadaş ya da çevrimiçi.",
+      fr: "L'ancien jeu de territoire sur un goban clair : 9, 13 ou 19 lignes, Hops sur trois niveaux, un ami ou en ligne.",
+      de: "Das uralte Spiel um Gebiet auf einem hellen Holzbrett: 9, 13 oder 19 Linien, Hops auf drei Stufen, zu zweit oder online.",
+      it: "L'antico gioco del territorio su un goban chiaro: 9, 13 o 19 linee, Hops su tre livelli, un amico o online.",
+      pl: "Starożytna gra o terytorium na jasnej drewnianej planszy: 9, 13 lub 19 linii, Hops na trzech poziomach, znajomy albo online.",
+      nl: "Het eeuwenoude spel om gebied op een licht houten bord: 9, 13 of 19 lijnen, Hops op drie niveaus, een vriend of online.",
+      sv: "Det urgamla spelet om område på ett ljust träbräde: 9, 13 eller 19 linjer, Hops på tre nivåer, en vän eller online.",
+      ja: "淡い桐の盤で打つ囲碁。9路・13路・19路、Hopsと3つの強さで、ふたりでもオンラインでも。",
+      ko: "연한 나무 바둑판에서 두는 바둑. 9줄·13줄·19줄, Hops와 세 단계로, 둘이서도 온라인으로도.",
     },
   },
   {
