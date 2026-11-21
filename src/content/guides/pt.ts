@@ -820,6 +820,7 @@ const pt: GuideSet = {
         ["Cinder Cove é um jogo de fogo e água?", "Sim. É um jogo cooperativo original de fogo e água feito para o GameLake: um é fogo, o outro é água, e cada um só atravessa as próprias poças."],
         ["Dá para jogar em dois aparelhos?", "Sim. Escolha Online e mande o link para o seu amigo, ou use a partida rápida para jogar com alguém novo. Cada um controla seu personagem no próprio aparelho."],
         ["Dá para jogar a dois num celular?", "Sim. Deite o celular: os botões do Wick ficam à esquerda e os da Drip à direita."],
+        ["Cinder Cove é parecido com Fireboy and Watergirl?", "Se você curte quebra-cabeças de fogo e água como Fireboy and Watergirl, Cinder Cove segue a mesma ideia: dois amigos, um de fogo e um de água, cada um com suas poças, gemas e porta. É um jogo original, com personagens e fases próprios, e não faz parte dessa série."],
       ],
     },
     heartstring: {

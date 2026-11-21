@@ -931,6 +931,14 @@ the "GameLake co-op games" canvas (https://claude.ai/artifact/DPjXvCbYjRHkB2Nikp
   `plan1.ts`'s keys; phone shots), `net.py` (two browser PROCESSES, a background tab's rAF is paused: table by code, level 1 home on
   both, Next level, a tar fall on level 2 resets both), `full.py` (full screen phone sideways/upright and desktop).
 
+## Two-player / co-op hub (21 Nov 2026)
+`src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per market whose term passes the
+900 rule (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,
+sv spel-for-tva, ja kyoryoku-game, ko 2-player-games; no it/nl). Sections: co-op (`COOP`), one screen (`LOCAL`), online 1v1 (`DUEL`,
+cards open `?play=invite`); a partial page (`partialMetadata`, `partialEntries`, footer link only where it exists). `LOCAL_PLAY` moved to
+`src/lib/localPlay.ts`. Cinder Cove's guide FAQ names Fireboy and Watergirl once, neutrally (US 54K; "fire and water game" 4.5K KD 56 has
+no question terms, so no guide).
+
 ## Seesaw (co-op balancing game, 17 Nov 2026)
 `src/games/seesaw/` (id `seesaw`, /games/seesaw-game/; Ahrefs US "seesaw game" 80, KD 0). Shoaib picked penguins over lanterns from the
 mockups, then: "different models to pick from … their own environments … a bunch of levels". `engine.ts` (deterministic 60 Hz, y UP,

@@ -820,6 +820,7 @@ const de: GuideSet = {
         ["Ist Cinder Cove ein Feuer-und-Wasser-Spiel?", "Ja. Es ist ein eigenes Koop-Spiel mit Feuer und Wasser, gemacht für GameLake: Einer ist Feuer, der andere Wasser, und jeder kommt nur durch seine eigenen Tümpel."],
         ["Können wir auf zwei Geräten spielen?", "Ja. Wähle Online und schick deinem Freund den Link, oder nutz die Schnellsuche, um mit jemand Neuem zu spielen. Jeder spielt seine Figur auf dem eigenen Gerät."],
         ["Können zwei an einem Handy spielen?", "Ja. Haltet das Handy quer: Wicks Tasten sind links, Drips rechts."],
+        ["Ist Cinder Cove wie Fireboy and Watergirl?", "Wenn du Feuer-und-Wasser-Rätsel wie Fireboy and Watergirl magst, spielt sich Cinder Cove ähnlich: zwei Freunde, einer aus Feuer, einer aus Wasser, jeder mit eigenen Becken, Edelsteinen und Tür. Es ist ein eigenes Spiel mit eigenen Figuren und Levels und gehört nicht zu dieser Reihe."],
       ],
     },
     heartstring: {

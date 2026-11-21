@@ -1,4 +1,5 @@
 import { categoryNames, coverAlt, coverUrl, games, gamesSegment, type Category } from "@/lib/games";
+import { LOCAL_PLAY } from "@/lib/localPlay";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameCard } from "./GameCard";
 import { InstallCard } from "./Pwa";
@@ -24,7 +25,6 @@ import { popularIds } from "@/lib/popular";
 import s from "./site.module.css";
 
 /** Games with a same-device mode (two or more people on one screen). */
-const LOCAL_PLAY = new Set(["heartstring", "cindercove", "seesaw", "duet", "airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "gomoku", "coupleshow", "twotruths", "dotsandboxes", "drawtogether", "farkle", "fortune", "hangman", "hopsketch", "lovetester", "ludo", "yutnori", "janggi", "wordchain", "mash", "minddial", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);

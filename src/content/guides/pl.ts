@@ -820,6 +820,7 @@ const pl: GuideSet = {
         ["Czy Cinder Cove to gra w ogień i wodę?", "Tak. To oryginalna kooperacyjna gra w ogień i wodę zrobiona dla GameLake: jedno jest ogniem, drugie wodą, a każde przechodzi tylko przez swoje kałuże."],
         ["Czy możemy grać na dwóch urządzeniach?", "Tak. Wybierz Online i wyślij link znajomemu albo skorzystaj z szybkiej gry, żeby zagrać z kimś nowym. Każde steruje swoją postacią na swoim urządzeniu."],
         ["Czy dwie osoby mogą grać na jednym telefonie?", "Tak. Obróćcie telefon poziomo: przyciski Wicka są po lewej, a Drip po prawej."],
+        ["Czy Cinder Cove jest jak Fireboy and Watergirl?", "Jeśli lubisz zagadki z ogniem i wodą jak Fireboy and Watergirl, Cinder Cove gra się w podobnym duchu: dwoje przyjaciół, jeden z ognia, drugi z wody, każdy ze swoimi kałużami, klejnotami i drzwiami. To oryginalna gra z własnymi postaciami i poziomami, nie należy do tamtej serii."],
       ],
     },
     heartstring: {

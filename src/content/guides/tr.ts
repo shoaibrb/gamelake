@@ -820,6 +820,7 @@ const tr: GuideSet = {
         ["Cinder Cove bir ateş ve su oyunu mu?", "Evet. GameLake için yapılmış özgün bir ateş ve su ortak oyunu: biriniz ateş, öbürü su ve herkes sadece kendi havuzlarından geçebilir."],
         ["İki cihazda oynayabilir miyiz?", "Evet. Online'ı seçip bağlantıyı arkadaşına gönder ya da yeni biriyle oynamak için hızlı eşleşmeyi kullan. Herkes kendi karakterini kendi cihazında oynar."],
         ["Tek telefonda iki kişi oynanır mı?", "Evet. Telefonu yan çevirin: Wick'in tuşları solda, Drip'inkiler sağda."],
+        ["Cinder Cove, Fireboy and Watergirl'e benziyor mu?", "Fireboy and Watergirl gibi ateş ve su bulmacalarını seviyorsan Cinder Cove aynı havada: biri ateş biri su iki arkadaş, her birinin kendi havuzları, mücevherleri ve kapısı var. Kendi karakterleri ve bölümleri olan özgün bir oyun; o serinin parçası değil."],
       ],
     },
     heartstring: {
