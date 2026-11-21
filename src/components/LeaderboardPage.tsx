@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { useEffect, useMemo, useState } from "react";
 import {
   ACCOUNT_EVENT,

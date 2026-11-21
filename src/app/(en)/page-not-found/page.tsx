@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { Mascot } from "@/games/shared/Mascot";
 import { SiteShell } from "@/components/SiteShell";
 import { locales, type Locale } from "@/lib/i18n";

@@ -1032,6 +1032,11 @@ all 17 decks' cards in 12 languages and Minesweeper, ~2.4 MB, and Word Guess pag
   Keep per-language data behind `import()` like that. Web Workers (bots) stay one self-contained file.
 - Site-wide code importing from `src/games/<id>/` is fine for small leaf files (it no longer drags the game in), but use the
   shared copy where one exists (`todayKey` from `games/shared/dailies`, not minesweeper/engine).
+Social-app browsers (21 Nov 2026, Shoaib: pages opened from Instagram/Facebook took far too long): `couplePackNames` lives in its own
+file (`src/lib/couplePackNames.ts`, imported only by onlineStrings) because through `lib/coupleGames.ts` it put every couples game's and
+Escape Room's text in the shared chunk on every page (home scripts 574 → 413 KB gzip). Keep `coupleGames.ts` free of strings imports.
+Links: every site link is `IntentLink` (`src/components/IntentLink.tsx`, imported `as Link`): no prefetch while scrolling (a card
+grid fetched 30–70 pages on a phone), the page is fetched on touch, hover or focus instead. New components import it, not next/link.
 Offline downloads: `scripts/offline-manifest.mjs` gives each game the `game-*` files its pages name plus every `game-<owners>__*`
 file whose owners include a folder its pages load. After big changes check the built pages: `grep -o 'chunks/game-[^".]*'
 out/index.html out/games/<slug>/index.html | sort -u` must show no game on home and only that game on its page (scripts named in

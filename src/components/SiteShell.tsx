@@ -1,5 +1,5 @@
 import { AdvertiseLink } from "./AdvertiseLink";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import type { ReactNode } from "react";
 import {
   getDictionary,

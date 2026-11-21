@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { meStrings } from "@/lib/meStrings";
 import {
   ACCOUNT_EVENT,

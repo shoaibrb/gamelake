@@ -1,7 +1,7 @@
 "use client";
 
 import { useSwipeDown } from "@/lib/useSwipeDown";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { coverUrl, games, type Game } from "@/lib/games";

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { contributeStrings } from "@/lib/contributeStrings";
 import { getAccount } from "@/lib/account";
 import { localePath, type Locale } from "@/lib/i18n";
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import c from "./contribute.module.css";
 
 type Person = { name: string; hat: string; role: string };

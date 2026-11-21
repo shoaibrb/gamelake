@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { countLine } from "@/lib/countLine";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { coverAlt, coverUrl } from "@/lib/games";

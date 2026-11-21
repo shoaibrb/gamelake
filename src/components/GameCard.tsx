@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { categoryNames, gamesSegment, type Game, coverAlt, playtestLabel } from "@/lib/games";
 import { localePath, type Locale } from "@/lib/i18n";
 import { variantCoverUrl, variantHref, type Variant } from "@/lib/variants";
 import { GameArt } from "./GameArt";
+import { IntentLink } from "./IntentLink";
 import s from "./site.module.css";
 
 export function gameHref(locale: Locale, game: Game) {
@@ -28,7 +28,7 @@ export function GameCard({
   playersLabel?: string;
 }) {
   return (
-    <Link href={variant ? variantHref(locale, variant) : gameHref(locale, game)} className={s.card}>
+    <IntentLink href={variant ? variantHref(locale, variant) : gameHref(locale, game)} className={s.card}>
       <div className={s.thumb}>
         {variantCoverUrl(variant) ? (
           // eslint-disable-next-line @next/next/no-img-element -- static export
@@ -51,6 +51,6 @@ export function GameCard({
       </div>
       <p className={s.cardTitle}>{(variant ?? game).name[locale]}</p>
       <p className={s.cardMeta}>{categoryNames[game.category][locale]}</p>
-    </Link>
+    </IntentLink>
   );
 }

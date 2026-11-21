@@ -1,5 +1,5 @@
 import type { Locale } from "@/lib/i18n";
-import { couplePackNames } from "@/lib/coupleGames";
+import { couplePackNames } from "@/lib/couplePackNames";
 
 export type OnlineStrings = {
   online: string;

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { countLine } from "@/lib/countLine";
 import { coverAlt, coverUrl } from "@/lib/games";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";

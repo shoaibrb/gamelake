@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { embeddableGames, coverAlt } from "@/lib/games";
 import { LISTED_CATEGORIES, genreOf, genresIn } from "@/lib/categories";
 import { ListFilter } from "./ListFilter";

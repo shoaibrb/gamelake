@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { useMemo } from "react";
 import type { Locale } from "@/lib/i18n";
 import { homeStrings } from "@/lib/homeStrings";

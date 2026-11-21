@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { contributePath, contributeStrings } from "@/lib/contributeStrings";
 import { developersPath } from "@/lib/developerStrings";
 import { locales, type Locale } from "@/lib/i18n";

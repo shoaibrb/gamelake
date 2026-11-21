@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import { SponsorButton } from "./SponsorButton";
 import { categoryNames, games, gamesSegment, type Game, coverImage, coverAlt, playtestLabel } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";

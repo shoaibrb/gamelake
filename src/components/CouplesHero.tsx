@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink as Link } from "@/components/IntentLink";
 import type { Game } from "@/lib/games";
 import { coverAlt, coverUrl, games } from "@/lib/games";
 import { hasPopular } from "@/lib/popular";
