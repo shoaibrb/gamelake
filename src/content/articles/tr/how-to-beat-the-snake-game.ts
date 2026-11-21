@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Elma ya da böğürtlen", "10", "+1 kare"],
             [
-              "Altın nilüfer",
+              "Altın armut",
               "50",
               "+3 kare (yaklaşık 7 saniye sonra kaybolur)",
             ],
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Puanlar sonra iki kez çarpılır. Hız onları **Kolay'da ×1, Orta'da ×2, Zor'da ×3** ile çarpar. Ve son lokmandan sonraki **3,5 saniye** içinde yeniden yersen kombon bir artar, en fazla **×5**'e kadar. ×5 komboyla Zor'da bir altın nilüfer 50 × 3 × 5 = **750 puan** eder; Kolay'daki 75 sade elma kadar.",
+          text: "Puanlar sonra iki kez çarpılır. Hız onları **Kolay'da ×1, Orta'da ×2, Zor'da ×3** ile çarpar. Ve son lokmandan sonraki **3,5 saniye** içinde yeniden yersen kombon bir artar, en fazla **×5**'e kadar. ×5 komboyla Zor'da bir altın armut 50 × 3 × 5 = **750 puan** eder; Kolay'daki 75 sade elma kadar.",
         },
         {
           type: "table",
@@ -252,11 +252,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. ipucu: Nilüferin peşine yalnızca yol açıksa düş",
+      heading: "6. ipucu: Armudun peşine yalnızca yol açıksa düş",
       blocks: [
         {
           type: "p",
-          text: "Yedikten sonra bazen bir altın nilüfer çıkar. Beş elma değerindedir, seni üç kare büyütür ve kombonu sürdürür, ama yaklaşık yedi saniye sonra kaybolur. Rota açıksa peşine düş. Ona ulaşmak için bir aralıktan sıkışarak geçmek, özellikle seni bir anda üç kare uzattığı için, uzun bir oyunu çöpe atmanın klasik yoludur.",
+          text: "Yedikten sonra bazen bir altın armut çıkar. Beş elma değerindedir, seni üç kare büyütür ve kombonu sürdürür, ama yaklaşık yedi saniye sonra kaybolur. Rota açıksa peşine düş. Ona ulaşmak için bir aralıktan sıkışarak geçmek, özellikle seni bir anda üç kare uzattığı için, uzun bir oyunu çöpe atmanın klasik yoludur.",
         },
       ],
     },
@@ -334,7 +334,7 @@ const article: TranslatedArticle = {
     ],
     [
       "GameLake'te Yılan oyununda nasıl yüksek puan yapılır?",
-      "×2 ya da ×3 çarpan için Orta ya da Zor oyna, ×5'e kadar kombo kurmak için yiyecekleri birbirinden 3,5 saniye içinde ye ve yol açıkken altın nilüferleri kap.",
+      "×2 ya da ×3 çarpan için Orta ya da Zor oyna, ×5'e kadar kombo kurmak için yiyecekleri birbirinden 3,5 saniye içinde ye ve yol açıkken altın armutları kap.",
     ],
     [
       "Yılan duvarlardan geçebilir mi?",

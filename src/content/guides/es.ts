@@ -1230,10 +1230,10 @@ const es: GuideSet = {
     },
     snake: {
       intro:
-        "El clásico juego de la serpiente, Snake, sobre un lago pintado. Guía a la serpiente, come manzanas, bayas y flores de loto doradas, y crece todo lo que puedas sin morderte la cola.",
+        "El clásico juego de la serpiente, Snake, sobre un césped de jardín. Guía a la serpiente, come manzanas, bayas y peras doradas, y crece todo lo que puedas sin morderte la cola.",
       howTo: [
         "Para girar, desliza el dedo sobre el tablero, usa las flechas o WASD, o toca la cruceta de la pantalla.",
-        "Las manzanas y las bayas valen 10 puntos y te alargan una casilla. Un loto dorado vale 50 y te hace crecer tres.",
+        "Las manzanas y las bayas valen 10 puntos y te alargan una casilla. Una pera dorada vale 50 y te hace crecer tres.",
         "Come rápido, una pieza tras otra, para subir el multiplicador de combo hasta ×5.",
         "En Fácil y Medio puedes atravesar los bordes y salir por el lado contrario. En Difícil los bordes son paredes y la serpiente va más rápida que nunca.",
         "La partida termina cuando la serpiente se muerde a sí misma (o choca contra una pared en Difícil). Llega a una longitud de 10 para que cuente como victoria.",
@@ -1241,7 +1241,7 @@ const es: GuideSet = {
       tips: [
         "Cuando ya seas larga, ve por el exterior del tablero y deja libre el centro.",
         "Planea el giro antes de llegar a la comida, no justo encima: un giro brusco a toda velocidad es como acaban la mayoría de las partidas.",
-        "Los lotos dorados duran poco. Ve a por ellos cuando el camino esté despejado, no por un hueco estrecho.",
+        "Las peras doradas duran poco. Ve a por ellos cuando el camino esté despejado, no por un hueco estrecho.",
       ],
       faq: [
         ["¿Puedo jugar a Snake en el móvil?", "Sí. Desliza el dedo en cualquier parte del tablero para girar, o usa la cruceta de la pantalla."],

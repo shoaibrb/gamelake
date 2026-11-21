@@ -52,7 +52,7 @@ const article: Article = {
           rows: [
             ["Apple or berry", "10", "+1 square"],
             [
-              "Golden lotus",
+              "Golden pear",
               "50",
               "+3 squares (it fades after about 7 seconds)",
             ],
@@ -60,7 +60,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Points are then multiplied twice. The speed multiplies them by **×1 on Easy, ×2 on Medium and ×3 on Hard**. And if you eat again within **3.5 seconds** of your last bite, your combo goes up by one, to a maximum of **×5**. A golden lotus on Hard at a ×5 combo is worth 50 × 3 × 5 = **750 points**, as much as 75 plain apples on Easy.",
+          text: "Points are then multiplied twice. The speed multiplies them by **×1 on Easy, ×2 on Medium and ×3 on Hard**. And if you eat again within **3.5 seconds** of your last bite, your combo goes up by one, to a maximum of **×5**. A golden pear on Hard at a ×5 combo is worth 50 × 3 × 5 = **750 points**, as much as 75 plain apples on Easy.",
         },
         {
           type: "table",
@@ -251,11 +251,11 @@ const article: Article = {
       ],
     },
     {
-      heading: "Tip 6: Chase the lotus only on a clear path",
+      heading: "Tip 6: Chase the pear only on a clear path",
       blocks: [
         {
           type: "p",
-          text: "A golden lotus sometimes appears after you eat. It's worth five apples, grows you by three and keeps your combo going, but it fades after about seven seconds. Go for it when the route is open. Squeezing through a gap to reach it is the classic way to throw away a long run, especially since it makes you three squares longer at once.",
+          text: "A golden pear sometimes appears after you eat. It's worth five apples, grows you by three and keeps your combo going, but it fades after about seven seconds. Go for it when the route is open. Squeezing through a gap to reach it is the classic way to throw away a long run, especially since it makes you three squares longer at once.",
         },
       ],
     },
@@ -333,7 +333,7 @@ const article: Article = {
     ],
     [
       "How do you get a high score in Snake on GameLake?",
-      "Play Medium or Hard for the ×2 or ×3 multiplier, eat food within 3.5 seconds of each other to build a combo up to ×5, and grab golden lotus flowers when the path is clear.",
+      "Play Medium or Hard for the ×2 or ×3 multiplier, eat food within 3.5 seconds of each other to build a combo up to ×5, and grab golden pears when the path is clear.",
     ],
     [
       "Can the snake go through walls?",

@@ -902,7 +902,7 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
-Need a new mockup canvas first: Snake, Brick Breaker, Pinball, Air Hockey, Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
+Need a new mockup canvas first: Brick Breaker, Pinball, Air Hockey, Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
 Remove a game from this list when its revamp ships.
 
 ## Space Rocks "Vector Arcade" (21 Nov 2026)
@@ -925,6 +925,18 @@ with `--u`. Phone box is 390 × 660: the button strip (602–654) sits under the
 bank tags sit on the water's left (22 Nov 2026, Shoaib: 8+ animals piled up behind the buttons). Pinned "The rules" note (`t.rules`, 12 locales), red tint on a bank where something would be eaten, level coins + list in `below`, picker over a dimmed scene.
 The first dangerous crossing only warns (`gl-rc-warned`): a test must press Cross twice. No Challenge/online (no race plugin). Cover `public/covers/rivercrossing.webp`
 (og regenerated), diagram `CrossingDiagram.tsx` uses the same characters. Test: `/home/claude/tests/rc/play.py` (phone + desktop, loss then level 1 to the end card), `full.py` (corners).
+
+## Snake "Sage Garden" (22 Nov 2026)
+Shoaib picked A of the canvas "Snake: own frame" (https://claude.ai/artifact/7yiUpBroAqNw4N7f9QivgW) after round 1 was "too harsh on the eyes":
+calm, low-contrast colours are the point, so keep new snake colours muted (no saturated greens, pure white or black). Room frame (GameShell `room`,
+`ROOMS.snake`: sage bar, honey line, Fraunces from `/fonts/letterpress.css`, `ownMusic` = gameMusic `snake`, now a soft harp/flute "dream" track,
+"Garden Path"), upright only (`UPRIGHT`; Shoaib: no landscape). Snake.tsx `SAGE` palette: lawn = a barely-there check painted once per size (`paintLawn`),
+muted green snake with a cream dashed stripe, dusty-coral apple, slate blueberries, golden PEAR (was the golden lotus; `Food.kind` "pear"), Hard = a
+hedge-green wall line; Teach me in cream/honey. The lawn is the table's floor (no ring, radius or shadow). Pad buttons are sage SVG arrows; on phones
+`.pad > .mid` hides pause; computers (hover + fine pointer) get no pad or dock and a bigger lawn (Shoaib: keys only on PC). End title "Ouch!" (was "Splash!") in 12 locales. Guides, both articles (7 languages) and the `snake` diagram say
+garden lawn / golden pear / blueberries. Cover from `/home/claude/snakemock/cover.py` (draws with the canvas generator `gen2.py`, saved in the
+project docs as `claude/snake-canvas-gen2.py`). No Daily or Challenge yet: the engine uses Math.random for food, so both need a seeded engine
+first (the mockup shows the cards). Test `/home/claude/tests/snake/play.py` (phone + desktop to the end card, sideways card, full-screen corners).
 
 ## Checklist for every new game
 **Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game

@@ -1230,10 +1230,10 @@ const tr: GuideSet = {
     },
     snake: {
       intro:
-        "Rengârenk bir gölde klasik yılan oyunu. Yılanı yönlendir, elma, böğürtlen ve altın nilüfer çiçeklerini ye; kendi kuyruğunu ısırmadan olabildiğince uza.",
+        "Yumuşak bir bahçe çiminde klasik yılan oyunu. Yılanı yönlendir, elma, böğürtlen ve altın armutları ye; kendi kuyruğunu ısırmadan olabildiğince uza.",
       howTo: [
         "Dönmek için tahtada parmağını kaydır, ok tuşlarını ya da WASD'yi kullan veya ekrandaki yön tuşlarına dokun.",
-        "Elma ve böğürtlenler 10 puan değerindedir ve seni bir birim uzatır. Altın nilüfer 50 puan değerindedir ve seni üç birim uzatır.",
+        "Elma ve böğürtlenler 10 puan değerindedir ve seni bir birim uzatır. Altın armut 50 puan değerindedir ve seni üç birim uzatır.",
         "Yemleri art arda hızlıca yiyerek ×5'e kadar çıkan bir kombo çarpanı topla.",
         "Kolay ve Orta'da kenarlardan geçip öbür taraftan çıkabilirsin. Zor'da kenarlar duvardır ve yılan en hızlı hâlindedir.",
         "Yılan kendini ısırdığında (ya da Zor'da duvara çarptığında) oyun biter. 10 uzunluğa ulaşırsan oyun galibiyet sayılır.",
@@ -1241,7 +1241,7 @@ const tr: GuideSet = {
       tips: [
         "Uzadıkça tahtanın dış kenarlarında dolaş, ortayı boş bırak.",
         "Dönüşünü yeme gelince değil, gelmeden önce planla; çoğu oyun hızlıyken yapılan keskin bir dönüşle biter.",
-        "Altın nilüferler uzun süre kalmaz. Onlara dar bir aralıktan değil, yol açıkken git.",
+        "Altın armutlar uzun süre kalmaz. Onlara dar bir aralıktan değil, yol açıkken git.",
       ],
       faq: [
         ["Yılan oyununu telefonda oynayabilir miyim?", "Evet. Dönmek için tahtanın herhangi bir yerinde parmağını kaydır ya da ekrandaki yön tuşlarını kullan."],

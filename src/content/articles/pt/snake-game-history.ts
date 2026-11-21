@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "snake", ...scene },
-          alt: "Um tabuleirinho cor de lago. Uma cobrinha verde de seis quadrados se enrola a partir de baixo à esquerda, com a cabeça apontando para a direita, para uma maçã vermelha. Um cacho de frutinhas laranja está no canto de cima à esquerda.",
+          alt: "Um tabuleirinho verde-sálvia. Uma cobrinha verde de seis quadrados se enrola a partir de baixo à esquerda, com a cabeça apontando para a direita, para uma maçã vermelha. Um cacho de mirtilos está no canto de cima à esquerda.",
           caption:
             "O jogo da cobrinha do GameLake: leve a cabeça até a maçã e fique longe do próprio rabo.",
         },
@@ -146,7 +146,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Tabuleiro:** 15×15 quadrados. A cobrinha começa com 3 quadrados e acelera um pouco conforme cresce.",
-            "**Comida:** maçãs e frutinhas valem 10 pontos e acrescentam um quadrado. A lótus dourada vale 50, acrescenta três quadrados e some depois de uns sete segundos.",
+            "**Comida:** maçãs e frutinhas valem 10 pontos e acrescentam um quadrado. A pera dourada vale 50, acrescenta três quadrados e some depois de uns sete segundos.",
             "**Combos:** coma de novo em até 3,5 segundos para aumentar o multiplicador, até ×5.",
             "**Controles:** deslize o dedo, use as setas ou W, A, S, D, ou toque no controle da tela. A barra de espaço pausa.",
             "**Estrelas:** chegue ao tamanho 10 para uma estrela (uma vitória), 18 para duas e 30 para três.",

@@ -1229,10 +1229,10 @@ const nl: GuideSet = {
     },
     snake: {
       intro:
-        "Snake is het klassieke slangenspel, gratis online te spelen in je browser, op een geschilderd meer. Stuur de slang, eet appels, bessen en gouden lotusbloemen en word zo lang mogelijk zonder in je eigen staart te bijten.",
+        "Snake is het klassieke slangenspel, gratis online te spelen in je browser, op een zacht tuingazon. Stuur de slang, eet appels, bessen en gouden peren en word zo lang mogelijk zonder in je eigen staart te bijten.",
       howTo: [
         "Veeg over het speelveld, gebruik de pijltjestoetsen of WASD, of tik op de pijltjes op het scherm om te draaien.",
-        "Appels en bessen leveren 10 punten op en maken je één stukje langer. Een gouden lotus is 50 punten waard en laat je met drie groeien.",
+        "Appels en bessen leveren 10 punten op en maken je één stukje langer. Een gouden peer is 50 punten waard en laat je met drie groeien.",
         "Eet snel achter elkaar om een combo-multiplier tot ×5 op te bouwen.",
         "Bij Makkelijk en Gemiddeld kom je aan de andere kant van het veld weer binnen. Bij Moeilijk zijn de randen muren en gaat de slang het snelst.",
         "Het spel is afgelopen als de slang in zichzelf bijt (of bij Moeilijk tegen een muur botst). Haal lengte 10 en het telt als winst.",
@@ -1240,7 +1240,7 @@ const nl: GuideSet = {
       tips: [
         "Blijf aan de buitenkant van het veld zolang je lang bent en laat het midden vrij.",
         "Plan je bocht vóór het eten, niet erbij; een scherpe bocht op hoge snelheid is waar de meeste rondes op eindigen.",
-        "Gouden lotusbloemen blijven niet lang staan. Ga ervoor als de weg vrij is, niet door een smalle opening.",
+        "Gouden peren blijven niet lang staan. Ga ervoor als de weg vrij is, niet door een smalle opening.",
       ],
       faq: [
         ["Kan ik Snake op mijn telefoon spelen?", "Ja. Veeg ergens over het speelveld om te draaien, of gebruik de pijltjes op het scherm."],

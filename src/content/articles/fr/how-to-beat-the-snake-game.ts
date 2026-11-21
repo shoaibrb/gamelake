@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Pomme ou baie", "10", "+1 case"],
             [
-              "Lotus doré",
+              "Poire dorée",
               "50",
               "+3 cases (il s'efface au bout d'environ 7 secondes)",
             ],
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Les points sont ensuite multipliés deux fois. La vitesse les multiplie par **×1 en Facile, ×2 en Moyen et ×3 en Difficile**. Et si vous remangez moins de **3,5 secondes** après votre dernière bouchée, votre combo augmente d'un cran, jusqu'à **×5** au maximum. Un lotus doré en Difficile avec un combo de ×5 vaut 50 × 3 × 5 = **750 points**, autant que 75 pommes ordinaires en Facile.",
+          text: "Les points sont ensuite multipliés deux fois. La vitesse les multiplie par **×1 en Facile, ×2 en Moyen et ×3 en Difficile**. Et si vous remangez moins de **3,5 secondes** après votre dernière bouchée, votre combo augmente d'un cran, jusqu'à **×5** au maximum. Une poire dorée en Difficile avec un combo de ×5 vaut 50 × 3 × 5 = **750 points**, autant que 75 pommes ordinaires en Facile.",
         },
         {
           type: "table",
@@ -252,11 +252,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Astuce 6 : n'allez au lotus que si la voie est libre",
+      heading: "Astuce 6 : n'allez à la poire que si la voie est libre",
       blocks: [
         {
           type: "p",
-          text: "Un lotus doré apparaît parfois après une bouchée. Il vaut cinq pommes, vous fait grandir de trois cases et entretient votre combo, mais il s'efface au bout d'environ sept secondes. Allez-y quand le trajet est dégagé. Se faufiler dans un passage étroit pour l'attraper, c'est la façon classique de gâcher une longue partie, d'autant qu'il vous rallonge de trois cases d'un coup.",
+          text: "Une poire dorée apparaît parfois après une bouchée. Il vaut cinq pommes, vous fait grandir de trois cases et entretient votre combo, mais il s'efface au bout d'environ sept secondes. Allez-y quand le trajet est dégagé. Se faufiler dans un passage étroit pour l'attraper, c'est la façon classique de gâcher une longue partie, d'autant qu'il vous rallonge de trois cases d'un coup.",
         },
       ],
     },
@@ -334,7 +334,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Comment faire un gros score au jeu du serpent sur GameLake ?",
-      "Jouez en Moyen ou en Difficile pour le multiplicateur ×2 ou ×3, mangez à moins de 3,5 secondes d'intervalle pour monter un combo jusqu'à ×5, et attrapez les lotus dorés quand la voie est libre.",
+      "Jouez en Moyen ou en Difficile pour le multiplicateur ×2 ou ×3, mangez à moins de 3,5 secondes d'intervalle pour monter un combo jusqu'à ×5, et attrapez les poires dorées quand la voie est libre.",
     ],
     [
       "Le serpent peut-il traverser les murs ?",

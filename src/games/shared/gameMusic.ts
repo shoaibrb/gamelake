@@ -100,7 +100,7 @@ const SPECS: Record<string, S> = {
   memory: s("dream", 55, 82, "bell", "bell", "none", { pad: true }),
   // arcade games without a soundtrack of their own
   reaction: s("dusk", 45, 90, "bell", "none", "rim", { pad: true, minor: true }),
-  snake: s("drive", 48, 112, "ep", "bell", "rim", { minor: true }),
+  snake: s("dream", 53, 92, "harp", "flute", "brush", { pad: true }),
   spacerocks: s("float", 43, 96, "bell", "none", "rim", { pad: true, minor: true }),
   whackamole: s("bright", 55, 120, "box", "whistle", "rim"),
   // Dino Run: a warm sunset groove, bells and flute over a pad, driving along the lava trail

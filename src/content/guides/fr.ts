@@ -1230,10 +1230,10 @@ const fr: GuideSet = {
     },
     snake: {
       intro:
-        "Le jeu du serpent classique, sur un lac peint à la main. Dirigez le serpent, mangez des pommes, des baies et des lotus dorés, et devenez le plus long possible sans vous mordre la queue.",
+        "Le jeu du serpent classique, sur une pelouse de jardin. Dirigez le serpent, mangez des pommes, des baies et des poires dorées, et devenez le plus long possible sans vous mordre la queue.",
       howTo: [
         "Pour tourner, glissez le doigt sur le plateau, utilisez les flèches ou les touches W, A, S, D, ou touchez la croix à l'écran.",
-        "Les pommes et les baies rapportent 10 points et vous allongent d'une case. Un lotus doré vaut 50 points et vous fait grandir de trois.",
+        "Les pommes et les baies rapportent 10 points et vous allongent d'une case. Une poire dorée vaut 50 points et vous fait grandir de trois.",
         "Mangez vite, l'un après l'autre, pour faire grimper un multiplicateur de combo jusqu'à ×5.",
         "En Facile et en Moyen, vous pouvez traverser les bords pour réapparaître de l'autre côté. En Difficile, les bords sont des murs et le serpent va au plus vite.",
         "La partie se termine quand le serpent se mord (ou heurte un mur en Difficile). Atteignez une longueur de 10 pour que la partie compte comme une victoire.",
@@ -1241,7 +1241,7 @@ const fr: GuideSet = {
       tips: [
         "Quand vous êtes long, restez sur le pourtour du plateau et gardez le centre libre.",
         "Préparez votre virage avant d'arriver sur la nourriture, pas au dernier moment : c'est un virage serré à pleine vitesse qui met fin à la plupart des parties.",
-        "Les lotus dorés ne restent pas longtemps. Allez-y quand la voie est libre, pas en vous faufilant dans un passage étroit.",
+        "Les poires dorées ne restent pas longtemps. Allez-y quand la voie est libre, pas en vous faufilant dans un passage étroit.",
       ],
       faq: [
         ["Peut-on jouer au snake sur téléphone ?", "Oui. Glissez le doigt n'importe où sur le plateau pour tourner, ou utilisez la croix directionnelle à l'écran."],

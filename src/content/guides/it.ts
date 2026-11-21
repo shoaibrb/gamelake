@@ -1229,10 +1229,10 @@ const it: GuideSet = {
     },
     snake: {
       intro:
-        "Il classico gioco del serpente su un lago dipinto. Guida il serpente, mangia mele, bacche e fiori di loto dorati e diventa il più lungo possibile, senza morderti la coda.",
+        "Il classico gioco del serpente su un prato da giardino. Guida il serpente, mangia mele, bacche e pere dorate e diventa il più lungo possibile, senza morderti la coda.",
       howTo: [
         "Scorri sul campo, usa le frecce o WASD, oppure tocca i tasti a schermo per girare.",
-        "Mele e bacche valgono 10 punti e ti allungano di uno. Un loto dorato vale 50 e ti allunga di tre.",
+        "Mele e bacche valgono 10 punti e ti allungano di uno. Una pera dorata vale 50 e ti allunga di tre.",
         "Mangia in fretta uno dopo l’altro per far salire il moltiplicatore combo fino a ×5.",
         "In Facile e Medio puoi passare da un lato all’altro del campo. In Difficile i bordi sono muri e il serpente è velocissimo.",
         "La partita finisce quando il serpente si morde (o sbatte contro un muro in Difficile). Arriva a lunghezza 10 per contarla come vittoria.",
@@ -1240,7 +1240,7 @@ const it: GuideSet = {
       tips: [
         "Quando sei lungo, resta ai bordi del campo e lascia libero il centro.",
         "Pianifica la curva prima del cibo, non quando ci sei sopra: una svolta secca ad alta velocità è il modo in cui finiscono quasi tutte le partite.",
-        "I fiori di loto dorati durano poco. Vai a prenderli quando la strada è libera, non attraverso un passaggio stretto.",
+        "I pere dorate durano poco. Vai a prenderli quando la strada è libera, non attraverso un passaggio stretto.",
       ],
       faq: [
         ["Posso giocare a Serpente sul telefono?", "Sì. Scorri ovunque sul campo per girare, oppure usa i tasti freccia a schermo."],

@@ -1229,10 +1229,10 @@ const sv: GuideSet = {
     },
     snake: {
       intro:
-        "Snake är det klassiska ormspelet, gratis i webbläsaren, här på en målad sjö. Styr ormen, ät äpplen, bär och gyllene lotusblommor och bli så lång du kan utan att bita dig själv i svansen.",
+        "Snake är det klassiska ormspelet, gratis i webbläsaren, här på en mjuk trädgårdsgräsmatta. Styr ormen, ät äpplen, bär och gyllene päron och bli så lång du kan utan att bita dig själv i svansen.",
       howTo: [
         "Svep på spelplanen, använd piltangenterna eller WASD, eller tryck på knapparna på skärmen för att svänga.",
-        "Äpplen och bär ger 10 poäng och gör ormen en ruta längre. En gyllene lotus ger 50 poäng och gör den tre rutor längre.",
+        "Äpplen och bär ger 10 poäng och gör ormen en ruta längre. Ett gyllene päron ger 50 poäng och gör den tre rutor längre.",
         "Ät snabbt efter varandra så bygger du upp en kombomultiplikator på upp till ×5.",
         "På Lätt och Medel kommer du ut på andra sidan när du går över kanten. På Svår är kanterna väggar, och ormen är som snabbast.",
         "Spelet är slut när ormen biter sig själv (eller kör in i en vägg på Svår). Nå längd 10 så räknas det som en vinst.",
@@ -1240,7 +1240,7 @@ const sv: GuideSet = {
       tips: [
         "Håll dig längs kanten av planen när du är lång och lämna mitten öppen.",
         "Planera svängen före maten, inte vid den. En tvär sväng i hög fart är det som avslutar de flesta rundor.",
-        "Gyllene lotusblommor stannar inte länge. Ta dem när vägen är fri, inte genom en trång lucka.",
+        "Gyllene päron stannar inte länge. Ta dem när vägen är fri, inte genom en trång lucka.",
       ],
       faq: [
         ["Kan jag spela Snake på mobilen?", "Ja. Svep var som helst på spelplanen för att svänga, eller använd pilknapparna på skärmen."],

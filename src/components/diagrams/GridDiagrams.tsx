@@ -383,58 +383,45 @@ function SnakeFood({
   x: number;
   y: number;
   s: number;
-  kind: "apple" | "berry" | "lotus";
+  kind: "apple" | "berry" | "pear";
 }) {
   if (kind === "apple")
     return (
       <g>
-        <circle cx={x} cy={y + 1} r={s * 0.3} fill="#e5262f" />
+        <circle cx={x} cy={y + 1} r={s * 0.29} fill="#d99a84" />
         <circle
           cx={x - s * 0.1}
           cy={y - s * 0.06}
           r={s * 0.08}
-          fill="#ff9a9a"
+          fill="#ecc4b6"
         />
         <ellipse
           cx={x + s * 0.12}
           cy={y - s * 0.3}
           rx={s * 0.12}
           ry={s * 0.06}
-          fill="#5fb32a"
+          fill="#8fae7e"
           transform={`rotate(-30 ${x + s * 0.12} ${y - s * 0.3})`}
         />
       </g>
     );
   if (kind === "berry")
     return (
-      <g fill="#ff9a1f" stroke="#c2560a" strokeWidth={1}>
+      <g fill="#8796b4">
         {[
-          [0, -0.17],
-          [-0.16, -0.03],
-          [0.16, -0.03],
-          [-0.08, 0.14],
-          [0.08, 0.14],
-          [0, 0],
+          [-0.12, 0.07],
+          [0.12, 0.07],
+          [0, -0.12],
         ].map(([dx, dy], i) => (
-          <circle key={i} cx={x + dx * s} cy={y + dy * s} r={s * 0.11} />
+          <circle key={i} cx={x + dx * s} cy={y + dy * s} r={s * 0.15} />
         ))}
       </g>
     );
   return (
-    <g>
-      {Array.from({ length: 8 }, (_, i) => (
-        <ellipse
-          key={i}
-          cx={x}
-          cy={y - s * 0.2}
-          rx={s * 0.1}
-          ry={s * 0.22}
-          fill={i % 2 ? "#ffd75e" : "#ffb52e"}
-          transform={`rotate(${i * 45} ${x} ${y})`}
-        />
-      ))}
-      <circle cx={x} cy={y} r={s * 0.11} fill="#fff2b8" />
-    </g>
+    <path
+      d={`M${x} ${y - s * 0.3} C${x - s * 0.12} ${y - s * 0.28} ${x - s * 0.1} ${y - s * 0.06} ${x - s * 0.22} ${y + s * 0.06} C${x - s * 0.36} ${y + s * 0.22} ${x - s * 0.2} ${y + s * 0.36} ${x} ${y + s * 0.34} C${x + s * 0.2} ${y + s * 0.36} ${x + s * 0.36} ${y + s * 0.22} ${x + s * 0.22} ${y + s * 0.06} C${x + s * 0.1} ${y - s * 0.06} ${x + s * 0.12} ${y - s * 0.28} ${x} ${y - s * 0.3}Z`}
+      fill="#dcc58c"
+    />
   );
 }
 
@@ -473,7 +460,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
         width={W}
         height={H}
         rx={16}
-        fill={"#2a9cab"}
+        fill="#d5dfc8"
       />
       {Array.from({ length: d.cols + d.rows - 2 }, (_, i) =>
             i < d.cols - 1 ? (
@@ -483,7 +470,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
                 x2={pad + (i + 1) * S}
                 y1={pad}
                 y2={H - pad}
-                stroke="rgba(255,255,255,0.1)"
+                stroke="rgba(94,129,89,0.12)"
               />
             ) : (
               <line
@@ -492,7 +479,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
                 y2={pad + (i - d.cols + 2) * S}
                 x1={pad}
                 x2={W - pad}
-                stroke="rgba(255,255,255,0.1)"
+                stroke="rgba(94,129,89,0.12)"
               />
             ),
           )}
@@ -504,7 +491,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
           height={H - 5}
           rx={14}
           fill="none"
-          stroke={C.orange}
+          stroke="#5e8159"
           strokeWidth={5}
         />
       )}
@@ -516,9 +503,8 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
               cx={p.x}
               cy={p.y + 3}
               r={S * 0.42}
-              fill="rgba(4,40,50,0.25)"
+              fill="rgba(58,74,50,0.12)"
             />
-            <circle cx={p.x} cy={p.y} r={S * 0.42} fill="#4f9a22" />
             <SnakeFood x={p.x} y={p.y} s={S} kind={f.kind} />
           </g>
         );
@@ -530,8 +516,8 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
                 cx={run[0].x}
                 cy={run[0].y}
                 r={S * 0.36}
-                fill="#6fd23a"
-                stroke="#3a8a14"
+                fill="#7fa37a"
+                stroke="#5e8159"
                 strokeWidth={2}
               />
             ) : (
@@ -539,7 +525,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
                 <polyline
                   points={run.map((p) => `${p.x},${p.y}`).join(" ")}
                   fill="none"
-                  stroke="#3a8a14"
+                  stroke="#5e8159"
                   strokeWidth={S * 0.74}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -547,7 +533,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
                 <polyline
                   points={run.map((p) => `${p.x},${p.y}`).join(" ")}
                   fill="none"
-                  stroke="#6fd23a"
+                  stroke="#7fa37a"
                   strokeWidth={S * 0.6}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -561,7 +547,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
             .map((p) => `${p.x},${p.y}`)
             .join(" ")}
           fill="none"
-          stroke={C.lime}
+          stroke="#b99a5a"
           strokeWidth={4}
           strokeDasharray="2 9"
           strokeLinecap="round"
@@ -575,8 +561,8 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
               cx={hp.x}
               cy={hp.y}
               r={S * 0.4}
-              fill="#8fe04f"
-              stroke="#3a8a14"
+              fill="#7fa37a"
+              stroke="#5e8159"
               strokeWidth={2}
             />
             {[1, -1].map((side) => {
@@ -584,12 +570,12 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
               const ey = hp.y + dir.y * S * 0.12 - dir.x * side * S * 0.17;
               return (
                 <g key={side}>
-                  <circle cx={ex} cy={ey} r={S * 0.1} fill="#ffffff" />
+                  <circle cx={ex} cy={ey} r={S * 0.1} fill="#f4f1e6" />
                   <circle
                     cx={ex + dir.x * 1.5}
                     cy={ey + dir.y * 1.5}
                     r={S * 0.05}
-                    fill="#06151e"
+                    fill="#3a4636"
                   />
                 </g>
               );
@@ -605,7 +591,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
             cy={p.y}
             r={S * 0.44}
             fill="none"
-            stroke={C.orange}
+            stroke="#c27a62"
             strokeWidth={4}
           />
         );

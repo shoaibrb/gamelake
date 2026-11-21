@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "snake", ...scene },
-          alt: "Göl renginde küçük bir tahta. Altı kare uzunluğunda yeşil bir yılan sol alttan kıvrılıyor, başı sağdaki kırmızı bir elmayı gösteriyor. Sol üstte bir küme turuncu böğürtlen duruyor.",
+          alt: "Ada çayı yeşili küçük bir tahta. Altı kare uzunluğunda yeşil bir yılan sol alttan kıvrılıyor, başı sağdaki kırmızı bir elmayı gösteriyor. Sol üstte bir küme yaban mersini duruyor.",
           caption:
             "GameLake'in Yılan oyunu: başı elmaya yönlendir ve kendi kuyruğundan uzak dur.",
         },
@@ -146,7 +146,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Tahta:** 15×15 kare. Yılan 3 kare uzunluğunda başlar ve büyüdükçe biraz hızlanır.",
-            "**Yiyecek:** elmalar ve böğürtlenler 10 puan eder ve bir kare ekler. Altın nilüfer 50 puan eder, üç kare ekler ve yaklaşık yedi saniye sonra kaybolur.",
+            "**Yiyecek:** elmalar ve böğürtlenler 10 puan eder ve bir kare ekler. Altın armut 50 puan eder, üç kare ekler ve yaklaşık yedi saniye sonra kaybolur.",
             "**Kombolar:** çarpanını ×5'e kadar artırmak için 3,5 saniye içinde yeniden ye.",
             "**Kontroller:** kaydır, ok tuşlarını ya da W, A, S, D'yi kullan veya ekrandaki yön tuşlarına dokun. Boşluk tuşu duraklatır.",
             "**Yıldızlar:** bir yıldız (galibiyet) için 10, iki yıldız için 18, üç yıldız için 30 uzunluğa ulaş.",

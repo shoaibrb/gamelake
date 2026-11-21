@@ -1230,10 +1230,10 @@ const en: GuideSet = {
     },
     snake: {
       intro:
-        "The classic Snake game on a painted lake. Steer the snake, eat apples, berries and golden lotus flowers, and grow as long as you can without biting your own tail.",
+        "The classic Snake game on a soft garden lawn. Steer the snake, eat apples, berries and golden pears, and grow as long as you can without biting your own tail.",
       howTo: [
         "Swipe on the board, use the arrow keys or WASD, or tap the on-screen pad to turn.",
-        "Apples and berries are worth 10 points and make you one longer. A golden lotus is worth 50 and grows you by three.",
+        "Apples and berries are worth 10 points and make you one longer. A golden pear is worth 50 and grows you by three.",
         "Eat quickly one after another to build a combo multiplier up to ×5.",
         "Easy and Medium let you wrap around the edges. On Hard the edges are walls, and the snake is fastest.",
         "The game ends when the snake bites itself (or hits a wall on Hard). Reach length 10 to count it as a win.",
@@ -1241,7 +1241,7 @@ const en: GuideSet = {
       tips: [
         "Keep to the outside of the board while you're long, leaving the middle open.",
         "Plan your turn before the food, not at it; a sharp turn at speed is how most runs end.",
-        "Golden lotus flowers don't stay long. Go for them when the path is clear, not through a tight gap.",
+        "Golden pears don't stay long. Go for them when the path is clear, not through a tight gap.",
       ],
       faq: [
         ["Can I play Snake on my phone?", "Yes. Swipe anywhere on the board to turn, or use the on-screen arrow pad."],

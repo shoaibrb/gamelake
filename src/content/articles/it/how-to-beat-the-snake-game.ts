@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Mela o bacca", "10", "+1 quadretto"],
             [
-              "Loto dorato",
+              "Pera dorata",
               "50",
               "+3 quadretti (svanisce dopo circa 7 secondi)",
             ],
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "I punti vengono poi moltiplicati due volte. La velocità li moltiplica per **×1 in Facile, ×2 in Medio e ×3 in Difficile**. E se mangi di nuovo entro **3,5 secondi** dall'ultimo boccone, la combo sale di uno, fino a un massimo di **×5**. Un loto dorato in Difficile con combo ×5 vale 50 × 3 × 5 = **750 punti**, quanto 75 mele normali in Facile.",
+          text: "I punti vengono poi moltiplicati due volte. La velocità li moltiplica per **×1 in Facile, ×2 in Medio e ×3 in Difficile**. E se mangi di nuovo entro **3,5 secondi** dall'ultimo boccone, la combo sale di uno, fino a un massimo di **×5**. Una pera dorata in Difficile con combo ×5 vale 50 × 3 × 5 = **750 punti**, quanto 75 mele normali in Facile.",
         },
         {
           type: "table",
@@ -252,11 +252,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Trucco 6: insegui il loto solo se la strada è libera",
+      heading: "Trucco 6: insegui la pera solo se la strada è libera",
       blocks: [
         {
           type: "p",
-          text: "A volte dopo aver mangiato compare un loto dorato. Vale cinque mele, ti fa crescere di tre e mantiene viva la combo, ma svanisce dopo circa sette secondi. Vai a prenderlo quando il percorso è aperto. Infilarsi in un varco stretto per raggiungerlo è il modo classico per buttare via una partita lunga, soprattutto perché ti allunga di tre quadretti in un colpo solo.",
+          text: "A volte dopo aver mangiato compare una pera dorata. Vale cinque mele, ti fa crescere di tre e mantiene viva la combo, ma svanisce dopo circa sette secondi. Vai a prenderlo quando il percorso è aperto. Infilarsi in un varco stretto per raggiungerlo è il modo classico per buttare via una partita lunga, soprattutto perché ti allunga di tre quadretti in un colpo solo.",
         },
       ],
     },
@@ -334,7 +334,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Come si fa un punteggio alto a Snake su GameLake?",
-      "Gioca in Medio o Difficile per il moltiplicatore ×2 o ×3, mangia il cibo a meno di 3,5 secondi di distanza uno dall'altro per costruire una combo fino a ×5 e prendi i fiori di loto dorato quando la strada è libera.",
+      "Gioca in Medio o Difficile per il moltiplicatore ×2 o ×3, mangia il cibo a meno di 3,5 secondi di distanza uno dall'altro per costruire una combo fino a ×5 e prendi le pere dorate quando la strada è libera.",
     ],
     [
       "Il serpente può passare attraverso i muri?",

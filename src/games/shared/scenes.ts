@@ -1387,7 +1387,7 @@ export const SCENES: Record<string, Scene> = {
 
   /* --- arcade --- */
   snake: {
-    c: ["#1b3f33", "#122b23", "#0d201a"],
+    c: ["#c3cfb3", "#bac7aa", "#b5c2a4"],
     marks: [
       ["curve", 0, 3, 200, 0],
       ["curve", 100, 97, 200, 180],
@@ -1512,7 +1512,6 @@ export const SCENES: Record<string, Scene> = {
   },
 
   /* --- fields drawn on a canvas (the board itself, so no motif behind the play) --- */
-  "snake-field": { c: ["#215663", "#184550", "#123842"] },
   "bubbleshooter-field": { c: ["#1f4762", "#183a52", "#122d42"] },
   "minigolf-water": {
     c: ["#2b6f7d", "#215a68", "#1a4a57"],

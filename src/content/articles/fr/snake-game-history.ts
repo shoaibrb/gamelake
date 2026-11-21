@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "snake", ...scene },
-          alt: "Un petit plateau aux couleurs du lac. Un serpent vert de six cases s'enroule en bas à gauche, la tête tournée vers la droite, vers une pomme rouge. Une grappe de baies orange se trouve en haut à gauche.",
+          alt: "Un petit plateau vert sauge. Un serpent vert de six cases s'enroule en bas à gauche, la tête tournée vers la droite, vers une pomme rouge. Une grappe de myrtilles se trouve en haut à gauche.",
           caption:
             "Le jeu du serpent de GameLake : dirigez la tête vers la pomme, et restez loin de votre queue.",
         },
@@ -146,7 +146,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Plateau :** 15×15 cases. Le serpent commence avec 3 cases et accélère un peu en grandissant.",
-            "**Nourriture :** les pommes et les baies valent 10 points et ajoutent une case. Un lotus doré vaut 50, ajoute trois cases et s'efface au bout d'environ sept secondes.",
+            "**Nourriture :** les pommes et les baies valent 10 points et ajoutent une case. Une poire dorée vaut 50, ajoute trois cases et s'efface au bout d'environ sept secondes.",
             "**Combos :** remangez moins de 3,5 secondes après pour faire monter votre multiplicateur, jusqu'à ×5.",
             "**Commandes :** glissez, utilisez les flèches ou Z, Q, S, D (W, A, S, D en QWERTY), ou touchez la croix à l'écran. Espace met en pause.",
             "**Étoiles :** atteignez une longueur de 10 pour une étoile (une victoire), 18 pour deux et 30 pour trois.",

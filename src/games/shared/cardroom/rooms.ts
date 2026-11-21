@@ -21,7 +21,8 @@ export type RoomId =
   | "whackamole"
   | "dinorun"
   | "spacerocks"
-  | "rivercrossing";
+  | "rivercrossing"
+  | "snake";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -359,6 +360,12 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   dinorun: {
     felt: ["#3a1d40", "#2a1428"],
     theme: { bar: ["#3a1f3f", "#2c1630"], line: "#ffb347", ink: "#fff3e6", muted: "#f0c6b8", card: ["#3a1f3f", "#24122a"], serif: '"Fredoka", system-ui, sans-serif', font: "/fonts/huddleup.css" },
+    ownMusic: true,
+  },
+  // Snake "Sage Garden" (Shoaib picked it, 22 Nov 2026: soft, low contrast): sage bar, honey line, Fraunces; keeps its gameMusic track
+  snake: {
+    felt: ["#c3cfb3", "#b5c2a4"],
+    theme: { bar: ["#5d7457", "#53684d"], line: "#cdbb8a", ink: "#f4f1e6", muted: "#d6dfcb", card: ["#5d7457", "#43573f"], serif: '"Fraunces", Georgia, serif', font: "/fonts/letterpress.css" },
     ownMusic: true,
   },
   // Space Rocks "Vector Arcade": deep-space navy bar, cyan line, Orbitron; keeps its own gameMusic track (ownMusic)

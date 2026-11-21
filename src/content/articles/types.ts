@@ -390,7 +390,7 @@ export type SnakeDiagram = {
   cols: number;
   rows: number;
   body: string[];
-  food?: { at: string; kind: "apple" | "berry" | "lotus" }[];
+  food?: { at: string; kind: "apple" | "berry" | "pear" }[];
   /** Hard mode: the edges are walls (orange border). Otherwise the snake wraps around. */
   walls?: boolean;
   /** A planned route on from the head, as cells, drawn as a dashed lime line. */

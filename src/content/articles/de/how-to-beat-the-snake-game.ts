@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Apfel oder Beere", "10", "+1 Feld"],
             [
-              "Goldene Lotusblüte",
+              "Goldene Birne",
               "50",
               "+3 Felder (verschwindet nach etwa 7 Sekunden)",
             ],
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Die Punkte werden dann zweimal vervielfacht. Das Tempo multipliziert sie mit **×1 auf Leicht, ×2 auf Mittel und ×3 auf Schwer**. Und frisst du innerhalb von **3,5 Sekunden** nach dem letzten Bissen wieder, steigt deine Kombo um eins, bis höchstens **×5**. Eine goldene Lotusblüte auf Schwer bei Kombo ×5 ist 50 × 3 × 5 = **750 Punkte** wert, so viel wie 75 normale Äpfel auf Leicht.",
+          text: "Die Punkte werden dann zweimal vervielfacht. Das Tempo multipliziert sie mit **×1 auf Leicht, ×2 auf Mittel und ×3 auf Schwer**. Und frisst du innerhalb von **3,5 Sekunden** nach dem letzten Bissen wieder, steigt deine Kombo um eins, bis höchstens **×5**. Eine goldene Birne auf Schwer bei Kombo ×5 ist 50 × 3 × 5 = **750 Punkte** wert, so viel wie 75 normale Äpfel auf Leicht.",
         },
         {
           type: "table",
@@ -252,11 +252,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Tipp 6: Jag die Lotusblüte nur auf freiem Weg",
+      heading: "Tipp 6: Jag die Birne nur auf freiem Weg",
       blocks: [
         {
           type: "p",
-          text: "Manchmal erscheint nach dem Fressen eine goldene Lotusblüte. Sie ist fünf Äpfel wert, lässt dich um drei wachsen und hält deine Kombo am Laufen, verschwindet aber nach etwa sieben Sekunden. Hol sie dir, wenn der Weg frei ist. Sich durch eine Lücke zu quetschen, um sie zu erreichen, ist der klassische Weg, eine lange Runde wegzuwerfen, zumal du auf einen Schlag drei Felder länger wirst.",
+          text: "Manchmal erscheint nach dem Fressen eine goldene Birne. Sie ist fünf Äpfel wert, lässt dich um drei wachsen und hält deine Kombo am Laufen, verschwindet aber nach etwa sieben Sekunden. Hol sie dir, wenn der Weg frei ist. Sich durch eine Lücke zu quetschen, um sie zu erreichen, ist der klassische Weg, eine lange Runde wegzuwerfen, zumal du auf einen Schlag drei Felder länger wirst.",
         },
       ],
     },
@@ -334,7 +334,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie bekommt man bei Snake auf GameLake einen Highscore?",
-      "Spiel Mittel oder Schwer für den Multiplikator ×2 oder ×3, friss innerhalb von 3,5 Sekunden hintereinander, um eine Kombo bis ×5 aufzubauen, und schnapp dir goldene Lotusblüten, wenn der Weg frei ist.",
+      "Spiel Mittel oder Schwer für den Multiplikator ×2 oder ×3, friss innerhalb von 3,5 Sekunden hintereinander, um eine Kombo bis ×5 aufzubauen, und schnapp dir goldene Birnen, wenn der Weg frei ist.",
     ],
     [
       "Kann die Schlange durch Wände fahren?",

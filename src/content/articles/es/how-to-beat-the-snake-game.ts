@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Manzana o baya", "10", "+1 casilla"],
             [
-              "Loto dorado",
+              "Pera dorada",
               "50",
               "+3 casillas (desaparece a los 7 segundos más o menos)",
             ],
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Después los puntos se multiplican dos veces. La velocidad los multiplica **×1 en Fácil, ×2 en Medio y ×3 en Difícil**. Y si vuelves a comer antes de **3,5 segundos** desde el último bocado, tu combo sube uno, hasta un máximo de **×5**. Un loto dorado en Difícil con combo ×5 vale 50 × 3 × 5 = **750 puntos**, lo mismo que 75 manzanas normales en Fácil.",
+          text: "Después los puntos se multiplican dos veces. La velocidad los multiplica **×1 en Fácil, ×2 en Medio y ×3 en Difícil**. Y si vuelves a comer antes de **3,5 segundos** desde el último bocado, tu combo sube uno, hasta un máximo de **×5**. Una pera dorada en Difícil con combo ×5 vale 50 × 3 × 5 = **750 puntos**, lo mismo que 75 manzanas normales en Fácil.",
         },
         {
           type: "table",
@@ -252,11 +252,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Truco 6: ve a por el loto solo si el camino está despejado",
+      heading: "Truco 6: ve a por la pera solo si el camino está despejado",
       blocks: [
         {
           type: "p",
-          text: "A veces aparece un loto dorado después de comer. Vale lo que cinco manzanas, te hace crecer tres casillas y mantiene tu combo, pero desaparece a los siete segundos más o menos. Ve a por él cuando el camino esté abierto. Colarte por un hueco estrecho para alcanzarlo es la forma clásica de tirar por la borda una partida larga, sobre todo porque te alarga tres casillas de golpe.",
+          text: "A veces aparece una pera dorada después de comer. Vale lo que cinco manzanas, te hace crecer tres casillas y mantiene tu combo, pero desaparece a los siete segundos más o menos. Ve a por él cuando el camino esté abierto. Colarte por un hueco estrecho para alcanzarlo es la forma clásica de tirar por la borda una partida larga, sobre todo porque te alarga tres casillas de golpe.",
         },
       ],
     },
@@ -334,7 +334,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo se consigue una puntuación alta en Snake en GameLake?",
-      "Juega en Medio o Difícil por el multiplicador ×2 o ×3, come con menos de 3,5 segundos entre bocados para subir el combo hasta ×5 y coge los lotos dorados cuando el camino esté despejado.",
+      "Juega en Medio o Difícil por el multiplicador ×2 o ×3, come con menos de 3,5 segundos entre bocados para subir el combo hasta ×5 y coge las peras doradas cuando el camino esté despejado.",
     ],
     [
       "¿La serpiente puede atravesar las paredes?",

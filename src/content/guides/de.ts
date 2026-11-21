@@ -1230,10 +1230,10 @@ const de: GuideSet = {
     },
     snake: {
       intro:
-        "Das klassische Snake-Spiel auf einem gemalten See. Steuere die Schlange, friss Äpfel, Beeren und goldene Lotusblüten und werde so lang wie möglich, ohne dir in den eigenen Schwanz zu beißen.",
+        "Das klassische Snake-Spiel auf einem sanften Gartenrasen. Steuere die Schlange, friss Äpfel, Beeren und goldene Birnen und werde so lang wie möglich, ohne dir in den eigenen Schwanz zu beißen.",
       howTo: [
         "Wische über das Spielfeld, nutze die Pfeiltasten oder WASD, oder tippe auf das Steuerkreuz am Bildschirm, um abzubiegen.",
-        "Äpfel und Beeren bringen 10 Punkte und machen dich ein Stück länger. Eine goldene Lotusblüte bringt 50 Punkte und lässt dich um drei Stücke wachsen.",
+        "Äpfel und Beeren bringen 10 Punkte und machen dich ein Stück länger. Eine goldene Birne bringt 50 Punkte und lässt dich um drei Stücke wachsen.",
         "Friss schnell hintereinander, um einen Kombo-Multiplikator bis ×5 aufzubauen.",
         "Bei Leicht und Mittel kommst du am gegenüberliegenden Rand wieder heraus. Bei Schwer sind die Ränder Wände, und die Schlange ist am schnellsten.",
         "Das Spiel endet, wenn sich die Schlange selbst beißt (oder bei Schwer gegen eine Wand stößt). Ab Länge 10 zählt die Runde als Sieg.",
@@ -1241,7 +1241,7 @@ const de: GuideSet = {
       tips: [
         "Bleib am Rand des Spielfelds, wenn du schon lang bist, und halte die Mitte frei.",
         "Plane deine Kurve schon vor dem Futter, nicht erst daran. Scharfe Kurven bei hohem Tempo beenden die meisten Runden.",
-        "Goldene Lotusblüten bleiben nicht lange liegen. Hol sie dir, wenn der Weg frei ist, nicht durch eine enge Lücke.",
+        "Goldene Birnen bleiben nicht lange liegen. Hol sie dir, wenn der Weg frei ist, nicht durch eine enge Lücke.",
       ],
       faq: [
         ["Kann ich Snake auf dem Handy spielen?", "Ja. Wische irgendwo über das Spielfeld, um abzubiegen, oder nutze das Steuerkreuz am Bildschirm."],

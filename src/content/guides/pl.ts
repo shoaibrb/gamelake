@@ -1230,10 +1230,10 @@ const pl: GuideSet = {
     },
     snake: {
       intro:
-        "Zagraj w grę Wąż online za darmo, prosto w przeglądarce. To klasyczny Wąż na malowanym jeziorze: steruj wężem, zjadaj jabłka, jagody i złote kwiaty lotosu i rośnij jak najdłużej, nie gryząc własnego ogona.",
+        "Zagraj w grę Wąż online za darmo, prosto w przeglądarce. To klasyczny Wąż na miękkim ogrodowym trawniku: steruj wężem, zjadaj jabłka, jagody i złote gruszki i rośnij jak najdłużej, nie gryząc własnego ogona.",
       howTo: [
         "Przesuwaj palcem po planszy, używaj strzałek lub WASD albo dotykaj przycisków na ekranie, żeby skręcać.",
-        "Jabłka i jagody dają 10 punktów i wydłużają węża o jeden segment. Złoty lotos to 50 punktów i aż trzy segmenty więcej.",
+        "Jabłka i jagody dają 10 punktów i wydłużają węża o jeden segment. Złota gruszka to 50 punktów i aż trzy segmenty więcej.",
         "Jedz szybko jedno po drugim, żeby nabić mnożnik combo do ×5.",
         "Na poziomie łatwym i średnim wąż przechodzi przez krawędzie na drugą stronę. Na trudnym krawędzie są ścianami, a wąż jest najszybszy.",
         "Gra kończy się, gdy wąż ugryzie sam siebie (lub uderzy w ścianę na trudnym). Długość 10 liczy się jako wygrana.",
@@ -1241,7 +1241,7 @@ const pl: GuideSet = {
       tips: [
         "Gdy jesteś długi, trzymaj się przy brzegach planszy i zostaw wolny środek.",
         "Planuj skręt przed jedzeniem, a nie dopiero przy nim. Ostry zakręt przy dużej prędkości kończy większość podejść.",
-        "Złote kwiaty lotosu szybko znikają. Sięgaj po nie, gdy droga jest wolna, a nie przez ciasną lukę.",
+        "Złote gruszki szybko znikają. Sięgaj po nie, gdy droga jest wolna, a nie przez ciasną lukę.",
       ],
       faq: [
         ["Czy mogę grać w Węża na telefonie?", "Tak. Przesuwaj palcem po planszy, żeby skręcać, albo używaj strzałek na ekranie."],

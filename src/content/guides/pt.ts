@@ -1230,10 +1230,10 @@ const pt: GuideSet = {
     },
     snake: {
       intro:
-        "O clássico jogo da cobrinha num lago pintado à mão. Guie a cobrinha, coma maçãs, frutinhas e flores de lótus douradas, e cresça o máximo que puder sem morder o próprio rabo.",
+        "O clássico jogo da cobrinha num gramado de jardim. Guie a cobrinha, coma maçãs, frutinhas e peras douradas, e cresça o máximo que puder sem morder o próprio rabo.",
       howTo: [
         "Deslize o dedo no tabuleiro, use as setas ou WASD, ou toque no controle da tela para virar.",
-        "Maçãs e frutinhas valem 10 pontos e aumentam a cobrinha em um. A lótus dourada vale 50 e faz você crescer três.",
+        "Maçãs e frutinhas valem 10 pontos e aumentam a cobrinha em um. A pera dourada vale 50 e faz você crescer três.",
         "Coma uma atrás da outra, bem rápido, para montar um combo multiplicador de até ×5.",
         "No Fácil e no Médio, você atravessa as bordas e sai do outro lado. No Difícil as bordas são paredes, e a cobrinha fica no máximo da velocidade.",
         "O jogo acaba quando a cobrinha morde a si mesma (ou bate numa parede no Difícil). Chegue ao tamanho 10 para contar como vitória.",
@@ -1241,7 +1241,7 @@ const pt: GuideSet = {
       tips: [
         "Quando estiver comprida, fique pelas beiradas do tabuleiro e deixe o meio livre.",
         "Planeje a curva antes de chegar na comida, não em cima dela; uma virada brusca em alta velocidade é o que acaba com a maioria das partidas.",
-        "As lótus douradas não ficam muito tempo. Vá atrás delas quando o caminho estiver livre, não por uma passagem apertada.",
+        "As peras douradas não ficam muito tempo. Vá atrás delas quando o caminho estiver livre, não por uma passagem apertada.",
       ],
       faq: [
         ["Dá para jogar o jogo da cobrinha no celular?", "Sim. Deslize o dedo em qualquer parte do tabuleiro para virar, ou use as setas na tela."],
