@@ -43,6 +43,8 @@ export type RoomSpec = {
   ask?: boolean;
   /** A board game (Chess, Ludo …): "Daily puzzle" wording, and its own upright card covers sideways phones. */
   board?: boolean;
+  /** The start card's picture when it isn't the game's cover (Bingo's festive and caller pages). */
+  icon?: string;
   /** A dice game: the daily card says "Daily dice". */
   dice?: boolean;
   /** Other modes shown as side cards (with a line under the name) instead of How hard tiles (Bingo's Caller). */
@@ -258,7 +260,7 @@ export function RoomFrame({
                 <div className={r.startHead}>
                   {room.board ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img className={r.boardIcon} src={`/covers/${room.id}.webp`} alt="" width={64} height={64} />
+                    <img className={r.boardIcon} src={room.icon ?? `/covers/${room.id}.webp`} alt="" width={64} height={64} />
                   ) : (
                     <span className={r.fan} aria-hidden="true">
                       <span className={r.mini} data-s="s">

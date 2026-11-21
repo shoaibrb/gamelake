@@ -12,7 +12,7 @@ export type RoomId =
   | "klaverjassen" | "toepen" | "plump"
   | "chess" | "checkers" | "backgammon" | "ludo" | "reversi" | "connect4" | "battleship" | "dominoes" | "mancala"
   | "chinesecheckers" | "morris" | "dotsandboxes" | "tictactoe"
-  | "yatzy" | "farkle" | "shutthebox" | "bingo";
+  | "yatzy" | "farkle" | "shutthebox" | "bingo" | "bingoXmas" | "bingoNy";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -219,6 +219,17 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
     felt: ["#bcd7e2", "#d8c3a0"],
     theme: { bar: ["#24405a", "#1a3046"], line: "#f2a07b", ink: "#fbf6ec", muted: "#c8d4de", card: ["#24405a", "#1a3046"], serif: "Fraunces, Georgia, serif", font: "/fonts/letterpress.css" },
     tune: { key: 55, prog: [[0, "add9"], [9, "m7"], [5, "maj7"], [7, "sus"]], bpm: 118, meter: 4, comp: "ep", pat: "offbeat", bass: "pluck", groove: "pop", lead: "flute", scale: MAJOR, seed: 541, busy: 0.55, gain: 1.02 },
+  },
+  // Seaside Pier's festive versions for the Christmas and New Year Bingo pages (Shoaib, 21 Nov 2026)
+  bingoXmas: {
+    felt: ["#2c6b45", "#123323"],
+    theme: { bar: ["#8a1f2a", "#5e1119"], line: "#e8c26a", ink: "#fbf3e6", muted: "#e6c9c4", card: ["#7a1a24", "#4e0e15"], serif: "Fraunces, Georgia, serif", font: "/fonts/letterpress.css" },
+    tune: { key: 53, prog: [[0, "maj"], [9, "min"], [5, "maj"], [7, "7"], [0, "maj"], [4, "min"], [5, "maj"], [7, "7"]], bpm: 132, meter: 3, comp: "vibes", pat: "waltz", bass: "oompah", groove: "waltz", lead: "flute", scale: MAJOR, seed: 557, busy: 0.55, gain: 1.52 },
+  },
+  bingoNy: {
+    felt: ["#2a2466", "#0f0c2e"],
+    theme: { bar: ["#1c1840", "#120f2e"], line: "#e2b23a", ink: "#fbf6e6", muted: "#c9c4e4", card: ["#1c1840", "#120f2e"], serif: "Fraunces, Georgia, serif", font: "/fonts/letterpress.css" },
+    tune: { key: 50, prog: [[0, "6"], [9, "7"], [2, "m7"], [7, "7"]], bpm: 138, meter: 4, comp: "piano", pat: "stride", bass: "walk", groove: "swing", lead: "trumpet", swing: true, scale: MAJOR, seed: 563, busy: 0.55, gain: 1.6 },
   },
 };
 

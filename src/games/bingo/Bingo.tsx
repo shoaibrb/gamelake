@@ -54,9 +54,14 @@ function speak(text: string, lang: string) {
 }
 
 const callText = (style: Style, n: number) => (style === "75" ? `${letterOf(n)} ${n}` : String(n));
-/** Seaside Pier: soft pastel balls, one colour per column (B I N G O; 90-ball: per 18 numbers). */
-const PASTEL = ["#7fa8c9", "#e89a8a", "#e9c46a", "#8fbf9f", "#c9a0c9"];
-const ballColor = (style: Style, n: number) => PASTEL[Math.min(4, Math.floor((n - 1) / (style === "75" ? 15 : 18)))];
+/** One ball colour per column (B I N G O; 90-ball: per 18 numbers): Seaside Pier's pastels, and its festive versions. */
+const PALETTES = {
+  pier: ["#7fa8c9", "#e89a8a", "#e9c46a", "#8fbf9f", "#c9a0c9"],
+  xmas: ["#c0303e", "#2f7a52", "#e2b23a", "#a82a52", "#4f8f6a"],
+  ny: ["#e2b23a", "#b9bdd0", "#7a6ad6", "#e6c98a", "#4f5fb8"],
+};
+type Look = keyof typeof PALETTES;
+const ballColor = (look: Look, style: Style, n: number) => PALETTES[look][Math.min(4, Math.floor((n - 1) / (style === "75" ? 15 : 18)))];
 const CAGE_BALLS = [
   [48, 40, 0],
   [70, 34, 1],
@@ -70,20 +75,20 @@ const CAGE_BALLS = [
   [66, 46, 0],
 ];
 
-/** The ball cage on the pier (decoration beside the called ball). */
-function Cage() {
+/** The ball cage (decoration beside the called ball), in the look's accent colour. */
+function Cage({ look, rim }: { look: Look; rim: string }) {
   return (
     <svg className={s.cage} viewBox="0 0 120 120" aria-hidden="true">
-      <path d="M36 110 L50 84 M84 110 L70 84" stroke="#f2a07b" strokeWidth="6" strokeLinecap="round" />
-      <circle cx="60" cy="53" r="43" fill="rgba(255,255,255,0.18)" stroke="#f2a07b" strokeWidth="4" />
+      <path d="M36 110 L50 84 M84 110 L70 84" stroke={rim} strokeWidth="6" strokeLinecap="round" />
+      <circle cx="60" cy="53" r="43" fill="rgba(255,255,255,0.18)" stroke={rim} strokeWidth="4" />
       {CAGE_BALLS.map(([x, y, k], i) => (
-        <circle key={i} cx={x} cy={y} r="7" fill={PASTEL[k]} />
+        <circle key={i} cx={x} cy={y} r="7" fill={PALETTES[look][k]} />
       ))}
       {[0, 1, 2, 3].map((k) => {
         const a = (k * Math.PI) / 4;
-        return <line key={k} x1={60 - 43 * Math.cos(a)} y1={53 - 43 * Math.sin(a)} x2={60 + 43 * Math.cos(a)} y2={53 + 43 * Math.sin(a)} stroke="#f2a07b" strokeWidth="2" opacity="0.55" />;
+        return <line key={k} x1={60 - 43 * Math.cos(a)} y1={53 - 43 * Math.sin(a)} x2={60 + 43 * Math.cos(a)} y2={53 + 43 * Math.sin(a)} stroke={rim} strokeWidth="2" opacity="0.55" />;
       })}
-      <circle cx="60" cy="53" r="6" fill="#f2a07b" />
+      <circle cx="60" cy="53" r="6" fill={rim} />
     </svg>
   );
 }
@@ -144,8 +149,9 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
   const botTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lang = speechLang[locale];
-  // the Seaside Pier frame (the Christmas and New Year pages keep their own festive looks)
-  const pier = !xmas && !ny;
+  // Seaside Pier, or its Christmas / New Year version on those pages
+  const look: Look = xmas ? "xmas" : ny ? "ny" : "pier";
+  const rim = xmas ? "#e2b23a" : ny ? "#e2b23a" : "#f2a07b";
 
   const say = useCallback((m: Mood, text: string) => {
     setMood(m);
@@ -396,7 +402,7 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
   ];
 
   const Ball = ({ n, st, big }: { n: number | null; st: Style; big?: boolean }) => (
-    <div className={`${s.ball} ${big ? s.big : ""}`} aria-live="polite" style={pier && n !== null ? ({ "--ball": ballColor(st, n) } as React.CSSProperties) : undefined}>
+    <div className={`${s.ball} ${big ? s.big : ""}`} aria-live="polite" style={n !== null ? ({ "--ball": ballColor(look, st, n) } as React.CSSProperties) : undefined}>
       <div>
         {n !== null && st === "75" && <small>{letterOf(n)}</small>}
         {n ?? "–"}
@@ -412,7 +418,7 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
         {st === "75" && (
           <div className={s.head}>
             {"BINGO".split("").map((l, k) => (
-              <span key={l} style={pier ? ({ "--ball": PASTEL[k] } as React.CSSProperties) : undefined}>
+              <span key={l} style={{ "--ball": PALETTES[look][k] } as React.CSSProperties}>
                 {l}
               </span>
             ))}
@@ -455,18 +461,6 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
           </button>
         ))}
       </div>
-      {mode === "play" && (
-        <>
-          <span className={s.group}>{t.cardsTitle}</span>
-          <div className={s.chips}>
-            {[1, 2].map((n) => (
-              <button key={n} type="button" className={`${s.chip} ${cards === n ? s.on : ""}`} aria-pressed={cards === n} onClick={() => setCards(n)}>
-                {n}
-              </button>
-            ))}
-          </div>
-        </>
-      )}
       <span className={s.group}>{t.speedTitle}</span>
       <div className={s.chips}>
         {(["slow", "normal", "fast"] as Pace[]).map((p) => (
@@ -476,20 +470,10 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
         ))}
       </div>
       <div className={s.chips}>
-        {mode === "play" && (
-          <label className={s.check}>
-            <input type="checkbox" checked={autoDab} onChange={(e) => setAutoDab(e.target.checked)} /> {t.autoDab}
-          </label>
-        )}
         <label className={s.check}>
           <input type="checkbox" checked={voice} onChange={(e) => setVoice(e.target.checked)} /> {t.voice}
         </label>
       </div>
-      {mode === "play" && (
-        <button type="button" className={s.go} onClick={start}>
-          {t.start}
-        </button>
-      )}
     </div>
   );
 
@@ -503,7 +487,7 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
           <Ball n={last} st={style} big />
           <div className={s.recent}>
             {cOrder.slice(Math.max(0, cK - 6), Math.max(0, cK - 1)).reverse().map((n) => (
-              <span key={n} className={s.mini} style={pier ? ({ "--ball": ballColor(style, n) } as React.CSSProperties) : undefined}>
+              <span key={n} className={s.mini} style={{ "--ball": ballColor(look, style, n) } as React.CSSProperties}>
                 {callText(style, n)}
               </span>
             ))}
@@ -536,7 +520,7 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
       </>
     );
   } else if (!online) {
-    if (!g) body = pier ? null : setup;
+    if (!g) body = null;
     else {
       const called = new Set(g.order.slice(0, g.k));
       const last = g.k ? g.order[g.k - 1] : null;
@@ -547,11 +531,11 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
         <div className={s.hall}>
           <div className={s.callSide}>
           <div className={s.callRow}>
-            {pier && <Cage />}
+            <Cage look={look} rim={rim} />
             <Ball n={last} st={g.style} />
             <div className={s.recent}>
               {g.order.slice(Math.max(0, g.k - 6), Math.max(0, g.k - 1)).reverse().map((n) => (
-                <span key={n} className={s.mini} style={pier ? ({ "--ball": ballColor(g.style, n) } as React.CSSProperties) : undefined}>
+                <span key={n} className={s.mini} style={{ "--ball": ballColor(look, g.style, n) } as React.CSSProperties}>
                   {callText(g.style, n)}
                 </span>
               ))}
@@ -607,11 +591,11 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
       <div className={s.hall}>
         <div className={s.callSide}>
         <div className={s.callRow}>
-          {pier && <Cage />}
+          <Cage look={look} rim={rim} />
           <Ball n={last} st={ov.style} />
           <div className={s.recent}>
             {ov.called.slice(Math.max(0, ov.called.length - 6), Math.max(0, ov.called.length - 1)).reverse().map((n) => (
-              <span key={n} className={s.mini} style={pier ? ({ "--ball": ballColor(ov.style, n) } as React.CSSProperties) : undefined}>
+              <span key={n} className={s.mini} style={{ "--ball": ballColor(look, ov.style, n) } as React.CSSProperties}>
                 {callText(ov.style, n)}
               </span>
             ))}
@@ -683,9 +667,9 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
     <GameShell
       locale={locale}
       room={
-        pier
-          ? {
-              id: "bingo",
+        {
+              id: xmas ? "bingoXmas" : ny ? "bingoNy" : "bingo",
+              icon: xmas ? "/covers/bingo-christmas.webp" : ny ? "/covers/bingo-newyear.webp" : startCaller ? "/covers/bingo-caller.webp" : undefined,
               title: gameName("bingo", locale),
               board: true,
               sides: [{ id: "caller", sub: t.callerSub }],
@@ -729,8 +713,7 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
               },
               inPlay: mode === "play" && !!g && !g.done && !end,
               ask: mode === "play" && !g && !end,
-            }
-          : undefined
+        }
       }
       scene={xmas ? "xmasquiz" : ny ? "newyear" : "bingo"}
       sceneGame={ny ? "newyear" : undefined}
@@ -747,11 +730,10 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
       help={t.help}
       lesson={lesson}
       teach={teachControl}
-      look={xmas ? s.xmas : ny ? s.ny : undefined}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="bingo" intro={t.onlineIntro} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} /> : undefined}
     >
-      <div className={`${s.wrap} ${xmas ? s.xmas : ny ? s.ny : s.pier}`}>{body}</div>
+      <div className={`${s.wrap} ${s.pier} ${xmas ? s.xmas : ny ? s.ny : ""}`}>{body}</div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
