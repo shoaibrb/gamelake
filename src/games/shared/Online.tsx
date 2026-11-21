@@ -33,9 +33,11 @@ import { useOnline } from "@/lib/offline";
 import { offlineStrings } from "@/lib/offlineStrings";
 import { OfflineOnlineNotice } from "@/components/Offline";
 import dynamic from "next/dynamic";
+import { withSlices } from "@/lib/localeSlices";
 
 /** Typed chat, only at private tables: loaded when one has it. */
-const TableChat = dynamic(() => import("./TableChat").then((x) => x.TableChat), { ssr: false });
+// the chat text comes in the page's language only (withSlices)
+const TableChat = dynamic(() => withSlices(import("./TableChat")).then((x) => x.TableChat), { ssr: false });
 
 /** Asks the game to leave Online/Race mode for its normal mode (GameShell and the games with their own frame listen). */
 export const ONLINE_CLOSE_EVENT = "gl-online-close";

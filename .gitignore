@@ -55,3 +55,7 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 __pycache__/
+
+# language files of the game text, made by scripts/i18n/build.mjs at build time
+/public/gl/
+/scripts/i18n/.built.json

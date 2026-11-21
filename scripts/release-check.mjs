@@ -80,6 +80,8 @@ add("INFO", "Changes", `${files.length} files since ${base.slice(0, 7)}`);
   for (const [cmd, label] of [
     ["npx tsx scripts/games/index.ts --check", "Game name index matches games.ts"],
     ["npx tsx scripts/couples/packnames.ts --check", "Online option names match the games' strings"],
+    // game text cut per language (src/lib/localeSlices.ts): which records are safe to cut follows the code that reads them
+    ["npx tsx scripts/i18n/analyze.ts --check", "Game text cut per language matches who reads it"],
   ]) {
     const r2 = run(cmd);
     add(r2.status === 0 ? "PASS" : "FAIL", label, r2.status === 0 ? "" : (r2.stdout || r2.stderr).trim());

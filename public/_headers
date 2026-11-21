@@ -22,6 +22,10 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Game text, one file per language (scripts/i18n/build.mjs): named by a hash of its content too.
+/gl/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # The offline download list changes with every release: always ask for the current one.
 /offline.json
   Cache-Control: no-cache

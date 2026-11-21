@@ -305,9 +305,11 @@ const own: Record<Locale, Own> = {
   },
 };
 
-export const wsStrings: Record<Locale, WsStrings> = Object.fromEntries(
-  (Object.keys(own) as Locale[]).map((l) => [l, { ...msStrings[l], ...own[l] }]),
-) as unknown as Record<Locale, WsStrings>;
+// merged on first use, one language at a time: a game page loads its own language only (src/lib/localeSlices.ts)
+const merged: Partial<Record<Locale, WsStrings>> = {};
+export const wsStrings = new Proxy({} as Record<Locale, WsStrings>, {
+  get: (_, l) => (merged[l as Locale] ??= { ...msStrings[l as Locale], ...own[l as Locale] } as WsStrings),
+});
 
 /** "Teach me": how to spot one hidden word. The direction family is only named on a second ask ("dir"). */
 export const wsTeach: Record<Locale, (l: Lesson) => string> = {

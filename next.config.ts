@@ -133,6 +133,45 @@ const nextConfig: NextConfig = {
         priority: 45,
       };
     }
+    if (!isServer) {
+      // Game text in the page's language only (src/lib/localeSlices.ts): the text files listed in scripts/i18n/slices.json are cut
+      // per language in the browser build; the server build keeps every language, so the HTML is complete.
+      config.module.rules.push({
+        test: /\.tsx?$/,
+        include: require("node:path").join(__dirname, "src"),
+        enforce: "pre",
+        use: [{ loader: require("node:path").join(__dirname, "scripts/i18n/slice-loader.cjs") }],
+      });
+      // .next/gl-slices.json: which client file holds which cut text module, for scripts/i18n/preload.mjs (names a page's
+      // language files in its HTML) and scripts/offline-manifest.mjs (saves them with the game).
+      config.plugins.push({
+        apply(compiler: { hooks: { afterEmit: { tap(n: string, f: (c: unknown) => void): void } } }) {
+          compiler.hooks.afterEmit.tap("gl-slices", (comp) => {
+            const c = comp as {
+              chunks: Iterable<{ files: Set<string> }>;
+              chunkGraph: { getChunkModulesIterable(ch: unknown): Iterable<{ resource?: string; modules?: { resource?: string }[] }> };
+            };
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const builtFile = path.join(__dirname, "scripts/i18n/.built.json");
+            const built: Record<string, unknown> = fs.existsSync(builtFile) ? JSON.parse(fs.readFileSync(builtFile, "utf8")).files : {};
+            const mains: Record<string, string[]> = {};
+            for (const ch of c.chunks) {
+              const f = [...ch.files].find((x) => x.endsWith(".js"));
+              if (!f) continue;
+              for (const m of c.chunkGraph.getChunkModulesIterable(ch))
+                for (const r of (m.modules ?? [m]).map((x) => x.resource ?? "")) {
+                  const rel = path.relative(__dirname, r).split(path.sep).join("/");
+                  if (!built[rel]) continue;
+                  const list = (mains[f] ??= []);
+                  if (!list.includes(rel)) list.push(rel);
+                }
+            }
+            fs.writeFileSync(path.join(__dirname, ".next/gl-slices.json"), JSON.stringify({ mains }));
+          });
+        },
+      });
+    }
     if (!isServer && process.env.CHUNK_MAP) {
       // CHUNK_MAP=<file> next build: writes which source files went into which client file, with sizes (for page weight work).
       config.plugins.push({

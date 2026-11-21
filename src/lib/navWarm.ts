@@ -68,10 +68,39 @@ export function warmShared(locale: string) {
   });
 }
 
+/** The page's language (<html lang>: pt-BR → pt), whose game text (/gl/…, src/lib/localeSlices.ts) a tap will need. */
+function pageLang(): string {
+  return (document.documentElement.lang || "en").slice(0, 2);
+}
+
+let text: Promise<Record<string, string[]> | null> | null = null;
+/** nav-warm-<locale>.json: each game's text files in this language (written by scripts/offline-manifest.mjs). */
+function textManifest(): Promise<Record<string, string[]> | null> {
+  if (!text) {
+    const v = process.env.NEXT_PUBLIC_BUILD ?? "";
+    text = fetch(`/nav-warm-${pageLang()}.json?v=${encodeURIComponent(v)}`)
+      .then((r) => (r.ok ? (r.json() as Promise<{ text: Record<string, string[]> }>) : null))
+      .then((j) => j?.text ?? null)
+      .catch(() => null);
+  }
+  return text;
+}
+
+function fetchText(hash: string) {
+  const href = `/gl/${hash}.js`;
+  if (done.has(href)) return;
+  done.add(href);
+  const l = document.createElement("link");
+  l.rel = "modulepreload"; // the game imports it as a module: fetched and parsed ahead
+  l.href = href;
+  document.head.appendChild(l);
+}
+
 /** A finger or pointer on a link to this game. */
 export function warmGame(id: string) {
   if (thin()) return;
   navManifest().then((w) => w?.games[id]?.forEach(fetchFile));
+  textManifest().then((t) => t?.[id]?.forEach(fetchText));
 }
 
 /**

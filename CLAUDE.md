@@ -1661,8 +1661,23 @@ slug go to games.ts (Me › Downloads and /offline/ live in `OfflineLists.tsx` f
 page), the report sheet loads on first open (`ReportSheet.tsx`), the embed bar's words are `embedBarStrings.ts`. The shared
 three.js chunk holds only `three/build`: add-ons (loaders, Pool's area-light tables) stay with the games that import them.
 Find what makes a page heavy: `CHUNK_MAP=/tmp/chunkmap.json npx next build` writes every client file's modules with sizes.
-Still big on every game page, next to split per language: onlineStrings.ts (32 KB, 573 functions), minesweeper/strings.ts
-(shared shell words), retention/rewards strings (end card); Escape Room's strings (54 KB) on its own page.
+Game text in the page's language only (22 Nov 2026; median game page 459 → ~397 KB gzip of scripts, up to ~60 KB less): every
+text record (a top-level const keyed by the twelve locales) that only games read is cut per language. `scripts/i18n/analyze.ts`
+finds them (writes `scripts/i18n/slices.json`; the release check runs `--check`, so re-run it when you change who reads a strings
+file); `scripts/i18n/build.mjs` (npm run build, before next build) writes one ES module per file and language to `public/gl/<hash>.js`
+(gitignored, outside webpack so its loader script stays small; the text file's imports come from the page through `__glShare`);
+`scripts/i18n/slice-loader.cjs` + `transform.cjs` turn the record into an empty holder in the browser build (the server build
+keeps every language, so the HTML is complete); `src/lib/localeSlices.ts` `withSlices(import(...))` loads the page's language before
+what it wraps renders (every game in GameSwitch, TableNoticeCards, the table chat, Rooftop's inner game); `scripts/i18n/preload.mjs`
+names each page's files in its HTML (modulepreload), offline-manifest saves them per game and language (`nav-warm-<locale>.json`
+for link warming). Rules for text that should stay cut: read a record only inside functions, indexed by the page's locale
+(`T[locale]`, never `T.en`, a loop over the languages, or the whole record handed on); build merged per-language objects on first use
+(Sudoku's and Word Search's `merged` Proxy), never for all languages at load; a game's own lazy import() that reads cut text goes
+through `withSlices`; records of lazy loaders (`en: () => import(...)`) stay whole by design. Site code (pages, components, lib) that
+reads a game's text keeps it whole for everyone: give it a small file of its own (`audioWords.ts` for Coach). `--why` lists what stays
+whole and why, `--path <file>` how the site reaches a file. Still whole: retention/rewards strings (Me, Leaderboard and the end card
+share them). Test: `/home/claude/tests/i18n/crawl.py <langs>` (every game page, no errors or missing text; serve out/ with
+`python3 -m http.server 8791 -d out`, not `npx serve`, which runs out of files) and `play.py`.
 Phones get half-size copies of Pool's and Rooftop Scramble's big textures (Shoaib approved the before/after, 21 Nov 2026):
 `public/pool/m/`, `public/rooftop/m/` and the lists `src/games/<game>/phoneTex.ts` from `python3 -I scripts/textures/phone.py`
 (run it after changing a texture); `texPath` in `src/games/shared/phoneTex.ts` picks them (touch screen, short side < 600 px).

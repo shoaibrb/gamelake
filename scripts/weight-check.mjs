@@ -36,7 +36,10 @@ const gzKB = (file) => {
   if (!gzCache.has(file)) gzCache.set(file, fs.existsSync(file) ? zlib.gzipSync(fs.readFileSync(file), { level: 6 }).length / 1024 : 0);
   return gzCache.get(file);
 };
-const scriptsOf = (html) => [...new Set([...html.matchAll(/\/_next\/static\/chunks\/[^"'\s\\]+?\.js/g)].map((m) => decodeURIComponent(m[0])))];
+// the page's built code, plus its game text in the page's language (/gl/…, named by scripts/i18n/preload.mjs)
+const scriptsOf = (html) => [
+  ...new Set([...html.matchAll(/\/_next\/static\/chunks\/[^"'\s\\]+?\.js|\/gl\/[0-9a-f]+\.js/g)].map((m) => decodeURIComponent(m[0]))),
+];
 
 const base = fs.existsSync(BASE_FILE) ? JSON.parse(fs.readFileSync(BASE_FILE, "utf8")) : { pages: {}, threeOk: [] };
 

@@ -24,6 +24,9 @@ function walk(dir) {
   );
 }
 
+/** A page's game text in its own language (/gl/<hash>.js, named by scripts/i18n/preload.mjs). */
+const glRefs = (page) => (exists(`${page}index.html`) ? [...read(`${page}index.html`).matchAll(/href="(\/gl\/[0-9a-f]+\.js)"/g)].map((m) => m[1]) : []);
+
 /** /_next/static/... paths named in a page or a stylesheet. */
 const staticRefs = (text) => new Set(text.match(/\/_next\/static\/[^"'\s\\)]+/g) ?? []);
 
@@ -89,7 +92,7 @@ for (const [id, g] of Object.entries(src.games)) {
   const extra = [...gameCode[id], g.cover, ...g.folders.flatMap((d) => walk(d.replace(/^\/|\/$/g, "")).map((f) => `/${f}`))].filter(Boolean);
   games[id] = {};
   for (const [locale, paths] of Object.entries(g.pages)) {
-    const files = [...new Set([...paths.flatMap(pageFiles), ...extra])].filter((f) => exists(f.endsWith("/") ? `${f}index.html` : f));
+    const files = [...new Set([...paths.flatMap(pageFiles), ...paths.flatMap(glRefs), ...extra])].filter((f) => exists(f.endsWith("/") ? `${f}index.html` : f));
     games[id][locale] = { files, bytes: files.reduce((n, f) => n + fileSize(f), 0) };
   }
 }
@@ -137,6 +140,16 @@ const sizes = {};
 for (const list of Object.values(warmGames)) for (const f of list) if (f.includes("__")) sizes[f] = size(`_next/static/${f}`);
 for (const dir of ["pool", "rooftop"]) for (const f of walk(dir)) sizes[`/${f}`] = size(f);
 writeFileSync(join(OUT, "nav-warm.json"), JSON.stringify({ v: buildId, shared, games: warmGames, sizes }));
+// nav-warm-<locale>.json: each game's text in that language (/gl/…), warmed with the game's own files (src/lib/navWarm.ts)
+for (const locale of locales) {
+  const text = {};
+  for (const [id, g] of Object.entries(src.games)) {
+    const p = g.pages[locale]?.[0];
+    const list = p ? glRefs(p) : [];
+    if (list.length) text[id] = list.map((u) => u.slice("/gl/".length, -".js".length));
+  }
+  writeFileSync(join(OUT, `nav-warm-${locale}.json`), JSON.stringify({ v: buildId, text }));
+}
 
 writeFileSync(join(OUT, "offline.json"), JSON.stringify({ v: buildId, common: known.map(enc), commonBytes, games }));
 unlinkSync(join(OUT, "offline-games.json"));

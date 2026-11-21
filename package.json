@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/popular.mjs && next build && cp out/page-not-found/index.html out/404.html && node scripts/offline-manifest.mjs",
+    "build": "node scripts/popular.mjs && node scripts/i18n/build.mjs && next build && cp out/page-not-found/index.html out/404.html && node scripts/i18n/preload.mjs && node scripts/offline-manifest.mjs",
     "start": "next start",
     "lint": "eslint"
   },
@@ -25,6 +25,7 @@
     "@types/three": "^0.169.0",
     "countries-list": "^3.4.1",
     "d3-geo": "^3.1.2",
+    "esbuild": "0.17.19",
     "eslint": "^9",
     "eslint-config-next": "15.5.28",
     "flag-icons": "^7.6.0",

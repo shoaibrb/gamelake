@@ -3,7 +3,7 @@
    - Pages (navigations): network first, falling back to the last copy.
    - Pictures, fonts and 3D files with fixed names (logo, covers, Hops, game art): the saved copy at once, refreshed
      in the background.
-   - Built files under /_next/static: cache first. They are content-hashed and
+   - Built files under /_next/static and the game text under /gl/: cache first. They are content-hashed and
      never change, and older ones are kept so a page that was opened before a
      new release can still load what it needs (no "Application error").
    - A page load that lands on Next's page-data file (…/index.txt, after a new release) is sent to the page.
@@ -88,7 +88,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fetch(req).catch(() => fromCache(url.pathname, { ignoreSearch: true }).then((hit) => hit || Response.error())));
     return;
   }
-  const isAsset = url.pathname.startsWith("/_next/static/");
+  const isAsset = url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/gl/");
   if (isAsset) {
     e.respondWith(
       fromCache(req).then(

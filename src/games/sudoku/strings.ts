@@ -1060,9 +1060,8 @@ const own: Record<Locale, Own> = {
   },
 };
 
-export const suStrings: Record<Locale, SuStrings> = Object.fromEntries(
-  (Object.keys(own) as Locale[]).map((l) => [
-    l,
-    { ...msStrings[l], ...own[l] },
-  ]),
-) as unknown as Record<Locale, SuStrings>;
+// merged on first use, one language at a time: a game page loads its own language only (src/lib/localeSlices.ts)
+const merged: Partial<Record<Locale, SuStrings>> = {};
+export const suStrings = new Proxy({} as Record<Locale, SuStrings>, {
+  get: (_, l) => (merged[l as Locale] ??= { ...msStrings[l as Locale], ...own[l as Locale] } as SuStrings),
+});

@@ -19,7 +19,7 @@ import type { Hat } from "./profile";
 import { useGameDeal } from "./SponsorContext";
 import { PRESENTED, SPONSOR_LOGO_ALT } from "./SponsorMark";
 import s from "./shell.module.css";
-import { chrome } from "./gameStrings";
+import { AUDIO_WORDS } from "./audioWords";
 import { AUDIO_EVENT, isMusicOn, isMuted, setMusic, setMuted, sfx, unlock } from "./sfx";
 
 /** The card's content: the game's name and its three short quick-start lines (src/content/quickstart.ts). */
@@ -273,8 +273,8 @@ export function CoachHelp({
                   type="button"
                   className={s.coachAudioBtn}
                   aria-pressed={snd}
-                  aria-label={chrome(locale).sound}
-                  title={chrome(locale).sound}
+                  aria-label={AUDIO_WORDS[locale].sound}
+                  title={AUDIO_WORDS[locale].sound}
                   onClick={() => {
                     unlock();
                     setMuted(snd);
@@ -289,8 +289,8 @@ export function CoachHelp({
                   type="button"
                   className={s.coachAudioBtn}
                   aria-pressed={mus}
-                  aria-label={chrome(locale).music}
-                  title={chrome(locale).music}
+                  aria-label={AUDIO_WORDS[locale].music}
+                  title={AUDIO_WORDS[locale].music}
                   onClick={() => setMusic(!mus)}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
