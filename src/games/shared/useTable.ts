@@ -25,7 +25,7 @@ import { noteTable, takeRematch } from "./recentTables";
  * joining: opening a table from an invite link · live: both seats filled (playing or between rounds)
  */
 export type TablePhase = "idle" | "searching" | "waiting" | "joining" | "live";
-export type TableProblem = "full" | "gone" | "self" | "unavailable" | null;
+export type TableProblem = "full" | "started" | "gone" | "self" | "unavailable" | null;
 
 /** What `useTable` tells the page-wide notices (`TableNotices` in SiteShell) through the `gl-table-note` window event. */
 export type TableNote = { kind: "left" | "back"; name: string; code: string; game: string; host: boolean; back: boolean };
@@ -224,7 +224,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           window.dispatchEvent(new CustomEvent<TableNote>("gl-table-note", { detail: note }));
         } else if (m.t === "error") {
           wanted.current = false;
-          setProblem(m.error === "full" ? "full" : m.error === "self" ? "self" : "gone");
+          setProblem(m.error === "full" || m.error === "started" || m.error === "self" ? m.error : "gone");
           reset();
         }
       };

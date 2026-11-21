@@ -676,6 +676,9 @@ test with `/home/claude/tools/klaver/plugsim.ts`. Guides: how-to-play-klaverjass
 (own card faces, café light, beer-mat score): new covers should aim for that quality, not the old flat lake style (Shoaib, 16 Nov).
 
 ## Toepen and Plump / Oh Hell / Boerenbridge (17 Nov 2026)
+Online fixes (22 Nov 2026, after 4 Dutch friends all quit one table within 3 minutes): between hands the next one is dealt when
+everyone taps Next hand or after `NEXT_S` 12 s (plugin `waitS`; one absent player held the table for 60 s after every hand), and Hops
+standing in for a person who ran out of time never knocks for them (`onTimeout`, tables of 3–4; 2-player tables keep the table's rule).
 Both reuse Klaverjassen's table layout and cards (`klaverjassen.module.css`, `KlaverCard`, `POS`, `topOff` sizing) with their own look file.
 Toepen (`src/games/toepen/`, NL toepen 1.8K + regels 1.4K): 32 cards ranking 10 9 8 7 A K Q J, 4 cards, only the 4th trick counts,
 knock on your turn (`knock`, stake +1, not twice in a row, never past the limit), others `answer` stay/fold (fold = old stake), vuile was =
@@ -708,6 +711,9 @@ Quick match that finds nobody with Hops on: games with an offline game against H
 Christmas Quiz) start the quick table itself with Hops in the empty seat (`useTable` sends `start`, the table allows it for the one
 person at a quick table). Home cards show "2" (not "2–2") and the count in words on hover (`seatText`/`seatWords` in HomeView);
 games that need two people are in `TWO_PLUS` (or the couples category).
+Invite links follow the friend's language (22 Nov 2026): `/t/<code>` sends a visitor to the game page in their browser's language
+(Accept-Language, `visitorLocale` in functions/t/[code].ts) when the site has it; `byLocale` games keep the table's. A table plays the
+same from any language's page. A friend opening an invite after the table started gets `tableStarted` (error "started"), not "full".
 Leaving and coming back (17 Nov 2026, Shoaib): when someone leaves (Leave, closing the tab, or dropping off past `AWAY_S`) the table sends
 `{t:"left", name, back}` to the others; `useTable` turns it into the `gl-table-note` window event and `TableNotices` (SiteShell, cards in
 `TableNoticeCards`, loaded only when a note arrives) shows "Uh oh, {name} has left the table." to everyone, and to the host of a private
@@ -1792,7 +1798,7 @@ sits on the chip's top edge. The table keeps flair codes up to 64 characters (`x
 Me (`/me/`, `MyGames.tsx`, heading "Your games"): hello + streak week + dailies left, the Today strip, Jump back in (`gl-recent`
 with best score/wins), Up next (level, closest badge, this week's rank), Your collection (played of all games + untried picks from
 the category played most), Downloads, and a "Keep your progress safe" bar for guests. Settings (sound, music, language, daily
-reminder, Hops' hats, nickname, export progress, account) live in a sheet behind the gear (`SettingsSheet.tsx`). Strings in
+reminder, Hops' hats, nickname, account; the JSON "Export my progress" was removed 22 Nov 2026, Shoaib: signed-in progress is saved on the server) live in a sheet behind the gear (`SettingsSheet.tsx`). Strings in
 `src/lib/meStrings.ts` (11 locales). Sheets use `Sheet.tsx` (bottom sheet on phones, centred card ≥720 px, swipe down, Escape).
 Leaderboard (`/leaderboard/`, `LeaderboardPage.tsx`, noindex like Me): Everyone (points = XP, This week / All time), Games (each
 game's board, `Leaderboard` with `bare`), Daily (`fixedMode="daily"`), Countries; Your best spots; Badges.

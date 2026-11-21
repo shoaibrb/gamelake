@@ -523,7 +523,7 @@ export type ServerMsg =
   /** A reply meant only for this player (e.g. "3 letters are wrong", Word Guess marks). */
   | { t: "reply"; d: unknown }
   /** `self`: the same account is already at this waiting table on another device or tab (the code is for a friend). */
-  | { t: "error"; error: "full" | "gone" | "bad" | "self" }
+  | { t: "error"; error: "full" | "started" | "gone" | "bad" | "self" }
   /** Someone left the table. `back: "code"`: the table's code still brings them back (private tables). */
   | { t: "left"; name: string; back: "code" | null }
   /** Someone who left (or dropped off) is back in their seat. */

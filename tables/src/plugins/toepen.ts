@@ -8,6 +8,9 @@ import type { TurnPlugin } from "./types";
  * Option `limit`: out at 10 or 15 penalty points. Hands stay private: each seat sees its own cards and how many the others
  * hold. Between hands everyone taps "Next hand" (`pending`).
  */
+/** Seconds between hands before the next one is dealt for everyone who hasn't tapped Next hand. */
+const NEXT_S = 12;
+
 type S = { m: Match; size: number; ready: boolean[]; n: number };
 type M = { card?: number; knock?: boolean; stay?: boolean; wash?: boolean; next?: boolean };
 
@@ -71,6 +74,17 @@ export const toepen: TurnPlugin<S, M> = {
     const { hands, stock, ...pub } = s.m;
     void stock;
     return { ...pub, hand: hands[seat] ?? [], counts: hands.map((h) => h.length), size: s.size, ready: s.ready.slice(0, s.size), n: s.n, act: actor(s.m) };
+  },
+  // between hands the next one is dealt when everyone taps Next hand, or after NEXT_S: one person who stepped away (or never
+  // found the button) used to hold all four for a minute after every hand
+  waitS: (s) => (s.m.phase === "between" ? NEXT_S : null),
+  onTimeout(s, seat, ctx) {
+    if (s.m.phase === "between") return s.ready[seat] || seat >= s.size ? null : toepen.move(s, seat, { next: true }, ctx.rand, ctx);
+    // at a bigger table Hops stands in for a person who ran out of time, but never knocks for them: raising the stake
+    // in someone's name isn't his call (2-player tables keep the table's own rule)
+    if (s.size <= 2 || actor(s.m) !== seat) return null;
+    const mv = hopMove(s.m, seat, ctx.rand);
+    return toepen.move(s, seat, mv.knock ? { card: botPlay(s.m, seat, "medium", ctx.rand).c } : mv, ctx.rand, ctx);
   },
   bot(s, seat, rand) {
     if (s.m.phase === "between") return s.ready[seat] ? null : { next: true };

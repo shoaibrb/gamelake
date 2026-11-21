@@ -336,10 +336,10 @@ export class Table extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const [client, server] = [pair[0], pair[1]];
     const ok = () => new Response(null, { status: 101, webSocket: client, headers: { "sec-websocket-protocol": "gl" } });
-    const reject = (error: "full" | "gone" | "self") => {
+    const reject = (error: "full" | "started" | "gone" | "self") => {
       this.ctx.acceptWebSocket(server, ["reject"]);
       server.send(JSON.stringify({ t: "error", error } satisfies ServerMsg));
-      server.close(4000 + (error === "full" ? 1 : error === "gone" ? 2 : 4), error);
+      server.close(4000 + (error === "full" || error === "started" ? 1 : error === "gone" ? 2 : 4), error);
       return ok();
     };
     const dev = /^[a-z0-9]{8,24}$/.test(req.headers.get("x-dev") ?? "") ? req.headers.get("x-dev")! : undefined;
@@ -363,7 +363,8 @@ export class Table extends DurableObject<Env> {
     // a dropped player Hops stood in for, back mid-round
     const returned = !!mine && !mine.gone && !!mine.bot && s.status === "playing";
     if (seat === -1) {
-      if (s.status !== "waiting") return reject("full");
+      // a friend opening the invite after the table started without them: say so, not "full" (the chairs may not be)
+      if (s.status !== "waiting") return reject("started");
       seat = s.seats.findIndex((p) => !p);
       if (seat === -1) return reject("full");
       s.seats[seat] = {
@@ -469,7 +470,7 @@ export class Table extends DurableObject<Env> {
     const turn = plug.turn(s.g);
     const acting = turn === null ? (plug.pending?.(s.g) ?? []) : [turn];
     // a game with its own clocks says when the seat to move runs out of time
-    s.turnEnds = plug.deadline?.(s.g) ?? Date.now() + turnS * 1000 * (turn === null ? 2 : 1);
+    s.turnEnds = plug.deadline?.(s.g) ?? Date.now() + (plug.waitS?.(s.g) ?? turnS * (turn === null ? 2 : 1)) * 1000;
     s.botAt = acting.some((i) => s.seats[i]?.bot) ? Date.now() + BOT_DELAY_MS : null;
   }
 
@@ -852,7 +853,7 @@ export class Table extends DurableObject<Env> {
     if (!acting.includes(seat)) return;
     if (!acting.some((i) => s.seats[i]?.bot)) s.botAt = null;
     const turnS = metaOf(s.game).turnS ?? TURN_S;
-    s.turnEnds = plug.deadline?.(s.g) ?? Date.now() + turnS * 1000 * (turn === null ? 2 : 1);
+    s.turnEnds = plug.deadline?.(s.g) ?? Date.now() + (plug.waitS?.(s.g) ?? turnS * (turn === null ? 2 : 1)) * 1000;
   }
 
   /** A waiting table where every person has dropped off: when it gives up on them (Infinity while anyone is here). */

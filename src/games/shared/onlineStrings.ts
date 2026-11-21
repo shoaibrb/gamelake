@@ -46,6 +46,8 @@ export type OnlineStrings = {
   /** The one button that opens the quick emotes. */
   quickChat: string;
   tableFull: string;
+  /** A friend opens an invite after the table has started without them. */
+  tableStarted: string;
   tableGone: string;
   /** The same account typed its own table's code on another device. */
   selfJoin: string;
@@ -214,6 +216,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Leave table",
     quickChat: "Quick chat",
     tableFull: "That table is already full.",
+    tableStarted: "That game has already started without you. Ask for a new link, or start a table of your own.",
     tableGone: "That table has closed.",
     selfJoin: "You can't play with yourself! This code is for your friend: you're already at this table on another device.",
     leftNote: (n) => `Uh oh, ${n} has left the table.`,
@@ -354,6 +357,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Salir de la mesa",
     quickChat: "Chat rápido",
     tableFull: "Esa mesa ya está completa.",
+    tableStarted: "Esa partida ya empezó sin ti. Pide un enlace nuevo o crea tu propia mesa.",
     tableGone: "Esa mesa ya se cerró.",
     selfJoin: "¡No puedes jugar contra ti mismo! Este código es para tu amigo: ya estás en esta mesa en otro dispositivo.",
     leftNote: (n) => `¡Vaya! ${n} ha dejado la mesa.`,
@@ -494,6 +498,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Sair da mesa",
     quickChat: "Chat rápido",
     tableFull: "Essa mesa já está cheia.",
+    tableStarted: "Essa partida já começou sem você. Peça um link novo ou crie sua própria mesa.",
     tableGone: "Essa mesa já fechou.",
     selfJoin: "Você não pode jogar contra você mesmo! Este código é para o seu amigo: você já está nesta mesa em outro aparelho.",
     leftNote: (n) => `Ih, ${n} saiu da mesa.`,
@@ -634,6 +639,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Masadan ayrıl",
     quickChat: "Hızlı sohbet",
     tableFull: "O masa zaten dolu.",
+    tableStarted: "Bu oyun sensiz başladı bile. Yeni bir bağlantı iste ya da kendi masanı kur.",
     tableGone: "O masa kapandı.",
     selfJoin: "Kendinle oynayamazsın! Bu kod arkadaşın için: bu masada zaten başka bir cihazda oturuyorsun.",
     leftNote: (n) => `Eyvah, ${n} masadan ayrıldı.`,
@@ -774,6 +780,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Quitter la table",
     quickChat: "Messages rapides",
     tableFull: "Cette table est déjà complète.",
+    tableStarted: "Cette partie a déjà commencé sans vous. Demandez un nouveau lien ou ouvrez votre propre table.",
     tableGone: "Cette table est fermée.",
     selfJoin: "Vous ne pouvez pas jouer contre vous-même ! Ce code est pour votre ami : vous êtes déjà à cette table sur un autre appareil.",
     leftNote: (n) => `Oh non, ${n} a quitté la table.`,
@@ -914,6 +921,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Tisch verlassen",
     quickChat: "Schnellchat",
     tableFull: "Dieser Tisch ist schon voll.",
+    tableStarted: "Dieses Spiel hat schon ohne dich angefangen. Lass dir einen neuen Link schicken oder mach einen eigenen Tisch auf.",
     tableGone: "Dieser Tisch ist geschlossen.",
     selfJoin: "Du kannst nicht gegen dich selbst spielen! Dieser Code ist für deinen Freund: Du sitzt schon auf einem anderen Gerät an diesem Tisch.",
     leftNote: (n) => `Oh nein, ${n} hat den Tisch verlassen.`,
@@ -1054,6 +1062,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Lascia il tavolo",
     quickChat: "Chat rapida",
     tableFull: "Questo tavolo è già pieno.",
+    tableStarted: "Questa partita è già iniziata senza di te. Chiedi un nuovo link o apri un tavolo tutto tuo.",
     tableGone: "Questo tavolo è stato chiuso.",
     selfJoin: "Non puoi giocare contro te stesso! Questo codice è per il tuo amico: sei già a questo tavolo su un altro dispositivo.",
     leftNote: (n) => `Oh no, ${n} ha lasciato il tavolo.`,
@@ -1194,6 +1203,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Opuść stół",
     quickChat: "Szybki czat",
     tableFull: "Ten stół jest już pełny.",
+    tableStarted: "Ta gra już się zaczęła bez ciebie. Poproś o nowy link albo załóż własny stół.",
     tableGone: "Ten stół został zamknięty.",
     selfJoin: "Nie możesz grać sam ze sobą! Ten kod jest dla znajomego: siedzisz już przy tym stole na innym urządzeniu.",
     leftNote: (n) => `Ojej, ${n} opuszcza stół.`,
@@ -1334,6 +1344,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Tafel verlaten",
     quickChat: "Snelle chat",
     tableFull: "Die tafel zit al vol.",
+    tableStarted: "Dat spel is al zonder jou begonnen. Vraag om een nieuwe link of open zelf een tafel.",
     tableGone: "Die tafel is gesloten.",
     selfJoin: "Je kunt niet tegen jezelf spelen! Deze code is voor je vriend: je zit al aan deze tafel op een ander apparaat.",
     leftNote: (n) => `Oeps, ${n} heeft de tafel verlaten.`,
@@ -1474,6 +1485,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "Lämna bordet",
     quickChat: "Snabbchatt",
     tableFull: "Det bordet är redan fullt.",
+    tableStarted: "Det spelet har redan börjat utan dig. Be om en ny länk eller öppna ett eget bord.",
     tableGone: "Det bordet har stängts.",
     selfJoin: "Du kan inte spela mot dig själv! Koden är till din vän: du sitter redan vid det här bordet på en annan enhet.",
     leftNote: (n) => `Oj, ${n} har lämnat bordet.`,
@@ -1614,6 +1626,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "退出",
     quickChat: "クイックチャット",
     tableFull: "そのテーブルはすでに満席です。",
+    tableStarted: "このゲームはもう始まっています。新しいリンクをもらうか、自分のテーブルを作りましょう。",
     tableGone: "そのテーブルは終了しました。",
     selfJoin: "ひとり二役はできません！このコードは友だち用です。すでに別の端末でこのテーブルに参加しています。",
     leftNote: (n) => `あらら、${n}がテーブルを離れました。`,
@@ -1754,6 +1767,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     leave: "테이블 나가기",
     quickChat: "빠른 채팅",
     tableFull: "테이블이 이미 꽉 찼어요.",
+    tableStarted: "이 게임은 이미 시작됐어요. 새 링크를 받거나 직접 테이블을 만들어 보세요.",
     tableGone: "테이블이 닫혔어요.",
     selfJoin: "자기 자신과는 플레이할 수 없어요! 이 코드는 친구에게 보내는 거예요. 다른 기기에서 이미 이 테이블에 앉아 있어요.",
     leftNote: (n) => `이런, ${n}이(가) 테이블을 떠났어요.`,

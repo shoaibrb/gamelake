@@ -738,7 +738,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
       <button type="submit" className={`${m.btn} ${m.ghost}`} disabled={!validCode(cleanCode(codeIn))}>{t.join}</button>
     </form>
   );
-  const problemNote = table.problem ? <p className={m.note}>{table.problem === "full" ? t.full : table.problem === "gone" ? t.gone : t.offline}</p> : null;
+  const problemNote = table.problem ? <p className={m.note}>{table.problem === "full" || table.problem === "started" ? t.full : table.problem === "gone" ? t.gone : t.offline}</p> : null;
 
   return (
     <div className={s.wrap} ref={wrap} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { touch.current = null; }}

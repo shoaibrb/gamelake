@@ -57,6 +57,9 @@ export interface TurnPlugin<S = unknown, M = unknown> {
   /** Games with their own clocks (Chess): when the seat to move runs out of time (epoch ms), or null
    * for the table's normal turn limit. */
   deadline?(s: S): number | null;
+  /** Seconds the current step may take, instead of the game's `turnS` (doubled while everyone acts at once): Toepen's
+   *  "Next hand", which used to hold the whole table for a minute when one person didn't tap it. */
+  waitS?(s: S): number | null;
 }
 
 export type RaceAct<P> = {

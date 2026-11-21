@@ -291,6 +291,8 @@ export function OnlineOverlay({
                 ? t.badCode
                 : problem === "full"
                   ? t.tableFull
+                  : problem === "started"
+                    ? t.tableStarted
                   : problem === "self"
                     ? t.selfJoin
                   : problem === "gone"

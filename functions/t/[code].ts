@@ -8,7 +8,7 @@
 import type { Lobby, Table } from "../../tables/src/index";
 import { cleanCode, metaOf, validCode, type TableGame } from "../../src/games/shared/tableProtocol";
 import { coverUrl, games, gamesSegment } from "../../src/lib/games";
-import { isLocale, localePath, type Locale } from "../../src/lib/i18n";
+import { isLocale, localePath, locales, type Locale } from "../../src/lib/i18n";
 
 interface Env {
   TABLE?: DurableObjectNamespace<Table>;
@@ -240,6 +240,25 @@ const ARTICLE_TITLE: Partial<Record<Locale, { play: (who: string, g: string) => 
   es: { play: (w, g) => `${w} te invitó a jugar ${g}`, race: (w, g) => `${w} te reta ${g}` },
 };
 
+/**
+ * The friend's own language from their browser (Accept-Language), if the site has it. A table plays the same in every
+ * language (each seat's page shows its own words), so a Dutch friend invited from the English page lands on the Dutch one.
+ * Games whose content follows the table's language (word races: `byLocale`) keep the table's.
+ */
+function visitorLocale(header: string | null): Locale | null {
+  const prefs = (header ?? "")
+    .split(",")
+    .map((part, i) => {
+      const [tag, ...params] = part.trim().toLowerCase().split(";");
+      const q = Number(params.find((x) => x.trim().startsWith("q="))?.trim().slice(2) ?? "1");
+      return { lang: tag.split("-")[0], q: Number.isFinite(q) ? q : 0, i };
+    })
+    .filter((x) => x.lang && x.q > 0)
+    .sort((a, b) => b.q - a.q || a.i - b.i);
+  for (const x of prefs) if ((locales as readonly string[]).includes(x.lang)) return x.lang as Locale;
+  return null;
+}
+
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, params }) => {
@@ -258,7 +277,8 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
   const game = games.find((g) => g.id === info.game);
   if (!game) return Response.redirect(home, 302);
 
-  const locale: Locale = info.locale && isLocale(info.locale) ? info.locale : "en";
+  const tableLocale: Locale = info.locale && isLocale(info.locale) ? info.locale : "en";
+  const locale: Locale = metaOf(info.game as TableGame).byLocale ? tableLocale : (visitorLocale(request.headers.get("accept-language")) ?? tableLocale);
   // a table that has closed since the link was sent: its game page says so ("{host}'s table has closed") and offers
   // a new table, Hops or a quick match, instead of dropping the friend on the home page
   if (!info.ok) {
