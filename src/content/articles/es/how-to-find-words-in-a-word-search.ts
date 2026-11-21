@@ -80,7 +80,7 @@ const article: TranslatedArticle = {
             focus: ["2,1"],
             found: [["2,4", "2,0"]],
           },
-          alt: "Una sopa de letras de 12 por 12. Solo hay una Z en toda la cuadrícula, rodeada en verde, y la palabra GARZA está resaltada en la fila, escrita de derecha a izquierda hasta ella.",
+          alt: "Una sopa de letras de 12 por 12. Solo hay una Z en toda la cuadrícula, rodeada en dorado, y la palabra GARZA está resaltada en la fila, escrita de derecha a izquierda hasta ella.",
           caption:
             "¿Buscas GARZA? Solo hay una Z en esta cuadrícula, así que GARZA tiene que pasar por ahí. Va al revés, de derecha a izquierda.",
         },

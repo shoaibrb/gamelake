@@ -508,25 +508,25 @@ const en: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Classic Minesweeper, rebuilt for phones: clear the lake without waking the pufferfish hiding under the squares. Every board can be solved by logic alone, so you never have to guess.",
+        "Classic Minesweeper, rebuilt for phones: clear the meadow without digging up the mines hidden under the squares. Every board can be solved by logic alone, so you never have to guess.",
       howTo: [
-        "Tap any square to dig. Your first tap is always safe and usually opens a big patch of water.",
-        "A number shows how many pufferfish touch that square, including diagonals.",
-        "When you're sure a square hides a pufferfish, long-press it (or switch to Flag mode) to mark it.",
-        "Open every safe square to clear the lake. Tapping a pufferfish ends the game.",
-        "Pick Easy (9×9, 10 pufferfish), Medium (14×10, 21) or Hard (18×12, 36), or play the Daily lake that's the same for everyone.",
+        "Tap any square to dig. Your first tap is always safe and usually opens a big patch of the field.",
+        "A number shows how many mines touch that square, including diagonals.",
+        "When you're sure a square hides a mine, long-press it (or switch to Flag mode) to plant a flag.",
+        "Open every safe square to clear the field. Digging up a mine ends the game.",
+        "Pick Easy (9×9, 10 mines), Medium (14×10, 21) or Hard (18×12, 36), or play the Daily field that's the same for everyone.",
       ],
       tips: [
-        "Start from the edges of open water: a 1 touching only one closed square means that square is a pufferfish.",
-        "If a number already has all its pufferfish flagged, every other square around it is safe.",
+        "Start from the edges of the open sand: a 1 touching only one closed square means that square is a mine.",
+        "If a number already has all its mines flagged, every other square around it is safe.",
         "Look for 1-2-1 and 1-2-2-1 patterns along walls; they always resolve the same way.",
-        "Stuck? Tap Teach me: Hops lights up the numbers to read and the squares they decide, and explains why, and the life ring saves you once per game.",
+        "Stuck? Tap Teach me: Hops lights up the numbers to read and the squares they decide, and explains why, and the lucky clover saves you once per game.",
       ],
       faq: [
         ["Is this Minesweeper free?", "Yes. GameLake Minesweeper is free in your browser on phone, tablet and computer, with no download and no sign-up."],
         ["Do I ever have to guess?", "No. Every board is generated so it can be solved with logic from your first tap."],
         ["How do I place a flag on a phone?", "Long-press a square, or switch the mode button to Flag and tap."],
-        ["What is the Daily lake?", "One board per day, the same for every player. Your time and score go on today's leaderboard, and solving it every day builds your streak."],
+        ["What is the Daily field?", "One board per day, the same for every player. Your time and score go on today's leaderboard, and solving it every day builds your streak."],
       ],
     },
     sudoku: {
@@ -597,7 +597,7 @@ const en: GuideSet = {
     },
     memory: {
       intro:
-        "Play Memory Match free online: turn over two cards at a time and find every matching pair. Pick a board from 6 to 18 pairs with pond critters or lakeside pictures, beat your best in Solo, take on Hops at Easy, Medium or Hard, play friends on one device or online, and try the same Daily board as everyone else.",
+        "Play Memory Match free online: turn over two cards at a time and find every matching pair. Pick a board from 6 to 18 pairs with bazaar treasures (Cosmic Postcards and Island Explorer cards unlock as you level up), beat your best in Solo, take on Hops at Easy, Medium or Hard, play friends on one device or online, and try the same Daily board as everyone else.",
       howTo: [
         "All the cards start face down. Tap a card to turn it over, then tap a second one.",
         "If the two pictures match, the pair is yours and you go again. If they don't, both cards turn back over, so remember where they were!",
@@ -615,7 +615,7 @@ const en: GuideSet = {
       faq: [
         ["How do you play the memory game?", "Lay all the cards face down. On each turn, turn over two cards. A matching pair is yours and you play again; two different pictures go back face down. When every pair is found, the player with the most pairs wins."],
         ["How many cards are in a memory game?", "Here you choose: 12 cards (6 pairs), 16 (8 pairs), 20 (10 pairs), 24 (12 pairs) or 36 cards (18 pairs). Small boards suit young children; 36 cards is a real memory workout."],
-        ["Is the memory game good for kids?", "Yes. Matching pairs trains short-term memory, concentration and attention, and the pond pictures need no reading. Start with 6 pairs and move up when it gets easy."],
+        ["Is the memory game good for kids?", "Yes. Matching pairs trains short-term memory, concentration and attention, and the pictures need no reading. Start with 6 pairs and move up when it gets easy."],
         ["What is the best memory game strategy?", "Turn new cards whenever you don't know a pair, and take the pairs you've already seen first. Remember the cards your opponents turn over, too."],
         ["Can I play the memory game with friends?", "Yes. Choose Friends for 2 to 4 players taking turns on one device, or Online to play friends anywhere with a link or a code, or with a quick match."],
       ],

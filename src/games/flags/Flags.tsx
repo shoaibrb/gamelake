@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { locales, type Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/games";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -452,6 +453,29 @@ export function Flags({ locale, kind: fixedKind }: { locale: Locale; kind?: Kind
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "flags",
+        title: gameName("flags", locale),
+        board: true,
+        options: fixedKind
+          ? undefined
+          : [
+              {
+                label: t.kindLabel,
+                items: (["flags", "capitals", "capitals-eu"] as Kind[]).map((k) => ({
+                  id: k,
+                  label: k === "flags" ? t.kinds.flags : k === "capitals" ? t.kinds.capitals : t.kinds.capitalsEu,
+                })),
+                value: kind,
+                onPick: (id) => {
+                  if (id === kind) return;
+                  kindRef.current = id as Kind;
+                  setKind(id as Kind);
+                  if (mode !== "daily") begin(mode);
+                },
+              },
+            ],
+      }}
       scene="flags"
       modes={modes}
       mode={mode}
@@ -499,26 +523,6 @@ export function Flags({ locale, kind: fixedKind }: { locale: Locale; kind?: Kind
       teach={{ onClick: teach, disabled: !playingNow || (daily && hints >= 3) }}
     >
       <div ref={wrap} className={s.wrap}>
-        {!daily && !fixedKind && (
-          <div className={s.kinds} role="group">
-            {(["flags", "capitals", "capitals-eu"] as Kind[]).map((k) => (
-              <button
-                key={k}
-                type="button"
-                className={s.kind}
-                aria-pressed={k === kind}
-                onClick={() => {
-                  if (k === kind) return;
-                  kindRef.current = k;
-                  setKind(k);
-                  begin(mode);
-                }}
-              >
-                {k === "flags" ? t.kinds.flags : k === "capitals" ? t.kinds.capitals : t.kinds.capitalsEu}
-              </button>
-            ))}
-          </div>
-        )}
         {answer && (
           <div
             ref={cardRef}

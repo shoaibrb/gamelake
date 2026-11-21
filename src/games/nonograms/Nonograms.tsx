@@ -11,6 +11,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/games";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, hashSeed, mulberry32, todayKey } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";
@@ -1025,6 +1026,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "nonograms", title: gameName("nonograms", locale), board: true }}
       scene="sudoku"
       modes={modes}
       mode={mode}

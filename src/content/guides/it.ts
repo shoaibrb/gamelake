@@ -507,25 +507,25 @@ const it: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Gioca a campo minato online gratis, nella versione pensata per il telefono: ripulisci il lago senza svegliare i pesci palla nascosti sotto le caselle. Ogni schema si risolve con la sola logica, quindi non devi mai tirare a indovinare.",
+        "Il classico Campo minato, rifatto per il telefono: sgombra il prato senza dissotterrare le mine nascoste sotto le caselle. Ogni campo si risolve solo con la logica, quindi non devi mai tirare a indovinare.",
       howTo: [
-        "Tocca una casella qualsiasi per scavare. Il primo tocco è sempre sicuro e di solito apre una bella zona d’acqua.",
-        "Un numero indica quanti pesci palla toccano quella casella, diagonali comprese.",
-        "Quando sei sicuro che sotto una casella c’è un pesce palla, tieni premuto (o passa alla modalità Bandierina) per segnarla.",
-        "Apri tutte le caselle sicure per ripulire il lago. Se tocchi un pesce palla, la partita finisce.",
-        "Scegli Facile (9×9, 10 pesci palla), Medio (14×10, 21) o Difficile (18×12, 36), oppure gioca il lago del giorno, uguale per tutti.",
+        "Tocca una casella qualsiasi per scavare. Il primo tocco è sempre sicuro e di solito apre un bel pezzo di campo.",
+        "Un numero indica quante mine toccano quella casella, diagonali comprese.",
+        "Quando sei sicuro che una casella nasconde una mina, tienila premuta (o passa alla modalità Bandiera) per piantare una bandiera.",
+        "Apri tutte le caselle sicure per sgombrare il campo. Dissotterrare una mina chiude la partita.",
+        "Scegli Facile (9×9, 10 mine), Medio (14×10, 21) o Difficile (18×12, 36), oppure gioca il campo Ogni giorno, uguale per tutti.",
       ],
       tips: [
-        "Parti dai bordi dell’acqua aperta: un 1 che tocca una sola casella chiusa significa che quella casella è un pesce palla.",
-        "Se un numero ha già tutti i suoi pesci palla segnati con la bandierina, ogni altra casella intorno è sicura.",
-        "Cerca gli schemi 1-2-1 e 1-2-2-1 lungo i muri: si risolvono sempre allo stesso modo.",
-        "Sei bloccato? Tocca Insegnami: Hops illumina i numeri da leggere e le caselle che decidono, e ti spiega perché. In più il salvagente ti salva una volta a partita.",
+        "Parti dai bordi della sabbia scoperta: un 1 che tocca una sola casella chiusa vuol dire che quella casella è una mina.",
+        "Se un numero ha già tutte le sue mine segnate, ogni altra casella intorno è sicura.",
+        "Cerca gli schemi 1-2-1 e 1-2-2-1 lungo i bordi: si risolvono sempre allo stesso modo.",
+        "Bloccato? Tocca Insegnami: Hops evidenzia i numeri da leggere e le caselle che decidono, spiega il perché, e il quadrifoglio ti salva una volta per partita.",
       ],
       faq: [
-        ["Questo campo minato è gratis?", "Sì. Il campo minato di GameLake è gratis nel browser, su telefono, tablet e computer, senza scaricare nulla e senza registrarti."],
-        ["Devo mai tirare a indovinare?", "No. Ogni schema è generato in modo da potersi risolvere con la logica fin dal tuo primo tocco."],
-        ["Come metto una bandierina sul telefono?", "Tieni premuta una casella, oppure passa il pulsante della modalità su Bandierina e tocca."],
-        ["Che cos’è il lago del giorno?", "È uno schema al giorno, uguale per tutti i giocatori. Tempo e punteggio vanno nella classifica di oggi, e se lo risolvi ogni giorno costruisci la tua serie."],
+        ["Questo Campo minato è gratis?", "Sì. Il Campo minato di GameLake è gratis nel browser su telefono, tablet e computer, senza download e senza registrazione."],
+        ["Devo mai tirare a indovinare?", "No. Ogni campo è generato per essere risolto con la logica fin dal primo tocco."],
+        ["Come metto una bandiera sul telefono?", "Tieni premuta una casella, oppure passa il pulsante della modalità su Bandiera e tocca."],
+        ["Cos'è il campo Ogni giorno?", "Un campo al giorno, uguale per tutti i giocatori. Il tuo tempo e il tuo punteggio finiscono nella classifica di oggi, e risolverlo ogni giorno allunga la tua serie."],
       ],
     },
     sudoku: {
@@ -596,7 +596,7 @@ const it: GuideSet = {
     },
     memory: {
       intro:
-        "Gioca a Memory gratis online: gira due carte alla volta e trova tutte le coppie uguali. Scegli un tavolo da 6 a 18 coppie con animaletti dello stagno o immagini in riva al lago, batti il tuo record in Solo, sfida Hops in Facile, Medio o Difficile, gioca con gli amici sullo stesso dispositivo o online e prova il tavolo del giorno, uguale per tutti.",
+        "Gioca a Memory gratis online: gira due carte alla volta e trova tutte le coppie uguali. Scegli un tavolo da 6 a 18 coppie con tesori del bazar (le carte Cartoline cosmiche ed Esploratore delle isole si sbloccano salendo di livello), batti il tuo record in Solo, sfida Hops in Facile, Medio o Difficile, gioca con gli amici sullo stesso dispositivo o online e prova il tavolo del giorno, uguale per tutti.",
       howTo: [
         "All'inizio tutte le carte sono coperte. Tocca una carta per girarla, poi tocca una seconda carta.",
         "Se le due immagini sono uguali, la coppia è tua e giochi ancora. Se sono diverse, le carte si rigirano: ricorda dove erano!",

@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'in seviyeleri telefon ekranlarına göre boyutlandırıldı: **Kolay** 9×9 ve 10 balon balığı (gölün mayın karşılığı), **Orta** 14×10 ve 21, **Zor** ise 18×12 ve 36. Ayrıca her oyuncu için aynı tahta olan bir Günlük göl de var.",
+          text: "GameLake'in seviyeleri telefon ekranlarına göre boyutlandırıldı: **Kolay** 9×9 ve 10 mayın, **Orta** 14×10 ve 21, **Zor** ise 18×12 ve 36. Ayrıca her oyuncu için aynı tahta olan bir Günlük tarla da var.",
         },
       ],
     },

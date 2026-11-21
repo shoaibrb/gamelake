@@ -37,8 +37,8 @@ const article: Article = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "17", "?", "-"], ["0", "?", "?", "-"], ["?", "?", "17", "?"]], ring: ["0,1", "2,2"] },
-          alt: "A memory board of 12 places. Two owl cards are face up and ringed in lime as a matching pair, a ladybug card is face up, two places are empty where a pair was taken, and the other cards are face down.",
-          caption: "Two owls: a match. Take them and turn over two more. The ladybug's twin is still hiding.",
+          alt: "A memory board of 12 places. Two palm tree cards are face up and ringed in gold as a matching pair, a lantern card is face up, two places are empty where a pair was taken, and the other cards are face down.",
+          caption: "Two palm trees: a match. Take them and turn over two more. The lantern's twin is still hiding.",
         },
       ],
     },

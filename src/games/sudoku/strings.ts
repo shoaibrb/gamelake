@@ -127,7 +127,7 @@ const own: Record<Locale, Own> = {
     won: "Solved!",
     lost: "Out of lives",
     lostBody:
-      "Three mistakes and the lake wins this one. Take a breath and try again.",
+      "Three mistakes and this page wins. Take a breath and try again.",
     help: "Pick a square, then a number. Turn on Notes to pencil in options. Arrow keys and 1–9 work too.",
     dailyDone: "Today's Sudoku is solved. New puzzle at midnight.",
     next: "Next puzzle",
@@ -194,7 +194,7 @@ const own: Record<Locale, Own> = {
         "Careful, one more slip and we're soaked!",
       ],
       happy: ["Row complete!", "Look at you go!", "That box is done!"],
-      win: ["Solved it! Pond genius!", "Every number in its place. Wow!"],
+      win: ["Solved it! Puzzle-book genius!", "Every number in its place. Wow!"],
       lost: [
         "Three slips… let's try again.",
         "The numbers got us this time. Rematch?",
@@ -205,7 +205,7 @@ const own: Record<Locale, Own> = {
     won: "¡Resuelto!",
     lost: "Sin vidas",
     lostBody:
-      "Tres errores y el lago gana esta vez. Respira y vuelve a intentarlo.",
+      "Tres errores y esta página gana. Respira y vuelve a intentarlo.",
     help: "Elige una casilla y luego un número. Activa Notas para apuntar opciones. También funcionan las flechas y 1–9.",
     dailyDone: "El Sudoku de hoy está resuelto. Nuevo puzzle a medianoche.",
     next: "Siguiente",
@@ -270,7 +270,7 @@ const own: Record<Locale, Own> = {
       ],
       happy: ["¡Fila completa!", "¡Qué ritmo!", "¡Caja terminada!"],
       win: [
-        "¡Resuelto! ¡Genio del estanque!",
+        "¡Resuelto! ¡Genio de los pasatiempos!",
         "Cada número en su sitio. ¡Guau!",
       ],
       lost: [
@@ -282,7 +282,7 @@ const own: Record<Locale, Own> = {
   pt: {
     won: "Resolvido!",
     lost: "Sem vidas",
-    lostBody: "Três erros e o lago venceu desta vez. Respire e tente de novo.",
+    lostBody: "Três erros e esta página venceu. Respire e tente de novo.",
     help: "Escolha um quadrado e depois um número. Ative Notas para anotar opções. As setas e 1–9 também funcionam.",
     dailyDone: "O Sudoku de hoje está resolvido. Novo desafio à meia-noite.",
     next: "Próximo",
@@ -349,7 +349,7 @@ const own: Record<Locale, Own> = {
         "Cuidado, mais um erro e a gente se molha!",
       ],
       happy: ["Linha completa!", "Que ritmo!", "Caixa pronta!"],
-      win: ["Resolvido! Gênio da lagoa!", "Cada número no lugar. Uau!"],
+      win: ["Resolvido! Gênio dos passatempos!", "Cada número no lugar. Uau!"],
       lost: [
         "Três erros… vamos de novo.",
         "Os números venceram desta vez. Revanche?",
@@ -360,7 +360,7 @@ const own: Record<Locale, Own> = {
     won: "Çözüldü!",
     lost: "Can kalmadı",
     lostBody:
-      "Üç hata, bu sefer göl kazandı. Derin bir nefes al ve tekrar dene.",
+      "Üç hata, bu sefer sayfa kazandı. Derin bir nefes al ve tekrar dene.",
     help: "Bir kare seç, sonra bir sayı. Seçenekleri yazmak için Notlar'ı aç. Ok tuşları ve 1–9 da çalışır.",
     dailyDone: "Bugünün Sudoku'su çözüldü. Yeni bulmaca gece yarısı.",
     next: "Sonraki",
@@ -424,7 +424,7 @@ const own: Record<Locale, Own> = {
         "Dikkat, bir hata daha ve ıslanırız!",
       ],
       happy: ["Satır tamam!", "Harika gidiyorsun!", "O kutu bitti!"],
-      win: ["Çözdün! Gölün dâhisi!", "Her sayı yerinde. Vay!"],
+      win: ["Çözdün! Bulmaca dâhisi!", "Her sayı yerinde. Vay!"],
       lost: [
         "Üç hata… bir daha deneyelim.",
         "Bu sefer sayılar kazandı. Rövanş?",
@@ -434,7 +434,7 @@ const own: Record<Locale, Own> = {
   fr: {
     won: "Résolu !",
     lost: "Plus de vies",
-    lostBody: "Trois erreurs, le lac gagne cette fois. Respirez et réessayez.",
+    lostBody: "Trois erreurs, cette page gagne cette fois. Respirez et réessayez.",
     help: "Choisissez une case, puis un chiffre. Activez Notes pour noter des options. Les flèches et 1–9 marchent aussi.",
     dailyDone: "Le Sudoku du jour est résolu. Nouvelle grille à minuit.",
     next: "Grille suivante",
@@ -502,7 +502,7 @@ const own: Record<Locale, Own> = {
       ],
       happy: ["Ligne complète !", "Quel rythme !", "Région terminée !"],
       win: [
-        "Résolu ! Génie de la mare !",
+        "Résolu ! Génie des grilles !",
         "Chaque chiffre à sa place. Waouh !",
       ],
       lost: [
@@ -515,7 +515,7 @@ const own: Record<Locale, Own> = {
     won: "Gelöst!",
     lost: "Keine Leben mehr",
     lostBody:
-      "Drei Fehler, diesmal gewinnt der See. Durchatmen und nochmal versuchen.",
+      "Drei Fehler, diesmal gewinnt die Seite. Durchatmen und nochmal versuchen.",
     help: "Wähle ein Feld, dann eine Zahl. Mit Notizen kannst du Kandidaten eintragen. Pfeiltasten und 1–9 gehen auch.",
     dailyDone: "Das heutige Sudoku ist gelöst. Neues Rätsel um Mitternacht.",
     next: "Nächstes Rätsel",
@@ -583,7 +583,7 @@ const own: Record<Locale, Own> = {
         "Du bist super im Flow!",
         "Block erledigt!",
       ],
-      win: ["Gelöst! Teich-Genie!", "Jede Zahl an ihrem Platz. Wow!"],
+      win: ["Gelöst! Rätsel-Genie!", "Jede Zahl an ihrem Platz. Wow!"],
       lost: [
         "Drei Fehler… nochmal.",
         "Diesmal haben die Zahlen gewonnen. Revanche?",
@@ -594,7 +594,7 @@ const own: Record<Locale, Own> = {
     won: "Risolto!",
     lost: "Vite finite",
     lostBody:
-      "Tre errori e questa volta vince il lago. Fai un bel respiro e riprova.",
+      "Tre errori e questa volta vince la pagina. Fai un bel respiro e riprova.",
     help: "Scegli una casella, poi un numero. Attiva Note per segnare i possibili candidati. Funzionano anche le frecce e i tasti 1–9.",
     dailyDone: "Il Sudoku di oggi è risolto. Nuovo schema a mezzanotte.",
     next: "Prossimo schema",
@@ -661,7 +661,7 @@ const own: Record<Locale, Own> = {
         "Occhio, un altro scivolone e siamo fradici!",
       ],
       happy: ["Riga completata!", "Che bravo che sei!", "Quel riquadro è fatto!"],
-      win: ["Risolto! Genio dello stagno!", "Ogni numero al suo posto. Wow!"],
+      win: ["Risolto! Genio degli enigmi!", "Ogni numero al suo posto. Wow!"],
       lost: [
         "Tre scivoloni… riproviamo.",
         "Stavolta i numeri ci hanno battuto. Rivincita?",
@@ -672,7 +672,7 @@ const own: Record<Locale, Own> = {
     won: "Rozwiązane!",
     lost: "Koniec żyć",
     lostBody:
-      "Trzy błędy i jezioro wygrywa tę rundę. Weź oddech i spróbuj jeszcze raz.",
+      "Trzy błędy i tę rundę wygrywa strona. Weź oddech i spróbuj jeszcze raz.",
     help: "Wybierz pole, potem cyfrę. Włącz Notatki, żeby zapisywać możliwości. Działają też strzałki i klawisze 1–9.",
     dailyDone: "Dzisiejsze Sudoku rozwiązane. Nowa łamigłówka o północy.",
     next: "Następna łamigłówka",
@@ -739,7 +739,7 @@ const own: Record<Locale, Own> = {
         "Uważaj, jeszcze jedna wpadka i jesteśmy mokrzy!",
       ],
       happy: ["Wiersz gotowy!", "Ale ci idzie!", "Ten blok gotowy!"],
-      win: ["Rozwiązane! Geniusz ze stawu!", "Każda cyfra na swoim miejscu. Wow!"],
+      win: ["Rozwiązane! Geniusz łamigłówek!", "Każda cyfra na swoim miejscu. Wow!"],
       lost: [
         "Trzy wpadki… spróbujmy jeszcze raz.",
         "Tym razem cyfry nas pokonały. Rewanż?",
@@ -750,7 +750,7 @@ const own: Record<Locale, Own> = {
     won: "Opgelost!",
     lost: "Geen levens meer",
     lostBody:
-      "Drie fouten en het meer wint deze keer. Haal adem en probeer opnieuw.",
+      "Drie fouten en deze bladzijde wint. Haal adem en probeer opnieuw.",
     help: "Kies een vakje en dan een cijfer. Zet Notities aan om opties in potlood te noteren. Pijltjestoetsen en 1–9 werken ook.",
     dailyDone: "De Sudoku van vandaag is opgelost. Nieuwe puzzel om middernacht.",
     next: "Volgende puzzel",
@@ -817,7 +817,7 @@ const own: Record<Locale, Own> = {
         "Pas op, nog één foutje en we zijn doorweekt!",
       ],
       happy: ["Rij compleet!", "Kijk jou eens gaan!", "Dat blok is klaar!"],
-      win: ["Opgelost! Vijvergenie!", "Elk cijfer op zijn plek. Wauw!"],
+      win: ["Opgelost! Puzzelgenie!", "Elk cijfer op zijn plek. Wauw!"],
       lost: [
         "Drie foutjes… nog een keer.",
         "De cijfers waren ons te slim. Revanche?",
@@ -828,7 +828,7 @@ const own: Record<Locale, Own> = {
     won: "Löst!",
     lost: "Slut på liv",
     lostBody:
-      "Tre misstag och sjön tar den här rundan. Ta ett djupt andetag och försök igen.",
+      "Tre misstag och sidan tar den här rundan. Ta ett djupt andetag och försök igen.",
     help: "Välj en ruta och sedan en siffra. Slå på Anteckningar för att skriva in alternativ med penna. Piltangenter och 1–9 fungerar också.",
     dailyDone: "Dagens sudoku är löst. Nytt pussel vid midnatt.",
     next: "Nästa pussel",
@@ -895,7 +895,7 @@ const own: Record<Locale, Own> = {
         "Försiktigt, ett misstag till och vi blir dyngsura!",
       ],
       happy: ["Raden är klar!", "Vad duktig du är!", "Blocket är klart!"],
-      win: ["Löst! Dammens geni!", "Alla siffror på rätt plats. Wow!"],
+      win: ["Löst! Pusselgeni!", "Alla siffror på rätt plats. Wow!"],
       lost: [
         "Tre misstag… vi försöker igen.",
         "Siffrorna vann den här gången. Revansch?",
@@ -906,7 +906,7 @@ const own: Record<Locale, Own> = {
     won: "クリア！",
     lost: "ライフがなくなりました",
     lostBody:
-      "3回間違えて、今回は湖の勝ちです。深呼吸して、もう一度挑戦しましょう。",
+      "3回間違えて、今回はこのページの勝ちです。深呼吸して、もう一度挑戦しましょう。",
     help: "マスを選んで、数字を入力します。「メモ」をオンにすると候補を書き込めます。矢印キーと1～9のキーも使えます。",
     dailyDone: "今日のナンプレは完成です。新しいパズルは0時に更新されます。",
     next: "次のパズル",
@@ -973,7 +973,7 @@ const own: Record<Locale, Own> = {
         "気をつけて、もう1回間違えたらびしょ濡れだよ！",
       ],
       happy: ["1行完成！", "いい調子！", "そのブロック完成！"],
-      win: ["クリア！池の天才だね！", "全部の数字がぴったり。すごい！"],
+      win: ["クリア！パズルの天才だね！", "全部の数字がぴったり。すごい！"],
       lost: [
         "3回ミス…もう一度やってみよう。",
         "今回は数字に負けちゃった。再戦する？",
@@ -984,7 +984,7 @@ const own: Record<Locale, Own> = {
     won: "완성!",
     lost: "목숨이 다 떨어졌어요",
     lostBody:
-      "세 번 틀려서 이번엔 호수가 이겼어요. 숨 한번 고르고 다시 도전해 보세요.",
+      "세 번 틀려서 이번엔 이 페이지가 이겼어요. 숨 한번 고르고 다시 도전해 보세요.",
     help: "칸을 고르고 숫자를 넣으세요. 메모를 켜면 후보 숫자를 적을 수 있어요. 방향키와 1–9 키도 쓸 수 있어요.",
     dailyDone: "오늘의 스도쿠를 풀었어요. 새 퍼즐은 자정에 나와요.",
     next: "다음 퍼즐",
@@ -1051,7 +1051,7 @@ const own: Record<Locale, Own> = {
         "조심해, 한 번만 더 틀리면 흠뻑 젖는다!",
       ],
       happy: ["한 줄 완성!", "잘하고 있어!", "그 박스 완성!"],
-      win: ["풀었다! 연못의 천재야!", "모든 숫자가 제자리에. 대단해!"],
+      win: ["풀었다! 퍼즐 천재야!", "모든 숫자가 제자리에. 대단해!"],
       lost: [
         "세 번 실수… 다시 해 보자.",
         "이번엔 숫자한테 졌네. 다시 한 판?",

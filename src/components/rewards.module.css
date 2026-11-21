@@ -1062,3 +1062,38 @@
 .bigArt .rwBall {
   display: block;
 }
+
+/* Memory Match's looks: two cards fanned, the dot is the look's accent */
+.rwMemory {
+  position: relative;
+  display: block;
+}
+.rwMemory i {
+  position: absolute;
+  top: 6%;
+  width: 52%;
+  height: 86%;
+  box-sizing: border-box;
+  border: 1.5px solid;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+.rwMemory i:first-child {
+  left: 6%;
+  transform: rotate(-9deg);
+}
+.rwMemory i:last-child {
+  right: 6%;
+  transform: rotate(8deg);
+}
+.rwMemory i:last-child::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--dot);
+}

@@ -76,7 +76,7 @@ const article: Article = {
             focus: ["5,1"],
             found: [["2,4", "5,1"]],
           },
-          alt: "A 12 by 12 word search. There is only one Y in the whole grid, ringed in lime, and the word LILY is highlighted running diagonally up and to the right from it.",
+          alt: "A 12 by 12 word search. There is only one Y in the whole grid, ringed in gold, and the word LILY is highlighted running diagonally up and to the right from it.",
           caption:
             "Looking for LILY? There's only one Y in this grid, so LILY has to end there. It runs diagonally, backwards.",
         },

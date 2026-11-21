@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description: "Astuces de jeu de mémoire pour enfants et adultes : retenir où sont les cartes, quelle carte retourner d'abord et les techniques qui gagnent.",
   published: "2026-11-06",
   updated: "2026-11-06",
-  answer: "Pour gagner au jeu de mémoire, **retournez d'abord une carte nouvelle** à chaque tour, pour toujours apprendre quelque chose, et seulement ensuite une carte déjà vue. **Parcourez le plateau dans l'ordre** (rangée par rangée), **dites-vous chaque image avec sa place** (« hibou, en haut à gauche ») et **suivez chaque tour de votre adversaire** : ses cartes sont des informations gratuites pour vous.",
+  answer: "Pour gagner au jeu de mémoire, **retournez d'abord une carte nouvelle** à chaque tour, pour toujours apprendre quelque chose, et seulement ensuite une carte déjà vue. **Parcourez le plateau dans l'ordre** (rangée par rangée), **dites-vous chaque image avec sa place** (« palmier, en haut à gauche ») et **suivez chaque tour de votre adversaire** : ses cartes sont des informations gratuites pour vous.",
   sections: [
     {
       heading: "1. D'abord une carte nouvelle, puis une connue",
@@ -18,8 +18,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "?", "?", "?"], ["3", "?", "?", "?"], ["?", "?", "3", "?"]], ring: ["2,2"], warn: [] },
-          alt: "Un plateau de jeu de mémoire de 12 cartes. Une carte carpe koï, au milieu à gauche, a été vue plus tôt, et la carte nouvelle qu'on vient de retourner dans la rangée du bas est aussi une koï, entourée en vert.",
-          caption: "La nouvelle carte est une koï, et vous vous souvenez de l'autre koï d'un tour précédent : allez chercher la paire.",
+          alt: "Un plateau de jeu de mémoire de 12 cartes. Une carte figue, au milieu à gauche, a été vue plus tôt, et la carte nouvelle qu'on vient de retourner dans la rangée du bas est aussi une figue, entourée en doré.",
+          caption: "La nouvelle carte est une figue, et vous vous souvenez de l'autre figue d'un tour précédent : allez chercher la paire.",
         },
         { type: "p", text: "Pourquoi pas l'inverse ? Si vous retournez d'abord une carte connue puis devinez, vous n'apprenez presque rien quand vous ratez." },
       ],
@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "3. Nommez ce que vous voyez",
-      blocks: [{ type: "p", text: "Le dire, même en silence, fait travailler une deuxième forme de mémoire. Donnez à chaque carte **une image et une place** : « canard, coin », « hibou, deuxième rangée ». Les associations drôles restent le mieux : « la coccinelle est assise sur la tête du hibou »." }],
+      blocks: [{ type: "p", text: "Le dire, même en silence, fait travailler une deuxième forme de mémoire. Donnez à chaque carte **une image et une place** : « théière, coin », « palmier, deuxième rangée ». Les associations drôles restent le mieux : « la lanterne pend au palmier »." }],
     },
     {
       heading: "4. Profitez des tours de l'adversaire",

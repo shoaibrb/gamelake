@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
             focus: ["10,2"],
             found: [["10,2", "10,6"]],
           },
-          alt: "Siatka 12 na 12 liter. Jedyne Ż w całej siatce, w drugim rzędzie od dołu, jest zakreślone na limonkowo, a słowo ŻAGLE biegnie od niego poziomo w prawo.",
+          alt: "Siatka 12 na 12 liter. Jedyne Ż w całej siatce, w drugim rzędzie od dołu, jest zakreślone na złoto, a słowo ŻAGLE biegnie od niego poziomo w prawo.",
           caption:
             "Szukasz słowa ŻAGLE? W tej siatce jest tylko jedno Ż, więc ŻAGLE musi zaczynać się właśnie tam. Biegnie poziomo, w prawo.",
         },

@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Os níveis do GameLake têm o tamanho certo para a tela do celular: o **Fácil** é 9×9 com 10 baiacus (a versão do lago para as minas), o **Médio** é 14×10 com 21, e o **Difícil** é 18×12 com 36. Também existe o lago Diário, que é o mesmo tabuleiro para todos os jogadores.",
+          text: "Os níveis do GameLake têm o tamanho certo para a tela do celular: o **Fácil** é 9×9 com 10 minas, o **Médio** é 14×10 com 21, e o **Difícil** é 18×12 com 36. Também existe o campo Diário, que é o mesmo tabuleiro para todos os jogadores.",
         },
       ],
     },

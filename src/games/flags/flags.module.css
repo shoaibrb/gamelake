@@ -1,5 +1,5 @@
-/* Flag Quiz: the flag on a white card like a postcard, four big answer buttons; the Daily shows the country's
-   outline in lime on a dark sea, with a list of guesses (distance, arrow, closeness bar). */
+/* Flag Quiz "Passport Desk" (Shoaib approved the puzzle canvas, 21 Nov 2026): an open passport page on a navy desk,
+   the flag on a postage stamp, luggage-tag answers; the Daily shows the country's outline in passport ink on the page. */
 .wrap {
   position: relative;
   z-index: 1;
@@ -38,7 +38,7 @@
 }
 .flagBox[data-res="ok"] {
   box-shadow:
-    0 0 0 5px #c8f53b,
+    0 0 0 5px #3f8a5a,
     0 12px 26px rgba(2, 18, 26, 0.5);
 }
 .flagBox[data-res="no"] {
@@ -89,7 +89,7 @@
   text-decoration: line-through;
 }
 .opt[data-st="ok"] {
-  background: #c8f53b;
+  background: #3f8a5a;
   color: #10240a;
 }
 .opt[data-st="no"] {
@@ -101,7 +101,7 @@
   font: 800 20px/1.2 var(--font-display);
 }
 .reveal[data-st="ok"] {
-  color: #c8f53b;
+  color: #3f8a5a;
 }
 .reveal[data-st="no"] {
   color: #ff8f80;
@@ -125,12 +125,12 @@
   border-radius: 14px;
   background: var(--surface-raised);
   color: var(--ink);
-  box-shadow: inset 0 0 0 2px rgba(200, 245, 59, 0.35);
+  box-shadow: inset 0 0 0 2px rgba(63, 138, 90, 0.35);
   font: 700 17px/1 var(--font-sans);
 }
 .field input:focus {
   outline: none;
-  box-shadow: inset 0 0 0 2px #c8f53b;
+  box-shadow: inset 0 0 0 2px #3f8a5a;
 }
 .go {
   height: 50px;
@@ -164,7 +164,7 @@
   border: 0;
   border-radius: 12px;
   background: var(--surface-raised);
-  box-shadow: inset 0 0 0 1.5px rgba(200, 245, 59, 0.25);
+  box-shadow: inset 0 0 0 1.5px rgba(63, 138, 90, 0.25);
   color: var(--ink);
   font: 700 15px/1.2 var(--font-sans);
   text-align: center;
@@ -174,8 +174,8 @@
 }
 .sugg [aria-selected="true"] button,
 .sugg button:hover {
-  background: rgba(200, 245, 59, 0.16);
-  box-shadow: inset 0 0 0 2px #c8f53b;
+  background: rgba(63, 138, 90, 0.16);
+  box-shadow: inset 0 0 0 2px #3f8a5a;
 }
 /* no text selection (stops Android's tap-to-search popping up on game text) */
 .wrap {
@@ -203,7 +203,7 @@
   padding: 12px 12px 10px;
   gap: 8px;
   align-content: end;
-  background: #0b1d24;
+  background: #f2ead5;
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -276,7 +276,7 @@
   box-shadow: none;
 }
 .pips i[data-st="hit"] {
-  background: #c8f53b;
+  background: #3f8a5a;
   box-shadow: none;
 }
 .done {
@@ -311,8 +311,8 @@
   height: 88%;
 }
 .shape path {
-  fill: #c8f53b;
-  stroke: #e8ffb0;
+  fill: #3f8a5a;
+  stroke: #d9ecd9;
   stroke-width: 0.4;
   stroke-linejoin: round;
 }
@@ -320,8 +320,8 @@
   width: 40%;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 4px solid rgba(200, 245, 59, 0.3);
-  border-top-color: #c8f53b;
+  border: 4px solid rgba(63, 138, 90, 0.3);
+  border-top-color: #3f8a5a;
   animation: spin 0.9s linear infinite;
 }
 @keyframes spin {
@@ -348,7 +348,7 @@
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(4, 30, 40, 0.85);
-  color: #e8ffb0;
+  color: #d9ecd9;
   font: 800 13px/1.2 var(--font-sans);
 }
 .guesses {
@@ -375,7 +375,7 @@
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.06);
 }
 .grow[data-hit] {
-  background: #c8f53b;
+  background: #3f8a5a;
   color: #10240a;
 }
 .gname {
@@ -433,10 +433,137 @@
   touch-action: manipulation;
 }
 .kind[aria-pressed="true"] {
-  background: #c8f53b;
+  background: #3f8a5a;
   color: #0a1f2b;
 }
 .ask[data-cap] {
   color: var(--ink);
   font-size: 18px;
+}
+
+/* ---------- Passport Desk ---------- */
+.card {
+  --pp-ink: #1d2f5a;
+  box-sizing: border-box;
+  width: min(100%, calc(var(--fw) + 64px));
+  padding: 18px 16px 20px;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(0deg, rgba(29, 47, 90, 0.05) 0 1px, transparent 1px 22px),
+    radial-gradient(circle at 80% 10%, rgba(185, 68, 58, 0.06), transparent 40%),
+    #f2ead5;
+  color: var(--pp-ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(29, 47, 90, 0.12);
+}
+.ask,
+.ask[data-cap] {
+  color: var(--pp-ink);
+  font-family: "Courier Prime", ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}
+.flagBox {
+  padding: 12px;
+  border-radius: 2px;
+  background: #fffdf6;
+  border: 2px dashed #d9cfb5;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+.flagBox[data-res="ok"] {
+  box-shadow: 0 0 0 4px #3f8a5a, 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+.flagBox[data-res="no"] {
+  box-shadow: 0 0 0 4px #b8443a, 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+.opt {
+  position: relative;
+  padding: 8px 12px 8px 30px;
+  border-radius: 8px 16px 16px 8px;
+  background: #fbf6e8;
+  color: var(--pp-ink);
+  box-shadow: 0 3px 0 rgba(29, 47, 90, 0.25), inset 0 0 0 1px rgba(29, 47, 90, 0.12);
+  text-align: left;
+}
+.opt::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: rgba(29, 47, 90, 0.45);
+}
+.opt[data-st="ok"] {
+  background: #3f8a5a;
+  color: #fff;
+}
+.opt[data-st="no"] {
+  background: #b8443a;
+  color: #fff;
+}
+.reveal[data-st="ok"] {
+  color: #2f7048;
+}
+.reveal[data-st="no"] {
+  color: #b8443a;
+}
+.field input,
+.sugg button {
+  background: #fbf6e8;
+  color: var(--pp-ink);
+}
+.sugg [aria-selected="true"] button,
+.sugg button:hover {
+  background: #e9e0c6;
+}
+.go {
+  background: var(--pp-ink);
+  color: #f5efe0;
+}
+.shape {
+  border-radius: 6px;
+  background: #fbf6e8;
+  box-shadow: inset 0 0 0 2px rgba(29, 47, 90, 0.18), 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+.shape path {
+  fill: #1d2f5a;
+  stroke: #2c4479;
+}
+.chips span {
+  background: #d9b45b;
+  color: #152447;
+}
+.grow {
+  background: #fbf6e8;
+  color: var(--pp-ink);
+  box-shadow: inset 0 0 0 1px rgba(29, 47, 90, 0.14);
+}
+.grow[data-empty] {
+  background: rgba(29, 47, 90, 0.04);
+  box-shadow: inset 0 0 0 1.5px rgba(29, 47, 90, 0.12);
+}
+.grow[data-hit] {
+  background: #3f8a5a;
+  color: #fff;
+}
+.gpct {
+  background: linear-gradient(90deg, rgba(217, 180, 91, 0.55) var(--p), transparent var(--p));
+}
+.card[data-compact] {
+  border-radius: 0;
+  box-shadow: none;
+}
+.card[data-compact] .done {
+  background: rgba(29, 47, 90, 0.1);
+  color: var(--pp-ink);
+}
+.pips i {
+  background: rgba(29, 47, 90, 0.06);
+  box-shadow: inset 0 0 0 2px rgba(29, 47, 90, 0.2);
+}
+.toast {
+  background: #fbf6e8;
+  color: #1d2f5a;
 }

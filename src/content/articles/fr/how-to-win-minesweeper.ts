@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur GameLake, vous n'avez jamais à deviner. Chaque grille est générée pour pouvoir être résolue par la logique dès le premier coup : si vous êtes bloqué, il y a toujours une déduction à trouver. Touchez **Apprends-moi** et Hops la tortue éclaire les chiffres à lire et les cases qu'ils décident, en expliquant pourquoi avec des mots simples. Vous avez aussi une bouée qui vous sauve une fois par partie.",
+          text: "Sur GameLake, vous n'avez jamais à deviner. Chaque grille est générée pour pouvoir être résolue par la logique dès le premier coup : si vous êtes bloqué, il y a toujours une déduction à trouver. Touchez **Apprends-moi** et Hops la tortue éclaire les chiffres à lire et les cases qu'ils décident, en expliquant pourquoi avec des mots simples. Vous avez aussi un trèfle porte-bonheur qui vous sauve une fois par partie.",
         },
       ],
     },

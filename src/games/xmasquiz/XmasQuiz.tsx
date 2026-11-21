@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/games";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -243,7 +244,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
           sfx.win();
           haptic(15);
           const b = stage.current?.getBoundingClientRect();
-          particles.current?.ripple((b?.width ?? 300) / 2, (b?.height ?? 300) / 3, 90, "#c8f53b");
+          particles.current?.ripple((b?.width ?? 300) / 2, (b?.height ?? 300) / 3, 90, "#f2c14e");
         } else {
           sfx.pop(2);
           haptic([10, 30, 10]);
@@ -682,6 +683,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
   return (
     <GameShell
       locale={locale}
+      room={{ id: ny ? "xmasquizNy" : "xmasquiz", title: ny ? t.kicker.newyear : gameName("xmasquiz", locale), board: true, modesLabel: t.playersTitle, icon: ny ? "/covers/xmasquiz-newyear.webp" : undefined }}
       scene={ny ? "newyear" : "xmasquiz"}
       sceneGame={ny ? "newyear" : undefined}
       modes={modes}
@@ -705,7 +707,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
       lesson={lesson}
       teach={teachControl}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="xmasquiz" intro={t.onlineIntro} preset={ny ? { pack: "newyear" } : undefined} /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} colors={["#e94b4b", "#c8f53b", "#ffd36b", "#2EC4B6", "#9b8cff", "#ff9f43", "#5ec8ff", "#ff7aa2"]} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={["#e94b4b", "#3fb36b", "#ffd36b", "#2EC4B6", "#9b8cff", "#ff9f43", "#5ec8ff", "#ff7aa2"]} /> : undefined}
     >
       <div className={`${s.wrap} ${ny ? s.ny : ""}`}>{body}</div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}

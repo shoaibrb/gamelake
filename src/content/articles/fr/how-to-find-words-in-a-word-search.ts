@@ -81,7 +81,7 @@ const article: TranslatedArticle = {
             focus: ["4,8"],
             found: [["5,9", "1,5"]],
           },
-          alt: "Une grille de mots mêlés de 12 sur 12. Il n'y a qu'un seul Y dans toute la grille, entouré en vert clair, et le mot CYGNE est surligné : il part en diagonale vers le haut à gauche en passant par lui.",
+          alt: "Une grille de mots mêlés de 12 sur 12. Il n'y a qu'un seul Y dans toute la grille, entouré en doré, et le mot CYGNE est surligné : il part en diagonale vers le haut à gauche en passant par lui.",
           caption:
             "Vous cherchez CYGNE ? Il n'y a qu'un seul Y dans cette grille : CYGNE passe forcément par là. Il part en diagonale, à l'envers.",
         },

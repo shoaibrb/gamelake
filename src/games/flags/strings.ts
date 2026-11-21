@@ -31,6 +31,8 @@ export type FlagStrings = {
   done: string;
   /** Capitals mode */
   kinds: { flags: string; capitals: string; capitalsEu: string };
+  /** The start card's label over Flags / Capitals / Europe capitals. */
+  kindLabel: string;
   askCapital: (country: string) => string;
   placeholderCap: string;
   teachCap: (letter: string) => string;
@@ -83,6 +85,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "Try again",
     done: "Done",
     kinds: { flags: "Flags", capitals: "Capitals", capitalsEu: "Europe capitals" },
+    kindLabel: "Quiz",
     askCapital: (c) => `What is the capital of ${c}?`,
     placeholderCap: "Type a capital…",
     teachCap: (l) => `The capital starts with ${l}.`,
@@ -138,6 +141,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "Reintentar",
     done: "Listo",
     kinds: { flags: "Banderas", capitals: "Capitales", capitalsEu: "Capitales de Europa" },
+    kindLabel: "Preguntas",
     askCapital: (c) => `¿Cuál es la capital de ${c}?`,
     placeholderCap: "Escribe una capital…",
     teachCap: (l) => `La capital empieza por ${l}.`,
@@ -193,6 +197,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "Tentar de novo",
     done: "Pronto",
     kinds: { flags: "Bandeiras", capitals: "Capitais", capitalsEu: "Capitais da Europa" },
+    kindLabel: "Perguntas",
     askCapital: (c) => `${c}: qual é a capital?`,
     placeholderCap: "Digite uma capital…",
     teachCap: (l) => `A capital começa com ${l}.`,
@@ -248,6 +253,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "Tekrar dene",
     done: "Tamam",
     kinds: { flags: "Bayraklar", capitals: "Başkentler", capitalsEu: "Avrupa başkentleri" },
+    kindLabel: "Sorular",
     askCapital: (c) => `${c}: başkenti neresi?`,
     placeholderCap: "Bir başkent yaz…",
     teachCap: (l) => `Başkent ${l} harfiyle başlıyor.`,
@@ -303,6 +309,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "Réessayer",
     done: "OK",
     kinds: { flags: "Drapeaux", capitals: "Capitales", capitalsEu: "Capitales d'Europe" },
+    kindLabel: "Questions",
     askCapital: (c) => `Quelle est la capitale de ce pays : ${c} ?`,
     placeholderCap: "Tapez une capitale…",
     teachCap: (l) => `La capitale commence par ${l}.`,
@@ -358,6 +365,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "Nochmal",
     done: "Fertig",
     kinds: { flags: "Flaggen", capitals: "Hauptstädte", capitalsEu: "Hauptstädte Europas" },
+    kindLabel: "Fragen",
     askCapital: (c) => `Wie heißt die Hauptstadt von ${c}?`,
     placeholderCap: "Tippe eine Hauptstadt…",
     teachCap: (l) => `Die Hauptstadt beginnt mit ${l}.`,
@@ -413,6 +421,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "Riprova",
     done: "Fatto",
     kinds: { flags: "Bandiere", capitals: "Capitali", capitalsEu: "Capitali europee" },
+    kindLabel: "Domande",
     askCapital: (c) => `Qual è la capitale di questo paese: ${c}?`,
     placeholderCap: "Scrivi una capitale…",
     teachCap: (l) => `La capitale inizia con ${l}.`,
@@ -468,6 +477,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "Spróbuj ponownie",
     done: "Gotowe",
     kinds: { flags: "Flagi", capitals: "Stolice", capitalsEu: "Stolice Europy" },
+    kindLabel: "Pytania",
     askCapital: (c) => `${c}: jaka jest stolica?`,
     placeholderCap: "Wpisz stolicę…",
     teachCap: (l) => `Stolica zaczyna się na ${l}.`,
@@ -523,6 +533,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "Probeer opnieuw",
     done: "Klaar",
     kinds: { flags: "Vlaggen", capitals: "Hoofdsteden", capitalsEu: "Hoofdsteden van Europa" },
+    kindLabel: "Vragen",
     askCapital: (c) => `Wat is de hoofdstad van ${c}?`,
     placeholderCap: "Typ een hoofdstad…",
     teachCap: (l) => `De hoofdstad begint met ${l}.`,
@@ -578,6 +589,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "Försök igen",
     done: "Klart",
     kinds: { flags: "Flaggor", capitals: "Huvudstäder", capitalsEu: "Europas huvudstäder" },
+    kindLabel: "Frågor",
     askCapital: (c) => `Vilken är huvudstaden i ${c}?`,
     placeholderCap: "Skriv en huvudstad…",
     teachCap: (l) => `Huvudstaden börjar på ${l}.`,
@@ -633,6 +645,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "もう一度",
     done: "完了",
     kinds: { flags: "国旗", capitals: "首都", capitalsEu: "ヨーロッパの首都" },
+    kindLabel: "出題",
     askCapital: (c) => `${c}の首都はどこ？`,
     placeholderCap: "首都名を入力…",
     teachCap: (l) => `首都の名前は「${l}」から始まります。`,
@@ -688,6 +701,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     tryAgain: "다시 하기",
     done: "완료",
     kinds: { flags: "국기", capitals: "수도", capitalsEu: "유럽 수도" },
+    kindLabel: "문제",
     askCapital: (c) => `${c}의 수도는 어디일까요?`,
     placeholderCap: "수도 입력…",
     teachCap: (l) => `수도 이름은 ${l}(으)로 시작해요.`,

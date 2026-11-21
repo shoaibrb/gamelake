@@ -32,8 +32,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "17", "?", "-"], ["0", "?", "?", "-"], ["?", "?", "17", "?"]], ring: ["0,1", "2,2"] },
-          alt: "Um tabuleiro do jogo da memória com 12 lugares. Duas cartas de coruja estão viradas para cima e marcadas em verde-limão como par, uma carta de joaninha está virada para cima, dois lugares estão vazios porque um par já foi levado e as outras cartas estão viradas para baixo.",
-          caption: "Duas corujas: par! Fique com elas e vire mais duas. A gêmea da joaninha ainda está escondida.",
+          alt: "Um tabuleiro do jogo da memória com 12 lugares. Duas cartas de palmeira estão viradas para cima e marcadas em dourado como par, uma carta de lanterna está virada para cima, dois lugares estão vazios porque um par já foi levado e as outras cartas estão viradas para baixo.",
+          caption: "Duas palmeiras: par! Fique com elas e vire mais duas. A gêmea da lanterna ainda está escondida.",
         },
       ],
     },

@@ -432,6 +432,18 @@
   font: 700 17px var(--font-sans);
   cursor: pointer;
 }
+/* words never break mid-word on a narrow card ("Medium" read as "Mediu m" on phones) */
+.tile {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+  line-height: 1.15;
+}
+@media (max-width: 480px) {
+  .tiles:has(> :nth-child(3)) .tile {
+    font-size: 15px;
+  }
+}
 /* four or more choices (Shut the Box: Solo, Easy, Medium, Hard) still fit a phone */
 .tiles:has(> :nth-child(4)) {
   gap: 6px;
@@ -442,6 +454,23 @@
 .tile[aria-checked="true"] {
   border-color: var(--brass);
   background: color-mix(in srgb, var(--brass) 16%, transparent);
+}
+/* a reward look not earned yet: greyed, with what it takes under its name */
+.tile[data-locked] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  opacity: 0.55;
+  cursor: default;
+}
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 12px var(--font-sans);
+  color: var(--muted, currentColor);
 }
 .sides {
   display: grid;
@@ -575,4 +604,10 @@
 .look [data-ol="title"] {
   font-family: var(--serif);
   font-weight: 400;
+}
+@media (max-width: 480px) {
+  .tiles:has(> :nth-child(4)) .tile {
+    font-size: 13.5px;
+    padding: 0 2px;
+  }
 }

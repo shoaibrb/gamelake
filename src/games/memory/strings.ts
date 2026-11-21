@@ -1,5 +1,5 @@
 import type { Locale } from "@/lib/i18n";
-import type { Theme } from "./engine";
+import type { MemLook } from "./art";
 
 export type MemStrings = {
   help: string;
@@ -10,11 +10,12 @@ export type MemStrings = {
   setupVs: (level: string) => string;
   setupFriends: string;
   size: string;
-  theme: string;
+  /** The start card's label over the looks. */
+  look: string;
   playersLabel: string;
   pairsN: (n: number) => string;
   start: string;
-  themes: Record<Theme, string>;
+  looks: Record<MemLook, string>;
   turns: string;
   pairs: string;
   time: string;
@@ -26,8 +27,8 @@ export type MemStrings = {
   cardDown: (n: number) => string;
   cardUp: (n: number, pic: string) => string;
   cardTaken: (n: number, pic: string, who: string) => string;
-  /** Picture names, lower case where the language allows (Art.tsx order). */
-  pics: string[];
+  /** Picture names per look, lower case where the language allows (art.ts order). */
+  pics: Record<MemLook, string[]>;
   hop: {
     soloStart: string;
     vsYouFirst: string;
@@ -93,11 +94,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Take turns with Hops (${lv}). Find a pair and you go again; most pairs wins.`,
     setupFriends: "2 to 4 players take turns on this device. Most pairs wins.",
     size: "Board",
-    theme: "Pictures",
+    look: "Look",
     playersLabel: "Players",
     pairsN: (n) => `${n} pairs`,
     start: "Start",
-    themes: { critters: "Pond critters", garden: "Lakeside", mixed: "Mix" },
+    looks: { zellige: "Zellige Tiles", cosmic: "Cosmic Postcards", island: "Island Explorer" },
     turns: "Turns",
     pairs: "Pairs",
     time: "Time",
@@ -109,12 +110,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `Card ${n}, face down`,
     cardUp: (n, pic) => `Card ${n}: ${pic}`,
     cardTaken: (n, pic, who) => `Card ${n}: ${pic}, taken by ${who}`,
-    pics: [
-      "ladybug", "duck", "duckling", "koi", "turtle", "heron", "snail", "dragonfly", "crab", "otter", "raccoon", "kingfisher",
-      "swan", "salamander", "butterfly", "bat", "bee", "owl", "lily pad", "lotus", "cattails", "mushroom", "acorn",
-      "maple leaf", "dandelion", "seashell", "rowboat", "paper boat", "fishing float", "lantern", "moon", "sun",
-      "rain cloud", "campfire", "anchor", "rainbow",
-    ],
+    pics: {
+      zellige: ["lantern", "teapot", "tea glass", "fig", "pomegranate", "orange", "olives", "mint", "drum", "oud", "rug", "slippers", "vase", "honey jar", "spice bowls", "brass tray", "camel", "palm tree"],
+      cosmic: ["rocket", "ringed planet", "red planet", "moon", "sun", "comet", "star", "galaxy", "alien", "flying saucer", "space helmet", "satellite", "telescope", "robot", "asteroid", "Earth", "constellation", "moon lander"],
+      island: ["parrot", "shell", "pineapple", "compass", "sailboat", "starfish", "palm island", "crab", "coconut", "treasure chest", "map", "fish", "whale", "lighthouse", "anchor", "beach ball", "watermelon", "octopus"],
+    },
     hop: {
       soloStart: "Turn any two cards. Remember what you see!",
       vsYouFirst: "You go first. Find a pair and you go again!",
@@ -175,11 +175,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Juega por turnos contra Hops (${lv}). Si encuentras una pareja, repites; gana quien tenga más parejas.`,
     setupFriends: "De 2 a 4 jugadores por turnos en este dispositivo. Gana quien tenga más parejas.",
     size: "Tablero",
-    theme: "Dibujos",
+    look: "Estilo",
     playersLabel: "Jugadores",
     pairsN: (n) => `${n} parejas`,
     start: "Empezar",
-    themes: { critters: "Animales del estanque", garden: "A la orilla", mixed: "Mezcla" },
+    looks: { zellige: "Azulejos zellige", cosmic: "Postales cósmicas", island: "Explorador de islas" },
     turns: "Turnos",
     pairs: "Parejas",
     time: "Tiempo",
@@ -191,12 +191,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `Carta ${n}, boca abajo`,
     cardUp: (n, pic) => `Carta ${n}: ${pic}`,
     cardTaken: (n, pic, who) => `Carta ${n}: ${pic}, de ${who}`,
-    pics: [
-      "mariquita", "pato", "patito", "carpa koi", "tortuga", "garza", "caracol", "libélula", "cangrejo", "nutria", "mapache",
-      "martín pescador", "cisne", "salamandra", "mariposa", "murciélago", "abeja", "búho", "nenúfar", "flor de loto",
-      "espadañas", "seta", "bellota", "hoja de arce", "diente de león", "concha", "barca de remos", "barco de papel",
-      "flotador de pesca", "farol", "luna", "sol", "nube de lluvia", "fogata", "ancla", "arcoíris",
-    ],
+    pics: {
+      zellige: ["farol", "tetera", "vaso de té", "higo", "granada", "naranja", "aceitunas", "menta", "tambor", "laúd", "alfombra", "babuchas", "jarrón", "tarro de miel", "cuencos de especias", "bandeja de latón", "camello", "palmera"],
+      cosmic: ["cohete", "planeta con anillos", "planeta rojo", "luna", "sol", "cometa", "estrella", "galaxia", "extraterrestre", "platillo volante", "casco espacial", "satélite", "telescopio", "robot", "asteroide", "Tierra", "constelación", "módulo lunar"],
+      island: ["loro", "concha", "piña", "brújula", "velero", "estrella de mar", "isla con palmera", "cangrejo", "coco", "cofre del tesoro", "mapa", "pez", "ballena", "faro", "ancla", "pelota de playa", "sandía", "pulpo"],
+    },
     hop: {
       soloStart: "Gira dos cartas cualesquiera. ¡Recuerda lo que ves!",
       vsYouFirst: "Empiezas tú. ¡Si encuentras una pareja, repites!",
@@ -257,11 +256,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Jogue alternando com o Hops (${lv}). Achou um par, joga de novo; quem tiver mais pares vence.`,
     setupFriends: "De 2 a 4 jogadores se revezam neste aparelho. Quem tiver mais pares vence.",
     size: "Tabuleiro",
-    theme: "Figuras",
+    look: "Visual",
     playersLabel: "Jogadores",
     pairsN: (n) => `${n} pares`,
     start: "Começar",
-    themes: { critters: "Bichos do lago", garden: "Beira do lago", mixed: "Misturado" },
+    looks: { zellige: "Azulejos zellige", cosmic: "Postais cósmicos", island: "Explorador de ilhas" },
     turns: "Jogadas",
     pairs: "Pares",
     time: "Tempo",
@@ -273,12 +272,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `Carta ${n}, virada para baixo`,
     cardUp: (n, pic) => `Carta ${n}: ${pic}`,
     cardTaken: (n, pic, who) => `Carta ${n}: ${pic}, de ${who}`,
-    pics: [
-      "joaninha", "pato", "patinho", "carpa", "tartaruga", "garça", "caracol", "libélula", "caranguejo", "lontra", "guaxinim",
-      "martim-pescador", "cisne", "salamandra", "borboleta", "morcego", "abelha", "coruja", "vitória-régia", "lótus",
-      "taboa", "cogumelo", "bolota", "folha de bordo", "dente-de-leão", "concha", "barco a remo", "barquinho de papel",
-      "boia de pesca", "lanterna", "lua", "sol", "nuvem de chuva", "fogueira", "âncora", "arco-íris",
-    ],
+    pics: {
+      zellige: ["lanterna", "bule", "copo de chá", "figo", "romã", "laranja", "azeitonas", "hortelã", "tambor", "alaúde", "tapete", "chinelos", "vaso", "pote de mel", "tigelas de especiarias", "bandeja de latão", "camelo", "palmeira"],
+      cosmic: ["foguete", "planeta com anéis", "planeta vermelho", "lua", "sol", "cometa", "estrela", "galáxia", "alienígena", "disco voador", "capacete espacial", "satélite", "telescópio", "robô", "asteroide", "Terra", "constelação", "módulo lunar"],
+      island: ["papagaio", "concha", "abacaxi", "bússola", "veleiro", "estrela-do-mar", "ilha com palmeira", "caranguejo", "coco", "baú do tesouro", "mapa", "peixe", "baleia", "farol", "âncora", "bola de praia", "melancia", "polvo"],
+    },
     hop: {
       soloStart: "Vire duas cartas quaisquer. Lembre o que viu!",
       vsYouFirst: "Você começa. Achou um par, joga de novo!",
@@ -339,11 +337,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Hops ile sırayla oyna (${lv}). Çift bulursan yeniden oynarsın; en çok çifti bulan kazanır.`,
     setupFriends: "2 ila 4 oyuncu bu cihazda sırayla oynar. En çok çifti bulan kazanır.",
     size: "Tahta",
-    theme: "Resimler",
+    look: "Görünüm",
     playersLabel: "Oyuncular",
     pairsN: (n) => `${n} çift`,
     start: "Başla",
-    themes: { critters: "Göl hayvanları", garden: "Göl kıyısı", mixed: "Karışık" },
+    looks: { zellige: "Zellige Çinileri", cosmic: "Kozmik Kartpostallar", island: "Ada Kâşifi" },
     turns: "Tur",
     pairs: "Çiftler",
     time: "Süre",
@@ -355,12 +353,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `Kart ${n}, kapalı`,
     cardUp: (n, pic) => `Kart ${n}: ${pic}`,
     cardTaken: (n, pic, who) => `Kart ${n}: ${pic}, ${who} aldı`,
-    pics: [
-      "uğur böceği", "ördek", "ördek yavrusu", "koi balığı", "kaplumbağa", "balıkçıl", "salyangoz", "yusufçuk", "yengeç",
-      "su samuru", "rakun", "yalıçapkını", "kuğu", "semender", "kelebek", "yarasa", "arı", "baykuş", "nilüfer yaprağı",
-      "lotus çiçeği", "su kamışı", "mantar", "meşe palamudu", "akçaağaç yaprağı", "karahindiba", "deniz kabuğu", "kayık",
-      "kâğıt gemi", "olta şamandırası", "fener", "ay", "güneş", "yağmur bulutu", "kamp ateşi", "çapa", "gökkuşağı",
-    ],
+    pics: {
+      zellige: ["fener", "çaydanlık", "çay bardağı", "incir", "nar", "portakal", "zeytin", "nane", "darbuka", "ud", "halı", "terlik", "vazo", "bal kavanozu", "baharat kâseleri", "pirinç tepsi", "deve", "palmiye"],
+      cosmic: ["roket", "halkalı gezegen", "kızıl gezegen", "ay", "güneş", "kuyruklu yıldız", "yıldız", "galaksi", "uzaylı", "uçan daire", "uzay kaskı", "uydu", "teleskop", "robot", "asteroit", "Dünya", "takımyıldız", "ay aracı"],
+      island: ["papağan", "deniz kabuğu", "ananas", "pusula", "yelkenli", "denizyıldızı", "palmiyeli ada", "yengeç", "hindistan cevizi", "hazine sandığı", "harita", "balık", "balina", "deniz feneri", "çapa", "plaj topu", "karpuz", "ahtapot"],
+    },
     hop: {
       soloStart: "İstediğin iki kartı çevir. Gördüklerini aklında tut!",
       vsYouFirst: "Sen başla. Çift bulursan yeniden oynarsın!",
@@ -421,11 +418,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Jouez chacun votre tour contre Hops (${lv}). Une paire trouvée, vous rejouez ; le plus de paires gagne.`,
     setupFriends: "De 2 à 4 joueurs chacun leur tour sur cet appareil. Le plus de paires gagne.",
     size: "Plateau",
-    theme: "Images",
+    look: "Style",
     playersLabel: "Joueurs",
     pairsN: (n) => `${n} paires`,
     start: "Commencer",
-    themes: { critters: "Animaux de la mare", garden: "Au bord du lac", mixed: "Mélange" },
+    looks: { zellige: "Zelliges", cosmic: "Cartes postales cosmiques", island: "Explorateur des îles" },
     turns: "Coups",
     pairs: "Paires",
     time: "Temps",
@@ -437,13 +434,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `Carte ${n}, face cachée`,
     cardUp: (n, pic) => `Carte ${n} : ${pic}`,
     cardTaken: (n, pic, who) => `Carte ${n} : ${pic}, prise par ${who}`,
-    pics: [
-      "coccinelle", "canard", "caneton", "carpe koï", "tortue", "héron", "escargot", "libellule", "crabe", "loutre",
-      "raton laveur", "martin-pêcheur", "cygne", "salamandre", "papillon", "chauve-souris", "abeille", "hibou", "nénuphar",
-      "lotus", "massettes", "champignon", "gland", "feuille d'érable", "pissenlit", "coquillage", "barque",
-      "bateau en papier", "bouchon de pêche", "lanterne", "lune", "soleil", "nuage de pluie", "feu de camp", "ancre",
-      "arc-en-ciel",
-    ],
+    pics: {
+      zellige: ["lanterne", "théière", "verre à thé", "figue", "grenade", "orange", "olives", "menthe", "tambour", "oud", "tapis", "babouches", "vase", "pot de miel", "bols d'épices", "plateau en laiton", "chameau", "palmier"],
+      cosmic: ["fusée", "planète à anneaux", "planète rouge", "lune", "soleil", "comète", "étoile", "galaxie", "extraterrestre", "soucoupe volante", "casque spatial", "satellite", "télescope", "robot", "astéroïde", "Terre", "constellation", "module lunaire"],
+      island: ["perroquet", "coquillage", "ananas", "boussole", "voilier", "étoile de mer", "île au palmier", "crabe", "noix de coco", "coffre au trésor", "carte", "poisson", "baleine", "phare", "ancre", "ballon de plage", "pastèque", "pieuvre"],
+    },
     hop: {
       soloStart: "Retournez deux cartes au hasard. Retenez ce que vous voyez !",
       vsYouFirst: "Vous commencez. Une paire trouvée, vous rejouez !",
@@ -504,11 +499,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Spiel abwechselnd gegen Hops (${lv}). Wer ein Paar findet, ist noch mal dran; die meisten Paare gewinnen.`,
     setupFriends: "2 bis 4 Spieler wechseln sich an diesem Gerät ab. Die meisten Paare gewinnen.",
     size: "Spielfeld",
-    theme: "Bilder",
+    look: "Look",
     playersLabel: "Spieler",
     pairsN: (n) => `${n} Paare`,
     start: "Los",
-    themes: { critters: "Teichtiere", garden: "Am Seeufer", mixed: "Gemischt" },
+    looks: { zellige: "Zellige-Fliesen", cosmic: "Kosmische Postkarten", island: "Inselentdecker" },
     turns: "Züge",
     pairs: "Paare",
     time: "Zeit",
@@ -520,12 +515,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `Karte ${n}, verdeckt`,
     cardUp: (n, pic) => `Karte ${n}: ${pic}`,
     cardTaken: (n, pic, who) => `Karte ${n}: ${pic}, gefunden von ${who}`,
-    pics: [
-      "Marienkäfer", "Ente", "Küken", "Koi", "Schildkröte", "Reiher", "Schnecke", "Libelle", "Krabbe", "Otter", "Waschbär",
-      "Eisvogel", "Schwan", "Salamander", "Schmetterling", "Fledermaus", "Biene", "Eule", "Seerosenblatt", "Lotusblüte",
-      "Rohrkolben", "Pilz", "Eichel", "Ahornblatt", "Pusteblume", "Muschel", "Ruderboot", "Papierschiff", "Angelpose",
-      "Laterne", "Mond", "Sonne", "Regenwolke", "Lagerfeuer", "Anker", "Regenbogen",
-    ],
+    pics: {
+      zellige: ["Laterne", "Teekanne", "Teeglas", "Feige", "Granatapfel", "Orange", "Oliven", "Minze", "Trommel", "Oud", "Teppich", "Pantoffeln", "Vase", "Honigglas", "Gewürzschalen", "Messingtablett", "Kamel", "Palme"],
+      cosmic: ["Rakete", "Ringplanet", "roter Planet", "Mond", "Sonne", "Komet", "Stern", "Galaxie", "Alien", "fliegende Untertasse", "Raumhelm", "Satellit", "Teleskop", "Roboter", "Asteroid", "Erde", "Sternbild", "Mondlandefähre"],
+      island: ["Papagei", "Muschel", "Ananas", "Kompass", "Segelboot", "Seestern", "Palmeninsel", "Krabbe", "Kokosnuss", "Schatztruhe", "Karte", "Fisch", "Wal", "Leuchtturm", "Anker", "Wasserball", "Wassermelone", "Krake"],
+    },
     hop: {
       soloStart: "Dreh zwei beliebige Karten um. Merk dir, was du siehst!",
       vsYouFirst: "Du fängst an. Findest du ein Paar, bist du noch mal dran!",
@@ -586,11 +580,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Giocate a turno con Hops (${lv}). Se trovi una coppia giochi ancora; vince chi ne ha di più.`,
     setupFriends: "Da 2 a 4 giocatori a turno su questo dispositivo. Vince chi ha più coppie.",
     size: "Tavolo",
-    theme: "Immagini",
+    look: "Stile",
     playersLabel: "Giocatori",
     pairsN: (n) => `${n} coppie`,
     start: "Via",
-    themes: { critters: "Animali dello stagno", garden: "Sul lago", mixed: "Misto" },
+    looks: { zellige: "Piastrelle zellige", cosmic: "Cartoline cosmiche", island: "Esploratore delle isole" },
     turns: "Turni",
     pairs: "Coppie",
     time: "Tempo",
@@ -602,12 +596,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `Carta ${n}, coperta`,
     cardUp: (n, pic) => `Carta ${n}: ${pic}`,
     cardTaken: (n, pic, who) => `Carta ${n}: ${pic}, presa da ${who}`,
-    pics: [
-      "coccinella", "anatra", "anatroccolo", "carpa koi", "tartaruga", "airone", "lumaca", "libellula", "granchio", "lontra", "procione", "martin pescatore",
-      "cigno", "salamandra", "farfalla", "pipistrello", "ape", "gufo", "ninfea", "loto", "tifa", "fungo", "ghianda",
-      "foglia d’acero", "soffione", "conchiglia", "barca a remi", "barchetta di carta", "galleggiante", "lanterna", "luna", "sole",
-      "nuvola di pioggia", "falò", "ancora", "arcobaleno",
-    ],
+    pics: {
+      zellige: ["lanterna", "teiera", "bicchiere da tè", "fico", "melograno", "arancia", "olive", "menta", "tamburo", "oud", "tappeto", "babbucce", "vaso", "barattolo di miele", "ciotole di spezie", "vassoio d'ottone", "cammello", "palma"],
+      cosmic: ["razzo", "pianeta con anelli", "pianeta rosso", "luna", "sole", "cometa", "stella", "galassia", "alieno", "disco volante", "casco spaziale", "satellite", "telescopio", "robot", "asteroide", "Terra", "costellazione", "modulo lunare"],
+      island: ["pappagallo", "conchiglia", "ananas", "bussola", "barca a vela", "stella marina", "isola con palma", "granchio", "noce di cocco", "forziere", "mappa", "pesce", "balena", "faro", "ancora", "pallone da spiaggia", "anguria", "polpo"],
+    },
     hop: {
       soloStart: "Scopri due carte qualsiasi. Ricorda cosa vedi!",
       vsYouFirst: "Cominci tu. Se trovi una coppia giochi ancora!",
@@ -668,11 +661,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Grasz na zmianę z Hopsem (${lv}). Znajdziesz parę, grasz dalej. Wygrywa ten, kto zbierze najwięcej par.`,
     setupFriends: "Od 2 do 4 graczy na zmianę na jednym urządzeniu. Wygrywa najwięcej par.",
     size: "Plansza",
-    theme: "Obrazki",
+    look: "Wygląd",
     playersLabel: "Gracze",
     pairsN: (n) => `Pary: ${n}`,
     start: "Start",
-    themes: { critters: "Stawowe stworzenia", garden: "Nad jeziorem", mixed: "Mix" },
+    looks: { zellige: "Kafle zellige", cosmic: "Kosmiczne pocztówki", island: "Odkrywca wysp" },
     turns: "Ruchy",
     pairs: "Pary",
     time: "Czas",
@@ -684,12 +677,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `Karta ${n}, zakryta`,
     cardUp: (n, pic) => `Karta ${n}: ${pic}`,
     cardTaken: (n, pic, who) => `Karta ${n}: ${pic}, zdobyta przez ${who}`,
-    pics: [
-      "biedronka", "kaczka", "kaczątko", "karp koi", "żółw", "czapla", "ślimak", "ważka", "krab", "wydra", "szop", "zimorodek",
-      "łabędź", "salamandra", "motyl", "nietoperz", "pszczoła", "sowa", "liść lilii wodnej", "lotos", "pałki wodne", "grzyb", "żołądź",
-      "liść klonu", "mlecz", "muszelka", "łódka wiosłowa", "papierowa łódka", "spławik", "lampion", "księżyc", "słońce",
-      "chmura deszczowa", "ognisko", "kotwica", "tęcza",
-    ],
+    pics: {
+      zellige: ["latarnia", "czajniczek", "szklanka herbaty", "figa", "granat", "pomarańcza", "oliwki", "mięta", "bęben", "ud", "dywan", "kapcie", "wazon", "słoik miodu", "miseczki przypraw", "mosiężna taca", "wielbłąd", "palma"],
+      cosmic: ["rakieta", "planeta z pierścieniami", "czerwona planeta", "księżyc", "słońce", "kometa", "gwiazda", "galaktyka", "kosmita", "latający spodek", "hełm kosmiczny", "satelita", "teleskop", "robot", "planetoida", "Ziemia", "gwiazdozbiór", "lądownik"],
+      island: ["papuga", "muszla", "ananas", "kompas", "żaglówka", "rozgwiazda", "wyspa z palmą", "krab", "kokos", "skrzynia skarbów", "mapa", "ryba", "wieloryb", "latarnia morska", "kotwica", "piłka plażowa", "arbuz", "ośmiornica"],
+    },
     hop: {
       soloStart: "Odkryj dowolne dwie karty. Zapamiętaj, co zobaczysz!",
       vsYouFirst: "Zaczynasz ty. Znajdź parę, a grasz dalej!",
@@ -750,11 +742,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Om de beurt tegen Hops (${lv}). Vind je een paar, dan mag je nog een keer; de meeste paren wint.`,
     setupFriends: "2 tot 4 spelers spelen om de beurt op dit apparaat. De meeste paren wint.",
     size: "Bord",
-    theme: "Plaatjes",
+    look: "Stijl",
     playersLabel: "Spelers",
     pairsN: (n) => `${n} paren`,
     start: "Start",
-    themes: { critters: "Vijverdiertjes", garden: "Aan het meer", mixed: "Mix" },
+    looks: { zellige: "Zellige-tegels", cosmic: "Kosmische ansichtkaarten", island: "Eilandverkenner" },
     turns: "Beurten",
     pairs: "Paren",
     time: "Tijd",
@@ -766,12 +758,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `Kaart ${n}, met de achterkant omhoog`,
     cardUp: (n, pic) => `Kaart ${n}: ${pic}`,
     cardTaken: (n, pic, who) => `Kaart ${n}: ${pic}, gepakt door ${who}`,
-    pics: [
-      "lieveheersbeestje", "eend", "eendenkuiken", "koi", "schildpad", "reiger", "slak", "libel", "krab", "otter", "wasbeer", "ijsvogel",
-      "zwaan", "salamander", "vlinder", "vleermuis", "bij", "uil", "waterlelieblad", "lotus", "lisdodde", "paddenstoel", "eikel",
-      "esdoornblad", "paardenbloem", "schelp", "roeiboot", "papieren bootje", "dobber", "lantaarn", "maan", "zon",
-      "regenwolk", "kampvuur", "anker", "regenboog",
-    ],
+    pics: {
+      zellige: ["lantaarn", "theepot", "theeglas", "vijg", "granaatappel", "sinaasappel", "olijven", "munt", "trommel", "oud", "tapijt", "slippers", "vaas", "honingpot", "kruidenschaaltjes", "koperen dienblad", "kameel", "palmboom"],
+      cosmic: ["raket", "ringplaneet", "rode planeet", "maan", "zon", "komeet", "ster", "sterrenstelsel", "alien", "vliegende schotel", "ruimtehelm", "satelliet", "telescoop", "robot", "planetoïde", "aarde", "sterrenbeeld", "maanlander"],
+      island: ["papegaai", "schelp", "ananas", "kompas", "zeilboot", "zeester", "palmeiland", "krab", "kokosnoot", "schatkist", "kaart", "vis", "walvis", "vuurtoren", "anker", "strandbal", "watermeloen", "octopus"],
+    },
     hop: {
       soloStart: "Draai twee kaarten om. Onthoud wat je ziet!",
       vsYouFirst: "Jij begint. Vind je een paar, dan mag je nog een keer!",
@@ -832,11 +823,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Turas om med Hops (${lv}). Hittar du ett par får du köra igen; flest par vinner.`,
     setupFriends: "2 till 4 spelare turas om på den här enheten. Flest par vinner.",
     size: "Bräde",
-    theme: "Bilder",
+    look: "Utseende",
     playersLabel: "Spelare",
     pairsN: (n) => `${n} par`,
     start: "Starta",
-    themes: { critters: "Dammens djur", garden: "Vid sjökanten", mixed: "Mix" },
+    looks: { zellige: "Zelligekakel", cosmic: "Kosmiska vykort", island: "Öutforskaren" },
     turns: "Drag",
     pairs: "Par",
     time: "Tid",
@@ -848,12 +839,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `Kort ${n}, nedvänt`,
     cardUp: (n, pic) => `Kort ${n}: ${pic}`,
     cardTaken: (n, pic, who) => `Kort ${n}: ${pic}, taget av ${who}`,
-    pics: [
-      "nyckelpiga", "anka", "ankunge", "koi", "sköldpadda", "häger", "snigel", "trollslända", "krabba", "utter", "tvättbjörn", "kungsfiskare",
-      "svan", "salamander", "fjäril", "fladdermus", "bi", "uggla", "näckros", "lotus", "kaveldun", "svamp", "ekollon",
-      "lönnlöv", "maskros", "snäckskal", "roddbåt", "pappersbåt", "fiskeflöte", "lykta", "måne", "sol",
-      "regnmoln", "lägereld", "ankare", "regnbåge",
-    ],
+    pics: {
+      zellige: ["lykta", "tekanna", "teglas", "fikon", "granatäpple", "apelsin", "oliver", "mynta", "trumma", "oud", "matta", "tofflor", "vas", "honungsburk", "kryddskålar", "mässingsbricka", "kamel", "palm"],
+      cosmic: ["raket", "ringplanet", "röd planet", "måne", "sol", "komet", "stjärna", "galax", "utomjording", "flygande tefat", "rymdhjälm", "satellit", "teleskop", "robot", "asteroid", "jorden", "stjärnbild", "månlandare"],
+      island: ["papegoja", "snäcka", "ananas", "kompass", "segelbåt", "sjöstjärna", "palmö", "krabba", "kokosnöt", "skattkista", "karta", "fisk", "val", "fyr", "ankare", "badboll", "vattenmelon", "bläckfisk"],
+    },
     hop: {
       soloStart: "Vänd vilka två kort som helst. Kom ihåg vad du ser!",
       vsYouFirst: "Du börjar. Hittar du ett par får du köra igen!",
@@ -914,11 +904,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `Hops（${lv}）と交代で遊びます。ペアを見つけるともう一度めくれます。ペアが多いほうの勝ちです。`,
     setupFriends: "1台の端末で2〜4人が交代で遊びます。ペアが多い人の勝ちです。",
     size: "サイズ",
-    theme: "絵柄",
+    look: "見た目",
     playersLabel: "人数",
     pairsN: (n) => `${n}ペア`,
     start: "スタート",
-    themes: { critters: "池の生きもの", garden: "湖のほとり", mixed: "ミックス" },
+    looks: { zellige: "ゼリージュのタイル", cosmic: "宇宙の絵はがき", island: "島の探検家" },
     turns: "ターン",
     pairs: "ペア",
     time: "タイム",
@@ -930,12 +920,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `${n}枚目のカード（裏向き）`,
     cardUp: (n, pic) => `${n}枚目：${pic}`,
     cardTaken: (n, pic, who) => `${n}枚目：${pic}（${who}が獲得）`,
-    pics: [
-      "テントウムシ", "カモ", "カモのヒナ", "錦鯉", "カメ", "サギ", "カタツムリ", "トンボ", "カニ", "カワウソ", "アライグマ", "カワセミ",
-      "白鳥", "サンショウウオ", "チョウ", "コウモリ", "ミツバチ", "フクロウ", "スイレンの葉", "ハス", "ガマ", "キノコ", "どんぐり",
-      "もみじ", "タンポポ", "貝がら", "ボート", "紙ふね", "ウキ", "ランタン", "月", "太陽",
-      "雨雲", "たき火", "いかり", "虹",
-    ],
+    pics: {
+      zellige: ["ランタン", "ティーポット", "ティーグラス", "いちじく", "ざくろ", "オレンジ", "オリーブ", "ミント", "太鼓", "ウード", "じゅうたん", "スリッパ", "花びん", "はちみつのびん", "スパイスの小皿", "真ちゅうのトレー", "ラクダ", "ヤシの木"],
+      cosmic: ["ロケット", "輪のある惑星", "赤い惑星", "月", "太陽", "すい星", "星", "銀河", "宇宙人", "空飛ぶ円盤", "宇宙ヘルメット", "人工衛星", "望遠鏡", "ロボット", "小惑星", "地球", "星座", "月着陸船"],
+      island: ["オウム", "貝がら", "パイナップル", "方位磁針", "ヨット", "ヒトデ", "ヤシの島", "カニ", "ココナッツ", "宝箱", "地図", "魚", "クジラ", "灯台", "いかり", "ビーチボール", "スイカ", "タコ"],
+    },
     hop: {
       soloStart: "好きなカードを2枚めくりましょう。見た絵を覚えてね！",
       vsYouFirst: "あなたが先攻です。ペアを見つければもう一度！",
@@ -996,11 +985,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     setupVs: (lv) => `홉스(${lv})와 번갈아 해요. 짝을 찾으면 한 번 더 하고, 짝을 가장 많이 찾으면 이겨요.`,
     setupFriends: "2~4명이 이 기기에서 번갈아 해요. 짝을 가장 많이 찾으면 이겨요.",
     size: "크기",
-    theme: "그림",
+    look: "스타일",
     playersLabel: "인원",
     pairsN: (n) => `${n}쌍`,
     start: "시작",
-    themes: { critters: "연못 친구들", garden: "호숫가", mixed: "섞어서" },
+    looks: { zellige: "젤리주 타일", cosmic: "우주 엽서", island: "섬 탐험가" },
     turns: "차례",
     pairs: "짝",
     time: "시간",
@@ -1012,12 +1001,11 @@ export const memStrings: Record<Locale, MemStrings> = {
     cardDown: (n) => `${n}번 카드, 뒤집혀 있음`,
     cardUp: (n, pic) => `${n}번 카드: ${pic}`,
     cardTaken: (n, pic, who) => `${n}번 카드: ${pic}, ${who}이(가) 가져감`,
-    pics: [
-      "무당벌레", "오리", "아기 오리", "비단잉어", "거북이", "왜가리", "달팽이", "잠자리", "게", "수달", "너구리", "물총새",
-      "백조", "도롱뇽", "나비", "박쥐", "꿀벌", "부엉이", "연잎", "연꽃", "부들", "버섯", "도토리",
-      "단풍잎", "민들레", "조개껍데기", "나룻배", "종이배", "낚시찌", "등불", "달", "해",
-      "비구름", "모닥불", "닻", "무지개",
-    ],
+    pics: {
+      zellige: ["등불", "찻주전자", "찻잔", "무화과", "석류", "오렌지", "올리브", "민트", "북", "우드", "양탄자", "슬리퍼", "꽃병", "꿀단지", "향신료 그릇", "놋쇠 쟁반", "낙타", "야자나무"],
+      cosmic: ["로켓", "고리 행성", "붉은 행성", "달", "해", "혜성", "별", "은하", "외계인", "비행접시", "우주 헬멧", "인공위성", "망원경", "로봇", "소행성", "지구", "별자리", "달 착륙선"],
+      island: ["앵무새", "조개껍데기", "파인애플", "나침반", "돛단배", "불가사리", "야자섬", "게", "코코넛", "보물 상자", "지도", "물고기", "고래", "등대", "닻", "비치볼", "수박", "문어"],
+    },
     hop: {
       soloStart: "아무 카드나 두 장 뒤집어 봐. 본 걸 기억해!",
       vsYouFirst: "네가 먼저 해. 짝을 찾으면 한 번 더야!",

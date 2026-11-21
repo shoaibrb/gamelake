@@ -508,25 +508,25 @@ const tr: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Bildiğin klasik Mayın Tarlası, bu kez telefona göre yeniden tasarlandı: karelerin altında saklanan balon balıklarını uyandırmadan gölü temizle. Her tahta sadece mantıkla çözülebilir, yani asla tahmin yürütmek zorunda kalmazsın.",
+        "Klasik Mayın Tarlası, telefon için yeniden yapıldı: karelerin altına gizlenmiş mayınları kazmadan çayırı temizle. Her tahta yalnızca mantıkla çözülür, yani asla tahmin etmen gerekmez.",
       howTo: [
-        "Kazmak için herhangi bir kareye dokun. İlk dokunuşun her zaman güvenlidir ve genelde geniş bir su alanı açar.",
-        "Bir karedeki sayı, çaprazlar da dahil o kareye değen balon balığı sayısını gösterir.",
-        "Bir karenin altında balon balığı olduğundan eminsen basılı tut (ya da Bayrak moduna geç) ve işaretle.",
-        "Güvenli karelerin hepsini açınca göl temizlenir. Bir balon balığına dokunursan oyun biter.",
-        "Kolay (9×9, 10 balon balığı), Orta (14×10, 21) veya Zor (18×12, 36) seç ya da herkes için aynı olan Günlük gölü oyna.",
+        "Kazmak için herhangi bir kareye dokun. İlk dokunuş her zaman güvenlidir ve genellikle tarlanın büyük bir kısmını açar.",
+        "Bir sayı, köşegenler dahil o kareye değen mayın sayısını gösterir.",
+        "Bir karenin altında mayın olduğundan eminsen, bayrak dikmek için basılı tut (ya da Bayrak moduna geç).",
+        "Tarlayı temizlemek için bütün güvenli kareleri aç. Bir mayın kazarsan oyun biter.",
+        "Kolay (9×9, 10 mayın), Orta (14×10, 21) ya da Zor (18×12, 36) seç veya herkes için aynı olan Günlük tarlayı oyna.",
       ],
       tips: [
-        "Açık suyun kenarlarından başla: yalnızca tek bir kapalı kareye değen 1, o karenin balon balığı olduğunu gösterir.",
-        "Bir sayının etrafındaki balon balıklarının hepsi zaten bayraklıysa, çevresindeki diğer karelerin hepsi güvenlidir.",
-        "Duvar boyunca 1-2-1 ve 1-2-2-1 dizilimlerine dikkat et; bunlar her zaman aynı şekilde çözülür.",
-        "Takıldın mı? Öğret'e dokun: Hops bakman gereken sayıları ve karar verdikleri kareleri gösterip nedenini anlatır, can simidi de oyun başına bir kez seni kurtarır.",
+        "Açık kumun kenarlarından başla: yalnızca bir kapalı kareye değen bir 1, o karenin mayın olduğu anlamına gelir.",
+        "Bir sayının bütün mayınları zaten işaretliyse, çevresindeki diğer bütün kareler güvenlidir.",
+        "Kenarlardaki 1-2-1 ve 1-2-2-1 desenlerine bak; her zaman aynı şekilde çözülürler.",
+        "Takıldın mı? Bana öğret'e dokun: Hops okunacak sayıları ve onların belirlediği kareleri yakar, nedenini anlatır; şans yoncası da oyun başına bir kez seni kurtarır.",
       ],
       faq: [
-        ["Mayın Tarlası ücretsiz mi?", "Evet. GameLake Mayın Tarlası'nı telefonda, tablette ve bilgisayarda tarayıcından ücretsiz oynayabilirsin; indirme ya da üyelik gerekmez."],
-        ["Hiç tahmin yapmam gerekir mi?", "Hayır. Her tahta, ilk dokunuşundan itibaren mantıkla çözülebilecek şekilde oluşturulur."],
-        ["Telefonda nasıl bayrak koyarım?", "Kareye basılı tut ya da mod düğmesini Bayrak'a alıp dokun."],
-        ["Günlük göl nedir?", "Her gün tek bir tahta, bütün oyuncular için aynı. Süren ve puanın günün liderlik tablosuna girer; her gün çözersen serin büyür."],
+        ["Bu Mayın Tarlası ücretsiz mi?", "Evet. GameLake Mayın Tarlası telefonda, tablette ve bilgisayarda tarayıcıda ücretsizdir; indirme ve kayıt yok."],
+        ["Hiç tahmin etmem gerekir mi?", "Hayır. Her tahta, ilk dokunuştan itibaren mantıkla çözülebilecek şekilde oluşturulur."],
+        ["Telefonda nasıl bayrak koyarım?", "Bir kareye basılı tut ya da mod düğmesini Bayrak'a getirip dokun."],
+        ["Günlük tarla nedir?", "Her gün bir tahta, herkes için aynı. Süren ve puanın bugünün sıralamasına girer; her gün çözersen serin uzar."],
       ],
     },
     sudoku: {
@@ -597,7 +597,7 @@ const tr: GuideSet = {
     },
     memory: {
       intro:
-        "Hafıza oyununu ücretsiz oyna: her seferinde iki kart çevir ve bütün eşleri bul. Göl hayvanları ya da göl kıyısı resimleriyle 6 ila 18 çiftlik bir tahta seç, tek başına rekorunu geç, Hops'a Kolay, Orta ya da Zor seviyede meydan oku, arkadaşlarınla aynı cihazda ya da çevrimiçi oyna ve herkes için aynı olan günlük tahtayı dene.",
+        "Hafıza oyununu ücretsiz oyna: her seferinde iki kart çevir ve bütün eşleri bul. Çarşı hazineleriyle 6 ila 18 çiftlik (Kozmik Kartpostallar ve Ada Kâşifi kartları seviye atladıkça açılır) bir tahta seç, tek başına rekorunu geç, Hops'a Kolay, Orta ya da Zor seviyede meydan oku, arkadaşlarınla aynı cihazda ya da çevrimiçi oyna ve herkes için aynı olan günlük tahtayı dene.",
       howTo: [
         "Bütün kartlar kapalı başlar. Bir kartı çevirmek için ona dokun, sonra ikinci bir karta dokun.",
         "İki resim aynıysa çift senindir ve yeniden oynarsın. Aynı değilse iki kart geri kapanır: yerlerini aklında tut!",

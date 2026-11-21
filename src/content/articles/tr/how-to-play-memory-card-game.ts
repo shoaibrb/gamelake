@@ -32,8 +32,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "17", "?", "-"], ["0", "?", "?", "-"], ["?", "?", "17", "?"]], ring: ["0,1", "2,2"] },
-          alt: "12 yerli bir hafıza oyunu tahtası. İki baykuş kartı açık ve eşleşen çift olarak yeşille işaretli, bir uğur böceği kartı açık, alınan bir çift yüzünden iki yer boş, diğer kartlar kapalı.",
-          caption: "İki baykuş: eşleşti! Onları al ve iki kart daha çevir. Uğur böceğinin eşi hâlâ saklı.",
+          alt: "12 yerli bir hafıza oyunu tahtası. İki palmiye kartı açık ve eşleşen çift olarak altın sarısıyla işaretli, bir fener kartı açık, alınan bir çift yüzünden iki yer boş, diğer kartlar kapalı.",
+          caption: "İki palmiye: eşleşti! Onları al ve iki kart daha çevir. Fenerin eşi hâlâ saklı.",
         },
       ],
     },

@@ -508,25 +508,25 @@ const de: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Minesweeper, der Klassiker, neu gebaut fürs Handy: Räume den See, ohne die Kugelfische unter den Feldern zu wecken. Jedes Spielfeld lässt sich rein logisch lösen, Raten ist also nie nötig.",
+        "Das klassische Minesweeper, neu gebaut fürs Handy: Räum die Wiese ab, ohne die Minen unter den Feldern auszugraben. Jedes Spielfeld lässt sich allein mit Logik lösen, du musst also nie raten.",
       howTo: [
-        "Tippe auf ein beliebiges Feld, um zu graben. Der erste Tipp ist immer sicher und deckt meist gleich eine große Wasserfläche auf.",
-        "Eine Zahl zeigt dir, wie viele Kugelfische an dieses Feld grenzen, diagonal mitgezählt.",
-        "Bist du sicher, dass unter einem Feld ein Kugelfisch steckt, drück lange darauf (oder wechsle in den Modus Flagge), um es zu markieren.",
-        "Deck alle sicheren Felder auf, dann ist der See geräumt. Erwischst du einen Kugelfisch, ist das Spiel vorbei.",
-        "Wähle Leicht (9×9, 10 Kugelfische), Mittel (14×10, 21) oder Schwer (18×12, 36) oder spiel das Tagesrätsel, das für alle gleich ist.",
+        "Tippe auf ein beliebiges Feld, um zu graben. Der erste Tipp ist immer sicher und öffnet meist ein großes Stück des Felds.",
+        "Eine Zahl zeigt, wie viele Minen dieses Feld berühren, diagonal mitgezählt.",
+        "Wenn du sicher bist, dass unter einem Feld eine Mine liegt, drück lange darauf (oder wechsle in den Flaggen-Modus), um eine Flagge zu setzen.",
+        "Deck alle sicheren Felder auf, um das Feld zu räumen. Gräbst du eine Mine aus, ist das Spiel vorbei.",
+        "Wähle Leicht (9×9, 10 Minen), Mittel (14×10, 21) oder Schwer (18×12, 36), oder spiel das Tagesfeld, das für alle gleich ist.",
       ],
       tips: [
-        "Fang an den Rändern der offenen Wasserflächen an: Grenzt eine 1 nur an ein einziges geschlossenes Feld, liegt genau dort ein Kugelfisch.",
-        "Sind um eine Zahl schon alle Kugelfische mit Flaggen markiert, sind alle übrigen Felder drumherum sicher.",
-        "Achte entlang von Wänden auf die Muster 1-2-1 und 1-2-2-1. Sie lösen sich immer auf dieselbe Weise auf.",
-        "Du kommst nicht weiter? Tippe auf Zeig's mir: Hops markiert die Zahlen, auf die es ankommt, und die Felder, die sie bestimmen, und erklärt warum, und der Rettungsring bewahrt dich einmal pro Spiel vor dem Aus.",
+        "Fang an den Rändern des offenen Sands an: Eine 1, die nur ein geschlossenes Feld berührt, heißt, dass dort eine Mine liegt.",
+        "Hat eine Zahl schon alle ihre Minen markiert, sind alle anderen Felder um sie herum sicher.",
+        "Achte an den Rändern auf die Muster 1-2-1 und 1-2-2-1; sie lösen sich immer gleich auf.",
+        "Kommst du nicht weiter? Tippe auf Lehr mich: Hops lässt die Zahlen leuchten, die du lesen musst, und die Felder, die sie entscheiden, und erklärt warum. Der Glücksklee rettet dich einmal pro Spiel.",
       ],
       faq: [
-        ["Ist Minesweeper hier kostenlos?", "Ja. Minesweeper auf GameLake kannst du kostenlos im Browser spielen, auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung."],
-        ["Muss ich jemals raten?", "Nein. Jedes Spielfeld wird so erzeugt, dass es sich ab deinem ersten Tipp logisch lösen lässt."],
-        ["Wie setze ich auf dem Handy eine Flagge?", "Drück lange auf ein Feld oder stell den Modus-Button auf Flagge und tippe dann."],
-        ["Was ist das Tagesrätsel?", "Ein Spielfeld pro Tag, für alle Spieler gleich. Deine Zeit und deine Punkte landen in der heutigen Bestenliste, und wenn du es jeden Tag löst, wächst deine Serie."],
+        ["Ist dieses Minesweeper kostenlos?", "Ja. Minesweeper auf GameLake ist kostenlos im Browser auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung."],
+        ["Muss ich jemals raten?", "Nein. Jedes Spielfeld wird so erzeugt, dass es ab dem ersten Tipp mit Logik lösbar ist."],
+        ["Wie setze ich auf dem Handy eine Flagge?", "Drück lange auf ein Feld, oder stell den Modus-Knopf auf Flagge und tippe."],
+        ["Was ist das Tagesfeld?", "Ein Spielfeld pro Tag, für alle Spieler gleich. Deine Zeit und deine Punkte kommen in die heutige Bestenliste, und wer jeden Tag löst, baut seine Serie aus."],
       ],
     },
     sudoku: {
@@ -597,7 +597,7 @@ const de: GuideSet = {
     },
     memory: {
       intro:
-        "Spiel Paare finden kostenlos online: Dreh immer zwei Karten um und finde alle passenden Paare. Wähl ein Spielfeld mit 6 bis 18 Paaren, mit Teichtieren oder Bildern vom Seeufer, schlag deinen Bestwert allein, tritt gegen Hops in Leicht, Mittel oder Schwer an, spiel mit Freunden an einem Gerät oder online und versuch das Tagesrätsel, das für alle gleich ist.",
+        "Spiel Paare finden kostenlos online: Dreh immer zwei Karten um und finde alle passenden Paare. Wähl ein Spielfeld mit 6 bis 18 Paaren, mit Basar-Schätzen (die Karten Kosmische Postkarten und Inselentdecker schaltest du mit neuen Levels frei), schlag deinen Bestwert allein, tritt gegen Hops in Leicht, Mittel oder Schwer an, spiel mit Freunden an einem Gerät oder online und versuch das Tagesrätsel, das für alle gleich ist.",
       howTo: [
         "Alle Karten liegen zu Beginn verdeckt. Tipp eine Karte an, um sie umzudrehen, dann eine zweite.",
         "Zeigen beide dasselbe Bild, gehört dir das Paar und du bist noch mal dran. Sonst werden beide wieder umgedreht: Merk dir, wo sie lagen!",

@@ -754,49 +754,18 @@ function Solitaire({
 
 /* ---------------- Minesweeper ---------------- */
 
-const NUM_COLORS: Record<string, string> = {
-  "1": C.ripple,
-  "2": C.lime,
-  "3": C.orange,
-  "4": "#ff9fd0",
-  "5": "#ffd166",
-  "6": C.cream,
-  "7": C.cream,
-  "8": C.cream,
-};
-
-function Pad({ x, y, s }: { x: number; y: number; s: number }) {
-  return (
-    <g>
-      <rect
-        x={x + 1}
-        y={y + 1}
-        width={s - 2}
-        height={s - 2}
-        rx={7}
-        fill={C.pad}
-      />
-      <rect
-        x={x + 1}
-        y={y + 1}
-        width={s - 2}
-        height={s / 2}
-        rx={7}
-        fill={C.padLight}
-        opacity={0.35}
-      />
-    </g>
-  );
-}
+/** Minesweeper numbers on sand, as in the game (meadow.module.css). */
+const MEADOW_NUM: Record<string, string> = { "1": "#2f6fd6", "2": "#2e8b3e", "3": "#d23c2f", "4": "#7b3fb8", "5": "#b5651d", "6": "#1f8a8a", "7": "#3a3a3a", "8": "#7a7266" };
 
 function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
   const S = 34;
   const cols = Math.max(...d.rows.map((r) => r.length));
   const w = cols * S + 8;
   const h = d.rows.length * S + 8;
+  // the game's "Spring Meadow" look: grass squares in a wooden frame, dug squares sand, red pennants
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(400, w * 1.3)}>
-      <rect width={w} height={h} rx={10} fill={C.ink} />
+      <rect width={w} height={h} rx={10} fill="#6b4a2c" />
       {d.rows.map((row, r) =>
         row.split("").map((ch, c) => {
           const x = 4 + c * S;
@@ -807,16 +776,12 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
           return (
             <g key={`${r},${c}`}>
               {open ? (
-                <rect
-                  x={x + 1}
-                  y={y + 1}
-                  width={S - 2}
-                  height={S - 2}
-                  rx={5}
-                  fill="#123a4b"
-                />
+                <rect x={x} y={y} width={S} height={S} fill={(r + c) % 2 ? "#e6cc96" : "#efd9a8"} />
               ) : (
-                <Pad x={x} y={y} s={S} />
+                <g>
+                  <rect x={x} y={y} width={S} height={S} fill={(r + c) % 2 ? "#8cc95c" : "#9bd36a"} />
+                  <rect x={x} y={y} width={S} height={S * 0.16} fill="#fff" opacity={0.13} />
+                </g>
               )}
               {/[1-8]/.test(ch) && (
                 <text
@@ -825,7 +790,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                   textAnchor="middle"
                   fontSize={20}
                   fontWeight={800}
-                  fill={NUM_COLORS[ch]}
+                  fill={MEADOW_NUM[ch]}
                 >
                   {ch}
                 </text>
@@ -837,13 +802,13 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                     y1={cy - 10}
                     x2={cx - 4}
                     y2={cy + 10}
-                    stroke={C.ink}
+                    stroke="#5a3a1a"
                     strokeWidth={2.5}
                     strokeLinecap="round"
                   />
                   <path
                     d={`M${cx - 4} ${cy - 10} L${cx + 9} ${cy - 5} L${cx - 4} ${cy}`}
-                    fill={C.orange}
+                    fill="#e2483c"
                   />
                 </g>
               )}
@@ -854,7 +819,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                     cy={cy}
                     r={10}
                     fill={C.orange}
-                    stroke={C.ink}
+                    stroke="#2a2a30"
                     strokeWidth={2}
                   />
                   {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
@@ -864,7 +829,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                       y1={cy + Math.sin((a * Math.PI) / 180) * 10}
                       x2={cx + Math.cos((a * Math.PI) / 180) * 14}
                       y2={cy + Math.sin((a * Math.PI) / 180) * 14}
-                      stroke={C.ink}
+                      stroke="#2a2a30"
                       strokeWidth={2.4}
                       strokeLinecap="round"
                     />
@@ -875,7 +840,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                 <path
                   d={`M${cx - 8} ${cy} L${cx - 2} ${cy + 7} L${cx + 9} ${cy - 7}`}
                   fill="none"
-                  stroke={C.lime}
+                  stroke="#2e8b3e"
                   strokeWidth={4.5}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -889,7 +854,7 @@ function Mines({ d, alt }: { d: MinesDiagram; alt: string }) {
                   height={S - 4}
                   rx={6}
                   fill="none"
-                  stroke={C.lime}
+                  stroke="#f2c94c"
                   strokeWidth={3}
                 />
               )}
@@ -922,9 +887,9 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
       const k = `${r},${c}`;
       const v = d.grid[r * 9 + c];
       const fill = d.highlight?.includes(k)
-        ? "rgba(200,245,59,0.32)"
+        ? "rgba(242,201,76,0.45)"
         : d.shade?.includes(k)
-          ? "rgba(31,209,193,0.16)"
+          ? "rgba(31,43,69,0.08)"
           : "transparent";
       cells.push(
         <g key={k}>
@@ -935,8 +900,9 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
               y={y + S / 2 + 8}
               textAnchor="middle"
               fontSize={23}
-              fontWeight={700}
-              fill={C.text}
+              fontWeight={600}
+              fontFamily="Fraunces, Georgia, serif"
+              fill="#1f2b45"
             >
               {v}
             </text>
@@ -946,9 +912,10 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
               x={x + S / 2}
               y={y + S / 2 + 8}
               textAnchor="middle"
-              fontSize={23}
-              fontWeight={800}
-              fill={C.lime}
+              fontSize={26}
+              fontWeight={700}
+              fontFamily="Caveat, 'Patrick Hand', cursive"
+              fill="#2a5bd7"
             >
               {d.answer[k]}
             </text>
@@ -966,7 +933,7 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
                   textAnchor="middle"
                   fontSize={11}
                   fontWeight={700}
-                  fill={struck ? C.orange : "#c3d6db"}
+                  fill={struck ? C.orange : "#7a7466"}
                 >
                   {n}
                 </text>
@@ -1000,7 +967,7 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
         y1={3}
         x2={x}
         y2={h - 3}
-        stroke={thick ? C.muted : C.line}
+        stroke={thick ? "#3a2a1c" : "#cbbf9f"}
         strokeWidth={thick ? 2.5 : 1}
       />,
     );
@@ -1016,14 +983,15 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
         y1={y}
         x2={w - 3}
         y2={y}
-        stroke={thick ? C.muted : C.line}
+        stroke={thick ? "#3a2a1c" : "#cbbf9f"}
         strokeWidth={thick ? 2.5 : 1}
       />,
     );
   }
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(420, w * 1.1)}>
-      <rect width={w} height={h} rx={6} fill={C.water} />
+      {/* the game's "Puzzle Book" look: a printed grid on cream paper, your numbers in blue ink */}
+      <rect width={w} height={h} rx={3} fill="#fbf6ea" />
       {cells}
       {lines}
       {(d.lines ?? []).map(([a, b]) => {
@@ -2446,7 +2414,8 @@ function Nonogram({ d, alt }: { d: NonogramDiagram; alt: string }) {
   );
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(460, w * 1.25)}>
-      <rect width={w} height={h} rx={10} fill={C.deep} />
+      {/* the game's "Cross-Stitch" room: plum around the grid (the legend colours stay as the guides describe them) */}
+      <rect width={w} height={h} rx={10} fill="#4a2c4f" />
       {d.colClues?.map((cl, c) => {
         const nums = cl.split(" ");
         return nums.map((num, k) => (
@@ -2498,7 +2467,7 @@ function Nonogram({ d, alt }: { d: NonogramDiagram; alt: string }) {
                       ? C.lime
                       : ch === "a"
                         ? C.ripple
-                        : "#123a4b"
+                        : "#5e3c63"
                 }
                 fillOpacity={ch === "a" ? 0.55 : 1}
               />

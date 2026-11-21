@@ -8,7 +8,11 @@ import { ClockIcon, GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
-import { loadProfile, recordGame, type Profile } from "../shared/profile";
+import { equip, equippedOf, loadProfile, recordGame, type Profile } from "../shared/profile";
+import { REWARDS, owns } from "@/lib/rewards";
+import { levelFromXp } from "../shared/profile";
+import { rewardsStrings } from "@/lib/rewardsStrings";
+import { gameName } from "@/lib/games";
 import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
 import { takeDailyLink } from "../shared/dailies";
@@ -22,8 +26,7 @@ import {
   DAILY_SIZE,
   SIZES,
   SIZE_IDS,
-  THEMES,
-  THEME_IDS,
+  ALL_PICS,
   botPick,
   canFlip,
   dailyLayout,
@@ -32,7 +35,6 @@ import {
   flip,
   isOver,
   isSize,
-  isTheme,
   leaders,
   newGame,
   newMind,
@@ -47,14 +49,13 @@ import {
   type Level,
   type Mind,
   type SizeId,
-  type Theme,
 } from "./engine";
-import { ART } from "./art";
+import { ART, BACKS, MEM_LOOKS, isMemLook, type MemLook } from "./art";
 import { memStrings } from "./strings";
 import s from "./memory.module.css";
 
 type Mode = "solo" | Level | "2p" | "daily" | "online";
-type Setup = { size: SizeId; theme: Theme; players: number };
+type Setup = { size: SizeId; players: number };
 type Save = {
   mode: Exclude<Mode, "online">;
   setup: Setup;
@@ -89,7 +90,7 @@ const dailyKey = (day: string) => `gl-memory-daily-${day}`;
 /** Timings in ms. */
 const T = { miss: 1050, hopStart: 650, hopSecond: 760, hopAgain: 620 };
 const isLevel = (m: Mode): m is Level => m === "easy" || m === "medium" || m === "hard";
-const DEFAULT_SETUP: Setup = { size: "4x4", theme: "critters", players: 2 };
+const DEFAULT_SETUP: Setup = { size: "4x4", players: 2 };
 
 function store<V>(k: string, v?: V | null): V | null {
   try {
@@ -131,7 +132,7 @@ type CardProps = {
   twin: boolean;
   live: boolean;
   label: string;
-  theme: Theme;
+  look: MemLook;
   col: number;
   row: number;
   onTap: (i: number) => void;
@@ -154,13 +155,10 @@ const Card = memo(function Card(p: CardProps) {
     >
       <span className={s.inner}>
         <span className={`${s.face} ${s.back}`} aria-hidden="true">
-          <svg className={s.emblem} viewBox="0 0 40 40" aria-hidden="true">
-            <circle cx="20" cy="20" r="16" fill="none" stroke="#FFC93C" strokeWidth="2" />
-            <path d="M20 10 L23 17 L30 20 L23 23 L20 30 L17 23 L10 20 L17 17Z" fill="#FFC93C" />
-          </svg>
+          <svg className={s.backArt} viewBox="0 0 100 115" preserveAspectRatio="xMidYMid slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: BACKS[p.look] }} />
         </span>
         <span className={`${s.face} ${s.front}`} aria-hidden="true">
-          {p.up && p.pic >= 0 && <svg className={s.pic} viewBox="0 0 100 100" dangerouslySetInnerHTML={{ __html: ART[p.pic] ?? "" }} />}
+          {p.up && p.pic >= 0 && <svg className={s.pic} viewBox="0 0 100 100" dangerouslySetInnerHTML={{ __html: ART[p.look][p.pic] ?? "" }} />}
         </span>
       </span>
     </button>
@@ -189,6 +187,12 @@ export function Memory({ locale }: { locale: Locale }) {
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
+  // the look this player wears (a reward, like Water Sort's): everyone has Zellige Tiles
+  const look: MemLook = profile && isMemLook(equippedOf(profile).memory) ? (equippedOf(profile).memory as MemLook) : "zellige";
+  const lookRef = useRef<MemLook>(look);
+  lookRef.current = look;
+  // Menu / "Change board" opens the start card again
+  const [ask, setAsk] = useState(false);
   const [end, setEnd] = useState<EndCard | null>(null);
   const [ready, setReady] = useState(false);
   const particles = useRef<ParticlesHandle>(null);
@@ -246,7 +250,7 @@ export function Memory({ locale }: { locale: Locale }) {
     setQuip(text);
   }, []);
 
-  const picName = (id: number) => t.pics[id] ?? "";
+  const picName = (id: number) => t.pics[lookRef.current][id] ?? "";
   const nameOf = (i: number) => {
     const m = modeRef.current;
     if (isLevel(m)) return i === 0 ? t.you : o.hop;
@@ -306,7 +310,7 @@ export function Memory({ locale }: { locale: Locale }) {
         store(FIRST, k);
         first = k % 2 === 0 ? 1 : 0;
       }
-      g = newGame(deal(SIZES[st.size].pairs, THEMES[st.theme], Math.random), n, first);
+      g = newGame(deal(SIZES[st.size].pairs, ALL_PICS, Math.random), n, first);
     }
     mindRef.current = newMind(g.layout.length);
     setGame(g);
@@ -336,12 +340,6 @@ export function Memory({ locale }: { locale: Locale }) {
     if (m === "online") {
       setPhase("setup");
       say("idle", o.pickTitle);
-      return;
-    }
-    if (m === "2p") {
-      setPhase("setup");
-      setGame(newGame(deal(SIZES[setupRef.current.size].pairs, THEMES[setupRef.current.theme], Math.random), setupRef.current.players));
-      say("idle", t.setupFriends);
       return;
     }
     begin(m);
@@ -628,15 +626,8 @@ export function Memory({ locale }: { locale: Locale }) {
 
   /* ---------------- setup card ---------------- */
   function openSetup() {
-    clearTimers();
-    setEnd(null);
-    setMiss(null);
-    setHint(null);
-    setHopBusy(false);
-    store(SAVE, null);
-    setPhase("setup");
-    const m = modeRef.current;
-    say("idle", m === "2p" ? t.setupFriends : isLevel(m) ? t.setupVs(c[m]) : t.setupSolo);
+    setAsk(true);
+    window.setTimeout(() => setAsk(false), 0);
   }
 
   // the clock for Solo and the Daily
@@ -794,7 +785,7 @@ export function Memory({ locale }: { locale: Locale }) {
     setBest(store<Best>(BEST) ?? {});
     setDailyDone(!!store(dailyKey(todayKey())));
     const st = store<Setup>(SETUP);
-    if (st && isSize(st.size) && isTheme(st.theme)) setSetup({ ...DEFAULT_SETUP, ...st, players: Math.min(4, Math.max(2, st.players || 2)) });
+    if (st && isSize(st.size)) setSetup({ size: st.size, players: Math.min(4, Math.max(2, st.players || 2)) });
     setReady(true);
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
@@ -866,8 +857,9 @@ export function Memory({ locale }: { locale: Locale }) {
   const size = useTableSize(wrap, ready);
   const phone = size.w > 0 && size.w < 560;
   const gap = phone ? 6 : 10;
-  const availH = Math.max(phone ? 300 : 360, size.avail - (phone ? 330 : 280) - (strip ? 44 : 0) - 50);
-  const fit = fitBoard(dims.a, dims.b, Math.max(240, size.w || 340), availH, gap, 1.15, phone ? 112 : 132);
+  // the room frame (bar, dock) takes about 300 px of the window
+  const availH = Math.max(phone ? 300 : 340, size.avail - (phone ? 330 : 300) - (strip ? 44 : 0) - 50);
+  const fit = fitBoard(dims.a, dims.b, Math.max(240, size.w || 340), availH, gap, 1.15, phone ? 112 : 116);
   const tall = fit.cols !== dims.a;
   /** Grid position of each card: the board is turned (not re-flowed) when it stands up, so neighbours stay neighbours. */
   const { posOf, atPos } = useMemo(() => {
@@ -942,7 +934,6 @@ export function Memory({ locale }: { locale: Locale }) {
   const curColor = colorOf(cur);
   const pairsTotal = count / 2;
   const found = soloLike ? game.scores[0] ?? 0 : 0;
-  const theme: Theme = online || mode === "daily" ? "mixed" : setup.theme;
 
   const turnLabel = online
     ? og && view?.status === "playing"
@@ -975,6 +966,44 @@ export function Memory({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "memory",
+        title: gameName("memory", locale),
+        board: true,
+        options: [
+          {
+            label: t.size,
+            items: SIZE_IDS.map((id) => ({ id, label: `${SIZES[id].a}×${SIZES[id].b}` })),
+            value: setup.size,
+            onPick: (id) => setSetup({ ...setupRef.current, size: id as SizeId }),
+          },
+          {
+            label: t.look,
+            items: MEM_LOOKS.map((id) => {
+              const r = REWARDS.find((x) => x.kind === "memory" && x.id === id);
+              const lvl = r && "level" in r.unlock ? r.unlock.level : 0;
+              const mine = !!profile && !!r && owns(r, { level: levelFromXp(profile.xp).level, ach: profile.ach, ev: profile.ev, sp: profile.spr });
+              return { id, label: t.looks[id], locked: mine || id === "zellige" ? undefined : rewardsStrings[locale].level(lvl) };
+            }),
+            value: look,
+            onPick: (id) => {
+              if (isMemLook(id) && profile) setProfile(equip("memory", id));
+            },
+          },
+          {
+            label: t.playersLabel,
+            items: [2, 3, 4].map((n) => ({ id: String(n), label: o.players(n) })),
+            value: String(setup.players),
+            onPick: (id) => setSetup({ ...setupRef.current, players: Number(id) }),
+          },
+        ],
+        onPlay: (m) => {
+          if (m !== mode) toMode(m as Mode);
+          else begin(m as Mode);
+        },
+        inPlay: phase === "play" && !isOver(game) && !end,
+        ask,
+      }}
       scene="mahjong"
       modes={modes}
       mode={mode}
@@ -1040,96 +1069,10 @@ export function Memory({ locale }: { locale: Locale }) {
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game="memory" />
           )
-        ) : phase === "setup" ? (
-          <div className={s.setupLayer}>
-            <div className={s.setup} role="dialog" aria-label={t.setupTitle}>
-              <h2>{t.setupTitle}</h2>
-              <p>{mode === "2p" ? t.setupFriends : isLevel(mode) ? t.setupVs(c[mode]) : t.setupSolo}</p>
-              {mode === "2p" && (
-                <>
-                  <h3 className={s.setLabel}>{t.playersLabel}</h3>
-                  <div className={s.opts3} role="group" aria-label={t.playersLabel}>
-                    {[2, 3, 4].map((n) => (
-                      <button
-                        key={n}
-                        type="button"
-                        className={s.opt}
-                        aria-pressed={setup.players === n}
-                        onClick={() => {
-                          sfx.tap();
-                          setSetup({ ...setupRef.current, players: n });
-                        }}
-                      >
-                        <span className={s.dots}>
-                          {Array.from({ length: n }, (_, k) => (
-                            <i key={k} style={{ background: colorOf(k) }} />
-                          ))}
-                        </span>
-                        <b>{o.players(n)}</b>
-                      </button>
-                    ))}
-                  </div>
-                </>
-              )}
-              <h3 className={s.setLabel}>{t.size}</h3>
-              <div className={s.sizes} role="group" aria-label={t.size}>
-                {SIZE_IDS.map((id) => {
-                  const z = SIZES[id];
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      className={s.opt}
-                      aria-pressed={setup.size === id}
-                      onClick={() => {
-                        sfx.tap();
-                        setSetup({ ...setupRef.current, size: id });
-                      }}
-                    >
-                      <span className={s.mini} style={{ gridTemplateColumns: `repeat(${z.a}, 1fr)` }} aria-hidden="true">
-                        {Array.from({ length: z.a * z.b }, (_, k) => (
-                          <i key={k} />
-                        ))}
-                      </span>
-                      <b>
-                        {z.a}×{z.b}
-                      </b>
-                      <small>{t.pairsN(z.pairs)}</small>
-                    </button>
-                  );
-                })}
-              </div>
-              <h3 className={s.setLabel}>{t.theme}</h3>
-              <div className={s.opts3} role="group" aria-label={t.theme}>
-                {THEME_IDS.map((th) => (
-                  <button
-                    key={th}
-                    type="button"
-                    className={s.opt}
-                    aria-pressed={setup.theme === th}
-                    onClick={() => {
-                      sfx.tap();
-                      setSetup({ ...setupRef.current, theme: th });
-                    }}
-                  >
-                    <span className={s.sample} aria-hidden="true">
-                      {(th === "critters" ? [0, 1] : th === "garden" ? [19, 29] : [3, 31]).map((id) => (
-                        <svg key={id} viewBox="0 0 100 100" dangerouslySetInnerHTML={{ __html: ART[id] }} />
-                      ))}
-                    </span>
-                    <b>{t.themes[th]}</b>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className={s.go} onClick={() => begin(modeRef.current)} autoFocus>
-                {t.start}
-              </button>
-            </div>
-          </div>
         ) : null
       }
     >
-      <div ref={wrap} className={`${s.wrap} ${phase === "setup" && !online ? s.wrapSetup : ""}`}>
+      <div ref={wrap} className={s.wrap} data-look={look}>
         {strip && (
           <div className={`${s.players} ${nPlayers > 3 ? s.players4 : ""}`} role="list">
             {Array.from({ length: nPlayers }, (_, i) => {
@@ -1172,7 +1115,7 @@ export function Memory({ locale }: { locale: Locale }) {
               twin={cd.i === twinAt}
               live={cd.live}
               label={labelOf(cd)}
-              theme={theme}
+              look={look}
               col={cd.pos.col}
               row={cd.pos.row}
               onTap={stableTap}
@@ -1182,17 +1125,7 @@ export function Memory({ locale }: { locale: Locale }) {
         </div>
         {!online && (
           <div className={s.dock}>
-            {mode !== "daily" ? (
-              <button type="button" className={s.side} onClick={openSetup} disabled={phase === "setup"}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
-                </svg>
-                {SIZES[setup.size].a}×{SIZES[setup.size].b} · {t.themes[setup.theme]}
-              </button>
-            ) : (
+            {mode !== "daily" ? null : (
               <span className={s.dockNote}>
                 {c.dailyTitle(dailyNumber())} · {t.pairsN(SIZES[DAILY_SIZE].pairs)}
               </span>

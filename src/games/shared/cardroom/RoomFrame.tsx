@@ -48,10 +48,13 @@ export type RoomSpec = {
   icon?: string;
   /** A dice game: the daily card says "Daily dice". */
   dice?: boolean;
+  /** The label over the mode tiles when they aren't difficulties (Christmas Quiz: Solo / Party under "Players"). */
+  modesLabel?: string;
   /** Other modes shown as side cards (with a line under the name) instead of How hard tiles (Bingo's Caller). */
   sides?: { id: string; sub: string }[];
 };
-export type RoomOption = { label: string; items: { id: string; label: string }[]; value: string; onPick: (id: string) => void };
+/** `locked` = why an item can't be picked yet (a reward look: "Level 8"); the tile shows it and stays shut. */
+export type RoomOption = { label: string; items: { id: string; label: string; locked?: string }[]; value: string; onPick: (id: string) => void };
 
 type Mode = { id: string; label: string; daily?: boolean; done?: boolean };
 const SPECIAL = new Set(["online", "race", "2p"]);
@@ -283,8 +286,8 @@ export function RoomFrame({
                 </div>
                 {plain.length > 1 && (
                   <div className={r.group}>
-                    <span className={r.label}>{c.howHard}</span>
-                    <div className={r.tiles} role="radiogroup" aria-label={c.howHard}>
+                    <span className={r.label}>{room.modesLabel ?? c.howHard}</span>
+                    <div className={r.tiles} role="radiogroup" aria-label={room.modesLabel ?? c.howHard}>
                       {plain.map((m) => (
                         <button key={m.id} type="button" role="radio" aria-checked={pick === m.id} className={r.tile} onClick={() => choose(m.id)}>
                           {m.label}
@@ -303,13 +306,22 @@ export function RoomFrame({
                           type="button"
                           role="radio"
                           aria-checked={o.value === it.id}
+                          aria-disabled={it.locked ? true : undefined}
                           className={r.tile}
+                          data-locked={it.locked ? true : undefined}
                           onClick={() => {
+                            if (it.locked) return;
                             o.onPick(it.id);
                             setChanged(true);
                           }}
                         >
                           {it.label}
+                          {it.locked && (
+                            <small className={r.lock}>
+                              <Icon d={ICONS.lock} size={13} />
+                              {it.locked}
+                            </small>
+                          )}
                         </button>
                       ))}
                     </div>

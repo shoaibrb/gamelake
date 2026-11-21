@@ -507,25 +507,25 @@ const nl: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Mijnenveger is gratis in je browser te spelen. Dit is de klassieker, opnieuw gebouwd voor telefoons: ruim het meer op zonder de kogelvissen onder de vakjes wakker te maken. Elk veld is met logica op te lossen, dus gokken hoeft nooit.",
+        "Klassiek Mijnenveger, opnieuw gebouwd voor je telefoon: ruim de wei op zonder de mijnen onder de vakjes op te graven. Elk bord is met logica alleen op te lossen, dus je hoeft nooit te gokken.",
       howTo: [
-        "Tik op een vakje om te graven. Je eerste tik is altijd veilig en opent meestal een groot stuk water.",
-        "Een cijfer geeft aan hoeveel kogelvissen dat vakje raken, ook schuin.",
-        "Weet je zeker dat er een kogelvis onder een vakje zit? Druk lang op het vakje (of schakel naar de Vlagmodus) om het te markeren.",
-        "Open alle veilige vakjes om het meer schoon te krijgen. Tik je op een kogelvis, dan is het spel afgelopen.",
-        "Kies Makkelijk (9×9, 10 kogelvissen), Gemiddeld (14×10, 21) of Moeilijk (18×12, 36), of speel het dagelijkse meer dat voor iedereen hetzelfde is.",
+        "Tik op een vakje om te graven. Je eerste tik is altijd veilig en opent meestal een flink stuk van het veld.",
+        "Een getal laat zien hoeveel mijnen dat vakje raken, schuin meegeteld.",
+        "Weet je zeker dat er onder een vakje een mijn ligt, houd het dan ingedrukt (of kies de Vlag-modus) om een vlag te zetten.",
+        "Open alle veilige vakjes om het veld te ruimen. Graaf je een mijn op, dan is het spel voorbij.",
+        "Kies Makkelijk (9×9, 10 mijnen), Gemiddeld (14×10, 21) of Moeilijk (18×12, 36), of speel het Dagveld, voor iedereen hetzelfde.",
       ],
       tips: [
-        "Begin bij de randen van het open water: een 1 die maar één dicht vakje raakt, betekent dat dat vakje een kogelvis is.",
-        "Als bij een cijfer al alle kogelvissen een vlag hebben, zijn alle andere vakjes eromheen veilig.",
-        "Zoek naar de patronen 1-2-1 en 1-2-2-1 langs muren; die los je altijd op dezelfde manier op.",
-        "Zit je vast? Tik op Leer het me: Hops laat zien welke cijfers je moet lezen en welke vakjes die bepalen, en legt uit waarom. Per spel redt de reddingsboei je één keer.",
+        "Begin aan de randen van het open zand: een 1 die maar één dicht vakje raakt, betekent dat dat vakje een mijn is.",
+        "Heeft een getal al al zijn mijnen gemarkeerd, dan zijn alle andere vakjes eromheen veilig.",
+        "Let langs de randen op de patronen 1-2-1 en 1-2-2-1; die lossen altijd op dezelfde manier op.",
+        "Vast? Tik op Leer het me: Hops licht de getallen op die je moet lezen en de vakjes die ze bepalen, legt uit waarom, en het klavertje vier redt je één keer per spel.",
       ],
       faq: [
         ["Is deze Mijnenveger gratis?", "Ja. Mijnenveger op GameLake is gratis in je browser op telefoon, tablet en computer, zonder download en zonder account."],
-        ["Moet ik ooit gokken?", "Nee. Elk veld is zo gemaakt dat je het met logica kunt oplossen, vanaf je eerste tik."],
-        ["Hoe plaats ik een vlag op een telefoon?", "Druk lang op een vakje, of zet de modusknop op Vlag en tik."],
-        ["Wat is het dagelijkse meer?", "Eén veld per dag, hetzelfde voor alle spelers. Je tijd en score komen op de ranglijst van vandaag, en als je het elke dag oplost, bouw je een reeks op."],
+        ["Moet ik ooit gokken?", "Nee. Elk bord is zo gemaakt dat het vanaf je eerste tik met logica op te lossen is."],
+        ["Hoe zet ik een vlag op mijn telefoon?", "Houd een vakje ingedrukt, of zet de modusknop op Vlag en tik."],
+        ["Wat is het Dagveld?", "Eén bord per dag, voor iedereen hetzelfde. Je tijd en score komen op de ranglijst van vandaag, en elke dag oplossen bouwt je reeks op."],
       ],
     },
     sudoku: {
@@ -596,7 +596,7 @@ const nl: GuideSet = {
     },
     memory: {
       intro:
-        "Memory is gratis online te spelen in je browser: draai twee kaarten tegelijk om en vind elk paar. Kies een bord van 6 tot 18 paren met vijverdiertjes of plaatjes van de waterkant, verbeter je record in Solo, neem het op tegen Hops op Makkelijk, Gemiddeld of Moeilijk, speel met vrienden op één apparaat of online, en probeer hetzelfde dagelijkse bord als alle anderen.",
+        "Memory is gratis online te spelen in je browser: draai twee kaarten tegelijk om en vind elk paar. Kies een bord van 6 tot 18 paren met bazaarschatten (de kaarten Kosmische ansichtkaarten en Eilandverkenner speel je vrij door levels te halen), verbeter je record in Solo, neem het op tegen Hops op Makkelijk, Gemiddeld of Moeilijk, speel met vrienden op één apparaat of online, en probeer hetzelfde dagelijkse bord als alle anderen.",
       howTo: [
         "Alle kaarten liggen met de achterkant naar boven. Tik op een kaart om hem om te draaien en tik daarna op een tweede kaart.",
         "Passen de twee plaatjes bij elkaar, dan is het paar van jou en mag je nog een keer. Zo niet, dan draaien beide kaarten weer om, dus onthoud waar ze lagen!",
@@ -614,7 +614,7 @@ const nl: GuideSet = {
       faq: [
         ["Hoe speel je memory?", "Leg alle kaarten met de achterkant naar boven. Draai elke beurt twee kaarten om. Een passend paar is van jou en je mag nog een keer; twee verschillende plaatjes gaan weer met de achterkant naar boven. Als alle paren gevonden zijn, wint de speler met de meeste paren."],
         ["Hoeveel kaarten zitten er in een memoryspel?", "Hier kies je zelf: 12 kaarten (6 paren), 16 (8 paren), 20 (10 paren), 24 (12 paren) of 36 kaarten (18 paren). Kleine borden passen bij jonge kinderen; 36 kaarten is een echte geheugentraining."],
-        ["Is memory goed voor kinderen?", "Ja. Paren zoeken traint het korte-termijngeheugen, de concentratie en de aandacht, en voor de vijverplaatjes hoef je niet te kunnen lezen. Begin met 6 paren en ga naar een groter bord als het te makkelijk wordt."],
+        ["Is memory goed voor kinderen?", "Ja. Paren zoeken traint het korte-termijngeheugen, de concentratie en de aandacht, en voor de plaatjes hoef je niet te kunnen lezen. Begin met 6 paren en ga naar een groter bord als het te makkelijk wordt."],
         ["Wat is de beste strategie bij memory?", "Draai nieuwe kaarten om als je geen paar weet, en pak eerst de paren die je al hebt gezien. Onthoud ook de kaarten die je tegenstanders omdraaien."],
         ["Kan ik memory met vrienden spelen?", "Ja. Kies Vrienden voor 2 tot 4 spelers die om de beurt op één apparaat spelen, of Online om overal met vrienden te spelen via een link of een code, of met snel spelen."],
       ],

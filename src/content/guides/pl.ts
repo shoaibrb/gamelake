@@ -508,25 +508,25 @@ const pl: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Zagraj w Sapera online za darmo, prosto w przeglądarce. To klasyka przebudowana pod telefony: oczyść jezioro, nie budząc rozdymek ukrytych pod polami. Każdą planszę da się rozwiązać samą logiką, więc nigdy nie musisz zgadywać.",
+        "Klasyczny Saper w nowej wersji na telefon: oczyść łąkę, nie wykopując min ukrytych pod polami. Każdą planszę da się rozwiązać samą logiką, więc nigdy nie musisz zgadywać.",
       howTo: [
-        "Stuknij dowolne pole, żeby je odkopać. Pierwsze stuknięcie jest zawsze bezpieczne i zwykle odsłania spory kawałek wody.",
-        "Liczba pokazuje, ile rozdymek styka się z danym polem, także po przekątnej.",
-        "Gdy masz pewność, że pod polem jest rozdymka, przytrzymaj je (albo przełącz na tryb flagi), żeby je oznaczyć.",
-        "Odkryj wszystkie bezpieczne pola, żeby oczyścić jezioro. Stuknięcie rozdymki kończy grę.",
-        "Wybierz poziom Łatwy (9×9, 10 rozdymek), Średni (14×10, 21) albo Trudny (18×12, 36). Możesz też zagrać w Jezioro dnia, takie samo dla wszystkich.",
+        "Dotknij dowolnego pola, żeby kopać. Pierwsze dotknięcie jest zawsze bezpieczne i zwykle odkrywa spory kawałek pola.",
+        "Liczba pokazuje, ile min styka się z tym polem, licząc też po skosie.",
+        "Gdy masz pewność, że pod polem jest mina, przytrzymaj je (albo przełącz na tryb Flagi), żeby wbić flagę.",
+        "Odkryj wszystkie bezpieczne pola, żeby oczyścić planszę. Wykopanie miny kończy grę.",
+        "Wybierz Łatwy (9×9, 10 min), Średni (14×10, 21) lub Trudny (18×12, 36) albo zagraj w Pole dnia, takie samo dla wszystkich.",
       ],
       tips: [
-        "Zacznij od brzegów otwartej wody: jedynka stykająca się tylko z jednym zamkniętym polem oznacza, że na tym polu jest rozdymka.",
-        "Jeśli przy liczbie oznaczono już wszystkie rozdymki, każde inne pole wokół niej jest bezpieczne.",
-        "Szukaj układów 1-2-1 i 1-2-2-1 przy ścianach. Zawsze rozwiązują się tak samo.",
-        "Zacięło się? Stuknij Naucz mnie: Hops podświetli liczby do odczytania i pola, o których decydują, i wyjaśni dlaczego. A koło ratunkowe ratuje cię raz na grę.",
+        "Zacznij od brzegów odkrytego piasku: 1, które dotyka tylko jednego zakrytego pola, oznacza, że to pole jest miną.",
+        "Jeśli liczba ma już oznaczone wszystkie swoje miny, każde inne pole wokół niej jest bezpieczne.",
+        "Szukaj przy krawędziach wzorów 1-2-1 i 1-2-2-1; zawsze rozwiązują się tak samo.",
+        "Utknąłeś? Dotknij Naucz mnie: Hops podświetli liczby do odczytania i pola, które rozstrzygają, wyjaśni dlaczego, a koniczyna na szczęście raz na grę cię uratuje.",
       ],
       faq: [
-        ["Czy ten Saper jest darmowy?", "Tak. Saper na GameLake jest darmowy w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i rejestracji."],
-        ["Czy muszę zgadywać?", "Nie. Każda plansza jest generowana tak, żeby dało się ją rozwiązać logiką od pierwszego stuknięcia."],
-        ["Jak postawić flagę na telefonie?", "Przytrzymaj pole albo przełącz przycisk trybu na flagę i stukaj."],
-        ["Czym jest Jezioro dnia?", "To jedna plansza dziennie, taka sama dla wszystkich graczy. Twój czas i wynik trafiają do dzisiejszego rankingu, a rozwiązywanie jej codziennie buduje twoją serię."],
+        ["Czy ten Saper jest darmowy?", "Tak. Saper w GameLake jest darmowy w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez rejestracji."],
+        ["Czy kiedykolwiek muszę zgadywać?", "Nie. Każda plansza jest tworzona tak, żeby dało się ją rozwiązać logiką od pierwszego dotknięcia."],
+        ["Jak postawić flagę na telefonie?", "Przytrzymaj pole albo przełącz przycisk trybu na Flagę i dotknij."],
+        ["Czym jest Pole dnia?", "Jedna plansza dziennie, taka sama dla wszystkich graczy. Twój czas i wynik trafiają do dzisiejszego rankingu, a rozwiązywanie codziennie wydłuża serię."],
       ],
     },
     sudoku: {
@@ -597,7 +597,7 @@ const pl: GuideSet = {
     },
     memory: {
       intro:
-        "Zagraj w memory online za darmo: odkrywaj po dwie karty i znajdź wszystkie pasujące pary. Wybierz planszę od 6 do 18 par z mieszkańcami stawu lub obrazkami znad jeziora, pobij swój rekord w Solo, zmierz się z Hopsem na poziomie Łatwym, Średnim lub Trudnym, zagraj ze znajomymi na jednym urządzeniu albo online i spróbuj planszy dnia, tej samej dla wszystkich.",
+        "Zagraj w memory online za darmo: odkrywaj po dwie karty i znajdź wszystkie pasujące pary. Wybierz planszę od 6 do 18 par ze skarbami z bazaru (karty Kosmiczne pocztówki i Odkrywca wysp odblokujesz, zdobywając poziomy), pobij swój rekord w Solo, zmierz się z Hopsem na poziomie Łatwym, Średnim lub Trudnym, zagraj ze znajomymi na jednym urządzeniu albo online i spróbuj planszy dnia, tej samej dla wszystkich.",
       howTo: [
         "Wszystkie karty zaczynają zakryte. Stuknij kartę, żeby ją odkryć, a potem drugą.",
         "Jeśli obrazki pasują, para jest twoja i ruszasz jeszcze raz. Jeśli nie, obie karty znowu się zakrywają, więc zapamiętaj, gdzie leżały!",
@@ -615,7 +615,7 @@ const pl: GuideSet = {
       faq: [
         ["Jak grać w memory?", "Rozłóż wszystkie karty zakryte. W swoim ruchu odkryj dwie karty. Pasująca para jest twoja i grasz dalej, a dwa różne obrazki wracają zakryte. Gdy znajdziecie wszystkie pary, wygrywa gracz z największą liczbą par."],
         ["Ile kart jest w memory?", "Tutaj sam wybierasz: 12 kart (6 par), 16 (8 par), 20 (10 par), 24 (12 par) lub 36 kart (18 par). Małe plansze są dobre dla młodszych dzieci, a 36 kart to prawdziwy trening pamięci."],
-        ["Czy memory jest dobre dla dzieci?", "Tak. Szukanie par ćwiczy pamięć krótkotrwałą, koncentrację i uwagę, a obrazki ze stawu nie wymagają czytania. Zacznij od 6 par i przejdź wyżej, gdy zrobi się łatwo."],
+        ["Czy memory jest dobre dla dzieci?", "Tak. Szukanie par ćwiczy pamięć krótkotrwałą, koncentrację i uwagę, a obrazki nie wymagają czytania. Zacznij od 6 par i przejdź wyżej, gdy zrobi się łatwo."],
         ["Jaka jest najlepsza strategia w memory?", "Odkrywaj nowe karty, gdy nie znasz żadnej pary, a pary, które już widziałeś, zbieraj w pierwszej kolejności. Pamiętaj też karty, które odkrywają przeciwnicy."],
         ["Czy mogę zagrać w memory ze znajomymi?", "Tak. Wybierz Znajomi, żeby grać we 2 do 4 osób na zmianę na jednym urządzeniu, albo Online, żeby zagrać ze znajomymi gdziekolwiek przez link lub kod, albo w szybkim meczu."],
       ],

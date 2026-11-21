@@ -507,25 +507,25 @@ const sv: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Klassiska Minröj, ombyggt för mobilen: rensa sjön utan att väcka blåsfiskarna som gömmer sig under rutorna. Varje bräde går att lösa med enbart logik, så du behöver aldrig gissa.",
+        "Klassisk Minröjning, ombyggd för mobilen: röj ängen utan att gräva fram minorna som gömmer sig under rutorna. Varje bräde går att lösa med bara logik, så du behöver aldrig gissa.",
       howTo: [
-        "Tryck på valfri ruta för att gräva. Ditt första tryck är alltid säkert och öppnar oftast en stor vattenyta.",
-        "En siffra visar hur många blåsfiskar som rör vid rutan, även på diagonalen.",
-        "När du är säker på att en ruta gömmer en blåsfisk håller du ner fingret på den (eller byter till flaggläge) för att markera den.",
-        "Öppna alla säkra rutor för att rensa sjön. Trycker du på en blåsfisk är spelet slut.",
-        "Välj Lätt (9×9, 10 blåsfiskar), Medel (14×10, 21) eller Svår (18×12, 36), eller spela Dagens sjö som är densamma för alla.",
+        "Tryck på valfri ruta för att gräva. Ditt första tryck är alltid säkert och öppnar oftast en stor del av fältet.",
+        "En siffra visar hur många minor som rör rutan, diagonalt inräknat.",
+        "När du är säker på att en ruta döljer en mina, håll inne på den (eller byt till Flagga) för att sätta en flagga.",
+        "Öppna alla säkra rutor för att röja fältet. Gräver du fram en mina är spelet slut.",
+        "Välj Lätt (9×9, 10 minor), Medel (14×10, 21) eller Svår (18×12, 36), eller spela Dagens fält som är likadant för alla.",
       ],
       tips: [
-        "Börja vid kanterna av det öppna vattnet: en 1:a som bara rör vid en stängd ruta betyder att rutan är en blåsfisk.",
-        "Om en siffra redan har alla sina blåsfiskar flaggade är alla andra rutor runt den säkra.",
-        "Leta efter mönstren 1-2-1 och 1-2-2-1 längs väggarna. De löser sig alltid på samma sätt.",
-        "Kört fast? Tryck på Lär mig: Hops lyser upp siffrorna du ska läsa och rutorna de avgör, och förklarar varför. Livbojen räddar dig en gång per spel.",
+        "Börja vid kanterna av den öppna sanden: en 1:a som bara rör en stängd ruta betyder att den rutan är en mina.",
+        "Om en siffra redan har alla sina minor flaggade är alla andra rutor runt den säkra.",
+        "Leta efter mönstren 1-2-1 och 1-2-2-1 längs kanterna; de löses alltid på samma sätt.",
+        "Fastnat? Tryck på Lär mig: Hops tänder siffrorna du ska läsa och rutorna de avgör, förklarar varför, och fyrklövern räddar dig en gång per spel.",
       ],
       faq: [
-        ["Är det här Minröj gratis?", "Ja. Minröj på GameLake är gratis i webbläsaren på mobil, surfplatta och dator, utan nedladdning och utan registrering."],
-        ["Måste jag någonsin gissa?", "Nej. Varje bräde skapas så att det går att lösa med logik från ditt första tryck."],
-        ["Hur sätter jag en flagga på mobilen?", "Håll ner fingret på en ruta, eller byt läge med knappen till flagga och tryck."],
-        ["Vad är Dagens sjö?", "Ett bräde per dag, detsamma för alla spelare. Din tid och dina poäng hamnar på dagens topplista, och om du löser den varje dag bygger du upp din svit."],
+        ["Är den här Minröjningen gratis?", "Ja. Minröjning på GameLake är gratis i webbläsaren på mobil, surfplatta och dator, utan nedladdning och utan konto."],
+        ["Måste jag någonsin gissa?", "Nej. Varje bräde skapas så att det kan lösas med logik från första trycket."],
+        ["Hur sätter jag en flagga på mobilen?", "Håll inne på en ruta, eller byt lägesknappen till Flagga och tryck."],
+        ["Vad är Dagens fält?", "Ett bräde per dag, likadant för alla spelare. Din tid och poäng hamnar på dagens topplista, och löser du det varje dag växer din svit."],
       ],
     },
     sudoku: {
@@ -596,7 +596,7 @@ const sv: GuideSet = {
     },
     memory: {
       intro:
-        "Spela Memory gratis online: vänd två kort åt gången och hitta alla par. Välj en bräda med 6 till 18 par med djur från dammen eller bilder från sjökanten, slå ditt rekord i Solo, ta dig an Hops på Lätt, Medel eller Svår, spela mot vänner på samma enhet eller online och testa samma Dagens pussel som alla andra.",
+        "Spela Memory gratis online: vänd två kort åt gången och hitta alla par. Välj en bräda med 6 till 18 par med skatter från basaren (korten Kosmiska vykort och Öutforskaren låser du upp när du går upp i nivå), slå ditt rekord i Solo, ta dig an Hops på Lätt, Medel eller Svår, spela mot vänner på samma enhet eller online och testa samma Dagens pussel som alla andra.",
       howTo: [
         "Alla kort ligger först med baksidan upp. Tryck på ett kort för att vända det och sedan på ett till.",
         "Om de två bilderna matchar är paret ditt och du får spela igen. Om de inte gör det vänds båda korten tillbaka, så kom ihåg var de låg!",
@@ -614,7 +614,7 @@ const sv: GuideSet = {
       faq: [
         ["Hur spelar man memory?", "Lägg alla kort med baksidan upp. Vänd två kort i varje tur. Ett matchande par är ditt och du spelar igen, två olika bilder vänds tillbaka. När alla par är hittade vinner den som har flest par."],
         ["Hur många kort är det i memory?", "Här väljer du själv: 12 kort (6 par), 16 (8 par), 20 (10 par), 24 (12 par) eller 36 kort (18 par). Små brädor passar yngre barn, medan 36 kort är riktig minnesträning."],
-        ["Är memory bra för barn?", "Ja. Att para ihop kort tränar korttidsminnet, koncentrationen och uppmärksamheten, och bilderna från dammen kräver ingen läsning. Börja med 6 par och gå upp när det känns lätt."],
+        ["Är memory bra för barn?", "Ja. Att para ihop kort tränar korttidsminnet, koncentrationen och uppmärksamheten, och bilderna kräver ingen läsning. Börja med 6 par och gå upp när det känns lätt."],
         ["Vilken är den bästa strategin i memory?", "Vänd nya kort när du inte känner till något par, och ta de par du redan har sett först. Kom också ihåg vilka kort motståndarna vänder."],
         ["Kan man spela memory med vänner?", "Ja. Välj Vänner för 2 till 4 spelare som turas om på samma enhet, eller Online för att spela mot vänner var som helst med en länk eller en kod, eller med Snabbmatch."],
       ],

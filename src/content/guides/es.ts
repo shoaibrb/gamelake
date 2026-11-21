@@ -508,25 +508,25 @@ const es: GuideSet = {
     },
     minesweeper: {
       intro:
-        "El Buscaminas de siempre, rehecho para el móvil: despeja el lago sin despertar a los peces globo escondidos bajo las casillas. Todos los tableros se resuelven solo con lógica, así que nunca tendrás que adivinar.",
+        "El Buscaminas clásico, rehecho para el móvil: despeja el prado sin desenterrar las minas escondidas bajo las casillas. Todos los tableros se resuelven solo con lógica, así que nunca tendrás que adivinar.",
       howTo: [
-        "Toca cualquier casilla para cavar. El primer toque siempre es seguro y casi siempre abre una buena zona de agua.",
-        "Cada número indica cuántos peces globo tocan esa casilla, contando también las diagonales.",
-        "Cuando tengas claro que una casilla esconde un pez globo, mantenla pulsada (o cambia al modo Bandera) para marcarla.",
-        "Abre todas las casillas seguras para despejar el lago. Si tocas un pez globo, se acaba la partida.",
-        "Elige Fácil (9×9, 10 peces globo), Medio (14×10, 21) o Difícil (18×12, 36), o juega el lago Diario, que es el mismo para todo el mundo.",
+        "Toca cualquier casilla para cavar. El primer toque siempre es seguro y suele abrir un buen trozo del campo.",
+        "Un número indica cuántas minas tocan esa casilla, contando las diagonales.",
+        "Cuando estés seguro de que una casilla esconde una mina, mantenla pulsada (o cambia al modo Bandera) para clavar una bandera.",
+        "Abre todas las casillas seguras para despejar el campo. Desenterrar una mina termina la partida.",
+        "Elige Fácil (9×9, 10 minas), Medio (14×10, 21) o Difícil (18×12, 36), o juega el campo Diario, igual para todos.",
       ],
       tips: [
-        "Empieza por los bordes del agua abierta: un 1 que solo toca una casilla cerrada significa que ahí hay un pez globo.",
-        "Si un número ya tiene todos sus peces globo marcados con bandera, el resto de casillas a su alrededor son seguras.",
-        "Fíjate en los patrones 1-2-1 y 1-2-2-1 junto a las paredes: siempre se resuelven de la misma forma.",
-        "¿Atascado? Toca Enséñame: Hops ilumina los números que debes mirar y las casillas que deciden, y te explica por qué, y el salvavidas te rescata una vez por partida.",
+        "Empieza por los bordes de la arena abierta: un 1 que toca una sola casilla cerrada significa que esa casilla es una mina.",
+        "Si un número ya tiene todas sus minas marcadas, el resto de casillas a su alrededor son seguras.",
+        "Busca los patrones 1-2-1 y 1-2-2-1 junto a los bordes; siempre se resuelven igual.",
+        "¿Atascado? Toca Enséñame: Hops ilumina los números que hay que leer y las casillas que deciden, te explica por qué, y el trébol de la suerte te salva una vez por partida.",
       ],
       faq: [
-        ["¿El Buscaminas es gratis?", "Sí. El Buscaminas de GameLake se juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin registrarte."],
-        ["¿Alguna vez tengo que adivinar?", "No. Cada tablero se genera para que puedas resolverlo con lógica desde el primer toque."],
-        ["¿Cómo pongo una bandera en el móvil?", "Mantén pulsada una casilla o cambia el botón de modo a Bandera y toca."],
-        ["¿Qué es el lago Diario?", "Un tablero al día, igual para todos los jugadores. Tu tiempo y tu puntuación entran en la clasificación del día, y si lo resuelves cada día vas sumando racha."],
+        ["¿Este Buscaminas es gratis?", "Sí. El Buscaminas de GameLake es gratis en el navegador del móvil, la tableta y el ordenador, sin descargas ni registro."],
+        ["¿Alguna vez tengo que adivinar?", "No. Todos los tableros se generan para poder resolverse con lógica desde el primer toque."],
+        ["¿Cómo pongo una bandera en el móvil?", "Mantén pulsada una casilla, o cambia el botón de modo a Bandera y toca."],
+        ["¿Qué es el campo Diario?", "Un tablero al día, el mismo para todos los jugadores. Tu tiempo y tu puntuación van a la clasificación de hoy, y resolverlo cada día suma a tu racha."],
       ],
     },
     sudoku: {
@@ -597,7 +597,7 @@ const es: GuideSet = {
     },
     memory: {
       intro:
-        "Juega al juego de memoria gratis online: gira dos cartas cada vez y encuentra todas las parejas. Elige un tablero de 6 a 18 parejas con animales del estanque o dibujos de la orilla, supera tu récord en Solo, reta a Hops en Fácil, Medio o Difícil, juega con amigos en el mismo dispositivo u online y prueba el tablero diario, el mismo para todos.",
+        "Juega al juego de memoria gratis online: gira dos cartas cada vez y encuentra todas las parejas. Elige un tablero de 6 a 18 parejas con tesoros de bazar (las cartas Postales cósmicas y Explorador de islas se desbloquean al subir de nivel), supera tu récord en Solo, reta a Hops en Fácil, Medio o Difícil, juega con amigos en el mismo dispositivo u online y prueba el tablero diario, el mismo para todos.",
       howTo: [
         "Todas las cartas empiezan boca abajo. Toca una carta para darle la vuelta y luego toca otra.",
         "Si los dos dibujos son iguales, la pareja es tuya y vuelves a jugar. Si no, las dos cartas se dan la vuelta: ¡recuerda dónde estaban!",

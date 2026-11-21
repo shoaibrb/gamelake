@@ -80,7 +80,7 @@ const article: TranslatedArticle = {
             focus: ["3,6"],
             found: [["3,10", "3,4"]],
           },
-          alt: "12'ye 12'lik bir kelime avı. Bütün tabloda tek bir F var, açık yeşil halkalı; NİLÜFER kelimesi onun üzerinden sağdan sola, ters yönde işaretli.",
+          alt: "12'ye 12'lik bir kelime avı. Bütün tabloda tek bir F var, altın sarısı halkalı; NİLÜFER kelimesi onun üzerinden sağdan sola, ters yönde işaretli.",
           caption:
             "NİLÜFER'i mi arıyorsun? Bu tabloda tek bir F var, yani NİLÜFER ondan geçmek zorunda. Sağdan sola, ters yönde uzanıyor.",
         },

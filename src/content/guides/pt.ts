@@ -508,25 +508,25 @@ const pt: GuideSet = {
     },
     minesweeper: {
       intro:
-        "O Campo Minado clássico, refeito para o celular: limpe o lago sem acordar os baiacus escondidos debaixo das casas. Todo tabuleiro pode ser resolvido só com lógica, então você nunca precisa chutar.",
+        "O Campo Minado clássico, refeito para o celular: limpe o campo sem desenterrar as minas escondidas sob os quadrados. Todo tabuleiro se resolve só com lógica, então você nunca precisa chutar.",
       howTo: [
-        "Toque em qualquer casa para cavar. O primeiro toque é sempre seguro e costuma abrir um bom pedaço de água.",
-        "O número mostra quantos baiacus encostam naquele quadrado, contando as diagonais.",
-        "Quando tiver certeza de que uma folha esconde um baiacu, segure o dedo nela (ou mude para o modo Bandeira) para marcá-la.",
-        "Abra todas as folhas seguras para limpar o lago. Se tocar num baiacu, o jogo acaba.",
-        "Escolha Fácil (9×9, 10 baiacus), Médio (14×10, 21) ou Difícil (18×12, 36), ou jogue o lago Diário, que é o mesmo para todo mundo.",
+        "Toque em qualquer quadrado para cavar. O primeiro toque é sempre seguro e costuma abrir um bom pedaço do campo.",
+        "Um número mostra quantas minas encostam naquele quadrado, contando as diagonais.",
+        "Quando tiver certeza de que um quadrado esconde uma mina, segure o dedo nele (ou mude para o modo Bandeira) para fincar uma bandeira.",
+        "Abra todos os quadrados seguros para limpar o campo. Desenterrar uma mina encerra a partida.",
+        "Escolha Fácil (9×9, 10 minas), Médio (14×10, 21) ou Difícil (18×12, 36), ou jogue o campo Diário, igual para todos.",
       ],
       tips: [
-        "Comece pelas bordas da água aberta: um 1 encostado em uma única folha fechada quer dizer que ali tem um baiacu.",
-        "Se um número já está com todos os baiacus marcados com bandeira, todas as outras folhas em volta dele são seguras.",
-        "Fique de olho nos padrões 1-2-1 e 1-2-2-1 junto às paredes; eles sempre se resolvem do mesmo jeito.",
-        "Travou? Toque em Me ensina: o Hops destaca os números para olhar e as folhas que eles decidem, e explica o porquê, e a Boia salva você uma vez por partida.",
+        "Comece pelas bordas da areia aberta: um 1 que encosta em um só quadrado fechado quer dizer que aquele quadrado é uma mina.",
+        "Se um número já tem todas as minas marcadas, todos os outros quadrados ao redor dele são seguros.",
+        "Procure os padrões 1-2-1 e 1-2-2-1 junto às bordas; eles sempre se resolvem do mesmo jeito.",
+        "Travou? Toque em Me ensina: o Hops ilumina os números para ler e os quadrados que eles decidem, explica o porquê, e o trevo da sorte salva você uma vez por partida.",
       ],
       faq: [
-        ["O Campo Minado é grátis?", "Sim. O Campo Minado do GameLake é grátis e roda no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
-        ["Em algum momento eu preciso chutar?", "Não. Todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque."],
-        ["Como coloco uma bandeira no celular?", "Segure o dedo sobre uma casa, ou troque o botão de modo para Bandeira e toque."],
-        ["O que é o lago Diário?", "Um tabuleiro por dia, igual para todos os jogadores. Seu tempo e sua pontuação entram no ranking do dia, e resolver todo dia aumenta a sua sequência."],
+        ["Este Campo Minado é grátis?", "Sim. O Campo Minado do GameLake é grátis no navegador do celular, tablet e computador, sem download e sem cadastro."],
+        ["Algum dia preciso chutar?", "Não. Todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque."],
+        ["Como coloco uma bandeira no celular?", "Segure o dedo num quadrado, ou mude o botão de modo para Bandeira e toque."],
+        ["O que é o campo Diário?", "Um tabuleiro por dia, o mesmo para todos. Seu tempo e sua pontuação entram no ranking do dia, e resolver todo dia aumenta sua sequência."],
       ],
     },
     sudoku: {
@@ -597,7 +597,7 @@ const pt: GuideSet = {
     },
     memory: {
       intro:
-        "Jogue o jogo da memória grátis online: vire duas cartas por vez e encontre todos os pares. Escolha um tabuleiro de 6 a 18 pares com bichos do lago ou figuras da beira do lago, bata seu recorde no Solo, enfrente o Hops no Fácil, Médio ou Difícil, jogue com amigos no mesmo aparelho ou online e tente o tabuleiro diário, igual para todo mundo.",
+        "Jogue o jogo da memória grátis online: vire duas cartas por vez e encontre todos os pares. Escolha um tabuleiro de 6 a 18 pares com tesouros de bazar (as cartas Postais cósmicos e Explorador de ilhas são liberadas ao subir de nível), bata seu recorde no Solo, enfrente o Hops no Fácil, Médio ou Difícil, jogue com amigos no mesmo aparelho ou online e tente o tabuleiro diário, igual para todo mundo.",
       howTo: [
         "Todas as cartas começam viradas para baixo. Toque em uma carta para virá-la e depois em outra.",
         "Se as duas figuras forem iguais, o par é seu e você joga de novo. Se não forem, as duas cartas voltam: lembre onde elas estavam!",

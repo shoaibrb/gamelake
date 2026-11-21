@@ -206,7 +206,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "On GameLake you never have to guess. Every board is generated so it can be solved by logic from your first tap, so if you're stuck, there's always a deduction to find. Tap **Teach me** and Hops the turtle lights up the numbers to read and the squares they decide, and explains why in plain words. You also get a life ring that saves you once per game.",
+          text: "On GameLake you never have to guess. Every board is generated so it can be solved by logic from your first tap, so if you're stuck, there's always a deduction to find. Tap **Teach me** and Hops the turtle lights up the numbers to read and the squares they decide, and explains why in plain words. You also get a lucky clover that saves you once per game.",
         },
       ],
     },

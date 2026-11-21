@@ -617,7 +617,8 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
 /* ---------------- Word Search ---------------- */
 
 /** Highlighter colours from src/games/wordsearch/WordSearch.tsx. */
-const INKS = ["#C8F53B", "#1FD1C1", "#FF8A57", "#FFC93C", "#FF7AA8", "#8C7BFF"];
+/** The game's "Botanical Field Notes" watercolour washes for found words. */
+const INKS = ["#8FB996", "#E8A3A8", "#E7C46B", "#B9A6D9", "#9CC6DE", "#F2B38A"];
 
 export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
   const lad = !!d.ladder;
@@ -633,7 +634,7 @@ export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
   };
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={Math.min(420, W)}>
-      <rect width={W} height={H} rx={16} fill={lad ? "#3b2516" : C.water} />
+      <rect width={W} height={H} rx={lad ? 16 : 6} fill={lad ? "#3b2516" : "#f3efe2"} />
       {lad &&
         d.rows.map((row, r) =>
           Array.from(row).map((ch, c) =>
@@ -656,7 +657,7 @@ export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
             x2={q.x}
             y2={q.y}
             stroke={lad ? "#7f9a6a" : INKS[i % INKS.length]}
-            strokeOpacity={lad ? 0.55 : 0.42}
+            strokeOpacity={lad ? 0.55 : 0.6}
             strokeWidth={S * 0.82}
             strokeLinecap="round"
           />
@@ -675,7 +676,7 @@ export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
                 y1={p.y + Math.sin(a) * S * 0.45}
                 x2={p.x + Math.cos(a) * len}
                 y2={p.y + Math.sin(a) * len}
-                color={lad ? "#e0b85a" : C.lime}
+                color={lad ? "#e0b85a" : "#c9963c"}
                 width={3}
               />
             );
@@ -690,8 +691,9 @@ export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
             dy="0.36em"
             textAnchor="middle"
             fontSize={20}
-            fontWeight={700}
-            fill={lad ? "#2f2418" : C.text}
+            fontWeight={lad ? 700 : 400}
+            fontFamily={lad ? undefined : "Marcellus, Georgia, serif"}
+            fill={lad ? "#2f2418" : "#2f3a2c"}
             opacity={d.compass && d.compass !== `${r},${c}` ? 0.4 : 1}
           >
             {ch}
@@ -707,7 +709,7 @@ export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
             cy={p.y}
             r={S * 0.44}
             fill="none"
-            stroke={lad ? "#e0b85a" : C.lime}
+            stroke={lad ? "#e0b85a" : "#d9a95b"}
             strokeWidth={3}
           />
         );

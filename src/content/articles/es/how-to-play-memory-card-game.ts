@@ -32,8 +32,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "17", "?", "-"], ["0", "?", "?", "-"], ["?", "?", "17", "?"]], ring: ["0,1", "2,2"] },
-          alt: "Un tablero de memorama de 12 huecos. Dos cartas de búho están boca arriba y marcadas en lima como pareja, una carta de mariquita está boca arriba, dos huecos están vacíos porque ya se llevaron una pareja y el resto de cartas están boca abajo.",
-          caption: "Dos búhos: ¡pareja! Quédatelos y voltea otras dos. La gemela de la mariquita sigue escondida.",
+          alt: "Un tablero de memorama de 12 huecos. Dos cartas de palmera están boca arriba y marcadas en dorado como pareja, una carta de farol está boca arriba, dos huecos están vacíos porque ya se llevaron una pareja y el resto de cartas están boca abajo.",
+          caption: "Dos palmeras: ¡pareja! Quédatelas y voltea otras dos. La gemela del farol sigue escondida.",
         },
       ],
     },

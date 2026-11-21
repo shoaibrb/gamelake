@@ -19,6 +19,7 @@ const UPRIGHT = new Set([
   "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
   "chinesecheckers", "yutnori", "janggi", "shogi", "go", "connect4", "reversi", "brickbreaker", "pinball", "whackamole", "yatzy", "morris", "dotsandboxes",
   "farkle", "shutthebox", "bingo",
+  "minesweeper", "xmasquiz",
 ]);
 
 /**

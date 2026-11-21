@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
+import { gameName } from "@/lib/games";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
@@ -62,7 +63,8 @@ function store<T>(k: string, v?: T | null): T | null {
 }
 const levelKey = (r: Region, m: Level) => `gl-mapquiz-level-${r}-${m}`;
 const dailyKey = () => `gl-mapquiz-daily-${todayKey()}`;
-const COLORS: Record<Result, string> = { 1: "#c8f53b", 2: "#1fd1c1", 3: "#ff9a3c", 0: "#ff5a6e" };
+// the explorer's chart inks: first try sage, second ochre, third copper, missed rust
+const COLORS: Record<Result, string> = { 1: "#9fc27f", 2: "#e2bf5f", 3: "#e0915a", 0: "#d4705f" };
 const fmt = (secs: number) => `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
 
 type View = { x: number; y: number; w: number; h: number };
@@ -570,6 +572,7 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
   return (
     <GameShell
       locale={locale}
+      room={{ id: "mapquiz", title: gameName("mapquiz", locale), board: true }}
       scene="mapquiz"
       modes={modes}
       mode={mode}

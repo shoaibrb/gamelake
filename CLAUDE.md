@@ -436,13 +436,36 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   Their setup dialogs are gone (`options`, `onPlay`, `ask`). Guides, articles and diagrams say the new colours (star/dotsboxes/ttt
   diagrams); "pond friends" lines dropped. Covers from `/home/claude/tools/boards2/covers.py` (draws with the canvas generator `gen.py`).
 
+## Puzzle and quiz games: own frames (21 Nov 2026)
+Shoaib approved the canvas "Puzzle and quiz games: own frame" (https://claude.ai/artifact/8wFoYujgU1Yq3dpZKRNvZa): all eight use the room frame
+(GameShell `room`, `ROOMS` in cardroom/rooms.ts, track names in cardroom/strings.ts; Sudoku has no music). Minesweeper, Sudoku and Word Search
+lost their own lake frames (top row, Hops line, own end cards): GameShell now draws bar, start card and end card (`end` = an EndCard built from
+the game's endInfo / raceEnd). minesweeper.module.css stays: GameShell, Coach, ModeSeg, Online and other games still import it.
+- Minesweeper "Spring Meadow": `meadow.module.css` (two-tone grass, sand when dug, coloured numbers in Baloo 2, red pennants, iron mines,
+  daisies on some squares); the life ring is a lucky clover; every lake/pufferfish line in strings, quick start, page guides and articles
+  became meadow/mines in 12 languages. Diagram kind `mines` draws the meadow (orange spiky mines and green ticks stay: the guides name them).
+- Sudoku "The Puzzle Book": an open hardback (`.book` is a size container: ≥760 px a spread, keys and tools on the left page, the printed
+  grid on the right; narrower one page). Givens in Fraunces, your numbers in blue Caveat ink (`/fonts/velvet.css` loaded by the game).
+- Word Search "Botanical Field Notes": paper sheet + pinned notes card (beside the sheet ≥760 px), watercolour washes (`INKS`), Marcellus.
+  The Christmas / New Year / Valentine pages keep their cards and get festive rooms (wordsearchXmas/Ny/Val).
+- Memory Match: three looks, worn like Water Sort's (`MEMORY_LOOKS` in rewards.ts, kind `memory`: Zellige Tiles for everyone, Cosmic
+  Postcards level 8, Island Explorer level 15; Rewards tab "Memory looks"). `art.ts`: `ART[look]` = 18 pictures per look with the same ids
+  (a board is the same game in every look; names `pics[look]` in 12 languages), `BACKS[look]` the card back. PIC_COUNT is 18 (was 36: the pond
+  pictures are gone); the Daily leaves out six a day (`dailyLayout`). Size, look (locked tiles show the level: RoomOption items take `locked`)
+  and players are on the start card; the in-game setup dialog is gone.
+- Nonograms "Cross-Stitch": aida linen, red X stitches, tan dots for marked squares, Patrick Hand clues. Its diagram keeps its legend colours.
+- Flag Quiz "Passport Desk" (passport page, stamp flag, luggage-tag answers; Flags / Capitals / Europe capitals on the start card,
+  `kindLabel`), Map Quiz "Explorer's Chart" (parchment, cream countries, sage/ochre/copper/rust for found, red ink target), Christmas Quiz
+  "Game Show Night" (marquee-bulb question board, red/green/gold/blue answers; its pack picker stays in the game; New Year page = xmasquizNy).
+- `RoomSpec.modesLabel` names the mode tiles when they aren't difficulties (Christmas Quiz: Players). Start-card tiles no longer break words.
+- Covers from `/home/claude/tools/puz/covers.py` (art in `gen.py`, the canvas generator), not covers.js (its memory() still draws the old pond art).
+
 ## Online card in the game's look, and its × (fixed 21 Nov 2026, Shoaib: "major issue across all games")
 Every own-look game's online card (lobby, Play a friend, waiting, Quick match looking) takes the game's colours: the Cozy kit's
 `cz.online` reads the game's `--cz-*` (any game can use it by setting those on its look: Hangman does, a parchment card under the
 lantern), rooms set `--card-bg` on `.look`, Gomoku/Pool/Ruckus/Velvet have their own `olLook`. Every look styles the parts by `data-ol`
 (card, title, close, choice, ico, pill (unpicked too), go, ghost, cancel, code, input, optname); read-only option lines take the card's
-ink (`.optLine b` inherits). Games still in the standard frame (arcade, sports, quizzes, Nonograms, drawing, Minesweeper, Sudoku,
-Word Search) keep the site's navy card until their own revamp. The ×: GameShell switches modes, but own-frame games keep their own
+ink (`.optLine b` inherits). Games still in the standard frame (arcade, sports, drawing) keep the site's navy card until their own revamp. The ×: GameShell switches modes, but own-frame games keep their own
 phase, so they call `useOnlineClose(toMenu)` (Online.tsx) to go back to their start card. Room games follow Together's `?play=` links
 in RoomFrame (its mode row is hidden). No Hops on the online card or on any end card (Shoaib, 21 Nov 2026: "simpler, matching their
 themes"). Audit: `/home/claude/tests/olcard/steps.py` (every online game on wrangler dev 8788 + pages dev 8790: lobby, invite,

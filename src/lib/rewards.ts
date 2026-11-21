@@ -7,6 +7,7 @@
  *  - avatars: animated characters (src/lib/avatarArt.ts) in place of your letter
  *  - tables: the Pool table's finish (walnut & brass, tournament black, navy & gold); listed once Pool is out (`POOL_LIVE`)
  *  - sort: Water Sort's look (Perfume Atelier, Matcha Café, Moonlit Apothecary), each with its own music and pour sounds
+ *  - memory: Memory Match's cards (Zellige Tiles, Cosmic Postcards, Island Explorer), the same boards with other pictures
  * Each has a tier (common, rare, epic, legendary) that sets how much it moves and shines.
  * What you own is worked out from your level and achievements (nothing to store or sync); only what you
  * wear is saved (`Profile.eq`). The server checks the same rules before it shows a frame or title to others,
@@ -14,7 +15,7 @@
  * The gold frame and crown are not in the catalogue: the leaderboard gives them to last week's top 3.
  */
 
-export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table" | "sort";
+export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table" | "sort" | "memory";
 
 /** Pool's table skins are in the catalogue (and the Rewards sheet) since Pool went live (17 Nov 2026). */
 export const POOL_LIVE = true;
@@ -25,6 +26,19 @@ export const TABLE_SKINS: Reward[] = [
   { id: "tournament", kind: "table", unlock: { level: 6 }, tier: "r" },
   { id: "navy", kind: "table", unlock: { level: 14 }, tier: "e" },
 ];
+
+/** Memory Match's looks (Shoaib approved the puzzle canvas, 21 Nov 2026: "the new ones can be themes like Water Sort"). */
+export const MEMORY_LOOKS: Reward[] = [
+  { id: "zellige", kind: "memory", unlock: { start: true } },
+  { id: "cosmic", kind: "memory", unlock: { level: 8 }, tier: "r" },
+  { id: "island", kind: "memory", unlock: { level: 15 }, tier: "e" },
+];
+/** How each Memory look shows in the Rewards sheet: its card back and one picture's colours. */
+export const MEMORY_LOOK: Record<string, { back: string; edge: string; dot: string }> = {
+  zellige: { back: "#14706b", edge: "#f6efe2", dot: "#e07a4f" },
+  cosmic: { back: "linear-gradient(135deg,#5b3fd1,#1e8fb8)", edge: "rgba(255,255,255,.5)", dot: "#ffd36e" },
+  island: { back: "linear-gradient(180deg,#1fa39b 0 62%,#f3dfae 62%)", edge: "rgba(255,255,255,.6)", dot: "#ff9d5c" },
+};
 
 /** Water Sort's looks (Shoaib approved the Themes board, 20 Nov 2026): the same puzzles in three moods. */
 export const SORT_LOOKS: Reward[] = [
@@ -64,9 +78,9 @@ export type Reward = {
   limited?: string;
 };
 
-export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string; sort: string };
+export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string; sort: string; memory: string };
 
-export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut", sort: "atelier" };
+export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut", sort: "atelier", memory: "zellige" };
 
 /** How rare each badge's title is (the rest are common). */
 const TITLE_TIER: Record<string, Tier> = {
@@ -126,6 +140,7 @@ export const REWARDS: Reward[] = [
 
   ...(POOL_LIVE ? TABLE_SKINS : []),
   ...SORT_LOOKS,
+  ...MEMORY_LOOKS,
 ];
 
 export const tierOf = (r: Reward | undefined): Tier => r?.tier ?? "c";
@@ -198,7 +213,7 @@ export const rewardOf = (kind: RewardKind, id: string) => REWARDS.find((r) => r.
 /** What you wear, with anything you don't own (or that doesn't exist) put back to the default. */
 export function cleanEquip(eq: Partial<Equipped> | null | undefined, e: Earned): Equipped {
   const out = { ...NO_EQUIP };
-  for (const k of ["avatar", "frame", "title", "back", "ball", "table", "sort"] as const) {
+  for (const k of ["avatar", "frame", "title", "back", "ball", "table", "sort", "memory"] as const) {
     const id = eq?.[k];
     // a sponsored back or ball you earned
     if (typeof id === "string" && (k === "back" || k === "ball") && e.sp?.[id]?.kind === k) {

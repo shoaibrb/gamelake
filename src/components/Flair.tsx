@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties } from "react";
-import { BALL_LOOK, FRAME_LOOK, REWARDS, SORT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
+import { BALL_LOOK, FRAME_LOOK, MEMORY_LOOK, REWARDS, SORT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
 import { avatarSvg } from "@/lib/avatarArt";
 import { ACHIEVEMENTS } from "@/games/shared/achievements";
 import m from "./rewards.module.css";
@@ -115,6 +115,16 @@ export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: s
             <b key={c} style={{ background: c, boxShadow: l.glow ? `0 0 8px ${c}` : undefined }} />
           ))}
         </i>
+      </span>
+    );
+  }
+  if (r.kind === "memory") {
+    // Memory Match's look: two of its cards, one face down
+    const l = MEMORY_LOOK[r.id] ?? MEMORY_LOOK.zellige;
+    return (
+      <span className={m.rwMemory} style={{ width: 56 * size, height: 48 * size }}>
+        <i style={{ background: l.back, borderColor: l.edge }} />
+        <i style={{ background: l.back, borderColor: l.edge, ["--dot" as string]: l.dot }} />
       </span>
     );
   }

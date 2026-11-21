@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description: "Dicas de jogo da memória para crianças e adultos: como lembrar onde estão as cartas, qual carta virar primeiro e truques que vencem o jogo de pares.",
   published: "2026-11-06",
   updated: "2026-11-06",
-  answer: "Para ganhar no jogo da memória, **vire primeiro uma carta nova** em toda rodada, assim você sempre aprende algo, e só depois busque uma que já viu. **Percorra o tabuleiro em ordem** (fileira por fileira), **diga para si mesmo cada figura com o lugar** (\"coruja, canto de cima à esquerda\") e **preste atenção em todas as rodadas do adversário**: as cartas dele são informação de graça para você.",
+  answer: "Para ganhar no jogo da memória, **vire primeiro uma carta nova** em toda rodada, assim você sempre aprende algo, e só depois busque uma que já viu. **Percorra o tabuleiro em ordem** (fileira por fileira), **diga para si mesmo cada figura com o lugar** (\"palmeira, canto de cima à esquerda\") e **preste atenção em todas as rodadas do adversário**: as cartas dele são informação de graça para você.",
   sections: [
     {
       heading: "1. Primeiro uma carta nova, depois uma conhecida",
@@ -18,8 +18,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "memory", cells: [["?", "?", "?", "?"], ["3", "?", "?", "?"], ["?", "?", "3", "?"]], ring: ["2,2"], warn: [] },
-          alt: "Um tabuleiro do jogo da memória com 12 cartas. Uma carta de carpa koi na fileira do meio, à esquerda, foi vista antes, e a carta nova que acabou de ser virada na fileira de baixo também é uma koi, marcada em verde-limão.",
-          caption: "A carta nova é uma koi, e você lembra da outra koi de uma rodada anterior: vá buscar o par.",
+          alt: "Um tabuleiro do jogo da memória com 12 cartas. Uma carta de figo na fileira do meio, à esquerda, foi vista antes, e a carta nova que acabou de ser virada na fileira de baixo também é um figo, marcada em dourado.",
+          caption: "A carta nova é um figo, e você lembra do outro figo de uma rodada anterior: vá buscar o par.",
         },
         { type: "p", text: "Por que não ao contrário? Se você vira primeiro uma carta conhecida e depois chuta, quando erra quase não aprende nada." },
       ],
@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "3. Dê nome ao que você vê",
-      blocks: [{ type: "p", text: "Falar, mesmo em silêncio, usa um segundo tipo de memória. Dê a cada carta **uma figura e um lugar**: \"pato, canto\", \"coruja, segunda fileira\". Ligações engraçadas grudam melhor: \"a joaninha está sentada na cabeça da coruja\"." }],
+      blocks: [{ type: "p", text: "Falar, mesmo em silêncio, usa um segundo tipo de memória. Dê a cada carta **uma figura e um lugar**: \"bule, canto\", \"palmeira, segunda fileira\". Ligações engraçadas grudam melhor: \"a lanterna está pendurada na palmeira\"." }],
     },
     {
       heading: "4. Use as rodadas do adversário",

@@ -508,25 +508,25 @@ const fr: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Le démineur classique, repensé pour le mobile : dégagez le lac sans réveiller les poissons-globes cachés sous les cases. Chaque grille se résout uniquement par la logique, vous n'aurez jamais à deviner.",
+        "Le Démineur classique, refait pour les téléphones : dégagez le pré sans déterrer les mines cachées sous les cases. Chaque grille se résout par la seule logique, vous n'avez jamais à deviner.",
       howTo: [
-        "Touchez une case pour creuser. Le premier coup est toujours sans danger et dégage souvent une grande étendue d'eau.",
-        "Un chiffre indique combien de poissons-globes touchent cette case, diagonales comprises.",
-        "Quand vous êtes sûr qu'une case cache un poisson-globe, faites un appui long dessus (ou passez en mode Drapeau) pour le marquer.",
-        "Ouvrez toutes les cases sans danger pour dégager le lac. Si vous touchez un poisson-globe, la partie est perdue.",
-        "Choisissez Facile (9×9, 10 poissons-globes), Moyen (14×10, 21) ou Difficile (18×12, 36), ou jouez la grille du jour, la même pour tout le monde.",
+        "Touchez n'importe quelle case pour creuser. Le premier coup est toujours sans danger et ouvre souvent un grand morceau du champ.",
+        "Un chiffre indique combien de mines touchent cette case, diagonales comprises.",
+        "Quand vous êtes sûr qu'une case cache une mine, faites un appui long (ou passez en mode Drapeau) pour planter un drapeau.",
+        "Ouvrez toutes les cases sûres pour dégager le champ. Déterrer une mine termine la partie.",
+        "Choisissez Facile (9×9, 10 mines), Moyen (14×10, 21) ou Difficile (18×12, 36), ou jouez le champ du jour, le même pour tous.",
       ],
       tips: [
-        "Partez des bords des zones dégagées : un 1 qui ne touche qu'une seule case fermée signifie que cette case cache un poisson-globe.",
-        "Si un chiffre a déjà tous ses poissons-globes marqués d'un drapeau, toutes les autres cases autour de lui sont sûres.",
+        "Partez des bords du sable ouvert : un 1 qui ne touche qu'une case fermée veut dire que cette case est une mine.",
+        "Si un chiffre a déjà toutes ses mines marquées, toutes les autres cases autour de lui sont sûres.",
         "Repérez les motifs 1-2-1 et 1-2-2-1 le long des bords : ils se résolvent toujours de la même façon.",
-        "Bloqué ? Touchez Apprends-moi : Hops éclaire les nombres à lire et les cases qu'ils décident, et explique pourquoi, et la bouée vous sauve une fois par partie.",
+        "Bloqué ? Touchez Apprends-moi : Hops éclaire les chiffres à lire et les cases qu'ils décident, explique pourquoi, et le trèfle porte-bonheur vous sauve une fois par partie.",
       ],
       faq: [
-        ["Ce démineur est-il gratuit ?", "Oui. Le Démineur GameLake se joue gratuitement en ligne dans votre navigateur, sur téléphone, tablette et ordinateur, sans téléchargement ni inscription."],
-        ["Faut-il parfois deviner ?", "Non. Chaque grille est générée pour pouvoir être résolue par la logique dès votre premier coup."],
-        ["Comment poser un drapeau sur téléphone ?", "Faites un appui long sur une case, ou passez le bouton de mode sur Drapeau puis touchez la case."],
-        ["Qu'est-ce que la grille du jour ?", "Une grille par jour, identique pour tous les joueurs. Votre temps et votre score entrent dans le classement du jour, et en la résolvant chaque jour vous allongez votre série."],
+        ["Ce Démineur est-il gratuit ?", "Oui. Le Démineur de GameLake est gratuit dans le navigateur, sur téléphone, tablette et ordinateur, sans téléchargement ni inscription."],
+        ["Faut-il parfois deviner ?", "Non. Chaque grille est générée pour se résoudre par la logique dès le premier coup."],
+        ["Comment poser un drapeau sur téléphone ?", "Faites un appui long sur une case, ou passez le bouton de mode sur Drapeau et touchez."],
+        ["Qu'est-ce que le champ du jour ?", "Une grille par jour, la même pour tous les joueurs. Votre temps et votre score vont dans le classement du jour, et la résoudre chaque jour fait grandir votre série."],
       ],
     },
     sudoku: {
@@ -597,7 +597,7 @@ const fr: GuideSet = {
     },
     memory: {
       intro:
-        "Jouez au jeu de mémoire gratuitement en ligne : retournez deux cartes à la fois et trouvez toutes les paires. Choisissez un plateau de 6 à 18 paires avec les animaux de la mare ou les images du bord du lac, battez votre record en Solo, défiez Hops en Facile, Moyen ou Difficile, jouez entre amis sur le même appareil ou en ligne, et tentez le défi du jour, le même pour tous.",
+        "Jouez au jeu de mémoire gratuitement en ligne : retournez deux cartes à la fois et trouvez toutes les paires. Choisissez un plateau de 6 à 18 paires avec des trésors de bazar (les cartes Cartes postales cosmiques et Explorateur des îles se débloquent en montant de niveau), battez votre record en Solo, défiez Hops en Facile, Moyen ou Difficile, jouez entre amis sur le même appareil ou en ligne, et tentez le défi du jour, le même pour tous.",
       howTo: [
         "Toutes les cartes commencent face cachée. Touchez une carte pour la retourner, puis une deuxième.",
         "Si les deux images sont identiques, la paire est à vous et vous rejouez. Sinon, les deux cartes se retournent : retenez leur place !",
