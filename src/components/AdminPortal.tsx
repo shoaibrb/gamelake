@@ -670,6 +670,7 @@ const AD_LANGS: [string, string][] = [
   ["nl", "Dutch"],
   ["sv", "Swedish"],
   ["ja", "Japanese"],
+  ["ko", "Korean"],
 ];
 const AD_ERRORS: Record<string, string> = {
   bad_client: "Publisher ID should look like ca-pub-1234567890123456.",
