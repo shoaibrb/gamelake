@@ -14,22 +14,9 @@ import { HopChip } from "../HopChip";
 import { AudioMenu } from "../AudioMenu";
 import { COZY } from "./strings";
 import cz from "./cozy.module.css";
+import { useFull, useFullHeight } from "../edgeFrame";
 
 export { cz, COZY };
-
-/** Whether the page's full screen is on (PlayerFrame puts `gl-full` on <html>). */
-function useFull(): boolean {
-  const [full, setFull] = useState(false);
-  useEffect(() => {
-    const html = document.documentElement;
-    const on = () => setFull(html.classList.contains("gl-full"));
-    on();
-    const mo = new MutationObserver(on);
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    return () => mo.disconnect();
-  }, []);
-  return full;
-}
 
 /** The room a board has: the body's content box, measured whenever it changes (the root has a fixed height, so this never jitters). */
 export function useBoxSize(ref: RefObject<HTMLElement | null>, ready = true) {
@@ -62,26 +49,9 @@ export function useBoxSize(ref: RefObject<HTMLElement | null>, ready = true) {
 export function useCozy() {
   const full = useFull();
   const rootRef = useRef<HTMLDivElement>(null);
-  const [fullH, setFullH] = useState<number | null>(null);
-  useEffect(() => {
-    if (!full) {
-      setFullH(null);
-      return;
-    }
-    const measure = () => {
-      const stage = rootRef.current?.closest("[data-gl-stage]") as HTMLElement | null;
-      setFullH(Math.max(320, Math.floor(stage?.clientHeight ?? window.innerHeight)));
-    };
-    measure();
-    const raf = requestAnimationFrame(measure);
-    window.addEventListener("resize", measure);
-    window.visualViewport?.addEventListener("resize", measure);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", measure);
-      window.visualViewport?.removeEventListener("resize", measure);
-    };
-  }, [full]);
+  // follows the stage itself, not just window resizes: an iPhone turned sideways fires resize before the page re-lays out,
+  // and a height read then kept the upright one (Cinder Cove, Huddle Up and the Dash showed only their sky, 21 Nov 2026)
+  const fullH = useFullHeight(rootRef, full);
   const toggleFull = useCallback(() => {
     window.dispatchEvent(new Event(document.documentElement.classList.contains("gl-full") ? "gl-want-exit" : "gl-want-full"));
   }, []);

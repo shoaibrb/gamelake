@@ -806,6 +806,10 @@ Three-Legged Dash, Huddle Up and Cinder Cove play on a phone held sideways only.
 same-device play waits behind it (each game stops its own clock: `upright`/`uprightRef`), online can't wait so the card only asks to
 turn. The tap that starts play calls `lockLandscape()` (works where the browser allows it, not on iPhones). Start cards stay usable
 upright. A new landscape game uses the same pair; upright-only games use `Upright` / `UPRIGHT` instead.
+Turning a phone in full screen (21 Nov 2026, iPhones showed only the sky of all three): iOS fires resize BEFORE the new layout, so a height
+measured on resize kept the upright one. `useCozy` now uses `useFullHeight` (edgeFrame.ts), which follows the stage with a ResizeObserver and
+looks again 120/350/800 ms after resize/orientationchange. Never size a full-screen root from a resize event alone. Test:
+`/home/claude/tests/dash/iosturn.py race` (no element full screen, a resize while upright, none after turning).
 
 ## Upright-only games (Shoaib, 21 Nov 2026)
 Games that play better upright show "Turn your phone upright" over the page while a touch screen is on its side (max-height 540, like
