@@ -1323,9 +1323,12 @@ export const games: Game[] = [
     id: "go",
     art: "go",
     category: "board",
-    // Ahrefs (project doc gamelake-ja-ko-game-demand): JP 囲碁 28K KD 30, 詰碁 1.7K; KR 바둑 4.9K KD 65
+    // Ahrefs (project doc gamelake-ja-ko-game-demand): JP 囲碁 28K KD 30, 詰碁 1.7K; KR 바둑 4.9K KD 65.
+    // Ahrefs 21 Nov 2026 (slugs on each market's biggest term): US go game 14K KD 67, ES juego go 450 KD 15,
+    // BR jogo go 450 KD 0, TR go oyunu 1.9K KD 0, FR jeu de go 5.9K KD 16, DE go spiel 1.7K KD 0, IT go gioco 500 KD 0,
+    // PL gra go 1.5K KD 0, NL go spel 600 KD 0, SE go spel 300 KD 6
     name: { en: "Go", es: "Go", pt: "Go", tr: "Go", fr: "Go", de: "Go", it: "Go", pl: "Go", nl: "Go", sv: "Go", ja: "囲碁", ko: "바둑" },
-    slug: { en: "go-game", es: "juego-de-go", pt: "jogo-de-go", tr: "go-oyunu", fr: "jeu-de-go", de: "go-spiel", it: "gioco-del-go", pl: "gra-go", nl: "go-spel", sv: "go-spel", ja: "igo", ko: "baduk" },
+    slug: { en: "go-game", es: "juego-go", pt: "jogo-go", tr: "go-oyunu", fr: "jeu-de-go", de: "go-spiel", it: "go-gioco", pl: "gra-go", nl: "go-spel", sv: "go-spel", ja: "igo", ko: "baduk" },
     blurb: {
       en: "The ancient game of territory on a pale wooden board: 9, 13 or 19 lines, Hops on three levels, a friend or online.",
       es: "El antiguo juego del territorio en un tablero de madera clara: 9, 13 o 19 líneas, Hops en tres niveles, un amigo u online.",

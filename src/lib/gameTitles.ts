@@ -2802,6 +2802,43 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Go Game: Play the Board Game Online Free",
       description: "Play Go free online on a 9×9, 13×13 or 19×19 board. Play Hops on three levels, two players on one device, or a friend online. Japanese rules, komi 6.5, hints and take-backs for beginners.",
     },
+    // Ahrefs 21 Nov 2026: each title leads with the market's biggest term (volumes in games.ts)
+    es: {
+      title: "Juego Go: juega al go online gratis",
+      description: "Juega al go gratis en un tablero de 9×9, 13×13 o 19×19. Contra Hops en tres niveles, a dos en un dispositivo o con un amigo online. Pistas y deshacer.",
+    },
+    pt: {
+      title: "Jogo Go: jogue go online grátis",
+      description: "Jogue go grátis num tabuleiro de 9×9, 13×13 ou 19×19. Contra o Hops em três níveis, a dois num aparelho ou com um amigo online. Dicas e desfazer.",
+    },
+    tr: {
+      title: "Go Oyunu: ücretsiz online go oyna",
+      description: "Go oyununu ücretsiz oyna: 9×9, 13×13 veya 19×19 tahtada. Üç seviyede Hops'a karşı, tek cihazda iki kişi ya da arkadaşınla online. İpucu ve geri alma.",
+    },
+    fr: {
+      title: "Jeu de go : jouez en ligne gratuitement",
+      description: "Jouez au jeu de go gratuitement sur un goban 9×9, 13×13 ou 19×19. Contre Hops sur trois niveaux, à deux sur un appareil ou en ligne avec un ami.",
+    },
+    de: {
+      title: "Go Spiel: kostenlos online spielen",
+      description: "Spiele Go kostenlos auf einem 9×9-, 13×13- oder 19×19-Brett. Gegen Hops auf drei Stufen, zu zweit an einem Gerät oder online mit Freunden. Mit Tipps.",
+    },
+    it: {
+      title: "Go gioco: gioca a go online gratis",
+      description: "Gioca a go gratis su un goban 9×9, 13×13 o 19×19. Contro Hops su tre livelli, in due sullo stesso dispositivo o online con un amico. Suggerimenti inclusi.",
+    },
+    pl: {
+      title: "Gra Go: graj w go online za darmo",
+      description: "Graj w go za darmo na planszy 9×9, 13×13 lub 19×19. Z Hopsem na trzech poziomach, we dwoje na jednym urządzeniu albo online ze znajomym. Z podpowiedziami.",
+    },
+    nl: {
+      title: "Go spel: gratis online go spelen",
+      description: "Speel gratis go op een bord van 9×9, 13×13 of 19×19. Tegen Hops op drie niveaus, met z'n tweeën op één apparaat of online met een vriend. Met hints.",
+    },
+    sv: {
+      title: "Go spel: spela go gratis online",
+      description: "Spela go gratis på ett bräde med 9×9, 13×13 eller 19×19 linjer. Mot Hops på tre nivåer, två på samma enhet eller online med en vän. Med tips.",
+    },
   },
   daifugo: {
     // Ahrefs 21 Nov 2026: JP 大富豪 32K KD 8, 大富豪 オンライン 2.9K KD 8, 大富豪 無料 1.6K KD 2; US president card game 1.1K KD 4

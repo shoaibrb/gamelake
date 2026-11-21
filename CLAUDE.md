@@ -168,7 +168,7 @@ tsume-shogi-toha (English source `what-is-tsume-shogi` is `noEn`), examples cut 
 (indexes 1:0, 1:3, 3:3: keep those problems in place if the file is regenerated, or re-run the script). Test `/home/claude/tests/shogi/tsume.py`.
 
 ## Go (囲碁 / 바둑, 21 Nov 2026)
-`src/games/go/` (id `go`; slugs go-game, juego-de-go, jogo-de-go, go-oyunu, jeu-de-go, go-spiel, gioco-del-go, gra-go, go-spel, ja igo, ko baduk;
+`src/games/go/` (id `go`; slugs go-game, juego-go, jogo-go, go-oyunu, jeu-de-go, go-spiel, go-gioco, gra-go, go-spel, ja igo, ko baduk (each market's biggest term, Ahrefs 21 Nov: FR jeu de go 5.9K, TR go oyunu 1.9K, DE go spiel 1.7K, PL gra go 1.5K; titles in gameSeo.go);
 names Go / 囲碁 / 바둑; JP 囲碁 28K KD 30, KR 바둑 4.9K KD 65). Look C 「白磁と青磁」 of the approved Go canvas (pale paulownia board, celadon
 cards and bowls, flat matte stones, move numbers on demand; own Cozy frame, upright only). `engine.ts` (pure, shared with the worker and
 the table): 9/13/19 lines, index = row × n + col, cells 0/1/2, simple ko, no suicide, two passes or `maxPlies` end it and `finish` counts
