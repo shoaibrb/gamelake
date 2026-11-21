@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
-    "No Bubble Shooter você mira com um lançador na parte de baixo da tela e atira bolinhas coloridas para cima, no tabuleiro. A bolinha gruda onde encosta e, quando se junta a **três ou mais da mesma cor**, elas estouram. As bolinhas que ficam sem nada segurando **caem** em caçapas de pontos e dão pontos extras. Cada fase tem **tiros limitados** e um **objetivo**: limpar o tabuleiro, salvar as tartaruguinhas presas, derrubar um número de bolinhas ou chegar a uma pontuação.",
+    "No Bubble Shooter você mira com um lançador na parte de baixo da tela e atira bolinhas coloridas para cima, no tabuleiro. A bolinha gruda onde encosta e, quando se junta a **três ou mais da mesma cor**, elas estouram. As bolinhas que ficam sem nada segurando **caem** em caçapas de pontos e dão pontos extras. Cada fase tem **tiros limitados** e um **objetivo**: limpar o tabuleiro, salvar as lanternas presas, derrubar um número de bolinhas ou chegar a uma pontuação.",
   sections: [
     {
       heading: "O objetivo",
@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Limpe o tabuleiro:** estoure ou derrube todas as bolinhas.",
-            "**Salve as tartarugas:** tem tartaruguinhas presas em bolhas. Faça cada uma cair cortando o que segura ela.",
+            "**Salve as lanternas:** tem lanternas presas em bolhas. Faça cada uma cair cortando o que segura ela.",
             "**Derrube bolinhas:** solte um número certo de bolinhas.",
             "**Faça pontos:** chegue à pontuação indicada antes de acabarem os tiros.",
           ],
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "No GameLake as bolinhas brilham suavemente no tabuleiro noturno, e cada cor tem seu próprio símbolo: um coração rosa, uma estrela cor de mel, uma folha verde-limão, uma gota azul-céu, uma lua lilás e uma flor cor de pêssego, então dá para combinar pela forma, não só pela cor.",
+          text: "No GameLake as bolinhas parecem bolas de vidro no tabuleiro noturno, e cada cor tem seu próprio símbolo: um coração coral, uma estrela dourada, uma folha verde, uma gota azul, uma lua violeta e uma flor laranja, então dá para combinar pela forma, não só pela cor.",
         },
       ],
     },
@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Não existe última fase. Fácil, Médio e Difícil são cada um uma jornada própria de fases 1, 2, 3 e assim por diante, e seu progresso e suas estrelas ficam salvos separadamente em cada um. Cada fase é criada a partir de uma forma (fileiras, coração, losango, arco, colunas, zigue-zague, funil, anéis ou asas) e é igual para todos os jogadores, então dá para comparar pontuações com os amigos. A dificuldade sobe aos poucos: mais cores, mais fileiras, mais bolinhas especiais e, mais tarde, um teto que desce. **A cada 10 fases vem uma fase de chefão**, com uma cor a mais, uma fileira a mais, um teto mais rápido e tartaruguinhas para salvar.",
+          text: "Não existe última fase. Fácil, Médio e Difícil são cada um uma jornada própria de fases 1, 2, 3 e assim por diante, e seu progresso e suas estrelas ficam salvos separadamente em cada um. Cada fase é criada a partir de uma forma (fileiras, coração, losango, arco, colunas, zigue-zague, funil, anéis ou asas) e é igual para todos os jogadores, então dá para comparar pontuações com os amigos. A dificuldade sobe aos poucos: mais cores, mais fileiras, mais bolinhas especiais e, mais tarde, um teto que desce. **A cada 10 fases vem uma fase de chefão**, com uma cor a mais, uma fileira a mais, um teto mais rápido e lanternas para salvar.",
         },
         {
           type: "table",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Cada bolinha que estoura", "50"],
             ["Cada bolinha que cai", "80, mais a caçapa (de 100 a 500)"],
-            ["Cada tartaruga que você salva", "500"],
+            ["Cada lanterna que você salva", "500"],
             ["Cada tiro que sobra quando você vence", "150"],
             ["Limpar o tabuleiro inteiro", "1.000 de bônus"],
           ],
@@ -239,11 +239,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Leia o objetivo primeiro.** Numa fase de tartarugas, só importam mesmo as bolinhas que seguram as tartarugas.",
+            "**Leia o objetivo primeiro.** Numa fase de lanternas, só importam mesmo as bolinhas que seguram as lanternas.",
             "**Mire no que segura o resto.** Estourar três bolinhas perto do topo pode derrubar um cacho inteiro, e rende muito mais pontos do que estourar três lá embaixo.",
             "**Use as paredes.** Um tiro com tabela leva sua bolinha para trás dos obstáculos e para baixo das saliências.",
             "**Olhe a próxima bolinha antes de atirar.** Se a atual não tem um bom lugar, troque.",
-            "**Travou? Toque em Me ensina.** O Hops, a tartaruga ao lado do lançador, mostra o melhor tiro e explica por quê.",
+            "**Travou? Toque em Me ensina.** O Hops mostra o melhor tiro e explica por quê.",
           ],
         },
         {
@@ -267,8 +267,8 @@ const article: TranslatedArticle = {
       "Elas nunca acabam. Fácil, Médio e Difícil têm cada um sua própria sequência infinita de fases, criadas a partir de formas e iguais para todos, com uma fase de chefão a cada 10 fases.",
     ],
     [
-      "Como salvo as tartarugas?",
-      "Faça as bolhas delas caírem. As bolhas de tartaruga não combinam com nenhuma cor, então estoure ou corte as bolinhas que ligam cada tartaruga ao teto e ela cai livre.",
+      "Como salvo as lanternas?",
+      "Faça as bolhas delas caírem. As bolhas de lanterna não combinam com nenhuma cor, então estoure ou corte as bolinhas que ligam cada lanterna ao teto e ela cai livre.",
     ],
     [
       "Como ganho power-ups?",

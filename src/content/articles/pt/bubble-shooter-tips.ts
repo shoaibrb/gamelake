@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Dicas de Bubble Shooter: como passar de todas as fases",
   seoTitle: "Dicas de Bubble Shooter: como passar de fase | GameLake",
   description:
-    "Passe de fase no Bubble Shooter com menos tiros: derrube cachos, use tabelas, salve as tartarugas, use bolinhas especiais e power-ups, faça 3 estrelas.",
+    "Passe de fase no Bubble Shooter com menos tiros: derrube cachos, use tabelas, salve as lanternas, use bolinhas especiais e power-ups, faça 3 estrelas.",
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Você mira o lançador lá de baixo e atira uma bolinha de cada vez. Ela gruda onde encosta em outra bolinha ou no teto. Se ela se juntar a um grupo de **três ou mais da mesma cor**, o grupo inteiro estoura, e as bolinhas que não estão mais ligadas ao teto caem nas caçapas de pontos lá embaixo. Cada fase tem um objetivo (limpar o tabuleiro, salvar as tartaruguinhas presas, derrubar um número de bolinhas ou chegar a uma pontuação) e um número fixo de tiros, mostrado no canto superior direito. Se os tiros acabarem ou uma bolinha passar da linha de baixo, você tenta a fase de novo.",
+          text: "Você mira o lançador lá de baixo e atira uma bolinha de cada vez. Ela gruda onde encosta em outra bolinha ou no teto. Se ela se juntar a um grupo de **três ou mais da mesma cor**, o grupo inteiro estoura, e as bolinhas que não estão mais ligadas ao teto caem nas caçapas de pontos lá embaixo. Cada fase tem um objetivo (limpar o tabuleiro, salvar as lanternas presas, derrubar um número de bolinhas ou chegar a uma pontuação) e um número fixo de tiros, mostrado no canto superior direito. Se os tiros acabarem ou uma bolinha passar da linha de baixo, você tenta a fase de novo.",
         },
         {
           type: "p",
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Salve as tartarugas:** uma bolha de tartaruga nunca combina com uma cor, então ela só fica livre quando cai. Ache as bolinhas que ligam ela ao teto e corte essas. As tartarugas costumam ficar lá no alto, então uma tabela até a fileira de cima muitas vezes é o caminho mais rápido.",
+            "**Salve as lanternas:** uma bolha de lanterna nunca combina com uma cor, então ela só fica livre quando cai. Ache as bolinhas que ligam ela ao teto e corte essas. As lanternas costumam ficar lá no alto, então uma tabela até a fileira de cima muitas vezes é o caminho mais rápido.",
             "**Derrube bolinhas:** só contam as que caem, não as estouradas. Deixe de lado os estouros fáceis e vá atrás dos elos que seguram cachos grandes.",
             "**Faça pontos:** derrube cachos sobre a caçapa do meio e mantenha o combo. Cada tiro que sobra quando você chega à pontuação vale mais 150.",
             "**Limpe o tabuleiro:** acabe com as cores. Quando a última bolinha de uma cor some, ela para de vir no lançador.",
@@ -197,7 +197,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Estourar o grupo mais fácil** em vez do que segura um cacho.",
-            "**Esquecer o objetivo,** por exemplo estourando bolinhas lá embaixo numa fase de tartarugas.",
+            "**Esquecer o objetivo,** por exemplo estourando bolinhas lá embaixo numa fase de lanternas.",
             "**Atirar sempre reto pelo meio,** o que empilha bolinhas no centro e leva elas mais rápido até a linha.",
             "**Não olhar a próxima bolinha** antes de atirar a atual.",
             "**Contar com uma bolinha de gelo ou acorrentada** antes de estourar algo do lado dela.",
@@ -228,8 +228,8 @@ const article: TranslatedArticle = {
       "Sim. No GameLake uma bolinha estourada vale 50 pontos, enquanto uma que cai vale 80 mais a caçapa em que cai, de 100 nas pontas a 500 no meio.",
     ],
     [
-      "Como salvo as tartarugas?",
-      "Corte o que segura elas. Uma bolha de tartaruga nunca combina com uma cor, então estoure as bolinhas que ligam ela ao teto e ela cai livre.",
+      "Como salvo as lanternas?",
+      "Corte o que segura elas. Uma bolha de lanterna nunca combina com uma cor, então estoure as bolinhas que ligam ela ao teto e ela cai livre.",
     ],
     [
       "Quando devo usar um power-up?",

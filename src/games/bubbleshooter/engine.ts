@@ -5,20 +5,27 @@
  * Row r holds COLS bubbles when even and COLS - 1 when odd (odd rows are shifted right by one radius).
  * The grid hangs from a ceiling that can move down a row every few shots.
  *
+ * Tall levels (21 Nov 2026, Shoaib approved the "Arcade games: own frame" canvas): a level can run far above the
+ * screen. `drops` is the field's offset in rows: negative while the top is out of sight, and the field follows its
+ * lowest bubble (kept on row TARGET) so the wall slides down to the player as they clear it. Once the ceiling is on
+ * screen the old rule takes over (`ceil` = rows the ceiling has come down). Shapes repeat in bands of BAND rows, each
+ * starting with a full row, so a gap in a shape never lets a shot fly far up out of sight; shots stop at the screen's
+ * top edge anyway (`trace`).
+ *
  * Levels (Nov 2026): each difficulty is an endless journey. Level n of a difficulty is generated from a
  * seed made of the difficulty and n, so it is the same level for everyone. A level has a shape (heart,
- * diamond, arch…), a goal (clear the board, free the trapped turtles, drop bubbles, reach a score),
+ * diamond, arch…), a goal (clear the board, free the trapped lanterns, drop bubbles, reach a score),
  * a number of shots, and special bubbles that arrive a few at a time as the levels go on:
  *   bomb (blows up two rings around it), rainbow (joins any colour), star (pops every bubble of the
  *   colour that touches it), ice (frozen: thaws when a bubble next to it pops) and chained (holds on by
- *   itself until a bubble next to it pops). Trapped turtles go free when their bubble falls.
+ *   itself until a bubble next to it pops). Trapped lanterns go free when their bubble falls or pops.
  * Boosters are shots the player earns: fireball (burns a line), bomb shot and rainbow shot.
  * Falling bubbles land in five score pockets along the bottom.
  */
 
 export type Mode = "easy" | "medium" | "hard" | "daily";
 export type Cell = { r: number; c: number };
-/** Cell values: 0–5 colours, BOMB/RAINBOW/STAR/TURTLE specials, EMPTY = -1. */
+/** Cell values: 0–5 colours, BOMB/RAINBOW/STAR/LANTERN specials, EMPTY = -1. */
 export type Grid = number[][];
 /** Per-cell modifiers on coloured bubbles: 0 none, ICE, CHAIN. */
 export type Mods = number[][];
@@ -28,7 +35,7 @@ export const EMPTY = -1;
 export const BOMB = 10;
 export const RAINBOW = 11;
 export const STAR = 12;
-export const TURTLE = 13;
+export const LANTERN = 13;
 export const ICE = 1;
 export const CHAIN = 2;
 /** Booster shots (in place of a colour in the launcher). */
@@ -45,7 +52,12 @@ export const W = COLS * 2; // field width in units
 export const ROW_H = Math.sqrt(3);
 /** Bubbles must stay above this many rows (counting the dropped ceiling). */
 export const DEAD = 11;
-export const ROWS = DEAD + 2;
+/** The grid holds the tallest level (rows above the screen included). */
+export const ROWS = 48;
+/** While the top of a tall level is out of sight, its lowest bubble sits on this row of the screen. */
+export const TARGET = DEAD - 4;
+/** Shapes repeat in bands this tall, each opening with a full row. */
+const BAND = 6;
 export const H = 25.4; // field height in units (room for the score pockets)
 export const LAUNCH: Pt = { x: W / 2, y: H - 2.5 };
 /** The line bubbles must not cross: bottom edge of row DEAD - 1. */
@@ -58,7 +70,7 @@ export const POCKETS = [100, 250, 500, 250, 100];
 const HIT = 1.62;
 const MAX_ANGLE = (80 * Math.PI) / 180;
 
-export type GoalKind = "clear" | "turtles" | "drop" | "score";
+export type GoalKind = "clear" | "lanterns" | "drop" | "score";
 export type Goal = { kind: GoalKind; need: number };
 
 /** Everything that makes one level. */
@@ -83,7 +95,12 @@ export type State = {
   level: Level;
   grid: Grid;
   mods: Mods;
+  /** The field's offset in rows: negative while the top of a tall level is above the screen. */
   drops: number;
+  /** Rows the ceiling has come down since it reached the screen. */
+  ceil: number;
+  /** Rows out of sight above the screen when the level began (for the "to the top" gauge). */
+  hidden0: number;
   shots: number;
   shotsLeft: number;
   /** Shots left before the ceiling drops. */
@@ -187,11 +204,34 @@ export function coloursOnBoard(g: Grid): number[] {
   return [...set].sort((a, b) => a - b);
 }
 
-export function turtlesLeft(g: Grid): number {
+export function lanternsLeft(g: Grid): number {
   let n = 0;
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < width(r); c++) if (g[r][c] === TURTLE) n++;
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < width(r); c++) if (g[r][c] === LANTERN) n++;
   return n;
 }
+
+/** Where the field sits. While the ceiling is above the screen, the field follows the bottom of the wall, keeping it on
+ *  row TARGET (it slides down as the wall is cleared, and back up when bubbles stick below). A few stragglers hanging
+ *  below the wall don't hold it up: they may sit up to two rows above the line. The line can't be reached until the
+ *  ceiling comes into view; from then on the field hangs from the ceiling as on a short level. */
+export function follow(s: State) {
+  const low = lowestRow(s.grid);
+  // the wall's bottom: the lowest row with at least STRAY bubbles at or under it
+  let ref = low;
+  for (let r = low, n = 0; r >= 0; r--) {
+    for (let c = 0; c < width(r); c++) if (s.grid[r][c] >= 0) n++;
+    if (n >= STRAY) {
+      ref = r;
+      break;
+    }
+  }
+  const lift = Math.min(0, TARGET - ref, DEAD - 2 - low);
+  s.drops = lift < 0 ? lift : s.ceil;
+}
+const STRAY = 4;
+
+/** Rows still out of sight above the screen. */
+export const rowsAbove = (s: State) => Math.max(0, -s.drops);
 
 /* ---------------- levels ---------------- */
 
@@ -238,6 +278,8 @@ const SHAPES: Record<string, (r: number, c: number, rows: number) => boolean> = 
   },
 };
 const SHAPE_ORDER = ["full", "heart", "diamond", "arch", "columns", "zigzag", "funnel", "rings", "wings"];
+/** Shapes for the bands of a tall level: no channels running up, so a cleared gap never reaches far out of sight. */
+const TALL_SHAPES: Record<string, string> = { arch: "diamond", columns: "heart", zigzag: "funnel", rings: "diamond", wings: "heart" };
 
 const MODE_TUNE: Record<"easy" | "medium" | "hard", {
   colours: (n: number) => number;
@@ -254,8 +296,8 @@ const MODE_TUNE: Record<"easy" | "medium" | "hard", {
   easy: {
     colours: (n) => Math.min(5, 3 + Math.floor(n / 12)),
     maxColours: 5,
-    slack: 1.45,
-    rows: (n) => Math.min(9, 5 + Math.floor(n / 6)),
+    slack: 1.6,
+    rows: (n) => (n <= 2 ? 6 + n : Math.min(26, 11 + Math.floor(n / 2))),
     clump: (n) => Math.max(0.3, 0.5 - n * 0.006),
     rate: (n) => Math.min(2.7, 1.9 + n * 0.02),
     drop: (n) => (n < 20 ? Infinity : Math.max(9, 14 - Math.floor((n - 20) / 10))),
@@ -264,8 +306,8 @@ const MODE_TUNE: Record<"easy" | "medium" | "hard", {
   medium: {
     colours: (n) => Math.min(6, 4 + Math.floor((n + 4) / 14)),
     maxColours: 6,
-    slack: 1.4,
-    rows: (n) => Math.min(10, 6 + Math.floor(n / 5)),
+    slack: 1.15,
+    rows: (n) => (n <= 2 ? 6 + n : Math.min(32, 13 + Math.floor(n / 2))),
     clump: (n) => Math.max(0.22, 0.38 - n * 0.005),
     rate: (n) => Math.min(3.0, 2.1 + n * 0.02),
     drop: (n) => (n < 8 ? Infinity : Math.max(7, 11 - Math.floor((n - 8) / 8))),
@@ -274,8 +316,8 @@ const MODE_TUNE: Record<"easy" | "medium" | "hard", {
   hard: {
     colours: (n) => Math.min(6, 5 + Math.floor((n + 3) / 10)),
     maxColours: 6,
-    slack: 1.3,
-    rows: (n) => Math.min(10, 7 + Math.floor(n / 4)),
+    slack: 0.98,
+    rows: (n) => Math.min(38, 14 + Math.floor(n / 2)),
     clump: (n) => Math.max(0.15, 0.28 - n * 0.004),
     rate: (n) => Math.min(3.3, 2.35 + n * 0.02),
     drop: (n) => Math.max(5, 9 - Math.floor(n / 6)),
@@ -294,12 +336,13 @@ export function makeLevel(mode: Mode, n: number, seed: number): { level: Level; 
   const colours = Math.min(T.maxColours, T.colours(nn) + (boss ? 1 : 0));
   // the first levels are plain rows; then the shapes come in
   const shape = nn <= 2 && mode !== "daily" ? "full" : SHAPE_ORDER[Math.floor(rng() * SHAPE_ORDER.length)];
-  // goals: the first few levels clear the board; after that they vary, and a boss frees turtles
+  // (a tall level only uses the solid shapes: see TALL_SHAPES)
+  // goals: the first few levels clear the board; after that they vary, and a boss frees lanterns
   let kind: GoalKind = "clear";
-  if (boss) kind = "turtles";
+  if (boss) kind = "lanterns";
   else if (nn > 3 || mode === "daily") {
     const r = rng();
-    kind = r < 0.36 ? "clear" : r < 0.62 ? "turtles" : r < 0.82 ? "drop" : "score";
+    kind = r < 0.36 ? "clear" : r < 0.62 ? "lanterns" : r < 0.82 ? "drop" : "score";
   }
   const level: Level = {
     mode,
@@ -323,7 +366,7 @@ export function newGame(mode: Mode, n: number, seed?: number): State {
   const tm = mode === "daily" ? "medium" : mode;
   const T = MODE_TUNE[tm];
   const nn = level.n;
-  const rows = Math.min(DEAD - 3, T.rows(nn) + (level.boss ? 1 : 0));
+  const rows = Math.min(ROWS - DEAD, T.rows(nn) + (level.boss ? 2 : 0));
   const g = emptyGrid();
   const mods = emptyMods();
   const s: State = {
@@ -332,6 +375,8 @@ export function newGame(mode: Mode, n: number, seed?: number): State {
     grid: g,
     mods,
     drops: 0,
+    ceil: 0,
+    hidden0: 0,
     shots: 0,
     shotsLeft: 0,
     untilDrop: level.drop,
@@ -347,14 +392,18 @@ export function newGame(mode: Mode, n: number, seed?: number): State {
     over: null,
     seed: (sd ^ 0x9e3779b9) >>> 0 || 1,
   };
+  // a short level is one shape; a tall one repeats a solid shape in bands, each band opening with a full row
+  const tall = rows > DEAD - 3;
+  if (tall) level.shape = TALL_SHAPES[level.shape] ?? level.shape;
   const inShape = SHAPES[level.shape] ?? SHAPES.full;
+  const fits = (r: number, c: number) => (!tall ? r === 0 || inShape(r, c, rows) : r % BAND === 0 || inShape(r % BAND, c, BAND + 1));
   const clump = T.clump(nn);
   const C = level.colours;
   // clumpy colours: each bubble often copies a neighbour above or to the left, so there are pairs and
   // triples to aim for from the first shot
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < width(r); c++) {
-      if (r > 0 && !inShape(r, c, rows)) continue;
+      if (!fits(r, c)) continue;
       const near = neighbours(r, c)
         .filter((q) => q.r < r || (q.r === r && q.c < c))
         .map((q) => g[q.r][q.c])
@@ -380,24 +429,30 @@ export function newGame(mode: Mode, n: number, seed?: number): State {
   };
   const k = mode === "daily" ? 25 : nn;
   const extra = level.boss ? 1 : 0;
-  const nBomb = k >= 2 ? (rng() < 0.6 ? 1 : 0) + (k >= 15 ? 1 : 0) : 0;
-  const nRainbow = k >= 4 ? (rng() < 0.5 ? 1 : 0) + (k >= 25 && rng() < 0.4 ? 1 : 0) : 0;
-  const nStar = k >= 6 && rng() < 0.45 ? 1 : 0;
-  const nIce = k >= 8 ? Math.min(8, Math.floor((k - 5) / 6) + extra * 2 + Math.floor(rng() * 2)) : 0;
-  const nChain = k >= 14 ? Math.min(6, Math.floor((k - 10) / 8) + extra + Math.floor(rng() * 2)) : 0;
+  // taller levels get more of each special
+  const per = Math.max(1, Math.round(rows / 9));
+  const nBomb = k >= 2 ? ((rng() < 0.6 ? 1 : 0) + (k >= 15 ? 1 : 0)) * per : 0;
+  const nRainbow = k >= 4 ? ((rng() < 0.5 ? 1 : 0) + (k >= 25 && rng() < 0.4 ? 1 : 0)) * per : 0;
+  const nStar = k >= 6 && rng() < 0.45 ? per : 0;
+  const nIce = k >= 8 ? Math.min(8 * per, (Math.floor((k - 5) / 6) + extra * 2 + Math.floor(rng() * 2)) * per) : 0;
+  const nChain = k >= 14 ? Math.min(6 * per, (Math.floor((k - 10) / 8) + extra + Math.floor(rng() * 2)) * per) : 0;
   for (let i = 0; i < nBomb; i++) { const q = take(); if (q) g[q.r][q.c] = BOMB; }
   for (let i = 0; i < nRainbow; i++) { const q = take(); if (q) g[q.r][q.c] = RAINBOW; }
   for (let i = 0; i < nStar; i++) { const q = take(); if (q) g[q.r][q.c] = STAR; }
   for (let i = 0; i < nIce; i++) { const q = take(); if (q) mods[q.r][q.c] = ICE; }
-  for (let i = 0; i < nChain; i++) { const q = take((p) => p.r >= 2); if (q) mods[q.r][q.c] = CHAIN; }
-  // turtles to free: high up, in the thick of it
-  if (level.goal.kind === "turtles") {
+  // a chained bubble holds on by itself, so on a tall level chains only go near the top (one left hanging low would
+  // keep the field from following the wall down)
+  for (let i = 0; i < nChain; i++) { const q = take((p) => p.r >= 2 && (!tall || p.r < BAND * 2)); if (q) mods[q.r][q.c] = CHAIN; }
+  // lanterns to free: high up, in the thick of it (on a tall level, spread up the wall)
+  if (level.goal.kind === "lanterns") {
     const want = Math.min(4, 2 + Math.floor(nn / 15) + extra);
     let placed = 0;
     for (let i = 0; i < want; i++) {
-      const q = take((p) => p.r >= 1 && p.r <= Math.max(2, Math.floor(rows / 2)));
+      const lo = tall ? 1 + Math.floor((rows * 0.45 * i) / want) : 1;
+      const hi = tall ? Math.floor((rows * 0.45 * (i + 1)) / want) : Math.max(2, Math.floor(rows / 2));
+      const q = take((p) => p.r >= Math.max(1, lo) && p.r <= hi);
       if (q) {
-        g[q.r][q.c] = TURTLE;
+        g[q.r][q.c] = LANTERN;
         placed++;
       }
     }
@@ -423,6 +478,8 @@ export function newGame(mode: Mode, n: number, seed?: number): State {
   }
 
   s.start = count(g);
+  follow(s);
+  s.hidden0 = rowsAbove(s);
   // shots: enough to finish with a sensible game (the bot tunes these numbers), a little tighter for bosses
   const need = s.start / T.rate(nn);
   const iceCost = nIce * 0.4 + nChain * 0.3;
@@ -462,14 +519,15 @@ export function angleTo(p: Pt): number {
 
 export type Trace = { path: Pt[]; cell: Cell | null; end: Pt };
 
-/** Follow a shot from the launcher, bouncing off the side walls, until it touches a bubble or the ceiling. */
+/** Follow a shot from the launcher, bouncing off the side walls, until it touches a bubble, the ceiling or the
+ *  screen's top edge (the top of a tall level is out of sight: nothing flies up there). */
 export function trace(g: Grid, drops: number, angle: number, through = false): Trace {
   let x = LAUNCH.x;
   let y = LAUNCH.y;
   let dx = Math.sin(angle);
   const dy = -Math.cos(angle);
   const path: Pt[] = [{ x, y }];
-  const top = 1 + drops * ROW_H;
+  const top = Math.max(1, 1 + drops * ROW_H);
   const step = 0.2;
   for (let i = 0; i < 4000; i++) {
     x += dx * step;
@@ -564,6 +622,8 @@ export type Result = {
   thawed: Cell[];
   unchained: Cell[];
   freed: Cell[];
+  /** The field moved: rows it slid down to follow the lowest bubble (tall levels). */
+  slid: number;
   /** Cells the fireball burned through (in order), for the flame. */
   burned: Hit[];
   gained: number;
@@ -654,6 +714,7 @@ const blank = (shot: number, cell: Cell | null): Result => ({
   thawed: [],
   unchained: [],
   freed: [],
+  slid: 0,
   burned: [],
   gained: 0,
   combo: 0,
@@ -661,7 +722,7 @@ const blank = (shot: number, cell: Cell | null): Result => ({
   bonus: 0,
 });
 
-/** Pop a set of cells: bombs among them go off too, and turtles are set free. */
+/** Pop a set of cells: bombs among them go off too, and lanterns are set free. */
 function popCells(s: State, res: Result, cells: Cell[]) {
   const g = s.grid;
   const q = [...cells];
@@ -673,7 +734,7 @@ function popCells(s: State, res: Result, cells: Cell[]) {
     done.add(k);
     const v = g[p.r][p.c];
     if (v < 0) continue;
-    if (v === TURTLE) {
+    if (v === LANTERN) {
       res.freed.push({ r: p.r, c: p.c });
       s.freed++;
     } else res.popped.push({ r: p.r, c: p.c, v });
@@ -686,7 +747,7 @@ function popCells(s: State, res: Result, cells: Cell[]) {
   }
 }
 
-/** After pops: neighbours thaw, chains snap, turtles next to a pop swim free; then loose bubbles fall. */
+/** After pops: neighbours thaw, chains snap; then loose bubbles fall (lanterns among them float free). */
 function settle(s: State, res: Result) {
   const g = s.grid;
   const m = s.mods;
@@ -707,7 +768,7 @@ function settle(s: State, res: Result) {
     const v = g[p.r][p.c];
     g[p.r][p.c] = EMPTY;
     m[p.r][p.c] = 0;
-    if (v === TURTLE) {
+    if (v === LANTERN) {
       res.freed.push(p);
       s.freed++;
       continue;
@@ -740,19 +801,25 @@ function finishShot(s: State, res: Result) {
   s.shots++;
   s.shotsLeft--;
   if (s.longAim > 0) s.longAim--;
-  // the ceiling
-  s.untilDrop--;
-  if (s.untilDrop <= 0 && count(s.grid) > 0) {
-    s.drops++;
-    s.untilDrop = lv.drop;
-    res.ceiling = true;
+  // the field follows the wall down; the ceiling only presses once it's on screen
+  const was = s.drops;
+  follow(s);
+  if (s.drops >= 0) {
+    s.untilDrop--;
+    if (s.untilDrop <= 0 && count(s.grid) > 0) {
+      s.ceil++;
+      s.untilDrop = lv.drop;
+      res.ceiling = true;
+      follow(s);
+    }
   }
+  res.slid = Math.max(0, s.drops - was - (res.ceiling ? 1 : 0));
   // won?
   const left = count(s.grid);
   const goal = lv.goal;
   const met =
     left === 0 ||
-    (goal.kind === "turtles" && turtlesLeft(s.grid) === 0) ||
+    (goal.kind === "lanterns" && lanternsLeft(s.grid) === 0) ||
     (goal.kind === "drop" && s.droppedTotal >= goal.need) ||
     (goal.kind === "score" && s.score >= goal.need);
   if (met) {
@@ -842,7 +909,7 @@ export function fireball(s: State, angle: number): Result {
           const p = centre(r, c, s.drops);
           if ((p.x - x) ** 2 + (p.y - y) ** 2 < 1.5 * 1.5) {
             seen.add(k);
-            if (v === TURTLE) {
+            if (v === LANTERN) {
               res.freed.push({ r, c });
               s.freed++;
             } else res.burned.push({ r, c, v });
@@ -891,7 +958,7 @@ export function stars(s: State): number {
 /** How far along the goal is, for the HUD (have / need). */
 export function goalProgress(s: State): { have: number; need: number } {
   const g = s.level.goal;
-  if (g.kind === "turtles") return { have: s.freed, need: g.need };
+  if (g.kind === "lanterns") return { have: s.freed, need: g.need };
   if (g.kind === "drop") return { have: Math.min(s.droppedTotal, g.need), need: g.need };
   if (g.kind === "score") return { have: Math.min(s.score, g.need), need: g.need };
   return { have: s.start - count(s.grid), need: s.start };

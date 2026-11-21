@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Trucos de Bubble Shooter: cómo superar todos los niveles",
   seoTitle: "Trucos de Bubble Shooter para superar niveles | GameLake",
   description:
-    "Supera Bubble Shooter con menos disparos: tira racimos, rebota en las paredes, libera tortugas, usa especiales y potenciadores y logra 3 estrellas.",
+    "Supera Bubble Shooter con menos disparos: tira racimos, rebota en las paredes, libera farolillos, usa especiales y potenciadores y logra 3 estrellas.",
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Apuntas con el lanzador desde abajo y disparas una burbuja cada vez. Se pega donde toca otra burbuja o el techo. Si se junta con un grupo de **tres o más del mismo color**, todo el grupo explota, y las burbujas que ya no están unidas al techo caen en los cestos de puntos de abajo. Cada nivel tiene un objetivo (limpiar el tablero, liberar a las tortuguitas atrapadas, tirar cierto número de burbujas o lograr una puntuación) y un número fijo de disparos, que se ve arriba a la derecha. Si te quedas sin disparos o una burbuja cruza la línea de abajo, vuelves a intentar el nivel.",
+          text: "Apuntas con el lanzador desde abajo y disparas una burbuja cada vez. Se pega donde toca otra burbuja o el techo. Si se junta con un grupo de **tres o más del mismo color**, todo el grupo explota, y las burbujas que ya no están unidas al techo caen en los cestos de puntos de abajo. Cada nivel tiene un objetivo (limpiar el tablero, liberar los farolillos atrapados, tirar cierto número de burbujas o lograr una puntuación) y un número fijo de disparos, que se ve arriba a la derecha. Si te quedas sin disparos o una burbuja cruza la línea de abajo, vuelves a intentar el nivel.",
         },
         {
           type: "p",
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Libera las tortugas:** una burbuja de tortuga nunca encaja con un color, así que solo queda libre cuando cae. Busca las burbujas que la unen al techo y córtalas. Las tortugas suelen estar arriba, así que un rebote hasta la fila de arriba suele ser lo más rápido.",
+            "**Libera los farolillos:** una burbuja de farolillo nunca encaja con un color, así que solo queda libre cuando cae. Busca las burbujas que la unen al techo y córtalas. Los farolillos suelen estar arriba, así que un rebote hasta la fila de arriba suele ser lo más rápido.",
             "**Tira burbujas:** solo cuentan las que caen, no las que explotan. Olvídate de las explosiones fáciles y ve a por los enlaces que sostienen racimos grandes.",
             "**Logra puntos:** tira racimos sobre el cesto del medio y mantén el combo. Cada disparo que te sobra al llegar a la puntuación da 150 más.",
             "**Limpia el tablero:** acaba con los colores. Cuando desaparece la última burbuja de un color, deja de salir en el lanzador.",
@@ -197,7 +197,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Explotar el grupo más fácil** en lugar del que sostiene un racimo.",
-            "**Olvidarse del objetivo,** por ejemplo explotar burbujas de abajo en un nivel de tortugas.",
+            "**Olvidarse del objetivo,** por ejemplo explotar burbujas de abajo en un nivel de farolillos.",
             "**Disparar siempre recto por el centro,** lo que amontona burbujas en el medio y las lleva antes a la línea.",
             "**No mirar la siguiente burbuja** antes de disparar la actual.",
             "**Contar con una burbuja de hielo o encadenada** antes de explotar algo a su lado.",
@@ -228,8 +228,8 @@ const article: TranslatedArticle = {
       "Sí. En GameLake una burbuja que explota da 50 puntos, mientras que una que cae da 80 más el cesto en el que cae, desde 100 en los lados hasta 500 en el centro.",
     ],
     [
-      "¿Cómo libero a las tortugas?",
-      "Corta lo que las sostiene. Una burbuja de tortuga nunca encaja con un color, así que explota las burbujas que la unen al techo y caerá libre.",
+      "¿Cómo libero los farolillos?",
+      "Corta lo que los sostiene. Una burbuja de farolillo nunca encaja con un color, así que explota las burbujas que la unen al techo y caerá libre.",
     ],
     [
       "¿Cuándo debo usar un potenciador?",

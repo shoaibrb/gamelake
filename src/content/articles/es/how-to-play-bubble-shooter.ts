@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
-    "En Bubble Shooter apuntas con un lanzador desde la parte de abajo de la pantalla y disparas burbujas de colores hacia el tablero. Una burbuja se pega donde toca y, cuando se junta con **tres o más del mismo color**, explotan. Las burbujas que se quedan sin nada que las sujete **caen** en cestos de puntos y dan puntos extra. Cada nivel te da **disparos limitados** y un **objetivo**: limpiar el tablero, liberar a las tortuguitas atrapadas, tirar cierto número de burbujas o lograr una puntuación.",
+    "En Bubble Shooter apuntas con un lanzador desde la parte de abajo de la pantalla y disparas burbujas de colores hacia el tablero. Una burbuja se pega donde toca y, cuando se junta con **tres o más del mismo color**, explotan. Las burbujas que se quedan sin nada que las sujete **caen** en cestos de puntos y dan puntos extra. Cada nivel te da **disparos limitados** y un **objetivo**: limpiar el tablero, liberar los farolillos atrapados, tirar cierto número de burbujas o lograr una puntuación.",
   sections: [
     {
       heading: "El objetivo",
@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Limpia el tablero:** explota o tira todas las burbujas.",
-            "**Libera las tortugas:** hay tortuguitas atrapadas en burbujas. Haz caer cada una cortando lo que la sostiene.",
+            "**Libera los farolillos:** hay farolillos atrapados en burbujas. Haz caer cada uno cortando lo que lo sostiene.",
             "**Tira burbujas:** suelta un número concreto de burbujas.",
             "**Logra puntos:** llega a la puntuación indicada antes de quedarte sin disparos.",
           ],
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En GameLake las burbujas brillan suavemente sobre el tablero nocturno y cada color tiene su propio símbolo: un corazón rosa, una estrella color miel, una hoja lima, una gota celeste, una luna lila y una flor melocotón, así que también puedes juntar por forma, no solo por color.",
+          text: "En GameLake las burbujas parecen bolas de cristal sobre el tablero nocturno y cada color tiene su propio símbolo: un corazón coral, una estrella dorada, una hoja verde, una gota azul, una luna violeta y una flor naranja, así que también puedes juntar por forma, no solo por color.",
         },
       ],
     },
@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No hay último nivel. Fácil, Medio y Difícil son cada uno su propio camino de niveles 1, 2, 3 y así sucesivamente, y tu progreso y tus estrellas se guardan por separado en cada uno. Cada nivel se crea a partir de una forma (filas, corazón, rombo, arco, columnas, zigzag, embudo, anillos o alas) y es igual para todos los jugadores, así que puedes comparar puntuaciones con tus amigos. La dificultad sube poco a poco: más colores, más filas, más burbujas especiales y, más adelante, un techo que baja. **Cada 10.º nivel es un nivel de jefe** con un color más, una fila más, un techo más rápido y tortuguitas que liberar.",
+          text: "No hay último nivel. Fácil, Medio y Difícil son cada uno su propio camino de niveles 1, 2, 3 y así sucesivamente, y tu progreso y tus estrellas se guardan por separado en cada uno. Cada nivel se crea a partir de una forma (filas, corazón, rombo, arco, columnas, zigzag, embudo, anillos o alas) y es igual para todos los jugadores, así que puedes comparar puntuaciones con tus amigos. La dificultad sube poco a poco: más colores, más filas, más burbujas especiales y, más adelante, un techo que baja. **Cada 10.º nivel es un nivel de jefe** con un color más, una fila más, un techo más rápido y farolillos que liberar.",
         },
         {
           type: "table",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Cada burbuja que explota", "50"],
             ["Cada burbuja que cae", "80, más su cesto (de 100 a 500)"],
-            ["Cada tortuga que liberas", "500"],
+            ["Cada farolillo que liberas", "500"],
             ["Cada disparo que te sobra al ganar", "150"],
             ["Limpiar todo el tablero", "1000 de bonus"],
           ],
@@ -239,11 +239,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Lee primero el objetivo.** En un nivel de tortugas solo importan de verdad las burbujas que las sostienen.",
+            "**Lee primero el objetivo.** En un nivel de farolillos solo importan de verdad las burbujas que los sostienen.",
             "**Apunta a lo que sostiene.** Explotar tres burbujas cerca de arriba puede tirar un racimo entero, y da muchos más puntos que explotar tres abajo.",
             "**Usa las paredes.** Un tiro de rebote lleva tu burbuja detrás de los obstáculos y bajo los salientes.",
             "**Mira la siguiente burbuja antes de disparar.** Si la actual no tiene un buen sitio, cámbiala.",
-            "**¿Atascado? Toca Enséñame.** Hops, la tortuga que está junto al lanzador, te muestra el mejor tiro y te explica por qué.",
+            "**¿Atascado? Toca Enséñame.** Hops te muestra el mejor tiro y te explica por qué.",
           ],
         },
         {
@@ -267,8 +267,8 @@ const article: TranslatedArticle = {
       "No se acaban nunca. Fácil, Medio y Difícil tienen cada uno su propia serie infinita de niveles, creados a partir de formas e iguales para todos, con un nivel de jefe cada 10 niveles.",
     ],
     [
-      "¿Cómo libero a las tortugas?",
-      "Haz caer sus burbujas. Las burbujas de tortuga no encajan con ningún color, así que explota o corta las burbujas que unen cada tortuga al techo y caerá libre.",
+      "¿Cómo libero los farolillos?",
+      "Haz caer sus burbujas. Las burbujas de farolillo no encajan con ningún color, así que explota o corta las burbujas que unen cada farolillo al techo y caerá libre.",
     ],
     [
       "¿Cómo consigo potenciadores?",

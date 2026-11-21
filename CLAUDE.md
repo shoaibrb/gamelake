@@ -936,6 +936,19 @@ the same for everyone; shapes, goals clear/turtles/drop/score, specials bomb/rai
 (fire/bomb/rainbow/aim) are earned, never bought (`gl-bubble-boosters`); progress in `gl-bubble-level-<mode>`, stars in
 `gl-bubble-stars-<mode>`. Shot counts are tuned with a bot that plays with Teach me's brain (target: Easy ~all wins, Medium ~95%,
 Hard ~80% for the bot); re-run it after changing the generator. Look "Soft Midnight" in `draw.ts`, own music in `audio.ts`.
+Own frame and tall levels (21 Nov 2026, Shoaib approved the "Arcade games: own frame" canvas,
+https://claude.ai/artifact/45Zbimr4qdkVBhQsVpoeuq): the room frame (GameShell `room`, `ROOMS.bubbleshooter` with `ownMusic`: the room
+plays no track of its own and the game keeps `bubbleMusic`; track name in cardroom/strings.ts), no Mascot on the board (Hops is in the
+bar). Bubbles are shaded glass balls (`makeSprite`: shadow, lit ball, symbol pressed in, bounce light, highlight and glint); the
+trapped turtles are now lanterns (`LANTERN`, goal `lanterns`, they float up when freed). Levels from 3 on run far above the screen
+(`MODE_TUNE.rows`, up to 26/32/38 rows; `ROWS` 48): `drops` is the field's offset, negative while the top is out of sight;
+`follow` keeps the wall's bottom (the lowest row with 4+ bubbles at or under it) on row `TARGET`, stragglers at most two rows above
+the line, so nothing is lost to the line until the ceiling (`ceil`) is on screen; `untilDrop` only counts then. Shapes repeat in
+bands of 6 rows opening with a full row, tall levels only use solid shapes (`TALL_SHAPES`), chains stay in the top two bands (a chain
+holds on by itself and would pin the view), shots stop at the screen's top edge (`trace`). A gauge at the field's right edge shows
+the rows still above (`hidden0` ≥ 3). Bot: `/home/claude/tools/bubble/sim.ts <mode> <from> <to>` (21 Nov: easy 79/80, medium 78/80,
+hard 73/80 over levels 1–80); browser test `/home/claude/tests/bubble/play.py pc|ph <level>` (Hops' hints to the end card).
+Cover from `/home/claude/tools/arcade/cover_bs.py` (not covers.js); guide diagram `bubble` draws the glass balls and the brass ceiling.
 
 ## Brick Breaker levels
 Sunset Arcade look (Nov 2026: `draw.ts`, own music and effects in `audio.ts`). Endless levels per difficulty (`gen.ts`:

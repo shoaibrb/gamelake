@@ -70,7 +70,7 @@ const trackOf = (id: RoomId) => {
 };
 
 /** A table with no music (the concentration board games): the shell asks for no music and the speaker card is Sound only. */
-export const roomQuiet = (room: RoomSpec) => !ROOMS[room.id].tune;
+export const roomQuiet = (room: RoomSpec) => !ROOMS[room.id].tune && !ROOMS[room.id].ownMusic;
 
 /** The felt colours as CSS variables, set on the shell's root with the look class. */
 export function roomStyle(room: RoomSpec): CSSProperties {
@@ -138,6 +138,8 @@ export function RoomFrame({
     addFontCss("/fonts/cardroom.css");
     const font = ROOMS[room.id].theme?.font;
     if (font) addFontCss(font);
+    // a game with its own soundtrack sets it itself
+    if (ROOMS[room.id].ownMusic) return;
     setMusicTrack(trackOf(room.id));
     return () => setMusicTrack(null);
   }, [room.id]);

@@ -15,7 +15,8 @@ export type RoomId =
   | "yatzy" | "farkle" | "shutthebox" | "bingo" | "bingoXmas" | "bingoNy"
   | "crossword" | "crosswordXmas" | "crosswordVal" | "wordladder" | "wordquad" | "scramble" | "scrambleXmas" | "groups"
   | "minesweeper" | "sudoku" | "wordsearch" | "wordsearchXmas" | "wordsearchNy" | "wordsearchVal" | "memory" | "nonograms"
-  | "flags" | "mapquiz" | "xmasquiz" | "xmasquizNy";
+  | "flags" | "mapquiz" | "xmasquiz" | "xmasquizNy"
+  | "bubbleshooter";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -38,9 +39,9 @@ export interface RoomTheme {
   light?: boolean;
 }
 
-/** `tune` is the table's music; games that need concentration have none (Shoaib, 21 Nov 2026: Chess, Checkers, Reversi,
+/** `tune` is the table's music (`ownMusic`: the game plays its own soundtrack, e.g. Bubble Shooter's); games that need concentration have none (Shoaib, 21 Nov 2026: Chess, Checkers, Reversi,
  *  Backgammon, Mancala), so their speaker card offers Sound only. */
-export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; theme?: RoomTheme }> = {
+export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; theme?: RoomTheme; ownMusic?: boolean }> = {
   // patience: calm, one player
   solitaire: {
     felt: ["#2a7350", "#173f2c"],
@@ -330,6 +331,12 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   xmasquizNy: {
     felt: ["#26305e", "#0c1130"],
     theme: { bar: ["#151a3e", "#0c1030"], line: "#e8c26a", ink: "#f6f0e0", muted: "#c6c4dc", card: ["#151a3e", "#0c1030"], serif: '"Lilita One", system-ui, sans-serif', font: "/fonts/applegame.css" },
+  },
+  // the arcade games (21 Nov 2026, Shoaib approved the "Arcade games: own frame" canvas)
+  bubbleshooter: {
+    felt: ["#2a2466", "#0e0c2a"],
+    theme: { bar: ["#2c2766", "#211d52"], line: "#ffd36e", ink: "#f3f0ff", muted: "#b8b2ea", card: ["#2c2766", "#1a1645"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
+    ownMusic: true,
   },
 };
 

@@ -1300,14 +1300,14 @@ function Checkers({
 
 /* ---------------- Bubble Shooter ---------------- */
 
-// the game's Soft Midnight colours (light, mid, dark), each with its symbol
+// the game's Soft Midnight colours (light, mid, dark), each with its symbol: glass balls since 21 Nov 2026
 const BUBBLE = [
-  { l: "#FFC2DC", fill: "#F2709F", dark: "#7A2650", sym: "heart" },
-  { l: "#FFEAB0", fill: "#F2BE52", dark: "#7A5418", sym: "star" },
-  { l: "#E9FFB0", fill: "#A9D85A", dark: "#46621E", sym: "leaf" },
-  { l: "#C4F1FF", fill: "#5EC8E8", dark: "#1E5870", sym: "drop" },
-  { l: "#E4D2FF", fill: "#A98BF0", dark: "#4A3482", sym: "moon" },
-  { l: "#FFD4BC", fill: "#F29468", dark: "#7A3A1E", sym: "flower" },
+  { l: "#FFB3C2", fill: "#FF5D7A", dark: "#8A1F38", sym: "heart" },
+  { l: "#FFE6A3", fill: "#FFC53D", dark: "#8A5A08", sym: "star" },
+  { l: "#B5F2CE", fill: "#3FCF7A", dark: "#145C34", sym: "leaf" },
+  { l: "#BFD6FF", fill: "#4F8DFF", dark: "#173E8A", sym: "drop" },
+  { l: "#DECBFF", fill: "#A96BFF", dark: "#4A2390", sym: "moon" },
+  { l: "#FFCFAE", fill: "#FF8A3D", dark: "#8A3A0A", sym: "flower" },
 ];
 
 function bubbleSymbol(sym: string, x: number, y: number, s: number): string {
@@ -1351,23 +1351,44 @@ function BubbleBall({
   r: number;
   ch: string;
 }) {
-  const col = BUBBLE["abcdef".indexOf(ch)] ?? BUBBLE[0];
+  const i = Math.max(0, "abcdef".indexOf(ch));
+  const col = BUBBLE[i];
   return (
     <g>
-      <circle cx={x} cy={y} r={r * 0.95} fill={col.dark} />
-      <circle cx={x} cy={y - r * 0.04} r={r * 0.93} fill={col.fill} />
-      <circle cx={x - r * 0.18} cy={y - r * 0.22} r={r * 0.6} fill={col.l} opacity={0.45} />
-      <circle cx={x} cy={y} r={r * 0.86} fill="none" stroke={col.l} strokeWidth={r * 0.08} opacity={0.7} />
-      <path d={bubbleSymbol(col.sym, x, y + r * 0.04, r * 0.9)} fill="#ffffff" opacity={0.9} />
-      <path
-        d={`M${x - r * 0.58} ${y - r * 0.2} A${r * 0.64} ${r * 0.64} 0 0 1 ${x - r * 0.12} ${y - r * 0.6}`}
-        stroke="#ffffff"
-        strokeWidth={r * 0.13}
-        fill="none"
-        strokeLinecap="round"
-        opacity={0.6}
+      <circle cx={x + r * 0.12} cy={y + r * 0.22} r={r * 1.02} fill="url(#bsShadow)" />
+      <circle cx={x} cy={y} r={r * 0.96} fill={`url(#bsBall${i})`} />
+      <path d={bubbleSymbol(col.sym, x, y + r * 0.04, r * 0.9)} fill="#ffffff" opacity={0.62} />
+      <ellipse cx={x} cy={y + r * 0.42} rx={r * 0.6} ry={r * 0.4} fill={col.l} opacity={0.35} />
+      <ellipse
+        cx={x - r * 0.33}
+        cy={y - r * 0.42}
+        rx={r * 0.36}
+        ry={r * 0.22}
+        fill="#ffffff"
+        opacity={0.75}
+        transform={`rotate(-32 ${x - r * 0.33} ${y - r * 0.42})`}
       />
+      <circle cx={x - r * 0.47} cy={y - r * 0.5} r={r * 0.085} fill="#ffffff" />
     </g>
+  );
+}
+
+/** The glass-ball gradients the bubbles share (one per colour) and their soft shadow. */
+function BubbleDefs() {
+  return (
+    <defs>
+      {BUBBLE.map((c, i) => (
+        <radialGradient key={i} id={`bsBall${i}`} cx="36%" cy="30%" r="74%" fx="34%" fy="26%">
+          <stop offset="0" stopColor={c.l} />
+          <stop offset="0.38" stopColor={c.fill} />
+          <stop offset="1" stopColor={c.dark} />
+        </radialGradient>
+      ))}
+      <radialGradient id="bsShadow">
+        <stop offset="0.3" stopColor="#04031a" stopOpacity={0.5} />
+        <stop offset="1" stopColor="#04031a" stopOpacity={0} />
+      </radialGradient>
+    </defs>
   );
 }
 
@@ -1395,9 +1416,10 @@ function Bubble({ d, alt }: { d: BubbleDiagram; alt: string }) {
   }
   return (
     <Svg alt={alt} viewBox={`0 0 ${px(18)} ${px(H)}`} maxWidth={300}>
+      <BubbleDefs />
       <rect width={px(18)} height={px(H)} rx={14} fill="#141A3A" />
       <rect width={px(18)} height={px(H) * 0.45} rx={14} fill="#1B2550" opacity={0.8} />
-      <rect width={px(18)} height={5} fill="#5EC8E8" />
+      <rect width={px(18)} height={6} fill="#C9A14A" />
       <line
         x1={0}
         y1={px(lineY)}

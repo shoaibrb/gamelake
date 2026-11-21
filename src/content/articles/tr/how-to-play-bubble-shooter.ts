@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
-    "Balon Patlatma'da ekranın altındaki fırlatıcıyla nişan alır ve renkli balonları yukarıdaki tahtaya atarsın. Balon değdiği yere yapışır ve **aynı renkten üç ya da daha fazla** balonla birleşince hepsi patlar. Tutunacak yeri kalmayan balonlar puan ceplerine **düşer** ve ekstra puan getirir. Her bölümde **sınırlı sayıda atışın** ve bir **hedefin** var: tahtayı temizle, mahsur kalan yavru kaplumbağaları kurtar, belli sayıda balon düşür ya da bir puana ulaş.",
+    "Balon Patlatma'da ekranın altındaki fırlatıcıyla nişan alır ve renkli balonları yukarıdaki tahtaya atarsın. Balon değdiği yere yapışır ve **aynı renkten üç ya da daha fazla** balonla birleşince hepsi patlar. Tutunacak yeri kalmayan balonlar puan ceplerine **düşer** ve ekstra puan getirir. Her bölümde **sınırlı sayıda atışın** ve bir **hedefin** var: tahtayı temizle, mahsur kalan fenerleri kurtar, belli sayıda balon düşür ya da bir puana ulaş.",
   sections: [
     {
       heading: "Amaç",
@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Tahtayı temizle:** bütün balonları patlat ya da düşür.",
-            "**Yavruları kurtar:** yavru kaplumbağalar balonlarda mahsur kalmış. Her birini, onu tutan şeyi keserek düşür.",
+            "**Fenerleri kurtar:** fenerler balonlarda mahsur kalmış. Her birini, onu tutan şeyi keserek düşür.",
             "**Balon düşür:** belli sayıda balonu yerinden kopar.",
             "**Puan topla:** atışların bitmeden gösterilen puana ulaş.",
           ],
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'te balonlar gece tahtasında yumuşakça parlar ve her rengin kendi sembolü vardır: gül pembesi kalp, bal rengi yıldız, açık yeşil yaprak, gök mavisi damla, leylak rengi ay ve şeftali rengi çiçek. Yani balonları renk kadar şekle göre de eşleştirebilirsin.",
+          text: "GameLake'te balonlar gece tahtasında cam bilyeler gibi görünür ve her rengin kendi sembolü vardır: mercan rengi kalp, altın sarısı yıldız, yeşil yaprak, mavi damla, mor ay ve turuncu çiçek. Yani balonları renk kadar şekle göre de eşleştirebilirsin.",
         },
       ],
     },
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Patlayan her balon", "50"],
             ["Düşen her balon", "80, artı cebinin puanı (100 ile 500 arası)"],
-            ["Kurtardığın her kaplumbağa", "500"],
+            ["Kurtardığın her fener", "500"],
             ["Kazandığında kalan her atış", "150"],
             ["Bütün tahtayı temizlemek", "1.000 bonus"],
           ],
@@ -239,11 +239,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Önce hedefi oku.** Kaplumbağa bölümünde asıl önemli olan, kaplumbağaları tutan balonlardır.",
+            "**Önce hedefi oku.** Fener bölümünde asıl önemli olan, fenerleri tutan balonlardır.",
             "**Tutan yere nişan al.** Tepeye yakın üç balonu patlatmak bütün bir salkımı düşürebilir ve alttaki üç balonu patlatmaktan çok daha fazla puan getirir.",
             "**Duvarları kullan.** Sektirme atış balonunu engellerin arkasına ve çıkıntıların altına götürür.",
             "**Atmadan önce sıradaki balona bak.** Elindekinin iyi bir yeri yoksa değiştir.",
-            "**Takıldın mı? Öğret'e dokun.** Fırlatıcının yanında oturan kaplumbağa Hops sana en iyi atışı gösterir ve nedenini anlatır.",
+            "**Takıldın mı? Öğret'e dokun.** Hops sana en iyi atışı gösterir ve nedenini anlatır.",
           ],
         },
         {
@@ -267,8 +267,8 @@ const article: TranslatedArticle = {
       "Hiç bitmez. Kolay, Orta ve Zor'un her birinin şekillerden üretilen, herkes için aynı olan kendi sonsuz bölüm dizisi vardır ve her 10 bölümde bir Patron bölümü gelir.",
     ],
     [
-      "Kaplumbağaları nasıl kurtarırım?",
-      "Balonlarını düşür. Kaplumbağa balonları hiçbir renkle eşleşmez; her kaplumbağayı tavana bağlayan balonları patlat ya da kes, o da serbest kalıp düşer.",
+      "Fenerleri nasıl kurtarırım?",
+      "Balonlarını düşür. Fener balonları hiçbir renkle eşleşmez; her feneri tavana bağlayan balonları patlat ya da kes, o da serbest kalıp düşer.",
     ],
     [
       "Güçlendiricileri nasıl kazanırım?",

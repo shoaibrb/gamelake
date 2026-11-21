@@ -12,7 +12,8 @@ import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
-import { Mascot, type Mood } from "../shared/Mascot";
+import type { Mood } from "../shared/Mascot";
+import { gameName } from "@/lib/games";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
@@ -42,8 +43,9 @@ import {
   stars as starsFor,
   swap as swapBubbles,
   trace,
-  turtlesLeft,
+  lanternsLeft,
   loadBooster,
+  rowsAbove,
   W,
   width,
   type Booster,
@@ -60,6 +62,7 @@ import {
   drawCeiling,
   drawChain,
   drawDanger,
+  drawTopFade,
   drawIce,
   drawLauncher,
   drawPockets,
@@ -134,6 +137,9 @@ type Hud = {
   marks: [number, number];
   longAim: number;
   cur: number;
+  /** Rows of a tall level still above the screen, and how many there were at the start. */
+  above: number;
+  hidden0: number;
 };
 
 export function BubbleShooter({ locale }: { locale: Locale }) {
@@ -218,14 +224,16 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       marks: st.level.stars,
       longAim: st.longAim,
       cur: st.cur,
+      above: rowsAbove(st),
+      hidden0: st.hidden0,
     });
   }, []);
 
   const goalText = useCallback(
     (st: State) => {
       const gl = st.level.goal;
-      return gl.kind === "turtles"
-        ? lv.goalSay.turtles(gl.need)
+      return gl.kind === "lanterns"
+        ? lv.goalSay.lanterns(gl.need)
         : gl.kind === "drop"
           ? lv.goalSay.drop(gl.need)
           : gl.kind === "score"
@@ -244,7 +252,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       gg.flight = null;
       gg.falls = [];
       gg.fx = [];
-      gg.vdrops = 0;
+      gg.vdrops = st.drops;
       gg.angle = 0;
       gg.showAim = false;
       gg.finished = false;
@@ -301,13 +309,6 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     const k = r.width / W;
     return { x: (clientX - r.left) / k, y: (clientY - r.top) / k };
   };
-  const toStage = (p: Pt) => {
-    const cv = canvas.current?.getBoundingClientRect();
-    const st = stage.current?.getBoundingClientRect();
-    if (!cv || !st) return { x: 0, y: 0 };
-    const k = cv.width / W;
-    return { x: cv.left - st.left + p.x * k, y: cv.top - st.top + p.y * k };
-  };
 
   /* ---------- game flow ---------- */
   const finish = useCallback(
@@ -358,7 +359,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         bsSfx.win();
         haptic([20, 40, 20, 40, 60]);
         particles.current?.fireworks();
-        // "You cleared the pond!" only when it is really empty; other goals just finish the level
+        // "You cleared the sky!" only when it is really empty; other goals just finish the level
         say("win", st.grid.every((row) => row.every((v) => v < 0)) ? t.hop.win : lv.doneBody);
       } else {
         bsSfx.lose();
@@ -399,7 +400,6 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         won ? 1300 : 900,
       );
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [profile, say, t, c, locale, begin, lv],
   );
   const boostsRef = useRef(boosts);
@@ -412,6 +412,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       const now = performance.now();
       const rd = gg.reduced;
       const at = (q: Cell) => centre(q.r, q.c, before);
+      const n0 = gg.fx.length;
       // a star: beams to every bubble of its colour first
       for (const sr of res.stars) {
         const from = at(sr);
@@ -447,8 +448,8 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       }
       for (const p of res.freed) {
         const q = at(p);
-        gg.fx.push({ k: "turtle", x: q.x, y: q.y, t0: now, life: 1400 });
-        gg.fx.push({ k: "text", x: q.x, y: q.y - 1, text: "+500", col: "#9DF2E0", t0: now, life: 1100, size: 0.9 });
+        gg.fx.push({ k: "lantern", x: q.x, y: q.y, t0: now, life: 1600 });
+        gg.fx.push({ k: "text", x: q.x, y: q.y - 1, text: "+500", col: "#FFD98A", t0: now, life: 1100, size: 0.9 });
       }
       for (const p of res.dropped) {
         const q = at(p);
@@ -466,7 +467,18 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         bsSfx.combo(res.combo);
       }
       if (res.bonus > 0)
-        gg.fx.push({ k: "text", x: W / 2, y: 14, text: `+${res.bonus.toLocaleString(locale)}`, col: "#C8F53B", t0: now + 400, life: 1400, size: 1.3 });
+        gg.fx.push({ k: "text", x: W / 2, y: 14, text: `+${res.bonus.toLocaleString(locale)}`, col: "#ffd36e", t0: now + 400, life: 1400, size: 1.3 });
+      // the effects ride with the field (drawn offset by where it is now vs where it settles): put them where the
+      // bubbles were, in the settled field's terms
+      const sh = (st.drops - before) * Math.sqrt(3);
+      if (sh)
+        for (const f of gg.fx.slice(n0)) {
+          if ("y" in f) f.y += sh;
+          if (f.k === "beam") {
+            f.y0 += sh;
+            f.y1 += sh;
+          }
+        }
       // sounds and feel
       if (res.blasts.length) {
         bsSfx.bomb();
@@ -513,9 +525,10 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     sync();
     if (st.over) return finish(st);
 
-    const left = turtlesLeft(st.grid);
+    const left = lanternsLeft(st.grid);
     const low = lowestRow(st.grid) + st.drops;
-    if (res.freed.length) say("happy", st.level.goal.kind === "turtles" && left ? `${lv.freed} ${lv.goal.turtles(left)}` : lv.freed);
+    if (res.freed.length) say("happy", st.level.goal.kind === "lanterns" && left ? `${lv.freed} ${lv.goal.lanterns(left)}` : lv.freed);
+    else if (before < 0 && st.drops >= 0 && st.hidden0 > 0) say("happy", lv.topSeen);
     else if (res.dropped.length >= 4) say("happy", t.hop.drop(res.dropped.length));
     else if (res.ceiling) say(low >= DEAD - 2 ? "nervous" : "think", t.hop.ceiling);
     else if (low >= DEAD - 2 && st.untilDrop <= 2) say("nervous", t.hop.close);
@@ -816,7 +829,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         gg.sprites.clear();
         gg.bgCache = null;
       }
-      const k = (cssW / W) * dpr; // device px per unit
+      const k = (cssW / W) * dpr; // device px per unit (one bubble radius)
       gg.k = k;
       const ctx = cv.getContext("2d")!;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -863,6 +876,8 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       };
       const ld = gg.land && now - gg.land.t < 260 ? gg.land : null;
       for (let r = 0; r < ROWS; r++) {
+        // rows far above the screen (a tall level) aren't drawn
+        if (1 + r * Math.sqrt(3) + top < -1.5) continue;
         for (let cc = 0; cc < width(r); cc++) {
           const v = st.grid[r][cc];
           if (v < 0) continue;
@@ -900,6 +915,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         return true;
       });
       for (const f of gg.falls) drawB(f.x, f.y, f.v);
+      drawTopFade(ctx, top);
 
       // effects
       ctx.save();
@@ -949,13 +965,13 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         ctx.beginPath();
         tr.path.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
         ctx.stroke();
-        ctx.strokeStyle = "#C8F53B";
+        ctx.strokeStyle = "#ffd36e";
         ctx.lineWidth = 0.3;
         ctx.lineDashOffset = -now / 90;
         ctx.stroke();
         ctx.setLineDash([]);
         const q = centre(l.cell.r, l.cell.c, 0);
-        ctx.strokeStyle = "#C8F53B";
+        ctx.strokeStyle = "#ffd36e";
         ctx.lineWidth = 0.2;
         ctx.globalAlpha = 0.6 + 0.4 * pulse;
         ctx.beginPath();
@@ -965,7 +981,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         drawB(q.x, q.y + top, l.swap ? st.next : st.cur, 0.92);
         ctx.globalAlpha = 1;
         if (l.swap) {
-          ctx.strokeStyle = "#C8F53B";
+          ctx.strokeStyle = "#ffd36e";
           ctx.lineWidth = 0.18;
           ctx.globalAlpha = 0.6 + 0.4 * pulse;
           ctx.beginPath();
@@ -1020,12 +1036,12 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       ctx.lineTo(LAUNCH.x + 2.12, LAUNCH.y + 0.33);
       ctx.stroke();
       // pips: shots left before the ceiling drops (levels where it moves)
-      if (st.level.drop !== Infinity) {
+      if (st.level.drop !== Infinity && st.drops >= 0) {
         const total = Math.round(st.level.drop);
         const pw2 = 0.62;
         const x0 = LAUNCH.x - ((total - 1) * pw2) / 2;
         for (let i = 0; i < total; i++) {
-          ctx.fillStyle = i < st.untilDrop ? (st.untilDrop <= 2 ? "#F29468" : "#C8F53B") : "rgba(238,242,255,0.22)";
+          ctx.fillStyle = i < st.untilDrop ? (st.untilDrop <= 2 ? "#F29468" : "#ffd36e") : "rgba(238,242,255,0.22)";
           ctx.beginPath();
           ctx.arc(x0 + i * pw2, H - 0.42, 0.16, 0, Math.PI * 2);
           ctx.fill();
@@ -1054,8 +1070,8 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   const top = hud ? Math.max(1, hud.marks[1] * 1.12) : 1;
   const pct = hud ? Math.min(1, hud.score / top) : 0;
   const goalShort = hud
-    ? hud.goal.kind === "turtles"
-      ? lv.goal.turtles(hud.goal.need)
+    ? hud.goal.kind === "lanterns"
+      ? lv.goal.lanterns(hud.goal.need)
       : hud.goal.kind === "drop"
         ? lv.goal.drop(hud.goal.need)
         : hud.goal.kind === "score"
@@ -1066,6 +1082,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "bubbleshooter", title: gameName("bubbleshooter", locale), board: true }}
       scene="bubbleshooter"
       modes={modes}
       mode={mode}
@@ -1093,7 +1110,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       lesson={lesson}
       teach={{ onClick: useTeach, disabled: !!end }}
       below={
-        <div className={`${sh.controls} ${s.fsHide}`}>
+        <div className={sh.controls}>
           <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={doSwap} disabled={!!end}>
             ⇄ {t.swap}
           </button>
@@ -1161,12 +1178,21 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
                   if (e.pointerType === "mouse" && !ptr.current) g.current.showAim = false;
                 }}
               />
-              <div
-                className={s.hop}
-                style={{ left: (LAUNCH.x - 7.8) * k, top: (LAUNCH.y - 2.0) * k, width: 3.8 * k, height: 3.8 * k }}
-              >
-                <Mascot mood={mood} size={Math.round(3.8 * k)} hat={profile?.hat ?? "none"} />
-              </div>
+              {hud.hidden0 >= 3 && (
+                <div
+                  className={s.gauge}
+                  role="meter"
+                  aria-label={lv.above}
+                  aria-valuemin={0}
+                  aria-valuemax={hud.hidden0}
+                  aria-valuenow={hud.hidden0 - hud.above}
+                  title={`${lv.above}: ${hud.above}`}
+                  style={{ top: 1.2 * k, height: (POCKET_Y - 7) * k }}
+                >
+                  <span className={s.gaugeFill} style={{ height: `${(1 - hud.above / hud.hidden0) * 100}%` }} />
+                  <b className={s.gaugeNum}>{hud.above > 0 ? `↑${hud.above}` : "★"}</b>
+                </div>
+              )}
               {touch && hud.level <= 3 && mode !== "daily" && !end && (
                 <span className={s.slideHint} style={{ top: (POCKET_Y + 0.08) * k, height: 0.95 * k }}>
                   ⟷ {lv.slideAim}

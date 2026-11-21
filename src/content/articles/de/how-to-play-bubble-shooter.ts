@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
-    "Bei Bubble Shooter zielst du mit einer Schleuder unten am Bildschirm und schießt bunte Blasen nach oben ins Feld. Eine Blase bleibt dort hängen, wo sie etwas berührt, und wenn sie sich mit **drei oder mehr Blasen derselben Farbe** verbindet, platzen sie. Blasen, die nichts mehr hält, **fallen** in Punktetaschen und bringen Extrapunkte. Jedes Level gibt dir **begrenzte Schüsse** und ein **Ziel**: das Feld leeren, gefangene Babyschildkröten retten, eine Anzahl Blasen abwerfen oder eine Punktzahl holen.",
+    "Bei Bubble Shooter zielst du mit einer Schleuder unten am Bildschirm und schießt bunte Blasen nach oben ins Feld. Eine Blase bleibt dort hängen, wo sie etwas berührt, und wenn sie sich mit **drei oder mehr Blasen derselben Farbe** verbindet, platzen sie. Blasen, die nichts mehr hält, **fallen** in Punktetaschen und bringen Extrapunkte. Jedes Level gibt dir **begrenzte Schüsse** und ein **Ziel**: das Feld leeren, gefangene Laternen retten, eine Anzahl Blasen abwerfen oder eine Punktzahl holen.",
   sections: [
     {
       heading: "Das Ziel",
@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Leere das Feld:** Lass alle Blasen platzen oder fallen.",
-            "**Rette die Schildkröten:** Babyschildkröten stecken in Blasen fest. Bring jede zum Fallen, indem du wegschießt, was sie hält.",
+            "**Rette die Laternen:** Laternen stecken in Blasen fest. Bring jede zum Fallen, indem du wegschießt, was sie hält.",
             "**Wirf Blasen ab:** Bring eine bestimmte Anzahl Blasen zum Fallen.",
             "**Hol Punkte:** Erreiche die angezeigte Punktzahl, bevor die Schüsse alle sind.",
           ],
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Auf GameLake leuchten die Blasen sanft auf dem Nachtfeld, und jede Farbe hat ihr eigenes Symbol: ein rosa Herz, ein honiggelber Stern, ein limettengrünes Blatt, ein himmelblauer Tropfen, ein fliederfarbener Mond und eine pfirsichfarbene Blume. Du kannst also nach Form genauso wie nach Farbe zuordnen.",
+          text: "Auf GameLake sehen die Blasen wie Glaskugeln auf dem Nachtfeld aus, und jede Farbe hat ihr eigenes Symbol: ein korallenrotes Herz, ein goldener Stern, ein grünes Blatt, ein blauer Tropfen, ein violetter Mond und eine orange Blume. Du kannst also nach Form genauso wie nach Farbe zuordnen.",
         },
       ],
     },
@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ein letztes Level gibt es nicht. Leicht, Mittel und Schwer sind jeweils eine eigene Reise mit Level 1, 2, 3 und immer weiter, und Fortschritt und Sterne werden für jede getrennt gespeichert. Jedes Level entsteht aus einer Form (Reihen, Herz, Raute, Bogen, Säulen, Zickzack, Trichter, Ringe oder Flügel) und ist für alle Spieler gleich, so kannst du Punkte mit Freunden vergleichen. Es wird Schritt für Schritt schwerer: mehr Farben, mehr Reihen, mehr Spezialblasen und später eine sinkende Decke. **Jedes 10. Level ist ein Boss-Level** mit einer Farbe mehr, einer Reihe mehr, einer schnelleren Decke und gefangenen Schildkröten zum Retten.",
+          text: "Ein letztes Level gibt es nicht. Leicht, Mittel und Schwer sind jeweils eine eigene Reise mit Level 1, 2, 3 und immer weiter, und Fortschritt und Sterne werden für jede getrennt gespeichert. Jedes Level entsteht aus einer Form (Reihen, Herz, Raute, Bogen, Säulen, Zickzack, Trichter, Ringe oder Flügel) und ist für alle Spieler gleich, so kannst du Punkte mit Freunden vergleichen. Es wird Schritt für Schritt schwerer: mehr Farben, mehr Reihen, mehr Spezialblasen und später eine sinkende Decke. **Jedes 10. Level ist ein Boss-Level** mit einer Farbe mehr, einer Reihe mehr, einer schnelleren Decke und gefangenen Laternen zum Retten.",
         },
         {
           type: "table",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Jede Blase, die platzt", "50"],
             ["Jede Blase, die fällt", "80, plus ihre Tasche (100 bis 500)"],
-            ["Jede gerettete Schildkröte", "500"],
+            ["Jede gerettete Laterne", "500"],
             ["Jeder übrige Schuss beim Sieg", "150"],
             ["Das ganze Feld leeren", "1.000 Bonus"],
           ],
@@ -239,11 +239,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Lies zuerst das Ziel.** In einem Schildkröten-Level zählen eigentlich nur die Blasen, die die Schildkröten halten.",
+            "**Lies zuerst das Ziel.** In einem Laternen-Level zählen eigentlich nur die Blasen, die die Laternen halten.",
             "**Ziel auf das, was alles hält.** Drei Blasen weit oben platzen zu lassen kann eine ganze Traube abwerfen und bringt viel mehr Punkte als drei Blasen unten.",
             "**Nutze die Wände.** Ein Bandenschuss bringt deine Blase hinter Hindernisse und unter Überhänge.",
             "**Schau vor dem Schuss auf die nächste Blase.** Hat die aktuelle keinen guten Platz, tausche.",
-            "**Festgefahren? Tippe auf Zeig's mir.** Hops, die Schildkröte neben der Schleuder, zeigt dir den besten Schuss und erklärt, warum.",
+            "**Festgefahren? Tippe auf Zeig's mir.** Hops zeigt dir den besten Schuss und erklärt, warum.",
           ],
         },
         {
@@ -267,8 +267,8 @@ const article: TranslatedArticle = {
       "Sie hören nie auf. Leicht, Mittel und Schwer haben jeweils ihre eigene endlose Reihe von Leveln, aus Formen gebaut und für alle gleich, mit einem Boss-Level alle 10 Level.",
     ],
     [
-      "Wie rette ich die Schildkröten?",
-      "Bring ihre Blasen zum Fallen. Schildkrötenblasen passen zu keiner Farbe, also lass die Blasen platzen oder schieß sie weg, die jede Schildkröte mit der Decke verbinden, dann fällt sie frei.",
+      "Wie rette ich die Laternen?",
+      "Bring ihre Blasen zum Fallen. Laternenblasen passen zu keiner Farbe, also lass die Blasen platzen oder schieß sie weg, die jede Laterne mit der Decke verbinden, dann fällt sie frei.",
     ],
     [
       "Wie bekomme ich Booster?",

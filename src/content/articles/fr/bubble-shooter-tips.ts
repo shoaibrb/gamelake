@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Astuces Bubble Shooter : comment réussir chaque niveau",
   seoTitle: "Astuces Bubble Shooter : réussir chaque niveau | GameLake",
   description:
-    "Réussissez Bubble Shooter en moins de tirs : faites tomber les grappes, rebondissez, libérez les tortues, utilisez bulles spéciales et bonus.",
+    "Réussissez Bubble Shooter en moins de tirs : faites tomber les grappes, rebondissez, libérez les lanternes, utilisez bulles spéciales et bonus.",
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Vous visez avec le lanceur en bas et tirez une bulle à la fois. Elle se colle là où elle touche une autre bulle ou le plafond. Si elle rejoint un groupe d'**au moins trois bulles de la même couleur**, tout le groupe éclate, et les bulles qui ne sont plus reliées au plafond tombent dans les poches à points du bas. Chaque niveau a un objectif (vider le plateau, libérer les bébés tortues prisonniers, faire tomber un certain nombre de bulles ou atteindre un score) et un nombre fixe de tirs, affiché en haut à droite. Si vos tirs s'épuisent ou si une bulle franchit la ligne du bas, vous recommencez le niveau.",
+          text: "Vous visez avec le lanceur en bas et tirez une bulle à la fois. Elle se colle là où elle touche une autre bulle ou le plafond. Si elle rejoint un groupe d'**au moins trois bulles de la même couleur**, tout le groupe éclate, et les bulles qui ne sont plus reliées au plafond tombent dans les poches à points du bas. Chaque niveau a un objectif (vider le plateau, libérer les lanternes prisonnières, faire tomber un certain nombre de bulles ou atteindre un score) et un nombre fixe de tirs, affiché en haut à droite. Si vos tirs s'épuisent ou si une bulle franchit la ligne du bas, vous recommencez le niveau.",
         },
         {
           type: "p",
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Libérez les tortues :** une bulle de tortue ne s'associe jamais à une couleur, elle n'est donc libérée qu'en tombant. Repérez les bulles qui la relient au plafond et coupez-les. Les tortues sont souvent en haut : un rebond jusqu'à la rangée du haut est souvent le chemin le plus rapide.",
+            "**Libérez les lanternes :** une bulle de lanterne ne s'associe jamais à une couleur, elle n'est donc libérée qu'en tombant. Repérez les bulles qui la relient au plafond et coupez-les. Les lanternes sont souvent en haut : un rebond jusqu'à la rangée du haut est souvent le chemin le plus rapide.",
             "**Décrochez des bulles :** seules les bulles qui tombent comptent, pas celles qui éclatent. Laissez de côté les éclatements faciles et visez les liens qui retiennent de grosses grappes.",
             "**Marquez des points :** faites tomber les grappes au-dessus de la poche du milieu et gardez le combo. Chaque tir restant une fois le score atteint rapporte 150 de plus.",
             "**Videz le plateau :** finissez les couleurs. Une fois la dernière bulle d'une couleur partie, elle ne sort plus dans le lanceur.",
@@ -197,7 +197,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Éclater le groupe le plus facile** au lieu de celui qui retient une grappe.",
-            "**Oublier l'objectif,** par exemple éclater des bulles en bas dans un niveau de tortues.",
+            "**Oublier l'objectif,** par exemple éclater des bulles en bas dans un niveau de lanternes.",
             "**Tirer tout droit au milieu à chaque fois,** ce qui entasse les bulles au centre et les amène le plus vite à la ligne.",
             "**Oublier de regarder la bulle suivante** avant de tirer l'actuelle.",
             "**Compter sur une bulle de glace ou enchaînée** avant d'avoir fait éclater une voisine.",
@@ -228,8 +228,8 @@ const article: TranslatedArticle = {
       "Oui. Sur GameLake, une bulle éclatée vaut 50 points, alors qu'une bulle qui tombe vaut 80 plus la poche où elle atterrit, de 100 sur les côtés à 500 au milieu.",
     ],
     [
-      "Comment libérer les tortues ?",
-      "Coupez ce qui les retient. Une bulle de tortue ne s'associe jamais à une couleur : éclatez les bulles qui la relient au plafond et elle tombe libre.",
+      "Comment libérer les lanternes ?",
+      "Coupez ce qui les retient. Une bulle de lanterne ne s'associe jamais à une couleur : éclatez les bulles qui la relient au plafond et elle tombe libre.",
     ],
     [
       "Quand utiliser un bonus ?",

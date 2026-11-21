@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-11-08",
   answer:
-    "Au Bubble Shooter, vous visez avec un lanceur en bas de l'écran et tirez des bulles de couleur vers le plateau. Une bulle se colle là où elle touche et, quand elle rejoint **au moins trois bulles de la même couleur**, elles éclatent. Les bulles qui ne tiennent plus à rien **tombent** dans des poches à points et rapportent des points bonus. Chaque niveau vous donne **un nombre de tirs limité** et un **objectif** : vider le plateau, libérer les bébés tortues prisonniers, faire tomber un certain nombre de bulles ou atteindre un score.",
+    "Au Bubble Shooter, vous visez avec un lanceur en bas de l'écran et tirez des bulles de couleur vers le plateau. Une bulle se colle là où elle touche et, quand elle rejoint **au moins trois bulles de la même couleur**, elles éclatent. Les bulles qui ne tiennent plus à rien **tombent** dans des poches à points et rapportent des points bonus. Chaque niveau vous donne **un nombre de tirs limité** et un **objectif** : vider le plateau, libérer les lanternes prisonnières, faire tomber un certain nombre de bulles ou atteindre un score.",
   sections: [
     {
       heading: "Le but du jeu",
@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Videz le plateau :** éclatez ou faites tomber toutes les bulles.",
-            "**Libérez les tortues :** des bébés tortues sont prisonniers de bulles. Faites tomber chacune en coupant ce qui la retient.",
+            "**Libérez les lanternes :** des lanternes sont prisonnières de bulles. Faites tomber chacune en coupant ce qui la retient.",
             "**Décrochez des bulles :** faites tomber un nombre donné de bulles.",
             "**Marquez des points :** atteignez le score indiqué avant d'être à court de tirs.",
           ],
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur GameLake, les bulles brillent doucement sur le plateau de nuit et chaque couleur a son propre symbole : un cœur rose, une étoile couleur miel, une feuille vert citron, une goutte bleu ciel, une lune lilas et une fleur pêche. Vous pouvez donc associer par forme autant que par couleur.",
+          text: "Sur GameLake, les bulles ressemblent à des billes de verre sur le plateau de nuit et chaque couleur a son propre symbole : un cœur corail, une étoile dorée, une feuille verte, une goutte bleue, une lune violette et une fleur orange. Vous pouvez donc associer par forme autant que par couleur.",
         },
       ],
     },
@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Il n'y a pas de dernier niveau. Facile, Moyen et Difficile sont chacun un parcours de niveaux 1, 2, 3 et ainsi de suite, et votre progression et vos étoiles sont enregistrées séparément pour chacun. Chaque niveau est construit à partir d'une forme (rangées, cœur, losange, arche, colonnes, zigzag, entonnoir, anneaux ou ailes) et il est le même pour tous les joueurs : vous pouvez comparer vos scores entre amis. La difficulté monte pas à pas : plus de couleurs, plus de rangées, plus de bulles spéciales et, plus tard, un plafond qui descend. **Un niveau sur 10 est un niveau Boss**, avec une couleur de plus, une rangée de plus, un plafond plus rapide et des bébés tortues à libérer.",
+          text: "Il n'y a pas de dernier niveau. Facile, Moyen et Difficile sont chacun un parcours de niveaux 1, 2, 3 et ainsi de suite, et votre progression et vos étoiles sont enregistrées séparément pour chacun. Chaque niveau est construit à partir d'une forme (rangées, cœur, losange, arche, colonnes, zigzag, entonnoir, anneaux ou ailes) et il est le même pour tous les joueurs : vous pouvez comparer vos scores entre amis. La difficulté monte pas à pas : plus de couleurs, plus de rangées, plus de bulles spéciales et, plus tard, un plafond qui descend. **Un niveau sur 10 est un niveau Boss**, avec une couleur de plus, une rangée de plus, un plafond plus rapide et des lanternes à libérer.",
         },
         {
           type: "table",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Chaque bulle qui éclate", "50"],
             ["Chaque bulle qui tombe", "80, plus sa poche (de 100 à 500)"],
-            ["Chaque tortue libérée", "500"],
+            ["Chaque lanterne libérée", "500"],
             ["Chaque tir restant quand vous gagnez", "150"],
             ["Vider tout le plateau", "1 000 de bonus"],
           ],
@@ -239,11 +239,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Lisez d'abord l'objectif.** Dans un niveau de tortues, seules comptent vraiment les bulles qui retiennent les tortues.",
+            "**Lisez d'abord l'objectif.** Dans un niveau de lanternes, seules comptent vraiment les bulles qui retiennent les lanternes.",
             "**Visez ce qui retient le reste.** Éclater trois bulles près du haut peut faire tomber toute une grappe, pour bien plus de points qu'en éclatant trois bulles en bas.",
             "**Servez-vous des bords.** Un tir en rebond envoie votre bulle derrière les obstacles et sous les surplombs.",
             "**Regardez la bulle suivante avant de tirer.** Si l'actuelle n'a pas de bonne place, échangez.",
-            "**Bloqué ? Touchez Apprends-moi.** Hops, la tortue assise à côté du lanceur, vous montre le meilleur tir et vous explique pourquoi.",
+            "**Bloqué ? Touchez Apprends-moi.** Hops vous montre le meilleur tir et vous explique pourquoi.",
           ],
         },
         {
@@ -267,8 +267,8 @@ const article: TranslatedArticle = {
       "Ils ne s'arrêtent jamais. Facile, Moyen et Difficile ont chacun leur propre suite infinie de niveaux, construits à partir de formes et identiques pour tous, avec un niveau Boss tous les 10 niveaux.",
     ],
     [
-      "Comment libérer les tortues ?",
-      "Faites tomber leurs bulles. Les bulles de tortue ne s'associent à aucune couleur : éclatez ou coupez les bulles qui relient chaque tortue au plafond, et elle tombe libre.",
+      "Comment libérer les lanternes ?",
+      "Faites tomber leurs bulles. Les bulles de lanterne ne s'associent à aucune couleur : éclatez ou coupez les bulles qui relient chaque lanterne au plafond, et elle tombe libre.",
     ],
     [
       "Comment obtenir des bonus ?",
