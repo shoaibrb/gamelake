@@ -197,6 +197,10 @@ if (!quick) {
   if (r.status !== 0) add("FAIL", "Production build", out.split("\n").filter((l) => /error|failed/i.test(l)).slice(0, 15).join("\n"));
   else {
     add("PASS", "Production build", `${Math.round((Date.now() - t) / 1000)} s`);
+    // speed budgets (CLAUDE.md "Speed budgets"): first scripts per game page, three.js after the start card, 3D assets
+    const w = run("node scripts/weight-check.mjs");
+    const lines = (w.stdout || w.stderr || "").trim().split("\n");
+    add(w.status !== 0 ? "FAIL" : lines.some((l) => l.startsWith("WARN")) ? "WARN" : "PASS", "Speed budgets", lines.slice(-12).join("\n"));
     // page weight: the biggest first-load script set of a game page
     try {
       const big = sh("ls -S out/_next/static/chunks/*.js | grep -v "/game-" | head -1").trim();

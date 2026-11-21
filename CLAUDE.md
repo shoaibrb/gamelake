@@ -830,6 +830,41 @@ Below 900 = we don't build it, however easy. This replaces the older "about 1K f
 One exception (Shoaib, 21 Nov 2026: "How to plays are always needed"): every game gets a published English how-to-play guide
 (`how-to-play-<game>`), whatever its volume.
 
+## Hard rule: speed budgets, built in from the first commit (Shoaib, 22 Nov 2026)
+Every new game, and every 3D game above all, ships fast from its first release: no "optimise later" pass. `node scripts/weight-check.mjs`
+(the release check runs it after the build: "Speed budgets") enforces the measurable part; a FAIL blocks the release.
+Budgets:
+- A new game page's first scripts ≤ 480 KB gzip (the shared shell is ~330, so the game's own file gets ~150). Known pages may not grow
+  more than 15 KB a release (`scripts/weight-baseline.json`; `--update` only lowers numbers, raising one needs Shoaib's OK).
+- three.js is never in a page's first scripts: the start card is plain React and shows at once; the 3D scene comes in with `import()`
+  started on mount (Pool's `scene.ts`, Rooftop). Mini Golf and Escape Room still do (`threeOk`): fix them in their revamps.
+- After the start card a game downloads ≤ 500 KB gzip of code, three.js included (Pool, the heaviest, is ~400).
+- Assets: every .glb meshopt-compressed with webp textures (`gltf-transform meshopt` / `webp`); textures webp, ≤ 2048 px (360° panoramas
+  only in Escape Room), no PNG/JPEG over 200 KB, no file over 3 MB, environment maps ≤ 2 MB (1k is plenty; a drawn sky + `skyEnvironment`
+  needs none).
+- Targets on a phone profile (390×844, 9 Mbps, CPU ×4): start card ≤ 2.5 s, Play ready ≤ 6 s; no frame freezes after the start.
+How (the 3D recipe, from what Pool, Rooftop and Drift taught us):
+1. Load in this order: start card, then the scene in the background with Play filling as it arrives (`useLoadProgress`, `.gl-fill`,
+   `LoadRing`); a press before it's ready is kept and plays as soon as it is (Pool's `queued`). The playable part first, scenery,
+   rooms and HDR after (`DefaultLoadingManager.onLoad` or 6 s, like Pool's room).
+2. Import `three` and only the exact `three/examples/jsm/…` files used; add the game's folder to the three chunk's name in next.config.ts.
+   Nothing in `src/games/shared/` or `src/lib/` imports three (only `gl.ts` / `No3d`); use `releaseGL` and `No3d`.
+3. Phones from day one: half-size textures through `texPath` + `python3 -I scripts/textures/phone.py`; pixel ratio ≤ 2 (≤ 1.5 on
+   phones); one shadow-casting light, shadow map ≤ 2048 (1024 on phones); the quality level is picked BEFORE play (GPU guess + the saved
+   level, like Drift's `quality.ts`); during play the frame-time watch may only lower the resolution, never swap materials or levels
+   (every shader recompiles at once = a freeze; Rooftop learned it).
+4. Few draw calls: InstancedMesh for anything repeated, static scenery merged per material (`mergeByMaterial`), one material per look
+   shared by every object that uses it; aim ≤ 150 draw calls on a phone (`renderer.info.render.calls`).
+5. No freezes: compile every material, shadow variants included, during the start card or countdown (`compileAsync` + a warm kit like
+   Rooftop's `warmKit`); build what comes next ahead of view; pool effects and never dispose a material whose program others share;
+   `renderer.info.programs` must stay flat after the start.
+6. No post-processing unless measured on a mid-range PC against the frame-time watch (Rooftop's AO and HDR were reverted). Low-poly models
+   with normal maps, far scenery as simple shapes; animation clips keep only bone rotations + the hips' position (Rooftop's mocap).
+7. Text and data: the game's strings in its own folder; per-language data (word lists, levels, long text) behind `import()`; never import
+   another game's strings or `games.ts` (names from `gameNames.ts`).
+8. Before the release: `node scripts/weight-check.mjs` (and `CHUNK_MAP=/tmp/cm.json npx next build` to see what's inside a file), then a
+   throttled phone load in Playwright (CDP: 9 Mbps, CPU ×4) with the start-card and Play-ready times written in the commit message.
+
 ## Every game in its own frame (Shoaib, 20 Nov 2026)
 New games (and revamps) get their OWN frame, like Ragdoll Ruckus, Rooftop Scramble, Pool, Gomoku and the Cozy games: no container inside
 the GameLake container with the standard Hops line, mode row and full-screen button. The game draws its own bar (menu, title + mode, its
@@ -915,7 +950,8 @@ pages dev (and a node sim for anything timed). Games that can't be played agains
    and related guides. Link the guides from the game page.
 7. Avoid trademarked names in game names and URLs (e.g. "Sea Battle", not Battleship; "4 in a Row", not Connect 4).
    A brand may be mentioned once, neutrally, in body text. Old slugs get a 301 in `public/_redirects`.
-8. Test on a 390×844 phone and desktop with Playwright (scripts outside the repo), including a full win.
+8. Speed budgets (the hard rule above): start card first, 3D after it, assets compressed, `node scripts/weight-check.mjs` clean.
+9. Test on a 390×844 phone and desktop with Playwright (scripts outside the repo), including a full win.
    Screenshots, videos and logs from testing never go in git or on any branch (no `shots/*` or `check/*` branches,
    no CI job that commits them): they once made the repo 1.3 GB. Keep them in the cloud workspace, and save the
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
