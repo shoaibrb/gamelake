@@ -34,7 +34,6 @@ export type HuStrings = {
   pN: (n: number) => string;
   keysOf: string[];
   touchTip: string;
-  turn: string;
   hopsStart: string;
   hopsKey: string;
   hopsYouKey: string;
@@ -92,7 +91,6 @@ const en: HuStrings = {
   pN: (n) => `P${n}`,
   keysOf: keys("move", "jump"),
   touchTip: "Hold the phone on its side: one friend on the left, one on the right.",
-  turn: "Turn your phone on its side",
   hopsStart: "Stick together: nobody gets home alone.",
   hopsKey: "Got the key! Now to the door.",
   hopsYouKey: "You've got the key! Take it to the door.",
@@ -148,7 +146,6 @@ const es: HuStrings = {
   pN: (n) => `J${n}`,
   keysOf: keys("moverse", "saltar"),
   touchTip: "Pon el móvil en horizontal: un amigo a la izquierda y otro a la derecha.",
-  turn: "Pon el móvil en horizontal",
   hopsStart: "Id juntos: nadie llega solo.",
   hopsKey: "¡Tenemos la llave! Ahora, a la puerta.",
   hopsYouKey: "¡Tienes la llave! Llévala a la puerta.",
@@ -204,7 +201,6 @@ const pt: HuStrings = {
   pN: (n) => `J${n}`,
   keysOf: keys("andar", "pular"),
   touchTip: "Segure o celular na horizontal: um amigo na esquerda, outro na direita.",
-  turn: "Vire o celular na horizontal",
   hopsStart: "Fiquem juntos: ninguém chega sozinho.",
   hopsKey: "Pegamos a chave! Agora, para a porta.",
   hopsYouKey: "A chave está com você! Leve até a porta.",
@@ -260,7 +256,6 @@ const tr: HuStrings = {
   pN: (n) => `O${n}`,
   keysOf: keys("yürü", "zıpla"),
   touchTip: "Telefonu yan tutun: bir arkadaş solda, biri sağda.",
-  turn: "Telefonunu yan çevir",
   hopsStart: "Birbirinizden ayrılmayın: kimse tek başına varamaz.",
   hopsKey: "Anahtar bizde! Şimdi kapıya.",
   hopsYouKey: "Anahtar sende! Kapıya götür.",
@@ -316,7 +311,6 @@ const fr: HuStrings = {
   pN: (n) => `J${n}`,
   keysOf: keys("bouger", "sauter", "Q D", "Z"),
   touchTip: "Tiens le téléphone à l'horizontale : un ami à gauche, l'autre à droite.",
-  turn: "Tourne ton téléphone à l'horizontale",
   hopsStart: "Restez groupés : personne n'arrive seul.",
   hopsKey: "On a la clé ! Maintenant, à la porte.",
   hopsYouKey: "Tu as la clé ! Porte-la à la porte.",
@@ -372,7 +366,6 @@ const de: HuStrings = {
   pN: (n) => `S${n}`,
   keysOf: keys("laufen", "springen"),
   touchTip: "Halte das Handy quer: ein Freund links, einer rechts.",
-  turn: "Dreh dein Handy quer",
   hopsStart: "Bleibt zusammen: Allein kommt keiner ans Ziel.",
   hopsKey: "Wir haben den Schlüssel! Jetzt zur Tür.",
   hopsYouKey: "Du hast den Schlüssel! Bring ihn zur Tür.",
@@ -428,7 +421,6 @@ const it: HuStrings = {
   pN: (n) => `G${n}`,
   keysOf: keys("muoviti", "salta"),
   touchTip: "Tieni il telefono in orizzontale: un amico a sinistra, uno a destra.",
-  turn: "Gira il telefono in orizzontale",
   hopsStart: "Restate uniti: nessuno arriva da solo.",
   hopsKey: "Abbiamo la chiave! Ora alla porta.",
   hopsYouKey: "Hai tu la chiave! Portala alla porta.",
@@ -484,7 +476,6 @@ const pl: HuStrings = {
   pN: (n) => `G${n}`,
   keysOf: keys("ruch", "skok"),
   touchTip: "Trzymaj telefon poziomo: jedna osoba po lewej, druga po prawej.",
-  turn: "Obróć telefon poziomo",
   hopsStart: "Trzymajcie się razem: nikt nie dotrze sam.",
   hopsKey: "Mamy klucz! Teraz do drzwi.",
   hopsYouKey: "Masz klucz! Zanieś go do drzwi.",
@@ -540,7 +531,6 @@ const nl: HuStrings = {
   pN: (n) => `S${n}`,
   keysOf: keys("lopen", "springen"),
   touchTip: "Houd de telefoon liggend: één vriend links, één rechts.",
-  turn: "Draai je telefoon liggend",
   hopsStart: "Blijf bij elkaar: niemand komt er alleen.",
   hopsKey: "We hebben de sleutel! Nu naar de deur.",
   hopsYouKey: "Jij hebt de sleutel! Breng hem naar de deur.",
@@ -596,7 +586,6 @@ const sv: HuStrings = {
   pN: (n) => `S${n}`,
   keysOf: keys("gå", "hoppa"),
   touchTip: "Håll mobilen liggande: en vän till vänster, en till höger.",
-  turn: "Vänd mobilen liggande",
   hopsStart: "Håll ihop: ingen kommer fram ensam.",
   hopsKey: "Vi har nyckeln! Nu till dörren.",
   hopsYouKey: "Du har nyckeln! Bär den till dörren.",
@@ -652,7 +641,6 @@ const ja: HuStrings = {
   pN: (n) => `P${n}`,
   keysOf: keys("移動", "ジャンプ"),
   touchTip: "スマホを横にして、1人は左、もう1人は右で操作します。",
-  turn: "スマホを横にしてください",
   hopsStart: "はなれないでね。1人じゃゴールできないよ。",
   hopsKey: "カギをゲット！ドアへ向かおう。",
   hopsYouKey: "カギを持っているのはあなた！ドアまで運ぼう。",
@@ -708,7 +696,6 @@ const ko: HuStrings = {
   pN: (n) => `P${n}`,
   keysOf: keys("이동", "점프"),
   touchTip: "휴대폰을 가로로 들고 한 명은 왼쪽, 한 명은 오른쪽을 써요.",
-  turn: "휴대폰을 가로로 돌려 주세요",
   hopsStart: "꼭 붙어 다녀! 혼자서는 못 가.",
   hopsKey: "열쇠를 찾았어! 이제 문으로 가자.",
   hopsYouKey: "열쇠는 네가 들고 있어! 문까지 가져가.",

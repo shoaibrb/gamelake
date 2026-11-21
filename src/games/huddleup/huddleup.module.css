@@ -281,49 +281,13 @@
 .field[data-land] .padSet[data-side="r"] {
   right: max(12px, env(safe-area-inset-right));
 }
-.padsBelow {
-  flex: 0 0 auto;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
 .padsBelow .padRow {
   gap: 6px;
-}
-.padsBelow .pad {
-  width: 46px;
-  height: 46px;
 }
 .padsBelow .padJump {
   width: 52px;
   height: 52px;
   margin-bottom: 0;
-}
-.padsBelow .pad svg {
-  width: 22px;
-  height: 22px;
-}
-.turn {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(74, 34, 48, 0.78);
-  color: #fff4e6;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-/* online: the level strip over the table bar */
-.olDock {
-  display: grid;
-  gap: 6px;
-  width: 100%;
 }
 .olLevels {
   display: flex;

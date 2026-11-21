@@ -11,6 +11,7 @@ import { haptic, unlock } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
+import { lockLandscape, TurnSideways } from "../shared/TurnSideways";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -159,6 +160,7 @@ export function HuddleUp({ locale }: { locale: Locale }) {
   const keys = useRef(new Set<string>());
   const pads = useRef<Input[]>([0, 1].map(() => ({ ...NO_INPUT })));
   const modeRef = useRef<Mode>("local");
+  const uprightRef = useRef(false);
   const view = useRef<View | null>(null);
   const ouch = useRef<number[]>([]);
   const names = useRef<(string | null)[]>([]);
@@ -194,10 +196,10 @@ export function HuddleUp({ locale }: { locale: Locale }) {
     modeRef.current = mode;
   }, [mode]);
 
-  const lv = LEVELS[idx];
   const totalStars = useMemo(() => Object.values(best).reduce((a, b) => a + b, 0), [best]);
   const unlocked = (i: number) => i === 0 || best[LEVELS[i - 1].id] !== undefined;
   const online = mode === "online";
+  uprightRef.current = coarse && !land;
   // phones fit two friends (a pad each, held sideways); keyboards up to four
   const localN = coarse ? 2 : count;
 
@@ -376,7 +378,9 @@ export function HuddleUp({ locale }: { locale: Locale }) {
 
   /** Phones play in full screen (asked from the tap itself), so the pads and the whole level fit. */
   const wantFull = () => {
-    if (coarse && !ctl.full) ctl.toggleFull();
+    if (!coarse) return;
+    if (!ctl.full) ctl.toggleFull();
+    lockLandscape();
   };
   const playLevel = (i: number) => {
     wantFull();
@@ -478,6 +482,8 @@ export function HuddleUp({ locale }: { locale: Locale }) {
       acc = Math.min(0.25, acc + (now - last) / 1000);
       last = now;
       const isOnline = modeRef.current === "online";
+      // a phone held upright: same-device play waits behind the turn card
+      if (uprightRef.current && !isOnline) acc = 0;
       const n = net.current;
       if (!g.done) {
         while (acc >= STEP) {
@@ -735,9 +741,10 @@ export function HuddleUp({ locale }: { locale: Locale }) {
         <div className={s.stage} ref={stageRef}>
           <canvas ref={canvasRef} className={s.canvas} role="img" aria-label={x.title} />
           {showGame && coarse && land && pads2}
-          {showGame && coarse && !land && <p className={s.turn}>{x.turn}</p>}
         </div>
-        {showGame && coarse && !land && <div className={s.padsBelow}>{pads2}</div>}
+        {showGame && coarse && !land && (
+          <TurnSideways locale={locale} name={x.title} waits={!online} look={{ bg: "linear-gradient(180deg, #ffe2b8, #ffb08a 60%, #ff9a84)", ink: "#4a2230", card: "#fff4e6", line: "#4a2230", font: '"Fredoka", system-ui, sans-serif' }} />
+        )}
       </div>
       {online && (
         <div className={cz.dock}>
