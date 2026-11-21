@@ -25,6 +25,9 @@ export type DfStrings = {
   yourTurn: string;
   yourLead: string;
   thinking: string;
+  /** Online card sub line, and the button while the others haven't moved on yet. */
+  onlineSub: string;
+  waitOthers: string;
   cards: (n: number) => string;
   shape: { single: string; pair: string; triple: string; quad: string; run: (n: number) => string };
   playedBy: (who: string, what: string) => string;
@@ -55,6 +58,8 @@ export type DfStrings = {
 };
 
 const en: DfStrings = {
+  onlineSub: "2–4 people · Hops plays the empty seats",
+  waitOthers: "Waiting for the others…",
   title: "President",
   kicker: "Daifugō · climbing card game",
   blurb: "Get rid of your cards first. Beat each play with a higher one of the same shape, cut the table with an 8, and turn everything upside down with a revolution.",
@@ -112,6 +117,8 @@ function from(base: DfStrings, o: Partial<DfStrings>): DfStrings {
 }
 
 const ja = from(en, {
+  onlineSub: "2〜4人 · 空いた席はHopsが入ります",
+  waitOthers: "ほかの人を待っています…",
   title: "大富豪",
   kicker: "大貧民 · トランプ",
   blurb: "手札を先になくした人の勝ち。場と同じ形でより強い札を出し、8切りで場を流し、革命で強さを逆転させましょう。",
@@ -165,6 +172,8 @@ const ja = from(en, {
 });
 
 const ko = from(en, {
+  onlineSub: "2~4명 · 빈자리는 Hops가 맡아요",
+  waitOthers: "다른 사람을 기다리는 중…",
   title: "대부호",
   kicker: "다이후고 · 트럼프 게임",
   blurb: "먼저 손패를 다 내는 사람이 이겨요. 같은 모양으로 더 센 카드를 내고, 8로 판을 끊고, 혁명으로 순서를 뒤집어요.",
@@ -217,6 +226,8 @@ const ko = from(en, {
 });
 
 const es = from(en, {
+  onlineSub: "2–4 personas · Hops ocupa los asientos libres",
+  waitOthers: "Esperando a los demás…",
   title: "Presidente",
   kicker: "Daifugō · juego de cartas",
   blurb: "Gana quien se queda sin cartas primero. Supera cada jugada con otra más alta de la misma forma, corta la mesa con un 8 y dale la vuelta a todo con una revolución.",
@@ -269,6 +280,8 @@ const es = from(en, {
 });
 
 const pt = from(en, {
+  onlineSub: "2–4 pessoas · o Hops ocupa os lugares vazios",
+  waitOthers: "Esperando os outros…",
   title: "Presidente",
   kicker: "Daifugō · jogo de cartas",
   blurb: "Vence quem fica sem cartas primeiro. Supere cada jogada com outra maior da mesma forma, corte a mesa com um 8 e vire tudo com uma revolução.",
@@ -321,6 +334,8 @@ const pt = from(en, {
 });
 
 const fr = from(en, {
+  onlineSub: "2 à 4 personnes · Hops prend les places libres",
+  waitOthers: "On attend les autres…",
   title: "Président",
   kicker: "Daifugō · jeu de cartes",
   blurb: "Le premier à se débarrasser de ses cartes gagne. Battez chaque coup par un plus fort de même forme, coupez la table avec un 8 et renversez tout avec une révolution.",
@@ -373,6 +388,8 @@ const fr = from(en, {
 });
 
 const de = from(en, {
+  onlineSub: "2–4 Personen · Hops spielt die freien Plätze",
+  waitOthers: "Warte auf die anderen…",
   title: "Präsident",
   kicker: "Daifugō · Kartenspiel",
   blurb: "Wer zuerst alle Karten los ist, gewinnt. Überbiete jeden Zug mit einem höheren derselben Form, räum den Tisch mit einer 8 ab und dreh mit einer Revolution alles um.",
@@ -425,6 +442,8 @@ const de = from(en, {
 });
 
 const it = from(en, {
+  onlineSub: "2–4 persone · Hops occupa i posti liberi",
+  waitOthers: "In attesa degli altri…",
   title: "Presidente",
   kicker: "Daifugō · gioco di carte",
   blurb: "Vince chi resta senza carte per primo. Batti ogni giocata con una più alta della stessa forma, taglia il tavolo con un 8 e ribalta tutto con una rivoluzione.",
@@ -477,6 +496,8 @@ const it = from(en, {
 });
 
 const pl = from(en, {
+  onlineSub: "2–4 osoby · Hops gra na wolnych miejscach",
+  waitOthers: "Czekamy na pozostałych…",
   title: "Prezydent",
   kicker: "Daifugō · gra karciana",
   blurb: "Wygrywa ten, kto pierwszy pozbędzie się kart. Przebijaj każde zagranie wyższym o tym samym kształcie, czyść stół ósemką i odwracaj wszystko rewolucją.",
@@ -529,6 +550,8 @@ const pl = from(en, {
 });
 
 const nl = from(en, {
+  onlineSub: "2–4 mensen · Hops speelt de lege stoelen",
+  waitOthers: "Wachten op de anderen…",
   title: "Presidenten",
   kicker: "Daifugō · kaartspel",
   blurb: "Wie het eerst al zijn kaarten kwijt is, wint. Overtroef elke zet met een hogere van dezelfde vorm, veeg de tafel schoon met een 8 en draai alles om met een revolutie.",
@@ -581,6 +604,8 @@ const nl = from(en, {
 });
 
 const sv = from(en, {
+  onlineSub: "2–4 personer · Hops spelar på tomma platser",
+  waitOthers: "Väntar på de andra…",
   title: "President",
   kicker: "Daifugō · kortspel",
   blurb: "Den som först blir av med sina kort vinner. Slå varje drag med ett högre av samma form, rensa bordet med en åtta och vänd på allt med en revolution.",
@@ -633,6 +658,8 @@ const sv = from(en, {
 });
 
 const tr = from(en, {
+  onlineSub: "2–4 kişi · boş koltuklarda Hops oynar",
+  waitOthers: "Diğerleri bekleniyor…",
   title: "Başkan",
   kicker: "Daifugō · kart oyunu",
   blurb: "Kartlarını ilk bitiren kazanır. Her hamleyi aynı şekilde daha yüksek bir hamleyle geç, masayı 8 ile temizle ve devrimle sıralamayı tersine çevir.",

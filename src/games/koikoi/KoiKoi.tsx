@@ -10,12 +10,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import type { Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs } from "../shared/vs";
+import { useEmbed } from "../shared/EmbedContext";
+import { peekPlayLink } from "../shared/playLink";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+
 import {
   CARDS,
   botKoi,
@@ -80,14 +87,22 @@ function nearYaku(t: KoiStrings, pile: number[]) {
   return rows.filter((r) => r.have > 0).sort((a, b) => b.have / b.need - a.have / a.need);
 }
 
+/** The round as the online table shows it to this seat (its own cards are side 0). */
+type KoiView = { r: Round; month: number; total: number; score: [number, number]; won: [number, number]; ready: [boolean, boolean]; over: boolean; n: number };
+
 export function KoiKoi({ locale }: { locale: Locale }) {
   const t = koiStrings[locale];
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
   const z = COZY[locale];
   const ctl = useCozy();
   const [phase, setPhase] = useState<"menu" | "play">("menu");
   const [level, setLevel] = useState<Level>("medium");
   const [len, setLen] = useState<Len>(6);
-  const [r, setR] = useState<Round | null>(null);
+  const [r0, setR] = useState<Round | null>(null);
+  const [online, setOnline] = useState(false);
+  const [emote, setEmote] = useState<{ text: string | null; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [match, setMatch] = useState<Match | null>(null);
   const [sel, setSel] = useState<number | null>(null);
   const [hint, setHint] = useState<{ card: number; field: number | null } | null>(null);
@@ -119,6 +134,49 @@ export function KoiKoi({ locale }: { locale: Locale }) {
     setQuip(q);
   }, []);
 
+  // ---- online ----------------------------------------------------------------------------------
+  const table = useTable({
+    game: "koikoi",
+    locale,
+    onNoOpponent: () => {
+      setOnline(false);
+      start();
+      setTimeout(() => say("happy", o.hopSits), 80);
+    },
+    onEmote: (seat, id) => {
+      const mineE = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine: mineE, key: Date.now() });
+      if (!mineE) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const round = useOnlineRound({ table, locale, game: "koikoi", active: online, profile, setProfile, setEnd, say, fireworks: () => particles.current?.fireworks() });
+  const kv = online ? (round.view?.g as KoiView | undefined) : undefined;
+  const r: Round | null = online ? (kv?.r ?? null) : r0;
+  const oppName = online ? round.nameOf(1 - (round.view?.you ?? 0)) || t.hops : t.hops;
+  const send = (m: Record<string, unknown>) => table.send({ t: "move", m });
+  const goOnline = () => {
+    unlock();
+    table.setProblem(null);
+    setOnline(true);
+    setEnd(null);
+    setPhase("play");
+  };
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      goOnline();
+      void table.join(code.toUpperCase());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (phase !== "menu" || !table.available || embedded) return;
+    if (peekPlayLink()) goOnline();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
+
   const newRound = useCallback((dealer: Side) => {
     const nr = deal(Math.floor(Math.random() * 2 ** 31), dealer);
     seen.current = 0;
@@ -130,6 +188,8 @@ export function KoiKoi({ locale }: { locale: Locale }) {
 
   const start = () => {
     unlock();
+    if (online) table.leave();
+    setOnline(false);
     savePick(level, len);
     setEnd(null);
     coached.current = false;
@@ -156,7 +216,7 @@ export function KoiKoi({ locale }: { locale: Locale }) {
 
   // Hops' turn, one step at a time
   useEffect(() => {
-    if (!r || phase !== "play" || r.turn !== 1 || r.step === "done") return;
+    if (online || !r || phase !== "play" || r.turn !== 1 || r.step === "done") return;
     const id = setTimeout(() => {
       setR((cur) => {
         if (!cur || cur.turn !== 1) return cur;
@@ -191,8 +251,16 @@ export function KoiKoi({ locale }: { locale: Locale }) {
   // a month ends: add the points
   const doneFor = useRef<Round | null>(null);
   useEffect(() => {
-    if (!r || r.step !== "done" || doneFor.current === r || !match) return;
+    if (!r || r.step !== "done" || doneFor.current === r || (!match && !online)) return;
     doneFor.current = r;
+    if (online) {
+      if (r.winner === 0) {
+        sfx.win();
+        say("happy", t.roundWin(t.you, r.score));
+      } else if (r.winner === 1) say("think", t.roundWin(oppName, r.score));
+      else say("think", t.roundNone);
+      return;
+    }
     setMatch((m) => {
       if (!m) return m;
       const score = [...m.score] as [number, number];
@@ -248,6 +316,10 @@ export function KoiKoi({ locale }: { locale: Locale }) {
   );
 
   const nextMonth = () => {
+    if (online) {
+      if (kv && !kv.ready[0]) send({ next: true });
+      return;
+    }
     if (!match) return;
     if (match.month >= match.total) {
       finishMatch(match);
@@ -258,7 +330,8 @@ export function KoiKoi({ locale }: { locale: Locale }) {
   };
 
   /* ---- your moves ---- */
-  const mine = !!r && r.turn === 0;
+  const liveOnline = !online || (round.view?.status === "playing" && table.phase === "live");
+  const mine = !!r && r.turn === 0 && liveOnline;
   const tapHand = (card: number) => {
     if (!r || !mine || r.step !== "play") return;
     setHint(null);
@@ -270,25 +343,29 @@ export function KoiKoi({ locale }: { locale: Locale }) {
       return;
     }
     setSel(null);
-    setR(play(r, card, null));
+    if (online) send({ card, choice: null });
+    else setR(play(r, card, null));
   };
   const tapField = (f: number) => {
     if (!r || !mine) return;
     setHint(null);
     if (r.step === "pickHand" || r.step === "pickDraw") {
-      setR(pick(r, f));
+      if (online) send({ pick: f });
+      else setR(pick(r, f));
       return;
     }
     if (r.step === "play" && sel !== null && matchesOf(r.field, sel).includes(f)) {
       const card = sel;
       setSel(null);
-      setR(play(r, card, f));
+      if (online) send({ card, choice: f });
+      else setR(play(r, card, f));
     }
   };
   const call = (koi: boolean) => {
     if (!r || r.step !== "decide" || !mine) return;
     unlock();
-    setR(decide(r, koi));
+    if (online) send({ koi });
+    else setR(decide(r, koi));
     if (koi) say("nervous", t.koiCalled(t.you));
   };
 
@@ -308,7 +385,8 @@ export function KoiKoi({ locale }: { locale: Locale }) {
   };
 
   /* ---- view ---- */
-  const levelLabel = level === "easy" ? t.easy : level === "hard" ? t.hard : t.medium;
+  const mo = online ? kv : match;
+  const levelLabel = online ? o.online : level === "easy" ? t.easy : level === "hard" ? t.hard : t.medium;
   const endSkin = useMemo(() => cozyEnd({ kicker: `${t.title} · ${levelLabel}`, stamp: <span className={s.seal}>花</span> }), [t.title, levelLabel]);
   const active = r && mine && (r.step === "pickHand" || r.step === "pickDraw") ? (r.step === "pickHand" ? r.holding : r.drawn) : sel;
   const targets = useMemo(() => new Set(r && active !== null ? matchesOf(r.field, active) : []), [r, active]);
@@ -357,26 +435,27 @@ export function KoiKoi({ locale }: { locale: Locale }) {
       endSkin={endSkin}
       help={t.help}
       lesson={hint ? quip : null}
-      teach={phase === "play" && r && mine && r.step !== "decide" && r.step !== "done" ? { onClick: useTeach, disabled: !!end } : null}
+      overlay={online && phase === "play" && !end && round.view?.status !== "playing" ? <OnlineOverlay table={table} locale={locale} game="koikoi" look={cz.online} /> : undefined}
+      teach={phase === "play" && !online && r && mine && r.step !== "decide" && r.step !== "done" ? { onClick: useTeach, disabled: !!end } : null}
     >
       <div {...ctl.rootProps} className={cz.root}>
         <CozyBar
           locale={locale}
           title={t.title}
           mode={phase === "play" ? levelLabel : undefined}
-          onMenu={phase === "play" ? () => setPhase("menu") : undefined}
+          onMenu={phase === "play" ? () => (online && table.leave(), setOnline(false), setPhase("menu")) : undefined}
           ctl={ctl}
           stats={
-            phase === "play" && match ? (
+            phase === "play" && (online ? kv : match) ? (
               <>
-                <CozyStat label={t.length} value={`${match.month}/${match.total}`} />
-                <CozyStat label={t.you} value={match.score[0]} />
-                <CozyStat label={t.hops} value={match.score[1]} />
+                <CozyStat label={t.length} value={online ? `${kv!.month}/${kv!.total}` : `${match!.month}/${match!.total}`} />
+                <CozyStat label={t.you} value={online ? kv!.score[0] : match!.score[0]} />
+                <CozyStat label={oppName} value={online ? kv!.score[1] : match!.score[1]} />
               </>
             ) : undefined
           }
         />
-        {phase === "menu" || !r || !match ? (
+        {phase === "menu" || !r || (!match && !online) ? (
           <div className={cz.body}>
             <CozyStart
               locale={locale}
@@ -411,31 +490,35 @@ export function KoiKoi({ locale }: { locale: Locale }) {
                   </div>
                 </>
               }
-              cards={[]}
+              cards={
+                onlineMode(table, embedded, "online", o.online).length
+                  ? [{ id: "online", icon: <Icon d={ICONS.play} />, title: o.online, sub: t.onlineSub, badge: "1:1", onClick: goOnline }]
+                  : []
+              }
               playLabel={z.play}
               onPlay={start}
             />
           </div>
         ) : (
           <div className={cz.body}>
-            <div className={s.table}>
+            <div className={s.table} data-online={online || undefined}>
               <div className={s.opp}>
-                <div className={s.backs} aria-label={`${t.hops}: ${r.hands[1].length}`}>
-                  {r.hands[1].map((id) => (
-                    <span key={id} className={s.back}>
+                <div className={s.backs} aria-label={`${oppName}: ${r.hands[1].length}`}>
+                  {r.hands[1].map((id, k) => (
+                    <span key={`${id}-${k}`} className={s.back}>
                       <HBack />
                     </span>
                   ))}
                 </div>
                 <span className={s.pill}>
-                  {t.hops} · {pointsOf(yakuOf(r.caps[1]))} {t.pts}
+                  {oppName} · {pointsOf(yakuOf(r.caps[1]))} {t.pts}
                   {r.koi[1] > 0 && <b className={s.koiTag}>{t.koi}</b>}
                 </span>
-                {match.dealer === 1 && r.dealer === 1 && <span className={s.pill}>{t.dealer}</span>}
+                {r.dealer === 1 && <span className={s.pill}>{t.dealer}</span>}
               </div>
 
               <aside className={`${s.plate} ${s.left}`}>
-                <h4>{t.hopsCards}</h4>
+                <h4>{online ? oppName : t.hopsCards}</h4>
                 {fan(r.caps[1])}
                 {rows(hopsNear)}
               </aside>
@@ -528,16 +611,16 @@ export function KoiKoi({ locale }: { locale: Locale }) {
                 </div>
               )}
 
-              {r.step === "done" && !end && (
-                <div className={s.koi} role="dialog" aria-label={t.monthOf(match.month, match.total)}>
+              {r.step === "done" && !end && mo && (
+                <div className={s.koi} role="dialog" aria-label={t.monthOf(mo.month, mo.total)}>
                   <span className={s.koiKick}>
-                    {t.monthOf(match.month, match.total)} · {t.monthNames[(match.month - 1) % 12]}
+                    {t.monthOf(mo.month, mo.total)} · {t.monthNames[(mo.month - 1) % 12]}
                   </span>
-                  <b className={s.koiName}>{r.winner === null ? t.roundNone : t.roundWin(r.winner === 0 ? t.you : t.hops, r.score)}</b>
+                  <b className={s.koiName}>{r.winner === null ? t.roundNone : t.roundWin(r.winner === 0 ? t.you : oppName, r.score)}</b>
                   {r.winner !== null && <p>{yakuOf(r.caps[r.winner]).map((y) => `${t.yaku[y.id]} ${y.pts}`).join(" · ")}</p>}
                   <div className={s.koiBtns}>
-                    <button type="button" className={s.gold} onClick={nextMonth}>
-                      {match.month >= match.total ? t.finalScore : t.nextMonth}
+                    <button type="button" className={s.gold} onClick={nextMonth} disabled={online && !!kv?.ready[0]}>
+                      {online && kv?.ready[0] ? t.waitOther(oppName) : mo.month >= mo.total ? t.finalScore : t.nextMonth}
                     </button>
                   </div>
                 </div>
@@ -545,7 +628,13 @@ export function KoiKoi({ locale }: { locale: Locale }) {
             </div>
           </div>
         )}
+        {online && phase === "play" && (
+          <div className={cz.dock}>
+            <OnlineBar table={table} locale={locale} />
+          </div>
+        )}
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

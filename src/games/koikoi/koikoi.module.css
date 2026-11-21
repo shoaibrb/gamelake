@@ -459,6 +459,19 @@ button.card:focus-visible {
     margin-left: calc(var(--hw) * -0.22);
   }
 }
+/* online on a phone the seats sit under the table: smaller cards, no own-points row, so the whole table still fits */
+.table[data-online] {
+  min-height: 0;
+}
+@container (max-width: 720px) {
+  .table[data-online] {
+    --cw: clamp(28px, min(19cqw, 10cqh), 80px);
+    --hw: clamp(32px, min(16cqw, 12cqh), 74px);
+  }
+  .table[data-online] .mineRow {
+    display: none;
+  }
+}
 @container (max-height: 520px) and (min-width: 721px) {
   .table {
     --cw: clamp(34px, min(7cqw, 12cqh), 70px);

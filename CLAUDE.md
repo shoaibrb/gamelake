@@ -102,7 +102,9 @@ traditional decks show a boar / 猪鹿蝶): en hanafuda-cards (hanafuda cards 5.
 hanafuda-rules (花札 ルール 7.0K KD 8) and ja hanafuda-yaku (花札 役一覧 6.3K KD 0 + 役 3.2K). Their English sources are `noEn: true` (new Article
 flag: source only, no English page, route, sitemap or listing; for guides only another market searches). Diagram kind `hanafuda` (rows of card
 ids + labels, `HanafudaDiagram.tsx`, draws `HCard`). Game titles: en/pt/fr lead with "Hanafuda" (US 18K KD 42, BR 2.9K, FR 1.8K); other markets
-have nothing ≥900. No online table yet. Test: `/home/claude/tests/koikoi/play.py` (phone + desktop, en + ja, a whole match to the end card).
+have nothing ≥900. Online 1v1 (21 Nov 2026): turn plugin `tables/src/plugins/koikoi.ts` (option `length` 3/6/12 months; moves `{card, choice}` /
+`{pick}` / `{koi}` / `{next}` between months, both ready, Hops at once; each seat gets the round turned so its cards are side 0 and the other
+hand and pile are −1s, so the page renders online exactly like offline). Test: `/home/claude/tests/koikoi/play.py` (phone + desktop, en + ja, a whole match to the end card).
 
 ## Hyakunin Isshu karuta (百人一首, 21 Nov 2026)
 `src/games/karuta/` (id `karuta`, /games/hyakunin-isshu/ in every language; ja 百人一首; Ahrefs JP 百人一首 66K KD 14, 百人一首 ゲーム 1.5K KD 1,
@@ -159,7 +161,8 @@ unique at every step of the main line, gote's longest defence with board moves b
 (see the session's merge snippet: one file per level, `{1,3,5}` keys). Never use published problems. `tsume.ts` loads it lazily,
 `tsumeState` builds the State (gote's hand = the rest), `dailyTsume` walks the 3-move set from `TSUME_DAILY_FROM`. Play: only checks
 are offered; a check that isn't the main line is refused ("not that one", counted as a miss); the defender's reply comes from the line;
-Hint = the next line move; progress `gl-shogi-tsume` (solved indexes per level), daily done `gl-shogi-daily-<day>`; recorded as
+a wrong check plays a soft `unflag`, never `boom` (Shoaib, 21 Nov: the boom made it feel broken), and after three Hops shows
+the move; Hint = the next line move; progress `gl-shogi-tsume` (solved indexes per level), daily done `gl-shogi-daily-<day>`; recorded as
 practice (no board, not in DAILY_BITS). `engine.inCheck` is false for a side with no king (the attacker in tsume). Guide ja
 tsume-shogi-toha (English source `what-is-tsume-shogi` is `noEn`), examples cut from tsume.json by `/home/claude/tools/shogi/tsume_article.py`
 (indexes 1:0, 1:3, 3:3: keep those problems in place if the file is regenerated, or re-run the script). Test `/home/claude/tests/shogi/tsume.py`.
@@ -177,6 +180,11 @@ Hard = 14 guesses of the hidden hands × the 6 cheapest plays + pass, played out
 move. Guide: ja daifugo-rules (大富豪 ルール; English source `president-card-game-rules` is `noEn`), diagram kind `daifugo`
 (`DaifugoDiagram.tsx`). Cover `daifugoNeon`. Music gameMusic `daifugo`. Test `/home/claude/tests/daifugo/play.py` (phone + desktop, en +
 ja, a 3-game match to the end card). Cozy end cells: a word value (a rank) of 7+ characters gets the smaller `.long` size.
+Online (21 Nov 2026): turn plugin `tables/src/plugins/daifugo.ts`, 2–4 people (engine seats without a person are Hops at Medium inside
+the plugin, named Sora/Mika/Hops/Ren by engine seat), option `length` 3/5; moves `{cards}` / `{pass}` / `{give}` (every owing person at
+once, `pending`) / `{next}`; each seat sees the game turned so it is seat 0, other hands as −1s; the winner is decided between the people
+only. On a tight online table (`data-online`) the field never catches taps (`.field { pointer-events: none }`, buttons above it).
+Two-browser tests: `/home/claude/tests/cardsnet/net.py koikoi|daifugo` (the local guest limit lives in D1 `attempts`: clear it between many runs).
 
 ## Reaction Time Test (반응속도 테스트, 21 Nov 2026)
 `src/games/reaction/` (id `reaction`, /games/reaction-time-test/, ko 반응속도 테스트 80K KD 6 + 반응속도 9.7K; "Signal Lab" look, own Cozy frame).

@@ -590,11 +590,13 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
         return;
       }
       if (encodeMove(m) !== tz.p.line[tz.step]) {
+        // a check that isn't the answer: a soft "no", never the loud boom; after three tries Hops shows the move
         setTz({ ...tz, miss: tz.miss + 1 });
-        say("nervous", ts.wrong);
         setSel(null);
-        haptic([30, 30, 30]);
-        sfx.boom();
+        haptic(15);
+        sfx.unflag();
+        if (tz.miss + 1 >= 3) teach();
+        else say("think", ts.wrong);
         return;
       }
       setTz({ ...tz, step: tz.step + 1 });

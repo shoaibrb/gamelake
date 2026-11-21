@@ -135,6 +135,10 @@ export const TABLE_GAMES = {
   janggi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
   // Shogi: 1v1, a minute a move (resigning is an act)
   shogi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
+  // Koi-Koi: 1v1, a match of 3 / 6 / 12 months (the table hides the other hand and the pile)
+  // Daifugō / President: 2–4 people (Hops plays the other seats of the four), a match of 3 or 5 games
+  daifugo: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, options: { length: { values: ["3", "5"], default: "5", tag: true } } },
+  koikoi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 40, options: { length: { values: ["3", "6", "12"], default: "6", tag: true } } },
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
   airhockey: { kind: "live", seats: { min: 2, max: 2 } },

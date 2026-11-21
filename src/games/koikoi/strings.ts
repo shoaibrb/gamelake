@@ -35,6 +35,9 @@ export type KoiStrings = {
   nextMonth: string;
   yourCards: string;
   hopsCards: string;
+  /** Online card sub line, and the button while the other player hasn't moved on yet. */
+  onlineSub: string;
+  waitOther: (name: string) => string;
   cards: string;
   kinds: { bright: string; tane: string; ribbon: string; kasu: string };
   progress: { bright: string; tane: string; ribbon: string; kasu: string; shikacho: string; red: string; blue: string };
@@ -56,6 +59,8 @@ export type KoiStrings = {
 
 
 const en: KoiStrings = {
+  onlineSub: "A month at a time · quick match or a friend",
+  waitOther: (n) => `Waiting for ${n}…`,
   title: "Koi-Koi",
   kicker: "Hanafuda · flower cards",
   blurb: "Match flowers of the same month, collect sets of cards (yaku), then decide: stop and score, or call koi-koi and push your luck.",
@@ -122,6 +127,8 @@ const en: KoiStrings = {
 };
 
 const ja: KoiStrings = {
+  onlineSub: "1か月ずつ勝負 · クイック対戦か友だちと",
+  waitOther: (n) => `${n}を待っています…`,
   title: "花札 こいこい",
   kicker: "花札",
   blurb: "同じ月の札を合わせて取り、役をそろえます。役ができたら「勝負」で点を取るか、「こいこい」で続けるかを決めます。",
@@ -193,6 +200,8 @@ function from(base: KoiStrings, o: Partial<KoiStrings>): KoiStrings {
 }
 
 const es = from(en, {
+  onlineSub: "Mes a mes · partida rápida o con un amigo",
+  waitOther: (n) => `Esperando a ${n}…`,
   title: "Koi-Koi",
   kicker: "Hanafuda · cartas de flores",
   blurb: "Junta flores del mismo mes, reúne combinaciones (yaku) y decide: plantarte y sumar, o cantar koi-koi y arriesgar.",
@@ -244,6 +253,8 @@ const es = from(en, {
 });
 
 const pt = from(en, {
+  onlineSub: "Mês a mês · partida rápida ou com um amigo",
+  waitOther: (n) => `Esperando ${n}…`,
   title: "Koi-Koi",
   kicker: "Hanafuda · cartas de flores",
   blurb: "Junte flores do mesmo mês, forme combinações (yaku) e decida: parar e marcar ou pedir koi-koi e arriscar.",
@@ -295,6 +306,8 @@ const pt = from(en, {
 });
 
 const tr = from(en, {
+  onlineSub: "Ay ay · hızlı eşleşme ya da bir arkadaş",
+  waitOther: (n) => `${n} bekleniyor…`,
   title: "Koi-Koi",
   kicker: "Hanafuda · çiçek kartları",
   blurb: "Aynı ayın çiçeklerini eşleştir, setleri (yaku) topla ve karar ver: durup puanı al ya da koi-koi deyip şansını dene.",
@@ -346,6 +359,8 @@ const tr = from(en, {
 });
 
 const fr = from(en, {
+  onlineSub: "Mois par mois · partie rapide ou avec un ami",
+  waitOther: (n) => `On attend ${n}…`,
   title: "Koi-Koi",
   kicker: "Hanafuda · cartes à fleurs",
   blurb: "Associez les fleurs du même mois, réunissez des combinaisons (yaku), puis décidez : vous arrêter et marquer, ou annoncer koi-koi et tenter plus.",
@@ -397,6 +412,8 @@ const fr = from(en, {
 });
 
 const de = from(en, {
+  onlineSub: "Monat für Monat · Schnellspiel oder mit Freunden",
+  waitOther: (n) => `Warte auf ${n}…`,
   title: "Koi-Koi",
   kicker: "Hanafuda · Blumenkarten",
   blurb: "Lege Blumen desselben Monats zusammen, sammle Kombinationen (Yaku) und entscheide: aufhören und punkten oder Koi-Koi rufen und mehr wagen.",
@@ -448,6 +465,8 @@ const de = from(en, {
 });
 
 const it = from(en, {
+  onlineSub: "Un mese alla volta · partita veloce o con un amico",
+  waitOther: (n) => `In attesa di ${n}…`,
   title: "Koi-Koi",
   kicker: "Hanafuda · carte dei fiori",
   blurb: "Abbina i fiori dello stesso mese, raccogli combinazioni (yaku) e decidi: fermarti e segnare, o dire koi-koi e rischiare.",
@@ -499,6 +518,8 @@ const it = from(en, {
 });
 
 const pl = from(en, {
+  onlineSub: "Miesiąc po miesiącu · szybka gra lub ze znajomym",
+  waitOther: (n) => `Czekamy na: ${n}…`,
   title: "Koi-Koi",
   kicker: "Hanafuda · karty kwiatowe",
   blurb: "Łącz kwiaty z tego samego miesiąca, zbieraj układy (yaku) i decyduj: zatrzymaj się i zapisz punkty albo powiedz koi-koi i ryzykuj.",
@@ -550,6 +571,8 @@ const pl = from(en, {
 });
 
 const nl = from(en, {
+  onlineSub: "Maand voor maand · snel spel of met een vriend",
+  waitOther: (n) => `Wachten op ${n}…`,
   title: "Koi-Koi",
   kicker: "Hanafuda · bloemenkaarten",
   blurb: "Combineer bloemen van dezelfde maand, verzamel combinaties (yaku) en kies: stoppen en scoren of koi-koi roepen en gokken op meer.",
@@ -601,6 +624,8 @@ const nl = from(en, {
 });
 
 const sv = from(en, {
+  onlineSub: "Månad för månad · snabbmatch eller med en vän",
+  waitOther: (n) => `Väntar på ${n}…`,
   title: "Koi-Koi",
   kicker: "Hanafuda · blomkort",
   blurb: "Para ihop blommor från samma månad, samla kombinationer (yaku) och bestäm: stanna och ta poängen eller säg koi-koi och chansa på mer.",
@@ -652,6 +677,8 @@ const sv = from(en, {
 });
 
 const ko = from(en, {
+  onlineSub: "한 달씩 승부 · 빠른 대전 또는 친구와",
+  waitOther: (n) => `${n} 기다리는 중…`,
   title: "하나후다 코이코이",
   kicker: "하나후다 · 꽃 카드",
   blurb: "같은 달의 꽃을 맞춰 가져오고 족보(야쿠)를 모아요. 족보가 생기면 멈춰서 점수를 받을지, 코이코이를 외치고 더 노릴지 정해요.",

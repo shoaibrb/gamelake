@@ -10,12 +10,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import type { Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs } from "../shared/vs";
+import { useEmbed } from "../shared/EmbedContext";
+import { peekPlayLink } from "../shared/playLink";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import {
   JOKER,
   RANKS,
@@ -88,14 +94,24 @@ function PCard({ id, small }: { id: number; small?: boolean }) {
   );
 }
 
+/** The game as the online table shows it to this seat (its own seat is 0). */
+type DfView = { g: Game; seat: number; size: number; game: number; total: number; pts: [number, number, number, number]; ranks: Seat[] | null; ready: boolean[]; over: boolean; n: number };
+/** Names for the seats Hops plays at an online table with fewer than four people (by engine seat). */
+const TABLE_BOTS = ["Sora", "Mika", "Hops", "Ren"];
+
 export function Daifugo({ locale }: { locale: Locale }) {
   const t = dfStrings[locale];
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
   const z = COZY[locale];
   const ctl = useCozy();
   const [phase, setPhase] = useState<"menu" | "play">("menu");
   const [level, setLevel] = useState<Level>("medium");
   const [len, setLen] = useState<Len>(5);
-  const [g, setG] = useState<Game | null>(null);
+  const [g0, setG] = useState<Game | null>(null);
+  const [online, setOnline] = useState(false);
+  const [emote, setEmote] = useState<{ text: string | null; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [match, setMatch] = useState<Match | null>(null);
   const [sel, setSel] = useState<number[]>([]);
   const [hint, setHint] = useState<number[] | null>(null);
@@ -108,7 +124,56 @@ export function Daifugo({ locale }: { locale: Locale }) {
   const recorded = useRef(false);
   const scored = useRef<Game | null>(null);
   const particles = useRef<ParticlesHandle>(null);
-  const names = useMemo(() => [t.you, ...NAMES.slice(1)], [t.you]);
+  // ---- online ----------------------------------------------------------------------------------
+  const table = useTable({
+    game: "daifugo",
+    locale,
+    onNoOpponent: () => {
+      start();
+      setTimeout(() => say("happy", o.hopSits), 80);
+    },
+    onEmote: (seatE, id) => {
+      const mineE = seatE === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine: mineE, key: Date.now() });
+      if (!mineE) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const round = useOnlineRound({ table, locale, game: "daifugo", active: online, profile, setProfile, setEnd, say: (m, q) => say(m, q), fireworks: () => particles.current?.fireworks() });
+  const dv = online ? (round.view?.g as DfView | undefined) : undefined;
+  const g: Game | null = online ? (dv?.g ?? null) : g0;
+  const names = useMemo(() => {
+    if (!dv) return [t.you, ...NAMES.slice(1)];
+    return [0, 1, 2, 3].map((k) => {
+      const e = (k + dv.seat) % 4;
+      if (k === 0) return t.you;
+      return e < dv.size ? round.nameOf(e) || TABLE_BOTS[e] : TABLE_BOTS[e];
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [t.you, dv?.seat, dv?.size, round.view]);
+  const send = (m: Record<string, unknown>) => table.send({ t: "move", m });
+  const goOnline = () => {
+    unlock();
+    table.setProblem(null);
+    setOnline(true);
+    setEnd(null);
+    setSel([]);
+    setPhase("play");
+  };
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      goOnline();
+      void table.join(code.toUpperCase());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (phase !== "menu" || !table.available || embedded) return;
+    if (peekPlayLink()) goOnline();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
 
   useEffect(() => {
     const p = readPick();
@@ -130,6 +195,8 @@ export function Daifugo({ locale }: { locale: Locale }) {
 
   const start = () => {
     unlock();
+    if (online) table.leave();
+    setOnline(false);
     try {
       localStorage.setItem(PICK, JSON.stringify({ level, len }));
     } catch {
@@ -162,7 +229,7 @@ export function Daifugo({ locale }: { locale: Locale }) {
 
   // the bots' swap and moves, one step at a time
   useEffect(() => {
-    if (!g || phase !== "play" || g.phase === "done") return;
+    if (online || !g || phase !== "play" || g.phase === "done") return;
     if (g.phase === "give") {
       const o = g.owe.find((x) => x.from !== 0);
       if (!o) return;
@@ -196,9 +263,14 @@ export function Daifugo({ locale }: { locale: Locale }) {
 
   // a game ends: points and ranks
   useEffect(() => {
-    if (!g || g.phase !== "done" || scored.current === g || !match) return;
+    if (!g || g.phase !== "done" || scored.current === g || (!match && !online)) return;
     scored.current = g;
     const place = g.out.indexOf(0);
+    if (online) {
+      if (place === 0) sfx.win();
+      say(place <= 1 ? "happy" : "think", t.out(t.you, t.ranks[PLACE_RANK[place]]));
+      return;
+    }
     setMatch((m) => {
       if (!m) return m;
       const pts = [...m.pts] as Match["pts"];
@@ -244,6 +316,10 @@ export function Daifugo({ locale }: { locale: Locale }) {
   );
 
   const nextGame = () => {
+    if (online) {
+      if (dv && !dv.ready[0]) send({ next: true });
+      return;
+    }
     if (!match || !g) return;
     if (match.game >= match.total) {
       finishMatch(match);
@@ -255,7 +331,8 @@ export function Daifugo({ locale }: { locale: Locale }) {
 
   /* ---- your moves ---- */
   const myOwe = g?.phase === "give" ? g.owe.find((o) => o.from === 0) : undefined;
-  const mine = !!g && g.phase === "play" && g.turn === 0;
+  const liveOnline = !online || (round.view?.status === "playing" && table.phase === "live");
+  const mine = !!g && liveOnline && g.phase === "play" && g.turn === 0;
   const chosen = useMemo(() => (g && mine && sel.length ? playFrom(sel, g) : null), [g, mine, sel]);
   const canPlayAny = useMemo(() => (g && mine ? legalPlays(g).length > 0 : false), [g, mine]);
   const toggle = (id: number) => {
@@ -267,16 +344,19 @@ export function Daifugo({ locale }: { locale: Locale }) {
   const doPlay = () => {
     if (!g || !chosen) return;
     setSel([]);
-    setG(play(g, chosen));
+    if (online) send({ cards: chosen.cards });
+    else setG(play(g, chosen));
   };
   const doPass = () => {
     if (!g || !mine || !g.field) return;
     setSel([]);
-    setG(pass(g));
+    if (online) send({ pass: true });
+    else setG(pass(g));
   };
   const doGive = () => {
     if (!g || !myOwe || sel.length !== myOwe.n) return;
-    setG(giveBack(g, 0, sel));
+    if (online) send({ give: sel });
+    else setG(giveBack(g, 0, sel));
     setSel([]);
   };
   const useTeach = () => {
@@ -302,11 +382,12 @@ export function Daifugo({ locale }: { locale: Locale }) {
   };
 
   /* ---- view ---- */
-  const levelLabel = level === "easy" ? t.easy : level === "hard" ? t.hard : t.medium;
+  const mt = online ? dv : match;
+  const levelLabel = online ? o.online : level === "easy" ? t.easy : level === "hard" ? t.hard : t.medium;
   const endSkin = useMemo(() => cozyEnd({ kicker: `${t.title} · ${levelLabel}`, stamp: <span className={s.crown}>{t.ranks[0]}</span> }), [t, levelLabel]);
   const rankOfSeat = (seat: number) => {
-    if (!match?.ranks) return 2;
-    return PLACE_RANK[match.ranks.indexOf(seat as Seat)];
+    if (!mt?.ranks) return 2;
+    return PLACE_RANK[mt.ranks.indexOf(seat as Seat)];
   };
   const badge = (seat: number) => {
     const r = rankOfSeat(seat);
@@ -329,8 +410,8 @@ export function Daifugo({ locale }: { locale: Locale }) {
         {badge(i)}
         {out < 0 && (
           <div className={s.backs} aria-hidden="true">
-            {g.hands[i].slice(0, 8).map((c) => (
-              <span key={c} className={s.back} />
+            {g.hands[i].slice(0, 8).map((c, k) => (
+              <span key={`${c}-${k}`} className={s.back} />
             ))}
           </div>
         )}
@@ -364,7 +445,8 @@ export function Daifugo({ locale }: { locale: Locale }) {
       endSkin={endSkin}
       help={t.help}
       lesson={hint ? quip : null}
-      teach={phase === "play" && g && (mine || myOwe) ? { onClick: useTeach, disabled: !!end } : null}
+      overlay={online && phase === "play" && !end && round.view?.status !== "playing" ? <OnlineOverlay table={table} locale={locale} game="daifugo" look={cz.online} /> : undefined}
+      teach={phase === "play" && !online && g && (mine || myOwe) ? { onClick: useTeach, disabled: !!end } : null}
     >
       <div {...ctl.rootProps} className={cz.root}>
         <span className={s.lantern} data-side="l" aria-hidden="true">
@@ -377,18 +459,18 @@ export function Daifugo({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? levelLabel : undefined}
-          onMenu={phase === "play" ? () => setPhase("menu") : undefined}
+          onMenu={phase === "play" ? () => (online && table.leave(), setOnline(false), setPhase("menu")) : undefined}
           ctl={ctl}
           stats={
-            phase === "play" && match ? (
+            phase === "play" && mt ? (
               <>
-                <CozyStat label={t.length} value={`${match.game}/${match.total}`} />
-                <CozyStat label={t.points} value={match.pts[0]} />
+                <CozyStat label={t.length} value={`${mt.game}/${mt.total}`} />
+                <CozyStat label={t.points} value={mt.pts[0]} />
               </>
             ) : undefined
           }
         />
-        {phase === "menu" || !g || !match ? (
+        {phase === "menu" || !g || !mt ? (
           <div className={cz.body}>
             <CozyStart
               locale={locale}
@@ -423,16 +505,20 @@ export function Daifugo({ locale }: { locale: Locale }) {
                   </div>
                 </>
               }
-              cards={[]}
+              cards={
+                onlineMode(table, embedded, "online", o.online).length
+                  ? [{ id: "online", icon: <Icon d={ICONS.play} />, title: o.online, sub: t.onlineSub, badge: "2–4", onClick: goOnline }]
+                  : []
+              }
               playLabel={z.play}
               onPlay={start}
             />
           </div>
         ) : (
           <div className={cz.body}>
-            <div className={s.table}>
+            <div className={s.table} data-online={online || undefined}>
               <div className={s.rules}>
-                <span>{t.gameOf(match.game, match.total)}</span>
+                <span>{t.gameOf(mt.game, mt.total)}</span>
                 <span className={s.cutChip}>⚡ {t.cut}</span>
                 <span>{t.noLock}</span>
                 <span data-on={g.rev || undefined}>{g.rev ? t.revOn : t.revOff}</span>
@@ -503,7 +589,7 @@ export function Daifugo({ locale }: { locale: Locale }) {
               {g.phase === "done" && !end && (
                 <div className={s.done} role="dialog" aria-label={t.gameEnd}>
                   <span className={s.doneKick}>
-                    {t.gameEnd} · {t.gameOf(match.game, match.total)}
+                    {t.gameEnd} · {t.gameOf(mt.game, mt.total)}
                   </span>
                   <ol>
                     {g.out.map((seatI, i) => (
@@ -513,20 +599,26 @@ export function Daifugo({ locale }: { locale: Locale }) {
                         </span>
                         <b>{names[seatI]}</b>
                         <i>
-                          +{placePoints(i)} · {match.pts[seatI]}
+                          +{placePoints(i)} · {mt.pts[seatI]}
                         </i>
                       </li>
                     ))}
                   </ol>
-                  <button type="button" className={s.go} onClick={nextGame}>
-                    {match.game >= match.total ? t.results : t.nextGame}
+                  <button type="button" className={s.go} onClick={nextGame} disabled={online && !!dv?.ready[0]}>
+                    {online && dv?.ready[0] ? t.waitOthers : mt.game >= mt.total ? t.results : t.nextGame}
                   </button>
                 </div>
               )}
             </div>
           </div>
         )}
+        {online && phase === "play" && (
+          <div className={cz.dock}>
+            <OnlineBar table={table} locale={locale} />
+          </div>
+        )}
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );
