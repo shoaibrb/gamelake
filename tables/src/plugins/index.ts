@@ -80,6 +80,7 @@ import { shutthebox } from "./shutthebox";
 import { drawtogether } from "./drawtogether";
 import { heartstring } from "./heartstring";
 import { cindercove } from "./cindercove";
+import { huddleup } from "./huddleup";
 import { seesaw } from "./seesaw";
 import { duet } from "./duet";
 import { hopsketch } from "./hopsketch";
@@ -166,6 +167,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   drawtogether,
   heartstring,
   cindercove,
+  huddleup,
   seesaw,
   duet,
   hopsketch,

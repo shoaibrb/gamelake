@@ -50,6 +50,7 @@ export const scoreGames = [
   "duet",
   "heartstring",
   "cindercove",
+  "huddleup",
   "seesaw",
   "escaperoom",
 ] as const;

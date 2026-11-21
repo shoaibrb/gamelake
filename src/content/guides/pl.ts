@@ -824,6 +824,28 @@ const pl: GuideSet = {
         ["Jak zdobyć trzy gwiazdki?", "Zbierz szybko wszystkie smakołyki. Każdy poziom ma czas do pobicia: pobij go po trzy gwiazdki, trochę dłużej daje dwie."],
       ],
     },
+    huddleup: {
+      intro:
+        "Huddle Up to darmowa imprezowa gra online dla 2–8 znajomych, prosto w przeglądarce. Każdy gra okrągłym ludzikiem z gliny, a poziom kończy się dopiero wtedy, gdy wszyscy przejdziecie przez drzwi. Ciężkie skrzynie wymagają kilku osób pchających naraz, na wysokie półki wejdziesz tylko po czyjejś głowie, a płyty trzymają kraty otwarte tylko wtedy, gdy ktoś na nich czeka. Grajcie do czterech osób przy jednej klawiaturze, we dwoje na jednym telefonie trzymanym poziomo albo od 2 do 8 osób online, każdy na swoim urządzeniu. Dziesięć ręcznie zrobionych poziomów na Wzgórzach o Zachodzie, bez pobierania.",
+      howTo: [
+        "Chodź w lewo i w prawo i skacz. Przy klawiaturze gracz 1 używa A, D i W, gracz 2 strzałek, gracz 3 J, L i I, a gracz 4 F, H i T. Na telefonie trzymanym poziomo każdy ma przyciski po swojej stronie.",
+        "Weź klucz i zanieś go do drzwi. Gdy się otworzą, wszyscy muszą wejść: poziom kończy się, gdy przejdzie ostatnia osoba.",
+        "Skrzynia pokazuje, ile osób musi ją pchać naraz (nigdy więcej, niż gra). W dole staje się mostem, a dosunięta do półki stopniem.",
+        "Jeśli półka jest za wysoko, jedna osoba stoi spokojnie, a druga wskakuje jej na głowę i wyżej.",
+        "Płyty trzymają kratę otwartą albo most na miejscu tylko wtedy, gdy stoi na nich dość osób albo skrzynia. Kolce cofają na start każdego, kto ich dotknie.",
+      ],
+      tips: [
+        "Pogadajcie, zanim ruszycie: prawie każdy poziom wymaga, żeby ktoś czekał na płycie albo był stopniem dla reszty.",
+        "Nie stawaj na kimś, kto zaraz skoczy: twój ciężar blokuje jego skok.",
+        "Trzy gwiazdki: wszyscy w środku, nikt nie spada i bijecie czas poziomu.",
+      ],
+      faq: [
+        ["Ile osób może grać w Huddle Up?", "Od 2 do 8. Do czterech przy jednej klawiaturze, dwie na jednym telefonie albo od 2 do 8 online, każdy na swoim urządzeniu."],
+        ["Jak grać online?", "Wybierz Online i zaproś znajomych linkiem albo kodem, albo znajdź grupę szybką grą. Każdy steruje swoją postacią."],
+        ["Czy Huddle Up jest darmowe?", "Tak. Działa za darmo w przeglądarce na telefonie i komputerze, bez pobierania i rejestracji."],
+        ["Co jeśli ktoś wyjdzie w połowie poziomu?", "Poziom toczy się dalej z tymi, którzy zostali, a skrzynie i płyty wymagają mniej osób."],
+      ],
+    },
     cindercove: {
       intro:
         "Cinder Cove to darmowa gra w ogień i wodę dla dwojga, prosto w przeglądarce. Wick jest z ognia, a Drip z wody: Wick przechodzi przez lawę, Drip przez morze, a każdą wyspę przejdziecie tylko, pomagając sobie nawzajem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie trzymanym poziomo, każde ze swoim padem, albo online na dwóch urządzeniach, z linkiem od znajomego lub w szybkiej grze. Dziesięć ręcznie zrobionych poziomów na Wyspach Latarni, bez pobierania.",

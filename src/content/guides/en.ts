@@ -824,6 +824,28 @@ const en: GuideSet = {
         ["How do I get three stars?", "Collect every treat quickly. Each level has a target time: beat it for three stars, take a little longer for two."],
       ],
     },
+    huddleup: {
+      intro:
+        "Huddle Up is a free online party game for 2 to 8 friends, right in your browser. Everyone plays a round little clay friend, and each level only ends when every one of you is through the door. Heavy crates need several friends pushing at once, high ledges need someone standing on someone's head, and plates keep gates open only while someone waits on them. Play up to four on one keyboard, two on one phone held sideways, or 2 to 8 online, each on your own device. Ten hand-made levels in the Sunset Hills, no download.",
+      howTo: [
+        "Move left and right and jump. On one keyboard, player 1 uses A, D and W, player 2 the arrow keys, player 3 J, L and I, and player 4 F, H and T. On a phone held sideways, each friend gets buttons on their own side.",
+        "Grab the key and carry it to the door. Once the door is open, everyone has to walk in: the level ends when the last friend is through.",
+        "A crate shows how many friends must push it at once (never more than are playing). Push one into a pit and it becomes a bridge; push one against a ledge and it becomes a step.",
+        "If a ledge is too high, one friend stands still and another jumps onto their head, then up.",
+        "Plates keep their gate open, or their bridge in place, only while enough friends or any crate stand on them. Spikes send whoever touches them back to the start.",
+      ],
+      tips: [
+        "Talk before you move: most levels need one friend to wait on a plate or be a step for the others.",
+        "Don't stand on a friend who's about to jump: your weight blocks their jump.",
+        "Three stars: everyone home, nobody falls, and beat the level's time.",
+      ],
+      faq: [
+        ["How many people can play Huddle Up?", "2 to 8. Up to four on one keyboard, two on one phone, or 2 to 8 online, each on their own device."],
+        ["How do we play online?", "Pick Online, then invite friends with a link or code, or use Quick match to find a group. Each of you steers your own friend."],
+        ["Is Huddle Up free?", "Yes. It's free in the browser on phones and computers, with no download and no sign-up."],
+        ["What happens if someone leaves mid-level?", "The level carries on with the people still there, and crates and plates ask for fewer friends."],
+      ],
+    },
     cindercove: {
       intro:
         "Cinder Cove is a free fire and water game for two, right in your browser. Wick is made of fire and Drip is made of water: Wick walks through lava, Drip through the sea, and you only get through each isle by helping each other. Play on one keyboard (WASD and the arrows), on one phone held on its side with a pad each, or online on two devices, with a friend's link or a quick match. Ten hand-made levels on the Lighthouse Isles, no download.",

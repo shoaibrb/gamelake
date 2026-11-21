@@ -1212,6 +1212,56 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "ブラウザで遊べる無料の脱出ゲーム。ふたりが別々の部屋に入り、相手の鍵のヒントを伝え合って脱出します。事件は3つ、ダウンロード不要。友だちを招待するか、クイックマッチで相手を探せます。",
     },
   },
+  huddleup: {
+    en: {
+      title: "Huddle Up: Online Party Game for 2 to 8 Friends, Free",
+      description: "Play a free online party game for 2 to 8: push crates together, stack up to reach the key and get everyone through the door. One keyboard, one phone or online.",
+    },
+    es: {
+      title: "Huddle Up: juego de fiesta online para 2 a 8 amigos gratis",
+      description: "Juega gratis a un juego de fiesta online para 2 a 8: empujad cajas juntos, subíos unos sobre otros hasta la llave y cruzad todos la puerta.",
+    },
+    pt: {
+      title: "Huddle Up: jogo de festa online para 2 a 8 amigos, grátis",
+      description: "Jogue grátis um jogo de festa online para 2 a 8: empurrem caixas juntos, subam uns nos outros até a chave e passem todos pela porta.",
+    },
+    tr: {
+      title: "Huddle Up: 2-8 kişilik çevrimiçi parti oyunu, ücretsiz",
+      description: "2 ila 8 kişi için ücretsiz çevrimiçi parti oyunu: kasaları birlikte itin, anahtara uzanmak için üst üste çıkın ve herkes kapıdan geçsin.",
+    },
+    fr: {
+      title: "Huddle Up : jeu d'ambiance en ligne pour 2 à 8 amis",
+      description: "Joue gratuitement à un jeu d'ambiance en ligne pour 2 à 8 : poussez les caisses ensemble, montez les uns sur les autres jusqu'à la clé et passez tous la porte.",
+    },
+    de: {
+      title: "Partyspiel online: Huddle Up für 2 bis 8 Freunde, kostenlos",
+      description: "Spiel kostenlos ein Online-Partyspiel für 2 bis 8: Kisten zusammen schieben, aufeinander klettern bis zum Schlüssel und alle durch die Tür.",
+    },
+    pl: {
+      title: "Gry imprezowe online: Huddle Up dla 2–8 osób za darmo",
+      description: "Zagraj za darmo w imprezową grę online dla 2–8 osób: pchajcie skrzynie razem, wspinajcie się na siebie po klucz i przejdźcie wszyscy przez drzwi.",
+    },
+    it: {
+      title: "Giochi di gruppo online: Huddle Up per 2-8 amici, gratis",
+      description: "Gioca gratis a un gioco di gruppo online per 2-8: spingete insieme le casse, salite uno sull'altro fino alla chiave e passate tutti dalla porta.",
+    },
+    nl: {
+      title: "Huddle Up: online partyspel voor 2 tot 8 vrienden, gratis",
+      description: "Speel gratis een online partyspel voor 2 tot 8: duw samen kisten, klim op elkaar naar de sleutel en ga allemaal door de deur.",
+    },
+    sv: {
+      title: "Sällskapsspel online: Huddle Up för 2 till 8 vänner, gratis",
+      description: "Spela ett gratis sällskapsspel online för 2 till 8: knuffa lådor tillsammans, klättra på varandra till nyckeln och gå alla genom dörren.",
+    },
+    ja: {
+      title: "パーティーゲーム 無料｜ハドルアップ 2〜8人でオンライン協力",
+      description: "2〜8人で遊べる無料のオンラインパーティーゲーム。みんなで箱を押し、仲間の頭に乗ってカギを取り、全員でドアを目指します。キーボード、スマホ、オンライン対応。",
+    },
+    ko: {
+      title: "허들 업: 2~8명이 함께하는 무료 온라인 파티 게임",
+      description: "2~8명이 함께하는 무료 온라인 협동 파티 게임. 상자를 같이 밀고, 서로 머리를 밟고 열쇠를 가져와 모두 문을 통과하세요.",
+    },
+  },
   cindercove: {
     en: {
       title: "Fire and Water Game: Cinder Cove, Co-op for 2 Online",

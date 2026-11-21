@@ -824,6 +824,28 @@ const fr: GuideSet = {
         ["Comment avoir trois étoiles ?", "Ramasse toutes les friandises vite. Chaque niveau a un temps à battre : fais mieux pour trois étoiles, un peu plus lent pour deux."],
       ],
     },
+    huddleup: {
+      intro:
+        "Huddle Up est un jeu d'ambiance en ligne gratuit pour 2 à 8 amis, directement dans le navigateur. Chacun joue un petit ami tout rond en argile, et un niveau ne se termine que quand vous avez tous passé la porte. Les caisses lourdes demandent plusieurs amis qui poussent en même temps, les rebords trop hauts demandent de monter sur la tête de quelqu'un, et les dalles ne gardent les grilles ouvertes que tant que quelqu'un reste dessus. Jouez jusqu'à quatre sur un clavier, à deux sur un téléphone à l'horizontale ou de 2 à 8 en ligne, chacun sur son appareil. Dix niveaux faits main dans les Collines du Couchant, sans téléchargement.",
+      howTo: [
+        "Déplace-toi à gauche et à droite et saute. Sur un clavier, le joueur 1 utilise Q, D et Z, le joueur 2 les flèches, le joueur 3 J, L et I, et le joueur 4 F, H et T. Sur un téléphone à l'horizontale, chaque ami a ses boutons de son côté.",
+        "Prends la clé et porte-la à la porte. Une fois ouverte, tout le monde doit entrer : le niveau se termine quand le dernier ami est passé.",
+        "Chaque caisse indique combien d'amis doivent la pousser ensemble (jamais plus que de joueurs). Poussée dans un trou, elle devient un pont ; contre un rebord, une marche.",
+        "Si un rebord est trop haut, un ami reste immobile et un autre saute sur sa tête, puis plus haut.",
+        "Les dalles ne gardent leur grille ouverte, ou leur pont en place, que tant qu'assez d'amis ou une caisse sont dessus. Les piques renvoient au départ celui qui les touche.",
+      ],
+      tips: [
+        "Parlez avant de bouger : presque tous les niveaux demandent qu'un ami attende sur une dalle ou serve de marche.",
+        "Ne monte pas sur un ami qui va sauter : ton poids bloque son saut.",
+        "Trois étoiles : tout le monde dedans, personne ne tombe et vous battez le temps du niveau.",
+      ],
+      faq: [
+        ["Combien de personnes peuvent jouer à Huddle Up ?", "De 2 à 8. Jusqu'à quatre sur un clavier, deux sur un téléphone, ou de 2 à 8 en ligne, chacun sur son appareil."],
+        ["Comment jouer en ligne ?", "Choisis En ligne, puis invite tes amis avec un lien ou un code, ou utilise la partie rapide pour trouver un groupe. Chacun dirige son propre ami."],
+        ["Huddle Up est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone et ordinateur, sans téléchargement ni inscription."],
+        ["Que se passe-t-il si quelqu'un part en plein niveau ?", "Le niveau continue avec ceux qui restent, et les caisses et dalles demandent moins d'amis."],
+      ],
+    },
     cindercove: {
       intro:
         "Cinder Cove est un jeu de feu et d'eau gratuit à deux, directement dans le navigateur. Wick est fait de feu et Drip est faite d'eau : Wick traverse la lave, Drip la mer, et vous ne passez chaque île qu'en vous aidant. Jouez sur un clavier (ZQSD ou WASD et les flèches), sur un téléphone à l'horizontale avec une manette chacun, ou en ligne sur deux appareils, avec le lien d'un ami ou une partie rapide. Dix niveaux faits main sur les Îles du Phare, sans téléchargement.",

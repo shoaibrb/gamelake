@@ -126,7 +126,8 @@ export type GameArt =
   | "coupleshow"
   | "twotruths"
   | "escaperoom"
-  | "cindercove";
+  | "cindercove"
+  | "huddleup";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
@@ -200,6 +201,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "twotruths",
   "escaperoom",
   "cindercove",
+  "huddleup",
   ...coupleIds,
 ]);
 
@@ -2510,6 +2512,32 @@ export const games: Game[] = [
       sv: "Ett eld- och vattenspel för två: Wick går genom lava, Drip genom havet. Öppna grindar åt varandra, åk med ångan och nå era dörrar tillsammans.",
       ja: "ふたりで遊ぶ火と水のゲーム。ウィックは溶岩を、ドリップは海を歩けます。おたがいに門を開け、蒸気に乗って、いっしょにドアを目指しましょう。",
       ko: "둘이 하는 불과 물 게임: 윅은 용암을, 드립은 바다를 걸어요. 서로 문을 열어 주고 증기를 타고 올라 함께 각자의 문에 도착하세요.",
+    },
+  },
+  {
+    // Ahrefs 21 Nov 2026 (each market's word for the kind of game): US online party games 1.9K KD 58, DE partyspiele 2.9K KD 0,
+    // PL gry imprezowe 1.6K KD 1, IT giochi di gruppo 1.8K KD 0, SE sällskapsspel 6.7K KD 2, JP パーティーゲーム 4.1K KD 0. Under
+    // 900 (they keep the name): TR parti oyunları 600, ES juegos en grupo 700, FR jeux de soirée 400, NL groepsspellen 300,
+    // BR jogos de festa online 20, KR 파티게임 60. The name stays Huddle Up (Shoaib picked the "Clay Sunset" look, 21 Nov 2026).
+    id: "huddleup",
+    art: "huddleup",
+    category: "arcade",
+    original: true,
+    name: { en: "Huddle Up", es: "Huddle Up", pt: "Huddle Up", tr: "Huddle Up", fr: "Huddle Up", de: "Huddle Up", it: "Huddle Up", pl: "Huddle Up", nl: "Huddle Up", sv: "Huddle Up", ja: "ハドルアップ", ko: "허들 업" },
+    slug: { en: "online-party-game", es: "huddle-up", pt: "huddle-up", tr: "huddle-up", fr: "huddle-up", de: "partyspiel", it: "giochi-di-gruppo", pl: "gry-imprezowe", nl: "huddle-up", sv: "sallskapsspel", ja: "party-game", ko: "huddle-up" },
+    blurb: {
+      en: "A co-op party game for 2 to 8: push heavy crates together, stand on each other's heads and hold the gates, so everyone gets through the door.",
+      es: "Un juego de fiesta cooperativo para 2 a 8: empujad cajas pesadas juntos, subíos a las cabezas y sujetad las puertas para que todos crucen.",
+      pt: "Um jogo de festa cooperativo para 2 a 8: empurrem caixas pesadas juntos, subam na cabeça um do outro e segurem os portões para todos passarem.",
+      tr: "2 ila 8 kişilik ortak bir parti oyunu: ağır kasaları birlikte itin, birbirinizin başına çıkın, kapıları tutun ve herkes geçsin.",
+      fr: "Un jeu d'ambiance coop pour 2 à 8 : poussez les caisses ensemble, montez sur les têtes, tenez les grilles et passez tous la porte.",
+      de: "Ein Koop-Partyspiel für 2 bis 8: Schiebt schwere Kisten zusammen, steigt einander auf den Kopf und haltet die Gitter, bis alle durch die Tür sind.",
+      it: "Un gioco di gruppo cooperativo per 2-8: spingete insieme le casse, salite sulle teste e tenete i cancelli finché tutti passano la porta.",
+      pl: "Kooperacyjna gra imprezowa dla 2–8 osób: pchajcie razem ciężkie skrzynie, wchodźcie sobie na głowy i trzymajcie kraty, aż wszyscy przejdą.",
+      nl: "Een coöp-partyspel voor 2 tot 8: duw samen zware kisten, klim op elkaars hoofd en houd de hekken open tot iedereen door de deur is.",
+      sv: "Ett sällskapsspel för 2 till 8: knuffa tunga lådor tillsammans, kliv upp på varandras huvuden och håll grindarna tills alla är igenom dörren.",
+      ja: "2〜8人で遊ぶ協力パーティーゲーム。重い箱をみんなで押し、仲間の頭に乗り、門をおさえて、全員でドアを通りましょう。",
+      ko: "2~8명이 함께하는 협동 파티 게임: 무거운 상자를 같이 밀고, 서로 머리를 밟고, 문을 잡아 줘서 모두 문을 통과하세요.",
     },
   },
   {

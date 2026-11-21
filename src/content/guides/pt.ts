@@ -824,6 +824,28 @@ const pt: GuideSet = {
         ["Como ganho três estrelas?", "Pegue todos os petiscos rápido. Cada fase tem um tempo-alvo: bata-o para três estrelas ou demore um pouco mais para duas."],
       ],
     },
+    huddleup: {
+      intro:
+        "Huddle Up é um jogo de festa online grátis para 2 a 8 amigos, direto no navegador. Cada um joga com um amiguinho redondo de argila, e uma fase só termina quando todos passaram pela porta. Caixas pesadas precisam de vários empurrando juntos, beiradas altas pedem alguém subindo na cabeça de outro, e placas só seguram os portões abertos enquanto alguém fica em cima. Joguem até quatro num teclado, dois num celular na horizontal ou de 2 a 8 online, cada um no seu aparelho. Dez fases feitas à mão nas Colinas do Pôr do Sol, sem download.",
+      howTo: [
+        "Ande para os lados e pule. Num teclado, o jogador 1 usa A, D e W; o 2, as setas; o 3, J, L e I; e o 4, F, H e T. Num celular na horizontal, cada amigo tem os botões do seu lado.",
+        "Pegue a chave e leve até a porta. Quando ela abre, todo mundo precisa entrar: a fase acaba quando o último passa.",
+        "Cada caixa mostra quantos precisam empurrá-la juntos (nunca mais do que estão jogando). Num buraco ela vira ponte; encostada numa beirada, vira degrau.",
+        "Se uma beirada estiver alta demais, um amigo fica parado e outro pula na cabeça dele e sobe.",
+        "As placas seguram o portão aberto, ou a ponte no lugar, só enquanto houver amigos suficientes ou uma caixa em cima. Os espinhos mandam quem encostar de volta ao começo.",
+      ],
+      tips: [
+        "Conversem antes de andar: quase toda fase pede alguém esperando numa placa ou servindo de degrau.",
+        "Não suba num amigo que vai pular: seu peso impede o pulo dele.",
+        "Três estrelas: todo mundo dentro, ninguém cai e vocês batem o tempo da fase.",
+      ],
+      faq: [
+        ["Quantas pessoas podem jogar Huddle Up?", "De 2 a 8. Até quatro num teclado, dois num celular ou de 2 a 8 online, cada um no seu aparelho."],
+        ["Como jogar online?", "Escolha Online e convide os amigos com um link ou código, ou use a partida rápida para achar um grupo. Cada um controla o seu amigo."],
+        ["Huddle Up é grátis?", "Sim. É grátis no navegador do celular e do computador, sem download e sem cadastro."],
+        ["E se alguém sair no meio da fase?", "A fase continua com quem ficou, e as caixas e placas pedem menos amigos."],
+      ],
+    },
     cindercove: {
       intro:
         "Cinder Cove é um jogo de fogo e água grátis para dois, direto no navegador. Wick é feito de fogo e Drip é feita de água: Wick anda pela lava, Drip pelo mar, e vocês só passam por cada ilha ajudando um ao outro. Joguem num teclado (WASD e setas), num celular deitado com um controle para cada, ou online em dois aparelhos, com o link de um amigo ou uma partida rápida. Dez fases feitas à mão nas Ilhas do Farol, sem download.",
