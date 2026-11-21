@@ -30,8 +30,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "groups", words: BOARD, mistakes: 0 },
-          alt: "4'e 4 kelime kartından oluşan bir tahta: KILIÇ, PEYNİR, KİVİ, SAAT, ZEYTİN, PALYAÇO, KUŞAK, MANGO, SUCUK, KİRAZ, YILDIZ, FİLE, LİMON, SİMİT, KAYISI, JAPON. Altında dört yeşil nilüfer: dört hata hakkı kaldı.",
-          caption: "On altı kelime, dört grup. Alttaki nilüferler dört hata hakkın.",
+          alt: "4'e 4 kelime kartından oluşan bir tahta: KILIÇ, PEYNİR, KİVİ, SAAT, ZEYTİN, PALYAÇO, KUŞAK, MANGO, SUCUK, KİRAZ, YILDIZ, FİLE, LİMON, SİMİT, KAYISI, JAPON. Altında dört kırmızı raptiye: dört hata hakkı kaldı.",
+          caption: "On altı kelime, dört grup. Alttaki raptiyeler dört hata hakkın.",
         },
       ],
     },
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
             picked: ["KİVİ", "MANGO", "KİRAZ", "LİMON"],
             mistakes: 0,
           },
-          alt: "Bir grup bulunduktan sonra tahta: KILIÇ, PALYAÇO, YILDIZ, JAPON içeren turuncu ___ BALIĞI şeridi. Altında on iki kelime kaldı; KİVİ, MANGO, KİRAZ ve LİMON yeşille seçili.",
+          alt: "Bir grup bulunduktan sonra tahta: KILIÇ, PALYAÇO, YILDIZ, JAPON içeren mavi ___ BALIĞI şeridi. Altında on iki kelime kaldı; KİVİ, MANGO, KİRAZ ve LİMON sarı bantla seçili.",
           caption: "KILIÇ BALIĞI, PALYAÇO BALIĞI, YILDIZ BALIĞI, JAPON BALIĞI: bulundu. Şimdi dört meyve seçili, ama ZEYTİN ve KAYISI da meyve…",
         },
       ],
@@ -73,16 +73,16 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Renk", "Seviye", "Örnek"],
           rows: [
-            ["Limon yeşili", "Basit kategori", "Meyveler: KİVİ, MANGO, KİRAZ, LİMON"],
-            ["Turkuaz", "Bir özelliği ya da yeri olan", "Kahvaltıda: PEYNİR, SUCUK, SİMİT, ZEYTİN"],
-            ["Turuncu", "Boşluğu doldur", "___ BALIĞI: KILIÇ, PALYAÇO, YILDIZ, JAPON"],
-            ["Mor", "Kelime oyunu", "İçinde hayvan saklı: SAAT, KUŞAK, FİLE, KAYISI"],
+            ["Sarı", "Basit kategori", "Meyveler: KİVİ, MANGO, KİRAZ, LİMON"],
+            ["Yeşil", "Bir özelliği ya da yeri olan", "Kahvaltıda: PEYNİR, SUCUK, SİMİT, ZEYTİN"],
+            ["Mavi", "Boşluğu doldur", "___ BALIĞI: KILIÇ, PALYAÇO, YILDIZ, JAPON"],
+            ["Pembe", "Kelime oyunu", "İçinde hayvan saklı: SAAT, KUŞAK, FİLE, KAYISI"],
           ],
           caption: "Örnek tahtanın cevapları.",
         },
         {
           type: "p",
-          text: "Kolay tahtalar ilk iki seviyeyi kullanır, orta tahtalarda her seviyeden bir grup vardır, zor tahtalar ise turuncu ve mor gruplara dayanır.",
+          text: "Kolay tahtalar ilk iki seviyeyi kullanır, orta tahtalarda her seviyeden bir grup vardır, zor tahtalar ise mavi ve pembe gruplara dayanır.",
         },
       ],
     },
@@ -105,7 +105,7 @@ const article: TranslatedArticle = {
             warn: ["ZEYTİN", "KAYISI"],
             mistakes: 0,
           },
-          alt: "Çözülmüş iki grup: turuncu ___ BALIĞI ve yeşil Meyveler. Sekiz kelime kaldı: PEYNİR, SAAT, ZEYTİN, KUŞAK, SUCUK, FİLE, SİMİT, KAYISI; ZEYTİN ve KAYISI turuncuyla işaretli.",
+          alt: "Çözülmüş iki grup: mavi ___ BALIĞI ve sarı Meyveler. Sekiz kelime kaldı: PEYNİR, SAAT, ZEYTİN, KUŞAK, SUCUK, FİLE, SİMİT, KAYISI; ZEYTİN ve KAYISI kırmızıyla işaretli.",
           caption: "Tuzaklar ZEYTİN ve KAYISI'ydı. ZEYTİN; PEYNİR, SUCUK ve SİMİT ile gider, KAYISI ise SAAT, KUŞAK ve FİLE ile: AYI, AT, KUŞ, FİL.",
         },
         {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Kelime Grupları'nda kaç hata yapabilirsin?",
-      "Dört. Her yanlış deneme bir nilüfere mal olur ve nilüferler bitince tur biter.",
+      "Dört. Her yanlış deneme bir raptiyeye mal olur ve raptiyeler bitince tur biter.",
     ],
     [
       "«Bir tane kaldı!» ne demek?",
@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Renkler ne anlama geliyor?",
-      "Zorluğu gösterir: limon yeşili basit bir kategori, turkuaz bir özellik ya da yer, turuncu boşluk doldurma, mor ise bir kelime oyunudur.",
+      "Zorluğu gösterir: sarı basit bir kategori, yeşil bir özellik ya da yer, mavi boşluk doldurma, pembe ise bir kelime oyunudur.",
     ],
     [
       "Günlük bir Kelime Grupları tahtası var mı?",

@@ -1036,15 +1036,15 @@ const es: GuideSet = {
       howTo: [
         "Mira las dieciséis palabras y busca cuatro que tengan algo en común: un tipo de cosa, una palabra que completa una expresión o un patrón escondido.",
         "Toca las cuatro palabras y pulsa Comprobar. Si aciertas, se convierten en una barra de color con el nombre del grupo.",
-        "Cada fallo te cuesta uno de tus cuatro nenúfares. Si tres de las cuatro eran correctas, Hops te avisa de que te falta una.",
-        "Hay cuatro niveles de grupo, en verde lima (el más fácil), turquesa, naranja y violeta (juegos de palabras). Fácil usa los dos primeros; Medio, uno de cada; Difícil, los más complicados.",
+        "Cada fallo te cuesta uno de tus cuatro chinchetas rojas. Si tres de las cuatro eran correctas, Hops te avisa de que te falta una.",
+        "Hay cuatro niveles de grupo, en amarillo (el más fácil), verde, azul y rosa (juegos de palabras). Fácil usa los dos primeros; Medio, uno de cada; Difícil, los más complicados.",
         "Mezclar cambia las palabras de sitio y a menudo deja ver una conexión. Con Enséñame, Hops te dice el grupo más fácil que queda y una de sus palabras.",
       ],
       tips: [
         "Busca primero una palabra que solo pueda ir en un grupo y construye el grupo a partir de ella.",
         "Cuidado con las trampas: si cinco palabras parecen encajar en un grupo, una de ellas va en otro.",
         "Prueba a decir las palabras con un hueco delante o detrás, como PEZ ___ o ___ DE MAR.",
-        "Mira dentro de las palabras largas: pueden esconder animales, números u otras palabras. El grupo violeta suele ser un juego de palabras.",
+        "Mira dentro de las palabras largas: pueden esconder animales, números u otras palabras. El grupo rosa suele ser un juego de palabras.",
       ],
       faq: [
         ["¿Cómo se juega a agrupar palabras?", "Hay que encontrar cuatro grupos de cuatro palabras con algo en común. Eliges cuatro palabras y compruebas; puedes fallar cuatro veces antes de que acabe la ronda."],
@@ -2459,7 +2459,7 @@ const es: GuideSet = {
       "intro": "Juega gratis online a Adivina 4 palabras: cuatro palabras ocultas de 5 letras a la vez, un solo teclado y 9 intentos. Cada palabra que escribes va a los cuatro tableros, y cada tablero la colorea según su propia respuesta, así que un buen intento puede iluminar varias palabras. Cambia a 8 palabras para el gran reto de 13 intentos, vuelve cada día al Diario (las mismas cuatro palabras para todos) y pulsa Enséñame cuando te atasques: Hops elige el tablero más cerca de resolverse y te muestra una palabra que encaja.",
       "howTo": [
         "Escribe cualquier palabra real de 5 letras y pulsa Enter. Va a los cuatro tableros a la vez.",
-        "Cada tablero colorea el intento según su propia palabra oculta: naranja = letra correcta en su sitio, turquesa (con un punto) = está en esa palabra pero en otro sitio, oscuro = no está en esa palabra.",
+        "Cada tablero colorea el intento según su propia palabra oculta: verde = letra correcta en su sitio, amarillo (con un punto) = está en esa palabra pero en otro sitio, oscuro = no está en esa palabra.",
         "Un tablero se resuelve cuando escribes su palabra; ahí se detiene y los demás siguen.",
         "Resuelve los cuatro en 9 intentos para ganar. En el modo de 8 palabras tienes 13 intentos para ocho tableros.",
         "El teclado muestra un pequeño parche por tablero, así ves de un vistazo qué hizo cada letra en cada tablero."
@@ -2468,7 +2468,7 @@ const es: GuideSet = {
         "Empieza con dos o tres palabras que usen letras comunes distintas, como PONER, MITAD y CLUBS: juntas prueban quince letras en todos los tableros.",
         "Después de las aperturas, termina el tablero al que le queden menos palabras posibles y usa lo que aprendas ahí en los demás.",
         "No gastes tus últimos intentos en tableros que aún no puedes resolver: apunta cada intento a un tablero donde pueda ser la respuesta.",
-        "Mira los parches del teclado: una letra oscura en tres tableros y naranja en uno te dice exactamente dónde va.",
+        "Mira los parches del teclado: una letra oscura en tres tableros y verde en uno te dice exactamente dónde va.",
         "¿Estás aprendiendo? Pulsa Enséñame: Hops te dice en qué tablero trabajar y una palabra que encaja con todas las pistas. Las partidas con ayuda también cuentan como victorias."
       ],
       "faq": [
@@ -2486,7 +2486,7 @@ const es: GuideSet = {
         ],
         [
           "¿Qué muestra el teclado?",
-          "Cada tecla tiene un pequeño parche por tablero: naranja, turquesa u oscuro según lo que hizo esa letra en ese tablero, y un parche vacío cuando el tablero ya está resuelto."
+          "Cada tecla tiene un pequeño parche por tablero: verde, amarillo u oscuro según lo que hizo esa letra en ese tablero, y un parche vacío cuando el tablero ya está resuelto."
         ],
         [
           "¿Es como Quordle y Octordle?",

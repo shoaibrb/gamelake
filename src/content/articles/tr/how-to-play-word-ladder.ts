@@ -32,12 +32,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["MASA", "KASA", "KAPA", "KAPI"],
             focus: ["1,0", "2,2", "3,3"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
           },
-          alt: "Yukarıdan aşağıya okunan bir kelime merdiveni: MASA, KASA, KAPA, KAPI. Başlangıç kelimesi MASA ve hedef KAPI vurgulanmış, her satırda değişen tek harf açık yeşil bir halkayla gösterilmiş.",
+          alt: "Yukarıdan aşağıya okunan bir kelime merdiveni: MASA, KASA, KAPA, KAPI. Başlangıç kelimesi MASA ve hedef KAPI vurgulanmış, her satırda değişen tek harf altın rengi bir halkayla gösterilmiş.",
           caption: "MASA'dan KAPI'ya üç adımda. Her halka, üstteki kelimeye göre değişen tek harfi gösterir.",
         },
         {
@@ -60,7 +60,7 @@ const article: TranslatedArticle = {
             "Ya da **kelimenin tamamını yaz** ve **Gönder**'e bas. Bilgisayarda kendi klavyeni de kullanabilirsin.",
             "Kurallara uymayan bir adım sallanır ve nedeni gösterilerek reddedilir: kelime listede yok, birden fazla harf değişti ya da kelime aynı.",
             "**Geri al** son adımı istediğin zaman, istediğin kadar geri alır.",
-            "Az önce değiştirdiğin harf açık yeşil yanar, hedefle zaten tutan harflerin altında küçük bir işaret olur; böylece değiştirmen gereken ne kaldığını görürsün.",
+            "Az önce değiştirdiğin harf altın rengi yanar, hedefle zaten tutan harflerin altında küçük bir işaret olur; böylece değiştirmen gereken ne kaldığını görürsün.",
           ],
         },
         {
@@ -166,7 +166,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["HEAD", "HEAL", "TEAL", "TELL", "TALL", "TAIL"],
             focus: ["1,3", "2,0", "3,2", "4,1", "5,2"],
             found: [["0,0", "0,3"], ["5,0", "5,3"]],

@@ -1,18 +1,37 @@
 /*
- * Word Ladder: a reed ladder standing in the lake. Two green reeds are the rails, every word is a rung of
- * cream letter pebbles on a wooden plank. The target waits at the top on golden lily pads, the start
- * word sits in the water at the bottom (teal), and the rung you are building glows between them.
- * A letter that changed from the rung below is lime; a letter already matching the target has a teal
- * bar under it (a shape, so colour is never the only clue).
- * --tile: letter size, --gap: space between letters, --n: letters per word.
+ * "Library Ladder" (Shoaib approved the "Word games: own frame" canvas, 21 Nov 2026): a brass library ladder in front of a
+ * bookcase. Every word is a rung of ivory letter tiles on a walnut plank; the target waits at the top in gold, the start word
+ * is sage green at the bottom, and the rung you are building has dashed brass slots. A letter that changed from the rung
+ * below is gold; a letter already matching the target has a green bar under it (a shape, so colour is never the only clue).
+ * The keys sit beside the ladder on wide screens. --tile: letter size, --gap: space between letters, --n: letters per word.
  */
+.desk {
+  --brass: #c9a25a;
+  --ivory: #f6efd8;
+  --ivory-b: #e2d6b4;
+  --ink: #2a1c08;
+  --leaf: #2f4a3a;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
 .wrap {
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 8px 0 4px;
+  padding: 14px 0 10px;
   display: grid;
   place-items: center;
+  border-radius: 14px;
+  /* the bookcase behind the ladder: rows of spines on walnut shelves, darker towards the edges */
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(20, 10, 4, 0.15), rgba(20, 10, 4, 0.7)),
+    repeating-linear-gradient(180deg, transparent 0 128px, #5a3a20 128px 140px),
+    repeating-linear-gradient(90deg, #6b2a22 0 22px, #2f4a3a 22px 40px, #7a5a2a 40px 66px, #28344e 66px 84px, #8a6a3a 84px 110px, #4a2a3a 110px 128px, #5a6a3a 128px 152px, #3a2a1a 152px 172px);
+  box-shadow: inset 0 0 0 6px #3a2414, 0 12px 30px rgba(10, 4, 0, 0.5);
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
@@ -23,25 +42,18 @@
   width: calc(var(--n) * var(--tile) + (var(--n) - 1) * var(--gap) + 2 * var(--rail) + 28px);
   max-width: 100%;
   padding: 12px 0 10px;
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(6, 21, 30, 0.6), rgba(6, 21, 30, 0.36));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 10px 30px rgba(2, 14, 20, 0.35);
 }
-/* the two reeds */
+/* the two brass rails */
 .rails::before,
 .rails::after {
   content: "";
   position: absolute;
-  top: 18px;
-  bottom: 12px;
-  width: 9px;
+  top: 6px;
+  bottom: 0;
+  width: 10px;
   border-radius: 6px;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 44px, rgba(10, 52, 20, 0.55) 44px 47px),
-    linear-gradient(90deg, #3f8f2a, #79c94c 45%, #4fa035);
-  box-shadow: 0 2px 6px rgba(2, 14, 20, 0.4);
+  background: linear-gradient(90deg, #f0d18a, #c9a25a 45%, #8a6a30);
+  box-shadow: 0 2px 6px rgba(10, 4, 0, 0.5);
 }
 .rails::before {
   left: calc(var(--rail) - 4px);
@@ -62,7 +74,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(200, 245, 59, 0.35) transparent;
+  scrollbar-color: rgba(201, 162, 90, 0.5) transparent;
   /* room for the selected letter's lift and glow */
   padding: 4px 0 2px;
 }
@@ -73,7 +85,7 @@
   justify-content: center;
   padding: 2px 0;
 }
-/* the plank between the reeds */
+/* the walnut plank between the rails */
 .rung::before {
   content: "";
   position: absolute;
@@ -82,11 +94,11 @@
   top: 50%;
   height: 12px;
   margin-top: -4px;
-  border-radius: 6px;
-  background: linear-gradient(180deg, #b98a52, #8a5f33);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #8a5a32, #5a3519);
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.18),
-    0 3px 0 rgba(40, 22, 8, 0.5);
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    0 3px 0 rgba(20, 10, 4, 0.55);
 }
 .num {
   position: absolute;
@@ -98,8 +110,8 @@
   margin-top: -10px;
   padding: 0 4px;
   border-radius: 999px;
-  background: rgba(2, 12, 18, 0.7);
-  color: var(--ink-muted);
+  background: rgba(23, 39, 31, 0.9);
+  color: #f3ecd8;
   font: 800 11px/20px var(--font-sans);
   text-align: center;
 }
@@ -117,24 +129,17 @@
   height: var(--tile);
   padding: 0;
   border: 0;
-  border-radius: calc(var(--tile) * 0.24);
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 46%),
-    linear-gradient(160deg, #fbf3dc, #e9dbb4);
+  border-radius: calc(var(--tile) * 0.14);
+  background: linear-gradient(180deg, var(--ivory), var(--ivory-b));
   box-shadow:
-    inset 0 -3px 0 rgba(120, 96, 50, 0.35),
-    0 3px 0 rgba(30, 22, 10, 0.45);
-  color: #0a1f2b;
-  font: 800 calc(var(--tile) * 0.52) / 1 var(--font-display);
+    inset 0 -3px 0 rgba(120, 96, 50, 0.3),
+    0 4px 0 rgba(20, 10, 4, 0.45);
+  color: var(--ink);
+  font: 400 calc(var(--tile) * 0.56) / 1 Marcellus, Georgia, serif;
 }
 /* the letter that changed from the rung below */
 .changed {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 46%),
-    linear-gradient(160deg, #e2ff7a, #b4e02c);
-  box-shadow:
-    inset 0 -3px 0 rgba(70, 100, 0, 0.4),
-    0 3px 0 rgba(30, 40, 10, 0.5);
+  background: linear-gradient(180deg, #f6e2a8, #e0be6a);
 }
 /* already the target's letter in this spot */
 .match::after {
@@ -145,53 +150,49 @@
   bottom: calc(var(--tile) * 0.1);
   height: 3px;
   border-radius: 2px;
-  background: #13a89b;
+  background: var(--leaf);
 }
-/* the target at the top: golden lily pads */
+/* the target at the top: gold, with a star */
 .target::before {
   display: none;
 }
 .target .tile {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 46%),
-    linear-gradient(160deg, #ffe17a, #f2b01e);
+  background: linear-gradient(180deg, #f3d58a, #c9a25a);
   box-shadow:
-    inset 0 -3px 0 rgba(140, 80, 0, 0.35),
-    0 0 0 2px rgba(255, 201, 60, 0.35),
-    0 6px 16px rgba(255, 190, 40, 0.25);
+    inset 0 -3px 0 rgba(120, 80, 0, 0.3),
+    0 0 0 2px rgba(243, 213, 138, 0.35),
+    0 6px 16px rgba(201, 162, 90, 0.3);
 }
 .target .num {
-  background: #ffc93c;
-  color: #0a1f2b;
+  background: var(--brass);
+  color: #1e2a20;
 }
-/* the start, down in the water */
+/* the start word at the foot of the ladder: sage */
 .start .tile {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 46%),
-    linear-gradient(160deg, #8ff3ea, #2fc8c0 60%, #1a9c99);
+  background: linear-gradient(180deg, #a9cfb3, #6f9c7c);
+  color: #0f2418;
   box-shadow:
-    inset 0 -3px 0 rgba(6, 80, 84, 0.45),
-    0 3px 0 rgba(4, 40, 46, 0.6);
+    inset 0 -3px 0 rgba(15, 36, 24, 0.35),
+    0 4px 0 rgba(10, 30, 20, 0.55);
 }
 .start .match::after,
 .start .tile.match::after {
-  background: #063a3e;
+  background: #0f2418;
 }
 /* the rung being built */
 .next::before {
-  background: linear-gradient(180deg, rgba(200, 245, 59, 0.55), rgba(140, 190, 20, 0.45));
+  background: linear-gradient(180deg, #c9a25a, #9a7438);
 }
 .next .num {
-  background: var(--splash);
-  color: var(--on-splash);
+  background: var(--brass);
+  color: #1e2a20;
 }
-/* letters of the rung being built: see-through pebbles with a dashed lime rim, waiting to be picked */
+/* letters of the rung being built: ivory with a dashed brass rim, waiting to be picked */
 .slot {
-  background: rgba(238, 246, 238, 0.1);
-  box-shadow: inset 0 0 0 2px rgba(200, 245, 59, 0.5);
-  outline: 2px dashed rgba(200, 245, 59, 0.55);
-  outline-offset: -2px;
-  color: var(--ink);
+  background: rgba(246, 239, 216, 0.88);
+  box-shadow: 0 4px 0 rgba(20, 10, 4, 0.45);
+  outline: 2px dashed rgba(201, 162, 90, 0.9);
+  outline-offset: -4px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -203,41 +204,34 @@
   cursor: default;
 }
 .slot:focus-visible {
-  outline: 3px solid #eef6ee;
+  outline: 3px solid #f3ecd8;
   outline-offset: 2px;
 }
 .empty {
-  background: rgba(2, 12, 18, 0.55);
-  box-shadow:
-    inset 0 3px 6px rgba(0, 0, 0, 0.45),
-    inset 0 0 0 2px rgba(200, 245, 59, 0.3);
+  background: rgba(20, 10, 4, 0.55);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.45);
 }
 .slot.changed {
   outline: 0;
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 46%),
-    linear-gradient(160deg, #e2ff7a, #b4e02c);
-  box-shadow: 0 3px 0 rgba(30, 40, 10, 0.5);
-  color: #0a1f2b;
+  background: linear-gradient(180deg, #f6e2a8, #e0be6a);
+  color: var(--ink);
 }
 /* a refused word shakes in red */
 .slot.refused {
   outline: 0;
-  background: linear-gradient(160deg, #ffb3a7, #ff7a66);
+  background: linear-gradient(160deg, #f0b3a7, #d9705e);
   box-shadow: 0 3px 0 rgba(90, 20, 10, 0.5);
   color: #3a0d06;
 }
 .sel {
   outline: 0;
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 46%),
-    linear-gradient(160deg, #e2ff7a, #b4e02c);
-  color: #0a1f2b;
+  background: var(--ivory);
+  color: var(--ink);
   transform: translateY(-4px);
   box-shadow:
-    0 0 0 3px var(--splash),
-    0 7px 0 rgba(30, 22, 10, 0.45),
-    0 10px 18px rgba(200, 245, 59, 0.3);
+    0 0 0 3px var(--brass),
+    0 7px 0 rgba(20, 10, 4, 0.45),
+    0 10px 18px rgba(201, 162, 90, 0.45);
 }
 .teach {
   animation: teach 1.1s ease-in-out infinite;
@@ -245,8 +239,8 @@
 @keyframes teach {
   50% {
     box-shadow:
-      0 0 0 5px #c8f53b,
-      0 0 22px rgba(200, 245, 59, 0.7);
+      0 0 0 5px #f3d58a,
+      0 0 22px rgba(243, 213, 138, 0.7);
   }
 }
 .fresh .letters {
@@ -277,17 +271,36 @@
 .parTag {
   padding: 2px 5px;
   border-radius: 5px;
-  background: #ffc93c;
-  color: #0a1f2b;
+  background: #c9a25a;
+  color: #1e2a20;
   font: 800 10px/1.2 var(--font-sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-/* ---- keyboard (laid out like Word Guess) ---- */
-.below {
+/* ---- the keys and tools: under the ladder on phones, a leather panel beside it on wide screens ---- */
+.side {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+  min-width: 0;
+}
+@container (min-width: 760px) {
+  .desk {
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+  }
+  .wrap {
+    flex: 1;
+  }
+  .side {
+    flex: 1;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(18, 30, 24, 0.88);
+    border: 1px solid rgba(201, 162, 90, 0.55);
+    box-shadow: 0 16px 34px rgba(10, 4, 0, 0.45);
+  }
 }
 .kb {
   display: flex;
@@ -310,21 +323,21 @@
   height: 54px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
-  background: var(--surface-raised);
-  color: var(--ink);
-  box-shadow: 0 3px 0 var(--surface-sunken);
-  font: 800 19px/1 var(--font-sans);
+  border-radius: 9px;
+  background: #f3ecd8;
+  color: #2a1c08;
+  box-shadow: 0 3px 0 #8a7a5a;
+  font: 400 20px/1 Marcellus, Georgia, serif;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 .key:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--surface-sunken);
+  box-shadow: 0 1px 0 #8a7a5a;
 }
 .key:focus-visible {
-  outline: 3px solid var(--splash);
+  outline: 3px solid #c9a25a;
   outline-offset: 1px;
 }
 .wide {
@@ -334,17 +347,17 @@
   place-items: center;
 }
 .enter {
-  background: var(--splash);
-  color: var(--on-splash);
-  font-size: 14px;
+  background: #c9a25a;
+  color: #1e2a20;
+  font: 700 14px var(--font-sans);
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
 }
 .keyTeach {
-  background: #c8f53b;
-  color: #0a1f2b;
+  background: #f3d58a;
+  color: #2a1c08;
   box-shadow:
-    0 0 0 3px #eef6ee,
-    0 3px 0 var(--surface-sunken);
+    0 0 0 3px #f3ecd8,
+    0 3px 0 #8a7a5a;
   animation: teach 1.1s ease-in-out infinite;
 }
 
@@ -370,6 +383,7 @@
   .enter {
     font-size: 12.5px;
   }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -389,4 +403,11 @@
   font-size: 0.95em;
   opacity: 0.85;
   white-space: nowrap;
+}
+
+/* Undo, Hint, New game: ivory buttons with a brass edge */
+.tool {
+  background: #f3ecd8 !important;
+  color: #2a1c08 !important;
+  box-shadow: 0 3px 0 #8a7a5a !important;
 }

@@ -23,12 +23,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["KUM", "KUŞ", "TUŞ", "TAŞ"],
             focus: ["1,2", "2,0", "3,1"],
             found: [["0,0", "0,2"], ["3,0", "3,2"]],
           },
-          alt: "Yukarıdan aşağıya okunan 3 harfli bir merdiven: KUM, KUŞ, TUŞ, TAŞ. KUM ve TAŞ vurgulanmış, her satırda değişen harf açık yeşil bir halkayla gösterilmiş.",
+          alt: "Yukarıdan aşağıya okunan 3 harfli bir merdiven: KUM, KUŞ, TUŞ, TAŞ. KUM ve TAŞ vurgulanmış, her satırda değişen harf altın rengi bir halkayla gösterilmiş.",
           caption: "KUM'dan TAŞ'a üç adımda: önce M'yi, sonra K'yi, sonra U'yu değiştir.",
         },
         {
@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["KIŞ", "KIZ", "KAZ", "YAZ"],
                 focus: ["1,2", "2,1", "3,0"],
                 found: [["0,0", "0,2"], ["3,0", "3,2"]],
@@ -180,7 +180,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["OLAN", "ALAN", "ALIN", "ALIR", "AĞIR"],
                 focus: ["1,0", "2,2", "3,3", "4,1"],
                 found: [["0,0", "0,3"], ["4,0", "4,3"]],
@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["TAKİP", "RAKİP", "RAHİP", "SAHİP", "SAHİL", "DAHİL"],
                 focus: ["1,0", "2,2", "3,0", "4,4", "5,0"],
                 found: [["0,0", "0,4"], ["5,0", "5,4"]],

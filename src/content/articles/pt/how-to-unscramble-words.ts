@@ -22,8 +22,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "ÇOÃTASE", highlight: [0, 1, 2], slots: "____ÇÃO" },
-          alt: "As letras embaralhadas Ç O Ã T A S E em fichas cor de creme, com Ç, O e Ã destacadas em verde-limão. Embaixo, a fileira da resposta termina em Ç Ã O e tem quatro espaços na frente.",
+          diagram: { kind: "letters", look: "fridge", tiles: "ÇOÃTASE", highlight: [0, 1, 2], slots: "____ÇÃO" },
+          alt: "As letras embaralhadas Ç O Ã T A S E em fichas cor de creme, com Ç, O e Ã destacadas em amarelo. Embaixo, a fileira da resposta termina em Ç Ã O e tem quatro espaços na frente.",
           caption: "Ç, Ã e O formam -ÇÃO. Sobram T, A, S e E: ESTA + ÇÃO = ESTAÇÃO.",
         },
       ],
@@ -58,8 +58,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "ÇOARB", slots: "B____", highlight: [4] },
-          alt: "As letras embaralhadas Ç O A R B, com o B destacado em verde-limão. Embaixo, a fileira da resposta começa com B e tem quatro espaços.",
+          diagram: { kind: "letters", look: "fridge", tiles: "ÇOARB", slots: "B____", highlight: [4] },
+          alt: "As letras embaralhadas Ç O A R B, com o B destacado em amarelo. Embaixo, a fileira da resposta começa com B e tem quatro espaços.",
           caption: "Teste primeiro o B: BR é um começo muito comum. BR + A + Ç + O = BRAÇO.",
         },
       ],
@@ -82,8 +82,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Frutas", tiles: "JAREEC", slots: "CEREJA", solved: true },
-          alt: "O tema Frutas em cima das letras embaralhadas J A R E E C. Embaixo, a resposta CEREJA em fichas verde-limão.",
+          diagram: { kind: "letters", look: "fridge", theme: "Frutas", tiles: "JAREEC", slots: "CEREJA", solved: true },
+          alt: "O tema Frutas em cima das letras embaralhadas J A R E E C. Embaixo, a resposta CEREJA em fichas verdes.",
           caption: "Com o tema Frutas, JAREEC sai rápido: CEREJA. E se as letras formarem outra palavra da lista, o jogo também aceita.",
         },
       ],

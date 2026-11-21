@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "Come si gioca a indovinare 4 parole insieme: un tentativo su quattro griglie, 9 tentativi, cosa vogliono dire i colori e la tastiera, e la modalità 8 parole.",
   "published": "2026-11-09",
   "updated": "2026-11-09",
-  "answer": "È il classico gioco «indovina la parola», ma con quattro parole insieme. **In un gioco a 4 parole cerchi quattro parole nascoste di 5 lettere nello stesso momento, con 9 tentativi.** Ogni parola che scrivi va su tutte e quattro le griglie e **ogni griglia la colora secondo la sua soluzione**: arancione per il posto giusto, verde acqua per un altro posto in quella parola, scuro se non c'è in quella parola. Una griglia si ferma quando la risolvi; **risolvile tutte e quattro entro 9 tentativi per vincere** (con 8 parole hai 13 tentativi).",
+  "answer": "È il classico gioco «indovina la parola», ma con quattro parole insieme. **In un gioco a 4 parole cerchi quattro parole nascoste di 5 lettere nello stesso momento, con 9 tentativi.** Ogni parola che scrivi va su tutte e quattro le griglie e **ogni griglia la colora secondo la sua soluzione**: verde per il posto giusto, gialla per un altro posto in quella parola, scuro se non c'è in quella parola. Una griglia si ferma quando la risolvi; **risolvile tutte e quattro entro 9 tentativi per vincere** (con 8 parole hai 13 tentativi).",
   "sections": [
     {
       "heading": "L'idea",
@@ -40,7 +40,7 @@ const article: TranslatedArticle = {
               "SPORT"
             ]
           },
-          "alt": "Griglia 1: SPORT contro TRENO. O, R e T sono verde acqua, S e P sono scure.",
+          "alt": "Griglia 1: SPORT contro TRENO. O, R e T sono gialle, S e P sono scure.",
           "caption": "In TRENO, O, R e T ci sono, ma in altri posti."
         },
         {
@@ -52,7 +52,7 @@ const article: TranslatedArticle = {
               "SPORT"
             ]
           },
-          "alt": "Griglia 4: SPORT contro SPESA. S e P sono arancioni, le altre lettere scure.",
+          "alt": "Griglia 4: SPORT contro SPESA. S e P sono verdi, le altre lettere scure.",
           "caption": "In SPESA, S e P sono già al posto giusto."
         },
         {
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Scrivi una parola vera di 5 lettere e premi Invio. Viene controllata nell'elenco delle parole e poi va su ogni griglia ancora aperta.",
-            "**Arancione**: lettera giusta, posto giusto. **Verde acqua con un puntino**: la lettera è nella parola di quella griglia, ma in un altro posto. **Scuro**: non c'è nella parola di quella griglia (o non tante volte quante l'hai scritta).",
+            "**Verde**: lettera giusta, posto giusto. **Giallo con un puntino**: la lettera è nella parola di quella griglia, ma in un altro posto. **Scuro**: non c'è nella parola di quella griglia (o non tante volte quante l'hai scritta).",
             "Quando scrivi la parola di una griglia, quella griglia è risolta e si ferma; le altre vanno avanti.",
             "Hai **9 tentativi** per quattro griglie. Risolvile tutte e quattro per vincere.",
             "Nella modalità **8 parole** hai 13 tentativi per otto griglie."
@@ -81,7 +81,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Ogni tasto della tastiera ha **una piccola macchia per ogni griglia**: in alto a sinistra la griglia 1, in alto a destra la griglia 2, in basso a sinistra la griglia 3 e in basso a destra la griglia 4 (otto macchie nella modalità 8 parole). La macchia mostra cosa ha fatto quella lettera su quella griglia, così con un'occhiata alla E capisci se è arancione su una griglia, verde acqua su un'altra e scura sulle restanti. Le macchie si svuotano quando una griglia è risolta."
+          "text": "Ogni tasto della tastiera ha **una piccola macchia per ogni griglia**: in alto a sinistra la griglia 1, in alto a destra la griglia 2, in basso a sinistra la griglia 3 e in basso a destra la griglia 4 (otto macchie nella modalità 8 parole). La macchia mostra cosa ha fatto quella lettera su quella griglia, così con un'occhiata alla E capisci se è verde su una griglia, gialla su un'altra e scura sulle restanti. Le macchie si svuotano quando una griglia è risolta."
         }
       ]
     },
@@ -105,12 +105,12 @@ const article: TranslatedArticle = {
       "Sì, su tutte le griglie ancora aperte. Quando risolvi una griglia, non riceve più tentativi."
     ],
     [
-      "Cosa vogliono dire arancione e verde acqua?",
-      "Arancione vuol dire lettera giusta al posto giusto per la parola di quella griglia; verde acqua (con un puntino) vuol dire che la lettera è in quella parola, ma in un altro posto."
+      "Cosa vogliono dire verde e giallo?",
+      "Verde vuol dire lettera giusta al posto giusto per la parola di quella griglia; giallo (con un puntino) vuol dire che la lettera è in quella parola, ma in un altro posto."
     ],
     [
       "Le quattro parole possono avere lettere in comune?",
-      "Sì. Le parole sono scelte in modo indipendente, quindi la stessa lettera può essere arancione su una griglia e scura su un'altra."
+      "Sì. Le parole sono scelte in modo indipendente, quindi la stessa lettera può essere verde su una griglia e scura su un'altra."
     ],
     [
       "C'è un enigma nuovo ogni giorno?",

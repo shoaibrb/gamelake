@@ -28,6 +28,10 @@
   --ink-muted: var(--cream-muted);
   --line: color-mix(in srgb, var(--brass) 24%, transparent);
   --focus-ring: 0 0 0 3px var(--wal-b), 0 0 0 6px var(--brass);
+  /* the online / Challenge / invite cards and round summaries (minesweeper.module.css .card): the game's own card, never the
+     site's navy (Shoaib, 21 Nov 2026) */
+  --card-bg: linear-gradient(180deg, var(--card-a), var(--card-b));
+  --card-scrim: rgba(0, 0, 0, 0.45);
 
   /* the Cozy kit's end card */
   --cz-ink: var(--cream);
@@ -568,4 +572,15 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .turnIcon { animation: none; }
+}
+
+/* the online card in the room's colours: a brass edge, the title in the game's font */
+.look [data-ol="card"] {
+  box-shadow:
+    0 0 0 2px var(--brass-line),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.look [data-ol="title"] {
+  font-family: var(--serif);
+  font-weight: 400;
 }

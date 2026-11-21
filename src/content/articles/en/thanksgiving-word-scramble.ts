@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Thanksgiving", tiles: "INSFTGFU", slots: "ST__F___" },
+          diagram: { kind: "letters", look: "fridge", theme: "Thanksgiving", tiles: "INSFTGFU", slots: "ST__F___" },
           alt: "The scrambled letters I N S F T G F U on cream tiles, with the answer row underneath partly filled in: S T blank blank F blank blank blank.",
           caption: "Halfway there: once the first letters are in place, the rest of the word is much easier to see.",
         },

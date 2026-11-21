@@ -18,6 +18,7 @@ const UPRIGHT = new Set([
   "crossword", "2048", "blockpuzzle", "nonograms", "wordchain", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
   "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
   "chinesecheckers", "yutnori", "janggi", "shogi", "connect4", "reversi", "brickbreaker", "pinball", "whackamole", "yatzy", "morris", "dotsandboxes",
+  "farkle", "shutthebox", "bingo",
 ]);
 
 /**

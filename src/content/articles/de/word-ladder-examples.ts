@@ -23,12 +23,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["RAT", "HAT", "HUT", "MUT"],
             focus: ["1,0", "2,1", "3,0"],
             found: [["0,0", "0,2"], ["3,0", "3,2"]],
           },
-          alt: "Eine Leiter mit 3 Buchstaben von oben nach unten: RAT, HAT, HUT, MUT. RAT und MUT sind hervorgehoben, und der geänderte Buchstabe jeder Zeile ist hellgrün eingekreist.",
+          alt: "Eine Leiter mit 3 Buchstaben von oben nach unten: RAT, HAT, HUT, MUT. RAT und MUT sind hervorgehoben, und der geänderte Buchstabe jeder Zeile ist golden eingekreist.",
           caption: "Von RAT zu MUT in drei Schritten: erst das R zu H, dann das A zu U, dann das H zu M.",
         },
         {
@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["ALT", "ART", "ORT", "OFT"],
                 focus: ["1,1", "2,0", "3,1"],
                 found: [["0,0", "0,2"], ["3,0", "3,2"]],
@@ -180,7 +180,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["NÄHE", "NAHE", "NASE", "HASE", "HOSE"],
                 focus: ["1,1", "2,2", "3,0", "4,1"],
                 found: [["0,0", "0,3"], ["4,0", "4,3"]],
@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["LEISE", "WEISE", "WEITE", "WERTE", "WORTE", "TORTE"],
                 focus: ["1,0", "2,3", "3,2", "4,1", "5,0"],
                 found: [["0,0", "0,4"], ["5,0", "5,4"]],

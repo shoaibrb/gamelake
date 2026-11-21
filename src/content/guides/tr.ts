@@ -1036,15 +1036,15 @@ const tr: GuideSet = {
       howTo: [
         "On altı kelimeye bak ve ortak bir yanı olan dördünü bul: bir şeyin türleri, bir boşluğu dolduran kelimeler ya da saklı bir desen.",
         "Dört kelimeye dokun, sonra Kontrol et'e bas. Doğruysa grup adıyla renkli bir şerit olurlar.",
-        "Her yanlış tahmin dört nilüferinden birine mal olur. Dördünden üçü doğruysa Hops bir tane kaldığını söyler.",
-        "Grupların dört seviyesi var: açık yeşil (en kolay), turkuaz, turuncu ve mor (kelime oyunu). Kolay ilk ikisini kullanır; Orta her birinden birini; Zor en çetrefillileri.",
+        "Her yanlış tahmin dört kırmızı raptiyenden birine mal olur. Dördünden üçü doğruysa Hops bir tane kaldığını söyler.",
+        "Grupların dört seviyesi var: sarı (en kolay), yeşil, mavi ve pembe (kelime oyunu). Kolay ilk ikisini kullanır; Orta her birinden birini; Zor en çetrefillileri.",
         "Karıştır kelimelerin yerini değiştirir, çoğu zaman gözden kaçan bir bağı gösterir. Öğret ile Hops kalan en kolay grubu ve onun bir kelimesini söyler.",
       ],
       tips: [
         "Önce yalnızca tek bir gruba girebilecek bir kelime bul, grubu onun etrafında kur.",
         "Tuzaklara dikkat: beş kelime aynı gruba uyuyor gibiyse, biri başka bir gruptandır.",
         "Kelimeleri önüne ya da arkasına bir boşlukla söyle, örneğin ___ BALIĞI ya da BAŞ___.",
-        "Uzun kelimelerin içine bak: hayvan, sayı ya da başka kelimeler saklıyor olabilirler. Mor grup genellikle kelime oyunudur.",
+        "Uzun kelimelerin içine bak: hayvan, sayı ya da başka kelimeler saklıyor olabilirler. Pembe grup genellikle kelime oyunudur.",
       ],
       faq: [
         ["Kelime Grupları nasıl oynanır?", "Ortak bir yanı olan dörder kelimelik dört grup bulman gerekir. Dört kelime seçip kontrol edersin; tur bitmeden dört kez hata yapabilirsin."],
@@ -2458,7 +2458,7 @@ const tr: GuideSet = {
       "intro": "Dörtlü Kelime Tahmin'i ücretsiz online oyna: aynı anda dört gizli 5 harfli kelime, tek klavye ve 9 deneme. Yazdığın her kelime dört tahtanın hepsine düşer ve her tahta onu kendi cevabına göre boyar; yani tek bir iyi tahmin birkaç kelimeyi birden aydınlatabilir. 13 denemelik büyük meydan okuma için 8 kelimeye geç, her gün Günlük için geri gel (herkes için aynı dört kelime) ve takıldığında Öğret'e bas: Hops çözüme en yakın tahtayı seçer ve uyan bir kelime gösterir.",
       "howTo": [
         "Gerçek bir 5 harfli kelime yaz ve Enter'a bas. Kelime aynı anda dört tahtanın hepsine gider.",
-        "Her tahta tahmini kendi gizli kelimesine göre boyar: turuncu = doğru harf doğru yerde, turkuaz (noktalı) = o kelimede var ama başka yerde, koyu = o kelimede yok.",
+        "Her tahta tahmini kendi gizli kelimesine göre boyar: yeşil = doğru harf doğru yerde, sarı (noktalı) = o kelimede var ama başka yerde, koyu = o kelimede yok.",
         "Bir tahtanın kelimesini yazdığında o tahta çözülür ve orada durur; diğer tahtalar devam eder.",
         "Kazanmak için dördünü de 9 denemede çöz. 8 kelime modunda sekiz tahta için 13 hakkın var.",
         "Klavyedeki her tuşta tahta başına bir küçük yama var; böylece her harfin her tahtada ne yaptığını bir bakışta görürsün."
@@ -2467,7 +2467,7 @@ const tr: GuideSet = {
         "Farklı sık harfler kullanan iki ya da üç kelimeyle aç, örneğin BALIK, YORUM ve TENİS: üçü birlikte her tahtada on beş harfi dener.",
         "Açılışlardan sonra en az olası kelimesi kalan tahtayı bitir, orada öğrendiklerini diğerlerinde kullan.",
         "Son haklarını henüz çözemeyeceğin tahtalara harcama: her tahmini cevap olabileceği bir tahtaya yönelt.",
-        "Klavye yamalarını izle: üç tahtada koyu, birinde turuncu olan bir harf sana tam olarak nereye gittiğini söyler.",
+        "Klavye yamalarını izle: üç tahtada koyu, birinde yeşil olan bir harf sana tam olarak nereye gittiğini söyler.",
         "Yeni mi öğreniyorsun? Öğret'e bas: Hops hangi tahtaya odaklanman gerektiğini ve bütün ipuçlarına uyan bir kelimeyi söyler. Yardımlı oyunlar da galibiyet sayılır."
       ],
       "faq": [
@@ -2485,7 +2485,7 @@ const tr: GuideSet = {
         ],
         [
           "Klavye neyi gösterir?",
-          "Her tuşta tahta başına küçük bir yama var: o harfin o tahtada ne yaptığına göre turuncu, turkuaz ya da koyu; bir tahta çözülünce yaması boş kalır."
+          "Her tuşta tahta başına küçük bir yama var: o harfin o tahtada ne yaptığına göre yeşil, sarı ya da koyu; bir tahta çözülünce yaması boş kalır."
         ],
         [
           "Quordle ve Octordle gibi mi?",

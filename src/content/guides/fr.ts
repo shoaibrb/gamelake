@@ -1036,15 +1036,15 @@ const fr: GuideSet = {
       howTo: [
         "Regardez les seize mots et repérez-en quatre qui ont quelque chose en commun : une sorte de chose, un mot qui complète une expression ou un motif caché.",
         "Touchez les quatre mots, puis Valider. Si c'est juste, ils deviennent une barre colorée avec le nom du groupe.",
-        "Chaque erreur vous coûte un de vos quatre nénuphars. Si trois des quatre étaient justes, Hops vous dit qu'il en manque un.",
-        "Les groupes ont quatre niveaux : vert citron (le plus facile), turquoise, orange et violet (jeu de mots). Facile utilise les deux premiers ; Moyen, un de chaque ; Difficile, les plus retors.",
+        "Chaque erreur vous coûte une de vos quatre punaises rouges. Si trois des quatre étaient justes, Hops vous dit qu'il en manque un.",
+        "Les groupes ont quatre niveaux : jaune (le plus facile), vert, bleu et rose (jeu de mots). Facile utilise les deux premiers ; Moyen, un de chaque ; Difficile, les plus retors.",
         "Mélanger change les mots de place et révèle souvent un lien. Avec Apprends-moi, Hops vous donne le groupe le plus facile qui reste et un de ses mots.",
       ],
       tips: [
         "Trouvez d'abord un mot qui ne peut aller que dans un seul groupe, puis construisez le groupe autour.",
         "Méfiez-vous des pièges : si cinq mots semblent aller dans un groupe, l'un d'eux appartient à un autre.",
         "Dites les mots avec un trou devant ou derrière, comme POISSON-___ ou ___ DE MER.",
-        "Regardez à l'intérieur des mots longs : ils cachent parfois un animal, un nombre ou un autre mot. Le groupe violet est souvent un jeu de mots.",
+        "Regardez à l'intérieur des mots longs : ils cachent parfois un animal, un nombre ou un autre mot. Le groupe rose est souvent un jeu de mots.",
       ],
       faq: [
         ["Comment jouer à Groupes de mots ?", "Il faut trouver quatre groupes de quatre mots qui ont un point commun. Choisissez quatre mots et validez ; vous avez droit à quatre erreurs avant la fin de la manche."],
@@ -2459,7 +2459,7 @@ const fr: GuideSet = {
       "intro": "Jouez gratuitement en ligne à Mot mystère x4 : quatre mots cachés de 5 lettres à la fois, un seul clavier et 9 essais. Chaque mot que vous tapez s'inscrit sur les quatre grilles, et chaque grille le colore pour sa propre réponse : une bonne proposition peut donc éclairer plusieurs mots d'un coup. Passez à 8 mots pour le grand défi en 13 essais, revenez chaque jour pour le Quotidien (les mêmes quatre mots pour tout le monde) et touchez Apprends-moi si vous bloquez : Hops choisit la grille la plus proche d'être résolue et vous montre un mot qui convient.",
       "howTo": [
         "Tapez un vrai mot de 5 lettres et appuyez sur Valider. Il s'inscrit sur les quatre grilles en même temps.",
-        "Chaque grille colore la proposition pour son propre mot caché : orange = bonne lettre à la bonne place, turquoise (avec un point) = dans ce mot mais ailleurs, foncé = absent de ce mot.",
+        "Chaque grille colore la proposition pour son propre mot caché : vert = bonne lettre à la bonne place, jaune (avec un point) = dans ce mot mais ailleurs, foncé = absent de ce mot.",
         "Une grille est résolue quand vous tapez son mot : elle s'arrête là et les autres continuent.",
         "Résolvez les quatre en 9 essais maximum pour gagner. En mode 8 mots, vous avez 13 essais pour huit grilles.",
         "Le clavier affiche une petite pastille par grille : vous voyez d'un coup d'œil ce que chaque lettre a donné sur chaque grille."
@@ -2468,7 +2468,7 @@ const fr: GuideSet = {
         "Ouvrez avec deux ou trois mots qui utilisent des lettres fréquentes différentes, comme TEMPS, CARGO et LUNDI : ensemble, ils testent quinze lettres sur chaque grille.",
         "Après ces mots d'ouverture, terminez la grille où il reste le moins de mots possibles, puis servez-vous de ce que vous y avez appris pour les autres.",
         "Ne gaspillez pas vos derniers essais sur des grilles que vous ne pouvez pas encore résoudre : chaque proposition doit pouvoir être la réponse d'une grille.",
-        "Surveillez les pastilles du clavier : une lettre foncée sur trois grilles et orange sur une vous dit exactement où elle va.",
+        "Surveillez les pastilles du clavier : une lettre foncée sur trois grilles et verte sur une vous dit exactement où elle va.",
         "Vous apprenez ? Touchez Apprends-moi : Hops vous indique sur quelle grille travailler et un mot qui respecte tous les indices. Les parties guidées comptent quand même comme des victoires."
       ],
       "faq": [
@@ -2486,7 +2486,7 @@ const fr: GuideSet = {
         ],
         [
           "Que montre le clavier ?",
-          "Chaque touche porte une petite pastille par grille : orange, turquoise ou foncée selon ce que la lettre a donné sur cette grille, et vide une fois la grille résolue."
+          "Chaque touche porte une petite pastille par grille : verte, jaune ou foncée selon ce que la lettre a donné sur cette grille, et vide une fois la grille résolue."
         ],
         [
           "Est-ce comme Quordle et Octordle ?",

@@ -22,8 +22,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "KILRAZEM", highlight: [0, 1, 2], slots: "_____LIK" },
-          alt: "Krem rengi kartlarda karışık harfler K I L R A Z E M; K, I ve L yeşille vurgulu. Altında cevap satırı L I K ile bitiyor ve önünde beş boşluk var.",
+          diagram: { kind: "letters", look: "fridge", tiles: "KILRAZEM", highlight: [0, 1, 2], slots: "_____LIK" },
+          alt: "Krem rengi kartlarda karışık harfler K I L R A Z E M; K, I ve L sarıyla vurgulu. Altında cevap satırı L I K ile bitiyor ve önünde beş boşluk var.",
           caption: "L, I ve K -LIK ekini yapar. Geriye M, E, Z, A ve R kalır: MEZAR + LIK = MEZARLIK.",
         },
       ],
@@ -58,7 +58,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "KILAB", slots: "B____", highlight: [4] },
+          diagram: { kind: "letters", look: "fridge", tiles: "KILAB", slots: "B____", highlight: [4] },
           alt: "Karışık harfler K I L A B; B yeşille vurgulu. Altında cevap satırı B ile başlıyor ve dört boşluk var.",
           caption: "Önce B'yi dene; arkasından bir ünlü gelmeli: BA… BAL… BALIK.",
         },
@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Meyveler", tiles: "ZARİK", slots: "KİRAZ", solved: true },
+          diagram: { kind: "letters", look: "fridge", theme: "Meyveler", tiles: "ZARİK", slots: "KİRAZ", solved: true },
           alt: "Karışık harfler Z A R İ K'nin üstünde Meyveler teması. Altında yeşil kartlarda çözüm KİRAZ.",
           caption: "Meyveler temasıyla ZARİK hızla çözülür: KİRAZ. Harfler listedeki başka bir kelimeyi oluşturursa oyun onu da kabul eder.",
         },

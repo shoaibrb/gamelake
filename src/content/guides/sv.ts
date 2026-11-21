@@ -1035,15 +1035,15 @@ const sv: GuideSet = {
       howTo: [
         "Titta på de sexton orden och hitta fyra som har något gemensamt: en sorts sak, ett ord som passar i en lucka eller ett dolt mönster.",
         "Tryck på de fyra orden och sedan på Skicka. En rätt gissning förvandlas till ett färgat fält med gruppens namn.",
-        "En felaktig gissning kostar ett av dina fyra näckrosblad. Om tre av dina fyra ord var rätt berättar Hops att du bara är ett ord ifrån.",
-        "Grupperna finns i fyra nivåer, färgade limegrön (lättast), turkos, orange och lila (ordlekar). Lätta bräden använder de två första, Medel har en av varje och Svår lutar sig mot de klurigaste.",
+        "En felaktig gissning kostar ett av dina fyra röda häftstift. Om tre av dina fyra ord var rätt berättar Hops att du bara är ett ord ifrån.",
+        "Grupperna finns i fyra nivåer, färgade gul (lättast), grön, blå och rosa (ordlekar). Lätta bräden använder de två första, Medel har en av varje och Svår lutar sig mot de klurigaste.",
         "Blanda flyttar runt orden, vilket ofta visar en koppling du missat. Med Lär mig nämner Hops den lättaste gruppen som är kvar och ger dig ett av orden i den.",
       ],
       tips: [
         "Hitta först ett ord som bara kan höra till en grupp och bygg gruppen runt det.",
         "Se upp för villospår: om fem ord verkar passa i en grupp hör ett av dem hemma någon annanstans.",
         "Säg orden med en lucka framför eller bakom, som ___FISK eller ELD___. Grupper med luckor är svåra att se i början.",
-        "Titta inuti långa ord efter dolda djur, siffror eller andra ord. Den lila gruppen är oftast en ordlek.",
+        "Titta inuti långa ord efter dolda djur, siffror eller andra ord. Den rosa gruppen är oftast en ordlek.",
       ],
       faq: [
         ["Hur spelar man ett spel med ordkopplingar?", "Hitta fyra grupper med fyra ord som har något gemensamt. Välj fyra ord och skicka in. Du kan göra fyra misstag innan omgången tar slut."],
@@ -2459,7 +2459,7 @@ const sv: GuideSet = {
       "intro": "Spela Gissa fyra ord gratis i webbläsaren: fyra dolda ord på fem bokstäver samtidigt, ett tangentbord och 9 försök. Varje ord du skriver hamnar på alla fyra brädena, och varje bräde färgar det utifrån sitt eget svar, så en bra gissning kan avslöja flera ord på en gång. Byt till 8 ord för den stora utmaningen med 13 försök, kom tillbaka till dagens pussel (samma fyra ord för alla, varje dag) och tryck på Lär mig när du kört fast: Hops väljer brädet som är närmast att lösas och visar ett ord som passar.",
       "howTo": [
         "Skriv ett riktigt ord på fem bokstäver och tryck på Enter. Det hamnar på alla fyra brädena samtidigt.",
-        "Varje bräde färgar gissningen utifrån sitt eget dolda ord: orange = rätt bokstav på rätt plats, blågrön (med en prick) = finns i ordet men på en annan plats, mörk = finns inte i ordet.",
+        "Varje bräde färgar gissningen utifrån sitt eget dolda ord: grön = rätt bokstav på rätt plats, gul (med en prick) = finns i ordet men på en annan plats, mörk = finns inte i ordet.",
         "Ett bräde är löst när du skriver dess ord. Då stannar det, och de andra brädena fortsätter.",
         "Lös alla fyra inom 9 försök för att vinna. I läget med 8 ord har du 13 försök för åtta bräden.",
         "Tangentbordet visar en liten ruta per bräde, så du ser direkt vad varje bokstav gjorde på varje bräde."
@@ -2468,7 +2468,7 @@ const sv: GuideSet = {
         "Börja med två eller tre ord med olika vanliga bokstäver, till exempel SPELA och TRYCK: tillsammans testar de tio bokstäver på varje bräde.",
         "Efter de första orden: avsluta brädet med så få möjliga ord kvar, och använd sedan det du lärt dig där på de andra.",
         "Slösa inte dina sista försök på bräden du inte kan lösa än: sikta varje gissning mot ett bräde där den kan vara svaret.",
-        "Håll koll på rutorna på tangentbordet: en bokstav som är mörk på tre bräden och orange på ett visar exakt var den hör hemma.",
+        "Håll koll på rutorna på tangentbordet: en bokstav som är mörk på tre bräden och grön på ett visar exakt var den hör hemma.",
         "Håller du på att lära dig? Tryck på Lär mig: Hops säger vilket bräde du ska jobba med och ett ord som passar alla ledtrådar. Spel med handledning räknas ändå som vinster."
       ],
       "faq": [
@@ -2486,7 +2486,7 @@ const sv: GuideSet = {
         ],
         [
           "Vad visar tangentbordet?",
-          "Varje tangent har en liten ruta per bräde: orange, blågrön eller mörk beroende på vad bokstaven gjorde på det brädet, och en tom ruta när brädet är löst."
+          "Varje tangent har en liten ruta per bräde: grön, gul eller mörk beroende på vad bokstaven gjorde på det brädet, och en tom ruta när brädet är löst."
         ],
         [
           "Är det som Quordle och Octordle?",

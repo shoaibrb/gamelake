@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "COPA", slots: "TAZA", highlight: [0, 1, 2] },
-          alt: "La palabra inicial COPA en fichas color crema con la C, la O y la P iluminadas en lima, y debajo la palabra meta TAZA en fichas turquesa. Solo la A final es igual en las dos.",
-          caption: "COPA y TAZA se diferencian en tres letras (en lima), así que la escalera necesita al menos tres pasos. La A final no se mueve.",
+          diagram: { kind: "letters", look: "ladder", tiles: "COPA", slots: "TAZA", highlight: [0, 1, 2] },
+          alt: "La palabra inicial COPA en fichas color crema con la C, la O y la P iluminadas en dorado, y debajo la palabra meta TAZA en fichas verdes. Solo la A final es igual en las dos.",
+          caption: "COPA y TAZA se diferencian en tres letras (en dorado), así que la escalera necesita al menos tres pasos. La A final no se mueve.",
         },
         {
           type: "p",
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["COPA", "CAPA", "CAZA", "TAZA"],
             focus: ["1,1", "2,2", "3,0"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
@@ -102,7 +102,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["LUNA", "LANA", "SANA", "SALA", "SOLA"],
             focus: ["1,1", "2,0", "3,2", "4,1"],
             found: [["0,0", "0,3"], ["4,0", "4,3"]],

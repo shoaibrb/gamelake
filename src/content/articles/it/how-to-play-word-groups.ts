@@ -30,8 +30,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "groups", words: BOARD, mistakes: 0 },
-          alt: "Una tabella 4 per 4 di tessere color crema con le parole: STELLA, LUMACA, KIWI, TORSO, COCCO, SPADA, CASINO, MANGO, UOVO, CILIEGIA, PALLA, GRANATA, LIMONE, TARTARUGA, CANESTRO, GATTO. Sotto, quattro ninfee verdi indicano quattro errori ancora disponibili.",
-          caption: "Sedici parole, quattro gruppi. Le ninfee qui sotto sono i tuoi quattro errori.",
+          alt: "Una tabella 4 per 4 di tessere color crema con le parole: STELLA, LUMACA, KIWI, TORSO, COCCO, SPADA, CASINO, MANGO, UOVO, CILIEGIA, PALLA, GRANATA, LIMONE, TARTARUGA, CANESTRO, GATTO. Sotto, quattro puntine rosse indicano quattro errori ancora disponibili.",
+          caption: "Sedici parole, quattro gruppi. Le puntine qui sotto sono i tuoi quattro errori.",
         },
       ],
     },
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
             picked: ["KIWI", "MANGO", "CILIEGIA", "LIMONE"],
             mistakes: 0,
           },
-          alt: "La tabella dopo aver trovato un gruppo: una barra arancione con PESCE___ e le parole STELLA, SPADA, PALLA, GATTO. Sotto restano dodici parole, con KIWI, MANGO, CILIEGIA e LIMONE selezionate in verde lime.",
+          alt: "La tabella dopo aver trovato un gruppo: una barra blu con PESCE___ e le parole STELLA, SPADA, PALLA, GATTO. Sotto restano dodici parole, con KIWI, MANGO, CILIEGIA e LIMONE segnate con lo scotch giallo.",
           caption: "PESCE STELLA, PESCE SPADA, PESCE PALLA, PESCE GATTO: trovato. Ora sono selezionati quattro frutti, ma anche COCCO è un frutto…",
         },
       ],
@@ -73,16 +73,16 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Colore", "Livello", "Esempio"],
           rows: [
-            ["Lime", "Categoria semplice", "Frutta: KIWI, MANGO, CILIEGIA, LIMONE"],
-            ["Turchese", "Cose che…", "Cose con il guscio: UOVO, LUMACA, TARTARUGA, COCCO"],
-            ["Arancione", "Completa lo spazio", "PESCE___: STELLA, SPADA, PALLA, GATTO"],
-            ["Viola", "Gioco di parole", "Animali nascosti: GRANATA, TORSO, CANESTRO, CASINO"],
+            ["Giallo", "Categoria semplice", "Frutta: KIWI, MANGO, CILIEGIA, LIMONE"],
+            ["Verde", "Cose che…", "Cose con il guscio: UOVO, LUMACA, TARTARUGA, COCCO"],
+            ["Blu", "Completa lo spazio", "PESCE___: STELLA, SPADA, PALLA, GATTO"],
+            ["Rosa", "Gioco di parole", "Animali nascosti: GRANATA, TORSO, CANESTRO, CASINO"],
           ],
           caption: "Le soluzioni della tabella d'esempio qui sopra.",
         },
         {
           type: "p",
-          text: "Le tabelle Facile usano i primi due livelli, quelle Medio hanno un gruppo per ciascun livello e quelle Difficile puntano sui gruppi arancioni e viola.",
+          text: "Le tabelle Facile usano i primi due livelli, quelle Medio hanno un gruppo per ciascun livello e quelle Difficile puntano sui gruppi blu e rosa.",
         },
       ],
     },
@@ -105,7 +105,7 @@ const article: TranslatedArticle = {
             warn: ["COCCO"],
             mistakes: 0,
           },
-          alt: "Due gruppi risolti: PESCE___ in arancione e Frutta in lime. Restano otto parole: LUMACA, TORSO, COCCO, CASINO, UOVO, GRANATA, TARTARUGA, CANESTRO, con COCCO evidenziato da un contorno arancione.",
+          alt: "Due gruppi risolti: PESCE___ in blu e Frutta in giallo. Restano otto parole: LUMACA, TORSO, COCCO, CASINO, UOVO, GRANATA, TARTARUGA, CANESTRO, con COCCO evidenziato da un contorno rosso.",
           caption: "COCCO era il falso indizio: ha un guscio, quindi sta con UOVO, LUMACA e TARTARUGA. Restano TORSO, CASINO, GRANATA e CANESTRO: dentro nascondono ORSO, ASINO, RANA e CANE.",
         },
         {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Quanti errori puoi fare a Gruppi di parole?",
-      "Quattro. Ogni tentativo sbagliato costa una ninfea e la partita finisce quando sono finite tutte e quattro.",
+      "Quattro. Ogni tentativo sbagliato costa una puntina e la partita finisce quando sono finite tutte e quattro.",
     ],
     [
       "Cosa significa «ti manca una parola»?",
@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Cosa significano i colori?",
-      "Indicano la difficoltà: lime è una categoria semplice, turchese è «cose che…», arancione è un completamento dello spazio e viola è un gioco di parole.",
+      "Indicano la difficoltà: giallo è una categoria semplice, verde è «cose che…», blu è un completamento dello spazio e rosa è un gioco di parole.",
     ],
     [
       "Esiste un puzzle Gruppi di parole giornaliero?",

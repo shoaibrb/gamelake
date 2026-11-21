@@ -1037,14 +1037,14 @@ const pl: GuideSet = {
         "Spójrz na szesnaście słów i znajdź cztery, które coś łączy: rodzaj rzeczy, słowo pasujące do luki albo ukryty wzór.",
         "Stuknij cztery słowa, a potem Zatwierdź. Dobra odpowiedź zamienia je w kolorowy pasek z nazwą grupy.",
         "Zły typ kosztuje jeden z czterech liści lilii. Jeśli trzy z czterech słów były dobre, Hops powie ci, że brakuje jednego.",
-        "Grupy mają cztery poziomy, oznaczone kolorami: limonkowy (najłatwiejszy), morski, pomarańczowy i fioletowy (gra słów). Łatwe plansze używają pierwszych dwóch, Średnie po jednym z każdego, a Trudne opierają się na najtrudniejszych.",
+        "Grupy mają cztery poziomy, oznaczone kolorami: żółty (najłatwiejszy), zielony, niebieski i różowy (gra słów). Łatwe plansze używają pierwszych dwóch, Średnie po jednym z każdego, a Trudne opierają się na najtrudniejszych.",
         "Wymieszaj przestawia słowa, co często pokazuje powiązanie, które umknęło. Naucz mnie sprawia, że Hops nazywa najłatwiejszą z pozostałych grup i podaje jedno jej słowo.",
       ],
       tips: [
         "Najpierw znajdź słowo, które pasuje tylko do jednej grupy, i zbuduj ją wokół niego.",
         "Uważaj na fałszywe tropy: jeśli pięć słów pasuje do jednej grupy, jedno z nich należy gdzie indziej.",
         "Dopisuj do słów lukę z przodu lub z tyłu, np. ___DOM albo ŚNIEG___. Grupy z luką trudno wypatrzyć na początku.",
-        "Szukaj wewnątrz długich słów ukrytych zwierząt, liczb albo innych słów. Fioletowa grupa to zwykle gra słów.",
+        "Szukaj wewnątrz długich słów ukrytych zwierząt, liczb albo innych słów. Różowa grupa to zwykle gra słów.",
       ],
       faq: [
         ["Jak grać w grę w łączenie słów?", "Znajdź cztery grupy po cztery słowa, które mają coś wspólnego. Wybierz cztery słowa i zatwierdź. Możesz pomylić się cztery razy, zanim runda się skończy."],
@@ -2403,7 +2403,7 @@ const pl: GuideSet = {
       "intro": "Zagraj w Zgadnij 4 słowa online za darmo: cztery ukryte 5-literowe słowa naraz, jedna klawiatura i 9 prób. Każde wpisane słowo trafia na wszystkie cztery plansze, a każda plansza koloruje je według swojej odpowiedzi, więc jedna dobra próba może rozświetlić kilka słów. Przełącz na 8 słów, jeśli chcesz większego wyzwania z 13 próbami, wracaj po Łamigłówkę dnia (te same cztery słowa dla wszystkich, codziennie), a kiedy utkniesz, kliknij Naucz mnie: Hops wybierze planszę najbliższą rozwiązania i pokaże pasujące słowo.",
       "howTo": [
         "Wpisz dowolne prawdziwe 5-literowe słowo i naciśnij Enter. Trafia ono na wszystkie cztery plansze naraz.",
-        "Każda plansza koloruje próbę według swojego ukrytego słowa: pomarańczowy = dobra litera na dobrym miejscu, turkusowy (z kropką) = litera jest w tym słowie, ale gdzie indziej, ciemny = tej litery nie ma w tym słowie.",
+        "Każda plansza koloruje próbę według swojego ukrytego słowa: zielony = dobra litera na dobrym miejscu, żółty (z kropką) = litera jest w tym słowie, ale gdzie indziej, ciemny = tej litery nie ma w tym słowie.",
         "Plansza jest rozwiązana, gdy wpiszesz jej słowo. Wtedy się zatrzymuje, a pozostałe grają dalej.",
         "Rozwiąż wszystkie cztery w 9 próbach, żeby wygrać. W trybie 8 słów masz 13 prób na osiem plansz.",
         "Na klawiaturze każdy klawisz ma jedną małą łatkę na planszę, więc od razu widzisz, co dana litera dała na każdej planszy."
@@ -2412,7 +2412,7 @@ const pl: GuideSet = {
         "Zacznij od dwóch lub trzech słów z różnymi, częstymi literami, na przykład DANIE, WZROK i PUSTY: razem sprawdzają piętnaście liter na każdej planszy.",
         "Po słowach na start dokończ planszę, na której pasuje najmniej słów, a to, czego się tam dowiesz, wykorzystaj na pozostałych.",
         "Nie marnuj ostatnich prób na plansze, których jeszcze nie da się rozwiązać: celuj każdą próbą w planszę, na której to słowo może być odpowiedzią.",
-        "Patrz na łatki na klawiaturze: litera ciemna na trzech planszach i pomarańczowa na jednej mówi ci dokładnie, gdzie pasuje.",
+        "Patrz na łatki na klawiaturze: litera ciemna na trzech planszach i zielona na jednej mówi ci dokładnie, gdzie pasuje.",
         "Uczysz się? Kliknij Naucz mnie: Hops powie, nad którą planszą pracować, i poda słowo pasujące do wszystkich wskazówek. Gry z podpowiedziami też liczą się jako wygrane."
       ],
       "faq": [
@@ -2430,7 +2430,7 @@ const pl: GuideSet = {
         ],
         [
           "Co pokazuje klawiatura?",
-          "Każdy klawisz ma małą łatkę na każdą planszę: pomarańczową, turkusową albo ciemną, zależnie od tego, co ta litera dała na tej planszy, i pustą, gdy plansza jest już rozwiązana."
+          "Każdy klawisz ma małą łatkę na każdą planszę: zieloną, żółtą albo ciemną, zależnie od tego, co ta litera dała na tej planszy, i pustą, gdy plansza jest już rozwiązana."
         ],
         [
           "Czy to gra podobna do Quordle i Octordle?",

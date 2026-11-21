@@ -1,5 +1,7 @@
-/* Word Guess Quad: the Word Guess tiles and keyboard, four (or eight) small basins side by side.
-   Each key carries one small patch per board showing that board's colour for the letter. */
+/* Word Guess Quad, "Type Case" (Shoaib approved the "Word games: own frame" canvas, 21 Nov 2026): the Word Guess tiles
+   and keyboard restyled as a printer's workshop. Each board is a wooden type-case drawer, letters are wood-type blocks
+   (sage = right spot, mustard = wrong spot, slate = not in the word), the keys are cream type with one small bar per
+   board along the bottom showing that board's colour for the letter. Word Guess itself (same CSS file) is unchanged. */
 .wrap {
   position: relative;
   z-index: 1;
@@ -31,9 +33,9 @@
 }
 .board[data-teach] {
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.08),
-    0 0 0 3px #c8f53b,
-    0 8px 18px rgba(2, 18, 26, 0.45);
+    inset 0 0 0 2px #3a2414,
+    0 0 0 3px #d9a441,
+    0 8px 18px rgba(20, 10, 4, 0.45);
 }
 .board > [data-after] {
   opacity: 0.35;
@@ -42,11 +44,11 @@
   font-size: calc(var(--tile) * 0.55);
 }
 .missed {
-  color: #ffb3a3;
-  box-shadow: inset 0 0 0 2px rgba(255, 120, 100, 0.7);
+  color: #f0b3a7;
+  box-shadow: inset 0 0 0 2px rgba(220, 110, 90, 0.8);
 }
 .win {
-  box-shadow: 0 0 0 2px #c8f53b;
+  box-shadow: 0 0 0 2px #f2d27a;
 }
 
 /* keyboard: one patch per board */
@@ -54,28 +56,37 @@
   position: relative;
   overflow: hidden;
 }
+/* one small bar per board along the key's bottom edge (two rows of four for eight boards) */
 .quads {
   position: absolute;
-  inset: 0;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  height: 5px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
   pointer-events: none;
 }
 .quads[data-n="8"] {
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  height: 9px;
+  grid-template-rows: 1fr 1fr;
+  row-gap: 1px;
+}
+.quads > i {
+  border-radius: 2px;
 }
 .quads > i[data-mark="correct"] {
-  background: #ff8a3d;
+  background: #5f8f5a;
 }
 .quads > i[data-mark="present"] {
-  background: #1fd1c1;
+  background: #d9a441;
 }
 .quads > i[data-mark="absent"] {
-  background: rgba(10, 25, 33, 0.65);
+  background: rgba(40, 30, 20, 0.35);
 }
 .ch {
   position: relative;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 }
 
 /* phones: a slightly shorter keyboard so the four boards get more room */
@@ -86,4 +97,73 @@
   .board {
     padding: calc(var(--gap) + 2px);
   }
+}
+
+/* ---- Type Case: the drawers, the wood type and the keys ---- */
+.type .board {
+  --correct: #5f8f5a;
+  --present: #d9a441;
+  --absent: #6b6560;
+  --typed-bg: #f2e6cc;
+  --typed-fg: #2a1c10;
+  --typed-ring: inset 0 0 0 2px #c9b68e, 0 2px 0 rgba(20, 10, 4, 0.4);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #8a5a32, #5a3519);
+  box-shadow:
+    inset 0 0 0 2px #3a2414,
+    0 10px 20px rgba(20, 10, 4, 0.45);
+}
+.type .tile {
+  border-radius: 3px;
+  background: #2a1c12;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  color: #f2ece0;
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-weight: 400;
+}
+.type .tile[data-mark] {
+  --shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 2px 0 rgba(20, 10, 4, 0.4);
+  border-radius: 4px;
+}
+.type .tile[data-mark="correct"],
+.type .tile[data-mark="present"],
+.type .tile[data-mark="absent"] {
+  --fg: #fbf6ea;
+}
+.type .tile[data-mark="present"]::after {
+  background: #fbf6ea;
+}
+.type .ghost {
+  color: rgba(42, 28, 16, 0.4);
+  background: rgba(242, 230, 204, 0.45);
+  box-shadow: inset 0 0 0 2px #d9a441;
+}
+.type .key {
+  border-radius: 6px;
+  background: #e9dcc0;
+  color: #221a10;
+  box-shadow: 0 3px 0 #2a1c12;
+  font-family: "Archivo Black", Impact, sans-serif;
+  font-weight: 400;
+}
+.type .key:active {
+  box-shadow: 0 1px 0 #2a1c12;
+}
+.type .key:focus-visible {
+  outline-color: #d9a441;
+}
+.type .enter {
+  background: #d9a441;
+  color: #221a10;
+  font: 700 14px var(--font-sans);
+}
+.type .keyTeach {
+  box-shadow:
+    0 0 0 3px #f2d27a,
+    0 3px 0 #2a1c12;
+}
+.tool {
+  background: #e9dcc0 !important;
+  color: #221a10 !important;
+  box-shadow: 0 3px 0 #2a1c12 !important;
 }

@@ -27,7 +27,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cerca la parola fuori posto: quella che all'inizio non sembra c'entrare con **niente**, o con una cosa soltanto. Di solito fa parte del gruppo arancione o viola. Chiediti che cosa potrebbe mai avere in comune con altre tre parole dello schema: spesso il gruppo salta fuori da solo.",
+          text: "Cerca la parola fuori posto: quella che all'inizio non sembra c'entrare con **niente**, o con una cosa soltanto. Di solito fa parte del gruppo blu o rosa. Chiediti che cosa potrebbe mai avere in comune con altre tre parole dello schema: spesso il gruppo salta fuori da solo.",
         },
         {
           type: "diagram",
@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
             picked: ["CERNIERA"],
             mistakes: 0,
           },
-          alt: "Uno schema 4 per 4: PIANOFORTE, ECO, SEGA, CAPPOTTO, MAPPA, CERNIERA, ASSEGNO, INGRANAGGIO, ARCO, PORTATILE, PALLA, PETTINE, GOCCIA, CANGURO, SERRATURA, FORESTA. CERNIERA è selezionata in verde lime.",
+          alt: "Uno schema 4 per 4: PIANOFORTE, ECO, SEGA, CAPPOTTO, MAPPA, CERNIERA, ASSEGNO, INGRANAGGIO, ARCO, PORTATILE, PALLA, PETTINE, GOCCIA, CANGURO, SERRATURA, FORESTA. CERNIERA è segnata con lo scotch giallo.",
           caption: "CERNIERA non c'entra con quasi niente... se non con le cose che hanno i denti. Cercane altre tre: SEGA, INGRANAGGIO, PETTINE.",
         },
       ],
@@ -64,7 +64,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "I gruppi da completare (arancioni su GameLake) sono quelli che la gente sbaglia di più. Pronuncia ogni parola con una parola comune davanti o dietro: PORTA___, ___FERRO, CAPO___, PARA___, ___LUNA, ___MARE. Se all'improvviso tre o quattro parole formano parole composte, l'hai trovato.",
+          text: "I gruppi da completare (blu su GameLake) sono quelli che la gente sbaglia di più. Pronuncia ogni parola con una parola comune davanti o dietro: PORTA___, ___FERRO, CAPO___, PARA___, ___LUNA, ___MARE. Se all'improvviso tre o quattro parole formano parole composte, l'hai trovato.",
         },
         {
           type: "table",
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Il gruppo viola di solito è un gioco di parole: una parola nascosta, un suono, un trucco di ortografia. Le parole lunghe che non c'entrano con niente sono l'indizio migliore. Leggile piano e cerca parole più piccole nascoste dentro: **GATTO**pardo, **ORSO**la, s**CANE**stro, **PESCE**cane nascondono tutti animali. Altri giochi di parole usano parole che si leggono uguali al contrario (OSSO, ANNA, RADAR) oppure parole che nascondono una nota o un numero.",
+          text: "Il gruppo rosa di solito è un gioco di parole: una parola nascosta, un suono, un trucco di ortografia. Le parole lunghe che non c'entrano con niente sono l'indizio migliore. Leggile piano e cerca parole più piccole nascoste dentro: **GATTO**pardo, **ORSO**la, s**CANE**stro, **PESCE**cane nascondono tutti animali. Altri giochi di parole usano parole che si leggono uguali al contrario (OSSO, ANNA, RADAR) oppure parole che nascondono una nota o un numero.",
         },
       ],
     },
@@ -131,7 +131,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qual è il gruppo più difficile?",
-      "Di solito quello dei giochi di parole (viola su GameLake): parole nascoste, suoni simili e altri trucchi. Poi vengono i gruppi da completare (arancioni).",
+      "Di solito quello dei giochi di parole (rosa su GameLake): parole nascoste, suoni simili e altri trucchi. Poi vengono i gruppi da completare (blu).",
     ],
     [
       "Conviene tirare a indovinare quando non sei sicuro?",

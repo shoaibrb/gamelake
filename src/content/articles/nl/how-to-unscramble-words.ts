@@ -22,8 +22,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "GNIKTENE", highlight: [0, 1, 2], slots: "_____ING" },
-          alt: "De door elkaar gehusselde letters G N I K T E N E op crèmekleurige tegels, met G, N en I in limoengroen. Eronder eindigt de antwoordrij op I N G, met vijf lege vakjes ervoor.",
+          diagram: { kind: "letters", look: "fridge", tiles: "GNIKTENE", highlight: [0, 1, 2], slots: "_____ING" },
+          alt: "De door elkaar gehusselde letters G N I K T E N E op crèmekleurige tegels, met G, N en I in geel. Eronder eindigt de antwoordrij op I N G, met vijf lege vakjes ervoor.",
           caption: "G, N en I vormen -ING. Dan blijven K, T, E, N en E over: TEKEN + ING = TEKENING.",
         },
       ],
@@ -58,8 +58,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "CHTRKA", slots: "K_____", highlight: [4] },
-          alt: "De gehusselde letters C H T R K A, met de K in limoengroen. Eronder begint de antwoordrij met K, gevolgd door vijf lege vakjes.",
+          diagram: { kind: "letters", look: "fridge", tiles: "CHTRKA", slots: "K_____", highlight: [4] },
+          alt: "De gehusselde letters C H T R K A, met de K in geel. Eronder begint de antwoordrij met K, gevolgd door vijf lege vakjes.",
           caption: "Probeer eerst de K: KR is een veelvoorkomend begin en CH een veelvoorkomend paar. KR + A + CH + T = KRACHT.",
         },
       ],
@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Fruit", tiles: "GNOAM", slots: "MANGO", solved: true },
+          diagram: { kind: "letters", look: "fridge", theme: "Fruit", tiles: "GNOAM", slots: "MANGO", solved: true },
           alt: "Het thema Fruit boven de gehusselde letters G N O A M. Eronder het antwoord MANGO op limoengroene tegels.",
           caption: "Met het thema Fruit is GNOAM zo opgelost: MANGO.",
         },

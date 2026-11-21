@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Halloween", tiles: "EEKLONST", slots: "SKE_____" },
+          diagram: { kind: "letters", look: "fridge", theme: "Halloween", tiles: "EEKLONST", slots: "SKE_____" },
           alt: "The scrambled letters E E K L O N S T on cream tiles, with the answer row underneath partly filled in: S K E blank blank blank blank blank.",
           caption: "Halfway there: once the first letters are in place, the rest of the word is much easier to see.",
         },

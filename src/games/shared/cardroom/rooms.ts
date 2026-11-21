@@ -12,7 +12,8 @@ export type RoomId =
   | "klaverjassen" | "toepen" | "plump"
   | "chess" | "checkers" | "backgammon" | "ludo" | "reversi" | "connect4" | "battleship" | "dominoes" | "mancala"
   | "chinesecheckers" | "morris" | "dotsandboxes" | "tictactoe"
-  | "yatzy" | "farkle" | "shutthebox" | "bingo" | "bingoXmas" | "bingoNy";
+  | "yatzy" | "farkle" | "shutthebox" | "bingo" | "bingoXmas" | "bingoNy"
+  | "crossword" | "crosswordXmas" | "crosswordVal" | "wordladder" | "wordquad" | "scramble" | "scrambleXmas" | "groups";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -230,6 +231,47 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
     felt: ["#2a2466", "#0f0c2e"],
     theme: { bar: ["#1c1840", "#120f2e"], line: "#e2b23a", ink: "#fbf6e6", muted: "#c9c4e4", card: ["#1c1840", "#120f2e"], serif: "Fraunces, Georgia, serif", font: "/fonts/letterpress.css" },
     tune: { key: 50, prog: [[0, "6"], [9, "7"], [2, "m7"], [7, "7"]], bpm: 138, meter: 4, comp: "piano", pat: "stride", bass: "walk", groove: "swing", lead: "trumpet", swing: true, scale: MAJOR, seed: 563, busy: 0.55, gain: 1.6 },
+  },
+  // word games (Shoaib approved the "Word games: own frame" canvas, 21 Nov 2026); the Christmas / Valentine pages get festive versions
+  crossword: {
+    felt: ["#b89a74", "#6a5038"],
+    theme: { bar: ["#24211d", "#171512"], line: "#c8402e", ink: "#f4f0e6", muted: "#c9c2b2", card: ["#24211d", "#171512"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
+    tune: { key: 52, prog: [[0, "maj7"], [9, "m7"], [2, "m7"], [7, "9"]], bpm: 84, meter: 4, comp: "piano", pat: "arp", bass: "walk", groove: "brush", lead: "flute", scale: MAJOR, seed: 601, busy: 0.4, gain: 1.51 },
+  },
+  crosswordXmas: {
+    felt: ["#2c6b45", "#123323"],
+    theme: { bar: ["#8a1f2a", "#5e1119"], line: "#e8c26a", ink: "#fbf3e6", muted: "#e6c9c4", card: ["#7a1a24", "#4e0e15"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
+    tune: { key: 55, prog: [[0, "maj"], [5, "maj"], [9, "min"], [7, "7"]], bpm: 126, meter: 3, comp: "vibes", pat: "waltz", bass: "oompah", groove: "waltz", lead: "flute", scale: MAJOR, seed: 607, busy: 0.5, gain: 1.57 },
+  },
+  crosswordVal: {
+    felt: ["#f3c6d4", "#c4466e"],
+    theme: { bar: ["#8c1238", "#5e0b25"], line: "#f4d27a", ink: "#fff4f6", muted: "#f3c6d4", card: ["#8c1238", "#5e0b25"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
+    tune: { key: 50, prog: [[0, "maj7"], [4, "m7"], [5, "maj7"], [7, "sus"]], bpm: 92, meter: 4, comp: "ep", pat: "block", bass: "habanera", groove: "bossa", lead: "violin", scale: MAJOR, seed: 613, busy: 0.45, gain: 0.96 },
+  },
+  wordladder: {
+    felt: ["#3a2616", "#1e130a"],
+    theme: { bar: ["#233a2e", "#17271f"], line: "#c9a25a", ink: "#f3ecd8", muted: "#c4cbb8", card: ["#233a2e", "#17271f"], serif: "Marcellus, Georgia, serif", font: "/fonts/boardroom.css" },
+    tune: { key: 48, prog: [[0, "add9"], [7, "add9"], [9, "m7"], [5, "maj7"]], bpm: 72, meter: 4, comp: "guitar", pat: "arp", bass: "sub", groove: "none", lead: "flute", pad: true, scale: MAJOR, seed: 617, busy: 0.35, gain: 0.66 },
+  },
+  wordquad: {
+    felt: ["#6e5038", "#2a1c12"],
+    theme: { bar: ["#2b2724", "#1c1917"], line: "#d9a441", ink: "#f2ece0", muted: "#c2b9a8", card: ["#2b2724", "#1c1917"], serif: '"Archivo Black", Impact, sans-serif', font: "/fonts/twotruths.css" },
+    tune: { key: 50, prog: [[0, "6"], [9, "7"], [2, "m7"], [7, "7"]], bpm: 120, meter: 4, comp: "piano", pat: "stride", bass: "walk", groove: "swing", lead: "clarinet", swing: true, scale: MAJOR, seed: 619, busy: 0.5, gain: 1.55 },
+  },
+  scramble: {
+    felt: ["#cdeadf", "#b4dccd"],
+    theme: { bar: ["#c4473d", "#9a332b"], line: "#ffd166", ink: "#fff7ea", muted: "#ffd9d2", card: ["#c4473d", "#9a332b"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
+    tune: { key: 55, prog: [[0, "maj"], [9, "min"], [5, "maj"], [7, "7"]], bpm: 116, meter: 4, comp: "marimba", pat: "offbeat", bass: "pluck", groove: "pop", lead: "whistle", scale: MAJOR, seed: 631, busy: 0.55, gain: 1.8 },
+  },
+  scrambleXmas: {
+    felt: ["#2c6b45", "#123323"],
+    theme: { bar: ["#8a1f2a", "#5e1119"], line: "#e8c26a", ink: "#fbf3e6", muted: "#e6c9c4", card: ["#7a1a24", "#4e0e15"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
+    tune: { key: 53, prog: [[0, "maj"], [7, "7"], [7, "7"], [0, "maj"], [5, "maj"], [0, "maj"], [7, "7"], [0, "maj"]], bpm: 120, meter: 4, comp: "marimba", pat: "offbeat", bass: "oompah", groove: "polka", lead: "whistle", scale: MAJOR, seed: 641, busy: 0.5, gain: 1.8 },
+  },
+  groups: {
+    felt: ["#c4955f", "#9a6a3e"],
+    theme: { bar: ["#3a2a1e", "#271b12"], line: "#e8b04a", ink: "#f6eedf", muted: "#d6c6ad", card: ["#3a2a1e", "#271b12"], serif: '"Patrick Hand", cursive', font: "/fonts/mash.css" },
+    tune: { key: 52, prog: [[0, "add9"], [5, "maj7"], [9, "m7"], [7, "sus"]], bpm: 88, meter: 4, comp: "guitar", pat: "arp", bass: "pluck", groove: "shaker", lead: "whistle", scale: MAJOR, seed: 643, busy: 0.4, gain: 2.2 },
   },
 };
 

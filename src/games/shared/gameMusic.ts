@@ -36,15 +36,10 @@ const s = (p: keyof typeof P, key: number, bpm: number, comp: RomanceSpec["comp"
 /** Game id → its music. A game not listed here (or with music of its own) never gets the lake music from GameShell. */
 const SPECS: Record<string, S> = {
   // word games: a café trio, each in its own key and tempo
-  crossword: s("jazz", 50, 76, "ep", "hum", "brush", { upright: true }),
   wordhive: s("bright", 53, 88, "ep", "flute", "shaker"),
   typing: s("float", 48, 78, "ep", "none", "rim", { pad: true, upright: true }),
   wordguess: s("bossa", 52, 84, "piano", "flute", "bossa"),
-  wordquad: s("drive", 47, 96, "ep", "bell", "rim", { minor: true }),
   wordsearch: s("folk", 55, 90, "nylon", "whistle", "shaker"),
-  scramble: s("bright", 57, 104, "piano", "bell", "rim"),
-  groups: s("dream", 49, 72, "harp", "flute", "none", { pad: true }),
-  wordladder: s("parlour", 51, 80, "piano", "hum", "brush"),
   hopsketch: s("bright", 55, 112, "box", "whistle", "shaker"),
   xmasquiz: s("parlour", 53, 92, "bell", "bell", "shaker"),
   // card tables: a lounge after hours

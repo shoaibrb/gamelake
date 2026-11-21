@@ -1036,15 +1036,15 @@ const pt: GuideSet = {
       howTo: [
         "Olhe as dezesseis palavras e encontre quatro que tenham algo em comum: um tipo de coisa, uma palavra que completa uma expressão ou um padrão escondido.",
         "Toque nas quatro palavras e depois em Conferir. Se acertar, elas viram uma barra colorida com o nome do grupo.",
-        "Cada erro custa uma das suas quatro vitórias-régias. Se três das quatro estavam certas, o Hops avisa que falta uma.",
-        "Os grupos têm quatro níveis, em verde-limão (o mais fácil), turquesa, laranja e violeta (jogo de palavras). Fácil usa os dois primeiros; Médio, um de cada; Difícil, os mais complicados.",
+        "Cada erro custa uma das suas quatro tachinhas vermelhas. Se três das quatro estavam certas, o Hops avisa que falta uma.",
+        "Os grupos têm quatro níveis, em amarelo (o mais fácil), verde, azul e rosa (jogo de palavras). Fácil usa os dois primeiros; Médio, um de cada; Difícil, os mais complicados.",
         "Embaralhar muda as palavras de lugar e muitas vezes revela uma ligação. Com Me ensina, o Hops diz o grupo mais fácil que falta e uma das palavras dele.",
       ],
       tips: [
         "Ache primeiro uma palavra que só possa ir num grupo e monte o grupo a partir dela.",
         "Cuidado com as pegadinhas: se cinco palavras parecem caber num grupo, uma delas é de outro.",
         "Fale as palavras com um espaço antes ou depois, como PEIXE-___ ou ___ DO MAR.",
-        "Olhe dentro das palavras longas: elas podem esconder bichos, números ou outras palavras. O grupo violeta costuma ser jogo de palavras.",
+        "Olhe dentro das palavras longas: elas podem esconder bichos, números ou outras palavras. O grupo rosa costuma ser jogo de palavras.",
       ],
       faq: [
         ["Como se joga Agrupar Palavras?", "Você precisa achar quatro grupos de quatro palavras com algo em comum. Escolha quatro palavras e confira; pode errar quatro vezes antes de a rodada acabar."],
@@ -2458,7 +2458,7 @@ const pt: GuideSet = {
       "intro": "Jogue Quarteto de Palavras grátis online: quatro palavras secretas de 5 letras ao mesmo tempo, um só teclado e 9 tentativas. Cada palavra que você digita vai para os quatro tabuleiros, e cada tabuleiro pinta o palpite conforme a sua própria resposta, então um bom palpite pode acender várias palavras de uma vez. Mude para 8 palavras e encare o grande desafio de 13 tentativas, volte todo dia para o Diário (as mesmas quatro palavras para todo mundo) e toque em Me ensina quando travar: o Hops escolhe o tabuleiro mais perto de ser resolvido e mostra uma palavra que serve.",
       "howTo": [
         "Digite qualquer palavra de 5 letras que exista e aperte Enter. Ela vai para os quatro tabuleiros ao mesmo tempo.",
-        "Cada tabuleiro pinta o palpite conforme a sua palavra secreta: laranja = letra certa no lugar certo, turquesa (com um pontinho) = está nessa palavra, mas em outro lugar, escuro = não está nessa palavra.",
+        "Cada tabuleiro pinta o palpite conforme a sua palavra secreta: verde = letra certa no lugar certo, amarelo (com um pontinho) = está nessa palavra, mas em outro lugar, escuro = não está nessa palavra.",
         "Um tabuleiro fica resolvido quando você digita a palavra dele; ele para ali e os outros continuam.",
         "Resolva os quatro em até 9 tentativas para vencer. No modo de 8 palavras, você tem 13 tentativas para oito tabuleiros.",
         "O teclado mostra um quadradinho por tabuleiro, então você vê num relance o que cada letra fez em cada tabuleiro."
@@ -2467,7 +2467,7 @@ const pt: GuideSet = {
         "Comece com duas ou três palavras de letras comuns e diferentes, como CARNE, VOLTS e PUDIM: juntas, elas testam quinze letras em todos os tabuleiros.",
         "Depois das palavras de abertura, termine primeiro o tabuleiro com menos palavras possíveis e use o que aprendeu ali nos outros.",
         "Não gaste as últimas tentativas em tabuleiros que você ainda não consegue resolver: faça cada palpite valer como resposta possível de algum tabuleiro.",
-        "Fique de olho nos quadradinhos do teclado: uma letra escura em três tabuleiros e laranja em um mostra exatamente onde ela entra.",
+        "Fique de olho nos quadradinhos do teclado: uma letra escura em três tabuleiros e verde em um mostra exatamente onde ela entra.",
         "Aprendendo? Toque em Me ensina: o Hops diz em qual tabuleiro trabalhar e uma palavra que combina com todas as pistas. Partidas com ajuda também contam como vitória."
       ],
       "faq": [
@@ -2485,7 +2485,7 @@ const pt: GuideSet = {
         ],
         [
           "O que o teclado mostra?",
-          "Cada tecla tem um quadradinho por tabuleiro: laranja, turquesa ou escuro conforme o que aquela letra fez naquele tabuleiro, e um quadradinho vazio quando o tabuleiro já foi resolvido."
+          "Cada tecla tem um quadradinho por tabuleiro: verde, amarelo ou escuro conforme o que aquela letra fez naquele tabuleiro, e um quadradinho vazio quando o tabuleiro já foi resolvido."
         ],
         [
           "É parecido com Quordle e Octordle?",

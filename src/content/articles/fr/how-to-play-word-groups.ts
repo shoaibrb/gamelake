@@ -30,8 +30,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "groups", words: BOARD, mistakes: 0 },
-          alt: "Une grille de 4 sur 4 tuiles de mots : ÉPÉE, ESCARGOT, KIWI, RATURE, COCO, CLOWN, LOUPE, MANGUE, ŒUF, CERISE, LUNE, PORCELAINE, CITRON, TORTUE, CHÂTAIGNE, SCIE. En dessous, quatre nénuphars verts : il reste quatre erreurs.",
-          caption: "Seize mots, quatre groupes. Les nénuphars en bas sont vos quatre erreurs.",
+          alt: "Une grille de 4 sur 4 tuiles de mots : ÉPÉE, ESCARGOT, KIWI, RATURE, COCO, CLOWN, LOUPE, MANGUE, ŒUF, CERISE, LUNE, PORCELAINE, CITRON, TORTUE, CHÂTAIGNE, SCIE. En dessous, quatre punaises rouges : il reste quatre erreurs.",
+          caption: "Seize mots, quatre groupes. Les punaises en bas sont vos quatre erreurs.",
         },
       ],
     },
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
             picked: ["KIWI", "MANGUE", "CERISE", "CITRON"],
             mistakes: 0,
           },
-          alt: "La grille après un premier groupe : une barre orange POISSON-___ avec ÉPÉE, CLOWN, LUNE, SCIE. En dessous restent douze mots, dont KIWI, MANGUE, CERISE et CITRON sélectionnés en vert.",
+          alt: "La grille après un premier groupe : une barre bleu POISSON-___ avec ÉPÉE, CLOWN, LUNE, SCIE. En dessous restent douze mots, dont KIWI, MANGUE, CERISE et CITRON sélectionnés en vert.",
           caption: "POISSON-ÉPÉE, POISSON-CLOWN, POISSON-LUNE, POISSON-SCIE : trouvé. Quatre fruits sont maintenant sélectionnés, mais COCO et CHÂTAIGNE sont aussi des fruits…",
         },
       ],
@@ -73,16 +73,16 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Couleur", "Niveau", "Exemple"],
           rows: [
-            ["Vert citron", "Catégorie simple", "Fruits : KIWI, MANGUE, CERISE, CITRON"],
-            ["Turquoise", "Ont ou font quelque chose", "Ont une coquille : ŒUF, ESCARGOT, TORTUE, COCO"],
-            ["Orange", "Complète l'expression", "POISSON-___ : ÉPÉE, CLOWN, LUNE, SCIE"],
-            ["Violet", "Jeu de mots", "Cachent un animal : RATURE, LOUPE, PORCELAINE, CHÂTAIGNE"],
+            ["Jaune", "Catégorie simple", "Fruits : KIWI, MANGUE, CERISE, CITRON"],
+            ["Vert", "Ont ou font quelque chose", "Ont une coquille : ŒUF, ESCARGOT, TORTUE, COCO"],
+            ["Bleu", "Complète l'expression", "POISSON-___ : ÉPÉE, CLOWN, LUNE, SCIE"],
+            ["Rose", "Jeu de mots", "Cachent un animal : RATURE, LOUPE, PORCELAINE, CHÂTAIGNE"],
           ],
           caption: "Les réponses de la grille d'exemple.",
         },
         {
           type: "p",
-          text: "Les grilles faciles utilisent les deux premiers niveaux, les moyennes ont un groupe de chaque, et les difficiles misent sur les groupes orange et violet.",
+          text: "Les grilles faciles utilisent les deux premiers niveaux, les moyennes ont un groupe de chaque, et les difficiles misent sur les groupes bleu et rose.",
         },
       ],
     },
@@ -105,7 +105,7 @@ const article: TranslatedArticle = {
             warn: ["COCO", "CHÂTAIGNE"],
             mistakes: 0,
           },
-          alt: "Deux groupes résolus : POISSON-___ en orange et Fruits en vert. Il reste huit mots : ESCARGOT, RATURE, COCO, LOUPE, ŒUF, PORCELAINE, TORTUE, CHÂTAIGNE, avec COCO et CHÂTAIGNE marqués en orange.",
+          alt: "Deux groupes résolus : POISSON-___ en bleu et Fruits en jaune. Il reste huit mots : ESCARGOT, RATURE, COCO, LOUPE, ŒUF, PORCELAINE, TORTUE, CHÂTAIGNE, avec COCO et CHÂTAIGNE marqués en rouge.",
           caption: "COCO et CHÂTAIGNE étaient les pièges. COCO va avec ŒUF, ESCARGOT et TORTUE ; CHÂTAIGNE avec RATURE, LOUPE et COQUILLE : CHAT, RAT, LOUP, COQ.",
         },
         {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Combien d'erreurs a-t-on droit à Groupes de mots ?",
-      "Quatre. Chaque essai raté coûte un nénuphar, et la manche s'arrête quand il n'y en a plus.",
+      "Quatre. Chaque essai raté coûte une punaise, et la manche s'arrête quand il n'y en a plus.",
     ],
     [
       "Que veut dire « Il en manque un ! » ?",
@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Que signifient les couleurs ?",
-      "Elles indiquent la difficulté : vert citron pour une catégorie simple, turquoise pour « ont ou font quelque chose », orange pour compléter une expression et violet pour un jeu de mots.",
+      "Elles indiquent la difficulté : jaune pour une catégorie simple, vert pour « ont ou font quelque chose », bleu pour compléter une expression et rose pour un jeu de mots.",
     ],
     [
       "Y a-t-il une grille du jour à Groupes de mots ?",

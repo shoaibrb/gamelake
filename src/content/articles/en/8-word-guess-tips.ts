@@ -37,7 +37,7 @@ const article: Article = {
               "GLYPH"
             ]
           },
-          "alt": "Openers on the board WORLD: R teal from RAISE, O orange from COUNT, L teal from GLYPH.",
+          "alt": "Openers on the board WORLD: R yellow from RAISE, O green from COUNT, L yellow from GLYPH.",
           "caption": "On WORLD, the three openers find O in spot 2 and show R and L somewhere else."
         }
       ]
@@ -56,7 +56,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "On the 8-word keyboard each key has eight small patches, one per board, in two rows of four. Scan a key before using it: a letter dark on most boards is only worth typing where it is orange or teal."
+          "text": "On the 8-word keyboard each key has eight small patches, one per board, in two rows of four. Scan a key before using it: a letter dark on most boards is only worth typing where it is green or yellow."
         }
       ]
     },
@@ -90,7 +90,7 @@ const article: Article = {
     ],
     [
       "How do I decide which board to solve next?",
-      "Pick the one with the fewest possible words left, usually the one with the most orange tiles."
+      "Pick the one with the fewest possible words left, usually the one with the most green tiles."
     ],
     [
       "Is 8 words harder than 4?",

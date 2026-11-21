@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Halloween", tiles: "EETOULQSE", slots: "ESQ______" },
+          diagram: { kind: "letters", look: "fridge", theme: "Halloween", tiles: "EETOULQSE", slots: "ESQ______" },
           alt: "Las letras desordenadas E E T O U L Q S E en fichas de color crema y, debajo, la fila de la respuesta empezada: E S Q hueco hueco hueco hueco hueco hueco.",
           caption: "A medio camino: con las primeras letras en su sitio, el resto de la palabra se ve mucho mejor.",
         },

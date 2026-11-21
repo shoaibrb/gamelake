@@ -23,12 +23,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["SOL", "SON", "SIN", "FIN"],
             focus: ["1,2", "2,1", "3,0"],
             found: [["0,0", "0,2"], ["3,0", "3,2"]],
           },
-          alt: "Una escalera de 3 letras leída de arriba abajo: SOL, SON, SIN, FIN. SOL y FIN están resaltadas, y la letra cambiada de cada fila lleva un círculo lima.",
+          alt: "Una escalera de 3 letras leída de arriba abajo: SOL, SON, SIN, FIN. SOL y FIN están resaltadas, y la letra cambiada de cada fila lleva un círculo dorado.",
           caption: "De SOL a FIN en tres pasos: cambia la L, luego la O y luego la S.",
         },
         {
@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["DIA", "MIA", "MIS", "MES"],
                 focus: ["1,0", "2,2", "3,1"],
                 found: [["0,0", "0,2"], ["3,0", "3,2"]],
@@ -180,7 +180,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["CAMA", "CASA", "PASA", "PASO", "PISO"],
                 focus: ["1,2", "2,0", "3,3", "4,1"],
                 found: [["0,0", "0,3"], ["4,0", "4,3"]],
@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["POBRE", "COBRE", "CORRE", "CORRO", "CERRO", "PERRO"],
                 focus: ["1,0", "2,2", "3,4", "4,1", "5,0"],
                 found: [["0,0", "0,4"], ["5,0", "5,4"]],

@@ -1,9 +1,11 @@
 /*
- * Word Scramble: glossy lime pebbles floating on the lake (the letters to choose from) and a row of
- * sunken slots that fill with teal tiles. A solved word turns lime tile by tile.
+ * Word Scramble: the letters to choose from and a row of slots that fill with tiles; a solved word hops tile by tile.
+ * The main page is "Fridge Magnets" (.fridge, Shoaib approved the "Word games: own frame" canvas, 21 Nov 2026): bright
+ * plastic letter magnets on a mint fridge door, the theme on a yellow sticky note. The Christmas page keeps its baubles.
  * --n: letters in the current word (at least 5), so long words shrink to fit a phone.
  */
 .wrap {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -11,7 +13,8 @@
   min-height: 430px;
 }
 .slab {
-  --tile: min(60px, calc((100vw - 56px) / var(--n) - 6px), calc((860px - 120px) / var(--n)));
+  /* sized from the board itself (the frame around it changes with the page, full screen and the room rail) */
+  --tile: min(60px, calc((100cqw - 48px) / var(--n) - 6px), calc((860px - 120px) / var(--n)));
   position: relative;
   z-index: 1;
   display: flex;
@@ -378,4 +381,170 @@
     linear-gradient(160deg, #fffaf0 0%, #f6ead4 60%, #e7d4b0 100%);
   box-shadow: inset 0 -3px 0 rgba(120, 80, 30, 0.3), 0 4px 0 #a8916a, 0 6px 12px rgba(2, 14, 20, 0.35);
   color: #8a1f2c;
+}
+
+/* ---- Fridge Magnets ---- */
+.fridge .slab {
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+/* the theme and the word count on a sticky note held by a red magnet */
+.fridge .head {
+  width: auto;
+  min-width: min(100%, 260px);
+  flex-direction: column;
+  padding: 16px 18px 12px;
+  background: #fff3a6;
+  box-shadow: 0 10px 18px rgba(30, 60, 50, 0.22);
+  transform: rotate(-2deg);
+}
+.fridge .head::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a7a, #c4473d);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3);
+}
+.fridge .theme {
+  color: #5a4a20;
+  font: 400 26px/1.1 "Patrick Hand", cursive;
+  text-align: center;
+}
+.fridge .theme span {
+  display: block;
+  margin: 0 0 2px;
+  padding: 0;
+  background: none;
+  color: #8a7a40;
+  font: 700 10px var(--font-sans);
+}
+.fridge .count {
+  color: #8a7a40;
+}
+.fridge .dot {
+  background: rgba(255, 255, 255, 0.6);
+  color: #2a4a40;
+}
+.fridge .dotCur {
+  box-shadow: 0 0 0 2px #c4473d;
+}
+.fridge .dotDone {
+  background: #3aa35a;
+  color: #fff;
+}
+/* answer slots: dashed outlines on the door; a placed letter is a magnet */
+.fridge .slot {
+  background: transparent;
+  box-shadow: none;
+  outline: 3px dashed rgba(40, 80, 70, 0.35);
+  outline-offset: -3px;
+  border-radius: 12px;
+  font: 800 calc(var(--tile) * 0.95) / 1 "Baloo 2", system-ui, sans-serif;
+}
+.fridge .slotFull {
+  outline: 0;
+  background: none;
+  color: var(--mag, #e0403a);
+  text-shadow:
+    0 2px 0 color-mix(in srgb, var(--mag, #e0403a) 70%, #000),
+    0 6px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: none;
+}
+.fridge .slotLocked {
+  outline: 3px solid rgba(196, 71, 61, 0.5);
+}
+.fridge .slotTeach {
+  outline: 3px solid #c4473d;
+}
+.fridge .shake .slotFull {
+  background: none;
+  color: #c4473d;
+}
+.fridge .solved .slot {
+  background: none;
+  color: #3aa35a;
+  box-shadow: none;
+  text-shadow:
+    0 2px 0 #23703a,
+    0 6px 8px rgba(0, 0, 0, 0.25);
+}
+/* the letters to choose from: plastic magnets, each its own colour, a little tilted */
+.fridge .slot:nth-child(6n + 1),
+.fridge .tile:nth-child(6n + 1) {
+  --mag: #e0403a;
+}
+.fridge .slot:nth-child(6n + 2),
+.fridge .tile:nth-child(6n + 2) {
+  --mag: #2f7fd6;
+}
+.fridge .slot:nth-child(6n + 3),
+.fridge .tile:nth-child(6n + 3) {
+  --mag: #f2b51e;
+}
+.fridge .slot:nth-child(6n + 4),
+.fridge .tile:nth-child(6n + 4) {
+  --mag: #3aa35a;
+}
+.fridge .slot:nth-child(6n + 5),
+.fridge .tile:nth-child(6n + 5) {
+  --mag: #ef7a2a;
+}
+.fridge .slot:nth-child(6n),
+.fridge .tile:nth-child(6n) {
+  --mag: #8a4fc4;
+}
+.fridge .tile {
+  border-radius: 12px;
+  background: none;
+  box-shadow: none;
+  color: var(--mag);
+  font: 800 calc(var(--tile) * 1.05) / 1 "Baloo 2", system-ui, sans-serif;
+  text-shadow:
+    0 2px 0 color-mix(in srgb, var(--mag) 70%, #000),
+    0 7px 9px rgba(0, 0, 0, 0.25);
+  animation: none;
+  transform: rotate(var(--tilt, -4deg));
+}
+.fridge .tile:nth-child(2n) {
+  --tilt: 5deg;
+}
+.fridge .tile:nth-child(3n) {
+  --tilt: -2deg;
+}
+.fridge .tile:active:not(:disabled) {
+  transform: rotate(var(--tilt, -4deg)) translateY(2px) scale(0.96);
+  box-shadow: none;
+}
+.fridge .tileUsed {
+  color: transparent;
+  text-shadow: none;
+  outline: 2px dashed rgba(40, 80, 70, 0.2);
+  outline-offset: -6px;
+}
+.fridge .tileTeach {
+  box-shadow: 0 0 0 3px #c4473d;
+  animation: nudge 0.9s ease-in-out infinite;
+}
+.fridge .found li {
+  background: #fff3a6;
+  box-shadow: 0 4px 8px rgba(30, 60, 50, 0.2);
+  border-radius: 2px;
+  color: #5a4a20;
+  font: 400 19px/1 "Patrick Hand", cursive;
+}
+.fridge .combo {
+  background: #c4473d;
+  color: #fff7ea;
+}
+/* Shuffle, Hint, Skip, New game: frosted white buttons on the door */
+.fridge .tool {
+  background: rgba(255, 255, 255, 0.6) !important;
+  color: #2a4a40 !important;
+  box-shadow: 0 3px 0 rgba(40, 80, 70, 0.25) !important;
 }

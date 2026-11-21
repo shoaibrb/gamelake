@@ -31,12 +31,12 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["COLD", "CORD", "CARD", "WARD", "WARM"],
             focus: ["1,2", "2,1", "3,0", "4,3"],
             found: [["0,0", "0,3"], ["4,0", "4,3"]],
           },
-          alt: "A word ladder read from top to bottom: COLD, CORD, CARD, WARD, WARM. The start word COLD and the target word WARM are highlighted, and in each row the one letter that changed is ringed in lime.",
+          alt: "A word ladder read from top to bottom: COLD, CORD, CARD, WARD, WARM. The start word COLD and the target word WARM are highlighted, and in each row the one letter that changed is ringed in gold.",
           caption: "COLD to WARM in four steps. Each ring marks the only letter that changed from the word above.",
         },
         {
@@ -59,7 +59,7 @@ const article: Article = {
             "Or **type a whole word** and press **Enter**. On a computer you can use your own keyboard.",
             "A step that breaks the rules shakes and is refused, with the reason: the word isn't in the word list, you changed more than one letter, or it's the same word.",
             "**Undo** takes back the last step at any time, as often as you like.",
-            "The letter you just changed lights up lime, and letters that already match the target get a small mark underneath, so you can see what is still left to change.",
+            "The letter you just changed lights up gold, and letters that already match the target get a small mark underneath, so you can see what is still left to change.",
           ],
         },
         {
@@ -165,7 +165,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["HEAD", "HEAL", "TEAL", "TELL", "TALL", "TAIL"],
             focus: ["1,3", "2,0", "3,2", "4,1", "5,2"],
             found: [["0,0", "0,3"], ["5,0", "5,3"]],

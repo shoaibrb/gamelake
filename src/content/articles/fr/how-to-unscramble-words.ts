@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "NOITSAT", highlight: [0, 1, 2, 3], slots: "___TION" },
+          diagram: { kind: "letters", look: "fridge", tiles: "NOITSAT", highlight: [0, 1, 2, 3], slots: "___TION" },
           alt: "Les lettres mélangées N O I T S A T sur des tuiles crème, avec N, O, I et T en vert. Dessous, la ligne de réponse finit par T I O N avec trois cases vides devant.",
           caption: "T, I, O et N forment -TION. Il reste S, T et A : STA + TION = STATION.",
         },
@@ -58,7 +58,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "EBARC", slots: "C____", highlight: [4] },
+          diagram: { kind: "letters", look: "fridge", tiles: "EBARC", slots: "C____", highlight: [4] },
           alt: "Les lettres mélangées E B A R C, avec le C en vert. Dessous, la ligne de réponse commence par C et compte quatre cases vides.",
           caption: "Essayez d'abord le C : CR est un début très courant. CR + A + B + E = CRABE.",
         },
@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Fruits", tiles: "SIRECE", slots: "CERISE", solved: true },
+          diagram: { kind: "letters", look: "fridge", theme: "Fruits", tiles: "SIRECE", slots: "CERISE", solved: true },
           alt: "Le thème Fruits au-dessus des lettres mélangées S I R E C E. Dessous, la solution CERISE sur des tuiles vertes.",
           caption: "Avec le thème Fruits, SIRECE se résout vite : CERISE. Et si les lettres forment un autre mot de la liste, le jeu l'accepte aussi.",
         },

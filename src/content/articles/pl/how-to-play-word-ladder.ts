@@ -32,12 +32,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["KOT", "KOM", "DOM"],
             focus: ["1,2", "2,0"],
             found: [["0,0", "0,2"], ["2,0", "2,2"]],
           },
-          alt: "Drabina słów czytana od góry do dołu: KOT, KOM, DOM. Słowo startowe KOT i słowo docelowe DOM są zaznaczone, a w każdym wierszu jedyna zmieniona litera jest podświetlona na limonkowo.",
+          alt: "Drabina słów czytana od góry do dołu: KOT, KOM, DOM. Słowo startowe KOT i słowo docelowe DOM są zaznaczone, a w każdym wierszu jedyna zmieniona litera jest podświetlona na złoto.",
           caption: "Od KOTA do DOMU w dwóch krokach. Każde podświetlenie wskazuje jedyną literę, która zmieniła się względem słowa wyżej.",
         },
         {
@@ -60,7 +60,7 @@ const article: TranslatedArticle = {
             "Albo **wpisz całe słowo** i naciśnij **Enter**. Na komputerze możesz użyć własnej klawiatury.",
             "Krok łamiący zasady zatrzęsie się i zostanie odrzucony razem z powodem: słowa nie ma na liście, zmieniono więcej niż jedną literę albo to to samo słowo.",
             "**Cofnij** wycofuje ostatni krok w dowolnej chwili, tyle razy, ile chcesz.",
-            "Litera, którą właśnie zmieniłeś, podświetla się na limonkowo, a litery pasujące już do słowa docelowego dostają małą kropkę pod spodem, więc widzisz, co jeszcze zostało do zmiany.",
+            "Litera, którą właśnie zmieniłeś, podświetla się na złoto, a litery pasujące już do słowa docelowego dostają małą kropkę pod spodem, więc widzisz, co jeszcze zostało do zmiany.",
           ],
         },
         {
@@ -166,7 +166,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["LAS", "LAK", "LEK", "LEW"],
             focus: ["1,2", "2,1", "3,2"],
             found: [["0,0", "0,2"], ["3,0", "3,2"]],
