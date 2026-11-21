@@ -1621,11 +1621,11 @@ const de: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Spiel Brick Breaker kostenlos online: Schieb den Chrom-Schläger, lass den leuchtenden Ball abprallen und knack jeden Stein unter einem Neon-Sonnenuntergang. Endlose Level auf Leicht, Mittel und Schwer mit einem Boss in jedem 10. Level, acht Extras, TNT-Kettenreaktionen, Combos bis ×5, jeden Tag ein neues Tageslevel und Online-Punkterennen mit Freunden. Ohne Download, fürs Handy gemacht.",
+        "Spiel Brick Breaker kostenlos online: Schieb den Holztablett, lass den cremefarbenen Ball abprallen und knack jeden Stein in einem gemütlichen Eckcafé. Endlose Level auf Leicht, Mittel und Schwer mit einem Boss in jedem 10. Level, acht Extras, TNT-Kettenreaktionen, Combos bis ×5, jeden Tag ein neues Tageslevel und Online-Punkterennen mit Freunden. Ohne Download, fürs Handy gemacht.",
       howTo: [
         "Zieh irgendwo, um den Schläger nach links und rechts zu schieben. Am Handy kannst du auch den Daumen im Streifen unter dem Spielfeld bewegen, so verdeckt er nie den Ball. Am Computer bewegst du die Maus oder nimmst die Pfeiltasten oder A und D.",
         "Tippe, klick oder drück die Leertaste, um den Ball zu starten. Wo er den Schläger trifft, bestimmt den Winkel: Die Mitte schickt ihn gerade nach oben, die Enden zur Seite.",
-        "Erfüll das Ziel des Levels: Feld leer räumen, Schildkröten befreien, Münzen sammeln, den Boss besiegen oder eine Punktzahl erreichen. Farbsteine brechen mit einem Treffer, Stahl mit zwei, Kristall mit drei. Mauern brechen nie: Ziel um sie herum.",
+        "Erfüll das Ziel des Levels: Feld leer räumen, Kätzchen befreien, Münzen sammeln, den Boss besiegen oder eine Punktzahl erreichen. Farbsteine brechen mit einem Treffer, Stahl mit zwei, Kristall mit drei. Mauern brechen nie: Ziel um sie herum.",
         "Fang die Kapseln, die aus geknackten Steinen fallen: Breiter Schläger, Drei Bälle, Langsamer Ball, Klebeschläger, Laser, Feuerball, Schild und Magnet. Weich den zwei schlechten aus: Schrumpfen und Schneller Ball.",
         "Fällt der Ball unten raus, verlierst du ein Leben: 5 pro Level auf Leicht, 3 auf Mittel und Schwer. Schaffst du ein Level, gibt es 1 bis 3 Sterne und das nächste geht auf. P oder Esc pausiert.",
       ],

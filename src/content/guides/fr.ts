@@ -1621,11 +1621,11 @@ const fr: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Jouez au casse-briques gratuitement en ligne : déplacez la raquette chromée, renvoyez la balle lumineuse et cassez toutes les briques sous un coucher de soleil néon. Des niveaux sans fin en Facile, Moyen et Difficile avec un boss tous les 10 niveaux, huit bonus, des réactions en chaîne de TNT, des combos jusqu'à ×5, un nouveau niveau du jour chaque jour et des courses aux points en ligne avec vos amis. Sans téléchargement, pensé pour le mobile.",
+        "Jouez au casse-briques gratuitement en ligne : déplacez la plateau en bois, renvoyez la balle crème et cassez toutes les briques dans un petit café douillet. Des niveaux sans fin en Facile, Moyen et Difficile avec un boss tous les 10 niveaux, huit bonus, des réactions en chaîne de TNT, des combos jusqu'à ×5, un nouveau niveau du jour chaque jour et des courses aux points en ligne avec vos amis. Sans téléchargement, pensé pour le mobile.",
       howTo: [
         "Glissez n'importe où pour déplacer la raquette à gauche et à droite. Sur téléphone, vous pouvez aussi glisser le pouce dans la bande sous le plateau : il ne cache jamais la balle. Sur ordinateur, bougez la souris ou utilisez les flèches ou A et D.",
         "Touchez l'écran, cliquez ou appuyez sur Espace pour lancer la balle. L'endroit où elle touche la raquette décide de son angle : le milieu l'envoie tout droit, les bouts l'envoient sur le côté.",
-        "Atteignez l'objectif du niveau : vider le plateau, libérer les tortues, ramasser les pièces, battre le boss ou atteindre un score. Les briques de couleur cèdent en un coup, l'acier en deux et le cristal en trois. Les murs ne cassent jamais : visez autour.",
+        "Atteignez l'objectif du niveau : vider le plateau, libérer les chatons, ramasser les pièces, battre le boss ou atteindre un score. Les briques de couleur cèdent en un coup, l'acier en deux et le cristal en trois. Les murs ne cassent jamais : visez autour.",
         "Attrapez les capsules qui tombent des briques cassées : Raquette large, Trois balles, Balle lente, Raquette collante, Laser, Boule de feu, Bouclier et Aimant. Évitez les deux mauvaises : Rétrécir et Balle rapide.",
         "Si la balle tombe en bas, vous perdez une vie : 5 par niveau en Facile, 3 en Moyen et Difficile. Finissez un niveau pour gagner de 1 à 3 étoiles et ouvrir le suivant. P ou Échap met le jeu en pause.",
       ],

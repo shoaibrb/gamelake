@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two cages and a moving brick. */
+/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two baskets and a moving brick. */
 const level = [
   "............",
   "SSIaaaaaaISS",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Auf GameLake hat das Spiel einen Retro-Look wie eine **Spielhalle im Sonnenuntergang**: eine Neon-Sonne, ein leuchtender Gitterboden, ein **leuchtender Ball**, ein **Chrom-Schläger** und **glänzende Chrom-Steine**. Jedes Level hat ein Ziel: **Feld leer räumen**, **Schildkröten befreien**, **Münzen sammeln**, **den Boss besiegen** oder **eine Punktzahl erreichen**. Schaffst du es, gibt es 1 bis 3 Sterne und das nächste Level geht auf.",
+          text: "Auf GameLake hat das Spiel einen gemütlichen Look wie ein **Eckcafé**: eine cremefarbene Wand mit Fliesen, eine Holztheke, ein **cremefarbener Ball**, ein **Holztablett** als Schläger und **Steine in Pastellfarben**, jede Farbe mit ihrer eigenen kleinen Form. Jedes Level hat ein Ziel: **Feld leer räumen**, **Kätzchen befreien**, **Münzen sammeln**, **den Boss besiegen** oder **eine Punktzahl erreichen**. Schaffst du es, gibt es 1 bis 3 Sterne und das nächste Level geht auf.",
         },
         {
           type: "diagram",
@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Ein Brick-Breaker-Feld: Stahlsteine in den oberen Ecken mit zwei Kristallsteinen, Reihen mit Farbsteinen und zwei goldenen Münzsteinen, zwei Käfige mit je einer Schildkröte, zwei rote TNT-Steine in der Mitte, zwei dunkle, unzerstörbare Mauern an den Enden einer Reihe und weiter unten zwei wandernde Steine mit Pfeilen auf beiden Seiten, dazu Ball und Schläger.",
+          alt: "Ein Brick-Breaker-Feld: Stahlsteine in den oberen Ecken mit zwei Kristallsteinen, Reihen mit Farbsteinen und zwei goldenen Münzsteinen, zwei Körbchen mit je einem schlafenden Kätzchen, zwei rote TNT-Steine in der Mitte, zwei dunkle, unzerstörbare Mauern an den Enden einer Reihe und weiter unten zwei wandernde Steine mit Pfeilen auf beiden Seiten, dazu Ball und Schläger.",
           caption:
-            "Ein Beispiellevel von später: Stahl, Kristall, Münzsteine, Käfige, TNT, Mauern und zwei wandernde Steine.",
+            "Ein Beispiellevel von später: Stahl, Kristall, Münzsteine, Körbchen, TNT, Mauern und zwei wandernde Steine.",
         },
       ],
     },
@@ -59,7 +59,7 @@ const article: TranslatedArticle = {
             "**Schläger bewegen.** Zieh irgendwo, um ihn zu verschieben. Am Handy gibt es außerdem einen Streifen unter dem Spielfeld für den Daumen, so verdeckt er nie den Ball. Am Computer bewegst du die Maus (der Schläger folgt ihr direkt) oder nimmst die Pfeiltasten oder A und D.",
             "**Ball starten.** Der Ball liegt am Anfang auf dem Schläger. Tippe, klick oder drück die Leertaste, um ihn loszuschicken.",
             "**Im Spiel halten.** Bring den Schläger jedes Mal unter den Ball, wenn er herunterkommt. Wo er auf dem Schläger landet, bestimmt, wohin er als Nächstes fliegt (siehe unten).",
-            "**Ziel erfüllen.** Feld leer räumen, Schildkröten befreien, Münzen sammeln, den Boss besiegen oder die Punktzahl erreichen, je nachdem, was das Level verlangt. Dann geht das nächste auf.",
+            "**Ziel erfüllen.** Feld leer räumen, Kätzchen befreien, Münzen sammeln, den Boss besiegen oder die Punktzahl erreichen, je nachdem, was das Level verlangt. Dann geht das nächste auf.",
             "**Leben nicht verspielen.** Jeder Ball, der unten rausfällt, kostet ein Leben. Pro Level hast du 5 Leben auf Leicht und 3 auf Mittel und Schwer. P oder Esc pausiert, und im Vollbild wird das Spielfeld größer.",
           ],
         },
@@ -109,9 +109,9 @@ const article: TranslatedArticle = {
               "Sprengt die Steine drumherum. Anderes TNT in der Explosion geht auch hoch, als Kettenreaktion.",
             ],
             [
-              "Käfig",
+              "Körbchen",
               "2",
-              "Knackst du ihn, kommt eine kleine Schildkröte frei. Manche Level wollen, dass du alle befreist.",
+              "Knackst du es, kommt ein kleines Kätzchen frei. Manche Level wollen, dass du alle befreist.",
             ],
             ["Wandernder Stein", "Unterschiedlich", "Gleitet hin und her, also pass den Moment ab."],
             ["Mauer", "Bricht nie", "Ziel um sie herum."],
@@ -215,7 +215,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Was ist das Ziel bei Brick Breaker?",
-      "Den Ball mit dem Schläger abprallen lassen und Steine knacken, ohne dass der Ball unten rausfällt. Jedes Level hat ein Ziel: Feld leer räumen, Schildkröten befreien, Münzen sammeln, den Boss besiegen oder eine Punktzahl erreichen.",
+      "Den Ball mit dem Schläger abprallen lassen und Steine knacken, ohne dass der Ball unten rausfällt. Jedes Level hat ein Ziel: Feld leer räumen, Kätzchen befreien, Münzen sammeln, den Boss besiegen oder eine Punktzahl erreichen.",
     ],
     [
       "Wie steuere ich den Schläger am Handy?",

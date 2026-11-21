@@ -100,6 +100,7 @@ const SPECS: Record<string, S> = {
   memory: s("dream", 55, 82, "bell", "bell", "none", { pad: true }),
   // arcade games without a soundtrack of their own
   reaction: s("dusk", 45, 90, "bell", "none", "rim", { pad: true, minor: true }),
+  brickbreaker: s("bossa", 55, 92, "ep", "flute", "bossa"),
   snake: s("dream", 53, 92, "harp", "flute", "brush", { pad: true }),
   spacerocks: s("float", 43, 96, "bell", "none", "rim", { pad: true, minor: true }),
   whackamole: s("bright", 55, 120, "box", "whistle", "rim"),

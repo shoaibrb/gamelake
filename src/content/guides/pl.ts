@@ -1620,11 +1620,11 @@ const pl: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Zagraj w Łamacz cegieł online za darmo: przesuwaj chromowaną paletkę, odbijaj świecącą piłkę i rozbijaj cegły pod neonowym zachodem słońca. Niekończące się poziomy na łatwym, średnim i trudnym, boss co 10 poziomów, osiem bonusów, łańcuchy wybuchów TNT, kombo do ×5, nowy poziom dnia każdego dnia i wyścigi na punkty ze znajomymi. Bez pobierania, stworzony z myślą o telefonach.",
+        "Zagraj w Łamacz cegieł online za darmo: przesuwaj drewnianą tacę, odbijaj kremową piłkę i rozbijaj cegły w przytulnej kawiarence. Niekończące się poziomy na łatwym, średnim i trudnym, boss co 10 poziomów, osiem bonusów, łańcuchy wybuchów TNT, kombo do ×5, nowy poziom dnia każdego dnia i wyścigi na punkty ze znajomymi. Bez pobierania, stworzony z myślą o telefonach.",
       howTo: [
         "Przeciągaj palcem w dowolnym miejscu, żeby przesuwać paletkę w lewo i w prawo. Na telefonie możesz też przesuwać kciuk po pasku pod planszą, więc nigdy nie zasłaniasz piłki. Na komputerze poruszaj myszką albo użyj strzałek lub klawiszy A i D.",
         "Stuknij, kliknij albo naciśnij spację, żeby wystrzelić piłkę. Kąt odbicia zależy od miejsca uderzenia w paletkę: środek wysyła piłkę prosto w górę, a końce na boki.",
-        "Wykonaj cel poziomu: wyczyść planszę, uwolnij żółwie, zbierz monety, pokonaj bossa albo zdobądź wymagany wynik. Kolorowe cegły pękają po jednym uderzeniu, stalowe po dwóch, a kryształowe po trzech. Murów nie da się zniszczyć, więc celuj obok nich.",
+        "Wykonaj cel poziomu: wyczyść planszę, uwolnij kotki, zbierz monety, pokonaj bossa albo zdobądź wymagany wynik. Kolorowe cegły pękają po jednym uderzeniu, stalowe po dwóch, a kryształowe po trzech. Murów nie da się zniszczyć, więc celuj obok nich.",
         "Łap kapsuły, które spadają z rozbitych cegieł: Szeroka paletka, Trzy piłki, Wolna piłka, Lepka paletka, Laser, Kula ognia, Tarcza i Magnes. Unikaj dwóch złych: Zmniejszenia i Szybkiej piłki.",
         "Gdy piłka wypadnie dołem, tracisz życie: na łatwym masz 5 na poziom, na średnim i trudnym 3. Za przejście poziomu dostajesz od 1 do 3 gwiazdek i odblokowujesz kolejny. P albo Esc włącza pauzę.",
       ],

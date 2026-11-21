@@ -8,10 +8,10 @@ const classic = [
   "aaaaaaaaaaaa",
   "ffffffffffff",
   "ffffffffffff",
-  "cccccccccccc",
-  "cccccccccccc",
   "bbbbbbbbbbbb",
   "bbbbbbbbbbbb",
+  "cccccccccccc",
+  "cccccccccccc",
 ];
 
 const article: TranslatedArticle = {
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
           },
           alt: "Um campo com oito fileiras completas de blocos: duas rosa em cima, depois duas laranja, duas verdes e duas amarelas embaixo, com a bola e a raquete abaixo delas.",
           caption:
-            "O layout original de oito fileiras (duas de cada uma das quatro cores), desenhado com os blocos cromados do GameLake.",
+            "O layout original de oito fileiras (duas de cada uma das quatro cores), desenhado com os blocos de cafeteria do GameLake.",
         },
         {
           type: "p",
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
             [
               "Fileiras de blocos coloridos",
               "1976",
-              "Blocos cromados reluzentes em cores neon",
+              "Blocos em tons pastel, cada cor com sua figura",
             ],
             ["Mais de uma bola", "1978", "Poder Três bolas"],
             [

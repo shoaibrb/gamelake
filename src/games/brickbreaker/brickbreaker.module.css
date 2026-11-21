@@ -1,49 +1,57 @@
-/* The whole stage takes drags: a finger anywhere moves the log, and the page never scrolls or zooms. */
+/* "Corner Café" (22 Nov 2026). The whole stage takes drags: a finger anywhere moves the paddle, and the page never scrolls or zooms. */
 .wrap {
   position: relative;
   z-index: 1;
   width: 100%;
-  padding: 4px 0;
+  padding: 6px 0;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
+  --cafe-ink: #5b4638;
+  --cafe-muted: #8a7262;
+  --cafe-card: #fffaf4;
+  --cafe-soft: #f2e6d8;
+  --cafe-accent: #8a6a58;
 }
 .board {
   position: relative;
   margin: 0 auto;
   max-width: 100%;
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
+/* the counter IS the table's floor: no ring, radius or shadow round it */
 .field {
   position: relative;
   margin: 0 auto;
   max-width: 100%;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow:
-    0 0 0 3px rgba(255, 79, 163, 0.35),
-    0 0 22px rgba(255, 79, 163, 0.18),
-    0 10px 24px rgba(10, 2, 26, 0.5);
 }
-/* the bar over the board: level (opens the map), goal progress, lives */
+/* the table hugs the board */
+:global([data-room-table]):has(.field) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+/* the goal card over the board: level (opens the map), goal + progress, hearts */
 .bar {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 10px;
+  padding: 7px 12px;
   border-radius: 16px;
-  background: rgba(22, 8, 44, 0.78);
-  box-shadow: inset 0 0 0 1px rgba(255, 138, 216, 0.14);
-  color: #fff0f8;
+  background: var(--cafe-card);
+  box-shadow: 0 4px 14px rgba(91, 70, 56, 0.08);
+  color: var(--cafe-ink);
 }
 .lvl {
   display: grid;
   justify-items: start;
   line-height: 1.05;
   min-width: 44px;
+  min-height: 40px;
   padding: 2px 6px 2px 2px;
   border: 0;
   border-radius: 10px;
@@ -52,63 +60,63 @@
   cursor: pointer;
 }
 .lvl:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--cafe-soft);
 }
 .lvl:disabled {
   cursor: default;
 }
 .lvl small {
-  font: 700 9.5px var(--font-display);
+  font: 700 10px "Fredoka", var(--font-display);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #d6a8d8;
+  color: var(--cafe-muted);
 }
 .lvl b {
-  font: 900 20px var(--font-display);
+  font: 700 21px "Fredoka", var(--font-display);
   display: flex;
   align-items: center;
   gap: 4px;
 }
 .mapIcon {
   margin-left: 3px;
-  color: #ffd36a;
+  color: var(--cafe-accent);
 }
 .boss {
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 6px;
-  background: #ff4fa3;
+  background: #e09a90;
   color: #fff;
-  font: 800 9px var(--font-display);
+  font: 700 9px "Fredoka", var(--font-display);
   text-transform: uppercase;
 }
 .prog {
   flex: 1;
   min-width: 0;
   display: grid;
-  gap: 4px;
+  gap: 5px;
 }
 .track {
   position: relative;
   height: 9px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--cafe-soft);
   overflow: hidden;
 }
 .fill {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: 6px;
-  background: linear-gradient(90deg, #ff7a3d, #ffd36a);
+  background: var(--cafe-accent);
   transition: width 0.3s ease;
 }
 .fillBoss {
-  background: linear-gradient(90deg, #9b6bff, #ff4fa3);
+  background: #e09a90;
 }
 .goal {
   display: flex;
-  gap: 5px;
-  font: 700 11px var(--font-display);
-  color: #f0d4ec;
+  gap: 6px;
+  font: 600 13px "Fredoka", var(--font-display);
+  color: var(--cafe-muted);
   white-space: nowrap;
   min-width: 0;
 }
@@ -118,7 +126,7 @@
 }
 .goal b {
   flex: none;
-  color: #fff;
+  color: var(--cafe-ink);
 }
 .lives {
   display: flex;
@@ -126,28 +134,31 @@
   gap: 2px;
 }
 .lives svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
 }
 @media (max-width: 420px) {
+  .bar {
+    gap: 8px;
+    padding: 6px 10px;
+  }
   .lives svg {
-    width: 13px;
-    height: 13px;
+    width: 14px;
+    height: 14px;
   }
   .lives {
     gap: 1px;
   }
 }
 .lives b {
-  font: 900 18px var(--font-display);
+  font: 700 18px "Fredoka", var(--font-display);
   margin-left: 2px;
 }
 .heart {
-  fill: rgba(255, 255, 255, 0.2);
+  fill: #e8dccd;
 }
 .heartOn {
-  fill: #ff6b8a;
-  filter: drop-shadow(0 0 3px rgba(255, 107, 138, 0.6));
+  fill: #e58f8f;
 }
 /* touch screens: a strip under the board to slide your thumb in, so it never covers the ball */
 .pad {
@@ -157,12 +168,12 @@
   height: 52px;
   border-radius: 16px;
   background:
-    repeating-linear-gradient(90deg, rgba(255, 90, 200, 0.12) 0 1px, transparent 1px 22px),
-    rgba(22, 8, 44, 0.7);
-  box-shadow: inset 0 0 0 1px rgba(255, 138, 216, 0.18);
-  color: #e6b8e0;
-  font: 700 12px var(--font-display);
-  letter-spacing: 0.02em;
+    radial-gradient(circle, rgba(138, 106, 88, 0.16) 1.2px, transparent 1.4px) 0 0 / 18px 18px,
+    var(--cafe-card);
+  box-shadow: 0 4px 14px rgba(91, 70, 56, 0.08);
+  color: var(--cafe-muted);
+  font: 600 13px "Fredoka", var(--font-display);
+  letter-spacing: 0.01em;
 }
 /* the level map: a panel over the board */
 .map {
@@ -172,9 +183,9 @@
   display: grid;
   grid-template-rows: auto 1fr;
   border-radius: 18px;
-  background: #1a0a30;
-  box-shadow: inset 0 0 0 1px rgba(255, 138, 216, 0.16);
-  color: #fff0f8;
+  background: var(--cafe-card);
+  box-shadow: 0 16px 40px rgba(91, 70, 56, 0.18);
+  color: var(--cafe-ink);
   overflow: hidden;
 }
 .mapHead {
@@ -184,20 +195,20 @@
   padding: 12px 12px 8px 16px;
 }
 .mapHead b {
-  font: 900 18px var(--font-display);
+  font: 700 19px "Fredoka", var(--font-display);
 }
 .mapHead span {
-  color: #c8a0cc;
-  font: 700 12px var(--font-display);
+  color: var(--cafe-muted);
+  font: 600 13px "Fredoka", var(--font-display);
 }
 .mapClose {
   margin-left: auto;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border: 0;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff0f8;
+  border-radius: 12px;
+  background: var(--cafe-soft);
+  color: var(--cafe-ink);
   font-size: 16px;
   cursor: pointer;
 }
@@ -214,31 +225,27 @@
   display: grid;
   justify-items: center;
   gap: 2px;
+  min-height: 52px;
   padding: 10px 0 7px;
   border: 0;
   border-radius: 14px;
-  background: rgba(255, 176, 32, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(255, 176, 32, 0.28);
-  color: #fff0f8;
+  background: var(--cafe-soft);
+  color: var(--cafe-ink);
   cursor: pointer;
 }
 .node b {
-  font: 900 18px var(--font-display);
+  font: 700 18px "Fredoka", var(--font-display);
 }
 .node:disabled {
-  background: rgba(255, 255, 255, 0.04);
-  box-shadow: none;
-  color: #7a6488;
+  background: #f7f0e7;
+  color: #c4b3a3;
   cursor: default;
 }
 .nodeBoss {
-  background: rgba(255, 79, 163, 0.16);
-  box-shadow: inset 0 0 0 1px rgba(255, 79, 163, 0.45);
+  background: #f6ded9;
 }
 .nodeNow {
-  box-shadow:
-    inset 0 0 0 2px #ffd36a,
-    0 0 12px rgba(255, 211, 106, 0.3);
+  box-shadow: inset 0 0 0 2px var(--cafe-accent);
 }
 .nodeStars {
   font-size: 11px;
@@ -246,20 +253,20 @@
 }
 .nodeStars i {
   font-style: normal;
-  color: rgba(255, 255, 255, 0.22);
+  color: #dccdbd;
 }
 .nodeStars .on {
-  color: #ffc52e;
+  color: #d9a84f;
 }
 .nodeTag {
   position: absolute;
   top: -5px;
   right: -3px;
-  padding: 1px 4px;
+  padding: 1px 5px;
   border-radius: 6px;
-  background: #ff4fa3;
+  background: #e09a90;
   color: #fff;
-  font: 800 8px var(--font-display);
+  font: 700 8px "Fredoka", var(--font-display);
   text-transform: uppercase;
 }
 .canvas {
@@ -279,10 +286,10 @@
   padding: 12px 22px;
   border: 0;
   border-radius: 999px;
-  background: rgba(22, 8, 44, 0.82);
-  box-shadow: 0 0 0 1px rgba(255, 138, 216, 0.3);
-  color: #fff0f8;
-  font: 800 16px var(--font-display);
+  background: rgba(138, 106, 88, 0.92);
+  box-shadow: 0 6px 16px rgba(91, 70, 56, 0.18);
+  color: #fffaf4;
+  font: 600 16px "Fredoka", var(--font-display);
   cursor: pointer;
   animation: breathe 1.4s ease-in-out infinite;
 }
@@ -311,11 +318,6 @@
 }
 .pauseBtn + .pauseBtn {
   margin-left: 6px;
-}
-.pauseBtn.teachOn,
-.ctl.teachOn {
-  background: #c8f53b;
-  color: #0a1f2b;
 }
 .ctl {
   padding: 0 6px;

@@ -1621,11 +1621,11 @@ const tr: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Blok Kırma oyununu ücretsiz oyna: krom raketi kaydır, parlayan topu sektir ve neon gün batımının altında bütün blokları kır. Kolay, Orta ve Zor'da bitmeyen bölümler, her 10 bölümde bir boss, sekiz güçlendirme, TNT zincirleri, ×5'e kadar kombolar, her gün yeni bir Günlük bölüm ve arkadaşlarınla çevrimiçi puan yarışları. İndirme yok, telefona göre tasarlandı.",
+        "Blok Kırma oyununu ücretsiz oyna: ahşap tepsiyi kaydır, krem topu sektir ve şirin bir köşe kafede bütün blokları kır. Kolay, Orta ve Zor'da bitmeyen bölümler, her 10 bölümde bir boss, sekiz güçlendirme, TNT zincirleri, ×5'e kadar kombolar, her gün yeni bir Günlük bölüm ve arkadaşlarınla çevrimiçi puan yarışları. İndirme yok, telefona göre tasarlandı.",
       howTo: [
         "Raketi sağa sola kaydırmak için herhangi bir yerde sürükle. Telefonda tahtanın altındaki şeritte de başparmağını kaydırabilirsin; böylece parmağın topu hiç kapatmaz. Bilgisayarda fareyi oynat ya da ok tuşlarını veya A ile D'yi kullan.",
         "Topu atmak için dokun, tıkla ya da Boşluk'a bas. Topun rakete çarptığı yer açısını belirler: orta düz yukarı, uçlar yana gönderir.",
-        "Bölümün hedefine ulaş: tahtayı temizle, kaplumbağaları kurtar, altınları topla, boss'u yen ya da bir puana ulaş. Renkli bloklar bir vuruşta, çelik bloklar iki, kristal bloklar üç vuruşta kırılır. Duvarlar hiç kırılmaz, etraflarından nişan al.",
+        "Bölümün hedefine ulaş: tahtayı temizle, kedi yavrularını kurtar, altınları topla, boss'u yen ya da bir puana ulaş. Renkli bloklar bir vuruşta, çelik bloklar iki, kristal bloklar üç vuruşta kırılır. Duvarlar hiç kırılmaz, etraflarından nişan al.",
         "Kırılan bloklardan düşen kapsülleri yakala: Geniş raket, Üç top, Yavaş top, Yapışkan raket, Lazer, Ateş topu, Kalkan ve Mıknatıs. İki kötü kapsülden kaç: Küçültme ve Hızlı top.",
         "Top aşağıdan düşerse bir can gider: Kolay'da her bölümde 5, Orta ve Zor'da 3 canın var. Bölümü geçince 1–3 yıldız kazanır ve sonrakini açarsın. Durdurmak için P ya da Esc'ye bas.",
       ],

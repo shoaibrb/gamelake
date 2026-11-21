@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Her blok kırma oyunu topu raketle yönlendirmene izin verir. GameLake'te topun krom rakete düştüğü nokta yeni yönünü belirler: orta onu neredeyse dik yukarı gönderir, yarı yol hafif bir eğim verir, en uç ise en dik açıyı verir.",
+          text: "Her blok kırma oyunu topu raketle yönlendirmene izin verir. GameLake'te topun ahşap tepsiye düştüğü nokta yeni yönünü belirler: orta onu neredeyse dik yukarı gönderir, yarı yol hafif bir eğim verir, en uç ise en dik açıyı verir.",
         },
         {
           type: "diagram",
@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Bölümün hedefine de bak. \"Kaplumbağaları kurtar\" bölümünde yalnızca kafesleri (her biri 2 vuruş) kırman yeter, \"bir puana ulaş\" bölümünde ise puan tamamlanınca son bloğu dert etmene gerek kalmaz.",
+          text: "Bölümün hedefine de bak. \"Kedi yavrularını kurtar\" bölümünde yalnızca sepetleri (her biri 2 vuruş) kırman yeter, \"bir puana ulaş\" bölümünde ise puan tamamlanınca son bloğu dert etmene gerek kalmaz.",
         },
       ],
     },

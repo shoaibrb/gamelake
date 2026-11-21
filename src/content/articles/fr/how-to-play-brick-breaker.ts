@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two cages and a moving brick. */
+/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two baskets and a moving brick. */
 const level = [
   "............",
   "SSIaaaaaaISS",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur GameLake, le jeu a un look rétro de **salle d'arcade au coucher du soleil** : un soleil néon, un sol quadrillé lumineux, une **balle lumineuse**, une **raquette chromée** et des **briques chromées brillantes**. Chaque niveau a un objectif : **vider le plateau**, **libérer les tortues**, **ramasser les pièces**, **battre le boss** ou **atteindre un score**. Réussissez-le pour gagner de 1 à 3 étoiles et ouvrir le niveau suivant.",
+          text: "Sur GameLake, le jeu a un look tout doux de **café du coin** : un mur crème carrelé, un comptoir en bois, une **balle crème**, un **plateau en bois** en guise de raquette et des **briques pastel**, chaque couleur avec sa petite forme. Chaque niveau a un objectif : **vider le plateau**, **libérer les chatons**, **ramasser les pièces**, **battre le boss** ou **atteindre un score**. Réussissez-le pour gagner de 1 à 3 étoiles et ouvrir le niveau suivant.",
         },
         {
           type: "diagram",
@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Un plateau de casse-briques : des briques d'acier dans les coins du haut avec deux briques de cristal, des rangées de briques de couleur avec deux briques pièce dorées, deux cages avec une tortue dedans, deux briques TNT rouges au milieu, deux murs sombres incassables aux bouts d'une rangée et, plus bas, deux briques mobiles avec des flèches de chaque côté, plus la balle et la raquette.",
+          alt: "Un plateau de casse-briques : des briques d'acier dans les coins du haut avec deux briques de cristal, des rangées de briques de couleur avec deux briques pièce dorées, deux paniers avec un chaton endormi dedans, deux briques TNT rouges au milieu, deux murs sombres incassables aux bouts d'une rangée et, plus bas, deux briques mobiles avec des flèches de chaque côté, plus la balle et la raquette.",
           caption:
-            "Un niveau d'exemple plus avancé : acier, cristal, briques pièce, cages, TNT, murs et deux briques mobiles.",
+            "Un niveau d'exemple plus avancé : acier, cristal, briques pièce, paniers, TNT, murs et deux briques mobiles.",
         },
       ],
     },
@@ -59,7 +59,7 @@ const article: TranslatedArticle = {
             "**Bougez la raquette.** Glissez n'importe où pour la déplacer. Sur téléphone, une bande sous le plateau permet aussi d'y glisser le pouce, pour ne jamais cacher la balle. Sur ordinateur, bougez la souris (la raquette la suit directement) ou utilisez les flèches ou A et D.",
             "**Lancez la balle.** La balle démarre posée sur la raquette. Touchez l'écran, cliquez ou appuyez sur Espace pour l'envoyer.",
             "**Gardez-la en jeu.** Placez la raquette sous la balle chaque fois qu'elle redescend. L'endroit où elle tombe sur la raquette décide où elle repart (voir plus bas).",
-            "**Atteignez l'objectif.** Videz le plateau, libérez les tortues, ramassez les pièces, battez le boss ou atteignez le score, selon ce que demande le niveau. Le suivant s'ouvre alors.",
+            "**Atteignez l'objectif.** Videz le plateau, libérez les chatons, ramassez les pièces, battez le boss ou atteignez le score, selon ce que demande le niveau. Le suivant s'ouvre alors.",
             "**Ne tombez pas à court de vies.** Chaque balle qui tombe en bas coûte une vie. Chaque niveau vous donne 5 vies en Facile et 3 en Moyen et Difficile. P ou Échap met en pause, et le plein écran agrandit le plateau.",
           ],
         },
@@ -109,9 +109,9 @@ const article: TranslatedArticle = {
               "Fait exploser les briques autour. Une autre TNT prise dans l'explosion saute aussi, en chaîne.",
             ],
             [
-              "Cage",
+              "Panier",
               "2",
-              "La casser libère une petite tortue. Certains niveaux demandent de toutes les libérer.",
+              "La casser libère un petit chaton. Certains niveaux demandent de tous les libérer.",
             ],
             ["Brique mobile", "Variable", "Glisse de gauche à droite : choisissez bien le moment."],
             ["Mur", "Ne casse jamais", "Visez autour."],
@@ -215,7 +215,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Quel est le but du casse-briques ?",
-      "Renvoyer la balle avec la raquette pour casser des briques, sans la laisser tomber en bas. Chaque niveau a un objectif : vider le plateau, libérer les tortues, ramasser les pièces, battre le boss ou atteindre un score.",
+      "Renvoyer la balle avec la raquette pour casser des briques, sans la laisser tomber en bas. Chaque niveau a un objectif : vider le plateau, libérer les chatons, ramasser les pièces, battre le boss ou atteindre un score.",
     ],
     [
       "Comment bouger la raquette sur téléphone ?",

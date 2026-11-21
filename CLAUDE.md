@@ -902,7 +902,7 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
-Need a new mockup canvas first: Brick Breaker, Pinball, Air Hockey, Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
+Need a new mockup canvas first: Pinball, Air Hockey, Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
 Remove a game from this list when its revamp ships.
 
 ## Space Rocks "Vector Arcade" (21 Nov 2026)
@@ -1099,11 +1099,27 @@ colours (basalt rock with a lava crack, charred log). Texts say "volcano trail" 
 language (`/home/claude/tools/arcade/dino_text.py`). Diagram `dinorun` uses the same colours. Cover `/home/claude/tools/arcade/cover_dino.py`.
 Test `/home/claude/tests/dino/play.py pc|ph|side` (a run to the end card).
 
+## Brick Breaker "Corner Café" (22 Nov 2026)
+Shoaib picked B of the canvas "Brick Breaker: own frame, round 2" (https://claude.ai/artifact/9Fu8SfNuftkz34SgRsmbuc) after asking for
+"something pleasant for UX, all ages, girls and guys alike". Room frame (GameShell `room` with `board: true`, `ROOMS.brickbreaker`: mocha bar,
+honey line, Fredoka from `/fonts/huddleup.css`, `ownMusic` = gameMusic `brickbreaker` bossa "Corner Café"; the old synthwave `brickMusic` is
+gone), upright only (`UPRIGHT`). draw.ts: cream wall with a faint tiled backsplash, wooden counter under the loss line, soft rounded pastel
+tiles (rose, sage, butter, lavender, sky, peach) each with its own white shape (circle, triangle, square, diamond, plus, heart) so colour-blind
+players can tell them apart, tough bricks show the hits left (steel = sugar cube "2", crystal = rock candy "3"), walls are walnut, cages are
+wicker baskets with a sleeping kitten (strings say kittens/baskets in 12 locales; engine and table ids stay `turtles`/`cage`), a cocoa wooden
+tray for a paddle, a cream ball, falling capsules are cream pills with a coloured band and their NAME under them (`drawField(..., names)`).
+Keep new colours soft (no neon, no pure black/white blocks). The goal and its progress bar, hearts and level sit in a cream card above the
+field (`.bar`); computers get no pad or dock in the field area. Sizing in BrickBreaker.tsx from `useTableSize` (field 4:3 tall, capped by
+height left under the room bar, goal row, pad row and dock; full screen uses `--room-h`); checked on 9 sizes from 320×568 to 1920×1080
+(`/home/claude/tests/bb/vp.py`). Effects use triangle waves only (softer). Guides, the three articles (7 languages) and the `brickbreaker`
+diagram (`BrickDiagram.tsx`) describe the café; the history article's classic rows were reordered to keep pink/orange/green/yellow.
+Cover `/home/claude/bbmock/cover.py`.
+
 ## Brick Breaker levels
-Sunset Arcade look (Nov 2026: `draw.ts`, own music and effects in `audio.ts`). Endless levels per difficulty (`gen.ts`:
+Corner Café look since 22 Nov 2026 (see "Brick Breaker 'Corner Café'" above; effects in `audio.ts`). Endless levels per difficulty (`gen.ts`:
 levels 1–5 are the hand-made ones in `levels.ts`, then `makeLevel(diff, n)` generates level n from diff + n, the same for
 everyone; boss every 10th). New bricks: T TNT (chain blasts), C cages (free a turtle), 1–6 moving bricks, B the boss
-(4×3 cells); goals clear/turtles/coins/boss/score; capsules add fire, shield, magnet and the bad shrink/fast. Stars come
+(4×3 cells); goals clear/turtles (kittens in baskets on screen: the ids stay `turtles`/`cage`)/coins/boss/score; capsules add fire, shield, magnet and the bad shrink/fast. Stars come
 from balls lost (0 → 3★, 1 → 2★). Progress in `gl-brick-level-<mode>`, stars in `gl-brick-stars-<mode>`. The online race and
 its table plugin only use the hand-made levels (`raceCourse`), so keep `parseLevel`, `pointsFor` and those levels stable.
 The Daily uses `makeDaily` from 2026-11-10 (the old `dailyLevel` before). Check generated levels with a bot after changing `gen.ts`.

@@ -1619,11 +1619,11 @@ const sv: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Spela Brick Breaker gratis i webbläsaren: styr den blanka plattan, studsa den glödande bollen och krossa alla block under en neonsolnedgång. Oändligt med nivåer på Lätt, Medel och Svår med en bossnivå var 10:e nivå, åtta power-ups, TNT-kedjor, kombon upp till ×5, en ny Dagens nivå varje dag och poängrace online mot vänner. Ingen nedladdning och gjort för mobilen.",
+        "Spela Brick Breaker gratis i webbläsaren: styr träbrickan, studsa den krämvita bollen och krossa alla block på ett mysigt hörnkafé. Oändligt med nivåer på Lätt, Medel och Svår med en bossnivå var 10:e nivå, åtta power-ups, TNT-kedjor, kombon upp till ×5, en ny Dagens nivå varje dag och poängrace online mot vänner. Ingen nedladdning och gjort för mobilen.",
       howTo: [
         "Dra var som helst för att flytta plattan åt vänster och höger. På mobilen kan du också dra tummen i fältet under spelplanen, så att den aldrig skymmer bollen. På dator flyttar du musen eller använder piltangenterna eller A och D.",
         "Tryck, klicka eller tryck på mellanslag för att skjuta iväg bollen. Var den träffar plattan avgör vinkeln: mitten skickar den rakt upp, kanterna skickar den åt sidan.",
-        "Nå nivåns mål: rensa banan, befria sköldpaddorna, samla mynten, besegra bossen eller nå en viss poäng. Färgade block går sönder på en träff, stål på två och kristall på tre. Väggar går aldrig sönder, så sikta runt dem.",
+        "Nå nivåns mål: rensa banan, befria kattungarna, samla mynten, besegra bossen eller nå en viss poäng. Färgade block går sönder på en träff, stål på två och kristall på tre. Väggar går aldrig sönder, så sikta runt dem.",
         "Fånga kapslarna som faller från sönderslagna block: Bred platta, Tre bollar, Långsam boll, Klibbig platta, Laser, Eldboll, Sköld och Magnet. Undvik de två dåliga, Krymp och Snabb boll.",
         "Om bollen faller förbi nederkanten förlorar du ett liv: du får 5 per nivå på Lätt och 3 på Medel och Svår. Klara en nivå för att få 1–3 stjärnor och öppna nästa. Tryck på P eller Esc för att pausa.",
       ],

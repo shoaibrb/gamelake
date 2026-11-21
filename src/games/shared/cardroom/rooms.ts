@@ -22,7 +22,8 @@ export type RoomId =
   | "dinorun"
   | "spacerocks"
   | "rivercrossing"
-  | "snake";
+  | "snake"
+  | "brickbreaker";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -366,6 +367,12 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   snake: {
     felt: ["#c3cfb3", "#b5c2a4"],
     theme: { bar: ["#5d7457", "#53684d"], line: "#cdbb8a", ink: "#f4f1e6", muted: "#d6dfcb", card: ["#5d7457", "#43573f"], serif: '"Fraunces", Georgia, serif', font: "/fonts/letterpress.css" },
+    ownMusic: true,
+  },
+  // Brick Breaker "Corner Café" (Shoaib picked B, 22 Nov 2026: pleasant for every age): cocoa bar, butter line, Fredoka; café trio from gameMusic
+  brickbreaker: {
+    felt: ["#F3E8DB", "#E8D9C6"],
+    theme: { bar: ["#A58572", "#957563"], line: "#F0D28F", ink: "#FFFAF4", muted: "#F1E2D4", card: ["#A58572", "#7E604F"], serif: '"Fredoka", system-ui, sans-serif', font: "/fonts/huddleup.css" },
     ownMusic: true,
   },
   // Space Rocks "Vector Arcade": deep-space navy bar, cyan line, Orbitron; keeps its own gameMusic track (ownMusic)

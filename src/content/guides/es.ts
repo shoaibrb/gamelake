@@ -1622,11 +1622,11 @@ const es: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Juega gratis a Brick Breaker online: mueve la pala cromada, rebota la bola luminosa y rompe todos los ladrillos bajo un atardecer de neón. Niveles sin fin en Fácil, Medio y Difícil con un jefe cada 10 niveles, ocho potenciadores, cadenas de TNT, combos de hasta ×5, un nivel diario nuevo cada día y carreras de puntos online con amigos. Sin descargas y pensado para móviles.",
+        "Juega gratis a Brick Breaker online: mueve la bandeja de madera, rebota la bola color crema y rompe todos los ladrillos en una acogedora cafetería. Niveles sin fin en Fácil, Medio y Difícil con un jefe cada 10 niveles, ocho potenciadores, cadenas de TNT, combos de hasta ×5, un nivel diario nuevo cada día y carreras de puntos online con amigos. Sin descargas y pensado para móviles.",
       howTo: [
         "Arrastra en cualquier parte para mover la pala a izquierda y derecha. En el móvil también puedes deslizar el pulgar por la franja que hay bajo el tablero, así nunca tapas la bola. En el ordenador, mueve el ratón o usa las flechas o A y D.",
         "Toca, haz clic o pulsa Espacio para lanzar la bola. El punto de la pala donde golpea decide el ángulo: el centro la manda recta hacia arriba y los extremos hacia los lados.",
-        "Cumple el objetivo del nivel: limpiar el tablero, liberar a las tortugas, recoger las monedas, vencer al jefe o llegar a una puntuación. Los ladrillos de color se rompen de un golpe, los de acero de dos y los de cristal de tres. Los muros no se rompen nunca: apunta a su alrededor.",
+        "Cumple el objetivo del nivel: limpiar el tablero, liberar a los gatitos, recoger las monedas, vencer al jefe o llegar a una puntuación. Los ladrillos de color se rompen de un golpe, los de acero de dos y los de cristal de tres. Los muros no se rompen nunca: apunta a su alrededor.",
         "Atrapa las cápsulas que caen de los ladrillos rotos: Pala ancha, Tres bolas, Bola lenta, Pala pegajosa, Láser, Bola de fuego, Escudo e Imán. Esquiva las dos malas: Encoger y Bola rápida.",
         "Si la bola cae por abajo, pierdes una vida: tienes 5 por nivel en Fácil y 3 en Medio y Difícil. Supera un nivel para ganar de 1 a 3 estrellas y abrir el siguiente. Pulsa P o Esc para pausar.",
       ],

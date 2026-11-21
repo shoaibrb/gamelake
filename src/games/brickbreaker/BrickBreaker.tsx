@@ -15,12 +15,13 @@ import {
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
+import { gameName } from "@/lib/gameNames";
 import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, setMusicIntensity, setMusicTrack, sfx, unlock } from "../shared/sfx";
+import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import {
@@ -67,6 +68,7 @@ import {
   type Brick,
   type Diff,
   type GoalKind,
+  type Power,
   type State,
 } from "./engine";
 import { isBoss, makeDaily, makeLevel, starsFor } from "./gen";
@@ -90,7 +92,7 @@ import {
   stepAndDrawFx,
   type Fx,
 } from "./draw";
-import { bbSfx, brickMusic } from "./audio";
+import { bbSfx } from "./audio";
 import s from "./brickbreaker.module.css";
 
 type Mode = "easy" | "medium" | "hard" | "daily" | "race";
@@ -203,7 +205,6 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
     fx: [] as Fx[],
     quipAt: 0,
     finished: false,
-    music: 0,
     burnAt: 0,
     /** "Teach me" is on; `coached`: it was on at some point this run, so the run is practice. */
     teach: false,
@@ -487,8 +488,6 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
       begin("race");
       void table.join(code.toUpperCase());
     } else begin(deep ? "daily" : "easy");
-    setMusicTrack(brickMusic);
-    return () => setMusicTrack(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -610,9 +609,9 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
             haptic(e.combo >= 6 ? 12 : 6);
             breakFx(gg.fx, e.x, e.y, brickColors(e.kind, e.color), few, e.kind === "boss");
             const mult = multOf(e.combo);
-            gg.fx.push({ k: "text", x: Math.max(22, Math.min(W - 22, e.x)), y: e.y, life: 0, max: 0.75, text: mult > 1 ? `+${e.points} ×${mult}` : `+${e.points}`, color: mult > 1 ? "#FFE38A" : "#FFFFFF", size: 7.5 });
+            gg.fx.push({ k: "text", x: Math.max(22, Math.min(W - 22, e.x)), y: e.y, life: 0, max: 0.75, text: mult > 1 ? `+${e.points} ×${mult}` : `+${e.points}`, color: mult > 1 ? "#B8975A" : "#5B4638", size: 7.5 });
             if (e.combo >= 4 && e.combo % 3 === 1) {
-              gg.fx.push({ k: "text", x: W / 2, y: H * 0.56, life: 0, max: 1.1, text: t.combo(mult), color: "#C8F53B", size: 16 });
+              gg.fx.push({ k: "text", x: W / 2, y: H * 0.56, life: 0, max: 1.1, text: t.combo(mult), color: "#80996C", size: 16 });
               bbSfx.combo(mult);
               if (!few) gg.shake = Math.max(gg.shake, 0.12);
             }
@@ -634,7 +633,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
           break;
         case "freed":
           bbSfx.freed();
-          gg.fx.push({ k: "turtle", x: e.x, y: e.y, life: 0, max: 1.6, dir: e.x < W / 2 ? -1 : 1 });
+          gg.fx.push({ k: "kitten", x: e.x, y: e.y, life: 0, max: 1.6, dir: e.x < W / 2 ? -1 : 1 });
           say("happy", pick(t.hop.freed));
           break;
         case "coin":
@@ -643,7 +642,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
           break;
         case "shield":
           bbSfx.shield();
-          gg.fx.push({ k: "ring", x: e.x, y: SHIELD_Y, life: 0, max: 0.5, r: 22, color: "#7CF2E0", width: 1.6 });
+          gg.fx.push({ k: "ring", x: e.x, y: SHIELD_Y, life: 0, max: 0.5, r: 22, color: "#7FB8AA", width: 1.6 });
           say("happy", t.hop.shield);
           break;
         case "boss":
@@ -664,7 +663,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
             gg.burnAt = now;
             bbSfx.burn();
           }
-          gg.fx.push({ k: "flash", x: e.x, y: e.y, life: 0, max: 0.25, r: 9, color: "#FF7A3D" });
+          gg.fx.push({ k: "flash", x: e.x, y: e.y, life: 0, max: 0.25, r: 9, color: "#EBA27E" });
           break;
         case "rock":
           bbSfx.rock();
@@ -685,13 +684,13 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
           else if (e.kind === "fire") bbSfx.fire();
           else bbSfx.good();
           haptic(bad ? [40, 30, 40] : [8, 20, 8]);
-          gg.fx.push({ k: "text", x: Math.max(30, Math.min(W - 30, e.x)), y: PADDLE_Y - 12, life: 0, max: 0.9, text: t.power[e.kind], color: bad ? "#FF8A9A" : "#FFFFFF", size: 8 });
-          gg.fx.push({ k: "ring", x: e.x, y: PADDLE_Y, life: 0, max: 0.35, r: 16, color: bad ? "#FF5A6A" : "#FFE38A", width: 1.4 });
+          gg.fx.push({ k: "text", x: Math.max(30, Math.min(W - 30, e.x)), y: PADDLE_Y - 12, life: 0, max: 0.9, text: t.power[e.kind], color: bad ? "#8A4E4A" : "#5B4638", size: 8 });
+          gg.fx.push({ k: "ring", x: e.x, y: PADDLE_Y, life: 0, max: 0.35, r: 16, color: bad ? "#C47A64" : "#E7C27A", width: 1.4 });
           say(bad ? "nervous" : "happy", bad ? t.hop.bad(t.power[e.kind]) : t.hop.catch(t.power[e.kind]));
           break;
         }
         case "splash":
-          gg.fx.push({ k: "ring", x: e.x, y: WATER_Y, life: 0, max: 0.5, r: 16, color: "#FF4FA3", width: 1.6 });
+          gg.fx.push({ k: "ring", x: e.x, y: WATER_Y, life: 0, max: 0.5, r: 16, color: "#E09A90", width: 1.6 });
           break;
         case "life":
           if (gg.mode === "race") {
@@ -811,13 +810,6 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
               teachSayRef.current(gg.aim, st);
             }
           }
-          // the music gets busier with a combo, several balls or a boss
-          const boss = st.goal.kind === "boss";
-          const want = Math.min(1, st.combo / 9 + (st.balls.length > 1 ? 0.3 : 0) + (boss ? 0.35 : 0) + (st.fx.fire > 0 ? 0.2 : 0));
-          if (Math.abs(want - gg.music) > 0.12) {
-            gg.music = want;
-            setMusicIntensity(want);
-          }
         }
       }
 
@@ -862,7 +854,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
           }
         }
         if (gg.teach && gg.aim && gg.status !== "over") drawAim(ctx, st, gg.aim, now);
-        drawField(ctx, st, gg, now, dt, reduced.current);
+        drawField(ctx, st, gg, now, dt, reduced.current, t.power);
       } else {
         gg.fx = stepAndDrawFx(ctx, gg.fx, dt);
       }
@@ -876,14 +868,14 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
         ctx.textBaseline = "middle";
         ctx.font = "900 19px var(--font-display, system-ui)";
         ctx.lineWidth = 4.5;
-        ctx.strokeStyle = "rgba(20,6,40,0.85)";
-        ctx.fillStyle = "#FFF6D6";
+        ctx.strokeStyle = "rgba(255,251,245,0.95)";
+        ctx.fillStyle = "#5B4638";
         ctx.strokeText(gg.banner, W / 2, H * 0.48);
         ctx.fillText(gg.banner, W / 2, H * 0.48);
         if (gg.bannerSub) {
           ctx.font = "900 11px var(--font-display, system-ui)";
           const tw = ctx.measureText(gg.bannerSub).width + 12;
-          ctx.fillStyle = "#FF4FA3";
+          ctx.fillStyle = "#8A6A58";
           rr(ctx, W / 2 - tw / 2, H * 0.48 + 11, tw, 13, 6.5);
           ctx.fill();
           ctx.fillStyle = "#fff";
@@ -1135,13 +1127,18 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
 
   /* ---------- layout ---------- */
   const phone = size.w > 0 && size.w < 560;
-  // the bar over the board, the thumb strip under it (touch screens) and the controls row
-  const extra = 54 + (touch ? 58 : 0);
+  // Fit the whole game in one screen (Shoaib, 22 Nov 2026: "full responsiveness on all devices"): the board's height is
+  // what the window has left after the room's bar (phones: bar + stats row), the goal card, the thumb strip (touch),
+  // the dock under the table (computers: Pause / New game; Challenge: the race strip) and a little air.
+  const goalRow = 62;
+  const padRow = touch ? 60 : 0;
+  const dockRow = race ? 150 : touch && phone ? 0 : 64;
+  const roomBar = phone ? 110 : 68;
   const avail = full
-    ? size.avail - fullTop - extra - 14
-    : size.avail - (phone ? (race ? 500 : 400) : race ? 470 : 360) - extra + (phone ? 50 : 0);
-  const fieldW = Math.max(phone ? 240 : 300, Math.floor(Math.min(size.w - (phone ? 0 : 8), full ? 560 : 480, avail / ASPECT)));
-  // in full screen on a phone the board is as wide as it gets: the room left goes to the thumb strip
+    ? size.avail - fullTop - goalRow - padRow - dockRow - 12
+    : size.avail - roomBar - goalRow - padRow - dockRow - 28;
+  const fieldW = Math.max(200, Math.floor(Math.min(size.w - (phone ? 16 : 24), full ? 720 : 620, avail / ASPECT)));
+  // in full screen on a touch screen the room left under the board goes to the thumb strip
   const padH = full && touch ? Math.max(52, Math.min(150, 52 + avail - Math.round(fieldW * ASPECT))) : 52;
   const modes = [
     { id: "easy", label: c.easy },
@@ -1159,6 +1156,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "brickbreaker", title: gameName("brickbreaker", locale), board: true }}
       scene="brickbreaker"
       modes={modes}
       mode={mode}
@@ -1396,18 +1394,18 @@ type G = {
 };
 
 /** Capsules, laser shots, the shield, the paddle, balls with comet tails, effects and the active powers. */
-function drawField(ctx: CanvasRenderingContext2D, st: State, gg: G, now: number, dt: number, reduced: boolean) {
+function drawField(ctx: CanvasRenderingContext2D, st: State, gg: G, now: number, dt: number, reduced: boolean, names: Record<Power, string>) {
   const p = st.paddle;
-  for (const d of st.drops) drawCapsule(ctx, d.kind, d.x, d.y + Math.sin(now / 200 + d.id) * 0.6, now);
+  for (const d of st.drops) drawCapsule(ctx, d.kind, d.x, d.y + Math.sin(now / 200 + d.id) * 0.6, now, 1, names[d.kind]);
   // laser shots
   for (const sh of st.shots) {
-    ctx.strokeStyle = "rgba(255,90,106,0.4)";
+    ctx.strokeStyle = "rgba(224,154,140,0.4)";
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(sh.x, sh.y + 6);
     ctx.lineTo(sh.x, sh.y - 2);
     ctx.stroke();
-    ctx.strokeStyle = "#FFE0E4";
+    ctx.strokeStyle = "#B3725E";
     ctx.lineWidth = 1.1;
     ctx.stroke();
   }
@@ -1434,7 +1432,7 @@ function drawField(ctx: CanvasRenderingContext2D, st: State, gg: G, now: number,
     const a = Math.max(-1, Math.min(1, u)) * 1.08 * 0.85;
     ctx.save();
     ctx.setLineDash([2, 3]);
-    ctx.strokeStyle = `rgba(255,246,214,${(0.55 + 0.25 * Math.sin(now / 180)).toFixed(2)})`;
+    ctx.strokeStyle = `rgba(91,70,56,${(0.45 + 0.2 * Math.sin(now / 180)).toFixed(2)})`;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(rest.x, rest.y - BALL_R - 1);
@@ -1450,9 +1448,9 @@ function drawField(ctx: CanvasRenderingContext2D, st: State, gg: G, now: number,
   for (const k of POWERS) {
     if (st.fx[k] <= 0 || k === "multi") continue;
     drawCapsule(ctx, k, ix + 4, H - 8.5, now, 0.62);
-    ctx.fillStyle = "rgba(255,255,255,0.18)";
+    ctx.fillStyle = "rgba(91,70,56,0.2)";
     ctx.fillRect(ix, H - 3.6, 8, 1.2);
-    ctx.fillStyle = "#FFF6D6";
+    ctx.fillStyle = "#FFFBF5";
     ctx.fillRect(ix, H - 3.6, 8 * Math.min(1, st.fx[k] / POWER_S[k]), 1.2);
     ix += 13;
   }
@@ -1460,13 +1458,13 @@ function drawField(ctx: CanvasRenderingContext2D, st: State, gg: G, now: number,
 
 /** "Teach me": the ball's way down, a faint paddle where to be, the catch spot, and the line up to the chosen brick. */
 function drawAim(ctx: CanvasRenderingContext2D, st: State, a: Aim, now: number) {
-  const lime = "#C8F53B";
+  const lime = "#8A6A58";
   const pulse = 0.65 + 0.35 * Math.sin(now / 160);
   ctx.save();
   ctx.lineWidth = 1.1;
   ctx.setLineDash([1.5, 3.5]);
   ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(255,255,255,0.7)";
+  ctx.strokeStyle = "rgba(138,106,88,0.55)";
   ctx.beginPath();
   a.down.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
   ctx.stroke();

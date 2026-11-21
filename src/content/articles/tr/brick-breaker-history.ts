@@ -8,10 +8,10 @@ const classic = [
   "aaaaaaaaaaaa",
   "ffffffffffff",
   "ffffffffffff",
-  "cccccccccccc",
-  "cccccccccccc",
   "bbbbbbbbbbbb",
   "bbbbbbbbbbbb",
+  "cccccccccccc",
+  "cccccccccccc",
 ];
 
 const article: TranslatedArticle = {
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
           },
           alt: "Sekiz dolu tuğla sırasından oluşan bir saha: en üstte iki pembe sıra, sonra iki turuncu, iki yeşil ve en altta iki sarı sıra; altlarında top ve raket.",
           caption:
-            "Sekiz sıralı orijinal düzen (dört rengin her birinden iki sıra), GameLake'in krom bloklarıyla çizildi.",
+            "Sekiz sıralı orijinal düzen (dört rengin her birinden iki sıra), GameLake'in kafe bloklarıyla çizildi.",
         },
         {
           type: "p",
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
             [
               "Renkli tuğla sıraları",
               "1976",
-              "Neon renklerde parlak krom bloklar",
+              "Her rengin kendi şekli olan pastel bloklar",
             ],
             ["Birden fazla top", "1978", "Üç top güçlendirmesi"],
             [

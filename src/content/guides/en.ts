@@ -1622,11 +1622,11 @@ const en: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Play Brick Breaker free online: slide the chrome paddle, bounce the glowing ball and smash every brick under a neon sunset. Endless levels on Easy, Medium and Hard with a boss every 10th level, eight power-ups, TNT chains, combos up to ×5, a new Daily level every day and online score races with friends. No download, made for phones.",
+        "Play Brick Breaker free online: slide the wooden tray, bounce the cream ball and smash every brick in a cosy corner café. Endless levels on Easy, Medium and Hard with a boss every 10th level, eight power-ups, TNT chains, combos up to ×5, a new Daily level every day and online score races with friends. No download, made for phones.",
       howTo: [
         "Drag anywhere to slide the paddle left and right. On a phone you can also slide your thumb in the strip under the board, so it never covers the ball. On a computer, move the mouse or use the arrow keys or A and D.",
         "Tap, click or press Space to launch the ball. Where it hits the paddle decides its angle: the middle sends it straight up, the ends send it off to the side.",
-        "Reach the level's goal: clear the board, free the turtles, collect the coins, beat the boss or reach a score. Colour bricks break in one hit, steel in two and crystal in three. Walls never break, so aim around them.",
+        "Reach the level's goal: clear the board, free the kittens, collect the coins, beat the boss or reach a score. Colour bricks break in one hit, steel in two and crystal in three. Walls never break, so aim around them.",
         "Catch the capsules that fall from broken bricks: Wide paddle, Three balls, Slow ball, Sticky paddle, Laser, Fireball, Shield and Magnet. Dodge the two bad ones, Shrink and Fast ball.",
         "If the ball drops off the bottom you lose a life: you get 5 per level on Easy and 3 on Medium and Hard. Clear a level to earn 1–3 stars and open the next one. Press P or Esc to pause.",
       ],

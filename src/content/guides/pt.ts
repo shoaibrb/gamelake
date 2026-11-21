@@ -1621,11 +1621,11 @@ const pt: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Jogue Quebra-Blocos grátis online: mova a raquete cromada, rebata a bola brilhante e quebre todos os blocos sob um pôr do sol neon. Fases sem fim no Fácil, Médio e Difícil com um chefão a cada 10 fases, oito poderes, reações em cadeia de TNT, combos de até ×5, uma fase diária nova todo dia e corridas de pontos online com amigos. Sem download e feito para celular.",
+        "Jogue Quebra-Blocos grátis online: mova a bandeja de madeira, rebata a bola creme e quebre todos os blocos numa cafeteria aconchegante. Fases sem fim no Fácil, Médio e Difícil com um chefão a cada 10 fases, oito poderes, reações em cadeia de TNT, combos de até ×5, uma fase diária nova todo dia e corridas de pontos online com amigos. Sem download e feito para celular.",
       howTo: [
         "Arraste em qualquer lugar para mover a raquete para os lados. No celular, você também pode deslizar o polegar na faixa embaixo do tabuleiro, assim ele nunca cobre a bola. No computador, mova o mouse ou use as setas ou A e D.",
         "Toque, clique ou aperte Espaço para lançar a bola. O ponto da raquete onde ela bate decide o ângulo: o meio manda reto para cima, as pontas mandam para os lados.",
-        "Cumpra o objetivo da fase: limpar o tabuleiro, libertar as tartarugas, pegar as moedas, vencer o chefão ou chegar a uma pontuação. Blocos coloridos quebram com um golpe, os de aço com dois e os de cristal com três. As paredes nunca quebram: mire em volta delas.",
+        "Cumpra o objetivo da fase: limpar o tabuleiro, libertar os gatinhos, pegar as moedas, vencer o chefão ou chegar a uma pontuação. Blocos coloridos quebram com um golpe, os de aço com dois e os de cristal com três. As paredes nunca quebram: mire em volta delas.",
         "Pegue as cápsulas que caem dos blocos quebrados: Raquete larga, Três bolas, Bola lenta, Raquete grudenta, Laser, Bola de fogo, Escudo e Ímã. Desvie das duas ruins: Encolher e Bola rápida.",
         "Se a bola cair lá embaixo, você perde uma vida: são 5 por fase no Fácil e 3 no Médio e no Difícil. Passe de fase para ganhar de 1 a 3 estrelas e abrir a próxima. Aperte P ou Esc para pausar.",
       ],

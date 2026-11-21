@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two cages and a moving brick. */
+/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two baskets and a moving brick. */
 const level = [
   "............",
   "SSIaaaaaaISS",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Su GameLake il gioco ha un look retrò da **sala giochi al tramonto**: un sole al neon, un pavimento a griglia luminoso, una **palla luminosa**, una **racchetta cromata** e **mattoni cromati lucidi**. Ogni livello ha un obiettivo: **ripulire il campo**, **liberare le tartarughe**, **raccogliere le monete**, **battere il boss** o **arrivare a un punteggio**. Se ci riesci guadagni da 1 a 3 stelle e apri il livello successivo.",
+          text: "Su GameLake il gioco ha un look tranquillo da **caffè d’angolo**: una parete color crema con le piastrelle, un bancone di legno, una **palla color crema**, un **vassoio di legno** come racchetta e **mattoni pastello**, ogni colore con la sua piccola forma. Ogni livello ha un obiettivo: **ripulire il campo**, **liberare i gattini**, **raccogliere le monete**, **battere il boss** o **arrivare a un punteggio**. Se ci riesci guadagni da 1 a 3 stelle e apri il livello successivo.",
         },
         {
           type: "diagram",
@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Un campo di Rompi mattoni: mattoni d’acciaio negli angoli in alto con due mattoni di cristallo, file di mattoni colorati con due mattoni moneta dorati, due gabbie con dentro una tartaruga, due mattoni rossi di TNT al centro, due muri scuri e indistruttibili alle estremità di una fila e, più in basso, due mattoni mobili con frecce ai lati, più la palla e la racchetta.",
+          alt: "Un campo di Rompi mattoni: mattoni d’acciaio negli angoli in alto con due mattoni di cristallo, file di mattoni colorati con due mattoni moneta dorati, due cestini con dentro un gattino addormentato, due mattoni rossi di TNT al centro, due muri scuri e indistruttibili alle estremità di una fila e, più in basso, due mattoni mobili con frecce ai lati, più la palla e la racchetta.",
           caption:
-            "Un livello di esempio più avanti: acciaio, cristallo, mattoni moneta, gabbie, TNT, muri e due mattoni mobili.",
+            "Un livello di esempio più avanti: acciaio, cristallo, mattoni moneta, cestini, TNT, muri e due mattoni mobili.",
         },
       ],
     },
@@ -59,7 +59,7 @@ const article: TranslatedArticle = {
             "**Muovi la racchetta.** Trascina ovunque per farla scorrere. Sul telefono c’è anche una striscia sotto il campo dove far scorrere il pollice, così non copri mai la palla. Sul computer muovi il mouse (la racchetta lo segue direttamente) o usa le frecce o A e D.",
             "**Lancia la palla.** La palla parte appoggiata sulla racchetta. Tocca, clicca o premi Spazio per lanciarla.",
             "**Tienila in gioco.** Porta la racchetta sotto la palla ogni volta che scende. Il punto in cui cade sulla racchetta decide dove andrà dopo (vedi sotto).",
-            "**Raggiungi l’obiettivo.** Ripulisci il campo, libera le tartarughe, raccogli le monete, batti il boss o arriva al punteggio: quello che chiede il livello. Poi si apre il successivo.",
+            "**Raggiungi l’obiettivo.** Ripulisci il campo, libera i gattini, raccogli le monete, batti il boss o arriva al punteggio: quello che chiede il livello. Poi si apre il successivo.",
             "**Non restare senza vite.** Ogni palla che cade in fondo costa una vita. Ogni livello ti dà 5 vite in Facile e 3 in Medio e Difficile. Premi P o Esc per la pausa e usa lo schermo intero per un campo più grande.",
           ],
         },
@@ -109,9 +109,9 @@ const article: TranslatedArticle = {
               "Fa esplodere i mattoni intorno. Altra TNT presa nell’esplosione salta anche lei, a catena.",
             ],
             [
-              "Gabbia",
+              "Cestino",
               "2",
-              "Rompendola liberi una tartarughina. Alcuni livelli ti chiedono di liberarle tutte.",
+              "Rompendolo liberi un gattino. Alcuni livelli ti chiedono di liberarli tutti.",
             ],
             ["Mattone mobile", "Dipende", "Scivola da un lato all’altro: scegli bene il momento."],
             ["Muro", "Non si rompe mai", "Mira intorno a lui."],
@@ -215,7 +215,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Qual è lo scopo di Rompi mattoni?",
-      "Far rimbalzare la palla sulla racchetta per rompere i mattoni, senza lasciarla cadere in fondo. Ogni livello ha un obiettivo: ripulire il campo, liberare le tartarughe, raccogliere le monete, battere il boss o arrivare a un punteggio.",
+      "Far rimbalzare la palla sulla racchetta per rompere i mattoni, senza lasciarla cadere in fondo. Ogni livello ha un obiettivo: ripulire il campo, liberare i gattini, raccogliere le monete, battere il boss o arrivare a un punteggio.",
     ],
     [
       "Come si muove la racchetta sul telefono?",

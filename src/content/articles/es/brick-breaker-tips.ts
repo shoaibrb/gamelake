@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Todos los juegos de romper ladrillos te dejan dirigir la bola con la pala. En GameLake, el punto donde la bola cae en la pala cromada decide su nueva dirección: el centro la manda casi recta hacia arriba, a mitad de camino sale un poco inclinada y en el mismo extremo sale con el ángulo más cerrado.",
+          text: "Todos los juegos de romper ladrillos te dejan dirigir la bola con la pala. En GameLake, el punto donde la bola cae en la bandeja de madera decide su nueva dirección: el centro la manda casi recta hacia arriba, a mitad de camino sale un poco inclinada y en el mismo extremo sale con el ángulo más cerrado.",
         },
         {
           type: "diagram",
@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Mira también el objetivo del nivel. En uno de «liberar a las tortugas» solo tienes que romper las jaulas (2 golpes cada una), y en uno de «llegar a una puntuación» puedes olvidarte del último ladrillo en cuanto tengas los puntos.",
+          text: "Mira también el objetivo del nivel. En uno de «liberar a los gatitos» solo tienes que romper las cestas (2 golpes cada una), y en uno de «llegar a una puntuación» puedes olvidarte del último ladrillo en cuanto tengas los puntos.",
         },
       ],
     },

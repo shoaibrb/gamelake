@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two cages and a moving brick. */
+/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two baskets and a moving brick. */
 const level = [
   "............",
   "SSIaaaaaaISS",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'te oyunun retro bir **gün batımı atari salonu** görünümü var: neon bir güneş, parlayan ızgara bir zemin, **parlayan bir top**, **krom bir raket** ve **parlak krom bloklar**. Her bölümün bir hedefi vardır: **tahtayı temizle**, **kaplumbağaları kurtar**, **altınları topla**, **boss'u yen** ya da **bir puana ulaş**. Hedefe ulaşınca 1–3 yıldız kazanır ve sonraki bölümü açarsın.",
+          text: "GameLake'te oyunun sakin bir **köşe kafe** görünümü var: fayanslı krem bir duvar, ahşap bir tezgâh, **krem renkli bir top**, raket olarak **ahşap bir tepsi** ve her rengin kendi küçük şekli olan **pastel bloklar**. Her bölümün bir hedefi vardır: **tahtayı temizle**, **kedi yavrularını kurtar**, **altınları topla**, **boss'u yen** ya da **bir puana ulaş**. Hedefe ulaşınca 1–3 yıldız kazanır ve sonraki bölümü açarsın.",
         },
         {
           type: "diagram",
@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Bir Blok Kırma tahtası: üst köşelerde çelik bloklar ve iki kristal blok, iki altın blokla birlikte renkli blok sıraları, içinde birer kaplumbağa olan iki kafes, ortada iki kırmızı TNT bloğu, bir sıranın iki ucunda kırılmayan iki koyu duvar ve daha aşağıda iki yanında oklar olan iki hareketli blok; bir de top ve raket.",
+          alt: "Bir Blok Kırma tahtası: üst köşelerde çelik bloklar ve iki kristal blok, iki altın blokla birlikte renkli blok sıraları, içinde birer uyuyan kedi yavrusu olan iki sepet, ortada iki kırmızı TNT bloğu, bir sıranın iki ucunda kırılmayan iki koyu duvar ve daha aşağıda iki yanında oklar olan iki hareketli blok; bir de top ve raket.",
           caption:
-            "İleriki bölümlerden bir örnek: çelik, kristal, altın bloklar, kafesler, TNT, duvarlar ve iki hareketli blok.",
+            "İleriki bölümlerden bir örnek: çelik, kristal, altın bloklar, sepetler, TNT, duvarlar ve iki hareketli blok.",
         },
       ],
     },
@@ -59,7 +59,7 @@ const article: TranslatedArticle = {
             "**Raketi oynat.** Kaydırmak için herhangi bir yerde sürükle. Telefonda tahtanın altında başparmağını kaydırman için bir şerit de var; böylece parmağın topu hiç kapatmaz. Bilgisayarda fareyi oynat (raket onu doğrudan izler) ya da ok tuşlarını veya A ile D'yi kullan.",
             "**Topu at.** Top raketin üstünde durarak başlar. Yukarı göndermek için dokun, tıkla ya da Boşluk'a bas.",
             "**Sektirmeye devam et.** Top her indiğinde raketi altına getir. Topun rakete düştüğü yer nereye gideceğini belirler (aşağıya bak).",
-            "**Hedefe ulaş.** Tahtayı temizle, kaplumbağaları kurtar, altınları topla, boss'u yen ya da puana ulaş: bölüm ne istiyorsa. Sonra sıradaki bölüm açılır.",
+            "**Hedefe ulaş.** Tahtayı temizle, kedi yavrularını kurtar, altınları topla, boss'u yen ya da puana ulaş: bölüm ne istiyorsa. Sonra sıradaki bölüm açılır.",
             "**Canların bitmesin.** Aşağıdan düşen her top bir cana mal olur. Her bölümde Kolay'da 5, Orta ve Zor'da 3 canın var. Durdurmak için P ya da Esc'ye bas; tam ekran tahtayı büyütür.",
           ],
         },
@@ -109,9 +109,9 @@ const article: TranslatedArticle = {
               "Çevresindeki blokları patlatır. Patlamaya yakalanan başka TNT de patlar, zincirleme.",
             ],
             [
-              "Kafes",
+              "Sepet",
               "2",
-              "Kırınca küçük bir kaplumbağa kurtulur. Bazı bölümler hepsini kurtarmanı ister.",
+              "Kırınca küçük bir kedi yavrusu kurtulur. Bazı bölümler hepsini kurtarmanı ister.",
             ],
             ["Hareketli blok", "Değişir", "Sağa sola kayar, atışının zamanını iyi ayarla."],
             ["Duvar", "Hiç kırılmaz", "Etrafından nişan al."],
@@ -215,7 +215,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Blok Kırma oyununun amacı nedir?",
-      "Topu raketinden sektirerek blokları kırmak ve topun aşağıdan düşmesine izin vermemek. Her bölümün bir hedefi vardır: tahtayı temizlemek, kaplumbağaları kurtarmak, altınları toplamak, boss'u yenmek ya da bir puana ulaşmak.",
+      "Topu raketinden sektirerek blokları kırmak ve topun aşağıdan düşmesine izin vermemek. Her bölümün bir hedefi vardır: tahtayı temizlemek, kedi yavrularını kurtarmak, altınları toplamak, boss'u yenmek ya da bir puana ulaşmak.",
     ],
     [
       "Telefonda raket nasıl kontrol edilir?",

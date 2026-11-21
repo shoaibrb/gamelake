@@ -1619,11 +1619,11 @@ const nl: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Speel Brick Breaker gratis online in je browser: schuif het chromen batje heen en weer, laat de gloeiende bal stuiteren en sloop alle stenen onder een neonzonsondergang. Eindeloze levels op Makkelijk, Gemiddeld en Moeilijk met elke 10e level een eindbaas, acht power-ups, TNT-kettingen, combo’s tot ×5, elke dag een nieuw dagelijks level en online scoreraces met vrienden. Zonder download en gemaakt voor je telefoon.",
+        "Speel Brick Breaker gratis online in je browser: schuif het houten dienblad heen en weer, laat de crèmekleurige bal stuiteren en sloop alle stenen in een knus hoekcafé. Eindeloze levels op Makkelijk, Gemiddeld en Moeilijk met elke 10e level een eindbaas, acht power-ups, TNT-kettingen, combo’s tot ×5, elke dag een nieuw dagelijks level en online scoreraces met vrienden. Zonder download en gemaakt voor je telefoon.",
       howTo: [
         "Sleep ergens op het scherm om het batje naar links en rechts te schuiven. Op een telefoon kun je ook met je duim over de strook onder het speelveld schuiven, zodat je de bal niet afdekt. Op een computer gebruik je de muis, de pijltjestoetsen of A en D.",
         "Tik, klik of druk op de spatiebalk om de bal te lanceren. Waar de bal het batje raakt, bepaalt de hoek: het midden stuurt hem recht omhoog, de uiteinden sturen hem schuin naar de zijkant.",
-        "Haal het doel van het level: ruim het veld leeg, bevrijd de schildpadden, verzamel de munten, versla de eindbaas of haal een bepaalde score. Gekleurde stenen breken in één klap, stalen in twee en kristallen in drie. Muren breken nooit, dus mik eromheen.",
+        "Haal het doel van het level: ruim het veld leeg, bevrijd de kittens, verzamel de munten, versla de eindbaas of haal een bepaalde score. Gekleurde stenen breken in één klap, stalen in twee en kristallen in drie. Muren breken nooit, dus mik eromheen.",
         "Vang de capsules die uit gebroken stenen vallen: Breed batje, Drie ballen, Trage bal, Plakbatje, Laser, Vuurbal, Schild en Magneet. Ontwijk de twee slechte: Krimp en Snelle bal.",
         "Valt de bal onderaan weg, dan verlies je een leven: je hebt er 5 per level op Makkelijk en 3 op Gemiddeld en Moeilijk. Haal een level om 1–3 sterren te verdienen en het volgende te openen. Druk op P of Esc om te pauzeren.",
       ],

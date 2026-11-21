@@ -8,10 +8,10 @@ const classic = [
   "aaaaaaaaaaaa",
   "ffffffffffff",
   "ffffffffffff",
-  "cccccccccccc",
-  "cccccccccccc",
   "bbbbbbbbbbbb",
   "bbbbbbbbbbbb",
+  "cccccccccccc",
+  "cccccccccccc",
 ];
 
 const article: TranslatedArticle = {
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
           },
           alt: "Un tablero con ocho filas completas de ladrillos: dos filas rosas arriba, luego dos naranjas, dos verdes y dos amarillas abajo, con la bola y la pala debajo.",
           caption:
-            "La disposición original de ocho filas (dos filas de cada uno de cuatro colores), dibujada con los ladrillos de cromo de GameLake.",
+            "La disposición original de ocho filas (dos filas de cada uno de cuatro colores), dibujada con los ladrillos de cafetería de GameLake.",
         },
         {
           type: "p",
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
             [
               "Filas de ladrillos de colores",
               "1976",
-              "Ladrillos de cromo relucientes en colores neón",
+              "Ladrillos en tonos pastel, cada color con su figura",
             ],
             ["Más de una bola", "1978", "Potenciador Tres bolas"],
             [

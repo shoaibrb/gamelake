@@ -1619,11 +1619,11 @@ const it: GuideSet = {
     },
     brickbreaker: {
       intro:
-        "Gioca a Rompi mattoni online gratis: muovi la racchetta cromata, fai rimbalzare la palla luminosa e rompi tutti i mattoni sotto un tramonto al neon. Livelli infiniti in Facile, Medio e Difficile con un boss ogni 10 livelli, otto potenziamenti, catene di TNT, combo fino a ×5, un nuovo livello del giorno ogni giorno e sfide a punteggio online con gli amici. Senza download, pensato per il telefono.",
+        "Gioca a Rompi mattoni online gratis: muovi la vassoio di legno, fai rimbalzare la palla color crema e rompi tutti i mattoni in un accogliente caffè d’angolo. Livelli infiniti in Facile, Medio e Difficile con un boss ogni 10 livelli, otto potenziamenti, catene di TNT, combo fino a ×5, un nuovo livello del giorno ogni giorno e sfide a punteggio online con gli amici. Senza download, pensato per il telefono.",
       howTo: [
         "Trascina il dito ovunque per far scorrere la racchetta a sinistra e a destra. Sul telefono puoi anche far scorrere il pollice nella striscia sotto il campo, così non copri mai la palla. Sul computer, muovi il mouse o usa le frecce o A e D.",
         "Tocca, clicca o premi Spazio per lanciare la palla. Il punto in cui colpisce la racchetta decide l’angolo: al centro va dritta verso l’alto, ai bordi parte di lato.",
-        "Raggiungi l’obiettivo del livello: ripulire il campo, liberare le tartarughe, raccogliere le monete, battere il boss o arrivare a un punteggio. I mattoni colorati si rompono con un colpo, quelli d’acciaio con due e quelli di cristallo con tre. I muri non si rompono mai, quindi mira intorno a loro.",
+        "Raggiungi l’obiettivo del livello: ripulire il campo, liberare i gattini, raccogliere le monete, battere il boss o arrivare a un punteggio. I mattoni colorati si rompono con un colpo, quelli d’acciaio con due e quelli di cristallo con tre. I muri non si rompono mai, quindi mira intorno a loro.",
         "Prendi le capsule che cadono dai mattoni rotti: Racchetta larga, Tre palle, Palla lenta, Racchetta appiccicosa, Laser, Palla di fuoco, Scudo e Calamita. Schiva le due cattive: Rimpicciolisci e Palla veloce.",
         "Se la palla cade in fondo perdi una vita: ne hai 5 per livello in Facile e 3 in Medio e Difficile. Completa un livello per guadagnare da 1 a 3 stelle e aprire il successivo. Premi P o Esc per mettere in pausa.",
       ],

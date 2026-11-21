@@ -1401,7 +1401,7 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   brickbreaker: {
-    c: ["#2e1052", "#1e0b3a", "#140726"],
+    c: ["#F3E8DB", "#EDE0CF", "#E8D9C6"],
     marks: [
       ["wall", 0, 0, 170, 0],
       ["wall", 100, 100, 170, 0, 0.045],
