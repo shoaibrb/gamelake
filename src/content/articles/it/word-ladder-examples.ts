@@ -23,12 +23,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["PANE", "CANE", "CASE", "CASA"],
             focus: ["1,0", "2,2", "3,3"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
           },
-          alt: "Una scala di parole letta dall'alto in basso: PANE, CANE, CASE, CASA. PANE e CASA sono evidenziate e la lettera cambiata in ogni riga è cerchiata di verde lime.",
+          alt: "Una scala di parole letta dall'alto in basso: PANE, CANE, CASE, CASA. PANE e CASA sono evidenziate e la lettera cambiata in ogni riga è cerchiata d'oro.",
           caption: "Da PANE a CASA in tre passi: cambia la P, poi la N, poi la E.",
         },
         {
@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["ORO", "ORE", "TRE"],
                 focus: ["1,2", "2,0"],
                 found: [["0,0", "0,2"], ["2,0", "2,2"]],
@@ -180,7 +180,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["PANE", "CANE", "CASE", "CASA"],
                 focus: ["1,0", "2,2", "3,3"],
                 found: [["0,0", "0,3"], ["3,0", "3,3"]],

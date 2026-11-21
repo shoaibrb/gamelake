@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
               "MUSIK"
             ]
           },
-          "alt": "Startwörter auf dem Feld KUNST: N türkis aus HERAN, T orange aus FOLGT, U orange sowie S und K türkis aus MUSIK.",
+          "alt": "Startwörter auf dem Feld KUNST: N gelb aus HERAN, T grün aus FOLGT, U grün sowie S und K gelb aus MUSIK.",
           "caption": "Bei KUNST finden die drei Startwörter U an Stelle 2 und T an Stelle 5 und zeigen N, S und K an anderen Stellen."
         }
       ]
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Auf der Tastatur mit 8 Wörtern hat jede Taste acht kleine Kästchen, eins pro Feld, in zwei Reihen zu je vier. Schau dir eine Taste an, bevor du sie benutzt: Ein Buchstabe, der auf den meisten Feldern dunkel ist, lohnt sich nur dort, wo er orange oder türkis ist."
+          "text": "Auf der Tastatur mit 8 Wörtern hat jede Taste acht kleine Kästchen, eins pro Feld, in zwei Reihen zu je vier. Schau dir eine Taste an, bevor du sie benutzt: Ein Buchstabe, der auf den meisten Feldern dunkel ist, lohnt sich nur dort, wo er grün oder gelb ist."
         }
       ]
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie entscheide ich, welches Feld ich als Nächstes löse?",
-      "Nimm das mit den wenigsten noch möglichen Wörtern, meist das mit den meisten orangen Kacheln."
+      "Nimm das mit den wenigsten noch möglichen Wörtern, meist das mit den meisten grünen Kacheln."
     ],
     [
       "Sind 8 Wörter schwerer als 4?",

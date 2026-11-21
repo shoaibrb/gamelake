@@ -27,7 +27,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cherchez le mot bizarre : celui qui ne semble aller **nulle part** au début, ou à un seul endroit. Il appartient souvent au groupe orange ou violet. Demandez-vous ce qu'il pourrait avoir en commun avec trois autres mots de la grille, et le groupe apparaît souvent.",
+          text: "Cherchez le mot bizarre : celui qui ne semble aller **nulle part** au début, ou à un seul endroit. Il appartient souvent au groupe bleu ou rose. Demandez-vous ce qu'il pourrait avoir en commun avec trois autres mots de la grille, et le groupe apparaît souvent.",
         },
         {
           type: "diagram",
@@ -64,7 +64,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Les groupes à compléter (orange sur GameLake) sont ceux qui échappent le plus. Dites chaque mot avec un mot courant devant ou derrière : POISSON-___, ___ DE MER, PORTE-___, PARA___. Si trois ou quatre mots forment soudain des expressions, vous tenez le groupe.",
+          text: "Les groupes à compléter (bleu sur GameLake) sont ceux qui échappent le plus. Dites chaque mot avec un mot courant devant ou derrière : POISSON-___, ___ DE MER, PORTE-___, PARA___. Si trois ou quatre mots forment soudain des expressions, vous tenez le groupe.",
         },
         {
           type: "table",
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le groupe violet est souvent un jeu de mots : un mot caché, un nombre, une lettre. Les mots longs qui ne vont nulle part sont le meilleur indice. Lisez-les lentement et cherchez des mots plus courts à l'intérieur : **RAT**ure, **LOUP**e, **COQ**uille et **CHÂT**aigne cachent des animaux. D'autres groupes de jeux de mots utilisent des mots qui se lisent dans les deux sens (KAYAK, RADAR, ÉTÉ) ou qui commencent par un h muet.",
+          text: "Le groupe rose est souvent un jeu de mots : un mot caché, un nombre, une lettre. Les mots longs qui ne vont nulle part sont le meilleur indice. Lisez-les lentement et cherchez des mots plus courts à l'intérieur : **RAT**ure, **LOUP**e, **COQ**uille et **CHÂT**aigne cachent des animaux. D'autres groupes de jeux de mots utilisent des mots qui se lisent dans les deux sens (KAYAK, RADAR, ÉTÉ) ou qui commencent par un h muet.",
         },
       ],
     },
@@ -131,7 +131,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quel groupe est le plus difficile ?",
-      "Généralement celui du jeu de mots (violet sur GameLake) : mots cachés, palindromes et autres astuces. Viennent ensuite les expressions à compléter (orange).",
+      "Généralement celui du jeu de mots (rose sur GameLake) : mots cachés, palindromes et autres astuces. Viennent ensuite les expressions à compléter (bleu).",
     ],
     [
       "Faut-il tenter sa chance quand on n'est pas sûr ?",

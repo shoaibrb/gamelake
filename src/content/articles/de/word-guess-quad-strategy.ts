@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Such nach den Startwörtern das Feld mit dem meisten Orange: das, auf das nur noch ein oder zwei Wörter passen. Löse es – die Buchstaben, die du dort bestätigst, helfen oft auch bei den anderen."
+          "text": "Such nach den Startwörtern das Feld mit dem meisten Grün: das, auf das nur noch ein oder zwei Wörter passen. Löse es – die Buchstaben, die du dort bestätigst, helfen oft auch bei den anderen."
         },
         {
           "type": "diagram",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
               "LOGIK"
             ]
           },
-          "alt": "Der vierte Versuch LOGIK löst dieses Feld: alle fünf Kacheln orange.",
+          "alt": "Der vierte Versuch LOGIK löst dieses Feld: alle fünf Kacheln grün.",
           "caption": "Ein Feld in vier Versuchen gelöst; fünf Versuche bleiben für drei Felder."
         }
       ]
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Jede Taste hat ein Kästchen pro Feld. Ein Buchstabe, der auf drei Feldern dunkel und auf einem türkis ist, zeigt dir genau, welches Feld ihn braucht. Prüf vor jedem Versuch die Kästchen der Buchstaben, die du verwenden willst."
+          "text": "Jede Taste hat ein Kästchen pro Feld. Ein Buchstabe, der auf drei Feldern dunkel und auf einem gelb ist, zeigt dir genau, welches Feld ihn braucht. Prüf vor jedem Versuch die Kästchen der Buchstaben, die du verwenden willst."
         }
       ]
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Welches Feld soll ich zuerst lösen?",
-      "Das mit den wenigsten noch möglichen Wörtern, meist das mit den meisten orangen Kacheln."
+      "Das mit den wenigsten noch möglichen Wörtern, meist das mit den meisten grünen Kacheln."
     ],
     [
       "Wie gehen mir die Versuche nicht aus?",

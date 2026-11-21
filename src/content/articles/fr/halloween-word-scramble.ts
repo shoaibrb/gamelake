@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Halloween", tiles: "QETSTELEU", slots: "SQU______" },
+          diagram: { kind: "letters", look: "fridge", theme: "Halloween", tiles: "QETSTELEU", slots: "SQU______" },
           alt: "Les lettres mélangées Q E T S T E L E U sur des tuiles crème et, dessous, la ligne de réponse commencée : S Q U vide vide vide vide vide vide.",
           caption: "À mi-chemin : une fois les premières lettres en place, le reste du mot est bien plus facile à voir.",
         },

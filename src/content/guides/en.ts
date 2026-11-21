@@ -1036,15 +1036,15 @@ const en: GuideSet = {
       howTo: [
         "Look at the sixteen words and spot four that share something: a kind of thing, a word that fits a blank, or a hidden pattern.",
         "Tap the four words, then Submit. A right guess turns them into a coloured bar with the group's name.",
-        "A wrong guess costs one of your four lily pads. If three of your four were right, Hops tells you you're one away.",
-        "Groups come in four levels, coloured lime (easiest), teal, orange and violet (wordplay). Easy boards use the first two; Medium has one of each; Hard leans on the trickiest.",
+        "A wrong guess costs one of your four red pins. If three of your four were right, Hops tells you you're one away.",
+        "Groups come in four levels, coloured yellow (easiest), green, blue and pink (wordplay). Easy boards use the first two; Medium has one of each; Hard leans on the trickiest.",
         "Shuffle moves the words around, which often shows you a link you missed. Teach me has Hops name the easiest group left and give you one of its words.",
       ],
       tips: [
         "Find a word that can only go in one group first, then build that group around it.",
         "Watch for red herrings: if five words seem to fit one group, one of them belongs somewhere else.",
         "Say the words with a blank in front or behind, like ___FISH or FIRE___. Fill-in-the-blank groups are hard to see at first.",
-        "Look inside long words for hidden animals, numbers or other words. The violet group is usually wordplay.",
+        "Look inside long words for hidden animals, numbers or other words. The pink group is usually wordplay.",
       ],
       faq: [
         ["How do you play a word connections game?", "Find four groups of four words that share something in common. Pick four words and submit; you can make four mistakes before the round ends."],
@@ -2462,7 +2462,7 @@ const en: GuideSet = {
       "intro": "Play Word Guess Quad free online: four hidden 5-letter words at once, one keyboard and 9 tries. Every word you type lands on all four boards, and each board colours it for its own answer, so one good guess can light up several words. Switch to 8 words for the big 13-try challenge, come back for the Daily (the same four words for everyone, every day), and press Teach me when you're stuck: Hops picks the board closest to solving and shows a word that fits.",
       "howTo": [
         "Type any real 5-letter word and press Enter. It goes on all four boards at once.",
-        "Each board colours the guess for its own hidden word: orange = right letter in the right spot, teal (with a dot) = in that word but somewhere else, dark = not in that word.",
+        "Each board colours the guess for its own hidden word: green = right letter in the right spot, yellow (with a dot) = in that word but somewhere else, dark = not in that word.",
         "A board is solved when you type its word; it stops there and the other boards keep going.",
         "Solve all four within 9 tries to win. In 8-word mode you have 13 tries for eight boards.",
         "The keyboard shows one small patch per board, so you can see what each letter did on every board at a glance."
@@ -2471,7 +2471,7 @@ const en: GuideSet = {
         "Open with two or three words that use different common letters, such as RAISE, COUNT and GLYPH: together they test fifteen letters on every board.",
         "After the openers, finish the board with the fewest possible words left, then use what you learned there on the rest.",
         "Don't spend your last tries on boards you can't solve yet: aim each guess at a board where it can be the answer.",
-        "Watch the keyboard patches: a letter that is dark on three boards and orange on one tells you exactly where it goes.",
+        "Watch the keyboard patches: a letter that is dark on three boards and green on one tells you exactly where it goes.",
         "Learning? Press Teach me: Hops says which board to work on and a word that fits every clue. Coached games still count as wins."
       ],
       "faq": [
@@ -2489,7 +2489,7 @@ const en: GuideSet = {
         ],
         [
           "What does the keyboard show?",
-          "Each key has a small patch per board: orange, teal or dark for what that letter did on that board, and an empty patch once a board is solved."
+          "Each key has a small patch per board: green, yellow or dark for what that letter did on that board, and an empty patch once a board is solved."
         ],
         [
           "Is it like Quordle and Octordle?",

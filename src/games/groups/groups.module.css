@@ -1,13 +1,14 @@
 /*
- * Word Groups: sixteen glossy tiles on a dark slab over the lake. Picked tiles turn lime; a found group
- * becomes a coloured bar (lime, teal, orange, violet by level), and the mistakes left are lily pads that
- * sink one by one.
+ * Word Groups, "Corkboard" (Shoaib approved the "Word games: own frame" canvas, 21 Nov 2026): sixteen index cards pinned to a
+ * corkboard in a wooden frame. Picked cards lift and get a strip of yellow tape; a found group becomes a highlighter strip
+ * pinned across the top (yellow, green, blue, pink by level); the mistakes left are red pushpins that fall out one by one.
  */
 .wrap {
-  --lv1: #c8f53b;
-  --lv2: #1fd1c1;
-  --lv3: #ff8a57;
-  --lv4: #a08cff;
+  --lv1: #ffe066;
+  --lv2: #a6e396;
+  --lv3: #9ad6ff;
+  --lv4: #ffa8d6;
+  --pin: radial-gradient(circle at 35% 30%, #ff8a7a, #c4473d);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -23,10 +24,18 @@
   width: min(100%, 620px);
   margin: 0 auto;
   padding: clamp(10px, 2.4vw, 18px);
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(6, 21, 30, 0.66), rgba(6, 21, 30, 0.44));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(2, 14, 20, 0.35);
-  backdrop-filter: blur(3px);
+  border-radius: 6px;
+  /* cork in a wooden frame */
+  background:
+    radial-gradient(#a8784288 1px, transparent 1.5px) 0 0 / 9px 9px,
+    radial-gradient(#e0b88066 1px, transparent 1.5px) 4px 6px / 13px 13px,
+    #c4955f;
+  box-shadow:
+    inset 0 0 0 10px #8a5a32,
+    inset 0 0 0 12px #5a3519,
+    inset 0 0 40px rgba(0, 0, 0, 0.35),
+    0 14px 30px rgba(20, 10, 4, 0.45);
+  padding: clamp(20px, 4vw, 30px);
 }
 
 .grid {
@@ -40,18 +49,20 @@
   display: grid;
   place-items: center;
   min-width: 0;
-  height: clamp(62px, 15vw, 78px);
-  padding: 0 4px;
+  height: clamp(66px, 16vw, 92px);
+  padding: 14px 4px 0;
   border: 0;
-  border-radius: 16px;
+  border-radius: 2px;
+  /* an index card: red top rule, blue lines */
   background:
-    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 44%),
-    linear-gradient(165deg, #fffbf0 0%, #f1e6c9 100%);
-  box-shadow: inset 0 -3px 0 rgba(150, 125, 70, 0.35), 0 4px 0 #a8956a, 0 7px 12px rgba(2, 20, 26, 0.4);
-  color: #14303a;
+    linear-gradient(180deg, transparent 24%, #e88a8a 24% calc(24% + 2px), transparent calc(24% + 2px) 52%, #b8d4ee 52% calc(52% + 1px), transparent calc(52% + 1px) 76%, #b8d4ee 76% calc(76% + 1px), transparent calc(76% + 1px)),
+    #fffdf6;
+  box-shadow: 0 4px 8px rgba(30, 14, 4, 0.3);
+  color: #23324a;
   container-type: inline-size;
-  font: 800 clamp(13px, 3.4vw, 17px) / 1.1 var(--font-display);
-  letter-spacing: 0.02em;
+  font: 400 clamp(17px, 4.2vw, 22px) / 1.05 "Patrick Hand", cursive;
+  letter-spacing: 0.01em;
+  transform: rotate(var(--tilt, 0deg));
   text-align: center;
   cursor: pointer;
   transition: transform 0.12s, background 0.15s, box-shadow 0.15s;
@@ -73,21 +84,55 @@
   overflow-wrap: normal;
   word-break: normal;
 }
+.tile:nth-child(4n + 1) {
+  --tilt: -1.5deg;
+}
+.tile:nth-child(4n + 2) {
+  --tilt: 1deg;
+}
+.tile:nth-child(4n + 3) {
+  --tilt: -0.6deg;
+}
+.tile:nth-child(4n) {
+  --tilt: 1.6deg;
+}
+/* the pushpin holding each card */
+.tile::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: var(--pin);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35);
+}
 @media (hover: hover) {
   .tile:hover:not(.on) {
-    transform: translateY(-2px);
+    transform: rotate(var(--tilt, 0deg)) translateY(-2px);
   }
 }
 .tile:active {
-  transform: translateY(2px);
+  transform: rotate(var(--tilt, 0deg)) translateY(2px);
 }
+/* a picked card lifts off the cork and gets a strip of yellow tape instead of the pin */
 .on {
-  background:
-    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 44%),
-    linear-gradient(165deg, #ecff9e 0%, #c8f53b 55%, #9ccc18 100%);
-  box-shadow: inset 0 -3px 0 rgba(70, 100, 0, 0.4), 0 4px 0 #5f8400, 0 0 16px rgba(200, 245, 59, 0.45);
-  color: var(--on-splash);
-  transform: translateY(1px);
+  box-shadow:
+    0 0 0 3px #e8b04a,
+    0 12px 18px rgba(30, 14, 4, 0.38);
+  transform: rotate(var(--tilt, 0deg)) translateY(-4px);
+}
+.on::before {
+  top: -6px;
+  width: 36px;
+  height: 13px;
+  margin-left: -18px;
+  border-radius: 1px;
+  background: rgba(255, 224, 102, 0.88);
+  box-shadow: none;
+  transform: rotate(-4deg);
 }
 /* on Submit the picked tiles hop one after another */
 .hop {
@@ -95,14 +140,15 @@
   animation-delay: calc(var(--k, 0) * 70ms);
 }
 .teach {
-  box-shadow: inset 0 -3px 0 rgba(70, 100, 0, 0.4), 0 4px 0 #5f8400, 0 0 0 3px var(--buoy), 0 0 18px rgba(255, 107, 44, 0.55);
+  box-shadow:
+    0 0 0 3px #c4473d,
+    0 0 18px rgba(196, 71, 61, 0.55);
 }
 .shake .on {
   animation: shake 0.45s;
-  background:
-    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 44%),
-    linear-gradient(165deg, #ffc4a6 0%, #ff8a57 60%, #e0602c 100%);
-  box-shadow: inset 0 -3px 0 rgba(120, 40, 0, 0.35), 0 4px 0 #a8431a;
+  box-shadow:
+    0 0 0 3px #c4473d,
+    0 8px 14px rgba(30, 14, 4, 0.38);
 }
 
 /* a found group */
@@ -110,28 +156,46 @@
   display: grid;
   gap: 3px;
   justify-items: center;
-  padding: 12px 10px;
-  border-radius: 16px;
-  background:
-    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
-    var(--lv);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 4px 0 rgba(0, 0, 0, 0.28);
-  color: #0a1f2b;
+  position: relative;
+  padding: 10px 10px 8px;
+  border-radius: 2px;
+  background: var(--lv);
+  box-shadow: 0 6px 10px rgba(30, 14, 4, 0.3);
+  color: #23324a;
   text-align: center;
 }
+/* a highlighter strip pinned at both ends */
+.bar::before,
+.bar::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pin);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35);
+}
+.bar::before {
+  left: 10px;
+}
+.bar::after {
+  right: 10px;
+}
 .bar b {
-  font: 800 clamp(14px, 3.6vw, 17px) / 1.15 var(--font-display);
-  letter-spacing: 0.02em;
+  color: #3a2a1a;
+  font: 700 clamp(11px, 2.8vw, 12.5px) / 1.2 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 .bar span {
-  font: 700 clamp(11px, 2.9vw, 13px) / 1.3 var(--font-sans);
-  letter-spacing: 0.03em;
+  font: 400 clamp(17px, 4.2vw, 21px) / 1.2 "Patrick Hand", cursive;
 }
 .barNew {
   animation: barIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* mistakes left: lily pads */
+/* mistakes left: red pushpins */
 .lives {
   display: flex;
   align-items: center;
@@ -141,31 +205,20 @@
 }
 .livesLabel {
   margin-right: 4px;
-  color: var(--ink-muted);
+  color: #3a2a1a;
   font: 700 13px var(--font-sans);
 }
 .pad {
-  position: relative;
-  width: 22px;
+  width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #9be36b, #3e8a17 70%);
-  box-shadow: 0 2px 0 #1f5a0a;
+  background: var(--pin);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
   transition: transform 0.4s, opacity 0.4s;
 }
-.pad::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  background: rgba(6, 21, 30, 0.75);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform: translateX(-50%);
-}
 .padGone {
-  opacity: 0.22;
+  opacity: 0.25;
+  background: rgba(0, 0, 0, 0.3);
   transform: translateY(5px) scale(0.8);
 }
 
@@ -173,10 +226,16 @@
   display: grid;
   gap: 8px;
 }
-.submit:not(:disabled) {
-  background: var(--splash);
-  color: var(--on-splash);
-  box-shadow: 0 4px 0 var(--splash-press);
+/* Shuffle, Deselect, New game: cards of paper; Submit: amber */
+.tool {
+  background: rgba(255, 253, 246, 0.9) !important;
+  color: #3a2a1a !important;
+  box-shadow: 0 3px 0 rgba(60, 30, 10, 0.35) !important;
+}
+.submit.tool:not(:disabled) {
+  background: #e8b04a !important;
+  color: #2a1a10 !important;
+  box-shadow: 0 4px 0 #a8742a !important;
   font-weight: 800;
 }
 
@@ -184,8 +243,8 @@
   .wrap {
     min-height: 420px;
   }
-  .tile {
-    border-radius: 12px;
+  .slab {
+    padding: 18px 14px;
   }
 }
 

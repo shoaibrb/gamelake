@@ -26,7 +26,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Look for an odd word out: one that seems to fit **nothing** at first, or only one thing. It's usually part of the orange or violet group. Ask what it could possibly share with three other words on the board, and that group often appears.",
+          text: "Look for an odd word out: one that seems to fit **nothing** at first, or only one thing. It's usually part of the blue or pink group. Ask what it could possibly share with three other words on the board, and that group often appears.",
         },
         {
           type: "diagram",
@@ -36,7 +36,7 @@ const article: Article = {
             picked: ["ZIPPER"],
             mistakes: 0,
           },
-          alt: "A 4 by 4 board: PIANO, ECHO, SAW, COAT, MAP, ZIPPER, CHECK, GEAR, BOW, LAPTOP, BALL, COMB, DROP, KANGAROO, LOCK, FOREST. ZIPPER is selected in lime.",
+          alt: "A 4 by 4 board: PIANO, ECHO, SAW, COAT, MAP, ZIPPER, CHECK, GEAR, BOW, LAPTOP, BALL, COMB, DROP, KANGAROO, LOCK, FOREST. ZIPPER is picked with yellow tape.",
           caption: "ZIPPER fits almost nothing… except things with teeth. Look for three more: SAW, GEAR, COMB.",
         },
       ],
@@ -63,7 +63,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Fill-in-the-blank groups (orange on GameLake) are the ones people miss most. Say each word with a common word in front or behind: ___BALL, ___FISH, ___HOUSE, ___BOARD, FIRE___, SUN___, RAIN___, BUTTER___. If three or four words suddenly make compound words, you've found it.",
+          text: "Fill-in-the-blank groups (blue on GameLake) are the ones people miss most. Say each word with a common word in front or behind: ___BALL, ___FISH, ___HOUSE, ___BOARD, FIRE___, SUN___, RAIN___, BUTTER___. If three or four words suddenly make compound words, you've found it.",
         },
         {
           type: "table",
@@ -83,7 +83,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The violet group is usually wordplay: a hidden word, a sound, a spelling trick. Long words that don't fit anything are the best clue. Read them slowly and look for smaller words hiding inside: s**CAT**ter, **BEAR**d, **DOG**ma, **ANT**hem all hide animals. Other wordplay groups use words that sound like letters (SEA, TEA, EYE, PEA) or words that read the same backwards.",
+          text: "The pink group is usually wordplay: a hidden word, a sound, a spelling trick. Long words that don't fit anything are the best clue. Read them slowly and look for smaller words hiding inside: s**CAT**ter, **BEAR**d, **DOG**ma, **ANT**hem all hide animals. Other wordplay groups use words that sound like letters (SEA, TEA, EYE, PEA) or words that read the same backwards.",
         },
       ],
     },
@@ -130,7 +130,7 @@ const article: Article = {
     ],
     [
       "Which group is the hardest?",
-      "Usually the wordplay group (violet on GameLake): hidden words, sound-alikes and other tricks. Fill-in-the-blank groups (orange) come next.",
+      "Usually the wordplay group (pink on GameLake): hidden words, sound-alikes and other tricks. Fill-in-the-blank groups (blue) come next.",
     ],
     [
       "Should you guess when you're not sure?",

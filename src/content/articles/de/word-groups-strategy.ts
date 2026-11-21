@@ -27,7 +27,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Such das seltsame Wort: das, das zuerst **nirgends** hinzupassen scheint, oder nur an einer Stelle. Es gehört oft zur orangen oder violetten Gruppe. Frag dich, was es mit drei anderen Wörtern auf dem Feld gemeinsam haben könnte, und oft taucht die Gruppe auf.",
+          text: "Such das seltsame Wort: das, das zuerst **nirgends** hinzupassen scheint, oder nur an einer Stelle. Es gehört oft zur blauen oder rosa Gruppe. Frag dich, was es mit drei anderen Wörtern auf dem Feld gemeinsam haben könnte, und oft taucht die Gruppe auf.",
         },
         {
           type: "diagram",
@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
             picked: ["RECHEN"],
             mistakes: 0,
           },
-          alt: "Ein 4-mal-4-Feld: MANN, WAL, SÄGE, TASTATUR, BALL, RECHEN, KRAKE, KAMM, COMPUTER, DELFIN, FLOCKE, ZAHNRAD, AKKORDEON, BESEN, HAI, TELEFON. RECHEN ist grün markiert.",
+          alt: "Ein 4-mal-4-Feld: MANN, WAL, SÄGE, TASTATUR, BALL, RECHEN, KRAKE, KAMM, COMPUTER, DELFIN, FLOCKE, ZAHNRAD, AKKORDEON, BESEN, HAI, TELEFON. RECHEN ist mit gelbem Klebeband markiert.",
           caption: "RECHEN passt kaum irgendwohin … außer zu „haben Zähne“. Such die anderen: SÄGE, KAMM, ZAHNRAD … und HAI?",
         },
       ],
@@ -64,7 +64,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ergänzungsgruppen (Orange auf GameLake) entgehen einem am häufigsten. Sprich jedes Wort mit einem gängigen Wort davor oder dahinter: ___FISCH, HAUS___, SCHNEE___, SONNEN___. Bilden plötzlich drei oder vier Wörter Zusammensetzungen, hast du sie.",
+          text: "Ergänzungsgruppen (Blau auf GameLake) entgehen einem am häufigsten. Sprich jedes Wort mit einem gängigen Wort davor oder dahinter: ___FISCH, HAUS___, SCHNEE___, SONNEN___. Bilden plötzlich drei oder vier Wörter Zusammensetzungen, hast du sie.",
         },
         {
           type: "table",
@@ -131,7 +131,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Welche Gruppe ist die schwerste?",
-      "Meist die Wortspielgruppe (Violett auf GameLake): versteckte Wörter, Palindrome, Teekesselchen. Danach kommen die Ergänzungsgruppen (Orange).",
+      "Meist die Wortspielgruppe (Rosa auf GameLake): versteckte Wörter, Palindrome, Teekesselchen. Danach kommen die Ergänzungsgruppen (Blau).",
     ],
     [
       "Sollte man raten, wenn man unsicher ist?",

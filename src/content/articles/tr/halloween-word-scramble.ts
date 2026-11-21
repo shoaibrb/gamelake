@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Cadılar Bayramı", tiles: "SLEKİTE", slots: "İSK____" },
+          diagram: { kind: "letters", look: "fridge", theme: "Cadılar Bayramı", tiles: "SLEKİTE", slots: "İSK____" },
           alt: "Krem rengi kartlarda karışık harfler S L E K İ T E ve altında başlanmış cevap satırı: İ S K boşluk boşluk boşluk boşluk.",
           caption: "Yolun yarısı: ilk harfler yerine oturunca kelimenin geri kalanını görmek çok daha kolay.",
         },

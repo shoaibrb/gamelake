@@ -1035,15 +1035,15 @@ const it: GuideSet = {
       howTo: [
         "Guarda le sedici parole e individua quattro parole che hanno qualcosa in comune: un tipo di cosa, una parola che completa uno spazio vuoto o uno schema nascosto.",
         "Tocca le quattro parole, poi Conferma. Se hai indovinato, diventano una barra colorata con il nome del gruppo.",
-        "Un tentativo sbagliato ti costa una delle tue quattro ninfee. Se tre parole su quattro erano giuste, Hops ti dice che ti manca solo una parola.",
-        "I gruppi hanno quattro livelli, colorati di lime (il più facile), turchese, arancione e viola (giochi di parole). Le griglie Facili usano i primi due; Medio ne ha uno per colore; Difficile punta sui più insidiosi.",
+        "Un tentativo sbagliato ti costa una delle tue quattro puntine rosse. Se tre parole su quattro erano giuste, Hops ti dice che ti manca solo una parola.",
+        "I gruppi hanno quattro livelli, colorati di giallo (il più facile), verde, blu e rosa (giochi di parole). Le griglie Facili usano i primi due; Medio ne ha uno per colore; Difficile punta sui più insidiosi.",
         "Mescola rimescola le parole, e spesso ti fa vedere un legame che ti era sfuggito. Insegnami fa dire a Hops qual è il gruppo più facile rimasto e ti regala una delle sue parole.",
       ],
       tips: [
         "Cerca prima una parola che può stare in un solo gruppo, poi costruisci quel gruppo attorno a lei.",
         "Fai attenzione alle false piste: se cinque parole sembrano stare in un gruppo, una di loro appartiene a un altro.",
         "Pronuncia le parole con uno spazio vuoto davanti o dietro, come ___PESCE o FUOCO___. I gruppi con parole da completare all'inizio sono difficili da vedere.",
-        "Cerca dentro le parole lunghe animali, numeri o altre parole nascoste. Il gruppo viola di solito è un gioco di parole.",
+        "Cerca dentro le parole lunghe animali, numeri o altre parole nascoste. Il gruppo rosa di solito è un gioco di parole.",
       ],
       faq: [
         ["Come si gioca a un gioco di connessioni tra parole?", "Trova quattro gruppi da quattro parole che hanno qualcosa in comune. Scegli quattro parole e conferma; puoi fare quattro errori prima che il round finisca."],
@@ -2402,7 +2402,7 @@ const it: GuideSet = {
       "intro": "Il gioco indovina la parola, ma con quattro parole insieme. Gioca gratis online a Indovina 4 parole: quattro parole nascoste di 5 lettere insieme, una sola tastiera e 9 tentativi. Ogni parola che scrivi finisce su tutte e quattro le griglie e ognuna la colora secondo la sua soluzione, così un buon tentativo può accendere più parole alla volta. Passa a 8 parole per la grande sfida con 13 tentativi, torna ogni giorno per l'enigma del giorno (le stesse quattro parole per tutti) e premi Insegnami quando sei bloccato: Hops sceglie la griglia più vicina alla soluzione e ti mostra una parola che va bene.",
       "howTo": [
         "Scrivi una qualsiasi parola vera di 5 lettere e premi Invio. Va su tutte e quattro le griglie nello stesso momento.",
-        "Ogni griglia colora il tentativo secondo la sua parola nascosta: arancione = lettera giusta al posto giusto, verde acqua (con un puntino) = in quella parola ma in un altro posto, scuro = non c'è in quella parola.",
+        "Ogni griglia colora il tentativo secondo la sua parola nascosta: verde = lettera giusta al posto giusto, giallo (con un puntino) = in quella parola ma in un altro posto, scuro = non c'è in quella parola.",
         "Una griglia è risolta quando scrivi la sua parola: lì si ferma, mentre le altre griglie vanno avanti.",
         "Risolvile tutte e quattro entro 9 tentativi per vincere. Nella modalità 8 parole hai 13 tentativi per otto griglie.",
         "La tastiera mostra una piccola macchia per ogni griglia, così vedi con un'occhiata cosa ha fatto ogni lettera su ogni griglia."
@@ -2411,7 +2411,7 @@ const it: GuideSet = {
         "Apri con due o tre parole che usano lettere comuni diverse, come SPORT, CLIMA e FUNGE: insieme provano quindici lettere su ogni griglia.",
         "Dopo le aperture, chiudi la griglia con meno parole possibili rimaste, poi usa quello che hai scoperto lì sulle altre.",
         "Non sprecare gli ultimi tentativi su griglie che non puoi ancora risolvere: punta ogni parola su una griglia dove può essere la soluzione.",
-        "Guarda le macchie sulla tastiera: una lettera scura su tre griglie e arancione su una ti dice esattamente dove va.",
+        "Guarda le macchie sulla tastiera: una lettera scura su tre griglie e verde su una ti dice esattamente dove va.",
         "Stai imparando? Premi Insegnami: Hops ti dice su quale griglia lavorare e una parola che rispetta tutti gli indizi. Anche le partite con l'aiuto contano come vittorie."
       ],
       "faq": [
@@ -2429,7 +2429,7 @@ const it: GuideSet = {
         ],
         [
           "Cosa mostra la tastiera?",
-          "Ogni tasto ha una piccola macchia per griglia: arancione, verde acqua o scura secondo cosa ha fatto quella lettera su quella griglia, e una macchia vuota quando la griglia è risolta."
+          "Ogni tasto ha una piccola macchia per griglia: verde, gialla o scura secondo cosa ha fatto quella lettera su quella griglia, e una macchia vuota quando la griglia è risolta."
         ],
         [
           "È come Quordle e Octordle?",

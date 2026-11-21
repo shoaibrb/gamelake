@@ -8,7 +8,7 @@ const article: Article = {
   "description": "How to play a 4-word guessing game: one guess on four boards, 9 tries, what the colours and keyboard patches mean, and the 8-word mode with 13 tries.",
   "published": "2026-11-09",
   "updated": "2026-11-09",
-  "answer": "**In a 4-word guess game you hunt for four hidden 5-letter words at the same time with 9 tries.** Every word you type goes on all four boards, and **each board colours it for its own answer**: orange for the right spot, teal for elsewhere in that word, dark for not in that word. A board stops when you solve it; **solve all four within 9 tries to win** (8 words get 13 tries).",
+  "answer": "**In a 4-word guess game you hunt for four hidden 5-letter words at the same time with 9 tries.** Every word you type goes on all four boards, and **each board colours it for its own answer**: green for the right spot, yellow for elsewhere in that word, dark for not in that word. A board stops when you solve it; **solve all four within 9 tries to win** (8 words get 13 tries).",
   "sections": [
     {
       "heading": "The idea",
@@ -39,7 +39,7 @@ const article: Article = {
               "RAISE"
             ]
           },
-          "alt": "Board 1: RAISE against TRAIL. R, A and I are teal, S and E are dark.",
+          "alt": "Board 1: RAISE against TRAIL. R, A and I are yellow, S and E are dark.",
           "caption": "On TRAIL, R, A and I are in the word but in other spots."
         },
         {
@@ -51,7 +51,7 @@ const article: Article = {
               "RAISE"
             ]
           },
-          "alt": "Board 4: RAISE against HOUSE. S and E are orange, the other letters dark.",
+          "alt": "Board 4: RAISE against HOUSE. S and E are green, the other letters dark.",
           "caption": "On HOUSE, S and E are already in the right spots."
         },
         {
@@ -67,7 +67,7 @@ const article: Article = {
           "type": "ol",
           "items": [
             "Type a real 5-letter word and press Enter. It is checked against the word list and then goes on every open board.",
-            "**Orange**: right letter, right spot. **Teal with a dot**: the letter is in that board's word but somewhere else. **Dark**: not in that board's word (or not as many times as you typed it).",
+            "**Green**: right letter, right spot. **Yellow with a dot**: the letter is in that board's word but somewhere else. **Dark**: not in that board's word (or not as many times as you typed it).",
             "When you type a board's word, that board is solved and stops; the others keep going.",
             "You have **9 tries** for four boards. Solve all four to win.",
             "In the **8 words** mode you have 13 tries for eight boards."
@@ -80,7 +80,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "Each key on the keyboard carries **one small patch per board**: top left is board 1, top right board 2, bottom left board 3 and bottom right board 4 (eight patches in 8-word mode). The patch shows what that letter did on that board, so a quick look at E tells you whether it is orange on one board, teal on another and dark on the rest. Patches go blank once a board is solved."
+          "text": "Each key on the keyboard carries **one small patch per board**: top left is board 1, top right board 2, bottom left board 3 and bottom right board 4 (eight patches in 8-word mode). The patch shows what that letter did on that board, so a quick look at E tells you whether it is green on one board, yellow on another and dark on the rest. Patches go blank once a board is solved."
         }
       ]
     },
@@ -104,12 +104,12 @@ const article: Article = {
       "Yes, on every board that is still open. Once you solve a board, it stops taking guesses."
     ],
     [
-      "What do orange and teal mean?",
-      "Orange means the right letter in the right spot for that board's word; teal (with a dot) means the letter is in that word but in another spot."
+      "What do green and yellow mean?",
+      "Green means the right letter in the right spot for that board's word; yellow (with a dot) means the letter is in that word but in another spot."
     ],
     [
       "Can the four words share letters?",
-      "Yes. The words are picked independently, so the same letter can be orange on one board and dark on another."
+      "Yes. The words are picked independently, so the same letter can be green on one board and dark on another."
     ],
     [
       "Is there a new puzzle every day?",

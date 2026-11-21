@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "ZEIT", slots: "WORT", highlight: [0, 1, 2] },
-          alt: "Das Startwort ZEIT auf cremefarbenen Steinen, Z, E und I leuchten hellgrün, darunter das Zielwort WORT auf türkisen Steinen. Nur das T am Ende ist in beiden Wörtern gleich.",
-          caption: "ZEIT und WORT unterscheiden sich in drei Buchstaben (hellgrün), also braucht die Leiter mindestens drei Schritte. Das T bleibt stehen.",
+          diagram: { kind: "letters", look: "ladder", tiles: "ZEIT", slots: "WORT", highlight: [0, 1, 2] },
+          alt: "Das Startwort ZEIT auf cremefarbenen Steinen, Z, E und I leuchten golden, darunter das Zielwort WORT auf grünen Steinen. Nur das T am Ende ist in beiden Wörtern gleich.",
+          caption: "ZEIT und WORT unterscheiden sich in drei Buchstaben (golden), also braucht die Leiter mindestens drei Schritte. Das T bleibt stehen.",
         },
         {
           type: "p",
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["ZEIT", "WEIT", "WERT", "WORT"],
             focus: ["1,0", "2,2", "3,1"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
@@ -102,7 +102,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["HAUS", "HAUT", "HALT", "HOLT", "HOLZ"],
             focus: ["1,3", "2,2", "3,1", "4,3"],
             found: [["0,0", "0,3"], ["4,0", "4,3"]],

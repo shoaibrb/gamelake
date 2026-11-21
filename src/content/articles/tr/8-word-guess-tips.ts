@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
               "TENİS"
             ]
           },
-          "alt": "KONUT tahtasında açılışlar: BALIK'tan K turkuaz, YORUM'dan O ve U turuncu, TENİS'ten T turkuaz ve N turuncu.",
+          "alt": "KONUT tahtasında açılışlar: BALIK'tan K sarı, YORUM'dan O ve U yeşil, TENİS'ten T sarı ve N yeşil.",
           "caption": "KONUT'ta üç açılış O, N ve U'yu yerinde bulur, K ve T'nin kelimede başka yerde olduğunu gösterir."
         }
       ]
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "8 kelimelik klavyede her tuşta, dörderli iki sıra halinde, tahta başına bir olmak üzere sekiz küçük yama var. Bir tuşu kullanmadan önce tara: çoğu tahtada koyu olan bir harfi yalnızca turuncu ya da turkuaz olduğu yerde yazmaya değer."
+          "text": "8 kelimelik klavyede her tuşta, dörderli iki sıra halinde, tahta başına bir olmak üzere sekiz küçük yama var. Bir tuşu kullanmadan önce tara: çoğu tahtada koyu olan bir harfi yalnızca yeşil ya da sarı olduğu yerde yazmaya değer."
         }
       ]
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Sıradaki tahtayı nasıl seçerim?",
-      "En az olası kelimesi kalanı seç; genellikle en çok turuncu karesi olanı."
+      "En az olası kelimesi kalanı seç; genellikle en çok yeşil karesi olanı."
     ],
     [
       "8 kelime 4 kelimeden daha mı zor?",

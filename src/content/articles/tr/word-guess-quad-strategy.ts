@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Açılışlardan sonra en çok turuncusu olan tahtaya bak: hâlâ yalnızca bir iki kelimenin uyduğu tahta. Onu çöz; orada kesinleşen harfler çoğu zaman diğerlerine de yardım eder."
+          "text": "Açılışlardan sonra en çok yeşili olan tahtaya bak: hâlâ yalnızca bir iki kelimenin uyduğu tahta. Onu çöz; orada kesinleşen harfler çoğu zaman diğerlerine de yardım eder."
         },
         {
           "type": "diagram",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
               "KALIN"
             ]
           },
-          "alt": "Dördüncü tahmin KALIN o tahtayı çözer: beş karenin hepsi turuncu.",
+          "alt": "Dördüncü tahmin KALIN o tahtayı çözer: beş karenin hepsi yeşil.",
           "caption": "Bir tahta dört denemede bitti; üç tahta için beş hak kaldı."
         }
       ]
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Her tuşta tahta başına bir yama var. Üç tahtada koyu, birinde turkuaz olan bir harf sana hangi tahtanın ona ihtiyaç duyduğunu tam olarak söyler. Her tahminden önce kullanmayı düşündüğün harflerin yamalarına bak."
+          "text": "Her tuşta tahta başına bir yama var. Üç tahtada koyu, birinde sarı olan bir harf sana hangi tahtanın ona ihtiyaç duyduğunu tam olarak söyler. Her tahminden önce kullanmayı düşündüğün harflerin yamalarına bak."
         }
       ]
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Önce hangi tahtayı çözmeliyim?",
-      "En az olası kelimesi kalanı; genellikle en çok turuncu karesi olanı."
+      "En az olası kelimesi kalanı; genellikle en çok yeşil karesi olanı."
     ],
     [
       "Haklarımın bitmesini nasıl önlerim?",

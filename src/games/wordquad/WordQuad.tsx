@@ -4,6 +4,7 @@ import { a11yStrings } from "@/games/shared/a11yStrings";
 import { keyEventJamo } from "../shared/hangul";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/games";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -497,6 +498,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "wordquad", title: gameName("wordquad", locale), board: true }}
       scene="wordquad"
       modes={modes}
       mode={mode}
@@ -534,7 +536,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
       lesson={lesson?.text ?? null}
       teach={{ onClick: teach, disabled: !playing || flipping }}
       below={
-        <div className={wg.below}>
+        <div className={`${wg.below} ${s.type}`}>
           {locale === "ja" ? (
             <KanaPad
               keyClass={`${wg.key} ${s.key}`}
@@ -599,14 +601,14 @@ export function WordQuad({ locale }: { locale: Locale }) {
           </div>
           )}
           <div className={sh.controls}>
-            <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode === "daily" ? "four" : mode, true)}>
+            <button data-newgame type="button" className={`${sh.btn} ${s.tool}`} onClick={() => begin(mode === "daily" ? "four" : mode, true)}>
               {mode === "daily" ? w.practice : c.newGame}
             </button>
           </div>
         </div>
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div ref={wrap} className={`${s.wrap} ${s.type}`}>
         {size.w > 0 && (
           <div ref={scroller} className={s.scroll} style={scrolls ? { maxHeight: `${Math.round(boardsH - 20)}px` } : undefined}>
             <div className={s.boards} style={{ "--cols": cols, "--bgap": `${boardGap}px` } as CSSProperties}>

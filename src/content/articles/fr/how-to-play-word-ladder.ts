@@ -32,12 +32,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["LOUP", "COUP", "COUT", "CHUT", "CHAT"],
             focus: ["1,0", "2,3", "3,1", "4,2"],
             found: [["0,0", "0,3"], ["4,0", "4,3"]],
           },
-          alt: "Une échelle de mots lue de haut en bas : LOUP, COUP, COUT, CHUT, CHAT. Le mot de départ LOUP et le mot d'arrivée CHAT sont surlignés, et dans chaque ligne la seule lettre changée est entourée en vert citron.",
+          alt: "Une échelle de mots lue de haut en bas : LOUP, COUP, COUT, CHUT, CHAT. Le mot de départ LOUP et le mot d'arrivée CHAT sont surlignés, et dans chaque ligne la seule lettre changée est entourée en doré.",
           caption: "De LOUP à CHAT en quatre étapes. Chaque cercle marque la seule lettre changée par rapport au mot du dessus.",
         },
         {
@@ -60,7 +60,7 @@ const article: TranslatedArticle = {
             "Ou **tapez un mot entier** et appuyez sur **Entrée**. Sur ordinateur, vous pouvez utiliser votre propre clavier.",
             "Une étape qui enfreint les règles tremble et est refusée, avec la raison : le mot n'est pas dans la liste, vous avez changé plus d'une lettre ou c'est le même mot.",
             "**Annuler** retire la dernière étape quand vous voulez, autant de fois que vous voulez.",
-            "La lettre que vous venez de changer s'allume en vert citron, et les lettres déjà identiques à l'arrivée portent une petite marque dessous : vous voyez ce qu'il reste à changer.",
+            "La lettre que vous venez de changer s'allume en doré, et les lettres déjà identiques à l'arrivée portent une petite marque dessous : vous voyez ce qu'il reste à changer.",
           ],
         },
         {
@@ -166,7 +166,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["HEAD", "HEAL", "TEAL", "TELL", "TALL", "TAIL"],
             focus: ["1,3", "2,0", "3,2", "4,1", "5,2"],
             found: [["0,0", "0,3"], ["5,0", "5,3"]],

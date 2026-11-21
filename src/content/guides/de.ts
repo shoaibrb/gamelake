@@ -1036,15 +1036,15 @@ const de: GuideSet = {
       howTo: [
         "Schau dir die sechzehn Wörter an und such vier mit einer Gemeinsamkeit: eine Art von Ding, ein Wort, das in eine Lücke passt, oder ein verstecktes Muster.",
         "Tippe die vier Wörter an, dann Prüfen. Ist es richtig, werden sie zu einem farbigen Balken mit dem Namen der Gruppe.",
-        "Jeder Fehler kostet eines deiner vier Seerosenblätter. Waren drei der vier richtig, sagt dir Hops, dass nur eins fehlt.",
-        "Es gibt vier Gruppenstufen: Limettengrün (am leichtesten), Türkis, Orange und Violett (Wortspiel). Leicht nutzt die ersten beiden, Mittel eine von jeder, Schwer die kniffligsten.",
+        "Jeder Fehler kostet eines deiner vier roten Pinnnadeln. Waren drei der vier richtig, sagt dir Hops, dass nur eins fehlt.",
+        "Es gibt vier Gruppenstufen: Gelb (am leichtesten), Grün, Blau und Rosa (Wortspiel). Leicht nutzt die ersten beiden, Mittel eine von jeder, Schwer die kniffligsten.",
         "Mischen ordnet die Wörter neu an und zeigt oft eine übersehene Verbindung. Bei Zeig's mir nennt Hops die leichteste übrige Gruppe und eines ihrer Wörter.",
       ],
       tips: [
         "Such zuerst ein Wort, das nur in eine Gruppe passen kann, und bau die Gruppe darum herum.",
         "Vorsicht vor Fallen: Passen fünf Wörter in eine Gruppe, gehört eines woandershin.",
         "Sprich die Wörter mit einer Lücke davor oder dahinter, etwa ___FISCH oder HAUS___. Gerade im Deutschen stecken viele Gruppen in zusammengesetzten Wörtern.",
-        "Schau in lange Wörter hinein: Sie verstecken manchmal Tiere, Zahlen oder andere Wörter. Die violette Gruppe ist meist ein Wortspiel.",
+        "Schau in lange Wörter hinein: Sie verstecken manchmal Tiere, Zahlen oder andere Wörter. Die rosa Gruppe ist meist ein Wortspiel.",
       ],
       faq: [
         ["Wie spielt man Wortgruppen?", "Du findest vier Gruppen aus je vier Wörtern mit einer Gemeinsamkeit. Wähl vier Wörter und prüf sie; vier Fehler sind erlaubt, dann ist die Runde vorbei."],
@@ -2458,7 +2458,7 @@ const de: GuideSet = {
       "intro": "Spiel Vier Wörter raten kostenlos online: vier versteckte Wörter mit 5 Buchstaben gleichzeitig, eine Tastatur und 9 Versuche. Jedes Wort, das du tippst, landet auf allen vier Feldern, und jedes Feld färbt es für sein eigenes Lösungswort – ein guter Versuch kann also mehrere Wörter auf einmal aufdecken. Wechsle zu 8 Wörtern für die große Herausforderung mit 13 Versuchen, komm für das Tagesrätsel zurück (jeden Tag dieselben vier Wörter für alle) und drück auf „Zeig's mir“, wenn du feststeckst: Hops wählt das Feld, das der Lösung am nächsten ist, und zeigt dir ein passendes Wort.",
       "howTo": [
         "Tippe ein echtes Wort mit 5 Buchstaben und drück Enter. Es erscheint gleichzeitig auf allen vier Feldern.",
-        "Jedes Feld färbt den Versuch für sein eigenes verstecktes Wort: Orange = richtiger Buchstabe an der richtigen Stelle, Türkis (mit Punkt) = in diesem Wort, aber an einer anderen Stelle, Dunkel = nicht in diesem Wort.",
+        "Jedes Feld färbt den Versuch für sein eigenes verstecktes Wort: Grün = richtiger Buchstabe an der richtigen Stelle, Gelb (mit Punkt) = in diesem Wort, aber an einer anderen Stelle, Dunkel = nicht in diesem Wort.",
         "Ein Feld ist gelöst, wenn du sein Wort tippst; dort ist dann Schluss, die anderen Felder laufen weiter.",
         "Löse alle vier in höchstens 9 Versuchen, um zu gewinnen. Im Modus mit 8 Wörtern hast du 13 Versuche für acht Felder.",
         "Die Tastatur zeigt pro Feld ein kleines Kästchen, so siehst du auf einen Blick, was jeder Buchstabe auf jedem Feld bewirkt hat."
@@ -2467,7 +2467,7 @@ const de: GuideSet = {
         "Starte mit zwei oder drei Wörtern aus verschiedenen häufigen Buchstaben, zum Beispiel HERAN, FOLGT und MUSIK: Zusammen testen sie fünfzehn Buchstaben auf jedem Feld.",
         "Löse nach den Startwörtern zuerst das Feld, auf das die wenigsten Wörter noch passen, und nutz das Gelernte dann für die anderen.",
         "Verschwende deine letzten Versuche nicht an Felder, die du noch nicht lösen kannst: Jeder Versuch sollte auf einem Feld die Lösung sein können.",
-        "Achte auf die Kästchen auf der Tastatur: Ein Buchstabe, der auf drei Feldern dunkel und auf einem orange ist, verrät dir genau, wo er hingehört.",
+        "Achte auf die Kästchen auf der Tastatur: Ein Buchstabe, der auf drei Feldern dunkel und auf einem grün ist, verrät dir genau, wo er hingehört.",
         "Du lernst noch? Drück auf „Zeig's mir“: Hops sagt dir, an welchem Feld du arbeiten solltest, und nennt ein Wort, das zu allen Hinweisen passt. Spiele mit Hilfe zählen trotzdem als Sieg."
       ],
       "faq": [
@@ -2485,7 +2485,7 @@ const de: GuideSet = {
         ],
         [
           "Was zeigt die Tastatur?",
-          "Jede Taste hat pro Feld ein kleines Kästchen: orange, türkis oder dunkel, je nachdem, was der Buchstabe auf diesem Feld bewirkt hat, und ein leeres Kästchen, sobald ein Feld gelöst ist."
+          "Jede Taste hat pro Feld ein kleines Kästchen: grün, gelb oder dunkel, je nachdem, was der Buchstabe auf diesem Feld bewirkt hat, und ein leeres Kästchen, sobald ein Feld gelöst ist."
         ],
         [
           "Ist das wie Quordle und Octordle?",

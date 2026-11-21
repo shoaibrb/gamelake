@@ -696,6 +696,12 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: xmas ? "crosswordXmas" : val ? "crosswordVal" : "crossword",
+        title: gameName("crossword", locale),
+        board: true,
+        icon: xmas ? "/covers/crossword-christmas.webp" : val ? "/covers/crossword-valentine.webp" : undefined,
+      }}
       scene="crossword"
       sceneGame={xmas ? "crossword-christmas" : val ? "crossword-valentine" : undefined}
       modes={modes}
@@ -739,165 +745,178 @@ export function Crossword({ locale, xmas = false, val = false }: { locale: Local
         ) : undefined
       }
       below={
-        <div className={`${s.below} ${val ? s.val : ""}`}>
-          {race && <RaceStrip table={table} locale={locale} />}
-          <div className={s.clueBar} style={hideGrid ? { visibility: "hidden" } : undefined}>
-            <button
-              type="button"
-              className={s.arrow}
-              aria-label={a11yStrings[locale].prevClue}
-              onClick={() => nextEntry(-1)}
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              className={s.clue}
-              onClick={() => setDir(dir === "across" ? "down" : "across")}
-            >
-              <b>
-                {active?.num}
-                {active?.dir === "across" ? x.across[0] : x.down[0]}
-              </b>
-              <span>{active?.clue}</span>
-            </button>
-            <button
-              type="button"
-              className={s.arrow}
-              aria-label={a11yStrings[locale].nextClue}
-              onClick={() => nextEntry(1)}
-            >
-              ›
-            </button>
-          </div>
-          {locale === "ja" ? (
-            <KanaPad katakana extra={["ー"]} keyClass={s.key} wideClass={s.back} onKey={type} onMod={mod} onDel={backspace} delLabel={a11yStrings[locale].backspace} />
-          ) : (
-          <div className={s.kb} role="group" aria-label={a11yStrings[locale].keyboard}>
-            {keyboards[locale].map((row, r) => (
-              <div
-                key={r}
-                className={s.kbRow}
-                style={
-                  {
-                    "--n":
-                      row.length +
-                      (r === keyboards[locale].length - 1 ? 1.6 : 0),
-                  } as CSSProperties
-                }
-              >
-                {Array.from(row).map((ch) => (
-                  <button
-                    key={ch}
-                    type="button"
-                    className={s.key}
-                    onClick={() => (locale === "ko" ? typeJamo(ch) : type(ch))}
-                  >
-                    {ch}
-                  </button>
-                ))}
-                {r === keyboards[locale].length - 1 && (
-                  <button
-                    type="button"
-                    className={`${s.key} ${s.back}`}
-                    aria-label={a11yStrings[locale].backspace}
-                    onClick={backspace}
-                  >
-                    ⌫
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-          )}
-          {!race && <div className={sh.controls}>
-            <button
-              type="button"
-              className={sh.btn}
-              onClick={check}
-              disabled={status !== "playing"}
-            >
-              ✓ {x.check}
-            </button>
-            <button aria-label={`${x.reveal} (${hints})`} data-tip={`${x.reveal} (${hints})`}
-              type="button"
-              className={sh.btn}
-              onClick={reveal}
-              disabled={hints <= 0 || status !== "playing"}
-            >
-              <HintIcon n={hints} />
-            </button>
-                        <button data-newgame
-              type="button"
-              className={sh.btn}
-              onClick={() => begin(mode)}
-            >
-              {c.newGame}
-            </button>
-          </div>}
-          {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
-          <div className={s.lists} style={hideGrid ? { visibility: "hidden" } : undefined}>
-            {(["across", "down"] as Dir[]).map((d) => (
-              <div key={d}>
-                <h3>{d === "across" ? x.across : x.down}</h3>
-                <ol>
-                  {puzzle.entries
-                    .filter((e) => e.dir === d)
-                    .map((e) => (
-                      <li
-                        key={e.num}
-                        className={`${active === e ? s.liOn : ""} ${done.has(`${e.num}${e.dir}`) ? s.liDone : ""} ${teachEntry && teachEntry.num === e.num && teachEntry.dir === e.dir ? s.liTeach : ""}`}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setDir(e.dir);
-                            setCursor(
-                              e.cells.find((i) => !input[i]) ?? e.cells[0],
-                            );
-                          }}
-                        >
-                          <b>{e.num}</b> {e.clue}
-                        </button>
-                      </li>
-                    ))}
-                </ol>
-              </div>
-            ))}
-          </div>
-        </div>
+        race ? (
+          <>
+            <RaceStrip table={table} locale={locale} />
+            <OnlineBar table={table} locale={locale} showTurn={false} />
+          </>
+        ) : undefined
       }
     >
-      <div className={`${s.wrap} ${xmas ? s.xmas : val ? s.val : ""}`} style={hideGrid ? { filter: "blur(10px)" } : undefined} aria-hidden={hideGrid || undefined}>
-        <div
-          className={s.board}
-          style={
-            { "--cols": puzzle.cols, "--rows": puzzle.rows } as CSSProperties
-          }
-          role="grid"
-          aria-label={gameName("crossword", locale)}
-        >
-          {puzzle.solution.map((v, i) =>
-            v === null ? (
-              <div key={i} className={s.block} aria-hidden="true" />
-            ) : (
-              <div
-                key={i}
-                ref={(el) => {
-                  cells.current[i] = el;
-                }}
-                role="gridcell"
-                aria-label={`${puzzle.numbers[i] ?? ""} ${input[i] || ""}`}
-                className={`${s.cell} ${activeSet.has(i) ? s.inWord : ""} ${i === cursor ? s.cursor : ""} ${wrong.has(i) ? s.wrong : ""} ${revealed.has(i) ? s.revealed : ""} ${teachSet.has(i) ? s.teach : ""}`}
-                onClick={() => tapCell(i)}
+      {/* "Morning Paper": the grid printed on a newspaper page, the clue bar, keys and clue lists beside it on wide screens */}
+      <div className={`${s.desk} ${xmas ? s.xmas : val ? s.val : ""}`}>
+        <div className={s.paper}>
+          <header className={s.mast} aria-hidden="true">
+            <b>{gameName("crossword", locale)}</b>
+            <small>{mode === "daily" ? c.dailyTitle(dailyNumber()) : (modes.find((m) => m.id === mode)?.label ?? "")}</small>
+          </header>
+          <div className={`${s.wrap}`} style={hideGrid ? { filter: "blur(10px)" } : undefined} aria-hidden={hideGrid || undefined}>
+            <div
+              className={s.board}
+              style={
+                { "--cols": puzzle.cols, "--rows": puzzle.rows } as CSSProperties
+              }
+              role="grid"
+              aria-label={gameName("crossword", locale)}
+            >
+              {puzzle.solution.map((v, i) =>
+                v === null ? (
+                  <div key={i} className={s.block} aria-hidden="true" />
+                ) : (
+                  <div
+                    key={i}
+                    ref={(el) => {
+                      cells.current[i] = el;
+                    }}
+                    role="gridcell"
+                    aria-label={`${puzzle.numbers[i] ?? ""} ${input[i] || ""}`}
+                    className={`${s.cell} ${activeSet.has(i) ? s.inWord : ""} ${i === cursor ? s.cursor : ""} ${wrong.has(i) ? s.wrong : ""} ${revealed.has(i) ? s.revealed : ""} ${teachSet.has(i) ? s.teach : ""}`}
+                    onClick={() => tapCell(i)}
+                  >
+                    {puzzle.numbers[i] && (
+                      <span className={s.num}>{puzzle.numbers[i]}</span>
+                    )}
+                    <span className={s.letter}>{input[i]}</span>
+                  </div>
+                ),
+              )}
+            </div>
+          </div>
+        </div>
+        <div className={s.side}>
+            <div className={s.clueBar} style={hideGrid ? { visibility: "hidden" } : undefined}>
+              <button
+                type="button"
+                className={s.arrow}
+                aria-label={a11yStrings[locale].prevClue}
+                onClick={() => nextEntry(-1)}
               >
-                {puzzle.numbers[i] && (
-                  <span className={s.num}>{puzzle.numbers[i]}</span>
-                )}
-                <span className={s.letter}>{input[i]}</span>
-              </div>
-            ),
-          )}
+                ‹
+              </button>
+              <button
+                type="button"
+                className={s.clue}
+                onClick={() => setDir(dir === "across" ? "down" : "across")}
+              >
+                <b>
+                  {active?.num}
+                  {active?.dir === "across" ? x.across[0] : x.down[0]}
+                </b>
+                <span>{active?.clue}</span>
+              </button>
+              <button
+                type="button"
+                className={s.arrow}
+                aria-label={a11yStrings[locale].nextClue}
+                onClick={() => nextEntry(1)}
+              >
+                ›
+              </button>
+            </div>
+            {locale === "ja" ? (
+              <KanaPad katakana extra={["ー"]} keyClass={s.key} wideClass={s.back} onKey={type} onMod={mod} onDel={backspace} delLabel={a11yStrings[locale].backspace} />
+            ) : (
+            <div className={s.kb} role="group" aria-label={a11yStrings[locale].keyboard}>
+              {keyboards[locale].map((row, r) => (
+                <div
+                  key={r}
+                  className={s.kbRow}
+                  style={
+                    {
+                      "--n":
+                        row.length +
+                        (r === keyboards[locale].length - 1 ? 1.6 : 0),
+                    } as CSSProperties
+                  }
+                >
+                  {Array.from(row).map((ch) => (
+                    <button
+                      key={ch}
+                      type="button"
+                      className={s.key}
+                      onClick={() => (locale === "ko" ? typeJamo(ch) : type(ch))}
+                    >
+                      {ch}
+                    </button>
+                  ))}
+                  {r === keyboards[locale].length - 1 && (
+                    <button
+                      type="button"
+                      className={`${s.key} ${s.back}`}
+                      aria-label={a11yStrings[locale].backspace}
+                      onClick={backspace}
+                    >
+                      ⌫
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+            )}
+            {!race && <div className={sh.controls}>
+              <button
+                type="button"
+                className={`${sh.btn} ${s.tool}`}
+                onClick={check}
+                disabled={status !== "playing"}
+              >
+                ✓ {x.check}
+              </button>
+              <button aria-label={`${x.reveal} (${hints})`} data-tip={`${x.reveal} (${hints})`}
+                type="button"
+                className={`${sh.btn} ${s.tool}`}
+                onClick={reveal}
+                disabled={hints <= 0 || status !== "playing"}
+              >
+                <HintIcon n={hints} />
+              </button>
+                          <button data-newgame
+                type="button"
+                className={`${sh.btn} ${s.tool}`}
+                onClick={() => begin(mode)}
+              >
+                {c.newGame}
+              </button>
+            </div>}
+            <div className={s.lists} style={hideGrid ? { visibility: "hidden" } : undefined}>
+              {(["across", "down"] as Dir[]).map((d) => (
+                <div key={d}>
+                  <h3>{d === "across" ? x.across : x.down}</h3>
+                  <ol>
+                    {puzzle.entries
+                      .filter((e) => e.dir === d)
+                      .map((e) => (
+                        <li
+                          key={e.num}
+                          className={`${active === e ? s.liOn : ""} ${done.has(`${e.num}${e.dir}`) ? s.liDone : ""} ${teachEntry && teachEntry.num === e.num && teachEntry.dir === e.dir ? s.liTeach : ""}`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDir(e.dir);
+                              setCursor(
+                                e.cells.find((i) => !input[i]) ?? e.cells[0],
+                              );
+                            }}
+                          >
+                            <b>{e.num}</b> {e.clue}
+                          </button>
+                        </li>
+                      ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
         </div>
       </div>
       {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}

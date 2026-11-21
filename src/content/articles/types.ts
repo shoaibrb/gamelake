@@ -223,8 +223,8 @@ export type JigsawDiagram = {
 
 /**
  * Word Guess rows. Each guess is coloured against `answer` with the game's own scoring,
- * so the tiles always match what the game would show: orange = right spot,
- * teal with a dot = in the word but elsewhere, dark = not in the word.
+ * so the tiles always match what the game would show. Default is Word Quad's "Type Case": sage = right spot,
+ * mustard with a dot = in the word but elsewhere, slate = not in the word.
  */
 export type WordGuessDiagram = {
   kind: "wordguess";
@@ -232,7 +232,7 @@ export type WordGuessDiagram = {
   guesses: string[];
   /** Empty rows to draw under the guesses (default 0). */
   blank?: number;
-  /** Word Guess's Letterpress Café look (sage / ochre / greige on cream); Word Quad's articles keep the old colours. */
+  /** Word Guess's Letterpress Café look (sage / ochre / greige on cream); the default is Word Quad's type case. */
   cafe?: boolean;
 };
 
@@ -391,10 +391,12 @@ export type WordSearchDiagram = {
   rows: string[];
   /** Found words, each drawn as a highlighter capsule from its first to its last letter. */
   found?: [string, string][];
-  /** Letters to ring in lime (a rare letter spotted, or a starting letter). */
+  /** Letters to ring (lime, gold in the ladder look): a rare letter spotted, or a starting letter. */
   focus?: string[];
   /** Draw the eight directions a word can run from this cell. */
   compass?: string;
+  /** Word Ladder's "Library Ladder" look: ivory tiles on walnut, gold rings, sage for found words. */
+  ladder?: boolean;
 };
 
 /**
@@ -407,9 +409,9 @@ export type CrosswordDiagram = {
   rows: string[];
   /** Draw "#" as black squares (a newspaper-style grid) instead of leaving it empty. */
   blocks?: boolean;
-  /** Squares of the word being solved (teal tint), as "r,c". */
+  /** Squares of the word being solved (pale yellow), as "r,c". */
   active?: string[];
-  /** The selected square (lime). */
+  /** The selected square (marigold). */
   cursor?: string;
   /** Letters marked wrong by Check (red). */
   wrong?: string[];
@@ -1239,27 +1241,29 @@ export type LettersDiagram = {
   kind: "letters";
   tiles: string;
   slots?: string;
-  /** Slots drawn lime (the word is right) instead of teal. */
+  /** Slots drawn as the solved colour (the word is right). */
   solved?: boolean;
-  /** Tile indexes to light up lime (a letter pair or ending to spot). */
+  /** Tile indexes to light up (a letter pair or ending to spot). */
   highlight?: number[];
   /** Tile indexes already used (faded). */
   used?: number[];
   /** Theme shown above the tiles. */
   theme?: string;
+  /** "fridge" = Word Scramble's magnets on a mint fridge door, "ladder" = Word Ladder's ivory tiles and gold; none = the plain look (Hangman). */
+  look?: "fridge" | "ladder";
   maxWidth?: number;
 };
 
-/** Word Groups board: solved groups as coloured bars (level 1–4), then the words left, four a row. */
+/** Word Groups board ("Corkboard"): solved groups as highlighter strips (level 1–4 yellow, green, blue, pink), then the index cards left, four a row. */
 export type GroupsDiagram = {
   kind: "groups";
   words: string[];
   solved?: { name: string; level: 1 | 2 | 3 | 4; words: string[] }[];
-  /** Words selected (lime). */
+  /** Words picked (yellow tape). */
   picked?: string[];
-  /** Words outlined orange (a red herring). */
+  /** Words outlined red (a red herring). */
   warn?: string[];
-  /** Mistakes made so far (draws the four lily pads). */
+  /** Mistakes made so far (draws the four red pushpins). */
   mistakes?: number;
   maxWidth?: number;
 };

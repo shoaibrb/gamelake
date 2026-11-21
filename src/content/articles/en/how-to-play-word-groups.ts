@@ -4,7 +4,7 @@ const BOARD = [
   "STAR", "SNAIL", "KIWI", "BEARD",
   "COCONUT", "SWORD", "ANTHEM", "MANGO",
   "EGG", "CHERRY", "GOLD", "SCATTER",
-  "LEMON", "TURTLE", "PIGMENT", "JELLY",
+  "LEMON", "TURTLE", "COWARD", "JELLY",
 ];
 
 const article: Article = {
@@ -29,8 +29,8 @@ const article: Article = {
         {
           type: "diagram",
           diagram: { kind: "groups", words: BOARD, mistakes: 0 },
-          alt: "A 4 by 4 board of cream word tiles: STAR, SNAIL, KIWI, BEARD, COCONUT, SWORD, ANTHEM, MANGO, EGG, CHERRY, GOLD, SCATTER, LEMON, TURTLE, PIGMENT, JELLY. Four green lily pads underneath show four mistakes left.",
-          caption: "Sixteen words, four groups. The lily pads underneath are your four mistakes.",
+          alt: "A 4 by 4 board of cream word tiles: STAR, SNAIL, KIWI, BEARD, COCONUT, SWORD, ANTHEM, MANGO, EGG, CHERRY, GOLD, SCATTER, LEMON, TURTLE, COWARD, JELLY. Four red pins underneath show four mistakes left.",
+          caption: "Sixteen words, four groups. The red pins underneath are your four mistakes.",
         },
       ],
     },
@@ -51,12 +51,12 @@ const article: Article = {
           type: "diagram",
           diagram: {
             kind: "groups",
-            words: ["SNAIL", "KIWI", "BEARD", "COCONUT", "ANTHEM", "MANGO", "EGG", "CHERRY", "SCATTER", "LEMON", "TURTLE", "PIGMENT"],
+            words: ["SNAIL", "KIWI", "BEARD", "COCONUT", "ANTHEM", "MANGO", "EGG", "CHERRY", "SCATTER", "LEMON", "TURTLE", "COWARD"],
             solved: [{ name: "___FISH", level: 3, words: ["STAR", "SWORD", "GOLD", "JELLY"] }],
             picked: ["KIWI", "MANGO", "CHERRY", "LEMON"],
             mistakes: 0,
           },
-          alt: "The board after one group is found: an orange bar reading ___FISH with STAR, SWORD, GOLD, JELLY. Below, twelve words remain, with KIWI, MANGO, CHERRY and LEMON selected in lime.",
+          alt: "The board after one group is found: a blue bar reading ___FISH with STAR, SWORD, GOLD, JELLY. Below, twelve words remain, with KIWI, MANGO, CHERRY and LEMON picked with yellow tape.",
           caption: "STARFISH, SWORDFISH, GOLDFISH, JELLYFISH: found. Now four fruits are selected, but COCONUT is a fruit too…",
         },
       ],
@@ -72,16 +72,16 @@ const article: Article = {
           type: "table",
           head: ["Colour", "Level", "Example"],
           rows: [
-            ["Lime", "Plain category", "Fruit: KIWI, MANGO, CHERRY, LEMON"],
-            ["Teal", "Things that…", "Things with shells: EGG, SNAIL, TURTLE, COCONUT"],
-            ["Orange", "Fill in the blank", "___FISH: STAR, SWORD, GOLD, JELLY"],
-            ["Violet", "Wordplay", "Hidden animals: SCATTER, BEARD, PIGMENT, ANTHEM"],
+            ["Yellow", "Plain category", "Fruit: KIWI, MANGO, CHERRY, LEMON"],
+            ["Green", "Things that…", "Things with shells: EGG, SNAIL, TURTLE, COCONUT"],
+            ["Blue", "Fill in the blank", "___FISH: STAR, SWORD, GOLD, JELLY"],
+            ["Pink", "Wordplay", "Hidden animals: SCATTER, BEARD, COWARD, ANTHEM"],
           ],
           caption: "The answers to the example board above.",
         },
         {
           type: "p",
-          text: "Easy boards use the first two levels, Medium boards have one group of each, and Hard boards lean on the orange and violet groups.",
+          text: "Easy boards use the first two levels, Medium boards have one group of each, and Hard boards lean on the blue and pink groups.",
         },
       ],
     },
@@ -96,7 +96,7 @@ const article: Article = {
           type: "diagram",
           diagram: {
             kind: "groups",
-            words: ["SNAIL", "BEARD", "COCONUT", "ANTHEM", "EGG", "SCATTER", "TURTLE", "PIGMENT"],
+            words: ["SNAIL", "BEARD", "COCONUT", "ANTHEM", "EGG", "SCATTER", "TURTLE", "COWARD"],
             solved: [
               { name: "___FISH", level: 3, words: ["STAR", "SWORD", "GOLD", "JELLY"] },
               { name: "Fruit", level: 1, words: ["KIWI", "MANGO", "CHERRY", "LEMON"] },
@@ -104,7 +104,7 @@ const article: Article = {
             warn: ["COCONUT"],
             mistakes: 0,
           },
-          alt: "Two groups solved: ___FISH in orange and Fruit in lime. Eight words remain: SNAIL, BEARD, COCONUT, ANTHEM, EGG, SCATTER, TURTLE, PIGMENT, with COCONUT outlined in orange.",
+          alt: "Two groups solved: ___FISH in blue and Fruit in yellow. Eight words remain: SNAIL, BEARD, COCONUT, ANTHEM, EGG, SCATTER, TURTLE, COWARD, with COCONUT outlined in red.",
           caption: "COCONUT was the red herring: it belongs with EGG, SNAIL and TURTLE. That leaves BEARD, ANTHEM, SCATTER, DOGMA: BEAR, ANT, CAT, DOG.",
         },
         {
@@ -135,7 +135,7 @@ const article: Article = {
   faq: [
     [
       "How many mistakes can you make in Word Groups?",
-      "Four. Each wrong guess costs one lily pad, and the round ends when all four are gone.",
+      "Four. Each wrong guess costs one red pin, and the round ends when all four are gone.",
     ],
     [
       "What does \"one away\" mean?",
@@ -147,7 +147,7 @@ const article: Article = {
     ],
     [
       "What do the colours mean?",
-      "They show difficulty: lime is a plain category, teal is \"things that…\", orange is a fill-in-the-blank, and violet is wordplay.",
+      "They show difficulty: yellow is a plain category, green is \"things that…\", blue is a fill-in-the-blank, and pink is wordplay.",
     ],
     [
       "Is there a daily Word Groups puzzle?",

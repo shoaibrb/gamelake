@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Şükran Günü", tiles: "KBABLIAAĞ", slots: "BAL______" },
+          diagram: { kind: "letters", look: "fridge", theme: "Şükran Günü", tiles: "KBABLIAAĞ", slots: "BAL______" },
           alt: "Krem rengi kartlarda karışık harfler K B A B L I A A Ğ ve altında başlanmış cevap satırı: B A L boşluk boşluk boşluk boşluk boşluk boşluk.",
           caption: "Yolun yarısı: ilk harfler yerine oturunca kelimenin geri kalanını görmek çok daha kolay.",
         },

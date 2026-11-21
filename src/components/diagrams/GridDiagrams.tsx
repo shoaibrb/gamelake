@@ -620,6 +620,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
 const INKS = ["#C8F53B", "#1FD1C1", "#FF8A57", "#FFC93C", "#FF7AA8", "#8C7BFF"];
 
 export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
+  const lad = !!d.ladder;
   const rows = d.rows.length;
   const cols = d.rows[0].length;
   const S = 36;
@@ -632,7 +633,18 @@ export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
   };
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={Math.min(420, W)}>
-      <rect width={W} height={H} rx={16} fill={C.water} />
+      <rect width={W} height={H} rx={16} fill={lad ? "#3b2516" : C.water} />
+      {lad &&
+        d.rows.map((row, r) =>
+          Array.from(row).map((ch, c) =>
+            ch === " " ? null : (
+              <g key={`b${r},${c}`}>
+                <rect x={pad + c * S + 2} y={pad + r * S + 4} width={S - 4} height={S - 4} rx={6} fill="#b9a37a" />
+                <rect x={pad + c * S + 2} y={pad + r * S + 2} width={S - 4} height={S - 4} rx={6} fill="#f3ead6" />
+              </g>
+            ),
+          ),
+        )}
       {(d.found ?? []).map(([a, b], i) => {
         const p = centre(a);
         const q = centre(b);
@@ -643,8 +655,8 @@ export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
             y1={p.y}
             x2={q.x}
             y2={q.y}
-            stroke={INKS[i % INKS.length]}
-            strokeOpacity={0.42}
+            stroke={lad ? "#7f9a6a" : INKS[i % INKS.length]}
+            strokeOpacity={lad ? 0.55 : 0.42}
             strokeWidth={S * 0.82}
             strokeLinecap="round"
           />
@@ -663,7 +675,7 @@ export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
                 y1={p.y + Math.sin(a) * S * 0.45}
                 x2={p.x + Math.cos(a) * len}
                 y2={p.y + Math.sin(a) * len}
-                color={C.lime}
+                color={lad ? "#e0b85a" : C.lime}
                 width={3}
               />
             );
@@ -679,7 +691,7 @@ export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
             textAnchor="middle"
             fontSize={20}
             fontWeight={700}
-            fill={C.text}
+            fill={lad ? "#2f2418" : C.text}
             opacity={d.compass && d.compass !== `${r},${c}` ? 0.4 : 1}
           >
             {ch}
@@ -695,7 +707,7 @@ export function WordSearch({ d, alt }: { d: WordSearchDiagram; alt: string }) {
             cy={p.y}
             r={S * 0.44}
             fill="none"
-            stroke={C.lime}
+            stroke={lad ? "#e0b85a" : C.lime}
             strokeWidth={3}
           />
         );
@@ -727,6 +739,7 @@ export function crosswordNumbers(rows: string[]): Record<string, number> {
   return out;
 }
 
+/** The "Morning Paper" look of the game: newsprint, black squares, the word in pale yellow, the square in marigold, red pencil. */
 export function Crossword({ d, alt }: { d: CrosswordDiagram; alt: string }) {
   const rows = d.rows.length;
   const cols = d.rows[0].length;
@@ -739,15 +752,15 @@ export function Crossword({ d, alt }: { d: CrosswordDiagram; alt: string }) {
   const wrong = new Set(d.wrong ?? []);
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={Math.min(400, W)}>
-      <rect width={W} height={H} rx={14} fill={C.water} />
+      <rect width={W} height={H} rx={14} fill="#e9e2d0" />
       {d.blocks && (
         <rect
           x={pad - 3}
           y={pad - 3}
           width={cols * S + 6}
           height={rows * S + 6}
-          fill={C.ink}
-          stroke={C.cream}
+          fill="#1d1d1b"
+          stroke="#1d1d1b"
           strokeWidth={3}
         />
       )}
@@ -764,13 +777,13 @@ export function Crossword({ d, alt }: { d: CrosswordDiagram; alt: string }) {
                 y={y}
                 width={S}
                 height={S}
-                fill={C.ink}
-                stroke={C.ink}
+                fill="#1d1d1b"
+                stroke="#1d1d1b"
                 strokeWidth={2}
               />
             ) : null;
           const fill =
-            d.cursor === k ? C.lime : active.has(k) ? "#bdeee8" : C.cream;
+            d.cursor === k ? "#f6c94c" : active.has(k) ? "#fff1a8" : "#fbf8f0";
           return (
             <g key={k}>
               <rect
@@ -780,7 +793,7 @@ export function Crossword({ d, alt }: { d: CrosswordDiagram; alt: string }) {
                 height={S - 2}
                 rx={d.blocks ? 0 : 5}
                 fill={fill}
-                stroke={C.ink}
+                stroke="#1d1d1b"
                 strokeWidth={2}
               />
               {nums[k] && (
@@ -789,7 +802,7 @@ export function Crossword({ d, alt }: { d: CrosswordDiagram; alt: string }) {
                   y={y + 14}
                   fontSize={12}
                   fontWeight={700}
-                  fill={C.ink}
+                  fill="#1d1d1b"
                 >
                   {nums[k]}
                 </text>
@@ -802,7 +815,8 @@ export function Crossword({ d, alt }: { d: CrosswordDiagram; alt: string }) {
                   textAnchor="middle"
                   fontSize={22}
                   fontWeight={800}
-                  fill={wrong.has(k) ? "#d93d12" : C.ink}
+                  fontFamily="Georgia, 'Times New Roman', serif"
+                  fill={wrong.has(k) ? "#c8402e" : "#1d1d1b"}
                 >
                   {ch}
                 </text>
@@ -813,7 +827,7 @@ export function Crossword({ d, alt }: { d: CrosswordDiagram; alt: string }) {
                   y1={y + S - 9}
                   x2={x + S - 9}
                   y2={y + 9}
-                  stroke="#d93d12"
+                  stroke="#c8402e"
                   strokeWidth={2.5}
                   strokeLinecap="round"
                 />

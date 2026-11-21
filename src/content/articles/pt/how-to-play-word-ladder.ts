@@ -32,12 +32,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["GATO", "GALO", "GELO", "PELO"],
             focus: ["1,2", "2,1", "3,0"],
             found: [["0,0", "0,3"], ["3,0", "3,3"]],
           },
-          alt: "Uma escada de palavras lida de cima para baixo: GATO, GALO, GELO, PELO. A palavra inicial GATO e a final PELO estão destacadas, e em cada linha a única letra que mudou tem um círculo verde-limão.",
+          alt: "Uma escada de palavras lida de cima para baixo: GATO, GALO, GELO, PELO. A palavra inicial GATO e a final PELO estão destacadas, e em cada linha a única letra que mudou tem um círculo dourado.",
           caption: "De GATO a PELO em três passos. Cada círculo marca a única letra que mudou em relação à palavra de cima.",
         },
         {
@@ -60,7 +60,7 @@ const article: TranslatedArticle = {
             "Ou **digite a palavra inteira** e aperte **Enviar**. No computador dá para usar o seu próprio teclado.",
             "Um passo que quebra as regras treme e é recusado, com o motivo: a palavra não está na lista, você trocou mais de uma letra ou é a mesma palavra.",
             "**Desfazer** volta o último passo quando você quiser, quantas vezes quiser.",
-            "A letra que você acabou de trocar acende em verde-limão, e as letras que já batem com a meta ganham uma marquinha embaixo, para você ver o que ainda falta trocar.",
+            "A letra que você acabou de trocar acende em dourado, e as letras que já batem com a meta ganham uma marquinha embaixo, para você ver o que ainda falta trocar.",
           ],
         },
         {
@@ -166,7 +166,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["HEAD", "HEAL", "TEAL", "TELL", "TALL", "TAIL"],
             focus: ["1,3", "2,0", "3,2", "4,1", "5,2"],
             found: [["0,0", "0,3"], ["5,0", "5,3"]],

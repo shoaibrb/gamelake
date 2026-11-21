@@ -22,8 +22,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "ALBLARE", highlight: [1, 5, 6], slots: "____ARE" },
-          alt: "Le lettere mescolate A L B L A R E su tessere color crema, con A, R ed E evidenziate in verde lime. Sotto, la riga della risposta finisce con A R E e ha quattro caselle vuote davanti.",
+          diagram: { kind: "letters", look: "fridge", tiles: "ALBLARE", highlight: [1, 5, 6], slots: "____ARE" },
+          alt: "Le lettere mescolate A L B L A R E su tessere color crema, con A, R ed E evidenziate in giallo. Sotto, la riga della risposta finisce con A R E e ha quattro caselle vuote davanti.",
           caption: "A, R ed E formano -ARE: mettile da parte. Restano A, L, B e L, e nelle quattro caselle davanti trovi BALL: la parola è BALLARE.",
         },
       ],
@@ -58,8 +58,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "ORBACC", slots: "B_____", highlight: [2] },
-          alt: "Le lettere mescolate O R B A C C, con la B evidenziata in verde lime. Sotto, la riga della risposta inizia con B e ha cinque caselle vuote.",
+          diagram: { kind: "letters", look: "fridge", tiles: "ORBACC", slots: "B_____", highlight: [2] },
+          alt: "Le lettere mescolate O R B A C C, con la B evidenziata in giallo. Sotto, la riga della risposta inizia con B e ha cinque caselle vuote.",
           caption: "Prova la B per prima: BR è un attacco comune. Con le altre cinque lettere (R, A, C, C, O) la parola è BRACCO, e le cinque caselle dopo la B si riempiono con R, A, C, C, O. Fissata la prima lettera, il resto si incastra.",
         },
       ],
@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Frutta", tiles: "NOMELI", slots: "LIMONE", solved: false },
+          diagram: { kind: "letters", look: "fridge", theme: "Frutta", tiles: "NOMELI", slots: "LIMONE", solved: false },
           alt: "Il tema Frutta sopra le lettere mescolate N O M E L I. Sotto, la riga della risposta mostra la parola LIMONE, lunga sei lettere.",
           caption: "Con il tema Frutta, NOMELI si risolve in fretta: LIMONE usa esattamente le stesse sei lettere.",
         },

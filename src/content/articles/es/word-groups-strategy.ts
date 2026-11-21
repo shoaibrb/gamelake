@@ -27,7 +27,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Busca la palabra rara: la que al principio no parece encajar en **nada**, o solo en una cosa. Suele pertenecer al grupo naranja o al violeta. Pregúntate qué podría tener en común con otras tres palabras del tablero, y a menudo el grupo aparece.",
+          text: "Busca la palabra rara: la que al principio no parece encajar en **nada**, o solo en una cosa. Suele pertenecer al grupo azul o al rosa. Pregúntate qué podría tener en común con otras tres palabras del tablero, y a menudo el grupo aparece.",
         },
         {
           type: "diagram",
@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
             picked: ["CREMALLERA"],
             mistakes: 0,
           },
-          alt: "Un tablero de 4 por 4: NOCHE, KIWI, SIERRA, TECLADO, VUELTA, CREMALLERA, NARANJA, ENGRANAJE, ORDENADOR, MANGO, HORA, PEINE, PORTÁTIL, LUNA, CEREZA, ACORDEÓN. CREMALLERA está seleccionada en lima.",
+          alt: "Un tablero de 4 por 4: NOCHE, KIWI, SIERRA, TECLADO, VUELTA, CREMALLERA, NARANJA, ENGRANAJE, ORDENADOR, MANGO, HORA, PEINE, PORTÁTIL, LUNA, CEREZA, ACORDEÓN. CREMALLERA está marcada con cinta amarilla.",
           caption: "CREMALLERA casi no encaja en nada… salvo en «tienen dientes». Busca tres más: SIERRA, ENGRANAJE, PEINE.",
         },
       ],
@@ -64,7 +64,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Los grupos de completar el hueco (naranja en GameLake) son los que más se escapan. Di cada palabra con una palabra corriente delante o detrás: PEZ ___, ___ DE MAR, MEDIA ___, GUARDA___, PORTA___. Si de repente tres o cuatro palabras forman expresiones, lo has encontrado.",
+          text: "Los grupos de completar el hueco (azul en GameLake) son los que más se escapan. Di cada palabra con una palabra corriente delante o detrás: PEZ ___, ___ DE MAR, MEDIA ___, GUARDA___, PORTA___. Si de repente tres o cuatro palabras forman expresiones, lo has encontrado.",
         },
         {
           type: "table",
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El grupo violeta suele ser un juego de palabras: una palabra escondida, un número, una letra muda. Las palabras largas que no encajan en nada son la mejor pista. Léelas despacio y busca palabras más cortas dentro: za**PATO**, g**RANA**da, g**LOBO**, pi**RATA** esconden animales. Otros grupos de juego de palabras usan palabras que se leen igual al revés (RADAR, SOMOS) o que empiezan por hache muda.",
+          text: "El grupo rosa suele ser un juego de palabras: una palabra escondida, un número, una letra muda. Las palabras largas que no encajan en nada son la mejor pista. Léelas despacio y busca palabras más cortas dentro: za**PATO**, g**RANA**da, g**LOBO**, pi**RATA** esconden animales. Otros grupos de juego de palabras usan palabras que se leen igual al revés (RADAR, SOMOS) o que empiezan por hache muda.",
         },
       ],
     },
@@ -131,7 +131,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué grupo es el más difícil?",
-      "Normalmente el de juego de palabras (violeta en GameLake): palabras escondidas, palíndromos y otros trucos. Después vienen los de completar el hueco (naranja).",
+      "Normalmente el de juego de palabras (rosa en GameLake): palabras escondidas, palíndromos y otros trucos. Después vienen los de completar el hueco (azul).",
     ],
     [
       "¿Conviene arriesgar cuando no estás seguro?",

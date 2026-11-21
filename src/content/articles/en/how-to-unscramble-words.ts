@@ -21,8 +21,8 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "GNIRAWN", highlight: [0, 1, 2], slots: "____ING" },
-          alt: "The scrambled letters G N I R A W N on cream tiles, with G, N and I lit in lime. Below, the answer row ends in I N G with four empty slots before it.",
+          diagram: { kind: "letters", look: "fridge", tiles: "GNIRAWN", highlight: [0, 1, 2], slots: "____ING" },
+          alt: "The scrambled letters G N I R A W N on cream tiles, with G, N and I lit in yellow. Below, the answer row ends in I N G with four empty slots before it.",
           caption: "G, N and I make -ING. W, A, R and N are left: WARN + ING = WARNING.",
         },
       ],
@@ -57,8 +57,8 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "NCHRBA", slots: "B_____", highlight: [4] },
-          alt: "The scrambled letters N C H R B A, with the B lit in lime. Below, the answer row starts with B and has five empty slots.",
+          diagram: { kind: "letters", look: "fridge", tiles: "NCHRBA", slots: "B_____", highlight: [4] },
+          alt: "The scrambled letters N C H R B A, with the B lit in yellow. Below, the answer row starts with B and has five empty slots.",
           caption: "Try B first: BR is a common start and CH a common pair. BR + A + N + CH = BRANCH.",
         },
       ],
@@ -81,8 +81,8 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Fruit", tiles: "ONLME", slots: "MELON", solved: true },
-          alt: "The theme Fruit above the scrambled letters O N L M E. Below, the answer MELON in lime tiles.",
+          diagram: { kind: "letters", look: "fridge", theme: "Fruit", tiles: "ONLME", slots: "MELON", solved: true },
+          alt: "The theme Fruit above the scrambled letters O N L M E. Below, the answer MELON on green tiles.",
           caption: "With the theme Fruit, ONLME is quick: MELON (or LEMON, which uses the same letters: both count in the game).",
         },
       ],

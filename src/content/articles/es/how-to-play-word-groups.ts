@@ -30,8 +30,8 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "groups", words: BOARD, mistakes: 0 },
-          alt: "Un tablero de 4 por 4 fichas de palabras: ESPADA, CARACOL, KIWI, ZAPATO, COCO, PAYASO, GLOBO, MANGO, HUEVO, CEREZA, LUNA, PIRATA, LIMÓN, TORTUGA, GRANADA, MARTILLO. Debajo, cuatro nenúfares verdes: quedan cuatro fallos.",
-          caption: "Dieciséis palabras, cuatro grupos. Los nenúfares de abajo son tus cuatro fallos.",
+          alt: "Un tablero de 4 por 4 fichas de palabras: ESPADA, CARACOL, KIWI, ZAPATO, COCO, PAYASO, GLOBO, MANGO, HUEVO, CEREZA, LUNA, PIRATA, LIMÓN, TORTUGA, GRANADA, MARTILLO. Debajo, cuatro chinchetas rojas: quedan cuatro fallos.",
+          caption: "Dieciséis palabras, cuatro grupos. Las chinchetas de abajo son tus cuatro fallos.",
         },
       ],
     },
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
             picked: ["KIWI", "MANGO", "CEREZA", "LIMÓN"],
             mistakes: 0,
           },
-          alt: "El tablero después de encontrar un grupo: una barra naranja PEZ ___ con ESPADA, PAYASO, LUNA, MARTILLO. Debajo quedan doce palabras, con KIWI, MANGO, CEREZA y LIMÓN seleccionadas en lima.",
+          alt: "El tablero después de encontrar un grupo: una barra azul PEZ ___ con ESPADA, PAYASO, LUNA, MARTILLO. Debajo quedan doce palabras, con KIWI, MANGO, CEREZA y LIMÓN marcadas con cinta amarilla.",
           caption: "PEZ ESPADA, PEZ PAYASO, PEZ LUNA, PEZ MARTILLO: encontrado. Ahora hay cuatro frutas seleccionadas, pero COCO y GRANADA también son frutas…",
         },
       ],
@@ -73,16 +73,16 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Color", "Nivel", "Ejemplo"],
           rows: [
-            ["Lima", "Categoría sencilla", "Frutas: KIWI, MANGO, CEREZA, LIMÓN"],
-            ["Turquesa", "Tienen o hacen algo", "Tienen cáscara dura o caparazón: HUEVO, CARACOL, TORTUGA, COCO"],
-            ["Naranja", "Completa el hueco", "PEZ ___: ESPADA, PAYASO, LUNA, MARTILLO"],
-            ["Violeta", "Juego de palabras", "Esconden un animal: ZAPATO, GLOBO, PIRATA, GRANADA"],
+            ["Amarillo", "Categoría sencilla", "Frutas: KIWI, MANGO, CEREZA, LIMÓN"],
+            ["Verde", "Tienen o hacen algo", "Tienen cáscara dura o caparazón: HUEVO, CARACOL, TORTUGA, COCO"],
+            ["Azul", "Completa el hueco", "PEZ ___: ESPADA, PAYASO, LUNA, MARTILLO"],
+            ["Rosa", "Juego de palabras", "Esconden un animal: ZAPATO, GLOBO, PIRATA, GRANADA"],
           ],
           caption: "Las respuestas del tablero de ejemplo.",
         },
         {
           type: "p",
-          text: "Los tableros fáciles usan los dos primeros niveles, los medios tienen un grupo de cada y los difíciles se apoyan en los grupos naranja y violeta.",
+          text: "Los tableros fáciles usan los dos primeros niveles, los medios tienen un grupo de cada y los difíciles se apoyan en los grupos azul y rosa.",
         },
       ],
     },
@@ -105,7 +105,7 @@ const article: TranslatedArticle = {
             warn: ["COCO", "GRANADA"],
             mistakes: 0,
           },
-          alt: "Dos grupos resueltos: PEZ ___ en naranja y Frutas en lima. Quedan ocho palabras: CARACOL, ZAPATO, COCO, GLOBO, HUEVO, PIRATA, TORTUGA, GRANADA, con COCO y GRANADA marcadas en naranja.",
+          alt: "Dos grupos resueltos: PEZ ___ en azul y Frutas en amarillo. Quedan ocho palabras: CARACOL, ZAPATO, COCO, GLOBO, HUEVO, PIRATA, TORTUGA, GRANADA, con COCO y GRANADA marcadas en rojo.",
           caption: "COCO y GRANADA eran las trampas. COCO va con HUEVO, CARACOL y TORTUGA; GRANADA con ZAPATO, GLOBO y PIRATA: RANA, PATO, LOBO, RATA.",
         },
         {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "¿Cuántos fallos puedes cometer en Agrupar palabras?",
-      "Cuatro. Cada intento fallido cuesta un nenúfar, y la ronda termina cuando se acaban.",
+      "Cuatro. Cada intento fallido cuesta una chincheta, y la ronda termina cuando se acaban.",
     ],
     [
       "¿Qué significa «¡Te falta una!»?",
@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué significan los colores?",
-      "Indican la dificultad: lima es una categoría sencilla, turquesa es «tienen o hacen algo», naranja es completar un hueco y violeta es un juego de palabras.",
+      "Indican la dificultad: amarillo es una categoría sencilla, verde es «tienen o hacen algo», azul es completar un hueco y rosa es un juego de palabras.",
     ],
     [
       "¿Hay un tablero diario de Agrupar palabras?",

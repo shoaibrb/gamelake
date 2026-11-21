@@ -1036,14 +1036,14 @@ const nl: GuideSet = {
         "Bekijk de zestien woorden en zoek vier woorden die iets gemeen hebben: een soort ding, een woord dat in een open plek past, of een verborgen patroon.",
         "Tik op de vier woorden en dan op Indienen. Een goede gok verandert ze in een gekleurde balk met de naam van de groep.",
         "Een foute gok kost je een van je vier lelieblaadjes. Had je er drie van de vier goed, dan laat Hops je weten dat je er één naast zit.",
-        "Groepen hebben vier niveaus, gekleurd limoengroen (het makkelijkst), blauwgroen, oranje en paars (woordspel). Makkelijke borden gebruiken de eerste twee; Gemiddeld heeft van elk één; Moeilijk leunt op de lastigste.",
+        "Groepen hebben vier niveaus, gekleurd geel (het makkelijkst), groen, blauw en roze (woordspel). Makkelijke borden gebruiken de eerste twee; Gemiddeld heeft van elk één; Moeilijk leunt op de lastigste.",
         "Husselen schudt de woorden door elkaar, wat je vaak een gemiste link laat zien. Bij Leer het me noemt Hops de makkelijkste groep die nog over is en geeft hij je één van de woorden.",
       ],
       tips: [
         "Zoek eerst een woord dat maar in één groep kan, en bouw die groep eromheen.",
         "Pas op voor afleiders: lijken er vijf woorden bij één groep te passen, dan hoort er één ergens anders thuis.",
         "Zeg de woorden met een open plek ervoor of erachter, zoals ___VIS of VUUR___. Groepen met een open plek zijn eerst lastig te zien.",
-        "Zoek in lange woorden naar verborgen dieren, getallen of andere woorden. De paarse groep is meestal woordspel.",
+        "Zoek in lange woorden naar verborgen dieren, getallen of andere woorden. De roze groep is meestal woordspel.",
       ],
       faq: [
         ["Hoe speel je een spel waarbij je woorden moet verbinden?", "Zoek vier groepen van vier woorden die iets gemeen hebben. Kies vier woorden en dien ze in; je mag vier fouten maken voordat de ronde eindigt."],
@@ -2459,7 +2459,7 @@ const nl: GuideSet = {
       "intro": "Speel Vier woorden raden gratis online: vier verborgen woorden van 5 letters tegelijk, met één toetsenbord en 9 pogingen. Elk woord dat je typt komt op alle vier de borden te staan en elk bord kleurt het voor zijn eigen antwoord, dus één goede gok kan meerdere woorden verraden. Kies 8 woorden voor de grote uitdaging met 13 pogingen, kom terug voor de Dagelijkse puzzel (elke dag dezelfde vier woorden voor iedereen) en druk op Leer het me als je vastzit: Hops kiest het bord dat het dichtst bij de oplossing is en laat een woord zien dat past.",
       "howTo": [
         "Typ een bestaand woord van 5 letters en druk op Enter. Het komt op alle vier de borden tegelijk.",
-        "Elk bord kleurt je gok voor zijn eigen verborgen woord: oranje = juiste letter op de juiste plek, blauwgroen (met een stipje) = zit in dat woord maar op een andere plek, donker = zit niet in dat woord.",
+        "Elk bord kleurt je gok voor zijn eigen verborgen woord: groen = juiste letter op de juiste plek, geel (met een stipje) = zit in dat woord maar op een andere plek, donker = zit niet in dat woord.",
         "Een bord is opgelost als je het woord typt. Dat bord stopt dan en de andere borden gaan door.",
         "Los alle vier de borden op binnen 9 pogingen om te winnen. In de modus met 8 woorden heb je 13 pogingen voor acht borden.",
         "Het toetsenbord toont per bord een klein vlakje, zodat je in één oogopslag ziet wat elke letter op elk bord deed."
@@ -2468,7 +2468,7 @@ const nl: GuideSet = {
         "Open met twee of drie woorden met verschillende veelvoorkomende letters, zoals KRANT en PLUIS: samen testen ze tien letters op elk bord.",
         "Maak na de openers eerst het bord af waar de minste mogelijke woorden over zijn en gebruik wat je daar leerde voor de rest.",
         "Verspil je laatste pogingen niet aan borden die je nog niet kunt oplossen: richt elke gok op een bord waar hij het antwoord kan zijn.",
-        "Let op de vlakjes op het toetsenbord: een letter die op drie borden donker is en op één oranje, vertelt precies waar hij hoort.",
+        "Let op de vlakjes op het toetsenbord: een letter die op drie borden donker is en op één groen, vertelt precies waar hij hoort.",
         "Aan het leren? Druk op Leer het me: Hops zegt aan welk bord je moet werken en geeft een woord dat bij alle aanwijzingen past. Spellen met uitleg tellen gewoon mee als winst."
       ],
       "faq": [
@@ -2486,7 +2486,7 @@ const nl: GuideSet = {
         ],
         [
           "Wat laat het toetsenbord zien?",
-          "Elke toets heeft per bord een klein vlakje: oranje, blauwgroen of donker voor wat die letter op dat bord deed, en een leeg vlakje zodra een bord is opgelost."
+          "Elke toets heeft per bord een klein vlakje: groen, geel of donker voor wat die letter op dat bord deed, en een leeg vlakje zodra een bord is opgelost."
         ],
         [
           "Lijkt het op Quordle en Octordle?",

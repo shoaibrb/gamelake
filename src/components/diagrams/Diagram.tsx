@@ -1905,7 +1905,8 @@ function Jigsaw({
 
 /* ---------------- Word Guess ---------------- */
 
-const WG = { correct: "#ff8a3d", present: "#1fd1c1", absent: "#2b4757" };
+/** Word Quad's "Type Case" (21 Nov 2026): sage / mustard / slate wood type in a walnut drawer, as the game draws them. */
+const WG = { correct: "#5f8f5a", present: "#d9a441", absent: "#6b6560" };
 /** Word Guess's Letterpress Café (same colours as the game's `.cafe` tiles). */
 const WG_CAFE = { correct: "#6f8c62", present: "#d29a3c", absent: "#c9bdab" };
 
@@ -1920,7 +1921,8 @@ function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
   const h = pad * 2 + n * S + (n - 1) * g;
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={320}>
-      <rect width={w} height={h} rx={16} fill={cafe ? "#f6efe3" : C.deep} />
+      <rect width={w} height={h} rx={16} fill={cafe ? "#f6efe3" : "#5a3a22"} />
+      {!cafe && <rect x={3} y={3} width={w - 6} height={h - 6} rx={13} fill="#3b2516" />}
       {Array.from({ length: n }, (_, r) => {
         const word = d.guesses[r];
         const marks = word ? wgScore(word, d.answer) : null;
@@ -1928,7 +1930,7 @@ function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
           const x = pad + c * (S + g);
           const y = pad + r * (S + g);
           const m = marks?.[c];
-          const ink = cafe ? (m === "absent" ? "#6f6457" : m ? "#fffaf2" : "#2d2a26") : m === "absent" ? "#b9cfd6" : C.ink;
+          const ink = cafe ? (m === "absent" ? "#6f6457" : m ? "#fffaf2" : "#2d2a26") : m ? "#fbf3e2" : "#3b2a1c";
           return (
             <g key={`${r},${c}`}>
               <rect
@@ -1937,29 +1939,27 @@ function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
                 width={S}
                 height={S}
                 rx={cafe ? 8 : 9}
-                fill={m ? col[m] : cafe ? "#fffaf2" : C.ink}
-                fillOpacity={m || cafe ? 1 : 0.45}
-                stroke={m ? "none" : cafe ? "rgba(45,42,38,0.2)" : C.line}
+                fill={m ? col[m] : cafe ? "#fffaf2" : "#efe4cf"}
+                fillOpacity={1}
+                stroke={m ? "none" : cafe ? "rgba(45,42,38,0.2)" : "rgba(59,37,22,0.35)"}
                 strokeWidth={cafe ? 1.5 : 2}
               />
-              {m && !cafe && (
-                <rect x={x + 8} y={y + 5} width={S - 16} height={4} rx={2} fill="#ffffff" opacity={0.3} />
-              )}
+              {m && !cafe && <rect x={x} y={y + S - 5} width={S} height={5} rx={2} fill="#000000" opacity={0.18} />}
               {word && (
                 <text
                   x={x + S / 2}
                   y={y + S / 2 + 10}
                   textAnchor="middle"
                   fontSize={28}
-                  fontWeight={cafe ? 700 : 800}
-                  fontFamily={cafe ? "Fraunces, Georgia, 'Times New Roman', serif" : undefined}
+                  fontWeight={cafe ? 700 : 400}
+                  fontFamily={cafe ? "Fraunces, Georgia, 'Times New Roman', serif" : "'Archivo Black', Impact, sans-serif"}
                   fill={ink}
                 >
                   {word[c]}
                 </text>
               )}
               {m === "present" && (
-                <circle cx={x + S - 9} cy={y + S - 9} r={3.6} fill={cafe ? "#6b4410" : C.ink} opacity={cafe ? 0.45 : 0.55} />
+                <circle cx={x + S - 9} cy={y + S - 9} r={3.6} fill={cafe ? "#6b4410" : "#3b2516"} opacity={cafe ? 0.45 : 0.6} />
               )}
             </g>
           );

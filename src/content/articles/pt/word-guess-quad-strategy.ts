@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Depois das aberturas, procure o tabuleiro com mais laranja: aquele em que só uma ou duas palavras ainda servem. Resolva esse, e as letras que você confirmar ali muitas vezes ajudam nos outros."
+          "text": "Depois das aberturas, procure o tabuleiro com mais verde: aquele em que só uma ou duas palavras ainda servem. Resolva esse, e as letras que você confirmar ali muitas vezes ajudam nos outros."
         },
         {
           "type": "diagram",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
               "PALCO"
             ]
           },
-          "alt": "O quarto palpite, PALCO, resolve esse tabuleiro: os cinco quadrados laranja.",
+          "alt": "O quarto palpite, PALCO, resolve esse tabuleiro: os cinco quadrados verdes.",
           "caption": "Um tabuleiro resolvido em quatro tentativas; sobram cinco tentativas para três tabuleiros."
         }
       ]
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Cada tecla tem um quadradinho por tabuleiro. Uma letra escura em três tabuleiros e turquesa em um mostra exatamente qual tabuleiro precisa dela. Antes de cada palpite, confira os quadradinhos das letras que você pretende usar."
+          "text": "Cada tecla tem um quadradinho por tabuleiro. Uma letra escura em três tabuleiros e amarelo em um mostra exatamente qual tabuleiro precisa dela. Antes de cada palpite, confira os quadradinhos das letras que você pretende usar."
         }
       ]
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qual tabuleiro devo resolver primeiro?",
-      "O que tem menos palavras possíveis, normalmente o que tem mais quadrados laranja."
+      "O que tem menos palavras possíveis, normalmente o que tem mais quadrados verdes."
     ],
     [
       "Como não ficar sem tentativas?",

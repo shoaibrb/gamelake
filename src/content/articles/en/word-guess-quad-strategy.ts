@@ -42,7 +42,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "After the openers, look for the board with the most orange: the one where only one or two words still fit. Solve it, and the letters you confirm there often help the others."
+          "text": "After the openers, look for the board with the most green: the one where only one or two words still fit. Solve it, and the letters you confirm there often help the others."
         },
         {
           "type": "diagram",
@@ -56,7 +56,7 @@ const article: Article = {
               "PLANT"
             ]
           },
-          "alt": "The fourth guess PLANT solves that board: all five tiles orange.",
+          "alt": "The fourth guess PLANT solves that board: all five tiles green.",
           "caption": "One board done in four tries; five tries left for three boards."
         }
       ]
@@ -75,7 +75,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "Every key has one patch per board. A letter that is dark on three boards and teal on one tells you exactly which board needs it. Before each guess, check the patches of the letters you plan to use."
+          "text": "Every key has one patch per board. A letter that is dark on three boards and yellow on one tells you exactly which board needs it. Before each guess, check the patches of the letters you plan to use."
         }
       ]
     },
@@ -109,7 +109,7 @@ const article: Article = {
     ],
     [
       "Which board should I solve first?",
-      "The one with the fewest possible words left, usually the one with the most orange tiles."
+      "The one with the fewest possible words left, usually the one with the most green tiles."
     ],
     [
       "How do I avoid running out of tries?",

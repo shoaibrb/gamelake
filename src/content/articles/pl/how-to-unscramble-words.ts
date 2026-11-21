@@ -22,8 +22,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "ZYNECITA", highlight: [2, 3, 5], slots: "_____NIE" },
-          alt: "Pomieszane litery Z Y N E C I T A na kremowych kafelkach, z N, E i I podświetlonymi na limonkowo. Pod spodem rząd odpowiedzi kończy się na N I E, a przed nim jest pięć pustych miejsc.",
+          diagram: { kind: "letters", look: "fridge", tiles: "ZYNECITA", highlight: [2, 3, 5], slots: "_____NIE" },
+          alt: "Pomieszane litery Z Y N E C I T A na kremowych kafelkach, z N, E i I podświetlonymi na żółto. Pod spodem rząd odpowiedzi kończy się na N I E, a przed nim jest pięć pustych miejsc.",
           caption: "N, I i E tworzą końcówkę -NIE. Zostają Z, Y, C, T i A: CZYTA + NIE = CZYTANIE.",
         },
       ],
@@ -58,8 +58,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "ZOBZAR", slots: "B_____", highlight: [2] },
-          alt: "Pomieszane litery Z O B Z A R, z literą B podświetloną na limonkowo. Pod spodem rząd odpowiedzi zaczyna się od B i ma pięć pustych miejsc.",
+          diagram: { kind: "letters", look: "fridge", tiles: "ZOBZAR", slots: "B_____", highlight: [2] },
+          alt: "Pomieszane litery Z O B Z A R, z literą B podświetloną na żółto. Pod spodem rząd odpowiedzi zaczyna się od B i ma pięć pustych miejsc.",
           caption: "Spróbuj najpierw B: BRZ to typowy początek polskiego słowa. BRZ + O + Z + A = BRZOZA.",
         },
       ],
@@ -82,8 +82,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Owoce", tiles: "NIWAŚ", slots: "WIŚNA", solved: true },
-          alt: "Temat Owoce nad pomieszanymi literami N I W A Ś. Pod spodem odpowiedź WIŚNA na limonkowych kafelkach.",
+          diagram: { kind: "letters", look: "fridge", theme: "Owoce", tiles: "NIWAŚ", slots: "WIŚNA", solved: true },
+          alt: "Temat Owoce nad pomieszanymi literami N I W A Ś. Pod spodem odpowiedź WIŚNA na zielonych kafelkach.",
           caption: "Z tematem Owoce zestaw NIWAŚ rozwiązuje się szybko: WIŚNA.",
         },
       ],

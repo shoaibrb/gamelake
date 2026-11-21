@@ -27,7 +27,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Procure a palavra estranha: a que no começo não parece caber em **nada**, ou só numa coisa. Ela costuma pertencer ao grupo laranja ou ao violeta. Pergunte-se o que ela poderia ter em comum com outras três palavras do tabuleiro, e muitas vezes o grupo aparece.",
+          text: "Procure a palavra estranha: a que no começo não parece caber em **nada**, ou só numa coisa. Ela costuma pertencer ao grupo azul ou ao rosa. Pergunte-se o que ela poderia ter em comum com outras três palavras do tabuleiro, e muitas vezes o grupo aparece.",
         },
         {
           type: "diagram",
@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
             picked: ["ZÍPER"],
             mistakes: 0,
           },
-          alt: "Um tabuleiro de 4 por 4: NOITE, CEBOLA, SERRA, TECLADO, VOLTA, ZÍPER, SAL, ENGRENAGEM, COMPUTADOR, PIMENTA, HORA, PENTE, NOTEBOOK, LUA, ALHO, ACORDEÃO. ZÍPER está marcado em verde-limão.",
+          alt: "Um tabuleiro de 4 por 4: NOITE, CEBOLA, SERRA, TECLADO, VOLTA, ZÍPER, SAL, ENGRENAGEM, COMPUTADOR, PIMENTA, HORA, PENTE, NOTEBOOK, LUA, ALHO, ACORDEÃO. ZÍPER está marcado com fita amarela.",
           caption: "ZÍPER quase não cabe em nada… a não ser em «têm dentes». Procure as outras: SERRA, ENGRENAGEM, PENTE… e ALHO?",
         },
       ],
@@ -64,7 +64,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Os grupos de completar a expressão (laranja no GameLake) são os que mais escapam. Diga cada palavra com uma palavra comum antes ou depois: PEIXE-___, ___-DO-MAR, MEIA-___, PORTA-___. Se de repente três ou quatro palavras formam expressões, você achou.",
+          text: "Os grupos de completar a expressão (azul no GameLake) são os que mais escapam. Diga cada palavra com uma palavra comum antes ou depois: PEIXE-___, ___-DO-MAR, MEIA-___, PORTA-___. Se de repente três ou quatro palavras formam expressões, você achou.",
         },
         {
           type: "table",
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O grupo violeta costuma ser um jogo de palavras: uma palavra escondida, um número, uma letra. As palavras longas que não cabem em nada são a melhor pista. Leia devagar e procure palavras menores dentro delas: sa**PATO**, g**LOBO**, p**RATO** e **JABUTI**caba escondem animais. Outros grupos de jogo de palavras usam palavras que se leem igual de trás para frente (RADAR, OVO, ASA).",
+          text: "O grupo rosa costuma ser um jogo de palavras: uma palavra escondida, um número, uma letra. As palavras longas que não cabem em nada são a melhor pista. Leia devagar e procure palavras menores dentro delas: sa**PATO**, g**LOBO**, p**RATO** e **JABUTI**caba escondem animais. Outros grupos de jogo de palavras usam palavras que se leem igual de trás para frente (RADAR, OVO, ASA).",
         },
       ],
     },
@@ -131,7 +131,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qual grupo é o mais difícil?",
-      "Normalmente o de jogo de palavras (violeta no GameLake): palavras escondidas, palíndromos e outros truques. Depois vêm os de completar a expressão (laranja).",
+      "Normalmente o de jogo de palavras (rosa no GameLake): palavras escondidas, palíndromos e outros truques. Depois vêm os de completar a expressão (azul).",
     ],
     [
       "Vale a pena arriscar quando você não tem certeza?",

@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Halloween", tiles: "SLEUOEEQT", slots: "ESQ______" },
+          diagram: { kind: "letters", look: "fridge", theme: "Halloween", tiles: "SLEUOEEQT", slots: "ESQ______" },
           alt: "As letras embaralhadas S L E U O E E Q T em fichas cor de creme e, embaixo, a fileira da resposta começada: E S Q espaço espaço espaço espaço espaço espaço.",
           caption: "No meio do caminho: com as primeiras letras no lugar, o resto da palavra fica muito mais fácil de ver.",
         },

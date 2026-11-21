@@ -27,7 +27,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Garip kelimeyi ara: ilk bakışta **hiçbir şeye** ya da sadece bir şeye uymayan kelime. Genellikle turuncu ya da mor gruba aittir. Tahtadaki başka üç kelimeyle ortak ne olabileceğini sor kendine; grup çoğu zaman ortaya çıkar.",
+          text: "Garip kelimeyi ara: ilk bakışta **hiçbir şeye** ya da sadece bir şeye uymayan kelime. Genellikle mavi ya da pembe gruba aittir. Tahtadaki başka üç kelimeyle ortak ne olabileceğini sor kendine; grup çoğu zaman ortaya çıkar.",
         },
         {
           type: "diagram",
@@ -64,7 +64,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Boşluk doldurma grupları (GameLake'te turuncu) en çok gözden kaçanlardır. Her kelimeyi önüne ya da arkasına sık kullanılan bir kelimeyle söyle: ___ BALIĞI, ___ YAĞI, ___ TAŞI, BAŞ___. Birden üç dört kelime bir ifade oluşturuyorsa buldun demektir.",
+          text: "Boşluk doldurma grupları (GameLake'te mavi) en çok gözden kaçanlardır. Her kelimeyi önüne ya da arkasına sık kullanılan bir kelimeyle söyle: ___ BALIĞI, ___ YAĞI, ___ TAŞI, BAŞ___. Birden üç dört kelime bir ifade oluşturuyorsa buldun demektir.",
         },
         {
           type: "table",
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Mor grup genellikle bir kelime oyunudur: saklı bir kelime, bir sayı, bir harf. Hiçbir yere uymayan uzun kelimeler en iyi ipucudur. Yavaşça oku ve içlerinde daha kısa kelimeler ara: sa**AT**, **KUŞ**ak, **FİL**e ve k**AYI**sı hayvan saklar. Başka kelime oyunu grupları tersten okununca da aynı olan kelimeleri (KAZAK, KABAK, KEPEK) kullanır.",
+          text: "Pembe grup genellikle bir kelime oyunudur: saklı bir kelime, bir sayı, bir harf. Hiçbir yere uymayan uzun kelimeler en iyi ipucudur. Yavaşça oku ve içlerinde daha kısa kelimeler ara: sa**AT**, **KUŞ**ak, **FİL**e ve k**AYI**sı hayvan saklar. Başka kelime oyunu grupları tersten okununca da aynı olan kelimeleri (KAZAK, KABAK, KEPEK) kullanır.",
         },
       ],
     },
@@ -131,7 +131,7 @@ const article: TranslatedArticle = {
     ],
     [
       "En zor grup hangisi?",
-      "Genellikle kelime oyunu grubu (GameLake'te mor): saklı kelimeler, tersten okunuşu aynı olanlar ve benzeri oyunlar. Ardından boşluk doldurma (turuncu) gelir.",
+      "Genellikle kelime oyunu grubu (GameLake'te pembe): saklı kelimeler, tersten okunuşu aynı olanlar ve benzeri oyunlar. Ardından boşluk doldurma (mavi) gelir.",
     ],
     [
       "Emin değilken tahmin etmeli miyim?",

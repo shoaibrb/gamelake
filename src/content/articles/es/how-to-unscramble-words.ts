@@ -22,8 +22,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "NÓICTASE", highlight: [0, 1, 2, 3], slots: "____CIÓN" },
-          alt: "Las letras desordenadas N Ó I C T A S E en fichas de color crema, con N, Ó, I y C iluminadas en lima. Debajo, la fila de la respuesta termina en C I Ó N y tiene cuatro huecos delante.",
+          diagram: { kind: "letters", look: "fridge", tiles: "NÓICTASE", highlight: [0, 1, 2, 3], slots: "____CIÓN" },
+          alt: "Las letras desordenadas N Ó I C T A S E en fichas de color crema, con N, Ó, I y C iluminadas en amarillo. Debajo, la fila de la respuesta termina en C I Ó N y tiene cuatro huecos delante.",
           caption: "C, I, Ó y N forman -CIÓN. Quedan E, S, T y A: ESTA + CIÓN = ESTACIÓN.",
         },
       ],
@@ -58,8 +58,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", tiles: "ZOARB", slots: "B____", highlight: [4] },
-          alt: "Las letras desordenadas Z O A R B, con la B iluminada en lima. Debajo, la fila de la respuesta empieza con B y tiene cuatro huecos.",
+          diagram: { kind: "letters", look: "fridge", tiles: "ZOARB", slots: "B____", highlight: [4] },
+          alt: "Las letras desordenadas Z O A R B, con la B iluminada en amarillo. Debajo, la fila de la respuesta empieza con B y tiene cuatro huecos.",
           caption: "Prueba primero la B: BR es un comienzo muy común. BR + A + Z + O = BRAZO.",
         },
       ],
@@ -82,8 +82,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "letters", theme: "Frutas", tiles: "ZAREEC", slots: "CEREZA", solved: true },
-          alt: "El tema Frutas encima de las letras desordenadas Z A R E E C. Debajo, la solución CEREZA en fichas lima.",
+          diagram: { kind: "letters", look: "fridge", theme: "Frutas", tiles: "ZAREEC", slots: "CEREZA", solved: true },
+          alt: "El tema Frutas encima de las letras desordenadas Z A R E E C. Debajo, la solución CEREZA en fichas verdes.",
           caption: "Con el tema Frutas, ZAREEC sale rápido: CEREZA. Y si las letras forman otra palabra de la lista, el juego también la acepta.",
         },
       ],

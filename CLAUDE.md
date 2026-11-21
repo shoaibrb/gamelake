@@ -431,6 +431,21 @@ Tic-Tac-Toe (21 Nov 2026, Shoaib: laggy on phones): no live SVG noise filter any
 marks draw as stroke-dashoffset strokes with a chalk scratch (`chalk()`), no ripple on a tap; cells and lines share `.cells` (a % padding on
 the board was measured against the parent and broke in full screen).
 
+## Word games: each its own frame (21 Nov 2026)
+Shoaib approved the canvas "Word games: own frame": Crossword "Morning Paper" (newspaper page on a breakfast table, black squares, word in
+pale yellow, square in marigold, red-pencil backspace; clue lists beside the paper on wide frames via `@container (min-width: 760px)`),
+Word Ladder "Library Ladder" (brass ladder before a bookcase, ivory tiles on walnut, target in gold, start sage), Word Quad "Type Case"
+(wooden type-case drawers, wood type sage = right spot / mustard with a dot = elsewhere / slate = out, one bar per board on each key;
+`.type` scope in wordquad.module.css), Word Scramble "Fridge Magnets" (`.fridge`: magnets on a mint door, theme on a sticky note; the
+Christmas page keeps its baubles), Word Groups "Corkboard" (index cards with pushpins, picked = yellow tape, levels yellow/green/blue/pink,
+mistakes = red pushpins). All five use the room frame (`ROOMS` crossword/crosswordXmas/crosswordVal/wordladder/wordquad/scramble/
+scrambleXmas/groups, tracks Morning Edition, Fireside Puzzle, Love Letter, Reading Room, Type Swing, Kitchen Radio, Cookie Jar, Study
+Notes; music off by default like every game) and are upright-only. The room `.look` sets `--card-bg`/`--card-scrim`, so the Challenge
+and online cards of every room game take the game's colours (the KNOWN BUG below is still open for the other frames). Guides, articles and
+diagrams say the new colours in every language (`/home/claude/tools/words/recolour.py`, `guides.py`): diagram `wordguess` without `cafe`
+is the type case, `letters` takes `look: "fridge" | "ladder"` (none = plain, used by Hangman), `wordsearch` takes `ladder: true`,
+`crossword` is the newspaper, `groups` the corkboard. Covers regenerated from the canvas generator (`/home/claude/tools/words/gen.py`).
+
 ## Hangman: gallows look (18 Nov 2026)
 `src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"
 (https://claude.ai/artifact/NrKLLVaEH2PALcnC5HgH1Y): its own standing like Gomoku/Pool (GameShell `edge noCoach hideModes stats={null}

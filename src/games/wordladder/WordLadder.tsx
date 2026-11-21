@@ -6,6 +6,7 @@ import { HintIcon } from "../shared/HintIcon";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/games";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { ClockIcon, GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -713,7 +714,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
   const gap = phone ? 5 : 7;
   const tile = Math.floor(Math.max(34, Math.min((W - (phone ? 96 : 140) - gap * (L - 1)) / L, phone ? 50 : 58)));
   const rowH = tile + (phone ? 10 : 12);
-  const climbMax = Math.round(Math.max(rowH * 2.6, Math.min(rowH * 8.5, size.avail - (phone ? 600 : 520) - (race ? 90 : 0) - (locale === "ja" ? 120 : 0))));
+  const climbMax = Math.round(Math.max(rowH * 2.6, Math.min(rowH * 8.5, size.avail - (phone ? 600 : 300) - (race ? 90 : 0) - (locale === "ja" ? 120 : 0))));
 
   const target = puzzle?.target ?? "";
   const tgt = letters(target);
@@ -780,6 +781,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "wordladder", title: gameName("wordladder", locale), board: true }}
       scene="wordsearch"
       modes={modes}
       mode={mode}
@@ -826,122 +828,129 @@ export function WordLadder({ locale }: { locale: Locale }) {
         ) : undefined
       }
       below={
-        <div className={s.below}>
-          {race && <RaceStrip table={table} locale={locale} />}
-          {locale === "ja" ? (
-            <KanaPad
-              keyClass={s.key}
-              wideClass={`${s.wide} ${s.enter}`}
-              freshClass={s.keyTeach}
-              fresh={teachHere ? new Set([teachHere.ch]) : undefined}
-              onKey={type}
-              onMod={mod}
-              onEnter={enter}
-              onDel={del}
-              enterLabel={t.enter}
-              delLabel={t.back}
-            />
-          ) : (
-          <div className={s.kb} role="group" aria-label={a11yStrings[locale].keyboard}>
-            {kb.map((row, r) => {
-              const last = r === kb.length - 1;
-              return (
-                <div key={r} className={s.kbRow} style={{ "--n": Array.from(row).length + (last ? 3 : 0) } as CSSProperties}>
-                  {last && (
-                    <button type="button" className={`${s.key} ${s.wide} ${s.enter}`} onPointerDown={(e) => e.preventDefault()} onClick={enter}>
-                      {t.enter}
-                    </button>
-                  )}
-                  {Array.from(row).map((ch) => (
-                    <button
-                      key={ch}
-                      type="button"
-                      className={`${s.key} ${teachHere && teachHere.ch === ch ? s.keyTeach : ""}`}
-                      onPointerDown={(e) => e.preventDefault()}
-                      onClick={() => type(ch)}
-                      aria-label={ch}
-                    >
-                      {ch}
-                    </button>
-                  ))}
-                  {last && (
-                    <button type="button" className={`${s.key} ${s.wide}`} onPointerDown={(e) => e.preventDefault()} onClick={del} aria-label={t.back}>
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M9 5 H20 A1 1 0 0 1 21 6 V18 A1 1 0 0 1 20 19 H9 L3 12 Z M12 9 L17 15 M17 9 L12 15" />
-                      </svg>
-                    </button>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          )}
-          <div className={sh.controls}>
-            <button aria-label={t.undo} data-tip={t.undo} type="button" className={sh.btn} onClick={undo} disabled={!playing || !ladder.length || sending}>
-              <UndoIcon />
-            </button>
-            {!race && (
-              <button aria-label={t.reveal} data-tip={t.reveal} type="button" className={sh.btn} onClick={reveal} disabled={!playing}>
-                <HintIcon />
-              </button>
-            )}
-            {!race && (
-              <button data-newgame type="button" className={sh.btn} onClick={() => void begin(mode === "daily" ? "medium" : mode, true)}>
-                {mode === "daily" ? t.practice : c.newGame}
-              </button>
-            )}
-          </div>
-          {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
-        </div>
+        race ? (
+          <>
+            <RaceStrip table={table} locale={locale} />
+            <OnlineBar table={table} locale={locale} showTurn={false} />
+          </>
+        ) : undefined
       }
     >
-      <div ref={wrap} className={s.wrap} aria-hidden={hideBoard || undefined} style={hideBoard ? { filter: "blur(10px)" } : undefined}>
-        {puzzle && size.w > 0 && (
-          <div className={s.ladder} style={{ "--tile": `${tile}px`, "--gap": `${gap}px`, "--n": L } as CSSProperties}>
-            <div className={s.rails} aria-hidden="true" />
-            <div role="list" aria-label={t.ladder} className={s.list}>
-              {rung(target, null, "target", -1)}
-              <div ref={climb} className={s.climb} style={{ maxHeight: climbMax }}>
-                {status === "playing" && cur !== target && (
-                  <div
-                    ref={nextRung}
-                    key={bad ? `bad-${bad.n}` : "next"}
-                    className={`${s.rung} ${s.next} ${bad ? s.shake : ""}`}
-                    role="group"
-                    aria-label={t.yourWord}
-                  >
-                    <span className={s.num} aria-hidden="true">
-                      {ladder.length + 1}
-                    </span>
-                    <span className={s.letters}>
-                      {nextLetters.map((ch, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          className={`${s.tile} ${s.slot} ${ch ? "" : s.empty} ${bad ? s.refused : ""} ${sel === i && !typed && !bad ? s.sel : ""} ${teachHere && teachHere.pos === i ? s.teach : ""} ${typed && typed[i] && typed[i] !== letters(cur)[i] ? s.changed : ""}`}
-                          onClick={() => pickLetter(i)}
-                          disabled={!playing}
-                          aria-pressed={sel === i}
-                          aria-label={t.letterN(i + 1, ch ?? "_")}
-                        >
-                          {ch}
-                        </button>
-                      ))}
-                    </span>
-                  </div>
-                )}
-                {ladder
-                  .map((w, i) => ({ w, i }))
-                  .reverse()
-                  .map(({ w, i }) => rung(w, i === 0 ? puzzle.start : ladder[i - 1], "step", i))}
-                {rung(puzzle.start, null, "start", -1)}
+      {/* "Library Ladder": the brass ladder in front of the bookshelves, the keys beside it on wide screens */}
+      <div className={s.desk}>
+        <div ref={wrap} className={s.wrap} aria-hidden={hideBoard || undefined} style={hideBoard ? { filter: "blur(10px)" } : undefined}>
+          {puzzle && size.w > 0 && (
+            <div className={s.ladder} style={{ "--tile": `${tile}px`, "--gap": `${gap}px`, "--n": L } as CSSProperties}>
+              <div className={s.rails} aria-hidden="true" />
+              <div role="list" aria-label={t.ladder} className={s.list}>
+                {rung(target, null, "target", -1)}
+                <div ref={climb} className={s.climb} style={{ maxHeight: climbMax }}>
+                  {status === "playing" && cur !== target && (
+                    <div
+                      ref={nextRung}
+                      key={bad ? `bad-${bad.n}` : "next"}
+                      className={`${s.rung} ${s.next} ${bad ? s.shake : ""}`}
+                      role="group"
+                      aria-label={t.yourWord}
+                    >
+                      <span className={s.num} aria-hidden="true">
+                        {ladder.length + 1}
+                      </span>
+                      <span className={s.letters}>
+                        {nextLetters.map((ch, i) => (
+                          <button
+                            key={i}
+                            type="button"
+                            className={`${s.tile} ${s.slot} ${ch ? "" : s.empty} ${bad ? s.refused : ""} ${sel === i && !typed && !bad ? s.sel : ""} ${teachHere && teachHere.pos === i ? s.teach : ""} ${typed && typed[i] && typed[i] !== letters(cur)[i] ? s.changed : ""}`}
+                            onClick={() => pickLetter(i)}
+                            disabled={!playing}
+                            aria-pressed={sel === i}
+                            aria-label={t.letterN(i + 1, ch ?? "_")}
+                          >
+                            {ch}
+                          </button>
+                        ))}
+                      </span>
+                    </div>
+                  )}
+                  {ladder
+                    .map((w, i) => ({ w, i }))
+                    .reverse()
+                    .map(({ w, i }) => rung(w, i === 0 ? puzzle.start : ladder[i - 1], "step", i))}
+                  {rung(puzzle.start, null, "start", -1)}
+                </div>
               </div>
             </div>
+          )}
+          {/* why a step was refused, for screen readers (Hops says it, and the rung shakes) */}
+          <div className="sr-only" role="alert">
+            {toast?.text ?? ""}
           </div>
-        )}
-        {/* why a step was refused, for screen readers (Hops says it, and the rung shakes) */}
-        <div className="sr-only" role="alert">
-          {toast?.text ?? ""}
+        </div>
+        <div className={s.side}>
+            {locale === "ja" ? (
+              <KanaPad
+                keyClass={s.key}
+                wideClass={`${s.wide} ${s.enter}`}
+                freshClass={s.keyTeach}
+                fresh={teachHere ? new Set([teachHere.ch]) : undefined}
+                onKey={type}
+                onMod={mod}
+                onEnter={enter}
+                onDel={del}
+                enterLabel={t.enter}
+                delLabel={t.back}
+              />
+            ) : (
+            <div className={s.kb} role="group" aria-label={a11yStrings[locale].keyboard}>
+              {kb.map((row, r) => {
+                const last = r === kb.length - 1;
+                return (
+                  <div key={r} className={s.kbRow} style={{ "--n": Array.from(row).length + (last ? 3 : 0) } as CSSProperties}>
+                    {last && (
+                      <button type="button" className={`${s.key} ${s.wide} ${s.enter}`} onPointerDown={(e) => e.preventDefault()} onClick={enter}>
+                        {t.enter}
+                      </button>
+                    )}
+                    {Array.from(row).map((ch) => (
+                      <button
+                        key={ch}
+                        type="button"
+                        className={`${s.key} ${teachHere && teachHere.ch === ch ? s.keyTeach : ""}`}
+                        onPointerDown={(e) => e.preventDefault()}
+                        onClick={() => type(ch)}
+                        aria-label={ch}
+                      >
+                        {ch}
+                      </button>
+                    ))}
+                    {last && (
+                      <button type="button" className={`${s.key} ${s.wide}`} onPointerDown={(e) => e.preventDefault()} onClick={del} aria-label={t.back}>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M9 5 H20 A1 1 0 0 1 21 6 V18 A1 1 0 0 1 20 19 H9 L3 12 Z M12 9 L17 15 M17 9 L12 15" />
+                        </svg>
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            )}
+            <div className={sh.controls}>
+              <button aria-label={t.undo} data-tip={t.undo} type="button" className={`${sh.btn} ${s.tool}`} onClick={undo} disabled={!playing || !ladder.length || sending}>
+                <UndoIcon />
+              </button>
+              {!race && (
+                <button aria-label={t.reveal} data-tip={t.reveal} type="button" className={`${sh.btn} ${s.tool}`} onClick={reveal} disabled={!playing}>
+                  <HintIcon />
+                </button>
+              )}
+              {!race && (
+                <button data-newgame type="button" className={`${sh.btn} ${s.tool}`} onClick={() => void begin(mode === "daily" ? "medium" : mode, true)}>
+                  {mode === "daily" ? t.practice : c.newGame}
+                </button>
+              )}
+            </div>
         </div>
       </div>
       {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}

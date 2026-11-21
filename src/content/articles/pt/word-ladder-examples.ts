@@ -23,12 +23,12 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "wordsearch",
+            kind: "wordsearch", ladder: true,
             rows: ["PAO", "PAR", "POR", "COR"],
             focus: ["1,2", "2,1", "3,0"],
             found: [["0,0", "0,2"], ["3,0", "3,2"]],
           },
-          alt: "Uma escada de 3 letras lida de cima para baixo: PAO, PAR, POR, COR. PAO e COR estão destacadas, e a letra trocada em cada linha tem um círculo verde-limão.",
+          alt: "Uma escada de 3 letras lida de cima para baixo: PAO, PAR, POR, COR. PAO e COR estão destacadas, e a letra trocada em cada linha tem um círculo dourado.",
           caption: "De PÃO (PAO) a COR em três passos: troque o O, depois o A, depois o P.",
         },
         {
@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["LUA", "SUA", "SUL", "SOL"],
                 focus: ["1,0", "2,2", "3,1"],
                 found: [["0,0", "0,2"], ["3,0", "3,2"]],
@@ -180,7 +180,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["GATO", "GATA", "GOTA", "BOTA", "BOCA"],
                 focus: ["1,3", "2,1", "3,0", "4,2"],
                 found: [["0,0", "0,3"], ["4,0", "4,3"]],
@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
             },
             {
               diagram: {
-                kind: "wordsearch",
+                kind: "wordsearch", ladder: true,
                 rows: ["PRAZO", "PRATO", "TRATO", "TRAGO", "TRIGO", "TRIBO"],
                 focus: ["1,3", "2,0", "3,3", "4,2", "5,3"],
                 found: [["0,0", "0,4"], ["5,0", "5,4"]],
