@@ -5,6 +5,18 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { Region } from "@/games/mapquiz/engine";
 
+const Upright = dynamic(() => import("@/games/shared/Upright").then((m) => m.Upright));
+/**
+ * Games that play better upright on a phone (boards, word games with a keyboard, tall fields; Shoaib, 21 Nov 2026): a phone
+ * on its side gets "Turn your phone upright". Pool, Gomoku, Hangman, Star Battle, Word Hive, Tangram and Fruit Merge draw
+ * their own card. Games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf …) are not listed.
+ */
+const UPRIGHT = new Set([
+  "crossword", "2048", "blockpuzzle", "nonograms", "wordchain", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
+  "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
+  "chinesecheckers", "connect4", "reversi", "brickbreaker", "pinball", "whackamole", "yatzy", "morris", "dotsandboxes",
+]);
+
 /**
  * Picks the game by id. Each game is loaded on demand (next/dynamic from a client component), so a game
  * page downloads only its own game's code instead of all of them. `v` is the page variant id.
@@ -116,6 +128,7 @@ const Cribbage = dynamic(() => import("@/games/cribbage/Cribbage").then((m) => m
 export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; locale: Locale; v?: string; deck: boolean; fallback: ReactNode }) {
   return (
     <>
+      {UPRIGHT.has(id) && <Upright locale={locale} />}
       {id === "minesweeper" ? (
         <Minesweeper locale={locale} />
       ) : id === "sudoku" ? (

@@ -548,6 +548,13 @@ start with both ON (Shoaib, 14 Nov); a stored choice wins either way. Storage ke
 Pool's own sound). Own-frame games use only `AudioMenu` (one speaker button, see "Every game in its own frame"). The How to play card (`Coach.tsx`) has two small switches under Play.
 Effects and music stay separate switches; music never goes through the effects gain.
 
+## Upright-only games (Shoaib, 21 Nov 2026)
+Games that play better upright show "Turn your phone upright" over the page while a touch screen is on its side (max-height 540, like
+Pool): the shared `src/games/shared/Upright.tsx` (12 locales, generic line, optional `name`), mounted by `GameSwitch` for the ids in
+`UPRIGHT` (boards, keyboard word games, tall arcade fields). Its full screen also locks the screen upright where the browser allows.
+Pool, Gomoku, Hangman, Star Battle, Word Hive, Tangram and Fruit Merge draw their own card (not in the list). A new portrait game goes in
+`UPRIGHT`; games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf) stay out.
+
 ## Full screen
 Drift Racing sizes its road from where the lake starts down to the frame's bottom (never from the lake's own height: that
 fed back on itself on Android and the road collapsed and grew in a loop). Hops' line (Hops, Teach me, level) folds away in full screen for every game (`HopFold.tsx`: hide button at the end of the line, a Hops
