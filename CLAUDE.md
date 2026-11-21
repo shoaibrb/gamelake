@@ -865,6 +865,12 @@ menu), Rooftop Scramble, Minesweeper, Sudoku, Word Search, Escape Room, the 21 c
 already Star Battle, Word Hive, Tangram, Fruit Merge.
 Duet Rhythm keeps its volume button (the song IS the game, it plays with music off).
 
+## Revamp queue (21 Nov 2026): games still in the old standard frame
+Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
+Next, already on the approved arcade canvas (one option each, needs Shoaib's OK): Space Rocks "Vector Arcade", River Crossing "Storybook".
+Need a new mockup canvas first: Snake, Brick Breaker, Pinball, Air Hockey, Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
+Remove a game from this list when its revamp ships.
+
 ## Checklist for every new game
 **Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game
 ships with its online mode in the same release (turn, race or live plugin in `tables/src/plugins/`, `TABLE_GAMES` meta, the online card on
