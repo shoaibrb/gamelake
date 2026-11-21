@@ -156,6 +156,29 @@ const sv: GuideSet = {
         ["Är det rättvist?", "Varje kast är slumpmässigt. Online kastar bordet pinnarna, så ingen kan välja sitt kast."],
       ],
     },
+    janggi: {
+      intro:
+        "Spela Janggi gratis online, det koreanska schacket. Varje sida har en general i ett palats, två vakter, två elefanter, två hästar, två vagnar, två kanoner och fem soldater på ett bräde med 9 gånger 10 punkter. Fånga den andra generalen innan din faller. Spela mot Hops på Lätt, Normal eller Svår, två på en enhet eller online med en vän.",
+      howTo: [
+        "Välj Hops nivå och din uppställning (vilken sida hästar och elefanter börjar på) och tryck på Spela. Grön (Cho) börjar.",
+        "Tryck på en av dina pjäser: prickar visar vart den kan gå och en ring markerar vad du kan slå. Tryck på en prick för att flytta.",
+        "Generalen och vakterna stannar i palatset och går en punkt längs dess linjer, diagonaler också. Vagnen går rakt hur långt som helst. Kanonen måste hoppa över exakt en pjäs, aldrig en annan kanon.",
+        "Hästen går en punkt rakt och en diagonalt, elefanten en rakt och två diagonalt. En pjäs i vägen blockerar dem. Soldater går framåt eller åt sidan.",
+        "Schackmatt vinner. Om du inte står i schack får du passa. Står generalerna mot varandra på en öppen linje måste nästa drag bryta det, annars avgör poängen.",
+      ],
+      tips: [
+        "Vagnarna är dina starkaste pjäser: öppna deras linjer tidigt och för in dem mot mitten.",
+        "Kanonen behöver en skärm. Ha en pjäs framför den när du anfaller, och ta bort skärmen när en kanon siktar på dig.",
+        "Håll koll på palatsets diagonaler: vagnar, kanoner och soldater bryter in där.",
+        "Byt pjäser när du leder på poäng; röd (Han) börjar 1,5 poäng före eftersom den drar som tvåa.",
+      ],
+      faq: [
+        ["Är Janggi samma sak som kinesiskt schack?", "De har en gemensam förfader och nästan samma pjäser, men Janggi har ingen flod, kanonen hoppar alltid, elefanterna går längre och generalen börjar mitt i palatset."],
+        ["Vad är pjäserna värda?", "Vagn 13, kanon 7, häst 5, elefant 3, vakt 3, soldat 2. Röd får 1,5 extra för att dra som tvåa, så det blir aldrig oavgjort."],
+        ["Kan jag passa?", "Ja, när du inte står i schack. Passar båda i rad avgör poängen."],
+        ["Vad är bikjang?", "När de två generalerna står mot varandra på en linje utan något emellan. Den andra sidan måste bryta det med nästa drag, annars avgör poängen."],
+      ],
+    },
     maze: {
       intro:
         "Spela labyrint gratis online: bär lyktan genom en häcklabyrint i natten, från stenlyktan i ena hörnet till den lysande måneporten i det andra. Varje labyrint har exakt en väg ut. Välj Lätt, Normal eller Svår (en mörk natt där bara din lykta lyser), testa dagens labyrint eller tävla mot en vän i samma labyrint.",

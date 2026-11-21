@@ -52,10 +52,16 @@ export function useFullHeight(root: RefObject<HTMLElement | null>, full: boolean
     };
     measure();
     const raf = requestAnimationFrame(measure);
+    // the stage settles into full screen after this first frame (21 Nov 2026: Star Battle's start card stopped short of the
+    // screen's bottom), so follow the stage itself as well as the window
+    const stage = root.current?.closest("[data-gl-stage]");
+    const ro = stage && typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    if (stage) ro?.observe(stage);
     window.addEventListener("resize", measure);
     window.visualViewport?.addEventListener("resize", measure);
     return () => {
       cancelAnimationFrame(raf);
+      ro?.disconnect();
       window.removeEventListener("resize", measure);
       window.visualViewport?.removeEventListener("resize", measure);
     };

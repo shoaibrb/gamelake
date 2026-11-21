@@ -157,6 +157,29 @@ const tr: GuideSet = {
         ["Adil mi?", "Her atış rastgeledir. Online çubukları masa atar, yani kimse atışını seçemez."],
       ],
     },
+    janggi: {
+      intro:
+        "Kore satrancı Janggi'yi ücretsiz online oyna. Her tarafın 9'a 10 noktalı tahtada sarayında bir generali, iki muhafızı, iki fili, iki atı, iki arabası, iki topu ve beş askeri var. Seninki yakalanmadan rakip generali sıkıştır. Hops'a karşı Kolay, Normal ya da Zor oyna, aynı cihazda iki kişi ya da online bir arkadaşla.",
+      howTo: [
+        "Hops'un seviyesini ve dizilişini (at ve fillerin hangi tarafta başladığı) seç, sonra Oyna'ya bas. Yeşil (Cho) başlar.",
+        "Taşlarından birine dokun: noktalar gidebileceği yerleri, halka alabileceğin taşı gösterir. Oynamak için bir noktaya dokun.",
+        "General ve muhafızlar saraydan çıkmaz, çizgileri boyunca (çaprazlar dahil) bir nokta gider. Araba düz çizgide istediği kadar gider. Top tam bir taşın üstünden atlamalıdır, başka bir topun üstünden asla.",
+        "At bir düz bir çapraz, fil bir düz iki çapraz gider. Yoldaki bir taş onları engeller. Askerler ileri ya da yana gider.",
+        "Mat kazandırır. Şahta değilsen pas geçebilirsin. Generaller açık bir sütunda karşı karşıya gelirse sonraki hamle bunu bozmalı, yoksa oyun puanla biter.",
+      ],
+      tips: [
+        "Arabalar en güçlü taşlarındır: sütunlarını erken aç ve ortaya getir.",
+        "Topa bir perde gerekir. Saldırmak için önüne bir taş koy, rakip top sana nişan alınca perdeyi kaldır.",
+        "Saray çaprazlarına dikkat et: araba, top ve askerler oradan içeri girer.",
+        "Puanda öndeyken taş değiş; kırmızı (Han) ikinci oynadığı için 1,5 puan önde başlar.",
+      ],
+      faq: [
+        ["Janggi Çin satrancıyla aynı mı?", "Ortak bir atadan gelirler ve taşların çoğu aynıdır, ama Janggi'de nehir yoktur, top her zaman atlayarak gider, filler daha uzağa gider ve general sarayın ortasında başlar."],
+        ["Taşların puanı ne?", "Araba 13, top 7, at 5, fil 3, muhafız 3, asker 2. Kırmızı ikinci oynadığı için 1,5 ekler, beraberlik olmaz."],
+        ["Pas geçebilir miyim?", "Evet, şahta değilken. İki taraf art arda pas geçerse oyun puanla biter."],
+        ["Bikjang nedir?", "İki generalin arada hiçbir şey olmadan aynı sütunda karşı karşıya gelmesi. Diğer taraf sonraki hamlede bunu bozmalı; bozmazsa oyun puanla biter."],
+      ],
+    },
     maze: {
       intro:
         "Ücretsiz online labirent oyna: feneri gece çit labirentinde, bir köşedeki taş fenerden diğer köşedeki parlayan ay kapısına götür. Her labirentin tek bir çıkış yolu vardır. Kolay, Normal ya da Zor seç (sadece fenerinin aydınlattığı karanlık bir gece), günün labirentini dene ya da aynı labirentte bir arkadaşınla yarış.",

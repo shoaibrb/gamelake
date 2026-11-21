@@ -156,6 +156,29 @@ const nl: GuideSet = {
         ["Is het eerlijk?", "Elke worp is toeval. Online gooit de tafel de stokjes, dus niemand kan een worp kiezen."],
       ],
     },
+    janggi: {
+      intro:
+        "Speel Janggi gratis online, het Koreaanse schaken. Elke kant heeft een generaal in een paleis, twee wachters, twee olifanten, twee paarden, twee wagens, twee kanonnen en vijf soldaten op een bord van 9 bij 10 punten. Zet de andere generaal klem voordat de jouwe valt. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één apparaat of online met een vriend.",
+      howTo: [
+        "Kies het niveau van Hops en je opstelling (aan welke kant paarden en olifanten beginnen) en druk op Spelen. Groen (Cho) begint.",
+        "Tik een van je stukken aan: stippen tonen waar het heen kan, een ring markeert wat je kunt slaan. Tik een stip om te zetten.",
+        "De generaal en de wachters blijven in het paleis en gaan één punt langs de lijnen, ook diagonaal. De wagen gaat in een rechte lijn zo ver hij wil. Het kanon moet precies één stuk overspringen, nooit een ander kanon.",
+        "Paarden gaan één punt recht en één schuin, olifanten één recht en twee schuin. Een stuk op de weg blokkeert ze. Soldaten gaan vooruit of opzij.",
+        "Schaakmat wint. Sta je niet schaak, dan mag je passen. Staan de generaals tegenover elkaar op een open lijn, dan moet de volgende zet dat breken, anders beslissen de punten.",
+      ],
+      tips: [
+        "De wagens zijn je sterkste stukken: open hun lijnen vroeg en breng ze naar het midden.",
+        "Het kanon heeft een scherm nodig. Houd een stuk ervoor om aan te vallen, en haal het scherm weg als een kanon van de ander op jou mikt.",
+        "Let op de diagonalen van het paleis: wagens, kanonnen en soldaten breken daar binnen.",
+        "Ruil stukken als je op punten voor staat; rood (Han) begint met 1,5 punt voorsprong omdat het als tweede zet.",
+      ],
+      faq: [
+        ["Is Janggi hetzelfde als Chinees schaken?", "Ze hebben een gezamenlijke voorouder en bijna dezelfde stukken, maar Janggi heeft geen rivier, het kanon springt altijd, olifanten gaan verder en de generaal begint in het midden van het paleis."],
+        ["Hoeveel zijn de stukken waard?", "Wagen 13, kanon 7, paard 5, olifant 3, wachter 3, soldaat 2. Rood telt er 1,5 bij omdat het als tweede zet, dus gelijkspel bestaat niet."],
+        ["Mag ik passen?", "Ja, als je niet schaak staat. Passen beide kanten na elkaar, dan beslissen de punten."],
+        ["Wat is bikjang?", "Als de twee generaals tegenover elkaar staan op een lijn zonder iets ertussen. De andere kant moet dat met de volgende zet breken, anders beslissen de punten."],
+      ],
+    },
     maze: {
       intro:
         "Speel gratis een doolhof online: breng de lantaarn 's nachts door een heggendoolhof, van de stenen lantaarn in de ene hoek naar de lichtende maanpoort in de andere. Elk doolhof heeft precies één weg naar buiten. Kies Makkelijk, Normaal of Moeilijk (een donkere nacht waarin alleen je lantaarn licht geeft), probeer het doolhof van de dag of speel tegen een vriend in hetzelfde doolhof.",

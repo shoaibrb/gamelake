@@ -156,6 +156,29 @@ const it: GuideSet = {
         ["È giusto?", "Ogni lancio è casuale. Online i bastoncini li lancia il tavolo, quindi nessuno può scegliere il proprio lancio."],
       ],
     },
+    janggi: {
+      intro:
+        "Gioca gratis a Janggi online, gli scacchi coreani. Ogni schieramento ha un generale in un palazzo, due guardie, due elefanti, due cavalli, due carri, due cannoni e cinque soldati su una scacchiera di 9 per 10 punti. Intrappola il generale avversario prima che cada il tuo. Sfida Hops in Facile, Normale o Difficile, gioca in due sullo stesso dispositivo o con un amico online.",
+      howTo: [
+        "Scegli il livello di Hops e il tuo schieramento (da che lato partono cavalli ed elefanti), poi premi Gioca. Inizia il verde (Cho).",
+        "Tocca un tuo pezzo: i punti mostrano dove può andare e un anello segna cosa puoi catturare. Tocca un punto per muovere.",
+        "Generale e guardie restano nel palazzo e si muovono di un punto lungo le sue linee, diagonali comprese. Il carro va in linea retta quanto vuole. Il cannone deve saltare esattamente un pezzo, mai un altro cannone.",
+        "Il cavallo fa un passo dritto e uno in diagonale; l'elefante uno dritto e due in diagonale. Un pezzo lungo la strada li blocca. I soldati vanno avanti o di lato.",
+        "Vince lo scacco matto. Se non sei sotto scacco puoi passare. Se i generali si guardano su una colonna libera, la mossa seguente deve romperlo, altrimenti si decide ai punti.",
+      ],
+      tips: [
+        "I carri sono i tuoi pezzi più forti: apri presto le loro colonne e portali al centro.",
+        "Il cannone ha bisogno di uno schermo. Tieni un pezzo davanti per attaccare e togli lo schermo quando un cannone avversario ti punta.",
+        "Guarda le diagonali del palazzo: carri, cannoni e soldati entrano da lì.",
+        "Scambia pezzi quando sei avanti ai punti; il rosso (Han) parte con 1,5 punti in più perché muove per secondo.",
+      ],
+      faq: [
+        ["Il Janggi è come gli scacchi cinesi?", "Hanno un antenato comune e quasi gli stessi pezzi, ma nel Janggi non c'è il fiume, il cannone salta sempre per muoversi, gli elefanti vanno più lontano e il generale parte al centro del palazzo."],
+        ["Quanto valgono i pezzi?", "Carro 13, cannone 7, cavallo 5, elefante 3, guardia 3, soldato 2. Il rosso aggiunge 1,5 perché muove per secondo, quindi non ci sono pareggi."],
+        ["Posso passare il turno?", "Sì, se non sei sotto scacco. Se entrambi passano di seguito, si decide ai punti."],
+        ["Cos'è il bikjang?", "Quando i due generali si fronteggiano su una colonna senza niente in mezzo. L'altro schieramento deve romperlo alla mossa seguente; se no, si decide ai punti."],
+      ],
+    },
     maze: {
       intro:
         "Gioca gratis a un labirinto online: porta la lanterna in un labirinto di siepi di notte, dalla lanterna di pietra in un angolo fino alla porta della luna nell'altro. Ogni labirinto ha una sola uscita. Scegli Facile, Normale o Difficile (una notte buia in cui solo la tua lanterna fa luce), prova il labirinto del giorno o sfida un amico nello stesso labirinto.",

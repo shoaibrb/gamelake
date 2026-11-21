@@ -157,6 +157,29 @@ const de: GuideSet = {
         ["Ist es fair?", "Jeder Wurf ist Zufall. Online wirft der Tisch die Stäbe, niemand kann sich einen Wurf aussuchen."],
       ],
     },
+    janggi: {
+      intro:
+        "Spiel Janggi kostenlos online, das koreanische Schach. Jede Seite hat einen General im Palast, zwei Wächter, zwei Elefanten, zwei Pferde, zwei Wagen, zwei Kanonen und fünf Soldaten auf einem Brett mit 9 mal 10 Punkten. Setz den anderen General fest, bevor deiner fällt. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit an einem Gerät oder online mit einem Freund.",
+      howTo: [
+        "Wähle Hops' Stufe und deine Aufstellung (auf welcher Seite Pferde und Elefanten beginnen) und tippe auf Spielen. Grün (Cho) beginnt.",
+        "Tippe eine deiner Figuren an: Punkte zeigen, wohin sie kann, ein Ring markiert, was du schlagen kannst. Tippe einen Punkt, um zu ziehen.",
+        "General und Wächter bleiben im Palast und ziehen einen Punkt entlang seiner Linien, auch diagonal. Der Wagen zieht beliebig weit gerade. Die Kanone muss genau eine Figur überspringen, nie eine andere Kanone.",
+        "Pferde ziehen einen Punkt gerade und einen diagonal, Elefanten einen gerade und zwei diagonal. Eine Figur im Weg blockiert sie. Soldaten ziehen vorwärts oder zur Seite.",
+        "Schachmatt gewinnt. Ohne Schach darfst du passen. Stehen sich die Generäle auf einer freien Linie gegenüber, muss der nächste Zug das brechen, sonst entscheiden die Punkte.",
+      ],
+      tips: [
+        "Die Wagen sind deine stärksten Figuren: Öffne früh ihre Linien und bring sie in die Mitte.",
+        "Die Kanone braucht einen Schirm. Lass eine Figur davor stehen, um anzugreifen, und nimm den Schirm weg, wenn eine fremde Kanone auf dich zielt.",
+        "Achte auf die Diagonalen im Palast: Wagen, Kanonen und Soldaten brechen dort ein.",
+        "Tausche Figuren, wenn du nach Punkten vorne liegst; Rot (Han) startet mit 1,5 Punkten Vorsprung, weil es als Zweites zieht.",
+      ],
+      faq: [
+        ["Ist Janggi dasselbe wie chinesisches Schach?", "Beide haben einen gemeinsamen Vorfahren und fast dieselben Figuren, aber Janggi hat keinen Fluss, die Kanone springt immer, Elefanten ziehen weiter und der General beginnt in der Mitte des Palasts."],
+        ["Wie viel sind die Figuren wert?", "Wagen 13, Kanone 7, Pferd 5, Elefant 3, Wächter 3, Soldat 2. Rot bekommt 1,5 dazu, weil es als Zweites zieht, also gibt es kein Unentschieden."],
+        ["Kann ich passen?", "Ja, wenn du nicht im Schach stehst. Passen beide nacheinander, entscheiden die Punkte."],
+        ["Was ist Bikjang?", "Wenn sich die beiden Generäle auf einer Linie ohne etwas dazwischen gegenüberstehen. Die andere Seite muss das im nächsten Zug brechen, sonst entscheiden die Punkte."],
+      ],
+    },
     maze: {
       intro:
         "Spiel kostenlos ein Labyrinth online: Trag die Laterne nachts durch ein Heckenlabyrinth, von der Steinlaterne in einer Ecke zum leuchtenden Mondtor in der anderen. Jedes Labyrinth hat genau einen Weg nach draußen. Wähle Leicht, Normal oder Schwer (eine dunkle Nacht, in der nur deine Laterne leuchtet), probier das Labyrinth des Tages oder tritt gegen einen Freund im selben Labyrinth an.",

@@ -157,6 +157,29 @@ const pt: GuideSet = {
         ["É justo?", "Toda jogada é aleatória. Online quem joga os pauzinhos é a mesa, então ninguém escolhe a jogada."],
       ],
     },
+    janggi: {
+      intro:
+        "Jogue Janggi grátis online, o xadrez coreano. Cada lado tem um general num palácio, dois guardas, dois elefantes, dois cavalos, dois carros, dois canhões e cinco soldados num tabuleiro de 9 por 10 pontos. Encurrale o outro general antes que o seu caia. Jogue contra o Hops no Fácil, Normal ou Difícil, a dois num aparelho ou com um amigo online.",
+      howTo: [
+        "Escolha o nível do Hops e sua formação (de que lado começam cavalos e elefantes) e toque em Jogar. O verde (Cho) começa.",
+        "Toque numa peça sua: os pontos mostram para onde ela pode ir e um anel marca o que dá para capturar. Toque num ponto para mover.",
+        "O general e os guardas ficam no palácio e andam um ponto pelas linhas dele, diagonais incluídas. O carro anda em linha qualquer distância. O canhão precisa pular exatamente uma peça, e nunca outro canhão.",
+        "Cavalos andam um reto e um na diagonal; elefantes um reto e dois na diagonal. Uma peça no caminho os bloqueia. Soldados andam para a frente ou para o lado.",
+        "Xeque-mate vence. Fora de xeque você pode passar. Se os generais ficarem frente a frente numa coluna livre, o próximo lance precisa quebrar isso, senão o jogo é decidido por pontos.",
+      ],
+      tips: [
+        "Os carros são suas peças mais fortes: abra as colunas deles cedo e leve-os ao centro.",
+        "O canhão precisa de uma tela. Deixe uma peça na frente para atacar e tire a tela quando um canhão rival mirar em você.",
+        "Fique de olho nas diagonais do palácio: carros, canhões e soldados entram por elas.",
+        "Troque peças quando estiver à frente nos pontos; o vermelho (Han) começa com 1,5 a mais por jogar depois.",
+      ],
+      faq: [
+        ["Janggi é igual ao xadrez chinês?", "Têm um ancestral comum e quase as mesmas peças, mas no Janggi não há rio, o canhão sempre pula para andar, os elefantes vão mais longe e o general começa no meio do palácio."],
+        ["Quanto vale cada peça?", "Carro 13, canhão 7, cavalo 5, elefante 3, guarda 3, soldado 2. O vermelho soma 1,5 por jogar depois, então não há empate."],
+        ["Posso passar a vez?", "Sim, quando não estiver em xeque. Se os dois passarem seguidos, o jogo é decidido por pontos."],
+        ["O que é bikjang?", "Quando os dois generais ficam frente a frente numa coluna sem nada entre eles. O outro lado precisa quebrar isso no lance seguinte; se não, o jogo vai para os pontos."],
+      ],
+    },
     maze: {
       intro:
         "Jogue labirinto grátis online: leve a lanterna por um labirinto de sebes à noite, da lanterna de pedra de um canto até o portão da lua do outro. Todo labirinto tem uma única saída. Escolha Fácil, Normal ou Difícil (uma noite escura em que só a sua lanterna ilumina), tente o labirinto do dia ou dispute com um amigo no mesmo labirinto.",

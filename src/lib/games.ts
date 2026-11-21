@@ -17,6 +17,7 @@ export type GameArt =
   | "maze"
   | "wordchain"
   | "yutnori"
+  | "janggi"
   | "crossword"
   | "sudoku"
   | "minesweeper"
@@ -126,7 +127,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "yutnori",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "yutnori", "janggi",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -1260,6 +1261,28 @@ export const games: Game[] = [
       sv: "Koreas nyårsspel: kasta de fyra pinnarna och för hem dina pjäser. Slå ut, stapla och ta genvägen.",
       ja: "韓国のお正月のボードゲーム。4本の棒を投げてコマをゴールへ。取って、おんぶして、近道も。",
       ko: "설날 대표 놀이! 윷을 던져 말 네 개를 먼저 집에 보내요. 잡고, 업고, 지름길로.",
+    },
+  },
+  {
+    id: "janggi",
+    art: "janggi",
+    category: "board",
+    // Ahrefs 21 Nov 2026: KR 장기 1.0K KD 40 (US janggi 50: the Korean market carries the page)
+    name: { en: "Janggi", es: "Janggi", pt: "Janggi", tr: "Janggi", fr: "Janggi", de: "Janggi", it: "Janggi", pl: "Janggi", nl: "Janggi", sv: "Janggi", ja: "チャンギ", ko: "장기" },
+    slug: { en: "janggi", es: "janggi", pt: "janggi", tr: "janggi", fr: "janggi", de: "janggi", it: "janggi", pl: "janggi", nl: "janggi", sv: "janggi", ja: "janggi", ko: "janggi" },
+    blurb: {
+      en: "Korean chess on a honey wood board: cannons that jump, a palace with diagonals, and Hops on three levels.",
+      es: "Ajedrez coreano en un tablero de madera: cañones que saltan, un palacio con diagonales y Hops en tres niveles.",
+      pt: "Xadrez coreano num tabuleiro de madeira: canhões que pulam, um palácio com diagonais e o Hops em três níveis.",
+      tr: "Ahşap tahtada Kore satrancı: atlayan toplar, çaprazlı bir saray ve üç seviyede Hops.",
+      fr: "Les échecs coréens sur un plateau en bois : des canons qui sautent, un palais avec diagonales et Hops sur trois niveaux.",
+      de: "Koreanisches Schach auf einem Holzbrett: springende Kanonen, ein Palast mit Diagonalen und Hops auf drei Stufen.",
+      it: "Scacchi coreani su una scacchiera di legno: cannoni che saltano, un palazzo con diagonali e Hops su tre livelli.",
+      pl: "Koreańskie szachy na drewnianej planszy: skaczące armaty, pałac z przekątnymi i Hops na trzech poziomach.",
+      nl: "Koreaans schaken op een houten bord: springende kanonnen, een paleis met diagonalen en Hops op drie niveaus.",
+      sv: "Koreanskt schack på ett träbräde: kanoner som hoppar, ett palats med diagonaler och Hops på tre nivåer.",
+      ja: "木の盤で遊ぶ韓国の将棋。駒を飛び越える包、斜めに動ける宮、3つの強さのHops。",
+      ko: "나뭇결 장기판에서 두는 장기. 포는 넘어 다니고, 궁성은 대각선으로. 홉스와 세 단계로 겨뤄요.",
     },
   },
   {

@@ -1,0 +1,185 @@
+/* Honey Wood (Shoaib approved the Korean set-2 mockup, 21 Nov 2026): a dark study desk, the honey wood board with burnt-in
+   lines, octagonal pieces with green 楚 and red 漢 carved hanja. */
+.look {
+  --cz-ink: #f6ead2;
+  --cz-sub: #c9b08a;
+  --cz-card: linear-gradient(180deg, rgba(64, 46, 30, 0.95), rgba(44, 31, 20, 0.95));
+  --cz-line: rgba(243, 217, 164, 0.22);
+  --cz-tool: rgba(255, 255, 255, 0.08);
+  --cz-btn: linear-gradient(180deg, #f3d9a4, #e2c07f);
+  --cz-btn-ink: #2c1a0b;
+  --cz-btn-shadow: 0 5px 0 #8a5d24;
+  --cz-on: #f3d9a4;
+  --cz-on-ink: #2c1a0b;
+  --cz-accent: #e5b96f;
+  --cz-card-a: #1f6b45;
+  --cz-card-b: #b3261e;
+  --cz-title: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --cz-num: var(--font-display);
+  --cz-full-bg: #1d140d;
+  --cz-end: linear-gradient(180deg, #3a2a1c, #241810);
+  --cz-end-shadow: 0 0 0 2px rgba(243, 217, 164, 0.3), 0 24px 60px rgba(0, 0, 0, 0.6);
+  --cz-star: #f3d9a4;
+  --cz-star-off: rgba(255, 255, 255, 0.14);
+  --cz-go-radius: 14px;
+  background: radial-gradient(120% 90% at 50% 20%, #3a2a1c, #1d140d);
+  color: #f6ead2;
+}
+
+.field {
+  padding: 4px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.board {
+  display: block;
+  filter: drop-shadow(0 6px 0 #5c3a16) drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6));
+  touch-action: manipulation;
+  user-select: none;
+}
+.han {
+  font-family: "Noto Serif KR", "Noto Serif CJK KR", "Noto Serif JP", "Songti SC", serif;
+  font-weight: 900;
+}
+.piece {
+  transition: transform 0.28s cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+.hit {
+  cursor: pointer;
+}
+.pulse {
+  animation: pulse 1s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.plate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  font: 700 13px var(--font-sans);
+  min-width: 0;
+  flex: 1;
+}
+.plate[data-turn] {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 2px rgba(243, 217, 164, 0.55);
+}
+.seal {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+  background: #fff3d9;
+  font: 900 17px "Noto Serif KR", "Noto Serif CJK KR", serif;
+}
+.pname {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pname small {
+  color: #c9b08a;
+  font-weight: 600;
+}
+.taken {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-left: auto;
+  min-width: 0;
+}
+.taken i {
+  font: normal 900 13px "Noto Serif KR", "Noto Serif CJK KR", serif;
+  background: #f7ecd3;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+.bottomRow {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.pass {
+  flex: none;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #f3d9a4;
+  color: #2c1a0b;
+  box-shadow: 0 4px 0 #8a5d24;
+  font: 800 14px var(--font-sans);
+  cursor: pointer;
+}
+.pass:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- start and end ---------- */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+.setupRow {
+  display: grid;
+  gap: 6px;
+  font: 700 13px var(--font-sans);
+  color: var(--cz-sub);
+}
+.setupRow > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.setupBtn {
+  min-height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(243, 217, 164, 0.22);
+  color: #f6ead2;
+  font: 900 15px "Noto Serif KR", "Noto Serif CJK KR", serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.setupBtn[data-on] {
+  background: #f3d9a4;
+  color: #2c1a0b;
+}
+.stamp {
+  display: inline-grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%);
+  background: #fff6e3;
+  font: 900 40px "Noto Serif KR", "Noto Serif CJK KR", serif;
+  box-shadow: inset 0 0 0 4px currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece {
+    transition: none;
+  }
+  .pulse {
+    animation: none;
+  }
+}

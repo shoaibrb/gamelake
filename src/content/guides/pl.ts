@@ -157,6 +157,29 @@ const pl: GuideSet = {
         ["Czy to uczciwe?", "Każdy rzut jest losowy. Online patyczkami rzuca stół, więc nikt nie wybiera rzutu."],
       ],
     },
+    janggi: {
+      intro:
+        "Zagraj za darmo w Janggi online, czyli koreańskie szachy. Każda strona ma generała w pałacu, dwóch strażników, dwa słonie, dwa konie, dwa rydwany, dwie armaty i pięciu żołnierzy na planszy 9 na 10 punktów. Osacz generała przeciwnika, zanim padnie twój. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, we dwoje na jednym urządzeniu albo online ze znajomym.",
+      howTo: [
+        "Wybierz poziom Hopsa i swoje ustawienie (po której stronie zaczynają konie i słonie), potem naciśnij Graj. Zaczyna zielony (Cho).",
+        "Dotknij swojej bierki: kropki pokazują, dokąd może pójść, a pierścień oznacza bierkę do zbicia. Dotknij kropki, żeby wykonać ruch.",
+        "Generał i strażnicy nie wychodzą z pałacu i idą o jeden punkt po jego liniach, także po przekątnych. Rydwan idzie prosto dowolnie daleko. Armata musi przeskoczyć dokładnie jedną bierkę, nigdy inną armatę.",
+        "Koń idzie jeden punkt prosto i jeden ukośnie, słoń jeden prosto i dwa ukośnie. Bierka na drodze je blokuje. Żołnierze idą do przodu lub w bok.",
+        "Mat wygrywa. Gdy nie ma szacha, możesz spasować. Jeśli generałowie staną naprzeciw siebie na wolnej linii, następny ruch musi to przerwać, inaczej decydują punkty.",
+      ],
+      tips: [
+        "Rydwany to twoje najsilniejsze bierki: wcześnie otwórz im linie i wprowadź je do środka.",
+        "Armata potrzebuje zasłony. Zostaw bierkę przed nią do ataku, a zabierz zasłonę, gdy celuje w ciebie armata rywala.",
+        "Uważaj na przekątne pałacu: rydwany, armaty i żołnierze tamtędy się wdzierają.",
+        "Wymieniaj bierki, gdy prowadzisz na punkty; czerwony (Han) zaczyna z przewagą 1,5 punktu za ruch jako drugi.",
+      ],
+      faq: [
+        ["Czy Janggi to to samo co chińskie szachy?", "Mają wspólnego przodka i prawie te same bierki, ale w Janggi nie ma rzeki, armata zawsze skacze, słonie sięgają dalej, a generał zaczyna na środku pałacu."],
+        ["Ile są warte bierki?", "Rydwan 13, armata 7, koń 5, słoń 3, strażnik 3, żołnierz 2. Czerwony dodaje 1,5 za ruch jako drugi, więc remisów nie ma."],
+        ["Czy mogę spasować?", "Tak, gdy nie ma szacha. Jeśli obie strony spasują po kolei, decydują punkty."],
+        ["Co to jest bikjang?", "Gdy dwaj generałowie stoją naprzeciw siebie na linii bez niczego pomiędzy. Druga strona musi to przerwać w następnym ruchu; jeśli nie, decydują punkty."],
+      ],
+    },
     maze: {
       intro:
         "Zagraj za darmo w labirynt online: przenieś latarnię nocą przez labirynt z żywopłotów, od kamiennej latarni w jednym rogu do świecącej księżycowej bramy w drugim. Każdy labirynt ma dokładnie jedno wyjście. Wybierz Łatwy, Normalny lub Trudny (ciemna noc, w której świeci tylko twoja latarnia), spróbuj labiryntu dnia albo zmierz się z przyjacielem w tym samym labiryncie.",

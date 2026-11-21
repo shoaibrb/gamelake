@@ -8,6 +8,13 @@
   padding: 0;
   border-width: 0;
 }
+/* Full screen is edge to edge for every own-frame game (Shoaib, 21 Nov 2026: rounded corners kept leaking the page's navy at the
+   screen's corners). The stage's own --scene-radius (minesweeper.module.css .stage, 17px) sits closer to the backdrop than any
+   game's look, so it is zeroed here, on the stage itself, for every edge game at once: no game needs its own fix. */
+:global(html.gl-full) .stage.stageEdge {
+  border-radius: 0;
+  --scene-radius: 0;
+}
 .stage {
   display: grid;
   /* one column that never grows past the frame: a wide board must shrink to fit, not push the frame wider */

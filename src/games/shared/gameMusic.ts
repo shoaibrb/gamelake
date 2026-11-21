@@ -111,6 +111,8 @@ const SPECS: Record<string, S> = {
   ludo: s("bright", 55, 104, "piano", "flute", "shaker"),
   // Yut Nori: a light 풍물 groove under a bamboo flute (the mockup's note)
   yutnori: s("folk", 48, 100, "harp", "flute", "rim"),
+  // Janggi: a slow plucked line like a geomungo over a low pad
+  janggi: s("dusk", 43, 64, "nylon", "none", "none", { pad: true }),
   chinesecheckers: s("float", 52, 76, "harp", "flute", "none"),
   connect4: s("drive", 50, 100, "ep", "bell", "rim"),
   reversi: s("jazz", 47, 78, "piano", "sax", "brush", { upright: true }),

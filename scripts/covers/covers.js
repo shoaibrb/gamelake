@@ -6398,6 +6398,33 @@ function yutnoriMat() {
   return o;
 }
 
+function janggiWood() {
+  // the game's own "Honey Wood": a corner of the burnt-in board with the palace, octagonal pieces with carved 楚 / 漢 hanja, on a dark desk
+  const sh = U("jgs");
+  const wd = U("jgw");
+  let o = `<defs><filter id="${sh}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".5"/></filter>`;
+  o += `<linearGradient id="${wd}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2cf8c"/><stop offset=".5" stop-color="#e5b96f"/><stop offset="1" stop-color="#d9a85b"/></linearGradient></defs>`;
+  o += `<rect width="400" height="400" fill="#1d140d"/><circle cx="200" cy="120" r="320" fill="#3a2a1c" opacity=".55"/>`;
+  o += `<g transform="rotate(-8 200 210)" filter="url(#${sh})"><rect x="30" y="40" width="340" height="340" rx="10" fill="url(#${wd})"/>`;
+  for (let i = 0; i < 20; i++) o += `<path d="M30 ${50 + i * 17} Q 200 ${45 + i * 17 + (i % 3) * 2} 370 ${52 + i * 17}" fill="none" stroke="#b88645" stroke-width=".8" opacity=".45"/>`;
+  const c = 56, ox = 60, oy = 72;
+  o += `<g stroke="#5a3614" stroke-width="1.6">`;
+  for (let r = 0; r < 6; r++) o += `<line x1="${ox}" y1="${oy + r * c}" x2="${ox + 5 * c}" y2="${oy + r * c}"/>`;
+  for (let f = 0; f < 6; f++) o += `<line x1="${ox + f * c}" y1="${oy}" x2="${ox + f * c}" y2="${oy + 5 * c}"/>`;
+  o += `<line x1="${ox + c}" y1="${oy}" x2="${ox + 3 * c}" y2="${oy + 2 * c}"/><line x1="${ox + 3 * c}" y1="${oy}" x2="${ox + c}" y2="${oy + 2 * c}"/></g>`;
+  const oct = (x, y, r) => [...Array(8)].map((_, k) => { const a = Math.PI / 8 + k * Math.PI / 4; return `${(x + r * Math.cos(a)).toFixed(1)},${(y + r * Math.sin(a)).toFixed(1)}`; }).join(" ");
+  const piece = (f, r, ch, red, R) => {
+    const x = ox + f * c, y = oy + r * c, col = red ? "#b3261e" : "#1f6b45";
+    return `<polygon points="${oct(x, y + 4, R)}" fill="#5a3614" opacity=".55"/><polygon points="${oct(x, y, R)}" fill="#f7ecd3" stroke="#8a6a3d" stroke-width="1.4"/><polygon points="${oct(x, y, R * .82)}" fill="none" stroke="${col}" stroke-width="1.2"/><text x="${x}" y="${y + R * .38}" text-anchor="middle" font-family="Noto Serif KR, Noto Serif CJK KR, serif" font-weight="900" font-size="${R * 1.05}" fill="${col}">${ch}</text>`;
+  };
+  o += `<rect x="${ox + 2 * c - 26}" y="${oy + 4 * c - 26}" width="52" height="52" fill="#ffd36b" opacity=".45" rx="4"/>`;
+  o += piece(2, 1, "漢", true, 32) + piece(1, 0, "士", true, 23) + piece(4, 0, "車", true, 27) + piece(0, 2, "包", true, 27);
+  o += piece(2, 4, "車", false, 27) + piece(4, 3, "馬", false, 27) + piece(3, 5, "卒", false, 23) + piece(0, 4, "包", false, 27);
+  o += `<circle cx="${ox + 2 * c}" cy="${oy + 2 * c}" r="7" fill="#1f6b45" opacity=".8"/><circle cx="${ox + 2 * c}" cy="${oy + 3 * c}" r="7" fill="#1f6b45" opacity=".8"/>`;
+  o += `</g>`;
+  return o;
+}
+
 function mazeGarden() {
   // a hedge maze at night (the game's own "Lantern Garden"): gravel paths, the glowing trail, the lantern, the moon gate, fireflies
   const cols = 8, rows = 8, cell = 40, ox = 40, oy = 40, wall = cell * 0.34;
@@ -6468,6 +6495,7 @@ const COVERS = {
   maze: mazeGarden,
   wordchain: wordchainHanji,
   yutnori: yutnoriMat,
+  janggi: janggiWood,
   gomoku: gomokuSumi,
   koikoi: koikoiLacquer,
   mapquiz,

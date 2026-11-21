@@ -362,6 +362,57 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "윷놀이를 무료로 즐겨요. 윷을 던져 말을 잡고, 업고, 지름길로 집에 보내요. 홉스와 대결하거나 한 기기에서 2–4명, 친구와 온라인으로도 할 수 있어요.",
     },
   },
+  // Janggi (21 Nov 2026): KR 장기 1.0K KD 40
+  janggi: {
+    en: {
+      title: "Janggi: Play Korean Chess Online Free",
+      description: "Play Janggi free online: Korean chess with jumping cannons and a palace with diagonals. Play Hops on three levels, two players on one device, or a friend online.",
+    },
+    es: {
+      title: "Janggi: juega gratis al ajedrez coreano online",
+      description: "Juega gratis al Janggi: el ajedrez coreano con cañones que saltan y un palacio con diagonales. Contra Hops, entre dos en un dispositivo u online.",
+    },
+    pt: {
+      title: "Janggi: jogue xadrez coreano grátis online",
+      description: "Jogue Janggi grátis: o xadrez coreano com canhões que pulam e um palácio com diagonais. Contra o Hops, a dois num aparelho ou online.",
+    },
+    tr: {
+      title: "Janggi: Kore Satrancını Ücretsiz Online Oyna",
+      description: "Janggi'yi ücretsiz oyna: atlayan toplar ve çaprazlı sarayıyla Kore satrancı. Hops'a karşı, tek cihazda iki kişi ya da online.",
+    },
+    fr: {
+      title: "Janggi : joue aux échecs coréens en ligne gratuitement",
+      description: "Joue au Janggi gratuitement : les échecs coréens avec des canons qui sautent et un palais avec diagonales. Contre Hops, à deux ou en ligne.",
+    },
+    de: {
+      title: "Janggi: Koreanisches Schach kostenlos online",
+      description: "Spiel Janggi kostenlos: koreanisches Schach mit springenden Kanonen und einem Palast mit Diagonalen. Gegen Hops, zu zweit an einem Gerät oder online.",
+    },
+    it: {
+      title: "Janggi: gioca gratis agli scacchi coreani online",
+      description: "Gioca gratis a Janggi: gli scacchi coreani con cannoni che saltano e un palazzo con diagonali. Contro Hops, in due su un dispositivo o online.",
+    },
+    pl: {
+      title: "Janggi: koreańskie szachy online za darmo",
+      description: "Zagraj w Janggi za darmo: koreańskie szachy ze skaczącymi armatami i pałacem z przekątnymi. Z Hopsem, we dwoje na jednym urządzeniu albo online.",
+    },
+    nl: {
+      title: "Janggi: speel Koreaans schaken gratis online",
+      description: "Speel Janggi gratis: Koreaans schaken met springende kanonnen en een paleis met diagonalen. Tegen Hops, met z'n tweeën op één apparaat of online.",
+    },
+    sv: {
+      title: "Janggi: spela koreanskt schack gratis online",
+      description: "Spela Janggi gratis: koreanskt schack med hoppande kanoner och ett palats med diagonaler. Mot Hops, två på en enhet eller online med en vän.",
+    },
+    ja: {
+      title: "チャンギ：韓国の将棋を無料でオンライン対戦",
+      description: "チャンギを無料で遊べます。駒を飛び越える包と斜めに動ける宮が特徴の韓国の将棋。Hopsと対戦、1台でふたりで、オンラインでも。",
+    },
+    ko: {
+      title: "장기 온라인 무료로 두기",
+      description: "장기를 무료로 둬 보세요. 넘어 다니는 포와 대각선이 있는 궁성. 홉스와 세 단계로 겨루거나 한 기기에서 둘이서, 친구와 온라인으로도 둘 수 있어요.",
+    },
+  },
   // Maze (21 Nov 2026): TR labirent 26K, FR labyrinthe 22K, BR labirinto 14K, PL labirynt 13K, DE labyrinth 11K, JP 迷路 6.4K, US mazes 4.6K
   maze: {
     en: {

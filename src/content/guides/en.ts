@@ -157,6 +157,29 @@ const en: GuideSet = {
         ["Is it fair?", "Every throw is random. Online, the table throws the sticks, so nobody can pick a throw."],
       ],
     },
+    janggi: {
+      intro:
+        "Play Janggi free online, the Korean form of chess. Each side has a general in a palace, two guards, two elephants, two horses, two chariots, two cannons and five soldiers on a board of 9 by 10 points. Trap the other general before yours is caught. Play Hops on Easy, Normal or Hard, two players on one device, or a friend online.",
+      howTo: [
+        "Pick Hops' level and your setup (which side your horses and elephants start on), then press Play. Green (Cho) moves first.",
+        "Tap one of your pieces: dots show where it can go, and a ring marks a piece you can take. Tap a dot to move.",
+        "The general and guards stay inside the palace and move one point along its lines, diagonals included. The chariot moves any distance in a line. The cannon must jump exactly one piece, and never another cannon.",
+        "Horses move one point straight and one diagonal; elephants one straight and two diagonal. A piece on the way blocks them. Soldiers move forward or sideways.",
+        "Checkmate wins. If you are not in check you may pass. If the generals face each other on an open file, the next move must break it, or the game is decided on points.",
+      ],
+      tips: [
+        "Your chariots are your strongest pieces: open their files early and bring them to the middle.",
+        "A cannon needs a screen. Keep a piece in front of it to attack, and take away the screen when an enemy cannon aims at you.",
+        "Watch the palace diagonals: chariots, cannons and soldiers can use them to break in.",
+        "Trade pieces when you are ahead on points; Red (Han) starts 1.5 points up for moving second.",
+      ],
+      faq: [
+        ["Is Janggi the same as Chinese chess?", "They share an ancestor and most pieces, but in Janggi there is no river, the cannon must always jump to move, elephants move farther, and the general starts in the middle of the palace."],
+        ["What are the points?", "Chariot 13, cannon 7, horse 5, elephant 3, guard 3, soldier 2. Red adds 1.5 for moving second, so there are no ties."],
+        ["Can I pass a turn?", "Yes, when you are not in check. If both sides pass in a row, the game ends on points."],
+        ["What is bikjang?", "When the two generals face each other on a file with nothing between them. The other side must break it on the next move; if they don't, the game ends on points."],
+      ],
+    },
     maze: {
       intro:
         "Play a free maze game online: carry the lantern through a hedge maze at night, from the stone lantern in one corner to the glowing moon gate in the other. Every maze has exactly one way out. Pick Easy, Normal or Hard (a dark night where only your lantern lights the way), try the Daily maze or race a friend through the same maze.",

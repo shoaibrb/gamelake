@@ -157,6 +157,29 @@ const es: GuideSet = {
         ["¿Es justo?", "Cada tirada es al azar. Online los palos los lanza la mesa, así que nadie puede elegir su tirada."],
       ],
     },
+    janggi: {
+      intro:
+        "Juega gratis al Janggi online, el ajedrez coreano. Cada bando tiene un general en un palacio, dos guardias, dos elefantes, dos caballos, dos carros, dos cañones y cinco soldados en un tablero de 9 por 10 puntos. Atrapa al otro general antes de que caiga el tuyo. Juega contra Hops en Fácil, Normal o Difícil, en un dispositivo entre dos o con un amigo online.",
+      howTo: [
+        "Elige el nivel de Hops y tu formación (en qué lado empiezan caballos y elefantes) y pulsa Jugar. Empieza el verde (Cho).",
+        "Toca una de tus piezas: los puntos muestran adónde puede ir y un anillo marca lo que puedes capturar. Toca un punto para mover.",
+        "El general y los guardias no salen del palacio y avanzan un punto por sus líneas, diagonales incluidas. El carro va en línea a cualquier distancia. El cañón debe saltar exactamente una pieza, y nunca otro cañón.",
+        "Los caballos mueven uno recto y uno en diagonal; los elefantes uno recto y dos en diagonal. Una pieza en el camino los bloquea. Los soldados van hacia delante o de lado.",
+        "Gana el jaque mate. Si no estás en jaque puedes pasar. Si los generales quedan cara a cara en una columna libre, la siguiente jugada debe romperlo o se decide por puntos.",
+      ],
+      tips: [
+        "Los carros son tus piezas más fuertes: abre sus columnas pronto y llévalos al centro.",
+        "El cañón necesita una pantalla. Pon una pieza delante para atacar y quita la pantalla cuando un cañón rival te apunte.",
+        "Vigila las diagonales del palacio: carros, cañones y soldados entran por ellas.",
+        "Cambia piezas cuando vayas por delante en puntos; el rojo (Han) empieza con 1,5 de ventaja por jugar segundo.",
+      ],
+      faq: [
+        ["¿El Janggi es igual que el ajedrez chino?", "Tienen un antepasado común y casi las mismas piezas, pero en el Janggi no hay río, el cañón siempre salta para moverse, los elefantes llegan más lejos y el general empieza en el centro del palacio."],
+        ["¿Cuánto vale cada pieza?", "Carro 13, cañón 7, caballo 5, elefante 3, guardia 3, soldado 2. El rojo suma 1,5 por jugar segundo, así que no hay empates."],
+        ["¿Puedo pasar el turno?", "Sí, si no estás en jaque. Si los dos pasan seguidos, la partida se decide por puntos."],
+        ["¿Qué es el bikjang?", "Cuando los dos generales quedan frente a frente en una columna sin nada entre ellos. El otro bando debe romperlo en su jugada; si no, se decide por puntos."],
+      ],
+    },
     maze: {
       intro:
         "Juega gratis a un laberinto online: lleva el farol por un laberinto de setos de noche, desde el farol de piedra de una esquina hasta la puerta de la luna de la otra. Cada laberinto tiene una sola salida. Elige Fácil, Normal o Difícil (una noche oscura en la que solo tu farol ilumina), prueba el laberinto del día o compite con un amigo en el mismo laberinto.",

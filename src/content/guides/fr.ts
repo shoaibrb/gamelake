@@ -157,6 +157,29 @@ const fr: GuideSet = {
         ["Est-ce équitable ?", "Chaque lancer est aléatoire. En ligne, c'est la table qui lance les bâtons, donc personne ne choisit son lancer."],
       ],
     },
+    janggi: {
+      intro:
+        "Joue gratuitement au Janggi en ligne, les échecs coréens. Chaque camp a un général dans un palais, deux gardes, deux éléphants, deux chevaux, deux chars, deux canons et cinq soldats sur un plateau de 9 sur 10 points. Coince le général adverse avant que le tien tombe. Affronte Hops en Facile, Normal ou Difficile, joue à deux sur un appareil ou avec un ami en ligne.",
+      howTo: [
+        "Choisis le niveau de Hops et ta disposition (de quel côté partent chevaux et éléphants), puis appuie sur Jouer. Le vert (Cho) commence.",
+        "Touche une de tes pièces : les points montrent où elle peut aller, un anneau marque ce que tu peux prendre. Touche un point pour jouer.",
+        "Le général et les gardes restent dans le palais et avancent d'un point sur ses lignes, diagonales comprises. Le char va en ligne aussi loin qu'il veut. Le canon doit sauter exactement une pièce, jamais un autre canon.",
+        "Le cheval fait un pas droit et un en diagonale ; l'éléphant un droit et deux en diagonale. Une pièce sur le chemin les bloque. Les soldats vont en avant ou sur le côté.",
+        "L'échec et mat gagne. Hors échec, tu peux passer. Si les généraux se font face sur une colonne libre, le coup suivant doit rompre ça, sinon la partie se joue aux points.",
+      ],
+      tips: [
+        "Les chars sont tes pièces les plus fortes : ouvre leurs colonnes tôt et amène-les au centre.",
+        "Le canon a besoin d'un écran. Garde une pièce devant lui pour attaquer, et retire l'écran quand un canon adverse te vise.",
+        "Surveille les diagonales du palais : chars, canons et soldats s'en servent pour entrer.",
+        "Échange des pièces quand tu mènes aux points ; le rouge (Han) part avec 1,5 point d'avance pour jouer en second.",
+      ],
+      faq: [
+        ["Le Janggi, c'est comme les échecs chinois ?", "Ils ont un ancêtre commun et presque les mêmes pièces, mais le Janggi n'a pas de fleuve, le canon saute toujours pour bouger, les éléphants vont plus loin et le général part du centre du palais."],
+        ["Combien valent les pièces ?", "Char 13, canon 7, cheval 5, éléphant 3, garde 3, soldat 2. Le rouge ajoute 1,5 pour jouer en second, donc pas d'égalité."],
+        ["Puis-je passer mon tour ?", "Oui, si tu n'es pas en échec. Si les deux camps passent à la suite, la partie se joue aux points."],
+        ["C'est quoi le bikjang ?", "Quand les deux généraux se font face sur une colonne sans rien entre eux. L'autre camp doit rompre ça au coup suivant ; sinon, la partie se joue aux points."],
+      ],
+    },
     maze: {
       intro:
         "Joue gratuitement à un labyrinthe en ligne : mène la lanterne à travers un labyrinthe de haies la nuit, de la lanterne de pierre d'un coin jusqu'à la porte de lune de l'autre. Chaque labyrinthe a une seule sortie. Choisis Facile, Normal ou Difficile (une nuit noire où seule ta lanterne éclaire), essaie le labyrinthe du jour ou affronte un ami dans le même labyrinthe.",

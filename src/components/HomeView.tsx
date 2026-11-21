@@ -24,7 +24,7 @@ import { popularIds } from "@/lib/popular";
 import s from "./site.module.css";
 
 /** Games with a same-device mode (two or more people on one screen). */
-const LOCAL_PLAY = new Set(["heartstring", "seesaw", "duet", "airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "gomoku", "coupleshow", "twotruths", "dotsandboxes", "drawtogether", "farkle", "fortune", "hangman", "hopsketch", "lovetester", "ludo", "yutnori", "wordchain", "mash", "minddial", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
+const LOCAL_PLAY = new Set(["heartstring", "seesaw", "duet", "airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "gomoku", "coupleshow", "twotruths", "dotsandboxes", "drawtogether", "farkle", "fortune", "hangman", "hopsketch", "lovetester", "ludo", "yutnori", "janggi", "wordchain", "mash", "minddial", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);

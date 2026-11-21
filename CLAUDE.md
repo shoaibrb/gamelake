@@ -187,6 +187,22 @@ Cover `yutnoriMat`. Tests: `/home/claude/tools/yut/sim.ts` (plugin bot games for
 wrangler dev + pages dev, played to the end). Content: `/home/claude/tools/yut/content.py`. Not built from the mockup: teams and the
 rules sheet (빽도 off, 2-piece game).
 
+## Janggi (장기, 21 Nov 2026)
+`src/games/janggi/` (id `janggi`, /games/janggi/ in every language; ja チャンギ, ko 장기; Ahrefs KR 장기 1.0K KD 40; "Honey Wood" look from the
+approved Korean set-2 mockup; own Cozy frame, dark-wood --cz colours). `engine.ts` (shared with the table and the bot worker): 9 × 10 points,
+index = rank × 9 + file, 한 (red) on top, 초 (green) at the bottom moves first; cell = type | side << 3 (1 궁 2 사 3 상 4 마 5 차 6 포 7 졸);
+`SETUPS` = the four 상차림 (한's row is mirrored so each side reads its own left to right); palace diagonals (`DIAG`), `pieceMoves` (포 jumps
+exactly one non-포, can't take 포, palace diagonal over the centre; 마/상 blocked on the way; 졸 forward/sideways + forward palace diagonals),
+`legalMoves` (never leave your general in check), `apply` (mate; 빅장 = the generals face on an open file and the next move doesn't break it →
+points; two passes in a row or `MAX_PLIES` 200 → points; 차13 포7 마5 상3 사3 졸2, 한 +1.5), `canPass` (not in check), `bestMove` (pseudo-legal
+alpha-beta with captures-only quiescence; Easy depth 1 + wide noise, Normal 2, Hard iterative to 4 in 1.5 s; runs in `bot.worker.ts`), `why`
+(Teach me's reason: take / check / save / develop). Page: tap a piece, dots / rings show its moves, last move in gold, a checked general
+pulses; pieces slide (stable ids per piece); you play 초 vs Hops (Hops gets a random 상차림), Two players flips the board to the side to move;
+with no legal move and no check the turn passes by itself. Online 1v1: turn plugin `tables/src/plugins/janggi.ts` (seats swap 초 by round,
+both 마상마상, `{from,to}` / `{pass}`, Hops = Normal at 200 ms, `turnS` 60). Music gameMusic `janggi` (dusk, nylon, pad). Cover `janggiWood`.
+Tests: `/home/claude/tools/janggi/sim.ts` (Normal beats Easy 10–0, Hard beats Normal 6–0), `/home/claude/tests/janggi/play.py` (desktop vs Hops,
+Korean phone two players, random legal moves to the end card). Content: `/home/claude/tools/janggi/content.py`. Not built: the mockup's 기보 list.
+
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays
 standard, the stage, board, keys and cover take the game's own look. Fonts load with `addFontCss` (`src/games/shared/fontLink.ts`).
@@ -228,6 +244,10 @@ standard, the stage, board, keys and cover take the game's own look. Fonts load 
   Play; the pick is saved in `gl-wg-pick`/`gl-mj-pick`/`gl-2048-pick`/`gl-watersort-pick`), a `?table=` code, `#daily` or a Together
   `?play=` link skips it; end card `cozyEnd` (Water Sort keeps `atelierEnd`); full screen is edge to edge (`useCozy().rootProps` puts
   `data-gl-whole` and the stage height on the root, the shell's bar is hidden). Each game sets the `--cz-*` colours in its own `.look`.
+  Full-screen corners (21 Nov 2026, Shoaib: "we are repeating this mistake"): the stage's own `--scene-radius: 17px` (minesweeper.module.css
+  `.stage`) sits closer to the backdrop than any game's look, so a game's `--scene-radius: 0` never reached it and every Cozy game showed
+  rounded corners with navy behind. Fixed ONCE in shell.module.css: `html.gl-full .stage.stageEdge { border-radius: 0; --scene-radius: 0 }`
+  covers every edge game. Check with `/tmp`-free `/home/claude/tests/fullscan.py` (all game pages on a phone in full screen, corner pixels).
   The Challenge (online) card takes the same colours: `OnlineOverlay look={cz.online}` (21 Nov 2026, Shoaib: it showed the standard
   navy/lime card). In full screen `.look.look` sets `--scene-radius: 0` (the scene layer was rounded and navy showed in the corners
   on phones) and paints `--cz-full-bg` itself (the fixed `[data-player]` can't read the game's variables).
