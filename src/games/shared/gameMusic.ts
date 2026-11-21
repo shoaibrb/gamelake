@@ -41,7 +41,6 @@ const SPECS: Record<string, S> = {
   wordguess: s("bossa", 52, 84, "piano", "flute", "bossa"),
   wordsearch: s("folk", 55, 90, "nylon", "whistle", "shaker"),
   hopsketch: s("bright", 55, 112, "box", "whistle", "shaker"),
-  xmasquiz: s("parlour", 53, 92, "bell", "bell", "shaker"),
   // card tables: a lounge after hours
   solitaire: s("jazz", 48, 74, "piano", "none", "brush", { upright: true }),
   spider: s("dusk", 45, 70, "piano", "sax", "brush", { upright: true, minor: true }),
@@ -93,8 +92,6 @@ const SPECS: Record<string, S> = {
   sudoku: s("float", 48, 70, "piano", "none", "none", { pad: true }),
   minesweeper: s("drive", 45, 90, "ep", "bell", "rim", { minor: true, pad: true }),
   rivercrossing: s("folk", 50, 84, "harp", "flute", "shaker"),
-  flags: s("bright", 52, 96, "box", "flute", "shaker"),
-  mapquiz: s("bossa", 53, 88, "nylon", "flute", "bossa"),
   memory: s("dream", 55, 82, "bell", "bell", "none", { pad: true }),
   // arcade games without a soundtrack of their own
   reaction: s("dusk", 45, 90, "bell", "none", "rim", { pad: true, minor: true }),

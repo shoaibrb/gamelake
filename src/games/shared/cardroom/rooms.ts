@@ -318,22 +318,18 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   flags: {
     felt: ["#2c4479", "#0d1730"],
     theme: { bar: ["#1d2f5a", "#152447"], line: "#d9b45b", ink: "#f5efe0", muted: "#b9c4dc", card: ["#1d2f5a", "#111d3a"], serif: '"Courier Prime", ui-monospace, monospace', font: "/fonts/twotruths.css" },
-    tune: { key: 55, prog: [[0, "maj7"], [9, "m7"], [2, "m7"], [7, "9"]], bpm: 104, meter: 4, comp: "guitar", pat: "strum", bass: "walk", groove: "bossa", lead: "whistle", scale: MAJOR, seed: 739, busy: 0.5, gain: 1.7 },
   },
   mapquiz: {
     felt: ["#4a3420", "#1e140a"],
     theme: { bar: ["#3b2a1a", "#2b1e12"], line: "#d1a24a", ink: "#f6ead2", muted: "#d4c3a3", card: ["#3b2a1a", "#241810"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
-    tune: { key: 50, prog: [[0, "m7"], [10, "maj7"], [8, "maj7"], [7, "sus"]], bpm: 92, meter: 3, comp: "guitar", pat: "waltz", bass: "pluck", groove: "waltz", lead: "flute", scale: DORIAN, seed: 743, busy: 0.45, gain: 1.6 },
   },
   xmasquiz: {
     felt: ["#a31e33", "#2c050c"],
     theme: { bar: ["#6b1020", "#520c18"], line: "#f2c14e", ink: "#fff4e0", muted: "#f0c7c0", card: ["#6b1020", "#460a14"], serif: '"Lilita One", system-ui, sans-serif', font: "/fonts/applegame.css" },
-    tune: { key: 55, prog: [[0, "6"], [9, "7"], [2, "m7"], [7, "7"]], bpm: 140, meter: 4, comp: "piano", pat: "stride", bass: "walk", groove: "swing", lead: "trumpet", swing: true, scale: MAJOR, seed: 751, busy: 0.55, gain: 1.6 },
   },
   xmasquizNy: {
     felt: ["#26305e", "#0c1130"],
     theme: { bar: ["#151a3e", "#0c1030"], line: "#e8c26a", ink: "#f6f0e0", muted: "#c6c4dc", card: ["#151a3e", "#0c1030"], serif: '"Lilita One", system-ui, sans-serif', font: "/fonts/applegame.css" },
-    tune: { key: 50, prog: [[0, "6"], [9, "7"], [2, "m7"], [7, "7"]], bpm: 132, meter: 4, comp: "piano", pat: "stride", bass: "walk", groove: "swing", lead: "clarinet", swing: true, scale: MAJOR, seed: 757, busy: 0.5, gain: 1.6 },
   },
 };
 

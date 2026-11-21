@@ -438,7 +438,7 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
 
 ## Puzzle and quiz games: own frames (21 Nov 2026)
 Shoaib approved the canvas "Puzzle and quiz games: own frame" (https://claude.ai/artifact/8wFoYujgU1Yq3dpZKRNvZa): all eight use the room frame
-(GameShell `room`, `ROOMS` in cardroom/rooms.ts, track names in cardroom/strings.ts; Sudoku has no music). Minesweeper, Sudoku and Word Search
+(GameShell `room`, `ROOMS` in cardroom/rooms.ts, track names in cardroom/strings.ts; Sudoku, Flag Quiz, Map Quiz and Christmas Quiz have no music: Shoaib, 21 Nov 2026, no music in quizzes; all of them play upright only (`UPRIGHT`)). Minesweeper, Sudoku and Word Search
 lost their own lake frames (top row, Hops line, own end cards): GameShell now draws bar, start card and end card (`end` = an EndCard built from
 the game's endInfo / raceEnd). minesweeper.module.css stays: GameShell, Coach, ModeSeg, Online and other games still import it.
 - Minesweeper "Spring Meadow": `meadow.module.css` (two-tone grass, sand when dug, coloured numbers in Baloo 2, red pennants, iron mines,
@@ -864,7 +864,8 @@ page full screen; run 2 workers at most or pages dev falls over).
 Games that play better upright show "Turn your phone upright" over the page while a touch screen is on its side (max-height 540, like
 Pool): the shared `src/games/shared/Upright.tsx` (12 locales, generic line, optional `name`), mounted by `GameSwitch` for the ids in
 `UPRIGHT` (boards, keyboard word games, tall arcade fields). Its full screen also locks the screen upright where the browser allows.
-Pool, Gomoku, Hangman, Star Battle, Word Hive, Tangram and Fruit Merge draw their own card (not in the list). A new portrait game goes in
+Pool, Gomoku, Hangman, Star Battle, Word Hive, Tangram and Fruit Merge draw their own card (not in the list). Every word game and quiz plays upright (Shoaib, 21 Nov 2026: "better off as portrait"; Hopsketch, a drawing game, stays out).
+A new portrait game goes in
 `UPRIGHT`; games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf) stay out.
 
 ## Full screen
