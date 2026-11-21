@@ -218,6 +218,12 @@
     0 0 0 3px var(--glow),
     0 0 18px rgba(245, 194, 66, 0.85);
 }
+/* online: touched, waiting for the table's call */
+.card[data-pend] .fuda {
+  box-shadow:
+    0 0 0 3px var(--plum),
+    0 0 14px rgba(58, 43, 82, 0.6);
+}
 .card[data-fresh] {
   animation: arrive 0.5s ease-out;
 }
@@ -456,5 +462,16 @@
   }
   .note {
     top: 58%;
+  }
+  /* online: the seats sit under the table, so the counts panel goes (the bar shows both counts) */
+  .table[data-online] {
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "hops"
+      "reader"
+      "mine";
+  }
+  .table[data-online] .score {
+    display: none;
   }
 }

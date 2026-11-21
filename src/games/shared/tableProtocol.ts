@@ -128,6 +128,8 @@ export const TABLE_GAMES = {
   // Maze: the same Normal maze for both, first through the moon gate wins
   maze: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   // Yut Nori: 2–4 seats, the table throws the sticks
+  // Karuta: two people, the table reads the poems and judges who touched the card first (Hops plays an empty seat)
+  karuta: { kind: "live", seats: { min: 2, max: 2 } },
   yutnori: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 25, options: { pieces: { values: ["4", "2"], default: "4", tag: true }, backdo: { values: ["on", "off"], default: "on" } } },
   // Janggi (Korean chess): 1v1, a minute a move
   janggi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },

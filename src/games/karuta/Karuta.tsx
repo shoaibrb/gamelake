@@ -9,7 +9,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { peekPlayLink } from "../shared/playLink";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import type { Profile } from "../shared/profile";
@@ -32,6 +38,8 @@ import {
   type Game,
   type Level,
   type Poem,
+  type Take,
+  type Who,
 } from "./engine";
 import { krStrings, type KrStrings } from "./strings";
 import s from "./karuta.module.css";
@@ -109,13 +117,57 @@ function Line({ k, r, n, kim, romaji }: { k: string[]; r: string[]; n: number; k
   );
 }
 
+/** The table's view (tables/src/plugins/karuta.ts), seat order. */
+type KV = {
+  sides: [number[], number[]];
+  at: number;
+  n: number;
+  poem: number;
+  closed: boolean;
+  locked: [boolean, boolean];
+  faults: [number, number];
+  takes: Take[];
+  last: Game["last"];
+  done: boolean;
+  winner: Who | null;
+  readAt: number;
+  seq: number;
+};
+
+/** The table's view as a Game seen from `me` (side 0 = mine), so the online table draws like the game against Hops. */
+function fromView(v: KV, me: number): Game {
+  const o = (x: number) => (x === me ? 0 : 1) as Who;
+  const pair = <T,>(a: [T, T]): [T, T] => (me === 0 ? [a[0], a[1]] : [a[1], a[0]]);
+  const reads: number[] = Array(v.n).fill(-1);
+  if (v.at >= 0 && v.at < v.n) reads[v.at] = v.poem;
+  return {
+    sides: pair(v.sides),
+    reads,
+    at: v.at,
+    locked: pair(v.locked),
+    closed: v.closed,
+    takes: v.takes.map((x) => ({ ...x, by: o(x.by), from: o(x.from) })),
+    faults: pair(v.faults),
+    last: v.last ? { ...v.last, who: o(v.last.who) } : null,
+    rng: 0,
+    done: v.done,
+    winner: v.winner === null ? null : o(v.winner),
+    seq: v.seq,
+  };
+}
+
 const firstVerse = (a: string[]) => a.slice(0, Math.max(1, a.indexOf(" "))).join("");
 
 export function Karuta({ locale }: { locale: Locale }) {
   const t: KrStrings = krStrings[locale];
   const z = COZY[locale];
   const ctl = useCozy();
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
   const [phase, setPhase] = useState<"menu" | "play">("menu");
+  const [mode, setMode] = useState<"solo" | "online">("solo");
+  const [pending, setPending] = useState<number | null>(null);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const [pick, setPick] = useState<Pick>({ level: "medium", romaji: locale !== "ja", kim: true });
   const [g, setG] = useState<Game | null>(null);
   const [t0, setT0] = useState(0);
@@ -132,6 +184,7 @@ export function Karuta({ locale }: { locale: Locale }) {
   const gRef = useRef<Game | null>(null);
   gRef.current = g;
   const { level, romaji, kim } = pick;
+  const online = mode === "online";
 
   useEffect(() => setPick(readPick(locale)), [locale]);
 
@@ -140,7 +193,77 @@ export function Karuta({ locale }: { locale: Locale }) {
     setQuip(q);
   }, []);
 
+  /* ---- online: the table deals, reads and judges (tables/src/plugins/karuta.ts) ---- */
+  const table = useTable({
+    game: "karuta",
+    locale,
+    onNoOpponent: () => {
+      setMode("solo");
+      startSolo();
+      setTimeout(() => say("happy", o.hopSits), 80);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "karuta",
+    active: online,
+    profile,
+    setProfile,
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+    narrate: false,
+  });
+  const kv = online ? (round.view?.g as KV | undefined) : undefined;
+  const me = online ? (round.view?.you ?? 0) : 0;
+  const og = useMemo(() => (kv ? fromView(kv, me) : null), [kv, me]);
+  /** The game on screen: the table's when online, else the one against Hops. */
+  const G = online ? og : g;
+  const T0 = online ? (kv ? table.local(kv.readAt) : 0) : t0;
+  const oppName = online ? round.nameOf(1 - me) || "Hops" : "Hops";
+  useEffect(() => setPending(null), [G?.seq]);
+
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      setMode("online");
+      setPhase("play");
+      void table.join(code.toUpperCase());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // a link from Together (`?play=…`) skips the start card and opens the online step
+  useEffect(() => {
+    if (phase !== "menu" || !table.available || embedded) return;
+    if (peekPlayLink()) startOnline();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
+
+  const startOnline = () => {
+    unlock();
+    setEnd(null);
+    table.setProblem(null);
+    setMode("online");
+    setPhase("play");
+  };
+  const toMenu = () => {
+    if (online) table.leave();
+    setMode("solo");
+    setPhase("menu");
+  };
   const start = () => {
+    if (online) table.leave();
+    setMode("solo");
+    startSolo();
+  };
+  function startSolo() {
     unlock();
     try {
       localStorage.setItem(PICK, JSON.stringify(pick));
@@ -155,22 +278,22 @@ export function Karuta({ locale }: { locale: Locale }) {
     setG(deal(Math.floor(Math.random() * 2 ** 31), level));
     setPhase("play");
     say("idle", t.start);
-  };
+  }
 
   // the clock: a tick while a poem is read
-  const reading = !!g && !g.done && !g.closed && g.at >= 0;
+  const reading = !!G && !G.done && !G.closed && G.at >= 0;
   useEffect(() => {
     if (!reading) return;
-    const id = setInterval(() => setNow(performance.now()), 50);
+    const id = setInterval(() => setNow(Date.now()), 50);
     return () => clearInterval(id);
   }, [reading]);
 
   // the reader: the first poem after a moment, the next one after each poem closes
   useEffect(() => {
-    if (!g || phase !== "play" || g.done || !g.closed) return;
+    if (online || !g || phase !== "play" || g.done || !g.closed) return;
     const id = setTimeout(
       () => {
-        const at = performance.now();
+        const at = Date.now();
         setT0(at);
         setNow(at);
         setHint(null);
@@ -186,7 +309,7 @@ export function Karuta({ locale }: { locale: Locale }) {
   const at = g?.at ?? -1;
   const live = !!g && reading && onTable(g, current(g));
   useEffect(() => {
-    if (!reading || !g) return;
+    if (online || !reading || !g) return;
     const poem = current(g);
     const p = poems[poem];
     const ids: ReturnType<typeof setTimeout>[] = [];
@@ -197,26 +320,26 @@ export function Karuta({ locale }: { locale: Locale }) {
           const cur = gRef.current;
           if (!cur || cur.at !== at || cur.closed) return;
           setG(touch(cur, 1, poem, 0, when)[0]);
-        }, Math.max(0, t0 + when - performance.now())),
+        }, Math.max(0, t0 + when - Date.now())),
       );
     }
     ids.push(
       setTimeout(
         () => setG((cur) => (cur && cur.at === at ? close(cur) : cur)),
-        Math.max(0, t0 + readLength(p) + 900 - performance.now()),
+        Math.max(0, t0 + readLength(p) + 900 - Date.now()),
       ),
     );
     return () => ids.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [at, reading, live, g?.locked[1], level, t0]);
+  }, [at, reading, live, g?.locked[1], level, t0, online]);
 
   // what just happened
   useEffect(() => {
-    const l = g?.last;
+    const l = G?.last;
     if (!l) return;
     if (l.kind === "take") {
       const sent = l.sent !== null ? ` · ${l.who === 0 ? t.sentHops : t.sentYou}` : "";
-      setNote({ text: (l.who === 0 ? t.youTook : t.hopsTook) + sent, kind: l.who === 0 ? "you" : "hops" });
+      setNote({ text: (l.who === 0 ? t.youTook : online ? t.oppTook(oppName) : t.hopsTook) + (online ? "" : sent), kind: l.who === 0 ? "you" : "hops" });
       if (l.who === 0) {
         sfx.win();
         haptic(20);
@@ -226,22 +349,23 @@ export function Karuta({ locale }: { locale: Locale }) {
         say("happy", t.quipHops);
       }
     } else {
-      setNote({ text: t.fault, kind: "fault" });
+      setNote({ text: l.who === 0 ? t.fault : t.oppFault(oppName), kind: l.who === 0 ? "fault" : "dead" });
       sfx.boom();
       haptic([30, 30, 60]);
       say("lost", t.quipFault);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [g?.seq]);
+  }, [G?.seq]);
 
-  // a dead card read to the end
+  // a dead card read to the end, and a new poem clears the sign
   useEffect(() => {
-    if (g && g.closed && !g.done && g.at >= 0 && !g.last && !onTable(g, current(g))) setNote({ text: t.dead, kind: "dead" });
-  }, [g, t]);
+    if (G && !G.closed && !G.last) setNote(null);
+    if (G && G.closed && !G.done && G.at >= 0 && !G.last && G.reads[G.at] >= 0 && !onTable(G, current(G))) setNote({ text: t.dead, kind: "dead" });
+  }, [G, t]);
 
   // the game ends
   useEffect(() => {
-    if (!g || !g.done || recorded.current) return;
+    if (online || !g || !g.done || recorded.current) return;
     recorded.current = true;
     const result = g.winner === 0 ? "won" : g.winner === 1 ? "lost" : "draw";
     const fr = finishVs("karuta", level, result, profile, coached.current);
@@ -274,9 +398,19 @@ export function Karuta({ locale }: { locale: Locale }) {
 
   /* ---- your touch ---- */
   const onCard = (card: number, el: HTMLElement) => {
+    if (online) {
+      if (!G || !kv || G.done || G.closed || G.locked[0] || pending !== null) return;
+      // the table judges; `e` = how far into the read this screen was
+      table.send({ t: "live", d: { card, e: Math.max(0, Date.now() - T0), at: kv.at } });
+      setPending(card);
+      sfx.tap();
+      const r = el.getBoundingClientRect();
+      if (card === kv.poem) particles.current?.burst(r.left + r.width / 2, r.top + r.height / 2);
+      return;
+    }
     if (!g || g.done || g.closed || g.at < 0) return;
     const p = poems[current(g)];
-    const elapsed = performance.now() - t0;
+    const elapsed = Date.now() - t0;
     const [ng, res] = touch(g, 0, card, Math.max(0, elapsed - decidedAt(p)), elapsed);
     if (res === "ignored") return;
     if (res === "took") {
@@ -308,25 +442,26 @@ export function Karuta({ locale }: { locale: Locale }) {
 
   /* ---- view ---- */
   const levelLabel = level === "easy" ? t.easy : level === "hard" ? t.hard : t.medium;
-  const endSkin = useMemo(() => cozyEnd({ kicker: `${t.title} · ${levelLabel}`, stamp: <span className={s.seal}>札</span> }), [t, levelLabel]);
-  const poem = g && g.at >= 0 && g.at < g.reads.length ? poems[current(g)] : null;
-  const elapsed = reading ? now - t0 : poem ? 1e9 : 0;
+  const endSkin = useMemo(() => cozyEnd({ kicker: `${t.title} · ${online ? o.online : levelLabel}`, stamp: <span className={s.seal}>札</span> }), [t, levelLabel, online, o.online]);
+  const poem = G && G.at >= 0 && G.at < G.reads.length && current(G) >= 0 ? poems[current(G)] : null;
+  const elapsed = reading ? Math.max(0, now - T0) : poem ? 1e9 : 0;
   const shownNow = poem ? shown(poem, elapsed) : { kami: 0, shimo: 0 };
   const progress = poem ? Math.min(1, elapsed / readLength(poem)) : 0;
-  const mine = g?.takes.filter((x) => x.by === 0) ?? [];
+  const mine = G?.takes.filter((x) => x.by === 0) ?? [];
   const avg = mine.length ? (mine.reduce((a, x) => a + x.ms, 0) / mine.length / 1000).toFixed(2) : null;
 
   const side = (who: 0 | 1) =>
-    g && (
+    G && (
       <div className={s.side} data-who={who} aria-label={who === 0 ? t.yourSide : t.hopsSide}>
-        {g.sides[who].map((c) => (
+        {G.sides[who].map((c) => (
           <button
             key={c}
             type="button"
             className={s.card}
             data-hint={hint === c || undefined}
-            data-fresh={g.last?.sent === c || undefined}
-            disabled={!reading || g.locked[0]}
+            data-fresh={G.last?.sent === c || undefined}
+            data-pend={pending === c || undefined}
+            disabled={!reading || G.locked[0]}
             onClick={(e) => onCard(c, e.currentTarget)}
             aria-label={poems[c].shimo}
           >
@@ -358,7 +493,8 @@ export function Karuta({ locale }: { locale: Locale }) {
       endSkin={endSkin}
       help={t.help}
       lesson={hint !== null ? quip : null}
-      teach={phase === "play" && g && !g.done ? { onClick: useTeach, disabled: !!end } : null}
+      teach={phase === "play" && !online && g && !g.done ? { onClick: useTeach, disabled: !!end } : null}
+      overlay={online && phase === "play" && !end && round.view?.status !== "playing" ? <OnlineOverlay table={table} locale={locale} game="karuta" look={cz.online} /> : undefined}
     >
       <div {...ctl.rootProps} className={cz.root}>
         <span className={s.heri} data-at="top" aria-hidden="true" />
@@ -366,19 +502,21 @@ export function Karuta({ locale }: { locale: Locale }) {
         <CozyBar
           locale={locale}
           title={t.title}
-          mode={phase === "play" ? `${levelLabel} · ${t.cardsEach(SIDE_N[level])}` : undefined}
-          onMenu={phase === "play" ? () => setPhase("menu") : undefined}
+          mode={phase === "play" ? (online ? o.online : `${levelLabel} · ${t.cardsEach(SIDE_N[level])}`) : undefined}
+          onMenu={phase === "play" ? toMenu : undefined}
           ctl={ctl}
           stats={
-            phase === "play" && g ? (
+            phase === "play" && G ? (
               <>
-                <CozyStat label={t.yourSide} value={g.sides[0].length} />
-                <CozyStat label="Hops" value={g.sides[1].length} />
+                <CozyStat label={t.yourSide} value={G.sides[0].length} />
+                <CozyStat label={oppName} value={G.sides[1].length} />
               </>
             ) : undefined
           }
         />
-        {phase === "menu" || !g ? (
+        {phase === "play" && online && !G ? (
+          <div className={cz.body} />
+        ) : phase === "menu" || !G ? (
           <div className={cz.body}>
             <CozyStart
               locale={locale}
@@ -414,7 +552,11 @@ export function Karuta({ locale }: { locale: Locale }) {
                   </div>
                 </>
               }
-              cards={[]}
+              cards={
+                onlineMode(table, embedded, "online", o.online).length
+                  ? [{ id: "online", icon: <Icon d={ICONS.users} />, title: o.online, sub: t.onlineSub, badge: "2", onClick: startOnline }]
+                  : []
+              }
               playLabel={z.play}
               onPlay={start}
             />
@@ -424,7 +566,8 @@ export function Karuta({ locale }: { locale: Locale }) {
             <div
               className={s.table}
               data-romaji={romaji || undefined}
-              style={{ "--n": Math.max(g.sides[0].length, g.sides[1].length, 1), "--n2": Math.ceil(Math.max(g.sides[0].length, g.sides[1].length, 1) / 2) } as CSSProperties}
+              data-online={online || undefined}
+              style={{ "--n": Math.max(G.sides[0].length, G.sides[1].length, 1), "--n2": Math.ceil(Math.max(G.sides[0].length, G.sides[1].length, 1) / 2) } as CSSProperties}
             >
               <div className={s.hops}>{side(1)}</div>
               <div className={s.rule} aria-hidden="true" />
@@ -433,13 +576,13 @@ export function Karuta({ locale }: { locale: Locale }) {
               <section className={`${s.paper} ${s.reader}`} aria-live="polite">
                 <div className={s.readHead}>
                   <span>{t.reader}</span>
-                  <span>{g.at >= 0 ? t.poemOf(Math.min(g.at + 1, g.reads.length), g.reads.length) : ""}</span>
+                  <span>{G.at >= 0 ? t.poemOf(Math.min(G.at + 1, G.reads.length), G.reads.length) : ""}</span>
                 </div>
                 {poem ? (
                   <>
                     <Line k={poem.kamiK} r={poem.kamiR} n={shownNow.kami} kim={kim ? poem.kim : 0} romaji={romaji} />
                     <Line k={poem.shimoK} r={poem.shimoR} n={shownNow.shimo} kim={0} romaji={romaji} />
-                    {g.closed && (
+                    {G.closed && (
                       <span className={s.poet} lang="ja">
                         {poem.poet}
                         {romaji ? ` (${poem.poetR})` : ""} · {t.no(poem.no)}
@@ -456,17 +599,19 @@ export function Karuta({ locale }: { locale: Locale }) {
 
               <section className={`${s.paper} ${s.score}`}>
                 <div className={s.count}>
-                  <b>{g.sides[0].length}</b>
+                  <b>{G.sides[0].length}</b>
                   <span>
                     {t.left} · {t.you}
                   </span>
                 </div>
                 <div className={s.count} data-hops="1">
-                  <b>{g.sides[1].length}</b>
-                  <span>{t.left} · Hops</span>
+                  <b>{G.sides[1].length}</b>
+                  <span>
+                    {t.left} · {oppName}
+                  </span>
                 </div>
                 <div className={s.statLine}>
-                  {t.reaction} {avg === null ? "—" : t.sec(avg)} · {t.faults} {g.faults[0]}
+                  {t.reaction} {avg === null ? "—" : t.sec(avg)} · {t.faults} {G.faults[0]}
                 </div>
               </section>
 
@@ -478,7 +623,13 @@ export function Karuta({ locale }: { locale: Locale }) {
             </div>
           </div>
         )}
+        {online && phase === "play" && (
+          <div className={cz.dock}>
+            <OnlineBar table={table} locale={locale} />
+          </div>
+        )}
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );
