@@ -500,3 +500,42 @@
     animation: none;
   }
 }
+
+/* a phone on its side: the table asks to be held upright (portalled to <body>, so the colours are written out) */
+.turnCard {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, #2f5a3e, #142a1c 75%);
+  color: #f6ecd6;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+.turnCard b {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+.turnCard span {
+  font-size: 15px;
+  color: #e0cdb0;
+}
+.turnIcon {
+  width: 56px;
+  height: 56px;
+  color: #e2b464;
+  animation: roomTurn 2.4s ease-in-out infinite;
+}
+@keyframes roomTurn {
+  0%, 30% { transform: rotate(-90deg); }
+  60%, 100% { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turnIcon { animation: none; }
+}

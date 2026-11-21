@@ -9,6 +9,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../GameShell";
 import { AudioMenu } from "../AudioMenu";
@@ -16,6 +17,7 @@ import { HopChip } from "../HopChip";
 import { addFontCss } from "../fontLink";
 import { setMusicTrack } from "../sfx";
 import { COZY, cozyEnd, Icon, ICONS, useCozy } from "../cozy/Cozy";
+import { toggleFull, useSideways } from "../edgeFrame";
 import { ROOMS, XMAS_FELT, type RoomId } from "./rooms";
 import { ROOM_STRINGS } from "./strings";
 import { tableTrack } from "./tunes";
@@ -103,6 +105,8 @@ export function RoomFrame({
   children: ReactNode;
 }) {
   const t = ROOM_STRINGS[locale];
+  // a phone on its side has too little height for a card table: ask for it upright (Shoaib, 21 Nov 2026)
+  const { touch, sideways } = useSideways();
   const c = COZY[locale];
   const ctl = useCozy();
 
@@ -188,7 +192,7 @@ export function RoomFrame({
         {!showStart && room.barBelow && below ? <div className={r.acts}>{below}</div> : null}
         <div className={r.tools}>
           <AudioMenu locale={locale} className={r.tool} track={t.tracks[room.id]} />
-          <button type="button" className={`${r.tool} ${r.fullBtn}`} onClick={ctl.toggleFull} aria-label={ctl.full ? c.exitFull : c.full} title={ctl.full ? c.exitFull : c.full}>
+          <button type="button" className={`${r.tool} ${r.fullBtn}`} onClick={() => toggleFull(ctl.full, touch)} aria-label={ctl.full ? c.exitFull : c.full} title={ctl.full ? c.exitFull : c.full}>
             <Icon d={ctl.full ? ICONS.exitFull : ICONS.full} />
           </button>
         </div>
@@ -299,6 +303,18 @@ export function RoomFrame({
       </div>
 
       {!room.barBelow && below ? <div className={r.dock}>{below}</div> : null}
+      {sideways &&
+        createPortal(
+          <div className={r.turnCard} role="dialog" aria-label={t.turnTitle}>
+            <svg viewBox="0 0 24 24" className={r.turnIcon} aria-hidden="true">
+              <rect x="7" y="2" width="10" height="20" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M11 18h2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            <b>{t.turnTitle}</b>
+            <span>{t.turnSub}</span>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

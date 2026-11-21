@@ -13,6 +13,9 @@ export type RoomStrings = {
   game: string;
   off: string;
   on: string;
+  /** A phone held sideways: the card asking to turn it upright. */
+  turnTitle: string;
+  turnSub: string;
   /** The music each table plays, shown under Music in the sound card. */
   tracks: Record<RoomId, string>;
 };
@@ -29,6 +32,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "Game",
     off: "Off",
     on: "On",
+    turnTitle: "Turn your phone upright",
+    turnSub: "Card games play standing up.",
     tracks: {
       solitaire: "Quiet Hand", spider: "Night Web", freecell: "Harbour Lights", pyramid: "Sand Steps", tripeaks: "Mountain Air",
       golf: "Clubhouse Rag", hearts: "Parlour Waltz", spades: "Midnight Club", batak: "Bosphorus Nights", pinochle: "Beer Garden Polka",
@@ -47,6 +52,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "Juego",
     off: "No",
     on: "Sí",
+    turnTitle: "Pon el móvil en vertical",
+    turnSub: "Las cartas se juegan en vertical.",
     tracks: {
       solitaire: "Mano tranquila", spider: "Telaraña nocturna", freecell: "Luces del puerto", pyramid: "Escalones de arena", tripeaks: "Aire de montaña",
       golf: "Rag del club", hearts: "Vals de salón", spades: "Club de medianoche", batak: "Noches del Bósforo", pinochle: "Polca de jardín",
@@ -65,6 +72,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "Jogo",
     off: "Não",
     on: "Sim",
+    turnTitle: "Deixe o celular em pé",
+    turnSub: "Os jogos de cartas se jogam na vertical.",
     tracks: {
       solitaire: "Mão tranquila", spider: "Teia da noite", freecell: "Luzes do porto", pyramid: "Degraus de areia", tripeaks: "Ar da montanha",
       golf: "Rag do clube", hearts: "Valsa de salão", spades: "Clube da meia-noite", batak: "Noites do Bósforo", pinochle: "Polca do jardim",
@@ -83,6 +92,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "Oyun",
     off: "Kapalı",
     on: "Açık",
+    turnTitle: "Telefonunu dik tut",
+    turnSub: "Kart oyunları dikey oynanır.",
     tracks: {
       solitaire: "Sakin El", spider: "Gece Ağı", freecell: "Liman Işıkları", pyramid: "Kum Basamakları", tripeaks: "Dağ Havası",
       golf: "Kulüp Ragtime'ı", hearts: "Salon Valsi", spades: "Gece Yarısı Kulübü", batak: "Boğaz Geceleri", pinochle: "Bahçe Polkası",
@@ -101,6 +112,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "Jeu",
     off: "Non",
     on: "Oui",
+    turnTitle: "Tenez votre téléphone droit",
+    turnSub: "Les jeux de cartes se jouent en vertical.",
     tracks: {
       solitaire: "Main tranquille", spider: "Toile de nuit", freecell: "Lumières du port", pyramid: "Marches de sable", tripeaks: "Air de montagne",
       golf: "Rag du club", hearts: "Valse de salon", spades: "Club de minuit", batak: "Nuits du Bosphore", pinochle: "Polka du jardin",
@@ -119,6 +132,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "Spiel",
     off: "Aus",
     on: "An",
+    turnTitle: "Halte dein Handy aufrecht",
+    turnSub: "Kartenspiele spielt man hochkant.",
     tracks: {
       solitaire: "Ruhige Hand", spider: "Nachtnetz", freecell: "Hafenlichter", pyramid: "Sandstufen", tripeaks: "Bergluft",
       golf: "Clubhaus-Rag", hearts: "Salonwalzer", spades: "Mitternachtsclub", batak: "Bosporusnächte", pinochle: "Gartenpolka",
@@ -137,6 +152,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "Gra",
     off: "Nie",
     on: "Tak",
+    turnTitle: "Obróć telefon pionowo",
+    turnSub: "W gry karciane grasz w pionie.",
     tracks: {
       solitaire: "Spokojna ręka", spider: "Nocna sieć", freecell: "Światła portu", pyramid: "Piaskowe stopnie", tripeaks: "Górskie powietrze",
       golf: "Klubowy rag", hearts: "Walc salonowy", spades: "Klub o północy", batak: "Noce nad Bosforem", pinochle: "Polka w ogrodzie",
@@ -155,6 +172,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "Gioco",
     off: "No",
     on: "Sì",
+    turnTitle: "Tieni il telefono in verticale",
+    turnSub: "I giochi di carte si giocano in verticale.",
     tracks: {
       solitaire: "Mano tranquilla", spider: "Ragnatela di notte", freecell: "Luci del porto", pyramid: "Gradini di sabbia", tripeaks: "Aria di montagna",
       golf: "Rag del circolo", hearts: "Valzer da salotto", spades: "Club di mezzanotte", batak: "Notti sul Bosforo", pinochle: "Polka in giardino",
@@ -173,6 +192,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "Spel",
     off: "Uit",
     on: "Aan",
+    turnTitle: "Houd je telefoon rechtop",
+    turnSub: "Kaartspellen speel je staand.",
     tracks: {
       solitaire: "Rustige hand", spider: "Nachtweb", freecell: "Havenlichtjes", pyramid: "Zandtreden", tripeaks: "Berglucht",
       golf: "Clubhuisrag", hearts: "Salonwals", spades: "Middernachtclub", batak: "Bosporusnachten", pinochle: "Tuinpolka",
@@ -191,6 +212,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "Spel",
     off: "Av",
     on: "På",
+    turnTitle: "Håll telefonen upprätt",
+    turnSub: "Kortspel spelas stående.",
     tracks: {
       solitaire: "Lugn hand", spider: "Nattnät", freecell: "Hamnens ljus", pyramid: "Sandtrappor", tripeaks: "Fjälluft",
       golf: "Klubbhusrag", hearts: "Salongsvals", spades: "Midnattsklubben", batak: "Bosporennätter", pinochle: "Trädgårdspolka",
@@ -209,6 +232,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "ゲーム",
     off: "なし",
     on: "あり",
+    turnTitle: "スマホを縦にしてください",
+    turnSub: "カードゲームは縦向きで遊びます。",
     tracks: {
       solitaire: "静かな手", spider: "夜のくもの巣", freecell: "港のあかり", pyramid: "砂の階段", tripeaks: "山の風",
       golf: "クラブハウス・ラグ", hearts: "サロンのワルツ", spades: "真夜中のクラブ", batak: "ボスポラスの夜", pinochle: "庭のポルカ",
@@ -227,6 +252,8 @@ export const ROOM_STRINGS: Record<Locale, RoomStrings> = {
     game: "게임",
     off: "없음",
     on: "있음",
+    turnTitle: "휴대폰을 세로로 돌려 주세요",
+    turnSub: "카드 게임은 세로 화면으로 플레이해요.",
     tracks: {
       solitaire: "고요한 손", spider: "밤의 거미줄", freecell: "항구의 불빛", pyramid: "모래 계단", tripeaks: "산바람",
       golf: "클럽하우스 래그", hearts: "응접실 왈츠", spades: "한밤의 클럽", batak: "보스포루스의 밤", pinochle: "정원 폴카",

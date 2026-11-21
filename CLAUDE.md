@@ -221,6 +221,9 @@ Burraco, Machiavelli, Truco) sit in one shared frame drawn by GameShell when a g
 - The default card back `/cards/back.svg` is navy with a brass lattice (the lily pad is gone). Covers: `scripts/covers/cardroom.js`
   (`window.ROOM_COVERS`, loaded before covers.js and spread last into `COVERS`): the game's felt in a walnut rail with a brass line under a
   warm light, French cards drawn there, Italian/Spanish cards from covers.js's `itCard3` / `spCard`.
+- Phones on their side (21 Nov 2026, Shoaib: Cribbage and Pyramid were cut off sideways; "if a game is better played in portrait, skip landscape"):
+  every card game shows RoomFrame's "Turn your phone upright" card (`useSideways`, `.turnCard`, `turnTitle`/`turnSub` in 12 locales) and full screen
+  locks portrait on touch screens (`toggleFull` from edgeFrame). Computers with a short window are not affected.
 - A new card game: add a `RoomId`, its felt and tune to `rooms.ts`, its track names to `strings.ts`, pass `room` to GameShell, and a cover
   function in cardroom.js. Fonts: DM Serif Display self-hosted (`/fonts/cardroom.css`).
 
