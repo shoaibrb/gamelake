@@ -85,6 +85,8 @@ export type Pair = {
   fin: number;
   /** The hurdle a Hops pair has already decided about. */
   tried: number;
+  /** A jump pressed early for this hurdle: it takes off when the hurdle is mid-jump (−1 = none). */
+  hold: number;
   /** Which runners are bots (bit 0 = the near partner, bit 1 = the far one). */
   bots: number;
   /** The pair's last moment for the picture: "step" | "wobble" | "trip" | "jump" | "crash" | "tumble", and when. */
@@ -158,6 +160,7 @@ export function newRace(courseIdx: number, diff: Diff, bots: number[], seed: num
     knocked: 0,
     fin: -1,
     tried: -1,
+    hold: -1,
     bots: bots[lane] ?? 3,
     fx: "",
     fxAt: 0,
@@ -295,15 +298,24 @@ function jumps(r: Race, p: Pair) {
     qa.splice(i, 1);
     qb.splice(j, 1);
     if (p.air <= 0 && p.down <= 0 && p.fin < 0) {
-      // online the presses arrive late: the jump starts when they were pressed, as far as it still can
-      const late = Math.max(0, r.t - at);
-      launch(r, p, Math.min(late, AIR_MS * 0.5));
+      // a jump pressed while the hurdle is coming up but still too far to clear waits and takes off over it
+      // (21 Nov 2026, Shoaib: the jump felt too short; the skill is jumping together, not guessing the take-off spot)
+      if (dist <= APPROACH && dist > reach(r)) p.hold = p.hurdle;
+      else {
+        // online the presses arrive late: the jump starts when they were pressed, as far as it still can
+        const late = Math.max(0, r.t - at);
+        launch(r, p, Math.min(late, AIR_MS * 0.5));
+      }
     }
     break;
   }
 }
 
+/** Metres a jump carries the pair. */
+const reach = (r: Race) => topSpeed(r) * 0.95 * (AIR_MS / 1000);
+
 function launch(r: Race, p: Pair, late = 0) {
+  p.hold = -1;
   const top = topSpeed(r);
   p.air = AIR_MS - late;
   p.v = Math.max(p.v, top * 0.95);
@@ -347,6 +359,8 @@ export function step(r: Race) {
       // with no beats judged for a while (nobody tapping), the pair slows to a stop
       p.target *= Math.pow(0.55, dt);
     }
+    // a held jump takes off with the hurdle in the middle of the leap
+    if (p.hold >= 0 && p.hold === p.hurdle && p.air <= 0 && r.course.hurdles[p.hurdle] - p.x <= reach(r) / 2) launch(r, p);
     const nx = p.x + p.v * dt;
     const h = r.course.hurdles[p.hurdle];
     if (h !== undefined && nx >= h - 0.05) {
@@ -378,8 +392,9 @@ export function step(r: Race) {
   const lastHuman = Math.max(...people.map((p) => p.fin));
   const allPeople = people.length > 0 && people.every((p) => p.fin >= 0);
   const all = r.pairs.every((p) => p.fin >= 0);
-  // ends when everyone has finished, or 6 s after the last pair of people did; 6 minutes at most
-  if (all || (allPeople && r.t - lastHuman > 6000) || r.t > 360000) {
+  // ends when everyone has finished, or 2.5 s after the last pair of people did (Hops' pairs still running are placed by
+  // distance); 6 minutes at most
+  if (all || (allPeople && r.t - lastHuman > 2500) || r.t > 360000) {
     r.done = true;
     r.events.push("done");
   }

@@ -1071,6 +1071,10 @@ boards DashFair/DashSports/DashToy): white sticker edges, navy ink, Baloo 2 (`/f
   the beat and `SYNC_MS` of each other = a stride (speed `STRIDE` × bpm, a little more with the streak), both tapped but off = wobble, a
   miss or a double tap = trip, two trips in a row = tumble (`DOWN_MS`). Hurdles across every lane: both Jumps within `JUMP_SYNC` → `AIR_MS`
   in the air; no jump = crash (hurdle knocked, `CRASH_MS`). Hops pairs and Hops partners tap by `hash01` (order-free), `BOT` per difficulty.
+  A jump pressed together while the hurdle is within `APPROACH` but too far to clear is held (`Pair.hold`) and takes off with the
+  hurdle mid-leap (21 Nov 2026, Shoaib: "the jump is too short"; the skill is jumping together, not the take-off spot; check with
+  `/home/claude/tools/dash/earlyjump.ts`). A race ends 2.5 s after the last pair of people finishes, and the band stops as soon as the
+  pairs played on that device are home; finish/win chimes are short soft sines (the old high ones rang on).
 - `cup.ts`: three races (`COURSES`: Warm-up 40 m, Hurdles 60 m, The Final 80 m; bpm per difficulty), points 4/3/2/1, `BREAK_MS` standings.
 - Phones play sideways only (see "Sideways-only games").
 - Same device: one pair on a phone (STEP + JUMP pads in each corner), one or two pairs on a keyboard (A/W, L/I; V/F, N/J; N not M for

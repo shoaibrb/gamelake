@@ -30,13 +30,15 @@ export const dashSfx = {
     hiss({ f: 600, dur: 0.15, type: "lowpass", vol: 0.1 });
   },
   count(go: boolean) {
-    osc({ f: go ? 1046 : 660, dur: go ? 0.35 : 0.14, type: "square", vol: 0.04, lp: 2400 });
+    osc({ f: go ? 784 : 587, dur: go ? 0.25 : 0.12, type: "triangle", vol: 0.05, lp: 2000 });
   },
+  /** Over the line: two soft notes. */
   finish() {
-    [784, 988, 1175, 1568].forEach((f, i) => osc({ f, dur: 0.3, type: "triangle", vol: 0.07, delay: i * 0.08 }));
+    [523, 784].forEach((f, i) => osc({ f, dur: 0.22, type: "sine", vol: 0.06, delay: i * 0.09 }));
   },
+  /** Cup won: a short, warm three-note chime (21 Nov 2026, Shoaib: the old high one was harsh and rang on). */
   win() {
-    [523, 659, 784, 1046, 1319].forEach((f, i) => osc({ f, dur: 0.5, type: i % 2 ? "sine" : "triangle", vol: 0.08, delay: i * 0.07 }));
+    [392, 523, 659].forEach((f, i) => osc({ f, dur: 0.32, type: "sine", vol: 0.07, delay: i * 0.1 }));
   },
 };
 
@@ -86,7 +88,7 @@ export function beat(k: number, inSec: number, beatSec: number) {
       osc({ f: hz(chord[0], 65.41), dur: beatSec * 0.9, type: "triangle", vol: 0.16, delay, lp: 600 }, b);
     } else {
       hiss({ f: 1800, dur: 0.12, q: 0.8, vol: 0.16, delay }, b);
-      chord.forEach((n) => osc({ f: hz(n), dur: beatSec * 0.45, type: "square", vol: 0.022, delay, lp: 1800 }, b));
+      chord.forEach((n) => osc({ f: hz(n), dur: beatSec * 0.45, type: "triangle", vol: 0.03, delay, lp: 1400 }, b));
     }
     hiss({ f: 8000, dur: 0.03, type: "highpass", vol: 0.05, delay: delay + beatSec / 2 }, b);
     const note = TUNE[k % TUNE.length];

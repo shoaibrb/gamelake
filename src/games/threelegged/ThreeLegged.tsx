@@ -556,7 +556,9 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
       }
       // the band and the count-in (k < 0), locked to the beat
       if (sched.race !== ri) sched = { race: ri, k: -5 };
-      while (!r.done) {
+      // the band stops once every pair played here is home (it used to play on while Hops' pairs finished)
+      const home = myLanes.every((l) => r.pairs[l]?.fin >= 0);
+      while (!r.done && !home) {
         const k = sched.k + 1;
         const when = beatAt(r, k) - rt;
         if (when > 180) break;
