@@ -654,7 +654,43 @@ export type PoolDiagram = {
   labels?: { x: number; y: number; text: string }[];
 };
 
+/**
+ * Three-Legged Dash in its Sports Day look. `beats`: the step track, P1 and P2 rows of TIE (red) / OUT (white) squares, one character
+ * a beat: g tapped on the beat (green), a tapped off the beat (amber), m missed (grey cross), - not yet; `now` rings a column in gold,
+ * `words` labels the columns (TIE, OUT), `notes` writes under each column. `hurdle`: a lane with a hurdle, the pair `at` metres before
+ * it, `zone` shades the 3.2 m where a jump pressed together is kept for the hurdle, `arc` draws the leap over it.
+ */
+export type DashDiagram = {
+  kind: "dash";
+  view: "beats" | "hurdle";
+  p1?: string;
+  p2?: string;
+  now?: number;
+  words?: [string, string];
+  notes?: string[];
+  at?: number;
+  zone?: string;
+  arc?: boolean;
+  arcLabel?: string;
+  pairLabel?: string;
+};
+
+/**
+ * Huddle Up in its Clay Sunset look: one string per tile row. # ground, . air, a–h friends (red, blue, orange, green, purple, pink,
+ * teal, yellow), K key, D the door's bottom-left tile (2 × 2; `open` lights it), 1 plate, ! gate, ^ spikes. Crates in tiles from the
+ * top left with an optional label such as "2/3"; arrows from tile to tile.
+ */
+export type HuddleDiagram = {
+  kind: "huddle";
+  rows: string[];
+  crates?: { x: number; y: number; w: number; h: number; label?: string }[];
+  arrows?: [[number, number], [number, number]][];
+  open?: boolean;
+};
+
 export type DiagramSpec =
+  | DashDiagram
+  | HuddleDiagram
   | PoolDiagram
   | CrossingDiagram
   | DotsBoxesDiagram

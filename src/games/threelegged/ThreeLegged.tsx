@@ -37,12 +37,14 @@ import {
   makeCam,
   nearHurdle,
   panelHeight,
+  placeTags,
   popWord,
   raceStrip,
   stepTrack,
   sx,
   teamInk,
   type Cam,
+  type Tag,
   type TrackRow,
 } from "./draw";
 import { beat, dashSfx } from "./audio";
@@ -635,7 +637,8 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
       c2.drawImage(trackCache.current.c, 0, Math.round(top * dpr));
       c2.setTransform(dpr, 0, 0, dpr, 0, top * dpr);
       drawMarks(c2, cm, r, { start: x.start, finish: x.finish });
-      // back lanes first; each lane: its hurdles, then its pair
+      // back lanes first; each lane: its hurdles, then its pair (name tags are placed after, all together)
+      const tags: Tag[] = [];
       for (let lane = 0; lane < LANES; lane++) {
         const p = r.pairs[lane];
         r.course.hurdles.forEach((hx, i) => {
@@ -646,8 +649,9 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
         dust(c2, cm, look, p.v);
         const mine = myLanes.includes(lane);
         const label = pairLabel(lane, mine, isOnline);
-        drawPair(c2, cm, look, String(lane + 1), label, mine, now);
+        drawPair(c2, cm, look, String(lane + 1), label, mine, now, tags);
       }
+      placeTags(c2, tags, cm.u);
       // words over the pairs at this screen
       for (const lane of myLanes) {
         const p = r.pairs[lane];

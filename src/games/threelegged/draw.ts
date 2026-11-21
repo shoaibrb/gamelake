@@ -454,7 +454,10 @@ function runner(g: CanvasRenderingContext2D, x: number, gy: number, s: number, s
 export type PairLook = { lane: number; x: number; air: number; down: number; fx: string; fxAge: number };
 
 /** A tied pair. The near partner is drawn in front; their inner legs move together (tied), the outer ones together. */
-export function drawPair(g: CanvasRenderingContext2D, c: Cam, p: PairLook, bib: string, label: string | null, mine: boolean, now: number) {
+/** A name tag waiting to be placed (`placeTags`), so tags of pairs running level never pile up. */
+export type Tag = { x: number; y: number; text: string; mine: boolean };
+
+export function drawPair(g: CanvasRenderingContext2D, c: Cam, p: PairLook, bib: string, label: string | null, mine: boolean, now: number, tags?: Tag[]) {
   const lane = p.lane;
   const s = laneS(c, lane);
   let x = sx(c, lane, p.x);
@@ -537,7 +540,36 @@ export function drawPair(g: CanvasRenderingContext2D, c: Cam, p: PairLook, bib: 
     }
   }
   g.restore();
-  if (label) pill(g, sx(c, lane, p.x) + 8 * s, laneY(c, lane) - 186 * s - lift, label, mine ? NAVY : "#fff", mine ? "#fff" : NAVY, c.u);
+  if (!label) return;
+  const tx = sx(c, lane, p.x) + 8 * s;
+  const ty = laneY(c, lane) - 186 * s - lift;
+  if (tags) tags.push({ x: tx, y: ty, text: label, mine });
+  else pill(g, tx, ty, label, mine ? NAVY : "#fff", mine ? "#fff" : NAVY, c.u);
+}
+
+/**
+ * Draw the frame's name tags without overlaps (21 Nov 2026: at the start line every tag sat on top of the others). Your own pair's
+ * tags go first and never move; another tag that would cover one already placed moves up a step at a time (four at most).
+ */
+export function placeTags(g: CanvasRenderingContext2D, tags: Tag[], u: number) {
+  const k = Math.max(0.8, u);
+  const h = 24 * k;
+  g.save();
+  g.font = `800 ${Math.round(13 * k)}px "Baloo 2", system-ui, sans-serif`;
+  const placed: { x0: number; x1: number; y0: number; y1: number }[] = [];
+  const hits = (b: { x0: number; x1: number; y0: number; y1: number }) => placed.some((o) => b.x0 < o.x1 + 4 && b.x1 > o.x0 - 4 && b.y0 < o.y1 + 3 && b.y1 > o.y0 - 3);
+  const order = [...tags.filter((t) => t.mine), ...tags.filter((t) => !t.mine).reverse()];
+  for (const t of order) {
+    const w = g.measureText(t.text).width + 22 * k;
+    for (const dy of t.mine ? [0] : [0, 1, 2, 3, 4].map((i) => -i * (h + 4))) {
+      const b = { x0: t.x - w / 2, x1: t.x + w / 2, y0: t.y + dy, y1: t.y + dy + h };
+      if (!t.mine && hits(b)) continue;
+      placed.push(b);
+      pill(g, t.x, t.y + dy, t.text, t.mine ? NAVY : "#fff", t.mine ? "#fff" : NAVY, u);
+      break;
+    }
+  }
+  g.restore();
 }
 
 export function star(g: CanvasRenderingContext2D, x: number, y: number, r: number, col: string) {

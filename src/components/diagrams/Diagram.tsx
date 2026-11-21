@@ -56,6 +56,7 @@ import { Crossing } from "./CrossingDiagram";
 import { Hearts } from "./HeartsDiagram";
 import { Briscola } from "./BriscolaDiagram";
 import { Duet, Seesaw, TwoTruths, Escape } from "./CoupleDiagrams";
+import { Dash, Huddle } from "./CoopDiagrams";
 import { Flags } from "./FlagsDiagram";
 import { Backgammon, Dice, Groups, Letters, Okey, Pyramid, Star } from "./WordCardDiagrams";
 import type {
@@ -3705,6 +3706,10 @@ export function Diagram({
       return <ShogiBoard d={spec} alt={alt} />;
     case "go":
       return <GoBoard d={spec} alt={alt} />;
+    case "dash":
+      return <Dash d={spec} alt={alt} />;
+    case "huddle":
+      return <Huddle d={spec} alt={alt} />;
     case "starbattle":
       return <StarBattle d={spec} alt={alt} />;
     case "tangram":
