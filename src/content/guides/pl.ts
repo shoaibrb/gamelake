@@ -1135,6 +1135,27 @@ const pl: GuideSet = {
         ["Czy do gry online potrzebne jest konto?", "Nie. Jest za darmo i nie trzeba się rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka miłych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
       ],
     },
+    karuta: {
+      intro:
+        "Zagraj za darmo w karutę Hyakunin Isshu, japońską grę karcianą opartą na zbiorze 100 klasycznych wierszy. Lektor czyta wiersz, a ty ścigasz się z Hopsem, by pierwszy dotknąć karty z jego drugą połową. Z włączonym romaji zagrasz nawet bez znajomości japońskiego.",
+      howTo: [
+        "Każda strona rozkłada swoje karty (8, 12 lub 15 zależnie od poziomu). Karta pokazuje tylko drugą połowę wiersza, zapisaną kaną.",
+        "Lektor czyta wiersz: najpierw pierwszą, potem drugą połowę. Niektóre wiersze należą do kart, których nie ma na stole: to martwe karty.",
+        "Dotknij właściwej karty przed Hopsem. Jeśli leży po twojej stronie, schodzi ze stołu; jeśli zabierzesz ją ze strony Hopsa, wysyłasz mu jedną ze swoich.",
+        "Dotknięcie złej karty, albo jakiejkolwiek przy martwej karcie, to błąd: Hops wysyła ci kartę, a tego wiersza nie możesz już zabrać.",
+        "Wygrywa ten, kto pierwszy opróżni swoją stronę.",
+      ],
+      tips: [
+        "Każdy wiersz jest rozstrzygnięty po pierwszych dźwiękach, czyli sylabach rozstrzygających (kimariji). Włącz opcję, by się ich uczyć.",
+        "Siedem wierszy rozstrzyga już pierwszy dźwięk: mu, su, me, fu, sa, ho, se. Zacznij od nich.",
+        "Na poziomie Łatwy możesz czekać na drugą połowę; na Trudnym Hops łapie zaraz po sylabach rozstrzygających.",
+      ],
+      faq: [
+        ["Czym jest Hyakunin Isshu?", "Zbiorem 100 wierszy 100 poetów z XIII wieku. Gra karciana karuta jest w Japonii bardzo lubiana, zwłaszcza w Nowy Rok."],
+        ["Czy muszę znać japoński?", "Nie. Włącz romaji, a lektor i karty pokażą wiersze alfabetem łacińskim."],
+        ["Co to są martwe karty?", "Wiersze, których karty nie ma na stole. Też są czytane: nie dotykaj niczego, dopóki nie padnie wiersz, który widzisz."],
+      ],
+    },
     daifugo: {
       intro:
         "Zagraj za darmo w Prezydenta, grę karcianą znaną w Japonii jako Daifugō (大富豪). Pozbądź się kart przed innymi, przebijając każde zagranie, czyść stół ósemką i odwracaj kolejność rewolucją. Graj z trzema rywalami na poziomie Łatwy, Średni lub Trudny, przez 3 lub 5 rozdań.",

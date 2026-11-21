@@ -5692,6 +5692,51 @@ function koikoiLacquer() {
 }
 
 /** Daifugō / President 「ネオン居酒屋」: a fan of cards on a wooden counter under two paper lanterns and a pink neon sign. */
+function karutaTatami() {
+  const sh = U("ksh"), gl = U("kgl"), mat = U("kmt");
+  let o = `<defs>
+<linearGradient id="${mat}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c993"/><stop offset="1" stop-color="#bfab72"/></linearGradient>
+<radialGradient id="${gl}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f5c242" stop-opacity=".85"/><stop offset="1" stop-color="#f5c242" stop-opacity="0"/></radialGradient>
+<filter id="${sh}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${mat})"/>`;
+  for (let x = 0; x < 400; x += 7) o += `<rect x="${x}" y="0" width="2" height="400" fill="#7a6430" opacity=".13"/>`;
+  // brocade borders (heri), purple with gold dashes
+  for (const y of [0, 372]) {
+    o += `<rect y="${y}" width="400" height="28" fill="#3a2b52"/>`;
+    for (let x = 4; x < 400; x += 18) o += `<rect x="${x}" y="${y + 12}" width="5" height="4" fill="#c9a24a"/>`;
+  }
+  // a torifuda: green edge, cream face, three vertical kana columns (right to left)
+  const fuda = (lines, x, y, a, glow) => {
+    const w = 84, h = 117;
+    let c = `<g transform="translate(${x} ${y}) rotate(${a})">`;
+    if (glow) c += `<ellipse cx="0" cy="0" rx="78" ry="96" fill="url(#${gl})"/>`;
+    c += `<rect x="${-w / 2 + 3}" y="${-h / 2 + 5}" width="${w}" height="${h}" rx="5" fill="#2a1f08" opacity=".5" filter="url(#${sh})"/>`;
+    c += `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="5" fill="#2e6b3c"/>`;
+    if (glow) c += `<rect x="${-w / 2 - 3}" y="${-h / 2 - 3}" width="${w + 6}" height="${h + 6}" rx="7" fill="none" stroke="#f5c242" stroke-width="3"/>`;
+    c += `<rect x="${-w / 2 + 4}" y="${-h / 2 + 4}" width="${w - 8}" height="${h - 8}" rx="3" fill="#f6efdc"/>`;
+    lines.forEach((l, i) => {
+      const cx = 22 - i * 22;
+      [...l].forEach((ch, k) => (c += `<text x="${cx}" y="${-h / 2 + 24 + k * 17}" text-anchor="middle" font-size="16" fill="#1d1a14" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP','Noto Serif JP',serif">${ch}</text>`));
+    });
+    return c + `</g>`;
+  };
+  // the reader's card: the poem being read, top left
+  o += `<rect x="26" y="48" width="160" height="96" rx="9" fill="#2a1f08" opacity=".35" filter="url(#${sh})"/>`;
+  o += `<rect x="24" y="44" width="160" height="96" rx="9" fill="#f4ecdc" stroke="#c7b48a"/>`;
+  o += `<text x="38" y="66" font-size="11" fill="#7a6a40" letter-spacing="2" font-family="sans-serif">読み札</text>`;
+  o += `<text x="38" y="94" font-size="19" fill="#2a2418" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif">あしびきの</text>`;
+  o += `<text x="38" y="118" font-size="19" fill="#b9a77f" font-family="'Hiragino Mincho ProN','Yu Mincho','Noto Serif CJK JP',serif">山鳥の尾の…</text>`;
+  o += `<rect x="38" y="126" width="132" height="5" rx="2.5" fill="#e4d8bd"/><rect x="38" y="126" width="70" height="5" rx="2.5" fill="#3a2b52"/>`;
+  // a top row of Hops' cards, upside down
+  o += fuda(["ころもほす", "てふあまの", "かくやま"], 268, 96, 180 + 4, false);
+  o += fuda(["わかころも", "てはつゆに", "ぬれつつ"], 352, 102, 180 - 3, false);
+  // your cards, the matching one glowing
+  o += fuda(["ふしのたか", "ねにゆきは", "ふりつつ"], 78, 278, -6, false);
+  o += fuda(["なかなかし", "よをひとり", "かもねむ"], 200, 268, 0, true);
+  o += fuda(["みかさのや", "まにいてし", "つきかも"], 322, 278, 6, false);
+  return o;
+}
 function daifugoNeon() {
   const bg = U("dbg"), wood = U("dwd"), glow = U("dgl"), lan = U("dln"), sh = U("dsh");
   let o = `<defs>
@@ -6544,6 +6589,7 @@ const COVERS = {
   janggi: janggiWood,
   gomoku: gomokuSumi,
   koikoi: koikoiLacquer,
+  karuta: karutaTatami,
   daifugo: daifugoNeon,
   mapquiz,
   scopa,

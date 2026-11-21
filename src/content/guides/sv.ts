@@ -1134,6 +1134,27 @@ const sv: GuideSet = {
         ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emotes. Du kan skapa ett konto senare för att ha kvar dina framsteg på en annan enhet."],
       ],
     },
+    karuta: {
+      intro:
+        "Spela Hyakunin Isshu-karuta gratis: det japanska kortspelet byggt på en samling av 100 klassiska dikter. Uppläsaren läser en dikt och du tävlar mot Hops om att först trycka på kortet med diktens andra halva. Med romaji påslaget kan du spela utan att läsa japanska.",
+      howTo: [
+        "Varje sida lägger ut sina kort (8, 12 eller 15 beroende på nivå). Ett kort visar bara andra halvan av en dikt, med kana.",
+        "Uppläsaren läser en dikt: först första halvan, sedan den andra. Vissa dikter hör till kort som inte ligger på bordet: döda kort.",
+        "Tryck på rätt kort före Hops. Ligger det på din sida lämnar det bordet; tar du det från Hops sida skickar du ett av dina till honom.",
+        "Att trycka på fel kort, eller på något kort när ett dött kort läses, är ett fel: Hops skickar ett kort till dig och den dikten kan du inte längre ta.",
+        "Den som först tömmer sin sida vinner.",
+      ],
+      tips: [
+        "Varje dikt avgörs efter sina första ljud, de avgörande stavelserna (kimariji). Slå på visningen för att lära dig dem.",
+        "Sju dikter avgörs redan av första ljudet: mu, su, me, fu, sa, ho, se. Lär dig dem först.",
+        "På Lätt kan du vänta på andra halvan; på Svår tar Hops kortet strax efter de avgörande stavelserna.",
+      ],
+      faq: [
+        ["Vad är Hyakunin Isshu?", "En samling av 100 dikter av 100 poeter från 1200-talet. Kortspelet karuta är omtyckt i Japan, särskilt vid nyår."],
+        ["Måste jag kunna läsa japanska?", "Nej. Slå på romaji så visar uppläsaren och korten dikterna med latinska bokstäver."],
+        ["Vad är döda kort?", "Dikter vars kort inte ligger på bordet. De läses också: rör ingenting förrän en dikt du ser kommer."],
+      ],
+    },
     daifugo: {
       intro:
         "Spela President gratis, kortspelet som i Japan heter Daifugō (大富豪). Bli av med dina kort före de andra genom att slå varje drag, rensa bordet med en åtta och vänd på ordningen med en revolution. Spela mot tre motståndare på Lätt, Medel eller Svår i 3 eller 5 givar.",

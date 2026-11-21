@@ -1,0 +1,460 @@
+/* 平安の座敷 (Heian tatami room), karuta look A of the approved Japan games canvas (21 Nov 2026): woven tatami with purple-and-gold
+   brocade borders (heri), cream paper scrolls, torifuda with green edges and kana in vertical lines, a gold glow on Teach me.
+   Japanese text uses the reader's system Mincho (nothing downloaded). */
+.look {
+  --cz-ink: #2a2418;
+  --cz-sub: #6e5f3e;
+  --cz-card: rgba(244, 236, 220, 0.94);
+  --cz-line: #c7b48a;
+  --cz-tool: rgba(244, 236, 220, 0.95);
+  --cz-btn: linear-gradient(180deg, #4b3a68, #3a2b52);
+  --cz-btn-ink: #f6efdc;
+  --cz-btn-shadow: 0 6px 18px rgba(58, 43, 82, 0.35);
+  --cz-on: #3a2b52;
+  --cz-on-ink: #f6efdc;
+  --cz-accent: #3a2b52;
+  --cz-card-a: #2e6b3c;
+  --cz-card-b: #c9a24a;
+  --cz-title: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --cz-num: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif;
+  --cz-full-bg: #cdbb84;
+  --cz-end: linear-gradient(180deg, #f6efdc, #eadfc4);
+  --cz-end-shadow: 0 0 0 1px #c7b48a, 0 24px 60px rgba(40, 28, 8, 0.45);
+  --cz-star: #c9a24a;
+  --cz-star-off: rgba(201, 162, 74, 0.25);
+  --cz-go-radius: 12px;
+  --am-bg: #f4ecdc;
+  --am-ink: #2a2418;
+  --am-muted: #6e5f3e;
+  --am-line: #c7b48a;
+  --am-accent: #3a2b52;
+  --am-on: #3a2b52;
+  --mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
+  --plum: #3a2b52;
+  --gold: #c9a24a;
+  --glow: #f5c242;
+  --edge: #2e6b3c;
+  --paper: #f6efdc;
+  background-color: #cdbb84;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(90, 70, 30, 0.12) 0 2px, transparent 2px 10px),
+    linear-gradient(180deg, #d3c28d, #c6b37b);
+  color: var(--cz-ink);
+}
+
+.heri {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: 10px;
+  pointer-events: none;
+  background-color: var(--plum);
+  background-image: repeating-linear-gradient(90deg, var(--gold) 0 3px, transparent 3px 18px);
+  background-size: 100% 3px;
+  background-repeat: no-repeat;
+  background-position: 0 4px;
+}
+.heri[data-at="top"] {
+  top: 0;
+}
+.heri[data-at="bottom"] {
+  bottom: 0;
+}
+
+.titleText {
+  font-family: var(--mincho);
+  letter-spacing: 0.02em;
+}
+.seal {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: #b33a2b;
+  color: #fff3e6;
+  font-family: var(--mincho);
+  font-size: 30px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(120, 30, 20, 0.35);
+}
+
+/* start card art */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  --fw: 62px;
+  height: 104px;
+}
+
+/* ---- the cards ---- */
+.fuda {
+  display: block;
+  width: var(--fw);
+  height: calc(var(--fw) * 1.39);
+  box-sizing: border-box;
+  padding: calc(var(--fw) * 0.05);
+  border-radius: calc(var(--fw) * 0.06);
+  background: var(--edge);
+  box-shadow: 0 2px 5px rgba(40, 28, 8, 0.3);
+}
+.face {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  gap: calc(var(--fw) * 0.025);
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding-top: calc(var(--fw) * 0.07);
+  border-radius: calc(var(--fw) * 0.035);
+  background: var(--paper);
+  color: #1d1a14;
+  font-family: var(--mincho);
+}
+.col {
+  writing-mode: vertical-rl;
+  font-size: calc(var(--fw) * 0.155);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+.fuda[data-r] .face {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: calc(var(--fw) * 0.06);
+  padding: calc(var(--fw) * 0.06);
+  font-family: system-ui, sans-serif;
+  font-weight: 600;
+  font-size: calc(var(--fw) * 0.112);
+  line-height: 1.15;
+  text-align: center;
+}
+
+/* ---- the table ---- */
+.table {
+  position: relative;
+  z-index: 1;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  display: grid;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr) minmax(180px, 230px);
+  grid-template-rows: minmax(0, 1fr) 2px minmax(0, 1fr);
+  grid-template-areas:
+    "reader hops score"
+    "reader rule score"
+    "reader mine score";
+  gap: 10px 18px;
+  padding: 10px 18px 30px;
+  box-sizing: border-box;
+  /* each side gets one row or two, whichever makes the cards bigger (--n = cards on the fuller side, --n2 = half of it) */
+  --cw: calc(100cqw - 560px);
+  --hh: calc((100cqh - 70px) / 2);
+  --fw: clamp(
+    40px,
+    max(min(calc((var(--cw) - var(--n) * 8px) / var(--n)), calc(var(--hh) / 1.5)), min(calc((var(--cw) - var(--n2) * 8px) / var(--n2)), calc(var(--hh) / 3.05))),
+    104px
+  );
+}
+.hops {
+  grid-area: hops;
+  align-self: end;
+}
+.mine {
+  grid-area: mine;
+  align-self: start;
+  max-height: 100%;
+  overflow-y: auto;
+}
+.rule {
+  grid-area: rule;
+  background: rgba(58, 43, 82, 0.35);
+}
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-height: 100%;
+}
+.side[data-who="1"] {
+  flex-wrap: wrap-reverse;
+}
+.card {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: calc(var(--fw) * 0.06);
+  transition:
+    transform 0.12s,
+    box-shadow 0.2s;
+  touch-action: manipulation;
+}
+.side[data-who="1"] .card {
+  transform: rotate(180deg);
+}
+.card:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+.side[data-who="1"] .card:not(:disabled):hover {
+  transform: rotate(180deg) translateY(-2px);
+}
+.card:disabled {
+  cursor: default;
+}
+.card:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 2px;
+}
+.card[data-hint] .fuda {
+  box-shadow:
+    0 0 0 3px var(--glow),
+    0 0 18px rgba(245, 194, 66, 0.85);
+}
+.card[data-fresh] {
+  animation: arrive 0.5s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* ---- paper scrolls: the reader and the counts ---- */
+.paper {
+  background: #f4ecdc;
+  border: 1px solid #c7b48a;
+  border-radius: 10px;
+  color: #2a2418;
+  box-shadow: 0 8px 20px rgba(60, 40, 10, 0.2);
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+.reader {
+  grid-area: reader;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.readHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #7a6a40;
+  letter-spacing: 0.12em;
+}
+.line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kana {
+  font-family: var(--mincho);
+  font-size: 21px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.kana span,
+.roma span {
+  visibility: hidden;
+}
+.kana span[data-on],
+.roma span[data-on] {
+  visibility: visible;
+}
+.kana span[data-on][data-kim] {
+  color: #8a2f9c;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.roma {
+  font-size: 13px;
+  color: #5e5034;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.poet {
+  font-size: 13px;
+  color: #7a6a40;
+}
+.wait {
+  font-family: var(--mincho);
+  font-size: 18px;
+  color: #7a6a40;
+}
+.bar {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: #e4d8bd;
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--plum);
+  transition: width 0.1s linear;
+}
+.score {
+  grid-area: score;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.count {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.count b {
+  font-family: var(--mincho);
+  font-size: 40px;
+  line-height: 1.1;
+}
+.count span {
+  font-size: 13px;
+}
+.count[data-hops] {
+  color: #7a6a40;
+}
+.statLine {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* what just happened, over the rule between the sides */
+.note {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  translate: -50% -50%;
+  max-width: min(90%, 440px);
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--plum);
+  color: #f6efdc;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(30, 20, 40, 0.4);
+  pointer-events: none;
+  animation: pop 0.2s ease-out;
+}
+.note[data-kind="you"] {
+  background: var(--edge);
+}
+.note[data-kind="fault"] {
+  background: #b33a2b;
+}
+.note[data-kind="dead"],
+.note[data-kind="ready"] {
+  background: rgba(58, 43, 82, 0.88);
+}
+@keyframes pop {
+  from {
+    scale: 0.85;
+    opacity: 0;
+  }
+}
+
+/* computers with a narrower frame (the game inside the page): the reader and the counts side by side on top, cards full width */
+@container (min-width: 761px) and (max-width: 1099px) {
+  .table {
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 230px);
+    grid-template-rows: auto minmax(0, 1fr) 2px minmax(0, 1fr);
+    grid-template-areas:
+      "reader score"
+      "hops hops"
+      "rule rule"
+      "mine mine";
+    --cw: calc(100cqw - 40px);
+    --hh: calc((100cqh - 200px) / 2);
+  }
+  .kana {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .reader {
+    gap: 4px;
+    padding: 10px 14px;
+  }
+  .count b {
+    font-size: 30px;
+  }
+}
+
+/* phones and narrow frames: Hops' row, the reader strip, your cards, the counts */
+@container (max-width: 760px) {
+  .table {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "hops"
+      "reader"
+      "mine"
+      "score";
+    gap: 8px;
+    padding: 6px 10px 28px;
+    --fw: clamp(40px, min(17cqw, 13cqh), 84px);
+  }
+  .hops {
+    --fw: clamp(30px, min(13cqw, 8cqh), 60px);
+    align-self: start;
+  }
+  .hops .side {
+    gap: 4px;
+  }
+  .rule {
+    display: none;
+  }
+  .reader {
+    padding: 8px 12px;
+    gap: 4px;
+  }
+  .kana {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .roma {
+    font-size: 12px;
+  }
+  .poet {
+    display: none;
+  }
+  .readHead {
+    font-size: 12px;
+  }
+  .score {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 6px 12px;
+    gap: 4px 12px;
+  }
+  .count b {
+    font-size: 24px;
+  }
+  .statLine {
+    margin: 0;
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+  .note {
+    top: 58%;
+  }
+}

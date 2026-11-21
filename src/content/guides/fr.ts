@@ -1135,6 +1135,27 @@ const fr: GuideSet = {
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
+    karuta: {
+      intro:
+        "Jouez gratuitement au karuta du Hyakunin Isshu, le jeu de cartes japonais fondé sur un recueil de 100 poèmes classiques. Le lecteur lit un poème et vous devez toucher avant Hops la carte qui porte sa seconde moitié. Avec le rōmaji, on peut jouer même sans lire le japonais.",
+      howTo: [
+        "Chaque côté dispose ses cartes (8, 12 ou 15 selon la difficulté). Une carte ne montre que la seconde moitié d'un poème, en kana.",
+        "Le lecteur lit un poème : d'abord la première moitié, puis la seconde. Certains poèmes correspondent à des cartes absentes de la table : ce sont des cartes mortes.",
+        "Touchez la bonne carte avant Hops. Si elle est de votre côté, elle quitte la table ; si vous la prenez du côté de Hops, vous lui envoyez une des vôtres.",
+        "Toucher la mauvaise carte, ou n'importe quelle carte pendant une carte morte, est une faute : Hops vous envoie une de ses cartes et vous ne pouvez plus prendre ce poème.",
+        "Le premier à vider son côté gagne.",
+      ],
+      tips: [
+        "Chaque poème est fixé après ses premiers sons, les syllabes décisives (kimariji). Activez l'option pour les apprendre.",
+        "Sept poèmes sont fixés dès le premier son : mu, su, me, fu, sa, ho, se. Commencez par eux.",
+        "En Facile, vous pouvez attendre la seconde moitié ; en Difficile, Hops frappe juste après les syllabes décisives.",
+      ],
+      faq: [
+        ["Qu'est-ce que le Hyakunin Isshu ?", "Un recueil de 100 poèmes de 100 poètes, réuni au XIIIe siècle. Son jeu de cartes, le karuta, est très populaire au Japon, surtout au Nouvel An."],
+        ["Faut-il lire le japonais ?", "Non. Activez le rōmaji : le lecteur et les cartes affichent les poèmes en lettres latines."],
+        ["Qu'est-ce qu'une carte morte ?", "Un poème dont la carte n'est pas sur la table. Il est lu aussi : ne touchez rien avant un poème que vous voyez."],
+      ],
+    },
     daifugo: {
       intro:
         "Jouez gratuitement au Président, le jeu de cartes appelé Daifugō (大富豪) au Japon. Débarrassez-vous de vos cartes avant les autres en battant chaque coup, nettoyez la table avec un 8 et renversez l'ordre avec une révolution. Affrontez trois adversaires en Facile, Moyen ou Difficile, en 3 ou 5 manches.",

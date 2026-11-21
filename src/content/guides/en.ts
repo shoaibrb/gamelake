@@ -1135,6 +1135,28 @@ const en: GuideSet = {
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
+    karuta: {
+      intro:
+        "Play Hyakunin Isshu karuta free online: the Japanese card game built on the Ogura Hyakunin Isshu, a collection of 100 classical poems. The reader reads a poem; you race Hops to touch the card with its second half. Romaji on the cards and the reader make it playable even if you don't read Japanese.",
+      howTo: [
+        "Each side lays out its cards (8, 12 or 15 by difficulty). A card shows only the second half of a poem, in kana.",
+        "The reader reads a poem, first half then second half. Some poems belong to cards that aren't on the table: those are dead cards.",
+        "Touch the matching card before Hops. A card on your side leaves the table; take one from Hops' side and you send him one of yours.",
+        "Touch the wrong card, or any card while a dead card is read, and it's a fault: Hops sends you one of his cards and you sit that poem out.",
+        "The first to clear their side wins.",
+      ],
+      tips: [
+        "Each poem becomes certain after its first few sounds, the deciding syllables (kimariji). Turn on Show deciding syllables to learn them.",
+        "Seven poems are decided by their very first sound: mu, su, me, fu, sa, ho, se. Learn those first.",
+        "On Easy, wait for the second half and scan for its opening words; on Hard, Hops grabs soon after the deciding syllables.",
+      ],
+      faq: [
+        ["What is the Hyakunin Isshu?", "A collection of 100 poems by 100 poets, chosen by Fujiwara no Teika in the 13th century. Its card game, karuta, is played across Japan, especially at New Year."],
+        ["Do I need to read Japanese?", "No. Turn on Romaji and both the reader and the cards show the poems in Latin letters."],
+        ["What are dead cards?", "Poems whose cards aren't on the table. They are read too: touch nothing until a poem you can see comes up."],
+        ["Is this competitive karuta?", "It follows the same idea (sides, sending a card, faults) in a shorter one-on-one game against Hops."],
+      ],
+    },
     daifugo: {
       intro:
         "Play President free online, the climbing card game known in Japan as Daifugō (大富豪). Get rid of all your cards before the others by beating each play with a stronger one, clear the table with an 8 and flip the whole order with a revolution. Play three opponents at Easy, Medium or Hard over 3 or 5 games.",

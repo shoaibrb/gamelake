@@ -1135,6 +1135,27 @@ const tr: GuideSet = {
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
+    karuta: {
+      intro:
+        "Hyakunin Isshu karutayı ücretsiz oyna: 100 klasik şiirden oluşan bir derlemeye dayanan Japon kart oyunu. Okuyucu bir şiir okur, sen de ikinci yarısını taşıyan karta Hops'tan önce dokunmaya çalışırsın. Romaji açıkken Japonca bilmesen de oynayabilirsin.",
+      howTo: [
+        "Her taraf kartlarını dizer (zorluğa göre 8, 12 ya da 15). Her kartta şiirin yalnızca ikinci yarısı kana ile yazılıdır.",
+        "Okuyucu şiiri önce ilk, sonra ikinci yarısıyla okur. Bazı şiirlerin kartı masada yoktur: bunlar ölü kartlardır.",
+        "Doğru karta Hops'tan önce dokun. Kart senin tarafındaysa masadan çıkar; Hops'un tarafından alırsan ona kendi kartlarından birini gönderirsin.",
+        "Yanlış karta ya da ölü kart okunurken herhangi bir karta dokunmak hatadır: Hops sana bir kart gönderir ve o şiiri artık alamazsın.",
+        "Kendi tarafını ilk boşaltan kazanır.",
+      ],
+      tips: [
+        "Her şiir ilk birkaç sesinden sonra belli olur: bunlar belirleyici hecelerdir (kimariji). Öğrenmek için seçeneği aç.",
+        "Yedi şiir daha ilk sesinde belli olur: mu, su, me, fu, sa, ho, se. Önce bunları öğren.",
+        "Kolay'da ikinci yarıyı bekleyebilirsin; Zor'da Hops belirleyici hecelerin hemen ardından dokunur.",
+      ],
+      faq: [
+        ["Hyakunin Isshu nedir?", "13. yüzyılda derlenen, 100 şairden birer şiir içeren bir derlemedir. Kart oyunu karuta, Japonya'da özellikle yılbaşında çok sevilir."],
+        ["Japonca bilmem gerekir mi?", "Hayır. Romaji'yi aç; okuyucu da kartlar da şiirleri Latin harfleriyle gösterir."],
+        ["Ölü kart nedir?", "Kartı masada olmayan şiirdir. Bunlar da okunur: görebildiğin bir şiir çıkana kadar hiçbir şeye dokunma."],
+      ],
+    },
     daifugo: {
       intro:
         "Japonya'da Daifugō (大富豪) diye bilinen kart oyunu Başkan'ı ücretsiz oyna. Her hamleyi daha güçlüsüyle geçerek kartlarını herkesten önce bitir, masayı 8 ile temizle ve devrimle sıralamayı tersine çevir. Üç rakibe karşı Kolay, Orta ya da Zor seviyede 3 veya 5 el oyna.",

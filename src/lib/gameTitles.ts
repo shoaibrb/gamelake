@@ -2611,6 +2611,13 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "브리스콜라를 무료로: 으뜸패로 트릭을 이기고 에이스와 3을 챙겨 61점에 도달하세요. 2인 또는 2대2 파트너, 쉬움부터 어려움까지, 온라인 테이블.",
     },
   },
+  karuta: {
+    // Ahrefs 21 Nov 2026: JP 百人一首 66K KD 14, 百人一首 ゲーム 1.5K KD 1, かるた 4.5K KD 14; outside Japan under 900
+    ja: {
+      title: "百人一首 かるたゲーム：無料で遊べるオンラインかるた",
+      description: "百人一首のかるたを無料で。読み上げられた上の句を聞いて、下の句の札をHopsより先に取ろう。決まり字の表示、お手つき・送り札あり。札は8枚・12枚・15枚の3段階。",
+    },
+  },
   daifugo: {
     // Ahrefs 21 Nov 2026: JP 大富豪 32K KD 8, 大富豪 オンライン 2.9K KD 8, 大富豪 無料 1.6K KD 2; US president card game 1.1K KD 4
     ja: {

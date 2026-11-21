@@ -406,7 +406,7 @@ export const GENRES: Genre[] = [
     name: { en: "Trick-taking games", es: "Juegos de bazas", pt: "Jogos de vazas", tr: "El almalı oyunlar", fr: "Jeux de levées", de: "Stichspiele", it: "Giochi a prese", pl: "Gry w lewy", nl: "Slagenspellen", sv: "Stickspel", ja: "トリックテイキングゲーム", ko: "트릭 테이킹 게임" } },
   { id: "rummy", category: "cards", games: ["burraco", "scala40", "machiavelli"],
     name: { en: "Rummy games", es: "Juegos de rummy", pt: "Jogos de rummy", tr: "Remi oyunları", fr: "Jeux de rami", de: "Rommé-Spiele", it: "Giochi di ramino", pl: "Gry w remika", nl: "Rummyspellen", sv: "Rummyspel", ja: "ラミーゲーム", ko: "러미 게임" } },
-  { id: "cardclassics", category: "cards", games: ["crazyeights", "cribbage", "truco", "scopa", "koikoi", "daifugo", "tressette"],
+  { id: "cardclassics", category: "cards", games: ["crazyeights", "cribbage", "truco", "scopa", "koikoi", "daifugo", "karuta", "tressette"],
     name: { en: "More card classics", es: "Más clásicos de cartas", pt: "Mais clássicos de cartas", tr: "Diğer klasik kart oyunları", fr: "Autres classiques de cartes", de: "Weitere Kartenklassiker", it: "Altri classici di carte", pl: "Więcej klasyków karcianych", nl: "Meer kaartklassiekers", sv: "Fler kortklassiker", ja: "そのほかの定番トランプ", ko: "그 밖의 카드 고전" } },
   { id: "together", category: "couples", games: ["thisorthat", ...coupleIds],
     name: { en: "Questions for two", es: "Preguntas para dos", pt: "Perguntas para dois", tr: "İki kişilik sorular", fr: "Questions à deux", de: "Fragen für zwei", it: "Domande per due", pl: "Pytania dla dwojga", nl: "Vragen voor twee", sv: "Frågor för två", ja: "ふたりの質問", ko: "둘을 위한 질문" } },

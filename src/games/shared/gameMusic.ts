@@ -80,6 +80,8 @@ const SPECS: Record<string, S> = {
   starbattle: s("dusk", 46, 66, "bell", "none", "none", { pad: true, minor: true }),
   tangram: s("folk", 51, 74, "box", "flute", "none", { pad: true }),
   fruitmerge: s("bright", 57, 108, "nylon", "whistle", "shaker"),
+  // Karuta: an airy harp and a slow flute over a held pad, a quiet tatami room between the poems
+  karuta: s("float", 53, 60, "harp", "flute", "none", { pad: true }),
   // Daifugō: a late-night izakaya groove, electric piano and bells over a shaker
   daifugo: s("drive", 49, 104, "ep", "bell", "shaker", { minor: true }),
   // Koi-Koi: a koto-like harp and a breathy flute over a held pad, in a minor pentatonic

@@ -1135,6 +1135,27 @@ const de: GuideSet = {
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
+    karuta: {
+      intro:
+        "Spiel Hyakunin-Isshu-Karuta kostenlos: das japanische Kartenspiel zu einer Sammlung von 100 klassischen Gedichten. Der Vorleser liest ein Gedicht, und du musst die Karte mit seiner zweiten Hälfte vor Hops antippen. Mit Rōmaji kannst du auch ohne Japanischkenntnisse spielen.",
+      howTo: [
+        "Jede Seite legt ihre Karten aus (8, 12 oder 15 je nach Stufe). Eine Karte zeigt nur die zweite Hälfte eines Gedichts, in Kana.",
+        "Der Vorleser liest ein Gedicht, erst die erste, dann die zweite Hälfte. Manche Gedichte gehören zu Karten, die nicht auf dem Tisch liegen: tote Karten.",
+        "Tippe die passende Karte vor Hops an. Liegt sie auf deiner Seite, verlässt sie den Tisch; nimmst du sie von Hops' Seite, schickst du ihm eine deiner Karten.",
+        "Eine falsche Karte anzutippen, oder irgendeine während einer toten Karte, ist ein Fehler: Hops schickt dir eine Karte, und dieses Gedicht kannst du nicht mehr nehmen.",
+        "Wer zuerst seine Seite leert, gewinnt.",
+      ],
+      tips: [
+        "Jedes Gedicht steht nach seinen ersten Lauten fest: den entscheidenden Silben (Kimariji). Schalte die Anzeige ein, um sie zu lernen.",
+        "Sieben Gedichte stehen schon nach dem ersten Laut fest: mu, su, me, fu, sa, ho, se. Lerne die zuerst.",
+        "Auf Leicht kannst du auf die zweite Hälfte warten; auf Schwer greift Hops kurz nach den entscheidenden Silben zu.",
+      ],
+      faq: [
+        ["Was ist das Hyakunin Isshu?", "Eine Sammlung von 100 Gedichten von 100 Dichtern aus dem 13. Jahrhundert. Das Kartenspiel dazu, Karuta, ist in Japan beliebt, besonders zu Neujahr."],
+        ["Muss ich Japanisch lesen können?", "Nein. Schalte Rōmaji ein, dann zeigen Vorleser und Karten die Gedichte in lateinischen Buchstaben."],
+        ["Was sind tote Karten?", "Gedichte, deren Karte nicht auf dem Tisch liegt. Sie werden auch gelesen: tippe nichts an, bis eines kommt, das du siehst."],
+      ],
+    },
     daifugo: {
       intro:
         "Spiel Präsident kostenlos, das Kartenspiel, das in Japan Daifugō (大富豪) heißt. Werde deine Karten vor den anderen los, indem du jeden Zug überbietest, räum den Tisch mit einer 8 ab und dreh die Reihenfolge mit einer Revolution um. Spiel gegen drei Gegner auf Leicht, Mittel oder Schwer über 3 oder 5 Runden.",

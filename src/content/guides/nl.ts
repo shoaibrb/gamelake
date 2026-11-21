@@ -1134,6 +1134,27 @@ const nl: GuideSet = {
         ["Heb ik een account nodig om online te spelen?", "Nee. Het is gratis en je hoeft je nergens voor aan te melden: GameLake geeft elke speler automatisch een gastnaam. Er is geen open chat, alleen een paar vriendelijke emoji-reacties. Later kun je een account maken om je voortgang op een ander apparaat te bewaren."],
       ],
     },
+    karuta: {
+      intro:
+        "Speel gratis Hyakunin Isshu-karuta: het Japanse kaartspel rond een verzameling van 100 klassieke gedichten. De voorlezer leest een gedicht en jij probeert vóór Hops de kaart met de tweede helft aan te tikken. Met romaji aan kun je spelen zonder Japans te lezen.",
+      howTo: [
+        "Elke kant legt zijn kaarten neer (8, 12 of 15, afhankelijk van het niveau). Een kaart toont alleen de tweede helft van een gedicht, in kana.",
+        "De voorlezer leest een gedicht: eerst de eerste, dan de tweede helft. Sommige gedichten horen bij kaarten die niet op tafel liggen: dode kaarten.",
+        "Tik de juiste kaart aan vóór Hops. Ligt hij aan jouw kant, dan gaat hij van tafel; pak je hem van de kant van Hops, dan stuur je hem een van de jouwe.",
+        "Een verkeerde kaart aantikken, of welke kaart dan ook bij een dode kaart, is een fout: Hops stuurt je een kaart en dat gedicht kun je niet meer pakken.",
+        "Wie als eerste zijn kant leeg heeft, wint.",
+      ],
+      tips: [
+        "Elk gedicht ligt vast na de eerste klanken, de beslissende lettergrepen (kimariji). Zet de optie aan om ze te leren.",
+        "Zeven gedichten liggen al vast na de eerste klank: mu, su, me, fu, sa, ho, se. Leer die eerst.",
+        "Op Makkelijk kun je op de tweede helft wachten; op Moeilijk pakt Hops vlak na de beslissende lettergrepen.",
+      ],
+      faq: [
+        ["Wat is de Hyakunin Isshu?", "Een verzameling van 100 gedichten van 100 dichters uit de 13e eeuw. Het kaartspel karuta is in Japan geliefd, vooral rond Nieuwjaar."],
+        ["Moet ik Japans kunnen lezen?", "Nee. Zet romaji aan en de voorlezer en de kaarten tonen de gedichten in Latijnse letters."],
+        ["Wat zijn dode kaarten?", "Gedichten waarvan de kaart niet op tafel ligt. Ze worden ook voorgelezen: raak niets aan tot er een komt die je ziet."],
+      ],
+    },
     daifugo: {
       intro:
         "Speel gratis Presidenten, het kaartspel dat in Japan Daifugō (大富豪) heet. Ben je kaarten eerder kwijt dan de anderen door elke zet te overtroeven, veeg de tafel schoon met een 8 en draai de volgorde om met een revolutie. Speel tegen drie tegenstanders op Makkelijk, Gemiddeld of Moeilijk, over 3 of 5 potjes.",

@@ -853,6 +853,17 @@ export const SCENES: Record<string, Scene> = {
       ["discs", 97, 96, 110, 180],
     ],
   },
+  // Karuta: woven tatami, faint plum rings in two corners
+  karuta: {
+    c: ["#d3c28d", "#c9b680", "#bda872"],
+    tex: "weave",
+    ink: "#3a2b52",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 10, 130, 0],
+      ["rings", 94, 92, 110, 0, 0.05],
+    ],
+  },
   // Daifugō: a dark izakaya over a wooden counter, faint pink rings
   daifugo: {
     c: ["#2a1433", "#170b14", "#1c0e07"],

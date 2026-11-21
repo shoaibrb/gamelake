@@ -2,6 +2,7 @@ import type { Locale } from "./i18n";
 import { coupleGames, coupleIds } from "./coupleGames";
 
 export type GameArt =
+  | "karuta"
   | "daifugo"
   | "koikoi"
   | "drift"
@@ -128,7 +129,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "yutnori", "janggi",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -2217,6 +2218,28 @@ export const games: Game[] = [
       sv: "Japans blomkortsspel: para ihop månader, samla kombinationer och stanna eller säg koi-koi mot Hops.",
       ja: "同じ月の札を合わせて役をそろえよう。Hopsと「こいこい」か「勝負」か。",
       ko: "같은 달의 꽃을 맞춰 족보를 모아요. Hops와 코이코이냐 멈추기냐.",
+    },
+  },
+  {
+    id: "karuta",
+    art: "karuta",
+    category: "cards",
+    // Ahrefs 17/21 Nov 2026: JP 百人一首 66K KD 14, かるた 4.5K KD 14 (other markets: see the project doc gamelake-ja-ko-game-demand)
+    name: { en: "Hyakunin Isshu Karuta", es: "Karuta Hyakunin Isshu", pt: "Karuta Hyakunin Isshu", tr: "Hyakunin Isshu Karuta", fr: "Karuta Hyakunin Isshu", de: "Hyakunin Isshu Karuta", it: "Karuta Hyakunin Isshu", pl: "Karuta Hyakunin Isshu", nl: "Hyakunin Isshu Karuta", sv: "Hyakunin Isshu Karuta", ja: "百人一首", ko: "백인일수 카루타" },
+    slug: { en: "hyakunin-isshu", es: "hyakunin-isshu", pt: "hyakunin-isshu", tr: "hyakunin-isshu", fr: "hyakunin-isshu", de: "hyakunin-isshu", it: "hyakunin-isshu", pl: "hyakunin-isshu", nl: "hyakunin-isshu", sv: "hyakunin-isshu", ja: "hyakunin-isshu", ko: "hyakunin-isshu" },
+    blurb: {
+      en: "The Japanese poem card game: hear the first lines, find the card with the ending and grab it before Hops.",
+      es: "El juego de cartas de poemas japonés: escucha los primeros versos, busca la carta con el final y tómala antes que Hops.",
+      pt: "O jogo de cartas de poemas japonês: ouça os primeiros versos, ache a carta com o final e pegue antes do Hops.",
+      tr: "Japon şiir kartı oyunu: ilk dizeleri dinle, sonunu taşıyan kartı bul ve Hops'tan önce kap.",
+      fr: "Le jeu de cartes de poèmes japonais : écoutez les premiers vers, trouvez la carte de la fin et attrapez-la avant Hops.",
+      de: "Das japanische Gedichtkartenspiel: Hör die ersten Zeilen, finde die Karte mit dem Ende und schnapp sie dir vor Hops.",
+      it: "Il gioco di carte di poesie giapponese: ascolta i primi versi, trova la carta con la fine e prendila prima di Hops.",
+      pl: "Japońska gra karciana z wierszami: posłuchaj pierwszych wersów, znajdź kartę z zakończeniem i złap ją przed Hopsem.",
+      nl: "Het Japanse gedichtenkaartspel: hoor de eerste regels, zoek de kaart met het einde en pak hem vóór Hops.",
+      sv: "Det japanska diktkortspelet: hör de första raderna, hitta kortet med slutet och ta det före Hops.",
+      ja: "上の句を聞いて下の句の札を取る、百人一首のかるた。Hopsと早取り勝負。",
+      ko: "앞 구절을 듣고 뒷구절 패를 집는 백인일수 카루타. Hops와 빠른 손 대결.",
     },
   },
   {

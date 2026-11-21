@@ -18,6 +18,9 @@ import t_hanafuda_yaku from "./hanafuda-yaku";
 import t_hanafuda_cards from "./hanafuda-cards";
 // 大富豪 ルール 6.0K KD 1 (+ルール 一覧 2.0K, ローカルルール 800)
 import t_daifugo_rules from "./president-card-game-rules";
+// 百人一首一覧 13K KD 8 (+一覧 5.7K), 百人一首 覚え方 6.9K KD 0 (+暗記 2.3K, 覚え方 1.8K)
+import t_hyakunin_list from "./hyakunin-isshu-list";
+import t_hyakunin_memorize from "./how-to-memorize-hyakunin-isshu";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_play_pool,
@@ -30,4 +33,6 @@ export const translations: TranslatedArticle[] = [
   t_hanafuda_yaku,
   t_hanafuda_cards,
   t_daifugo_rules,
+  t_hyakunin_list,
+  t_hyakunin_memorize,
 ];
