@@ -1767,6 +1767,17 @@ fetched before every build by `scripts/popular.mjs` into `src/data/popular.json`
 The badge above every category and hub title is counted, not written (`src/lib/countLine.ts`, Shoaib picked it 16 Nov): "18 GAMES · 14 ONLINE ·
 4 DAILY" (hubs leave out daily; the friends page says "60 GAMES · 2–8 PLAYERS"). No "No download" badges: games can be downloaded for offline play.
 
+## Share pictures (og:image, 21 Nov 2026)
+Shoaib: shared links showed old pictures and the same logo on many pages. Every page now has a 1200 × 630 JPEG card in
+`public/og/`, drawn by `python3 scripts/og/make.py` (Playwright + Pillow; lists from `scripts/og/sets.ts`): one per cover (game,
+variant and guide pages: the cover on its own blurred colours + the wordmark, no words, so one card serves all 12 languages) and one
+per many-games page (`ShareSet`: home, each category `cat-<id>`, daily, christmas, newyear, valentine, couples, friends, two, parkour:
+a fan of five covers). File names carry a hash of what they were drawn from, so a redrawn cover gets a NEW address (Facebook,
+WhatsApp, X and LinkedIn cache share pictures by address). `src/data/og.json` maps covers/sets to files; `src/lib/shareImage.ts` reads
+it and `sharePic` in seo.ts swaps any cover for its card (`share:` on pageMetadata/partialMetadata picks a set; anything else gets
+home). After changing or adding a cover, run make.py again: release-check WARNs when a cover's hash differs from og.json.
+The old `og-default.png` (teal logo) is gone.
+
 ## Look: navy (15 Nov 2026)
 Site surfaces are navy (`--surface #0d1420`, `--surface-raised #152031`; Shoaib picked it from the rewards mockup). Embeds keep the
 old teal tokens (`html[data-embed]` block in globals.css) until Shoaib says otherwise.

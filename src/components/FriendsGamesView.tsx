@@ -13,13 +13,12 @@ import g from "./guides.module.css";
 
 export function friendsMetadata(locale: Locale) {
   const w = friendsWords[locale];
-  const cv = coverUrl("hopsketch");
   return pageMetadata({
     locale,
     title: w.title,
     description: w.description,
     alternates: friendsAlternates,
-    image: cv ? { url: `${siteUrl}${cv}`, width: 720, height: 720, alt: coverAlt(locale, w.h1) } : undefined,
+    share: "friends",
   });
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { hreflang, locales, type Locale } from "./i18n";
+import { SHARE_H, SHARE_W, shareForCover, shareForSet, type ShareSet } from "./shareImage";
 
 export const siteUrl = "https://gamelake.com";
 
@@ -44,8 +45,22 @@ export function fitDescription(text: string): string {
   return cut >= 70 ? text.slice(0, cut + 1) : text;
 }
 
-/** The share picture for pages that have none of their own (home, category pages, hubs, About …). */
-const defaultImage = { url: `${siteUrl}/og-default.png`, width: 1200, height: 630, alt: "GameLake" };
+type Pic = { url: string; width: number; height: number; alt: string };
+
+/**
+ * The page's share picture: a game's cover becomes its 1200 x 630 share card (scripts/og/make.py), a page about
+ * many games gets its set's card, everything else the home card. The cover itself is only the fallback (a cover
+ * drawn after the cards were last made).
+ */
+function sharePic(image: { url: string; alt: string; width?: number; height?: number } | undefined, share: ShareSet | undefined, alt: string): Pic {
+  const card = image ? shareForCover(image.url) : null;
+  if (card) return { url: `${siteUrl}${card}`, width: SHARE_W, height: SHARE_H, alt: image!.alt };
+  if (image && !share) {
+    const url = image.url.startsWith("http") ? image.url : `${siteUrl}${image.url}`;
+    return { url, width: image.width ?? 720, height: image.height ?? 720, alt: image.alt };
+  }
+  return { url: `${siteUrl}${shareForSet(share ?? "home")}`, width: SHARE_W, height: SHARE_H, alt };
+}
 
 /**
  * Metadata for a page that exists in only some languages (the guides):
@@ -59,6 +74,8 @@ export function partialMetadata(opts: {
   /** Paths of the language versions that exist; must include `locale`. */
   alternates: Partial<Record<Locale, string>>;
   article?: { published: string; updated: string; image?: string };
+  /** Pages about many games: which share card (home if none). */
+  share?: ShareSet;
 }): Metadata {
   const path = opts.alternates[opts.locale];
   if (!path) throw new Error(`partialMetadata: no ${opts.locale} path`);
@@ -77,6 +94,7 @@ export function partialMetadata(opts: {
       : undefined;
   const title = fitTitle(opts.title);
   const description = fitDescription(opts.description);
+  const pic = sharePic(opts.article?.image ? { url: opts.article.image, alt: title } : undefined, opts.share, title);
   return {
     metadataBase: new URL(siteUrl),
     title: title,
@@ -94,15 +112,11 @@ export function partialMetadata(opts: {
             publishedTime: opts.article.published,
             modifiedTime: opts.article.updated,
             authors: ["GameLake"],
-            ...(opts.article.image
-              ? { images: [{ url: opts.article.image }] }
-              : {}),
           }
-        : { type: "website", images: [defaultImage] }),
+        : { type: "website" }),
+      images: [pic],
     },
-    ...(opts.article
-      ? {}
-      : { twitter: { card: "summary_large_image" as const, title: title, description: description, images: [defaultImage] } }),
+    twitter: { card: "summary_large_image" as const, title: title, description: description, images: [pic] },
     icons: {
       icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
       apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
@@ -122,6 +136,7 @@ export function englishMetadata(opts: {
   description: string;
   path: string;
   article?: { published: string; updated: string; image?: string };
+  share?: ShareSet;
 }): Metadata {
   return partialMetadata({
     locale: "en",
@@ -129,6 +144,7 @@ export function englishMetadata(opts: {
     description: opts.description,
     alternates: { en: opts.path },
     article: opts.article,
+    share: opts.share,
   });
 }
 
@@ -140,8 +156,10 @@ export function pageMetadata(opts: {
   alternates: Record<Locale, string>;
   /** The page's own picture (game cover): what search engines and link previews should show. */
   image?: { url: string; width: number; height: number; alt: string };
+  /** Pages about many games: which share card (home if none). */
+  share?: ShareSet;
 }): Metadata {
-  const images = opts.image ? [{ url: opts.image.url, width: opts.image.width, height: opts.image.height, alt: opts.image.alt }] : [defaultImage];
+  const images = [sharePic(opts.image, opts.share, fitTitle(opts.title))];
   const languages = Object.fromEntries(
     locales.map((l) => [hreflang[l], `${siteUrl}${opts.alternates[l]}`]),
   );
@@ -165,11 +183,9 @@ export function pageMetadata(opts: {
       siteName: "GameLake",
       locale: hreflang[opts.locale].replace("-", "_"),
       type: "website",
-      ...(images ? { images } : {}),
+      images,
     },
-    ...(images
-      ? { twitter: { card: "summary_large_image", title: title, description: description, images } }
-      : {}),
+    twitter: { card: "summary_large_image", title: title, description: description, images },
     icons: {
       icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
       apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],

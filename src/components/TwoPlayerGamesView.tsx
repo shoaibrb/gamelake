@@ -12,7 +12,7 @@ import g from "./guides.module.css";
 
 export function twoMetadata(locale: Locale) {
   const w = twoWords[locale]!;
-  return partialMetadata({ locale, title: w.title, description: w.description, alternates: twoAlternates });
+  return partialMetadata({ locale, title: w.title, description: w.description, alternates: twoAlternates, share: "two" });
 }
 
 /** Dusk sky with two sparks (ember and tide) circling each other over two pads. */

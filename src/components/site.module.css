@@ -834,8 +834,7 @@ span.navIcon {
     calc(var(--space-3) + env(safe-area-inset-bottom)) max(var(--space-3), env(safe-area-inset-left));
   background: var(--surface);
 }
-:global(html.gl-tall) .playerFull,
-.playerFull:has([data-gl-frame]) {
+:global(html.gl-tall) .playerFull {
   overflow-y: auto;
 }
 .fullBtnOn {

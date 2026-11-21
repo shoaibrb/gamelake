@@ -18,7 +18,7 @@ import { BundleBrand } from "@/games/shared/SponsorMark";
 
 export function newYearMetadata(locale: Locale) {
   const w = newYearWords[locale];
-  return pageMetadata({ locale, title: w.title, description: w.description, alternates: newYearAlternates });
+  return pageMetadata({ locale, title: w.title, description: w.description, alternates: newYearAlternates, share: "newyear" });
 }
 
 /** The night skyline at the foot of the hero (stretches to any width). */

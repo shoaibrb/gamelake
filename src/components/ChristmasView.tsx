@@ -161,7 +161,7 @@ const XMAS_GUIDES = ["christmas-word-scramble", "christmas-trivia-questions", "c
 
 export function christmasMetadata(locale: Locale) {
   const w = christmasWords[locale];
-  return pageMetadata({ locale, title: w.title, description: w.description, alternates: christmasAlternates });
+  return pageMetadata({ locale, title: w.title, description: w.description, alternates: christmasAlternates, share: "christmas" });
 }
 
 function Rich({ text }: { text: string }) {

@@ -11,7 +11,7 @@ export const dailyAlternates = Object.fromEntries(locales.map((l) => [l, dailyHu
 
 export function dailyMetadata(locale: Locale) {
   const t = retentionStrings[locale].hub;
-  return pageMetadata({ locale, title: t.metaTitle, description: t.metaDescription, alternates: dailyAlternates });
+  return pageMetadata({ locale, title: t.metaTitle, description: t.metaDescription, alternates: dailyAlternates, share: "daily" });
 }
 
 export function DailyHubView({ locale }: { locale: Locale }) {

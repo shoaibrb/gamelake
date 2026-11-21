@@ -12,7 +12,8 @@
  * are still done by hand with Playwright: this script can't play the games.
  */
 import { execSync, spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const quick = process.argv.includes("--quick");
 const results = [];
@@ -161,6 +162,19 @@ add("INFO", "Changes", `${files.length} files since ${base.slice(0, 7)}`);
   const legal = files.some((f) => f.startsWith("src/content/legal/"));
   if ((tracking.length || storage.length) && !legal)
     add("WARN", "Tracking/storage changed but the privacy page (src/content/legal, 10 languages) didn't", [...tracking, ...storage.slice(0, 4)].join("\n"));
+  // share pictures (scripts/og/make.py) are drawn from the covers: a changed or new cover needs them drawn again
+  try {
+    const og = JSON.parse(readFileSync("src/data/og.json", "utf8"));
+    const stale = readdirSync("public/covers")
+      .filter((f) => f.endsWith(".webp"))
+      .filter((f) => {
+        const h = createHash("sha256").update(readFileSync(`public/covers/${f}`)).digest("hex").slice(0, 10);
+        return og.src[`/covers/${f}`] !== h;
+      });
+    if (stale.length) add("WARN", "Covers changed since the share pictures were drawn: run python3 scripts/og/make.py", stale.slice(0, 8).join("\n"));
+  } catch {
+    add("WARN", "Share pictures: src/data/og.json missing; run python3 scripts/og/make.py", "");
+  }
   const strings = files.filter((f) => f.startsWith("src/") && /Strings?\.ts$/.test(f));
   if (strings.length) add("INFO", "Strings changed", "every new string needs all 12 locales (the build checks most of them)");
 }

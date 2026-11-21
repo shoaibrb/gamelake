@@ -30,6 +30,7 @@ export function categoryMetadata(locale: Locale, cat: Category) {
     title: c.title,
     description: c.description,
     alternates: categoryAlternates(cat),
+    share: `cat-${cat}`,
   });
 }
 
