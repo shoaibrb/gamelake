@@ -107,6 +107,8 @@ const SPECS: Record<string, S> = {
   shutthebox: s("folk", 50, 96, "nylon", "whistle", "rim"),
   battleship: s("drive", 43, 86, "ep", "none", "rim", { pad: true, minor: true }),
   ludo: s("bright", 55, 104, "piano", "flute", "shaker"),
+  // Yut Nori: a light 풍물 groove under a bamboo flute (the mockup's note)
+  yutnori: s("folk", 48, 100, "harp", "flute", "rim"),
   chinesecheckers: s("float", 52, 76, "harp", "flute", "none"),
   connect4: s("drive", 50, 100, "ep", "bell", "rim"),
   reversi: s("jazz", 47, 78, "piano", "sax", "brush", { upright: true }),

@@ -992,6 +992,17 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // Yut Nori: the straw mat, faint rings at two corners
+  yutnori: {
+    c: ["#d4b06a", "#c49e57", "#b08a46"],
+    tex: "weave",
+    ink: "#b3261e",
+    a: 0.07,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
   // Maze: a night garden, faint rings of lantern light at two corners
   maze: {
     c: ["#14281e", "#0f1f17", "#0a1611"],

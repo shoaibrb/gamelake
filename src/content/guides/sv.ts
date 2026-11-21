@@ -134,6 +134,28 @@ const sv: GuideSet = {
         ["Finns det en daglig utmaning?", "Ja. Varje dag får alla samma startord och du kedjar ensam i 60 sekunder. Dina poäng hamnar på dagens topplista."],
       ],
     },
+    yutnori: {
+      intro:
+        "Spela Yut Nori gratis online, det koreanska brädspelet som alla spelar på månnyåret (Seollal). Kasta fyra träpinnar, flytta dina fyra pjäser runt brädet med 29 punkter och få hem alla före de andra. Spela mot Hops på Lätt, Normal eller Svår, turas om 2–4 spelare på en enhet eller spela med vänner online.",
+      howTo: [
+        "Tryck på Kasta pinnarna. De platta sidorna som hamnar uppåt ger draget: Do 1, Gae 2, Geol 3, Yut 4 (alla fyra) och Mo 5 (ingen). Ligger bara den märkta pinnen platt upp är det Back-do: ett steg bakåt.",
+        "Yut och Mo kastar igen, så en tur kan spara flera kast. Använd dem i vilken ordning du vill: välj kast och tryck på pjäsen. På mobilen visar första trycket var den landar och det andra flyttar.",
+        "Landa på en motståndares pjäs för att skicka den till start och kasta igen. Landa på din egen för att stapla dem: sedan går de tillsammans.",
+        "Stanna precis på ett hörn så tar den pjäsen genvägen genom mitten nästa gång. Passera starthörnet så är pjäsen hemma. Först med alla fyra pjäserna hemma vinner.",
+      ],
+      tips: [
+        "Att stanna på första hörnet (5 punkter) är spelets bästa kast: diagonalen genom mitten kortar vägen från 20 punkter till 11.",
+        "Staplar går fort men är riskabla: blir de utslagna åker alla pjäser i stapeln tillbaka.",
+        "Spara Back-do till en pjäs strax efter start: ett steg bakåt ställer den på starthörnet, ett steg från hemma.",
+        "Med flera sparade kast tar du det stora för att nå ett hörn och de små för att slå ut.",
+      ],
+      faq: [
+        ["Hur många pjäser har varje spelare?", "Fyra. De väntar bredvid brädet tills ett kast tar in dem."],
+        ["Vad är Back-do?", "När bara den märkta pinnen ligger platt upp: en pjäs går ett steg bakåt. Utan pjäs på brädet händer ingenting."],
+        ["Kan jag spela med vänner?", "Ja. Upp till fyra spelare turas om på en enhet, eller online: bjud in vänner eller kör snabbmatch, så fyller Hops tomma platser."],
+        ["Är det rättvist?", "Varje kast är slumpmässigt. Online kastar bordet pinnarna, så ingen kan välja sitt kast."],
+      ],
+    },
     maze: {
       intro:
         "Spela labyrint gratis online: bär lyktan genom en häcklabyrint i natten, från stenlyktan i ena hörnet till den lysande måneporten i det andra. Varje labyrint har exakt en väg ut. Välj Lätt, Normal eller Svår (en mörk natt där bara din lykta lyser), testa dagens labyrint eller tävla mot en vän i samma labyrint.",

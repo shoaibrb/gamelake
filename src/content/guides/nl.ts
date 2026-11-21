@@ -134,6 +134,28 @@ const nl: GuideSet = {
         ["Is er een dagopdracht?", "Ja. Elke dag krijgt iedereen hetzelfde startwoord en maak je 60 seconden lang alleen een ketting. Je punten gaan naar de dagranglijst."],
       ],
     },
+    yutnori: {
+      intro:
+        "Speel Yut Nori gratis online, het Koreaanse bordspel van het maannieuwjaar (Seollal). Gooi vier houten stokjes, zet je vier pionnen over het bord met 29 plekken en breng ze allemaal eerder thuis dan de rest. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, om de beurt met 2 tot 4 spelers op één apparaat of online met vrienden.",
+      howTo: [
+        "Druk op Gooi de stokjes. De platte kanten die boven liggen bepalen de zet: Do 1, Gae 2, Geol 3, Yut 4 (alle vier) en Mo 5 (geen). Ligt alleen het gemerkte stokje plat boven, dan is het Back-do: één vak terug.",
+        "Yut en Mo gooien nog een keer, dus een beurt kan meerdere worpen sparen. Gebruik ze in elke volgorde: kies een worp en tik de pion aan. Op een telefoon toont de eerste tik waar hij landt, de tweede zet hem.",
+        "Land op een pion van een ander om hem terug naar de start te sturen en gooi opnieuw. Land op je eigen pion om ze te stapelen: daarna lopen ze samen.",
+        "Stop precies op een hoek en die pion neemt de volgende keer de kortere weg door het midden. Ga voorbij de starthoek en de pion is thuis. Wie eerst alle vier pionnen thuis heeft, wint.",
+      ],
+      tips: [
+        "Stoppen op de eerste hoek (5 plekken) is de beste worp: de diagonaal door het midden maakt de reis 11 plekken in plaats van 20.",
+        "Stapels zijn snel maar riskant: één keer geslagen en alle pionnen van de stapel moeten terug.",
+        "Bewaar Back-do voor een pion net voorbij de start: één vak terug zet hem op de starthoek, één stap van thuis.",
+        "Met meerdere worpen gespaard: gebruik de grote om een hoek te halen en de kleine om te slaan.",
+      ],
+      faq: [
+        ["Hoeveel pionnen heeft elke speler?", "Vier. Ze wachten naast het bord tot een worp ze binnenhaalt."],
+        ["Wat is Back-do?", "Als alleen het gemerkte stokje plat boven ligt: één pion gaat één vak terug. Zonder pion op het bord gebeurt er niets."],
+        ["Kan ik met vrienden spelen?", "Ja. Tot vier spelers om de beurt op één apparaat, of online: nodig vrienden uit of gebruik snel spel, Hops vult lege plekken."],
+        ["Is het eerlijk?", "Elke worp is toeval. Online gooit de tafel de stokjes, dus niemand kan een worp kiezen."],
+      ],
+    },
     maze: {
       intro:
         "Speel gratis een doolhof online: breng de lantaarn 's nachts door een heggendoolhof, van de stenen lantaarn in de ene hoek naar de lichtende maanpoort in de andere. Elk doolhof heeft precies één weg naar buiten. Kies Makkelijk, Normaal of Moeilijk (een donkere nacht waarin alleen je lantaarn licht geeft), probeer het doolhof van de dag of speel tegen een vriend in hetzelfde doolhof.",

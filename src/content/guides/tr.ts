@@ -135,6 +135,28 @@ const tr: GuideSet = {
         ["Günlük bir meydan okuma var mı?", "Evet. Her gün herkes aynı başlangıç kelimesini alır ve 60 saniye boyunca tek başına zincir kurarsın. Puanların günlük sıralamaya girer."],
       ],
     },
+    yutnori: {
+      intro:
+        "Kore'nin Ay Yılı (Seollal) tahta oyunu Yut Nori'yi ücretsiz online oyna. Dört tahta çubuğu at, dört taşını 29 noktalı tahtada dolaştır ve hepsini diğerlerinden önce eve götür. Hops'a karşı Kolay, Normal ya da Zor oyna, aynı cihazda 2–4 kişi sırayla oyna ya da arkadaşlarınla online oyna.",
+      howTo: [
+        "Çubukları at'a bas. Yukarı bakan düz yüzler hamleyi verir: Do 1, Gae 2, Geol 3, Yut 4 (dördü de) ve Mo 5 (hiçbiri). Sadece işaretli çubuk düz düşerse Back-do: bir adım geri.",
+        "Yut ve Mo yeniden attırır, yani bir turda birkaç atış birikebilir. İstediğin sırayla kullan: atışı seç, sonra taşa dokun. Telefonda ilk dokunuş nereye gideceğini gösterir, ikincisi oynatır.",
+        "Rakip taşın üstüne gel ve onu başa gönder, sonra yeniden at. Kendi taşının üstüne gelirsen üst üste binerler: artık birlikte giderler.",
+        "Tam bir köşede durursan o taş bir dahaki sefere ortadan kısa yoldan gider. Başlangıç köşesini geçen taş evdedir. Dört taşını ilk eve götüren kazanır.",
+      ],
+      tips: [
+        "İlk köşede (5 nokta) durmak oyunun en iyi atışıdır: ortadan geçen çapraz yolu 20 noktadan 11'e indirir.",
+        "Yığınlar hızlıdır ama risklidir: tek bir yakalanma yığındaki tüm taşları başa gönderir.",
+        "Back-do'yu başlangıcı yeni geçmiş bir taşa sakla: bir adım geri onu başlangıç köşesine, evden bir adım uzağa koyar.",
+        "Birkaç atış biriktiğinde büyüğünü köşeye ulaşan taşla, küçükleri yakalamak için kullan.",
+      ],
+      faq: [
+        ["Her oyuncunun kaç taşı var?", "Dört. Bir atış onları sokana kadar tahtanın yanında beklerler."],
+        ["Back-do nedir?", "Sadece işaretli çubuk düz yüzü üste düşerse: bir taşı bir adım geri götür. Tahtada taşın yoksa hiçbir şey olmaz."],
+        ["Arkadaşlarla oynayabilir miyim?", "Evet. Bir cihazda dört kişiye kadar sırayla ya da online: arkadaşlarını davet et veya hızlı eşleşme kullan, boş yerlere Hops oturur."],
+        ["Adil mi?", "Her atış rastgeledir. Online çubukları masa atar, yani kimse atışını seçemez."],
+      ],
+    },
     maze: {
       intro:
         "Ücretsiz online labirent oyna: feneri gece çit labirentinde, bir köşedeki taş fenerden diğer köşedeki parlayan ay kapısına götür. Her labirentin tek bir çıkış yolu vardır. Kolay, Normal ya da Zor seç (sadece fenerinin aydınlattığı karanlık bir gece), günün labirentini dene ya da aynı labirentte bir arkadaşınla yarış.",

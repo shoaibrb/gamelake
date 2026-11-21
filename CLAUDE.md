@@ -152,6 +152,23 @@ trails longer than 4 + 24 steps a second, done at the gate. Music: gameMusic `ma
 Tests: `/home/claude/tools/maze/plugsim.ts` (plugin + 300 seeds a size), `/home/claude/tests/maze/play.py` (phone drags / desktop keys
 today's Daily to the end card; `daily.ts` prints the maze), `hard.py` (dark night, phone full screen).
 
+## Yut Nori (윷놀이, 21 Nov 2026)
+`src/games/yutnori/` (id `yutnori`, /games/yut-nori/ in every language; ja ユンノリ, ko 윷놀이; Ahrefs KR 윷놀이 3.9K KD 13; "Seollal Courtyard" look
+from the approved Korean set-2 mockup; own Cozy frame). `engine.ts` (shared with the table): 29 spots (0 = 출발 bottom-right, 0–19 the edge,
+20–28 the diagonals, `CENTRE` 22), `ROUTES` (edge, from corner 5, from corner 10, from the centre); a piece is `{at, r, step}` (−1 waiting,
+−2 home); stopping on a corner or the centre switches route (`settle`), stepping past 출발 is home, stopping on it is not; `throwSticks`
+(flat side up 0.6 each; stick 0 alone flat = 빽도 −1), `addThrow` (윷/모 owe one more throw), `movesFor` (stacks move as one), `play`
+(stacking, catching = one more throw), `turnDone`/`nextTurn`, `hopsMove` (Easy half random, Normal greedy, Hard also weighs the danger of
+the landing spot), `spotXY` for drawing. Turn flow: throw while throws are owed, then use the banked throws in any order (chips when there
+are several); a fine pointer moves on click, a finger taps once to show the landing ghost and again to move. Every change goes through
+`present` (sticks tumble, or the stack walks spot by spot), online events through a queue. Modes: vs Hops Easy/Normal/Hard (vs game,
+`finishVs`), Same device 2–4 (`2p`), Online 2–4: turn plugin `tables/src/plugins/yutnori.ts` (the table throws; `{throw}` / `{piece, roll}`,
+Hops = Normal for empty seats and timeouts, `turnS` 25). No Daily (the mockup has none). Music gameMusic `yutnori` (harp, flute, rim).
+Cover `yutnoriMat`. Tests: `/home/claude/tools/yut/sim.ts` (plugin bot games for 2–4 seats; Normal beats Easy ~70%, Hard beats Normal ~59%),
+`/home/claude/tests/yut/play.py` (desktop vs Hops and Korean phone 2 players to the end card), `net.py` (two browsers quick-match on
+wrangler dev + pages dev, played to the end). Content: `/home/claude/tools/yut/content.py`. Not built from the mockup: teams and the
+rules sheet (빽도 off, 2-piece game).
+
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays
 standard, the stage, board, keys and cover take the game's own look. Fonts load with `addFontCss` (`src/games/shared/fontLink.ts`).

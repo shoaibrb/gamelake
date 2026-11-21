@@ -392,7 +392,7 @@ export type Genre = { id: string; category: Category; name: L; games: string[] }
 export const GENRES: Genre[] = [
   { id: "strategy", category: "board", games: ["chess", "checkers", "reversi", "morris", "connect4", "gomoku", "tictactoe", "dotsandboxes", "battleship", "mancala"],
     name: { en: "Strategy classics", es: "Clásicos de estrategia", pt: "Clássicos de estratégia", tr: "Klasik strateji oyunları", fr: "Classiques de stratégie", de: "Strategie-Klassiker", it: "Classici di strategia", pl: "Klasyki strategiczne", nl: "Strategieklassiekers", sv: "Strategiklassiker", ja: "定番の戦略ゲーム", ko: "전략 고전 게임" } },
-  { id: "race", category: "board", games: ["ludo", "backgammon", "chinesecheckers"],
+  { id: "race", category: "board", games: ["ludo", "yutnori", "backgammon", "chinesecheckers"],
     name: { en: "Race games", es: "Juegos de recorrido", pt: "Jogos de percurso", tr: "Yarış oyunları", fr: "Jeux de parcours", de: "Laufspiele", it: "Giochi di corsa", pl: "Gry wyścigowe", nl: "Renspellen", sv: "Kapplöpningsspel", ja: "すごろく系ゲーム", ko: "레이스 게임" } },
   { id: "dice", category: "board", games: ["shutthebox", "farkle", "yatzy"],
     name: { en: "Dice games", es: "Juegos de dados", pt: "Jogos de dados", tr: "Zar oyunları", fr: "Jeux de dés", de: "Würfelspiele", it: "Giochi di dadi", pl: "Gry w kości", nl: "Dobbelspellen", sv: "Tärningsspel", ja: "サイコロゲーム", ko: "주사위 게임" } },

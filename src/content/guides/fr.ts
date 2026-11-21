@@ -135,6 +135,28 @@ const fr: GuideSet = {
         ["Y a-t-il un défi du jour ?", "Oui. Chaque jour, tout le monde a le même mot de départ et tu enchaînes seul pendant 60 secondes. Tes points vont au classement du jour."],
       ],
     },
+    yutnori: {
+      intro:
+        "Joue gratuitement au Yut Nori en ligne, le jeu de plateau coréen du Nouvel An lunaire (Seollal). Lance quatre bâtons de bois, fais avancer tes quatre pions sur le plateau de 29 cases et ramène-les tous avant les autres. Affronte Hops en Facile, Normal ou Difficile, joue à 2 à 4 sur un même appareil ou avec des amis en ligne.",
+      howTo: [
+        "Appuie sur Lancer les bâtons. Les faces plates tournées vers le haut donnent le coup : Do 1, Gae 2, Geol 3, Yut 4 (les quatre) et Mo 5 (aucune). Si seul le bâton marqué tombe à plat, c'est Back-do : une case en arrière.",
+        "Yut et Mo font rejouer, un tour peut donc garder plusieurs lancers. Utilise-les dans l'ordre que tu veux : choisis un lancer, puis touche le pion. Sur téléphone, le premier toucher montre où il arrive, le second le déplace.",
+        "Arrive sur un pion adverse pour le renvoyer au départ et rejoue. Arrive sur un de tes pions pour les empiler : ils avancent ensemble ensuite.",
+        "Arrête-toi pile sur un coin et ce pion prendra le raccourci par le centre. Dépasse le coin de départ et le pion est rentré. Le premier à rentrer ses quatre pions gagne.",
+      ],
+      tips: [
+        "S'arrêter sur le premier coin (5 cases) est le meilleur coup : la diagonale par le centre raccourcit le tour de 20 cases à 11.",
+        "Les piles vont vite mais sont risquées : une capture renvoie tous leurs pions au départ.",
+        "Garde Back-do pour un pion juste après le départ : une case en arrière le place sur le coin de départ, à un pas de la maison.",
+        "Avec plusieurs lancers en réserve, utilise le grand pour atteindre un coin et garde les petits pour capturer.",
+      ],
+      faq: [
+        ["Combien de pions a chaque joueur ?", "Quatre. Ils attendent à côté du plateau jusqu'à ce qu'un lancer les fasse entrer."],
+        ["Qu'est-ce que Back-do ?", "Quand seul le bâton marqué tombe face plate en haut : un pion recule d'une case. Sans pion sur le plateau, rien ne se passe."],
+        ["Puis-je jouer avec des amis ?", "Oui. Jusqu'à quatre joueurs à tour de rôle sur un appareil, ou en ligne : invite des amis ou lance une partie rapide, Hops prend les places libres."],
+        ["Est-ce équitable ?", "Chaque lancer est aléatoire. En ligne, c'est la table qui lance les bâtons, donc personne ne choisit son lancer."],
+      ],
+    },
     maze: {
       intro:
         "Joue gratuitement à un labyrinthe en ligne : mène la lanterne à travers un labyrinthe de haies la nuit, de la lanterne de pierre d'un coin jusqu'à la porte de lune de l'autre. Chaque labyrinthe a une seule sortie. Choisis Facile, Normal ou Difficile (une nuit noire où seule ta lanterne éclaire), essaie le labyrinthe du jour ou affronte un ami dans le même labyrinthe.",

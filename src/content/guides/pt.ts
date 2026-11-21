@@ -135,6 +135,28 @@ const pt: GuideSet = {
         ["Tem desafio diário?", "Sim. Todo dia todos recebem a mesma palavra inicial e você encadeia sozinho por 60 segundos. Seus pontos vão para o ranking diário."],
       ],
     },
+    yutnori: {
+      intro:
+        "Jogue Yut Nori grátis online, o jogo de tabuleiro coreano do Ano-Novo Lunar (Seollal). Jogue quatro pauzinhos de madeira, mova suas quatro peças pelo tabuleiro de 29 casas e leve todas para casa antes dos outros. Jogue contra o Hops no Fácil, Normal ou Difícil, revezando com 2 a 4 jogadores num aparelho ou com amigos online.",
+      howTo: [
+        "Toque em Jogar os pauzinhos. Os lados chatos para cima dão o movimento: Do 1, Gae 2, Geol 3, Yut 4 (os quatro) e Mo 5 (nenhum). Só o pauzinho marcado de lado chato é Back-do: uma casa para trás.",
+        "Yut e Mo jogam de novo, então uma vez pode guardar várias jogadas. Use na ordem que quiser: escolha a jogada e toque na peça. No celular o primeiro toque mostra onde ela cai e o segundo move.",
+        "Caia numa peça rival para mandá-la ao início e jogue de novo. Caia numa peça sua para empilhar: daí em diante andam juntas.",
+        "Pare exatamente num canto e essa peça pega o atalho pelo meio na próxima vez. Passe o canto de saída e a peça chegou em casa. Vence quem levar as quatro peças primeiro.",
+      ],
+      tips: [
+        "Parar no primeiro canto (5 casas) é a melhor jogada: a diagonal pelo meio encurta a volta de 20 casas para 11.",
+        "Pilhas são rápidas mas arriscadas: uma captura manda todas as peças da pilha de volta.",
+        "Guarde o Back-do para uma peça logo depois da saída: uma casa para trás a deixa no canto de saída, a um passo de casa.",
+        "Com várias jogadas guardadas, use a grande numa peça que chegue a um canto e as pequenas para capturar.",
+      ],
+      faq: [
+        ["Quantas peças cada jogador tem?", "Quatro. Elas esperam ao lado do tabuleiro até uma jogada colocá-las em jogo."],
+        ["O que é Back-do?", "Quando só o pauzinho marcado cai de lado chato: mova uma peça uma casa para trás. Sem peças no tabuleiro, nada acontece."],
+        ["Posso jogar com amigos?", "Sim. Até quatro jogadores revezando num aparelho, ou online: convide amigos ou use a partida rápida, e o Hops ocupa os lugares vazios."],
+        ["É justo?", "Toda jogada é aleatória. Online quem joga os pauzinhos é a mesa, então ninguém escolhe a jogada."],
+      ],
+    },
     maze: {
       intro:
         "Jogue labirinto grátis online: leve a lanterna por um labirinto de sebes à noite, da lanterna de pedra de um canto até o portão da lua do outro. Todo labirinto tem uma única saída. Escolha Fácil, Normal ou Difícil (uma noite escura em que só a sua lanterna ilumina), tente o labirinto do dia ou dispute com um amigo no mesmo labirinto.",

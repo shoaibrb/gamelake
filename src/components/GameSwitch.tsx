@@ -14,7 +14,7 @@ const Upright = dynamic(() => import("@/games/shared/Upright").then((m) => m.Upr
 const UPRIGHT = new Set([
   "crossword", "2048", "blockpuzzle", "nonograms", "wordchain", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
   "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
-  "chinesecheckers", "connect4", "reversi", "brickbreaker", "pinball", "whackamole", "yatzy", "morris", "dotsandboxes",
+  "chinesecheckers", "yutnori", "connect4", "reversi", "brickbreaker", "pinball", "whackamole", "yatzy", "morris", "dotsandboxes",
 ]);
 
 /**
@@ -47,6 +47,7 @@ const Tangram = dynamic(() => import("@/games/tangram/Tangram").then((m) => m.Ta
 const Typing = dynamic(() => import("@/games/typing/Typing").then((m) => m.Typing));
 const WordChain = dynamic(() => import("@/games/wordchain/WordChain").then((m) => m.WordChain));
 const Maze = dynamic(() => import("@/games/maze/Maze").then((m) => m.Maze));
+const YutNori = dynamic(() => import("@/games/yutnori/YutNori").then((m) => m.YutNori));
 const Reaction = dynamic(() => import("@/games/reaction/Reaction").then((m) => m.Reaction));
 const AppleGame = dynamic(() => import("@/games/applegame/AppleGame").then((m) => m.AppleGame));
 const FruitMerge = dynamic(() => import("@/games/fruitmerge/FruitMerge").then((m) => m.FruitMerge));
@@ -191,6 +192,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <WordChain locale={locale} />
       ) : id === "maze" ? (
         <Maze locale={locale} />
+      ) : id === "yutnori" ? (
+        <YutNori locale={locale} />
       ) : id === "battleship" ? (
         <Battleship locale={locale} />
       ) : id === "ludo" ? (

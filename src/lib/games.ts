@@ -15,6 +15,7 @@ export type GameArt =
   | "typing"
   | "maze"
   | "wordchain"
+  | "yutnori"
   | "crossword"
   | "sudoku"
   | "minesweeper"
@@ -124,7 +125,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "yutnori",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -1236,6 +1237,28 @@ export const games: Game[] = [
       sv: "Göm dina båtar och sänk sedan Hops flotta först.",
       ja: "船をかくして、Hopsの艦隊を先に沈めよう。",
       ko: "배를 숨기고 홉스의 함대를 먼저 가라앉혀요.",
+    },
+  },
+  {
+    id: "yutnori",
+    art: "yutnori",
+    category: "board",
+    // Ahrefs 21 Nov 2026: KR 윷놀이 3.9K KD 13 (US yut nori 700: the Korean market carries the page)
+    name: { en: "Yut Nori", es: "Yut Nori", pt: "Yut Nori", tr: "Yut Nori", fr: "Yut Nori", de: "Yut Nori", it: "Yut Nori", pl: "Yut Nori", nl: "Yut Nori", sv: "Yut Nori", ja: "ユンノリ", ko: "윷놀이" },
+    slug: { en: "yut-nori", es: "yut-nori", pt: "yut-nori", tr: "yut-nori", fr: "yut-nori", de: "yut-nori", it: "yut-nori", pl: "yut-nori", nl: "yut-nori", sv: "yut-nori", ja: "yut-nori", ko: "yut-nori" },
+    blurb: {
+      en: "Korea's New Year board game: throw the four sticks and race your pieces home. Catch, stack and take the shortcut.",
+      es: "El juego de Año Nuevo de Corea: lanza los cuatro palos y lleva tus fichas a casa. Captura, apila y toma el atajo.",
+      pt: "O jogo de Ano-Novo da Coreia: jogue os quatro pauzinhos e leve suas peças para casa. Capture, empilhe e pegue o atalho.",
+      tr: "Kore'nin yeni yıl oyunu: dört çubuğu at, taşlarını eve götür. Yakala, üst üste koy, kısa yoldan git.",
+      fr: "Le jeu du Nouvel An coréen : lance les quatre bâtons et ramène tes pions. Capture, empile et prends le raccourci.",
+      de: "Koreas Neujahrsspiel: Wirf die vier Stäbe und bring deine Figuren heim. Schlagen, stapeln, abkürzen.",
+      it: "Il gioco del Capodanno coreano: lancia i quattro bastoncini e porta a casa le pedine. Cattura, impila e prendi la scorciatoia.",
+      pl: "Koreańska gra noworoczna: rzuć czterema patyczkami i doprowadź pionki do domu. Zbijaj, stawiaj na sobie, idź skrótem.",
+      nl: "Het Koreaanse nieuwjaarsspel: gooi de vier stokjes en breng je pionnen thuis. Slaan, stapelen en afsnijden.",
+      sv: "Koreas nyårsspel: kasta de fyra pinnarna och för hem dina pjäser. Slå ut, stapla och ta genvägen.",
+      ja: "韓国のお正月のボードゲーム。4本の棒を投げてコマをゴールへ。取って、おんぶして、近道も。",
+      ko: "설날 대표 놀이! 윷을 던져 말 네 개를 먼저 집에 보내요. 잡고, 업고, 지름길로.",
     },
   },
   {

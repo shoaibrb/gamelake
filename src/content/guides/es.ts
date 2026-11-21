@@ -135,6 +135,28 @@ const es: GuideSet = {
         ["¿Hay reto diario?", "Sí. Cada día todos tienen la misma palabra inicial y encadenas solo durante 60 segundos. Tus puntos van a la clasificación diaria."],
       ],
     },
+    yutnori: {
+      intro:
+        "Juega gratis al Yut Nori online, el juego de tablero coreano del Año Nuevo lunar (Seollal). Lanza cuatro palos de madera, mueve tus cuatro fichas por el tablero de 29 casillas y llévalas todas a casa antes que los demás. Juega contra Hops en Fácil, Normal o Difícil, por turnos con 2 a 4 jugadores en un dispositivo o con amigos online.",
+      howTo: [
+        "Pulsa Lanzar los palos. Las caras planas hacia arriba dan el movimiento: Do 1, Gae 2, Geol 3, Yut 4 (las cuatro) y Mo 5 (ninguna). Si solo cae plano el palo marcado es Back-do: una casilla atrás.",
+        "Yut y Mo vuelven a lanzar, así que un turno puede guardar varias tiradas. Úsalas en el orden que quieras: elige una tirada y toca la ficha. En el móvil el primer toque muestra dónde cae y el segundo la mueve.",
+        "Cae en una ficha rival para mandarla al inicio y lanza otra vez. Cae en una tuya para apilarlas: a partir de ahí se mueven juntas.",
+        "Para justo en una esquina y esa ficha toma el atajo por el centro la próxima vez. Pasa la esquina de salida y la ficha está en casa. Gana quien lleve antes sus cuatro fichas.",
+      ],
+      tips: [
+        "Parar en la primera esquina (5 casillas) es la mejor tirada: la diagonal por el centro acorta el viaje de 20 casillas a 11.",
+        "Las pilas son rápidas pero arriesgadas: una captura manda todas sus fichas al inicio.",
+        "Guarda Back-do para una ficha recién pasada la salida: una casilla atrás la deja en la esquina de salida, a un paso de casa.",
+        "Con varias tiradas guardadas, usa la grande en una ficha que llegue a una esquina y las pequeñas para capturar.",
+      ],
+      faq: [
+        ["¿Cuántas fichas tiene cada jugador?", "Cuatro. Esperan junto al tablero hasta que una tirada las saca."],
+        ["¿Qué es Back-do?", "Cuando solo el palo marcado cae plano hacia arriba: mueve una ficha una casilla atrás. Si no tienes fichas en el tablero, no pasa nada."],
+        ["¿Puedo jugar con amigos?", "Sí. Hasta cuatro jugadores por turnos en un dispositivo, u online: invita a amigos o usa la partida rápida, y Hops ocupa los asientos libres."],
+        ["¿Es justo?", "Cada tirada es al azar. Online los palos los lanza la mesa, así que nadie puede elegir su tirada."],
+      ],
+    },
     maze: {
       intro:
         "Juega gratis a un laberinto online: lleva el farol por un laberinto de setos de noche, desde el farol de piedra de una esquina hasta la puerta de la luna de la otra. Cada laberinto tiene una sola salida. Elige Fácil, Normal o Difícil (una noche oscura en la que solo tu farol ilumina), prueba el laberinto del día o compite con un amigo en el mismo laberinto.",

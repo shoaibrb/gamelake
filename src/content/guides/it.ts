@@ -134,6 +134,28 @@ const it: GuideSet = {
         ["C'è una sfida del giorno?", "Sì. Ogni giorno tutti hanno la stessa parola iniziale e tu concateni da solo per 60 secondi. I tuoi punti vanno nella classifica del giorno."],
       ],
     },
+    yutnori: {
+      intro:
+        "Gioca gratis a Yut Nori online, il gioco da tavolo coreano del Capodanno lunare (Seollal). Lancia quattro bastoncini di legno, muovi le tue quattro pedine sul tabellone da 29 caselle e portale tutte a casa prima degli altri. Sfida Hops in Facile, Normale o Difficile, gioca a turno in 2–4 sullo stesso dispositivo o con gli amici online.",
+      howTo: [
+        "Premi Lancia i bastoncini. Le facce piatte verso l'alto danno la mossa: Do 1, Gae 2, Geol 3, Yut 4 (tutte e quattro) e Mo 5 (nessuna). Se cade piatto solo il bastoncino segnato è Back-do: una casella indietro.",
+        "Yut e Mo fanno rilanciare, quindi un turno può accumulare più lanci. Usali nell'ordine che vuoi: scegli il lancio, poi tocca la pedina. Sul telefono il primo tocco mostra dove arriva, il secondo la muove.",
+        "Finisci su una pedina avversaria per rimandarla alla partenza e rilancia. Finisci su una tua per impilarle: da lì si muovono insieme.",
+        "Fermati esattamente su un angolo e quella pedina prenderà la scorciatoia dal centro. Supera l'angolo di partenza e la pedina è a casa. Vince chi porta a casa per primo le quattro pedine.",
+      ],
+      tips: [
+        "Fermarsi sul primo angolo (5 caselle) è il lancio migliore: la diagonale dal centro accorcia il giro da 20 caselle a 11.",
+        "Le pile sono veloci ma rischiose: una cattura rimanda indietro tutte le pedine della pila.",
+        "Tieni Back-do per una pedina appena oltre la partenza: una casella indietro la mette sull'angolo di partenza, a un passo da casa.",
+        "Con più lanci accumulati, usa quello grande per arrivare a un angolo e quelli piccoli per catturare.",
+      ],
+      faq: [
+        ["Quante pedine ha ogni giocatore?", "Quattro. Aspettano accanto al tabellone finché un lancio non le fa entrare."],
+        ["Cos'è Back-do?", "Quando cade piatto solo il bastoncino segnato: una pedina torna indietro di una casella. Senza pedine sul tabellone non succede nulla."],
+        ["Posso giocare con gli amici?", "Sì. Fino a quattro giocatori a turno su un dispositivo, oppure online: invita gli amici o usa la partita veloce, e Hops occupa i posti liberi."],
+        ["È giusto?", "Ogni lancio è casuale. Online i bastoncini li lancia il tavolo, quindi nessuno può scegliere il proprio lancio."],
+      ],
+    },
     maze: {
       intro:
         "Gioca gratis a un labirinto online: porta la lanterna in un labirinto di siepi di notte, dalla lanterna di pietra in un angolo fino alla porta della luna nell'altro. Ogni labirinto ha una sola uscita. Scegli Facile, Normale o Difficile (una notte buia in cui solo la tua lanterna fa luce), prova il labirinto del giorno o sfida un amico nello stesso labirinto.",

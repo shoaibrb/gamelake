@@ -135,6 +135,28 @@ const en: GuideSet = {
         ["Is there a daily challenge?", "Yes. Everyone gets the same start word each day, and you chain alone for 60 seconds. Your points go on the Daily leaderboard."],
       ],
     },
+    yutnori: {
+      intro:
+        "Play Yut Nori free online, the Korean board game everyone plays at Seollal (Lunar New Year). Throw four wooden sticks, move your four pieces round the 29-spot board and bring them all home before the others. Play Hops on Easy, Normal or Hard, take turns with 2 to 4 players on one device, or play friends online.",
+      howTo: [
+        "Press Throw the sticks. The flat sides that land face up give the move: Do 1, Gae 2, Geol 3, Yut 4 (all four) and Mo 5 (none). The marked stick alone is Back-do: one step back.",
+        "Yut and Mo throw again, so a turn can bank several throws. Use them in any order: pick a throw, then tap the piece to move. On a phone the first tap shows where it lands, the second moves it.",
+        "Land on a rival's piece to send it back to the start and throw again. Land on your own piece to stack them (업기): they move together from then on.",
+        "Stop exactly on a corner and that piece takes the shortcut through the middle next time. Pass the start corner and the piece is home. First with all four pieces home wins.",
+      ],
+      tips: [
+        "Stopping on the first corner (5 spots) is the best throw in the game: the diagonal through the middle cuts the trip from 20 spots to 11.",
+        "Stacks are fast but risky. One catch sends every piece in the stack back to the start.",
+        "Save Back-do for a piece just past the start: one step back puts it on the start corner, one step from home.",
+        "With several throws banked, use the big one on a piece that reaches a corner, and keep small throws for catching.",
+      ],
+      faq: [
+        ["How many pieces does each player have?", "Four. Your pieces wait beside the board until a throw brings them on."],
+        ["What is Back-do?", "When only the marked stick lands flat side up, the throw is Back-do: move one piece one step back. With no piece on the board, it does nothing."],
+        ["Can I play with friends?", "Yes. Up to four players can take turns on one device, or play online: invite friends or use quick match, and Hops fills any empty seats."],
+        ["Is it fair?", "Every throw is random. Online, the table throws the sticks, so nobody can pick a throw."],
+      ],
+    },
     maze: {
       intro:
         "Play a free maze game online: carry the lantern through a hedge maze at night, from the stone lantern in one corner to the glowing moon gate in the other. Every maze has exactly one way out. Pick Easy, Normal or Hard (a dark night where only your lantern lights the way), try the Daily maze or race a friend through the same maze.",

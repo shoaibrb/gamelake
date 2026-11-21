@@ -127,6 +127,8 @@ export const TABLE_GAMES = {
   typing: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   // Maze: the same Normal maze for both, first through the moon gate wins
   maze: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
+  // Yut Nori: 2–4 seats, the table throws the sticks
+  yutnori: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 25 },
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
   airhockey: { kind: "live", seats: { min: 2, max: 2 } },

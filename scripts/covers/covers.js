@@ -6319,6 +6319,52 @@ function wordchainHanji() {
   return o;
 }
 
+function yutnoriMat() {
+  // the game's own "Seollal Courtyard": a straw mat, the ink board on hanji with red corner circles, 오방색 pieces, the four sticks and the call
+  const sh = U("yns");
+  let o = `<defs><filter id="${sh}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#3a250c" flood-opacity=".42"/></filter></defs>`;
+  o += `<rect width="400" height="400" fill="#c49e57"/>`;
+  for (let i = 0; i < 67; i++) o += `<rect x="${i * 6}" y="0" width="3" height="400" fill="#bf9a52"/>`;
+  for (let i = 0; i < 18; i++) o += `<rect x="0" y="${i * 24 + 20}" width="400" height="2" fill="#7a5a26" opacity=".18"/>`;
+  // the board, a little turned
+  o += `<g transform="rotate(-5 160 180)" filter="url(#${sh})">`;
+  const X = (v) => 30 + v * 2.45, Y = (v) => 44 + v * 2.45;
+  o += `<rect x="${X(-4)}" y="${Y(-4)}" width="${108 * 2.45}" height="${108 * 2.45}" rx="10" fill="#fbf1da" stroke="#b3261e" stroke-width="2"/>`;
+  o += `<path d="M${X(8)} ${Y(8)}L${X(92)} ${Y(92)}M${X(92)} ${Y(8)}L${X(8)} ${Y(92)}M${X(8)} ${Y(8)}H${X(92)}V${Y(92)}H${X(8)}Z" fill="none" stroke="#3a2a17" stroke-width="1.8" stroke-dasharray="3 3.6"/>`;
+  const pts = [];
+  const m = 8, e = 92, k = (e - m) / 5;
+  for (let i = 0; i <= 5; i++) pts.push([e, e - k * i]);
+  for (let i = 1; i <= 5; i++) pts.push([e - k * i, m]);
+  for (let i = 1; i <= 5; i++) pts.push([m, m + k * i]);
+  for (let i = 1; i <= 4; i++) pts.push([m + k * i, e]);
+  const c = [50, 50];
+  for (const [a, b] of [[[e, m], c], [[m, m], c], [c, [m, e]], [c, [e, e]]]) for (const t of [1 / 3, 2 / 3]) pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+  pts.push(c);
+  pts.forEach(([x, y], i) => {
+    const big = i === 0 || i === 5 || i === 10 || i === 15 || i === pts.length - 1;
+    o += `<circle cx="${X(x)}" cy="${Y(y)}" r="${big ? 13 : 8}" fill="${big ? "#fff" : "#fbf1da"}" stroke="${big ? "#b3261e" : "#3a2a17"}" stroke-width="${big ? 2.6 : 1.7}"/>`;
+    if (big) o += `<circle cx="${X(x)}" cy="${Y(y)}" r="8.5" fill="none" stroke="#b3261e" stroke-width="1"/>`;
+  });
+  const tok = (i, col, n) => {
+    const [x, y] = pts[i];
+    let t = `<circle cx="${X(x)}" cy="${Y(y) + 2.5}" r="11" fill="#0005"/><circle cx="${X(x)}" cy="${Y(y)}" r="11" fill="${col}" stroke="#fff" stroke-width="2.4"/><circle cx="${X(x) - 3.4}" cy="${Y(y) - 3.4}" r="3.4" fill="#fff" opacity=".45"/>`;
+    if (n > 1) t += `<text x="${X(x)}" y="${Y(y) + 5}" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#fff">${n}</text>`;
+    return t;
+  };
+  o += tok(3, "#1f4f8f", 1) + tok(8, "#c8302c", 2) + tok(pts.length - 1, "#1f4f8f", 1) + tok(17, "#e0a91a", 1) + tok(21, "#c8302c", 1);
+  o += `</g>`;
+  // four sticks on the mat, flat sides up for 윷, the marked one with its ✕
+  const sticks = [[318, 118, -12], [342, 128, 7], [364, 112, -4], [384, 126, 13]];
+  sticks.forEach(([x, y, r], i) => {
+    o += `<g transform="rotate(${r} ${x} ${y + 70})" filter="url(#${sh})"><rect x="${x - 10}" y="${y}" width="20" height="140" rx="9" fill="#c0904f" stroke="#8a6430" stroke-width="1.6"/><path d="M${x} ${y + 26}V${y + 114}" stroke="#3a250c" stroke-width="2.4"/>`;
+    if (i === 0) o += `<text x="${x}" y="${y + 76}" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="900" fill="#b3261e">✕</text>`;
+    o += `</g>`;
+  });
+  o += `<g filter="url(#${sh})"><rect x="290" y="292" width="100" height="76" rx="18" fill="#b3261e"/><rect x="290" y="362" width="100" height="8" rx="4" fill="#7a1712"/>`;
+  o += `<text x="340" y="347" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="50" font-weight="800" fill="#fff">윷!</text></g>`;
+  return o;
+}
+
 function mazeGarden() {
   // a hedge maze at night (the game's own "Lantern Garden"): gravel paths, the glowing trail, the lantern, the moon gate, fireflies
   const cols = 8, rows = 8, cell = 40, ox = 40, oy = 40, wall = cell * 0.34;
@@ -6388,6 +6434,7 @@ const COVERS = {
   typing: typingDesk,
   maze: mazeGarden,
   wordchain: wordchainHanji,
+  yutnori: yutnoriMat,
   gomoku: gomokuSumi,
   mapquiz,
   scopa,

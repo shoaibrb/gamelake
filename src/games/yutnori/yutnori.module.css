@@ -1,0 +1,428 @@
+/* Seollal Courtyard (Shoaib approved the Korean set-2 mockup, 21 Nov 2026): a straw 멍석 mat, the board painted in ink on
+   hanji with red corner circles, wooden sticks with the back marks, round lacquered pieces in the four 오방색 colours. */
+.look {
+  --cz-ink: #2a1b0c;
+  --cz-sub: #6b4f2c;
+  --cz-card: #fff6e3;
+  --cz-line: rgba(138, 106, 51, 0.28);
+  --cz-tool: #fff6e3;
+  --cz-btn: #1f4f8f;
+  --cz-btn-ink: #fff;
+  --cz-btn-shadow: 0 5px 0 #12305a;
+  --cz-on: #1f4f8f;
+  --cz-on-ink: #fff;
+  --cz-accent: #b3261e;
+  --cz-card-a: #b3261e;
+  --cz-card-b: #1f4f8f;
+  --cz-title: var(--font-display);
+  --cz-num: var(--font-display);
+  --cz-full-bg: #c49e57;
+  --cz-end: linear-gradient(180deg, #fff6e3, #f1e2c1);
+  --cz-end-shadow: 0 8px 0 #8a6a33, 0 24px 60px rgba(58, 37, 12, 0.4);
+  --cz-star: #b3261e;
+  --cz-star-off: rgba(42, 27, 12, 0.14);
+  --cz-go-radius: 14px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(122, 90, 38, 0.13) 22px 24px),
+    repeating-linear-gradient(90deg, #c9a45d 0 6px, #bf9a52 6px 12px),
+    #c49e57;
+  color: #2a1b0c;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px;
+}
+.field[data-wide] {
+  flex-direction: row;
+  gap: 24px;
+}
+
+/* ---------- the board ---------- */
+.board {
+  position: relative;
+  flex: none;
+  container-type: size;
+}
+.paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 0 #7a5a26) drop-shadow(0 16px 24px rgba(58, 37, 12, 0.4));
+}
+.start {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.tok {
+  position: absolute;
+  width: 7.6%;
+  height: 7.6%;
+  margin: -3.8% 0 0 -3.8%;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.55) 0 14%, transparent 16%), var(--c);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 3px 0 rgba(0, 0, 0, 0.28);
+  color: var(--ink, #fff);
+  display: grid;
+  place-items: center;
+  transition: left 0.14s ease-out, top 0.14s ease-out, transform 0.15s;
+  cursor: default;
+  z-index: 2;
+}
+.tok:disabled {
+  opacity: 1;
+}
+.tok b {
+  font: 800 clamp(11px, 2.6cqmin, 18px) / 1 var(--font-display);
+}
+.tok[data-can] {
+  cursor: pointer;
+  animation: bob 1.2s ease-in-out infinite;
+  outline: 3px solid rgba(255, 246, 227, 0.9);
+  outline-offset: 2px;
+}
+.tok[data-armed] {
+  outline-color: #b3261e;
+  transform: scale(1.12);
+  animation: none;
+}
+.tok[data-hint] {
+  outline: 4px solid #e0a91a;
+}
+.walking {
+  z-index: 4;
+  transform: scale(1.14) translateY(-3px);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 8px 10px rgba(0, 0, 0, 0.3);
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.ghost {
+  position: absolute;
+  width: 8%;
+  height: 8%;
+  margin: -4% 0 0 -4%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 28%, transparent);
+  border: 2px dashed var(--c);
+  z-index: 1;
+  pointer-events: none;
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: #b3261e;
+  color: #fff;
+  box-shadow: 0 4px 0 #7a1712;
+  font: 800 clamp(16px, 4cqmin, 26px) / 1.1 var(--font-display);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: toast 1.6s ease forwards;
+}
+@keyframes toast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.8);
+  }
+  12%,
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -70%) scale(1);
+  }
+}
+
+/* ---------- the panel: players, the mat and the sticks ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 460px);
+}
+.panel[data-wide] {
+  width: min(40%, 340px);
+}
+.plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.plate {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 2px 6px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #fff6e3;
+  box-shadow: 0 3px 0 #8a6a33;
+  font: 700 12px var(--font-sans);
+}
+.plate[data-turn] {
+  box-shadow: 0 3px 0 #8a6a33, 0 0 0 2px #b3261e;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+}
+.pname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home {
+  color: #6b4f2c;
+  font-weight: 600;
+}
+.tray {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+  min-height: 22px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(138, 106, 51, 0.12);
+  cursor: default;
+}
+.tray i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+.tray[data-can] {
+  cursor: pointer;
+  background: rgba(31, 79, 143, 0.16);
+  box-shadow: inset 0 0 0 2px #1f4f8f;
+}
+.tray[data-armed] {
+  box-shadow: inset 0 0 0 2px #b3261e;
+}
+
+.mat {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 112px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(58, 37, 12, 0.12);
+  color: inherit;
+  cursor: pointer;
+}
+.mat:disabled {
+  cursor: default;
+}
+.sticks {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  height: 92px;
+}
+.stick {
+  display: block;
+  width: 18px;
+  height: 100%;
+  border-radius: 40% / 8%;
+  background: linear-gradient(90deg, #e7c88f, #f6e3b8 45%, #d8b273);
+  box-shadow: inset 0 0 0 1.5px #8a6430, 0 4px 6px rgba(58, 37, 12, 0.33);
+  transform: rotate(var(--r));
+  position: relative;
+}
+/* flat side up: darker wood with the carved line; the marked stick shows its ✕ (alone it is 빽도) */
+.stick[data-flat] {
+  background: linear-gradient(90deg, #b98a4a, #cfa064 45%, #a87a3c);
+}
+.stick[data-flat]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  bottom: 18%;
+  border-left: 2px solid #3a250c;
+  transform: translateX(-50%);
+}
+.stick[data-mark]::before {
+  content: "✕";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  color: #b3261e;
+  font: 900 13px/1 var(--font-sans);
+  background: #cfa064;
+}
+.sticks[data-tumble] .stick {
+  animation: tumble 0.62s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.sticks[data-tumble] .stick:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.sticks[data-tumble] .stick:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.sticks[data-tumble] .stick:nth-child(4) {
+  animation-delay: 0.02s;
+}
+@keyframes tumble {
+  0% {
+    transform: translateY(0) rotate(var(--r));
+  }
+  35% {
+    transform: translateY(-46px) rotate(calc(var(--r) + 200deg)) scaleX(0.4);
+  }
+  70% {
+    transform: translateY(-12px) rotate(calc(var(--r) + 340deg)) scaleX(1);
+  }
+  100% {
+    transform: translateY(0) rotate(calc(var(--r) + 360deg));
+  }
+}
+.call {
+  display: grid;
+  justify-items: center;
+  min-width: 84px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #b3261e;
+  color: #fff;
+  box-shadow: 0 4px 0 #7a1712;
+  font: 800 26px/1 var(--font-display);
+  animation: pop 0.3s ease-out;
+}
+.call small {
+  margin-top: 4px;
+  font: 700 11px var(--font-sans);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+.rolls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.roll {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1e2c1;
+  color: #2a1b0c;
+  font: 800 14px var(--font-display);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.roll small {
+  font: 600 11px var(--font-sans);
+  opacity: 0.8;
+}
+.roll[data-on] {
+  background: #2a1b0c;
+  color: #fff6e3;
+}
+.throw {
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: #1f4f8f;
+  color: #fff;
+  box-shadow: 0 5px 0 #12305a;
+  font: 800 17px var(--font-sans);
+  cursor: pointer;
+}
+.throw:disabled {
+  background: #f1e2c1;
+  color: #6b4f2c;
+  box-shadow: 0 5px 0 #8a6a33;
+  cursor: default;
+}
+
+/* ---------- start and end ---------- */
+.hero {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  height: 84px;
+  margin: 4px 0;
+}
+.hero .stick {
+  width: 16px;
+}
+.localRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: 700 13px var(--font-sans);
+  color: var(--cz-sub);
+}
+.seat {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #f1e2c1;
+  color: #2a1b0c;
+  font: 700 13px var(--font-sans);
+  cursor: pointer;
+}
+.seat[data-on] {
+  background: #1f4f8f;
+  color: #fff;
+}
+.endToks {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.endToks .tok {
+  position: static;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tok[data-can],
+  .sticks[data-tumble] .stick,
+  .call,
+  .toast {
+    animation: none;
+  }
+}

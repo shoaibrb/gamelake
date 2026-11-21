@@ -135,6 +135,28 @@ const pl: GuideSet = {
         ["Czy jest wyzwanie dnia?", "Tak. Każdego dnia wszyscy dostają to samo słowo startowe, a ty układasz łańcuch sam przez 60 sekund. Twoje punkty trafiają do rankingu dnia."],
       ],
     },
+    yutnori: {
+      intro:
+        "Zagraj za darmo w Yut Nori online, koreańską grę planszową na Nowy Rok Księżycowy (Seollal). Rzuć czterema drewnianymi patyczkami, przesuwaj cztery pionki po planszy z 29 polami i doprowadź wszystkie do domu przed innymi. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, na zmianę w 2–4 osoby na jednym urządzeniu albo online ze znajomymi.",
+      howTo: [
+        "Naciśnij Rzuć patyczkami. Płaskie strony do góry dają ruch: Do 1, Gae 2, Geol 3, Yut 4 (wszystkie) i Mo 5 (żadna). Gdy płasko leży tylko oznaczony patyczek, to Back-do: jedno pole do tyłu.",
+        "Yut i Mo dają kolejny rzut, więc w jednej kolejce można zebrać kilka rzutów. Użyj ich w dowolnej kolejności: wybierz rzut, potem dotknij pionka. Na telefonie pierwsze dotknięcie pokazuje, gdzie stanie, drugie go przesuwa.",
+        "Stań na pionku rywala, żeby odesłać go na start, i rzucaj jeszcze raz. Stań na swoim, żeby je połączyć: odtąd idą razem.",
+        "Zatrzymaj się dokładnie na rogu, a ten pionek następnym razem pójdzie skrótem przez środek. Minie róg startowy i jest w domu. Wygrywa ten, kto pierwszy doprowadzi cztery pionki.",
+      ],
+      tips: [
+        "Zatrzymanie się na pierwszym rogu (5 pól) to najlepszy rzut: przekątna przez środek skraca drogę z 20 pól do 11.",
+        "Stosy są szybkie, ale ryzykowne: jedno zbicie odsyła na start wszystkie pionki stosu.",
+        "Zachowaj Back-do dla pionka tuż za startem: pole do tyłu stawia go na rogu startowym, krok od domu.",
+        "Mając kilka rzutów, dużym dojdź do rogu, a małe zostaw na zbijanie.",
+      ],
+      faq: [
+        ["Ile pionków ma każdy gracz?", "Cztery. Czekają obok planszy, aż rzut wprowadzi je do gry."],
+        ["Co to jest Back-do?", "Gdy płasko do góry leży tylko oznaczony patyczek: jeden pionek cofa się o pole. Bez pionków na planszy nic się nie dzieje."],
+        ["Czy mogę grać ze znajomymi?", "Tak. Do czterech graczy na zmianę na jednym urządzeniu albo online: zaproś znajomych lub użyj szybkiej gry, a Hops zajmie wolne miejsca."],
+        ["Czy to uczciwe?", "Każdy rzut jest losowy. Online patyczkami rzuca stół, więc nikt nie wybiera rzutu."],
+      ],
+    },
     maze: {
       intro:
         "Zagraj za darmo w labirynt online: przenieś latarnię nocą przez labirynt z żywopłotów, od kamiennej latarni w jednym rogu do świecącej księżycowej bramy w drugim. Każdy labirynt ma dokładnie jedno wyjście. Wybierz Łatwy, Normalny lub Trudny (ciemna noc, w której świeci tylko twoja latarnia), spróbuj labiryntu dnia albo zmierz się z przyjacielem w tym samym labiryncie.",

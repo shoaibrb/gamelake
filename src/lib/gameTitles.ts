@@ -311,6 +311,57 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "끝말잇기를 무료로 즐겨요. 두음법칙도 되고, 홉스와 세 난이도로 겨루거나 친구들과 한 기기로, 오늘의 끝말잇기까지. 설치 없이 바로.",
     },
   },
+  // Yut Nori (21 Nov 2026): KR 윷놀이 3.9K KD 13
+  yutnori: {
+    en: {
+      title: "Yut Nori: Play the Korean Board Game Online Free",
+      description: "Play Yut Nori free online: throw the four sticks, catch and stack pieces and take the shortcut home. Play Hops, 2–4 players on one device, or friends online.",
+    },
+    es: {
+      title: "Yut Nori: juega gratis al juego coreano online",
+      description: "Juega gratis al Yut Nori: lanza los cuatro palos, captura, apila fichas y toma el atajo a casa. Contra Hops, 2–4 en un dispositivo u online con amigos.",
+    },
+    pt: {
+      title: "Yut Nori: jogue grátis o jogo coreano online",
+      description: "Jogue Yut Nori grátis: jogue os quatro pauzinhos, capture, empilhe peças e pegue o atalho para casa. Contra o Hops, 2–4 num aparelho ou online.",
+    },
+    tr: {
+      title: "Yut Nori: Kore Tahta Oyununu Ücretsiz Oyna",
+      description: "Yut Nori'yi ücretsiz oyna: dört çubuğu at, taş yakala, üst üste koy ve kısa yoldan eve git. Hops'a karşı, tek cihazda 2–4 kişi ya da online.",
+    },
+    fr: {
+      title: "Yut Nori : joue gratuitement au jeu coréen en ligne",
+      description: "Joue au Yut Nori gratuitement : lance les quatre bâtons, capture, empile tes pions et prends le raccourci. Contre Hops, à 2–4 sur un appareil ou en ligne.",
+    },
+    de: {
+      title: "Yut Nori: Koreanisches Brettspiel kostenlos online",
+      description: "Spiel Yut Nori kostenlos: Wirf die vier Stäbe, schlage und stapele Figuren und nimm die Abkürzung. Gegen Hops, zu 2–4 an einem Gerät oder online.",
+    },
+    it: {
+      title: "Yut Nori: gioca gratis al gioco coreano online",
+      description: "Gioca gratis a Yut Nori: lancia i quattro bastoncini, cattura e impila le pedine e prendi la scorciatoia. Contro Hops, in 2–4 su un dispositivo o online.",
+    },
+    pl: {
+      title: "Yut Nori: koreańska gra planszowa online za darmo",
+      description: "Zagraj w Yut Nori za darmo: rzuć patyczkami, zbijaj, łącz pionki i idź skrótem do domu. Z Hopsem, w 2–4 osoby na jednym urządzeniu albo online.",
+    },
+    nl: {
+      title: "Yut Nori: speel het Koreaanse bordspel gratis online",
+      description: "Speel Yut Nori gratis: gooi de vier stokjes, sla en stapel pionnen en neem de kortere weg naar huis. Tegen Hops, met 2–4 op één apparaat of online.",
+    },
+    sv: {
+      title: "Yut Nori: spela det koreanska brädspelet gratis",
+      description: "Spela Yut Nori gratis: kasta de fyra pinnarna, slå ut och stapla pjäser och ta genvägen hem. Mot Hops, 2–4 på en enhet eller online med vänner.",
+    },
+    ja: {
+      title: "ユンノリ：韓国のボードゲームを無料でオンラインで",
+      description: "ユンノリを無料で遊べます。4本の棒を投げてコマを取ったり、おんぶしたり、近道したり。Hopsと対戦、1台で2〜4人、友だちとオンラインでも。",
+    },
+    ko: {
+      title: "윷놀이 온라인 무료로 하기",
+      description: "윷놀이를 무료로 즐겨요. 윷을 던져 말을 잡고, 업고, 지름길로 집에 보내요. 홉스와 대결하거나 한 기기에서 2–4명, 친구와 온라인으로도 할 수 있어요.",
+    },
+  },
   // Maze (21 Nov 2026): TR labirent 26K, FR labyrinthe 22K, BR labirinto 14K, PL labirynt 13K, DE labyrinth 11K, JP 迷路 6.4K, US mazes 4.6K
   maze: {
     en: {

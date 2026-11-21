@@ -135,6 +135,28 @@ const de: GuideSet = {
         ["Gibt es eine Tagesaufgabe?", "Ja. Jeden Tag bekommen alle dasselbe Startwort, und du verkettest 60 Sekunden lang allein. Deine Punkte kommen in die Tagesbestenliste."],
       ],
     },
+    yutnori: {
+      intro:
+        "Spiel Yut Nori kostenlos online, das koreanische Brettspiel zum Mondneujahr (Seollal). Wirf vier Holzstäbe, zieh deine vier Figuren über das Brett mit 29 Feldern und bring alle vor den anderen nach Hause. Spiel gegen Hops auf Leicht, Normal oder Schwer, abwechselnd mit 2 bis 4 Spielern an einem Gerät oder online mit Freunden.",
+      howTo: [
+        "Tippe auf Stäbe werfen. Die flachen Seiten oben ergeben den Zug: Do 1, Gae 2, Geol 3, Yut 4 (alle vier) und Mo 5 (keine). Liegt nur der markierte Stab flach oben, ist es Back-do: ein Feld zurück.",
+        "Yut und Mo werfen noch einmal, ein Zug kann also mehrere Würfe sammeln. Nutze sie in beliebiger Reihenfolge: Wurf wählen, dann die Figur antippen. Am Handy zeigt das erste Tippen, wo sie landet, das zweite zieht.",
+        "Landest du auf einer fremden Figur, muss sie zurück zum Start, und du wirfst noch einmal. Landest du auf einer eigenen, werden sie gestapelt und ziehen fortan zusammen.",
+        "Bleib genau auf einer Ecke stehen, dann nimmt die Figur beim nächsten Mal die Abkürzung durch die Mitte. Wer über die Startecke hinauszieht, ist zu Hause. Wer zuerst alle vier Figuren heimbringt, gewinnt.",
+      ],
+      tips: [
+        "Auf der ersten Ecke (5 Felder) zu landen ist der beste Wurf: Die Diagonale durch die Mitte verkürzt den Weg von 20 auf 11 Felder.",
+        "Stapel sind schnell, aber riskant: Ein Schlag schickt alle Figuren des Stapels zurück.",
+        "Heb dir Back-do für eine Figur kurz nach dem Start auf: Ein Feld zurück stellt sie auf die Startecke, einen Schritt vor dem Ziel.",
+        "Mit mehreren gesammelten Würfen nimmst du den großen, um eine Ecke zu erreichen, und die kleinen zum Schlagen.",
+      ],
+      faq: [
+        ["Wie viele Figuren hat jeder?", "Vier. Sie warten neben dem Brett, bis ein Wurf sie hereinholt."],
+        ["Was ist Back-do?", "Wenn nur der markierte Stab flach oben liegt: Eine Figur zieht ein Feld zurück. Ohne Figur auf dem Brett passiert nichts."],
+        ["Kann ich mit Freunden spielen?", "Ja. Bis zu vier Spieler abwechselnd an einem Gerät oder online: Lade Freunde ein oder nutze das schnelle Spiel, Hops füllt freie Plätze."],
+        ["Ist es fair?", "Jeder Wurf ist Zufall. Online wirft der Tisch die Stäbe, niemand kann sich einen Wurf aussuchen."],
+      ],
+    },
     maze: {
       intro:
         "Spiel kostenlos ein Labyrinth online: Trag die Laterne nachts durch ein Heckenlabyrinth, von der Steinlaterne in einer Ecke zum leuchtenden Mondtor in der anderen. Jedes Labyrinth hat genau einen Weg nach draußen. Wähle Leicht, Normal oder Schwer (eine dunkle Nacht, in der nur deine Laterne leuchtet), probier das Labyrinth des Tages oder tritt gegen einen Freund im selben Labyrinth an.",
