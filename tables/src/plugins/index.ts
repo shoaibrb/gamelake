@@ -30,6 +30,7 @@ import { reaction } from "./reaction";
 import { typing } from "./typing";
 import { maze } from "./maze";
 import { yutnori } from "./yutnori";
+import { karuta } from "./karuta";
 import { janggi } from "./janggi";
 import { dinorun } from "./dinorun";
 import { pingpong } from "./pingpong";
@@ -112,6 +113,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   typing,
   maze,
   yutnori,
+  karuta,
   janggi,
   dinorun,
   pingpong,

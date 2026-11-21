@@ -44,6 +44,9 @@ export type KrStrings = {
   quipYou: string;
   quipHops: string;
   quipFault: string;
+  onlineSub: string;
+  oppTook: (n: string) => string;
+  oppFault: (n: string) => string;
   help: string;
 };
 
@@ -91,6 +94,9 @@ const en: KrStrings = {
   quipYou: "So fast!",
   quipHops: "Got it!",
   quipFault: "Oops, not that one.",
+  onlineSub: "A friend or a stranger, the same table",
+  oppTook: (n) => `${n} took it`,
+  oppFault: (n) => `Fault by ${n}: you get a card`,
   help: "Each side has its cards: the second half of a poem, written in kana. The reader reads poems one by one, some for cards that aren't on the table. Touch the card that matches before Hops does. Taking a card from his side means you send him one of yours. Touching the wrong card is a fault: Hops sends you a card. The first to clear their side wins.",
 };
 
@@ -138,6 +144,9 @@ const ja: KrStrings = {
   quipYou: "はやい！",
   quipHops: "取った！",
   quipFault: "あっ、ちがう札だよ。",
+  onlineSub: "友だちや誰かと、同じ札で対戦",
+  oppTook: (n) => `${n}が取りました`,
+  oppFault: (n) => `${n}のお手つき。札が一枚送られます`,
   help: "自陣と相手陣に、下の句が仮名で書かれた札が並びます。読み手が歌を一首ずつ読み上げます。場にない札（空札）も読まれます。読まれた歌の札をHopsより先に触って取りましょう。相手陣の札を取ったら、自陣の札を一枚相手に送ります。違う札に触るとお手つきで、相手から札が一枚送られます。自陣の札を先になくした方の勝ちです。",
 };
 
@@ -185,6 +194,9 @@ const ko: KrStrings = {
   quipYou: "빠르다!",
   quipHops: "내가 집었어!",
   quipFault: "앗, 그 패가 아니야.",
+  onlineSub: "친구나 다른 사람과 같은 판에서 대결",
+  oppTook: (n) => `${n}이(가) 집었어요`,
+  oppFault: (n) => `${n}의 오테쓰키. 패가 한 장 와요`,
   help: "양쪽에 시의 뒷구절이 가나로 적힌 패가 놓여요. 낭독자가 시를 한 수씩 읽는데, 바닥에 없는 패의 시도 읽어요. 읽은 시의 패를 Hops보다 먼저 건드려 집으세요. 상대 쪽 패를 집으면 내 패를 한 장 상대에게 보내요. 틀린 패를 건드리면 오테쓰키라서 상대가 패를 한 장 보내요. 내 쪽 패를 먼저 다 없애면 이겨요.",
 };
 
@@ -232,6 +244,9 @@ const es: KrStrings = {
   quipYou: "¡Qué rápido!",
   quipHops: "¡Mía!",
   quipFault: "Uy, esa no era.",
+  onlineSub: "Un amigo o un desconocido, en la misma mesa",
+  oppTook: (n) => `${n} se la llevó`,
+  oppFault: (n) => `Falta de ${n}: recibes una carta`,
   help: "Cada lado tiene sus cartas: la segunda mitad de un poema, escrita en kana. El lector lee los poemas uno a uno, algunos de cartas que no están en la mesa. Toca la carta correcta antes que Hops. Si tomas una carta de su lado, le envías una de las tuyas. Tocar una carta equivocada es falta: Hops te envía una carta. Gana quien vacíe antes su lado.",
 };
 
@@ -279,6 +294,9 @@ const pt: KrStrings = {
   quipYou: "Que rapidez!",
   quipHops: "Peguei!",
   quipFault: "Opa, não era essa.",
+  onlineSub: "Um amigo ou alguém novo, na mesma mesa",
+  oppTook: (n) => `${n} pegou`,
+  oppFault: (n) => `Falta de ${n}: você recebe uma carta`,
   help: "Cada lado tem suas cartas: a segunda metade de um poema, escrita em kana. O leitor lê os poemas um a um, alguns de cartas que não estão na mesa. Toque na carta certa antes do Hops. Se pegar uma carta do lado dele, você manda uma das suas para ele. Tocar na carta errada é falta: Hops manda uma carta para você. Vence quem esvaziar o próprio lado primeiro.",
 };
 
@@ -326,6 +344,9 @@ const tr: KrStrings = {
   quipYou: "Çok hızlısın!",
   quipHops: "Aldım!",
   quipFault: "Hoppala, o değil.",
+  onlineSub: "Bir arkadaş ya da yeni biri, aynı masada",
+  oppTook: (n) => `${n} aldı`,
+  oppFault: (n) => `${n} hata yaptı: sana bir kart geliyor`,
   help: "Her tarafın kendi kartları var: bir şiirin kana ile yazılmış ikinci yarısı. Okuyucu şiirleri tek tek okur, bazıları masada olmayan kartlara aittir. Doğru karta Hops'tan önce dokun. Onun tarafından kart alırsan ona kendi kartlarından birini gönderirsin. Yanlış karta dokunmak hatadır: Hops sana bir kart gönderir. Kendi tarafını ilk boşaltan kazanır.",
 };
 
@@ -373,6 +394,9 @@ const fr: KrStrings = {
   quipYou: "Trop rapide !",
   quipHops: "Je l'ai !",
   quipFault: "Oups, pas celle-là.",
+  onlineSub: "Un ami ou un inconnu, à la même table",
+  oppTook: (n) => `${n} l'a prise`,
+  oppFault: (n) => `Faute de ${n} : tu reçois une carte`,
   help: "Chaque côté a ses cartes : la seconde moitié d'un poème, écrite en kana. Le lecteur lit les poèmes un par un, certains pour des cartes absentes de la table. Touche la bonne carte avant Hops. Si tu prends une carte de son côté, tu lui envoies une des tiennes. Toucher la mauvaise carte est une faute : Hops t'envoie une carte. Le premier à vider son côté gagne.",
 };
 
@@ -420,6 +444,9 @@ const de: KrStrings = {
   quipYou: "So schnell!",
   quipHops: "Hab sie!",
   quipFault: "Hoppla, nicht die.",
+  onlineSub: "Ein Freund oder jemand Neues am selben Tisch",
+  oppTook: (n) => `${n} hat sie`,
+  oppFault: (n) => `Fehler von ${n}: du bekommst eine Karte`,
   help: "Jede Seite hat ihre Karten: die zweite Hälfte eines Gedichts, in Kana geschrieben. Der Vorleser liest die Gedichte nacheinander, manche für Karten, die nicht auf dem Tisch liegen. Tippe die passende Karte vor Hops an. Nimmst du eine Karte von seiner Seite, schickst du ihm eine deiner Karten. Eine falsche Karte anzutippen ist ein Fehler: Hops schickt dir eine Karte. Wer zuerst seine Seite leert, gewinnt.",
 };
 
@@ -467,6 +494,9 @@ const pl: KrStrings = {
   quipYou: "Ale szybko!",
   quipHops: "Mam ją!",
   quipFault: "Ups, nie ta.",
+  onlineSub: "Znajomy lub ktoś nowy przy tym samym stole",
+  oppTook: (n) => `${n} ją zabrał(a)`,
+  oppFault: (n) => `Błąd: ${n} wysyła ci kartę`,
   help: "Każda strona ma swoje karty: drugą połowę wiersza zapisaną kaną. Lektor czyta wiersze po kolei, niektóre do kart, których nie ma na stole. Dotknij właściwej karty przed Hopsem. Gdy zabierasz kartę z jego strony, wysyłasz mu jedną ze swoich. Dotknięcie złej karty to błąd: Hops wysyła ci kartę. Wygrywa ten, kto pierwszy opróżni swoją stronę.",
 };
 
@@ -514,6 +544,9 @@ const it: KrStrings = {
   quipYou: "Che velocità!",
   quipHops: "Presa!",
   quipFault: "Ops, non era quella.",
+  onlineSub: "Un amico o qualcuno di nuovo, allo stesso tavolo",
+  oppTook: (n) => `L'ha presa ${n}`,
+  oppFault: (n) => `Fallo di ${n}: ricevi una carta`,
   help: "Ogni lato ha le sue carte: la seconda metà di una poesia, scritta in kana. Il lettore legge le poesie una alla volta, alcune di carte che non sono sul tavolo. Tocca la carta giusta prima di Hops. Se prendi una carta dal suo lato, gli mandi una delle tue. Toccare la carta sbagliata è un fallo: Hops ti manda una carta. Vince chi svuota per primo il proprio lato.",
 };
 
@@ -561,6 +594,9 @@ const nl: KrStrings = {
   quipYou: "Wat snel!",
   quipHops: "Hebbes!",
   quipFault: "Oeps, die niet.",
+  onlineSub: "Een vriend of iemand anders, aan dezelfde tafel",
+  oppTook: (n) => `${n} pakte hem`,
+  oppFault: (n) => `Fout van ${n}: jij krijgt een kaart`,
   help: "Elke kant heeft zijn kaarten: de tweede helft van een gedicht, in kana geschreven. De voorlezer leest de gedichten een voor een, sommige van kaarten die niet op tafel liggen. Tik de juiste kaart aan vóór Hops. Pak je een kaart van zijn kant, dan stuur je hem een van de jouwe. Een verkeerde kaart aantikken is een fout: Hops stuurt je een kaart. Wie als eerste zijn kant leeg heeft, wint.",
 };
 
@@ -608,6 +644,9 @@ const sv: KrStrings = {
   quipYou: "Så snabbt!",
   quipHops: "Tog den!",
   quipFault: "Hoppsan, inte den.",
+  onlineSub: "En vän eller någon ny, vid samma bord",
+  oppTook: (n) => `${n} tog den`,
+  oppFault: (n) => `Fel av ${n}: du får ett kort`,
   help: "Varje sida har sina kort: andra halvan av en dikt, skriven med kana. Uppläsaren läser dikterna en i taget, några för kort som inte ligger på bordet. Tryck på rätt kort före Hops. Tar du ett kort från hans sida skickar du ett av dina till honom. Att trycka på fel kort är ett fel: Hops skickar ett kort till dig. Den som först tömmer sin sida vinner.",
 };
 
