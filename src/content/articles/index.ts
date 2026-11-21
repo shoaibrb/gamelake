@@ -12,6 +12,9 @@ import chessPieces from "./en/how-chess-pieces-move";
 import connect4Win from "./en/how-to-win-connect-4";
 import gomokuHowToPlay from "./en/how-to-play-gomoku";
 import gomokuWin from "./en/how-to-win-gomoku";
+import hanafudaRules from "./en/hanafuda-rules";
+import hanafudaYaku from "./en/hanafuda-yaku";
+import hanafudaCards from "./en/hanafuda-cards";
 import starBattleSolve from "./en/how-to-solve-star-battle";
 import logicPuzzlesAdults from "./en/logic-puzzles-for-adults";
 import tangramWhat from "./en/what-is-a-tangram";
@@ -274,6 +277,9 @@ export const articles: Article[] = [
   connect4Win,
   gomokuHowToPlay,
   gomokuWin,
+  hanafudaRules,
+  hanafudaYaku,
+  hanafudaCards,
   starBattleSolve,
   logicPuzzlesAdults,
   tangramWhat,
@@ -504,8 +510,9 @@ export function findArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
 }
 
+/** English guides published for a game (sources marked `noEn` are left out). */
 export function articlesForGame(gameId: string): Article[] {
-  return articles.filter((a) => a.game === gameId);
+  return articles.filter((a) => a.game === gameId && !a.noEn);
 }
 
 export function gameOf(a: Article): Game {
@@ -516,5 +523,5 @@ export function gameOf(a: Article): Game {
 
 /** Games that have guides, in the site's game order. */
 export function gamesWithGuides(): Game[] {
-  return games.filter((g) => articles.some((a) => a.game === g.id));
+  return games.filter((g) => articles.some((a) => a.game === g.id && !a.noEn));
 }

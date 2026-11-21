@@ -97,7 +97,12 @@ koi call; the game is luck-heavy (sims `/home/claude/tools/koikoi/sim*.ts`: Medi
 animal card is drawn as a bush-clover spray with a gold moon (no boar) and the yaku is 萩鹿蝶 / "Clover, Deer & Butterflies" in every language.
 Points are a score only (ja keeps the unit 文 from the mockup); nothing is staked. Cards are original SVG (`Card.tsx`), also baked into the cover
 (`koikoiLacquer` in covers.js, `KOI_CARDS`: re-render the card markup if Card.tsx changes). Match of 3/6/12 months (`gl-koikoi-pick`), the month's
-winner deals next. No online table yet. Test: `/home/claude/tests/koikoi/play.py` (phone + desktop, en + ja, a whole match to the end card).
+winner deals next. Guides (Ahrefs all 12 markets, 21 Nov 2026, project doc gamelake-ja-ko-game-demand; Shoaib chose option 1: clover art + one plain line that
+traditional decks show a boar / 猪鹿蝶): en hanafuda-cards (hanafuda cards 5.3K KD 1; ja hanafuda-tsuki on 花札 月 2.0K + 種類 1.0K), ja
+hanafuda-rules (花札 ルール 7.0K KD 8) and ja hanafuda-yaku (花札 役一覧 6.3K KD 0 + 役 3.2K). Their English sources are `noEn: true` (new Article
+flag: source only, no English page, route, sitemap or listing; for guides only another market searches). Diagram kind `hanafuda` (rows of card
+ids + labels, `HanafudaDiagram.tsx`, draws `HCard`). Game titles: en/pt/fr lead with "Hanafuda" (US 18K KD 42, BR 2.9K, FR 1.8K); other markets
+have nothing ≥900. No online table yet. Test: `/home/claude/tests/koikoi/play.py` (phone + desktop, en + ja, a whole match to the end card).
 
 ## Reaction Time Test (반응속도 테스트, 21 Nov 2026)
 `src/games/reaction/` (id `reaction`, /games/reaction-time-test/, ko 반응속도 테스트 80K KD 6 + 반응속도 9.7K; "Signal Lab" look, own Cozy frame).

@@ -82,6 +82,17 @@ export type SudokuDiagram = {
  * A corner of the Gomoku board (Sumi Ink look), strings of equal length, top row first:
  * "X" ink stone (Black), "O" vermilion stone (White), "." empty point. Points are 0-based "r,c" from the top left.
  */
+/**
+ * Hanafuda cards in Koi-Koi's lacquer-and-gold look: rows of card ids (month × 4 + slot, as in koikoi/engine.ts CARDS),
+ * each row with an optional label on its left (a month name, a set's name).
+ */
+export type HanafudaDiagram = {
+  kind: "hanafuda";
+  rows: number[][];
+  labels?: string[];
+  /** Cards to ring in gold. */
+  ring?: number[];
+};
 export type GomokuDiagram = {
   kind: "gomoku";
   rows: string[];
@@ -652,6 +663,7 @@ export type DiagramSpec =
   | RuckusDiagram
   | MancalaDiagram
   | GomokuDiagram
+  | HanafudaDiagram
   | HeartsDiagram
   | PyramidDiagram
   | LettersDiagram
@@ -1141,6 +1153,11 @@ export type Article = {
   sections: Section[];
   faq: [string, string][];
   related: string[];
+  /**
+   * Source only: the English page is not published (no route, sitemap or listing), only its translations. For guides one
+   * market searches for but English doesn't (the 900-searches rule): Koi-Koi's 花札 ルール and 役一覧.
+   */
+  noEn?: true;
 };
 
 /**

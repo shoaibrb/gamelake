@@ -2561,14 +2561,22 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
   },
   koikoi: {
-    // Ahrefs JP 21 Nov 2026: 花札 58K KD 10, こいこい 10K KD 10, 花札 ルール 7.0K KD 8
+    // Ahrefs 21 Nov 2026: JP 花札 58K KD 10, こいこい 10K; US hanafuda 18K KD 42; BR hanafuda 2.9K KD 0; FR hanafuda 1.8K KD 0
     ja: {
       title: "花札 こいこい：無料で遊べる花札ゲーム",
       description: "花札のこいこいを無料で。同じ月の札を合わせて役をそろえ、勝負かこいこいか。三光や萩鹿蝶もルール付きでわかりやすく、Hopsと3段階で対戦。",
     },
     en: {
-      title: "Koi-Koi: Play Hanafuda Online Free",
-      description: "Play Koi-Koi free, the classic hanafuda flower-card game: match months, build yaku like Three Brights, then stop or call koi-koi against Hops.",
+      title: "Hanafuda Koi-Koi: Play Online Free",
+      description: "Play hanafuda free online: Koi-Koi, the classic flower-card game. Match months, build yaku like Three Brights, then stop or call koi-koi against Hops.",
+    },
+    pt: {
+      title: "Hanafuda Koi-Koi: jogue grátis online",
+      description: "Jogue hanafuda grátis: o Koi-Koi, clássico japonês das cartas de flores. Junte os meses, forme combinações e pare ou peça koi-koi contra o Hops.",
+    },
+    fr: {
+      title: "Hanafuda Koi-Koi : jouez gratuitement en ligne",
+      description: "Jouez au hanafuda gratuitement : le Koi-Koi, classique japonais des cartes à fleurs. Associez les mois, faites des combinaisons ou dites koi-koi.",
     },
   },
   scopa: {

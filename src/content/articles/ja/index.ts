@@ -12,6 +12,10 @@ import t_logic_puzzles_for_adults from "./logic-puzzles-for-adults";
 import t_tangram_shapes from "./tangram-shapes";
 import t_watermelon_game_tips from "./watermelon-game-tips";
 import t_fruit_merge_fruit_order from "./fruit-merge-fruit-order";
+// 21 Nov 2026 (Koi-Koi): 花札 ルール 7.0K KD 8, 花札 役一覧 6.3K KD 0 (+役 3.2K), 花札 月 2.0K KD 0 (+種類 1.0K).
+import t_hanafuda_rules from "./hanafuda-rules";
+import t_hanafuda_yaku from "./hanafuda-yaku";
+import t_hanafuda_cards from "./hanafuda-cards";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_play_pool,
@@ -20,4 +24,7 @@ export const translations: TranslatedArticle[] = [
   t_tangram_shapes,
   t_watermelon_game_tips,
   t_fruit_merge_fruit_order,
+  t_hanafuda_rules,
+  t_hanafuda_yaku,
+  t_hanafuda_cards,
 ];

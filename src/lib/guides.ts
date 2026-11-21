@@ -57,7 +57,7 @@ const byLocale: Record<Locale, LocalizedArticle[]> = Object.fromEntries(
   locales.map((l) => [
     l,
     l === "en"
-      ? articles.map((a) => ({ ...a, locale: l, source: a.slug }))
+      ? articles.filter((a) => !a.noEn).map((a) => ({ ...a, locale: l, source: a.slug }))
       : [...registry[l]]
           .filter((t) => englishOrder.has(t.source))
           .sort((a, b) => englishOrder.get(a.source)! - englishOrder.get(b.source)!)
