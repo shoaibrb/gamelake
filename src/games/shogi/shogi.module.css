@@ -172,6 +172,18 @@
   font-size: 9px;
   line-height: 13px;
 }
+.rest {
+  font: 600 12px var(--font-sans);
+  color: #7a6a50;
+}
+.tsTag {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #1f1a14;
+  color: #fbf6ea;
+  font: 700 13px var(--mincho);
+}
 .stand {
   padding: 10px;
   border-radius: 8px;

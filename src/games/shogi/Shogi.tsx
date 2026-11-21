@@ -38,6 +38,7 @@ import {
   bestMove,
   colOf,
   decodeMove,
+  encodeMove,
   inCheck,
   kingOf,
   legalMoves,
@@ -53,10 +54,15 @@ import {
   type Side,
   type State,
 } from "./engine";
-import { shStrings } from "./strings";
+import { shStrings, tsStrings } from "./strings";
+import { dailyTsume, loadTsume, tsumeState, type Tsume, type TsumeSets } from "./tsume";
+import { recordGame } from "../shared/profile";
+import { takeDailyLink, todayKey } from "../shared/dailies";
 import s from "./shogi.module.css";
 
-type Mode = Level | "2p" | "online";
+type Mode = Level | "2p" | "online" | "tsume";
+type Tz = { n: 1 | 3 | 5; idx: number; daily: boolean; p: Tsume; step: number; miss: number };
+const TSUME_KEY = "gl-shogi-tsume";
 type Phase = "menu" | "play";
 type Sel = { from: number } | { drop: number } | null;
 const PICK = "gl-shogi-pick";
@@ -108,12 +114,21 @@ function PieceArt({ t, up, size, gote }: { t: number; up: boolean; size: number;
   );
 }
 
-export function Shogi({ locale }: { locale: Locale }) {
+/** `tsume`: the 詰将棋 page, which opens on the puzzle menu. */
+export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boolean }) {
   const t = shStrings[locale];
+  const ts = tsStrings[locale];
   const o = onlineStrings[locale];
   const ja = locale === "ja";
   const embedded = !!useEmbed();
   const [phase, setPhase] = useState<Phase>("menu");
+  const [menu, setMenu] = useState<"vs" | "tsume">(tsume ? "tsume" : "vs");
+  const [tz, setTz] = useState<Tz | null>(null);
+  const [tsets, setTsets] = useState<TsumeSets | null>(null);
+  const [tlevel, setTlevel] = useState<1 | 3 | 5>(1);
+  /** Solved problems per level (indexes), and whether today's daily is done. */
+  const [solved, setSolved] = useState<Record<string, number[]>>({});
+  const [dailyDone, setDailyDone] = useState(false);
   const [mode, setMode] = useState<Mode>("medium");
   const [pick, setPick] = useState<Mode>("medium");
   const [g, setG] = useState<State>(() => newGame());
@@ -216,9 +231,10 @@ export function Shogi({ locale }: { locale: Locale }) {
   const nameOf = (side: Side) => {
     if (online) return side === mySide ? t.you : round.nameOf(side === SENTE ? (tv?.sente ?? 0) : 1 - (tv?.sente ?? 0)) || t.side[side];
     if (mode === "2p") return t.side[side];
+    if (mode === "tsume") return side === SENTE ? t.you : ts.defender;
     return side === SENTE ? t.you : t.hops;
   };
-  const isHops = (side: Side) => !online && mode !== "2p" && side === GOTE;
+  const isHops = (side: Side) => !online && mode !== "2p" && mode !== "tsume" && side === GOTE;
 
   useEffect(() => {
     if (!online || !tv) return;
@@ -247,6 +263,12 @@ export function Shogi({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     setProfile(loadProfile());
+    const prog = store<Record<string, number[]>>(TSUME_KEY);
+    if (prog) setSolved(prog);
+    setDailyDone(!!store(`gl-shogi-daily-${todayKey()}`));
+    if (tsume) void loadTsume().then(setTsets);
+    // the 詰将棋 page's #daily link opens today's problem
+    if (tsume && takeDailyLink()) setTimeout(() => void startTsume(3, true), 0);
     const saved = store<Mode>(PICK);
     if (saved && ["easy", "medium", "hard", "2p"].includes(saved)) setPick(saved);
     try {
@@ -288,6 +310,7 @@ export function Shogi({ locale }: { locale: Locale }) {
   const finish = useCallback(
     (st: State) => {
       if (recorded.current || online || !st.over) return;
+      if (mode === "tsume") return;
       recorded.current = true;
       const w = st.over.winner;
       const draw = w === "draw";
@@ -446,22 +469,138 @@ export function Shogi({ locale }: { locale: Locale }) {
     store(PICK, m);
     sfx.tap();
   };
+  // ---- tsume shogi ---------------------------------------------------------------------------
+  const startTsume = async (n: 1 | 3 | 5, daily = false, after?: number) => {
+    unlock();
+    const sets2 = tsets ?? (await loadTsume());
+    if (!tsets) setTsets(sets2);
+    const list = sets2[String(n) as "1" | "3" | "5"];
+    const done = new Set(solved[String(n)] ?? []);
+    let idx = daily ? dailyTsume(todayKey(), list.length) : list.findIndex((_, i) => !done.has(i) && (after === undefined || i > after));
+    if (idx < 0) idx = after !== undefined ? (after + 1) % list.length : 0;
+    const p = list[idx];
+    setMode("tsume");
+    setPhase("play");
+    setEnd(null);
+    setSel(null);
+    setPromo(null);
+    setHint(null);
+    setLesson(null);
+    setThinking(false);
+    recorded.current = false;
+    taught.current = false;
+    past.current = [];
+    startAt.current = Date.now();
+    const st = tsumeState(p);
+    freshIds(st.b);
+    setG(st);
+    setTz({ n, idx, daily, p, step: 0, miss: 0 });
+    say("idle", `${ts.n[[1, 3, 5].indexOf(n)]} · No. ${idx + 1}`);
+  };
+  const resetTsume = () => {
+    if (!tz) return;
+    const st = tsumeState(tz.p);
+    freshIds(st.b);
+    setG(st);
+    setTz({ ...tz, step: 0 });
+    setSel(null);
+    setHint(null);
+    setLesson(null);
+    sfx.tap();
+  };
+  // the defender answers along the main line; a mate ends the problem
+  useEffect(() => {
+    if (mode !== "tsume" || !tz || phase !== "play" || end) return;
+    if (g.over) {
+      if (recorded.current) return;
+      recorded.current = true;
+      const key = String(tz.n);
+      const next = { ...solved, [key]: Array.from(new Set([...(solved[key] ?? []), tz.idx])) };
+      if (!tz.daily) {
+        setSolved(next);
+        store(TSUME_KEY, next);
+      } else {
+        store(`gl-shogi-daily-${todayKey()}`, 1);
+        setDailyDone(true);
+      }
+      const p = profile ?? loadProfile();
+      const r = recordGame(p, { won: true, score: 0, difficulty: "shogi-tsume", practice: true });
+      setProfile({ ...p });
+      particles.current?.fireworks();
+      sfx.win();
+      haptic([20, 40, 20, 40, 60]);
+      say("win", ts.solved);
+      const sec = Math.round((Date.now() - startAt.current) / 1000);
+      setTimeout(
+        () =>
+          setEnd({
+            result: "won",
+            title: ts.solved,
+            body: ts.body(tz.n),
+            cells: [
+              { label: t.moves, value: String(tz.n) },
+              { label: ts.misses, value: String(tz.miss) },
+              { label: t.time, value: `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` },
+            ],
+            xp: r.xpGained,
+            hats: r.newHats,
+            leveled: r.leveledUp,
+            primary: { label: ts.next, onClick: () => void startTsume(tz.daily ? 3 : tz.n, false, tz.daily ? undefined : tz.idx) },
+          }),
+        900,
+      );
+      return;
+    }
+    if (tz.step % 2 === 1 && tz.step < tz.p.line.length) {
+      const id = setTimeout(() => {
+        const d = decodeMove(tz.p.line[tz.step]);
+        setTz({ ...tz, step: tz.step + 1 });
+        commit(g, d);
+      }, 520);
+      return () => clearTimeout(id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, tz, g, phase, end]);
+
   const toMenu = () => {
     if (online) table.leave();
     reqId.current++;
+    if (mode === "tsume") setMenu("tsume");
     setPhase("menu");
   };
 
   // ---- playing -------------------------------------------------------------------------------
   const live = phase === "play" && !end && !g.over && (!online || (view?.status === "playing" && table.phase === "live"));
-  const canAct = live && !thinking && !isHops(g.turn) && (!online || g.turn === mySide);
-  const legal = useMemo(() => (canAct ? legalMoves(g) : []), [g, canAct]);
+  const canAct =
+    live && !thinking && !isHops(g.turn) && (!online || g.turn === mySide) && (mode !== "tsume" || (g.turn === SENTE && !!tz && tz.step % 2 === 0));
+  // in tsume shogi only checks may be played, so only checks are shown
+  const legal = useMemo(() => (canAct ? (mode === "tsume" ? legalMoves(g).filter((m) => inCheck(apply(g, m).b, GOTE)) : legalMoves(g)) : []), [g, canAct, mode]);
   const mine = (m: Move) => (sel && "from" in sel ? m.from === sel.from : sel ? m.from < 0 && m.drop === sel.drop : false);
   const targets = sel ? legal.filter(mine) : [];
   const play = (m: Move) => {
     if (!canAct) return;
     unlock();
     setPromo(null);
+    if (mode === "tsume" && tz) {
+      const after = apply(g, m);
+      if (!inCheck(after.b, GOTE)) {
+        say("think", ts.mustCheck);
+        setSel(null);
+        sfx.flag();
+        return;
+      }
+      if (encodeMove(m) !== tz.p.line[tz.step]) {
+        setTz({ ...tz, miss: tz.miss + 1 });
+        say("nervous", ts.wrong);
+        setSel(null);
+        haptic([30, 30, 30]);
+        sfx.boom();
+        return;
+      }
+      setTz({ ...tz, step: tz.step + 1 });
+      commit(g, m);
+      return;
+    }
     if (online) {
       table.send({
         t: "move",
@@ -486,7 +625,10 @@ export function Shogi({ locale }: { locale: Locale }) {
     if (g.b[i] && sideOf(g.b[i]) === g.turn && legal.some((m) => m.from === i)) {
       setSel(sel && "from" in sel && sel.from === i ? null : { from: i });
       sfx.tap();
-    } else setSel(null);
+    } else {
+      if (mode === "tsume" && g.b[i] && sideOf(g.b[i]) === SENTE) say("think", ts.mustCheck);
+      setSel(null);
+    }
   };
   const tapHand = (side: Side, tp: number) => {
     if (!canAct || side !== g.turn || !legal.some((m) => m.drop === tp)) return;
@@ -497,6 +639,18 @@ export function Shogi({ locale }: { locale: Locale }) {
   const teach = () => {
     if (!canAct || online) return;
     unlock();
+    if (mode === "tsume" && tz) {
+      const h = decodeMove(tz.p.line[tz.step]);
+      taught.current = true;
+      setHint(h);
+      setSel(h.from >= 0 ? { from: h.from } : { drop: h.drop as number });
+      const w = why(g, h);
+      const line = t.why[w.k](t.pieces[w.t]);
+      setLesson(line);
+      say("think", line);
+      sfx.flag();
+      return;
+    }
     const m = bestMove(g, "medium");
     if (!m) return;
     taught.current = true;
@@ -597,6 +751,12 @@ export function Shogi({ locale }: { locale: Locale }) {
   const clock = (side: Side) => spent.current[side] + (live && g.turn === side ? Math.max(0, now - turnAt.current) : 0);
 
   const handRow = (side: Side, small: boolean) => {
+    if (mode === "tsume" && side === GOTE)
+      return (
+        <div className={s.hand} data-small={small || undefined}>
+          <span className={s.rest}>{ts.restHand}</span>
+        </div>
+      );
     const pcs = HAND_ORDER.filter((tp) => g.hand[side][tp] > 0);
     const up = side === bottom;
     return (
@@ -637,7 +797,11 @@ export function Shogi({ locale }: { locale: Locale }) {
         )}
       </div>
       {strip && handRow(side, true)}
-      <span className={s.clock}>{mmss(clock(side))}</span>
+      {mode === "tsume" ? (
+        side === SENTE && tz && <span className={s.tsTag}>{ts.n[[1, 3, 5].indexOf(tz.n)]}</span>
+      ) : (
+        <span className={s.clock}>{mmss(clock(side))}</span>
+      )}
       {strip && online && side === mySide && (
         <button type="button" className={`${s.resign} ${s.mini}`} onClick={doResign} disabled={!live}>
           {sure ? `${t.resign}?` : t.resign}
@@ -656,11 +820,18 @@ export function Shogi({ locale }: { locale: Locale }) {
       {sure ? `${t.resign}?` : t.resign}
     </button>
   );
-  const undoBtn = !online && (
-    <button type="button" className={s.soft} onClick={undo} disabled={!canUndo}>
-      {t.undo}
-    </button>
-  );
+  const undoBtn =
+    mode === "tsume" ? (
+      <button type="button" className={s.soft} onClick={resetTsume} disabled={!tz || tz.step === 0 || !!g.over}>
+        {ts.reset}
+      </button>
+    ) : (
+      !online && (
+        <button type="button" className={s.soft} onClick={undo} disabled={!canUndo}>
+          {t.undo}
+        </button>
+      )
+    );
 
   const boardSvg = (
     <div className={s.frame} style={{ width: boardW }}>
@@ -780,7 +951,13 @@ export function Shogi({ locale }: { locale: Locale }) {
     </div>
   );
 
-  const modeLabel = online ? o.online : mode === "2p" ? t.two : `vs Hops · ${t[mode]}`;
+  const modeLabel = online
+    ? o.online
+    : mode === "2p"
+      ? t.two
+      : mode === "tsume"
+        ? `${ts.tsume} · ${tz?.daily ? ts.daily : ts.n[[1, 3, 5].indexOf(tz?.n ?? 1)]}`
+        : `vs Hops · ${t[mode]}`;
   const endSkin = useMemo(
     () =>
       cozyEnd({
@@ -817,7 +994,7 @@ export function Shogi({ locale }: { locale: Locale }) {
       endSkin={endSkin}
       help={t.help}
       lesson={lesson}
-      teach={phase === "play" && !online && mode !== "2p" ? { onClick: teach, disabled: !canAct } : null}
+      teach={phase === "play" && !online && mode !== "2p" ? { onClick: () => void teach(), disabled: !canAct } : null}
       overlay={
         online && phase === "play" && !end && view?.status !== "playing" ? (
           <OnlineOverlay table={table} locale={locale} game="shogi" look={cz.online} />
@@ -827,17 +1004,63 @@ export function Shogi({ locale }: { locale: Locale }) {
       <div {...ctl.rootProps} className={cz.root}>
         <CozyBar
           locale={locale}
-          title={t.title}
+          title={(phase === "menu" ? menu === "tsume" : mode === "tsume") ? ts.tsume : t.title}
           mode={phase === "play" ? modeLabel : undefined}
           onMenu={phase === "play" ? toMenu : undefined}
           ctl={ctl}
           stats={phase === "play" && wide ? <CozyStat label={t.moves} value={g.ply} /> : undefined}
         />
-        {phase === "menu" ? (
+        {phase === "menu" && menu === "tsume" ? (
           <div className={cz.body}>
             <CozyStart
               locale={locale}
-              kicker={pick === "2p" ? t.two : t[pick === "online" ? "medium" : pick]}
+              kicker={ts.n[[1, 3, 5].indexOf(tlevel)]}
+              title={ts.tsume}
+              blurb={ts.tsumeHelp}
+              hero={
+                <div className={s.hero} aria-hidden="true">
+                  {[K, G, S, NN].map((tp, i) => (
+                    <PieceArt key={i} t={tp} up gote={i === 0} size={i === 0 ? 62 : 48} />
+                  ))}
+                </div>
+              }
+              diffs={([1, 3, 5] as const).map((n, i) => ({
+                id: String(n),
+                label: ts.n[i],
+                sub: tsets ? ts.solvedOf((solved[String(n)] ?? []).length, tsets[String(n) as "1" | "3" | "5"].length) : "",
+              }))}
+              diff={String(tlevel)}
+              onDiff={(id) => {
+                setTlevel(Number(id) as 1 | 3 | 5);
+                sfx.tap();
+              }}
+              cards={[
+                {
+                  id: "daily",
+                  icon: <Icon d={ICONS.cal} />,
+                  title: ts.daily,
+                  sub: dailyDone ? ts.dailyDone : ts.dailySub,
+                  onClick: () => void startTsume(3, true),
+                },
+                {
+                  id: "vs",
+                  icon: <Icon d={ICONS.users} />,
+                  title: ts.vsHops,
+                  sub: ts.vsHopsSub,
+                  onClick: () => {
+                    setMenu("vs");
+                    sfx.tap();
+                  },
+                },
+              ]}
+              onPlay={() => void startTsume(tlevel)}
+            />
+          </div>
+        ) : phase === "menu" ? (
+          <div className={cz.body}>
+            <CozyStart
+              locale={locale}
+              kicker={pick === "2p" ? t.two : t[pick === "easy" || pick === "hard" ? pick : "medium"]}
               title={t.title}
               blurb={t.help}
               hero={
@@ -855,6 +1078,17 @@ export function Shogi({ locale }: { locale: Locale }) {
               diff={pick === "2p" ? undefined : pick}
               onDiff={(id) => choose(id as Mode)}
               cards={[
+                {
+                  id: "tsume",
+                  icon: <Icon d={ICONS.play} />,
+                  title: ts.tsume,
+                  sub: ts.tsumeSub,
+                  onClick: () => {
+                    setMenu("tsume");
+                    if (!tsets) void loadTsume().then(setTsets);
+                    sfx.tap();
+                  },
+                },
                 {
                   id: "2p",
                   icon: <Icon d={ICONS.users} />,
@@ -908,7 +1142,13 @@ export function Shogi({ locale }: { locale: Locale }) {
                       <div className={s.ink}>{lesson ?? (thinking ? `${t.hops}: ${t.hop.thinking}` : `${t.hops}: ${quip}`)}</div>
                       <div className={s.btns}>
                         {undoBtn}
-                        {resignBtn}
+                        {mode === "tsume" ? (
+                          <button type="button" className={s.dark} onClick={teach} disabled={!canAct}>
+                            {t.hint}
+                          </button>
+                        ) : (
+                          resignBtn
+                        )}
                       </div>
                     </aside>
                   </div>
@@ -926,7 +1166,7 @@ export function Shogi({ locale }: { locale: Locale }) {
                             {t.hint}
                           </button>
                         )}
-                        {resignBtn}
+                        {mode !== "tsume" && resignBtn}
                       </div>
                     )}
                   </div>

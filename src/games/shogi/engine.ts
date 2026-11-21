@@ -221,9 +221,10 @@ export function attacked(b: number[], y: number, by: Side): boolean {
   return false;
 }
 
+/** Is `side`'s king attacked? A side with no king (the attacker in a tsume problem) is never in check. */
 export function inCheck(b: number[], side: Side): boolean {
   const k = kingOf(b, side);
-  return k < 0 || attacked(b, k, (1 - side) as Side);
+  return k >= 0 && attacked(b, k, (1 - side) as Side);
 }
 
 // ---- making moves in place (search) and on a copy (game) -------------------------------------------
