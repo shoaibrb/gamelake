@@ -69,6 +69,29 @@ const tr: GuideSet = {
         ["Tangram çocuklar için iyi mi?", "Evet. Şekil ve uzam algısını geliştirir; Kolay seviyede yardımcı çizgiler de görünür."],
       ],
     },
+    spotdiff: {
+      intro:
+        "Farkı Bul'u ücretsiz oyna: iki resim aynı görünüyor ama birkaç şey değişmiş. Seviyeyi geçmek için her farka iki resimden birinde dokun. Seviyeler hiç tekrarlanmaz ve taktığın tarzda oynanır: Gazete Karikatürü, Suluboya Atölyesi ya da Kil Diorama.",
+      howTo: [
+        "Bir resimden diğerine bak. Bir şey eksik, rengi ya da şekli farklı, daha büyük ya da küçük, yeri değişmiş, öbür yöne dönmüş olabilir ya da bir şeyden daha az veya daha çok olabilir.",
+        "Farka iki resimden birinde dokun. Bir halka iki resimde de işaretler, alttaki noktalar kalanları sayar.",
+        "Yanlış dokunuş süreye 5 saniye ekler; dokunmadan önce bak. Seviyeyi bitirmek için hepsini bul.",
+        "Kolay'da 5 büyük, Normal'de 7, Zor'da 9 küçük ve ince fark var. Günlük oyun herkes için aynı Normal resim, günde bir deneme.",
+      ],
+      tips: [
+        "Şerit şerit çalış: önce üst kısmı, sonra ortayı, sonra altı karşılaştır, her seferinde bir nesne.",
+        "Önce renklere bak, sonra şeyleri say (kitaplar, çiçekler, mumlar), sonra hangi yöne baktıklarına bak.",
+        "Zor'da küçük kaymaları ara: biraz sola kaymış bir kupa, biraz aşağı inmiş bir çerçeve.",
+        "Takıldın mı? Hops'a dokun: farkın saklandığı yeri çember içine alır. O oyun sıralamaya girmez.",
+      ],
+      faq: [
+        ["Farkı Bul nasıl oynanır?", "Neredeyse aynı iki resmi karşılaştır ve farklı olan her yere dokun. Bitirmek için hepsini bul; yanlış dokunuş 5 saniye ekler."],
+        ["Kaç fark var?", "Kolay'da 5, Normal'de 7, Zor'da 9. Günlük resimde 7 fark var."],
+        ["Seviyeler tekrarlanır mı?", "Hayır. Her seviyenin kendi sahnesi ve kendi farkları var: 12. seviye herkes için aynıdır ama 13. seviyeyle asla aynı değildir."],
+        ["Diğer tarzları nasıl açarım?", "Gazete Karikatürü ücretsiz. Suluboya Atölyesi 10. seviyede, Kil Diorama 20. seviyede açılır; başlangıç kartından ya da Profil › Ödüller'den seç."],
+        ["Arkadaşlarla oynayabilir miyim?", "Evet. Çevrimiçi 2–4 oyuncu tek resmi paylaşır: bir farka ilk dokunan onu alır, yanlış dokunuş seni 2 saniye dondurur. En çok bulan kazanır."],
+      ],
+    },
     applegame: {
       intro:
         "Elma Oyunu'nu ücretsiz oyna: sayılarının toplamı tam 10 olan elmaların üzerine kutu çiz, kasadan çıksınlar. 170 elmalık kasadan toplayabildiğin kadar elma toplamak için 2 dakikan var.",

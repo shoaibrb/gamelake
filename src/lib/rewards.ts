@@ -7,6 +7,7 @@
  *  - avatars: animated characters (src/lib/avatarArt.ts) in place of your letter
  *  - tables: the Pool table's finish (walnut & brass, tournament black, navy & gold); listed once Pool is out (`POOL_LIVE`)
  *  - sort: Water Sort's look (Perfume Atelier, Matcha Café, Moonlit Apothecary), each with its own music and pour sounds
+ *  - spot: Spot the Difference's look (Funny Pages, Watercolour Atelier, Clay Diorama), the same levels drawn three ways
  *  - memory: Memory Match's cards (Zellige Tiles, Cosmic Postcards, Island Explorer), the same boards with other pictures
  * Each has a tier (common, rare, epic, legendary) that sets how much it moves and shines.
  * What you own is worked out from your level and achievements (nothing to store or sync); only what you
@@ -15,7 +16,7 @@
  * The gold frame and crown are not in the catalogue: the leaderboard gives them to last week's top 3.
  */
 
-export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table" | "sort" | "memory";
+export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball" | "table" | "sort" | "memory" | "spot";
 
 /** Pool's table skins are in the catalogue (and the Rewards sheet) since Pool went live (17 Nov 2026). */
 export const POOL_LIVE = true;
@@ -38,6 +39,19 @@ export const MEMORY_LOOK: Record<string, { back: string; edge: string; dot: stri
   zellige: { back: "#14706b", edge: "#f6efe2", dot: "#e07a4f" },
   cosmic: { back: "linear-gradient(135deg,#5b3fd1,#1e8fb8)", edge: "rgba(255,255,255,.5)", dot: "#ffd36e" },
   island: { back: "linear-gradient(180deg,#1fa39b 0 62%,#f3dfae 62%)", edge: "rgba(255,255,255,.6)", dot: "#ff9d5c" },
+};
+
+/** Spot the Difference's looks (Shoaib approved the looks canvas, 21 Nov 2026: "unlock with levelling up"). */
+export const SPOT_LOOKS: Reward[] = [
+  { id: "ink", kind: "spot", unlock: { start: true } },
+  { id: "wash", kind: "spot", unlock: { level: 10 }, tier: "r" },
+  { id: "clay", kind: "spot", unlock: { level: 20 }, tier: "e" },
+];
+/** How each Spot the Difference look shows in the Rewards sheet: paper, ink line and two of its colours. */
+export const SPOT_LOOK: Record<string, { bg: string; line: string; c: [string, string]; ring: string }> = {
+  ink: { bg: "#fbf6e9", line: "#1d1a16", c: ["#f2c230", "#4a7fc8"], ring: "#d23a2a" },
+  wash: { bg: "#f7f0e3", line: "rgba(59,47,38,.35)", c: ["#e39aa6", "#6f9a5c"], ring: "#b4532a" },
+  clay: { bg: "#ffe9d6", line: "transparent", c: ["#ff8a73", "#7d8ae0"], ring: "#2bb39a" },
 };
 
 /** Water Sort's looks (Shoaib approved the Themes board, 20 Nov 2026): the same puzzles in three moods. */
@@ -78,9 +92,9 @@ export type Reward = {
   limited?: string;
 };
 
-export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string; sort: string; memory: string };
+export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string; table: string; sort: string; memory: string; spot: string };
 
-export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut", sort: "atelier", memory: "zellige" };
+export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white", table: "walnut", sort: "atelier", memory: "zellige", spot: "ink" };
 
 /** How rare each badge's title is (the rest are common). */
 const TITLE_TIER: Record<string, Tier> = {
@@ -141,6 +155,7 @@ export const REWARDS: Reward[] = [
   ...(POOL_LIVE ? TABLE_SKINS : []),
   ...SORT_LOOKS,
   ...MEMORY_LOOKS,
+  ...SPOT_LOOKS,
 ];
 
 export const tierOf = (r: Reward | undefined): Tier => r?.tier ?? "c";
@@ -213,7 +228,7 @@ export const rewardOf = (kind: RewardKind, id: string) => REWARDS.find((r) => r.
 /** What you wear, with anything you don't own (or that doesn't exist) put back to the default. */
 export function cleanEquip(eq: Partial<Equipped> | null | undefined, e: Earned): Equipped {
   const out = { ...NO_EQUIP };
-  for (const k of ["avatar", "frame", "title", "back", "ball", "table", "sort", "memory"] as const) {
+  for (const k of ["avatar", "frame", "title", "back", "ball", "table", "sort", "memory", "spot"] as const) {
     const id = eq?.[k];
     // a sponsored back or ball you earned
     if (typeof id === "string" && (k === "back" || k === "ball") && e.sp?.[id]?.kind === k) {

@@ -69,6 +69,29 @@ const en: GuideSet = {
         ["Is Tangram good for kids?", "Yes. It builds shape sense and spatial thinking, and Easy shows the lines inside the shape as a help."],
       ],
     },
+    spotdiff: {
+      intro:
+        "Play Spot the Difference free online: two pictures look the same, but a few things changed. Tap every difference on either picture to win the level. Levels never repeat, and each one plays in the art style you wear: Funny Pages, Watercolour Atelier or Clay Diorama.",
+      howTo: [
+        "Look from one picture to the other. Something may be missing, a different colour, a different shape, bigger or smaller, moved, turned the other way, or there may be more or fewer of something.",
+        "Tap the difference on either picture. A circle marks it on both, and the dots under the pictures count what's left.",
+        "A wrong tap adds 5 seconds to your time, so look before you tap. Find them all to finish the level.",
+        "Easy has 5 bigger differences, Normal 7 and Hard 9 smaller, subtler ones. The Daily is one Normal picture for everyone, one try a day.",
+      ],
+      tips: [
+        "Work in strips: compare the top of both pictures, then the middle, then the bottom, one object at a time.",
+        "Check colours first, then count things (books, flowers, candles), then look at which way things face.",
+        "On Hard, look for small moves: a mug a step to the left, a picture frame a little lower.",
+        "Stuck? Tap Hops: he circles the area where a difference hides. That run stays off the leaderboard.",
+      ],
+      faq: [
+        ["How do you play spot the difference?", "Compare two nearly identical pictures and tap every place where they differ. Find all the differences to finish; a wrong tap adds 5 seconds."],
+        ["How many differences are there?", "Easy levels have 5, Normal 7 and Hard 9. The Daily picture has 7."],
+        ["Do the levels repeat?", "No. Every level has its own layout and its own differences, built from the level number, so level 12 is the same for everyone but never the same as level 13."],
+        ["How do I unlock the other art styles?", "Funny Pages is free. Watercolour Atelier opens at level 10 and Clay Diorama at level 20; pick them on the start card or in Me › Rewards. Every level works in every style."],
+        ["Can I play with friends?", "Yes. Online, 2 to 4 players share one picture: whoever taps a difference first wins it, and a wrong tap freezes you for 2 seconds. Most differences wins."],
+      ],
+    },
     applegame: {
       intro:
         "Play the Apple Game free online: drag a box over apples whose numbers add up to exactly 10 and they drop out of the crate. You have 2 minutes to pick as many apples as you can, in a crate of 170.",

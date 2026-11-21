@@ -69,6 +69,29 @@ const es: GuideSet = {
         ["¿Es bueno para niños?", "Sí. Ayuda a entender las formas y el espacio, y en Fácil se ven las líneas de ayuda."],
       ],
     },
+    spotdiff: {
+      intro:
+        "Juega gratis a Encuentra las diferencias: dos imágenes parecen iguales, pero algunas cosas cambian. Toca cada diferencia en cualquiera de las dos para pasar el nivel. Los niveles nunca se repiten y se juegan en el estilo que lleves: Tiras cómicas, Taller de acuarela o Diorama de plastilina.",
+      howTo: [
+        "Mira de una imagen a la otra. Puede faltar algo, cambiar de color o de forma, ser más grande o más pequeño, estar movido, mirar al otro lado o haber más o menos de algo.",
+        "Toca la diferencia en cualquiera de las imágenes. Un círculo la marca en las dos y los puntos de abajo cuentan las que quedan.",
+        "Un toque equivocado suma 5 segundos, así que mira antes de tocar. Encuéntralas todas para terminar el nivel.",
+        "Fácil tiene 5 diferencias grandes, Normal 7 y Difícil 9 más pequeñas y sutiles. El reto diario es una imagen Normal para todos, un intento al día.",
+      ],
+      tips: [
+        "Ve por franjas: compara la parte de arriba, luego el centro y luego la de abajo, objeto por objeto.",
+        "Primero los colores, luego cuenta cosas (libros, flores, velas) y después mira hacia dónde miran.",
+        "En Difícil busca movimientos pequeños: una taza un poco a la izquierda, un cuadro algo más abajo.",
+        "¿Atascado? Toca a Hops: rodea la zona donde se esconde una diferencia. Esa partida no entra en la clasificación.",
+      ],
+      faq: [
+        ["¿Cómo se juega a encontrar las diferencias?", "Compara dos imágenes casi iguales y toca cada lugar donde no coinciden. Encuéntralas todas para terminar; un toque equivocado suma 5 segundos."],
+        ["¿Cuántas diferencias hay?", "Fácil tiene 5, Normal 7 y Difícil 9. La imagen diaria tiene 7."],
+        ["¿Se repiten los niveles?", "No. Cada nivel tiene su propia escena y sus propias diferencias: el nivel 12 es igual para todos, pero nunca igual al 13."],
+        ["¿Cómo desbloqueo los otros estilos?", "Tiras cómicas es gratis. Taller de acuarela se abre en el nivel 10 y Diorama de plastilina en el 20; elígelos en la tarjeta de inicio o en Perfil › Premios."],
+        ["¿Puedo jugar con amigos?", "Sí. Online, de 2 a 4 jugadores comparten una imagen: quien toca primero una diferencia se la lleva y un toque equivocado te congela 2 segundos. Gana quien encuentre más."],
+      ],
+    },
     applegame: {
       intro:
         "Juega gratis al Juego de las Manzanas: arrastra un recuadro sobre manzanas cuyos números sumen exactamente 10 y saldrán de la caja. Tienes 2 minutos para recoger todas las que puedas de una caja de 170.",

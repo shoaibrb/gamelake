@@ -69,6 +69,29 @@ const fr: GuideSet = {
         ["Le tangram est-il bien pour les enfants ?", "Oui. Il développe le sens des formes et de l'espace, et le niveau Facile montre des traits d'aide."],
       ],
     },
+    spotdiff: {
+      intro:
+        "Joue gratuitement au Jeu des différences : deux images semblent identiques, mais quelques détails ont changé. Touche chaque différence sur l'une ou l'autre pour réussir le niveau. Les niveaux ne se répètent jamais et se jouent dans le style que tu portes : Pages de BD, Atelier aquarelle ou Diorama en pâte à modeler.",
+      howTo: [
+        "Passe d'une image à l'autre. Un objet peut manquer, changer de couleur ou de forme, être plus grand ou plus petit, déplacé, tourné dans l'autre sens, ou il peut y en avoir plus ou moins.",
+        "Touche la différence sur l'une des images. Un cercle la marque sur les deux et les points sous les images comptent celles qui restent.",
+        "Une touche ratée ajoute 5 secondes : regarde avant de toucher. Trouve-les toutes pour finir le niveau.",
+        "Facile a 5 grandes différences, Normal 7 et Difficile 9 plus petites et plus fines. Le défi du jour est une image Normal pour tous, un essai par jour.",
+      ],
+      tips: [
+        "Travaille par bandes : compare le haut des deux images, puis le milieu, puis le bas, un objet à la fois.",
+        "Vérifie d'abord les couleurs, puis compte (livres, fleurs, bougies), puis regarde de quel côté les choses sont tournées.",
+        "En Difficile, cherche les petits déplacements : une tasse un peu à gauche, un cadre un peu plus bas.",
+        "Bloqué ? Touche Hops : il entoure la zone où se cache une différence. Cette partie n'entre pas au classement.",
+      ],
+      faq: [
+        ["Comment jouer au jeu des différences ?", "Compare deux images presque identiques et touche chaque endroit où elles diffèrent. Trouve-les toutes pour finir ; une touche ratée ajoute 5 secondes."],
+        ["Combien y a-t-il de différences ?", "5 en Facile, 7 en Normal et 9 en Difficile. L'image du jour en a 7."],
+        ["Les niveaux se répètent-ils ?", "Non. Chaque niveau a sa scène et ses différences : le niveau 12 est le même pour tous, mais jamais le même que le 13."],
+        ["Comment débloquer les autres styles ?", "Pages de BD est gratuit. L'Atelier aquarelle s'ouvre au niveau 10 et le Diorama en pâte à modeler au niveau 20 ; choisis-les sur la carte de départ ou dans Profil › Récompenses."],
+        ["Peut-on jouer entre amis ?", "Oui. En ligne, 2 à 4 joueurs partagent une image : le premier qui touche une différence la gagne, et une touche ratée te gèle 2 secondes. Celui qui en trouve le plus gagne."],
+      ],
+    },
     applegame: {
       intro:
         "Jouez gratuitement au Jeu des Pommes : tracez un cadre sur des pommes dont les nombres font exactement 10 et elles sortent de la caisse. Vous avez 2 minutes pour en cueillir le plus possible, dans une caisse de 170.",

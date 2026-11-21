@@ -69,6 +69,29 @@ const de: GuideSet = {
         ["Ist Tangram gut für Kinder?", "Ja. Es schult Formgefühl und räumliches Denken, und auf Leicht helfen Linien in der Form."],
       ],
     },
+    spotdiff: {
+      intro:
+        "Spiel Suchbilder kostenlos online: Zwei Bilder sehen gleich aus, aber ein paar Dinge sind anders. Tippe jeden Unterschied auf einem der Bilder an, um das Level zu schaffen. Die Level wiederholen sich nie und laufen in dem Stil, den du trägst: Comicseite, Aquarell-Atelier oder Knete-Diorama.",
+      howTo: [
+        "Schau von einem Bild zum anderen. Etwas kann fehlen, eine andere Farbe oder Form haben, größer oder kleiner sein, verschoben, andersherum gedreht, oder es gibt mehr oder weniger davon.",
+        "Tippe den Unterschied auf einem der Bilder an. Ein Kreis markiert ihn auf beiden, und die Punkte unter den Bildern zählen, was noch fehlt.",
+        "Ein falscher Tipp kostet 5 Sekunden, also erst schauen, dann tippen. Finde alle, um das Level zu beenden.",
+        "Leicht hat 5 größere Fehler, Normal 7 und Schwer 9 kleinere, feinere. Das Tagesbild ist ein Normal-Bild für alle, ein Versuch am Tag.",
+      ],
+      tips: [
+        "Geh in Streifen vor: erst oben vergleichen, dann die Mitte, dann unten, ein Ding nach dem anderen.",
+        "Erst die Farben prüfen, dann zählen (Bücher, Blumen, Kerzen), dann schauen, wohin etwas zeigt.",
+        "Auf Schwer such kleine Verschiebungen: eine Tasse ein Stück nach links, ein Bilderrahmen etwas tiefer.",
+        "Festgefahren? Tipp Hops an: Er kreist die Gegend ein, in der ein Fehler steckt. Dieser Lauf kommt nicht in die Bestenliste.",
+      ],
+      faq: [
+        ["Wie spielt man Suchbilder?", "Vergleiche zwei fast gleiche Bilder und tippe jede Stelle an, an der sie sich unterscheiden. Finde alle Fehler; ein falscher Tipp kostet 5 Sekunden."],
+        ["Wie viele Fehler gibt es?", "Leicht hat 5, Normal 7 und Schwer 9. Das Tagesbild hat 7."],
+        ["Wiederholen sich die Level?", "Nein. Jedes Level hat seine eigene Szene und eigene Fehler: Level 12 ist für alle gleich, aber nie gleich wie Level 13."],
+        ["Wie schalte ich die anderen Stile frei?", "Die Comicseite ist frei. Das Aquarell-Atelier öffnet sich auf Level 10, das Knete-Diorama auf Level 20; wähl sie auf der Startkarte oder unter Profil › Belohnungen."],
+        ["Kann ich mit Freunden spielen?", "Ja. Online teilen sich 2 bis 4 Spieler ein Bild: Wer einen Fehler zuerst antippt, bekommt ihn, ein falscher Tipp friert dich 2 Sekunden ein. Wer die meisten findet, gewinnt."],
+      ],
+    },
     applegame: {
       intro:
         "Spiel das Apfelspiel kostenlos online: Zieh einen Rahmen über Äpfel, deren Zahlen zusammen genau 10 ergeben, und sie fallen aus der Kiste. Du hast 2 Minuten, um aus einer Kiste mit 170 Äpfeln so viele wie möglich zu pflücken.",

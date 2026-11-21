@@ -125,6 +125,8 @@ export const ART: Record<string, Prim[]> = {
     { d: cir(50, 50, 41), w: 1, o: 0.55 },
   ],
   peony: peony(),
+  // a magnifying glass (Spot the Difference)
+  magnify: [{ d: cir(42, 42, 26), w: 2.2 }, { d: cir(42, 42, 20), w: 0.9, o: 0.5 }, { d: "M61 61L84 84", w: 6 }],
   // three cells of honeycomb (Word Hive)
   hexes: [
     { d: "M30 22L46 22L54 36L46 50L30 50L22 36Z" + "M54 36L70 36L78 50L70 64L54 64L46 50Z" + "M30 50L46 50L54 64L46 78L30 78L22 64Z", w: 1.4 },
@@ -1089,6 +1091,36 @@ export const SCENES: Record<string, Scene> = {
     marks: [
       ["rings", 6, 86, 120, 0],
       ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
+  // Spot the Difference: each look's paper (Funny Pages newsprint, Watercolour paper, Clay's peach table), a magnifying glass
+  spotdiff: {
+    c: ["#f7f1e1", "#efe6cf", "#e6dabd"],
+    tex: "weave",
+    ink: "#1d1a16",
+    a: 0.07,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
+  spotdiffWash: {
+    c: ["#f8f2e6", "#efe4d0", "#e4d4b8"],
+    tex: "weave",
+    ink: "#7d5a40",
+    a: 0.08,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
+  spotdiffClay: {
+    c: ["#ffeedd", "#ffe0c8", "#f7cdb0"],
+    ink: "#b06a4a",
+    a: 0.08,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
     ],
   },
   // Apple Game: orchard linen, an apple at two corners

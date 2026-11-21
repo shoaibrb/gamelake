@@ -69,6 +69,29 @@ const pt: GuideSet = {
         ["Tangram é bom para crianças?", "Sim. Desenvolve noção de formas e espaço, e no Fácil aparecem linhas de ajuda."],
       ],
     },
+    spotdiff: {
+      intro:
+        "Jogue o Jogo dos 7 Erros grátis online: duas imagens parecem iguais, mas algumas coisas mudaram. Toque em cada diferença em qualquer uma delas para passar de nível. Os níveis nunca se repetem e você joga no estilo que estiver usando: Tirinhas, Ateliê de aquarela ou Diorama de massinha.",
+      howTo: [
+        "Olhe de uma imagem para a outra. Algo pode faltar, mudar de cor ou de forma, estar maior ou menor, fora do lugar, virado para o outro lado, ou pode haver mais ou menos de alguma coisa.",
+        "Toque na diferença em qualquer imagem. Um círculo marca nas duas e os pontos embaixo contam quantas faltam.",
+        "Um toque errado soma 5 segundos, então olhe antes de tocar. Ache todas para terminar o nível.",
+        "Fácil tem 5 diferenças maiores, Normal 7 e Difícil 9 menores e mais sutis. O desafio diário é uma imagem Normal para todos, uma tentativa por dia.",
+      ],
+      tips: [
+        "Vá por faixas: compare o alto, depois o meio, depois a parte de baixo, um objeto de cada vez.",
+        "Confira as cores primeiro, depois conte as coisas (livros, flores, velas) e veja para que lado estão viradas.",
+        "No Difícil, procure mudanças pequenas: uma caneca um pouco para a esquerda, um quadro mais baixo.",
+        "Travou? Toque no Hops: ele circula a área onde há um erro. Essa partida não entra no ranking.",
+      ],
+      faq: [
+        ["Como se joga o jogo dos 7 erros?", "Compare duas imagens quase iguais e toque em cada lugar onde elas diferem. Ache todas para terminar; um toque errado soma 5 segundos."],
+        ["Quantas diferenças há?", "O Fácil tem 5, o Normal 7 e o Difícil 9. A imagem do dia tem 7."],
+        ["Os níveis se repetem?", "Não. Cada nível tem sua cena e suas diferenças: o nível 12 é igual para todos, mas nunca igual ao 13."],
+        ["Como desbloqueio os outros estilos?", "Tirinhas é grátis. O Ateliê de aquarela abre no nível 10 e o Diorama de massinha no 20; escolha no cartão inicial ou em Perfil › Prêmios."],
+        ["Dá para jogar com amigos?", "Sim. Online, de 2 a 4 jogadores dividem uma imagem: quem toca primeiro numa diferença leva, e um toque errado congela você por 2 segundos. Quem achar mais vence."],
+      ],
+    },
     applegame: {
       intro:
         "Jogue grátis o Jogo da Maçã: arraste um quadro sobre maçãs cujos números somem exatamente 10 e elas saem da caixa. Você tem 2 minutos para pegar o máximo de maçãs de uma caixa com 170.",

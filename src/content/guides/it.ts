@@ -68,6 +68,29 @@ const it: GuideSet = {
         ["Il tangram va bene per i bambini?", "Sì. Allena il senso delle forme e dello spazio, e in Facile si vedono le linee di aiuto."],
       ],
     },
+    spotdiff: {
+      intro:
+        "Gioca gratis a Trova le differenze: due immagini sembrano uguali, ma qualcosa è cambiato. Tocca ogni differenza su una delle due per superare il livello. I livelli non si ripetono mai e si giocano nello stile che indossi: Pagine a fumetti, Atelier di acquerello o Diorama di plastilina.",
+      howTo: [
+        "Guarda da un'immagine all'altra. Qualcosa può mancare, cambiare colore o forma, essere più grande o più piccolo, spostato, girato dall'altra parte, o possono essercene di più o di meno.",
+        "Tocca la differenza su una delle immagini. Un cerchio la segna su entrambe e i pallini sotto contano quelle che restano.",
+        "Un tocco sbagliato aggiunge 5 secondi: guarda prima di toccare. Trovale tutte per finire il livello.",
+        "Facile ha 5 differenze grandi, Normale 7 e Difficile 9 più piccole e sottili. La sfida del giorno è un'immagine Normale per tutti, un tentativo al giorno.",
+      ],
+      tips: [
+        "Procedi a fasce: confronta la parte alta, poi il centro, poi il basso, un oggetto alla volta.",
+        "Controlla prima i colori, poi conta (libri, fiori, candele), poi guarda da che parte sono girate le cose.",
+        "In Difficile cerca piccoli spostamenti: una tazza un po' a sinistra, una cornice un po' più in basso.",
+        "Bloccato? Tocca Hops: cerchia la zona dove si nasconde una differenza. Quella partita resta fuori dalla classifica.",
+      ],
+      faq: [
+        ["Come si gioca a trova le differenze?", "Confronta due immagini quasi identiche e tocca ogni punto in cui sono diverse. Trovale tutte per finire; un tocco sbagliato aggiunge 5 secondi."],
+        ["Quante differenze ci sono?", "5 in Facile, 7 in Normale e 9 in Difficile. L'immagine del giorno ne ha 7."],
+        ["I livelli si ripetono?", "No. Ogni livello ha la sua scena e le sue differenze: il livello 12 è uguale per tutti, ma mai uguale al 13."],
+        ["Come sblocco gli altri stili?", "Pagine a fumetti è gratis. L'Atelier di acquerello si apre al livello 10 e il Diorama di plastilina al 20; sceglili sulla scheda iniziale o in Profilo › Premi."],
+        ["Posso giocare con gli amici?", "Sì. Online da 2 a 4 giocatori condividono un'immagine: chi tocca per primo una differenza la prende, e un tocco sbagliato ti blocca per 2 secondi. Vince chi ne trova di più."],
+      ],
+    },
     applegame: {
       intro:
         "Gioca gratis al Gioco delle Mele: trascina un riquadro su mele i cui numeri fanno esattamente 10 e usciranno dalla cassetta. Hai 2 minuti per raccoglierne il più possibile da una cassetta di 170.",

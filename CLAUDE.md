@@ -86,6 +86,34 @@ turned a quarter (10 × 17; drawing only). Numbers in Lilita One (`/fonts/appleg
 Relax to the end card with Hops' hints), `classic.py` (2-minute clock with Playwright's clock, Daily's golden apples).
 The Cozy bar now sits above the board (`z-index: 5`), so Hops' bubble is never hidden under a big board.
 
+## Spot the Difference (間違い探し / 틀린그림찾기, 21 Nov 2026)
+`src/games/spotdiff/` (id `spotdiff`; slugs on each market's term, Ahrefs in games.ts and the project doc gamelake-spot-difference-hidden-objects:
+en spot-the-difference, pt jogo-dos-7-erros, de suchbilder, ja machigai-sagashi …). Shoaib approved the looks canvas
+(https://claude.ai/artifact/AMcz6oJSxbJ1nHRSt3v7vZ) and the picture preview (https://claude.ai/artifact/N5AzcvmFgFpJhBQSBAdSkA).
+- Pictures are DESCRIBED, not drawn: `art/props.ts` + `art/props2.ts` (~90 props: shapes with colour roles, `ops` they can change by),
+  `art/scenes.ts` + `art/scenes2.ts` (12 scenes of 400 × 280 with slots), `art/build.ts` (`buildLevel(scene, seed, d)`: picture A from
+  the slots, then 5/7/9 differences of presence/colour/variant/count/flip/size/move, one per slot, boxes apart, big enough for the
+  difficulty, inside the frame; `hit` with `TAP_PAD`), `art/render.ts` (the same layout in three looks as an `El` tree: `ink` Funny
+  Pages, `wash` Watercolour Atelier, `clay` Clay Diorama; `toSvg` for tools). Content rules hold in the props (no pigs, flags, text,
+  brands, alcohol). Check new props/scenes with `/home/claude/tools/spot/lint.ts` (every scene reaches its count, nothing out of
+  frame) and look at `preview.ts` (`ONE=1` = one picture per scene and look).
+- `engine.ts` (shared with the table): `levelFor(d, n)` (own seed per level, scenes in a shuffled order per lap: never repeats),
+  `dailyLevel(day)` (Normal, walk from `DAILY_FROM`), `onlineLevel(seed)`, `MISS_MS` 5 s a wrong tap, stars by `PAR_S`, `areaOf` (Hops'
+  hint words). Looks are rewards of kind `spot` (`SPOT_LOOKS`: ink free, wash level 10, clay level 20; Rewards tab, swatch `rwSpot`),
+  picked on the start card; `looks.ts` = each look's music (romance band) and sounds; fonts Lilita One / Fraunces / Fredoka; backdrops
+  `spotdiff`/`spotdiffWash`/`spotdiffClay` (motif `magnify`).
+- Page: own Cozy frame; pictures side by side or stacked, whichever is bigger; the picture is memoised (`PictureArt`) and circles,
+  crosses and Hops' dashed hint ring sit in an overlay SVG. Boards = TIME (seconds incl. misses, fewest first; API `TIME_GAMES`),
+  modes easy/medium/hard/daily; Teach me makes the run practice. Progress `gl-spotdiff-level-<d>`, bests `gl-spotdiff-best-*`,
+  daily `gl-spotdiff-daily-<day>` (ONE_SHOT, bit appended to DAILY_BITS).
+- Online 2–4 (live plugin `tables/src/plugins/spotdiff.ts`, hz 0): one Normal level from the table's seed, every tap goes to the table
+  and is judged with `hit`; first tap wins a difference (circled in that seat's colour), a miss freezes the seat `FREEZE_MS` 2 s, most
+  wins, 3 min cap; Hops in empty seats finds one every 9–17 s. Input changes set `dirty` so the next step saves and sends.
+- Guide diagram kind `spotdiff` (`SpotDiffDiagram.tsx`: a real level, `marks`, `hint`, `look`); en how-to-play-spot-the-difference.
+  Cover rendered from the real art: `/home/claude/tools/spot/cover/make.ts`. Tests: `/home/claude/tests/spot/play.py` (desktop Normal +
+  phone Easy to the end card with a miss), `looks.py` (wash/clay + Teach me), `net.py` (two browsers on one table to both end cards).
+- Next (project doc): ~30 scenes; hidden objects later for en/de/fr/ko only.
+
 ## Koi-Koi (花札 こいこい, 21 Nov 2026)
 `src/games/koikoi/` (id `koikoi`, /games/koi-koi/, ja /ja/games/hanafuda/; Ahrefs JP 花札 58K KD 10, こいこい 10K KD 10; look A 「漆と金」 of the
 approved canvas "GameLake Japan games: looks and HUDs" https://claude.ai/artifact/SzCugT483FFQ3abmmiimJC; own Cozy frame). `engine.ts`: 48 cards,

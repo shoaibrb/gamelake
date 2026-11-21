@@ -1097,3 +1097,48 @@
   border-radius: 50%;
   background: var(--dot);
 }
+
+/* Spot the Difference looks: two small pictures side by side, the right one circled */
+.rwSpot {
+  position: relative;
+  display: flex;
+  gap: 6%;
+  align-items: center;
+}
+.rwSpot i {
+  position: relative;
+  flex: 1;
+  height: 72%;
+  border: 1.5px solid;
+  border-radius: 5px;
+  box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3);
+  overflow: visible;
+}
+.rwSpot b {
+  position: absolute;
+  border: 1.2px solid;
+  border-radius: 50%;
+}
+.rwSpot b:first-child {
+  left: 14%;
+  top: 22%;
+  width: 34%;
+  aspect-ratio: 1;
+}
+.rwSpot b:nth-child(2) {
+  right: 12%;
+  bottom: 14%;
+  width: 40%;
+  height: 30%;
+  border-radius: 3px;
+}
+.rwSpot u {
+  position: absolute;
+  left: 4%;
+  top: 10%;
+  width: 54%;
+  aspect-ratio: 1;
+  border: 2px solid;
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}

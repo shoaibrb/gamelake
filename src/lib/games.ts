@@ -16,6 +16,7 @@ export type GameArt =
   | "tangram"
   | "fruitmerge"
   | "applegame"
+  | "spotdiff"
   | "reaction"
   | "typing"
   | "maze"
@@ -135,7 +136,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "shogi", "go", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
+  "crossword", "sudoku", "minesweeper", "chess", "shogi", "go", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "spotdiff", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -601,6 +602,32 @@ export const games: Game[] = [
       sv: "Rama in äpplen som blir 10. Två minuter på klockan.",
       ja: "合計10になるりんごを囲もう。制限時間は2分。",
       ko: "합이 10이 되는 사과를 묶어요. 제한 시간 2분.",
+    },
+  },
+  {
+    id: "spotdiff",
+    art: "spotdiff",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs 21 Nov 2026 (project doc gamelake-spot-difference-hidden-objects): JP 間違い探し 34K KD 6; US spot the difference 22K KD 37
+    // (find the difference 8.4K); BR jogo dos 7 erros 4.7K KD 0; KR 틀린그림찾기 3.0K KD 0; MX encuentra las diferencias 2.8K KD 0;
+    // IT trova le differenze 1.9K; FR jeu des différences 1.4K; PL znajdź różnice 1.3K; NL zoek de verschillen 1.3K; DE suchbilder 1.1K;
+    // TR 7 farkı bul 200 and SE hitta 5 fel 10 (under 900: plain local names, no guides)
+    name: { en: "Spot the Difference", es: "Encuentra las diferencias", pt: "Jogo dos 7 Erros", tr: "Farkı Bul", fr: "Jeu des différences", de: "Suchbilder", it: "Trova le differenze", pl: "Znajdź różnice", nl: "Zoek de verschillen", sv: "Hitta felen", ja: "間違い探し", ko: "틀린그림찾기" },
+    slug: { en: "spot-the-difference", es: "encuentra-las-diferencias", pt: "jogo-dos-7-erros", tr: "farki-bul", fr: "jeu-des-differences", de: "suchbilder", it: "trova-le-differenze", pl: "znajdz-roznice", nl: "zoek-de-verschillen", sv: "hitta-felen", ja: "machigai-sagashi", ko: "spot-the-difference" },
+    blurb: {
+      en: "Two pictures, a few changes. Tap every difference, in three art styles you unlock.",
+      es: "Dos imágenes y unos cambios. Toca cada diferencia, en tres estilos que desbloqueas.",
+      pt: "Duas imagens e alguns erros. Toque em cada diferença, em três estilos para desbloquear.",
+      tr: "İki resim, birkaç değişiklik. Her farka dokun, açtığın üç çizim tarzında.",
+      fr: "Deux images, quelques changements. Touche chaque différence, dans trois styles à débloquer.",
+      de: "Zwei Bilder, ein paar Fehler. Tippe jeden Unterschied an, in drei Stilen zum Freischalten.",
+      it: "Due immagini, qualche cambiamento. Tocca ogni differenza, in tre stili da sbloccare.",
+      pl: "Dwa obrazki, kilka zmian. Dotknij każdej różnicy, w trzech stylach do odblokowania.",
+      nl: "Twee plaatjes, een paar veranderingen. Tik elk verschil aan, in drie stijlen om vrij te spelen.",
+      sv: "Två bilder, några ändringar. Tryck på varje skillnad, i tre stilar att låsa upp.",
+      ja: "そっくりな2枚の絵の違いをタップ。3つの絵のタッチをレベルで解放できます。",
+      ko: "똑같아 보이는 두 그림에서 다른 곳을 눌러요. 레벨을 올려 세 가지 그림체를 열어요.",
     },
   },
   {

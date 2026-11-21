@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties } from "react";
-import { BALL_LOOK, FRAME_LOOK, MEMORY_LOOK, REWARDS, SORT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
+import { BALL_LOOK, FRAME_LOOK, MEMORY_LOOK, REWARDS, SORT_LOOK, SPOT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
 import { avatarSvg } from "@/lib/avatarArt";
 import { ACHIEVEMENTS } from "@/games/shared/achievements";
 import m from "./rewards.module.css";
@@ -115,6 +115,23 @@ export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: s
             <b key={c} style={{ background: c, boxShadow: l.glow ? `0 0 8px ${c}` : undefined }} />
           ))}
         </i>
+      </span>
+    );
+  }
+  if (r.kind === "spot") {
+    // Spot the Difference's look: two little pictures, one circled in the look's pen
+    const l = SPOT_LOOK[r.id] ?? SPOT_LOOK.ink;
+    const pic = (ring: boolean) => (
+      <i style={{ background: l.bg, borderColor: l.line }}>
+        <b style={{ background: l.c[0], borderColor: l.line }} />
+        <b style={{ background: l.c[1], borderColor: l.line }} />
+        {ring && <u style={{ borderColor: l.ring }} />}
+      </i>
+    );
+    return (
+      <span className={m.rwSpot} style={{ width: 60 * size, height: 44 * size }}>
+        {pic(false)}
+        {pic(true)}
       </span>
     );
   }

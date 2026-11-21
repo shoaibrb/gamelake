@@ -68,6 +68,29 @@ const nl: GuideSet = {
         ["Is tangram goed voor kinderen?", "Ja. Het traint vormgevoel en ruimtelijk inzicht, en op Makkelijk helpen lijnen in de vorm."],
       ],
     },
+    spotdiff: {
+      intro:
+        "Speel gratis Zoek de verschillen online: twee plaatjes lijken hetzelfde, maar er is iets veranderd. Tik elk verschil aan op een van de twee om het level te halen. Levels herhalen zich nooit en spelen in de stijl die je draagt: Stripboek, Aquarelatelier of Kleidiorama.",
+      howTo: [
+        "Kijk van het ene plaatje naar het andere. Er kan iets ontbreken, een andere kleur of vorm hebben, groter of kleiner zijn, verschoven, de andere kant op gedraaid, of er kan meer of minder van iets zijn.",
+        "Tik het verschil aan op een van de plaatjes. Een cirkel markeert het op allebei en de stipjes eronder tellen wat er nog over is.",
+        "Een verkeerde tik kost 5 seconden, dus eerst kijken, dan tikken. Vind ze allemaal om het level af te maken.",
+        "Makkelijk heeft 5 grotere verschillen, Normaal 7 en Moeilijk 9 kleinere en fijnere. De dagpuzzel is één Normaal plaatje voor iedereen, één poging per dag.",
+      ],
+      tips: [
+        "Werk in stroken: vergelijk eerst de bovenkant, dan het midden, dan de onderkant, één ding tegelijk.",
+        "Kijk eerst naar kleuren, tel dan dingen (boeken, bloemen, kaarsen) en kijk daarna welke kant iets op kijkt.",
+        "Zoek op Moeilijk naar kleine verschuivingen: een mok een stukje naar links, een lijstje iets lager.",
+        "Vast? Tik op Hops: hij omcirkelt waar een verschil zit. Dat potje telt niet mee voor de ranglijst.",
+      ],
+      faq: [
+        ["Hoe speel je zoek de verschillen?", "Vergelijk twee bijna gelijke plaatjes en tik elke plek aan waar ze verschillen. Vind ze allemaal; een verkeerde tik kost 5 seconden."],
+        ["Hoeveel verschillen zijn er?", "Makkelijk heeft er 5, Normaal 7 en Moeilijk 9. Het plaatje van de dag heeft er 7."],
+        ["Herhalen de levels zich?", "Nee. Elk level heeft een eigen tafereel en eigen verschillen: level 12 is voor iedereen hetzelfde, maar nooit hetzelfde als level 13."],
+        ["Hoe speel ik de andere stijlen vrij?", "Stripboek is gratis. Het Aquarelatelier gaat open op level 10 en het Kleidiorama op level 20; kies ze op de startkaart of in Ik › Beloningen."],
+        ["Kan ik met vrienden spelen?", "Ja. Online delen 2 tot 4 spelers één plaatje: wie een verschil het eerst aantikt, krijgt het, en een verkeerde tik bevriest je 2 seconden. Wie de meeste vindt, wint."],
+      ],
+    },
     applegame: {
       intro:
         "Speel gratis het Appelspel: trek een kader over appels waarvan de getallen samen precies 10 zijn en ze vallen uit de kist. Je hebt 2 minuten om zoveel mogelijk appels te plukken uit een kist van 170.",

@@ -81,6 +81,8 @@ const SPECS: Record<string, S> = {
   // Koi-Koi: a koto-like harp and a breathy flute over a held pad, in a minor pentatonic
   koikoi: s("dusk", 50, 70, "harp", "flute", "none", { pad: true, minor: true }),
   applegame: s("folk", 55, 104, "nylon", "whistle", "shaker"),
+  // Spot the Difference plays its look's own track (spotdiff/looks.ts); this is the fallback
+  spotdiff: s("bright", 55, 100, "piano", "whistle", "rim", { upright: true }),
   // Word Chain: a plucked harp like a gayageum over a soft rim groove
   wordchain: s("folk", 46, 88, "harp", "none", "rim"),
   // Cinder Cove: a warm night by the sea, plucked strings and bells over a soft rim groove

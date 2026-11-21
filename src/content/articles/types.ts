@@ -688,7 +688,19 @@ export type HuddleDiagram = {
   open?: boolean;
 };
 
+/** Spot the Difference: a real level (the game's builder), both pictures, `marks` = differences circled, `hint` = Hops' dashed ring. */
+export type SpotDiffDiagram = {
+  kind: "spotdiff";
+  scene: string;
+  seed: number;
+  d?: "easy" | "medium" | "hard";
+  look?: "ink" | "wash" | "clay";
+  marks?: number[];
+  hint?: number;
+};
+
 export type DiagramSpec =
+  | SpotDiffDiagram
   | DashDiagram
   | HuddleDiagram
   | PoolDiagram

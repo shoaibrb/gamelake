@@ -464,6 +464,51 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "미로찾기를 무료로 즐겨요. 등불을 들고 정원 미로를 지나 달빛 문까지 가요. 세 가지 크기, 오늘의 미로, 친구와 대결까지. 설치 없이 바로.",
     },
   },
+  // Spot the Difference (21 Nov 2026): JP 間違い探し 34K KD 6, US spot the difference 22K (find the difference 8.4K), BR jogo dos 7 erros 4.7K,
+  // KR 틀린그림찾기 3.0K, MX encuentra las diferencias 2.8K, IT trova le differenze 1.9K, FR jeu des différences 1.4K, PL znajdź różnice 1.3K,
+  // NL zoek de verschillen 1.3K, DE suchbilder 1.1K (+ finde den fehler 800)
+  spotdiff: {
+    en: {
+      title: "Spot the Difference: Find the Difference Games Free",
+      description: "Play spot the difference free online: tap every change between two pictures. Endless levels in three art styles, a daily picture and online races. No download.",
+    },
+    es: {
+      title: "Encuentra las diferencias: juego gratis online",
+      description: "Juega gratis a encontrar las diferencias: toca cada cambio entre dos imágenes. Niveles sin fin en tres estilos, imagen del día y partidas online. Sin descargas.",
+    },
+    pt: {
+      title: "Jogo dos 7 Erros: jogue grátis online",
+      description: "Jogue o jogo dos 7 erros grátis: toque em cada diferença entre duas imagens. Níveis sem fim em três estilos, imagem do dia e partidas online. Sem download.",
+    },
+    fr: {
+      title: "Jeu des différences : jouer gratuitement en ligne",
+      description: "Jouez gratuitement au jeu des 7 différences : touchez chaque changement entre deux images. Niveaux sans fin, trois styles, image du jour et parties en ligne.",
+    },
+    de: {
+      title: "Suchbilder: Finde den Fehler, kostenlos online",
+      description: "Suchbilder kostenlos online: finde den Fehler zwischen zwei Bildern und tippe jeden Unterschied an. Endlose Level in drei Stilen, ein Tagesbild und Online-Duelle.",
+    },
+    it: {
+      title: "Trova le differenze: gioco gratis online",
+      description: "Gioca gratis a trova le differenze: tocca ogni cambiamento tra due immagini. Livelli infiniti in tre stili, l'immagine del giorno e sfide online. Senza download.",
+    },
+    pl: {
+      title: "Znajdź różnice: gra online za darmo",
+      description: "Graj w znajdź różnice za darmo: dotknij każdej zmiany między dwoma obrazkami. Nieskończone poziomy w trzech stylach, obrazek dnia i gra online. Bez pobierania.",
+    },
+    nl: {
+      title: "Zoek de verschillen: gratis online spelen",
+      description: "Speel gratis zoek de verschillen: tik elk verschil tussen twee plaatjes aan. Eindeloze levels in drie stijlen, een plaatje van de dag en online potjes.",
+    },
+    ja: {
+      title: "間違い探し：無料で遊べる間違い探しゲーム",
+      description: "無料の間違い探し。2枚の絵の違いをタップして見つけよう。終わりのないレベル、3つの絵のタッチ、毎日の1枚、オンライン対戦。ダウンロード不要。",
+    },
+    ko: {
+      title: "틀린그림찾기: 무료로 바로 하는 다른그림찾기",
+      description: "틀린그림찾기를 무료로 즐겨요. 두 그림에서 다른 곳을 눌러 찾아요. 끝없는 레벨, 세 가지 그림체, 오늘의 그림, 친구와 대결까지. 설치 없이 바로.",
+    },
+  },
   // Apple Game (21 Nov 2026): Korea searches 사과게임 102K a month (KD 5)
   applegame: {
     en: {

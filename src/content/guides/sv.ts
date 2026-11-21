@@ -68,6 +68,29 @@ const sv: GuideSet = {
         ["Passar tangram för barn?", "Ja. Det tränar formkänsla och rumsuppfattning, och på Lätt hjälper linjer i formen."],
       ],
     },
+    spotdiff: {
+      intro:
+        "Spela Hitta felen gratis online: två bilder ser likadana ut, men några saker har ändrats. Tryck på varje skillnad på någon av bilderna för att klara nivån. Nivåerna upprepas aldrig och spelas i stilen du bär: Seriesidan, Akvarellateljé eller Leradiorama.",
+      howTo: [
+        "Titta från den ena bilden till den andra. Något kan saknas, ha en annan färg eller form, vara större eller mindre, flyttat, vänt åt andra hållet, eller så finns det fler eller färre av något.",
+        "Tryck på skillnaden på någon av bilderna. En ring markerar den på båda, och prickarna under bilderna räknar hur många som är kvar.",
+        "Ett fel tryck lägger 5 sekunder på tiden, så titta innan du trycker. Hitta alla för att klara nivån.",
+        "Lätt har 5 större skillnader, Normal 7 och Svår 9 mindre och finare. Dagens bild är en Normal-bild för alla, ett försök om dagen.",
+      ],
+      tips: [
+        "Jobba i remsor: jämför överdelen, sedan mitten, sedan nederdelen, en sak i taget.",
+        "Kolla färgerna först, räkna sedan saker (böcker, blommor, ljus) och se sedan åt vilket håll saker vänder.",
+        "På Svår, leta efter små flyttar: en mugg en bit åt vänster, en ram lite lägre.",
+        "Fast? Tryck på Hops: han ringar in var en skillnad gömmer sig. Den omgången hamnar inte på topplistan.",
+      ],
+      faq: [
+        ["Hur spelar man hitta felen?", "Jämför två nästan likadana bilder och tryck på varje ställe där de skiljer sig. Hitta alla för att bli klar; ett fel tryck lägger till 5 sekunder."],
+        ["Hur många fel finns det?", "Lätt har 5, Normal 7 och Svår 9. Dagens bild har 7."],
+        ["Upprepas nivåerna?", "Nej. Varje nivå har sin egen scen och sina egna skillnader: nivå 12 är likadan för alla men aldrig samma som nivå 13."],
+        ["Hur låser jag upp de andra stilarna?", "Seriesidan är gratis. Akvarellateljén öppnas på nivå 10 och Leradioramat på nivå 20; välj dem på startkortet eller under Jag › Belöningar."],
+        ["Kan jag spela med vänner?", "Ja. Online delar 2–4 spelare en bild: den som trycker först på en skillnad tar den, och ett fel tryck fryser dig i 2 sekunder. Den som hittar flest vinner."],
+      ],
+    },
     applegame: {
       intro:
         "Spela Äppelspelet gratis: dra en ruta över äpplen vars tal blir exakt 10 tillsammans, så faller de ur lådan. Du har 2 minuter på dig att plocka så många äpplen du kan ur en låda med 170.",

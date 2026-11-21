@@ -69,6 +69,29 @@ const pl: GuideSet = {
         ["Czy tangram jest dobry dla dzieci?", "Tak. Rozwija wyobraźnię przestrzenną, a na Łatwym poziomie widać linie pomocnicze."],
       ],
     },
+    spotdiff: {
+      intro:
+        "Graj w Znajdź różnice za darmo online: dwa obrazki wyglądają tak samo, ale kilka rzeczy się zmieniło. Dotknij każdej różnicy na którymkolwiek obrazku, by przejść poziom. Poziomy nigdy się nie powtarzają i grasz w stylu, który nosisz: Komiks z gazety, Pracownia akwareli albo Diorama z plasteliny.",
+      howTo: [
+        "Patrz z jednego obrazka na drugi. Czegoś może brakować, coś może mieć inny kolor lub kształt, być większe albo mniejsze, przesunięte, odwrócone, albo może być czegoś więcej lub mniej.",
+        "Dotknij różnicy na którymkolwiek obrazku. Kółko zaznaczy ją na obu, a kropki pod spodem liczą, ile zostało.",
+        "Błędne dotknięcie dodaje 5 sekund, więc najpierw patrz, potem dotykaj. Znajdź wszystkie, by skończyć poziom.",
+        "Łatwy ma 5 większych różnic, Normalny 7, a Trudny 9 mniejszych i subtelniejszych. Wyzwanie dnia to jeden Normalny obrazek dla wszystkich, jedna próba dziennie.",
+      ],
+      tips: [
+        "Działaj pasami: porównaj górę obu obrazków, potem środek, potem dół, po jednej rzeczy.",
+        "Najpierw sprawdź kolory, potem policz rzeczy (książki, kwiaty, świeczki), potem zobacz, w którą stronę są zwrócone.",
+        "Na Trudnym szukaj małych przesunięć: kubek trochę w lewo, ramka trochę niżej.",
+        "Utknąłeś? Dotknij Hopsa: zakreśli miejsce, gdzie kryje się różnica. Ta gra nie trafi do rankingu.",
+      ],
+      faq: [
+        ["Jak grać w znajdź różnice?", "Porównaj dwa prawie identyczne obrazki i dotknij każdego miejsca, w którym się różnią. Znajdź wszystkie, by skończyć; błędne dotknięcie dodaje 5 sekund."],
+        ["Ile jest różnic?", "Łatwy ma 5, Normalny 7, a Trudny 9. Obrazek dnia ma 7."],
+        ["Czy poziomy się powtarzają?", "Nie. Każdy poziom ma własną scenę i własne różnice: poziom 12 jest taki sam dla wszystkich, ale nigdy taki jak poziom 13."],
+        ["Jak odblokować inne style?", "Komiks z gazety jest za darmo. Pracownia akwareli otwiera się na poziomie 10, a Diorama z plasteliny na 20; wybierz je na karcie startowej albo w Profil › Nagrody."],
+        ["Czy mogę grać ze znajomymi?", "Tak. Online 2–4 graczy dzieli jeden obrazek: kto pierwszy dotknie różnicy, ten ją zdobywa, a błędne dotknięcie zamraża na 2 sekundy. Wygrywa ten, kto znajdzie najwięcej."],
+      ],
+    },
     applegame: {
       intro:
         "Zagraj za darmo w Grę w Jabłka: przeciągnij ramkę nad jabłkami, których liczby dają razem dokładnie 10, a wypadną ze skrzynki. Masz 2 minuty, by zebrać jak najwięcej jabłek ze skrzynki ze 170 sztukami.",
