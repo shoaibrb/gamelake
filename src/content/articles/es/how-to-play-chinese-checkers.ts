@@ -44,8 +44,8 @@ const article: TranslatedArticle = {
               { camp: 0, color: 1 },
             ],
           },
-          alt: "Un tablero de estrella de seis puntas con diez canicas rosas en la punta de abajo y diez verde lima en la de arriba. La punta de meta de cada jugador está teñida de su color: rosa arriba, lima abajo.",
-          caption: "Una partida a dos: rosa sale de abajo y corre hacia arriba; lima, al revés.",
+          alt: "Un tablero de estrella de seis puntas con diez canicas rojas en la punta de abajo y diez azules en la de arriba. La punta de meta de cada jugador está teñida de su color: rojo arriba, azul abajo.",
+          caption: "Una partida a dos: el rojo sale de abajo y corre hacia arriba; el azul, al revés.",
         },
       ],
     },
@@ -78,7 +78,7 @@ const article: TranslatedArticle = {
             marbles: ["-3,4:0", "-2,2:1"],
             path: ["-3,5", "-3,3", "-1,1"],
           },
-          alt: "El tablero de estrella. Una canica rosa de la primera fila de la punta de abajo salta sobre una canica rosa que tiene delante y después sobre una lima; una línea discontinua termina en un anillo lima.",
+          alt: "El tablero de estrella. Una canica roja de la primera fila de la punta de abajo salta sobre una canica roja que tiene delante y después sobre una azul; una línea discontinua termina en un anillo lima.",
           caption: "Dos saltos en un turno: sobre tu propia canica y luego sobre la de un rival. No se come nada: las dos se quedan donde están.",
         },
       ],
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Juega a las [damas chinas](/es/juegos/damas-chinas/) contra Hops la tortuga en **Fácil, Medio o Difícil**, con sus amigos de la charca en mesas más grandes.",
+            "Juega a las [damas chinas](/es/juegos/damas-chinas/) contra Hops la tortuga en **Fácil, Medio o Difícil**, con sus amigos en mesas más grandes.",
             "Elige **Amigos** para pasarse un solo dispositivo, o **En línea** y envía un enlace: 2, 3, 4 o 6 jugadores.",
             "Toca una canica (o arrástrala) y luego un hueco que brille: un punto pequeño es un paso, un anillo es un salto.",
             "¿Atascado? **Enséñame** te muestra una buena jugada y te dice por qué.",

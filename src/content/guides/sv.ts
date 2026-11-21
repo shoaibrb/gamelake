@@ -1114,7 +1114,7 @@ const sv: GuideSet = {
       intro:
         "Tre i rad, även kallat tripp trapp trull, är ett klassiskt spel som du kan spela gratis i webbläsaren. Här spelar du på en mjuk lerbräda mot sköldpaddan Hops på tre nivåer, eller lämnar över mobilen och spelar mot en vän på samma skärm. Du kan också spela Tre i rad online med en vän: skicka en länk så hänger de på från vilken mobil eller dator som helst.",
       howTo: [
-        "Du är det korallfärgade X:et och Hops spelar det blågröna O:et. Ni turas om att sätta ett märke i en tom ruta.",
+        "Du är det vita krit-X:et och Hops spelar det gula krit-O:et. Ni turas om att sätta ett märke i en tom ruta.",
         "Få tre av dina märken på rad (vågrätt, lodrätt eller diagonalt) för att vinna.",
         "Om alla nio rutor fylls utan att någon får tre på rad blir det oavgjort.",
         "Välj Lätt, Medel eller Svår mot Hops, eller 2 spelare för att spela mot en vän på samma enhet.",
@@ -1897,9 +1897,9 @@ const sv: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Spela Kinaschack gratis online mot sköldpaddan Hops och hans vänner från dammen, eller skicka runt telefonen med 2, 3, 4 eller 6 spelare. Hoppa med dina tio kulor över den sexuddiga stjärnan och var först med att fylla triangeln på andra sidan. Du kan också spela Kinaschack online med vänner: skicka en länk så ansluter de från vilken mobil eller dator som helst.",
+        "Spela Kinaschack gratis online mot sköldpaddan Hops och hans vänner, eller skicka runt telefonen med 2, 3, 4 eller 6 spelare. Hoppa med dina tio kulor över den sexuddiga stjärnan och var först med att fylla triangeln på andra sidan. Du kan också spela Kinaschack online med vänner: skicka en länk så ansluter de från vilken mobil eller dator som helst.",
       howTo: [
-        "Välj Lätt, Medel eller Svår för att spela mot Hops (och hans vänner från dammen vid ett större bord), eller Vänner för att spela på en enhet. Välj 2, 3, 4 eller 6 spelare och tryck på Start.",
+        "Välj Lätt, Medel eller Svår för att spela mot Hops (och hans vänner vid ett större bord), eller Vänner för att spela på en enhet. Välj 2, 3, 4 eller 6 spelare och tryck på Start.",
         "På din tur flyttar du en kula: tryck på den (eller dra den) och tryck sedan på ett lysande hål. En liten prick är ett steg, en ring är ett hopp.",
         "Ett steg flyttar en kula till ett tomt hål precis bredvid. Ett hopp tar sig över en kula, oavsett färg, till det tomma hålet rakt bakom den.",
         "Efter ett hopp får du fortsätta hoppa från platsen där du landar, så många gånger du kan och åt vilket håll du vill. Kulor du hoppar över ligger kvar på brädet: inget tas.",
@@ -1912,7 +1912,7 @@ const sv: GuideSet = {
         "Fyll den bortre spetsen av ditt mål först, så att kulorna som kommer efter fortfarande får plats.",
         "Ta ut dina kulor ur startpunkten tidigt: enligt den moderna regeln kan kulor som blir kvar hemma hjälpa en motståndare i mål.",
         "Kört fast? Tryck på Lär mig så visar Hops ett bra drag och förklarar varför, till exempel hur många rader en hoppkedja tar dig framåt.",
-        "För att spela mot vänner online öppnar du fliken Online, väljer Spela mot en vän och väljer 2, 3, 4 eller 6 spelare, och skickar sedan länken. När en vän har gått med kan du trycka på Starta nu, och Hops vänner från dammen fyller de tomma platserna. Varje tur har en klocka på 30 sekunder.",
+        "För att spela mot vänner online öppnar du fliken Online, väljer Spela mot en vän och väljer 2, 3, 4 eller 6 spelare, och skickar sedan länken. När en vän har gått med kan du trycka på Starta nu, och Hops vänner fyller de tomma platserna. Varje tur har en klocka på 30 sekunder.",
       ],
       faq: [
         ["Hur spelar man Kinaschack?", "Varje spelare har 10 kulor i en spets av stjärnan. Ni turas om att flytta en kula: ett steg till ett grannhål, eller hopp över enstaka kulor till de tomma hålen bakom dem, så många i rad du kan. Den som först fyller den motsatta spetsen vinner."],
@@ -1920,7 +1920,7 @@ const sv: GuideSet = {
         ["Kan man ta ett steg och sedan hoppa under samma tur?", "Nej. En tur är antingen ett enda steg eller ett eller flera hopp i rad. När du har tagit ett steg är din tur slut."],
         ["Vad händer om en motståndare lämnar kulor i min målpunkt?", "GameLake använder den vanliga moderna regeln mot blockering: du vinner så fort alla hål i din målpunkt är fyllda och minst en av kulorna är din. Att parkera kulor i någons mål kan inte stoppa den spelaren."],
         ["Kan en kula lämna målpunkten igen?", "Nej. När en kula har nått din målpunkt kan den fortfarande röra sig inuti den, men den kan inte lämna den."],
-        ["Hur många kan spela?", "Två, tre, fyra eller sex. Två spelare startar mitt emot varandra, tre använder varannan spets, fyra använder två motsatta par och sex fyller hela stjärnan. Hops och hans vänner från dammen, Pip, Shelly, Finn och Lily, tar de platser du inte fyller."],
+        ["Hur många kan spela?", "Två, tre, fyra eller sex. Två spelare startar mitt emot varandra, tre använder varannan spets, fyra använder två motsatta par och sex fyller hela stjärnan. Hops och hans vänner, Pip, Shelly, Finn och Lily, tar de platser du inte fyller."],
         ["Kommer Kinaschack från Kina?", "Nej. Det uppfanns i Tyskland 1892 under namnet Stern-Halma, en stjärnformad version av det äldre spelet Halma. Amerikanska säljare gav det namnet Chinese Checkers i slutet av 1920-talet."],
         ["Hur smart är Hops?", "Lätt ser bara korta hopp och nöjer sig ofta med ett litet steg. Medel planerar ett drag framåt för att bygga stegar, och Svår väger dessutom in ditt bästa svar i ett spel med två spelare."],
         ["Kan jag spela Kinaschack online med vänner?", "Ja. Välj Online, sedan Spela mot en vän, välj antal spelare och skicka länken. Upp till sex personer får plats vid samma bord, och Hops vänner fyller tomma platser. Med Snabbmatch hittar du i stället en slumpmässig motståndare. Inget konto behövs."],
@@ -2220,7 +2220,7 @@ const sv: GuideSet = {
       intro:
         "Spela Prickar och streck gratis online mot sköldpaddan Hops, eller skicka telefonen runt med 2 till 4 spelare. Ni drar streck mellan prickarna i tur och ordning, och när du sätter fjärde sidan på en ruta blir den din och du får dra igen. Välj ett litet, medelstort eller stort rutnät, eller spela Prickar och streck online med kompisar: skicka en länk så hoppar de in från vilken mobil eller dator som helst.",
       howTo: [
-        "Välj Lätt, Medel eller Svår för att spela mot Hops (hans dammkompisar är med när ni är 3 eller 4 spelare), eller Vänner för att spela på en enhet. Välj rutnät på 3×3, 5×5 eller 7×7 rutor och tryck på Start.",
+        "Välj Lätt, Medel eller Svår för att spela mot Hops (hans kompisar är med när ni är 3 eller 4 spelare), eller Vänner för att spela på en enhet. Välj rutnät på 3×3, 5×5 eller 7×7 rutor och tryck på Start.",
         "När det är din tur drar du ett streck mellan två prickar som ligger bredvid varandra: tryck på luckan mellan dem eller dra från en prick till nästa.",
         "Sätter du den fjärde sidan på en ruta blir den din: den fylls med din färg och du får dra igen.",
         "Din tur tar slut med ett streck som inte stänger någon ruta. Ett streck som ger en ruta dess tredje sida lämnar över rutan till nästa spelare.",
@@ -2244,7 +2244,7 @@ const sv: GuideSet = {
         ["Vad är ett dubbelspel i Prickar och streck?", "När du tar alla rutor i en kedja utom de två sista och lämnar dem med ett streck emellan kan motståndaren ta båda rutorna med ett enda streck: det är dubbelspelet. Sedan måste motståndaren dra igen och öppnar oftast en ny kedja åt dig."],
         ["Vad heter Prickar och streck på andra språk?", "På spanska heter det Timbiriche (eller puntos y cajas), på portugisiska Jogo dos Pontinhos, på turkiska Kutu Kapmaca, på franska Pipopipette och på tyska Käsekästchen. Den franske matematikern Édouard Lucas beskrev spelet första gången 1889."],
         ["Hur smart är Hops?", "Lätt spelar avslappnat och ger ibland bort rutor. Medel tar varje gratisruta och undviker tredje sidor. Svår räknar kedjor och slingor, kämpar om kontrollen med regeln om långa kedjor och lurar dig med dubbelspel i slutspelet."],
-        ["Kan jag spela Prickar och streck online med kompisar?", "Ja. Välj Online och sedan Spela mot en vän, välj 2, 3 eller 4 spelare och skicka länken. Hops och hans dammkompisar fyller tomma platser. Snabbmatch hittar i stället en annan spelare åt dig. Du behöver inget konto."],
+        ["Kan jag spela Prickar och streck online med kompisar?", "Ja. Välj Online och sedan Spela mot en vän, välj 2, 3 eller 4 spelare och skicka länken. Hops och hans kompisar fyller tomma platser. Snabbmatch hittar i stället en annan spelare åt dig. Du behöver inget konto."],
         ["Är Prickar och streck gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Ditt spel sparas om du lämnar det mitt i."],
       ],
     },

@@ -226,7 +226,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "W [kółku i krzyżyku na GameLake](/pl/gry/kolko-i-krzyzyk/) grasz koralowym X, a Hops turkusowym O, i po każdej grze pierwszy ruch się zmienia, więc ćwiczysz obie strony każdego otwarcia. Na poziomie **Łatwy** Hops częściej niż nie robi losowy ruch, a na **Średnim** mniej więcej co czwarty ruch jest losowy, więc na tych poziomach pułapki z tego poradnika się opłacają. **Trudny** przeszukuje każdą pozycję, więc remis na nim oznacza, że obroniłeś się bezbłędnie. Możesz też wybrać **2 graczy** i wypróbować otwarcie na boku na znajomym.",
+          text: "W [kółku i krzyżyku na GameLake](/pl/gry/kolko-i-krzyzyk/) grasz białym kredowym X, a Hops żółtym kredowym O, i po każdej grze pierwszy ruch się zmienia, więc ćwiczysz obie strony każdego otwarcia. Na poziomie **Łatwy** Hops częściej niż nie robi losowy ruch, a na **Średnim** mniej więcej co czwarty ruch jest losowy, więc na tych poziomach pułapki z tego poradnika się opłacają. **Trudny** przeszukuje każdą pozycję, więc remis na nim oznacza, że obroniłeś się bezbłędnie. Możesz też wybrać **2 graczy** i wypróbować otwarcie na boku na znajomym.",
         },
       ],
     },

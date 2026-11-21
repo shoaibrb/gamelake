@@ -1114,7 +1114,7 @@ const nl: GuideSet = {
       intro:
         "Boter, kaas en eieren is gratis online te spelen in je browser, op een zacht kleibord: speel tegen Hops de schildpad op drie niveaus, of geef de telefoon door en speel tegen een vriend op hetzelfde scherm. Je kunt ook online boter, kaas en eieren spelen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",
       howTo: [
-        "Jij bent de koraalrode X en Hops speelt de blauwgroene O. Om en om zet je één teken in een leeg vakje.",
+        "Jij bent de witte krijt-X en Hops speelt de gele krijt-O. Om en om zet je één teken in een leeg vakje.",
         "Zet drie van je tekens op een rij (horizontaal, verticaal of diagonaal) om te winnen.",
         "Zijn alle negen vakjes gevuld zonder rij van drie, dan is het gelijkspel.",
         "Kies Makkelijk, Gemiddeld of Moeilijk tegen Hops, of 2 spelers om tegen een vriend te spelen op één apparaat.",
@@ -1897,9 +1897,9 @@ const nl: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Speel Chinees dammen gratis online in je browser tegen Hops de schildpad en zijn vrienden uit de vijver, of geef de telefoon door met 2, 3, 4 of 6 spelers. Laat je tien knikkers over de zespuntige ster springen en vul als eerste de driehoek aan de overkant. Je kunt Chinees dammen ook online met vrienden spelen: stuur een link en ze doen mee vanaf elke telefoon of computer.",
+        "Speel Chinees dammen gratis online in je browser tegen Hops de schildpad en zijn vrienden, of geef de telefoon door met 2, 3, 4 of 6 spelers. Laat je tien knikkers over de zespuntige ster springen en vul als eerste de driehoek aan de overkant. Je kunt Chinees dammen ook online met vrienden spelen: stuur een link en ze doen mee vanaf elke telefoon of computer.",
       howTo: [
-        "Kies Makkelijk, Gemiddeld of Moeilijk om tegen Hops te spelen (en tegen zijn vrienden uit de vijver aan een grotere tafel), of Vrienden om op één apparaat te spelen. Kies 2, 3, 4 of 6 spelers en druk op Start.",
+        "Kies Makkelijk, Gemiddeld of Moeilijk om tegen Hops te spelen (en tegen zijn vrienden aan een grotere tafel), of Vrienden om op één apparaat te spelen. Kies 2, 3, 4 of 6 spelers en druk op Start.",
         "Verplaats in je beurt één knikker: tik erop (of sleep hem) en tik dan op een oplichtend gaatje. Een klein stipje is een stap, een ring is een sprong.",
         "Bij een stap schuift een knikker naar een leeg gaatje er direct naast. Bij een sprong spring je over één knikker, van welke kleur ook, naar het lege gaatje er recht achter.",
         "Na een sprong mag je vanaf je landingsplek blijven springen, zo vaak als je kunt en in elke richting. Overgesprongen knikkers blijven gewoon liggen: er wordt niets geslagen.",
@@ -1912,7 +1912,7 @@ const nl: GuideSet = {
         "Vul eerst de verste punt van je doel, zodat de knikkers die erachter aankomen nog ruimte hebben.",
         "Haal je knikkers op tijd uit je startdriehoek: volgens de moderne regel kunnen knikkers die thuis blijven staan een tegenstander helpen te winnen.",
         "Zit je vast? Druk op Leer het me en Hops laat een goede zet zien en legt uit waarom, bijvoorbeeld hoeveel rijen een reeks sprongen oplevert.",
-        "Wil je online tegen vrienden spelen? Open het tabblad Online, kies Speel tegen een vriend, kies 2, 3, 4 of 6 spelers en stuur de link. Zodra een vriend meedoet kun je meteen op Start drukken en de vrienden van Hops uit de vijver vullen de lege plekken. Elke beurt heeft een klok van 30 seconden.",
+        "Wil je online tegen vrienden spelen? Open het tabblad Online, kies Speel tegen een vriend, kies 2, 3, 4 of 6 spelers en stuur de link. Zodra een vriend meedoet kun je meteen op Start drukken en de vrienden van Hops vullen de lege plekken. Elke beurt heeft een klok van 30 seconden.",
       ],
       faq: [
         ["Hoe speel je Chinees dammen?", "Elke speler heeft 10 knikkers in één punt van de ster. Om de beurt verplaats je één knikker: een stap naar een aangrenzend gaatje, of sprongen over losse knikkers naar de lege gaatjes erachter, zoveel achter elkaar als je kunt. Wie als eerste het tegenoverliggende punt vult, wint."],
@@ -2220,7 +2220,7 @@ const nl: GuideSet = {
       intro:
         "Speel Kamertje verhuren gratis online in je browser tegen Hops de schildpad, of geef de telefoon door met 2 tot 4 spelers. Teken om de beurt lijntjes tussen stippen, sluit de vierde zijde van een vakje om het te pakken en ga meteen nog een keer. Kies een klein, gemiddeld of groot speelveld, of speel Kamertje verhuren online met vrienden: stuur een link en ze doen mee vanaf elke telefoon of computer.",
       howTo: [
-        "Kies Makkelijk, Gemiddeld of Moeilijk om tegen Hops te spelen (bij 3 of 4 spelers doen zijn vijvervrienden mee), of Vrienden om op één apparaat te spelen. Kies een speelveld van 3×3, 5×5 of 7×7 vakjes en druk op Start.",
+        "Kies Makkelijk, Gemiddeld of Moeilijk om tegen Hops te spelen (bij 3 of 4 spelers doen zijn vrienden mee), of Vrienden om op één apparaat te spelen. Kies een speelveld van 3×3, 5×5 of 7×7 vakjes en druk op Start.",
         "Teken als je aan de beurt bent één lijn tussen twee stippen die naast elkaar liggen: tik op de ruimte ertussen, of sleep van de ene stip naar de volgende.",
         "Teken je de vierde zijde van een vakje, dan is het van jou: het vakje krijgt jouw kleur en je mag nog een lijn tekenen.",
         "Je beurt is voorbij zodra je een lijn tekent die geen vakje sluit. Geef je met een lijn een vakje de derde zijde, dan krijgt de volgende speler dat vakje cadeau.",
@@ -2244,7 +2244,7 @@ const nl: GuideSet = {
         ["Wat is een double-cross bij Kamertje verhuren?", "Pak je alle vakjes van een keten behalve de laatste twee en laat je die achter met één lijn ertussen, dan kan je tegenstander ze allebei met één lijn pakken: dat is de double-cross. Daarna moet hij weer een zet doen, meestal door een nieuwe keten voor jou te openen."],
         ["Hoe heet Kamertje verhuren in andere talen?", "In het Spaans heet het Timbiriche (of puntos y cajas), in het Portugees Jogo dos Pontinhos, in het Turks Kutu Kapmaca, in het Frans Pipopipette en in het Duits Käsekästchen. De Franse wiskundige Édouard Lucas beschreef het spel voor het eerst in 1889."],
         ["Hoe slim is Hops?", "Makkelijk speelt ontspannen en geeft soms vakjes weg. Gemiddeld pakt elk gratis vakje en vermijdt derde zijden. Moeilijk telt ketens en lussen, vecht om de controle met de lange-ketenregel en pakt je in het eindspel af met een double-cross."],
-        ["Kan ik Kamertje verhuren online met vrienden spelen?", "Ja. Kies Online, dan Speel tegen een vriend, kies 2, 3 of 4 spelers en stuur de link. Hops en zijn vijvervrienden vullen lege plekken. Met Snel spelen vind je juist een andere speler. Je hebt geen account nodig."],
+        ["Kan ik Kamertje verhuren online met vrienden spelen?", "Ja. Kies Online, dan Speel tegen een vriend, kies 2, 3 of 4 spelers en stuur de link. Hops en zijn vrienden vullen lege plekken. Met Snel spelen vind je juist een andere speler. Je hebt geen account nodig."],
         ["Is Kamertje verhuren gratis?", "Ja. Speel gratis in je browser op je telefoon, tablet of computer, zonder download en zonder account. Je spel wordt bewaard als je halverwege weggaat."],
       ],
     },

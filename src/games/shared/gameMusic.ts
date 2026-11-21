@@ -106,7 +106,6 @@ const SPECS: Record<string, S> = {
   pingpong: s("bright", 50, 112, "ep", "bell", "rim"),
   // board games: a quiet study, a cosy parlour
   dominoes: s("bossa", 48, 94, "nylon", "hum", "bossa", { upright: true }),
-  tictactoe: s("bright", 57, 100, "bell", "whistle", "shaker"),
   bingo: s("bright", 53, 108, "box", "whistle", "rim"),
   shutthebox: s("folk", 50, 96, "nylon", "whistle", "rim"),
   battleship: s("drive", 43, 86, "ep", "none", "rim", { pad: true, minor: true }),
@@ -115,13 +114,10 @@ const SPECS: Record<string, S> = {
   yutnori: s("folk", 48, 100, "harp", "flute", "rim"),
   // Janggi: a slow plucked line like a geomungo over a low pad
   janggi: s("dusk", 43, 64, "nylon", "none", "none", { pad: true }),
-  chinesecheckers: s("float", 52, 76, "harp", "flute", "none"),
   connect4: s("drive", 50, 100, "ep", "bell", "rim"),
   farkle: s("bright", 52, 102, "nylon", "whistle", "rim"),
   okey: s("dusk", 50, 92, "nylon", "flute", "rim", { minor: true }),
   yatzy: s("parlour", 55, 98, "piano", "whistle", "rim"),
-  morris: s("float", 45, 72, "harp", "none", "none", { pad: true }),
-  dotsandboxes: s("bright", 53, 92, "bell", "bell", "shaker"),
 };
 
 let romance: typeof import("./velvet/romance") | null = null;

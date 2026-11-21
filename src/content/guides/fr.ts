@@ -1115,7 +1115,7 @@ const fr: GuideSet = {
       intro:
         "Le morpion sur un plateau en argile douce : affrontez Hops la tortue sur trois niveaux, ou passez-vous le téléphone pour jouer à deux sur le même écran. Vous pouvez aussi jouer au morpion en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Vous avez le X corail et Hops joue le O turquoise. Chacun à votre tour, placez un symbole dans une case vide.",
+        "Vous avez le X à la craie blanche et Hops joue le O à la craie jaune. Chacun à votre tour, placez un symbole dans une case vide.",
         "Alignez trois de vos symboles (à l'horizontale, à la verticale ou en diagonale) pour gagner.",
         "Si les neuf cases sont remplies sans alignement de trois, la partie se termine par une égalité.",
         "Choisissez Facile, Moyen ou Difficile contre Hops, ou 2 joueurs pour affronter un ami sur le même appareil.",
@@ -1899,9 +1899,9 @@ const fr: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Jouez aux dames chinoises gratuitement en ligne contre Hops la tortue et ses amis de la mare, ou passez-vous le téléphone de 2 à 6 joueurs. Faites sauter vos dix billes à travers l'étoile à six branches et soyez le premier à remplir le triangle d'en face. Vous pouvez aussi jouer aux dames chinoises en ligne entre amis : envoyez un lien, ils rejoignent la partie depuis n'importe quel téléphone ou ordinateur.",
+        "Jouez aux dames chinoises gratuitement en ligne contre Hops la tortue et ses amis, ou passez-vous le téléphone de 2 à 6 joueurs. Faites sauter vos dix billes à travers l'étoile à six branches et soyez le premier à remplir le triangle d'en face. Vous pouvez aussi jouer aux dames chinoises en ligne entre amis : envoyez un lien, ils rejoignent la partie depuis n'importe quel téléphone ou ordinateur.",
       howTo: [
-        "Choisissez Facile, Moyen ou Difficile pour jouer contre Hops (et ses amis de la mare à plusieurs), ou Entre amis pour jouer sur un seul appareil. Choisissez 2, 3, 4 ou 6 joueurs et appuyez sur Commencer.",
+        "Choisissez Facile, Moyen ou Difficile pour jouer contre Hops (et ses amis à plusieurs), ou Entre amis pour jouer sur un seul appareil. Choisissez 2, 3, 4 ou 6 joueurs et appuyez sur Commencer.",
         "À votre tour, déplacez une bille : touchez-la (ou faites-la glisser), puis touchez un trou qui brille. Un petit point est un pas, un anneau est un saut.",
         "Un pas amène la bille dans un trou vide juste à côté. Un saut passe par-dessus une bille de n'importe quelle couleur pour atterrir dans le trou vide juste derrière.",
         "Après un saut, vous pouvez continuer à sauter depuis votre point d'arrivée, autant de fois que possible et dans toutes les directions. Les billes sautées restent sur le plateau : on ne prend rien.",
@@ -2220,7 +2220,7 @@ const fr: GuideSet = {
       intro:
         "Jouez à la pipopipette gratuitement en ligne contre Hops la tortue, ou passez-vous le téléphone de 2 à 4 joueurs. Chacun son tour, tracez un trait entre deux points ; celui qui ferme le quatrième côté d'une case la gagne et rejoue. Choisissez une petite, moyenne ou grande grille, ou jouez à la pipopipette en ligne entre amis : envoyez un lien, ils rejoignent depuis n'importe quel téléphone ou ordinateur.",
       howTo: [
-        "Choisissez Facile, Moyen ou Difficile pour jouer contre Hops (ses amis de la mare se joignent à 3 ou 4 joueurs), ou Entre amis pour jouer sur un seul appareil. Choisissez une grille de 3×3, 5×5 ou 7×7 cases et touchez Jouer.",
+        "Choisissez Facile, Moyen ou Difficile pour jouer contre Hops (ses amis se joignent à 3 ou 4 joueurs), ou Entre amis pour jouer sur un seul appareil. Choisissez une grille de 3×3, 5×5 ou 7×7 cases et touchez Jouer.",
         "À votre tour, tracez un trait entre deux points voisins : touchez l'espace entre eux, ou glissez d'un point au suivant.",
         "Fermez le quatrième côté d'une case et elle est à vous : elle prend votre couleur et vous rejouez.",
         "Votre tour se termine par un trait qui ne ferme aucune case. Un trait qui donne un troisième côté à une case l'offre au joueur suivant.",

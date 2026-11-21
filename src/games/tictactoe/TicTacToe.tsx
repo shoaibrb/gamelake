@@ -280,6 +280,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "tictactoe", title: gameName("tictactoe", locale), board: true }}
       scene="tictactoe"
       modes={modes}
       mode={mode}
@@ -317,10 +318,11 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="tictactoe" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={["#FF7A6B", "#2EC4B6"]} />
+          <OnlineBar table={table} locale={locale} colors={["#ffffff", "#f6d36b"]} />
         ) : undefined
       }
     >
+      <ChalkDefs />
       <div className={s.board} role="grid" aria-label={gameName("tictactoe", locale)}>
         <div className={s.grid} aria-hidden="true">
           {[1, 2].map((k) => (
@@ -354,29 +356,42 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   );
 }
 
-/** A soft clay X in coral, with a darker underside for depth (as on the cover). */
+/** A chalk X: two rough white strokes (the chalkboard look, 21 Nov 2026). */
 function XMark({ size }: { size?: number }) {
-  const bar = (rot: number, fill: string, dy = 0) => (
-    <rect x="10" y={38 + dy} width="80" height="24" rx="12" fill={fill} transform={`rotate(${rot} 50 ${50 + dy})`} />
-  );
   return (
     <svg viewBox="0 0 100 100" width={size ?? "78%"} height={size ?? "78%"} className={size ? undefined : `gl-pop ${s.mark}`} aria-hidden="true">
-      {bar(45, "#D9493F", 7)}
-      {bar(-45, "#D9493F", 7)}
-      {bar(45, "#FF7A6B")}
-      {bar(-45, "#FF7A6B")}
-      <path d="M26 21 L40 35" stroke="#FFB3A8" strokeWidth="6" strokeLinecap="round" opacity=".9" />
+      <g filter={size ? undefined : "url(#ttt-chalk)"} stroke="#fbfaf4" strokeWidth={size ? 14 : 11} strokeLinecap="round" fill="none">
+        <path d="M22 20 Q50 47 79 81" />
+        <path d="M78 21 Q49 52 21 80" />
+      </g>
     </svg>
   );
 }
 
-/** A soft clay O in teal, with a darker underside for depth (as on the cover). */
+/** A chalk O in yellow chalk, left a little open where the stroke began. */
 function Ring({ size }: { size?: number }) {
   return (
     <svg viewBox="0 0 100 100" width={size ?? "80%"} height={size ?? "80%"} className={size ? undefined : `gl-pop ${s.mark}`} aria-hidden="true">
-      <circle cx="50" cy="56" r="30" fill="none" stroke="#178F86" strokeWidth="22" />
-      <circle cx="50" cy="49" r="30" fill="none" stroke="#2EC4B6" strokeWidth="22" />
-      <path d="M24 34 A30 30 0 0 1 44 19.5" stroke="#A6F0E8" strokeWidth="6" strokeLinecap="round" fill="none" opacity=".9" />
+      <path
+        d="M80 44 A31 31 0 1 0 77 63"
+        filter={size ? undefined : "url(#ttt-chalk)"}
+        stroke="#f6d36b"
+        strokeWidth={size ? 14 : 11}
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
+/** The rough chalk edge every mark and line shares (one filter for the board). */
+function ChalkDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+      <filter id="ttt-chalk">
+        <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" />
+        <feDisplacementMap in="SourceGraphic" scale="3.4" />
+      </filter>
     </svg>
   );
 }

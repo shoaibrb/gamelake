@@ -1115,7 +1115,7 @@ const pl: GuideSet = {
       intro:
         "Zagraj w kółko i krzyżyk online za darmo, prosto w przeglądarce. Na miękkiej glinianej planszy zmierzysz się z żółwiem Hops na trzech poziomach albo podasz telefon i zagrasz ze znajomym na jednym ekranie. Możesz też zagrać online ze znajomym: wyślij link, a on dołączy z dowolnego telefonu lub komputera.",
       howTo: [
-        "Ty jesteś koralowym krzyżykiem, a Hops gra turkusowym kółkiem. Na zmianę stawiacie po jednym znaku na pustym polu.",
+        "Ty jesteś białym kredowym krzyżykiem, a Hops gra żółtym kredowym kółkiem. Na zmianę stawiacie po jednym znaku na pustym polu.",
         "Ustaw trzy swoje znaki w jednej linii (poziomo, pionowo lub po przekątnej), żeby wygrać.",
         "Jeśli wszystkie dziewięć pól się zapełni i nie powstanie żadna trójka, jest remis.",
         "Wybierz poziom łatwy, średni lub trudny przeciwko Hopsowi albo tryb dla 2 graczy, żeby zagrać ze znajomym na jednym urządzeniu.",
@@ -1876,9 +1876,9 @@ const pl: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Zagraj w chińskie warcaby online za darmo przeciwko żółwiowi Hops i jego przyjaciołom znad stawu albo podawajcie sobie telefon w 2, 3, 4 lub 6 osób. Przeskocz dziesięcioma kulkami przez sześcioramienną gwiazdę i jako pierwszy zapełnij trójkąt po drugiej stronie. W chińskie warcaby zagrasz też online ze znajomymi: wyślij link, a dołączą z dowolnego telefonu lub komputera.",
+        "Zagraj w chińskie warcaby online za darmo przeciwko żółwiowi Hops i jego przyjaciołom albo podawajcie sobie telefon w 2, 3, 4 lub 6 osób. Przeskocz dziesięcioma kulkami przez sześcioramienną gwiazdę i jako pierwszy zapełnij trójkąt po drugiej stronie. W chińskie warcaby zagrasz też online ze znajomymi: wyślij link, a dołączą z dowolnego telefonu lub komputera.",
       howTo: [
-        "Wybierz Łatwy, Średni lub Trudny, żeby grać przeciwko żółwiowi Hops (a przy większym stole także jego przyjaciołom znad stawu), albo Znajomi, żeby grać na jednym urządzeniu. Wybierz 2, 3, 4 lub 6 graczy i naciśnij Start.",
+        "Wybierz Łatwy, Średni lub Trudny, żeby grać przeciwko żółwiowi Hops (a przy większym stole także jego przyjaciołom), albo Znajomi, żeby grać na jednym urządzeniu. Wybierz 2, 3, 4 lub 6 graczy i naciśnij Start.",
         "W swojej kolejce ruszasz jedną kulką: dotknij jej (albo przeciągnij), potem dotknij podświetlonego pola. Mała kropka to krok, kółko to skok.",
         "Krok przesuwa kulkę na puste pole tuż obok. Skok przenosi ją nad jedną kulką dowolnego koloru na puste pole tuż za nią.",
         "Po skoku możesz skakać dalej z miejsca, w którym wylądujesz, tyle razy, ile się da, w dowolnym kierunku. Przeskoczone kulki zostają na planszy: nic się nie zbija.",
@@ -1891,7 +1891,7 @@ const pl: GuideSet = {
         "Najpierw zapełnij daleki czubek celu, żeby kulki z tyłu miały jeszcze miejsce.",
         "Wyprowadź kulki z trójkąta startowego jak najwcześniej: według nowoczesnej zasady kulki zostawione w domu mogą pomóc rywalowi skończyć.",
         "Nie wiesz, co dalej? Naciśnij Naucz mnie, a Hops pokaże dobry ruch i wyjaśni dlaczego, np. o ile rzędów do przodu zaprowadzi cię seria skoków.",
-        "Żeby zagrać ze znajomymi online, otwórz zakładkę Online, wybierz Zagraj ze znajomym i liczbę graczy: 2, 3, 4 lub 6, a potem wyślij link. Gdy znajomy dołączy, możesz od razu nacisnąć Start, a puste miejsca zajmą przyjaciele Hops znad stawu. Każda tura ma zegar na 30 sekund.",
+        "Żeby zagrać ze znajomymi online, otwórz zakładkę Online, wybierz Zagraj ze znajomym i liczbę graczy: 2, 3, 4 lub 6, a potem wyślij link. Gdy znajomy dołączy, możesz od razu nacisnąć Start, a puste miejsca zajmą przyjaciele Hopsa. Każda tura ma zegar na 30 sekund.",
       ],
       faq: [
         ["Jak grać w chińskie warcaby?", "Każdy gracz ma 10 kulek w jednym ramieniu gwiazdy. Ruszacie się na zmianę jedną kulką: krokiem na sąsiednie pole albo skokami nad pojedynczymi kulkami na puste pola za nimi, tyle razy z rzędu, ile się da. Wygrywa ten, kto pierwszy zapełni przeciwległe ramię."],
@@ -1899,7 +1899,7 @@ const pl: GuideSet = {
         ["Czy można zrobić krok, a potem skok w jednej kolejce?", "Nie. Kolejka to albo jeden krok, albo jeden lub kilka skoków z rzędu. Po kroku twoja tura się kończy."],
         ["Co, jeśli rywal zostawi kulki w moim trójkącie docelowym?", "GameLake stosuje popularną, nowoczesną zasadę przeciw blokowaniu: wygrywasz, gdy tylko wszystkie pola twojego trójkąta docelowego są zajęte i co najmniej jedna z tych kulek jest twoja. Zaparkowanie kulek w czyimś celu nie powstrzyma go przed wygraną."],
         ["Czy kulka może znowu opuścić trójkąt docelowy?", "Nie. Gdy kulka dotrze do twojego trójkąta docelowego, nadal może się w nim poruszać, ale nie może z niego wyjść."],
-        ["Ile osób może grać?", "Dwie, trzy, cztery lub sześć. Dwoje graczy zaczyna naprzeciwko siebie, trzech zajmuje co drugie ramię, czterech dwie przeciwległe pary, a sześciu wypełnia całą gwiazdę. Wolne miejsca zajmują Hops i jego przyjaciele znad stawu: Pip, Shelly, Finn i Lily."],
+        ["Ile osób może grać?", "Dwie, trzy, cztery lub sześć. Dwoje graczy zaczyna naprzeciwko siebie, trzech zajmuje co drugie ramię, czterech dwie przeciwległe pary, a sześciu wypełnia całą gwiazdę. Wolne miejsca zajmują Hops i jego przyjaciele: Pip, Shelly, Finn i Lily."],
         ["Czy chińskie warcaby pochodzą z Chin?", "Nie. Wymyślono je w Niemczech w 1892 roku jako Stern-Halma, gwiaździstą wersję starszej gry Halma. Nazwę Chinese Checkers nadali im amerykańscy sprzedawcy pod koniec lat 20."],
         ["Jak mądry jest Hops?", "Na poziomie Łatwy widzi tylko krótkie skoki i często zadowala się małym krokiem. Średni planuje ruch do przodu, żeby budować drabinki, a Trudny w grze dwuosobowej bierze pod uwagę także twoją najlepszą odpowiedź."],
         ["Czy mogę zagrać w chińskie warcaby online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, wskaż liczbę graczy i wyślij link. Przy jednym stole może usiąść do sześciu osób, a puste miejsca zajmują przyjaciele Hops. Szybka gra znajdzie ci losowego przeciwnika. Konto nie jest potrzebne."],
@@ -2179,7 +2179,7 @@ const pl: GuideSet = {
       intro:
         "Zagraj w Kropki i kreski online za darmo z żółwiem Hopsem albo podaj telefon dalej i grajcie w 2 do 4 osób. Rysujecie na zmianę kreski między kropkami, a kto domknie czwarty bok pola, zabiera je i rysuje jeszcze raz. Wybierz małą, średnią lub dużą planszę. Możesz też zagrać w Kropki i kreski online ze znajomymi: wyślij link, a dołączą z dowolnego telefonu lub komputera.",
       howTo: [
-        "Wybierz Łatwy, Średni lub Trudny, żeby grać z Hopsem (przy 3 lub 4 graczach dołączają jego koledzy ze stawu), albo Znajomi, żeby grać na jednym urządzeniu. Wybierz planszę 3×3, 5×5 lub 7×7 pól i naciśnij Start.",
+        "Wybierz Łatwy, Średni lub Trudny, żeby grać z Hopsem (przy 3 lub 4 graczach dołączają jego koledzy), albo Znajomi, żeby grać na jednym urządzeniu. Wybierz planszę 3×3, 5×5 lub 7×7 pól i naciśnij Start.",
         "W swojej turze narysuj jedną kreskę między dwiema sąsiednimi kropkami: stuknij w przerwę między nimi albo przeciągnij palcem od jednej kropki do drugiej.",
         "Jeśli narysujesz czwarty bok pola, jest twoje: wypełnia się twoim kolorem, a ty rysujesz kolejną kreskę.",
         "Twoja tura kończy się kreską, która nie domyka żadnego pola. Kreska, która daje polu trzeci bok, oddaje to pole następnemu graczowi.",
@@ -2203,7 +2203,7 @@ const pl: GuideSet = {
         ["Co to jest podwójne oddanie (double-cross)?", "Gdy zabierasz wszystkie pola łańcucha oprócz dwóch ostatnich i zostawiasz je z jedną kreską między nimi, rywal może zabrać oba pola jedną kreską. To właśnie double-cross. Potem musi ruszyć się jeszcze raz, zwykle otwierając dla ciebie kolejny łańcuch."],
         ["Jak ta gra nazywa się w innych językach?", "Po hiszpańsku to Timbiriche (albo puntos y cajas), po portugalsku Jogo dos Pontinhos, po turecku Kutu Kapmaca, po francusku Pipopipette, a po niemiecku Käsekästchen. Pierwszy opisał tę grę w 1889 roku francuski matematyk Édouard Lucas."],
         ["Jak mądry jest Hops?", "Na poziomie Łatwy gra na luzie i czasem oddaje pola. Średni zabiera każde darmowe pole i unika trzecich boków. Trudny liczy łańcuchy i pętle, walczy o kontrolę według reguły długich łańcuchów, a w końcówce robi ci podwójne oddanie."],
-        ["Czy mogę grać w Kropki i kreski online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, ustaw 2, 3 lub 4 graczy i wyślij link. Puste miejsca zajmują Hops i jego koledzy ze stawu. Szybka gra znajdzie ci zamiast tego innego gracza. Nie potrzebujesz konta."],
+        ["Czy mogę grać w Kropki i kreski online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, ustaw 2, 3 lub 4 graczy i wyślij link. Puste miejsca zajmują Hops i jego koledzy. Szybka gra znajdzie ci zamiast tego innego gracza. Nie potrzebujesz konta."],
         ["Czy Kropki i kreski są darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta. Jeśli wyjdziesz w trakcie, gra się zapisze."],
       ],
     },

@@ -2,16 +2,16 @@ import { memo } from "react";
 import { CAMP, CAMP_HOLES, HOLES, holeXY, neighbours } from "./engine";
 
 /**
- * The lake star: a teal star-shaped pond with round holes, each camp tinted in the colour of the player who
- * starts there, and glossy marbles that each carry a small symbol, so colours never have to be told apart
- * by colour alone.
+ * "Birch & Glass" (Shoaib approved the "Board games part 2" canvas, 21 Nov 2026): a turned birch star with drilled holes,
+ * each camp tinted in the colour of the player who starts there, and glass marbles that each carry a small symbol, so
+ * colours never have to be told apart by colour alone.
  */
 
-/** Marble colours by character: you, Hops, Pip, Shelly, Finn, Lily. */
-export const COLORS = ["#FF5E7E", "#B6EE2E", "#FFC93C", "#3FB2F5", "#A27BFF", "#F2EEE6"];
-const DARK = ["#A81E44", "#3F7A0C", "#A9710A", "#0F5F8C", "#5530B8", "#8A8478"];
-const LIGHT = ["#FFD0DA", "#F0FFC4", "#FFF3C8", "#CDEEFF", "#E8DEFF", "#FFFFFF"];
-const SYM = ["#FFFFFF", "#14303A", "#14303A", "#FFFFFF", "#FFFFFF", "#14303A"];
+/** Glass colours by character: you (ruby), Hops (cobalt), Pip (amber), Shelly (emerald), Finn (violet), Lily (pearl). */
+export const COLORS = ["#e0503f", "#3f7ee0", "#f0b42a", "#2f9e64", "#8a5ad6", "#ece6da"];
+const DARK = ["#9e1d16", "#173f8c", "#a86f06", "#17603a", "#4f2a92", "#9c9384"];
+const LIGHT = ["#ffb2a6", "#b6d2ff", "#ffe3a0", "#a8e6c4", "#d8c4ff", "#ffffff"];
+const SYM = ["#FFFFFF", "#FFFFFF", "#3a2410", "#FFFFFF", "#FFFFFF", "#3a2410"];
 
 /** The board's box in hole units: x from -BW/2 to BW/2, y from -BH/2 to BH/2. */
 export const BW = 13.8;
@@ -124,14 +124,13 @@ export const BoardArt = memo(function BoardArt({
       style={{ display: "block", overflow: "visible" }}
     >
       <defs>
-        <radialGradient id="gl-cc-face" cx="0.45" cy="0.4" r="0.7">
-          <stop offset="0" stopColor="#1A93A3" />
-          <stop offset="0.6" stopColor="#127483" />
-          <stop offset="1" stopColor="#0C5361" />
-        </radialGradient>
+        <linearGradient id="gl-cc-face" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f3dfb6" />
+          <stop offset="1" stopColor="#d9b680" />
+        </linearGradient>
         <radialGradient id="gl-cc-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#C8F53B" stopOpacity="0.16" />
-          <stop offset="1" stopColor="#C8F53B" stopOpacity="0" />
+          <stop offset="0" stopColor="#fff6dc" stopOpacity="0.45" />
+          <stop offset="1" stopColor="#fff6dc" stopOpacity="0" />
         </radialGradient>
       </defs>
       {/* soft shadow and the dark rim under the star */}
@@ -139,15 +138,15 @@ export const BoardArt = memo(function BoardArt({
         <polygon
           key={`s${i}`}
           points={poly(t.map(([x, y]) => [x, y + 0.42]))}
-          fill="#03161D"
-          stroke="#03161D"
+          fill="#1a2a40"
+          stroke="#1a2a40"
           strokeWidth={1.6}
           strokeLinejoin="round"
           opacity={0.45}
         />
       ))}
       {tris.map((t, i) => (
-        <polygon key={`r${i}`} points={poly(t)} fill="#08333D" stroke="#08333D" strokeWidth={1.6} strokeLinejoin="round" />
+        <polygon key={`r${i}`} points={poly(t)} fill="#a9824d" stroke="#a9824d" strokeWidth={1.6} strokeLinejoin="round" />
       ))}
       {tris.map((t, i) => (
         <polygon
@@ -155,7 +154,7 @@ export const BoardArt = memo(function BoardArt({
           points={poly(t)}
           fill="url(#gl-cc-face)"
           stroke="url(#gl-cc-face)"
-          strokeWidth={1.25}
+          strokeWidth={1.15}
           strokeLinejoin="round"
         />
       ))}
@@ -168,24 +167,24 @@ export const BoardArt = memo(function BoardArt({
           <polygon
             key={`c${c}`}
             points={poly(pts)}
-            fill={who >= 0 ? COLORS[who] : "#0A3F4B"}
-            stroke={who >= 0 ? COLORS[who] : "#0A3F4B"}
+            fill={who >= 0 ? COLORS[who] : "#c9a46e"}
+            stroke={who >= 0 ? COLORS[who] : "#c9a46e"}
             strokeWidth={0.95}
             strokeLinejoin="round"
-            opacity={who >= 0 ? 0.24 : 0.5}
+            opacity={who >= 0 ? 0.3 : 0.45}
           />
         );
       })}
-      <path d={lattice} stroke="#BFF6F2" strokeWidth={0.045} opacity={0.2} strokeLinecap="round" />
+      <path d={lattice} stroke="#8d6a3e" strokeWidth={0.04} opacity={0.28} strokeLinecap="round" />
       {Array.from({ length: HOLES }, (_, h) => {
         const [x, y] = XY[rot][h];
         const c = CAMP[h];
         const who = c >= 0 ? owners[c] : -1;
         return (
           <g key={h}>
-            <circle cx={f(x)} cy={f(y + 0.05)} r={0.33} fill={who >= 0 ? LIGHT[who] : "#9FE3E0"} opacity={0.28} />
-            <circle cx={f(x)} cy={f(y)} r={0.3} fill="#052630" />
-            <circle cx={f(x)} cy={f(y - 0.07)} r={0.2} fill="#03161D" opacity={0.55} />
+            <circle cx={f(x)} cy={f(y + 0.05)} r={0.31} fill={who >= 0 ? LIGHT[who] : "#fff2d4"} opacity={0.5} />
+            <circle cx={f(x)} cy={f(y)} r={0.27} fill="#8d6a3e" />
+            <circle cx={f(x)} cy={f(y + 0.05)} r={0.2} fill="#5e4426" opacity={0.7} />
           </g>
         );
       })}
@@ -239,13 +238,14 @@ export const MarbleArt = memo(function MarbleArt({ char }: { char: number }) {
           <stop offset="1" stopColor={DARK[char]} />
         </radialGradient>
       </defs>
-      <ellipse cx={1.5} cy={15.5} rx={14} ry={4.6} fill="#011016" opacity={0.42} />
+      <ellipse cx={1.5} cy={15.5} rx={14} ry={4.6} fill="#3a2410" opacity={0.38} />
       <circle r={16.5} fill={`url(#${id})`} />
       <circle r={16.5} fill="none" stroke={DARK[char]} strokeWidth={1} opacity={0.6} />
       <g opacity={0.92}>
         <Glyph char={char} />
       </g>
-      <ellipse cx={-6.5} cy={-9} rx={6.4} ry={3.4} fill="#fff" opacity={0.6} transform="rotate(-32 -6.5 -9)" />
+      <path d="M-11 4 Q-2 -6 11 -2" stroke="#fff" strokeOpacity={0.28} strokeWidth={1.8} fill="none" />
+      <ellipse cx={-6.5} cy={-9} rx={6.4} ry={3.4} fill="#fff" opacity={0.7} transform="rotate(-32 -6.5 -9)" />
       <circle cx={8} cy={8.5} r={1.6} fill="#fff" opacity={0.35} />
     </svg>
   );

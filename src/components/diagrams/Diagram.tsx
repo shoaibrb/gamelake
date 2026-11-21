@@ -165,7 +165,7 @@ export function Arrow({
   );
 }
 
-/* ---------------- Tic-tac-toe ---------------- */
+/* ---------------- Tic-tac-toe (the chalkboard: white X, yellow O) ---------------- */
 
 function Ttt({ d, alt }: { d: TttDiagram; alt: string }) {
   const S = 96;
@@ -173,9 +173,10 @@ function Ttt({ d, alt }: { d: TttDiagram; alt: string }) {
   const size = S * 3 + pad * 2;
   return (
     <Svg alt={alt} viewBox={`0 0 ${size} ${size}`} maxWidth={300}>
-      <rect width={size} height={size} rx={22} fill={C.deep} />
+      <rect width={size} height={size} rx={18} fill="#8a5f36" />
+      <rect x={6} y={6} width={size - 12} height={size - 12} rx={12} fill="#2f4a3b" />
       {[1, 2].map((i) => (
-        <g key={i} stroke={C.padLight} strokeWidth={7} strokeLinecap="round">
+        <g key={i} stroke="#f3f0e6" strokeOpacity={0.9} strokeWidth={6} strokeLinecap="round">
           <line
             x1={pad + S * i}
             y1={pad + 8}
@@ -197,8 +198,9 @@ function Ttt({ d, alt }: { d: TttDiagram; alt: string }) {
         const cy = y + S / 2;
         const mark = cell.charAt(0);
         const num = cell.slice(1);
+        // green = holds, orange = loses (the guides name these two colours)
         const ring = d.highlight?.includes(i)
-          ? C.lime
+          ? "#a6e36b"
           : d.warn?.includes(i)
             ? C.orange
             : null;
@@ -218,7 +220,7 @@ function Ttt({ d, alt }: { d: TttDiagram; alt: string }) {
               />
             )}
             {mark === "X" && (
-              <g stroke={C.lime} strokeWidth={11} strokeLinecap="round">
+              <g stroke="#fbfaf4" strokeWidth={10} strokeLinecap="round">
                 <line x1={cx - 22} y1={cy - 22} x2={cx + 22} y2={cy + 22} />
                 <line x1={cx + 22} y1={cy - 22} x2={cx - 22} y2={cy + 22} />
               </g>
@@ -229,7 +231,7 @@ function Ttt({ d, alt }: { d: TttDiagram; alt: string }) {
                 cy={cy}
                 r={24}
                 fill="none"
-                stroke={C.orange}
+                stroke="#f6d36b"
                 strokeWidth={10}
               />
             )}

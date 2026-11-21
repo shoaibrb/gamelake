@@ -56,7 +56,7 @@ export function Pyramid({ d, alt }: { d: PyramidDiagram; alt: string }) {
   if (d.waste) pos.set(d.waste, { x: wx, y: py });
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 420}>
-      <rect width={W} height={H} rx={14} fill={C.deep} />
+      <rect width={W} height={H} rx={14} fill="#2a4d78" />
       {cards}
       {hasPiles && (
         <g>
@@ -132,7 +132,7 @@ export function Letters({ d, alt }: { d: LettersDiagram; alt: string }) {
   const sy = ty + S + 22;
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 420}>
-      <rect width={W} height={H} rx={14} fill={C.deep} />
+      <rect width={W} height={H} rx={14} fill="#2a4d78" />
       {d.theme && (
         <text x={W / 2} y={pad + 12} textAnchor="middle" fontSize={13} fontWeight={800} fill={C.muted}>
           {d.theme}
@@ -413,8 +413,9 @@ export function Okey({ d, alt, t }: { d: OkeyDiagram; alt: string; t: { indicato
   );
 }
 
-const STAR_COLS = ["#FF5E7E", "#B6EE2E", "#FFC93C", "#3FB2F5", "#A27BFF", "#F2EEE6"];
-const STAR_DARK = ["#A81E44", "#3F7A0C", "#A9710A", "#0F5F8C", "#5530B8", "#8A8478"];
+/** The game's glass colours ("Birch & Glass"): you red, Hops blue, then amber, emerald, violet, pearl. */
+const STAR_COLS = ["#e0503f", "#3f7ee0", "#f0b42a", "#2f9e64", "#8a5ad6", "#ece6da"];
+const STAR_DARK = ["#9e1d16", "#173f8c", "#a86f06", "#17603a", "#4f2a92", "#9c9384"];
 /** Camps clockwise from the bottom, as in the game: 0 bottom … 3 top … 5 bottom-right. */
 const campOf = (q: number, r: number) => {
   const s = -q - r;
@@ -463,13 +464,13 @@ export function Star({ d, alt }: { d: StarDiagram; alt: string }) {
   const path = d.path ?? [];
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 420}>
-      <rect width={W} height={H} rx={14} fill={C.deep} />
+      <rect width={W} height={H} rx={14} fill="#2a4d78" />
       {[0, 1].map((o) => (
         <polygon
           key={o}
           points={tri(tipsAx[o], tipsAx[o + 2], tipsAx[(o + 4) % 6])}
-          fill="#1f7a72"
-          stroke="#1f7a72"
+          fill="#e8cc98"
+          stroke="#e8cc98"
           strokeWidth={30}
           strokeLinejoin="round"
         />
@@ -483,13 +484,13 @@ export function Star({ d, alt }: { d: StarDiagram; alt: string }) {
         );
       })}
       {STAR_HOLES.map(([q, r]) => (
-        <circle key={`h${q},${r}`} cx={X(q, r)} cy={Y(q, r)} r={5.2} fill="#0b3a3e" />
+        <circle key={`h${q},${r}`} cx={X(q, r)} cy={Y(q, r)} r={5.2} fill="#8d6a3e" />
       ))}
       {path.length > 1 &&
         path.slice(1).map((p, i) => {
           const a = pt(path[i]);
           const b = pt(p);
-          return <line key={`p${i}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#fff" strokeWidth={2.4} strokeDasharray="4 4" strokeLinecap="round" />;
+          return <line key={`p${i}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#3a2410" strokeWidth={2.4} strokeDasharray="4 4" strokeLinecap="round" />;
         })}
       {[...at].map(([pos, c]) => {
         const { x, y } = pt(pos);
@@ -504,9 +505,12 @@ export function Star({ d, alt }: { d: StarDiagram; alt: string }) {
       {path.slice(1).map((p, i) => {
         const { x, y } = pt(p);
         return i === path.length - 2 ? (
-          <circle key={`e${i}`} cx={x} cy={y} r={11} fill="none" stroke={C.lime} strokeWidth={3} />
+          <g key={`e${i}`}>
+            <circle cx={x} cy={y} r={11} fill="none" stroke="#2a4d78" strokeWidth={5.5} />
+            <circle cx={x} cy={y} r={11} fill="none" stroke={C.lime} strokeWidth={3} />
+          </g>
         ) : (
-          <circle key={`e${i}`} cx={x} cy={y} r={3.4} fill={C.lime} />
+          <circle key={`e${i}`} cx={x} cy={y} r={3.4} fill={C.lime} stroke="#2a4d78" strokeWidth={1.2} />
         );
       })}
       {(d.dots ?? []).map((p) => {

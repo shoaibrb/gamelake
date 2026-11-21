@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "dotsboxes", cols: 4, rows: 1, h: ["----", "----"], v: ["|||.g"], boxes: ["YY!!"] },
-          alt: "Sıralı dört kutuluk bir zincir. İlk ikisi senin (pembe). Son ikisi turuncu; en sağ uçtaki çizgi oynanacak hamle olarak yeşille işaretli.",
+          alt: "Sıralı dört kutuluk bir zincir. İlk ikisi senin (mavi). Son ikisi turuncu; en sağ uçtaki çizgi oynanacak hamle olarak yeşille işaretli.",
           caption: "İki kutu aldın. Kalanları almak yerine ucu (yeşil) çiz: rakibin son ikisini ortadaki çizgiyle alır, sonra bir sonraki zinciri açmak zorunda kalır.",
         },
         { type: "p", text: "Rakibin iki kutuyu tek çizgiyle alır ama **bir daha oynamak zorundadır** ve kalan tek çizgiler sana yeni bir zincir açar. 2 ver, gerisini al: iki üç zincir boyunca bu, oyunların çoğunu kazandırır." },

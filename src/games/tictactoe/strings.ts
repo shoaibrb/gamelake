@@ -3,7 +3,7 @@ import type { LessonKind } from "./engine";
 
 /** Tic-tac-toe text that isn't in gameStrings and onlineStrings: the online table and "Teach me". */
 export type TttStrings = {
-  /** Label over your own mark in the top bar: the coral X or the teal O. */
+  /** Label over your own mark in the top bar: the white chalk X or the yellow chalk O. */
   youPlay: string;
   /** "Teach me": why Hops highlights that square. Only shown when playing against Hops. */
   teach: Record<LessonKind, string>;

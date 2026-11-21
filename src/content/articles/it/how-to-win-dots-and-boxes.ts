@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "dotsboxes", cols: 4, rows: 1, h: ["----", "----"], v: ["|||.g"], boxes: ["YY!!"] },
-          alt: "Una catena di quattro quadrati in fila. I primi due li hai presi tu (rosa). Gli ultimi due sono colorati in arancione e la linea all'estremità destra è segnata in verde lime come mossa da giocare.",
+          alt: "Una catena di quattro quadrati in fila. I primi due li hai presi tu (blu). Gli ultimi due sono colorati in arancione e la linea all'estremità destra è segnata in verde lime come mossa da giocare.",
           caption: "Hai preso due quadrati. Traccia l'estremità (lime) invece di prendere il resto: l'avversario prende gli ultimi due con la linea di mezzo, poi deve aprire la catena successiva.",
         },
         {

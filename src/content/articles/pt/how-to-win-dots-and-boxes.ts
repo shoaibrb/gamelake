@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "dotsboxes", cols: 4, rows: 1, h: ["----", "----"], v: ["|||.g"], boxes: ["YY!!"] },
-          alt: "Uma corrente de quatro quadradinhos em fila. Os dois primeiros são seus (rosa). Os dois últimos estão em laranja, e a linha da ponta direita está marcada em verde-limão como a jogada a fazer.",
+          alt: "Uma corrente de quatro quadradinhos em fila. Os dois primeiros são seus (azul). Os dois últimos estão em laranja, e a linha da ponta direita está marcada em verde-limão como a jogada a fazer.",
           caption: "Você levou dois quadradinhos. Trace a ponta (verde-limão) em vez de levar o resto: o adversário leva os dois últimos com a linha do meio e depois precisa abrir a próxima corrente.",
         },
         { type: "p", text: "O adversário leva os dois quadradinhos com uma só linha, mas **precisa jogar de novo**, e as únicas linhas que restam abrem outra corrente para você. Entregue 2 e leve o resto: em duas ou três correntes, isso vence a maioria das partidas." },

@@ -356,6 +356,14 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
 - No music in concentration games (Shoaib, 21 Nov 2026): Chess, Checkers, Reversi, Backgammon, Mancala have no `tune` in rooms.ts
   (`roomQuiet` → GameShell `noMusic`, AudioMenu Sound only). Ludo, 4 in a Row, Sea Battle, Dominoes keep theirs.
 - Chess's controls and review panel are walnut/brass (the old teal is gone from chess.module.css; keep new colours in that palette).
+- Part 2 (21 Nov 2026, Shoaib approved the canvas "Board games part 2: own frame", https://claude.ai/artifact/KJQs8yDhPau8yXmKcDf7Qx):
+  Chinese Checkers "Birch & Glass" (birch star, drilled holes, glass marbles: you ruby, Hops cobalt; players 2/3/4/6 on the start card),
+  Nine Men's Morris "Slate & River Stones" (slate in an oak frame, chalk lines, quartz/basalt pebbles, copper hints; "No flying" Off/On on
+  the start card), Dots and Boxes "Notebook" (graph paper, blue ink you, red pencil Hops, hatched boxes, yellow highlighter for Teach me;
+  grid + players on the start card), Tic-Tac-Toe "Chalkboard" (green slate, wooden frame, white chalk X, yellow chalk O, rough edge =
+  `#ttt-chalk` SVG filter). Chinese Checkers and Morris have no music; Dots ("Study Hall") and Tic-Tac-Toe ("Recess") have room tracks.
+  Their setup dialogs are gone (`options`, `onPlay`, `ask`). Guides, articles and diagrams say the new colours (star/dotsboxes/ttt
+  diagrams); "pond friends" lines dropped. Covers from `/home/claude/tools/boards2/covers.py` (draws with the canvas generator `gen.py`).
 
 ## Hangman: gallows look (18 Nov 2026)
 `src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"

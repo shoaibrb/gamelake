@@ -43,8 +43,8 @@ const article: Article = {
               { camp: 0, color: 1 },
             ],
           },
-          alt: "A six-pointed star board with ten pink marbles in the bottom point and ten lime marbles in the top point. Each player's target point is tinted in their colour: pink at the top, lime at the bottom.",
-          caption: "A two-player game: pink starts at the bottom and races to the top; lime does the opposite.",
+          alt: "A six-pointed star board with ten red marbles in the bottom point and ten blue marbles in the top point. Each player's target point is tinted in their colour: red at the top, blue at the bottom.",
+          caption: "A two-player game: red starts at the bottom and races to the top; blue does the opposite.",
         },
       ],
     },
@@ -77,7 +77,7 @@ const article: Article = {
             marbles: ["-3,4:0", "-2,2:1"],
             path: ["-3,5", "-3,3", "-1,1"],
           },
-          alt: "The star board. A pink marble in the front row of the bottom point jumps over a pink marble just ahead of it, then over a lime marble, landing two holes further on, shown by a dashed line ending in a lime ring.",
+          alt: "The star board. A red marble in the front row of the bottom point jumps over a red marble just ahead of it, then over a blue marble, landing two holes further on, shown by a dashed line ending in a lime ring.",
           caption: "Two jumps in one turn: over your own marble, then over a rival's. Nothing is captured; both stay where they are.",
         },
       ],
@@ -110,7 +110,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "Play [Chinese Checkers](/games/chinese-checkers/) against Hops the turtle at **Easy, Medium or Hard**, with his pond friends at bigger tables.",
+            "Play [Chinese Checkers](/games/chinese-checkers/) against Hops the turtle at **Easy, Medium or Hard**, with his friends at bigger tables.",
             "Choose **Friends** to pass one device around, or go **Online** and send a link: 2, 3, 4 or 6 players.",
             "Tap a marble (or drag it), then a glowing hole: a small dot is a step, a ring is a jump.",
             "Stuck? **Teach me** shows a good move and says why.",

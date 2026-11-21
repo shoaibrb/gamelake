@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "dotsboxes", cols: 4, rows: 1, h: ["----", "----"], v: ["|||.g"], boxes: ["YY!!"] },
-          alt: "Eine Kette aus vier Kästchen in einer Reihe. Die ersten zwei gehören dir (rosa). Die letzten zwei sind orange, und der Strich ganz rechts ist hellgrün als der richtige Zug markiert.",
+          alt: "Eine Kette aus vier Kästchen in einer Reihe. Die ersten zwei gehören dir (blau). Die letzten zwei sind orange, und der Strich ganz rechts ist hellgrün als der richtige Zug markiert.",
           caption: "Du hast zwei Kästchen genommen. Zieh das Ende (hellgrün), statt den Rest zu nehmen: Dein Gegner holt die letzten zwei mit dem Strich in der Mitte und muss dann die nächste Kette öffnen.",
         },
         { type: "p", text: "Dein Gegner holt die zwei Kästchen mit einem Strich, **muss dann aber noch einmal ziehen**, und die einzigen übrigen Striche öffnen dir eine neue Kette. Gib 2, nimm den Rest: Über zwei oder drei Ketten gewinnt das die meisten Partien." },

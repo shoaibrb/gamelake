@@ -1115,7 +1115,7 @@ const pt: GuideSet = {
       intro:
         "Jogo da velha num tabuleiro de argila macia: jogue contra o Hops em três níveis, ou passe o celular e desafie um amigo na mesma tela. Você também pode jogar jogo da velha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você é o X coral e o Hops joga com o O turquesa. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
+        "Você é o X de giz branco e o Hops joga com o O de giz amarelo. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
         "Faça três marcas em linha (na horizontal, na vertical ou na diagonal) para vencer.",
         "Se os nove quadrados forem preenchidos sem ninguém fazer três em linha, dá empate (deu velha).",
         "Escolha Fácil, Médio ou Difícil contra o Hops, ou 2 jogadores para jogar com um amigo no mesmo aparelho.",
@@ -1899,9 +1899,9 @@ const pt: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Jogue damas chinesas grátis online contra o Hops, e os amigos da lagoa, ou passe o celular entre 2, 3, 4 ou 6 jogadores. Pule com suas dez bolinhas pela estrela de seis pontas e seja o primeiro a encher o triângulo do outro lado. Você também pode jogar damas chinesas online com amigos: mande um link e eles entram de qualquer celular ou computador.",
+        "Jogue damas chinesas grátis online contra o Hops, e os amigos dele, ou passe o celular entre 2, 3, 4 ou 6 jogadores. Pule com suas dez bolinhas pela estrela de seis pontas e seja o primeiro a encher o triângulo do outro lado. Você também pode jogar damas chinesas online com amigos: mande um link e eles entram de qualquer celular ou computador.",
       howTo: [
-        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (e os amigos da lagoa numa mesa maior), ou Amigos para jogar num só aparelho. Escolha 2, 3, 4 ou 6 jogadores e toque em Começar.",
+        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (e os amigos dele numa mesa maior), ou Amigos para jogar num só aparelho. Escolha 2, 3, 4 ou 6 jogadores e toque em Começar.",
         "Na sua vez, mova uma bolinha: toque nela (ou arraste) e depois toque num buraco que brilha. Um pontinho é um passo; um anel é um pulo.",
         "Um passo leva a bolinha para um buraco vazio logo ao lado. Um pulo passa por cima de uma bolinha de qualquer cor até o buraco vazio logo atrás dela.",
         "Depois de um pulo você pode continuar pulando de onde caiu, quantas vezes conseguir e em qualquer direção. As bolinhas puladas ficam no tabuleiro: nada é capturado.",
@@ -2219,7 +2219,7 @@ const pt: GuideSet = {
       intro:
         "Jogue o Jogo dos Pontinhos grátis online contra o Hops, ou passe o celular para 2 a 4 jogadores. Na sua vez, trace uma linha entre dois pontos; quem fecha o quarto lado de um quadrado fica com ele e joga de novo. Escolha um tabuleiro pequeno, médio ou grande, ou jogue online com amigos: mande um link e eles entram de qualquer celular ou computador.",
       howTo: [
-        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (os amigos da lagoa entram com 3 ou 4 jogadores), ou Amigos para jogar num só aparelho. Escolha um tabuleiro de 3×3, 5×5 ou 7×7 quadrados e toque em Começar.",
+        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (os amigos dele entram com 3 ou 4 jogadores), ou Amigos para jogar num só aparelho. Escolha um tabuleiro de 3×3, 5×5 ou 7×7 quadrados e toque em Começar.",
         "Na sua vez, trace uma linha entre dois pontos vizinhos: toque no espaço entre eles ou arraste de um ponto ao outro.",
         "Fechou o quarto lado de um quadrado? Ele é seu: fica com a sua cor e você joga de novo.",
         "Sua vez termina com uma linha que não fecha nenhum quadrado. Uma linha que deixa um quadrado com três lados entrega esse quadrado ao próximo jogador.",

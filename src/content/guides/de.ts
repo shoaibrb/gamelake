@@ -1115,7 +1115,7 @@ const de: GuideSet = {
       intro:
         "Tic Tac Toe auf einem weichen Tonbrett: Spiel gegen Hops, die Schildkröte, in drei Stufen, oder gib das Handy weiter und spiel gegen einen Freund am selben Bildschirm. Tic Tac Toe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Du bist das korallenrote X, Hops spielt das türkise O. Ihr setzt abwechselnd ein Zeichen in ein freies Feld.",
+        "Du bist das weiße Kreide-X, Hops spielt das gelbe Kreide-O. Ihr setzt abwechselnd ein Zeichen in ein freies Feld.",
         "Bring drei deiner Zeichen in eine Reihe (waagerecht, senkrecht oder diagonal), um zu gewinnen.",
         "Sind alle neun Felder voll, ohne dass jemand drei in einer Reihe hat, endet das Spiel unentschieden.",
         "Wähle Leicht, Mittel oder Schwer gegen Hops, oder 2 Spieler, um auf einem Gerät gegen einen Freund zu spielen.",
@@ -1899,9 +1899,9 @@ const de: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Spiel Sternhalma kostenlos online gegen Hops, die Schildkröte, und seine Teichfreunde, oder gebt das Handy weiter: 2, 3, 4 oder 6 Spieler. Spring mit deinen zehn Murmeln über den sechszackigen Stern und füll als Erster das Dreieck auf der anderen Seite. Du kannst Sternhalma auch online mit Freunden spielen: Schick einen Link, und sie machen auf jedem Handy oder Computer mit.",
+        "Spiel Sternhalma kostenlos online gegen Hops, die Schildkröte, und seine Freunde, oder gebt das Handy weiter: 2, 3, 4 oder 6 Spieler. Spring mit deinen zehn Murmeln über den sechszackigen Stern und füll als Erster das Dreieck auf der anderen Seite. Du kannst Sternhalma auch online mit Freunden spielen: Schick einen Link, und sie machen auf jedem Handy oder Computer mit.",
       howTo: [
-        "Wähle Leicht, Mittel oder Schwer, um gegen Hops (und am größeren Tisch gegen seine Teichfreunde) zu spielen, oder Freunde für ein Gerät. Wähle 2, 3, 4 oder 6 Spieler und tippe auf Los geht's.",
+        "Wähle Leicht, Mittel oder Schwer, um gegen Hops (und am größeren Tisch gegen seine Freunde) zu spielen, oder Freunde für ein Gerät. Wähle 2, 3, 4 oder 6 Spieler und tippe auf Los geht's.",
         "Wenn du dran bist, ziehst du eine Murmel: Tippe sie an (oder zieh sie) und dann ein leuchtendes Loch. Ein kleiner Punkt ist ein Schritt, ein Ring ein Sprung.",
         "Ein Schritt bringt die Murmel in ein freies Loch direkt daneben. Ein Sprung geht über eine Murmel beliebiger Farbe hinweg in das freie Loch direkt dahinter.",
         "Nach einem Sprung darfst du vom Landeplatz aus weiterspringen, so oft es geht und in jede Richtung. Übersprungene Murmeln bleiben liegen: Geschlagen wird nicht.",
@@ -1914,7 +1914,7 @@ const de: GuideSet = {
         "Füll zuerst die Spitze deines Zieldreiecks, damit die nachrückenden Murmeln noch Platz haben.",
         "Hol deine Murmeln früh aus dem Startdreieck: Nach der modernen Regel können Murmeln, die zu Hause bleiben, einem Gegner beim Gewinnen helfen.",
         "Keine Idee? Tippe auf Zeig's mir, und Hops zeigt dir einen guten Zug und sagt, warum, zum Beispiel wie viele Reihen dich eine Sprungkette nach vorn bringt.",
-        "Um online mit Freunden zu spielen, öffne den Tab Online, wähle Mit Freund spielen und 2, 3, 4 oder 6 Spieler und schick den Link. Sobald jemand da ist, kannst du auf Jetzt mit Hops starten tippen, und Hops' Teichfreunde besetzen die freien Plätze. Jeder Zug hat eine 30-Sekunden-Uhr.",
+        "Um online mit Freunden zu spielen, öffne den Tab Online, wähle Mit Freund spielen und 2, 3, 4 oder 6 Spieler und schick den Link. Sobald jemand da ist, kannst du auf Jetzt mit Hops starten tippen, und Hops' Freunde besetzen die freien Plätze. Jeder Zug hat eine 30-Sekunden-Uhr.",
       ],
       faq: [
         ["Wie spielt man Sternhalma?", "Jeder Spieler hat 10 Murmeln in einer Spitze des Sterns. Reihum zieht man eine Murmel: einen Schritt in ein Nachbarloch oder Sprünge über einzelne Murmeln in die freien Löcher dahinter, so viele hintereinander wie möglich. Wer zuerst die gegenüberliegende Spitze füllt, gewinnt."],
@@ -2219,7 +2219,7 @@ const de: GuideSet = {
       intro:
         "Spiel Käsekästchen kostenlos online gegen Hops, die Schildkröte, oder reicht das Handy weiter, zu zweit bis zu viert. Abwechselnd zieht ihr Linien zwischen Punkten; wer die vierte Seite eines Kästchens zieht, bekommt es und ist noch mal dran. Wähl ein kleines, mittleres oder großes Spielfeld, oder spiel Käsekästchen online mit Freunden: Link schicken, und sie machen von jedem Handy oder Computer aus mit.",
       howTo: [
-        "Wähl Leicht, Mittel oder Schwer, um gegen Hops zu spielen (bei 3 oder 4 Spielern machen seine Teichfreunde mit), oder Freunde, um auf einem Gerät zu spielen. Wähl ein Feld mit 3×3, 5×5 oder 7×7 Kästchen und tippe auf Los geht's.",
+        "Wähl Leicht, Mittel oder Schwer, um gegen Hops zu spielen (bei 3 oder 4 Spielern machen seine Freunde mit), oder Freunde, um auf einem Gerät zu spielen. Wähl ein Feld mit 3×3, 5×5 oder 7×7 Kästchen und tippe auf Los geht's.",
         "Wenn du dran bist, zieh eine Linie zwischen zwei benachbarten Punkten: Tippe in die Lücke dazwischen oder zieh von einem Punkt zum nächsten.",
         "Ziehst du die vierte Seite eines Kästchens, gehört es dir: Es färbt sich in deiner Farbe und du bist noch mal dran.",
         "Dein Zug endet mit einer Linie, die kein Kästchen schließt. Eine Linie, die einem Kästchen die dritte Seite gibt, schenkt es dem nächsten Spieler.",
@@ -2243,7 +2243,7 @@ const de: GuideSet = {
         ["Was ist der Doppeltrick?", "Nimmst du alle Kästchen einer Kette außer den letzten zwei und lässt die beiden mit einer Linie dazwischen liegen, schließt dein Gegner beide mit einer Linie. Danach muss er noch mal ziehen und öffnet dir fast immer eine neue Kette."],
         ["Wie heißt Käsekästchen in anderen Sprachen?", "Auf Englisch heißt es Dots and Boxes, auf Spanisch Timbiriche, auf Portugiesisch Jogo dos Pontinhos, auf Türkisch Kutu Kapmaca und auf Französisch Pipopipette. Der französische Mathematiker Édouard Lucas hat das Spiel 1889 als Erster beschrieben."],
         ["Wie gut spielt Hops?", "Auf Leicht spielt er locker und verschenkt manchmal Kästchen. Auf Mittel nimmt er jedes freie Kästchen und vermeidet dritte Seiten. Auf Schwer zählt er Ketten und Ringe, kämpft mit der Lange-Ketten-Regel um die Kontrolle und spielt am Ende den Doppeltrick."],
-        ["Kann ich Käsekästchen online mit Freunden spielen?", "Ja. Wähl Online, dann Mit Freund spielen und 2, 3 oder 4 Spieler und schick den Link. Hops und seine Teichfreunde besetzen freie Plätze. Schnelles Spiel findet einen anderen Spieler für dich. Kein Konto nötig."],
+        ["Kann ich Käsekästchen online mit Freunden spielen?", "Ja. Wähl Online, dann Mit Freund spielen und 2, 3 oder 4 Spieler und schick den Link. Hops und seine Freunde besetzen freie Plätze. Schnelles Spiel findet einen anderen Spieler für dich. Kein Konto nötig."],
         ["Ist Käsekästchen kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Gehst du mitten im Spiel, wird es gespeichert."],
       ],
     },

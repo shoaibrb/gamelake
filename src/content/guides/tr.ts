@@ -1115,7 +1115,7 @@ const tr: GuideSet = {
       intro:
         "Yumuşak kil tahtada XOX: Hops'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Sen mercan rengi X'sin, Hops ise turkuaz O ile oynar. Sırayla boş bir kareye birer işaret koyun.",
+        "Sen beyaz tebeşir X'sin, Hops ise sarı tebeşir O ile oynar. Sırayla boş bir kareye birer işaret koyun.",
         "Kazanmak için üç işaretini yan yana, alt alta ya da çapraz olarak diz.",
         "Dokuz karenin hepsi dolar ve kimse üçlü yapamazsa oyun berabere biter.",
         "Hops'a karşı Kolay, Orta veya Zor'u seç ya da aynı cihazda arkadaşınla oynamak için 2 oyuncu'yu seç.",
@@ -1899,9 +1899,9 @@ const tr: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Çin damasını Hops kaplumbağaya ve göldeki arkadaşlarına karşı ücretsiz oyna ya da telefonu 2, 3, 4 veya 6 oyuncu arasında dolaştır. On bilyenle altı köşeli yıldızın üzerinden atla ve karşıdaki üçgeni ilk dolduran sen ol. Çin damasını arkadaşlarınla online da oynayabilirsin: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
+        "Çin damasını Hops kaplumbağaya ve arkadaşlarına karşı ücretsiz oyna ya da telefonu 2, 3, 4 veya 6 oyuncu arasında dolaştır. On bilyenle altı köşeli yıldızın üzerinden atla ve karşıdaki üçgeni ilk dolduran sen ol. Çin damasını arkadaşlarınla online da oynayabilirsin: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
       howTo: [
-        "Hops'a (ve kalabalık masada göldeki arkadaşlarına) karşı oynamak için Kolay, Orta ya da Zor'u, tek cihazda oynamak için Arkadaşlar'ı seç. 2, 3, 4 ya da 6 oyuncu seç ve Başla'ya bas.",
+        "Hops'a (ve kalabalık masada arkadaşlarına) karşı oynamak için Kolay, Orta ya da Zor'u, tek cihazda oynamak için Arkadaşlar'ı seç. 2, 3, 4 ya da 6 oyuncu seç ve Başla'ya bas.",
         "Sıran gelince bir bilye oynat: bilyeye dokun (ya da sürükle), sonra parlayan bir deliğe dokun. Küçük nokta bir adım, halka bir atlayış demek.",
         "Adım, bilyeyi hemen yanındaki boş deliğe götürür. Atlayış, herhangi bir renkteki tek bir bilyenin üstünden geçip hemen arkasındaki boş deliğe konar.",
         "Bir atlayıştan sonra kondüğün yerden, yapabildiğin kadar ve istediğin yöne atlamaya devam edebilirsin. Üstünden atlanan bilyeler tahtada kalır: taş alınmaz.",
@@ -2219,7 +2219,7 @@ const tr: GuideSet = {
       intro:
         "Kutu Kapmaca'yı Hops kaplumbağaya karşı ücretsiz online oyna ya da telefonu elden ele vererek 2-4 kişi oynayın. Sırayla noktaların arasına çizgi çizin; bir kutunun dördüncü kenarını çizen kutuyu alır ve bir daha oynar. Küçük, orta ya da büyük tahtayı seç veya arkadaşlarınla online oyna: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
       howTo: [
-        "Hops'a karşı oynamak için Kolay, Orta ya da Zor'u (3 ya da 4 oyuncuda gölet arkadaşları da katılır), tek cihazda oynamak için Arkadaşlar'ı seç. 3×3, 5×5 ya da 7×7 kutuluk bir tahta seç ve Başla'ya dokun.",
+        "Hops'a karşı oynamak için Kolay, Orta ya da Zor'u (3 ya da 4 oyuncuda arkadaşları da katılır), tek cihazda oynamak için Arkadaşlar'ı seç. 3×3, 5×5 ya da 7×7 kutuluk bir tahta seç ve Başla'ya dokun.",
         "Sıra sendeyken yan yana iki nokta arasına bir çizgi çiz: aralarındaki boşluğa dokun ya da bir noktadan diğerine sürükle.",
         "Bir kutunun dördüncü kenarını çizersen kutu senin olur: senin rengine boyanır ve bir daha oynarsın.",
         "Kutu kapatmayan bir çizgiyle sıran biter. Bir kutuya üçüncü kenarını veren çizgi, o kutuyu sıradaki oyuncuya hediye eder.",
@@ -2243,7 +2243,7 @@ const tr: GuideSet = {
         ["Çifte hamle nedir?", "Bir zincirin son iki kutusu hariç hepsini alıp o ikisini aralarında tek çizgiyle bırakırsan rakibin ikisini tek çizgiyle kapatabilir. Sonra yine oynamak zorundadır ve çoğu zaman sana yeni bir zincir açar."],
         ["Bu oyunun başka dillerde adı ne?", "İngilizcede Dots and Boxes, İspanyolcada Timbiriche, Portekizcede Jogo dos Pontinhos, Fransızcada Pipopipette, Almancada Käsekästchen denir. Oyunu ilk kez 1889'da Fransız matematikçi Édouard Lucas anlattı."],
         ["Hops ne kadar akıllı?", "Kolay'da rahat oynar, bazen kutu kaptırır. Orta'da boştaki her kutuyu alır ve üçüncü kenar vermez. Zor'da zincirleri ve halkaları sayar, uzun zincir kuralıyla kontrol için savaşır ve oyun sonunda çifte hamle yapar."],
-        ["Arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. Boş yerlere Hops ve gölet arkadaşları oturur. Hızlı eşleşme seni başka bir oyuncuyla eşleştirir. Hesap gerekmez."],
+        ["Arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. Boş yerlere Hops ve arkadaşları oturur. Hızlı eşleşme seni başka bir oyuncuyla eşleştirir. Hesap gerekmez."],
         ["Kutu Kapmaca ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme yok, hesap yok. Oyunun ortasında çıkarsan oyunun kaydedilir."],
       ],
     },

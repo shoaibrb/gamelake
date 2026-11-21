@@ -226,7 +226,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bei [Tic Tac Toe auf GameLake](/de/spiele/tic-tac-toe/) spielst du das korallenrote X und Hops das türkise O, und der erste Zug wechselt nach jeder Partie, so übst du beide Seiten jeder Eröffnung. Auf **Leicht** macht Hops öfter einen zufälligen Zug als nicht, und auf **Mittel** ist etwa jeder vierte Zug zufällig. Auf diesen Stufen zahlen sich die Fallen aus diesem Ratgeber aus. Auf **Schwer** durchsucht Hops jede Stellung, ein Unentschieden dort heißt also, dass du perfekt verteidigt hast. Du kannst auch **2 Spieler** wählen, um die Eröffnung am Rand an einem Freund auszuprobieren.",
+          text: "Bei [Tic Tac Toe auf GameLake](/de/spiele/tic-tac-toe/) spielst du das weiße Kreide-X und Hops das gelbe Kreide-O, und der erste Zug wechselt nach jeder Partie, so übst du beide Seiten jeder Eröffnung. Auf **Leicht** macht Hops öfter einen zufälligen Zug als nicht, und auf **Mittel** ist etwa jeder vierte Zug zufällig. Auf diesen Stufen zahlen sich die Fallen aus diesem Ratgeber aus. Auf **Schwer** durchsucht Hops jede Stellung, ein Unentschieden dort heißt also, dass du perfekt verteidigt hast. Du kannst auch **2 Spieler** wählen, um die Eröffnung am Rand an einem Freund auszuprobieren.",
         },
       ],
     },

@@ -1115,7 +1115,7 @@ const en: GuideSet = {
       intro:
         "Tic-Tac-Toe on a soft clay board: play against Hops the turtle at three levels, or pass the phone and play a friend on the same screen. You can also play Tic-Tac-Toe online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You are the coral X and Hops plays the teal O. Take turns placing one mark in an empty square.",
+        "You are the white chalk X and Hops plays the yellow chalk O. Take turns placing one mark in an empty square.",
         "Get three of your marks in a row (across, down or diagonally) to win.",
         "If all nine squares fill up with no line of three, the game is a draw.",
         "Choose Easy, Medium or Hard against Hops, or 2 players to play a friend on one device.",
@@ -1900,9 +1900,9 @@ const en: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Play Chinese Checkers free online against Hops the turtle and his pond friends, or pass the phone for 2, 3, 4 or 6 players. Hop your ten marbles across the six-pointed star and be the first to fill the triangle on the other side. You can also play Chinese Checkers online with friends: send a link and they join from any phone or computer.",
+        "Play Chinese Checkers free online against Hops the turtle and his friends, or pass the phone for 2, 3, 4 or 6 players. Hop your ten marbles across the six-pointed star and be the first to fill the triangle on the other side. You can also play Chinese Checkers online with friends: send a link and they join from any phone or computer.",
       howTo: [
-        "Choose Easy, Medium or Hard to play against Hops (and his pond friends at a bigger table), or Friends to play on one device. Pick 2, 3, 4 or 6 players and press Start.",
+        "Choose Easy, Medium or Hard to play against Hops (and his friends at a bigger table), or Friends to play on one device. Pick 2, 3, 4 or 6 players and press Start.",
         "On your turn, move one marble: tap it (or drag it), then tap a glowing hole. A small dot is a step, a ring is a jump.",
         "A step moves a marble into an empty hole right next to it. A jump hops over one marble of any colour into the empty hole straight behind it.",
         "After a jump you may keep jumping from where you land, as often as you can and in any direction. Jumped marbles stay on the board: nothing is captured.",
@@ -1915,7 +1915,7 @@ const en: GuideSet = {
         "Fill the far tip of your target first, so the marbles coming behind still have room.",
         "Get your marbles out of your starting triangle early: under the modern rule, marbles left at home can help a rival finish.",
         "Stuck? Press Teach me and Hops shows a good move and says why, like how many rows a jump chain gains.",
-        "To play friends online, open the Online tab, choose Play a friend and pick 2, 3, 4 or 6 players, then send the link. Once a friend has joined you can press Start now, and Hops' pond friends fill the empty seats. Each turn has a 30-second clock.",
+        "To play friends online, open the Online tab, choose Play a friend and pick 2, 3, 4 or 6 players, then send the link. Once a friend has joined you can press Start now, and Hops' friends fill the empty seats. Each turn has a 30-second clock.",
       ],
       faq: [
         ["How do you play Chinese Checkers?", "Each player has 10 marbles in one point of the star. Take turns moving one marble: a step into a neighbouring hole, or jumps over single marbles into the empty holes behind them, as many in a row as you can. The first to fill the opposite point wins."],
@@ -1923,7 +1923,7 @@ const en: GuideSet = {
         ["Can you step and then jump in the same turn?", "No. A turn is either one step, or one or more jumps in a row. Once you've stepped, your turn is over."],
         ["What if a rival leaves marbles in my target triangle?", "GameLake uses the common modern rule against blocking: you win as soon as every hole of your target triangle is filled and at least one of those marbles is yours. Parking marbles in someone's target can't stop them."],
         ["Can a marble leave the target triangle again?", "No. Once a marble has reached your target triangle it can still move around inside it, but it can't leave."],
-        ["How many people can play?", "Two, three, four or six. Two players start opposite each other, three use every other point, four use two opposite pairs and six fill the whole star. Hops and his pond friends Pip, Shelly, Finn and Lily take the seats you don't fill."],
+        ["How many people can play?", "Two, three, four or six. Two players start opposite each other, three use every other point, four use two opposite pairs and six fill the whole star. Hops and his friends Pip, Shelly, Finn and Lily take the seats you don't fill."],
         ["Is Chinese Checkers from China?", "No. It was invented in Germany in 1892 as Stern-Halma, a star-shaped version of the older game Halma. American sellers gave it the name Chinese Checkers in the late 1920s."],
         ["How smart is Hops?", "Easy only sees short jumps and often settles for a small step. Medium plans a move ahead to set up ladders, and Hard also weighs your best reply in a two-player game."],
         ["Can I play Chinese Checkers online with friends?", "Yes. Choose Online, then Play a friend, pick the number of players and send the link. Up to six people can sit at one table, and Hops' friends fill empty seats. Quick match finds you a random opponent instead. No account needed."],
@@ -2223,7 +2223,7 @@ const en: GuideSet = {
       intro:
         "Play Dots and Boxes free online against Hops the turtle, or pass the phone for 2 to 4 players. Take turns drawing lines between dots, close the fourth side of a box to claim it and go again. Pick a small, medium or large grid, or play Dots and Boxes online with friends: send a link and they join from any phone or computer.",
       howTo: [
-        "Choose Easy, Medium or Hard to play Hops (his pond friends join at 3 or 4 players), or Friends to play on one device. Pick a grid of 3×3, 5×5 or 7×7 boxes and press Start.",
+        "Choose Easy, Medium or Hard to play Hops (his friends join at 3 or 4 players), or Friends to play on one device. Pick a grid of 3×3, 5×5 or 7×7 boxes and press Start.",
         "On your turn, draw one line between two dots next to each other: tap the gap between them, or drag from one dot to the next.",
         "Draw the fourth side of a box and it's yours: it fills with your colour and you draw again.",
         "Your turn ends with a line that doesn't close a box. A line that gives a box its third side hands that box to the next player.",
@@ -2247,7 +2247,7 @@ const en: GuideSet = {
         ["What is a double-cross in Dots and Boxes?", "When you take all but the last two boxes of a chain and leave them with one line between them, your rival can take both boxes with a single line: that's the double-cross. Then they must move again, usually opening another chain for you."],
         ["What is Dots and Boxes called in other languages?", "In Spanish it's Timbiriche (or puntos y cajas), in Portuguese Jogo dos Pontinhos, in Turkish Kutu Kapmaca, in French Pipopipette and in German Käsekästchen. The French mathematician Édouard Lucas first described the game in 1889."],
         ["How smart is Hops?", "Easy plays casually and sometimes gives boxes away. Medium takes every free box and avoids third sides. Hard counts chains and loops, fights for control with the long chain rule and double-crosses you in the endgame."],
-        ["Can I play Dots and Boxes online with friends?", "Yes. Choose Online, then Play a friend, pick 2, 3 or 4 players and send the link. Hops and his pond friends fill empty seats. Quick match finds you another player instead. No account needed."],
+        ["Can I play Dots and Boxes online with friends?", "Yes. Choose Online, then Play a friend, pick 2, 3 or 4 players and send the link. Hops and his friends fill empty seats. Quick match finds you another player instead. No account needed."],
         ["Is Dots and Boxes free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account. Your game is saved if you leave mid-way."],
       ],
     },

@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
             marbles: ["-2,5:0", "-2,4:0", "-2,2:0", "-2,0:0", "-2,-2:0", "-4,5:0", "-3,5:0", "-1,5:0", "-4,6:0", "-3,6:0"],
             path: ["-2,5", "-2,3", "-2,1", "-2,-1", "-2,-3"],
           },
-          alt: "O tabuleiro em estrela. Bolinhas rosa em linha reta pelo meio, com um buraco entre cada uma. Uma bolinha rosa de baixo pula por cima de todas, quatro pulos; uma linha tracejada termina num anel verde-limão perto do topo.",
+          alt: "O tabuleiro em estrela. Bolinhas vermelhas em linha reta pelo meio, com um buraco entre cada uma. Uma bolinha vermelha de baixo pula por cima de todas, quatro pulos; uma linha tracejada termina num anel verde-limão perto do topo.",
           caption: "Quatro degraus, quatro pulos: uma bolinha atravessa quase todo o tabuleiro numa só jogada.",
         },
       ],

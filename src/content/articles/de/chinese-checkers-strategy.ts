@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
             marbles: ["-2,5:0", "-2,4:0", "-2,2:0", "-2,0:0", "-2,-2:0", "-4,5:0", "-3,5:0", "-1,5:0", "-4,6:0", "-3,6:0"],
             path: ["-2,5", "-2,3", "-2,1", "-2,-1", "-2,-3"],
           },
-          alt: "Das Sternbrett. Rosa Murmeln liegen mit je einem Loch Abstand in einer geraden Linie durch die Mitte. Eine rosa Murmel unten springt viermal über sie hinweg; eine gestrichelte Linie endet oben in einem hellgrünen Ring.",
+          alt: "Das Sternbrett. Rote Murmeln liegen mit je einem Loch Abstand in einer geraden Linie durch die Mitte. Eine rote Murmel unten springt viermal über sie hinweg; eine gestrichelte Linie endet oben in einem hellgrünen Ring.",
           caption: "Vier Sprossen, vier Sprünge: Eine Murmel überquert in einem Zug fast das ganze Brett.",
         },
       ],

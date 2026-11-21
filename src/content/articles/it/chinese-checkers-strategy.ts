@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
             marbles: ["-2,5:0", "-2,4:0", "-2,2:0", "-2,0:0", "-2,-2:0", "-4,5:0", "-3,5:0", "-1,5:0", "-4,6:0", "-3,6:0"],
             path: ["-2,5", "-2,3", "-2,1", "-2,-1", "-2,-3"],
           },
-          alt: "La scacchiera a stella. Biglie rosa, a un buco di distanza una dall'altra, in fila dritta al centro. Una biglia rosa in basso le salta una dopo l'altra, quattro salti, indicati da una linea tratteggiata che finisce in un anello verde lime vicino alla cima.",
+          alt: "La scacchiera a stella. Biglie rosse, a un buco di distanza una dall'altra, in fila dritta al centro. Una biglia rossa in basso le salta una dopo l'altra, quattro salti, indicati da una linea tratteggiata che finisce in un anello verde lime vicino alla cima.",
           caption: "Quattro pioli, quattro salti: una biglia attraversa gran parte della scacchiera in un solo turno.",
         },
       ],

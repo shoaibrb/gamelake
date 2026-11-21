@@ -1114,7 +1114,7 @@ const it: GuideSet = {
       intro:
         "Tris su una tavola di argilla morbida: sfida Hops la tartaruga in tre livelli, oppure passa il telefono e gioca con un amico sullo stesso schermo. Puoi anche giocare a Tris online con un amico: manda un link e si collega da qualsiasi telefono o computer.",
       howTo: [
-        "Tu sei la X color corallo e Hops gioca con la O verde acqua. A turno, metti un segno in una casella vuota.",
+        "Tu sei la X di gesso bianco e Hops gioca con la O di gesso giallo. A turno, metti un segno in una casella vuota.",
         "Metti tre tuoi segni in fila (in orizzontale, in verticale o in diagonale) per vincere.",
         "Se tutte e nove le caselle si riempiono senza nessun tris, la partita è patta.",
         "Scegli Facile, Medio o Difficile contro Hops, oppure 2 giocatori per sfidare un amico su un solo dispositivo.",
@@ -1875,9 +1875,9 @@ const it: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Gioca a dama cinese online gratis contro Hops la tartaruga e i suoi amici dello stagno, oppure passa il telefono e sfida gli altri in 2, 3, 4 o 6 giocatori. Fai saltare le tue dieci biglie attraverso la stella a sei punte e sii il primo a riempire il triangolo dall’altra parte. Puoi anche giocare a dama cinese online con gli amici: manda un link e si collegano da qualsiasi telefono o computer.",
+        "Gioca a dama cinese online gratis contro Hops la tartaruga e i suoi amici, oppure passa il telefono e sfida gli altri in 2, 3, 4 o 6 giocatori. Fai saltare le tue dieci biglie attraverso la stella a sei punte e sii il primo a riempire il triangolo dall’altra parte. Puoi anche giocare a dama cinese online con gli amici: manda un link e si collegano da qualsiasi telefono o computer.",
       howTo: [
-        "Scegli Facile, Medio o Difficile per giocare contro Hops (e i suoi amici dello stagno se il tavolo è più grande), oppure Amici per giocare su un solo dispositivo. Scegli 2, 3, 4 o 6 giocatori e premi Start.",
+        "Scegli Facile, Medio o Difficile per giocare contro Hops (e i suoi amici se il tavolo è più grande), oppure Amici per giocare su un solo dispositivo. Scegli 2, 3, 4 o 6 giocatori e premi Start.",
         "Quando tocca a te, muovi una biglia: toccala (o trascinala), poi tocca un buco illuminato. Un puntino indica un passo, un anello indica un salto.",
         "Il passo sposta una biglia in un buco vuoto subito accanto. Il salto scavalca una biglia di qualsiasi colore e atterra nel buco vuoto dietro di lei.",
         "Dopo un salto puoi continuare a saltare da dove sei atterrato, quante volte riesci e in qualsiasi direzione. Le biglie saltate restano sulla scacchiera: non si cattura nulla.",
@@ -1898,7 +1898,7 @@ const it: GuideSet = {
         ["Si può fare un passo e poi un salto nello stesso turno?", "No. Un turno è o un solo passo, oppure uno o più salti di fila. Dopo un passo il turno è finito."],
         ["E se un avversario lascia delle biglie nel mio triangolo obiettivo?", "GameLake usa la comune regola moderna contro il blocco: vinci appena tutti i buchi del tuo triangolo obiettivo sono pieni e almeno una di quelle biglie è tua. Parcheggiare biglie nell’obiettivo di qualcuno non può fermarlo."],
         ["Una biglia può uscire di nuovo dal triangolo obiettivo?", "No. Una volta che una biglia ha raggiunto il tuo triangolo obiettivo può ancora muoversi al suo interno, ma non può uscirne."],
-        ["Quante persone possono giocare?", "Due, tre, quattro o sei. In due si parte uno di fronte all’altro, in tre si usa una punta sì e una no, in quattro due coppie opposte e in sei si riempie tutta la stella. Hops e i suoi amici dello stagno Pip, Shelly, Finn e Lily occupano i posti che non riempi."],
+        ["Quante persone possono giocare?", "Due, tre, quattro o sei. In due si parte uno di fronte all’altro, in tre si usa una punta sì e una no, in quattro due coppie opposte e in sei si riempie tutta la stella. Hops e i suoi amici Pip, Shelly, Finn e Lily occupano i posti che non riempi."],
         ["La dama cinese viene dalla Cina?", "No. È stata inventata in Germania nel 1892 con il nome Stern-Halma, una versione a stella del gioco più antico Halma. I venditori americani le diedero il nome Chinese Checkers alla fine degli anni Venti."],
         ["Quanto è intelligente Hops?", "Facile vede solo i salti corti e spesso si accontenta di un piccolo passo. Medio pianifica una mossa in anticipo per preparare le scale, e Difficile valuta anche la tua migliore risposta nelle partite in due."],
         ["Posso giocare a dama cinese online con gli amici?", "Sì. Scegli Online, poi Sfida un amico, seleziona il numero di giocatori e manda il link. Fino a sei persone possono sedersi allo stesso tavolo, e gli amici di Hops riempiono i posti vuoti. Con la partita veloce trovi invece un avversario a caso. Non serve nessun account."],
@@ -2178,7 +2178,7 @@ const it: GuideSet = {
       intro:
         "Gioca a Punti e quadrati online gratis contro Hops la tartaruga, oppure passatevi il telefono da 2 a 4 giocatori. A turno si tracciano linee tra i puntini: chiudi il quarto lato di un quadrato e lo conquisti, poi tocca ancora a te. Scegli una griglia piccola, media o grande, oppure gioca a Punti e quadrati online con gli amici: manda un link e si uniscono da qualsiasi telefono o computer.",
       howTo: [
-        "Scegli Facile, Medio o Difficile per giocare contro Hops (con 3 o 4 giocatori si uniscono i suoi amici dello stagno), oppure Amici per giocare su un solo dispositivo. Scegli una griglia da 3×3, 5×5 o 7×7 quadrati e premi Inizia.",
+        "Scegli Facile, Medio o Difficile per giocare contro Hops (con 3 o 4 giocatori si uniscono i suoi amici), oppure Amici per giocare su un solo dispositivo. Scegli una griglia da 3×3, 5×5 o 7×7 quadrati e premi Inizia.",
         "Al tuo turno traccia una linea tra due puntini vicini: tocca lo spazio tra i due, oppure trascina da un puntino all'altro.",
         "Traccia il quarto lato di un quadrato e il quadrato è tuo: si colora del tuo colore e tracci un'altra linea.",
         "Il turno finisce con una linea che non chiude nessun quadrato. Una linea che dà a un quadrato il terzo lato lo regala al giocatore dopo di te.",
@@ -2202,7 +2202,7 @@ const it: GuideSet = {
         ["Che cos'è il doppio taglio a Punti e quadrati?", "Quando prendi tutti i quadrati di una catena tranne gli ultimi due e li lasci con una linea in mezzo, l'avversario può prenderli entrambi con una sola linea: questo è il doppio taglio. Poi deve muovere di nuovo, di solito aprendo un'altra catena per te."],
         ["Come si chiama Punti e quadrati in altre lingue?", "In spagnolo si dice Timbiriche (o puntos y cajas), in portoghese Jogo dos Pontinhos, in turco Kutu Kapmaca, in francese Pipopipette e in tedesco Käsekästchen. Il matematico francese Édouard Lucas descrisse il gioco per la prima volta nel 1889."],
         ["Quanto è bravo Hops?", "Facile gioca senza pensarci troppo e a volte regala dei quadrati. Medio prende ogni quadrato gratis ed evita i terzi lati. Difficile conta catene e cicli, si batte per il controllo con la regola delle catene lunghe e ti fa il doppio taglio nel finale."],
-        ["Posso giocare a Punti e quadrati online con gli amici?", "Sì. Scegli Online, poi Sfida un amico, seleziona 2, 3 o 4 giocatori e manda il link. Hops e i suoi amici dello stagno occupano i posti vuoti. Con Partita veloce trovi invece un altro giocatore. Non serve un account."],
+        ["Posso giocare a Punti e quadrati online con gli amici?", "Sì. Scegli Online, poi Sfida un amico, seleziona 2, 3 o 4 giocatori e manda il link. Hops e i suoi amici occupano i posti vuoti. Con Partita veloce trovi invece un altro giocatore. Non serve un account."],
         ["Punti e quadrati è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare niente e senza account. La partita viene salvata se esci a metà."],
       ],
     },

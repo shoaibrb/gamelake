@@ -44,8 +44,8 @@ const article: TranslatedArticle = {
               { camp: 0, color: 1 },
             ],
           },
-          alt: "Um tabuleiro em estrela de seis pontas com dez bolinhas rosa na ponta de baixo e dez verde-limão na ponta de cima. A ponta de chegada de cada jogador está tingida com a sua cor: rosa em cima, verde-limão embaixo.",
-          caption: "Uma partida a dois: o rosa sai de baixo e corre para cima; o verde-limão faz o contrário.",
+          alt: "Um tabuleiro em estrela de seis pontas com dez bolinhas vermelhas na ponta de baixo e dez azuis na ponta de cima. A ponta de chegada de cada jogador está tingida com a sua cor: vermelho em cima, azul embaixo.",
+          caption: "Uma partida a dois: o vermelho sai de baixo e corre para cima; o azul faz o contrário.",
         },
       ],
     },
@@ -78,7 +78,7 @@ const article: TranslatedArticle = {
             marbles: ["-3,4:0", "-2,2:1"],
             path: ["-3,5", "-3,3", "-1,1"],
           },
-          alt: "O tabuleiro em estrela. Uma bolinha rosa da primeira fileira da ponta de baixo pula por cima de uma bolinha rosa logo à frente e depois por cima de uma verde-limão, caindo dois buracos adiante; uma linha tracejada termina num anel verde-limão.",
+          alt: "O tabuleiro em estrela. Uma bolinha vermelha da primeira fileira da ponta de baixo pula por cima de uma bolinha vermelha logo à frente e depois por cima de uma azul, caindo dois buracos adiante; uma linha tracejada termina num anel verde-limão.",
           caption: "Dois pulos numa só vez: por cima da sua própria bolinha e depois por cima da de um rival. Nada é capturado: as duas ficam onde estão.",
         },
       ],
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Jogue [damas chinesas](/pt/jogos/damas-chinesas/) contra o Hops no **Fácil, Médio ou Difícil**, com os amigos dele da lagoa nas mesas maiores.",
+            "Jogue [damas chinesas](/pt/jogos/damas-chinesas/) contra o Hops no **Fácil, Médio ou Difícil**, com os amigos dele nas mesas maiores.",
             "Escolha **Amigos** para passar um só aparelho de mão em mão, ou **Online** e envie um link: 2, 3, 4 ou 6 jogadores.",
             "Toque numa bolinha (ou arraste) e depois num buraco que brilha: um pontinho é um passo, um anel é um pulo.",
             "Travou? **Me ensina** mostra uma boa jogada e diz por quê.",

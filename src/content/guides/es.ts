@@ -1115,7 +1115,7 @@ const es: GuideSet = {
       intro:
         "Tres en raya en un tablero de arcilla suave: juega contra Hops, la tortuga, en tres niveles, o pasa el móvil y juega contra un amigo en la misma pantalla. También puedes jugar al tres en raya online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
-        "Tú eres la X coral y Hops juega con la O turquesa. Por turnos, cada uno coloca una ficha en una casilla vacía.",
+        "Tú eres la X de tiza blanca y Hops juega con la O de tiza amarilla. Por turnos, cada uno coloca una ficha en una casilla vacía.",
         "Consigue tres fichas tuyas en línea (en horizontal, en vertical o en diagonal) para ganar.",
         "Si se llenan las nueve casillas sin que nadie haga tres en raya, la partida acaba en empate.",
         "Elige Fácil, Medio o Difícil contra Hops, o 2 jugadores para jugar contra un amigo en el mismo dispositivo.",
@@ -1900,9 +1900,9 @@ const es: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Juega a las damas chinas gratis online contra Hops la tortuga y sus amigos de la charca, o pasen el móvil entre 2, 3, 4 o 6 jugadores. Salta con tus diez canicas por la estrella de seis puntas y sé el primero en llenar el triángulo de enfrente. También puedes jugar a las damas chinas online con amigos: envía un enlace y se unen desde cualquier móvil u ordenador.",
+        "Juega a las damas chinas gratis online contra Hops la tortuga y sus amigos, o pasen el móvil entre 2, 3, 4 o 6 jugadores. Salta con tus diez canicas por la estrella de seis puntas y sé el primero en llenar el triángulo de enfrente. También puedes jugar a las damas chinas online con amigos: envía un enlace y se unen desde cualquier móvil u ordenador.",
       howTo: [
-        "Elige Fácil, Medio o Difícil para jugar contra Hops (y sus amigos de la charca si son más), o Amigos para jugar en un solo dispositivo. Elige 2, 3, 4 o 6 jugadores y pulsa Empezar.",
+        "Elige Fácil, Medio o Difícil para jugar contra Hops (y sus amigos si son más), o Amigos para jugar en un solo dispositivo. Elige 2, 3, 4 o 6 jugadores y pulsa Empezar.",
         "En tu turno mueve una canica: tócala (o arrástrala) y luego toca un hueco que brille. Un punto pequeño es un paso; un anillo, un salto.",
         "Un paso lleva la canica a un hueco vacío justo al lado. Un salto pasa por encima de una canica de cualquier color hasta el hueco vacío que hay justo detrás.",
         "Después de un salto puedes seguir saltando desde donde caes, todas las veces que puedas y en cualquier dirección. Las canicas saltadas se quedan en el tablero: no se come nada.",
@@ -2220,7 +2220,7 @@ const es: GuideSet = {
       intro:
         "Juega al Timbiriche gratis online contra Hops la tortuga, o pasen el móvil para jugar de 2 a 4. Es el clásico juego de puntos y cajas: por turnos trazan líneas entre puntos, y quien cierra el cuarto lado de una caja se la queda y vuelve a jugar. Elige un tablero pequeño, mediano o grande, o juega al Timbiriche en línea con amigos: envía un enlace y entran desde cualquier móvil u ordenador.",
       howTo: [
-        "Elige Fácil, Medio o Difícil para jugar contra Hops (sus amigos de la charca se unen con 3 o 4 jugadores), o Amigos para jugar en un solo dispositivo. Elige un tablero de 3×3, 5×5 o 7×7 cajas y pulsa Empezar.",
+        "Elige Fácil, Medio o Difícil para jugar contra Hops (sus amigos se unen con 3 o 4 jugadores), o Amigos para jugar en un solo dispositivo. Elige un tablero de 3×3, 5×5 o 7×7 cajas y pulsa Empezar.",
         "En tu turno, traza una línea entre dos puntos vecinos: toca el hueco entre ellos o arrastra de un punto al siguiente.",
         "Si trazas el cuarto lado de una caja, es tuya: se llena con tu color y vuelves a jugar.",
         "Tu turno termina con una línea que no cierra ninguna caja. Una línea que deja una caja con tres lados se la regala al siguiente jugador.",

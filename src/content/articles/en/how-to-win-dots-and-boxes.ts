@@ -53,7 +53,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: { kind: "dotsboxes", cols: 4, rows: 1, h: ["----", "----"], v: ["|||.g"], boxes: ["YY!!"] },
-          alt: "A chain of four boxes in a row. The first two are taken by you (pink). The last two are tinted orange, and the line at the far right end is marked lime as the move to play.",
+          alt: "A chain of four boxes in a row. The first two are taken by you (blue). The last two are tinted orange, and the line at the far right end is marked lime as the move to play.",
           caption: "You took two boxes. Draw the far end (lime) instead of taking the rest: your opponent gets the last two with the middle line, then must open the next chain.",
         },
         {

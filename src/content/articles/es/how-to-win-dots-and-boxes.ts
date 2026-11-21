@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "dotsboxes", cols: 4, rows: 1, h: ["----", "----"], v: ["|||.g"], boxes: ["YY!!"] },
-          alt: "Una cadena de cuatro cuadros en fila. Los dos primeros son tuyos (rosa). Los dos últimos están en naranja, y la línea del extremo derecho está marcada en lima como la jugada que hay que hacer.",
+          alt: "Una cadena de cuatro cuadros en fila. Los dos primeros son tuyos (azul). Los dos últimos están en naranja, y la línea del extremo derecho está marcada en lima como la jugada que hay que hacer.",
           caption: "Te has llevado dos cuadros. Traza el extremo (lima) en vez de llevarte el resto: tu rival se lleva los dos últimos con la línea del medio y luego tiene que abrir la siguiente cadena.",
         },
         { type: "p", text: "Tu rival se lleva los dos cuadros con una sola línea, pero **tiene que volver a jugar**, y las únicas líneas que quedan te abren otra cadena. Regala 2 y llévate el resto: en dos o tres cadenas, esto gana la mayoría de partidas." },

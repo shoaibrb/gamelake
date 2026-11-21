@@ -44,8 +44,8 @@ const article: TranslatedArticle = {
               { camp: 0, color: 1 },
             ],
           },
-          alt: "Un plateau en étoile à six branches avec dix billes roses dans la branche du bas et dix billes vert citron dans celle du haut. La branche d'arrivée de chaque joueur est teintée de sa couleur : rose en haut, vert citron en bas.",
-          caption: "Une partie à deux : rose part du bas et file vers le haut ; vert citron fait l'inverse.",
+          alt: "Un plateau en étoile à six branches avec dix billes rouges dans la branche du bas et dix billes bleues dans celle du haut. La branche d'arrivée de chaque joueur est teintée de sa couleur : rouge en haut, bleu en bas.",
+          caption: "Une partie à deux : rouge part du bas et file vers le haut ; bleu fait l'inverse.",
         },
       ],
     },
@@ -78,7 +78,7 @@ const article: TranslatedArticle = {
             marbles: ["-3,4:0", "-2,2:1"],
             path: ["-3,5", "-3,3", "-1,1"],
           },
-          alt: "Le plateau en étoile. Une bille rose du premier rang de la branche du bas saute par-dessus une bille rose juste devant elle, puis par-dessus une bille vert citron, et atterrit deux trous plus loin : une ligne pointillée se termine par un anneau vert citron.",
+          alt: "Le plateau en étoile. Une bille rouge du premier rang de la branche du bas saute par-dessus une bille rouge juste devant elle, puis par-dessus une bille bleue, et atterrit deux trous plus loin : une ligne pointillée se termine par un anneau vert citron.",
           caption: "Deux sauts en un tour : par-dessus votre propre bille, puis par-dessus celle d'un adversaire. Rien n'est pris : les deux restent en place.",
         },
       ],
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Jouez aux [dames chinoises](/fr/jeux/dames-chinoises/) contre Hops la tortue en **Facile, Moyen ou Difficile**, avec ses amis de la mare aux tables plus grandes.",
+            "Jouez aux [dames chinoises](/fr/jeux/dames-chinoises/) contre Hops la tortue en **Facile, Moyen ou Difficile**, avec ses amis aux tables plus grandes.",
             "Choisissez **Entre amis** pour vous passer un seul appareil, ou **En ligne** et envoyez un lien : 2, 3, 4 ou 6 joueurs.",
             "Touchez une bille (ou faites-la glisser), puis un trou qui brille : un petit point est un pas, un anneau est un saut.",
             "Bloqué ? **Apprends-moi** vous montre un bon coup et vous dit pourquoi.",
