@@ -215,7 +215,7 @@ const article: TranslatedArticle = {
               "Yok",
               "1.500",
             ],
-            ["Zor", "Daha çok garip şekil, kontrol edilmez", "Yok", "1.200"],
+            ["Zor", "Daha çok garip şekil, en az biri sığar", "Yok", "1.200"],
             ["Günlük", "Herkese aynı parçalar", "Yok", "1.200"],
           ],
           caption:

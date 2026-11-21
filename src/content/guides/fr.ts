@@ -417,7 +417,7 @@ const fr: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Jouez gratuitement à Block Puzzle, le jeu de blocs : glissez des blocs en bois sur une mare de 9×9, remplissez lignes, colonnes et carrés 3×3 pour les effacer et enchaînez les combos pour un gros score. Sans téléchargement, pensé pour le mobile, avec un défi du jour. Si vous aimez Block Blast, vous retrouverez ici le même plaisir de remplir et d'effacer des lignes, gratuitement dans votre navigateur.",
+        "Jouez gratuitement à Block Puzzle, le jeu de blocs : glissez des blocs de verre coloré sur un vitrail de 9×9, remplissez lignes, colonnes et carrés 3×3 pour les effacer et enchaînez les combos pour un gros score. Sans téléchargement, pensé pour le mobile, avec un défi du jour. Si vous aimez Block Blast, vous retrouverez ici le même plaisir de remplir et d'effacer des lignes, gratuitement dans votre navigateur.",
       howTo: [
         "Vous recevez trois pièces à la fois. Faites-en glisser une sur la grille et lâchez-la là où l'ombre montre qu'elle tombera.",
         "Remplissez une ligne entière, une colonne entière ou l'un des neuf carrés 3×3 : ces blocs s'effacent et libèrent de la place.",
@@ -438,6 +438,7 @@ const fr: GuideSet = {
         ["Quand la partie se termine-t-elle ?", "Quand aucune des trois pièces ne rentre sur la grille. Garder de la place pour les grandes pièces est la clé des longues parties."],
         ["Peut-on tourner les pièces ?", "Non. Comme dans le jeu de blocs classique, les pièces gardent leur forme : il faut prévoir où chacune ira."],
         ["Y a-t-il un Block Puzzle du jour ?", "Oui. Dans le défi du jour, tout le monde reçoit les mêmes pièces dans le même ordre, pour comparer les scores. Atteignez l'objectif pour garder votre série."],
+        ["Le jeu donne-t-il exprès de mauvaises pièces ?", "Non. Les pièces viennent seulement de la graine et du mélange fixe de la difficulté, les mêmes pour tous. Le jeu ne regarde jamais votre façon de jouer pour vous compliquer la vie ; il vérifie seulement la grille pour ne jamais vous donner un plateau où rien ne rentre. Seul votre talent compte."],
       ],
     },
     mahjong: {

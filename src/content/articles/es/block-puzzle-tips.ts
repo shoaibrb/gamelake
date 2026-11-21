@@ -181,7 +181,7 @@ const article: TranslatedArticle = {
           items: [
             "**Fácil** da sobre todo piezas pequeñas, intenta darte bandejas en las que quepan todas y te deja deshacer una jugada. Meta: 1000 puntos.",
             "**Medio** da piezas más grandes y se asegura de que al menos una pieza de cada bandeja nueva quepa. Meta: 1500 puntos.",
-            "**Difícil** da más formas incómodas y no comprueba si caben. Meta: 1200 puntos.",
+            "**Difícil** da más formas incómodas, pero también se asegura de que al menos una pieza de cada bandeja quepa. Meta: 1200 puntos.",
             "**El Diario** da a todos las mismas piezas en el mismo orden, así que las puntuaciones se pueden comparar con justicia. Meta: 1200 puntos.",
           ],
         },

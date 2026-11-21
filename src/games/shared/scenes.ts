@@ -1210,7 +1210,8 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   blockpuzzle: {
-    c: ["#1f3d4a", "#152a33", "#0f1f26"],
+    c: ["#3a2d4a", "#1a1422", "#0d0a12"],
+    blobs: [[50, -8, 360, "rgba(224, 184, 100, 0.08)"]],
     marks: [
       ["tetro", 3, 4, 120, 0],
       ["tetro", 97, 96, 120, 90],

@@ -145,9 +145,9 @@ const article: TranslatedArticle = {
               "cccppcccc",
             ],
           },
-          alt: "Um tabuleiro do Jogo de Blocos em que uma pequena peça de canto com três blocos, em verde-limão, acabou de preencher os últimos espaços da linha de baixo e da coluna do meio. Os blocos dessa linha e dessa coluna estão destacados porque vão sumir.",
+          alt: "Um tabuleiro do Jogo de Blocos em que uma pequena peça de canto com três blocos, em verde-claro, acabou de preencher os últimos espaços da linha de baixo e da coluna do meio. Os blocos dessa linha e dessa coluna estão destacados porque vão sumir.",
           caption:
-            "Uma pequena peça de canto (verde-limão) completa a linha de baixo e a coluna do meio ao mesmo tempo: duas linhas, 50 pontos em vez de 20.",
+            "Uma pequena peça de canto (verde-claro) completa a linha de baixo e a coluna do meio ao mesmo tempo: duas linhas, 50 pontos em vez de 20.",
         },
         {
           type: "p",
@@ -181,7 +181,7 @@ const article: TranslatedArticle = {
           items: [
             "**O Fácil** dá principalmente peças pequenas, tenta dar bandejas em que todas cabem e deixa você desfazer uma jogada. Meta: 1.000 pontos.",
             "**O Médio** dá peças maiores e garante que pelo menos uma peça de cada bandeja nova caiba. Meta: 1.500 pontos.",
-            "**O Difícil** dá mais formatos chatos e não confere se eles cabem. Meta: 1.200 pontos.",
+            "**O Difícil** dá mais formatos chatos, mas também garante que pelo menos uma peça de cada bandeja caiba. Meta: 1.200 pontos.",
             "**O Diário** dá a todo mundo as mesmas peças na mesma ordem, então dá para comparar pontuações de forma justa. Meta: 1.200 pontos.",
           ],
         },

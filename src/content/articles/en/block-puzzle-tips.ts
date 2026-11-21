@@ -144,9 +144,9 @@ const article: Article = {
               "cccppcccc",
             ],
           },
-          alt: "A Block Puzzle board where a small three-block corner piece, in lime, has just filled the last gaps of both the bottom row and the middle column. The blocks in that row and column are highlighted because they are about to clear.",
+          alt: "A Block Puzzle board where a small three-block corner piece, in light green, has just filled the last gaps of both the bottom row and the middle column. The blocks in that row and column are highlighted because they are about to clear.",
           caption:
-            "One small corner piece (lime) completes the bottom row and the middle column at once: two lines, 50 points instead of 20.",
+            "One small corner piece (light green) completes the bottom row and the middle column at once: two lines, 50 points instead of 20.",
         },
         {
           type: "p",
@@ -180,7 +180,7 @@ const article: Article = {
           items: [
             "**Easy** deals mostly small pieces, tries to give you trays that all fit, and lets you undo one move. Target: 1,000 points.",
             "**Medium** deals bigger pieces and makes sure at least one piece in each new tray fits. Target: 1,500 points.",
-            "**Hard** deals more of the awkward shapes and doesn't check whether they fit. Target: 1,200 points.",
+            "**Hard** deals more of the awkward shapes, still making sure at least one piece in each tray fits. Target: 1,200 points.",
             "**The Daily** gives everyone the same pieces in the same order, so scores are a fair comparison. Target: 1,200 points.",
           ],
         },

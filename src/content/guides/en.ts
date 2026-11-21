@@ -417,7 +417,7 @@ const en: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Play Block Puzzle free online: drag wooden blocks onto a 9×9 lily-pond board, fill rows, columns and 3×3 squares to clear them, and chain combos for a high score. No download, made for phones, with a new Daily puzzle every day. If you like Block Blast, it is the same fill-and-clear fun, free in your browser.",
+        "Play Block Puzzle free online: drag jewel-glass blocks onto a 9×9 stained-glass window, fill rows, columns and 3×3 squares to clear them, and chain combos for a high score. No download, made for phones, with a new Daily puzzle every day. If you like Block Blast, it is the same fill-and-clear fun, free in your browser.",
       howTo: [
         "You get three pieces at a time. Drag one onto the board and let go where the shadow shows it will land.",
         "Fill a whole row, a whole column or one of the nine 3×3 squares and those blocks clear away, making room again.",
@@ -438,6 +438,7 @@ const en: GuideSet = {
         ["When does the game end?", "When none of the three pieces in your tray fits anywhere on the board. Leaving space for big pieces is the key to long games."],
         ["Can you rotate the blocks?", "No. Like the classic block puzzle, pieces keep their shape, so you have to plan where each one will fit."],
         ["Is there a daily Block Puzzle?", "Yes. In the Daily everyone gets the same pieces in the same order, so you can compare scores fairly. Reach the target score to keep your daily streak."],
+        ["Does the game deal bad pieces on purpose?", "No. Pieces come only from the game's seed and the difficulty's fixed mix, the same for everyone. The game never looks at how you play to make things harder; it only checks the board so you're never handed a tray where nothing fits. Every game is won or lost by skill."],
       ],
     },
     mahjong: {

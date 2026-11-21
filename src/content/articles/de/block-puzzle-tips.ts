@@ -181,7 +181,7 @@ const article: TranslatedArticle = {
           items: [
             "**Leicht** gibt vor allem kleine Teile, versucht dir Leisten zu geben, die alle passen, und erlaubt dir, einen Zug zurückzunehmen. Ziel: 1.000 Punkte.",
             "**Mittel** gibt größere Teile und sorgt dafür, dass in jeder neuen Leiste mindestens ein Teil passt. Ziel: 1.500 Punkte.",
-            "**Schwer** gibt mehr sperrige Formen und prüft nicht, ob sie passen. Ziel: 1.200 Punkte.",
+            "**Schwer** gibt mehr sperrige Formen, sorgt aber auch dafür, dass in jeder Leiste mindestens ein Teil passt. Ziel: 1.200 Punkte.",
             "**Das Tagesrätsel** gibt allen dieselben Teile in derselben Reihenfolge, so lassen sich Punkte fair vergleichen. Ziel: 1.200 Punkte.",
           ],
         },

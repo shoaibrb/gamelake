@@ -417,7 +417,7 @@ const pl: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Zagraj w Klocki (Block Puzzle) online za darmo, w przeglądarce: przeciągaj drewniane klocki na planszę 9×9 ze stawem pełnym lilii, wypełniaj rzędy, kolumny i kwadraty 3×3, żeby je usunąć, i łącz kombosy dla wysokiego wyniku. Bez pobierania, stworzone z myślą o telefonach, z nową Łamigłówką dnia każdego dnia.",
+        "Zagraj w Klocki (Block Puzzle) online za darmo, w przeglądarce: przeciągaj klocki z kolorowego szkła na witraż 9×9, wypełniaj rzędy, kolumny i kwadraty 3×3, żeby je usunąć, i łącz kombosy dla wysokiego wyniku. Bez pobierania, stworzone z myślą o telefonach, z nową Łamigłówką dnia każdego dnia.",
       howTo: [
         "Dostajesz naraz trzy klocki. Przeciągnij jeden na planszę i puść tam, gdzie cień pokazuje, że wyląduje.",
         "Wypełnij cały rząd, całą kolumnę albo jeden z dziewięciu kwadratów 3×3, a te klocki znikną i zrobi się miejsce.",
@@ -438,6 +438,7 @@ const pl: GuideSet = {
         ["Kiedy kończy się gra?", "Gdy żaden z trzech klocków z twojej tacki nie mieści się nigdzie na planszy. Zostawianie miejsca na duże klocki to klucz do długich gier."],
         ["Czy można obracać klocki?", "Nie. Jak w klasycznych Klockach, elementy zachowują swój kształt, więc musisz planować, gdzie który trafi."],
         ["Czy jest codzienna wersja Klocków?", "Tak. W grze Codziennie wszyscy dostają te same klocki w tej samej kolejności, więc możecie uczciwie porównać wyniki. Zdobądź docelowy wynik, żeby utrzymać swoją serię."],
+        ["Czy gra celowo daje złe klocki?", "Nie. Klocki zależą tylko od ziarna i stałego zestawu dla poziomu trudności, takiego samego dla wszystkich. Gra nigdy nie patrzy, jak grasz, żeby było trudniej; sprawdza planszę tylko po to, żebyś nigdy nie dostał zestawu, z którego nic nie pasuje. Liczą się tylko umiejętności."],
       ],
     },
     mahjong: {

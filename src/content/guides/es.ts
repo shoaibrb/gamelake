@@ -417,7 +417,7 @@ const es: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Juega gratis a Block Puzzle, el clásico juego de bloques: arrastra bloques de madera a un estanque de 9×9, llena filas, columnas y cuadros de 3×3 para borrarlos y encadena combos para sumar muchos puntos. Sin descargas, pensado para el móvil y con un reto diario.",
+        "Juega gratis a Block Puzzle, el clásico juego de bloques: arrastra bloques de cristal de colores a una vidriera de 9×9, llena filas, columnas y cuadros de 3×3 para borrarlos y encadena combos para sumar muchos puntos. Sin descargas, pensado para el móvil y con un reto diario.",
       howTo: [
         "Recibes tres piezas a la vez. Arrastra una al tablero y suéltala donde la sombra muestra que caerá.",
         "Llena una fila entera, una columna entera o uno de los nueve cuadros de 3×3 y esos bloques se borran, dejando sitio otra vez.",
@@ -438,6 +438,7 @@ const es: GuideSet = {
         ["¿Cuándo termina la partida?", "Cuando ninguna de las tres piezas cabe en el tablero. Dejar sitio para las piezas grandes es la clave para partidas largas."],
         ["¿Se pueden girar las piezas?", "No. Como en el juego de bloques clásico, las piezas mantienen su forma, así que hay que pensar dónde encaja cada una."],
         ["¿Hay un Block Puzzle diario?", "Sí. En el reto diario todos reciben las mismas piezas en el mismo orden, así que las puntuaciones se pueden comparar. Alcanza la meta para mantener tu racha diaria."],
+        ["¿El juego da piezas malas a propósito?", "No. Las piezas salen solo de la semilla y de la mezcla fija de cada dificultad, igual para todos. El juego nunca mira cómo juegas para ponértelo más difícil; solo revisa el tablero para que nunca te toque una bandeja en la que no cabe nada. Todo depende de tu habilidad."],
       ],
     },
     mahjong: {

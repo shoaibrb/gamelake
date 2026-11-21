@@ -417,7 +417,7 @@ const pt: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Jogue grátis o Jogo de Blocos (block puzzle): arraste blocos de madeira para uma lagoa de 9×9, complete linhas, colunas e quadrados 3×3 para limpá-los e faça combos para somar muitos pontos. Sem download, feito para o celular e com desafio diário.",
+        "Jogue grátis o Jogo de Blocos (block puzzle): arraste blocos de vidro colorido para um vitral de 9×9, complete linhas, colunas e quadrados 3×3 para limpá-los e faça combos para somar muitos pontos. Sem download, feito para o celular e com desafio diário.",
       howTo: [
         "Você recebe três peças por vez. Arraste uma para o tabuleiro e solte onde a sombra mostra que ela vai cair.",
         "Complete uma linha inteira, uma coluna inteira ou um dos nove quadrados 3×3 e esses blocos somem, abrindo espaço de novo.",
@@ -438,6 +438,7 @@ const pt: GuideSet = {
         ["Quando o jogo acaba?", "Quando nenhuma das três peças cabe no tabuleiro. Guardar espaço para as peças grandes é o segredo para partidas longas."],
         ["Dá para girar as peças?", "Não. Como no block puzzle clássico, as peças mantêm o formato, então é preciso planejar onde cada uma vai encaixar."],
         ["Tem desafio diário?", "Sim. No diário todo mundo recebe as mesmas peças na mesma ordem, então dá para comparar pontuações. Bata a meta para manter sua sequência diária."],
+        ["O jogo dá peças ruins de propósito?", "Não. As peças vêm só da semente e da mistura fixa de cada dificuldade, iguais para todo mundo. O jogo nunca olha como você joga para dificultar; ele só confere o tabuleiro para você nunca receber uma bandeja em que nada cabe. Tudo depende da sua habilidade."],
       ],
     },
     mahjong: {

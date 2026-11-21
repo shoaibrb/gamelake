@@ -87,9 +87,9 @@ const article: TranslatedArticle = {
               "ccccccppp",
             ],
           },
-          alt: "Una griglia quasi vuota. Una barra da tre blocchetti, in verde lime, ha appena riempito le ultime tre caselle della riga in basso, e tutta la riga è evidenziata perché sta per sparire.",
+          alt: "Una griglia quasi vuota. Una barra da tre blocchetti, in verde chiaro, ha appena riempito le ultime tre caselle della riga in basso, e tutta la riga è evidenziata perché sta per sparire.",
           caption:
-            "Una barra da tre blocchetti (lime) completa la riga in basso, che sparisce: 3 punti per i blocchetti più 20 per la linea.",
+            "Una barra da tre blocchetti (verde chiaro) completa la riga in basso, che sparisce: 3 punti per i blocchetti più 20 per la linea.",
         },
         {
           type: "p",
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
               "ccpcccccc",
             ],
           },
-          alt: "Una griglia in cui una barra verticale da due blocchetti, in lime, riempie gli ultimi buchi sia della riga in basso sia del quadrato 3 per 3 in basso a sinistra. Entrambi sono evidenziati perché spariscono insieme.",
+          alt: "Una griglia in cui una barra verticale da due blocchetti, in verde chiaro, riempie gli ultimi buchi sia della riga in basso sia del quadrato 3 per 3 in basso a sinistra. Entrambi sono evidenziati perché spariscono insieme.",
           caption:
             "Una piccola barra completa la riga in basso e il quadrato in basso a sinistra: due linee, 50 punti più 2 per i blocchetti.",
         },
@@ -214,7 +214,7 @@ const article: TranslatedArticle = {
             ],
             [
               "Difficile",
-              "Forme più scomode, senza controlli",
+              "Forme più scomode, almeno uno entra",
               "Nessuno",
               "1.200",
             ],

@@ -417,7 +417,7 @@ const tr: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Blok oyunu ücretsiz: tahta blokları 9×9'luk nilüferli bir gölete sürükle, satırları, sütunları ve 3×3 kutuları doldurup temizle, kombolarla yüksek puan topla. İndirme yok, telefona göre yapıldı ve her gün yeni bir günlük bulmaca var. Block Blast seviyorsan, satır doldurup temizlemenin aynı keyfini burada tarayıcında ücretsiz yaşarsın.",
+        "Blok oyunu ücretsiz: renkli cam blokları 9×9'luk bir vitraya sürükle, satırları, sütunları ve 3×3 kutuları doldurup temizle, kombolarla yüksek puan topla. İndirme yok, telefona göre yapıldı ve her gün yeni bir günlük bulmaca var. Block Blast seviyorsan, satır doldurup temizlemenin aynı keyfini burada tarayıcında ücretsiz yaşarsın.",
       howTo: [
         "Her seferinde üç parça alırsın. Birini tahtaya sürükle ve gölgenin gösterdiği yere bırak.",
         "Bir satırı, bir sütunu ya da dokuz 3×3 kutudan birini tamamen doldur; o bloklar temizlenir ve yine yer açılır.",
@@ -438,6 +438,7 @@ const tr: GuideSet = {
         ["Oyun ne zaman biter?", "Elindeki üç parçadan hiçbiri tahtaya sığmadığında. Uzun oyunların sırrı büyük parçalara yer bırakmaktır."],
         ["Parçalar döndürülebilir mi?", "Hayır. Klasik block puzzle'daki gibi parçalar şeklini korur, her birinin nereye sığacağını planlamalısın."],
         ["Günlük blok oyunu var mı?", "Evet. Günlük modda herkes aynı parçaları aynı sırayla alır, böylece puanlar adilce karşılaştırılır. Günlük serini sürdürmek için hedef puana ulaş."],
+        ["Oyun bilerek kötü parça mı veriyor?", "Hayır. Parçalar yalnızca tohumdan ve zorluk seviyesinin sabit karışımından gelir, herkes için aynıdır. Oyun seni zorlamak için nasıl oynadığına asla bakmaz; tahtayı yalnızca hiçbir parçanın sığmadığı bir tepsi vermemek için kontrol eder. Her şeyi becerin belirler."],
       ],
     },
     mahjong: {

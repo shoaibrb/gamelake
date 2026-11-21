@@ -69,7 +69,8 @@ const SPECS: Record<string, S> = {
   mahjong: s("float", 50, 68, "harp", "flute", "none", { pad: true }),
   jigsaw: s("dream", 52, 70, "piano", "none", "none", { pad: true }),
   "2048": s("drive", 48, 92, "ep", "bell", "rim", { minor: true }),
-  blockpuzzle: s("bright", 53, 100, "bell", "bell", "shaker"),
+  // Block Puzzle: a chapel at dusk, harp and bells over a held pad
+  blockpuzzle: s("dream", 50, 76, "harp", "bell", "none", { pad: true }),
   nonograms: s("float", 55, 72, "harp", "bell", "none", { pad: true }),
   starbattle: s("dusk", 46, 66, "bell", "none", "none", { pad: true, minor: true }),
   tangram: s("folk", 51, 74, "box", "flute", "none", { pad: true }),

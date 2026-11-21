@@ -100,7 +100,7 @@ export function HopChip({ className, quiet }: { className?: string; quiet?: bool
         </>
       )}
       {open && quip && (
-        <p className={c.bubble} role="status" aria-live="polite" onClick={() => setOpen(false)}>
+        <p className={c.bubble} role="status" aria-live="polite">
           {quip}
         </p>
       )}

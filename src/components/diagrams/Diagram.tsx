@@ -1528,133 +1528,77 @@ function Bubble({ d, alt }: { d: BubbleDiagram; alt: string }) {
 
 /* ---------------- Block Puzzle ---------------- */
 
-const BLOCK = [
-  "#9bd43a",
-  "#1fc2b1",
-  "#ff8a3d",
-  "#ffc93c",
-  "#ff7aa8",
-  "#8c7bff",
-];
+/* Block Puzzle "Stained Glass": jewel panes in lead came, gold every third line, a gilt frame */
+const BLOCK = ["#c2304a", "#2f6fd6", "#2e9e5b", "#e0a72e", "#7b3fb8", "#1fa2a8"];
+const LEAD = "#0c0a10";
+const GILT = "#c9a14a";
 
-function Block({
-  x,
-  y,
-  s,
-  fill,
-}: {
-  x: number;
-  y: number;
-  s: number;
-  fill: string;
-}) {
+function Block({ x, y, s, fill }: { x: number; y: number; s: number; fill: string }) {
+  const i = s * 0.07;
   return (
     <g>
-      <rect
-        x={x + 1.5}
-        y={y + 1.5}
-        width={s - 3}
-        height={s - 3}
-        rx={s * 0.16}
-        fill={fill}
-        stroke={C.ink}
-        strokeOpacity={0.3}
-        strokeWidth={1.5}
-      />
-      <rect
-        x={x + s * 0.22}
-        y={y + s * 0.18}
-        width={s * 0.4}
-        height={s * 0.12}
-        rx={s * 0.06}
-        fill="#ffffff"
-        opacity={0.35}
-      />
+      <rect x={x + i} y={y + i} width={s - 2 * i} height={s - 2 * i} rx={1.5} fill={fill} />
+      <rect x={x + i} y={y + i} width={s - 2 * i} height={s - 2 * i} rx={1.5} fill="url(#bpSheen)" />
+      <path d={`M${x + s * 0.16} ${y + s * 0.16}h${s * 0.3}l${-s * 0.3} ${s * 0.3}z`} fill="#fff" opacity={0.5} />
     </g>
   );
 }
 
 function Blocks({ d, alt }: { d: BlocksDiagram; alt: string }) {
   const S = 34;
-  const m = 8;
+  const m = 10;
   const board = 9 * S;
   const tray = d.tray ?? [];
   const TS = 16;
-  const trayH = tray.length
-    ? Math.max(...tray.map((p) => p.length)) * TS + 24
-    : 0;
+  const trayH = tray.length ? Math.max(...tray.map((p) => p.length)) * TS + 24 : 0;
   const w = board + m * 2;
   const h = board + m * 2 + trayH;
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={360}>
-      <rect
-        x={m - 5}
-        y={m - 5}
-        width={board + 10}
-        height={board + 10}
-        rx={10}
-        fill={C.deep}
-      />
+      <defs>
+        <linearGradient id="bpGilt" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e6c277" />
+          <stop offset="0.35" stopColor="#d4a84a" />
+          <stop offset="0.75" stopColor="#8a6420" />
+          <stop offset="1" stopColor="#c79a3e" />
+        </linearGradient>
+        <linearGradient id="bpSheen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity={0.3} />
+          <stop offset="0.45" stopColor="#fff" stopOpacity={0} />
+          <stop offset="1" stopColor="#000" stopOpacity={0.25} />
+        </linearGradient>
+      </defs>
+      <rect x={2} y={2} width={board + m * 2 - 4} height={board + m * 2 - 4} rx={8} fill="url(#bpGilt)" />
+      <rect x={m} y={m} width={board} height={board} fill={LEAD} />
       {d.rows.map((row, r) =>
         row.split("").map((ch, c) => {
           const x = m + c * S;
           const y = m + r * S;
           const k = `${r},${c}`;
-          if (ch === "." || ch === "h" || ch === "o")
+          if (ch === "." || ch === "h" || ch === "o") {
+            const dark = (Math.floor(r / 3) + Math.floor(c / 3)) % 2 === 1;
             return (
               <g key={k}>
-                <rect
-                  x={x + 1.5}
-                  y={y + 1.5}
-                  width={S - 3}
-                  height={S - 3}
-                  rx={5}
-                  fill={ch === "o" ? "#2a8f99" : C.ink}
-                  opacity={ch === "o" ? 0.75 : 0.55}
-                />
-                {ch === "h" && (
-                  <rect
-                    x={x + 3.5}
-                    y={y + 3.5}
-                    width={S - 7}
-                    height={S - 7}
-                    rx={5}
-                    fill="none"
-                    stroke={C.orange}
-                    strokeWidth={3.5}
-                  />
-                )}
+                <rect x={x + 2} y={y + 2} width={S - 4} height={S - 4} rx={1.5} fill={ch === "o" ? "#8a7a3a" : dark ? "#24202d" : "#2a2634"} opacity={ch === "o" ? 0.85 : 1} />
+                {ch === "h" && <rect x={x + 3.5} y={y + 3.5} width={S - 7} height={S - 7} rx={4} fill="none" stroke={C.orange} strokeWidth={3.5} />}
               </g>
             );
+          }
           const n = Number(ch);
-          const fill =
-            ch === "p"
-              ? C.lime
-              : ch === "c"
-                ? C.cream
-                : BLOCK[(n >= 1 && n <= 6 ? n : 2) - 1];
+          // p = the piece just placed (light emerald), c = a pane about to clear (pale gold)
+          const fill = ch === "p" ? "#5ccf86" : ch === "c" ? "#f1dc9a" : BLOCK[(n >= 1 && n <= 6 ? n : 2) - 1];
           return (
             <g key={k}>
               <Block x={x} y={y} s={S} fill={fill} />
               {ch === "p" && (
-                <rect
-                  x={x + 4}
-                  y={y + 4}
-                  width={S - 8}
-                  height={S - 8}
-                  rx={4}
-                  fill="none"
-                  stroke={C.ink}
-                  strokeWidth={2.5}
-                  strokeDasharray="4 3"
-                />
+                <rect x={x + 5} y={y + 5} width={S - 10} height={S - 10} rx={2} fill="none" stroke="#f6efe0" strokeWidth={2} strokeDasharray="4 3" />
               )}
             </g>
           );
         }),
       )}
       {[3, 6].map((i) => (
-        <g key={i} stroke={C.water} strokeWidth={3}>
+        <g key={i} stroke={GILT} strokeWidth={3}>
           <line x1={m + i * S} y1={m} x2={m + i * S} y2={m + board} />
           <line x1={m} y1={m + i * S} x2={m + board} y2={m + i * S} />
         </g>
@@ -1670,15 +1614,7 @@ function Blocks({ d, alt }: { d: BlocksDiagram; alt: string }) {
               row
                 .split("")
                 .map((ch, c) =>
-                  ch === "#" ? (
-                    <Block
-                      key={`${r},${c}`}
-                      x={x0 + c * TS}
-                      y={y0 + r * TS}
-                      s={TS}
-                      fill={BLOCK[(k * 2 + 2) % 6]}
-                    />
-                  ) : null,
+                  ch === "#" ? <Block key={`${r},${c}`} x={x0 + c * TS} y={y0 + r * TS} s={TS} fill={BLOCK[(k * 2 + 1) % 6]} /> : null,
                 ),
             )}
           </g>

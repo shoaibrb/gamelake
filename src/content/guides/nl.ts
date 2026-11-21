@@ -416,7 +416,7 @@ const nl: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Speel Blokpuzzel gratis online: sleep houten blokken op een 9×9-bord vol waterlelies, vul rijen, kolommen en 3×3-vakken om ze te wissen en maak combo’s voor een hoge score. Geen download, gemaakt voor je telefoon en elke dag een nieuwe Dagelijkse puzzel. Ken je Block Blast? Dit is hetzelfde vul-en-wis-plezier, gratis in je browser.",
+        "Speel Blokpuzzel gratis online: sleep blokken van gekleurd glas in een 9×9-glas-in-loodraam, vul rijen, kolommen en 3×3-vakken om ze te wissen en maak combo’s voor een hoge score. Geen download, gemaakt voor je telefoon en elke dag een nieuwe Dagelijkse puzzel. Ken je Block Blast? Dit is hetzelfde vul-en-wis-plezier, gratis in je browser.",
       howTo: [
         "Je krijgt steeds drie stukken. Sleep er een naar het bord en laat los waar de schaduw laat zien dat hij komt te liggen.",
         "Vul een hele rij, een hele kolom of een van de negen 3×3-vakken, dan verdwijnen die blokken en is er weer ruimte.",
@@ -437,6 +437,7 @@ const nl: GuideSet = {
         ["Wanneer is het spel afgelopen?", "Als geen van de drie stukken in je vak ergens op het bord past. Ruimte overhouden voor grote stukken is de sleutel tot lange spellen."],
         ["Kun je de blokken draaien?", "Nee. Net als bij de klassieke blokpuzzel behouden de stukken hun vorm, dus je moet vooruitdenken over waar ze passen."],
         ["Is er een dagelijkse Blokpuzzel?", "Ja. In het Dagelijks spel krijgt iedereen dezelfde stukken in dezelfde volgorde, dus je kunt scores eerlijk vergelijken. Haal de doelscore om je dagelijkse reeks vast te houden."],
+        ["Geeft het spel expres slechte stukken?", "Nee. De stukken komen alleen uit de startwaarde en de vaste mix van de moeilijkheid, voor iedereen hetzelfde. Het spel kijkt nooit hoe je speelt om het moeilijker te maken; het controleert het bord alleen zodat je nooit een rij stukken krijgt waarvan niets past. Alleen je vaardigheid telt."],
       ],
     },
     mahjong: {

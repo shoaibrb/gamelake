@@ -813,6 +813,15 @@ like a swamp. "No animals" means no Hops (or turtles/frogs) dropped into covers 
 (Shoaib, 12 Nov). Each game gets its own high-quality, polished look (like Neon Club, Sunset Arcade, Soft Midnight). Hops stays as
 the mascot beside the games.
 
+## Hard rule: skill decides, never the player's pattern (Shoaib, 21 Nov 2026)
+GameLake is not an "ad farm" puzzle site. Many puzzle games read how you play (where you leave holes, which pieces you need, how
+close you are to a record) and deal against you so you lose and watch another ad. We never do that: every puzzle, deal and level
+is solvable by skill alone. Pieces, levels and dailies come only from the seed and the difficulty's fixed weights. The board may be
+read ONLY to make the game fairer (re-deal a tray that can't be placed at all, keep a generated level winnable), never to pick
+what you need least, tighten the game near a best score or after a streak, or change by how you've played before. Difficulty is
+the same fixed rules for everyone, shown on the start card. Hops' bots may be strong, but they never see hidden cards or future
+deals the player can't. New games follow this, and a revamp checks its dealer against it (Block Puzzle: `deal` in engine.ts).
+
 ## Hard rule: 900 searches a month (Shoaib, 21 Nov 2026)
 No new game, variant page or guide for a language unless its main term has at least **900 monthly searches in that
 language's market** (Ahrefs, checked before any work starts; note the term, volume and KD in the code next to it).
@@ -976,6 +985,18 @@ holds on by itself and would pin the view), shots stop at the screen's top edge 
 the rows still above (`hidden0` ≥ 3). Bot: `/home/claude/tools/bubble/sim.ts <mode> <from> <to>` (21 Nov: easy 79/80, medium 78/80,
 hard 73/80 over levels 1–80); browser test `/home/claude/tests/bubble/play.py pc|ph <level>` (Hops' hints to the end card).
 Cover from `/home/claude/tools/arcade/cover_bs.py` (not covers.js); guide diagram `bubble` draws the glass balls and the brass ceiling.
+
+## Block Puzzle "Stained Glass" (21 Nov 2026)
+Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room`, `ROOMS.blockpuzzle` plum bar + gold line + Cinzel,
+`ownMusic` with gameMusic `blockpuzzle` = harp and bells over a pad, track "Rose Window"), upright only. blockpuzzle.module.css: jewel
+glass (`--bp1..6` ruby, sapphire, emerald, amber, amethyst, teal) in lead came (`--lead`) with gold came on the 3 × 3 box lines
+(`.grid::after`), a gilt frame, smoky empty panes, pale gold glass on lines about to clear; lime is gone (gold). Full screen sizes the
+board from the height left (`full` in BlockPuzzle.tsx). Pond/lily wording gone from strings, blurbs, page guides and articles
+(the guide FAQ "Does the game deal bad pieces on purpose?" states the fair-play rule). Hard now re-deals like Medium until one piece
+fits (it used to hand out hopeless trays). Diagram `blocks` draws the glass (`p` = light emerald, the articles say light green).
+Cover from `/home/claude/tools/arcade/cover_bp.py` (not covers.js). Test: `/home/claude/tests/blockp/play.py pc|ph <mode>` (Hops'
+hints, then careless moves to the end card). Hops' bubble (`HopChip`) no longer catches taps (`pointer-events: none`): it sat over
+the board's top-left and ate the first tap there in every room game.
 
 ## Brick Breaker levels
 Sunset Arcade look (Nov 2026: `draw.ts`, own music and effects in `audio.ts`). Endless levels per difficulty (`gen.ts`:

@@ -86,9 +86,9 @@ const article: TranslatedArticle = {
               "ccccccppp",
             ],
           },
-          alt: "Um tabuleiro quase vazio. Uma barra de três blocos, em verde-limão, acabou de preencher os três últimos quadrados da fileira de baixo, e a fileira de baixo inteira está destacada porque vai sumir.",
+          alt: "Um tabuleiro quase vazio. Uma barra de três blocos, em verde-claro, acabou de preencher os três últimos quadrados da fileira de baixo, e a fileira de baixo inteira está destacada porque vai sumir.",
           caption:
-            "Uma barra de três blocos (verde-limão) completa a fileira de baixo, que some: 3 pontos pelos blocos mais 20 pela linha.",
+            "Uma barra de três blocos (verde-claro) completa a fileira de baixo, que some: 3 pontos pelos blocos mais 20 pela linha.",
         },
         {
           type: "p",
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               "ccpcccccc",
             ],
           },
-          alt: "Um tabuleiro em que uma barra de dois blocos em pé, em verde-limão, preenche os últimos buracos da fileira de baixo e do quadrado 3 por 3 de baixo à esquerda. Os dois estão destacados porque somem juntos.",
+          alt: "Um tabuleiro em que uma barra de dois blocos em pé, em verde-claro, preenche os últimos buracos da fileira de baixo e do quadrado 3 por 3 de baixo à esquerda. Os dois estão destacados porque somem juntos.",
           caption:
             "Uma barrinha completa a fileira de baixo e o quadrado de baixo à esquerda: duas linhas, 50 pontos mais 2 pelos blocos.",
         },
@@ -211,7 +211,7 @@ const article: TranslatedArticle = {
               "Nenhuma",
               "1.500",
             ],
-            ["Difícil", "Mais formatos chatos, sem conferência", "Nenhuma", "1.200"],
+            ["Difícil", "Mais formatos chatos, pelo menos um cabe", "Nenhuma", "1.200"],
             ["Diário", "As mesmas peças para todo mundo", "Nenhuma", "1.200"],
           ],
           caption:

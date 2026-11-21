@@ -416,7 +416,7 @@ const sv: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Spela Blockpussel gratis i webbläsaren: dra träblock till ett 9×9-bräde format som en näckrosdamm, fyll rader, kolumner och 3×3-rutor för att rensa dem och kedja ihop kombon för hög poäng. Ingen nedladdning, gjort för mobilen, med ett nytt Dagens pussel varje dag. Gillar du Block Blast är det samma roliga fyll-och-rensa-spel, fast gratis i webbläsaren.",
+        "Spela Blockpussel gratis i webbläsaren: dra block av färgat glas till ett 9×9-blyglasfönster, fyll rader, kolumner och 3×3-rutor för att rensa dem och kedja ihop kombon för hög poäng. Ingen nedladdning, gjort för mobilen, med ett nytt Dagens pussel varje dag. Gillar du Block Blast är det samma roliga fyll-och-rensa-spel, fast gratis i webbläsaren.",
       howTo: [
         "Du får tre bitar åt gången. Dra en bit till brädet och släpp där skuggan visar att den hamnar.",
         "Fyll en hel rad, en hel kolumn eller en av de nio 3×3-rutorna, så försvinner blocken och du får plats igen.",
@@ -437,6 +437,7 @@ const sv: GuideSet = {
         ["När tar spelet slut?", "När ingen av de tre bitarna i din hållare får plats någonstans på brädet. Att spara plats för stora bitar är nyckeln till långa spel."],
         ["Kan man rotera blocken?", "Nej. Precis som i det klassiska blockpusslet behåller bitarna sin form, så du måste planera var var och en ska sitta."],
         ["Finns det ett dagligt Blockpussel?", "Ja. I Dagens pussel får alla samma bitar i samma ordning, så ni kan jämföra poäng på lika villkor. Nå målpoängen för att behålla din dagliga svit."],
+        ["Delar spelet ut dåliga bitar med flit?", "Nej. Bitarna kommer bara från fröet och svårighetsgradens fasta blandning, samma för alla. Spelet tittar aldrig på hur du spelar för att göra det svårare; det kollar bara brädet så att du aldrig får en omgång där ingenting får plats. Det är bara din skicklighet som avgör."],
       ],
     },
     mahjong: {

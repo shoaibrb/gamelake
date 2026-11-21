@@ -416,7 +416,7 @@ const it: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Gioca a Blocchi (Block Puzzle) online gratis: trascina i blocchi di legno su una griglia 9×9 a tema stagno di ninfee, completa righe, colonne e quadrati 3×3 per farli sparire e concatena le combo per un record altissimo. Senza scaricare nulla, pensato per il telefono, con un nuovo Enigma del giorno ogni giorno.",
+        "Gioca a Blocchi (Block Puzzle) online gratis: trascina i blocchi di vetro colorato su una vetrata 9×9, completa righe, colonne e quadrati 3×3 per farli sparire e concatena le combo per un record altissimo. Senza scaricare nulla, pensato per il telefono, con un nuovo Enigma del giorno ogni giorno.",
       howTo: [
         "Ricevi tre pezzi alla volta. Trascinane uno sulla griglia e rilascialo dove l'ombra ti mostra che si posizionerà.",
         "Riempi un'intera riga, un'intera colonna o uno dei nove quadrati 3×3: quei blocchi spariscono e si libera di nuovo spazio.",
@@ -437,6 +437,7 @@ const it: GuideSet = {
         ["Quando finisce la partita?", "Quando nessuno dei tre pezzi che hai a disposizione entra da nessuna parte sulla griglia. Lasciare spazio ai pezzi grandi è la chiave per partite lunghe."],
         ["Si possono ruotare i blocchi?", "No. Come nel classico gioco di blocchi, i pezzi mantengono la loro forma, quindi devi pianificare dove entrerà ognuno."],
         ["Esiste un Blocchi giornaliero?", "Sì. Nell'enigma del giorno tutti ricevono gli stessi pezzi nello stesso ordine, così puoi confrontare i punteggi in modo equo. Raggiungi il punteggio da battere per mantenere la tua serie giornaliera."],
+        ["Il gioco dà pezzi cattivi apposta?", "No. I pezzi vengono solo dal seme e dal mix fisso della difficoltà, uguali per tutti. Il gioco non guarda mai come giochi per renderti la vita difficile; controlla la griglia solo per non darti mai una serie in cui non entra niente. Conta solo la tua abilità."],
       ],
     },
     mahjong: {

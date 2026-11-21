@@ -417,7 +417,7 @@ const de: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Spiel Block Puzzle kostenlos online: Zieh Holzblöcke auf einen 9×9-Seerosenteich, füll Reihen, Spalten und 3×3-Felder, um sie abzuräumen, und hol dir mit Kombos einen Highscore. Ohne Download, fürs Handy gemacht, mit täglichem Rätsel.",
+        "Spiel Block Puzzle kostenlos online: Zieh Blöcke aus farbigem Glas in ein 9×9-Bleiglasfenster, füll Reihen, Spalten und 3×3-Felder, um sie abzuräumen, und hol dir mit Kombos einen Highscore. Ohne Download, fürs Handy gemacht, mit täglichem Rätsel.",
       howTo: [
         "Du bekommst immer drei Teile. Zieh eins aufs Brett und lass es dort los, wo der Schatten zeigt, wo es landet.",
         "Füll eine ganze Reihe, eine ganze Spalte oder eins der neun 3×3-Felder, dann verschwinden diese Blöcke und es ist wieder Platz.",
@@ -438,6 +438,7 @@ const de: GuideSet = {
         ["Wann ist das Spiel vorbei?", "Wenn keins der drei Teile mehr irgendwo aufs Brett passt. Platz für große Teile zu lassen ist der Schlüssel zu langen Spielen."],
         ["Kann man die Teile drehen?", "Nein. Wie beim klassischen Block Puzzle behalten die Teile ihre Form, du musst also planen, wo jedes hinpasst."],
         ["Gibt es ein tägliches Block Puzzle?", "Ja. Beim Tagesrätsel bekommen alle dieselben Teile in derselben Reihenfolge, so lassen sich Punkte fair vergleichen. Erreich das Ziel, um deine Tagesserie zu halten."],
+        ["Gibt das Spiel absichtlich schlechte Teile?", "Nein. Die Teile kommen nur aus dem Startwert und der festen Mischung des Schwierigkeitsgrads, für alle gleich. Das Spiel schaut nie, wie du spielst, um es schwerer zu machen; es prüft das Brett nur, damit du nie eine Leiste bekommst, in der nichts passt. Es entscheidet allein dein Können."],
       ],
     },
     mahjong: {

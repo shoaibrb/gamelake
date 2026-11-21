@@ -1,7 +1,7 @@
 import type { Article } from "../types";
 
 /*
- * Diagrams checked with the game engine (src/games/blockpuzzle/engine.ts): the lime piece is a
+ * Diagrams checked with the game engine (src/games/blockpuzzle/engine.ts): the green piece is a
  * real game shape, the cream blocks are exactly the lines it completes, the points match
  * clearPoints, and in the game-over board none of the three tray pieces fits anywhere.
  */
@@ -91,9 +91,9 @@ const article: Article = {
               "ccccccppp",
             ],
           },
-          alt: "A mostly empty board. A three-block bar, in lime, has just filled the last three squares of the bottom row, and the whole bottom row is highlighted because it is about to clear.",
+          alt: "A mostly empty board. A three-block bar, in light green, has just filled the last three squares of the bottom row, and the whole bottom row is highlighted because it is about to clear.",
           caption:
-            "A three-block bar (lime) finishes the bottom row, which clears: 3 points for the blocks plus 20 for the line.",
+            "A three-block bar (light green) finishes the bottom row, which clears: 3 points for the blocks plus 20 for the line.",
         },
         {
           type: "p",
@@ -115,7 +115,7 @@ const article: Article = {
               "ccpcccccc",
             ],
           },
-          alt: "A board where a two-block upright bar, in lime, fills the last gaps of both the bottom row and the bottom-left 3 by 3 square. Both are highlighted because they clear together.",
+          alt: "A board where a two-block upright bar, in light green, fills the last gaps of both the bottom row and the bottom-left 3 by 3 square. Both are highlighted because they clear together.",
           caption:
             "One small bar completes the bottom row and the bottom-left square: two lines, 50 points plus 2 for the blocks.",
         },
@@ -216,7 +216,7 @@ const article: Article = {
               "None",
               "1,500",
             ],
-            ["Hard", "More awkward shapes, not checked", "None", "1,200"],
+            ["Hard", "More awkward shapes, at least one fits", "None", "1,200"],
             ["Daily", "The same pieces for everyone", "None", "1,200"],
           ],
           caption:

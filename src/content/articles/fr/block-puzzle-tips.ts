@@ -181,7 +181,7 @@ const article: TranslatedArticle = {
           items: [
             "**Facile** donne surtout de petites pièces, essaie de vous proposer des plateaux qui rentrent en entier et permet d'annuler un coup. Objectif : 1 000 points.",
             "**Moyen** donne des pièces plus grosses et s'assure qu'au moins une pièce de chaque nouveau plateau rentre. Objectif : 1 500 points.",
-            "**Difficile** donne davantage de formes encombrantes et ne vérifie pas si elles rentrent. Objectif : 1 200 points.",
+            "**Difficile** donne davantage de formes encombrantes, mais s'assure aussi qu'au moins une pièce de chaque plateau rentre. Objectif : 1 200 points.",
             "**Le défi du jour** donne à tout le monde les mêmes pièces dans le même ordre, pour comparer les scores équitablement. Objectif : 1 200 points.",
           ],
         },

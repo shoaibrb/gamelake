@@ -16,7 +16,8 @@ export type RoomId =
   | "crossword" | "crosswordXmas" | "crosswordVal" | "wordladder" | "wordquad" | "scramble" | "scrambleXmas" | "groups"
   | "minesweeper" | "sudoku" | "wordsearch" | "wordsearchXmas" | "wordsearchNy" | "wordsearchVal" | "memory" | "nonograms"
   | "flags" | "mapquiz" | "xmasquiz" | "xmasquizNy"
-  | "bubbleshooter";
+  | "bubbleshooter"
+  | "blockpuzzle";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -336,6 +337,12 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   bubbleshooter: {
     felt: ["#2a2466", "#0e0c2a"],
     theme: { bar: ["#2c2766", "#211d52"], line: "#ffd36e", ink: "#f3f0ff", muted: "#b8b2ea", card: ["#2c2766", "#1a1645"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
+    ownMusic: true,
+  },
+  // Block Puzzle "Stained Glass": jewel glass in lead came, gold every third line, a chapel at dusk
+  blockpuzzle: {
+    felt: ["#3a2d4a", "#0d0a12"],
+    theme: { bar: ["#2a2233", "#1d1824"], line: "#d4a84a", ink: "#f6efe0", muted: "#bfb3c9", card: ["#2a2233", "#1d1824"], serif: '"Cinzel", Georgia, serif', font: "/fonts/boardroom.css" },
     ownMusic: true,
   },
 };

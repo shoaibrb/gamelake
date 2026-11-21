@@ -1,7 +1,7 @@
 import type { TranslatedArticle } from "../types";
 
 /*
- * Diagrams checked with the game engine (src/games/blockpuzzle/engine.ts): the lime piece is a
+ * Diagrams checked with the game engine (src/games/blockpuzzle/engine.ts): the green piece is a
  * real game shape, the cream blocks are exactly the lines it completes, the points match
  * clearPoints, and in the game-over board none of the three tray pieces fits anywhere.
  */
@@ -92,9 +92,9 @@ const article: TranslatedArticle = {
               "ccccccppp",
             ],
           },
-          alt: "Prawie pusta plansza. Belka z trzech klocków, w kolorze limonki, właśnie wypełniła ostatnie trzy pola dolnego rzędu, a cały dolny rząd jest podświetlony, bo za chwilę zniknie.",
+          alt: "Prawie pusta plansza. Belka z trzech klocków, w kolorze jasnozielonym, właśnie wypełniła ostatnie trzy pola dolnego rzędu, a cały dolny rząd jest podświetlony, bo za chwilę zniknie.",
           caption:
-            "Belka z trzech klocków (limonkowa) domyka dolny rząd, który znika: 3 punkty za klocki plus 20 za linię.",
+            "Belka z trzech klocków (jasnozielona) domyka dolny rząd, który znika: 3 punkty za klocki plus 20 za linię.",
         },
         {
           type: "p",
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
               "ccpcccccc",
             ],
           },
-          alt: "Plansza, na której pionowa belka z dwóch klocków, w kolorze limonki, wypełnia ostatnie luki zarówno dolnego rzędu, jak i dolnego lewego kwadratu 3×3. Oba są podświetlone, bo znikną razem.",
+          alt: "Plansza, na której pionowa belka z dwóch klocków, w kolorze jasnozielonym, wypełnia ostatnie luki zarówno dolnego rzędu, jak i dolnego lewego kwadratu 3×3. Oba są podświetlone, bo znikną razem.",
           caption:
             "Jedna mała belka dopełnia dolny rząd i dolny lewy kwadrat: dwie linie, 50 punktów plus 2 za klocki.",
         },
@@ -217,7 +217,7 @@ const article: TranslatedArticle = {
               "Brak",
               "1500",
             ],
-            ["Trudny", "Więcej kłopotliwych kształtów, bez sprawdzania", "Brak", "1200"],
+            ["Trudny", "Więcej kłopotliwych kształtów, co najmniej jeden pasuje", "Brak", "1200"],
             ["Codziennie", "Te same figury dla wszystkich", "Brak", "1200"],
           ],
           caption:
