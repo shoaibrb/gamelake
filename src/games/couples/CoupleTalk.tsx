@@ -1,5 +1,6 @@
 "use client";
 
+import { setPlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -219,7 +220,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
     if (!g) {
       const packs = [...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: meta.fixed ? t.allName : t.mixName, eg: meta.fixed ? "" : t.allName }];
       body = (
-        <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: x.start, onClick: start }} emblem={jar ? <NoteJar left={21} /> : undefined}>
+        <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: x.start, onClick: start }} alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined} emblem={jar ? <NoteJar left={21} /> : undefined}>
           {meta.packs.length > 1 && (
             <VGroup label={t.packTitle}>
               {packs.map((p) => (
@@ -249,6 +250,11 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
               {g.i + 1 >= g.rounds.length ? x.finish : x.next}
             </button>
           </div>
+          {g.i >= 4 && g.i + 1 < g.rounds.length && (
+            <button type="button" className={s.doneNow} onClick={() => finishLocal(g.i + 1)}>
+              {x.doneNow}
+            </button>
+          )}
         </>
       );
     }

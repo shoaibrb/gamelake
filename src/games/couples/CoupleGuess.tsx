@@ -1,5 +1,6 @@
 "use client";
 
+import { setPlayLink } from "../shared/playLink";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -398,7 +399,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
     if (!g) {
       const packs = [...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: t.mixName, eg: t.allName }];
       body = (
-        <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: t.start, onClick: start }}>
+        <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: t.start, onClick: start }} alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined}>
           {meta.packs.length > 1 && (
             <VGroup label={t.packTitle}>
               {packs.map((p) => (

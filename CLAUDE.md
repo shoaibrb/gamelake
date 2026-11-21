@@ -521,7 +521,9 @@ the game's endInfo / raceEnd). minesweeper.module.css stays: GameShell, Coach, M
 - Nonograms "Cross-Stitch": aida linen, red X stitches, tan dots for marked squares, Patrick Hand clues. Its diagram keeps its legend colours.
 - Flag Quiz "Passport Desk" (passport page, stamp flag, luggage-tag answers; Flags / Capitals / Europe capitals on the start card,
   `kindLabel`), Map Quiz "Explorer's Chart" (parchment, cream countries, sage/ochre/copper/rust for found, red ink target), Christmas Quiz
-  "Game Show Night" (marquee-bulb question board, red/green/gold/blue answers; its pack picker stays in the game; New Year page = xmasquizNy).
+  "Game Show Night" (marquee-bulb question board, red/green/gold/blue answers; pack and number of questions are room `options` on the
+  start card and Solo's Play goes straight to the first question (21 Nov 2026: most quits were on the old second setup screen); Party
+  still asks for players in the game; New Year page = xmasquizNy).
 - `RoomSpec.modesLabel` names the mode tiles when they aren't difficulties (Christmas Quiz: Players). Start-card tiles no longer break words.
 - Covers from `/home/claude/tools/puz/covers.py` (art in `gen.py`, the canvas generator), not covers.js (its memory() still draws the old pond art).
 
@@ -1346,6 +1348,14 @@ Cozy kit (`cz.look`, `useCozy`, its buttons through `--cz-*` set from `--v-*`); 
 game roots sized from it fill exactly the room under the bar. It also follows Together `?play=` links (the mode row that did is hidden).
 Scan: `/home/claude/tests/vframe/scan.py <slugs>` (bar present, full-screen corners, root fills the screen), `play.py` (21 Questions to
 the end card, Menu), `ol.py` (online pill on wrangler dev + pages dev).
+Quits (21 Nov 2026, admin audit: question decks quit ~75%, mostly visitors from AI-chat links on phones who left within a minute,
+alone, before seeing a question): `VelvetTitle` on narrow frames puts a second Start (`quickGo`) right under the tagline (clamped to
+4 lines) and moves the steps after the options (`stepsNarrow`/`stepsWide`); `alone` adds "Partner not with you?" (12 locales in
+Velvet.tsx `T`), which sets `setPlayLink({kind:"invite"})` (playLink.ts) and switches to Online, so the invite step opens at once
+(talk, guess decks and This or That; only where an online mode exists). Talk decks show "We're done for now" (`doneNow`, couples
+strings) from the 5th card: the end card with the cards talked through so far. `useCozy` (Cozy, room and Velvet frames) scrolls the
+game's top back into view when a button that swapped the screen leaves it above the window (page view only).
+Counting: a tap on an end card (`[role="dialog"]`) or the peek bar (`data-end-peek`) no longer starts a new round in visit.ts.
 Full screen (all games): GameShell sets `--gl-avail-h` on the fit box (the exact room under the bar); edge games size their root with
 `:global(html.gl-full) .root { min-height: var(--gl-avail-h, …) }` so they fill the frame instead of being shrunk with a gap round them,
 and long screens (MASH, Heartstring's level list) set `height` to it and scroll inside.

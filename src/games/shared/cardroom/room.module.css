@@ -451,6 +451,16 @@
 .tiles:has(> :nth-child(4)) .tile {
   font-size: 15px;
 }
+/* six or more (Christmas Quiz's packs): three a row, so long names never squash into each other */
+.tiles:has(> :nth-child(6)) {
+  flex-wrap: wrap;
+}
+.tiles:has(> :nth-child(6)) .tile {
+  flex: 1 1 calc(33.3% - 6px);
+  min-height: 46px;
+  padding: 4px 6px;
+  line-height: 1.15;
+}
 .tile[aria-checked="true"] {
   border-color: var(--brass);
   background: color-mix(in srgb, var(--brass) 16%, transparent);

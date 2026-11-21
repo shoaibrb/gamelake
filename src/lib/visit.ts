@@ -239,7 +239,10 @@ export function visitFinish(g: string, mode: string) {
   armed?.();
   const el = document.querySelector("[data-player]");
   if (!el) return;
-  const again = () => {
+  // taps on the end card itself (share, the new reward, close, see the board) are not a new round: only a tap in the game is
+  const again = (e: Event) => {
+    const t = e.target as Element | null;
+    if (t?.closest?.('[role="dialog"], [data-end-peek]')) return;
     armed?.();
     visitStart(g);
   };

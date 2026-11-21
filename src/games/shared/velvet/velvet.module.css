@@ -199,6 +199,81 @@
     align-self: stretch;
   }
 }
+/* the quick Start under the title and the steps after the options: phones only (wide frames keep Start under the options) */
+.hero .quickGo,
+.menu .stepsNarrow {
+  display: none;
+}
+@container (max-width: 560px) {
+  .hero .quickGo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .menu .stepsNarrow {
+    display: grid;
+    margin-top: 6px;
+  }
+  .hero .stepsWide {
+    display: none;
+  }
+  .hero .tagline {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+.alone {
+  appearance: none;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-top: 2px;
+  padding: 8px 14px 8px 10px;
+  border: 1px dashed color-mix(in srgb, var(--v-accent) 55%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--v-accent) 9%, transparent);
+  color: var(--v-ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.alone svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--v-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.alone span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.alone b {
+  font: 800 0.92rem/1.2 var(--font-sans, Figtree, system-ui, sans-serif);
+}
+.alone small {
+  font-size: 0.8rem;
+  line-height: 1.25;
+  color: var(--v-soft);
+}
+.alone:focus-visible {
+  outline: 3px solid var(--v-accent2);
+  outline-offset: 2px;
+}
+@container (max-width: 560px) {
+  .alone {
+    align-self: stretch;
+  }
+}
 .emblem {
   width: clamp(54px, 9cqi, 84px);
 }

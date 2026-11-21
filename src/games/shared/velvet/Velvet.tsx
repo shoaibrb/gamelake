@@ -19,19 +19,19 @@ export { v as velvetCss };
 /** Self-hosted (public/fonts): no requests to Google. */
 const FONTS = "/fonts/velvet.css";
 
-const T: Record<Locale, { kicker: string; how: string; together: string }> = {
-  en: { kicker: "A game for two", how: "How it goes", together: "Played together" },
-  es: { kicker: "Un juego para dos", how: "Cómo se juega", together: "Jugado en pareja" },
-  pt: { kicker: "Um jogo a dois", how: "Como funciona", together: "Jogado a dois" },
-  tr: { kicker: "İki kişilik bir oyun", how: "Nasıl oynanır", together: "Birlikte oynandı" },
-  fr: { kicker: "Un jeu à deux", how: "Comment ça se joue", together: "Joué à deux" },
-  de: { kicker: "Ein Spiel zu zweit", how: "So geht's", together: "Zusammen gespielt" },
-  pl: { kicker: "Gra dla dwojga", how: "Jak grać", together: "Zagrane razem" },
-  it: { kicker: "Un gioco per due", how: "Come si gioca", together: "Giocato insieme" },
-  nl: { kicker: "Een spel voor twee", how: "Zo gaat het", together: "Samen gespeeld" },
-  sv: { kicker: "Ett spel för två", how: "Så går det till", together: "Spelat tillsammans" },
-  ja: { kicker: "ふたりで遊ぶゲーム", how: "遊び方", together: "いっしょに遊んだ" },
-  ko: { kicker: "둘이 하는 게임", how: "진행 방법", together: "함께 플레이" },
+const T: Record<Locale, { kicker: string; how: string; together: string; alone: string; aloneSub: string }> = {
+  en: { kicker: "A game for two", how: "How it goes", together: "Played together", alone: "Partner not with you?", aloneSub: "Send them a link and play on two phones" },
+  es: { kicker: "Un juego para dos", how: "Cómo se juega", together: "Jugado en pareja", alone: "¿Tu pareja no está contigo?", aloneSub: "Envíale un enlace y jugad en dos móviles" },
+  pt: { kicker: "Um jogo a dois", how: "Como funciona", together: "Jogado a dois", alone: "Seu par não está com você?", aloneSub: "Mande um link e joguem em dois celulares" },
+  tr: { kicker: "İki kişilik bir oyun", how: "Nasıl oynanır", together: "Birlikte oynandı", alone: "Partnerin yanında değil mi?", aloneSub: "Ona bir bağlantı gönder, iki telefonda oynayın" },
+  fr: { kicker: "Un jeu à deux", how: "Comment ça se joue", together: "Joué à deux", alone: "Ton partenaire n'est pas avec toi ?", aloneSub: "Envoie-lui un lien et jouez sur deux téléphones" },
+  de: { kicker: "Ein Spiel zu zweit", how: "So geht's", together: "Zusammen gespielt", alone: "Dein Schatz ist nicht bei dir?", aloneSub: "Schick einen Link und spielt auf zwei Handys" },
+  pl: { kicker: "Gra dla dwojga", how: "Jak grać", together: "Zagrane razem", alone: "Nie ma przy tobie partnera?", aloneSub: "Wyślij link i grajcie na dwóch telefonach" },
+  it: { kicker: "Un gioco per due", how: "Come si gioca", together: "Giocato insieme", alone: "Il tuo partner non è con te?", aloneSub: "Mandagli un link e giocate su due telefoni" },
+  nl: { kicker: "Een spel voor twee", how: "Zo gaat het", together: "Samen gespeeld", alone: "Is je partner niet bij je?", aloneSub: "Stuur een link en speel op twee telefoons" },
+  sv: { kicker: "Ett spel för två", how: "Så går det till", together: "Spelat tillsammans", alone: "Är din partner inte med dig?", aloneSub: "Skicka en länk och spela på två mobiler" },
+  ja: { kicker: "ふたりで遊ぶゲーム", how: "遊び方", together: "いっしょに遊んだ", alone: "相手がそばにいない?", aloneSub: "リンクを送って、2台のスマホで遊べます" },
+  ko: { kicker: "둘이 하는 게임", how: "진행 방법", together: "함께 플레이", alone: "상대가 옆에 없나요?", aloneSub: "링크를 보내고 휴대폰 두 대로 함께해요" },
 };
 
 const tracks = new Map<string, ReturnType<typeof romanceTrack>>();
@@ -151,6 +151,7 @@ export function VelvetTitle({
   play,
   kicker,
   emblem,
+  alone,
 }: {
   locale: Locale;
   title: string;
@@ -160,27 +161,50 @@ export function VelvetTitle({
   play?: { label: string; onClick: () => void; disabled?: boolean };
   kicker?: string;
   emblem?: ReactNode;
+  /** "Partner not with you?": opens the online invite (games with an online mode). */
+  alone?: () => void;
 }) {
   const t = T[locale];
+  const stepList = (cls: string) =>
+    steps && steps.length > 0 ? (
+      <ol className={cls} aria-label={t.how}>
+        {steps.map((st, i) => (
+          <li key={i}>
+            <span className={v.num} aria-hidden="true">
+              {i + 1}
+            </span>
+            {st}
+          </li>
+        ))}
+      </ol>
+    ) : null;
+  const aloneBtn = alone ? (
+    <button type="button" className={v.alone} onClick={() => { unlock(); alone(); }}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
+      </svg>
+      <span>
+        <b>{t.alone}</b>
+        <small>{t.aloneSub}</small>
+      </span>
+    </button>
+  ) : null;
   return (
+    // phones (narrow): Start right under the title, the steps after the options, so the first card is one tap away (Shoaib, 21 Nov 2026:
+    // most visitors left before ever seeing a question; the Start button sat two screens down)
     <div className={v.title}>
       <div className={v.hero}>
         {emblem && <div className={v.emblem}>{emblem}</div>}
         <span className={v.kicker}>{kicker ?? t.kicker}</span>
         <h2 className={v.name}>{title}</h2>
         {tagline && <p className={v.tagline}>{tagline}</p>}
-        {steps && steps.length > 0 && (
-          <ol className={v.steps} aria-label={t.how}>
-            {steps.map((st, i) => (
-              <li key={i}>
-                <span className={v.num} aria-hidden="true">
-                  {i + 1}
-                </span>
-                {st}
-              </li>
-            ))}
-          </ol>
+        {stepList(`${v.steps}${children ? ` ${v.stepsWide}` : ""}`)}
+        {children && play && (
+          <button type="button" className={`${v.go} ${v.heroGo} ${v.quickGo}`} onClick={play.onClick} disabled={play.disabled}>
+            {play.label}
+          </button>
         )}
+        {aloneBtn}
         {!children && play && (
           <button type="button" className={`${v.go} ${v.heroGo}`} onClick={play.onClick} disabled={play.disabled}>
             {play.label}
@@ -195,6 +219,7 @@ export function VelvetTitle({
               {play.label}
             </button>
           )}
+          {stepList(`${v.steps} ${v.stepsNarrow}`)}
         </div>
       )}
     </div>

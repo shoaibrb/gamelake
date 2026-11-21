@@ -52,6 +52,22 @@ export function useCozy() {
   // follows the stage itself, not just window resizes: an iPhone turned sideways fires resize before the page re-lays out,
   // and a height read then kept the upright one (Cinder Cove, Huddle Up and the Dash showed only their sky, 21 Nov 2026)
   const fullH = useFullHeight(rootRef, full);
+  // on the page (not full screen), a button that swaps the screen (Start, Play, Next level) can leave the game's top above the
+  // window: the new screen is shorter and the page stays scrolled. Bring the game's top back into view (21 Nov 2026: on phones the
+  // first card of a couples game opened with its bar and "Player 1, your answer" off screen)
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (document.documentElement.classList.contains("gl-full")) return;
+      const btn = (e.target as Element | null)?.closest?.("button");
+      if (!btn || !rootRef.current?.contains(btn)) return;
+      setTimeout(() => {
+        if (btn.isConnected || !rootRef.current) return;
+        if (rootRef.current.getBoundingClientRect().top < -4) rootRef.current.scrollIntoView({ block: "start", behavior: "smooth" });
+      }, 120);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
   const toggleFull = useCallback(() => {
     window.dispatchEvent(new Event(document.documentElement.classList.contains("gl-full") ? "gl-want-exit" : "gl-want-full"));
   }, []);

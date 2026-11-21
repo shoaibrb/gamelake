@@ -537,17 +537,10 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
           </div>
         ) : (
           <div className={s.panel}>
-            <h2>{ny ? t.kicker.newyear : t.packTitle}</h2>
+            <h2>{ny ? t.kicker.newyear : t.party}</h2>
             {ny && <NyClock t={nyStrings[locale]} />}
             <p>{mode === "party" ? t.introParty : t.introSolo}</p>
-            {!ny && <div className={s.packs}>
-              {(["mix", ...PACKS] as PackChoice[]).map((p) => (
-                <button key={p} type="button" className={`${s.pack} ${pack === p ? s.on : ""}`} aria-pressed={pack === p} onClick={() => setPack(p)}>
-                  <b>{t.packs[p].name}</b>
-                  <small>{t.packs[p].eg}</small>
-                </button>
-              ))}
-            </div>}
+
             {mode === "party" ? (
               <>
                 <span className={s.group}>{t.playersTitle}</span>
@@ -560,14 +553,6 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
                 </div>
               </>
             ) : null}
-            <span className={s.group}>{t.countTitle}</span>
-            <div className={s.row}>
-              {[10, 15, 20].map((n) => (
-                <button key={n} type="button" className={`${s.chip} ${count === n ? s.on : ""}`} aria-pressed={count === n} onClick={() => setCount(n)}>
-                  {n}
-                </button>
-              ))}
-            </div>
             <button type="button" className={s.go} onClick={() => start(mode)}>
               {t.start}
             </button>
@@ -683,7 +668,26 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
   return (
     <GameShell
       locale={locale}
-      room={{ id: ny ? "xmasquizNy" : "xmasquiz", title: ny ? t.kicker.newyear : gameName("xmasquiz", locale), board: true, modesLabel: t.playersTitle, icon: ny ? "/covers/xmasquiz-newyear.webp" : undefined }}
+      room={{
+        id: ny ? "xmasquizNy" : "xmasquiz",
+        title: ny ? t.kicker.newyear : gameName("xmasquiz", locale),
+        board: true,
+        modesLabel: t.playersTitle,
+        icon: ny ? "/covers/xmasquiz-newyear.webp" : undefined,
+        // pack and length live on the start card, so Solo's Play goes straight to the first question (21 Nov 2026: most visitors
+        // left on the second setup screen the old Play opened)
+        options: [
+          ...(ny ? [] : [{ label: t.packTitle, items: (["mix", ...PACKS] as PackChoice[]).map((id) => ({ id, label: t.packs[id].name })), value: pack, onPick: (id: string) => setPack(id as PackChoice) }]),
+          { label: t.countTitle, items: [10, 15, 20].map((n) => ({ id: String(n), label: String(n) })), value: String(count), onPick: (id: string) => setCount(Number(id)) },
+        ],
+        onPlay: (m) => {
+          if (m === "solo") {
+            setMode("solo");
+            start("solo");
+          } else toMode(m as Mode);
+        },
+        inPlay: !!g && !end,
+      }}
       scene={ny ? "newyear" : "xmasquiz"}
       sceneGame={ny ? "newyear" : undefined}
       modes={modes}

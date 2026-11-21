@@ -230,6 +230,9 @@
 .talkcard .pic { width: 64px; height: 64px; }
 .nav { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px; width: min(560px, 100%); align-self: center; }
 .wrap > .go { align-self: center; width: min(420px, 100%); }
+/* "We're done for now": a quiet text button under the deck's buttons (after 5 cards) */
+.doneNow { appearance: none; align-self: center; margin-top: 2px; padding: 8px 14px; border: 0; background: none; color: var(--v-soft); font: 700 0.9rem/1.2 var(--font-sans, Figtree, system-ui, sans-serif); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.doneNow:focus-visible { outline: 3px solid var(--v-accent2); outline-offset: 2px; border-radius: 8px; }
 .progress { height: 6px; border-radius: 9999px; background: color-mix(in srgb, var(--v-ink) 14%, transparent); overflow: hidden; width: min(560px, 100%); align-self: center; }
 .progress i { display: block; height: 100%; background: var(--v-accent); box-shadow: 0 0 10px var(--v-accent); transition: width 220ms; }
 @container (max-width: 560px) {

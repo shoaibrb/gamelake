@@ -87,7 +87,7 @@ export function PeekBar({
   look?: CSSProperties;
 }) {
   return (
-    <div className={`${s.peekBar} ${floating ? s.peekFloat : ""} ${bottom ? s.peekBottom : ""}`} role="group" style={look}>
+    <div className={`${s.peekBar} ${floating ? s.peekFloat : ""} ${bottom ? s.peekBottom : ""}`} role="group" style={look} data-end-peek>
       <button type="button" className={s.peekBack} onClick={onBack} autoFocus>
         {chrome(locale).backToResults}
       </button>
