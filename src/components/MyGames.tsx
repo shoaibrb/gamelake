@@ -17,7 +17,7 @@ import { ownedCount } from "@/lib/rewards";
 import { FramedAvatar } from "./Flair";
 import { EventCard } from "./EventCard";
 import rwc from "./rewards.module.css";
-import { gameHref } from "./GameCard";
+import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
 import { OfflineDownloads } from "./Offline";
 import { PageTracker } from "./PageTracker";

@@ -73,3 +73,56 @@ export function warmGame(id: string) {
   if (thin()) return;
   navManifest().then((w) => w?.games[id]?.forEach(fetchFile));
 }
+
+/**
+ * Links that stay on screen for a moment (800 ms) are fetched ahead on a fast connection in a real browser: at most
+ * `VISIBLE_MAX` a page, never on data saver, slow networks or inside social apps' browsers (their webviews were slowed
+ * down by exactly this, see IntentLink). Returns the cleanup.
+ */
+const VISIBLE_MAX = 8;
+let visibleUsed = 0;
+let visiblePath = "";
+let io: IntersectionObserver | null = null;
+const pending = new Map<Element, { go: () => void; t: number }>();
+
+function roomy(): boolean {
+  if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return false;
+  const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (c && (c.saveData || (c.effectiveType && c.effectiveType !== "4g"))) return false;
+  // in-app browsers: Instagram, Facebook, Messenger, TikTok, Pinterest, Snapchat, LINE, WeChat
+  return !/Instagram|FBAN|FBAV|FB_IAB|Messenger|musical_ly|BytedanceWebview|TikTok|Pinterest|Snapchat|Line\/|MicroMessenger/i.test(navigator.userAgent);
+}
+
+export function watchVisible(el: Element, go: () => void): () => void {
+  if (!roomy()) return () => {};
+  if (visiblePath !== location.pathname) {
+    visiblePath = location.pathname;
+    visibleUsed = 0;
+  }
+  io ??= new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const p = pending.get(e.target);
+        if (!p) continue;
+        window.clearTimeout(p.t);
+        if (e.isIntersecting && visibleUsed < VISIBLE_MAX)
+          p.t = window.setTimeout(() => {
+            if (visibleUsed >= VISIBLE_MAX || !pending.has(e.target)) return;
+            visibleUsed++;
+            pending.delete(e.target);
+            io?.unobserve(e.target);
+            p.go();
+          }, 800);
+      }
+    },
+    { threshold: 0.6 },
+  );
+  pending.set(el, { go, t: 0 });
+  io.observe(el);
+  return () => {
+    const p = pending.get(el);
+    if (p) window.clearTimeout(p.t);
+    pending.delete(el);
+    io?.unobserve(el);
+  };
+}

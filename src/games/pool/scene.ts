@@ -15,7 +15,12 @@ import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLigh
 import ClipperLib from "clipper-lib";
 import { R, HALF_L, HALF_W, TABLE, FOOT_X, LONG_JAW, SHORT_JAW, SIDE_JAW, type Ball } from "./engine";
 
+import { texPath } from "../shared/phoneTex";
+import { PHONE_TEX } from "./phoneTex";
+
 const A = "/pool/";
+/** A texture's address: the half-size copy on phones (shared/phoneTex.ts). */
+const tx = (file: string) => texPath(A, file, PHONE_TEX);
 const RAIL_H = 0.044; // rail top above the cloth
 const NOSE_H = 0.036; // cushion nose height
 const CUSH_D = 0.05; // cushion depth from nose to rail
@@ -58,10 +63,10 @@ function tex(url: string, srgb: boolean, repeat = 1): THREE.Texture {
 
 function pbr(name: string, repeat: number, opts: Partial<THREE.MeshPhysicalMaterialParameters> = {}, base = true) {
   return new THREE.MeshPhysicalMaterial({
-    map: base ? tex(`${A}${name}_base.webp`, true, repeat) : null,
-    normalMap: tex(`${A}${name}_normal.webp`, false, repeat),
+    map: base ? tex(tx(`${name}_base.webp`), true, repeat) : null,
+    normalMap: tex(tx(`${name}_normal.webp`), false, repeat),
     // the cue's linen wrap has no roughness scan: its flat roughness is set by the caller
-    roughnessMap: name === "wrap" ? null : tex(`${A}${name}_rough.webp`, false, repeat),
+    roughnessMap: name === "wrap" ? null : tex(tx(`${name}_rough.webp`), false, repeat),
     ...opts,
   });
 }
@@ -309,7 +314,7 @@ export class PoolScene {
       extras = true;
       if (mgr.onLoad === loadExtras) mgr.onLoad = prev;
       this.room();
-      new RGBELoader().load(`${A}hall.hdr`, (t) => {
+      new RGBELoader().load(tx(`hall.hdr`), (t) => {
         if (this.disposed) return;
         t.mapping = THREE.EquirectangularReflectionMapping;
         const pm = new THREE.PMREMGenerator(r);
@@ -431,7 +436,7 @@ export class PoolScene {
         if (turned) x.rotation = Math.PI / 2;
         return x;
       };
-      v = { map: t(`${A}${name}_base.webp`, true), normalMap: t(`${A}${name}_normal.webp`, false), roughnessMap: t(`${A}${name}_rough.webp`, false) };
+      v = { map: t(tx(`${name}_base.webp`), true), normalMap: t(tx(`${name}_normal.webp`), false), roughnessMap: t(tx(`${name}_rough.webp`), false) };
       this.veneers.set(key, v);
     }
     return v;
@@ -446,7 +451,7 @@ export class PoolScene {
   private skinMap(k: TableSkin): THREE.Texture {
     let t = this.skinMaps.get(k);
     if (!t) {
-      t = new THREE.TextureLoader().load(`${A}table_${k}.webp`);
+      t = new THREE.TextureLoader().load(tx(`table_${k}.webp`));
       t.flipY = false;
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = 8;
@@ -473,9 +478,9 @@ export class PoolScene {
       map: clothMap,
       roughness: 1,
       // Poly Haven velour: a fine nap under the cloth's own colour (UVs are metres: one tile every 25 cm)
-      normalMap: tex(`${A}felt_normal.webp`, false, 4),
+      normalMap: tex(tx(`felt_normal.webp`), false, 4),
       normalScale: new THREE.Vector2(0.55, 0.55),
-      roughnessMap: tex(`${A}felt_rough.webp`, false, 4),
+      roughnessMap: tex(tx(`felt_rough.webp`), false, 4),
       sheen: 0.35,
       sheenRoughness: 0.8,
       sheenColor: new THREE.Color(CLOTH[cloth]).lerp(new THREE.Color(0xffffff), 0.15),
@@ -485,7 +490,7 @@ export class PoolScene {
       color: new THREE.Color(CLOTH[cloth]).multiplyScalar(0.85),
       roughness: 1,
       // the same velour as the bed: its nap as a light/dark pattern under the cloth colour
-      map: tex(`${A}felt_base.webp`, true, 4),
+      map: tex(tx(`felt_base.webp`), true, 4),
       normalMap: this.clothMat.normalMap,
       roughnessMap: this.clothMat.roughnessMap,
       normalScale: new THREE.Vector2(0.55, 0.55),
@@ -498,7 +503,7 @@ export class PoolScene {
     spot.position.set(FOOT_X, 0.0005, 0);
     s.add(spot);
     const flatTex = (name: string) => {
-      const t = new THREE.TextureLoader().load(`${A}${name}`);
+      const t = new THREE.TextureLoader().load(tx(name));
       t.flipY = false;
       t.anisotropy = 8;
       return t;
@@ -766,7 +771,7 @@ export class PoolScene {
     const clothMat = new THREE.MeshPhysicalMaterial({
       map: clothMap,
       roughness: 1,
-      normalMap: tex(`${A}cloth_normal.webp`, false, 22),
+      normalMap: tex(tx(`cloth_normal.webp`), false, 22),
       normalScale: new THREE.Vector2(0.3, 0.3),
       sheen: 0.35,
       sheenRoughness: 0.8,

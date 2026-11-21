@@ -29,7 +29,7 @@ import { REWARDS_EVENT, achCtx, equippedOf, loadProfile, type Profile } from "@/
 import { flairCode, parseFlair } from "@/lib/rewards";
 import { titleName } from "@/lib/rewardsStrings";
 import { FramedAvatar, frameOf, nameClass, nameColour, titleClass } from "./Flair";
-import { gameHref } from "./GameCard";
+import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
 import { Leaderboard } from "./Leaderboard";
 import { AchievementsGrid } from "./AchievementsGrid";

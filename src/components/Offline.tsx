@@ -2,11 +2,9 @@
 
 import { useSwipeDown } from "@/lib/useSwipeDown";
 import { IntentLink as Link } from "@/components/IntentLink";
-import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { coverUrl, games, type Game } from "@/lib/games";
 import { localePath, locales, type Locale } from "@/lib/i18n";
-import { variantHref, variants } from "@/lib/variants";
 import { Mascot } from "@/games/shared/Mascot";
 import {
   downloadAll,
@@ -16,14 +14,12 @@ import {
   offlineSupported,
   removeGame,
   savedBytes,
-  useOfflineRefresh,
   useOfflineState,
-  useOnline,
   useRecent,
   type OfflineState,
 } from "@/lib/offline";
 import { offlineStrings } from "@/lib/offlineStrings";
-import { gameHref } from "./GameCard";
+import { gameHref } from "@/lib/gameRoute";
 import o from "./offline.module.css";
 
 const DownloadIcon = ({ size = 18 }: { size?: number }) => (
@@ -315,55 +311,6 @@ export function OfflineDownloads({ locale }: { locale: Locale }) {
         </ul>
       )}
     </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Every page: no-internet banner, dim games that aren't saved          */
-/* ------------------------------------------------------------------ */
-
-/** Every game page path (variations too), in every language. */
-function allGamePaths(): Set<string> {
-  const set = new Set<string>();
-  for (const l of locales) {
-    for (const g of games) set.add(gameHref(l, g));
-    for (const v of variants) set.add(variantHref(l, v));
-  }
-  return set;
-}
-
-export function OfflineWatcher({ locale }: { locale: Locale }) {
-  const t = offlineStrings[locale];
-  const online = useOnline();
-  const state = useOfflineState();
-  const pathname = usePathname();
-  const gamePaths = useMemo(allGamePaths, []);
-  useOfflineRefresh();
-
-  useEffect(() => {
-    const savedPages = new Set(Object.values(state.games).flatMap((g) => g.pages));
-    const links = document.querySelectorAll<HTMLAnchorElement>("a[href]");
-    for (const a of links) {
-      const path = new URL(a.href, location.href).pathname;
-      const off = !online && gamePaths.has(path) && !savedPages.has(path);
-      if (off) {
-        a.dataset.needsNet = "1";
-        a.style.opacity = "0.4";
-        a.title = t.needsNet;
-      } else if (a.dataset.needsNet) {
-        delete a.dataset.needsNet;
-        a.style.opacity = "";
-        a.removeAttribute("title");
-      }
-    }
-  }, [online, state, pathname, gamePaths, t.needsNet]);
-
-  if (online) return null;
-  return (
-    <div className={o.banner} role="status">
-      <NoWifiIcon />
-      {t.banner}
-    </div>
   );
 }
 

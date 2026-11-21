@@ -1,6 +1,6 @@
 "use client";
 
-import { coverAlt } from "@/lib/games";
+import { coverAlt } from "@/lib/gameCovers";
 import { IntentLink as Link } from "@/components/IntentLink";
 import { useEffect, useState } from "react";
 import { localePath, type Locale } from "@/lib/i18n";

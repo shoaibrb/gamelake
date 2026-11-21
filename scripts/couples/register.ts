@@ -1,7 +1,7 @@
 /**
  * Registers every deck found in src/games/couples/decks (a <id>.meta.ts, <id>.items.ts and <id>.guide.ts):
  *   npx tsx scripts/couples/register.ts
- * Writes src/games/couples/decks.ts (the light metas), serverDecks.ts (metas + cards for the table Worker) and
+ * Writes src/games/couples/ids.ts, decks.ts (the light metas), tableIds.ts (packs for the online tables), serverDecks.ts (metas + cards for the table Worker) and
  * guides.ts (page guides). Run it after adding a deck; the order follows ORDER below, then the rest.
  */
 import fs from "node:fs";
@@ -19,13 +19,20 @@ const ids = [...ORDER.filter((i) => found.includes(i)), ...found.filter((i) => !
 const all = JSON.stringify(ids.length ? ORDER.concat(found.filter((i) => !ORDER.includes(i))) : ORDER);
 
 fs.writeFileSync(
+  path.join(root, "ids.ts"),
+  `/** The couples games, planned and live (decks.ts keeps the live ones' metas). Its own file so code that only needs the
+ * ids (covers, the online tables' list) doesn't load every deck's names and steps in twelve languages. */
+export const COUPLE_IDS = ${all.replace(/","/g, '", "').replace("[", "[").replace(/\]$/, "]")} as const;
+export type CoupleId = (typeof COUPLE_IDS)[number];
+`,
+);
+fs.writeFileSync(
   path.join(root, "decks.ts"),
   `import type { DeckMeta } from "./types";
 ${ids.map((i) => `import { ${i} } from "./decks/${i}.meta";`).join("\n")}
 
-/** The couples games, planned and live. A game is live once its meta is in DECKS below (scripts/couples/register.ts writes this file). */
-export const COUPLE_IDS = ${all.replace(/","/g, '", "').replace("[", "[").replace(/\]$/, "]")} as const;
-export type CoupleId = (typeof COUPLE_IDS)[number];
+/** The couples games, planned and live (ids.ts). A game is live once its meta is in DECKS below (scripts/couples/register.ts writes this file). */
+export { COUPLE_IDS, type CoupleId } from "./ids";
 
 /** Every couples question game (light: names, packs, scene). The cards load separately (registry.ts). */
 export const DECKS: DeckMeta[] = [${ids.join(", ")}];
@@ -58,4 +65,24 @@ ${ids.map((i) => `  ${i}: ${i}Guide,`).join("\n")}
 };
 `,
 );
+// the online tables' copy of each deck's packs and card counts (tableIds.ts; scripts/couples/check-table.ts checks it)
+void (async () => {
+const table: Record<string, { packs: string[]; rounds: number[] }> = {};
+for (const i of ids) {
+  const meta = (await import(path.join(dir, `${i}.meta.ts`)))[i] as { packs: { id: string }[]; rounds: number[] };
+  table[i] = { packs: meta.packs.map((p) => p.id), rounds: meta.rounds };
+}
+fs.writeFileSync(
+  path.join(root, "tableIds.ts"),
+  `import type { CoupleId } from "./ids";
+
+/**
+ * Each couples game's pack ids and card counts, for the online tables (tableMeta.ts). Written by scripts/couples/register.ts;
+ * the release check (scripts/couples/check-table.ts) fails if it no longer matches the decks' metas. Kept apart from the metas
+ * so the list of online games (loaded on every page) doesn't carry every deck's text in twelve languages.
+ */
+export const COUPLE_TABLE: Record<CoupleId, { packs: readonly string[]; rounds: readonly number[] }> = ${JSON.stringify(table)};
+`,
+);
 console.log(`registered ${ids.length}: ${ids.join(", ")}`);
+})();

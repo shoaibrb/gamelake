@@ -1,4 +1,4 @@
-import { coverUrl, type GameArt as Art } from "@/lib/games";
+import { coverUrl, type GameArt as Art } from "@/lib/gameCovers";
 
 /**
  * Cover art for every game. Games with a drawn cover in

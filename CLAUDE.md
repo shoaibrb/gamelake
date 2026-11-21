@@ -1547,6 +1547,22 @@ weighted by the sizes in nav-warm.json; `.gl-fill` + `--p` in globals.css, `Load
 pressing it early breaks as soon as the code is in), Rooftop's code ring (Playtest) and menu ring + Play, Drift's Race (early press
 starts the countdown when the scene is in). The art is already compressed (webp, meshopt, RLE HDR): smaller files would mean lower
 resolution, which needs Shoaib's eye first.
+Every page's own weight (21 Nov 2026, home 415 → 215 KB gz of scripts, its longest task 481 → 243 ms on a slow phone): client code
+must not import `games.ts`, `variants.ts` or the couples deck metas (every game's names, slugs and blurbs in 12 languages) for a
+small piece. Covers and alt text come from `src/lib/gameCovers.ts`, game links from `src/lib/gameRoute.ts` (`gameHref`,
+`gamesSegment`), couples ids from `src/games/couples/ids.ts`, the online tables' couples packs from `couples/tableIds.ts`
+(written by scripts/couples/register.ts; the release check runs scripts/couples/check-table.ts). games.ts re-exports the
+first two. `OfflineWatcher` (every page) is its own file and fetches the list of game pages only once offline. Game pages still
+load games.ts through the games themselves (~70 KB gz): next to trim.
+Caching: `/_next/static/*` is `immutable` for a year (public/_headers; Cloudflare's default 4 h made every later visit re-ask for
+each file), and the service worker shows saved pictures, fonts and 3D files at once and refreshes them in the background (it
+used to ask the network first for every picture; Escape Room's rooms still go network first, their layers must match).
+Links that stay on screen 800 ms are fetched ahead on a fast connection in a real browser (`watchVisible` in navWarm.ts, 8 a
+page; never on data saver, slow networks or in Instagram/Facebook/TikTok/Pinterest browsers).
+Phones get half-size copies of Pool's and Rooftop Scramble's big textures (Shoaib approved the before/after, 21 Nov 2026):
+`public/pool/m/`, `public/rooftop/m/` and the lists `src/games/<game>/phoneTex.ts` from `python3 -I scripts/textures/phone.py`
+(run it after changing a texture); `texPath` in `src/games/shared/phoneTex.ts` picks them (touch screen, short side < 600 px).
+Drift Racing will follow after its rebuild.
 three.js and clipper-lib (21 Nov 2026): their own chunks, `game-drift_escaperoom_minigolf_pool_rooftoprush__three` and
 `game-minigolf_pool__clipper` (next.config.ts `groups.three` / `groups.clipper`): every 3D game used to download all of Mini Golf
 (1.3 MB) because three sat in its chunk. A new three.js game adds its folder to that chunk name. offline-manifest puts a lazy file

@@ -9,7 +9,7 @@ import { parseFlair } from "@/lib/rewards";
 import { isTableGame, metaOf, TABLE_GAMES } from "@/games/shared/tableProtocol";
 import { askRematch, recentTables, type RecentTable } from "@/games/shared/recentTables";
 import { FramedAvatar, nameClass } from "./Flair";
-import { gameHref } from "./GameCard";
+import { gameHref } from "@/lib/gameRoute";
 import { GameArt } from "./GameArt";
 import { JoinWithCode } from "./JoinWithCode";
 import { PageTracker } from "./PageTracker";

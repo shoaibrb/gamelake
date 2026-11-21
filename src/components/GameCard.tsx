@@ -1,13 +1,12 @@
-import { categoryNames, gamesSegment, type Game, coverAlt, playtestLabel } from "@/lib/games";
+import { categoryNames, type Game, coverAlt, playtestLabel } from "@/lib/games";
 import { localePath, type Locale } from "@/lib/i18n";
 import { variantCoverUrl, variantHref, type Variant } from "@/lib/variants";
 import { GameArt } from "./GameArt";
 import { IntentLink } from "./IntentLink";
 import s from "./site.module.css";
 
-export function gameHref(locale: Locale, game: Game) {
-  return localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`);
-}
+export { gameHref } from "@/lib/gameRoute";
+import { gameHref } from "@/lib/gameRoute";
 
 export function GameCard({
   game,

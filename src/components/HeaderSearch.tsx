@@ -1,7 +1,7 @@
 "use client";
 
 import type { Locale } from "@/lib/i18n";
-import { coverAlt } from "@/lib/games";
+import { coverAlt } from "@/lib/gameCovers";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { searchGames, searchGuides, type SearchIndex } from "@/lib/search";

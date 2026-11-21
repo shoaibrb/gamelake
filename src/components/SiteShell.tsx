@@ -17,7 +17,7 @@ import { RematchInbox } from "./RematchInbox";
 import { TableNotices } from "./TableNotices";
 import { ErrorLogger } from "./ErrorLogger";
 import { NavProgress } from "./NavProgress";
-import { OfflineWatcher } from "./Offline";
+import { OfflineWatcher } from "./OfflineWatcher";
 import { AppLinks } from "./AppMode";
 import { HeaderSearch } from "./HeaderSearch";
 import { AchievementToast } from "./AchievementToast";
