@@ -47,8 +47,6 @@ export type DashStrings = {
   trip: string;
   oops: string;
   go: string;
-  turn: string;
-  turnSub: string;
   help: string;
   hints: string[];
   hopsStart: string;
@@ -108,8 +106,6 @@ const en: DashStrings = {
   trip: "Trip!",
   oops: "Oops!",
   go: "GO!",
-  turn: "Turn your phone on its side",
-  turnSub: "Three-Legged Dash is played sideways. The race waits for you.",
   help: "Both partners tap Step on every beat: TIE beats move your tied legs, OUT beats your outer legs. On the beat and together = a full stride; off the beat = a wobble; a missed beat = a trip, and two trips in a row knock you over. Press Jump together just before a hurdle. Three races make a cup: 4, 3, 2 and 1 points per place.",
   hints: [
     "Tap on the beat, not as fast as you can: an extra tap counts as a stumble.",
@@ -176,8 +172,6 @@ const es: DashStrings = {
   trip: "¡Tropiezo!",
   oops: "¡Uy!",
   go: "¡YA!",
-  turn: "Gira el móvil en horizontal",
-  turnSub: "La carrera a tres piernas se juega en horizontal. La carrera te espera.",
   help: "Los dos pulsáis Paso en cada golpe: en ATA se mueven las piernas atadas, en FUERA las de fuera. A tiempo y juntos = una zancada completa; fuera de tiempo = un tambaleo; un golpe sin pulsar = un tropiezo, y dos seguidos os tiran al suelo. Pulsad Saltar a la vez justo antes de cada valla. Tres carreras forman una copa: 4, 3, 2 y 1 puntos por puesto.",
   hints: [
     "Pulsa al ritmo, no lo más rápido que puedas: un toque de más cuenta como tropiezo.",
@@ -244,8 +238,6 @@ const pt: DashStrings = {
   trip: "Tropeçou!",
   oops: "Opa!",
   go: "JÁ!",
-  turn: "Vire o celular de lado",
-  turnSub: "A corrida de três pernas é jogada na horizontal. A corrida espera você.",
   help: "Os dois tocam Passo em cada batida: na JUNTA mexem as pernas amarradas, no FORA as de fora. No ritmo e juntos = uma passada inteira; fora do ritmo = um balanço; uma batida perdida = um tropeço, e dois seguidos derrubam vocês. Toquem Pular juntos logo antes de cada barreira. Três corridas formam uma copa: 4, 3, 2 e 1 ponto por posição.",
   hints: [
     "Toque no ritmo, não o mais rápido possível: um toque a mais conta como tropeço.",
@@ -312,8 +304,6 @@ const tr: DashStrings = {
   trip: "Tökezleme!",
   oops: "Hop!",
   go: "BAŞLA!",
-  turn: "Telefonunu yan çevir",
-  turnSub: "Üç Ayaklı Koşu yan tutularak oynanır. Yarış seni bekliyor.",
   help: "İkiniz de her vuruşta Adım'a basın: BAĞ vuruşunda bağlı bacaklar, DIŞ vuruşunda dış bacaklar adım atar. Tam vuruşta ve birlikte = tam bir adım; vuruştan sapınca = sendeleme; kaçan vuruş = tökezleme, art arda iki tökezleme sizi yere düşürür. Her engelden hemen önce birlikte Zıpla'ya basın. Üç yarış bir kupa eder: sıraya göre 4, 3, 2 ve 1 puan.",
   hints: [
     "Olabildiğince hızlı değil, vuruşta bas: fazladan bir dokunuş tökezleme sayılır.",
@@ -380,8 +370,6 @@ const fr: DashStrings = {
   trip: "Trébuche !",
   oops: "Oups !",
   go: "PARTEZ !",
-  turn: "Tourne ton téléphone sur le côté",
-  turnSub: "La course à trois jambes se joue à l'horizontale. La course t'attend.",
   help: "Tapez Pas tous les deux à chaque temps : sur LIÉ, les jambes attachées avancent, sur DEHORS, les jambes extérieures. Pile dans le temps et ensemble = une grande foulée ; à côté du temps = ça vacille ; un temps raté = une trébuche, et deux de suite vous font tomber. Sautez ensemble juste avant chaque haie. Trois courses font une coupe : 4, 3, 2 et 1 points selon la place.",
   hints: [
     "Tape dans le temps, pas le plus vite possible : une tape en trop compte comme une trébuche.",
@@ -448,8 +436,6 @@ const de: DashStrings = {
   trip: "Stolpern!",
   oops: "Hoppla!",
   go: "LOS!",
-  turn: "Dreh dein Handy quer",
-  turnSub: "Der Dreibeinlauf wird quer gespielt. Der Lauf wartet auf dich.",
   help: "Ihr tippt beide auf jeden Schlag Schritt: bei BAND bewegen sich die zusammengebundenen Beine, bei AUSSEN die äußeren. Genau im Takt und zusammen = ein ganzer Schritt; daneben = ein Wackler; ein verpasster Schlag = ein Stolperer, und zwei hintereinander werfen euch um. Drückt kurz vor jeder Hürde zusammen Sprung. Drei Läufe ergeben einen Pokal: 4, 3, 2 und 1 Punkt je nach Platz.",
   hints: [
     "Tippe im Takt, nicht so schnell du kannst: ein Tipp zu viel zählt als Stolpern.",
@@ -516,8 +502,6 @@ const pl: DashStrings = {
   trip: "Potknięcie!",
   oops: "Ups!",
   go: "START!",
-  turn: "Obróć telefon poziomo",
-  turnSub: "W bieg na trzech nogach gra się poziomo. Bieg na ciebie czeka.",
   help: "Oboje stukacie Krok na każde uderzenie: przy WIĄŻ ruszają się związane nogi, przy ZEWN zewnętrzne. W rytm i razem = pełny krok; obok rytmu = chwianie; pominięte uderzenie = potknięcie, a dwa z rzędu was przewracają. Wciśnijcie razem Skok tuż przed każdym płotkiem. Trzy biegi to puchar: 4, 3, 2 i 1 punkt za miejsce.",
   hints: [
     "Stukaj w rytm, nie jak najszybciej: dodatkowe stuknięcie liczy się jak potknięcie.",
@@ -584,8 +568,6 @@ const it: DashStrings = {
   trip: "Inciampo!",
   oops: "Ops!",
   go: "VIA!",
-  turn: "Gira il telefono in orizzontale",
-  turnSub: "La corsa a tre gambe si gioca in orizzontale. La corsa ti aspetta.",
   help: "Toccate Passo tutti e due a ogni battito: con LEGA si muovono le gambe legate, con FUORI quelle esterne. A tempo e insieme = un passo pieno; fuori tempo = si barcolla; un battito saltato = un inciampo, e due di fila vi fanno cadere. Toccate Salta insieme subito prima di ogni ostacolo. Tre corse fanno una coppa: 4, 3, 2 e 1 punti per posto.",
   hints: [
     "Tocca a tempo, non il più veloce possibile: un tocco in più conta come inciampo.",
@@ -652,8 +634,6 @@ const nl: DashStrings = {
   trip: "Struikel!",
   oops: "Oeps!",
   go: "GA!",
-  turn: "Draai je telefoon op z’n kant",
-  turnSub: "De driebeenrace speel je liggend. De race wacht op je.",
   help: "Jullie tikken allebei op elke tel op Stap: bij VAST bewegen de vastgebonden benen, bij BUITEN de buitenste. Precies op de tel en samen = een hele pas; ernaast = een wiebel; een gemiste tel = een struikeling, en twee achter elkaar en je ligt. Druk vlak voor elke horde samen op Spring. Drie races maken een beker: 4, 3, 2 en 1 punt per plek.",
   hints: [
     "Tik op de tel, niet zo snel als je kunt: een tik te veel telt als struikelen.",
@@ -720,8 +700,6 @@ const sv: DashStrings = {
   trip: "Snubbel!",
   oops: "Hoppsan!",
   go: "KÖR!",
-  turn: "Vänd telefonen på sidan",
-  turnSub: "Trebensracet spelas med telefonen på sidan. Loppet väntar på dig.",
   help: "Ni trycker båda på Steg på varje slag: på BAND rör sig de ihopbundna benen, på UT de yttre. Exakt i takt och samtidigt = ett helt steg; vid sidan av takten = en vingel; ett missat slag = ett snubbel, och två i rad får er att ramla. Tryck på Hopp samtidigt precis före varje häck. Tre lopp blir en pokal: 4, 3, 2 och 1 poäng per plats.",
   hints: [
     "Tryck i takt, inte så snabbt du kan: ett extra tryck räknas som ett snubbel.",
@@ -788,8 +766,6 @@ const ja: DashStrings = {
   trip: "つまずき！",
   oops: "おっと！",
   go: "スタート！",
-  turn: "スマホを横向きにしてください",
-  turnSub: "二人三脚ダッシュは横向きで遊びます。レースはそれまで待っています。",
   help: "二人とも毎拍「ステップ」を押します。「結ぶ」の拍で結んだ足が、「外」の拍で外側の足が前に出ます。拍ぴったりで二人そろうと大きな一歩、ずれるとふらふら、押し忘れるとつまずき、2回続けてつまずくと転びます。ハードルの直前に二人で「ジャンプ」を押しましょう。3レースで1カップ、順位ごとに4・3・2・1ポイントです。",
   hints: [
     "速く押すのではなく、拍に合わせて押しましょう。押しすぎるとつまずきになります。",
@@ -856,8 +832,6 @@ const ko: DashStrings = {
   trip: "삐끗!",
   oops: "앗!",
   go: "출발!",
-  turn: "휴대폰을 가로로 돌려 주세요",
-  turnSub: "2인3각 달리기는 가로로 즐겨요. 경기는 기다리고 있어요.",
   help: "둘 다 박자마다 스텝을 눌러요. 묶음 박자에는 묶인 다리가, 바깥 박자에는 바깥 다리가 나가요. 박자에 맞춰 함께 누르면 큰 걸음, 박자에서 벗어나면 휘청, 놓치면 삐끗하고 두 번 연속 삐끗하면 넘어져요. 허들 바로 앞에서 함께 점프를 눌러요. 세 경기가 한 컵이고 순위마다 4, 3, 2, 1점이에요.",
   hints: [
     "빨리 누르지 말고 박자에 맞춰 눌러요. 더 누르면 삐끗한 걸로 쳐요.",

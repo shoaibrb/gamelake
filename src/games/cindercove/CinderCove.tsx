@@ -12,6 +12,7 @@ import { ccSfx } from "./audio";
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
+import { lockLandscape, TurnSideways } from "../shared/TurnSideways";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -139,6 +140,7 @@ export function CinderCove({ locale }: { locale: Locale }) {
   const keys = useRef(new Set<string>());
   const pads = useRef<[Input, Input]>([{ ...NO_INPUT }, { ...NO_INPUT }]);
   const modeRef = useRef<Mode>("duo");
+  const uprightRef = useRef(false);
   const view = useRef<View | null>(null);
   const skyCache = useRef<{ c: HTMLCanvasElement; w: number; h: number } | null>(null);
   const staticCache = useRef<{ c: HTMLCanvasElement; id: string; t: number } | null>(null);
@@ -175,6 +177,7 @@ export function CinderCove({ locale }: { locale: Locale }) {
   const totalStars = useMemo(() => Object.values(best).reduce((a, b) => a + b, 0), [best]);
   const unlocked = (i: number) => i === 0 || best[LEVELS[i - 1].id] !== undefined;
   const online = mode === "online";
+  uprightRef.current = coarse && !land;
 
   const start = useCallback(
     (i: number, onlineSeat?: number) => {
@@ -323,7 +326,9 @@ export function CinderCove({ locale }: { locale: Locale }) {
 
   /** Phones play in full screen (asked from the tap itself), so both pads and the whole level fit. */
   const wantFull = () => {
-    if (coarse && !ctl.full) ctl.toggleFull();
+    if (!coarse) return;
+    if (!ctl.full) ctl.toggleFull();
+    lockLandscape();
   };
   const playLevel = (i: number) => {
     wantFull();
@@ -421,6 +426,8 @@ export function CinderCove({ locale }: { locale: Locale }) {
       if (!g) return;
       acc = Math.min(0.25, acc + (now - last) / 1000);
       last = now;
+      // a phone held upright: two players on this phone wait behind the turn card
+      if (uprightRef.current && modeRef.current !== "online") acc = 0;
       if (!g.done) {
         while (acc >= STEP) {
           acc -= STEP;
@@ -637,13 +644,9 @@ export function CinderCove({ locale }: { locale: Locale }) {
               {!online && padSet(DRIP, x.drip, DRIP_COL, "r")}
             </>
           )}
-          {showGame && coarse && !land && !online && <p className={s.turn}>{x.turn}</p>}
         </div>
         {showGame && coarse && !land && (
-          <div className={s.padsBelow}>
-            {padSet(online ? 0 : WICK, online ? (me === WICK ? x.wick : x.drip) : x.wick, online && me === DRIP ? DRIP_COL : WICK_COL, "l")}
-            {!online && padSet(DRIP, x.drip, DRIP_COL, "r")}
-          </div>
+          <TurnSideways locale={locale} name={x.title} waits={!online} look={{ bg: "linear-gradient(180deg, #111632, #28315e 60%, #3b3566)", ink: "#f4efe6", card: "#1c1a2a", line: "#ff9a4a", font: '"Lilita One", system-ui, sans-serif' }} />
         )}
       </div>
       {online && (

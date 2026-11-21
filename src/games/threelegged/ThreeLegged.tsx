@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
@@ -13,6 +12,7 @@ import { finishVs } from "../shared/vs";
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
+import { lockLandscape, TurnSideways } from "../shared/TurnSideways";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -333,8 +333,7 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
   const wantFull = () => {
     if (!coarse) return;
     if (!ctl.full) ctl.toggleFull();
-    const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
-    void o?.lock?.("landscape").catch(() => {});
+    lockLandscape();
   };
   const toMenu = () => {
     if (online) {
@@ -828,21 +827,9 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
           {showGame && coarse && land && pads2}
           {showGame && breakCard}
         </div>
-        {showGame &&
-          coarse &&
-          !land &&
-          typeof document !== "undefined" &&
-          createPortal(
-            <div className={s.turnCard} role="alertdialog" aria-live="polite">
-              <svg className={s.turnIcon} viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="7" y="2" width="10" height="20" rx="2.5" />
-                <path d="M11 18.5h2" />
-              </svg>
-              <b>{x.turn}</b>
-              {!online && <span>{x.turnSub}</span>}
-            </div>,
-            document.body,
-          )}
+        {showGame && coarse && !land && (
+          <TurnSideways locale={locale} name={x.title} waits={!online} look={{ bg: "linear-gradient(180deg, #8fd0f5, #aee0f8 55%, #62bb52 55.2%, #4aa64a)", ink: "#1f2a44", card: "#fff", line: "#1f2a44", font: '"Baloo 2", system-ui, sans-serif' }} />
+        )}
       </div>
       {online && (
         <div className={cz.dock}>

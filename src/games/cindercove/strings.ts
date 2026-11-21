@@ -42,7 +42,6 @@ export type CcStrings = {
   locked: string;
   youAre: (name: string) => string;
   onlineIntro: string;
-  turn: string;
 };
 
 const en: CcStrings = {
@@ -97,7 +96,6 @@ const en: CcStrings = {
   locked: "Finish the level before to open this one",
   youAre: (n) => `You're ${n}`,
   onlineIntro: "Each of you plays one friend on your own device: whoever sits down first is Wick.",
-  turn: "Turn your phone on its side",
 };
 
 const es: CcStrings = {
@@ -152,7 +150,6 @@ const es: CcStrings = {
   locked: "Termina el nivel anterior para abrir este",
   youAre: (n) => `Eres ${n}`,
   onlineIntro: "Cada uno juega con un personaje en su dispositivo: quien se sienta primero es Wick.",
-  turn: "Pon el móvil en horizontal",
 };
 
 const pt: CcStrings = {
@@ -207,7 +204,6 @@ const pt: CcStrings = {
   locked: "Termine a fase anterior para abrir esta",
   youAre: (n) => `Você é ${n}`,
   onlineIntro: "Cada um joga com um personagem no seu aparelho: quem senta primeiro é o Wick.",
-  turn: "Vire o celular de lado",
 };
 
 const tr: CcStrings = {
@@ -262,7 +258,6 @@ const tr: CcStrings = {
   locked: "Bunu açmak için önceki bölümü bitir",
   youAre: (n) => `Sen ${n}'sin`,
   onlineIntro: "Herkes kendi cihazında bir karakteri oynar: ilk oturan Wick olur.",
-  turn: "Telefonunu yan çevir",
 };
 
 const fr: CcStrings = {
@@ -317,7 +312,6 @@ const fr: CcStrings = {
   locked: "Finis le niveau d'avant pour ouvrir celui-ci",
   youAre: (n) => `Tu es ${n}`,
   onlineIntro: "Chacun joue un personnage sur son appareil : le premier assis est Wick.",
-  turn: "Tourne ton téléphone à l'horizontale",
 };
 
 const de: CcStrings = {
@@ -372,7 +366,6 @@ const de: CcStrings = {
   locked: "Schaff erst das Level davor",
   youAre: (n) => `Du bist ${n}`,
   onlineIntro: "Jeder spielt eine Figur auf seinem Gerät: Wer sich zuerst hinsetzt, ist Wick.",
-  turn: "Dreh dein Handy quer",
 };
 
 const it: CcStrings = {
@@ -427,7 +420,6 @@ const it: CcStrings = {
   locked: "Finisci il livello prima per aprire questo",
   youAre: (n) => `Sei ${n}`,
   onlineIntro: "Ognuno gioca un personaggio sul suo dispositivo: chi si siede per primo è Wick.",
-  turn: "Gira il telefono in orizzontale",
 };
 
 const pl: CcStrings = {
@@ -482,7 +474,6 @@ const pl: CcStrings = {
   locked: "Ukończ poprzedni poziom, żeby otworzyć ten",
   youAre: (n) => `Grasz jako ${n}`,
   onlineIntro: "Każde gra jedną postacią na swoim urządzeniu: kto pierwszy usiądzie, jest Wickiem.",
-  turn: "Obróć telefon poziomo",
 };
 
 const nl: CcStrings = {
@@ -537,7 +528,6 @@ const nl: CcStrings = {
   locked: "Speel eerst het level ervoor uit",
   youAre: (n) => `Jij bent ${n}`,
   onlineIntro: "Ieder speelt één figuur op het eigen apparaat: wie het eerst gaat zitten, is Wick.",
-  turn: "Draai je telefoon dwars",
 };
 
 const sv: CcStrings = {
@@ -592,7 +582,6 @@ const sv: CcStrings = {
   locked: "Klara banan innan för att öppna den här",
   youAre: (n) => `Du är ${n}`,
   onlineIntro: "Var och en spelar en figur på sin enhet: den som sätter sig först är Wick.",
-  turn: "Vänd mobilen på tvären",
 };
 
 const ja: CcStrings = {
@@ -647,7 +636,6 @@ const ja: CcStrings = {
   locked: "前のステージをクリアすると開きます",
   youAre: (n) => `あなたは${n}`,
   onlineIntro: "それぞれの端末でひとりずつ操作します。先に座った人がウィックです。",
-  turn: "スマホを横にしてください",
 };
 
 const ko: CcStrings = {
@@ -702,7 +690,6 @@ const ko: CcStrings = {
   locked: "앞 레벨을 깨면 열려요",
   youAre: (n) => `당신은 ${n}`,
   onlineIntro: "각자 자기 기기로 한 명씩 맡아요. 먼저 앉은 사람이 윅이에요.",
-  turn: "휴대폰을 가로로 돌려 주세요",
 };
 
 const ALL: Record<Locale, CcStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };

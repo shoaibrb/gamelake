@@ -788,6 +788,13 @@ start with both ON (Shoaib, 14 Nov); a stored choice wins either way. Storage ke
 Pool's own sound). Own-frame games use only `AudioMenu` (one speaker button, see "Every game in its own frame"). The How to play card (`Coach.tsx`) has two small switches under Play.
 Effects and music stay separate switches; music never goes through the effects gain.
 
+## Sideways-only games (Shoaib, 21 Nov 2026)
+Three-Legged Dash, Huddle Up and Cinder Cove play on a phone held sideways only. While a touch screen is upright during play, the shared
+`TurnSideways` card (`src/games/shared/TurnSideways.tsx`, 12 locales, portalled, in the game's colours via `look`) covers the screen;
+same-device play waits behind it (each game stops its own clock: `upright`/`uprightRef`), online can't wait so the card only asks to
+turn. The tap that starts play calls `lockLandscape()` (works where the browser allows it, not on iPhones). Start cards stay usable
+upright. A new landscape game uses the same pair; upright-only games use `Upright` / `UPRIGHT` instead.
+
 ## Upright-only games (Shoaib, 21 Nov 2026)
 Games that play better upright show "Turn your phone upright" over the page while a touch screen is on its side (max-height 540, like
 Pool): the shared `src/games/shared/Upright.tsx` (12 locales, generic line, optional `name`), mounted by `GameSwitch` for the ids in
@@ -1026,8 +1033,7 @@ boards DashFair/DashSports/DashToy): white sticker edges, navy ink, Baloo 2 (`/f
   miss or a double tap = trip, two trips in a row = tumble (`DOWN_MS`). Hurdles across every lane: both Jumps within `JUMP_SYNC` → `AIR_MS`
   in the air; no jump = crash (hurdle knocked, `CRASH_MS`). Hops pairs and Hops partners tap by `hash01` (order-free), `BOT` per difficulty.
 - `cup.ts`: three races (`COURSES`: Warm-up 40 m, Hurdles 60 m, The Final 80 m; bpm per difficulty), points 4/3/2/1, `BREAK_MS` standings.
-- Phones play sideways only (Shoaib, 21 Nov 2026): held upright, a race shows the turn card (`.turnCard`, portalled) and a race on this
-  device waits (the cup's clock stands still, `upright`); full screen asks for a landscape lock. Online can't wait, so the card says only "turn".
+- Phones play sideways only (see "Sideways-only games").
 - Same device: one pair on a phone (STEP + JUMP pads in each corner), one or two pairs on a keyboard (A/W, L/I; V/F, N/J; N not M for
   AZERTY). People's pairs are lanes 3 (and 2). Online 2–8 (`live.ts` + plugin `tables/src/plugins/threelegged.ts`): the TABLE runs the
   cup and judges every beat (`GRACE_MS` 320 for taps on their way); browsers send each tap/jump on the race clock (table time − `t0`,
