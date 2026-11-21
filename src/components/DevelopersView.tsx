@@ -1,5 +1,6 @@
 import { IntentLink as Link } from "@/components/IntentLink";
-import { embeddableGames, coverAlt } from "@/lib/games";
+import { embeddableGames } from "@/lib/games";
+import { coverAlt } from "@/lib/gameCovers";
 import { LISTED_CATEGORIES, genreOf, genresIn } from "@/lib/categories";
 import { ListFilter } from "./ListFilter";
 import { getDictionary, locales, type Locale } from "@/lib/i18n";

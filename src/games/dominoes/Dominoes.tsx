@@ -11,7 +11,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";

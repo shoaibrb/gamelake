@@ -10,7 +10,7 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { ROOM_STRINGS } from "../shared/cardroom/strings";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";

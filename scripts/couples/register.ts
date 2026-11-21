@@ -68,10 +68,21 @@ ${ids.map((i) => `  ${i}: ${i}Guide,`).join("\n")}
 // the online tables' copy of each deck's packs and card counts (tableIds.ts; scripts/couples/check-table.ts checks it)
 void (async () => {
 const table: Record<string, { packs: string[]; rounds: number[] }> = {};
+const scenes: Record<string, unknown> = {};
 for (const i of ids) {
-  const meta = (await import(path.join(dir, `${i}.meta.ts`)))[i] as { packs: { id: string }[]; rounds: number[] };
+  const meta = (await import(path.join(dir, `${i}.meta.ts`)))[i] as { packs: { id: string }[]; rounds: number[]; scene: unknown };
   table[i] = { packs: meta.packs.map((p) => p.id), rounds: meta.rounds };
+  scenes[i] = meta.scene;
 }
+// each deck's backdrop, for the shared scene list (games/shared/scenes.ts): every game page loads that list, and it used to
+// pull every deck's meta (names, steps, quick start in twelve languages) with it
+fs.writeFileSync(
+  path.join(root, "scenes.ts"),
+  `/** Each couples game's backdrop (its meta's \`scene\`), for games/shared/scenes.ts. Written by scripts/couples/register.ts;
+ * the release check (scripts/couples/check-table.ts) fails if it no longer matches the metas. */
+export const COUPLE_SCENES: Record<string, { c: readonly [string, string, string]; glow?: string; mark: string }> = ${JSON.stringify(scenes)};
+`,
+);
 fs.writeFileSync(
   path.join(root, "tableIds.ts"),
   `import type { CoupleId } from "./ids";

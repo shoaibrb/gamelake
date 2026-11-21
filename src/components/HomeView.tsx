@@ -1,4 +1,6 @@
-import { categoryNames, coverAlt, coverUrl, games, gamesSegment, type Category } from "@/lib/games";
+import { categoryNames, games } from "@/lib/games";
+import { coverAlt, coverUrl, type Category } from "@/lib/gameCovers";
+import { gamesSegment } from "@/lib/gameRoute";
 import { LOCAL_PLAY } from "@/lib/localPlay";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameCard } from "./GameCard";

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import type { Locale } from "@/lib/i18n";
-import { games } from "@/lib/games";
+import { categoryOf } from "@/lib/gameNames";
 import { useBundleSponsor, type BundleId } from "@/lib/siteConfig";
 import type { Brand } from "@/lib/sponsorTypes";
 import { visitSponsor } from "@/lib/visit";
@@ -60,7 +60,7 @@ function useEndBrand(mode?: string): { brand: Brand; where: string } | undefined
   const game = useGameId();
   const deal = useGameDeal();
   const embed = useEmbed();
-  const cat = game ? games.find((g) => g.id === game)?.category : undefined;
+  const cat = game ? categoryOf(game) : undefined;
   const daily = useBundleSponsor("daily", !embed && mode === "daily");
   const val = useBundleSponsor("valentine", !embed && cat === "couples");
   const xmas = useBundleSponsor("xmas", !embed && !!game?.startsWith("xmasquiz"));

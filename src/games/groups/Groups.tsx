@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { dailyNumber } from "../minesweeper/engine";
 import { ClockIcon, GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";

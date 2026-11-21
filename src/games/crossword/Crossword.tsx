@@ -1,7 +1,7 @@
 "use client";
 
 import { a11yStrings } from "@/games/shared/a11yStrings";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { HintIcon } from "../shared/HintIcon";
 import {
   useCallback,

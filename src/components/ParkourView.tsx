@@ -1,7 +1,7 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { countLine } from "@/lib/countLine";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
-import { coverAlt, coverUrl } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { parkourAlternates, parkourEntries, parkourMore, parkourPath, parkourWords, pkHref } from "@/lib/parkour";
 import { pageMetadata, siteUrl } from "@/lib/seo";

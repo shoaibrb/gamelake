@@ -1,5 +1,6 @@
 import type { Locale } from "./i18n";
-import { games, gamesSegment, type Game } from "./games";
+import { games, type Game } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
 import { locales, localePath } from "./i18n";
 
 /**

@@ -1,6 +1,7 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import type { Game } from "@/lib/games";
-import { coverAlt, coverUrl, games } from "@/lib/games";
+import { games } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hasPopular } from "@/lib/popular";
 import type { Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";

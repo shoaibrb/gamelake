@@ -7,9 +7,8 @@ export { gamesSegment } from "./gameRoute";
 import { gamesSegment } from "./gameRoute";
 
 /** A game's name in the page's language (screen-reader labels on game boards). */
-export function gameName(id: string, locale: Locale): string {
-  return games.find((g) => g.id === id)?.name[locale] ?? id;
-}
+/** gameName lives in gameNames.ts (read from gameIndex.ts, written from this file by scripts/games/index.ts). */
+export { gameName, categoryOf } from "./gameNames";
 
 /** The cover as page metadata (og:image and twitter card), or nothing for a game without one. */
 export function coverImage(game: Game, locale: Locale) {

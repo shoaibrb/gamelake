@@ -1568,6 +1568,19 @@ each file), and the service worker shows saved pictures, fonts and 3D files at o
 used to ask the network first for every picture; Escape Room's rooms still go network first, their layers must match).
 Links that stay on screen 800 ms are fetched ahead on a fast connection in a real browser (`watchVisible` in navWarm.ts, 8 a
 page; never on data saver, slow networks or in Instagram/Facebook/TikTok/Pinterest browsers).
+Game pages (22 Nov 2026, median 812 → 458 KB gzip of scripts): browser code never imports games.ts for a name: `gameName`
+and `categoryOf` come from `src/lib/gameNames.ts`, which reads `src/lib/gameIndex.ts` (names + category only, ~11 KB,
+WRITTEN by `npx tsx scripts/games/index.ts` from games.ts: run it after changing a game's name or category; the release
+check fails while it's stale). Covers from gameCovers.ts, links from gameRoute.ts. Only lists that really need every game's
+slug go to games.ts (Me › Downloads and /offline/ live in `OfflineLists.tsx` for that). The online tables' option names
+(`src/lib/couplePackNames.ts`) are WRITTEN by `npx tsx scripts/couples/packnames.ts` from `scripts/couples/packNamesSource.ts`
+(it read seven games' whole strings, Escape Room's 77 KB, onto every online game's page); the couples backdrops
+(`src/games/couples/scenes.ts`) by register.ts. The leaderboard takes its words as a prop (`boardWords`, from the server
+page), the report sheet loads on first open (`ReportSheet.tsx`), the embed bar's words are `embedBarStrings.ts`. The shared
+three.js chunk holds only `three/build`: add-ons (loaders, Pool's area-light tables) stay with the games that import them.
+Find what makes a page heavy: `CHUNK_MAP=/tmp/chunkmap.json npx next build` writes every client file's modules with sizes.
+Still big on every game page, next to split per language: onlineStrings.ts (32 KB, 573 functions), minesweeper/strings.ts
+(shared shell words), retention/rewards strings (end card); Escape Room's strings (54 KB) on its own page.
 Phones get half-size copies of Pool's and Rooftop Scramble's big textures (Shoaib approved the before/after, 21 Nov 2026):
 `public/pool/m/`, `public/rooftop/m/` and the lists `src/games/<game>/phoneTex.ts` from `python3 -I scripts/textures/phone.py`
 (run it after changing a texture); `texPath` in `src/games/shared/phoneTex.ts` picks them (touch screen, short side < 600 px).

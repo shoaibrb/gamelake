@@ -13,7 +13,7 @@ import {
   type PointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import {

@@ -1,7 +1,9 @@
 import { GameIdProvider } from "@/games/shared/SponsorContext";
 import { CoachProvider } from "@/games/shared/Coach";
 import type { Game } from "@/lib/games";
-import { coverAlt, coverUrl, games, gamesSegment } from "@/lib/games";
+import { games } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
+import { gamesSegment } from "@/lib/gameRoute";
 import { byPopularity } from "@/lib/popular";
 import { GameOff, type OffPick } from "./GameOff";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";

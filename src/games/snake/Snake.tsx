@@ -1,7 +1,7 @@
 "use client";
 
 import { a11yStrings } from "@/games/shared/a11yStrings";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";

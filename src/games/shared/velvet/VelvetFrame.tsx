@@ -8,7 +8,7 @@
  */
 import { useEffect, useRef, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { AudioMenu } from "../AudioMenu";
 import { HopChip } from "../HopChip";
 import { peekPlayLink } from "../playLink";

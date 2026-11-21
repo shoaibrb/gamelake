@@ -1,4 +1,5 @@
-import { games, gamesSegment, type Game } from "./games";
+import { games, type Game } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
 import { localePath, locales, type Locale } from "./i18n";
 import { isTableGame, metaOf } from "../games/shared/tableProtocol";
 

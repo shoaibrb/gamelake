@@ -10,7 +10,7 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink, todayKey } from "../shared/dailies";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { dailyNumber } from "../minesweeper/engine";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";

@@ -4,7 +4,7 @@
  */
 import { noteRecent } from "@/lib/recent";
 import { afterGame, pushProfileSoon } from "@/lib/account";
-import { games } from "@/lib/games";
+import { categoryOf as catOf, gameIds } from "@/lib/gameNames";
 import { ACH_EVENT, unlockAchievements, type AchCtx } from "./achievements";
 import { levelFromXp, xpForLevel } from "./level";
 import { mergeEventDays, type EventDays } from "@/lib/events";
@@ -89,13 +89,13 @@ const fresh = (): Profile => ({
   ach: {},
 });
 
-export const categoryOf = (id: string) => games.find((g) => g.id === id)?.category;
+export const categoryOf = catOf;
 
 export function achCtx(p: Profile): AchCtx {
   return {
     p,
     level: levelFromXp(p.xp).level,
-    allGames: games.map((g) => g.id),
+    allGames: gameIds(),
     dailyCategories: new Set(DAILY_IDS.map((id) => categoryOf(id))).size,
   };
 }

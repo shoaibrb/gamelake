@@ -3,7 +3,8 @@
  * the colour maths behind the accent option, and the HTML snippet the Embed dialog hands out.
  * Shared by the embed page, the dialog and the developers page so they can never disagree.
  */
-import { gamesSegment, type Game } from "./games";
+import type { Game } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
 import { isLocale, localePath, type Locale } from "./i18n";
 import { siteUrl } from "./seo";
 

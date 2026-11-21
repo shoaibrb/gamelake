@@ -1,4 +1,6 @@
-import { categoryNames, coverUrl, games, gamesSegment } from "./games";
+import { categoryNames, games } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
+import { gamesSegment } from "@/lib/gameRoute";
 import { localePath, type Locale } from "./i18n";
 import { DAILY_IDS } from "@/games/shared/dailies";
 

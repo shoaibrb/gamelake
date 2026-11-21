@@ -8,7 +8,8 @@
 import { locales } from "@/lib/i18n";
 import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api } from "@/lib/account";
-import { categoryNames, coverUrl, games } from "@/lib/games";
+import { categoryNames, games } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import { assess, type SiteError } from "./Health";
 import { useReport, type CsvRow } from "./Report";

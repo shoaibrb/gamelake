@@ -2,7 +2,7 @@ import { IntentLink as Link } from "@/components/IntentLink";
 import { countLine } from "@/lib/countLine";
 import { ORNAMENTS, christmasAlternates, christmasAll, christmasEntries, christmasGroups, christmasPath, christmasWords, entryHref, type XEntry } from "@/lib/christmas";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
-import { coverAlt, coverUrl } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { variantCoverUrl } from "@/lib/variants";

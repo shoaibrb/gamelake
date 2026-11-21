@@ -6,7 +6,8 @@
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/account";
-import { categoryNames, coverUrl, games, type Category } from "@/lib/games";
+import { categoryNames, games } from "@/lib/games";
+import { coverUrl, type Category } from "@/lib/gameCovers";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import { createPortal } from "react-dom";
 import { useReport, type CsvRow } from "./Report";

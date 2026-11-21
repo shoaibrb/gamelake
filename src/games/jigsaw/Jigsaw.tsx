@@ -8,7 +8,7 @@ import { GameShell, type EndCard } from "../shared/GameShell";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { addFontCss } from "../shared/fontLink";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";

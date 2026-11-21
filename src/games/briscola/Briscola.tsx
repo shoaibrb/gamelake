@@ -1,7 +1,7 @@
 "use client";
 
 import { ROOM_STRINGS } from "../shared/cardroom/strings";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import {
   useCallback,
   useEffect,

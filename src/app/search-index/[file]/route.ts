@@ -1,4 +1,5 @@
-import { categoryNames, coverUrl, games } from "@/lib/games";
+import { categoryNames, games } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
 import { localizedArticlePath, localizedArticles } from "@/lib/guides";
 import { isLocale, locales } from "@/lib/i18n";
 import { gameHref } from "@/components/GameCard";

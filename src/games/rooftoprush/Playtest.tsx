@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import p from "./playtest.module.css";
 import type { Locale } from "@/lib/i18n";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { useLoadProgress } from "../shared/loadProgress";
 import { LoadRing } from "../shared/LoadRing";
 

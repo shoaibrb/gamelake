@@ -1,4 +1,4 @@
-import { coverAlt } from "./games";
+import { coverAlt } from "@/lib/gameCovers";
 import type { Locale } from "./i18n";
 import { variantCoverUrl, type Variant } from "./variants";
 

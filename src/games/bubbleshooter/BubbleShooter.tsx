@@ -13,7 +13,7 @@ import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";

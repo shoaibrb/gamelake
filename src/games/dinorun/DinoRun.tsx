@@ -1,6 +1,6 @@
 "use client";
 
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import {
   useCallback,
   useEffect,

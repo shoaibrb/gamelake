@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SiteShell } from "@/components/SiteShell";
-import { OfflineView } from "@/components/Offline";
+import { OfflineView } from "@/components/OfflineLists";
 import { locales, type Locale } from "@/lib/i18n";
 import s from "@/components/site.module.css";
 

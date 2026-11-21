@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { categoryNames, type Category } from "@/lib/games";
+import { categoryNames } from "@/lib/games";
+import { type Category } from "@/lib/gameCovers";
 import { localeNames, locales, type Locale } from "@/lib/i18n";
 import { developersStrings } from "@/lib/developerStrings";
 import d from "./developers.module.css";

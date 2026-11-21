@@ -11,7 +11,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, hashSeed, mulberry32, todayKey } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";

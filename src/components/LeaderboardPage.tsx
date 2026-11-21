@@ -17,9 +17,11 @@ import {
   type Ranks,
 } from "@/lib/account";
 import { accountStrings } from "@/lib/accountStrings";
+import { boardWords } from "@/lib/boardWords";
 import { meStrings } from "@/lib/meStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
-import { coverAlt, games } from "@/lib/games";
+import { games } from "@/lib/games";
+import { coverAlt } from "@/lib/gameCovers";
 import { hreflang, type Locale } from "@/lib/i18n";
 import { useAccount, useSignupPrompt } from "@/lib/useAccount";
 import { useRecent } from "@/lib/recent";
@@ -53,6 +55,7 @@ function Flag({ cc, name }: { cc: string | null; name?: string }) {
 export function LeaderboardPage({ locale }: { locale: Locale }) {
   const t = meStrings[locale];
   const a = accountStrings[locale];
+  const words = boardWords(locale);
   const ach = retentionStrings[locale].ach;
   const fmt = (v: number) => v.toLocaleString(hreflang[locale]);
   const regions = useMemo(() => {
@@ -346,7 +349,7 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
               ))}
             </select>
           </label>
-          <Leaderboard key={shownGame} locale={locale} game={shownGame} bare />
+          <Leaderboard key={shownGame} locale={locale} game={shownGame} t={words} bare />
         </div>
       )}
 
@@ -359,7 +362,7 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
               </button>
             ))}
           </div>
-          <Leaderboard key={daily} locale={locale} game={daily} fixedMode="daily" bare />
+          <Leaderboard key={daily} locale={locale} game={daily} t={words} fixedMode="daily" bare />
         </div>
       )}
 

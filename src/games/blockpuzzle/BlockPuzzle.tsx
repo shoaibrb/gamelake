@@ -13,7 +13,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";

@@ -39,7 +39,7 @@ import { levelFromXp } from "../shared/level";
 import { useSponsorSpotImage } from "../shared/SponsorContext";
 import { SponsorEndBrand } from "../shared/SponsorMark";
 import type { Locale } from "@/lib/i18n";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 
 const COLORS = ["#c8f53b", "#ff6b2c", "#9b6dd6", "#1fd1c1", "#ff7aa8", "#ffd166", "#5b8def", "#ef476f"];
 const NAMES = ["You", "Maya", "Leo", "Ana", "Kai", "Zed", "Rio", "Ivy"];

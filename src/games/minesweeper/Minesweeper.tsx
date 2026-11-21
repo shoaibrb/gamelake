@@ -1,6 +1,6 @@
 "use client";
 
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { ClockIcon, GameShell, Stat } from "../shared/GameShell";
 import {
   useCallback,

@@ -1,6 +1,6 @@
 "use client";
 
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";

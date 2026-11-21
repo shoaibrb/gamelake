@@ -3,7 +3,7 @@ import { Fragment, type ReactNode } from "react";
 import { gameOf } from "@/content/articles";
 import { creditsFor, type Person } from "@/content/authors";
 import type { Block } from "@/content/articles/types";
-import { coverUrl, coverAlt } from "@/lib/games";
+import { coverUrl, coverAlt } from "@/lib/gameCovers";
 import { guideStrings } from "@/lib/guideStrings";
 import {
   articleSwitcher,

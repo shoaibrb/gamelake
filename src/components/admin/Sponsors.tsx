@@ -7,7 +7,8 @@
  */
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError, api } from "@/lib/account";
-import { categoryNames, coverUrl, games } from "@/lib/games";
+import { categoryNames, games } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
 import { byPopularity } from "@/lib/popular";
 import { AdvertiseBody, type AdvertiseData, type GameNames } from "../AdvertiseBody";
 import { Drop, Switch, SwitchRow } from "./Controls";

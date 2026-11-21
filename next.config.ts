@@ -85,7 +85,9 @@ const nextConfig: NextConfig = {
       // Scramble, Drift and Escape Room each downloaded all of Mini Golf (1.3 MB) to get it (21 Nov 2026). Keep the list in step
       // with the game folders that import "three".
       groups.three = {
-        test: /[\\/]node_modules[\\/]three[\\/]/,
+        // only the core (three/build): the add-ons in three/examples (Pool's area-light tables alone are ~40 KB gzip,
+        // the loaders, bloom) stay with the games that import them instead of riding along to every 3D game
+        test: /[\\/]node_modules[\\/]three[\\/]build[\\/]/,
         name: "game-drift_escaperoom_minigolf_pool_rooftoprush__three",
         chunks: "all",
         enforce: true,
@@ -130,6 +132,31 @@ const nextConfig: NextConfig = {
         enforce: true,
         priority: 45,
       };
+    }
+    if (!isServer && process.env.CHUNK_MAP) {
+      // CHUNK_MAP=<file> next build: writes which source files went into which client file, with sizes (for page weight work).
+      config.plugins.push({
+        apply(compiler: { hooks: { afterEmit: { tap(n: string, f: (c: unknown) => void): void } } }) {
+          compiler.hooks.afterEmit.tap("chunk-map", (comp) => {
+            const c = comp as {
+              chunks: Iterable<{ files: Set<string> }>;
+              chunkGraph: { getChunkModulesIterable(ch: unknown): Iterable<{ resource?: string; identifier(): string; size(): number; modules?: { resource?: string; size(): number }[] }> };
+            };
+            const out: Record<string, [string, number][]> = {};
+            for (const ch of c.chunks) {
+              const f = [...ch.files].find((x) => x.endsWith(".js"));
+              if (!f) continue;
+              const rows: [string, number][] = [];
+              for (const m of c.chunkGraph.getChunkModulesIterable(ch)) {
+                if (m.modules) for (const s of m.modules) rows.push([s.resource ?? "?", s.size()]);
+                else rows.push([m.resource ?? m.identifier().slice(0, 120), m.size()]);
+              }
+              out[f] = rows;
+            }
+            require("node:fs").writeFileSync(process.env.CHUNK_MAP as string, JSON.stringify(out));
+          });
+        },
+      });
     }
     return config;
   },

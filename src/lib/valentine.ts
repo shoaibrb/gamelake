@@ -1,4 +1,5 @@
-import { games, gamesSegment } from "./games";
+import { games } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
 import { localePath, locales, type Locale } from "./i18n";
 import { variantById, variantHref } from "./variants";
 import type { XEntry } from "./christmas";

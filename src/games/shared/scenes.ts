@@ -1,4 +1,4 @@
-import { coupleScenes } from "@/lib/coupleGames";
+import { COUPLE_SCENES } from "@/games/couples/scenes";
 /**
  * The calm backdrops behind the boards, drawn in code (no pictures): a soft gradient in the game's own colours with
  * light from above, plus one quiet motif that belongs to that game, very faint and kept to the edges.
@@ -336,7 +336,20 @@ const corners = (art: string, size: number, alpha?: number): Mark[] => [
 ];
 
 export const SCENES: Record<string, Scene> = {
-  ...coupleScenes,
+  // the couples decks' backdrops (couples/scenes.ts, written from their metas)
+  ...Object.fromEntries(
+    Object.entries(COUPLE_SCENES).map(([id, d]) => [
+      id,
+      {
+        c: [...d.c] as Scene["c"],
+        blobs: d.glow ? [[50, -8, 340, d.glow]] : [],
+        marks: [
+          [d.mark, 3, 4, 110, -10],
+          [d.mark, 97, 96, 110, 170],
+        ],
+      } as Scene,
+    ]),
+  ),
   /* --- card tables: felt, a fine weave and a wooden rim; each table its own cloth and corner sign --- */
   solitaire: {
     c: ["#1e5446", "#143a31", "#0e2822"],

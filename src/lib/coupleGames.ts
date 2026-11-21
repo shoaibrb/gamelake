@@ -1,7 +1,6 @@
 import type { Locale } from "./i18n";
 import type { Game, GameArt } from "./games";
 import { DECKS, type CoupleId } from "@/games/couples/decks";
-import type { Scene } from "@/games/shared/scenes";
 
 /**
  * The couples question games (src/games/couples/decks) as entries for the site's registries, so adding a
@@ -18,19 +17,5 @@ export const coupleGames: Game[] = DECKS.map((d) => ({
 }));
 
 export const coupleIds = DECKS.map((d) => d.id as CoupleId);
-
-export const coupleScenes: Record<string, Scene> = Object.fromEntries(
-  DECKS.map((d) => [
-    d.id,
-    {
-      c: d.scene.c,
-      blobs: d.scene.glow ? [[50, -8, 340, d.scene.glow]] : [],
-      marks: [
-        [d.scene.mark, 3, 4, 110, -10],
-        [d.scene.mark, 97, 96, 110, 170],
-      ],
-    } satisfies Scene,
-  ]),
-);
 
 export const coupleQuick: Record<string, Record<Locale, readonly [string, string, string]>> = Object.fromEntries(DECKS.map((d) => [d.id, d.quickstart]));

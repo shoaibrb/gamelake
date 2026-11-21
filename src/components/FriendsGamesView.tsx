@@ -1,6 +1,7 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { playersLine } from "@/lib/countLine";
-import { coverAlt, coverUrl, type Game } from "@/lib/games";
+import type { Game } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { friendsAlternates, friendsGameHref, friendsGroups, friendsPath, friendsWords, type FriendsGame } from "@/lib/friendsGames";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata, siteUrl } from "@/lib/seo";

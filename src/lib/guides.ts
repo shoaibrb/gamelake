@@ -26,7 +26,8 @@ import { translations as fr } from "@/content/articles/fr";
 import { translations as pt } from "@/content/articles/pt";
 import { translations as tr } from "@/content/articles/tr";
 import type { Article, TranslatedArticle } from "@/content/articles/types";
-import { games, gamesSegment, type Game } from "./games";
+import { games, type Game } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
 import { variants } from "./variants";
 import { locales, localePath, type Locale } from "./i18n";
 

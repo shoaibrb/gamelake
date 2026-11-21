@@ -1,4 +1,5 @@
-import { games, type Category, type Game } from "./games";
+import { games, type Game } from "@/lib/games";
+import { type Category } from "@/lib/gameCovers";
 import { coupleIds } from "./coupleGames";
 import { localePath, locales, type Locale } from "./i18n";
 import { listFormat } from "./guideStrings";

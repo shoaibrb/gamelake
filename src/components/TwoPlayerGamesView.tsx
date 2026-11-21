@@ -1,6 +1,7 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { countLine } from "@/lib/countLine";
-import { coverAlt, coverUrl, type Game } from "@/lib/games";
+import type { Game } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { twoAlternates, twoGameHref, twoGroups, twoPath, twoSwitcher, twoWords, type TwoGame } from "@/lib/twoPlayerGames";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { partialMetadata, siteUrl } from "@/lib/seo";

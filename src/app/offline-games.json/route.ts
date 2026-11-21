@@ -1,4 +1,5 @@
-import { coverUrl, games } from "@/lib/games";
+import { games } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
 import { locales } from "@/lib/i18n";
 import { gameHref } from "@/components/GameCard";
 import { variantHref, variants } from "@/lib/variants";

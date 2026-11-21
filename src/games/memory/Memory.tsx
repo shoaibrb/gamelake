@@ -12,7 +12,7 @@ import { equip, equippedOf, loadProfile, recordGame, type Profile } from "../sha
 import { REWARDS, owns } from "@/lib/rewards";
 import { levelFromXp } from "../shared/profile";
 import { rewardsStrings } from "@/lib/rewardsStrings";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
 import { takeDailyLink } from "../shared/dailies";

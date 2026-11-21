@@ -26,7 +26,7 @@ import { CoachHelp, type CoachInfo } from "./Coach";
 import { lookOf, PeekBar, SeeBoardButton, useEndPeek } from "./EndPeek";
 import { ACH_EVENT } from "./achievements";
 import { retentionStrings } from "@/lib/retentionStrings";
-import { embedBarStrings } from "@/lib/developerStrings";
+import { embedBarStrings } from "@/lib/embedBarStrings";
 import { EndReportLink } from "./ReportLink";
 import { useEmbed } from "./EmbedContext";
 import {

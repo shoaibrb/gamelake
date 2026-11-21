@@ -1,4 +1,5 @@
-import { categoryNames, type Game, coverAlt, playtestLabel } from "@/lib/games";
+import { categoryNames, type Game, playtestLabel } from "@/lib/games";
+import { coverAlt } from "@/lib/gameCovers";
 import { localePath, type Locale } from "@/lib/i18n";
 import { variantCoverUrl, variantHref, type Variant } from "@/lib/variants";
 import { GameArt } from "./GameArt";

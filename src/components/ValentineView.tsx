@@ -1,6 +1,6 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { countLine } from "@/lib/countLine";
-import { coverAlt, coverUrl } from "@/lib/games";
+import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { clockWords, valentineDay } from "@/lib/occasionClock";
 import { pageMetadata, siteUrl } from "@/lib/seo";

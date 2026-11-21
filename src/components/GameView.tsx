@@ -1,19 +1,23 @@
 import { IntentLink as Link } from "@/components/IntentLink";
 import { SponsorButton } from "./SponsorButton";
-import { categoryNames, games, gamesSegment, type Game, coverImage, coverAlt, playtestLabel } from "@/lib/games";
+import { categoryNames, games, type Game, coverImage, playtestLabel } from "@/lib/games";
+import { gamesSegment } from "@/lib/gameRoute";
+import { coverAlt } from "@/lib/gameCovers";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import { GameBody } from "./GameBody";
 import { PlayerFrame } from "./PlayerFrame";
 import { OfflineDownloadButton } from "./Offline";
 import { ReportProblemHost, ReportProblemStrip } from "./ReportProblem";
+import { contributeStrings } from "@/lib/contributeStrings";
 import { creditStrings } from "@/lib/developerStrings";
 import { Leaderboard } from "./Leaderboard";
+import { boardWords } from "@/lib/boardWords";
 import { PageTracker } from "./PageTracker";
 import { guideSet } from "@/content/guides";
 import { guideStrings } from "@/lib/guideStrings";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
-import { coverUrl } from "@/lib/games";
+import { coverUrl } from "@/lib/gameCovers";
 import { hreflang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 import { gameHref } from "./GameCard";
@@ -248,7 +252,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                 </nav>
               )}
             </div>
-            {hasBoards(game.id) && <Leaderboard locale={locale} game={game.id} />}
+            {hasBoards(game.id) && <Leaderboard locale={locale} game={game.id} t={boardWords(locale)} />}
             {/* a variation's visits count for its game (analytics and sponsor reports are per game) */}
             <PageTracker page={game.id} locale={locale} game />
             {guide ? (
@@ -298,8 +302,8 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                 <p className={s.muted}>{blurb}</p>
               </section>
             )}
-            <ReportProblemStrip locale={locale} />
-            <ReportProblemHost locale={locale} game={game} />
+            <ReportProblemStrip strip={contributeStrings[locale].report.strip} button={contributeStrings[locale].report.button} />
+            <ReportProblemHost locale={locale} game={{ id: game.id, name: game.name[locale] }} />
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{

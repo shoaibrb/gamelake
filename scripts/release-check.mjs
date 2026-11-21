@@ -76,6 +76,14 @@ add("INFO", "Changes", `${files.length} files since ${base.slice(0, 7)}`);
   add(r.status === 0 ? "PASS" : "FAIL", "Types (site)", r.status === 0 ? "" : (r.stdout || r.stderr).split("\n").slice(0, 12).join("\n"));
   const ct = run("npx tsx scripts/couples/check-table.ts");
   add(ct.status === 0 ? "PASS" : "FAIL", "Couples table packs match the decks", ct.status === 0 ? "" : (ct.stdout || ct.stderr).trim());
+  // light copies browser code reads instead of the big files (page weight): game names, online option names
+  for (const [cmd, label] of [
+    ["npx tsx scripts/games/index.ts --check", "Game name index matches games.ts"],
+    ["npx tsx scripts/couples/packnames.ts --check", "Online option names match the games' strings"],
+  ]) {
+    const r2 = run(cmd);
+    add(r2.status === 0 ? "PASS" : "FAIL", label, r2.status === 0 ? "" : (r2.stdout || r2.stderr).trim());
+  }
   const t = run("cd tables && npx tsc --noEmit");
   const errs = (t.stdout || "").split("\n").filter((l) => /error TS/.test(l));
   add(errs.length ? "FAIL" : "PASS", "Types (tables Worker)", errs.slice(0, 10).join("\n"));
