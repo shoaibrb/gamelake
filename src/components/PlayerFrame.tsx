@@ -45,13 +45,10 @@ const LIBRARY: Record<Locale, string> = {
  */
 export function PlayerFrame({
   locale,
-  extra,
   appExtra,
   children,
 }: {
   locale: Locale;
-  /** More corner buttons beside full screen (the Embed button), hidden in full screen. */
-  extra?: ReactNode;
   /** Buttons for the app's always-full-screen bar (the download button). */
   appExtra?: ReactNode;
   children: ReactNode;
@@ -157,17 +154,20 @@ export function PlayerFrame({
   }, [full, exit]);
 
   // full screen: the exit button (and the app's download button) go into the game's top bar, at its end
-  // (`data-player-tools`, GameShell and the own-frame games), so they line up with it and never cover the score
+  // (`data-player-tools`, GameShell and the own-frame games), so they line up with it and never cover the score.
+  // On the page, only a game that marks its slot `data-page-tools` (its HUD is always on screen: Rooftop Scramble)
+  // takes the button too, so nothing floats on the game's edge.
   const boxRef = useRef<HTMLDivElement>(null);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   useEffect(() => {
     const box = boxRef.current;
-    if (!full || !box) {
+    if (!box) {
       setSlot(null);
       return;
     }
+    const sel = full ? "[data-player-tools]" : "[data-player-tools][data-page-tools]";
     const find = () => {
-      const el = box.querySelector<HTMLElement>("[data-player-tools]");
+      const el = box.querySelector<HTMLElement>(sel);
       setSlot((cur) => (cur === el ? cur : el));
     };
     find();
@@ -210,8 +210,8 @@ export function PlayerFrame({
   );
 
   return (
-    <div ref={boxRef} className={`${s.player} ${full ? s.playerFull : ""} ${full && slot ? s.playerBar : ""}`} data-player>
-      {full && slot ? (
+    <div ref={boxRef} className={`${s.player} ${full ? s.playerFull : ""} ${slot ? s.playerBar : ""}`} data-player>
+      {slot ? (
         createPortal(
           <>
             {app && appExtra}
@@ -222,7 +222,6 @@ export function PlayerFrame({
       ) : (
         <>
           {fullBtn}
-          {!full && extra}
           {app && full && appExtra}
         </>
       )}

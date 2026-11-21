@@ -747,13 +747,17 @@ export function GameShell(props: Props) {
 
       {p.below && <div className={s.below}>{p.below}</div>}
 
-      <div className={ms.footerRow}>
-        <p className={ms.hint}>
-          <CoachHelp coach={p.coach} hat={hat} hidden={!!p.end || !!p.noCoach} />
-          {p.help}
-        </p>
-        {!p.noAudio && <div className={ms.audio}>{audio}</div>}
-      </div>
+      {/* own-frame games (no coach, sound in their own bar) show no line under the game: the game is its own
+          container, its help is on its start card and in How to play below */}
+      {!(p.noCoach && p.noAudio) && (
+        <div className={ms.footerRow}>
+          <p className={ms.hint}>
+            <CoachHelp coach={p.coach} hat={hat} hidden={!!p.end || !!p.noCoach} />
+            {p.help}
+          </p>
+          {!p.noAudio && <div className={ms.audio}>{audio}</div>}
+        </div>
+      )}
     </div>
   );
 }

@@ -173,11 +173,6 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             </Link>
             <PlayerFrame
               locale={locale}
-              extra={
-                <>
-                  <OfflineDownloadButton locale={locale} game={game} place="cornerAlone" />
-                </>
-              }
               appExtra={
                 <>
                   <OfflineDownloadButton locale={locale} game={game} place="bar" />
@@ -186,7 +181,6 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             >
               <GameBody locale={locale} game={game} variant={variant} />
             </PlayerFrame>
-            <SponsorButton locale={locale} gameId={game.id} />
             <div className={s.titleBlock}>
               {ownCover && (
                 // the game's own picture, so search engines show this game's cover for this page
@@ -225,6 +219,11 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                   )}
                 </p>
               )}
+              {/* Download (and the sponsor's button while a deal runs) sit with the title, so nothing sits on the game's own edge */}
+              <div className={s.titleActs}>
+                <OfflineDownloadButton locale={locale} game={game} place="title" />
+                <SponsorButton locale={locale} gameId={game.id} />
+              </div>
               {guide && <p className={s.intro}>{guide.intro}</p>}
               {siblings.length > 0 && (
                 <nav className={s.variants} aria-label={otherWays[locale]}>

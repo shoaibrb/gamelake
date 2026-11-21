@@ -778,22 +778,19 @@ span.navIcon {
   flex-direction: column;
   gap: 20px;
 }
+/* the game is its own container on the page (Shoaib, 21 Nov 2026: no navy box round it); Download and the
+   sponsor's button sit with the title (.titleActs) */
 .player {
   position: relative;
-  background: var(--surface-sunken);
-  border-radius: var(--radius-xl);
-  padding: var(--space-4);
 }
-@media (max-width: 640px) {
-  /* the embed and full-screen buttons sit on the top edge: start the game below them */
-  .player:not(.playerFull) {
-    padding-top: calc(var(--space-4) + 18px);
-  }
+/* games still in the standard frame keep the round full-screen switch on their top edge: leave it room */
+.player:not(.playerFull):not(.playerBar):not(:has([data-hop-in])):not(:has([data-own-full])) {
+  padding-top: 24px;
 }
 /* full-screen switch, sitting on the player's top-right corner */
 .fullBtn {
   position: absolute;
-  top: -14px;
+  top: -12px;
   right: 14px;
   z-index: 5;
   display: grid;
@@ -886,6 +883,15 @@ span.navIcon {
   padding: var(--space-6);
 }
 /* Title block on a game page: the game's cover sits at the right, text wraps around it */
+.titleActs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.titleActs:empty {
+  display: none;
+}
 .titleBlock::after {
   content: "";
   display: block;
@@ -1083,14 +1089,10 @@ span.navIcon {
 .back:active {
   transform: scale(0.96);
 }
-/* phones: the pill sits on the player's top edge, level with the download and full-screen buttons on the right,
-   so it doesn't take a row of its own and is never right above them */
+/* phones: a tighter gap under the pill (the game is its own container, so the pill keeps its own row above it) */
 @media (max-width: 640px) {
   .back {
-    position: relative;
-    z-index: 6;
-    margin: 0 0 -42px 14px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    margin-bottom: -8px;
   }
 }
 

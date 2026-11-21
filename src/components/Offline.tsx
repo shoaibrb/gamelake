@@ -63,10 +63,10 @@ const byId = (id: string) => games.find((g) => g.id === id);
 type Phase = "ask" | "busy" | "done" | "error";
 
 /**
- * place: "corner" beside Embed on the player's top edge, "cornerAlone" where there is no Embed
- * button, "bar" in the app's full-screen bar next to sound and Back to games.
+ * place: "title" = a labelled pill under the game's title on its page (Shoaib, 21 Nov 2026: the game is its
+ * own container, nothing sits on its edge), "bar" = the app's full-screen bar next to sound and Back to games.
  */
-export function OfflineDownloadButton({ locale, game, place }: { locale: Locale; game: Game; place: "corner" | "cornerAlone" | "bar" }) {
+export function OfflineDownloadButton({ locale, game, place }: { locale: Locale; game: Game; place: "title" | "bar" }) {
   const t = offlineStrings[locale];
   const state = useOfflineState();
   const [supported, setSupported] = useState(false);
@@ -78,12 +78,13 @@ export function OfflineDownloadButton({ locale, game, place }: { locale: Locale;
     <>
       <button
         type="button"
-        className={`${o.cornerBtn} ${place === "cornerAlone" ? o.cornerNoEmbed : place === "bar" ? o.barBtn : ""} ${ready ? o.cornerReady : ""}`}
+        className={place === "title" ? `${o.titleBtn} ${ready ? o.titleReady : ""}` : `${o.cornerBtn} ${o.barBtn} ${ready ? o.cornerReady : ""}`}
         onClick={() => setOpen(true)}
-        aria-label={ready ? t.ready : t.download}
+        aria-label={place === "title" ? undefined : ready ? t.ready : t.download}
         title={ready ? t.ready : t.download}
       >
         {ready ? <CheckIcon /> : <DownloadIcon />}
+        {place === "title" && <span>{ready ? t.ready : t.downloadBtn}</span>}
       </button>
       {open && <DownloadSheet locale={locale} game={game} ready={ready} onClose={() => setOpen(false)} />}
     </>

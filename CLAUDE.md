@@ -787,7 +787,15 @@ New games (and revamps) get their OWN frame, like Ragdoll Ruckus, Rooftop Scramb
 the GameLake container with the standard Hops line, mode row and full-screen button. The game draws its own bar (menu, title + mode, its
 stats, sound/music, Hops' face as Teach me, its own full screen enter/exit), its own start card and end card, and goes edge to edge in
 full screen (GameShell `edge noCoach hideModes stats={null} hopInside noAudio look endSkin`; the Cozy kit `src/games/shared/cozy/` is the
-quickest way). Only the download button stays outside the game for now (it will move later).
+quickest way).
+**The game is its own container on the page (Shoaib approved option C of the canvas "Download button placement",
+https://claude.ai/artifact/WZaQv9tVxZ2FaPatbaegwv, 21 Nov 2026):** no navy box or padding round the game (`.player` in site.module.css;
+only games still in the standard frame keep 24 px on top for their round full-screen switch). Download is a labelled pill under the
+title and category line (`OfflineDownloadButton place="title"` in `.titleActs`, GameView), with the sponsor's button beside it while a
+deal runs; in the app's full screen it stays in the bar (`place="bar"`). Nothing floats on a game's edge: a game whose HUD is always on
+screen marks its slot `data-player-tools data-page-tools` and PlayerFrame puts the full-screen button there on the page too (Rooftop
+Scramble). Own-frame games (`noCoach` + `noAudio`) show no line under the game (GameShell's footer row): help lives on the start card
+and in How to play below; controls belong inside the game. Phones: "Back to games" has its own row above the game.
 **HARD RULE: full screen has NO rounded corners (Shoaib, 21 Nov 2026).** In full screen every game (new games and revamps) fills the
 screen edge to edge with square corners: no `border-radius` on the root, the scene layer or any wrapper while `html.gl-full` is set
 (`--scene-radius: 0`, `.look.look` rules), or the navy page colour leaks through the corners. Check a full-screen phone and desktop
@@ -1407,7 +1415,7 @@ out/index.html out/games/<slug>/index.html | sort -u` must show no game on home 
 a page: home ~1.7 MB, a game page ~2.4 MB).
 
 ## Offline downloads and the Android app
-Any game can be downloaded for offline play, on the website and in the Android app (corner button on the player,
+Any game can be downloaded for offline play, on the website and in the Android app (the Download pill under the game's title,
 and in the app's full-screen bar; My games › Downloads). The Embed button is NOT on game pages: embedding lives only on
 the For Developers page (`DevelopersView`). `scripts/offline-manifest.mjs`
 runs after `next build` and writes `out/offline.json` (shared files + each game's pages/pictures per locale) from

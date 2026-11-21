@@ -1,10 +1,8 @@
-/* The game's box inside the site's player frame. It reaches the frame's edges (no dark margin),
+/* The game's box on the page: the game is its own container (no box round it since 21 Nov 2026),
    is landscape on computers and almost the whole screen on phones, and covers the screen in full screen. */
 .stage {
-  --bleed: var(--space-4);
   position: relative;
-  margin: calc(-1 * var(--bleed));
-  width: calc(100% + 2 * var(--bleed));
+  width: 100%;
   aspect-ratio: 16 / 10;
   max-height: min(78vh, 720px);
   min-height: 420px;
@@ -14,10 +12,8 @@
 }
 @media (max-width: 640px) {
   .stage {
-    /* the frame adds 18 px on top for its corner buttons: reach over that too */
-    margin-top: calc(-1 * var(--bleed) - 18px);
     aspect-ratio: auto;
-    height: calc(100svh - 232px);
+    height: calc(100svh - 266px);
     max-height: none;
     min-height: 440px;
   }

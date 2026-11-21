@@ -786,7 +786,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                   <kbd className={s.pwKey}>E</kbd>
                 </div>
               )}
-              <span className={`${m.slot} ${m.hudSlot} ${s.tools}`} data-player-tools />
+              <span className={`${m.slot} ${m.hudSlot} ${s.tools}`} data-player-tools data-page-tools />
             </div>
             {/* the feed: what just happened */}
             <div className={s.feed}>
@@ -867,7 +867,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
               <div className={m.tr}>
                 <span className={m.coins}><i className={m.coin} />{coinsNow}</span>
                 {soundBtns}
-                <span className={m.slot} data-player-tools />
+                <span className={m.slot} data-player-tools data-page-tools />
               </div>
               {ready && (roomMap !== "harbour" || kitReady) ? runnerPick : <div className={m.loading} role="progressbar" aria-busy="true"><i /></div>}
               {narrow ? (
@@ -916,7 +916,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                 <button type="button" className={m.ico} onClick={() => { setShop(false); setPick(null); spin.current = 0; }} aria-label={t.back}>←</button>
                 <span className={m.partyName}>{t.looks}</span>
               </div>
-              <div className={m.tr}><span className={m.coins}><i className={m.coin} />{coinsNow}</span><span className={m.slot} data-player-tools /></div>
+              <div className={m.tr}><span className={m.coins}><i className={m.coin} />{coinsNow}</span><span className={m.slot} data-player-tools data-page-tools /></div>
               <div className={m.spinHint}>{t.spin}</div>
               <div className={m.shopPanel} key={lookV}>
                 <div className={m.seg}>
@@ -1001,7 +1001,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                         onClick={() => { if (navigator.share) void navigator.share({ title: "Rooftop Scramble", text: t.shareText(showCode(v.code)), url: partyLink }).catch(() => {}); else void navigator.clipboard?.writeText(partyLink); }}>
                         {t.invite}
                       </button>
-                      <span className={m.slot} data-player-tools />
+                      <span className={m.slot} data-player-tools data-page-tools />
                     </div>
                   </div>
                   <div className={m.lobbyBottom}>
