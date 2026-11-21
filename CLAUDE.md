@@ -104,6 +104,20 @@ flag: source only, no English page, route, sitemap or listing; for guides only a
 ids + labels, `HanafudaDiagram.tsx`, draws `HCard`). Game titles: en/pt/fr lead with "Hanafuda" (US 18K KD 42, BR 2.9K, FR 1.8K); other markets
 have nothing ≥900. No online table yet. Test: `/home/claude/tests/koikoi/play.py` (phone + desktop, en + ja, a whole match to the end card).
 
+## Daifugō / President (大富豪, 21 Nov 2026)
+`src/games/daifugo/` (id `daifugo`, /games/president-card-game/, ja /ja/games/daifugo/; Ahrefs JP 大富豪 32K KD 8 (shared with TV dramas),
+大富豪 ルール 6.0K KD 1 (+ ルール 一覧 2.0K), 大富豪 オンライン 2.9K, 無料 1.6K; US president card game 1.1K KD 4; everywhere else under 900.
+DE "Arschloch Kartenspiel" 1.4K KD 0 left out on purpose: the name is vulgar). Neon izakaya look (lanterns 酒/宴), own Cozy frame, upright
+only (`UPRIGHT`). `engine.ts`: 53 cards (`JOKER` 52, id = rank × 4 + suit, rank 0 = 3 … 12 = 2), 4 seats (you, Mika left, Hops top, Ren
+right), plays = sets 1–4 or runs of 3+ in a suit (joker fills one gap / extends a set), ♦3 starts the first game, 8 cuts the table (8切り),
+4+ of a kind = revolution (革命), the lone joker loses to ♠3 (スペ3). From game 2 the ranks swap cards (大貧民 → 大富豪 2 best, 貧民 → 富豪 1;
+`owe`, the rich give back their choice in phase "give"). Bots: Easy loose, Medium cheapest by `cost` (holds joker/2s while the hand is big),
+Hard = 14 guesses of the hidden hands × the 6 cheapest plays + pass, played out by Medium (`rollout`, ~10 ms; sims
+`/home/claude/tools/daifugo/sim.ts`, `hardsim.ts`). Match of 3 or 5 games (`gl-daifugo-pick`), points 3/2/1/0 per place. Teach me = the Hard
+move. Guide: ja daifugo-rules (大富豪 ルール; English source `president-card-game-rules` is `noEn`), diagram kind `daifugo`
+(`DaifugoDiagram.tsx`). Cover `daifugoNeon`. Music gameMusic `daifugo`. Test `/home/claude/tests/daifugo/play.py` (phone + desktop, en +
+ja, a 3-game match to the end card). Cozy end cells: a word value (a rank) of 7+ characters gets the smaller `.long` size.
+
 ## Reaction Time Test (반응속도 테스트, 21 Nov 2026)
 `src/games/reaction/` (id `reaction`, /games/reaction-time-test/, ko 반응속도 테스트 80K KD 6 + 반응속도 9.7K; "Signal Lab" look, own Cozy frame).
 `engine.ts` (shared with the table): five tries (`TRIES`), seeded waits 1.5–4.5 s and Aim spots (`plan(seed)`), times clamped 100–1500 ms
@@ -564,6 +578,10 @@ the GameLake container with the standard Hops line, mode row and full-screen but
 stats, sound/music, Hops' face as Teach me, its own full screen enter/exit), its own start card and end card, and goes edge to edge in
 full screen (GameShell `edge noCoach hideModes stats={null} hopInside noAudio look endSkin`; the Cozy kit `src/games/shared/cozy/` is the
 quickest way). Only the download button stays outside the game for now (it will move later).
+**HARD RULE: full screen has NO rounded corners (Shoaib, 21 Nov 2026).** In full screen every game (new games and revamps) fills the
+screen edge to edge with square corners: no `border-radius` on the root, the scene layer or any wrapper while `html.gl-full` is set
+(`--scene-radius: 0`, `.look.look` rules), or the navy page colour leaks through the corners. Check a full-screen phone and desktop
+screenshot's four corners before every release of a game.
 **Sound and music: ONE speaker button (Shoaib approved the Escape Room canvas, 21 Nov 2026: "this is a rule for the future too").**
 Every own-frame game puts a single speaker button in its own bar, the shared `AudioMenu` (`src/games/shared/AudioMenu.tsx`), never
 separate sound and music buttons. It opens a small card in the game's own colours (`--am-bg`, `--am-ink`, `--am-muted`, `--am-line`,

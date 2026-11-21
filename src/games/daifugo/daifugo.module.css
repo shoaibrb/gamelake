@@ -1,0 +1,532 @@
+/* ネオン居酒屋 (neon izakaya), look A of the approved Japan games canvas (21 Nov 2026): a dark night room over a warm wooden counter,
+   two paper lanterns, a pink neon sign, rank badges on every seat, pink Play and sky-blue Pass. Japanese text uses the system font. */
+.look {
+  --cz-ink: #f4e9ff;
+  --cz-sub: #c3b2d1;
+  --cz-card: rgba(42, 26, 51, 0.86);
+  --cz-line: rgba(255, 92, 138, 0.35);
+  --cz-tool: rgba(42, 26, 51, 0.9);
+  --cz-btn: linear-gradient(180deg, #ff7aa2, #e0245e);
+  --cz-btn-ink: #fff;
+  --cz-btn-shadow: 0 0 22px rgba(255, 45, 111, 0.55);
+  --cz-on: #ff5c8a;
+  --cz-on-ink: #fff;
+  --cz-accent: #ff5c8a;
+  --cz-card-a: #ff5c8a;
+  --cz-card-b: #7bd8ff;
+  --cz-title: "Hiragino Kaku Gothic StdN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  --cz-num: system-ui, sans-serif;
+  --cz-full-bg: #0d0710;
+  --cz-end: linear-gradient(180deg, #2a1433, #170b14);
+  --cz-end-shadow: 0 0 0 1px rgba(255, 92, 138, 0.55), 0 0 40px rgba(255, 45, 111, 0.35), 0 24px 60px rgba(0, 0, 0, 0.6);
+  --cz-star: #ffd24a;
+  --cz-star-off: rgba(255, 210, 74, 0.2);
+  --cz-go-radius: 999px;
+  --am-bg: #1d1024;
+  --am-ink: #f4e9ff;
+  --am-muted: #c3b2d1;
+  --am-line: rgba(255, 92, 138, 0.35);
+  --am-accent: #ff5c8a;
+  --am-on: #ff5c8a;
+  --pink: #ff5c8a;
+  --sky: #7bd8ff;
+  --gold: #ffd24a;
+  background: linear-gradient(#170b14, #0d0710 55%, #2b160b 55%, #1c0e07);
+  color: var(--cz-ink);
+}
+
+.neon {
+  color: var(--pink);
+  text-shadow:
+    0 0 8px #ff2d6f,
+    0 0 22px #ff2d6f;
+}
+.look h2 .neon {
+  font-weight: 900;
+}
+.crown {
+  display: grid;
+  place-items: center;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--pink);
+  color: #2a0010;
+  font-weight: 900;
+  box-shadow: 0 0 24px rgba(255, 45, 111, 0.6);
+}
+
+.lantern {
+  position: absolute;
+  top: -8px;
+  z-index: 0;
+  width: 42px;
+  height: 58px;
+  border-radius: 21px;
+  background: radial-gradient(#ffb04a, #d9341f);
+  box-shadow: 0 0 30px #ff7a2f;
+  color: #3a0c06;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  pointer-events: none;
+  opacity: 0.9;
+}
+.lantern[data-side="l"] {
+  left: 18%;
+}
+.lantern[data-side="r"] {
+  right: 18%;
+}
+
+.hero {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0 4px;
+}
+.hero > span {
+  margin: 0 -8px;
+  --cw: 52px;
+}
+
+/* ---------- playing cards ---------- */
+.pc {
+  position: relative;
+  display: block;
+  width: var(--cw, 64px);
+  height: calc(var(--cw, 64px) * 1.4);
+  border-radius: calc(var(--cw, 64px) / 9);
+  background: #fbf8f1;
+  color: #1d1d22;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+  font-family: system-ui, sans-serif;
+  user-select: none;
+}
+.pc[data-red] {
+  color: #c8283a;
+}
+.pc b {
+  position: absolute;
+  left: 10%;
+  top: 6%;
+  font-size: calc(var(--cw, 64px) * 0.28);
+  line-height: 1;
+  font-weight: 800;
+  text-align: center;
+}
+.pc i {
+  position: absolute;
+  right: 12%;
+  bottom: 7%;
+  font-style: normal;
+  font-size: calc(var(--cw, 64px) * 0.5);
+  line-height: 1;
+}
+.joker {
+  color: #7a3db8;
+}
+.joker b {
+  position: static;
+  display: block;
+  padding-top: 30%;
+  font-size: calc(var(--cw, 64px) * 0.2);
+}
+.joker i {
+  position: static;
+  display: block;
+  text-align: center;
+}
+
+/* ---------- the table ---------- */
+.table {
+  position: relative;
+  z-index: 1;
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 1.6fr) minmax(150px, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "rules top ."
+    "left top right"
+    "left field right"
+    "me btns btns"
+    "hand hand hand";
+  gap: 8px 14px;
+  padding: 8px 18px 12px;
+  box-sizing: border-box;
+  --cw: clamp(44px, min(5.6cqw, 14cqh), 80px);
+}
+
+.rules {
+  grid-area: rules;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(42, 26, 51, 0.8);
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 200px;
+}
+.rules span[data-on] {
+  color: var(--sky);
+  font-weight: 700;
+}
+.cutChip {
+  color: var(--gold);
+}
+
+.seat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+  font-size: 14px;
+}
+.seat[data-pos="left"] {
+  grid-area: left;
+  align-self: center;
+}
+.seat[data-pos="top"] {
+  grid-area: top;
+  align-self: start;
+}
+.seat[data-pos="right"] {
+  grid-area: right;
+  align-self: center;
+}
+.seat small {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.av {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 50%;
+  background: #2a1a33;
+  border: 2px solid var(--pink);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+.seat[data-turn] .av {
+  box-shadow: 0 0 18px var(--pink);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 6px var(--pink);
+  }
+}
+.rank {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--sky);
+  color: #002033;
+}
+.rank[data-r="0"] {
+  background: var(--pink);
+  color: #2a0010;
+}
+.rank[data-r="1"] {
+  background: var(--gold);
+  color: #3a2600;
+}
+.rank[data-r="3"],
+.rank[data-r="4"] {
+  background: #6b6b7a;
+  color: #fff;
+}
+.backs {
+  display: flex;
+  padding-left: 14px;
+}
+.back {
+  width: 24px;
+  height: 34px;
+  margin-left: -14px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(45deg, #c8283a 0 4px, #8a1426 4px 8px);
+  border: 2px solid #fbf8f1;
+  box-sizing: border-box;
+}
+.passTag {
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: #3a2140;
+  font-size: 12px;
+}
+
+.field {
+  grid-area: field;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: calc(var(--cw) * 1.4 + 30px);
+}
+.pile {
+  display: flex;
+  padding-left: calc(var(--cw) * 0.28);
+  min-height: calc(var(--cw) * 1.4);
+}
+.pile > span {
+  margin-left: calc(var(--cw) * -0.28);
+  animation: drop 0.22s ease-out;
+}
+@keyframes drop {
+  from {
+    transform: translateY(-14px) scale(1.05);
+    opacity: 0;
+  }
+}
+.fieldLabel {
+  font-size: 14px;
+  opacity: 0.85;
+  min-height: 1.4em;
+}
+.note {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  padding: 8px 18px;
+  border-radius: 12px;
+  background: rgba(23, 11, 20, 0.9);
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  font-size: clamp(20px, 4cqw, 32px);
+  font-weight: 900;
+  text-shadow: 0 0 12px rgba(255, 210, 74, 0.7);
+  white-space: nowrap;
+  animation: pop 0.3s ease-out;
+  pointer-events: none;
+}
+@keyframes pop {
+  from {
+    transform: translate(-50%, -50%) rotate(-4deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.me {
+  grid-area: me;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.me .av {
+  width: 44px;
+  height: 44px;
+}
+.btns {
+  grid-area: btns;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.go,
+.passBtn {
+  all: unset;
+  box-sizing: border-box;
+  height: 50px;
+  padding: 0 28px;
+  border-radius: 25px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  white-space: nowrap;
+}
+.go {
+  background: linear-gradient(#ff7aa2, #e0245e);
+  color: #fff;
+  box-shadow: 0 0 22px rgba(255, 45, 111, 0.55);
+}
+.passBtn {
+  border: 2px solid var(--sky);
+  color: var(--sky);
+}
+.go:disabled,
+.passBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  box-shadow: none;
+}
+.go:focus-visible,
+.passBtn:focus-visible,
+.cardBtn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.hand {
+  grid-area: hand;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 20px 0 0 calc(var(--cw) * 0.26);
+  min-height: calc(var(--cw) * 1.4 + 22px);
+}
+.cardBtn {
+  all: unset;
+  display: block;
+  margin-left: calc(var(--cw) * -0.26);
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+.cardBtn:disabled {
+  cursor: default;
+}
+.hand[data-wait] .cardBtn .pc {
+  filter: brightness(0.78);
+}
+.cardBtn[data-sel] {
+  transform: translateY(-20px);
+}
+.cardBtn[data-sel] .pc {
+  box-shadow:
+    0 0 0 2px var(--pink),
+    0 0 18px rgba(255, 45, 111, 0.6);
+}
+.cardBtn[data-hint] .pc {
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 0 20px rgba(255, 210, 74, 0.8);
+}
+
+/* end of a game: the ranks */
+.done {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  width: min(380px, calc(100% - 32px));
+  padding: 20px 22px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  background: #1d1024;
+  border: 2px solid var(--pink);
+  box-shadow:
+    0 0 30px rgba(255, 45, 111, 0.4),
+    0 20px 50px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+.doneKick {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.done ol {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.done li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.done li i {
+  font-style: normal;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- phones ---------- */
+@container (max-width: 720px) {
+  .table {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "rules rules rules"
+      "left top right"
+      "field field field"
+      "me btns btns"
+      "hand hand hand";
+    padding: 6px 10px 8px;
+    gap: 8px;
+    --cw: clamp(34px, min(11cqw, 11cqh), 60px);
+  }
+  .rules {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 12px;
+    max-width: none;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .seat[data-pos] {
+    align-self: start;
+    font-size: 13px;
+  }
+  .av {
+    width: 42px;
+    height: 42px;
+    font-size: 15px;
+  }
+  .backs {
+    display: none;
+  }
+  .me .av {
+    display: none;
+  }
+  .me {
+    font-size: 13px;
+  }
+  .go,
+  .passBtn {
+    height: 46px;
+    padding: 0 18px;
+    font-size: 16px;
+  }
+  .btns {
+    gap: 8px;
+  }
+  .hand {
+    padding-left: calc(var(--cw) * 0.42);
+  }
+  .cardBtn {
+    margin-left: calc(var(--cw) * -0.42);
+  }
+}
+@container (max-height: 540px) and (min-width: 721px) {
+  .table {
+    --cw: clamp(38px, min(5cqw, 12cqh), 64px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pile > span,
+  .note,
+  .seat[data-turn] .av {
+    animation: none;
+  }
+  .cardBtn {
+    transition: none;
+  }
+}

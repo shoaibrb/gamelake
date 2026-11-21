@@ -1134,6 +1134,27 @@ const nl: GuideSet = {
         ["Heb ik een account nodig om online te spelen?", "Nee. Het is gratis en je hoeft je nergens voor aan te melden: GameLake geeft elke speler automatisch een gastnaam. Er is geen open chat, alleen een paar vriendelijke emoji-reacties. Later kun je een account maken om je voortgang op een ander apparaat te bewaren."],
       ],
     },
+    daifugo: {
+      intro:
+        "Speel gratis Presidenten, het kaartspel dat in Japan Daifugō (大富豪) heet. Ben je kaarten eerder kwijt dan de anderen door elke zet te overtroeven, veeg de tafel schoon met een 8 en draai de volgorde om met een revolutie. Speel tegen drie tegenstanders op Makkelijk, Gemiddeld of Moeilijk, over 3 of 5 potjes.",
+      howTo: [
+        "53 kaarten worden verdeeld over vier spelers: de 52 en een joker. Wie ruiten 3 heeft, begint het eerste potje.",
+        "Je komt uit met een losse kaart, een groep van dezelfde waarde (2 tot 4) of een reeks van 3 of meer in één kleur. De volgenden moeten dezelfde vorm hoger leggen of passen.",
+        "3 is de laagste kaart en 2 de hoogste; de joker telt als elke kaart. Passen alle anderen, dan wordt de tafel leeg en komt wie het laatst speelde weer uit.",
+        "Elke zet met een 8 veegt de tafel meteen schoon. Vier gelijke starten een revolutie: tot de volgende winnen lage kaarten van hoge.",
+        "Wie het eerst klaar is, wordt President, dan Vicepresident, Arme en Bedelaar. In het volgende potje geeft de Bedelaar zijn 2 beste kaarten aan de President en krijgt er 2 terug; de Arme en de Vicepresident ruilen er 1.",
+      ],
+      tips: [
+        "Speel losse lage kaarten vroeg weg, zolang de anderen nog laag spelen.",
+        "Houd een 2 of de joker achter de hand om de tafel terug te pakken.",
+        "Tel de gespeelde jokers en tweeën: zijn ze op, dan heersen je azen.",
+      ],
+      faq: [
+        ["Is Presidenten hetzelfde als Daifugō?", "Ja. Daifugō (大富豪) is de Japanse naam; elders heet het President."],
+        ["Wat doet een 8?", "Elke zet met een 8 maakt de ronde meteen af en jij komt weer uit."],
+        ["Wat is een revolutie?", "Vier gelijke kaarten draaien de volgorde om: 3 wordt de sterkste en 2 de zwakste, tot de volgende revolutie."],
+      ],
+    },
     koikoi: {
       intro:
         "Speel gratis Koi-Koi, de klassieker voor twee met hanafuda (Japanse bloemenkaarten). Combineer kaarten van dezelfde maand, verzamel combinaties die yaku heten en kies bij elke nieuwe: stoppen en scoren, of koi-koi roepen en doorspelen voor meer. Speel tegen Hops op Makkelijk, Gemiddeld of Moeilijk over 3, 6 of 12 maanden.",

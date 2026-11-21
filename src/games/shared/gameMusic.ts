@@ -80,6 +80,8 @@ const SPECS: Record<string, S> = {
   starbattle: s("dusk", 46, 66, "bell", "none", "none", { pad: true, minor: true }),
   tangram: s("folk", 51, 74, "box", "flute", "none", { pad: true }),
   fruitmerge: s("bright", 57, 108, "nylon", "whistle", "shaker"),
+  // Daifugō: a late-night izakaya groove, electric piano and bells over a shaker
+  daifugo: s("drive", 49, 104, "ep", "bell", "shaker", { minor: true }),
   // Koi-Koi: a koto-like harp and a breathy flute over a held pad, in a minor pentatonic
   koikoi: s("dusk", 50, 70, "harp", "flute", "none", { pad: true, minor: true }),
   applegame: s("folk", 55, 104, "nylon", "whistle", "shaker"),

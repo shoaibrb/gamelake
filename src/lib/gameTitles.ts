@@ -2611,6 +2611,17 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "브리스콜라를 무료로: 으뜸패로 트릭을 이기고 에이스와 3을 챙겨 61점에 도달하세요. 2인 또는 2대2 파트너, 쉬움부터 어려움까지, 온라인 테이블.",
     },
   },
+  daifugo: {
+    // Ahrefs 21 Nov 2026: JP 大富豪 32K KD 8, 大富豪 オンライン 2.9K KD 8, 大富豪 無料 1.6K KD 2; US president card game 1.1K KD 4
+    ja: {
+      title: "大富豪 オンライン：無料で遊べるトランプゲーム",
+      description: "大富豪（大貧民）を無料でオンラインで。8切り・革命・スペ3ありのルールで、3人の相手と大富豪を目指そう。ダウンロード不要、スマホでもすぐ遊べます。",
+    },
+    en: {
+      title: "President Card Game: Play Online Free",
+      description: "Play the President card game free online: beat every play, cut the table with an 8, start a revolution and finish first. Three opponents, three levels.",
+    },
+  },
   koikoi: {
     // Ahrefs 21 Nov 2026: JP 花札 58K KD 10, こいこい 10K; US hanafuda 18K KD 42; BR hanafuda 2.9K KD 0; FR hanafuda 1.8K KD 0
     ja: {

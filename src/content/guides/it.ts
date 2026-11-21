@@ -1134,6 +1134,27 @@ const it: GuideSet = {
         ["Serve un account per giocare online?", "No. È gratis e non devi registrarti: GameLake dà a ogni giocatore un nome ospite in automatico. Non c’è una chat libera, solo qualche simpatica emote. Puoi creare un account più avanti per tenere i tuoi progressi su un altro dispositivo."],
       ],
     },
+    daifugo: {
+      intro:
+        "Gioca gratis a Presidente, il gioco di carte che in Giappone si chiama Daifugō (大富豪). Liberati delle carte prima degli altri battendo ogni giocata, pulisci il tavolo con un 8 e ribalta l'ordine con una rivoluzione. Sfida tre avversari a livello Facile, Medio o Difficile, su 3 o 5 partite.",
+      howTo: [
+        "Si distribuiscono 53 carte a quattro giocatori: le 52 e un jolly. Inizia la prima partita chi ha il 3 di quadri.",
+        "Chi apre può giocare una carta, un gruppo dello stesso valore (da 2 a 4) o una scala di 3 o più carte dello stesso seme. I successivi devono giocare la stessa forma più alta, o passare.",
+        "Il 3 è la carta più bassa e il 2 la più alta; il jolly vale qualsiasi carta. Quando tutti gli altri passano, il tavolo si pulisce e riapre chi ha giocato per ultimo.",
+        "Ogni giocata con un 8 pulisce subito il tavolo. Un poker scatena una rivoluzione: fino alla prossima, le carte basse battono quelle alte.",
+        "Il primo a finire diventa Presidente, poi Vicepresidente, Povero e Mendicante. Nella partita dopo il Mendicante dà le sue 2 carte migliori al Presidente e ne riceve 2; il Povero e il Vicepresidente ne scambiano 1.",
+      ],
+      tips: [
+        "Liberati presto delle carte basse singole, finché gli altri giocano ancora basso.",
+        "Tieni un 2 o il jolly per riprendere il tavolo quando ti serve.",
+        "Conta jolly e 2 già usciti: quando sono finiti, i tuoi assi comandano.",
+      ],
+      faq: [
+        ["Presidente è come il Daifugō?", "Sì. Daifugō (大富豪) è il nome giapponese; altrove si chiama Presidente."],
+        ["A cosa serve l'8?", "Ogni giocata con un 8 chiude subito il giro e riapri tu."],
+        ["Che cos'è la rivoluzione?", "Giocare un poker inverte l'ordine: il 3 diventa la carta più forte e il 2 la più debole, fino a un'altra rivoluzione."],
+      ],
+    },
     koikoi: {
       intro:
         "Gioca gratis a Koi-Koi, il classico per due dell'hanafuda (le carte dei fiori giapponesi). Abbina carte dello stesso mese, raccogli combinazioni chiamate yaku e, quando ne fai una, decidi: fermarti e segnare, o dire koi-koi e continuare per di più. Sfida Hops a livello Facile, Medio o Difficile per 3, 6 o 12 mesi.",

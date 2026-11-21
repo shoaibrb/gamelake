@@ -1134,6 +1134,27 @@ const sv: GuideSet = {
         ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emotes. Du kan skapa ett konto senare för att ha kvar dina framsteg på en annan enhet."],
       ],
     },
+    daifugo: {
+      intro:
+        "Spela President gratis, kortspelet som i Japan heter Daifugō (大富豪). Bli av med dina kort före de andra genom att slå varje drag, rensa bordet med en åtta och vänd på ordningen med en revolution. Spela mot tre motståndare på Lätt, Medel eller Svår i 3 eller 5 givar.",
+      howTo: [
+        "53 kort delas ut till fyra spelare: de 52 och en joker. Den som har ruter 3 börjar första given.",
+        "Man spelar ut ett kort, en grupp av samma valör (2 till 4) eller en stege på 3 eller fler i en färg. Nästa måste spela samma form högre eller passa.",
+        "3 är lägst och 2 högst; jokern ersätter vilket kort som helst. När alla andra passar rensas bordet och den som spelade sist spelar ut igen.",
+        "Varje drag med en åtta rensar bordet direkt. Ett fyrtal startar en revolution: fram till nästa slår låga kort höga.",
+        "Den som blir klar först blir President, sedan Vicepresident, Fattig och Tiggare. I nästa giv ger Tiggaren sina 2 bästa kort till Presidenten och får 2 tillbaka; Fattig och Vicepresident byter 1.",
+      ],
+      tips: [
+        "Spela ut ensamma låga kort tidigt, medan de andra fortfarande spelar lågt.",
+        "Spara en tvåa eller jokern för att ta tillbaka bordet när du behöver.",
+        "Räkna spelade jokrar och tvåor: när de är slut styr dina ess.",
+      ],
+      faq: [
+        ["Är President samma sak som Daifugō?", "Ja. Daifugō (大富豪) är det japanska namnet; på andra håll heter det President."],
+        ["Vad gör en åtta?", "Varje drag med en åtta avslutar rundan direkt och du spelar ut igen."],
+        ["Vad är en revolution?", "Ett fyrtal vänder på ordningen: 3 blir starkast och 2 svagast, tills nästa revolution."],
+      ],
+    },
     koikoi: {
       intro:
         "Spela Koi-Koi gratis, tvåmansklassikern med hanafuda (japanska blomkort). Para ihop kort från samma månad, samla kombinationer som kallas yaku och bestäm när du får en ny: stanna och ta poängen, eller säg koi-koi och spela vidare för mer. Möt Hops på Lätt, Medel eller Svår i 3, 6 eller 12 månader.",

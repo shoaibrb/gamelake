@@ -1135,6 +1135,27 @@ const fr: GuideSet = {
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
+    daifugo: {
+      intro:
+        "Jouez gratuitement au Président, le jeu de cartes appelé Daifugō (大富豪) au Japon. Débarrassez-vous de vos cartes avant les autres en battant chaque coup, nettoyez la table avec un 8 et renversez l'ordre avec une révolution. Affrontez trois adversaires en Facile, Moyen ou Difficile, en 3 ou 5 manches.",
+      howTo: [
+        "On distribue 53 cartes à quatre joueurs : les 52 et un joker. Celui qui a le 3 de carreau ouvre la première manche.",
+        "On ouvre avec une carte, un groupe de même valeur (de 2 à 4) ou une suite de 3 cartes ou plus dans une couleur. Les suivants doivent jouer la même forme plus forte, ou passer.",
+        "Le 3 est la plus faible, le 2 la plus forte ; le joker remplace n'importe quelle carte. Quand tous les autres passent, la table est nettoyée et le dernier à avoir joué rouvre.",
+        "Tout coup avec un 8 nettoie la table aussitôt. Un carré déclenche une révolution : jusqu'à la suivante, les petites cartes battent les grandes.",
+        "Le premier à finir devient Président, puis Vice-président, Pauvre et Misérable. À la manche suivante, le Misérable donne ses 2 meilleures cartes au Président et en reçoit 2 ; le Pauvre et le Vice-président en échangent 1.",
+      ],
+      tips: [
+        "Posez tôt vos petites cartes isolées, pendant que les autres jouent encore bas.",
+        "Gardez un 2 ou le joker pour reprendre la main au bon moment.",
+        "Comptez les jokers et les 2 déjà joués : une fois partis, vos as dominent.",
+      ],
+      faq: [
+        ["Le Président, c'est le Daifugō ?", "Oui. Daifugō (大富豪) est le nom japonais ; ailleurs on l'appelle le Président."],
+        ["À quoi sert le 8 ?", "Tout coup contenant un 8 termine le tour aussitôt et vous rouvrez."],
+        ["Qu'est-ce qu'une révolution ?", "Poser un carré renverse l'ordre : le 3 devient la plus forte et le 2 la plus faible, jusqu'à une autre révolution."],
+      ],
+    },
     koikoi: {
       intro:
         "Jouez gratuitement au Koi-Koi, le grand classique à deux du hanafuda (les cartes à fleurs japonaises). Associez les cartes du même mois, réunissez des combinaisons appelées yaku et, quand vous en faites une, décidez : vous arrêter et marquer, ou annoncer koi-koi et continuer pour plus. Affrontez Hops en Facile, Moyen ou Difficile sur 3, 6 ou 12 mois.",

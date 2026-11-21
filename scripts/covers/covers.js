@@ -5691,6 +5691,52 @@ function koikoiLacquer() {
   return o;
 }
 
+/** Daifugō / President 「ネオン居酒屋」: a fan of cards on a wooden counter under two paper lanterns and a pink neon sign. */
+function daifugoNeon() {
+  const bg = U("dbg"), wood = U("dwd"), glow = U("dgl"), lan = U("dln"), sh = U("dsh");
+  let o = `<defs>
+<linearGradient id="${bg}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241029"/><stop offset="1" stop-color="#0d0710"/></linearGradient>
+<linearGradient id="${wood}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2814"/><stop offset="1" stop-color="#1c0e07"/></linearGradient>
+<radialGradient id="${lan}" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffc66a"/><stop offset=".6" stop-color="#ff7a2f"/><stop offset="1" stop-color="#c9301c"/></radialGradient>
+<radialGradient id="${glow}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff2d6f" stop-opacity=".45"/><stop offset="1" stop-color="#ff2d6f" stop-opacity="0"/></radialGradient>
+<filter id="${sh}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>`;
+  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
+  o += `<rect y="230" width="400" height="170" fill="url(#${wood})"/>`;
+  for (let k = 0; k < 6; k++) o += `<path d="M0 ${f(250 + k * 26)} C 120 ${f(244 + k * 26)} 280 ${f(258 + k * 26)} 400 ${f(250 + k * 26)}" stroke="#2a1508" stroke-width="1.4" fill="none" opacity=".5"/>`;
+  o += `<rect y="226" width="400" height="8" fill="#6a3a1c"/>`;
+  // lanterns
+  for (const [x, ch] of [[70, "酒"], [330, "宴"]]) {
+    o += `<circle cx="${x}" cy="70" r="70" fill="url(#${glow})" opacity=".55"/>`;
+    o += `<line x1="${x}" y1="0" x2="${x}" y2="26" stroke="#2a1508" stroke-width="2"/>`;
+    o += `<rect x="${x - 24}" y="26" width="48" height="70" rx="24" fill="url(#${lan})"/>`;
+    for (let k = 1; k < 5; k++) o += `<path d="M${x - 23} ${26 + k * 14} H${x + 23}" stroke="#a52714" stroke-width="1" opacity=".5"/>`;
+    o += `<text x="${x}" y="70" text-anchor="middle" font-size="22" font-weight="800" fill="#3a0c06" font-family="sans-serif">${ch}</text>`;
+  }
+  // neon sign
+  o += `<ellipse cx="200" cy="78" rx="110" ry="46" fill="url(#${glow})"/>`;
+  o += `<rect x="128" y="52" width="144" height="54" rx="12" fill="none" stroke="#ff5c8a" stroke-width="3" opacity=".9"/>`;
+  o += `<text x="200" y="93" text-anchor="middle" font-size="34" font-weight="900" fill="#ffd0de" stroke="#ff2d6f" stroke-width="1.2" font-family="sans-serif" style="filter:drop-shadow(0 0 6px #ff2d6f)">大富豪</text>`;
+  // the fan
+  const card = (r, su, x, y, a, joker) => {
+    const red = su === "♥" || su === "♦";
+    const ink = joker ? "#7a3db8" : red ? "#c8283a" : "#1d1d22";
+    let c = `<g transform="translate(${x} ${y}) rotate(${a})">`;
+    c += `<rect x="-36" y="-50" width="76" height="106" rx="9" fill="#000" opacity=".55" filter="url(#${sh})"/>`;
+    c += `<rect x="-38" y="-54" width="76" height="106" rx="9" fill="#fbf8f1"/>`;
+    if (joker) c += `<text x="0" y="-8" text-anchor="middle" font-size="13" font-weight="800" fill="${ink}" font-family="sans-serif">JOKER</text><text x="0" y="30" text-anchor="middle" font-size="34" fill="${ink}">★</text>`;
+    else c += `<text x="-30" y="-30" font-size="22" font-weight="800" fill="${ink}" font-family="sans-serif">${r}</text><text x="-30" y="-10" font-size="17" fill="${ink}">${su}</text><text x="30" y="42" text-anchor="end" font-size="40" fill="${ink}">${su}</text>`;
+    return c + `</g>`;
+  };
+  const fan = [["8", "♣", -30], ["J", "♠", -15], ["J", "♥", 0], ["2", "♠", 15], ["", "", 30]];
+  fan.forEach(([r, su, a], i) => {
+    const rad = (a * Math.PI) / 180;
+    o += card(r, su, f(200 + Math.sin(rad) * 150), f(400 - Math.cos(rad) * 150 - 40), a, i === 4);
+  });
+  o += `<circle cx="200" cy="230" r="150" fill="url(#${glow})" opacity=".25"/>`;
+  return o;
+}
+
 function gomokuSumi() {
   const bg = U("gbg"), pap = U("gpa"), ink = U("gin"), red = U("gre"), bam = U("gba"), fib = U("gfi"), blur = U("gbl"), cl = U("gcl");
   let o = `<defs>
@@ -6498,6 +6544,7 @@ const COVERS = {
   janggi: janggiWood,
   gomoku: gomokuSumi,
   koikoi: koikoiLacquer,
+  daifugo: daifugoNeon,
   mapquiz,
   scopa,
   tressette,

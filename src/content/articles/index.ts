@@ -15,6 +15,7 @@ import gomokuWin from "./en/how-to-win-gomoku";
 import hanafudaRules from "./en/hanafuda-rules";
 import hanafudaYaku from "./en/hanafuda-yaku";
 import hanafudaCards from "./en/hanafuda-cards";
+import presidentRules from "./en/president-card-game-rules";
 import starBattleSolve from "./en/how-to-solve-star-battle";
 import logicPuzzlesAdults from "./en/logic-puzzles-for-adults";
 import tangramWhat from "./en/what-is-a-tangram";
@@ -280,6 +281,7 @@ export const articles: Article[] = [
   hanafudaRules,
   hanafudaYaku,
   hanafudaCards,
+  presidentRules,
   starBattleSolve,
   logicPuzzlesAdults,
   tangramWhat,

@@ -1135,6 +1135,27 @@ const pl: GuideSet = {
         ["Czy do gry online potrzebne jest konto?", "Nie. Jest za darmo i nie trzeba się rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka miłych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
       ],
     },
+    daifugo: {
+      intro:
+        "Zagraj za darmo w Prezydenta, grę karcianą znaną w Japonii jako Daifugō (大富豪). Pozbądź się kart przed innymi, przebijając każde zagranie, czyść stół ósemką i odwracaj kolejność rewolucją. Graj z trzema rywalami na poziomie Łatwy, Średni lub Trudny, przez 3 lub 5 rozdań.",
+      howTo: [
+        "53 karty rozdaje się czterem graczom: 52 i joker. Pierwsze rozdanie zaczyna ten, kto ma 3 karo.",
+        "Wychodzący kładzie jedną kartę, grupę tej samej wartości (od 2 do 4) albo strit z 3+ kart w jednym kolorze. Kolejni muszą zagrać ten sam kształt wyżej albo spasować.",
+        "3 to najniższa karta, 2 najwyższa; joker zastępuje każdą kartę. Gdy wszyscy inni spasują, stół się czyści i znów wychodzi ten, kto zagrał ostatni.",
+        "Każde zagranie z ósemką od razu czyści stół. Czwórka uruchamia rewolucję: do następnej niskie karty biją wysokie.",
+        "Kto skończy pierwszy, zostaje Prezydentem, potem Wiceprezydent, Biedak i Żebrak. W następnym rozdaniu Żebrak oddaje 2 najlepsze karty Prezydentowi i dostaje 2; Biedak i Wiceprezydent wymieniają się 1.",
+      ],
+      tips: [
+        "Pozbywaj się wcześnie pojedynczych niskich kart, póki inni grają nisko.",
+        "Trzymaj dwójkę lub jokera, by odzyskać stół, gdy go potrzebujesz.",
+        "Licz zagrane jokery i dwójki: gdy ich zabraknie, twoje asy rządzą.",
+      ],
+      faq: [
+        ["Czy Prezydent to Daifugō?", "Tak. Daifugō (大富豪) to nazwa japońska; gdzie indziej gra nazywa się Prezydent."],
+        ["Co robi ósemka?", "Każde zagranie z ósemką od razu kończy kolejkę i znów wychodzisz ty."],
+        ["Co to jest rewolucja?", "Zagranie czwórki odwraca kolejność: 3 staje się najsilniejszą kartą, a 2 najsłabszą, aż do kolejnej rewolucji."],
+      ],
+    },
     koikoi: {
       intro:
         "Zagraj za darmo w Koi-Koi, klasyczną grę dla dwojga w hanafudę (japońskie karty kwiatowe). Łącz karty z tego samego miesiąca, zbieraj układy zwane yaku, a gdy ułożysz nowy, zdecyduj: zatrzymać się i zapisać punkty czy powiedzieć koi-koi i grać dalej po więcej. Graj z Hopsem na poziomie Łatwy, Średni lub Trudny przez 3, 6 albo 12 miesięcy.",

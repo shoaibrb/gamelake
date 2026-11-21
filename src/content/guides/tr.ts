@@ -1135,6 +1135,27 @@ const tr: GuideSet = {
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
+    daifugo: {
+      intro:
+        "Japonya'da Daifugō (大富豪) diye bilinen kart oyunu Başkan'ı ücretsiz oyna. Her hamleyi daha güçlüsüyle geçerek kartlarını herkesten önce bitir, masayı 8 ile temizle ve devrimle sıralamayı tersine çevir. Üç rakibe karşı Kolay, Orta ya da Zor seviyede 3 veya 5 el oyna.",
+      howTo: [
+        "53 kart dört oyuncuya dağıtılır: 52 kart ve bir joker. İlk eli karo 3'ü olan başlatır.",
+        "Açan oyuncu tek kart, aynı değerden bir grup (2-4 kart) ya da aynı renkten 3 veya daha fazla kartlık seri atar. Sonrakiler aynı şekli daha yüksek atmalı ya da pas geçmeli.",
+        "3 en düşük, 2 en yüksek karttır; joker her kartın yerine geçer. Diğer herkes pas geçince masa temizlenir ve son atan yeniden açar.",
+        "İçinde 8 olan her hamle masayı hemen temizler. Dörtlü bir devrim başlatır: bir sonrakine kadar düşük kartlar yüksekleri yener.",
+        "İlk bitiren Başkan olur, ardından Başkan yardımcısı, Yoksul ve Dilenci. Sonraki elde Dilenci en iyi 2 kartını Başkan'a verip 2 kart alır; Yoksul ile Başkan yardımcısı 1 kart değişir.",
+      ],
+      tips: [
+        "Tek düşük kartlarını, diğerleri hâlâ düşük oynarken erkenden at.",
+        "Masayı geri almak için bir 2 ya da jokeri sakla.",
+        "Oynanan jokerleri ve 2'leri say: bitince asların masaya hükmeder.",
+      ],
+      faq: [
+        ["Başkan ile Daifugō aynı mı?", "Evet. Daifugō (大富豪) Japonca adıdır; başka yerlerde Başkan (President) diye bilinir."],
+        ["8 ne yapar?", "İçinde 8 olan her hamle turu hemen bitirir ve yeniden sen açarsın."],
+        ["Devrim nedir?", "Dörtlü atmak sıralamayı tersine çevirir: 3 en güçlü, 2 en zayıf kart olur, ta ki yeni bir devrime kadar."],
+      ],
+    },
     koikoi: {
       intro:
         "Hanafuda'nın (Japon çiçek kartları) iki kişilik klasiği Koi-Koi'yi ücretsiz oyna. Aynı ayın kartlarını eşleştir, yaku denen setleri topla ve bir set yaptığında karar ver: durup puanı al ya da koi-koi deyip daha fazlası için devam et. Hops'a karşı Kolay, Orta ya da Zor seviyede 3, 6 veya 12 ay oyna.",

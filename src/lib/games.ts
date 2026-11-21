@@ -2,6 +2,7 @@ import type { Locale } from "./i18n";
 import { coupleGames, coupleIds } from "./coupleGames";
 
 export type GameArt =
+  | "daifugo"
   | "koikoi"
   | "drift"
   | "stickragdoll"
@@ -127,7 +128,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "yutnori", "janggi",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "yutnori", "janggi",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -2216,6 +2217,28 @@ export const games: Game[] = [
       sv: "Japans blomkortsspel: para ihop månader, samla kombinationer och stanna eller säg koi-koi mot Hops.",
       ja: "同じ月の札を合わせて役をそろえよう。Hopsと「こいこい」か「勝負」か。",
       ko: "같은 달의 꽃을 맞춰 족보를 모아요. Hops와 코이코이냐 멈추기냐.",
+    },
+  },
+  {
+    id: "daifugo",
+    art: "daifugo",
+    category: "cards",
+    // Ahrefs 21 Nov 2026: JP 大富豪 32K KD 8 (+オンライン 2.9K, 無料 1.6K); US president card game 1.1K KD 4; elsewhere under 900
+    name: { en: "President", es: "Presidente", pt: "Presidente", tr: "Başkan", fr: "Président", de: "Präsident", it: "Presidente", pl: "Prezydent", nl: "Presidenten", sv: "President", ja: "大富豪", ko: "대부호" },
+    slug: { en: "president-card-game", es: "presidente", pt: "presidente", tr: "baskan", fr: "president", de: "praesident", it: "presidente", pl: "prezydent", nl: "presidenten", sv: "president", ja: "daifugo", ko: "president-card-game" },
+    blurb: {
+      en: "The climbing card game: beat every play, cut with an 8, start a revolution and finish first to be President.",
+      es: "El juego de cartas de subir: supera cada jugada, corta con un 8, haz una revolución y termina primero para ser Presidente.",
+      pt: "O jogo de cartas de subir: supere cada jogada, corte com um 8, faça uma revolução e termine primeiro para ser Presidente.",
+      tr: "Tırmanma kart oyunu: her hamleyi geç, 8 ile kes, devrim yap ve ilk bitirip Başkan ol.",
+      fr: "Le jeu de cartes où l'on monte : battez chaque coup, coupez au 8, lancez une révolution et finissez premier pour être Président.",
+      de: "Das Kletter-Kartenspiel: jeden Zug überbieten, mit der 8 abräumen, Revolution starten und als Erster Präsident werden.",
+      it: "Il gioco di carte a salire: batti ogni giocata, taglia con l'8, fai la rivoluzione e finisci per primo per essere Presidente.",
+      pl: "Karciana wspinaczka: przebijaj każde zagranie, tnij ósemką, zrób rewolucję i skończ pierwszy, by zostać Prezydentem.",
+      nl: "Het klimkaartspel: overtroef elke zet, veeg met een 8, start een revolutie en word als eerste President.",
+      sv: "Klätterkortspelet: slå varje drag, rensa med en åtta, starta en revolution och bli President först.",
+      ja: "場より強い札を出して手札をなくそう。8切りと革命ありで、目指すは大富豪。",
+      ko: "판보다 센 카드를 내서 손패를 비워요. 8 끊기와 혁명으로 대부호를 노려요.",
     },
   },
   {

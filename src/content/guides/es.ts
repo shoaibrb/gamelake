@@ -1135,6 +1135,27 @@ const es: GuideSet = {
         ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
+    daifugo: {
+      intro:
+        "Juega gratis al Presidente, el juego de cartas que en Japón se llama Daifugō (大富豪). Quédate sin cartas antes que los demás superando cada jugada, limpia la mesa con un 8 y dale la vuelta al orden con una revolución. Juega contra tres rivales en Fácil, Medio o Difícil, a 3 o 5 partidas.",
+      howTo: [
+        "Se reparten 53 cartas entre cuatro jugadores: la baraja de 52 y un comodín. Empieza la primera partida quien tenga el 3 de diamantes.",
+        "Quien empieza puede jugar una carta, un grupo del mismo valor (de 2 a 4) o una escalera de 3 o más del mismo palo. Los siguientes deben jugar la misma forma con más valor, o pasar.",
+        "El 3 es la carta más baja y el 2 la más alta; el comodín vale por cualquiera. Cuando todos los demás pasan, la mesa se limpia y vuelve a empezar quien jugó el último.",
+        "Cualquier jugada con un 8 limpia la mesa al instante. Cuatro iguales provocan una revolución: hasta la siguiente, las cartas bajas ganan a las altas.",
+        "El primero en terminar es el Presidente, luego Vicepresidente, Pobre y Mendigo. En la siguiente partida el Mendigo da sus 2 mejores cartas al Presidente y recibe 2; el Pobre y el Vicepresidente cambian 1.",
+      ],
+      tips: [
+        "Suelta pronto las cartas bajas sueltas, mientras los demás aún juegan bajo.",
+        "Guarda un 2 o el comodín para recuperar la mano cuando la necesites.",
+        "Cuenta los comodines y doses ya jugados: cuando no quedan, tus ases mandan.",
+      ],
+      faq: [
+        ["¿El Presidente es lo mismo que el Daifugō?", "Sí. Daifugō (大富豪) es el nombre japonés; en muchos países se llama Presidente."],
+        ["¿Qué hace un 8?", "Cualquier jugada con un 8 termina la ronda al momento y vuelves a empezar tú."],
+        ["¿Qué es una revolución?", "Jugar cuatro iguales invierte el orden: el 3 pasa a ser la más fuerte y el 2 la más débil, hasta otra revolución."],
+      ],
+    },
     koikoi: {
       intro:
         "Juega gratis al Koi-Koi, el clásico para dos del hanafuda (las cartas de flores japonesas). Junta cartas del mismo mes, reúne combinaciones llamadas yaku y, cuando hagas una, decide: plantarte y sumar, o cantar koi-koi y seguir a por más. Juega contra Hops en Fácil, Medio o Difícil durante 3, 6 o 12 meses.",

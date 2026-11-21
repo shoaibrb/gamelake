@@ -1135,6 +1135,28 @@ const en: GuideSet = {
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
+    daifugo: {
+      intro:
+        "Play President free online, the climbing card game known in Japan as Daifugō (大富豪). Get rid of all your cards before the others by beating each play with a stronger one, clear the table with an 8 and flip the whole order with a revolution. Play three opponents at Easy, Medium or Hard over 3 or 5 games.",
+      howTo: [
+        "53 cards are dealt to four players: the 52 plus one Joker. The holder of the 3 of diamonds starts the first game.",
+        "Lead any single card, a set of the same rank (2 to 4 cards) or a run of 3 or more cards in one suit. The next players must play the same shape with a higher rank, or pass.",
+        "3 is the lowest card and 2 the highest; the Joker can stand for any card. When everyone else passes, the table clears and the last player leads again.",
+        "Any play with an 8 clears the table at once (8 cut). Four of a kind starts a revolution: until the next one, low cards beat high cards.",
+        "The first player out becomes President, then Vice-President, Poor and Pauper. From the next game the Pauper gives their 2 best cards to the President and gets 2 back; the Poor and the Vice-President swap 1.",
+      ],
+      tips: [
+        "Get rid of awkward low singles early, while others still play low cards.",
+        "Keep a 2 or the Joker to win the table back when you need the lead.",
+        "Count the Jokers and 2s already played: once they are gone, your Aces rule the table.",
+      ],
+      faq: [
+        ["Is President the same as Daifugō?", "Yes. Daifugō (大富豪, also Daihinmin) is the Japanese name; it's also called President around the world."],
+        ["What does an 8 do?", "Any play containing an 8 ends the round at once and you lead again (the 8 cut)."],
+        ["What is a revolution?", "Playing four of a kind turns the order upside down: 3 becomes the strongest card and 2 the weakest, until another revolution."],
+        ["Can the 3 of spades beat the Joker?", "Yes: a lone 3 of spades beats a lone Joker, as in many Japanese house rules."],
+      ],
+    },
     koikoi: {
       intro:
         "Play Koi-Koi free online, the classic two-player game of hanafuda (Japanese flower cards). Match cards of the same month, collect sets called yaku, and when you make one decide: stop and score, or call koi-koi and play on for more. Play Hops at Easy, Medium or Hard over 3, 6 or 12 months.",

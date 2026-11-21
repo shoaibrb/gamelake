@@ -298,7 +298,8 @@ export function cozyEnd(o: { kicker: string; stamp?: ReactNode; extra?: (p: EndP
           <dl className={cz.cells}>
             {end.cells.slice(0, 3).map((c) => (
               <div key={c.label}>
-                <dd>{c.value}</dd>
+                {/* a word value (a rank, a name) gets a smaller size so it never breaks mid-word */}
+                <dd className={String(c.value).length > 6 && /\p{L}{5}/u.test(String(c.value)) ? cz.long : undefined}>{c.value}</dd>
                 <dt>{c.label}</dt>
               </div>
             ))}

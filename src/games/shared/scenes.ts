@@ -853,6 +853,17 @@ export const SCENES: Record<string, Scene> = {
       ["discs", 97, 96, 110, 180],
     ],
   },
+  // Daifugō: a dark izakaya over a wooden counter, faint pink rings
+  daifugo: {
+    c: ["#2a1433", "#170b14", "#1c0e07"],
+    tex: "grain",
+    ink: "#ff5c8a",
+    a: 0.05,
+    marks: [
+      ["rings", 6, 10, 130, 0],
+      ["rings", 94, 92, 110, 0, 0.04],
+    ],
+  },
   // Koi-Koi: black lacquer with a warm red glow, faint gold rings in two corners
   koikoi: {
     c: ["#2a1512", "#170b09", "#0b0605"],

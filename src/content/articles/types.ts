@@ -93,6 +93,16 @@ export type HanafudaDiagram = {
   /** Cards to ring in gold. */
   ring?: number[];
 };
+/**
+ * Daifugō / President cards in the game's neon izakaya look: rows of card ids (rank × 4 + suit, rank 0 = 3 … 12 = 2, suit ♠♥♦♣;
+ * 52 = Joker, as in daifugo/engine.ts), each row with an optional label; `ring` cards glow pink.
+ */
+export type DaifugoDiagram = {
+  kind: "daifugo";
+  rows: number[][];
+  labels?: string[];
+  ring?: number[];
+};
 export type GomokuDiagram = {
   kind: "gomoku";
   rows: string[];
@@ -664,6 +674,7 @@ export type DiagramSpec =
   | MancalaDiagram
   | GomokuDiagram
   | HanafudaDiagram
+  | DaifugoDiagram
   | HeartsDiagram
   | PyramidDiagram
   | LettersDiagram

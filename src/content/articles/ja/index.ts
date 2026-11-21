@@ -16,6 +16,8 @@ import t_fruit_merge_fruit_order from "./fruit-merge-fruit-order";
 import t_hanafuda_rules from "./hanafuda-rules";
 import t_hanafuda_yaku from "./hanafuda-yaku";
 import t_hanafuda_cards from "./hanafuda-cards";
+// 大富豪 ルール 6.0K KD 1 (+ルール 一覧 2.0K, ローカルルール 800)
+import t_daifugo_rules from "./president-card-game-rules";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_play_pool,
@@ -27,4 +29,5 @@ export const translations: TranslatedArticle[] = [
   t_hanafuda_rules,
   t_hanafuda_yaku,
   t_hanafuda_cards,
+  t_daifugo_rules,
 ];

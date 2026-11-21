@@ -1135,6 +1135,27 @@ const de: GuideSet = {
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
+    daifugo: {
+      intro:
+        "Spiel Präsident kostenlos, das Kartenspiel, das in Japan Daifugō (大富豪) heißt. Werde deine Karten vor den anderen los, indem du jeden Zug überbietest, räum den Tisch mit einer 8 ab und dreh die Reihenfolge mit einer Revolution um. Spiel gegen drei Gegner auf Leicht, Mittel oder Schwer über 3 oder 5 Runden.",
+      howTo: [
+        "53 Karten werden an vier Spieler verteilt: die 52 und ein Joker. Wer die Karo-3 hat, beginnt die erste Runde.",
+        "Ausgespielt wird eine Karte, eine Gruppe gleicher Werte (2 bis 4) oder eine Straße aus 3 oder mehr Karten einer Farbe. Die Nächsten müssen dieselbe Form höher legen oder passen.",
+        "Die 3 ist die niedrigste Karte, die 2 die höchste; der Joker ersetzt jede Karte. Passen alle anderen, wird der Tisch abgeräumt und wer zuletzt gelegt hat, spielt wieder aus.",
+        "Jeder Zug mit einer 8 räumt den Tisch sofort ab. Ein Vierling startet eine Revolution: bis zur nächsten schlagen niedrige Karten hohe.",
+        "Wer zuerst fertig ist, wird Präsident, dann Vizepräsident, Armer und Bettler. In der nächsten Runde gibt der Bettler seine 2 besten Karten an den Präsidenten und bekommt 2 zurück; Armer und Vizepräsident tauschen 1.",
+      ],
+      tips: [
+        "Werde niedrige Einzelkarten früh los, solange die anderen noch niedrig spielen.",
+        "Behalte eine 2 oder den Joker, um den Tisch zurückzuholen, wenn du ihn brauchst.",
+        "Zähl die gespielten Joker und Zweien: sind sie weg, regieren deine Asse.",
+      ],
+      faq: [
+        ["Ist Präsident dasselbe wie Daifugō?", "Ja. Daifugō (大富豪) ist der japanische Name; anderswo heißt es Präsident."],
+        ["Was macht eine 8?", "Jeder Zug mit einer 8 beendet die Runde sofort, und du spielst wieder aus."],
+        ["Was ist eine Revolution?", "Ein Vierling dreht die Reihenfolge um: die 3 wird die stärkste Karte und die 2 die schwächste, bis zur nächsten Revolution."],
+      ],
+    },
     koikoi: {
       intro:
         "Spiel Koi-Koi kostenlos, den Klassiker für zwei aus dem Hanafuda (japanische Blumenkarten). Lege Karten desselben Monats zusammen, sammle Kombinationen namens Yaku und entscheide bei jeder neuen: aufhören und punkten oder Koi-Koi rufen und für mehr weiterspielen. Spiel gegen Hops auf Leicht, Mittel oder Schwer über 3, 6 oder 12 Monate.",
