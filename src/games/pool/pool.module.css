@@ -1036,12 +1036,13 @@
 }
 
 @container pool (max-width: 820px) {
-  /* narrow frames: the tools (3D/2D, sound, full screen) top left, where a phone sees them as the page opens (22 Nov 2026,
-     Shoaib: at the bottom they sat below the screen and a swipe on the table aims instead of scrolling); the players one
-     row lower, spin and the fine-aim strip at the bottom */
+  /* narrow frames: the tools (3D/2D, sound, full screen) top RIGHT like every other game's bar, where a phone sees them as the
+     page opens (22 Nov 2026, Shoaib: at the bottom they sat below the screen and a swipe on the table aims instead of scrolling;
+     top left cut off the sound card, which opens leftward); the players one row lower, spin and the fine-aim strip at the bottom */
   .tools {
     top: 8px;
-    left: 8px;
+    left: auto;
+    right: 8px;
     gap: 5px;
   }
   .hud {
@@ -1065,6 +1066,7 @@
   }
   .full .tools {
     margin-top: env(safe-area-inset-top);
+    margin-right: env(safe-area-inset-right);
   }
   .bottom {
     bottom: 10px;

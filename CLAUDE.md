@@ -1542,7 +1542,7 @@ turn of the other side): the scene is built at a graphics level from `src/games/
 chip guess Drift uses too; `?q=0|1|2` to test): 2 everything; 1 ≤ 1.5× pixels and plain PCF shadows; 0 also drops the area light (an
 off-vertical directional light instead: straight overhead its glare washed the rails out), the room's fill lights, every coat/sheen/
 iridescence/transmission (`thin()`) and the furniture models. During play `watch` only lowers the resolution and saves a lower level for
-the next visit (never after the first 10 s of loading). Phones' tools (3D/2D, sound, full screen) sit top left above the players, so
+the next visit (never after the first 10 s of loading). Phones' tools (3D/2D, sound, full screen) sit top right above the players (top left cut off the sound card), so
 full screen is on screen when the page opens (a swipe on the table aims, it doesn't scroll). In 3D the other side's turn uses
 `restCam` (a high 3D view from the cue ball's side), never the top view; the lens angle eases (`fovWant`).
 SEO (18 Nov 2026, Ahrefs via Chrome, Iftikhar profile; full list in the project doc gamelake-pool-seo; Shoaib: only terms of 1K+ are worth

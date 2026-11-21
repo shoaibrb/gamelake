@@ -6,7 +6,7 @@ import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { addFontCss } from "../shared/fontLink";
 import { useFull } from "../shared/edgeFrame";
-import { gameName } from "@/lib/games";
+import { gameName } from "@/lib/gameNames";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";

@@ -98,7 +98,7 @@ function fitHud(sc: { setInsets: (t: number, r: number, b: number, l: number) =>
   const h = el?.clientHeight || window.innerHeight;
   const ins =
     h <= 480 && w > h * 1.3 ? [46, 60, 30, 42]
-    // narrow frames: the tools top left above the players, Hops' chip and the fine-aim strip at the bottom
+    // narrow frames: the tools top right above the players, Hops' chip and the fine-aim strip at the bottom
     : w <= 560 ? [100, 50, 64, 28]
     : w <= 820 ? [116, 66, 68, 48]
     : [74, 68, 62, 46];
