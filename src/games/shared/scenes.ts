@@ -853,6 +853,17 @@ export const SCENES: Record<string, Scene> = {
       ["discs", 97, 96, 110, 180],
     ],
   },
+  // Koi-Koi: black lacquer with a warm red glow, faint gold rings in two corners
+  koikoi: {
+    c: ["#2a1512", "#170b09", "#0b0605"],
+    tex: "grain",
+    ink: "#e3bb63",
+    a: 0.05,
+    marks: [
+      ["rings", 6, 10, 140, 0],
+      ["rings", 94, 92, 120, 0, 0.04],
+    ],
+  },
   // Gomoku: sumi ink stone room, five stones on a slant in two corners
   gomoku: {
     c: ["#2d2823", "#211d1a", "#161311"],

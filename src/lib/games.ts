@@ -2,6 +2,7 @@ import type { Locale } from "./i18n";
 import { coupleGames, coupleIds } from "./coupleGames";
 
 export type GameArt =
+  | "koikoi"
   | "drift"
   | "stickragdoll"
   | "rooftop"
@@ -125,7 +126,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "yutnori",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain", "koikoi", "yutnori",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -2170,6 +2171,28 @@ export const games: Game[] = [
       sv: "Den italienska stickspelsklassikern: vinn stick, kapa åt dig essen och treorna och låt en liten trumf slå ett stort ess.",
       ja: "イタリアの定番トリックテイキング。トリックを取り、エースと3を集め、小さな切り札で大きなエースを打ち負かそう。",
       ko: "이탈리아 트릭 테이킹 고전: 트릭을 이기고 에이스와 3을 챙기고, 작은 으뜸패로 큰 에이스를 꺾어요.",
+    },
+  },
+  {
+    id: "koikoi",
+    art: "koikoi",
+    category: "cards",
+    // Ahrefs JP 21 Nov 2026: 花札 58K a month KD 10, こいこい 10K KD 10, 花札 ルール 7.0K KD 8
+    name: { en: "Koi-Koi", es: "Koi-Koi", pt: "Koi-Koi", tr: "Koi-Koi", fr: "Koi-Koi", de: "Koi-Koi", it: "Koi-Koi", pl: "Koi-Koi", nl: "Koi-Koi", sv: "Koi-Koi", ja: "花札 こいこい", ko: "하나후다 코이코이" },
+    slug: { en: "koi-koi", es: "koi-koi", pt: "koi-koi", tr: "koi-koi", fr: "koi-koi", de: "koi-koi", it: "koi-koi", pl: "koi-koi", nl: "koi-koi", sv: "koi-koi", ja: "hanafuda", ko: "koi-koi" },
+    blurb: {
+      en: "Japan's flower-card game: match the months, build sets, then stop or call koi-koi against Hops.",
+      es: "El juego japonés de cartas de flores: junta meses, forma combinaciones y plántate o canta koi-koi contra Hops.",
+      pt: "O jogo japonês de cartas de flores: junte os meses, forme combinações e pare ou peça koi-koi contra o Hops.",
+      tr: "Japonya'nın çiçek kartı oyunu: ayları eşleştir, setler yap, sonra Hops'a karşı dur ya da koi-koi de.",
+      fr: "Le jeu japonais des cartes à fleurs : associez les mois, réunissez des combinaisons, puis arrêtez ou annoncez koi-koi contre Hops.",
+      de: "Japans Blumenkartenspiel: Monate zusammenlegen, Kombinationen sammeln, dann aufhören oder Koi-Koi rufen, gegen Hops.",
+      it: "Il gioco giapponese delle carte dei fiori: abbina i mesi, fai combinazioni, poi fermati o di' koi-koi contro Hops.",
+      pl: "Japońska gra w karty kwiatowe: łącz miesiące, zbieraj układy, a potem stop albo koi-koi przeciwko Hopsowi.",
+      nl: "Het Japanse bloemenkaartspel: combineer maanden, verzamel combinaties en stop of roep koi-koi tegen Hops.",
+      sv: "Japans blomkortsspel: para ihop månader, samla kombinationer och stanna eller säg koi-koi mot Hops.",
+      ja: "同じ月の札を合わせて役をそろえよう。Hopsと「こいこい」か「勝負」か。",
+      ko: "같은 달의 꽃을 맞춰 족보를 모아요. Hops와 코이코이냐 멈추기냐.",
     },
   },
   {

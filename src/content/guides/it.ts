@@ -1111,6 +1111,28 @@ const it: GuideSet = {
         ["Serve un account per giocare online?", "No. È gratis e non devi registrarti: GameLake dà a ogni giocatore un nome ospite in automatico. Non c’è una chat libera, solo qualche simpatica emote. Puoi creare un account più avanti per tenere i tuoi progressi su un altro dispositivo."],
       ],
     },
+    koikoi: {
+      intro:
+        "Gioca gratis a Koi-Koi, il classico per due dell'hanafuda (le carte dei fiori giapponesi). Abbina carte dello stesso mese, raccogli combinazioni chiamate yaku e, quando ne fai una, decidi: fermarti e segnare, o dire koi-koi e continuare per di più. Sfida Hops a livello Facile, Medio o Difficile per 3, 6 o 12 mesi.",
+      howTo: [
+        "Le 48 carte mostrano i fiori di 12 mesi, quattro carte per mese. Ogni giocatore riceve 8 carte e altre 8 sono scoperte sul tavolo.",
+        "Nel tuo turno gioca una carta. Se sul tavolo c'è lo stesso fiore (mese), prendi entrambe; se ne corrispondono due, ne scegli una; se ne corrispondono tre, le prendi tutte e quattro. Altrimenti la tua carta resta sul tavolo.",
+        "Poi si gira la prima carta del mazzo, che fa lo stesso.",
+        "Le carte prese formano combinazioni (yaku): Tre luci, Lespedeza-cervo-farfalle, i nastri rossi con poesia, i nastri blu, 5 animali, 5 nastri, 10 semplici e altre.",
+        "Quando fai una combinazione nuova scegli: Fermati per segnare ora, o Koi-koi per continuare. Se dopo il tuo koi-koi Hops segna prima, resti a zero. Da 7 punti in su valgono doppio.",
+      ],
+      tips: [
+        "Le luci e la coppa di sake valgono di più: prendile appena puoi.",
+        "Guarda le carte di Hops: se gli manca una carta per una combinazione, prendila o non lasciarla sul tavolo.",
+        "Di' koi-koi presto se hai pochi punti; fermati quando Hops è vicino a una combinazione o hai poche carte in mano.",
+      ],
+      faq: [
+        ["Come si gioca a Koi-Koi?", "Gioca una carta per prendere una carta dello stesso mese dal tavolo, poi gira il mazzo e fai lo stesso. Raccogli yaku e, quando ne fai uno, fermati o di' koi-koi."],
+        ["Che cosa vuol dire koi-koi?", "Vuol dire «vieni, vieni»: continui per segnare di più. Se l'avversario segna prima, quel mese resti a zero."],
+        ["Quali sono gli yaku migliori?", "Cinque luci (10 punti), Quattro luci (8), Quattro luci con pioggia (7), poi Tre luci, Lespedeza-cervo-farfalle e i nastri (5 ciascuno)."],
+        ["Si gioca a soldi?", "No. Qui Koi-Koi si gioca solo a punti contro Hops. Non si scommette né si compra nulla."],
+      ],
+    },
     gomoku: {
       intro:
         "Gioca a gomoku gratis online, il gioco giapponese del cinque in fila (五目並べ). A turno posate pietre su un tavoliere 15×15: vince chi allinea per primo cinque pietre. Sfida Hops a livello Facile, Medio o Difficile, un amico sullo stesso dispositivo o qualcuno online con un link.",

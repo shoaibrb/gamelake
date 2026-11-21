@@ -1111,6 +1111,28 @@ const nl: GuideSet = {
         ["Heb ik een account nodig om online te spelen?", "Nee. Het is gratis en je hoeft je nergens voor aan te melden: GameLake geeft elke speler automatisch een gastnaam. Er is geen open chat, alleen een paar vriendelijke emoji-reacties. Later kun je een account maken om je voortgang op een ander apparaat te bewaren."],
       ],
     },
+    koikoi: {
+      intro:
+        "Speel gratis Koi-Koi, de klassieker voor twee met hanafuda (Japanse bloemenkaarten). Combineer kaarten van dezelfde maand, verzamel combinaties die yaku heten en kies bij elke nieuwe: stoppen en scoren, of koi-koi roepen en doorspelen voor meer. Speel tegen Hops op Makkelijk, Gemiddeld of Moeilijk over 3, 6 of 12 maanden.",
+      howTo: [
+        "De 48 kaarten tonen bloemen van 12 maanden, vier kaarten per maand. Iedereen krijgt 8 kaarten en er liggen er 8 open op tafel.",
+        "Speel in je beurt een kaart. Ligt dezelfde bloem (maand) op tafel, dan pak je ze allebei; passen er twee, dan kies je er één; passen er drie, dan pak je alle vier. Anders blijft je kaart op tafel liggen.",
+        "Daarna wordt de bovenste kaart van de stapel omgedraaid en doet hetzelfde.",
+        "Gepakte kaarten vormen combinaties (yaku): Drie lichten, Klaver-hert-vlinders, de rode gedichtlinten, de blauwe linten, 5 dieren, 5 linten, 10 gewone en meer.",
+        "Bij een nieuwe combinatie kies je: Stoppen en nu scoren, of Koi-koi en doorspelen. Scoort Hops na jouw koi-koi eerst, dan krijg je niets. Vanaf 7 punten telt het dubbel.",
+      ],
+      tips: [
+        "Lichten en de sakekom zijn het meest waard: pak ze als het kan.",
+        "Let op de kaarten van Hops: mist Hops één kaart voor een combinatie, pak die dan of leg hem niet op tafel.",
+        "Roep vroeg koi-koi met een kleine score; stop als Hops bijna een combinatie heeft of je hand bijna leeg is.",
+      ],
+      faq: [
+        ["Hoe speel je Koi-Koi?", "Speel een kaart om een tafelkaart van dezelfde maand te pakken, draai dan de stapel om en doe hetzelfde. Verzamel yaku en stop of roep koi-koi als je er een maakt."],
+        ["Wat betekent koi-koi?", "Zoiets als „kom op”: je speelt door om meer te scoren. Scoort de ander eerst, dan krijg je die maand niets."],
+        ["Welke yaku zijn het best?", "Vijf lichten (10 punten), Vier lichten (8), Vier lichten in de regen (7), dan Drie lichten, Klaver-hert-vlinders en de linten (elk 5)."],
+        ["Speel je om geld?", "Nee. Hier speel je Koi-Koi alleen om punten tegen Hops. Er wordt niets ingezet of gekocht."],
+      ],
+    },
     gomoku: {
       intro:
         "Speel vijf op een rij gratis online, het Japanse spel gomoku (五目並べ). Om de beurt zet je een steen op een bord van 15×15, en wie als eerste vijf op een rij heeft, wint. Speel tegen Hops op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op hetzelfde apparaat of online met een link.",

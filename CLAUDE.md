@@ -86,6 +86,19 @@ turned a quarter (10 × 17; drawing only). Numbers in Lilita One (`/fonts/appleg
 Relax to the end card with Hops' hints), `classic.py` (2-minute clock with Playwright's clock, Daily's golden apples).
 The Cozy bar now sits above the board (`z-index: 5`), so Hops' bubble is never hidden under a big board.
 
+## Koi-Koi (花札 こいこい, 21 Nov 2026)
+`src/games/koikoi/` (id `koikoi`, /games/koi-koi/, ja /ja/games/hanafuda/; Ahrefs JP 花札 58K KD 10, こいこい 10K KD 10; look A 「漆と金」 of the
+approved canvas "GameLake Japan games: looks and HUDs" https://claude.ai/artifact/SzCugT483FFQ3abmmiimJC; own Cozy frame). `engine.ts`: 48 cards,
+id = month × 4 + slot (`CARDS`, slot 0 the month's best card), `deal` (redeals four of a month on the field), `play`/`pick` (two matches wait for a
+choice: step pickHand / pickDraw), `decide` (こいこい / 勝負), `yakuOf` (five/four/rainy four/three brights, 萩鹿蝶, red poem / blue ribbons, 5 animals,
+5 ribbons, 10 plains, flower and moon viewing), `scoreFor` (×2 at 7+, ×2 if the other called koi-koi), no score when both hands run out. Bots: Easy
+loose, Medium greedy by `worth`, Hard = 60 guesses of the hidden cards played out with Medium per move (`rollouts`, ~18 ms a move) plus a careful
+koi call; the game is luck-heavy (sims `/home/claude/tools/koikoi/sim*.ts`: Medium beats Easy ~70%, Hard edges Medium). Content rule: July's
+animal card is drawn as a bush-clover spray with a gold moon (no boar) and the yaku is 萩鹿蝶 / "Clover, Deer & Butterflies" in every language.
+Points are a score only (ja keeps the unit 文 from the mockup); nothing is staked. Cards are original SVG (`Card.tsx`), also baked into the cover
+(`koikoiLacquer` in covers.js, `KOI_CARDS`: re-render the card markup if Card.tsx changes). Match of 3/6/12 months (`gl-koikoi-pick`), the month's
+winner deals next. No online table yet. Test: `/home/claude/tests/koikoi/play.py` (phone + desktop, en + ja, a whole match to the end card).
+
 ## Reaction Time Test (반응속도 테스트, 21 Nov 2026)
 `src/games/reaction/` (id `reaction`, /games/reaction-time-test/, ko 반응속도 테스트 80K KD 6 + 반응속도 9.7K; "Signal Lab" look, own Cozy frame).
 `engine.ts` (shared with the table): five tries (`TRIES`), seeded waits 1.5–4.5 s and Aim spots (`plan(seed)`), times clamped 100–1500 ms

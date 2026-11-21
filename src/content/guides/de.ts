@@ -1112,6 +1112,28 @@ const de: GuideSet = {
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
+    koikoi: {
+      intro:
+        "Spiel Koi-Koi kostenlos, den Klassiker für zwei aus dem Hanafuda (japanische Blumenkarten). Lege Karten desselben Monats zusammen, sammle Kombinationen namens Yaku und entscheide bei jeder neuen: aufhören und punkten oder Koi-Koi rufen und für mehr weiterspielen. Spiel gegen Hops auf Leicht, Mittel oder Schwer über 3, 6 oder 12 Monate.",
+      howTo: [
+        "Die 48 Karten zeigen Blumen aus 12 Monaten, vier Karten je Monat. Jeder bekommt 8 Karten, 8 liegen offen auf dem Tisch.",
+        "Spiel in deinem Zug eine Karte. Liegt dieselbe Blume (derselbe Monat) auf dem Tisch, nimmst du beide; passen zwei, wählst du eine; passen drei, nimmst du alle vier. Sonst bleibt deine Karte liegen.",
+        "Dann wird die oberste Karte des Stapels aufgedeckt und macht dasselbe.",
+        "Genommene Karten bilden Kombinationen (Yaku): Drei Lichter, Buschklee-Hirsch-Schmetterlinge, die roten Gedichtbänder, die blauen Bänder, 5 Tiere, 5 Bänder, 10 Einfache und mehr.",
+        "Bei einer neuen Kombination wählst du: Aufhören und jetzt punkten oder Koi-Koi und weiterspielen. Punktet Hops nach deinem Koi-Koi zuerst, bekommst du nichts. Ab 7 Punkten zählt es doppelt.",
+      ],
+      tips: [
+        "Lichter und die Sakeschale sind am meisten wert: nimm sie, wann immer es geht.",
+        "Behalte Hops' Karten im Blick: fehlt Hops eine Karte zu einer Kombination, nimm sie oder leg sie nicht aus.",
+        "Ruf früh Koi-Koi, wenn du wenig hast; hör auf, wenn Hops kurz vor einer Kombination ist oder deine Hand fast leer ist.",
+      ],
+      faq: [
+        ["Wie spielt man Koi-Koi?", "Spiel eine Karte, um eine Tischkarte desselben Monats zu nehmen, dann deck die oberste Stapelkarte auf und mach dasselbe. Sammle Yaku und hör bei einer neuen auf oder ruf Koi-Koi."],
+        ["Was bedeutet Koi-Koi?", "Etwa „komm, komm“: Du spielst weiter, um mehr zu punkten. Punktet der andere vor dir, bekommst du in diesem Monat nichts."],
+        ["Welche Yaku sind die besten?", "Fünf Lichter (10 Punkte), Vier Lichter (8), Vier Lichter im Regen (7), dann Drei Lichter, Buschklee-Hirsch-Schmetterlinge und die Bänder (je 5)."],
+        ["Wird um Geld gespielt?", "Nein. Hier wird Koi-Koi nur um Punkte gegen Hops gespielt. Es wird nichts gesetzt oder gekauft."],
+      ],
+    },
     gomoku: {
       intro:
         "Spiel Gomoku kostenlos online, das japanische Fünf-in-einer-Reihe (五目並べ). Abwechselnd setzt ihr Steine auf ein 15×15-Brett, und wer zuerst fünf in eine Reihe bringt, gewinnt. Spiel gegen Hops auf Leicht, Mittel oder Schwer, gegen Freunde am selben Gerät oder online per Link.",

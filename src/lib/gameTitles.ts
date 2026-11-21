@@ -2560,6 +2560,17 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "브리스콜라를 무료로: 으뜸패로 트릭을 이기고 에이스와 3을 챙겨 61점에 도달하세요. 2인 또는 2대2 파트너, 쉬움부터 어려움까지, 온라인 테이블.",
     },
   },
+  koikoi: {
+    // Ahrefs JP 21 Nov 2026: 花札 58K KD 10, こいこい 10K KD 10, 花札 ルール 7.0K KD 8
+    ja: {
+      title: "花札 こいこい：無料で遊べる花札ゲーム",
+      description: "花札のこいこいを無料で。同じ月の札を合わせて役をそろえ、勝負かこいこいか。三光や萩鹿蝶もルール付きでわかりやすく、Hopsと3段階で対戦。",
+    },
+    en: {
+      title: "Koi-Koi: Play Hanafuda Online Free",
+      description: "Play Koi-Koi free, the classic hanafuda flower-card game: match months, build yaku like Three Brights, then stop or call koi-koi against Hops.",
+    },
+  },
   scopa: {
     en: {
       title: "Scopa Online: Play the Italian Card Game Free",

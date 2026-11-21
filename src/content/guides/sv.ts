@@ -1111,6 +1111,28 @@ const sv: GuideSet = {
         ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emotes. Du kan skapa ett konto senare för att ha kvar dina framsteg på en annan enhet."],
       ],
     },
+    koikoi: {
+      intro:
+        "Spela Koi-Koi gratis, tvåmansklassikern med hanafuda (japanska blomkort). Para ihop kort från samma månad, samla kombinationer som kallas yaku och bestäm när du får en ny: stanna och ta poängen, eller säg koi-koi och spela vidare för mer. Möt Hops på Lätt, Medel eller Svår i 3, 6 eller 12 månader.",
+      howTo: [
+        "De 48 korten visar blommor från 12 månader, fyra kort per månad. Var och en får 8 kort och 8 ligger med framsidan upp på bordet.",
+        "Spela ett kort på din tur. Ligger samma blomma (månad) på bordet tar du båda; passar två väljer du ett; passar tre tar du alla fyra. Annars ligger ditt kort kvar på bordet.",
+        "Sedan vänds översta kortet i högen och gör samma sak.",
+        "Tagna kort bildar kombinationer (yaku): Tre ljus, Klöver-hjort-fjärilar, de röda diktbanden, de blå banden, 5 djur, 5 band, 10 vanliga och fler.",
+        "När du får en ny kombination väljer du: Stanna och ta poängen nu, eller Koi-koi och spela vidare. Får Hops poäng först efter ditt koi-koi får du ingenting. 7 poäng eller mer räknas dubbelt.",
+      ],
+      tips: [
+        "Ljusen och sakeskålen är värda mest: ta dem när du kan.",
+        "Håll koll på Hops kort: saknar Hops ett kort till en kombination, ta det eller lägg inte ut det.",
+        "Säg koi-koi tidigt med liten poäng; stanna när Hops är nära en kombination eller din hand tar slut.",
+      ],
+      faq: [
+        ["Hur spelar man Koi-Koi?", "Spela ett kort för att ta ett bordskort från samma månad, vänd sedan högen och gör samma sak. Samla yaku och stanna eller säg koi-koi när du får ett."],
+        ["Vad betyder koi-koi?", "Ungefär ”kom igen”: du spelar vidare för mer poäng. Får motståndaren poäng före dig får du inget den månaden."],
+        ["Vilka yaku är bäst?", "Fem ljus (10 poäng), Fyra ljus (8), Fyra ljus i regn (7), sedan Tre ljus, Klöver-hjort-fjärilar och banden (5 var)."],
+        ["Spelar man om pengar?", "Nej. Här spelas Koi-Koi bara om poäng mot Hops. Inget satsas eller köps."],
+      ],
+    },
     gomoku: {
       intro:
         "Spela luffarschack gratis online, fem i rad som i det japanska spelet gomoku (五目並べ). Ni lägger stenar i tur och ordning på en bräda med 15×15 punkter, och den som först får fem i rad vinner. Spela mot Hops på Lätt, Medel eller Svår, mot en vän på samma enhet eller online med en länk.",

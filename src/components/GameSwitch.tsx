@@ -12,6 +12,7 @@ const Upright = dynamic(() => import("@/games/shared/Upright").then((m) => m.Upr
  * their own card. Games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf …) are not listed.
  */
 const UPRIGHT = new Set([
+  "koikoi",
   "crossword", "2048", "blockpuzzle", "nonograms", "wordchain", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
   "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
   "chinesecheckers", "yutnori", "connect4", "reversi", "brickbreaker", "pinball", "whackamole", "yatzy", "morris", "dotsandboxes",
@@ -28,6 +29,7 @@ const Sudoku = dynamic(() => import("@/games/sudoku/Sudoku").then((m) => m.Sudok
 const WordSearch = dynamic(() => import("@/games/wordsearch/WordSearch").then((m) => m.WordSearch));
 const TicTacToe = dynamic(() => import("@/games/tictactoe/TicTacToe").then((m) => m.TicTacToe));
 const Connect4 = dynamic(() => import("@/games/connect4/Connect4").then((m) => m.Connect4));
+const KoiKoi = dynamic(() => import("@/games/koikoi/KoiKoi").then((m) => m.KoiKoi));
 const Gomoku = dynamic(() => import("@/games/gomoku/Gomoku").then((m) => m.Gomoku));
 const Snake = dynamic(() => import("@/games/snake/Snake").then((m) => m.Snake));
 const Chess = dynamic(() => import("@/games/chess/Chess").then((m) => m.Chess));
@@ -140,6 +142,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <TicTacToe locale={locale} />
       ) : id === "connect4" ? (
         <Connect4 locale={locale} />
+      ) : id === "koikoi" ? (
+        <KoiKoi locale={locale} />
       ) : id === "gomoku" ? (
         <Gomoku locale={locale} />
       ) : id === "snake" ? (

@@ -1112,6 +1112,28 @@ const tr: GuideSet = {
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
+    koikoi: {
+      intro:
+        "Hanafuda'nın (Japon çiçek kartları) iki kişilik klasiği Koi-Koi'yi ücretsiz oyna. Aynı ayın kartlarını eşleştir, yaku denen setleri topla ve bir set yaptığında karar ver: durup puanı al ya da koi-koi deyip daha fazlası için devam et. Hops'a karşı Kolay, Orta ya da Zor seviyede 3, 6 veya 12 ay oyna.",
+      howTo: [
+        "48 kart 12 ayın çiçeklerini gösterir, her aydan dört kart. Her oyuncu 8 kart alır, 8 kart da masaya açık konur.",
+        "Sıran gelince elinden bir kart oyna. Masada aynı çiçekten (aydan) bir kart varsa ikisini de alırsın; iki kart eşleşirse birini seçersin; üç kart eşleşirse dördünü alırsın. Yoksa kartın masada kalır.",
+        "Sonra destenin üstündeki kart açılır ve aynısını yapar.",
+        "Aldığın kartlar setleri (yaku) oluşturur: Üç Işık, Yonca-Geyik-Kelebek, kırmızı şiir kurdeleleri, mavi kurdeleler, 5 hayvan, 5 kurdele, 10 sade ve daha fazlası.",
+        "Yeni bir set yaptığında seçersin: Dur ve puanı şimdi al ya da Koi-koi deyip devam et. Koi-koi'den sonra Hops önce puan alırsa sana hiçbir şey kalmaz. 7 puan ve üstü iki kat sayılır.",
+      ],
+      tips: [
+        "Işıklar ve sake kâsesi en değerli kartlardır: alabildiğin her an al.",
+        "Hops'un kartlarına bak: bir set için bir kartı eksikse o kartı al ya da masaya bırakma.",
+        "Puanın azken erken koi-koi de; Hops bir sete yakınsa ya da elin bitiyorsa dur.",
+      ],
+      faq: [
+        ["Koi-Koi nasıl oynanır?", "Masadan aynı aydan bir kart almak için kart oyna, sonra desteden kart aç ve aynısını yap. Yaku topla ve bir tane yaptığında dur ya da koi-koi de."],
+        ["Koi-koi ne demek?", "«Gel gel» demektir: daha fazla puan için devam edersin. Rakip senden önce puan alırsa o ay hiçbir şey alamazsın."],
+        ["En iyi yaku hangileri?", "Beş Işık (10 puan), Dört Işık (8), Yağmurlu Dört Işık (7), ardından Üç Işık, Yonca-Geyik-Kelebek ve kurdele setleri (her biri 5)."],
+        ["Para ile mi oynanır?", "Hayır. Burada Koi-Koi yalnızca puan için Hops'a karşı oynanır. Hiçbir şey yatırılmaz ya da satın alınmaz."],
+      ],
+    },
     gomoku: {
       intro:
         "Japonların beşli oyunu Gomoku'yu (五目並べ) ücretsiz online oyna. Sırayla 15×15'lik tahtaya taş koyun; beş taşı ilk yan yana getiren kazanır. Hops'a karşı Kolay, Orta ya da Zor oyna, aynı cihazda bir arkadaşınla ya da bağlantı gönderip online oyna.",

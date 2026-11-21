@@ -1112,6 +1112,28 @@ const en: GuideSet = {
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
+    koikoi: {
+      intro:
+        "Play Koi-Koi free online, the classic two-player game of hanafuda (Japanese flower cards). Match cards of the same month, collect sets called yaku, and when you make one decide: stop and score, or call koi-koi and play on for more. Play Hops at Easy, Medium or Hard over 3, 6 or 12 months.",
+      howTo: [
+        "The 48 cards show 12 months of flowers, four cards each. Each player gets 8 cards and 8 lie face up on the table.",
+        "On your turn play a card from your hand. If a table card has the same flower (month), you take both; if two match, choose one; if three match, take all four. Otherwise your card stays on the table.",
+        "Then the top card of the pile is turned over and does the same.",
+        "Taken cards build sets (yaku): Three Brights, Clover-Deer-Butterflies, the red poem ribbons, the blue ribbons, 5 animals, 5 ribbons, 10 plains and more.",
+        "When you make a new set you choose: Stop to score your sets now, or Koi-koi to keep playing. If Hops scores first after your koi-koi, you get nothing. 7 points or more count double.",
+      ],
+      tips: [
+        "Brights and the sake cup are worth the most: take them whenever you can.",
+        "Watch Hops' plate: if Hops is one card from a set, take or hold the card it needs.",
+        "Call koi-koi early in a month with a small score; stop when Hops is close to a set or your hand is running out.",
+      ],
+      faq: [
+        ["How do you play Koi-Koi?", "Play a card to take a table card of the same month, then turn the top of the pile and do the same. Collect sets (yaku) and, when you make one, stop to score or call koi-koi to keep going."],
+        ["What does koi-koi mean?", "It means \"come on\": you keep playing for a bigger score. If the other player scores before you, you get nothing that month."],
+        ["What are the best yaku?", "Five Brights (10 points), Four Brights (8), Rainy Four Brights (7), then Three Brights, Clover-Deer-Butterflies and the ribbon sets (5 each)."],
+        ["Is hanafuda gambling?", "No. Here Koi-Koi is played for points only, against Hops. Nothing is staked or bought."],
+      ],
+    },
     gomoku: {
       intro:
         "Play Gomoku free online, the Japanese game of five in a row (五目並べ). Take turns placing stones on a 15×15 board and be the first to line up five. Play Hops at Easy, Medium or Hard, a friend on the same device, or someone online with a link.",
