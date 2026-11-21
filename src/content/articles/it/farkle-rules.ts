@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
               { label: "Incassa", dice: [], pts: "650" },
             ],
           },
-          alt: "Righe di dadi. Tiro 1: 1, 4, 5, 2, 6, 6 con l'1 e il 5 cerchiati in verde lime, più 150. Tiro 2, con quattro dadi: 5, 5, 5, 2 con i tre 5 cerchiati, più 500. Poi Incassa: 650.",
+          alt: "Righe di dadi. Tiro 1: 1, 4, 5, 2, 6, 6 con l'1 e il 5 cerchiati in ambra, più 150. Tiro 2, con quattro dadi: 5, 5, 5, 2 con i tre 5 cerchiati, più 500. Poi Incassa: 650.",
           caption: "Tieni l'1 e il 5 (150), ritira quattro dadi, esce un tris di 5 (500), poi incassa 650 invece di rischiare con un solo dado.",
         },
       ],

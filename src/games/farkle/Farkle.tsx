@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/games";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -18,6 +19,8 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { takeDailyLink, todayKey } from "../shared/dailies";
 import { dailyNumber } from "../minesweeper/engine";
 import { TokenArt, COLORS } from "../ludo/Board";
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { addFontCss } from "../shared/fontLink";
 import {
   DAILY_TURNS,
   DICE,
@@ -285,6 +288,8 @@ export function Farkle({ locale }: { locale: Locale }) {
   const online = mode === "online";
 
   useEffect(() => {
+    // the slate's chalk handwriting
+    addFontCss("/fonts/mash.css");
     setProfile(loadProfile());
     const f = !!store<boolean>(FAST);
     fastRef.current = f;
@@ -758,8 +763,16 @@ export function Farkle({ locale }: { locale: Locale }) {
     setFast(f);
     store(FAST, f);
   };
-  const toggleEntry = () => {
-    const on = !entryRef.current;
+  const chooseCount = (n: number) => {
+    countRef.current = n;
+    setCount(n);
+    sfx.tap();
+    const st = seatsFor(modeRef.current, n);
+    setSeats(st);
+    setGame(newGame(st.length));
+  };
+  const setEntry = (on: boolean) => {
+    if (on === entryRef.current) return;
     entryRef.current = on;
     setEntryRule(on);
     store(ENTRY_KEY, on);
@@ -1044,6 +1057,40 @@ export function Farkle({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "farkle",
+        title: gameName("farkle", locale),
+        board: true,
+        dice: true,
+        options: online
+          ? undefined
+          : [
+              {
+                label: ROOM_STRINGS[locale].players,
+                items: [2, 3, 4].map((n) => ({ id: String(n), label: String(n) })),
+                value: String(count),
+                onPick: (id) => chooseCount(Number(id)),
+              },
+              {
+                label: t.entryRule,
+                items: [
+                  { id: "0", label: ROOM_STRINGS[locale].off },
+                  { id: "1", label: ROOM_STRINGS[locale].on },
+                ],
+                value: entryRule ? "1" : "0",
+                onPick: (id) => setEntry(id === "1"),
+              },
+            ],
+        onPlay: online
+          ? undefined
+          : (md) => {
+              setSheet(false);
+              toSetup(md as Mode);
+              if (md !== "daily") begin();
+            },
+        inPlay: !online && phase !== "setup" && phase !== "over",
+        ask: !online && phase === "setup",
+      }}
       scene="mahjong"
       modes={modes}
       mode={mode}
@@ -1093,51 +1140,6 @@ export function Farkle({ locale }: { locale: Locale }) {
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game="farkle" />
           )
-        ) : phase === "setup" ? (
-          <div className={s.setupLayer}>
-            <div className={s.setup} role="dialog" aria-label={t.setupTitle}>
-              <h2>{t.setupTitle}</h2>
-              <p>{mode === "2p" ? t.setupFriends : t.setupBots}</p>
-              <div className={s.counts} role="group" aria-label={t.setupTitle}>
-                {[2, 3, 4].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    aria-pressed={count === n}
-                    className={s.countBtn}
-                    onClick={() => {
-                      countRef.current = n;
-                      setCount(n);
-                      sfx.tap();
-                      const st = seatsFor(modeRef.current, n);
-                      setSeats(st);
-                      setGame(newGame(st.length));
-                    }}
-                  >
-                    <b>{t.players(n)}</b>
-                    <span className={s.faces}>
-                      {Array.from({ length: n }, (_, i) => (
-                        <span key={i} className={s.face0} title={mode === "2p" ? t.player(i + 1) : t.names[i]}>
-                          <TokenArt char={i} />
-                        </span>
-                      ))}
-                    </span>
-                    <small>{mode === "2p" ? "" : t.names.slice(0, n).join(" · ")}</small>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className={s.rule} aria-pressed={entryRule} onClick={toggleEntry}>
-                <span className={s.switch} aria-hidden="true" />
-                <span>
-                  <b>{t.entryRule}</b>
-                  <small>{t.entryHint}</small>
-                </span>
-              </button>
-              <button type="button" className={s.go} onClick={begin} autoFocus>
-                {t.start}
-              </button>
-            </div>
-          </div>
         ) : null)
       }
     >

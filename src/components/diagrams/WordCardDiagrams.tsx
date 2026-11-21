@@ -260,7 +260,8 @@ const PIPS: Record<number, [number, number][]> = {
   6: [[0.27, 0.25], [0.73, 0.25], [0.27, 0.5], [0.73, 0.5], [0.27, 0.75], [0.73, 0.75]],
 };
 
-/** Farkle-style dice: one row per roll, scoring dice ringed lime, dead dice dimmed, a label and points per row. */
+/** Farkle-style dice on the saloon's plank table (21 Nov 2026): one row per roll, scoring dice ringed amber, dead dice
+ *  dimmed, a label and points per row. */
 export function Dice({ d, alt }: { d: DiceDiagram; alt: string }) {
   const S = 40;
   const g = 9;
@@ -273,13 +274,23 @@ export function Dice({ d, alt }: { d: DiceDiagram; alt: string }) {
   const H = pad * 2 + d.rows.length * rowH - 16;
   return (
     <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 440}>
-      <rect width={W} height={H} rx={14} fill={C.deep} />
+      <defs>
+        <linearGradient id="dice-plank" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#6b4326" />
+          <stop offset="0.5" stopColor="#734a2a" />
+          <stop offset="1" stopColor="#66401f" />
+        </linearGradient>
+      </defs>
+      <rect width={W} height={H} rx={14} fill="url(#dice-plank)" />
+      {Array.from({ length: Math.floor(W / 70) }, (_, k) => (
+        <rect key={k} x={(k + 1) * 70} y={0} width={2} height={H} fill="#2e1a0c" opacity={0.45} />
+      ))}
       {d.rows.map((row, r) => {
         const y = pad + r * rowH;
         return (
           <g key={r}>
             {row.label && (
-              <text x={pad} y={y + S / 2 + 5} fontSize={13} fontWeight={800} fill={C.muted}>
+              <text x={pad} y={y + S / 2 + 5} fontSize={13} fontWeight={800} fill="#f0c890">
                 {row.label}
               </text>
             )}
@@ -289,17 +300,17 @@ export function Dice({ d, alt }: { d: DiceDiagram; alt: string }) {
               const dead = row.dim?.includes(i);
               return (
                 <g key={i} opacity={dead ? 0.4 : 1}>
-                  {keep && <rect x={x - 4} y={y - 4} width={S + 8} height={S + 8} rx={11} fill="none" stroke={C.lime} strokeWidth={3.2} />}
-                  <rect x={x} y={y + 3} width={S} height={S} rx={8} fill="#b9b2a0" />
-                  <rect x={x} y={y} width={S} height={S} rx={8} fill="#fffdf6" />
+                  {keep && <rect x={x - 4} y={y - 4} width={S + 8} height={S + 8} rx={11} fill="none" stroke="#f0a84a" strokeWidth={3.2} />}
+                  <rect x={x} y={y + 3} width={S} height={S} rx={8} fill="#b9a47e" />
+                  <rect x={x} y={y} width={S} height={S} rx={8} fill="#f6ecd8" />
                   {(PIPS[f] ?? []).map(([px, py], k) => (
-                    <circle key={k} cx={x + px * S} cy={y + py * S} r={S * 0.085} fill={f === 1 ? "#d9412e" : "#14303a"} />
+                    <circle key={k} cx={x + px * S} cy={y + py * S} r={S * 0.085} fill={f === 1 ? "#a8321e" : "#2a1a0e"} />
                   ))}
                 </g>
               );
             })}
             {row.pts && (
-              <text x={W - pad} y={y + S / 2 + 6} textAnchor="end" fontSize={16} fontWeight={800} fill={row.farkle ? C.orange : C.lime}>
+              <text x={W - pad} y={y + S / 2 + 6} textAnchor="end" fontSize={16} fontWeight={800} fill={row.farkle ? "#ff8a6a" : "#f6be6a"}>
                 {row.pts}
               </text>
             )}

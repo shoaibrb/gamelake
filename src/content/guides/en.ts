@@ -2008,7 +2008,7 @@ const en: GuideSet = {
     },
     farkle: {
       intro:
-        "Play Farkle free online, the classic push-your-luck dice game also known as Zilch or 10,000. Roll six dice, set aside the ones that score and decide: roll again for more points, or bank them before a Farkle wipes out your turn. Race Hops the turtle and his pond friends to 10,000, pass the phone for 2 to 4 players, or play Farkle online with friends.",
+        "Play Farkle free online, the classic push-your-luck dice game also known as Zilch or 10,000. Roll six dice, set aside the ones that score and decide: roll again for more points, or bank them before a Farkle wipes out your turn. Race Hops the turtle and his friends to 10,000, pass the phone for 2 to 4 players, or play Farkle online with friends.",
       howTo: [
         "Choose Easy, Medium or Hard to play against 1 to 3 bots, or Friends to pass one device around 2 to 4 players. Pick the number of players and press Start.",
         "Press Roll to throw six dice, then tap the dice that score to set them aside: each 1 is 100, each 5 is 50 and three of a kind is the face × 100 (three 1s are 1,000). Tap one die of a triple and all three are picked.",

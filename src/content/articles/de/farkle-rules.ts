@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
               { label: "Sichern", dice: [], pts: "650" },
             ],
           },
-          alt: "Würfelreihen. Wurf 1: 1, 4, 5, 2, 6, 6, die 1 und die 5 lindgrün eingekreist, plus 150. Wurf 2 mit vier Würfeln: 5, 5, 5, 2, die drei 5er eingekreist, plus 500. Dann Sichern: 650.",
+          alt: "Würfelreihen. Wurf 1: 1, 4, 5, 2, 6, 6, die 1 und die 5 bernsteinfarben eingekreist, plus 150. Wurf 2 mit vier Würfeln: 5, 5, 5, 2, die drei 5er eingekreist, plus 500. Dann Sichern: 650.",
           caption: "Behalte die 1 und die 5 (150), wirf vier Würfel, triff drei 5er (500) und sichere dann 650, statt einen letzten Würfel zu riskieren.",
         },
       ],

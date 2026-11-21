@@ -2006,7 +2006,7 @@ const de: GuideSet = {
     },
     farkle: {
       intro:
-        "Spiel Farkle kostenlos online, das klassische Würfelspiel mit Nervenkitzel, das bei uns als Zehntausend bekannt ist. Wirf sechs Würfel, leg die punktenden beiseite und entscheide: weiterwürfeln für mehr Punkte oder sichern, bevor ein Farkle deinen ganzen Zug zunichtemacht. Würfle mit Hops, der Schildkröte, und seinen Teichfreunden um die Wette bis 10.000, reicht das Handy unter 2 bis 4 Spielern weiter oder spiel Farkle online mit Freunden.",
+        "Spiel Farkle kostenlos online, das klassische Würfelspiel mit Nervenkitzel, das bei uns als Zehntausend bekannt ist. Wirf sechs Würfel, leg die punktenden beiseite und entscheide: weiterwürfeln für mehr Punkte oder sichern, bevor ein Farkle deinen ganzen Zug zunichtemacht. Würfle mit Hops, der Schildkröte, und seinen Freunden um die Wette bis 10.000, reicht das Handy unter 2 bis 4 Spielern weiter oder spiel Farkle online mit Freunden.",
       howTo: [
         "Wähle Leicht, Mittel oder Schwer, um gegen 1 bis 3 Bots zu spielen, oder Freunde, um ein Gerät unter 2 bis 4 Spielern weiterzureichen. Wähle die Spielerzahl und tippe auf Los.",
         "Tippe auf Würfeln, um sechs Würfel zu werfen, und tippe die punktenden Würfel an, um sie beiseitezulegen: jede 1 zählt 100, jede 5 zählt 50 und ein Drilling die Augenzahl × 100 (drei 1er zählen 1.000). Tippst du einen Würfel eines Drillings an, werden alle drei gewählt.",

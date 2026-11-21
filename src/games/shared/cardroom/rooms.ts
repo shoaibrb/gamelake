@@ -11,7 +11,8 @@ export type RoomId =
   | "scopa" | "briscola" | "tressette" | "scala40" | "burraco" | "machiavelli" | "truco"
   | "klaverjassen" | "toepen" | "plump"
   | "chess" | "checkers" | "backgammon" | "ludo" | "reversi" | "connect4" | "battleship" | "dominoes" | "mancala"
-  | "chinesecheckers" | "morris" | "dotsandboxes" | "tictactoe";
+  | "chinesecheckers" | "morris" | "dotsandboxes" | "tictactoe"
+  | "yatzy" | "farkle" | "shutthebox" | "bingo";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -197,6 +198,27 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
     felt: ["#9c7650", "#4e3420"],
     theme: { bar: ["#3a2a1e", "#271b12"], line: "#e9c46a", ink: "#f4efe2", muted: "#cfc4b0", card: ["#3a2a1e", "#271b12"], serif: '"Bebas Neue", Impact, sans-serif', font: "/fonts/boardroom.css" },
     tune: { key: 55, prog: [[0, "maj"], [5, "maj"], [9, "min"], [7, "7"]], bpm: 112, meter: 4, comp: "marimba", pat: "offbeat", bass: "pluck", groove: "shaker", lead: "whistle", scale: MAJOR, seed: 409, busy: 0.5, gain: 1.8 },
+  },
+  // dice and party games (Shoaib approved the "Dice and party games: own frame" canvas, 21 Nov 2026; Bingo = option A "Seaside Pier")
+  yatzy: {
+    felt: ["#7a4a2c", "#2e1a0e"],
+    theme: { bar: ["#1c4a37", "#123326"], line: "#e8c26a", ink: "#f6efdc", muted: "#c9d8cc", card: ["#1c4a37", "#123326"], serif: "Fraunces, Georgia, serif", font: "/fonts/letterpress.css" },
+    tune: { key: 51, prog: [[0, "maj7"], [9, "m7"], [2, "m7"], [7, "9"]], bpm: 96, meter: 4, comp: "piano", pat: "block", bass: "walk", groove: "brush", lead: "clarinet", swing: true, scale: MAJOR, seed: 503, busy: 0.45, gain: 1.6 },
+  },
+  farkle: {
+    felt: ["#6b4326", "#22140a"],
+    theme: { bar: ["#4a2c18", "#2e1a0c"], line: "#f0a84a", ink: "#f8ead2", muted: "#d9c3a2", card: ["#4a2c18", "#2e1a0c"], serif: "Rye, Georgia, serif", font: "/fonts/hangman.css" },
+    tune: { key: 47, prog: [[0, "7"], [5, "7"], [0, "7"], [7, "7"]], bpm: 112, meter: 4, comp: "guitar", pat: "strum", bass: "oompah", groove: "shuffle", lead: "whistle", swing: true, scale: MINOR_PENT, seed: 509, busy: 0.5, gain: 1.47 },
+  },
+  shutthebox: {
+    felt: ["#2e5566", "#0f2129"],
+    theme: { bar: ["#1d3b4a", "#122833"], line: "#d9a85b", ink: "#f3ecdc", muted: "#bfd0d6", card: ["#1d3b4a", "#122833"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
+    tune: { key: 50, prog: [[0, "maj"], [5, "maj"], [7, "7"], [0, "maj"], [9, "min"], [5, "maj"], [7, "7"], [0, "maj"]], bpm: 126, meter: 3, comp: "accordion", pat: "waltz", bass: "oompah", groove: "waltz", lead: "violin", scale: MAJOR, seed: 521, busy: 0.55, gain: 2 },
+  },
+  bingo: {
+    felt: ["#bcd7e2", "#d8c3a0"],
+    theme: { bar: ["#24405a", "#1a3046"], line: "#f2a07b", ink: "#fbf6ec", muted: "#c8d4de", card: ["#24405a", "#1a3046"], serif: "Fraunces, Georgia, serif", font: "/fonts/letterpress.css" },
+    tune: { key: 55, prog: [[0, "add9"], [9, "m7"], [5, "maj7"], [7, "sus"]], bpm: 118, meter: 4, comp: "ep", pat: "offbeat", bass: "pluck", groove: "pop", lead: "flute", scale: MAJOR, seed: 541, busy: 0.55, gain: 1.02 },
   },
 };
 

@@ -108,8 +108,8 @@ const SPECS: Record<string, S> = {
   pingpong: s("bright", 50, 112, "ep", "bell", "rim"),
   // board games: a quiet study, a cosy parlour
   dominoes: s("bossa", 48, 94, "nylon", "hum", "bossa", { upright: true }),
+  // the Christmas and New Year Bingo pages (the main page plays its room track, "Pier Pop")
   bingo: s("bright", 53, 108, "box", "whistle", "rim"),
-  shutthebox: s("folk", 50, 96, "nylon", "whistle", "rim"),
   battleship: s("drive", 43, 86, "ep", "none", "rim", { pad: true, minor: true }),
   ludo: s("bright", 55, 104, "piano", "flute", "shaker"),
   // Yut Nori: a light 풍물 groove under a bamboo flute (the mockup's note)
@@ -119,9 +119,7 @@ const SPECS: Record<string, S> = {
   shogi: s("float", 50, 58, "harp", "flute", "none", { pad: true }),
   janggi: s("dusk", 43, 64, "nylon", "none", "none", { pad: true }),
   connect4: s("drive", 50, 100, "ep", "bell", "rim"),
-  farkle: s("bright", 52, 102, "nylon", "whistle", "rim"),
   okey: s("dusk", 50, 92, "nylon", "flute", "rim", { minor: true }),
-  yatzy: s("parlour", 55, 98, "piano", "whistle", "rim"),
 };
 
 let romance: typeof import("./velvet/romance") | null = null;

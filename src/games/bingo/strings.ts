@@ -4,6 +4,8 @@ import type { Prize, Style } from "./engine";
 export type BingoStrings = {
   play: string;
   caller: string;
+  /** Under the Caller card on the start card. */
+  callerSub: string;
   styleTitle: string;
   style: Record<Style, { name: string; eg: string }>;
   cardsTitle: string;
@@ -53,6 +55,7 @@ const prize = (line: string, two: string, full: string, line75: string, full75: 
 const en: BingoStrings = {
   play: "Play",
   caller: "Caller",
+  callerSub: "Call the numbers for a game at home, on a TV",
   styleTitle: "Game",
   style: { "75": { name: "75 balls", eg: "5 × 5 card, US style" }, "90": { name: "90 balls", eg: "3-row ticket, UK style" } },
   cardsTitle: "Cards",
@@ -97,6 +100,7 @@ const en: BingoStrings = {
 const es: BingoStrings = {
   play: "Jugar",
   caller: "Cantar",
+  callerSub: "Canta los números para jugar en casa, en la tele",
   styleTitle: "Juego",
   style: { "75": { name: "75 bolas", eg: "Cartón 5 × 5, estilo EE. UU." }, "90": { name: "90 bolas", eg: "Cartón de 3 filas, estilo España" } },
   cardsTitle: "Cartones",
@@ -141,6 +145,7 @@ const es: BingoStrings = {
 const pt: BingoStrings = {
   play: "Jogar",
   caller: "Cantar",
+  callerSub: "Sorteie os números para jogar em casa, na TV",
   styleTitle: "Jogo",
   style: { "75": { name: "75 bolas", eg: "Cartela 5 × 5, a do Brasil" }, "90": { name: "90 bolas", eg: "Cartela de 3 linhas" } },
   cardsTitle: "Cartelas",
@@ -185,6 +190,7 @@ const pt: BingoStrings = {
 const tr: BingoStrings = {
   play: "Oyna",
   caller: "Torba",
+  callerSub: "Evde oyun için sayıları çek, TV'de göster",
   styleTitle: "Oyun",
   style: { "75": { name: "75 top", eg: "5 × 5 kart, Amerikan usulü" }, "90": { name: "90 top", eg: "3 sıralı kart, tombala" } },
   cardsTitle: "Kartlar",
@@ -229,6 +235,7 @@ const tr: BingoStrings = {
 const fr: BingoStrings = {
   play: "Jouer",
   caller: "Tirage",
+  callerSub: "Tirez les numéros pour jouer à la maison, sur la télé",
   styleTitle: "Jeu",
   style: { "75": { name: "75 boules", eg: "Carton 5 × 5, à l'américaine" }, "90": { name: "90 boules", eg: "Carton de 3 lignes, loto" } },
   cardsTitle: "Cartons",
@@ -273,6 +280,7 @@ const fr: BingoStrings = {
 const de: BingoStrings = {
   play: "Spielen",
   caller: "Ziehen",
+  callerSub: "Zieh die Zahlen für ein Spiel zu Hause, auf dem Fernseher",
   styleTitle: "Spiel",
   style: { "75": { name: "75 Kugeln", eg: "5 × 5-Karte, US-Bingo" }, "90": { name: "90 Kugeln", eg: "Schein mit 3 Reihen" } },
   cardsTitle: "Karten",
@@ -317,6 +325,7 @@ const de: BingoStrings = {
 const it: BingoStrings = {
   play: "Gioca",
   caller: "Tabellone",
+  callerSub: "Estrai i numeri per giocare a casa, anche sulla TV",
   styleTitle: "Gioco",
   style: { "75": { name: "75 numeri", eg: "Cartella 5 × 5, bingo americano" }, "90": { name: "90 numeri", eg: "Cartella di 3 righe, tombola" } },
   cardsTitle: "Cartelle",
@@ -361,6 +370,7 @@ const it: BingoStrings = {
 const ko: BingoStrings = {
   play: "플레이",
   caller: "번호 뽑기",
+  callerSub: "집에서 하는 게임의 번호를 뽑아요. TV에 띄워도 돼요",
   styleTitle: "게임",
   style: { "75": { name: "75볼", eg: "5 × 5 카드, 미국식" }, "90": { name: "90볼", eg: "3줄 티켓, 영국식" } },
   cardsTitle: "카드",
@@ -405,6 +415,7 @@ const ko: BingoStrings = {
 const ja: BingoStrings = {
   play: "遊ぶ",
   caller: "コール係",
+  callerSub: "家で遊ぶときの番号を引きます。テレビにも映せます",
   styleTitle: "ゲーム",
   style: { "75": { name: "75ボール", eg: "5×5のカード（アメリカ式）" }, "90": { name: "90ボール", eg: "3段のチケット（イギリス式）" } },
   cardsTitle: "カード",
@@ -449,6 +460,7 @@ const ja: BingoStrings = {
 const nl: BingoStrings = {
   play: "Speel",
   caller: "Presentator",
+  callerSub: "Trek de nummers voor een spel thuis, op de tv",
   styleTitle: "Spel",
   style: { "75": { name: "75 ballen", eg: "5 × 5 kaart, Amerikaanse stijl" }, "90": { name: "90 ballen", eg: "Kaart met 3 rijen, Britse stijl" } },
   cardsTitle: "Kaarten",
@@ -493,6 +505,7 @@ const nl: BingoStrings = {
 const sv: BingoStrings = {
   play: "Spela",
   caller: "Utropare",
+  callerSub: "Dra numren till ett spel hemma, på tv:n",
   styleTitle: "Spel",
   style: { "75": { name: "75 bollar", eg: "5 × 5-bricka, amerikansk stil" }, "90": { name: "90 bollar", eg: "Bricka med 3 rader, brittisk stil" } },
   cardsTitle: "Brickor",
@@ -537,6 +550,7 @@ const sv: BingoStrings = {
 const pl: BingoStrings = {
   play: "Graj",
   caller: "Losowanie",
+  callerSub: "Losuj liczby do gry w domu, na telewizorze",
   styleTitle: "Gra",
   style: { "75": { name: "75 kul", eg: "Karta 5 × 5, bingo amerykańskie" }, "90": { name: "90 kul", eg: "Kupon z 3 rzędami" } },
   cardsTitle: "Karty",

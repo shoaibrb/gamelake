@@ -43,6 +43,10 @@ export type RoomSpec = {
   ask?: boolean;
   /** A board game (Chess, Ludo …): "Daily puzzle" wording, and its own upright card covers sideways phones. */
   board?: boolean;
+  /** A dice game: the daily card says "Daily dice". */
+  dice?: boolean;
+  /** Other modes shown as side cards (with a line under the name) instead of How hard tiles (Bingo's Caller). */
+  sides?: { id: string; sub: string }[];
 };
 export type RoomOption = { label: string; items: { id: string; label: string }[]; value: string; onPick: (id: string) => void };
 
@@ -139,7 +143,11 @@ export function RoomFrame({
     return () => setMusicTrack(null);
   }, [room.id]);
 
-  const plain = useMemo(() => modes.filter((m) => !m.daily && !SPECIAL.has(m.id)), [modes]);
+  const plain = useMemo(() => modes.filter((m) => !m.daily && !SPECIAL.has(m.id) && !room.sides?.some((x) => x.id === m.id)), [modes, room.sides]);
+  const extra = (room.sides ?? []).flatMap((x) => {
+    const m = modes.find((mm) => mm.id === x.id);
+    return m ? [{ ...x, label: m.label }] : [];
+  });
   const daily = modes.find((m) => m.daily);
   const online = modes.find((m) => m.id === "online");
   const race = modes.find((m) => m.id === "race");
@@ -174,7 +182,10 @@ export function RoomFrame({
 
   const go = (id: string) => {
     setOpen(false);
-    if (id !== mode) onMode(id);
+    // a game with its own setup starts "2 players" straight away with the options on the card (switching the mode alone
+    // used to reopen this card, and its Play then dealt a game against Hops again)
+    if (id === "2p" && room.onPlay) room.onPlay(id);
+    else if (id !== mode) onMode(id);
   };
   // the game's own choices changed on the card: Play deals again even in the same mode
   const [changed, setChanged] = useState(false);
@@ -297,16 +308,27 @@ export function RoomFrame({
                     </div>
                   </div>
                 ))}
-                {(daily || online || race || two) && (
+                {(daily || online || race || two || extra.length > 0) && (
                   <div className={r.sides}>
+                    {extra.map((x) => (
+                      <button key={x.id} type="button" className={r.side} onClick={() => go(x.id)}>
+                        <span className={r.sideIcon}>
+                          <Icon d={ICONS.users} />
+                        </span>
+                        <span className={r.sideText}>
+                          <b>{x.label}</b>
+                          <small>{x.sub}</small>
+                        </span>
+                      </button>
+                    ))}
                     {daily && (
                       <button type="button" className={r.side} onClick={() => go(daily.id)}>
                         <span className={r.sideIcon}>
                           <Icon d={ICONS.cal} />
                         </span>
                         <span className={r.sideText}>
-                          <b>{room.board ? c.daily : t.daily}</b>
-                          <small>{room.board ? c.dailySub : t.dailySub}</small>
+                          <b>{room.dice ? t.dailyDice : room.board ? c.daily : t.daily}</b>
+                          <small>{room.dice ? t.dailyDiceSub : room.board ? c.dailySub : t.dailySub}</small>
                         </span>
                         {daily.done && <span className={r.badge}>{c.dailyDone}</span>}
                       </button>

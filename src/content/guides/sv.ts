@@ -2005,7 +2005,7 @@ const sv: GuideSet = {
     },
     farkle: {
       intro:
-        "Spela Farkle gratis online i webbläsaren, det klassiska tärningsspelet där du tar risker och som också kallas Zilch eller 10 000. Kasta sex tärningar, lägg undan de som ger poäng och avgör: kasta igen för mer poäng, eller spara dem innan en Farkle raderar hela rundan. Tävla mot sköldpaddan Hops och hans vänner i dammen till 10 000, skicka telefonen runt för 2 till 4 spelare, eller spela Farkle online med vänner.",
+        "Spela Farkle gratis online i webbläsaren, det klassiska tärningsspelet där du tar risker och som också kallas Zilch eller 10 000. Kasta sex tärningar, lägg undan de som ger poäng och avgör: kasta igen för mer poäng, eller spara dem innan en Farkle raderar hela rundan. Tävla mot sköldpaddan Hops och hans vänner till 10 000, skicka telefonen runt för 2 till 4 spelare, eller spela Farkle online med vänner.",
       howTo: [
         "Välj Lätt, Medel eller Svår för att spela mot 1 till 3 bottar, eller Vänner för att skicka runt en enhet mellan 2 till 4 spelare. Välj antal spelare och tryck på Starta.",
         "Tryck på Kasta för att kasta sex tärningar och tryck sedan på de tärningar som ger poäng för att lägga undan dem: varje etta är 100, varje femma är 50 och tre lika är siffran × 100 (tre ettor är 1 000). Tryck på en tärning i en trippel så plockas alla tre.",

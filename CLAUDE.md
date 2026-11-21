@@ -395,6 +395,22 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   Their setup dialogs are gone (`options`, `onPlay`, `ask`). Guides, articles and diagrams say the new colours (star/dotsboxes/ttt
   diagrams); "pond friends" lines dropped. Covers from `/home/claude/tools/boards2/covers.py` (draws with the canvas generator `gen.py`).
 
+## Dice and party games: each its own frame (21 Nov 2026)
+Shoaib approved the canvas "Dice and party games: own frame" (https://claude.ai/artifact/JRzR4QbAYzs12zfsFu2YW3): Yatzy "Felt Tray" (walnut tray,
+green felt, cream dice with red pips, cream clipboard sheet in Patrick Hand), Farkle "Lantern Saloon" (plank table under a lantern, bone dice,
+chalk slates, dashed amber set-aside box, Rye), Shut the Box "Harbour Tavern" (oak box, cream tiles, harbour-blue chips, brass Roll, Playfair),
+Bingo "Seaside Pier" (option A of three softer looks: sky-to-sand, pastel balls per column, cream card, coral dabs and claim, a ball cage).
+All four use the room frame (`ROOMS` yatzy/farkle/shutthebox/bingo with tracks Clubhouse Lounge, Saloon Shuffle, Harbour Waltz, Pier Pop);
+setup is on the start card (players, score sheet / 500 entry / tiles; Bingo: game, cards, speed, auto-dab, read aloud). `RoomSpec.dice` says
+"Daily dice" on the daily card, `RoomSpec.sides` shows other modes as side cards (Bingo's Caller). The "2 players" side card of a game with
+`onPlay` now starts a 2-player game straight away (it used to reopen the start card and then deal a game against Hops). The shared 3D dice
+(farkle/Dice.tsx) take their colours from `--die-a/b/c`, `--pip`, `--pip-hi`, `--pip1*` on the game's root. The dice diagram (`kind: "dice"`)
+is the saloon's plank table with amber rings. The Christmas and New Year Bingo pages keep their festive looks outside the room for now.
+Covers from `/home/claude/tools/dice/covers.py`; end-to-end test `/home/claude/tests/dice/play.py` (each game to its end card).
+Tic-Tac-Toe (21 Nov 2026, Shoaib: laggy on phones): no live SVG noise filter any more; the chalk grain is `/tictactoe/chalk.png` as a mask,
+marks draw as stroke-dashoffset strokes with a chalk scratch (`chalk()`), no ripple on a tap; cells and lines share `.cells` (a % padding on
+the board was measured against the parent and broke in full screen).
+
 ## Hangman: gallows look (18 Nov 2026)
 `src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"
 (https://claude.ai/artifact/NrKLLVaEH2PALcnC5HgH1Y): its own standing like Gomoku/Pool (GameShell `edge noCoach hideModes stats={null}

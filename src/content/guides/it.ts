@@ -1970,7 +1970,7 @@ const it: GuideSet = {
     },
     farkle: {
       intro:
-        "Gioca a Farkle online gratis, il classico gioco di dadi in cui devi rischiare al momento giusto, conosciuto anche come Zilch o 10.000. Tira sei dadi, metti da parte quelli che fanno punti e scegli: ritiri per guadagnare di più o metti al sicuro il bottino prima che un Farkle ti cancelli il turno? Sfida Hops la tartaruga e i suoi amici dello stagno fino a 10.000, passa il telefono da 2 a 4 giocatori o gioca a Farkle online con gli amici.",
+        "Gioca a Farkle online gratis, il classico gioco di dadi in cui devi rischiare al momento giusto, conosciuto anche come Zilch o 10.000. Tira sei dadi, metti da parte quelli che fanno punti e scegli: ritiri per guadagnare di più o metti al sicuro il bottino prima che un Farkle ti cancelli il turno? Sfida Hops la tartaruga e i suoi amici fino a 10.000, passa il telefono da 2 a 4 giocatori o gioca a Farkle online con gli amici.",
       howTo: [
         "Scegli Facile, Medio o Difficile per giocare contro 1-3 bot, oppure Amici per passarti un solo dispositivo tra 2-4 giocatori. Scegli il numero di giocatori e premi Start.",
         "Premi Tira per lanciare sei dadi, poi tocca i dadi che fanno punti per metterli da parte: ogni 1 vale 100, ogni 5 vale 50 e un tris vale il numero × 100 (tre 1 valgono 1.000). Tocca un dado di un tris e li prendi tutti e tre.",

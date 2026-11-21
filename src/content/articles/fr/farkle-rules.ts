@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
               { label: "Encaisser", dice: [], pts: "650" },
             ],
           },
-          alt: "Rangées de dés. Lancer 1 : 1, 4, 5, 2, 6, 6, le 1 et le 5 entourés en vert clair, plus 150. Lancer 2, avec quatre dés : 5, 5, 5, 2, les trois 5 entourés, plus 500. Puis Encaisser : 650.",
+          alt: "Rangées de dés. Lancer 1 : 1, 4, 5, 2, 6, 6, le 1 et le 5 entourés en ambre, plus 150. Lancer 2, avec quatre dés : 5, 5, 5, 2, les trois 5 entourés, plus 500. Puis Encaisser : 650.",
           caption: "Gardez le 1 et le 5 (150), lancez quatre dés, sortez trois 5 (500), puis encaissez 650 plutôt que de risquer un dernier dé.",
         },
       ],
