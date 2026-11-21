@@ -53,9 +53,14 @@ const SPECIAL = new Set(["online", "race", "2p"]);
 const tracks = new Map<RoomId, ReturnType<typeof tableTrack>>();
 const trackOf = (id: RoomId) => {
   let t = tracks.get(id);
-  if (!t) tracks.set(id, (t = tableTrack(ROOMS[id].tune)));
+  const tune = ROOMS[id].tune;
+  if (!tune) return null;
+  if (!t) tracks.set(id, (t = tableTrack(tune)));
   return t;
 };
+
+/** A table with no music (the concentration board games): the shell asks for no music and the speaker card is Sound only. */
+export const roomQuiet = (room: RoomSpec) => !ROOMS[room.id].tune;
 
 /** The felt colours as CSS variables, set on the shell's root with the look class. */
 export function roomStyle(room: RoomSpec): CSSProperties {
@@ -193,6 +198,21 @@ export function RoomFrame({
   };
 
   const modeLabel = current?.label ?? "";
+  // The room the table really has, for boards that size themselves in full screen (--room-w / --room-h on the table;
+  // only read under html.gl-full, where the table's height is fixed, so it never feeds back into itself).
+  const tableRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = tableRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([e]) => {
+      const { width, height } = e.contentRect;
+      el.style.setProperty("--room-w", `${Math.round(width)}px`);
+      el.style.setProperty("--room-h", `${Math.round(height)}px`);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <div {...ctl.rootProps} className={r.room} data-room={room.id}>
       <header className={r.bar}>
@@ -209,7 +229,7 @@ export function RoomFrame({
         {!showStart && stats ? <div className={r.stats}>{stats}</div> : null}
         {!showStart && room.barBelow && below ? <div className={r.acts}>{below}</div> : null}
         <div className={r.tools}>
-          <AudioMenu locale={locale} className={r.tool} track={t.tracks[room.id]} />
+          <AudioMenu locale={locale} className={r.tool} track={t.tracks[room.id]} noMusic={roomQuiet(room)} />
           <button type="button" className={`${r.tool} ${r.fullBtn}`} onClick={() => toggleFull(ctl.full, touch)} aria-label={ctl.full ? c.exitFull : c.full} title={ctl.full ? c.exitFull : c.full}>
             <Icon d={ctl.full ? ICONS.exitFull : ICONS.full} />
           </button>
@@ -218,7 +238,7 @@ export function RoomFrame({
 
       <div className={r.rail}>
         <div className={r.felt} data-start={showStart || undefined}>
-          <div className={r.table} data-room-table inert={showStart || undefined}>
+          <div ref={tableRef} className={r.table} data-room-table data-board={room.board || undefined} inert={showStart || undefined}>
             {children}
           </div>
           {showStart && (

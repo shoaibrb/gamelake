@@ -33,7 +33,9 @@ export interface RoomTheme {
   light?: boolean;
 }
 
-export const ROOMS: Record<RoomId, { felt: [string, string]; tune: TableSpec; theme?: RoomTheme }> = {
+/** `tune` is the table's music; games that need concentration have none (Shoaib, 21 Nov 2026: Chess, Checkers, Reversi,
+ *  Backgammon, Mancala), so their speaker card offers Sound only. */
+export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; theme?: RoomTheme }> = {
   // patience: calm, one player
   solitaire: {
     felt: ["#2a7350", "#173f2c"],
@@ -138,17 +140,14 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune: TableSpec; th
   // chess keeps the walnut frame with the Celtic pieces
   chess: {
     felt: ["#4a3020", "#1f140c"],
-    tune: { key: 50, prog: [[0, "m9"], [5, "m7"], [10, "maj7"], [3, "maj7"], [8, "maj7"], [2, "m7"], [7, "7"], [0, "m9"]], bpm: 66, meter: 4, comp: "piano", pat: "arp", bass: "sub", groove: "none", lead: "clarinet", scale: DORIAN, pad: true, seed: 301, busy: 0.4, gain: 0.7 },
   },
   checkers: {
     felt: ["#3a1416", "#160607"],
     theme: { bar: ["#7a1f22", "#4a0f12"], line: "#f0d9a8", ink: "#fbefe0", muted: "#e8c9b4", card: ["#4a1416", "#2a0a0b"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
-    tune: { key: 53, prog: [[0, "6"], [9, "m7"], [2, "m7"], [7, "9"]], bpm: 100, meter: 4, comp: "piano", pat: "stride", bass: "walk", groove: "swing", lead: "clarinet", swing: true, scale: MAJOR, seed: 307, busy: 0.5, gain: 1.88 },
   },
   backgammon: {
     felt: ["#1f4a45", "#0b2220"],
     theme: { bar: ["#6b3a1e", "#3a1d0c"], line: "#e0b05a", ink: "#f8ecd4", muted: "#e2c9a0", card: ["#3e2112", "#25130a"], serif: 'Cinzel, Georgia, serif', font: "/fonts/boardroom.css" },
-    tune: { key: 45, prog: [[0, "m7"], [1, "maj7"], [0, "m7"], [10, "m7"]], bpm: 92, meter: 4, comp: "saz", pat: "arp", bass: "pluck", groove: "darbuka", lead: "ney", scale: HIJAZ, seed: 311, busy: 0.5, gain: 1.37 },
   },
   ludo: {
     felt: ["#8fd3f5", "#3f9ad8"],
@@ -158,7 +157,6 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune: TableSpec; th
   reversi: {
     felt: ["#24533b", "#0b2216"],
     theme: { bar: ["#173a2a", "#0c2218"], line: "#d9b45a", ink: "#f4ecd6", muted: "#c9d6c4", card: ["#1d4632", "#0f281b"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
-    tune: { key: 52, prog: [[0, "maj7"], [4, "m7"], [9, "m7"], [5, "maj7"]], bpm: 84, meter: 4, comp: "vibes", pat: "block", bass: "walk", groove: "brush", lead: "flute", scale: MAJOR, seed: 317, busy: 0.45, gain: 1.69 },
   },
   connect4: {
     felt: ["#ffd76f", "#f2a52a"],
@@ -178,7 +176,6 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune: TableSpec; th
   mancala: {
     felt: ["#5a2a3a", "#1e0e18"],
     theme: { bar: ["#8a3e1e", "#5a2410"], line: "#f0b44a", ink: "#fbeedc", muted: "#e6c6a8", card: ["#6a2e18", "#3e180a"], serif: 'Marcellus, Georgia, serif', font: "/fonts/boardroom.css" },
-    tune: { key: 48, prog: [[0, "add9"], [5, "add9"], [0, "add9"], [7, "sus"]], bpm: 98, meter: 4, comp: "marimba", pat: "arp", bass: "pluck", groove: "shaker", lead: "flute", scale: MINOR_PENT, seed: 349, busy: 0.5, gain: 1.88 },
   },
 };
 

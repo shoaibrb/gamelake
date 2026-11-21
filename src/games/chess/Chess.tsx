@@ -406,7 +406,7 @@ export function Chess({ locale }: { locale: Locale }) {
       particles.current?.splash(pt.x, pt.y, 1);
       haptic([10, 30, 10]);
     } else {
-      particles.current?.ripple(pt.x, pt.y, 30, by === "hop" ? "#5FD8F0" : "#C8F53B");
+      particles.current?.ripple(pt.x, pt.y, 30, by === "hop" ? "#C9A06A" : "#E2B464");
       haptic(8);
     }
     if (finish(n, hist)) return;
@@ -499,7 +499,7 @@ export function Chess({ locale }: { locale: Locale }) {
       particles.current?.splash(pt.x, pt.y, 1);
       haptic([10, 30, 10]);
     } else {
-      particles.current?.ripple(pt.x, pt.y, 30, mine ? "#C8F53B" : "#5FD8F0");
+      particles.current?.ripple(pt.x, pt.y, 30, mine ? "#E2B464" : "#C9A06A");
       haptic(8);
     }
     if (og.check && !og.end && round.view.status === "playing") say("nervous", x.check);
@@ -1025,7 +1025,7 @@ export function Chess({ locale }: { locale: Locale }) {
           : v.hopTurn;
   // seat colours for the bar: whoever has white this round shows ivory
   const seat0White = !rv || (rv.you === 0) === (myColor === "w");
-  const seatColors = seat0White ? ["#f3ead2", "#1d3566"] : ["#1d3566", "#f3ead2"];
+  const seatColors = seat0White ? ["#f3ead2", "#3d3935"] : ["#3d3935", "#f3ead2"];
 
   // ---- the frame around the board: player bars, the evaluation bar, the move list, slides ----
   const showEval = (!online && mode !== "2p") || !!review?.evals;
@@ -1268,7 +1268,7 @@ export function Chess({ locale }: { locale: Locale }) {
           <div className={`${s.evalBar} ${flip ? s.evalFlip : ""}`} role="img" aria-label={ui.evalBar(evalText)}>
             <span className={s.evalBlack} style={{ flexGrow: 100 - whiteShare }} />
             <span className={s.evalWhite} style={{ flexGrow: whiteShare }} />
-            <b className={(evalScore >= 0) !== flip ? s.evalLow : s.evalHigh} style={{ color: evalScore >= 0 ? "#14303a" : "#eef6ee" }}>
+            <b className={(evalScore >= 0) !== flip ? s.evalLow : s.evalHigh} style={{ color: evalScore >= 0 ? "#2a1a10" : "#f2e6cd" }}>
               {evalText}
             </b>
           </div>
@@ -1328,7 +1328,7 @@ export function Chess({ locale }: { locale: Locale }) {
             {(arrows.length > 0 || (lesson && !online) || (viewGrade?.best && bad(viewGrade.grade))) && (
               <svg className={s.arrows} viewBox="0 0 800 800" aria-hidden="true">
                 {arrows.map((a) => (
-                  <Arrow key={`${a.from}-${a.to}`} from={disp(a.from)} to={disp(a.to)} color="#1fd1c1" />
+                  <Arrow key={`${a.from}-${a.to}`} from={disp(a.from)} to={disp(a.to)} color="#e2b464" />
                 ))}
                 {lesson && !online && <Arrow from={disp(lesson.move.from)} to={disp(lesson.move.to)} color="#ff8a3d" />}
                 {viewGrade?.best && bad(viewGrade.grade) && <Arrow from={disp(viewGrade.best.from)} to={disp(viewGrade.best.to)} color="#5fcf6a" />}

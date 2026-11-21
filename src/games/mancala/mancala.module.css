@@ -343,3 +343,12 @@
     transition: none;
   }
 }
+
+/* Full screen: the board takes the room the frame actually has (--room-w / --room-h, measured by RoomFrame on the table). */
+:global(html.gl-full) [data-room-table] .wrap {
+  --mw: min(calc(var(--room-w, 860px) - 32px), calc((var(--room-h, 600px) - 150px) * 2.5));
+  width: var(--mw);
+}
+:global(html.gl-full) [data-room-table] .stone {
+  --sz: max(11px, calc(var(--mw) * 0.035));
+}

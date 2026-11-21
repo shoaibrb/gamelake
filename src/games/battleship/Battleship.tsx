@@ -471,12 +471,14 @@ export function Battleship({ locale }: { locale: Locale }) {
   if (!mine || !theirs) return <div style={{ minHeight: 520 }} />;
 
   const W = Math.max(260, size.w);
+  // full screen: the grids grow into the room (the page keeps its old caps)
+  const full = typeof document !== "undefined" && document.documentElement.classList.contains("gl-full");
   const phone = W < 620;
   const small = phone ? Math.max(120, Math.min(160, Math.floor(W * 0.4))) : 0;
   const bigSize = Math.floor(
     phone
-      ? Math.min(W - 12, size.avail - small - 270, 420)
-      : Math.min((W - 40) / 2, size.avail - 300, 440),
+      ? Math.min(W - 12, size.avail - small - 270, full ? 720 : 420)
+      : Math.min((W - 40) / 2, size.avail - (full ? 220 : 300), full ? 900 : 440),
   );
   const big = Math.max(250, bigSize);
   const mineSize = phone ? small : big;

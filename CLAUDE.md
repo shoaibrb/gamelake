@@ -329,6 +329,13 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
 - Covers: one scene each, rendered from the canvas generator (`/home/claude/tools/boards/covers/themes.py`, `LOCAL=1`), not covers.js.
 - Still to do: the Ludo and Sea Battle ARTICLES (3 each × 9 languages) and their diagrams still describe ponds/lakes and a pink token.
 - `Particles` maps a stage point onto its canvas by both rects (the room frame puts the canvas under its bar): ripples land on the piece.
+- Full screen (21 Nov 2026, Shoaib: boards sat small with "so much space"): RoomFrame measures its table (ResizeObserver) and sets
+  `--room-w`/`--room-h` on `[data-room-table]`; each board game's CSS has a `:global(html.gl-full) [data-room-table] …` rule sizing the
+  board from them (read only in full screen, where the table's height is fixed, so no feedback). Board tables are centred there and
+  scroll (`justify-content: safe center`) so Chess's review never gets cut off. Sea Battle sizes in code (`full` lifts its 440 px cap).
+- No music in concentration games (Shoaib, 21 Nov 2026): Chess, Checkers, Reversi, Backgammon, Mancala have no `tune` in rooms.ts
+  (`roomQuiet` → GameShell `noMusic`, AudioMenu Sound only). Ludo, 4 in a Row, Sea Battle, Dominoes keep theirs.
+- Chess's controls and review panel are walnut/brass (the old teal is gone from chess.module.css; keep new colours in that palette).
 
 ## Hangman: gallows look (18 Nov 2026)
 `src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"

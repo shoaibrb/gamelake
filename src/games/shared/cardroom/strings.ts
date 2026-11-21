@@ -19,7 +19,7 @@ export type RoomStrings = {
   /** Under the 2 players card. */
   twoSub: string;
   /** The music each table plays, shown under Music in the sound card. */
-  tracks: Record<RoomId, string>;
+  tracks: Partial<Record<RoomId, string>>;
 };
 
 export const ROOM_STRINGS: Record<Locale, RoomStrings> = {

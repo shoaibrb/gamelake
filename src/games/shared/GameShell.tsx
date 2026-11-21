@@ -54,7 +54,7 @@ import { HopsBubble } from "./HopsBubble";
 import { RewardUnlock, newRewards } from "./RewardUnlock";
 import { HopHide, HopShow, useHopFold } from "./HopFold";
 import { HopChipContext } from "./HopChip";
-import { RoomFrame, roomCss, roomEnd, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
+import { RoomFrame, roomCss, roomEnd, roomQuiet, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -145,6 +145,7 @@ function inRoom(q: Props): Props {
     hideModes: true,
     hopInside: true,
     noAudio: true,
+    noMusic: q.noMusic || roomQuiet(room),
     stats: null,
     below: undefined,
     look: `${roomCss.look}${q.look ? ` ${q.look}` : ""}`,

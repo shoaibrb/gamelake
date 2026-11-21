@@ -296,6 +296,14 @@
   min-height: 420px;
   min-width: 0;
 }
+/* full screen: a board game sits in the middle of its desk, not at the top */
+:global(html.gl-full) .table[data-board] {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 .felt[data-start] .table {
   filter: blur(3px) brightness(0.7);
   pointer-events: none;
