@@ -3,13 +3,9 @@
 .board {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
   width: min(100%, 460px, max(300px, calc(100dvh - 380px)));
   aspect-ratio: 1;
   margin: 8px auto 18px;
-  padding: 11%;
   box-sizing: border-box;
   border-radius: 14px;
   border: 14px solid transparent;
@@ -35,9 +31,18 @@
   background: linear-gradient(90deg, #fbf8ef 0 52%, transparent 52% 60%, #f6d36b 60%);
   pointer-events: none;
 }
+/* The cells and the chalk lines share this box, so they line up at any size (the board's old % padding was measured
+   against the PARENT's width: in full screen the room is wide, the cells shrank to the middle and the lines didn't). */
+.cells {
+  position: absolute;
+  inset: 11%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
 .grid {
   position: absolute;
-  inset: 8%;
+  inset: -4%;
   pointer-events: none;
   filter: url(#ttt-chalk);
 }
