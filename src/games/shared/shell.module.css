@@ -549,7 +549,7 @@ a.endSponsor:focus-visible {
   flex: none;
 }
 /* the help line under the game is hidden */
-:global(html.gl-full) .root > :last-child p {
+:global(html.gl-full) .foot p {
   display: none;
 }
 /* sound and music: in full screen they sit in the bar (a copy, .barAudio), so the ones under the game hide */
@@ -561,7 +561,7 @@ a.endSponsor:focus-visible {
   flex: none;
   gap: 6px;
 }
-:global(html.gl-full) .root > :last-child > div:last-child {
+:global(html.gl-full) .footAudio {
   display: none;
 }
 :global(html.gl-full) .barAudio button,
@@ -747,9 +747,6 @@ a.endSponsor:focus-visible {
   }
   :global(html.gl-full) .hop {
     min-height: 34px;
-  }
-  :global(html.gl-full) .root > :last-child > div:last-child {
-    top: calc(3px + env(safe-area-inset-top));
   }
 }
 
