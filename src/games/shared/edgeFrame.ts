@@ -57,13 +57,22 @@ export function useFullHeight(root: RefObject<HTMLElement | null>, full: boolean
     const stage = root.current?.closest("[data-gl-stage]");
     const ro = stage && typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
     if (stage) ro?.observe(stage);
-    window.addEventListener("resize", measure);
-    window.visualViewport?.addEventListener("resize", measure);
+    // a phone turning: iOS sends its events before the new layout, so look again once it has settled
+    const timers: number[] = [];
+    const turned = () => {
+      measure();
+      for (const ms of [120, 350, 800]) timers.push(window.setTimeout(measure, ms));
+    };
+    window.addEventListener("resize", turned);
+    window.addEventListener("orientationchange", turned);
+    window.visualViewport?.addEventListener("resize", turned);
     return () => {
       cancelAnimationFrame(raf);
       ro?.disconnect();
-      window.removeEventListener("resize", measure);
-      window.visualViewport?.removeEventListener("resize", measure);
+      timers.forEach((t) => clearTimeout(t));
+      window.removeEventListener("resize", turned);
+      window.removeEventListener("orientationchange", turned);
+      window.visualViewport?.removeEventListener("resize", turned);
     };
   }, [full, root]);
   return h;
