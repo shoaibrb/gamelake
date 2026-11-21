@@ -1123,6 +1123,36 @@ export const SCENES: Record<string, Scene> = {
       ["magnify", 94, 10, 90, 20, 0.05],
     ],
   },
+  // Hidden Objects: each look's ground (the sticker book's cream, the curio shop's lamplit walnut, pencil paper), a magnifying glass
+  hidden: {
+    c: ["#fdf3d8", "#f6e7bf", "#efdcae"],
+    tex: "weave",
+    ink: "#1d1a16",
+    a: 0.07,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
+  hiddenCurio: {
+    c: ["#4a2f1b", "#2b1b10", "#1c110a"],
+    ink: "#c9a46a",
+    a: 0.08,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
+  hiddenPencil: {
+    c: ["#f8f3e6", "#f4eedf", "#ece4cf"],
+    tex: "weave",
+    ink: "#47423c",
+    a: 0.07,
+    marks: [
+      ["magnify", 6, 88, 120, -14],
+      ["magnify", 94, 10, 90, 20, 0.05],
+    ],
+  },
   // Apple Game: orchard linen, an apple at two corners
   applegame: {
     c: ["#f6ead2", "#eedcba", "#e3cb9f"],

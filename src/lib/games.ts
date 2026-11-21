@@ -17,6 +17,7 @@ export type GameArt =
   | "fruitmerge"
   | "applegame"
   | "spotdiff"
+  | "hidden"
   | "reaction"
   | "typing"
   | "maze"
@@ -136,7 +137,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "shogi", "go", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "spotdiff", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
+  "crossword", "sudoku", "minesweeper", "chess", "shogi", "go", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "spotdiff", "hidden", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -628,6 +629,31 @@ export const games: Game[] = [
       sv: "Två bilder, några ändringar. Tryck på varje skillnad, i tre stilar att låsa upp.",
       ja: "そっくりな2枚の絵の違いをタップ。3つの絵のタッチをレベルで解放できます。",
       ko: "똑같아 보이는 두 그림에서 다른 곳을 눌러요. 레벨을 올려 세 가지 그림체를 열어요.",
+    },
+  },
+  {
+    id: "hidden",
+    art: "hidden",
+    category: "puzzle",
+    daily: true,
+    // Ahrefs 21 Nov 2026 (project doc gamelake-spot-difference-hidden-objects): DE wimmelbild 15K KD 8 (+ wimmelbildspiele 1.7K KD 3);
+    // US hidden object games 11K KD 47 (hidden objects 3.4K); KR 숨은그림찾기 2.4K KD 0; FR objets cachés 1.2K KD 1. Under 900 elsewhere
+    // (IT oggetti nascosti 700, JP 隠し絵 600, ES 150, PL 100, TR 100, SE 90, NL 70, BR 50): plain local names, no guides
+    name: { en: "Hidden Objects", es: "Objetos ocultos", pt: "Objetos escondidos", tr: "Gizli Nesneler", fr: "Objets cachés", de: "Wimmelbild", it: "Oggetti nascosti", pl: "Ukryte przedmioty", nl: "Verborgen voorwerpen", sv: "Gömda föremål", ja: "隠し絵", ko: "숨은그림찾기" },
+    slug: { en: "hidden-objects", es: "objetos-ocultos", pt: "objetos-escondidos", tr: "gizli-nesneler", fr: "objets-caches", de: "wimmelbild", it: "oggetti-nascosti", pl: "ukryte-przedmioty", nl: "verborgen-voorwerpen", sv: "gomda-foremal", ja: "kakushie", ko: "hidden-objects" },
+    blurb: {
+      en: "One busy picture, a list of things to find. Zoom in, tap them all, in three looks you unlock.",
+      es: "Una imagen llena de cosas y una lista. Haz zoom y tócalas todas, en tres estilos que desbloqueas.",
+      pt: "Uma imagem cheia de coisas e uma lista. Dê zoom e toque em todas, em três visuais para desbloquear.",
+      tr: "Kalabalık bir resim, bulunacaklar listesi. Yakınlaştır, hepsine dokun, açtığın üç görünümde.",
+      fr: "Une image pleine de choses, une liste d'objets à trouver. Zoomez et touchez-les tous, en trois styles.",
+      de: "Ein Wimmelbild voller Sachen und eine Liste. Zoome hinein und tippe alles an, in drei Looks zum Freischalten.",
+      it: "Un'immagine piena di cose e una lista. Ingrandisci e toccale tutte, in tre stili da sbloccare.",
+      pl: "Zatłoczony obrazek i lista rzeczy do znalezienia. Przybliż i dotknij wszystkich, w trzech stylach.",
+      nl: "Een drukke plaat en een lijstje. Zoom in en tik alles aan, in drie looks om vrij te spelen.",
+      sv: "En myllrande bild och en lista. Zooma in och tryck på allt, i tre utseenden att låsa upp.",
+      ja: "ごちゃごちゃした絵の中から、リストの物をぜんぶ見つけよう。3つの見た目をレベルで解放。",
+      ko: "복잡한 그림 속 물건을 목록대로 모두 찾아요. 확대해서 눌러요. 세 가지 테마를 레벨로 열어요.",
     },
   },
   {

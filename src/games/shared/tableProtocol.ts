@@ -132,6 +132,7 @@ export const TABLE_GAMES = {
   karuta: { kind: "live", seats: { min: 2, max: 2 } },
   // Spot the Difference: 2–4 people on one picture, the table judges every tap; Hops finds one now and then in an empty seat
   spotdiff: { kind: "live", seats: { min: 2, max: 4 } },
+  hidden: { kind: "live", seats: { min: 2, max: 4 } },
   yutnori: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 25, options: { pieces: { values: ["4", "2"], default: "4", tag: true }, backdo: { values: ["on", "off"], default: "on" } } },
   // Janggi (Korean chess): 1v1, a minute a move
   janggi: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },

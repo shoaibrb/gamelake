@@ -124,7 +124,32 @@ en spot-the-difference, pt jogo-dos-7-erros, de suchbilder, ja machigai-sagashi 
   phone Easy to the end card with a miss), `looks.py` (wash/clay + Teach me), `net.py` (two browsers on one table to both end cards).
 - Variant page `spotdiff-hard` (Ahrefs 21 Nov 2026: JP 間違い探し 難しい 2.9K KD 0, BR jogo dos 7 erros difícil 1.1K; `<SpotDiff hard>` opens on
   Hard). No guide articles: no question term reaches 900 in any market (US "can you spot the difference" 200 is the biggest).
-- Next (project doc): hidden objects for en/de/fr/ko only, on the same prop kit.
+- Hidden Objects (below) is built on the same prop kit.
+
+## Hidden Objects (숨은그림찾기 / Wimmelbild, 21 Nov 2026)
+`src/games/hidden/` (id `hidden`; slugs on each market's term in games.ts: en hidden-objects, de wimmelbild, fr objets-caches, ko hidden-objects,
+ja kakushie …; gameSeo titles for en/de/fr/ko, the markets whose term passes 900). Shoaib approved the canvas "Hidden Objects: looks and
+screens" (https://claude.ai/artifact/GkLZUZaU4YvVBL9xcEWtVy) and chose ALL THREE looks, unlocked by level like Spot the Difference.
+- Pictures reuse Spot the Difference's 30 scenes and ~150 props. `engine.ts` `buildLevel(scene, seed, d)`: picks standing spots from
+  surface slots only (never `AIRBORNE` kinds or bird-only slots: nothing floats in trees or sky), piles clutter there, then places
+  6/8/10 targets (`COUNT`) whose kind appears nowhere else in the picture (`TARGETS`, 48 kinds), scaled by `RULES[d]` (size, how much
+  clutter may cover it, area floor); targets go after their slot's item so clutter can partly hide them. `hit` with a pad (the page sends
+  its finger reach at its zoom). `levelFor`, `dailyLevel` (Normal, from `DAILY_FROM` 2026-11-22), `onlineLevel(seed, scene)`, `starsFor`
+  by `PAR_S`, `areaIndex` (Hops' hint words). Check every scene × difficulty × seed with `/home/claude/tools/hidden/check.ts` (shortfalls,
+  duplicates, out of frame: must say 0) and look at `sheet.ts` + `shot.py`.
+- Looks (`render.ts`, `HLOOKS`): `sticker` Sticker Market (the ink render), `curio` Curio Shop (colours pulled to walnut + a lamp glow,
+  Cormorant), `pencil` Pencil Hidden Pictures (paper + graphite; found things turn to colour, Patrick Hand). Rewards kind `hidden`
+  (`HIDDEN_LOOKS`: sticker start, curio level 10, pencil level 20; Rewards tab, swatch). The market's own look is free on its pages
+  (`FREE_LOOK` in strings.ts: en/fr curio, ko pencil, the rest sticker). Pick kept in `gl-hidden-look`.
+- Page (Cozy frame): pan/drag, pinch, wheel zoom and a minimap; phones start on "cover" zoom, computers on "fit"; until the player zooms
+  or drags the view refits when the frame changes size (`touched`), and a zoomed view may pan `MAP_ROOM` past the bottom so nothing stays
+  under the minimap. The list sits beside the picture on wide frames (≥ 760 and wider than tall), in a tray below otherwise. Boards
+  TIME (`TIME_GAMES`), modes easy/medium/hard/daily; a hint makes the run practice. Keys `gl-hidden-pick`, `gl-hidden-level-<d>`,
+  `gl-hidden-best-*`, `gl-hidden-daily-<day>` (ONE_SHOT, bit appended to DAILY_BITS).
+- Online 2–4: live plugin `tables/src/plugins/hidden.ts` (a copy of Spot the Difference's: first tap wins a thing, a miss freezes 2 s).
+- Guide how-to-play-hidden-objects (diagram kind `hidden`, `HiddenDiagram.tsx`: a real level, `found`, `hint`, `look`). Cover
+  `/home/claude/tools/hidden/cover/make.ts`. Tests `/home/claude/tests/hidden/play.py` (desktop Medium + phone Easy to the end card,
+  minimap taps), `extra.py` (guide, sticker look, ko/de), `net.py` (two browsers to both end cards).
 
 ## Koi-Koi (花札 こいこい, 21 Nov 2026)
 `src/games/koikoi/` (id `koikoi`, /games/koi-koi/, ja /ja/games/hanafuda/; Ahrefs JP 花札 58K KD 10, こいこい 10K KD 10; look A 「漆と金」 of the

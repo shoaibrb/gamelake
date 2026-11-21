@@ -24,6 +24,7 @@ import tsumeShogi from "./en/what-is-tsume-shogi";
 import goHowToPlay from "./en/how-to-play-go";
 import huddleUpHowToPlay from "./en/how-to-play-huddle-up";
 import spotDiffHowToPlay from "./en/how-to-play-spot-the-difference";
+import hiddenHowToPlay from "./en/how-to-play-hidden-objects";
 import dashHowToPlay from "./en/how-to-play-three-legged-dash";
 import starBattleSolve from "./en/how-to-solve-star-battle";
 import logicPuzzlesAdults from "./en/logic-puzzles-for-adults";
@@ -298,6 +299,7 @@ export const articles: Article[] = [
   goHowToPlay,
   huddleUpHowToPlay,
   spotDiffHowToPlay,
+  hiddenHowToPlay,
   dashHowToPlay,
   tsumeShogi,
   starBattleSolve,

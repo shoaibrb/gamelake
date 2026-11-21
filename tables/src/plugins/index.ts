@@ -32,6 +32,7 @@ import { maze } from "./maze";
 import { yutnori } from "./yutnori";
 import { karuta } from "./karuta";
 import { spotdiff } from "./spotdiff";
+import { hidden } from "./hidden";
 import { janggi } from "./janggi";
 import { go } from "./go";
 import { wordchain } from "./wordchain";
@@ -124,6 +125,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   yutnori,
   karuta,
   spotdiff,
+  hidden,
   janggi,
   go,
   wordchain,

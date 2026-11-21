@@ -62,6 +62,7 @@ const Shogi = dynamic(() => import("@/games/shogi/Shogi").then((m) => m.Shogi));
 const Reaction = dynamic(() => import("@/games/reaction/Reaction").then((m) => m.Reaction));
 const AppleGame = dynamic(() => import("@/games/applegame/AppleGame").then((m) => m.AppleGame));
 const SpotDiff = dynamic(() => import("@/games/spotdiff/SpotDiff").then((m) => m.SpotDiff));
+const Hidden = dynamic(() => import("@/games/hidden/Hidden").then((m) => m.Hidden));
 const FruitMerge = dynamic(() => import("@/games/fruitmerge/FruitMerge").then((m) => m.FruitMerge));
 const Nonograms = dynamic(() => import("@/games/nonograms/Nonograms").then((m) => m.Nonograms));
 const Battleship = dynamic(() => import("@/games/battleship/Battleship").then((m) => m.Battleship));
@@ -207,6 +208,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <AppleGame locale={locale} />
       ) : id === "spotdiff" ? (
         <SpotDiff locale={locale} hard={v === "spotdiff-hard"} />
+      ) : id === "hidden" ? (
+        <Hidden locale={locale} />
       ) : id === "reaction" ? (
         <Reaction locale={locale} />
       ) : id === "typing" ? (

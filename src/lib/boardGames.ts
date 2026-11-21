@@ -27,6 +27,7 @@ export const scoreGames = [
   "fruitmerge",
   "applegame",
   "spotdiff",
+  "hidden",
   "reaction",
   "typing",
   "maze",

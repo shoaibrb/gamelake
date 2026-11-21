@@ -509,6 +509,25 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "틀린그림찾기를 무료로 즐겨요. 두 그림에서 다른 곳을 눌러 찾아요. 끝없는 레벨, 세 가지 그림체, 오늘의 그림, 친구와 대결까지. 설치 없이 바로.",
     },
   },
+  // Hidden Objects (21 Nov 2026): DE wimmelbild 15K, US hidden object games 11K, KR 숨은그림찾기 2.4K, FR objets cachés 1.2K
+  hidden: {
+    en: {
+      title: "Hidden Object Games: Find Hidden Objects Free Online",
+      description: "Play hidden object games free online: find every thing on the list in a busy picture. Endless levels, three looks, a daily picture and online races. No download.",
+    },
+    de: {
+      title: "Wimmelbild: Wimmelbildspiele kostenlos online",
+      description: "Wimmelbilder kostenlos online: finde alles von der Liste im vollen Bild. Endlose Level, drei Looks zum Freischalten, ein Tagesbild und Online-Duelle. Ohne Download.",
+    },
+    fr: {
+      title: "Objets cachés : jeux d'objets cachés gratuits",
+      description: "Jouez gratuitement aux objets cachés : trouvez tout ce qui est sur la liste dans une image pleine de choses. Niveaux sans fin, trois styles, image du jour et duels.",
+    },
+    ko: {
+      title: "숨은그림찾기: 무료로 바로 하는 숨은그림찾기 게임",
+      description: "숨은그림찾기를 무료로 즐겨요. 복잡한 그림 속 물건을 목록대로 찾아요. 끝없는 단계, 연필 그림 테마, 오늘의 그림, 친구와 대결까지. 설치 없이 바로.",
+    },
+  },
   // Apple Game (21 Nov 2026): Korea searches 사과게임 102K a month (KD 5)
   applegame: {
     en: {

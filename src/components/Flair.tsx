@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type CSSProperties } from "react";
-import { BALL_LOOK, FRAME_LOOK, MEMORY_LOOK, REWARDS, SORT_LOOK, SPOT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
+import { BALL_LOOK, FRAME_LOOK, MEMORY_LOOK, REWARDS, HIDDEN_LOOK, SORT_LOOK, SPOT_LOOK, TABLE_LOOK, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
 import { avatarSvg } from "@/lib/avatarArt";
 import { ACHIEVEMENTS } from "@/games/shared/achievements";
 import m from "./rewards.module.css";
@@ -132,6 +132,19 @@ export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: s
       <span className={m.rwSpot} style={{ width: 60 * size, height: 44 * size }}>
         {pic(false)}
         {pic(true)}
+      </span>
+    );
+  }
+  if (r.kind === "hidden") {
+    // Hidden Objects' look: a busy little picture with one thing ringed
+    const l = HIDDEN_LOOK[r.id] ?? HIDDEN_LOOK.sticker;
+    return (
+      <span className={m.rwSpot} style={{ width: 52 * size, height: 44 * size }}>
+        <i style={{ background: l.bg, borderColor: l.line }}>
+          <b style={{ background: l.c[0], borderColor: l.line }} />
+          <b style={{ background: l.c[1], borderColor: l.line }} />
+          <u style={{ borderColor: l.ring }} />
+        </i>
       </span>
     );
   }

@@ -58,6 +58,7 @@ import { Briscola } from "./BriscolaDiagram";
 import { Duet, Seesaw, TwoTruths, Escape } from "./CoupleDiagrams";
 import { Dash, Huddle } from "./CoopDiagrams";
 import { SpotDiff } from "./SpotDiffDiagram";
+import { Hidden } from "./HiddenDiagram";
 import { Flags } from "./FlagsDiagram";
 import { Backgammon, Dice, Groups, Letters, Okey, Pyramid, Star } from "./WordCardDiagrams";
 import type {
@@ -3735,6 +3736,8 @@ export function Diagram({
       return <Huddle d={spec} alt={alt} />;
     case "spotdiff":
       return <SpotDiff d={spec} alt={alt} />;
+    case "hidden":
+      return <Hidden d={spec} alt={alt} />;
     case "starbattle":
       return <StarBattle d={spec} alt={alt} />;
     case "tangram":

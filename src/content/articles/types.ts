@@ -699,7 +699,19 @@ export type SpotDiffDiagram = {
   hint?: number;
 };
 
+/** Hidden Objects: a real level (the game's builder) in a look with its find list; `found` = ticked and ringed, `hint` = Hops' ring. */
+export type HiddenDiagram = {
+  kind: "hidden";
+  scene: string;
+  seed: number;
+  d?: "easy" | "medium" | "hard";
+  look?: "sticker" | "curio" | "pencil";
+  found?: number[];
+  hint?: number;
+};
+
 export type DiagramSpec =
+  | HiddenDiagram
   | SpotDiffDiagram
   | DashDiagram
   | HuddleDiagram
