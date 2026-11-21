@@ -1562,9 +1562,9 @@ const fr: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Rochers de l'espace est un jeu de vaisseau spatial gratuit : pilotez le petit vaisseau nénuphar de Hops dans un ciel étoilé au-dessus de la mare et cassez les rochers avant qu'ils ne vous percutent. Les gros rochers se brisent en moyens, les moyens en petits, et des soucoupes arrivent pour riposter. Jouez sur mobile ou sur ordinateur, tentez la vague du jour ou affrontez un ami en ligne.",
+        "Rochers de l'espace est un jeu de vaisseau spatial gratuit : pilotez un vaisseau néon dans un ciel étoilé de l'espace profond et cassez les rochers avant qu'ils ne vous percutent. Les gros rochers se brisent en moyens, les moyens en petits, et des soucoupes arrivent pour riposter. Jouez sur mobile ou sur ordinateur, tentez la vague du jour ou affrontez un ami en ligne.",
       howTo: [
-        "Tournez avec les flèches gauche et droite (ou A et D), volez avec la flèche du haut (ou W) et tirez avec Espace. Sur mobile, choisissez Viser (touchez le ciel là où tirer, Hops se tourne et tire tout seul) ou Manette (tourner et voler à gauche, Tirer à droite).",
+        "Tournez avec les flèches gauche et droite (ou A et D), volez avec la flèche du haut (ou W) et tirez avec Espace. Sur mobile, choisissez Viser (touchez le ciel là où tirer, votre vaisseau se tourne et tire tout seul) ou Manette (tourner et voler à gauche, Tirer à droite).",
         "Le vaisseau continue de glisser quand vous lâchez Voler, comme dans l'espace. Pour ralentir, faites demi-tour et volez dans l'autre sens.",
         "Tout passe d'un bord à l'autre : sortez d'un côté et vous revenez par le côté opposé. Les rochers et les tirs aussi.",
         "Un gros rocher rapporte 20 points et se coupe en deux, un moyen 50, un petit 100. Une grosse soucoupe vaut 200 points, une petite 1 000.",

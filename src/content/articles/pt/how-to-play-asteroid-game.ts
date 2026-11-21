@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "No GameLake o jogo se chama [Rochas Espaciais](/pt/jogos/jogo-de-nave/). O Hops pilota uma nave de vitória-régia por um céu estrelado, as rochas são pedaços simpáticos em lilás, cinza e areia, e os discos voadores têm carinhas sorridentes. As regras são as do fliperama clássico.",
+          text: "No GameLake o jogo se chama [Rochas Espaciais](/pt/jogos/jogo-de-nave/). Você pilota uma nave de neon por um céu estrelado do espaço profundo, as rochas são contornos brilhantes em magenta, ciano e dourado, e os discos voadores piscam com luzinhas. As regras são as do fliperama clássico.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "O céu noturno com uma borda tracejada. A nave do Hops está perto da borda direita, apontando para a direita; uma seta sai pela borda direita e outra entra pela esquerda na mesma altura. Um tiro que saiu pela direita está prestes a acertar uma rocha média perto da borda esquerda.",
+          alt: "O céu noturno com uma borda tracejada. A nave está perto da borda direita, apontando para a direita; uma seta sai pela borda direita e outra entra pela esquerda na mesma altura. Um tiro que saiu pela direita está prestes a acertar uma rocha média perto da borda esquerda.",
           caption:
             "Saia por uma borda e você volta pela oposta. Os tiros também dão a volta, então a rocha da esquerda pode ser acertada pela direita.",
         },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
               { from: [560, 190], to: [700, 190], color: "cream" },
             ],
           },
-          alt: "Uma rocha grande lilás que vale 20 pontos, uma seta para duas rochas médias cinza que valem 50 e uma seta para quatro rochas pequenas cor de areia que valem 100.",
+          alt: "Uma rocha grande magenta que vale 20 pontos, uma seta para duas rochas médias ciano que valem 50 e uma seta para quatro rochas pequenas douradas que valem 100.",
           caption:
             "Uma rocha grande vira duas médias e depois quatro pequenas: 20 + 2 × 50 + 4 × 100 = 520 pontos no total.",
         },

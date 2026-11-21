@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Su GameLake il gioco si chiama [Asteroidi](/it/giochi/asteroidi/). La tartaruga Hops pilota un'astronave a forma di ninfea in un cielo stellato, le rocce sono simpatici sassoni color lavanda, grigio e sabbia, e i dischi volanti hanno una faccina sorridente. Le regole sono quelle classiche dei giochi arcade.",
+          text: "Su GameLake il gioco si chiama [Asteroidi](/it/giochi/asteroidi/). Pilota un'astronave al neon in un cielo stellato dello spazio profondo, le rocce sono contorni luminosi color magenta, ciano e oro, e i dischi volanti lampeggiano con piccole luci. Le regole sono quelle classiche dei giochi arcade.",
         },
       ],
     },
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "Il cielo notturno con un bordo tratteggiato. La navicella di Hops è vicino al bordo destro e punta a destra; una freccia esce dal bordo destro e un'altra entra da sinistra alla stessa altezza. Un colpo uscito dal lato destro sta per colpire una roccia media vicino al bordo sinistro.",
+          alt: "Il cielo notturno con un bordo tratteggiato. La navicella è vicino al bordo destro e punta a destra; una freccia esce dal bordo destro e un'altra entra da sinistra alla stessa altezza. Un colpo uscito dal lato destro sta per colpire una roccia media vicino al bordo sinistro.",
           caption:
             "Esci da un bordo e rientri da quello opposto. Anche i colpi rientrano, quindi la roccia a sinistra si può colpire sparando verso destra.",
         },
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
               { from: [560, 190], to: [700, 190], color: "cream" },
             ],
           },
-          alt: "Una roccia grande color lavanda da 20 punti, una freccia verso due rocce medie grigie da 50 punti, e una freccia verso quattro rocce piccole color sabbia da 100 punti.",
+          alt: "Una roccia grande magenta da 20 punti, una freccia verso due rocce medie ciano da 50 punti, e una freccia verso quattro rocce piccole color oro da 100 punti.",
           caption:
             "Una roccia grande diventa due medie e poi quattro piccole: 20 + 2 × 50 + 4 × 100 = 520 punti in tutto.",
         },

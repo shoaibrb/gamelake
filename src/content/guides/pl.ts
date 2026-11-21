@@ -1561,9 +1561,9 @@ const pl: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Zagraj w Asteroidy online za darmo: poprowadź mały statek Hopsa w kształcie liścia lilii przez rozgwieżdżone nocne niebo nad jeziorem i rozbij kosmiczne skały, zanim w ciebie uderzą. Duże skały rozpadają się na średnie, średnie na małe, a do tego wpadają talerze, które strzelają do ciebie. Graj na telefonie lub komputerze, podejmij Codzienną falę albo zmierz się ze znajomym online.",
+        "Zagraj w Asteroidy online za darmo: poprowadź neonowy statek kosmiczny przez rozgwieżdżone niebo głębokiego kosmosu i rozbij kosmiczne skały, zanim w ciebie uderzą. Duże skały rozpadają się na średnie, średnie na małe, a do tego wpadają talerze, które strzelają do ciebie. Graj na telefonie lub komputerze, podejmij Codzienną falę albo zmierz się ze znajomym online.",
       howTo: [
-        "Skręcaj strzałkami w lewo i w prawo (albo A i D), leć strzałką w górę (albo W), a strzelaj spacją. Na telefonie wybierz Celuj (dotknij nieba tam, gdzie chcesz strzelić, a Hops sam się obróci i wystrzeli) albo Pad (przyciski skrętu i lotu po lewej, Strzał po prawej).",
+        "Skręcaj strzałkami w lewo i w prawo (albo A i D), leć strzałką w górę (albo W), a strzelaj spacją. Na telefonie wybierz Celuj (dotknij nieba tam, gdzie chcesz strzelić, a twój statek sam się obróci i wystrzeli) albo Pad (przyciski skrętu i lotu po lewej, Strzał po prawej).",
         "Statek dryfuje dalej, gdy puścisz Leć, tak jak w kosmosie. Żeby zwolnić, obróć się i leć w przeciwną stronę.",
         "Plansza się zapętla: wylecisz jedną krawędzią, wrócisz drugą. Skały i pociski robią to samo.",
         "Duża skała daje 20 punktów i rozpada się na dwie, średnia 50, mała 100. Duży talerz to 200 punktów, a mały 1000.",

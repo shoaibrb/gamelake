@@ -1562,9 +1562,9 @@ const tr: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Uzay Kayaları ücretsiz bir uzay oyunu: Hops'un küçük nilüfer uzay gemisini göl üzerindeki yıldızlı gece göğünde uçur ve kayalar sana çarpmadan onları parçala. Büyük kayalar ortanca parçalara, ortancalar küçüklere bölünür; uçan daireler de gelip sana ateş eder. Telefonda ya da bilgisayarda oyna, günlük dalgayı dene ya da bir arkadaşınla online yarış.",
+        "Uzay Kayaları ücretsiz bir uzay oyunu: Neon ışıklı bir uzay gemisini derin uzayın yıldızlı göğünde uçur ve kayalar sana çarpmadan onları parçala. Büyük kayalar ortanca parçalara, ortancalar küçüklere bölünür; uçan daireler de gelip sana ateş eder. Telefonda ya da bilgisayarda oyna, günlük dalgayı dene ya da bir arkadaşınla online yarış.",
       howTo: [
-        "Sol ve sağ oklarla (ya da A ve D) dön, yukarı okla (ya da W) uç, Boşluk ile ateş et. Telefonda Nişan (ateş etmek istediğin yere gökyüzünde dokun, Hops kendisi döner ve ateş eder) ya da Kumanda (solda dönme ve uçma, sağda Ateş) seç.",
+        "Sol ve sağ oklarla (ya da A ve D) dön, yukarı okla (ya da W) uç, Boşluk ile ateş et. Telefonda Nişan (ateş etmek istediğin yere gökyüzünde dokun, geminiz kendisi döner ve ateş eder) ya da Kumanda (solda dönme ve uçma, sağda Ateş) seç.",
         "Uç'u bıraktığında gemin uzaydaki gibi kaymaya devam eder. Yavaşlamak için arkanı dön ve ters yöne uç.",
         "Her şey kenarlardan geçer: bir kenardan çıkınca karşı kenardan girersin. Kayalar ve atışlar da öyle.",
         "Büyük kayalar 20 puan ve ikiye bölünür, ortancalar 50, küçükler 100 puan. Büyük uçan daire 200, küçüğü 1.000 puan.",

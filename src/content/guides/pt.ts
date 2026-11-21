@@ -1562,9 +1562,9 @@ const pt: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Rochas Espaciais é um jogo de nave grátis: pilote a pequena nave de vitória-régia do Hops por um céu estrelado sobre a lagoa e quebre as rochas antes que elas batam em você. As rochas grandes se partem em médias, as médias em pequenas, e discos voadores aparecem para atirar de volta. Jogue no celular ou no computador, encare a onda diária ou dispute online com um amigo.",
+        "Rochas Espaciais é um jogo de nave grátis: pilote uma nave de neon por um céu estrelado do espaço profundo e quebre as rochas antes que elas batam em você. As rochas grandes se partem em médias, as médias em pequenas, e discos voadores aparecem para atirar de volta. Jogue no celular ou no computador, encare a onda diária ou dispute online com um amigo.",
       howTo: [
-        "Gire com as setas para a esquerda e para a direita (ou A e D), voe com a seta para cima (ou W) e atire com Espaço. No celular, escolha Mirar (toque no céu onde quer atirar e o Hops vira e atira sozinho) ou Controle (girar e voar à esquerda, Atirar à direita).",
+        "Gire com as setas para a esquerda e para a direita (ou A e D), voe com a seta para cima (ou W) e atire com Espaço. No celular, escolha Mirar (toque no céu onde quer atirar e a nave vira e atira sozinha) ou Controle (girar e voar à esquerda, Atirar à direita).",
         "A nave continua deslizando quando você solta Voar, como no espaço. Para frear, vire e voe para o outro lado.",
         "Tudo dá a volta: saia por uma borda e você volta pela borda oposta. As rochas e os tiros também.",
         "Rochas grandes valem 20 pontos e se partem em duas, as médias 50 e as pequenas 100. Um disco grande vale 200 e um pequeno 1.000.",

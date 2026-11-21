@@ -1560,9 +1560,9 @@ const it: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Gioca ad Asteroidi, lo sparatutto spaziale gratis nel browser: guida la piccola navicella-ninfea di Hops in un cielo stellato sopra il lago e frantuma le rocce spaziali prima che ti colpiscano. Le rocce grandi si spezzano in medie, le medie in piccole, e arrivano anche i dischi volanti che ti sparano addosso. Gioca da telefono o da computer, affronta l’ondata del giorno oppure sfida un amico online.",
+        "Gioca ad Asteroidi, lo sparatutto spaziale gratis nel browser: guida una navicella al neon in un cielo stellato dello spazio profondo e frantuma le rocce spaziali prima che ti colpiscano. Le rocce grandi si spezzano in medie, le medie in piccole, e arrivano anche i dischi volanti che ti sparano addosso. Gioca da telefono o da computer, affronta l’ondata del giorno oppure sfida un amico online.",
       howTo: [
-        "Gira con le frecce sinistra e destra (oppure A e D), accelera con la freccia su (oppure W) e spara con la barra spaziatrice. Da telefono scegli Mira (tocca il cielo dove vuoi sparare e Hops si gira e spara da solo) oppure Pad (pulsanti per girare e volare a sinistra, Spara a destra).",
+        "Gira con le frecce sinistra e destra (oppure A e D), accelera con la freccia su (oppure W) e spara con la barra spaziatrice. Da telefono scegli Mira (tocca il cielo dove vuoi sparare e la tua navicella si gira e spara da sola) oppure Pad (pulsanti per girare e volare a sinistra, Spara a destra).",
         "La navicella continua a scivolare anche quando lasci Vola, come nello spazio. Per rallentare, girati e vola nella direzione opposta.",
         "Lo schermo non ha bordi: esci da un lato e rientri dall’altro. Lo stesso vale per rocce e proiettili.",
         "Le rocce grandi valgono 20 punti e si dividono in due, quelle medie 50, quelle piccole 100. Un disco volante grande vale 200 punti, uno piccolo 1.000.",

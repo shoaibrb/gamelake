@@ -1563,9 +1563,9 @@ const en: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Space Rocks is a free asteroid shooter game: fly Hops' little lily-pad spaceship through a starry night sky over the lake and break up the space rocks before they bump into you. Big rocks split into medium ones, medium into small, and saucers swoop in to shoot back. Play on your phone or computer, take on the Daily wave, or race a friend online.",
+        "Space Rocks is a free asteroid shooter game: fly a neon vector spaceship through a starry deep-space sky and break up the space rocks before they bump into you. Big rocks split into medium ones, medium into small, and saucers swoop in to shoot back. Play on your phone or computer, take on the Daily wave, or race a friend online.",
       howTo: [
-        "Turn with the left and right arrows (or A and D), fly with the up arrow (or W) and fire with Space. On a phone, pick Aim (touch the sky where you want to shoot and Hops turns and fires by himself) or Pad (turn and fly buttons on the left, Fire on the right).",
+        "Turn with the left and right arrows (or A and D), fly with the up arrow (or W) and fire with Space. On a phone, pick Aim (touch the sky where you want to shoot and your ship turns and fires by itself) or Pad (turn and fly buttons on the left, Fire on the right).",
         "Your ship keeps drifting after you let go of Fly, just like in space. Turn around and fly the other way to slow down.",
         "Everything wraps around: fly off one edge and you come back on the other side. Rocks and shots do the same.",
         "Big rocks are worth 20 points and split in two, medium rocks 50, small rocks 100. A big saucer is worth 200 and a small one 1,000.",

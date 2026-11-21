@@ -512,14 +512,14 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
               life: 0,
               max: 60,
               size: 44,
-              color: "#C8F53B",
+              color: "#a6ff4f",
               kind: "text",
               text: `+${ev.pts}`,
             });
             if (!gg.teach) say("happy", pick(t.hop.saucerHit));
             haptic(12);
             const p = toStage(ev.x, ev.y);
-            particles.current?.ripple(p.x, p.y, 70, "#C8F53B");
+            particles.current?.ripple(p.x, p.y, 70, "#a6ff4f");
           }
           break;
         case "die":
@@ -527,7 +527,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
             ...burstBits(
               ev.x,
               ev.y,
-              ["#6FC653", "#C8F53B", "#8FE8FF", "#FFF8EA"],
+              ["#a6ff4f", "#38f2ff", "#ff4fd8", "#ffffff"],
               gg.reduced,
             ),
           );
@@ -963,7 +963,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
                 aria-label={t.left}
                 {...hold(IN_LEFT)}
               >
-                <span aria-hidden="true">↺</span>
+                <span aria-hidden="true">⟲</span>
               </button>
               <button
                 type="button"
@@ -971,7 +971,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
                 aria-label={t.right}
                 {...hold(IN_RIGHT)}
               >
-                <span aria-hidden="true">↻</span>
+                <span aria-hidden="true">⟳</span>
               </button>
             </div>
             <button
@@ -1000,7 +1000,8 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      scene="snake-water"
+      room={{ id: "spacerocks", title: gameName("spacerocks", locale), board: true }}
+      scene="spacerocks"
       modes={modes}
       mode={mode}
       onMode={(m) => {

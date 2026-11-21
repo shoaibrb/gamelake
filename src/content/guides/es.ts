@@ -1563,9 +1563,9 @@ const es: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Rocas espaciales es un juego de naves espaciales gratis: pilota la pequeña nave nenúfar de Hops por un cielo estrellado sobre el lago y rompe las rocas antes de que te choquen. Las rocas grandes se parten en medianas, las medianas en pequeñas, y unos platillos aparecen para dispararte. Juega en el móvil o el ordenador, prueba la oleada diaria o compite online con un amigo.",
+        "Rocas espaciales es un juego de naves espaciales gratis: pilota una nave espacial de neón por un cielo estrellado del espacio profundo y rompe las rocas antes de que te choquen. Las rocas grandes se parten en medianas, las medianas en pequeñas, y unos platillos aparecen para dispararte. Juega en el móvil o el ordenador, prueba la oleada diaria o compite online con un amigo.",
       howTo: [
-        "Gira con las flechas izquierda y derecha (o A y D), vuela con la flecha arriba (o W) y dispara con Espacio. En el móvil elige Apuntar (toca el cielo donde quieras disparar y Hops gira y dispara solo) o Mando (girar y volar a la izquierda, Disparar a la derecha).",
+        "Gira con las flechas izquierda y derecha (o A y D), vuela con la flecha arriba (o W) y dispara con Espacio. En el móvil elige Apuntar (toca el cielo donde quieras disparar y tu nave gira y dispara sola) o Mando (girar y volar a la izquierda, Disparar a la derecha).",
         "La nave sigue deslizándose cuando sueltas Volar, como en el espacio. Para frenar, date la vuelta y vuela hacia el otro lado.",
         "Todo da la vuelta: si sales por un borde, entras por el contrario. Las rocas y los disparos también.",
         "Las rocas grandes valen 20 puntos y se parten en dos, las medianas 50 y las pequeñas 100. Un platillo grande vale 200 y uno pequeño 1.000.",

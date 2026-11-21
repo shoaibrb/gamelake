@@ -1686,7 +1686,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   spacerocks: {
     en: {
       title: "Space Rocks: Free Asteroid Game Online",
-      description: "Fly a lily-pad spaceship, blast space rocks that split in two and dodge saucers. A free asteroid shooter for phone and computer, with a Daily and races.",
+      description: "Fly a neon spaceship, blast space rocks that split in two and dodge saucers. A free asteroid shooter for phone and computer, with a Daily and races.",
     },
     es: {
       title: "Juego de naves espaciales gratis: Rocas",

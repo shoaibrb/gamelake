@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
             ],
             shots: [[560, 465]],
           },
-          alt: "La navicella di Hops al centro del cielo. Un masso medio in alto a destra è cerchiato di arancione e la sua freccia punta verso la navicella. Gli altri massi si stanno allontanando.",
+          alt: "La navicella al centro del cielo. Un masso medio in alto a destra è cerchiato di arancione e la sua freccia punta verso la navicella. Gli altri massi si stanno allontanando.",
           caption:
             "Dal centro vedi tutto quello che arriva. Occupati prima del masso cerchiato: è l'unico che viene verso di te.",
         },

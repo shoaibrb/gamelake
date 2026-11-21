@@ -3,18 +3,21 @@ import { ROCK_R, SAUCER_R, SHIP_R, WORLD } from "@/games/spacerocks/engine";
 import { Arrow, C, Svg } from "./Diagram";
 
 /*
- * Space Rocks diagrams: the night sky in world units (1000 × 1000), with Hops' lily-pad ship,
- * rocks in the game's colours, shots, saucers, aim lines and motion arrows.
+ * Space Rocks diagrams: deep space in world units (1000 × 1000), with the neon vector ship,
+ * glowing outline rocks in the game's colours, shots, saucers, aim lines and motion arrows.
  */
 
 type Pt = [number, number];
 
-/** Rock colours by size, as in the game: face, shade, highlight. */
-const ROCK: Record<number, [string, string, string]> = {
-  3: ["#9C8FC4", "#6D5F9C", "#C2B8E6"],
-  2: ["#B49A86", "#7F6656", "#D8C2AF"],
-  1: ["#E2B866", "#A97F2C", "#F7DA98"],
-};
+const MAGENTA = "#ff4fd8";
+const CYAN = "#38f2ff";
+const LIME = "#a6ff4f";
+const GOLD = "#ffd36e";
+
+/** Rock colours by size, as in the game: big magenta, medium cyan, small gold. */
+const ROCK: Record<number, string> = { 3: MAGENTA, 2: CYAN, 1: GOLD };
+
+const glow = (c: string) => ({ filter: `drop-shadow(0 0 7px ${c})` });
 
 /** A lumpy outline, the same every render for the same rock. */
 function rockPath(
@@ -58,35 +61,24 @@ function Ship({
 }) {
   const R = SHIP_R * 1.45;
   return (
-    <g transform={`translate(${at[0]} ${at[1]}) rotate(${heading})`}>
+    <g transform={`translate(${at[0]} ${at[1]}) rotate(${heading})`} style={glow(LIME)}>
       {thrust && (
-        <>
-          <path
-            d={`M${-R * 0.75} ${-R * 0.42} Q${-R * 2.4} 0 ${-R * 0.75} ${R * 0.42}Z`}
-            fill="#FFB52E"
-          />
-          <path
-            d={`M${-R * 0.75} ${-R * 0.24} Q${-R * 1.7} 0 ${-R * 0.75} ${R * 0.24}Z`}
-            fill={C.lime}
-          />
-        </>
+        <path
+          d={`M${-R * 0.62} ${-R * 0.3} L${-R * 2} 0 L${-R * 0.62} ${R * 0.3}`}
+          fill="none"
+          stroke={GOLD}
+          strokeWidth={7}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
       )}
-      <circle r={R} cy={R * 0.12} fill="#3E9A3A" />
       <path
-        d={`M0 0 L${-R * Math.cos(0.35)} ${-R * Math.sin(0.35)} A${R} ${R} 0 1 1 ${-R * Math.cos(0.35)} ${R * Math.sin(0.35)}Z`}
-        fill="#6FC653"
+        d={`M${R * 1.3} 0 L${-R * 0.9} ${-R * 0.78} L${-R * 0.5} 0 L${-R * 0.9} ${R * 0.78}Z`}
+        fill="rgba(166, 255, 79, 0.14)"
+        stroke={LIME}
+        strokeWidth={8}
+        strokeLinejoin="round"
       />
-      <path
-        d={`M${R * 1.45} 0 L${R * 0.82} ${-R * 0.3} L${R * 0.82} ${R * 0.3}Z`}
-        fill="#FFF8EA"
-      />
-      <ellipse cx={-R * 0.08} rx={R * 0.5} ry={R * 0.42} fill="#8BD86A" />
-      {[-1, 1].map((s) => (
-        <g key={s}>
-          <circle cx={R * 0.34} cy={s * R * 0.24} r={R * 0.14} fill="#fff" />
-          <circle cx={R * 0.39} cy={s * R * 0.24} r={R * 0.07} fill="#06151e" />
-        </g>
-      ))}
     </g>
   );
 }
@@ -106,9 +98,8 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
     >
       <defs>
         <linearGradient id="sr-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0c1838" />
-          <stop offset="0.6" stopColor="#17305c" />
-          <stop offset="1" stopColor="#1a4a6a" />
+          <stop offset="0" stopColor="#05060f" />
+          <stop offset="1" stopColor="#0b1030" />
         </linearGradient>
       </defs>
       <rect
@@ -116,7 +107,7 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
         y={wy}
         width={ww}
         height={wh}
-        rx={Math.min(ww, wh) * 0.04}
+        rx={0}
         fill={"url(#sr-sky)"}
       />
       {stars
@@ -129,8 +120,8 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
               cx={s.x}
               cy={s.y}
               r={s.r}
-              fill="#FFF8EA"
-              opacity={0.6}
+              fill="#dceeff"
+              opacity={0.5}
             />
           ))}
       {d.wrap && (
@@ -139,9 +130,9 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
           y={wy + 6}
           width={ww - 12}
           height={wh - 12}
-          rx={Math.min(ww, wh) * 0.035}
+          rx={0}
           fill="none"
-          stroke={C.ripple}
+          stroke={CYAN}
           strokeWidth={5}
           strokeDasharray="22 16"
           opacity={0.7}
@@ -154,7 +145,7 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
           y1={a[1]}
           x2={b[0]}
           y2={b[1]}
-          stroke={C.lime}
+          stroke={LIME}
           strokeWidth={6}
           strokeDasharray="10 14"
           strokeLinecap="round"
@@ -162,49 +153,33 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
       ))}
       {(d.rocks ?? []).map((r, i) => {
         const R = ROCK_R[r.size];
-        const [face, dark, light] = ROCK[r.size];
+        const face = ROCK[r.size];
         return (
           <g key={i}>
-            {(
-              <>
-                <path
-                  d={rockPath(
-                    r.at[0] + R * 0.06,
-                    r.at[1] + R * 0.12,
-                    R,
-                    i + r.size,
-                    true,
-                  )}
-                  fill={dark}
-                />
-                <path
-                  d={rockPath(r.at[0], r.at[1], R, i + r.size, true)}
-                  fill={face}
-                />
-                <ellipse
-                  cx={r.at[0] - R * 0.28}
-                  cy={r.at[1] - R * 0.36}
-                  rx={R * 0.5}
-                  ry={R * 0.3}
-                  fill={light}
-                  opacity={0.55}
-                />
-                <circle
-                  cx={r.at[0] + R * 0.25}
-                  cy={r.at[1] + R * 0.2}
-                  r={R * 0.2}
-                  fill={dark}
-                  opacity={0.55}
-                />
-              </>
-            )}
+            <g style={glow(face)}>
+              <path
+                d={rockPath(r.at[0], r.at[1], R, i + r.size, true)}
+                fill={face}
+                fillOpacity={0.1}
+                stroke={face}
+                strokeWidth={Math.max(6, R * 0.09)}
+                strokeLinejoin="round"
+              />
+            </g>
+            <path
+              d={rockPath(r.at[0], r.at[1], R * 0.6, i + r.size + 3, false)}
+              fill="none"
+              stroke={face}
+              strokeWidth={3}
+              opacity={0.45}
+            />
             {r.ring && (
               <circle
                 cx={r.at[0]}
                 cy={r.at[1]}
                 r={R + 16}
                 fill="none"
-                stroke={r.ring === "lime" ? C.lime : C.orange}
+                stroke={r.ring === "lime" ? LIME : C.orange}
                 strokeWidth={6}
                 strokeDasharray="16 12"
               />
@@ -238,38 +213,24 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
         (() => {
           const [x, y] = d.saucer.at;
           const R = SAUCER_R[d.saucer.small ? "small" : "big"];
+          const col = d.saucer.small ? MAGENTA : GOLD;
           return (
-            <g transform={`translate(${x} ${y})`}>
+            <g transform={`translate(${x} ${y})`} style={glow(col)} fill="none" stroke={col} strokeWidth={6} strokeLinejoin="round">
+              <path d={`M${-R * 0.5} ${-R * 0.2} A${R * 0.5} ${R * 0.5} 0 0 1 ${R * 0.5} ${-R * 0.2}`} />
               <path
-                d={`M${-R * 0.55} ${-R * 0.25} A${R * 0.55} ${R * 0.55} 0 0 1 ${R * 0.55} ${-R * 0.25}Z`}
-                fill="#8FE8FF"
-              />
-              <ellipse
-                cy={R * 0.12}
-                rx={R * 1.15}
-                ry={R * 0.42}
-                fill={d.saucer.small ? "#C2275F" : "#5A2DB0"}
-              />
-              <ellipse
-                rx={R * 1.15}
-                ry={R * 0.4}
-                fill={d.saucer.small ? "#FF7AA8" : "#A673FF"}
+                d={`M${-R * 1.15} ${R * 0.05} L${-R * 0.55} ${-R * 0.2} L${R * 0.55} ${-R * 0.2} L${R * 1.15} ${R * 0.05} L${R * 0.55} ${R * 0.38} L${-R * 0.55} ${R * 0.38}Z`}
+                fill={col}
+                fillOpacity={0.12}
               />
               {[-2, -1, 0, 1, 2].map((k) => (
-                <circle
-                  key={k}
-                  cx={k * R * 0.42}
-                  cy={R * 0.05}
-                  r={R * 0.09}
-                  fill="#FFE36B"
-                />
+                <circle key={k} cx={k * R * 0.4} cy={R * 0.09} r={R * 0.06} fill="#fff" stroke="none" />
               ))}
             </g>
           );
         })()}
       {(d.shots ?? []).map(([x, y], i) =>
         (
-          <circle key={i} cx={x} cy={y} r={9} fill={C.lime} />
+          <circle key={i} cx={x} cy={y} r={9} fill="#fff" style={glow(LIME)} />
         ),
       )}
       {d.ship && (
@@ -291,7 +252,7 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
                 ? C.orange
                 : a.color === "cream"
                   ? C.cream
-                  : C.lime}
+                  : LIME}
           width={8}
         />
       ))}

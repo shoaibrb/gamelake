@@ -1560,9 +1560,9 @@ const sv: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Space Rocks är ett gratis asteroidspel i webbläsaren: styr Hops lilla näckroslövsrymdskepp genom en stjärnklar natthimmel ovanför sjön och spräng rymdstenarna innan de krockar med dig. Stora stenar delas i mellanstora, mellanstora i små, och flygande tefat kommer susande och skjuter tillbaka. Spela på mobilen eller datorn, ta dig an Dagens våg eller tävla mot en vän online.",
+        "Space Rocks är ett gratis asteroidspel i webbläsaren: styr ett neonglödande rymdskepp genom en stjärnklar himmel i djupa rymden och spräng rymdstenarna innan de krockar med dig. Stora stenar delas i mellanstora, mellanstora i små, och flygande tefat kommer susande och skjuter tillbaka. Spela på mobilen eller datorn, ta dig an Dagens våg eller tävla mot en vän online.",
       howTo: [
-        "Sväng med vänster- och högerpilen (eller A och D), flyg med uppåtpilen (eller W) och skjut med mellanslag. På mobilen väljer du Sikta (tryck på himlen där du vill skjuta, så vänder sig Hops och skjuter själv) eller Knappar (sväng- och flygknappar till vänster, Skjut till höger).",
+        "Sväng med vänster- och högerpilen (eller A och D), flyg med uppåtpilen (eller W) och skjut med mellanslag. På mobilen väljer du Sikta (tryck på himlen där du vill skjuta, så vänder sig skeppet och skjuter själv) eller Knappar (sväng- och flygknappar till vänster, Skjut till höger).",
         "Skeppet fortsätter glida när du släpper Flyg, precis som i rymden. Vänd dig om och flyg åt andra hållet för att bromsa.",
         "Allt går runt: flyger du ut vid en kant kommer du in på andra sidan. Stenar och skott gör likadant.",
         "Stora stenar ger 20 poäng och delas i två, mellanstora 50 och små 100. Ett stort tefat ger 200 poäng och ett litet 1 000.",

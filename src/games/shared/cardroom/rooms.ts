@@ -19,7 +19,8 @@ export type RoomId =
   | "bubbleshooter"
   | "blockpuzzle"
   | "whackamole"
-  | "dinorun";
+  | "dinorun"
+  | "spacerocks";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -357,6 +358,12 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   dinorun: {
     felt: ["#3a1d40", "#2a1428"],
     theme: { bar: ["#3a1f3f", "#2c1630"], line: "#ffb347", ink: "#fff3e6", muted: "#f0c6b8", card: ["#3a1f3f", "#24122a"], serif: '"Fredoka", system-ui, sans-serif', font: "/fonts/huddleup.css" },
+    ownMusic: true,
+  },
+  // Space Rocks "Vector Arcade": deep-space navy bar, cyan line, Orbitron; keeps its own gameMusic track (ownMusic)
+  spacerocks: {
+    felt: ["#0b1030", "#05060f"],
+    theme: { bar: ["#0d0f24", "#090a1a"], line: "#38f2ff", ink: "#e8fbff", muted: "#9fb8dd", card: ["#0d0f24", "#070818"], serif: '"Orbitron", system-ui, sans-serif', font: "/fonts/orbitron.css" },
     ownMusic: true,
   },
 };

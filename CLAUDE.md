@@ -867,9 +867,18 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
-Next, already on the approved arcade canvas (one option each, needs Shoaib's OK): Space Rocks "Vector Arcade", River Crossing "Storybook".
+Next, already on the approved arcade canvas (one option each, needs Shoaib's OK): River Crossing "Storybook".
 Need a new mockup canvas first: Snake, Brick Breaker, Pinball, Air Hockey, Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
 Remove a game from this list when its revamp ships.
+
+## Space Rocks "Vector Arcade" (21 Nov 2026)
+Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room` with `board: true`, `ROOMS.spacerocks`: navy bar, cyan line,
+Orbitron from `/fonts/orbitron.css`, `ownMusic`), upright only (`UPRIGHT`). draw.ts: navy sky with a faint grid and nebula, outline rocks with a
+glow in magenta / cyan / gold, a vector ship and saucers, white-core shots; phone pads are round (⟲ ⟳ ▲, magenta FIRE). The engine and the
+table plugin are untouched. The field is a fixed-shape canvas narrower than the table, so `.field` fades its left/right (and in full screen
+top/bottom) edges with a CSS mask into the table's gradient: no visible box inside the frame. Strings, guides, articles, blurbs and the diagram
+say neon spaceship (no Hops / lily-pad ship). Cover drawn from SVG (rsvg-convert) like the other arcade covers. Test:
+`/home/claude/tests/spacerocks/play.py ph|pc` (start card to game over with forced collisions); full-screen corners checked with the bar's button.
 
 ## Checklist for every new game
 **Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game

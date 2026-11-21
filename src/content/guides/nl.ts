@@ -1560,9 +1560,9 @@ const nl: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Space Rocks is een gratis asteroidenspel in je browser: vlieg met het kleine lelieblad-ruimteschip van Hops door een sterrenhemel boven het meer en schiet de ruimtestenen kapot voordat ze je raken. Grote stenen breken in middelgrote, middelgrote in kleine, en vliegende schotels duiken op om terug te schieten. Speel op je telefoon of computer, ga de dagelijkse wave aan of race online tegen een vriend.",
+        "Space Rocks is een gratis asteroidenspel in je browser: vlieg met een neonlichtgevend ruimteschip door een sterrenhemel in de diepe ruimte en schiet de ruimtestenen kapot voordat ze je raken. Grote stenen breken in middelgrote, middelgrote in kleine, en vliegende schotels duiken op om terug te schieten. Speel op je telefoon of computer, ga de dagelijkse wave aan of race online tegen een vriend.",
       howTo: [
-        "Draai met de pijltjes links en rechts (of A en D), vlieg met het pijltje omhoog (of W) en schiet met de spatiebalk. Op een telefoon kies je Aim (tik op de lucht waar je wilt schieten en Hops draait en schiet zelf) of Pad (knoppen voor draaien en vliegen links, Vuur rechts).",
+        "Draai met de pijltjes links en rechts (of A en D), vlieg met het pijltje omhoog (of W) en schiet met de spatiebalk. Op een telefoon kies je Aim (tik op de lucht waar je wilt schieten en je schip draait en schiet zelf) of Pad (knoppen voor draaien en vliegen links, Vuur rechts).",
         "Je schip blijft doordrijven als je Vlieg loslaat, net zoals in de ruimte. Draai om en vlieg de andere kant op om af te remmen.",
         "Alles loopt door aan de randen: vlieg je links het scherm uit, dan kom je rechts weer binnen. Stenen en schoten doen hetzelfde.",
         "Grote stenen leveren 20 punten op en splitsen in tweeën, middelgrote 50, kleine 100. Een grote schotel is 200 punten waard en een kleine 1.000.",

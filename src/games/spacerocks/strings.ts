@@ -47,7 +47,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   en: {
     help: "Arrow keys or WASD to turn and fly, Space to fire, P to pause. Break every rock to clear the wave.",
     helpTouch:
-      "Aim: touch the sky where you want to shoot and Hops turns and fires. Pad: turn and fly on the left, fire on the right.",
+      "Aim: touch the sky where you want to shoot and your ship turns and fires. Pad: turn and fly on the left, fire on the right.",
     lives: "Ships",
     wave: "Wave",
     waveN: (n) => `Wave ${n}`,
@@ -105,7 +105,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   es: {
     help: "Flechas o WASD para girar y volar, Espacio para disparar, P para pausar. Rompe todas las rocas para pasar la oleada.",
     helpTouch:
-      "Apuntar: toca el cielo donde quieras disparar y Hops gira y dispara. Mando: gira y vuela a la izquierda, dispara a la derecha.",
+      "Apuntar: toca el cielo donde quieras disparar y tu nave gira y dispara. Mando: gira y vuela a la izquierda, dispara a la derecha.",
     lives: "Naves",
     wave: "Oleada",
     waveN: (n) => `Oleada ${n}`,
@@ -172,7 +172,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   pt: {
     help: "Setas ou WASD para girar e voar, Espaço para atirar, P para pausar. Quebre todas as rochas para passar da onda.",
     helpTouch:
-      "Mirar: toque no céu onde quer atirar e o Hops vira e atira. Controle: gire e voe à esquerda, atire à direita.",
+      "Mirar: toque no céu onde quer atirar e a nave vira e atira. Controle: gire e voe à esquerda, atire à direita.",
     lives: "Naves",
     wave: "Onda",
     waveN: (n) => `Onda ${n}`,
@@ -231,7 +231,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   tr: {
     help: "Dönmek ve uçmak için ok tuşları ya da WASD, ateş için Boşluk, durdurmak için P. Dalgayı geçmek için bütün kayaları kır.",
     helpTouch:
-      "Nişan: ateş etmek istediğin yere gökyüzünde dokun, Hops döner ve ateş eder. Kumanda: solda dön ve uç, sağda ateş et.",
+      "Nişan: ateş etmek istediğin yere gökyüzünde dokun, geminiz döner ve ateş eder. Kumanda: solda dön ve uç, sağda ateş et.",
     lives: "Gemi",
     wave: "Dalga",
     waveN: (n) => `${n}. dalga`,
@@ -292,7 +292,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   fr: {
     help: "Flèches ou WASD pour tourner et voler, Espace pour tirer, P pour la pause. Cassez tous les rochers pour finir la vague.",
     helpTouch:
-      "Viser : touchez le ciel là où tirer, Hops se tourne et tire. Manette : tourner et voler à gauche, tirer à droite.",
+      "Viser : touchez le ciel là où tirer, votre vaisseau se tourne et tire. Manette : tourner et voler à gauche, tirer à droite.",
     lives: "Vaisseaux",
     wave: "Vague",
     waveN: (n) => `Vague ${n}`,
@@ -355,7 +355,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   de: {
     help: "Pfeiltasten oder WASD zum Drehen und Fliegen, Leertaste zum Schießen, P für Pause. Zerschlage alle Felsen, um die Welle zu schaffen.",
     helpTouch:
-      "Zielen: Tippe in den Himmel, wohin du schießen willst, und Hops dreht sich und schießt. Steuerkreuz: links drehen und fliegen, rechts schießen.",
+      "Zielen: Tippe in den Himmel, wohin du schießen willst, und dein Schiff dreht sich und schießt. Steuerkreuz: links drehen und fliegen, rechts schießen.",
     lives: "Schiffe",
     wave: "Welle",
     waveN: (n) => `Welle ${n}`,
@@ -422,7 +422,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   it: {
     help: "Frecce o WASD per girare e volare, Spazio per sparare, P per la pausa. Distruggi tutte le rocce per superare l’ondata.",
     helpTouch:
-      "Mira: tocca il cielo dove vuoi sparare e Hops si gira e spara. Pad: gira e vola a sinistra, spara a destra.",
+      "Mira: tocca il cielo dove vuoi sparare e la tua navicella si gira e spara. Pad: gira e vola a sinistra, spara a destra.",
     lives: "Navicelle",
     wave: "Ondata",
     waveN: (n) => `Ondata ${n}`,
@@ -480,7 +480,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   pl: {
     help: "Strzałki lub WASD do skrętu i lotu, spacja strzela, P to pauza. Rozbij wszystkie asteroidy, by skończyć falę.",
     helpTouch:
-      "Celuj: dotknij nieba tam, gdzie chcesz strzelić, a Hops obróci się i wystrzeli. Pad: skręcaj i leć po lewej, strzelaj po prawej.",
+      "Celuj: dotknij nieba tam, gdzie chcesz strzelić, a twój statek obróci się i wystrzeli. Pad: skręcaj i leć po lewej, strzelaj po prawej.",
     lives: "Statki",
     wave: "Fala",
     waveN: (n) => `Fala ${n}`,
@@ -538,7 +538,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   nl: {
     help: "Pijltjestoetsen of WASD om te draaien en te vliegen, spatiebalk om te schieten, P voor pauze. Breek alle rotsen om de ronde te halen.",
     helpTouch:
-      "Richten: raak de lucht aan waar je wilt schieten en Hops draait en schiet. Pad: draai en vlieg links, schiet rechts.",
+      "Richten: raak de lucht aan waar je wilt schieten en je schip draait en schiet. Pad: draai en vlieg links, schiet rechts.",
     lives: "Schepen",
     wave: "Ronde",
     waveN: (n) => `Ronde ${n}`,
@@ -596,7 +596,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   sv: {
     help: "Piltangenter eller WASD för att svänga och flyga, mellanslag för att skjuta, P för paus. Krossa alla asteroider för att klara vågen.",
     helpTouch:
-      "Sikta: tryck på himlen där du vill skjuta så svänger Hops och skjuter. Platta: sväng och flyg till vänster, skjut till höger.",
+      "Sikta: tryck på himlen där du vill skjuta så svänger skeppet och skjuter. Platta: sväng och flyg till vänster, skjut till höger.",
     lives: "Skepp",
     wave: "Våg",
     waveN: (n) => `Våg ${n}`,
@@ -654,7 +654,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   ja: {
     help: "矢印キーまたはWASDで回転・前進、スペースキーで発射、Pで一時停止。岩をすべて壊すとウェーブクリアです。",
     helpTouch:
-      "エイム：撃ちたい場所の空をタッチすると、Hopsが向きを変えて撃ちます。パッド：左で回転・前進、右で発射。",
+      "エイム：撃ちたい場所の空をタッチすると、自機が向きを変えて撃ちます。パッド：左で回転・前進、右で発射。",
     lives: "機体",
     wave: "ウェーブ",
     waveN: (n) => `ウェーブ${n}`,
@@ -712,7 +712,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
   ko: {
     help: "방향키나 WASD로 회전하고 날아요. 스페이스로 발사, P로 일시정지해요. 바위를 모두 부수면 웨이브 클리어예요.",
     helpTouch:
-      "조준: 쏘고 싶은 하늘을 터치하면 홉스가 돌아서 발사해요. 패드: 왼쪽은 회전과 비행, 오른쪽은 발사예요.",
+      "조준: 쏘고 싶은 하늘을 터치하면 우주선이 돌아서 발사해요. 패드: 왼쪽은 회전과 비행, 오른쪽은 발사예요.",
     lives: "우주선",
     wave: "웨이브",
     waveN: (n) => `웨이브 ${n}`,

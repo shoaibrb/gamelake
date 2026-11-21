@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
             ],
             shots: [[560, 465]],
           },
-          alt: "A nave do Hops no meio do céu. Uma rocha média em cima à direita tem um anel laranja, com a seta apontando para a nave. As outras rochas estão se afastando.",
+          alt: "A nave no meio do céu. Uma rocha média em cima à direita tem um anel laranja, com a seta apontando para a nave. As outras rochas estão se afastando.",
           caption:
             "Do meio você vê tudo o que vem. Cuide primeiro da rocha marcada: é a única que vem na sua direção.",
         },

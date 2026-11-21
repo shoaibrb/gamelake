@@ -6,15 +6,11 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  width: min(100%, 600px, max(320px, calc(100dvh - 420px)));
-  min-width: min(100%, 280px);
-  margin: 4px auto;
-  border-radius: 18px;
+  /* the square sky fills the table: no border, ring, radius or padding of its own */
+  width: min(100%, 640px, max(360px, calc(100dvh - 260px)));
+  margin: 0 auto;
   overflow: hidden;
   cursor: crosshair;
-  box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.18),
-    0 10px 24px rgba(2, 20, 26, 0.45);
   transition: filter 0.3s;
 }
 .canvas {
@@ -29,9 +25,11 @@
   right: 10px;
   padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(6, 21, 30, 0.5);
-  color: #eef6ee;
-  font: 800 12px var(--font-sans);
+  border: 1px solid rgba(56, 242, 255, 0.45);
+  background: rgba(5, 6, 15, 0.55);
+  color: #e8fbff;
+  font: 700 11px "Orbitron", var(--font-sans);
+  letter-spacing: 0.06em;
   pointer-events: none;
 }
 .startHint {
@@ -41,11 +39,13 @@
   transform: translate(-50%, -50%);
   min-height: 48px;
   padding: 12px 22px;
-  border: 0;
+  border: 2px solid #38f2ff;
   border-radius: 999px;
-  background: rgba(6, 21, 30, 0.78);
-  color: #eef6ee;
-  font: 800 17px var(--font-display);
+  background: rgba(5, 6, 15, 0.78);
+  box-shadow: 0 0 18px rgba(56, 242, 255, 0.55), inset 0 0 12px rgba(56, 242, 255, 0.2);
+  color: #e8fbff;
+  font: 800 16px "Orbitron", var(--font-display);
+  letter-spacing: 0.04em;
   white-space: nowrap;
   cursor: pointer;
   animation: breathe 1.4s ease-in-out infinite;
@@ -109,8 +109,8 @@
   cursor: pointer;
 }
 .scheme > button[aria-pressed="true"] {
-  background: #c8f53b;
-  color: #0a1f2b;
+  background: #38f2ff;
+  color: #05060f;
 }
 .aimHint {
   margin: 0;
@@ -122,7 +122,7 @@
   flex: none;
   min-width: 48px;
   min-height: 40px;
-  border: 0;
+  border: 1px solid rgba(56, 242, 255, 0.4);
   border-radius: 999px;
   background: var(--surface-sunken);
   color: var(--ink);
@@ -150,14 +150,15 @@
 .key {
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   padding: 0;
-  border: 2px solid rgba(238, 246, 238, 0.35);
+  border: 2px solid #38f2ff;
   border-radius: 50%;
-  background: rgba(6, 21, 30, 0.42);
-  color: #eef6ee;
-  font: 800 13px var(--font-sans);
+  background: rgba(5, 6, 15, 0.5);
+  box-shadow: 0 0 12px rgba(56, 242, 255, 0.45), inset 0 0 10px rgba(56, 242, 255, 0.15);
+  color: #e8fbff;
+  font: 800 13px "Orbitron", var(--font-sans);
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
@@ -165,17 +166,17 @@
   cursor: pointer;
 }
 .key > span {
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1;
 }
 .key:active {
-  background: rgba(200, 245, 59, 0.45);
-  border-color: #c8f53b;
+  background: rgba(56, 242, 255, 0.35);
+  box-shadow: 0 0 20px rgba(56, 242, 255, 0.8);
 }
 .steer {
   display: grid;
-  grid-template-columns: 54px 54px;
-  grid-template-rows: 54px 54px;
+  grid-template-columns: 56px 56px;
+  grid-template-rows: 56px 56px;
   gap: 6px;
 }
 .fly {
@@ -183,22 +184,25 @@
   justify-self: center;
 }
 .fire {
-  width: 78px;
-  height: 78px;
-  border-color: rgba(255, 180, 140, 0.7);
-  background: rgba(255, 107, 44, 0.6);
-  font: 800 15px var(--font-display);
+  width: 80px;
+  height: 80px;
+  border-color: #ff4fd8;
+  background: rgba(255, 79, 216, 0.28);
+  box-shadow: 0 0 16px rgba(255, 79, 216, 0.6), inset 0 0 12px rgba(255, 79, 216, 0.25);
+  font: 800 14px "Orbitron", var(--font-display);
+  letter-spacing: 0.04em;
 }
 .fire:active {
-  background: rgba(255, 107, 44, 0.9);
+  background: rgba(255, 79, 216, 0.6);
+  box-shadow: 0 0 26px rgba(255, 79, 216, 0.9);
 }
 .flyWide {
-  width: 70px;
-  height: 70px;
+  width: 72px;
+  height: 72px;
   gap: 0;
 }
 .flyWide > small {
-  font: 800 11px var(--font-sans);
+  font: 800 10px "Orbitron", var(--font-sans);
 }
 
 /* race: the score bars and the table bar under the sky */
@@ -212,36 +216,26 @@
   margin-bottom: 0;
 }
 
-/* ---------- "Teach me": a toggle in the stats row ---------- */
-.teachBtn {
-  min-height: 36px;
-  margin-left: auto;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 14px;
-  white-space: nowrap;
+/* the table hugs the sky (no empty room under the square); full screen grows it to the height the frame has left */
+:global([data-room-table]):has(.field) {
+  background: linear-gradient(#05060f, #0b1030);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
 }
-.teachBtn.teachOn {
-  background: #c8f53b;
-  color: #0a1f2b;
-  box-shadow: inset 0 0 0 2px rgba(10, 31, 43, 0.25);
-}
-.teachLabel {
-  margin-left: 6px;
-}
-@media (max-width: 440px) {
-  .teachBtn {
-    min-width: 44px;
-    padding: 0 10px;
-    font-size: 18px;
-  }
-  .teachLabel {
-    display: none;
-  }
+:global(html.gl-full) [data-room-table] .field {
+  width: min(100%, var(--room-h, 100vh));
 }
 
-@media (max-width: 640px) {
-  .field {
-    width: min(100%, max(320px, calc(100dvh - 330px)));
-  }
+/* Fade the sky's left and right edges into the table so a field narrower than the table leaves no visible box. */
+.field {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+:global(html.gl-full) .field {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(180deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }

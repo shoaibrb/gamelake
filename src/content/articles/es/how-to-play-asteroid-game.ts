@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En GameLake el juego se llama [Rocas espaciales](/es/juegos/juego-de-naves-espaciales/). Hops, la tortuga, pilota una nave nenúfar por un cielo nocturno lleno de estrellas, las rocas son bultos simpáticos de color lavanda, gris y arena, y los platillos tienen caritas sonrientes. Las reglas son las del arcade clásico.",
+          text: "En GameLake el juego se llama [Rocas espaciales](/es/juegos/juego-de-naves-espaciales/). Pilotas una nave espacial de neón por un cielo estrellado del espacio profundo, las rocas son contornos brillantes en magenta, cian y dorado, y los platillos parpadean con lucecitas. Las reglas son las del arcade clásico.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "El cielo nocturno con un borde discontinuo. La nave de Hops está cerca del borde derecho apuntando a la derecha; una flecha sale por el borde derecho y otra entra por el izquierdo a la misma altura. Un disparo que salió por la derecha está a punto de dar a una roca mediana junto al borde izquierdo.",
+          alt: "El cielo nocturno con un borde discontinuo. La nave está cerca del borde derecho apuntando a la derecha; una flecha sale por el borde derecho y otra entra por el izquierdo a la misma altura. Un disparo que salió por la derecha está a punto de dar a una roca mediana junto al borde izquierdo.",
           caption:
             "Si sales por un borde, vuelves por el contrario. Los disparos también, así que la roca de la izquierda se puede alcanzar desde la derecha.",
         },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
               { from: [560, 190], to: [700, 190], color: "cream" },
             ],
           },
-          alt: "Una roca grande de color lavanda que vale 20 puntos, una flecha hacia dos rocas medianas grises que valen 50 y otra flecha hacia cuatro rocas pequeñas color arena que valen 100.",
+          alt: "Una roca grande magenta que vale 20 puntos, una flecha hacia dos rocas medianas cian que valen 50 y otra flecha hacia cuatro rocas pequeñas doradas que valen 100.",
           caption:
             "Una roca grande se convierte en dos medianas y luego en cuatro pequeñas: 20 + 2 × 50 + 4 × 100 = 520 puntos en total.",
         },

@@ -1562,9 +1562,9 @@ const de: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Weltraumfelsen ist ein kostenloses Raumschiff-Spiel: Flieg Hops' kleines Seerosen-Raumschiff durch den Sternenhimmel über dem Teich und zerschlage die Felsen, bevor sie dich treffen. Große Felsen zerbrechen in mittlere, mittlere in kleine, und Untertassen kommen vorbei und schießen zurück. Spiel am Handy oder Computer, versuch die Tageswelle oder tritt online gegen einen Freund an.",
+        "Weltraumfelsen ist ein kostenloses Raumschiff-Spiel: Flieg ein leuchtendes Neon-Raumschiff durch den Sternenhimmel im tiefen Weltraum und zerschlage die Felsen, bevor sie dich treffen. Große Felsen zerbrechen in mittlere, mittlere in kleine, und Untertassen kommen vorbei und schießen zurück. Spiel am Handy oder Computer, versuch die Tageswelle oder tritt online gegen einen Freund an.",
       howTo: [
-        "Mit den Pfeiltasten links und rechts (oder A und D) drehen, mit Pfeil nach oben (oder W) fliegen und mit der Leertaste schießen. Am Handy wählst du Zielen (tippe in den Himmel, wohin du schießen willst, und Hops dreht sich und schießt von selbst) oder Tasten (Drehen und Fliegen links, Feuer rechts).",
+        "Mit den Pfeiltasten links und rechts (oder A und D) drehen, mit Pfeil nach oben (oder W) fliegen und mit der Leertaste schießen. Am Handy wählst du Zielen (tippe in den Himmel, wohin du schießen willst, und dein Schiff dreht sich und schießt von selbst) oder Tasten (Drehen und Fliegen links, Feuer rechts).",
         "Dein Schiff gleitet weiter, wenn du Fliegen loslässt, wie im Weltall. Zum Bremsen drehst du dich um und fliegst in die andere Richtung.",
         "Alles läuft über die Ränder: Fliegst du an einer Seite hinaus, kommst du auf der anderen wieder herein. Felsen und Schüsse auch.",
         "Große Felsen bringen 20 Punkte und zerbrechen in zwei, mittlere 50, kleine 100. Eine große Untertasse bringt 200, eine kleine 1.000 Punkte.",
