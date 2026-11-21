@@ -820,6 +820,7 @@ const en: GuideSet = {
         ["Is Cinder Cove a fire and water game?", "Yes. It's an original fire and water co-op game made for GameLake: one player is fire, the other is water, and each can only cross their own pools."],
         ["Can we play on two devices?", "Yes. Pick Online and send your friend the link, or use Quick match to team up with someone new. Each of you plays your own character on your own device."],
         ["Can two people play on one phone?", "Yes. Turn the phone on its side: Wick's buttons are on the left, Drip's on the right."],
+        ["Is Cinder Cove like Fireboy and Watergirl?", "If you enjoy fire and water puzzles like Fireboy and Watergirl, Cinder Cove plays in the same spirit: two friends, one of fire and one of water, each with their own pools, gems and door. It's an original game with its own characters and levels, not part of that series."],
       ],
     },
     heartstring: {

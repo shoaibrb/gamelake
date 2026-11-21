@@ -819,6 +819,7 @@ const sv: GuideSet = {
         ["Är Cinder Cove ett eld- och vattenspel?", "Ja. Det är ett eget samarbetsspel med eld och vatten, gjort för GameLake: den ena är eld, den andra vatten, och var och en kan bara gå genom sina egna pölar."],
         ["Kan vi spela på två enheter?", "Ja. Välj Online och skicka länken till din vän, eller använd snabbmatchning för att spela med någon ny. Var och en styr sin figur på sin egen enhet."],
         ["Kan två spela på en mobil?", "Ja. Håll mobilen på tvären: Wicks knappar sitter till vänster och Drips till höger."],
+        ["Är Cinder Cove som Fireboy and Watergirl?", "Gillar du eld- och vattenpussel som Fireboy and Watergirl spelar Cinder Cove i samma anda: två vänner, en av eld och en av vatten, var och en med egna pölar, ädelstenar och dörr. Det är ett eget spel med egna figurer och banor och hör inte till den serien."],
       ],
     },
     heartstring: {

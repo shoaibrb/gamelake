@@ -16,6 +16,7 @@ import { newYearAlternates } from "@/lib/newyear";
 import { valentineAlternates } from "@/lib/valentine";
 import { parkourAlternates } from "@/lib/parkour";
 import { friendsAlternates } from "@/lib/friendsGames";
+import { twoAlternates } from "@/lib/twoPlayerGames";
 import { CATEGORIES, categoryAlternates } from "@/lib/categories";
 import { variantAlternates, variants } from "@/lib/variants";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
@@ -84,6 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entries(valentineAlternates, 0.8),
     ...entries(parkourAlternates, 0.8),
     ...entries(friendsAlternates, 0.8),
+    ...partialEntries(twoAlternates, 0.8),
     ...entries(developersAlternates, 0.4),
     ...entries(contributeAlternates, 0.3),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),

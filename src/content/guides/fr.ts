@@ -820,6 +820,7 @@ const fr: GuideSet = {
         ["Cinder Cove est-il un jeu feu et eau ?", "Oui. C'est un jeu coopératif feu et eau original fait pour GameLake : l'un est le feu, l'autre l'eau, et chacun ne traverse que ses propres flaques."],
         ["Peut-on jouer sur deux appareils ?", "Oui. Choisis En ligne et envoie le lien à ton ami, ou lance une partie rapide pour jouer avec quelqu'un de nouveau. Chacun joue son personnage sur son appareil."],
         ["Peut-on jouer à deux sur un téléphone ?", "Oui. Tournez le téléphone à l'horizontale : les boutons de Wick sont à gauche, ceux de Drip à droite."],
+        ["Cinder Cove ressemble-t-il à Fireboy and Watergirl ?", "Si tu aimes les énigmes de feu et d'eau comme Fireboy and Watergirl, Cinder Cove joue dans le même esprit : deux amis, l'un de feu et l'autre d'eau, chacun avec ses bassins, ses gemmes et sa porte. C'est un jeu original, avec ses propres personnages et niveaux, qui ne fait pas partie de cette série."],
       ],
     },
     heartstring: {

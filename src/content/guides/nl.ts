@@ -819,6 +819,7 @@ const nl: GuideSet = {
         ["Is Cinder Cove een vuur-en-waterspel?", "Ja. Het is een eigen coöpspel met vuur en water, gemaakt voor GameLake: de een is vuur, de ander water, en ieder kan alleen door de eigen poelen."],
         ["Kunnen we op twee apparaten spelen?", "Ja. Kies Online en stuur je vriend de link, of gebruik snel spelen om met iemand nieuws te spelen. Ieder speelt het eigen figuurtje op het eigen apparaat."],
         ["Kunnen twee mensen op één telefoon spelen?", "Ja. Houd de telefoon dwars: Wicks knoppen zitten links, die van Drip rechts."],
+        ["Lijkt Cinder Cove op Fireboy and Watergirl?", "Hou je van vuur-en-waterpuzzels zoals Fireboy and Watergirl, dan speelt Cinder Cove in dezelfde sfeer: twee vrienden, een van vuur en een van water, elk met eigen poelen, edelstenen en deur. Het is een eigen spel met eigen figuren en levels en hoort niet bij die reeks."],
       ],
     },
     heartstring: {
