@@ -514,6 +514,56 @@
     margin-left: calc(var(--cw) * -0.42);
   }
 }
+/* online on a phone the seats sit under the table: drop the rules strip and the rank row, smaller seats, so it all fits */
+.table[data-online] {
+  min-height: 0;
+  gap: 4px 14px;
+}
+/* the played cards are only shown, never tapped: they must not catch taps meant for Play / Pass when the table is tight */
+.field {
+  pointer-events: none;
+}
+.btns {
+  position: relative;
+  z-index: 2;
+}
+.table[data-online] .backs {
+  display: none;
+}
+.table[data-online] .seat {
+  gap: 2px;
+}
+.table[data-online] .av {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+}
+@container (max-width: 720px) {
+  .table[data-online] {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "left top right"
+      "field field field"
+      "me btns btns"
+      "hand hand hand";
+    gap: 4px;
+    --cw: clamp(30px, min(11cqw, 9cqh), 56px);
+  }
+  .table[data-online] .rules {
+    display: none;
+  }
+  .table[data-online] .fieldLabel {
+    font-size: 12px;
+  }
+  .table[data-online] .btns {
+    align-self: end;
+  }
+  .table[data-online] .av {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+}
 @container (max-height: 540px) and (min-width: 721px) {
   .table {
     --cw: clamp(38px, min(5cqw, 12cqh), 64px);
