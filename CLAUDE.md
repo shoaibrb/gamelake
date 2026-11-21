@@ -167,7 +167,10 @@ Boards: every board is a TIME (seconds, fewest first): API `TIME_GAMES` = maze, 
 makes the run `practice`. Daily = today's Normal maze (`maze-<day>` seed), one go (ONE_SHOT, bit appended to DAILY_BITS). Challenge =
 race plugin `tables/src/plugins/maze.ts` ("first"): the browser sends its whole trail (≤4/s), the table walks it, refuses hedges and
 trails longer than 4 + 24 steps a second, done at the gate. Music: gameMusic `maze` (dusk, bells, low flute, pad). Cover `mazeGarden`.
-Tests: `/home/claude/tools/maze/plugsim.ts` (plugin + 300 seeds a size), `/home/claude/tests/maze/play.py` (phone drags / desktop keys
+The trail timer reads `table` through a ref (useTable returns a new object every render and the clock re-renders often: with `table` in
+its deps the timer was reset before it ever fired and no trail reached the table), and resends every second while the table's `mine.at`
+lags (a trail faster than `MAX_STEPS_PER_S` so far is refused). Tests: `/home/claude/tools/maze/plugsim.ts` (plugin + 300 seeds a size), `net.py` (two browsers,
+seed read off the socket, keys to the gate), `/home/claude/tests/maze/play.py` (phone drags / desktop keys
 today's Daily to the end card; `daily.ts` prints the maze), `hard.py` (dark night, phone full screen).
 
 ## Yut Nori (윷놀이, 21 Nov 2026)
@@ -184,8 +187,9 @@ are several); a fine pointer moves on click, a finger taps once to show the land
 Hops = Normal for empty seats and timeouts, `turnS` 25). No Daily (the mockup has none). Music gameMusic `yutnori` (harp, flute, rim).
 Cover `yutnoriMat`. Tests: `/home/claude/tools/yut/sim.ts` (plugin bot games for 2–4 seats; Normal beats Easy ~70%, Hard beats Normal ~59%),
 `/home/claude/tests/yut/play.py` (desktop vs Hops and Korean phone 2 players to the end card), `net.py` (two browsers quick-match on
-wrangler dev + pages dev, played to the end). Content: `/home/claude/tools/yut/content.py`. Not built from the mockup: teams and the
-rules sheet (빽도 off, 2-piece game).
+wrangler dev + pages dev, played to the end). Content: `/home/claude/tools/yut/content.py`. House rules on the start card and as table
+options (`pieces` 4/2, `backdo` on/off; labels in onlineStrings `opt.pieces`/`opt.backdo`, kept in `gl-yutnori-rules`; `newGame(n, rules)`,
+`State.back`, `throwSticks(rand, back)`). Not built from the mockup: teams.
 
 ## Janggi (장기, 21 Nov 2026)
 `src/games/janggi/` (id `janggi`, /games/janggi/ in every language; ja チャンギ, ko 장기; Ahrefs KR 장기 1.0K KD 40; "Honey Wood" look from the
@@ -201,7 +205,9 @@ pulses; pieces slide (stable ids per piece); you play 초 vs Hops (Hops gets a r
 with no legal move and no check the turn passes by itself. Online 1v1: turn plugin `tables/src/plugins/janggi.ts` (seats swap 초 by round,
 both 마상마상, `{from,to}` / `{pass}`, Hops = Normal at 200 ms, `turnS` 60). Music gameMusic `janggi` (dusk, nylon, pad). Cover `janggiWood`.
 Tests: `/home/claude/tools/janggi/sim.ts` (Normal beats Easy 10–0, Hard beats Normal 6–0), `/home/claude/tests/janggi/play.py` (desktop vs Hops,
-Korean phone two players, random legal moves to the end card). Content: `/home/claude/tools/janggi/content.py`. Not built: the mockup's 기보 list.
+Korean phone two players, random legal moves to the end card), `net.py` (two browsers online to the end). Content: `/home/claude/tools/janggi/content.py`.
+Move list (기보): `State.hist` (type × 10000 + from × 100 + to, +1000000 for a take, −1 a pass), shown beside the board when the frame has
+≥ 200 px to spare (computers). Online each side gets a random 상차림 every round (the table's rand).
 
 ## Cozy revamps: Word Guess, Mahjong, 2048 (18 Nov 2026)
 Shoaib approved the "Cozy game revamps" canvas (https://claude.ai/artifact/R6M2kdDQz8ahfADrdaZ3Aw); the shell (modes, Hops, end card) stays

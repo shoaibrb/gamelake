@@ -36,11 +36,17 @@ export type State = {
   caught: number[];
   mo: number[];
   stacked: number[];
+  /** House rules: false = 빽도 counts as 도 (the marked stick is just a stick). */
+  back?: boolean;
 };
 
-export function newGame(players: number): State {
+export type Rules = { pieces: number; back: boolean };
+export const RULES: Rules = { pieces: PIECES, back: true };
+
+export function newGame(players: number, rules: Rules = RULES): State {
   return {
-    pieces: Array.from({ length: players }, () => Array.from({ length: PIECES }, () => ({ at: -1, r: 0, step: 0 }))),
+    pieces: Array.from({ length: players }, () => Array.from({ length: rules.pieces === 2 ? 2 : PIECES }, () => ({ at: -1, r: 0, step: 0 }))),
+    back: rules.back,
     turn: 0,
     rolls: [],
     throws: 1,
@@ -52,11 +58,11 @@ export function newGame(players: number): State {
 }
 
 /** A throw from four sticks (rand gives each stick's side; flat side up a little likelier, like real sticks). */
-export function throwSticks(rand: () => number): { value: number; flat: boolean[] } {
+export function throwSticks(rand: () => number, back = true): { value: number; flat: boolean[] } {
   const flat = [0, 1, 2, 3].map(() => rand() < 0.6);
   const n = flat.filter(Boolean).length;
-  // stick 0 carries the back mark: when it is the only flat one, it's 빽도
-  if (n === 1 && flat[0]) return { value: -1, flat };
+  // stick 0 carries the back mark: when it is the only flat one, it's 빽도 (or a plain 도 with 빽도 off)
+  if (n === 1 && flat[0] && back) return { value: -1, flat };
   return { value: n === 0 ? 5 : n, flat };
 }
 export const again = (v: number) => v === 4 || v === 5;

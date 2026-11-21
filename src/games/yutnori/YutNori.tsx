@@ -25,7 +25,6 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { finishVs } from "../shared/vs";
 import {
   CENTRE,
-  PIECES,
   ROUTES,
   addThrow,
   hopsMove,
@@ -41,6 +40,8 @@ import {
   type Move,
   type Piece,
   type State,
+  RULES,
+  type Rules,
 } from "./engine";
 import { ynStrings } from "./strings";
 import s from "./yutnori.module.css";
@@ -58,6 +59,7 @@ const COLORS = ["#1f4f8f", "#c8302c", "#e0a91a", "#f4f0e6"];
 const INK = ["#fff", "#fff", "#2a1b0c", "#2a1b0c"];
 const PICK = "gl-yutnori-pick";
 const PLAYERS = "gl-yutnori-players";
+const RULES_KEY = "gl-yutnori-rules";
 const STEP_MS = 150;
 const TUMBLE_MS = 620;
 
@@ -101,6 +103,12 @@ export function YutNori({ locale }: { locale: Locale }) {
   const [mode, setMode] = useState<Mode>("medium");
   const [pick, setPick] = useState<Mode>("medium");
   const [players, setPlayers] = useState(2);
+  const [rules, setRules] = useState<Rules>(RULES);
+  const setRule = (r: Rules) => {
+    setRules(r);
+    store(RULES_KEY, r);
+    sfx.tap();
+  };
   const [g, setG] = useState<State>(() => newGame(2));
   const [walk, setWalk] = useState<Walk | null>(null);
   const [sticks, setSticks] = useState<{ flat: boolean[]; v: number; key: number; tumbling: boolean } | null>(null);
@@ -292,7 +300,7 @@ export function YutNori({ locale }: { locale: Locale }) {
       let ev: Ev;
       const n = Date.now();
       if (kind === "throw") {
-        const th = throwSticks(rand.current);
+        const th = throwSticks(rand.current, g.back !== false);
         addThrow(next, th.value);
         ev = { k: "throw", seat: prev.turn, v: th.value, flat: th.flat, n };
       } else {
@@ -349,11 +357,11 @@ export function YutNori({ locale }: { locale: Locale }) {
       taught.current = false;
       if (m === "online") return;
       const n = m === "2p" ? players : 2;
-      const st = newGame(n);
+      const st = newGame(n, rules);
       setG(st);
       say("idle", m === "2p" ? t.turnOf(t.player(1)) : t.hop.start);
     },
-    [players, t, say],
+    [players, rules, t, say],
   );
 
   // online: follow the table, animating each new throw or move in turn (a queue, so quick moves never overlap)
@@ -398,6 +406,8 @@ export function YutNori({ locale }: { locale: Locale }) {
     if (saved && ["easy", "medium", "hard", "2p"].includes(saved)) setPick(saved);
     const n = store<number>(PLAYERS);
     if (n && n >= 2 && n <= 4) setPlayers(n);
+    const r = store<Rules>(RULES_KEY);
+    if (r && typeof r === "object") setRules({ pieces: r.pieces === 2 ? 2 : 4, back: r.back !== false });
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
       setPhase("play");
@@ -543,13 +553,13 @@ export function YutNori({ locale }: { locale: Locale }) {
         kicker: modeLabel,
         extra: () => (
           <div className={s.endToks} aria-hidden="true">
-            {Array.from({ length: PIECES }, (_, i) => (
+            {Array.from({ length: g.pieces[g.winner ?? 0]?.length ?? 4 }, (_, i) => (
               <span key={i} className={s.tok} style={{ "--c": COLORS[g.winner ?? 0] } as CSSProperties} />
             ))}
           </div>
         ),
       }),
-    [modeLabel, g.winner],
+    [modeLabel, g.winner, g.pieces],
   );
   const homeOf = (seat: number) => g.pieces[seat]?.filter((p) => p.at === -2).length ?? 0;
   const waitingOf = (seat: number) =>
@@ -623,7 +633,7 @@ export function YutNori({ locale }: { locale: Locale }) {
             <div key={seat} className={s.plate} data-turn={(seat === g.turn && g.winner === null) || undefined}>
               <span className={s.dot} style={{ background: COLORS[seat] }} />
               <span className={s.pname}>{nameOf(seat)}</span>
-              <span className={s.home}>{t.homeOf(homeOf(seat))}</span>
+              <span className={s.home}>{t.homeOf(homeOf(seat), g.pieces[seat]?.length ?? 4)}</span>
               <button
                 type="button"
                 className={s.tray}
@@ -713,8 +723,8 @@ export function YutNori({ locale }: { locale: Locale }) {
           stats={
             phase === "play" ? (
               <>
-                <CozyStat label={nameOf(online ? me : 0)} value={`${homeOf(online ? me : 0)}/4`} />
-                {count === 2 && <CozyStat label={nameOf(online ? 1 - me : 1)} value={`${homeOf(online ? 1 - me : 1)}/4`} />}
+                <CozyStat label={nameOf(online ? me : 0)} value={`${homeOf(online ? me : 0)}/${g.pieces[online ? me : 0]?.length ?? 4}`} />
+                {count === 2 && <CozyStat label={nameOf(online ? 1 - me : 1)} value={`${homeOf(online ? 1 - me : 1)}/${g.pieces[online ? 1 - me : 1]?.length ?? 4}`} />}
               </>
             ) : undefined
           }
@@ -741,6 +751,7 @@ export function YutNori({ locale }: { locale: Locale }) {
               diff={pick === "2p" ? undefined : pick}
               onDiff={(id) => choose(id as Mode)}
               extra={
+                <>
                 <div className={s.localRow}>
                   <span>{t.local}</span>
                   {[2, 3, 4].map((n) => (
@@ -759,6 +770,21 @@ export function YutNori({ locale }: { locale: Locale }) {
                     </button>
                   ))}
                 </div>
+                <div className={s.localRow}>
+                  <span>{o.opt.pieces.label}</span>
+                  {[4, 2].map((n) => (
+                    <button key={n} type="button" className={s.seat} data-on={rules.pieces === n || undefined} onClick={() => setRule({ ...rules, pieces: n })}>
+                      {n}
+                    </button>
+                  ))}
+                  <span>{o.opt.backdo.label}</span>
+                  {[true, false].map((b) => (
+                    <button key={String(b)} type="button" className={s.seat} data-on={rules.back === b || undefined} onClick={() => setRule({ ...rules, back: b })}>
+                      {o.opt.backdo.names[b ? "on" : "off"]}
+                    </button>
+                  ))}
+                </div>
+                </>
               }
               cards={
                 onlineMode(table, embedded, "online", o.online).length

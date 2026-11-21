@@ -279,17 +279,27 @@ export function Maze({ locale }: { locale: Locale }) {
     }
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
-  // the trail goes to the table at most four times a second, only when it changed
+  // the trail goes to the table at most four times a second when it changed, and again every second while the table
+  // hasn't taken it (it refuses a trail faster than MAX_STEPS_PER_S allows so far: quick keys can get there first)
+  const tableAt = (view?.race?.mine as { at?: number } | undefined)?.at ?? 0;
+  const tableAtRef = useRef(0);
+  tableAtRef.current = tableAt;
+  // the table object is new on every render (the clock re-renders often), so the timer reads it through a ref
+  const tableRef = useRef(table);
+  tableRef.current = table;
   useEffect(() => {
     if (!raceLive || !maze) return;
+    let lastSent = 0;
     const id = setInterval(() => {
       const now = trailLetters(maze, trail.current);
-      if (now === sentTrail.current) return;
+      const stale = tableAtRef.current !== pos.current && performance.now() - lastSent >= 1000;
+      if (now === sentTrail.current && !stale) return;
       sentTrail.current = now;
-      table.send({ t: "race", d: { m: now } });
+      lastSent = performance.now();
+      tableRef.current.send({ t: "race", d: { m: now } });
     }, 250);
     return () => clearInterval(id);
-  }, [raceLive, maze, table]);
+  }, [raceLive, maze]);
 
   useEffect(() => {
     setProfile(loadProfile());

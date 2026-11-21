@@ -1,10 +1,11 @@
-import { addThrow, hopsMove, moveTo, movesFor, newGame, nextTurn, PIECES, play, throwSticks, turnDone, type Piece, type State } from "../../../src/games/yutnori/engine";
+import { addThrow, hopsMove, moveTo, movesFor, newGame, nextTurn, play, throwSticks, turnDone, type Piece, type State } from "../../../src/games/yutnori/engine";
 import type { TurnPlugin } from "./types";
 
 /**
  * Yut Nori for 2–4 seats (table seat i = engine player i). The sticks are thrown here, never in the browser: a turn is
  * `{ throw: true }` while throws are owed, then `{ piece, roll }` moves that must be legal for a waiting throw. When nothing
  * is left to throw and no waiting throw can be used, the turn passes. Everything is public: the board, every throw.
+ * Options: `pieces` 4 or 2 each, `backdo` on or off (off: the marked stick alone counts as 도).
  */
 export type YnEvent =
   | { k: "throw"; seat: number; v: number; flat: boolean[]; n: number }
@@ -20,9 +21,9 @@ function settle(g: State) {
 
 export const yutnori: TurnPlugin<S, M> = {
   kind: "turn",
-  init(size, _r, round) {
+  init(size, _r, round, ctx) {
     const n = Math.max(2, Math.min(4, size));
-    const g = newGame(n);
+    const g = newGame(n, { pieces: ctx.options?.pieces === "2" ? 2 : 4, back: ctx.options?.backdo !== "off" });
     // seats take turns going first, round by round
     g.turn = (round - 1) % n;
     return { g, n: 0, ev: null };
@@ -34,7 +35,7 @@ export const yutnori: TurnPlugin<S, M> = {
     const g = clone(s.g);
     if (m?.throw === true) {
       if (g.throws <= 0) return null;
-      const t = throwSticks(rand);
+      const t = throwSticks(rand, g.back !== false);
       addThrow(g, t.value);
       settle(g);
       return { g, n, ev: { k: "throw", seat, v: t.value, flat: t.flat, n } };
@@ -43,7 +44,7 @@ export const yutnori: TurnPlugin<S, M> = {
     if (g.throws > 0) return null;
     const piece = Number(m?.piece);
     const roll = Number(m?.roll);
-    if (!Number.isInteger(piece) || piece < 0 || piece >= PIECES || !g.rolls.includes(roll)) return null;
+    if (!Number.isInteger(piece) || piece < 0 || piece >= g.pieces[seat].length || !g.rolls.includes(roll)) return null;
     const from = g.pieces[seat][piece];
     // pieces sharing a spot move as one, so match the move on the spot (or "off the board")
     const legal = movesFor(g).find((mv) => mv.roll === roll && sameAs(g.pieces[seat][mv.piece], from));

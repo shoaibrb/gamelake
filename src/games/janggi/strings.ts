@@ -23,6 +23,8 @@ type JgStrings = {
   turnOf: (name: string) => string;
   yourTurn: string;
   pass: string;
+  /** Heading of the move list (기보). */
+  log: string;
   passed: (name: string) => string;
   check: string;
   bikjang: string;
@@ -60,6 +62,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `${n} to move`,
     yourTurn: "Your move",
     pass: "Pass",
+    log: "Moves",
     passed: (n) => `${n} passed`,
     check: "Check! (Janggun)",
     bikjang: "The generals face each other: break it now or the game ends on points",
@@ -100,6 +103,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `Juega ${n}`,
     yourTurn: "Te toca",
     pass: "Pasar",
+    log: "Jugadas",
     passed: (n) => `${n} pasó`,
     check: "¡Jaque! (Janggun)",
     bikjang: "Los generales están cara a cara: rómpelo ahora o la partida se decide por puntos",
@@ -140,6 +144,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `Vez de ${n}`,
     yourTurn: "Sua vez",
     pass: "Passar",
+    log: "Lances",
     passed: (n) => `${n} passou`,
     check: "Xeque! (Janggun)",
     bikjang: "Os generais estão frente a frente: quebre isso agora ou o jogo é decidido por pontos",
@@ -180,6 +185,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `Sıra: ${n}`,
     yourTurn: "Sıra sende",
     pass: "Pas",
+    log: "Hamleler",
     passed: (n) => `${n} pas geçti`,
     check: "Şah! (Janggun)",
     bikjang: "Generaller karşı karşıya: şimdi araya gir ya da oyun puanla biter",
@@ -220,6 +226,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `À ${n} de jouer`,
     yourTurn: "À toi",
     pass: "Passer",
+    log: "Coups",
     passed: (n) => `${n} passe`,
     check: "Échec ! (Janggun)",
     bikjang: "Les généraux se font face : brise ça maintenant ou la partie se joue aux points",
@@ -260,6 +267,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `${n} ist am Zug`,
     yourTurn: "Du bist am Zug",
     pass: "Passen",
+    log: "Züge",
     passed: (n) => `${n} passt`,
     check: "Schach! (Janggun)",
     bikjang: "Die Generäle stehen sich gegenüber: brich das jetzt auf, sonst entscheiden die Punkte",
@@ -300,6 +308,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `Muove ${n}`,
     yourTurn: "Tocca a te",
     pass: "Passa",
+    log: "Mosse",
     passed: (n) => `${n} passa`,
     check: "Scacco! (Janggun)",
     bikjang: "I generali sono faccia a faccia: rompilo ora o la partita si decide ai punti",
@@ -340,6 +349,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `Ruch: ${n}`,
     yourTurn: "Twój ruch",
     pass: "Pas",
+    log: "Ruchy",
     passed: (n) => `${n} pasuje`,
     check: "Szach! (Janggun)",
     bikjang: "Generałowie stoją naprzeciw siebie: przerwij to teraz albo zdecydują punkty",
@@ -380,6 +390,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `${n} is aan zet`,
     yourTurn: "Jij bent aan zet",
     pass: "Passen",
+    log: "Zetten",
     passed: (n) => `${n} past`,
     check: "Schaak! (Janggun)",
     bikjang: "De generaals staan tegenover elkaar: verbreek het nu of de punten beslissen",
@@ -420,6 +431,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `${n} drar`,
     yourTurn: "Ditt drag",
     pass: "Passa",
+    log: "Drag",
     passed: (n) => `${n} passade`,
     check: "Schack! (Janggun)",
     bikjang: "Generalerna står mot varandra: bryt det nu, annars avgör poängen",
@@ -460,6 +472,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `${n}の番です`,
     yourTurn: "あなたの番です",
     pass: "パス",
+    log: "棋譜",
     passed: (n) => `${n}はパスしました`,
     check: "王手！（チャングン）",
     bikjang: "将どうしが向かい合っています。今すぐさえぎらないと点数で決着します",
@@ -500,6 +513,7 @@ export const jgStrings: Record<Locale, JgStrings> = {
     turnOf: (n) => `${n} 차례예요`,
     yourTurn: "내 차례",
     pass: "한 수 쉬기",
+    log: "기보",
     passed: (n) => `${n}이(가) 한 수 쉬었어요`,
     check: "장군!",
     bikjang: "빅장이에요. 지금 막지 않으면 점수로 승부가 나요",

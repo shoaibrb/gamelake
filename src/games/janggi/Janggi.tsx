@@ -122,6 +122,7 @@ export function Janggi({ locale }: { locale: Locale }) {
   const startAt = useRef(0);
   /** A stable id per piece, so a moved piece slides instead of popping. */
   const ids = useRef<number[]>([]);
+  const logList = useRef<HTMLOListElement>(null);
   const nextId = useRef(1);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const size = useBoxSize(body, phase === "play");
@@ -436,6 +437,22 @@ export function Janggi({ locale }: { locale: Locale }) {
   };
   const plateH = 52;
   const boardW = Math.max(220, Math.min(size.w - 8, ((size.h - plateH * 2 - 24) * W) / HGT));
+  // the move list (기보) sits beside the board when the frame has room for it (computers), as in the mockup
+  const logW = Math.min(300, size.w - boardW - 32);
+  const showLog = logW >= 200;
+  const hist = g.hist ?? [];
+  const where = (i: number) => `${fileOf(i) + 1},${rankOf(i) + 1}`;
+  const histLen = hist.length;
+  useEffect(() => {
+    const el = logList.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [histLen, showLog]);
+  const plyText = (h: number, side: Side) => {
+    if (h < 0) return t.pass;
+    const v = h % 1000000;
+    const tp = Math.floor(v / 10000);
+    return `${HANJA[tp][side]} ${where(Math.floor(v / 100) % 100)} ${h >= 1000000 ? "×" : "→"} ${where(v % 100)}`;
+  };
   const checked = !g.over && inCheck(g.b, g.turn) ? generalOf(g.b, g.turn) : -1;
   const lastMove = g.last && "from" in g.last ? g.last : null;
   const top: Side = flip ? CHO : HAN;
@@ -580,6 +597,7 @@ export function Janggi({ locale }: { locale: Locale }) {
           <>
             <div ref={body} className={`${cz.body} ${s.field}`}>
               {size.w > 0 && (
+                <div className={s.row}>
                 <div className={s.col} style={{ width: boardW }}>
                   {plate(top)}
                   <svg className={s.board} viewBox={`0 0 ${W} ${HGT}`} style={{ width: boardW, height: (boardW * HGT) / W }} role="grid" aria-label={t.title}>
@@ -658,6 +676,20 @@ export function Janggi({ locale }: { locale: Locale }) {
                       {t.pass}
                     </button>
                   </div>
+                </div>
+                {showLog && (
+                  <aside className={s.log} style={{ width: logW, maxHeight: (boardW * HGT) / W + plateH * 2 + 16 }} aria-label={t.log}>
+                    <b>{t.log}</b>
+                    <ol ref={logList}>
+                      {Array.from({ length: Math.ceil(hist.length / 2) }, (_, n) => (
+                        <li key={n}>
+                          <span>{plyText(hist[n * 2], CHO)}</span>
+                          <span className={s.han2}>{n * 2 + 1 < hist.length ? plyText(hist[n * 2 + 1], HAN) : ""}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </aside>
+                )}
                 </div>
               )}
             </div>

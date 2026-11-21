@@ -44,6 +44,8 @@ export type State = {
   /** Pieces each side has taken (types). */
   taken: [number[], number[]];
   over: { winner: Side; why: "mate" | "points" | "bikjang" | "resign" | "time" } | null;
+  /** Every ply for the move list (기보): a move is type × 10000 + from × 100 + to (+ 1000000 when it took a piece), a pass −1. */
+  hist?: number[];
 };
 
 export function newGame(cho: Setup = "mshs", han: Setup = "mshs"): State {
@@ -66,7 +68,7 @@ export function newGame(cho: Setup = "mshs", han: Setup = "mshs"): State {
     b[sq(f, 3)] = P | (HAN << 3);
     b[sq(f, 6)] = P | (CHO << 3);
   }
-  return { b, turn: CHO, ply: 0, last: null, passes: 0, taken: [[], []], over: null };
+  return { b, turn: CHO, ply: 0, last: null, passes: 0, taken: [[], []], over: null, hist: [] };
 }
 
 // ---- geometry --------------------------------------------------------------------------------------
@@ -273,7 +275,9 @@ export function apply(s: State, m: Move | null): State {
   const other = (1 - side) as Side;
   let passes = 0;
   let last: State["last"];
+  const hist = (s.hist ?? []).slice();
   if (m) {
+    hist.push(typeOf(b[m.from]) * 10000 + m.from * 100 + m.to + (b[m.to] ? 1000000 : 0));
     if (b[m.to]) taken[side].push(typeOf(b[m.to]));
     b[m.to] = b[m.from];
     b[m.from] = 0;
@@ -281,8 +285,9 @@ export function apply(s: State, m: Move | null): State {
   } else {
     passes = s.passes + 1;
     last = { pass: true };
+    hist.push(-1);
   }
-  const n: State = { b, turn: other, ply: s.ply + 1, last, passes, taken, over: null };
+  const n: State = { b, turn: other, ply: s.ply + 1, last, passes, taken, over: null, hist };
   if (facing(s.b) && facing(b)) n.over = { winner: byPoints(b), why: "bikjang" };
   else if (passes >= 2 || n.ply >= MAX_PLIES) n.over = { winner: byPoints(b), why: "points" };
   else if (inCheck(b, other) && !legalMoves(n).length) n.over = { winner: side, why: "mate" };

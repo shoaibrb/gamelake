@@ -1,10 +1,10 @@
-import { apply, bestMove, canPass, legalMoves, newGame, type Side, type State } from "../../../src/games/janggi/engine";
+import { apply, bestMove, canPass, legalMoves, newGame, SETUPS, type Setup, type Side, type State } from "../../../src/games/janggi/engine";
 import type { TurnPlugin } from "./types";
 
 /**
  * Janggi 1v1. Seats take turns playing 초 (green, moves first) round by round: `cho` is the seat playing 초. A move is
- * `{ from, to }` (must be one of the engine's legal moves) or `{ pass: true }` (only when not in check). Both sides set up
- * 마상마상 online. Nothing is hidden.
+ * `{ from, to }` (must be one of the engine's legal moves) or `{ pass: true }` (only when not in check). Each side gets one of
+ * the four 상차림 at random every round, as Hops does offline. Nothing is hidden.
  */
 type S = { g: State; cho: number };
 type M = { from?: number; to?: number; pass?: boolean };
@@ -14,8 +14,10 @@ const seatOfSide = (s: S, side: Side) => (side === 0 ? s.cho : 1 - s.cho);
 
 export const janggi: TurnPlugin<S, M> = {
   kind: "turn",
-  init(_size, _r, round) {
-    return { g: newGame(), cho: (round - 1) % 2 };
+  init(_size, rand, round) {
+    const ids = Object.keys(SETUPS) as Setup[];
+    const pick = () => ids[Math.floor(rand() * ids.length) % ids.length];
+    return { g: newGame(pick(), pick()), cho: (round - 1) % 2 };
   },
   turn: (s) => (s.g.over ? null : seatOfSide(s, s.g.turn)),
   move(s, seat, m) {
