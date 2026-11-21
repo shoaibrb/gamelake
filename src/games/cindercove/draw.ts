@@ -69,10 +69,18 @@ export function drawSky(c: CanvasRenderingContext2D, w: number, h: number) {
   c.beginPath();
   c.arc(mx, my, mr, 0, Math.PI * 2);
   c.fill();
-  c.fillStyle = "rgba(30,36,72,0.5)";
+  // the bite is cut INSIDE the moon only (sky colour, clipped), so no darker disc shows over the sky round it
+  c.save();
   c.beginPath();
-  c.arc(mx - mr * 0.35, my - mr * 0.25, mr, 0, Math.PI * 2);
+  c.arc(mx, my, mr, 0, Math.PI * 2);
+  c.clip();
+  c.fillStyle = g;
+  c.beginPath();
+  c.arc(mx - mr * 0.42, my - mr * 0.28, mr * 0.92, 0, Math.PI * 2);
   c.fill();
+  c.fillStyle = halo; // the glow round the moon carries on over the bite, so it matches the sky beside it
+  c.fill();
+  c.restore();
   // far islands
   c.fillStyle = "rgba(32,38,69,0.85)";
   c.beginPath();
@@ -175,9 +183,10 @@ export function drawStatic(c: CanvasRenderingContext2D, lv: Level, t: number) {
 
 function door(c: CanvasRenderingContext2D, [dx, dy]: [number, number], t: number, k: number) {
   const col = k === WICK ? WICK_COL : DRIP_COL;
-  const x0 = dx * t - t * 0.15;
+  // one tile wide (the two doors often stand side by side: wider arches overlapped)
+  const x0 = dx * t + t * 0.06;
   const y0 = (dy - 1) * t;
-  const dw = t * 1.3;
+  const dw = t * 0.88;
   const dh = t * 2;
   const arch = (pad: number) => {
     c.beginPath();
@@ -188,7 +197,7 @@ function door(c: CanvasRenderingContext2D, [dx, dy]: [number, number], t: number
     c.closePath();
   };
   c.fillStyle = k === WICK ? "#3a2a2a" : "#20323a";
-  arch(t * 0.12);
+  arch(t * 0.05);
   c.fill();
   const inner = c.createLinearGradient(0, y0, 0, y0 + dh);
   inner.addColorStop(0, k === WICK ? "rgba(255,138,61,0.45)" : "rgba(63,208,224,0.4)");
@@ -205,22 +214,22 @@ function door(c: CanvasRenderingContext2D, [dx, dy]: [number, number], t: number
   c.lineCap = "round";
   if (k === WICK) {
     c.beginPath();
-    c.arc(sx, sy, t * 0.2, 0, Math.PI * 2);
+    c.arc(sx, sy, t * 0.14, 0, Math.PI * 2);
     c.fill();
     c.beginPath();
     for (let i = 0; i < 8; i++) {
       const a = (i * Math.PI) / 4;
-      c.moveTo(sx + Math.cos(a) * t * 0.3, sy + Math.sin(a) * t * 0.3);
-      c.lineTo(sx + Math.cos(a) * t * 0.42, sy + Math.sin(a) * t * 0.42);
+      c.moveTo(sx + Math.cos(a) * t * 0.22, sy + Math.sin(a) * t * 0.22);
+      c.lineTo(sx + Math.cos(a) * t * 0.32, sy + Math.sin(a) * t * 0.32);
     }
     c.stroke();
   } else {
     c.strokeStyle = col.glow;
     c.beginPath();
-    for (const dy2 of [-0.1, 0.16]) {
-      c.moveTo(sx - t * 0.34, sy + dy2 * t);
-      c.quadraticCurveTo(sx - t * 0.17, sy + (dy2 - 0.16) * t, sx, sy + dy2 * t);
-      c.quadraticCurveTo(sx + t * 0.17, sy + (dy2 + 0.16) * t, sx + t * 0.34, sy + dy2 * t);
+    for (const dy2 of [-0.08, 0.12]) {
+      c.moveTo(sx - t * 0.28, sy + dy2 * t);
+      c.quadraticCurveTo(sx - t * 0.14, sy + (dy2 - 0.13) * t, sx, sy + dy2 * t);
+      c.quadraticCurveTo(sx + t * 0.14, sy + (dy2 + 0.13) * t, sx + t * 0.28, sy + dy2 * t);
     }
     c.stroke();
   }
