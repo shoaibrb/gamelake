@@ -823,6 +823,28 @@ const sv: GuideSet = {
         ["Hur får jag tre stjärnor?", "Ta alla godbitar snabbt. Varje bana har en måltid: slå den för tre stjärnor, lite längre ger två."],
       ],
     },
+    huddleup: {
+      intro:
+        "Huddle Up är ett gratis sällskapsspel online för 2 till 8 vänner, direkt i webbläsaren. Var och en spelar en liten rund vän av lera, och en bana är klar först när alla har gått igenom dörren. Tunga lådor behöver flera vänner som knuffar samtidigt, höga avsatser når ni bara via någons huvud, och plattor håller grindar öppna bara så länge någon väntar på dem. Spela upp till fyra vid ett tangentbord, två på en liggande mobil eller 2 till 8 online, var och en på sin enhet. Tio handgjorda banor i Solnedgångskullarna, ingen nedladdning.",
+      howTo: [
+        "Gå åt vänster och höger och hoppa. Vid ett tangentbord använder spelare 1 A, D och W, spelare 2 piltangenterna, spelare 3 J, L och I och spelare 4 F, H och T. På en liggande mobil har varje vän knappar på sin egen sida.",
+        "Ta nyckeln och bär den till dörren. När den är öppen måste alla gå in: banan är klar när den sista vännen är igenom.",
+        "En låda visar hur många vänner som måste knuffa den samtidigt (aldrig fler än som spelar). I en grop blir den en bro, mot en avsats ett trappsteg.",
+        "Är en avsats för hög står en vän still och en annan hoppar upp på hens huvud och vidare upp.",
+        "Plattor håller sin grind öppen, eller sin bro på plats, bara så länge tillräckligt många vänner eller en låda står på dem. Taggarna skickar den som rör dem tillbaka till starten.",
+      ],
+      tips: [
+        "Prata innan ni går: nästan varje bana behöver någon som väntar på en platta eller är trappsteg åt de andra.",
+        "Ställ dig inte på en vän som ska hoppa: din vikt stoppar hoppet.",
+        "Tre stjärnor: alla inne, ingen faller och ni slår banans tid.",
+      ],
+      faq: [
+        ["Hur många kan spela Huddle Up?", "2 till 8. Upp till fyra vid ett tangentbord, två på en mobil eller 2 till 8 online, var och en på sin enhet."],
+        ["Hur spelar vi online?", "Välj Online och bjud in vänner med en länk eller kod, eller hitta en grupp med snabbmatchning. Var och en styr sin egen vän."],
+        ["Är Huddle Up gratis?", "Ja. Det är gratis i webbläsaren på mobil och dator, utan nedladdning och utan konto."],
+        ["Vad händer om någon går mitt i en bana?", "Banan fortsätter med dem som är kvar, och lådor och plattor kräver färre vänner."],
+      ],
+    },
     cindercove: {
       intro:
         "Cinder Cove är ett gratis eld- och vattenspel för två, direkt i webbläsaren. Wick är gjord av eld och Drip av vatten: Wick går genom lava, Drip genom havet, och varje ö klarar ni bara genom att hjälpa varandra. Spela på ett tangentbord (WASD och piltangenterna), på en mobil på tvären med varsin knappsats, eller online på två enheter, med en väns länk eller snabbmatchning. Tio handgjorda banor på Fyröarna, ingen nedladdning.",

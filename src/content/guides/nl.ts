@@ -823,6 +823,28 @@ const nl: GuideSet = {
         ["Hoe krijg ik drie sterren?", "Pak alle lekkernijen snel. Elk level heeft een doeltijd: versla die voor drie sterren, iets langer geeft er twee."],
       ],
     },
+    huddleup: {
+      intro:
+        "Huddle Up is een gratis online partyspel voor 2 tot 8 vrienden, gewoon in je browser. Iedereen speelt een rond vriendje van klei, en een level is pas klaar als jullie allemaal door de deur zijn. Zware kisten hebben meerdere vrienden nodig die tegelijk duwen, hoge randen haal je alleen via iemands hoofd, en platen houden hekken alleen open zolang er iemand op wacht. Speel met z'n vieren op één toetsenbord, met z'n tweeën op één liggende telefoon of met 2 tot 8 online, ieder op een eigen apparaat. Tien zelfgemaakte levels in de Zonsondergangheuvels, zonder download.",
+      howTo: [
+        "Loop naar links en rechts en spring. Op één toetsenbord gebruikt speler 1 A, D en W, speler 2 de pijltjes, speler 3 J, L en I en speler 4 F, H en T. Op een liggende telefoon heeft elke vriend knoppen aan zijn eigen kant.",
+        "Pak de sleutel en breng hem naar de deur. Is die open, dan moet iedereen naar binnen: het level is klaar als de laatste vriend erdoor is.",
+        "Een kist laat zien hoeveel vrienden hem tegelijk moeten duwen (nooit meer dan er meespelen). In een put wordt hij een brug, tegen een rand een opstapje.",
+        "Is een rand te hoog, dan blijft één vriend stilstaan en springt een ander op zijn hoofd en omhoog.",
+        "Platen houden hun hek open, of hun brug op zijn plek, alleen zolang er genoeg vrienden of een kist op staan. Stekels sturen wie ze raakt terug naar het begin.",
+      ],
+      tips: [
+        "Overleg voordat je gaat lopen: bijna elk level vraagt iemand die op een plaat wacht of de opstap voor de rest is.",
+        "Ga niet op een vriend staan die net wil springen: jouw gewicht blokkeert zijn sprong.",
+        "Drie sterren: iedereen binnen, niemand valt en jullie verslaan de tijd van het level.",
+      ],
+      faq: [
+        ["Met hoeveel kun je Huddle Up spelen?", "Met 2 tot 8. Tot vier op één toetsenbord, twee op één telefoon of 2 tot 8 online, ieder op een eigen apparaat."],
+        ["Hoe spelen we online?", "Kies Online en nodig vrienden uit met een link of code, of zoek met Snel spelen een groep. Ieder stuurt zijn eigen vriendje."],
+        ["Is Huddle Up gratis?", "Ja. Het is gratis in de browser op telefoon en computer, zonder download en zonder account."],
+        ["Wat als iemand halverwege weggaat?", "Het level gaat door met wie er nog is, en kisten en platen vragen om minder vrienden."],
+      ],
+    },
     cindercove: {
       intro:
         "Cinder Cove is een gratis vuur-en-waterspel voor twee, gewoon in je browser. Wick is van vuur en Drip van water: Wick loopt door lava, Drip door de zee, en elk eiland kom je alleen over door elkaar te helpen. Speel op één toetsenbord (WASD en de pijltjes), op één dwars gehouden telefoon met ieder een eigen knoppenset, of online op twee apparaten, met de link van een vriend of via snel spelen. Tien handgemaakte levels op de Vuurtoreneilanden, zonder download.",

@@ -824,6 +824,28 @@ const de: GuideSet = {
         ["Wie bekomme ich drei Sterne?", "Sammle alle Leckereien schnell. Jedes Level hat eine Zielzeit: Schlag sie für drei Sterne, etwas länger gibt zwei."],
       ],
     },
+    huddleup: {
+      intro:
+        "Huddle Up ist ein kostenloses Online-Partyspiel für 2 bis 8 Freunde, direkt im Browser. Jeder spielt einen runden kleinen Freund aus Ton, und ein Level ist erst geschafft, wenn ihr alle durch die Tür seid. Schwere Kisten brauchen mehrere Freunde, die gleichzeitig schieben, hohe Kanten erreicht ihr nur über den Kopf eines anderen, und Platten halten Gitter nur offen, solange jemand darauf wartet. Spielt zu viert an einer Tastatur, zu zweit an einem quer gehaltenen Handy oder mit 2 bis 8 Leuten online, jeder an seinem Gerät. Zehn handgemachte Level in den Abendrot-Hügeln, kein Download.",
+      howTo: [
+        "Lauf nach links und rechts und spring. An einer Tastatur nutzt Spieler 1 A, D und W, Spieler 2 die Pfeiltasten, Spieler 3 J, L und I und Spieler 4 F, H und T. Am quer gehaltenen Handy hat jeder Freund seine Tasten auf seiner Seite.",
+        "Schnapp dir den Schlüssel und bring ihn zur Tür. Ist sie offen, müssen alle hinein: Das Level endet, wenn der letzte Freund durch ist.",
+        "Eine Kiste zeigt, wie viele Freunde sie gleichzeitig schieben müssen (nie mehr, als mitspielen). In einer Grube wird sie zur Brücke, an einer Kante zur Stufe.",
+        "Ist eine Kante zu hoch, bleibt ein Freund stehen und ein anderer springt auf seinen Kopf und hinauf.",
+        "Platten halten ihr Gitter offen oder ihre Brücke an Ort und Stelle, nur solange genug Freunde oder eine Kiste darauf stehen. Wer die Stacheln berührt, muss zurück zum Start.",
+      ],
+      tips: [
+        "Redet, bevor ihr loslauft: Fast jedes Level braucht jemanden, der auf einer Platte wartet oder für die anderen die Stufe ist.",
+        "Stell dich nicht auf einen Freund, der gleich springt: Dein Gewicht blockiert seinen Sprung.",
+        "Drei Sterne: alle drin, niemand fällt, und ihr schlagt die Zeit des Levels.",
+      ],
+      faq: [
+        ["Wie viele können Huddle Up spielen?", "2 bis 8. Bis zu vier an einer Tastatur, zwei an einem Handy oder 2 bis 8 online, jeder an seinem Gerät."],
+        ["Wie spielen wir online?", "Wähle Online und lade Freunde mit einem Link oder Code ein, oder finde mit der Schnellsuche eine Gruppe. Jeder steuert seinen eigenen Freund."],
+        ["Ist Huddle Up kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy und Computer, ohne Download und ohne Anmeldung."],
+        ["Was passiert, wenn jemand mitten im Level geht?", "Das Level läuft mit den Verbliebenen weiter, und Kisten und Platten verlangen weniger Freunde."],
+      ],
+    },
     cindercove: {
       intro:
         "Cinder Cove ist ein kostenloses Feuer-und-Wasser-Spiel zu zweit, direkt im Browser. Wick ist aus Feuer und Drip aus Wasser: Wick läuft durch Lava, Drip durchs Meer, und über jede Insel kommt ihr nur, wenn ihr euch helft. Spielt an einer Tastatur (WASD und Pfeiltasten), an einem quer gehaltenen Handy mit je einem Steuerkreuz oder online auf zwei Geräten, per Link eines Freundes oder Schnellsuche. Zehn handgebaute Level auf den Leuchtturminseln, ohne Download.",

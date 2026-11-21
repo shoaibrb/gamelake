@@ -47,6 +47,7 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
   // co-op games for two (17 Nov 2026): stars collected over all levels, the fastest escape (seconds, fewest first)
   heartstring: [{ id: "stars", label: STARS }],
   cindercove: [{ id: "stars", label: STARS }],
+  huddleup: [{ id: "stars", label: STARS }],
   seesaw: [{ id: "stars", label: STARS }],
   // Escape Room: one board per case (fastest first escape, written by the table; serverBoards in boardGames.ts). The old mixed
   // "time" board (browser-reported, every case together) is retired.
@@ -72,4 +73,4 @@ export const BOARD_TABS: Record<string, BoardTab[]> = {
 };
 
 /** Co-op games: the table names no winner, so there is no Online board of wins. */
-export const NO_ONLINE_BOARD = new Set(["duet", "heartstring", "cindercove", "seesaw", "escaperoom"]);
+export const NO_ONLINE_BOARD = new Set(["duet", "heartstring", "cindercove", "huddleup", "seesaw", "escaperoom"]);

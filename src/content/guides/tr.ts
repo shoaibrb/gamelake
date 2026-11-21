@@ -824,6 +824,28 @@ const tr: GuideSet = {
         ["Üç yıldızı nasıl alırım?", "Bütün ödülleri hızlıca topla. Her bölümün bir hedef süresi var: onu geçersen üç, biraz uzun sürerse iki yıldız alırsın."],
       ],
     },
+    huddleup: {
+      intro:
+        "Huddle Up, tarayıcıda oynanan 2 ila 8 arkadaş için ücretsiz çevrimiçi bir parti oyunudur. Herkes yuvarlak, kilden küçük bir arkadaşı oynar ve bir bölüm ancak hepiniz kapıdan geçince biter. Ağır kasaları birkaç kişi aynı anda itmeli, yüksek çıkıntılar için birinin başına çıkmalı, plakalar da kapıları yalnızca üstünde biri beklerken açık tutar. Tek klavyede dört kişiye kadar, yan tutulan tek telefonda iki kişi ya da herkes kendi cihazında 2 ila 8 kişi çevrimiçi oynayın. Gün Batımı Tepeleri'nde elle yapılmış on bölüm, indirme yok.",
+      howTo: [
+        "Sağa sola yürü ve zıpla. Tek klavyede 1. oyuncu A, D ve W'yi; 2. oyuncu ok tuşlarını; 3. oyuncu J, L ve I'yı; 4. oyuncu F, H ve T'yi kullanır. Yan tutulan telefonda her arkadaşın düğmeleri kendi tarafındadır.",
+        "Anahtarı alıp kapıya götür. Kapı açılınca herkes içeri girmeli: son arkadaş da geçince bölüm biter.",
+        "Kasa, aynı anda kaç kişinin itmesi gerektiğini gösterir (oynayanlardan fazlası asla değil). Çukura itilirse köprü, çıkıntıya dayanırsa basamak olur.",
+        "Bir çıkıntı çok yüksekse bir arkadaş kıpırdamadan durur, diğeri onun başına zıplayıp yukarı çıkar.",
+        "Plakalar kapılarını ya da köprülerini yalnızca üstlerinde yeterince arkadaş ya da bir kasa varken açık tutar. Dikenler dokunanı başa gönderir.",
+      ],
+      tips: [
+        "Hareket etmeden önce konuşun: çoğu bölümde birinin plakada beklemesi ya da diğerlerine basamak olması gerekir.",
+        "Zıplamak üzere olan bir arkadaşın başına çıkma: ağırlığın onun zıplamasını engeller.",
+        "Üç yıldız: herkes içeride, kimse düşmüyor ve bölümün süresini geçiyorsunuz.",
+      ],
+      faq: [
+        ["Huddle Up'ı kaç kişi oynayabilir?", "2 ila 8. Tek klavyede dört kişiye kadar, tek telefonda iki kişi ya da çevrimiçi 2 ila 8 kişi, herkes kendi cihazında."],
+        ["Çevrimiçi nasıl oynanır?", "Çevrimiçi'yi seç, sonra arkadaşlarını bağlantı ya da kodla davet et veya hızlı eşleşmeyle bir grup bul. Herkes kendi karakterini yönetir."],
+        ["Huddle Up ücretsiz mi?", "Evet. Telefonda ve bilgisayarda tarayıcıdan ücretsiz, indirme ve kayıt yok."],
+        ["Biri bölümün ortasında ayrılırsa ne olur?", "Bölüm kalanlarla devam eder; kasalar ve plakalar daha az kişi ister."],
+      ],
+    },
     cindercove: {
       intro:
         "Cinder Cove, tarayıcıda ücretsiz oynanan iki kişilik bir ateş ve su oyunu. Wick ateşten, Drip sudan: Wick lavdan, Drip denizden geçer ve her adayı ancak birbirinize yardım ederek geçersiniz. Tek klavyede (WASD ve ok tuşları), yan tutulan tek telefonda herkese bir tuş takımıyla ya da iki cihazda online, arkadaşının bağlantısıyla veya hızlı eşleşmeyle oynayın. Fener Adaları'nda elle yapılmış on bölüm, indirme yok.",
