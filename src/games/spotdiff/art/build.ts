@@ -3,10 +3,12 @@
  * one picture or the other. Same scene + seed + difficulty = the same level for everyone (Daily, Challenge, boards).
  *
  * Rules for differences: one per slot; their tap boxes never overlap (with a margin); each is big enough for its difficulty;
- * Easy only uses plain changes (missing, colour, other variant, count), Hard also small and subtle ones (a step's move, a
+ * Easy only uses plain changes (missing, colour, other variant, count); moves and shrinks are always big enough to see (a
+ * move is at least 40% of the thing's width, a third on Hard, within its slot's room and clear of its neighbours), Hard also subtle ones (a
  * slightly smaller thing, a neighbouring colour).
  */
 import { makeItem, PROPS } from "./props";
+import { PALETTES } from "./render";
 import { sceneById } from "./scenes";
 import type { Diff, Item, Layout, Level, Op, Role } from "./types";
 import { H, W } from "./types";
@@ -42,24 +44,58 @@ const union = (a: Box, b: Box): Box => [Math.min(a[0], b[0]), Math.min(a[1], b[1
 const area = (b: Box) => (b[2] - b[0]) * (b[3] - b[1]);
 const overlaps = (a: Box, b: Box, m: number) => a[0] - m < b[2] && b[0] - m < a[2] && a[1] - m < b[3] && b[1] - m < a[3];
 
-/** Colours next to each other (Hard's subtle colour change). */
-const NEAR: Partial<Record<Role, Role[]>> = {
+/** Colours next to each other (Hard's subtle colour change), kept only where every look still tells them apart. */
+const NEAR_ALL: Partial<Record<Role, Role[]>> = {
   red: ["orange", "pink"], orange: ["red", "yellow"], yellow: ["orange"], green: ["teal", "leaf"], teal: ["green", "blue"],
   blue: ["teal", "purple", "navy"], purple: ["blue", "pink"], pink: ["red", "purple"], white: ["cream", "yellow"], wood: ["brown"],
 };
+const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+/** The smallest distance between two roles in any look (RGB). */
+const apart = (a: Role, b: Role) =>
+  Math.min(...Object.values(PALETTES).map((p) => {
+    const x = rgb(p[a]);
+    const y = rgb(p[b]);
+    return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
+  }));
+const NEAR: Partial<Record<Role, Role[]>> = Object.fromEntries(
+  Object.entries(NEAR_ALL).map(([a, list]) => [a, list!.filter((b) => apart(a as Role, b) >= 55)]),
+);
 
 function pick<T>(list: T[], rand: () => number): T {
   return list[Math.floor(rand() * list.length)];
 }
 
+/** Colours of the things drawn under a box (earlier slots it overlaps): a cushion on a sofa of its own colour would vanish. */
+function under(items: (Item | null)[], before: number, b: Box): Role[] {
+  const out: Role[] = [];
+  for (let j = 0; j < before; j++) {
+    const o = items[j];
+    if (o && overlaps(boxOf(o), b, 0)) out.push(o.c);
+  }
+  return out;
+}
+/** `it` in a colour that stands out from what lies beneath it (unchanged when it already does, or has no choice). */
+function standOut(it: Item, items: (Item | null)[], slot: number, rand: () => number): Item {
+  const cols = PROPS[it.k].colours;
+  if (!cols) return it;
+  const bad = under(items, slot, boxOf(it));
+  if (!bad.some((c) => apart(c, it.c) < 55)) return it;
+  const ok = cols.filter((c) => !bad.some((u) => apart(u, c) < 55));
+  return ok.length ? { ...it, c: pick(ok, rand) } : it;
+}
+
 /** Picture A of a scene for a seed. */
 export function layoutOf(sceneId: string, rand: () => number): Layout {
   const scene = sceneById(sceneId);
-  const items = scene.slots.map((sl) => {
-    if (!sl.fixed && rand() > (sl.fill ?? 0.8)) return null;
+  const items: (Item | null)[] = [];
+  scene.slots.forEach((sl, i) => {
+    if (!sl.fixed && rand() > (sl.fill ?? 0.8)) {
+      items.push(null);
+      return;
+    }
     const k = pick(sl.kinds, rand);
     const [lo, hi] = sl.s ?? [1, 1];
-    return makeItem(k, sl.x, sl.y, +(lo + rand() * (hi - lo)).toFixed(2), rand);
+    items.push(standOut(makeItem(k, sl.x, sl.y, +(lo + rand() * (hi - lo)).toFixed(2), rand), items, i, rand));
   });
   return { scene: scene.id, bg: Math.floor(rand() * scene.bgVariants), items };
 }
@@ -71,12 +107,29 @@ function candidates(a: Layout, d: Difficulty, rand: () => number): Cand[] {
   const scene = sceneById(a.scene);
   const out: Cand[] = [];
   const hard = d === "hard";
+  // what stands loose in the picture (fixed furniture like tables and shelves holds things, so it never blocks a move)
+  const loose: { i: number; b: Box }[] = [];
+  a.items.forEach((it, i) => {
+    if (it && !scene.slots[i].fixed) loose.push({ i, b: boxOf(it) });
+  });
+  const clear = (i: number, b: Box) => loose.every((o) => o.i === i || !overlaps(o.b, b, 1));
+  // a change mostly covered by something drawn in front of it (a later slot) can't be seen
+  const hidden = (i: number, b: Box) => {
+    let cover = 0;
+    for (let j = i + 1; j < a.items.length; j++) {
+      const o = a.items[j];
+      if (!o) continue;
+      const c = boxOf(o);
+      cover = Math.max(cover, Math.max(0, Math.min(b[2], c[2]) - Math.max(b[0], c[0])) * Math.max(0, Math.min(b[3], c[3]) - Math.max(b[1], c[1])));
+    }
+    return cover > area(b) * 0.5;
+  };
   scene.slots.forEach((sl, i) => {
     const it = a.items[i];
     if (!sl.fixed) {
       // something there in one picture only
-      const there = it ?? makeItem(pick(sl.kinds, rand), sl.x, sl.y, sl.s ? sl.s[0] : 1, rand);
-      out.push({ slot: i, op: "presence", next: it ? null : there, box: boxOf(there) });
+      const there = it ?? standOut(makeItem(pick(sl.kinds, rand), sl.x, sl.y, sl.s ? sl.s[0] : 1, rand), a.items, i, rand);
+      if (!hidden(i, boxOf(there))) out.push({ slot: i, op: "presence", next: it ? null : there, box: boxOf(there) });
     }
     if (!it) return;
     const def = PROPS[it.k];
@@ -86,8 +139,12 @@ function candidates(a: Layout, d: Difficulty, rand: () => number): Cand[] {
       let next: Item | null = null;
       if (op === "colour" && def.colours && def.colours.length > 1) {
         const near = hard ? (NEAR[it.c] ?? []).filter((c) => def.colours!.includes(c)) : [];
-        const pool = near.length ? near : def.colours.filter((c) => c !== it.c);
-        next = { ...it, c: pick(pool, rand) };
+        // every colour change must show in every look (Watercolour's white and cream are nearly the same paper)
+        const beneath = under(a.items, i, boxOf(it));
+        const pool = (near.length ? near : def.colours.filter((c) => c !== it.c && apart(it.c, c) >= 55)).filter(
+          (c) => !beneath.some((u) => apart(u, c) < 55),
+        );
+        if (pool.length) next = { ...it, c: pick(pool, rand) };
       } else if (op === "variant" && (def.variants ?? 1) > 1) {
         const v = (it.v + 1 + Math.floor(rand() * (def.variants! - 1))) % def.variants!;
         next = { ...it, v };
@@ -96,12 +153,28 @@ function candidates(a: Layout, d: Difficulty, rand: () => number): Cand[] {
         const n = it.n >= hi ? it.n - 1 : it.n <= lo ? it.n + 1 : it.n + (rand() < 0.5 ? -1 : 1);
         next = { ...it, n };
       } else if (op === "flip") next = { ...it, f: !it.f };
-      else if (op === "size") next = { ...it, s: +(it.s * (hard ? 0.84 : 0.72)).toFixed(2) };
-      else if (op === "move" && (sl.room ?? 0) > 0) {
-        const r = Math.min(sl.room!, hard ? 7 : sl.room!);
-        next = { ...it, x: it.x + (rand() < 0.5 ? -r : r) };
+      else if (op === "size") {
+        // a shrink you can see: never on tiny things, and at least a quarter smaller
+        const [x0, , x1] = boxOf(it);
+        if (x1 - x0 >= 18) next = { ...it, s: +(it.s * (hard ? 0.74 : 0.66)).toFixed(2) };
+      } else if (op === "move" && (sl.room ?? 0) > 0) {
+        // a move must be plain once you compare the two: at least 40% of the thing's width (Hard a third), so only slots with
+        // that much room (a shelf's few pixels would leave things hanging off its end), and it must land clear of its neighbours
+        const [x0, , x1] = boxOf(it);
+        const r = sl.room!;
+        if (r < Math.max(9, (x1 - x0) * (hard ? 0.34 : 0.42))) continue;
+        for (const dir of rand() < 0.5 ? [-1, 1] : [1, -1]) {
+          const cand = { ...it, x: +(it.x + dir * r).toFixed(1) };
+          if (clear(i, boxOf(cand))) {
+            next = cand;
+            break;
+          }
+        }
       }
-      if (next) out.push({ slot: i, op, next, box: union(boxOf(it), boxOf(next)) });
+      if (next) {
+        const box = union(boxOf(it), boxOf(next));
+        if (!hidden(i, box)) out.push({ slot: i, op, next, box });
+      }
     }
   });
   return out;

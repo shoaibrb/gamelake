@@ -81,7 +81,7 @@ const pl: GuideSet = {
       tips: [
         "Działaj pasami: porównaj górę obu obrazków, potem środek, potem dół, po jednej rzeczy.",
         "Najpierw sprawdź kolory, potem policz rzeczy (książki, kwiaty, świeczki), potem zobacz, w którą stronę są zwrócone.",
-        "Na Trudnym szukaj małych przesunięć: kubek trochę w lewo, ramka trochę niżej.",
+        "Na Trudnym szukaj drobnych zmian: podobny kolor, coś trochę mniejszego, jedna książka mniej.",
         "Utknąłeś? Dotknij Hopsa: zakreśli miejsce, gdzie kryje się różnica. Ta gra nie trafi do rankingu.",
       ],
       faq: [

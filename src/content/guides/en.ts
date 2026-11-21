@@ -81,7 +81,7 @@ const en: GuideSet = {
       tips: [
         "Work in strips: compare the top of both pictures, then the middle, then the bottom, one object at a time.",
         "Check colours first, then count things (books, flowers, candles), then look at which way things face.",
-        "On Hard, look for small moves: a mug a step to the left, a picture frame a little lower.",
+        "On Hard, look for small changes: a near colour, something a little smaller, one book fewer.",
         "Stuck? Tap Hops: he circles the area where a difference hides. That run stays off the leaderboard.",
       ],
       faq: [

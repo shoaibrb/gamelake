@@ -80,7 +80,7 @@ const nl: GuideSet = {
       tips: [
         "Werk in stroken: vergelijk eerst de bovenkant, dan het midden, dan de onderkant, één ding tegelijk.",
         "Kijk eerst naar kleuren, tel dan dingen (boeken, bloemen, kaarsen) en kijk daarna welke kant iets op kijkt.",
-        "Zoek op Moeilijk naar kleine verschuivingen: een mok een stukje naar links, een lijstje iets lager.",
+        "Zoek op Moeilijk naar kleine veranderingen: een kleur die erop lijkt, iets dat wat kleiner is, één boek minder.",
         "Vast? Tik op Hops: hij omcirkelt waar een verschil zit. Dat potje telt niet mee voor de ranglijst.",
       ],
       faq: [

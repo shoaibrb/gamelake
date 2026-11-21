@@ -81,7 +81,7 @@ const pt: GuideSet = {
       tips: [
         "Vá por faixas: compare o alto, depois o meio, depois a parte de baixo, um objeto de cada vez.",
         "Confira as cores primeiro, depois conte as coisas (livros, flores, velas) e veja para que lado estão viradas.",
-        "No Difícil, procure mudanças pequenas: uma caneca um pouco para a esquerda, um quadro mais baixo.",
+        "No Difícil, procure mudanças pequenas: uma cor parecida, algo um pouco menor, um livro a menos.",
         "Travou? Toque no Hops: ele circula a área onde há um erro. Essa partida não entra no ranking.",
       ],
       faq: [

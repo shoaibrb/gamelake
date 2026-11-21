@@ -80,7 +80,7 @@ const it: GuideSet = {
       tips: [
         "Procedi a fasce: confronta la parte alta, poi il centro, poi il basso, un oggetto alla volta.",
         "Controlla prima i colori, poi conta (libri, fiori, candele), poi guarda da che parte sono girate le cose.",
-        "In Difficile cerca piccoli spostamenti: una tazza un po' a sinistra, una cornice un po' più in basso.",
+        "In Difficile cerca piccoli cambiamenti: un colore simile, qualcosa un po' più piccolo, un libro in meno.",
         "Bloccato? Tocca Hops: cerchia la zona dove si nasconde una differenza. Quella partita resta fuori dalla classifica.",
       ],
       faq: [

@@ -67,7 +67,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
   shell: {
     box: [-8, -11, 8, 0],
     colours: ["pink", "cream", "orange", "white"],
-    ops: ["colour", "flip", "move", "size"],
+    ops: ["colour", "move", "size"],
     draw: (it) => [
       { p: "M0 -1 L-8 -7 Q0 -15 8 -7Z", fill: it.c },
       { p: "M0 -1 L-4 -11 M0 -1 L0 -12 M0 -1 L4 -11", fill: "brown", line: 0.9, flat: true },
@@ -84,7 +84,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
     box: [-16, -16, 16, 0],
     colours: ["red", "orange", "pink"],
     variants: 2,
-    ops: ["colour", "variant", "flip", "move"],
+    ops: ["colour", "move"],
     draw: (it) => [
       { p: "M-8 -5 l-6 5 M-4 -3 l-4 4 M8 -5 l6 5 M4 -3 l4 4", fill: it.c, line: 2 },
       { e: [0, -7, 11, 7], fill: it.c, shine: true },
@@ -165,7 +165,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
   },
   croissant: {
     box: [-14, -10, 14, 0],
-    ops: ["flip", "move", "size"],
+    ops: ["move", "size"],
     draw: () => [
       { p: "M-14 -2 Q-10 -10 -4 -10 Q0 -12 4 -10 Q10 -10 14 -2 Q8 -5 4 -4 Q0 -2 -4 -4 Q-8 -5 -14 -2Z", fill: "gold", shine: true },
       { p: "M-5 -9 L-3 -4 M0 -11 V-3 M5 -9 L3 -4", fill: "brown", line: 1, flat: true },
@@ -175,7 +175,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
     box: [-18, -14, 18, 0],
     variants: 2,
     count: [2, 4],
-    ops: ["count", "variant", "move"],
+    ops: ["variant", "move"],
     draw: (it) => {
       const out: Shape[] = [it.v ? { e: [0, -7, 18, 7], fill: "gold", shine: true } : { p: "M-16 0 Q-18 -14 0 -14 Q18 -14 16 0Z", fill: "wood", shine: true }];
       for (const x of spread(it.n, 18)) out.push({ p: `M${f(x - 2)} -11 l4 6`, fill: "brown", line: 1.4, flat: true });
@@ -184,13 +184,14 @@ export const MORE_PROPS: Record<string, PropDef> = {
   },
   pie: {
     box: [-16, -10, 16, 0],
-    colours: ["red", "purple", "orange", "yellow"],
+    // an open pie (its filling shows) or a closed one (all golden crust): no colour change, too little of it shows once closed
+    colours: ["red", "purple"],
     variants: 2,
-    ops: ["colour", "variant", "move"],
+    ops: ["variant", "move"],
     draw: (it) => [
       { p: "M-16 -6 H16 L13 0 H-13Z", fill: "gold" },
       { e: [0, -7, 15, 4], fill: it.v ? "gold" : it.c },
-      ...(it.v ? [{ p: "M-9 -9 L9 -5 M-9 -5 L9 -9 M0 -10 V-4", fill: "brown", line: 1, flat: true } as Shape, dot(-4, -7, 1.5, it.c), dot(5, -7, 1.5, it.c)] : [{ p: "M-12 -8 Q-6 -11 0 -8 Q6 -11 12 -8", fill: "gold", line: 1.6 } as Shape]),
+      ...(it.v ? [{ p: "M-8 -8 l4 1 M-2 -9 l4 1 M4 -8 l4 1", fill: "brown", line: 1.2, flat: true } as Shape] : [{ p: "M-12 -8 Q-6 -11 0 -8 Q6 -11 12 -8", fill: "gold", line: 1.6 } as Shape]),
     ],
   },
   cookies: {
@@ -200,10 +201,10 @@ export const MORE_PROPS: Record<string, PropDef> = {
     draw: (it) => spread(it.n, 18).flatMap((x) => [{ e: [x, -3, 5, 3], fill: "gold" } as Shape, dot(x - 1.5, -3.5, 0.9, "brown"), dot(x + 2, -2.5, 0.9, "brown")]),
   },
   cup: {
-    box: [-9, -14, 13, 0],
-    colours: ["white", "blue", "teal", "pink", "yellow"],
+    box: [-9, -23, 13, 0],
+    colours: ["red", "blue", "teal", "pink", "yellow"],
     variants: 2,
-    ops: ["colour", "variant", "flip", "move"],
+    ops: ["colour", "move"],
     draw: (it) => [
       { e: [0, -1, 11, 2], fill: "white" },
       { p: "M6 -10 q6 0 6 3.5 q0 3.5 -6 3.5", fill: it.c, line: 2 },
@@ -215,7 +216,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
     box: [-18, -44, 18, 0],
     colours: ["red", "grey", "teal", "dark", "cream"],
     variants: 2,
-    ops: ["colour", "variant"],
+    ops: ["colour"],
     draw: (it) => [
       { r: [-18, -44, 36, 12, 3], fill: it.c, shine: true },
       { r: [-14, -32, 28, 30, 2], fill: it.c },
@@ -270,7 +271,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
   scale: {
     box: [-14, -22, 14, 0],
     colours: ["red", "teal", "white", "yellow"],
-    ops: ["colour", "move", "flip"],
+    ops: ["colour", "move"],
     draw: (it) => [
       { r: [-12, -12, 24, 12, 3], fill: it.c, shine: true },
       { e: [0, -6, 4.5, 4.5], fill: "white", flat: true },
@@ -315,7 +316,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
     box: [-13, -30, 13, 0],
     colours: ["red", "blue", "yellow", "green", "purple", "orange"],
     variants: 2,
-    ops: ["colour", "variant", "flip", "move"],
+    ops: ["colour", "variant", "move"],
     draw: (it) => [
       { p: "M-6 -28 Q0 -36 6 -28", fill: it.c, line: 2.4 },
       { r: [-13, -28, 26, 28, 7], fill: it.c, shine: true },
@@ -395,14 +396,13 @@ export const MORE_PROPS: Record<string, PropDef> = {
   radio: {
     box: [-16, -24, 16, 0],
     colours: ["red", "teal", "cream", "yellow", "blue"],
-    variants: 2,
-    ops: ["colour", "variant", "move", "flip"],
+    ops: ["colour", "move", "flip"],
     draw: (it) => [
       { p: "M8 -18 L14 -30", fill: "grey", line: 1.4 },
       { r: [-16, -18, 32, 18, 4], fill: it.c, shine: true },
       { e: [-7, -9, 5.5, 5.5], fill: "brown", flat: true },
       { r: [3, -13, 9, 4, 1], fill: "white", flat: true },
-      dot(6, -4, 1.8, it.v ? "red" : "dark"),
+      dot(6, -4, 1.8, "dark"),
       dot(10, -4, 1.8, "dark"),
     ],
   },
@@ -416,7 +416,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
   // ---------------- garden ----------------
   wateringcan: {
     box: [-18, -20, 18, 0],
-    colours: ["green", "blue", "red", "yellow", "teal"],
+    colours: ["blue", "red", "yellow", "purple"],
     ops: ["colour", "flip", "move"],
     draw: (it) => [
       { p: "M8 -10 L18 -20", fill: it.c, line: 3 },
@@ -454,9 +454,9 @@ export const MORE_PROPS: Record<string, PropDef> = {
     box: [-9, -30, 9, 0],
     colours: ["red", "blue", "green", "purple"],
     variants: 2,
-    ops: ["colour", "variant", "flip", "move"],
+    ops: ["colour", "variant", "move"],
     draw: (it) => [
-      { r: [-8, -12, 16, 12, 3], fill: it.v ? "blue" : "teal" },
+      { r: [-8, -12, 16, 12, 3], fill: it.v ? "yellow" : "teal" },
       { p: "M-7 -14 Q0 -2 7 -14Z", fill: "white" },
       { e: [0, -16, 5, 4.5], fill: "pink" },
       { p: "M-7 -18 L0 -30 L7 -18Z", fill: it.c },
@@ -475,7 +475,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
   },
   bee: {
     box: [-8, -6, 8, 6],
-    ops: ["flip", "move"],
+    ops: ["move"],
     draw: () => [
       { e: [-1, -6, 4, 3], fill: "white", o: 0.85 },
       { e: [3, -6, 4, 3], fill: "white", o: 0.85 },
@@ -508,7 +508,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
     box: [-16, -52, 16, 0],
     colours: ["red", "blue", "green", "purple", "orange"],
     variants: 2,
-    ops: ["colour", "variant", "flip", "move"],
+    ops: ["colour", "variant", "move"],
     draw: (it) => [
       { e: [0, -12, 14, 12], fill: "white", shine: true },
       { e: [0, -31, 10, 10], fill: "white", shine: true },
@@ -526,7 +526,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
     box: [-22, -62, 22, 0],
     variants: 3,
     count: [0, 4],
-    ops: ["variant", "count", "size"],
+    ops: ["count", "size"],
     draw: (it) => {
       const out: Shape[] = [
         { r: [-3, -10, 6, 10, 1], fill: "brown" },
@@ -538,13 +538,13 @@ export const MORE_PROPS: Record<string, PropDef> = {
       if (it.v === 2) out.push({ p: star(0, -62, 4.5), fill: "gold" });
       const spots: [number, number][] = [[-9, -16], [8, -22], [-4, -34], [5, -46]];
       const cols: Role[] = ["red", "yellow", "blue", "pink"];
-      for (let i = 0; i < it.n; i++) out.push(dot(spots[i][0], spots[i][1], 2.6, cols[i], false));
+      for (let i = 0; i < it.n; i++) out.push(dot(spots[i][0], spots[i][1], 3.4, cols[i], false));
       return out;
     },
   },
   house: {
     box: [-40, -78, 40, 0],
-    colours: ["red", "blue", "yellow", "teal", "cream"],
+    colours: ["red", "blue", "teal", "purple", "cream"],
     count: [1, 3],
     ops: ["colour", "count"],
     draw: (it) => {
@@ -677,7 +677,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
     box: [-8, -30, 8, 0],
     count: [2, 5],
     ops: ["count", "move"],
-    draw: (it) => Array.from({ length: it.n }, (_, i) => ({ e: [((i * 5) % 9) - 4, -4 - i * 6.5, 2 + (i % 3), 2 + (i % 3)], fill: "white" as Role, o: 0.5 })),
+    draw: (it) => Array.from({ length: it.n }, (_, i) => ({ e: [((i * 5) % 9) - 4, -4 - i * 6.5, 2.8 + (i % 3), 2.8 + (i % 3)], fill: "white" as Role, o: 0.5 })),
   },
   rock: {
     box: [-24, -18, 24, 0],
@@ -717,7 +717,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
   campfire: {
     box: [-16, -28, 16, 0],
     variants: 2,
-    ops: ["variant", "size"],
+    ops: ["size"],
     draw: (it) => [
       { p: "M-14 -2 L12 -8 M-12 -8 L14 -2", fill: "brown", line: 4 },
       { p: "M-9 -6 Q-12 -18 -2 -28 Q-2 -18 4 -20 Q12 -12 9 -6Z", fill: "orange" },
@@ -729,7 +729,8 @@ export const MORE_PROPS: Record<string, PropDef> = {
     box: [-16, -16, 16, 16],
     variants: 2,
     ops: ["variant", "size"],
-    draw: (it) => (it.v ? [{ e: [0, 0, 15, 15], fill: "cream", shine: true }, dot(-4, -3, 3, "grey"), dot(5, 5, 2, "grey")] : [{ p: "M4 -15 A15 15 0 1 0 4 15 A11 11 0 1 1 4 -15Z", fill: "cream", shine: true }]),
+    // the crescent is the full moon less a circle centred at (7, -3) of radius 12 (the two meet at the points below)
+    draw: (it) => (it.v ? [{ e: [0, 0, 15, 15], fill: "cream", shine: true }, dot(-4, -3, 3, "grey"), dot(5, 5, 2, "grey")] : [{ p: "M3.7 -14.54 A15 15 0 1 0 13.08 7.35 A12 12 0 1 1 3.7 -14.54Z", fill: "cream", shine: true }]),
   },
   stars: {
     box: [-26, -10, 26, 10],
@@ -757,7 +758,7 @@ export const MORE_PROPS: Record<string, PropDef> = {
     box: [-10, -24, 10, 0],
     colours: ["brown", "grey", "tan", "white"],
     variants: 2,
-    ops: ["colour", "variant", "flip"],
+    ops: ["colour", "variant"],
     draw: (it) => [
       { e: [0, -11, 9, 11], fill: it.c, shine: true },
       { p: "M-9 -19 L-6 -25 L-3 -20 M9 -19 L6 -25 L3 -20", fill: it.c },

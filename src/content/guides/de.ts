@@ -81,7 +81,7 @@ const de: GuideSet = {
       tips: [
         "Geh in Streifen vor: erst oben vergleichen, dann die Mitte, dann unten, ein Ding nach dem anderen.",
         "Erst die Farben prüfen, dann zählen (Bücher, Blumen, Kerzen), dann schauen, wohin etwas zeigt.",
-        "Auf Schwer such kleine Verschiebungen: eine Tasse ein Stück nach links, ein Bilderrahmen etwas tiefer.",
+        "Auf Schwer such kleine Änderungen: eine ähnliche Farbe, etwas ein bisschen kleiner, ein Buch weniger.",
         "Festgefahren? Tipp Hops an: Er kreist die Gegend ein, in der ein Fehler steckt. Dieser Lauf kommt nicht in die Bestenliste.",
       ],
       faq: [

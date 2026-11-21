@@ -81,7 +81,7 @@ const tr: GuideSet = {
       tips: [
         "Şerit şerit çalış: önce üst kısmı, sonra ortayı, sonra altı karşılaştır, her seferinde bir nesne.",
         "Önce renklere bak, sonra şeyleri say (kitaplar, çiçekler, mumlar), sonra hangi yöne baktıklarına bak.",
-        "Zor'da küçük kaymaları ara: biraz sola kaymış bir kupa, biraz aşağı inmiş bir çerçeve.",
+        "Zor'da küçük değişiklikleri ara: yakın bir renk, biraz küçülmüş bir şey, bir eksik kitap.",
         "Takıldın mı? Hops'a dokun: farkın saklandığı yeri çember içine alır. O oyun sıralamaya girmez.",
       ],
       faq: [

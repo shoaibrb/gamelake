@@ -81,7 +81,7 @@ const es: GuideSet = {
       tips: [
         "Ve por franjas: compara la parte de arriba, luego el centro y luego la de abajo, objeto por objeto.",
         "Primero los colores, luego cuenta cosas (libros, flores, velas) y después mira hacia dónde miran.",
-        "En Difícil busca movimientos pequeños: una taza un poco a la izquierda, un cuadro algo más abajo.",
+        "En Difícil busca cambios pequeños: un color parecido, algo un poco más pequeño, un libro menos.",
         "¿Atascado? Toca a Hops: rodea la zona donde se esconde una diferencia. Esa partida no entra en la clasificación.",
       ],
       faq: [

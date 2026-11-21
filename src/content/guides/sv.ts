@@ -80,7 +80,7 @@ const sv: GuideSet = {
       tips: [
         "Jobba i remsor: jämför överdelen, sedan mitten, sedan nederdelen, en sak i taget.",
         "Kolla färgerna först, räkna sedan saker (böcker, blommor, ljus) och se sedan åt vilket håll saker vänder.",
-        "På Svår, leta efter små flyttar: en mugg en bit åt vänster, en ram lite lägre.",
+        "På Svår, leta efter små ändringar: en närliggande färg, något lite mindre, en bok färre.",
         "Fast? Tryck på Hops: han ringar in var en skillnad gömmer sig. Den omgången hamnar inte på topplistan.",
       ],
       faq: [

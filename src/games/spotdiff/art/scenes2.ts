@@ -143,7 +143,7 @@ export const MORE_SCENES: SceneDef[] = [
       { x: 36, y: 158, kinds: ["books", "plant"], s: [0.75, 0.8], fill: 0.85, room: 2 },
       { x: 60, y: 158, kinds: ["books", "jar", "candle"], s: [0.75, 0.8], fill: 0.85, room: 2 },
       { x: 48, y: 184, kinds: ["books", "radio"], s: [0.7, 0.75], fill: 0.85, room: 3 },
-      { x: 48, y: 210, kinds: ["basket", "books"], s: [0.7, 0.75], fill: 0.85, room: 3 },
+      { x: 48, y: 210, kinds: ["books", "radio"], s: [0.7, 0.75], fill: 0.85, room: 3 },
       { x: 150, y: 70, kinds: ["frame"], s: [1.1, 1.2], fill: 0.95, room: 8 },
       { x: 204, y: 52, kinds: ["clock"], fill: 0.85, room: 0 },
       { x: 350, y: 58, kinds: ["window"], s: [0.7, 0.7], fixed: true },

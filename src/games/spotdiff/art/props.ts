@@ -14,6 +14,7 @@ const after = (c: Role, i: number): Role => {
   const k = ROW.indexOf(c);
   return ROW[((k < 0 ? 0 : k) + i * 3) % ROW.length];
 };
+const BLOCK: Role[] = ["red", "blue", "yellow", "green"];
 const dot = (x: number, y: number, r: number, fill: Role, flat = true): Shape => ({ e: [x, y, r, r], fill, flat });
 
 /** A five-point star path around (x, y). */
@@ -39,12 +40,13 @@ const BASE_PROPS: Record<string, PropDef> = {
     draw: (it) => [
       { r: [-8, -22, 16, 22, 3], fill: it.c, shine: true },
       { r: [-5, -16, 10, 7, 1], fill: "cream", flat: true },
-      { r: [-9, -27, 18, 5, 2], fill: it.v ? it.c : "wood" },
+      { r: [-9, -27, 18, 5, 2], fill: it.v ? "white" : "wood" },
+      ...(it.v ? [{ p: "M-9 -24 l2 3 l2 -3 l2 3 l2 -3 l2 3 l2 -3 l2 3 l2 -3 l2 3", fill: "red", line: 1.2 } as Shape] : []),
     ],
   },
   mug: {
     box: [-8, -15, 12, 0],
-    colours: ["red", "blue", "yellow", "green", "white", "teal"],
+    colours: ["red", "blue", "yellow", "green", "purple", "teal"],
     variants: 3,
     ops: ["colour", "variant", "flip", "move"],
     subtle: ["variant"],
@@ -77,7 +79,7 @@ const BASE_PROPS: Record<string, PropDef> = {
     box: [-21, -29, 25, 0],
     colours: ["blue", "white", "red", "teal", "yellow"],
     variants: 2,
-    ops: ["colour", "variant", "flip", "move"],
+    ops: ["colour", "flip", "move"],
     draw: (it) => [
       { p: "M-12 -17 q-9 0 -9 6 q0 6 9 6", fill: it.c, line: 2.6 },
       { p: "M10 -14 l12 -9 l3 3 l-11 10 z", fill: it.c },
@@ -93,7 +95,7 @@ const BASE_PROPS: Record<string, PropDef> = {
     ops: ["colour", "variant", "move"],
     draw: (it) => [
       ...(it.v === 1 ? [{ e: [-4, -11, 5, 5], fill: "red" } as Shape, { e: [5, -11, 5, 5], fill: "red" } as Shape] : []),
-      ...(it.v === 2 ? [{ e: [-4, -11, 5, 5], fill: "orange" } as Shape, { e: [5, -11, 5, 5], fill: "orange" } as Shape, { e: [0.5, -15, 4.5, 4.5], fill: "orange" } as Shape] : []),
+      ...(it.v === 2 ? [{ e: [-4, -11, 5, 5], fill: "leaf" } as Shape, { e: [5, -11, 5, 5], fill: "leaf" } as Shape, { e: [0.5, -15, 4.5, 4.5], fill: "leaf" } as Shape] : []),
       { p: "M-13 -9 h26 q-2 9 -13 9 q-11 0 -13 -9 z", fill: it.c, shine: true },
     ],
   },
@@ -105,7 +107,7 @@ const BASE_PROPS: Record<string, PropDef> = {
       it.v === 0
         ? [{ e: [0, -6.5, 6.5, 6.5], fill: "red", shine: true }, { p: "M0 -12 q3 -4 6 -2 q-3 3 -6 2z", fill: "green" }]
         : it.v === 1
-          ? [{ p: "M0 -15 q-3 4 -3 6 q-4 2 -4 5 q0 4 7 4 q7 0 7 -4 q0 -3 -4 -5 q0 -2 -3 -6z", fill: "leaf", shine: true }]
+          ? [{ p: "M0 -15 q-3 4 -3 6 q-4 2 -4 5 q0 4 7 4 q7 0 7 -4 q0 -3 -4 -5 q0 -2 -3 -6z", fill: "orange", shine: true }]
           : [{ e: [0, -5.5, 7, 5.5], fill: "yellow", shine: true }],
   },
   vase: {
@@ -130,7 +132,7 @@ const BASE_PROPS: Record<string, PropDef> = {
   },
   cat: {
     box: [-14, -38, 22, 0],
-    colours: ["orange", "grey", "dark", "cream"],
+    colours: ["orange", "grey", "dark", "brown"],
     variants: 2,
     ops: ["colour", "variant", "flip", "move"],
     draw: (it) => {
@@ -276,7 +278,7 @@ const BASE_PROPS: Record<string, PropDef> = {
     ops: ["variant", "move"],
     draw: (it) => [
       { p: "M-12 -14 q12 -22 24 0", fill: "wood", line: 2.2 },
-      ...(it.v === 1 ? [{ e: [0, -16, 11, 5], fill: "tan", shine: true } as Shape] : []),
+      ...(it.v === 1 ? [{ e: [0, -17, 12, 6.5], fill: "red", shine: true } as Shape] : []),
       { p: "M-15 -15 h30 l-3 15 h-24 z", fill: "wood", shine: true },
       { p: "M-13 -10 H13 M-12 -5 H12", fill: "brown", line: 1.2, flat: true },
     ],
@@ -311,7 +313,7 @@ const BASE_PROPS: Record<string, PropDef> = {
     box: [-17, -62, 17, 0],
     colours: ["orange", "pink", "teal", "yellow", "white"],
     variants: 2,
-    ops: ["colour", "variant", "move"],
+    ops: ["colour", "move"],
     subtle: ["variant"],
     draw: (it) => [
       ...(it.v === 1 ? [{ e: [0, -36, 22, 20], fill: "yellow", flat: true, o: 0.35 } as Shape] : []),
@@ -340,7 +342,6 @@ const BASE_PROPS: Record<string, PropDef> = {
     box: [-11, -34, 11, 0],
     colours: ["red", "blue", "green", "purple"],
     ops: ["colour", "flip", "move"],
-    subtle: ["colour"],
     draw: (it) => [
       { e: [-6, -31, 3.5, 3.5], fill: "tan" },
       { e: [6, -31, 3.5, 3.5], fill: "tan" },
@@ -349,7 +350,9 @@ const BASE_PROPS: Record<string, PropDef> = {
       { e: [2, -22, 2.6, 2], fill: "cream", flat: true },
       dot(-2.5, -25.5, 1.1, "dark"),
       dot(3.5, -25.5, 1.1, "dark"),
-      { p: "M-5 -17 l5 2.5 l5 -2.5 l0 5 l-5 -2.5 l-5 2.5z", fill: it.c },
+      // a scarf, big enough that its colour change shows
+      { r: [-8, -18.5, 16, 4.5, 2], fill: it.c },
+      { p: "M3 -15 l2 8 l4 -1 l-2 -7z", fill: it.c },
     ],
   },
   slippers: {
@@ -369,7 +372,9 @@ const BASE_PROPS: Record<string, PropDef> = {
     ops: ["count", "colour", "move"],
     draw: (it) => {
       const out: Shape[] = [];
-      for (let i = 0; i < it.n; i++) out.push({ r: [-7 + (i % 2) * 1.5, -14 * (i + 1), 13, 13, 1.5], fill: after(it.c, i), shine: true });
+      // the four strong colours in turn (never pink, sky or cream: the walls behind them)
+      const k = Math.max(0, BLOCK.indexOf(it.c));
+      for (let i = 0; i < it.n; i++) out.push({ r: [-7 + (i % 2) * 1.5, -14 * (i + 1), 13, 13, 1.5], fill: BLOCK[(k + i) % 4], shine: true });
       return out;
     },
   },
@@ -512,7 +517,7 @@ const BASE_PROPS: Record<string, PropDef> = {
   butterfly: {
     box: [-10, -8, 10, 8],
     colours: ["yellow", "blue", "pink", "orange"],
-    ops: ["colour", "flip", "move"],
+    ops: ["colour", "move"],
     draw: (it) => [
       { e: [-5, -3, 5, 4.5], fill: it.c },
       { e: [5, -3, 5, 4.5], fill: it.c },
@@ -540,7 +545,7 @@ const BASE_PROPS: Record<string, PropDef> = {
   pan: {
     box: [-11, -4, 11, 30],
     colours: ["dark", "red", "orange", "teal"],
-    ops: ["colour", "flip", "move"],
+    ops: ["colour", "move"],
     draw: (it) => [
       { r: [-1.5, -4, 3, 12, 1], fill: "wood" },
       { e: [0, 19, 11, 11], fill: it.c, shine: true },

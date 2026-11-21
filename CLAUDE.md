@@ -96,7 +96,15 @@ en spot-the-difference, pt jogo-dos-7-erros, de suchbilder, ja machigai-sagashi 
   difficulty, inside the frame; `hit` with `TAP_PAD`), `art/render.ts` (the same layout in three looks as an `El` tree: `ink` Funny
   Pages, `wash` Watercolour Atelier, `clay` Clay Diorama; `toSvg` for tools). Content rules hold in the props (no pigs, flags, text,
   brands, alcohol). Check new props/scenes with `/home/claude/tools/spot/lint.ts` (every scene reaches its count, nothing out of
-  frame) and look at `preview.ts` (`ONE=1` = one picture per scene and look).
+  frame), `same.ts` (A and B really differ at every difference) and `pixgen.ts` + `pixcheck.py` (renders A and B in all three looks
+  and counts changed pixels inside each difference's box: anything near 0 is a difference nobody can see), and look at `preview.ts`
+  (`ONE=1` = one picture per scene and look). Rules learned (21 Nov 2026, Shoaib found a ruler and a paper plane "moved" a few pixels
+  that looked identical): a move is at least 40% of the thing's width (a third on Hard) and only where the slot's `room` allows it and
+  it lands clear of its neighbours; a shrink is ×0.66 (Hard ×0.74) and never on things under 18 px; every colour change keeps ≥ 55
+  RGB apart in every look (`apart`; Watercolour's white and cream are nearly one colour) and a thing never takes the colour of what
+  lies under it (`standOut`); no `flip` on symmetric props; details must sit inside the prop's `box` (the cup's steam didn't); a change
+  mostly covered by something drawn in front of it is skipped (`hidden`); ops whose change is a few pixels (a knob, a spark, a score
+  line, a small handle) were taken off their props. pixcheck's lowest difference should stay above ~50 changed pixels (at 2×).
 - `engine.ts` (shared with the table): `levelFor(d, n)` (own seed per level, scenes in a shuffled order per lap: never repeats),
   `dailyLevel(day)` (Normal, walk from `DAILY_FROM`), `onlineLevel(seed)`, `MISS_MS` 5 s a wrong tap, stars by `PAR_S`, `areaOf` (Hops'
   hint words). Looks are rewards of kind `spot` (`SPOT_LOOKS`: ink free, wash level 10, clay level 20; Rewards tab, swatch `rwSpot`),

@@ -81,7 +81,7 @@ const fr: GuideSet = {
       tips: [
         "Travaille par bandes : compare le haut des deux images, puis le milieu, puis le bas, un objet à la fois.",
         "Vérifie d'abord les couleurs, puis compte (livres, fleurs, bougies), puis regarde de quel côté les choses sont tournées.",
-        "En Difficile, cherche les petits déplacements : une tasse un peu à gauche, un cadre un peu plus bas.",
+        "En Difficile, cherche les petits changements : une couleur voisine, un objet un peu plus petit, un livre en moins.",
         "Bloqué ? Touche Hops : il entoure la zone où se cache une différence. Cette partie n'entre pas au classement.",
       ],
       faq: [
