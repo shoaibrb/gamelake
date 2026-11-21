@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
@@ -150,6 +151,8 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
   const wall = useRef({ start: 0, raceAt: 0 });
   const modeRef = useRef<Mode>("local");
   const humans = useRef(2);
+  /** A phone held upright: the race is played sideways only, so a race on this device waits (online it can't). */
+  const upright = useRef(false);
   const net = useRef<Net>({ gen: 0, snap: null, at: 0, skew: Infinity, race: null, ri: -1, ended: false });
   const cam = useRef<Cam | null>(null);
   const taps = useRef<{ at: number; e: number }[][]>([[], [], [], [], [], [], [], []]);
@@ -195,6 +198,7 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
   };
 
   const online = mode === "online";
+  upright.current = coarse && !land;
   // phones hold one pair (a pad each, sideways); keyboards one or two pairs
   const localN = coarse ? 2 : pick.n;
 
@@ -325,8 +329,12 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [table.available]);
 
+  /** Phones play in full screen, held sideways (asked from the tap itself; the lock works where the browser allows it). */
   const wantFull = () => {
-    if (coarse && !ctl.full) ctl.toggleFull();
+    if (!coarse) return;
+    if (!ctl.full) ctl.toggleFull();
+    const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
+    void o?.lock?.("landscape").catch(() => {});
   };
   const toMenu = () => {
     if (online) {
@@ -483,8 +491,11 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
     size();
     const ro = new ResizeObserver(size);
     ro.observe(stage);
+    let lastNow = performance.now();
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
+      const dtWall = now - lastNow;
+      lastNow = now;
       const isOnline = modeRef.current === "online";
       let r: Race | null = null;
       let rt = 0;
@@ -509,6 +520,8 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
       } else {
         const c = cup.current;
         if (!c) return;
+        // held upright: the cup's clock stands still until the phone is turned
+        if (upright.current) wall.current.start += dtWall;
         const target = now - wall.current.start;
         let guard = 0;
         while (c.clock + 1000 / 60 <= target && guard++ < 30 && !c.done) {
@@ -813,10 +826,23 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
         <div className={s.stage} ref={stageRef}>
           <canvas ref={canvasRef} className={s.canvas} role="img" aria-label={x.title} />
           {showGame && coarse && land && pads2}
-          {showGame && coarse && !land && <p className={s.turn}>{x.turn}</p>}
           {showGame && breakCard}
         </div>
-        {showGame && coarse && !land && <div className={s.padsBelow}>{pads2}</div>}
+        {showGame &&
+          coarse &&
+          !land &&
+          typeof document !== "undefined" &&
+          createPortal(
+            <div className={s.turnCard} role="alertdialog" aria-live="polite">
+              <svg className={s.turnIcon} viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="2" width="10" height="20" rx="2.5" />
+                <path d="M11 18.5h2" />
+              </svg>
+              <b>{x.turn}</b>
+              {!online && <span>{x.turnSub}</span>}
+            </div>,
+            document.body,
+          )}
       </div>
       {online && (
         <div className={cz.dock}>

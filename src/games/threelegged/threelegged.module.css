@@ -245,34 +245,61 @@
 .field[data-land] .padSet[data-side="r"] {
   right: max(12px, env(safe-area-inset-right));
 }
-.padsBelow {
-  flex: 0 0 auto;
+/* a phone held upright: the race plays sideways only (portalled to <body>, so the colours are written out) */
+.turnCard {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #8fd0f5, #aee0f8 55%, #62bb52 55.2%, #4aa64a);
+  color: #1f2a44;
+  font-family: "Baloo 2", system-ui, sans-serif;
 }
-.padsBelow .step {
-  width: 78px;
-  height: 78px;
+.turnCard b {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 10px 18px;
+  border: 3px solid #1f2a44;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 5px 5px 0 #1f2a44;
 }
-.padsBelow .jump {
-  width: 56px;
-  height: 56px;
-}
-.turn {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(31, 42, 68, 0.82);
-  color: #fff;
-  font-size: 12px;
+.turnCard span {
+  max-width: 300px;
+  font-size: 16px;
   font-weight: 700;
-  white-space: nowrap;
-  pointer-events: none;
+}
+.turnIcon {
+  width: 64px;
+  height: 64px;
+  fill: #fff;
+  stroke: #1f2a44;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  animation: dashTurn 2.4s ease-in-out infinite;
+}
+@keyframes dashTurn {
+  0%,
+  25% {
+    transform: rotate(0deg);
+  }
+  55%,
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turnIcon {
+    animation: none;
+    transform: rotate(-90deg);
+  }
 }
 .keys {
   margin: 0;
