@@ -2006,7 +2006,7 @@ const fr: GuideSet = {
     },
     farkle: {
       intro:
-        "Jouez gratuitement au Farkle en ligne, le grand classique des jeux de dés où l'on tente sa chance, aussi appelé 10 000 ou Dix mille. Lancez six dés, mettez de côté ceux qui marquent et décidez : relancer pour gagner plus, ou encaisser avant qu'un Farkle n'efface votre tour. Faites la course jusqu'à 10 000 contre Hops la tortue et ses amis de la mare, passez-vous le téléphone de 2 à 4 joueurs ou jouez au Farkle en ligne avec vos amis.",
+        "Jouez gratuitement au Farkle en ligne, le grand classique des jeux de dés où l'on tente sa chance, aussi appelé 10 000 ou Dix mille. Lancez six dés, mettez de côté ceux qui marquent et décidez : relancer pour gagner plus, ou encaisser avant qu'un Farkle n'efface votre tour. Faites la course jusqu'à 10 000 contre Hops la tortue et ses amis, passez-vous le téléphone de 2 à 4 joueurs ou jouez au Farkle en ligne avec vos amis.",
       howTo: [
         "Choisissez Facile, Moyen ou Difficile pour jouer contre 1 à 3 bots, ou Entre amis pour vous passer un même appareil de 2 à 4 joueurs. Choisissez le nombre de joueurs et appuyez sur Commencer.",
         "Appuyez sur Lancer pour jeter six dés, puis touchez les dés qui marquent pour les mettre de côté : chaque 1 vaut 100, chaque 5 vaut 50 et un brelan vaut la valeur × 100 (trois 1 valent 1 000). Touchez un dé d'un brelan et les trois sont choisis.",

@@ -1971,7 +1971,7 @@ const pl: GuideSet = {
     },
     farkle: {
       intro:
-        "Zagraj w Farkle online za darmo, klasyczną grę w kości, w której liczy się ryzyko. Znasz ją też jako Zilch albo 10 000. Rzucasz sześcioma kośćmi, odkładasz te, które punktują, i decydujesz: rzucić jeszcze raz po więcej punktów czy zbankować, zanim Farkle zabierze ci całą turę. Ścigaj się z żółwiem Hopsem i jego kumplami ze stawu do 10 000, graj na jednym telefonie we 2 do 4 osób albo zagraj w Farkle online ze znajomymi.",
+        "Zagraj w Farkle online za darmo, klasyczną grę w kości, w której liczy się ryzyko. Znasz ją też jako Zilch albo 10 000. Rzucasz sześcioma kośćmi, odkładasz te, które punktują, i decydujesz: rzucić jeszcze raz po więcej punktów czy zbankować, zanim Farkle zabierze ci całą turę. Ścigaj się z żółwiem Hopsem i jego kumplami do 10 000, graj na jednym telefonie we 2 do 4 osób albo zagraj w Farkle online ze znajomymi.",
       howTo: [
         "Wybierz Łatwy, Średni lub Trudny, żeby grać z 1 do 3 botami, albo Znajomi, żeby podawać sobie jedno urządzenie we 2 do 4 osób. Ustaw liczbę graczy i naciśnij Start.",
         "Naciśnij Rzuć, żeby rzucić sześcioma kośćmi, a potem stuknij kości, które punktują, żeby je odłożyć: każda jedynka to 100, każda piątka to 50, a trzy takie same kości to oczka × 100 (trzy jedynki to 1000). Stuknij jedną kość z trójki, a wybierzesz od razu wszystkie trzy.",

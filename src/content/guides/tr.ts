@@ -2007,7 +2007,7 @@ const tr: GuideSet = {
     },
     farkle: {
       intro:
-        "Farkle'ı ücretsiz online oyna: Zilch ya da 10.000 adıyla da bilinen, şansını zorladığın klasik zar oyunu. Altı zar at, puan getirenleri ayır ve karar ver: daha çok puan için yeniden at ya da bir Farkle turunu silip süpürmeden puanı kasaya koy. Kaplumbağa Hops ve göldeki arkadaşlarıyla 10.000'e yarış, telefonu 2-4 oyuncu arasında dolaştır ya da arkadaşlarınla online Farkle oyna.",
+        "Farkle'ı ücretsiz online oyna: Zilch ya da 10.000 adıyla da bilinen, şansını zorladığın klasik zar oyunu. Altı zar at, puan getirenleri ayır ve karar ver: daha çok puan için yeniden at ya da bir Farkle turunu silip süpürmeden puanı kasaya koy. Kaplumbağa Hops ve arkadaşlarıyla 10.000'e yarış, telefonu 2-4 oyuncu arasında dolaştır ya da arkadaşlarınla online Farkle oyna.",
       howTo: [
         "1 ila 3 bota karşı oynamak için Kolay, Orta ya da Zor'u; tek cihazı 2-4 kişi arasında dolaştırmak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya bas.",
         "Altı zar atmak için At'a bas, sonra puan getiren zarlara dokunup ayır: her 1 100, her 5 50 puan, üçlü ise yüz × 100 puan (üç tane 1 1.000). Bir üçlünün tek zarına dokunursan üçü birden seçilir.",

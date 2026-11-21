@@ -2005,7 +2005,7 @@ const nl: GuideSet = {
     },
     farkle: {
       intro:
-        "Speel Farkle gratis online in je browser, het klassieke dobbelspel waarbij je je geluk op de proef stelt, ook bekend als Zilch of 10.000. Gooi zes dobbelstenen, leg de stenen die punten opleveren apart en kies: nog een keer gooien voor meer punten, of je punten veiligstellen voordat een Farkle je hele beurt wegvaagt. Race tegen schildpad Hops en zijn vijvervrienden naar 10.000, geef de telefoon door met 2 tot 4 spelers, of speel Farkle online met vrienden.",
+        "Speel Farkle gratis online in je browser, het klassieke dobbelspel waarbij je je geluk op de proef stelt, ook bekend als Zilch of 10.000. Gooi zes dobbelstenen, leg de stenen die punten opleveren apart en kies: nog een keer gooien voor meer punten, of je punten veiligstellen voordat een Farkle je hele beurt wegvaagt. Race tegen schildpad Hops en zijn vrienden naar 10.000, geef de telefoon door met 2 tot 4 spelers, of speel Farkle online met vrienden.",
       howTo: [
         "Kies Makkelijk, Gemiddeld of Moeilijk om tegen 1 tot 3 bots te spelen, of Vrienden om één apparaat door te geven met 2 tot 4 spelers. Kies het aantal spelers en druk op Start.",
         "Druk op Gooi om zes dobbelstenen te werpen en tik dan op de stenen die punten opleveren om ze apart te leggen: elke 1 is 100, elke 5 is 50 en drie gelijke is het aantal ogen × 100 (drie keer 1 is 1.000). Tik op één steen van een drietal en alle drie worden gekozen.",

@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
               { label: "Guardar", dice: [], pts: "650" },
             ],
           },
-          alt: "Filas de dados. Tirada 1: 1, 4, 5, 2, 6, 6 con el 1 y el 5 rodeados en verde lima, más 150. Tirada 2, con cuatro dados: 5, 5, 5, 2 con los tres 5 rodeados, más 500. Después, Guardar: 650.",
+          alt: "Filas de dados. Tirada 1: 1, 4, 5, 2, 6, 6 con el 1 y el 5 rodeados en ámbar, más 150. Tirada 2, con cuatro dados: 5, 5, 5, 2 con los tres 5 rodeados, más 500. Después, Guardar: 650.",
           caption: "Aparta el 1 y el 5 (150), tira cuatro dados, saca tres 5 (500) y guarda 650 en vez de arriesgar un último dado.",
         },
       ],

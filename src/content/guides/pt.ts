@@ -2006,7 +2006,7 @@ const pt: GuideSet = {
     },
     farkle: {
       intro:
-        "Jogue Farkle online grátis, o clássico jogo de dados de arriscar a sorte, também conhecido como Dez mil. Jogue seis dados, separe os que pontuam e decida: jogue de novo para somar mais ou guarde os pontos antes que um Farkle acabe com a sua vez. Dispute com o Hops, e os amigos da lagoa até 10.000, passe o celular entre 2 e 4 jogadores ou jogue Farkle online com amigos.",
+        "Jogue Farkle online grátis, o clássico jogo de dados de arriscar a sorte, também conhecido como Dez mil. Jogue seis dados, separe os que pontuam e decida: jogue de novo para somar mais ou guarde os pontos antes que um Farkle acabe com a sua vez. Dispute com o Hops e os amigos dele até 10.000, passe o celular entre 2 e 4 jogadores ou jogue Farkle online com amigos.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para passar o mesmo aparelho entre 2 e 4 jogadores. Escolha quantos vão jogar e toque em Começar.",
         "Toque em Jogar para lançar seis dados e toque nos dados que pontuam para separá-los: cada 1 vale 100, cada 5 vale 50 e uma trinca vale a face × 100 (três 1 valem 1.000). Tocando um dado de uma trinca, os três são escolhidos.",

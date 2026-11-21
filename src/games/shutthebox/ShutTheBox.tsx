@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/games";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -18,6 +19,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { takeDailyLink, todayKey } from "../shared/dailies";
 import { dailyNumber } from "../minesweeper/engine";
 import { Die3D } from "../farkle/Dice";
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
 import {
   canOneDie,
   dailyDice,
@@ -441,6 +443,21 @@ export function ShutTheBox({ locale }: { locale: Locale }) {
     sfx.flag();
     startRound(newGame(st.length, { tiles: tilesRef.current, first: firstRef.current % st.length }));
   }
+
+  const chooseCount = (n: number) => {
+    countRef.current = n;
+    setCount(n);
+    sfx.tap();
+    const st = seatsFor(modeRef.current, n);
+    setSeats(st);
+    setGame(newGame(st.length, { tiles: tilesRef.current }));
+  };
+  const chooseTiles = (n: Tiles) => {
+    tilesRef.current = n;
+    setTilesPick(n);
+    setGame(newGame(seatsRef.current.length, { tiles: n }));
+    sfx.tap();
+  };
 
   /** Play again: the next player starts this time. */
   const again = () => {
@@ -1181,6 +1198,36 @@ export function ShutTheBox({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "shutthebox",
+        title: gameName("shutthebox", locale),
+        board: true,
+        dice: true,
+        options: online
+          ? undefined
+          : [
+              {
+                label: ROOM_STRINGS[locale].players,
+                items: [2, 3, 4].map((n) => ({ id: String(n), label: String(n) })),
+                value: String(count),
+                onPick: (id) => chooseCount(Number(id)),
+              },
+              {
+                label: t.tilesLabel,
+                items: ([9, 12] as Tiles[]).map((n) => ({ id: String(n), label: `1–${n}` })),
+                value: String(tilesPick),
+                onPick: (id) => chooseTiles(Number(id) as Tiles),
+              },
+            ],
+        onPlay: online
+          ? undefined
+          : (md) => {
+              toSetup(md as Mode);
+              if (md !== "daily") begin();
+            },
+        inPlay: !online && phase !== "setup" && phase !== "over",
+        ask: !online && phase === "setup",
+      }}
       scene="lake"
       modes={modes}
       mode={mode}
@@ -1234,67 +1281,6 @@ export function ShutTheBox({ locale }: { locale: Locale }) {
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game="shutthebox" />
           )
-        ) : phase === "setup" ? (
-          <div className={s.setupLayer}>
-            <div className={s.setup} role="dialog" aria-label={solo ? t.soloTitle : t.setupTitle}>
-              <h2>{solo ? t.soloTitle : t.setupTitle}</h2>
-              <p>{solo ? t.setupSolo : mode === "2p" ? t.setupFriends : t.setupBots}</p>
-              {!solo && (
-                <div className={s.counts} role="group" aria-label={t.setupTitle}>
-                  {[2, 3, 4].map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      aria-pressed={count === n}
-                      className={s.pickBtn}
-                      onClick={() => {
-                        countRef.current = n;
-                        setCount(n);
-                        sfx.tap();
-                        const st = seatsFor(modeRef.current, n);
-                        setSeats(st);
-                        setGame(newGame(st.length, { tiles: tilesRef.current }));
-                      }}
-                    >
-                      <b>{t.players(n)}</b>
-                      <span className={s.faces} aria-hidden="true">
-                        {Array.from({ length: n }, (_, i) => (
-                          <span key={i} className={s.chipAv} style={{ "--pc": SEAT[i] } as CSSProperties}>
-                            {(mode === "2p" ? String(i + 1) : t.names[i]).slice(0, 1)}
-                          </span>
-                        ))}
-                      </span>
-                      <small>{mode === "2p" ? "" : t.names.slice(0, n).join(" · ")}</small>
-                    </button>
-                  ))}
-                </div>
-              )}
-              <div className={s.tilesPick} role="group" aria-label={t.tilesLabel}>
-                {([9, 12] as Tiles[]).map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    aria-pressed={tilesPick === n}
-                    className={s.pickBtn}
-                    onClick={() => {
-                      tilesRef.current = n;
-                      setTilesPick(n);
-                      setGame(newGame(seatsRef.current.length, { tiles: n }));
-                      sfx.tap();
-                    }}
-                  >
-                    <b>
-                      {t.tilesLabel} 1–{n}
-                    </b>
-                    <small>{t.tilesHint(n)}</small>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className={s.go} onClick={begin} autoFocus>
-                {t.start}
-              </button>
-            </div>
-          </div>
         ) : null
       }
     >

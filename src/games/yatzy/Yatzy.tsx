@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/games";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -18,6 +19,8 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { takeDailyLink, todayKey } from "../shared/dailies";
 import { dailyNumber } from "../minesweeper/engine";
 import { TokenArt, COLORS } from "../ludo/Board";
+import { ROOM_STRINGS } from "../shared/cardroom/strings";
+import { addFontCss } from "../shared/fontLink";
 import { Die3D, FlatDie } from "../farkle/Dice";
 import {
   BONUS,
@@ -333,6 +336,8 @@ export function Yatzy({ locale }: { locale: Locale }) {
   const online = mode === "online";
 
   useEffect(() => {
+    // the score sheet's handwriting
+    addFontCss("/fonts/mash.css");
     setProfile(loadProfile());
     const f = !!store<boolean>(FAST);
     fastRef.current = f;
@@ -816,6 +821,14 @@ export function Yatzy({ locale }: { locale: Locale }) {
     setFast(f);
     store(FAST, f);
   };
+  const chooseCount = (n: number) => {
+    countRef.current = n;
+    setCount(n);
+    sfx.tap();
+    const st = seatsFor(modeRef.current, n);
+    setSeats(st);
+    setGame(newGame(st.length, { rules: rulesRef.current }));
+  };
   const chooseRules = (r: Rules) => {
     rulesRef.current = r;
     setRulesPick(r);
@@ -1192,6 +1205,40 @@ export function Yatzy({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "yatzy",
+        title: gameName("yatzy", locale),
+        board: true,
+        dice: true,
+        options: online
+          ? undefined
+          : [
+              {
+                label: ROOM_STRINGS[locale].players,
+                items: [2, 3, 4].map((n) => ({ id: String(n), label: String(n) })),
+                value: String(count),
+                onPick: (id) => chooseCount(Number(id)),
+              },
+              {
+                label: t.rulesLabel,
+                items: [
+                  { id: "classic", label: t.classic },
+                  { id: "nordic", label: t.nordic },
+                ],
+                value: rulesPick,
+                onPick: (id) => chooseRules(id as Rules),
+              },
+            ],
+        onPlay: online
+          ? undefined
+          : (md) => {
+              setSheetHelp(false);
+              toSetup(md as Mode);
+              if (md !== "daily") begin();
+            },
+        inPlay: !online && phase !== "setup" && phase !== "over",
+        ask: !online && phase === "setup",
+      }}
       scene="solitaire"
       modes={modes}
       mode={mode}
@@ -1240,52 +1287,6 @@ export function Yatzy({ locale }: { locale: Locale }) {
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game="yatzy" />
           )
-        ) : phase === "setup" ? (
-          <div className={s.setupLayer}>
-            <div className={s.setup} role="dialog" aria-label={t.setupTitle}>
-              <h2>{t.setupTitle}</h2>
-              <p>{mode === "2p" ? t.setupFriends : t.setupBots}</p>
-              <div className={s.counts} role="group" aria-label={t.setupTitle}>
-                {[2, 3, 4].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    aria-pressed={count === n}
-                    className={s.countBtn}
-                    onClick={() => {
-                      countRef.current = n;
-                      setCount(n);
-                      sfx.tap();
-                      const st = seatsFor(modeRef.current, n);
-                      setSeats(st);
-                      setGame(newGame(st.length, { rules: rulesRef.current }));
-                    }}
-                  >
-                    <b>{t.players(n)}</b>
-                    <span className={s.faces}>
-                      {Array.from({ length: n }, (_, i) => (
-                        <span key={i} className={s.face0} title={mode === "2p" ? t.player(i + 1) : t.names[i]}>
-                          <TokenArt char={i} />
-                        </span>
-                      ))}
-                    </span>
-                    <small>{mode === "2p" ? "" : t.names.slice(0, n).join(" · ")}</small>
-                  </button>
-                ))}
-              </div>
-              <div className={s.rulesPick} role="group" aria-label={t.rulesLabel}>
-                {(["classic", "nordic"] as Rules[]).map((r) => (
-                  <button key={r} type="button" aria-pressed={rulesPick === r} className={s.ruleBtn} onClick={() => chooseRules(r)}>
-                    <b>{r === "classic" ? t.classic : t.nordic}</b>
-                    <small>{r === "classic" ? t.classicHint : t.nordicHint}</small>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className={s.go} onClick={begin} autoFocus>
-                {t.start}
-              </button>
-            </div>
-          </div>
         ) : null)
       }
     >
