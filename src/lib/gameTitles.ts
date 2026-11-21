@@ -260,6 +260,57 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Gratis reaktionstest: vänta på grönt och tryck snabbt. Fem försök ger din genomsnittliga reaktionstid i millisekunder. Syn, ljud och sikte.",
     },
   },
+  // Word Chain (21 Nov 2026): US word chain game 12K, JP しりとり 11K, KR 끝말잇기 1.3K
+  wordchain: {
+    en: {
+      title: "Word Chain Game: Play Free Online",
+      description: "Play the word chain game free: say a word that starts with the last letter of the one before. Beat Hops on three levels, play with friends on one device or try the daily chain.",
+    },
+    es: {
+      title: "Cadena de Palabras: juega gratis online",
+      description: "Juega gratis a la cadena de palabras: di una palabra que empiece por la última letra de la anterior. Contra Hops, con amigos en un dispositivo o en el reto diario.",
+    },
+    pt: {
+      title: "Corrente de Palavras: jogue grátis online",
+      description: "Jogue corrente de palavras grátis: diga uma palavra que comece com a última letra da anterior. Contra o Hops, com amigos num aparelho ou no desafio diário.",
+    },
+    tr: {
+      title: "Kelime Zinciri: Ücretsiz Online Oyna",
+      description: "Ücretsiz kelime zinciri: öncekinin son harfiyle başlayan bir kelime söyle. Hops'a karşı, aynı cihazda arkadaşlarınla ya da günlük zincirde oyna.",
+    },
+    fr: {
+      title: "Chaîne de Mots : jeu gratuit en ligne",
+      description: "Joue gratuitement à la chaîne de mots : dis un mot qui commence par la dernière lettre du précédent. Contre Hops, entre amis sur un appareil ou au défi du jour.",
+    },
+    de: {
+      title: "Wortkette: kostenlos online spielen",
+      description: "Spiel die Wortkette kostenlos: Sag ein Wort mit dem letzten Buchstaben des vorigen. Gegen Hops, mit Freunden auf einem Gerät oder in der Tagesaufgabe.",
+    },
+    it: {
+      title: "Catena di Parole: gioca gratis online",
+      description: "Gioca gratis alla catena di parole: di' una parola che inizia con l'ultima lettera della precedente. Contro Hops, con gli amici su un dispositivo o nella sfida del giorno.",
+    },
+    pl: {
+      title: "Łańcuch Słów: graj za darmo online",
+      description: "Zagraj za darmo w łańcuch słów: powiedz słowo na ostatnią literę poprzedniego. Z Hopsem, ze znajomymi na jednym urządzeniu albo w wyzwaniu dnia.",
+    },
+    nl: {
+      title: "Woordketting: gratis online spelen",
+      description: "Speel gratis woordketting: zeg een woord dat begint met de laatste letter van het vorige. Tegen Hops, met vrienden op één apparaat of in de dagopdracht.",
+    },
+    sv: {
+      title: "Ordkedja: spela gratis online",
+      description: "Spela ordkedja gratis: säg ett ord som börjar på sista bokstaven i det förra. Mot Hops, med vänner på samma enhet eller i dagens utmaning.",
+    },
+    ja: {
+      title: "しりとり：無料で遊べるオンラインしりとり",
+      description: "無料のしりとりゲーム。前のことばの最後のかなでつなごう。「ん」で終わったら負け。Hopsと対戦、1台でみんなで、毎日のチャレンジも。",
+    },
+    ko: {
+      title: "끝말잇기: 무료로 바로 하는 끝말잇기 게임",
+      description: "끝말잇기를 무료로 즐겨요. 두음법칙도 되고, 홉스와 세 난이도로 겨루거나 친구들과 한 기기로, 오늘의 끝말잇기까지. 설치 없이 바로.",
+    },
+  },
   // Maze (21 Nov 2026): TR labirent 26K, FR labyrinthe 22K, BR labirinto 14K, PL labirynt 13K, DE labyrinth 11K, JP 迷路 6.4K, US mazes 4.6K
   maze: {
     en: {

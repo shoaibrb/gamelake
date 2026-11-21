@@ -33,6 +33,7 @@ const StarBattle = dynamic(() => import("@/games/starbattle/StarBattle").then((m
 const WordHive = dynamic(() => import("@/games/wordhive/WordHive").then((m) => m.WordHive));
 const Tangram = dynamic(() => import("@/games/tangram/Tangram").then((m) => m.Tangram));
 const Typing = dynamic(() => import("@/games/typing/Typing").then((m) => m.Typing));
+const WordChain = dynamic(() => import("@/games/wordchain/WordChain").then((m) => m.WordChain));
 const Maze = dynamic(() => import("@/games/maze/Maze").then((m) => m.Maze));
 const Reaction = dynamic(() => import("@/games/reaction/Reaction").then((m) => m.Reaction));
 const AppleGame = dynamic(() => import("@/games/applegame/AppleGame").then((m) => m.AppleGame));
@@ -173,6 +174,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Reaction locale={locale} />
       ) : id === "typing" ? (
         <Typing locale={locale} />
+      ) : id === "wordchain" ? (
+        <WordChain locale={locale} />
       ) : id === "maze" ? (
         <Maze locale={locale} />
       ) : id === "battleship" ? (

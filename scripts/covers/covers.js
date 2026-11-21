@@ -6295,6 +6295,30 @@ function typingDesk() {
   return o;
 }
 
+function wordchainHanji() {
+  // hanji cards tied with red string, the end letter of the last card in red, red seals with points, an incense stick
+  const sh = U("wcs");
+  let o = `<defs><filter id="${sh}" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5a3e1a" flood-opacity=".35"/></filter></defs>`;
+  o += `<rect width="400" height="400" fill="#ead9b6"/>`;
+  for (let i = 0; i < 40; i++) o += `<path d="M0 ${i * 10 + 3} H400" stroke="#dcc69b" stroke-width="1" opacity=".45"/>`;
+  const cards = [[70, 64, -5, "사과", 0], [196, 150, 3, "과자", 0], [86, 238, -3, "자동차", 1]];
+  o += `<path d="M126 108 C160 120 190 140 238 170 M238 214 C200 240 170 250 150 282" stroke="#b3261e" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  for (const [x, y, r, w, last] of cards) {
+    o += `<g transform="rotate(${r} ${x + 70} ${y + 40})" filter="url(#${sh})"><rect x="${x}" y="${y}" width="${w.length * 40 + 40}" height="78" rx="10" fill="#fffbf2"/>`;
+    const chars = [...w];
+    chars.forEach((ch, k) => {
+      const red = last && k === chars.length - 1;
+      o += `<text x="${x + 22 + k * 40}" y="${y + 54}" font-family="Noto Sans KR, sans-serif" font-size="36" font-weight="800" fill="${red ? "#b3261e" : "#2b2118"}">${ch}</text>`;
+    });
+    o += `<rect x="${x + w.length * 40 + 22}" y="${y - 12}" width="32" height="30" rx="5" fill="#b3261e" transform="rotate(10 ${x + w.length * 40 + 38} ${y + 3})"/>`;
+    o += `<text x="${x + w.length * 40 + 38}" y="${y + 9}" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#fff4e6" transform="rotate(10 ${x + w.length * 40 + 38} ${y + 3})">${w.length * 10}</text></g>`;
+  }
+  // the incense stick and its smoke
+  o += `<rect x="40" y="352" width="250" height="8" rx="4" fill="#8a5a2b"/><circle cx="290" cy="356" r="7" fill="#ff7a2a" opacity=".9"/><circle cx="290" cy="356" r="14" fill="#ffb84a" opacity=".25"/>`;
+  o += `<path d="M292 344 C300 320 280 300 296 276 C310 254 292 236 304 214" stroke="#8a7a68" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/>`;
+  return o;
+}
+
 function mazeGarden() {
   // a hedge maze at night (the game's own "Lantern Garden"): gravel paths, the glowing trail, the lantern, the moon gate, fireflies
   const cols = 8, rows = 8, cell = 40, ox = 40, oy = 40, wall = cell * 0.34;
@@ -6363,6 +6387,7 @@ const COVERS = {
   reaction: reactionLab,
   typing: typingDesk,
   maze: mazeGarden,
+  wordchain: wordchainHanji,
   gomoku: gomokuSumi,
   mapquiz,
   scopa,

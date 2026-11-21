@@ -113,6 +113,28 @@ const fr: GuideSet = {
         ["Puis-je affronter un ami ?", "Oui. Défiez un ami en ligne : vous recevez tous les deux les cinq mêmes signaux au même moment, et les touches les plus rapides gagnent."],
       ],
     },
+    wordchain: {
+      intro:
+        "Joue gratuitement à la chaîne de mots : dis un mot qui commence par la dernière lettre du mot précédent, sans répétition et en moins de 15 secondes. Affronte Hops en Facile, Normal ou Difficile, passe le téléphone entre 2 et 4 joueurs ou tente le défi du jour : le même mot de départ pour tous et 60 secondes pour faire la plus longue chaîne.",
+      howTo: [
+        "Choisis le niveau de Hops, ou le nombre de joueurs sur le même appareil, et appuie sur Jouer.",
+        "Tape un mot qui commence par la lettre en rouge à la fin du dernier mot, puis appuie sur Entrée.",
+        "Hops (ou le joueur suivant) répond avec un mot qui commence par ta dernière lettre, et ainsi de suite.",
+        "Temps écoulé, abandon ou adversaire sans mot : la chaîne s'arrête. Les mots longs donnent de plus grands sceaux.",
+      ],
+      tips: [
+        "Termine sur des lettres par lesquelles peu de mots commencent, comme x ou z. Hops n'a lui aussi que 15 secondes.",
+        "Garde quelques mots sûrs en tête pour les lettres courantes comme e et s, pour ne jamais sécher.",
+        "Les mots longs rapportent plus, mais un mot court qui finit sur une lettre difficile peut gagner la partie.",
+        "En Difficile, Hops peut jouer un mot piège que presque rien ne suit. Pense à l'endroit où ton mot le laisse.",
+      ],
+      faq: [
+        ["Quels mots sont permis ?", "Les mots du dictionnaire du jeu d'au moins trois lettres. Les noms propres et les répétitions ne comptent pas."],
+        ["Les accents comptent-ils ?", "Non. é compte comme e : après « café », un mot commençant par e est valable."],
+        ["Qu'est-ce qu'un mot piège ?", "Un mot qu'aucun mot du dictionnaire ne peut suivre. En Facile et Normal il est refusé pour que la partie reste équitable ; en Difficile on peut le jouer."],
+        ["Y a-t-il un défi du jour ?", "Oui. Chaque jour, tout le monde a le même mot de départ et tu enchaînes seul pendant 60 secondes. Tes points vont au classement du jour."],
+      ],
+    },
     maze: {
       intro:
         "Joue gratuitement à un labyrinthe en ligne : mène la lanterne à travers un labyrinthe de haies la nuit, de la lanterne de pierre d'un coin jusqu'à la porte de lune de l'autre. Chaque labyrinthe a une seule sortie. Choisis Facile, Normal ou Difficile (une nuit noire où seule ta lanterne éclaire), essaie le labyrinthe du jour ou affronte un ami dans le même labyrinthe.",

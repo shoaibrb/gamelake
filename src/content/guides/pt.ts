@@ -113,6 +113,28 @@ const pt: GuideSet = {
         ["Posso competir com um amigo?", "Sim. Desafie um amigo online: os dois recebem os mesmos cinco sinais ao mesmo tempo e os toques mais rápidos vencem."],
       ],
     },
+    wordchain: {
+      intro:
+        "Jogue corrente de palavras grátis: diga uma palavra que comece com a última letra da anterior, sem repetir e em até 15 segundos. Jogue contra o Hops no Fácil, Normal ou Difícil, passe o celular entre 2 e 4 jogadores ou tente o desafio diário: a mesma palavra inicial para todos e 60 segundos para fazer a maior corrente.",
+      howTo: [
+        "Escolha o nível do Hops, ou o número de jogadores no mesmo aparelho, e toque em Jogar.",
+        "Digite uma palavra que comece com a letra em vermelho no fim da última palavra e aperte Enter.",
+        "O Hops (ou o próximo jogador) responde com uma palavra que começa com a sua última letra, e assim por diante.",
+        "Se o tempo acabar, você desistir ou deixar o outro sem palavra, a corrente termina. Palavras longas ganham selos maiores.",
+      ],
+      tips: [
+        "Termine em letras com que poucas palavras começam, como x ou z. O Hops também só tem 15 segundos.",
+        "Tenha palavras seguras para letras comuns como a e o, para não travar.",
+        "Palavras longas valem mais, mas uma curta que termina numa letra difícil pode ganhar o jogo.",
+        "No Difícil, o Hops pode jogar uma palavra-armadilha que quase nada continua. Pense onde sua palavra deixa ele.",
+      ],
+      faq: [
+        ["Que palavras valem?", "Palavras do dicionário do jogo com pelo menos três letras. Nomes e repetições não contam."],
+        ["Acentos importam?", "Não. O é conta como e, então depois de \"café\" vale uma palavra começando com e."],
+        ["O que é uma palavra-armadilha?", "Uma palavra que nenhuma outra do dicionário consegue continuar. No Fácil e no Normal ela é recusada para o jogo ser justo; no Difícil vale."],
+        ["Tem desafio diário?", "Sim. Todo dia todos recebem a mesma palavra inicial e você encadeia sozinho por 60 segundos. Seus pontos vão para o ranking diário."],
+      ],
+    },
     maze: {
       intro:
         "Jogue labirinto grátis online: leve a lanterna por um labirinto de sebes à noite, da lanterna de pedra de um canto até o portão da lua do outro. Todo labirinto tem uma única saída. Escolha Fácil, Normal ou Difícil (uma noite escura em que só a sua lanterna ilumina), tente o labirinto do dia ou dispute com um amigo no mesmo labirinto.",

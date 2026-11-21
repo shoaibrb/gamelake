@@ -113,6 +113,28 @@ const es: GuideSet = {
         ["¿Puedo competir con un amigo?", "Sí. Reta a un amigo online: los dos recibís las mismas cinco señales a la vez y ganan los toques más rápidos."],
       ],
     },
+    wordchain: {
+      intro:
+        "Juega gratis a la cadena de palabras: di una palabra que empiece por la última letra de la anterior, sin repetir y en menos de 15 segundos. Juega contra Hops en Fácil, Normal o Difícil, pasa el móvil entre 2 y 4 jugadores o prueba el reto diario: una palabra inicial para todos y 60 segundos para hacer la cadena más larga.",
+      howTo: [
+        "Elige el nivel de Hops, o el número de jugadores en el mismo dispositivo, y pulsa Jugar.",
+        "Escribe una palabra que empiece por la letra en rojo al final de la última palabra y pulsa Intro.",
+        "Hops (o el siguiente jugador) responde con una palabra que empieza por tu última letra, y así sucesivamente.",
+        "Si se acaba el tiempo, te rindes o dejas al otro sin palabra, la cadena termina. Las palabras largas dan sellos más grandes.",
+      ],
+      tips: [
+        "Termina en letras con las que empiezan pocas palabras, como x o z. Hops también tiene solo 15 segundos.",
+        "Ten preparadas palabras seguras para letras comunes como a y o, para no quedarte en blanco.",
+        "Las palabras largas dan más puntos, pero una corta que termina en una letra difícil puede ganar la partida.",
+        "En Difícil, Hops puede jugar una palabra trampa a la que casi nada sigue. Piensa dónde lo dejas con tu palabra.",
+      ],
+      faq: [
+        ["¿Qué palabras valen?", "Las palabras del diccionario del juego con al menos tres letras. Los nombres propios y las repeticiones no cuentan."],
+        ["¿Importan las tildes?", "No. La é cuenta como e, así que tras «café» vale una palabra que empiece por e."],
+        ["¿Qué es una palabra trampa?", "Una palabra a la que no sigue ninguna del diccionario. En Fácil y Normal no se aceptan para que el juego sea justo; en Difícil se pueden jugar."],
+        ["¿Hay reto diario?", "Sí. Cada día todos tienen la misma palabra inicial y encadenas solo durante 60 segundos. Tus puntos van a la clasificación diaria."],
+      ],
+    },
     maze: {
       intro:
         "Juega gratis a un laberinto online: lleva el farol por un laberinto de setos de noche, desde el farol de piedra de una esquina hasta la puerta de la luna de la otra. Cada laberinto tiene una sola salida. Elige Fácil, Normal o Difícil (una noche oscura en la que solo tu farol ilumina), prueba el laberinto del día o compite con un amigo en el mismo laberinto.",

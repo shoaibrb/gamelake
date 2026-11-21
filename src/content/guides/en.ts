@@ -113,6 +113,28 @@ const en: GuideSet = {
         ["Can I race a friend?", "Yes. Challenge a friend online: you both get the same five signals at the same moments, and the faster taps win."],
       ],
     },
+    wordchain: {
+      intro:
+        "Play word chain free online: say a word that starts with the last letter of the word before, never repeat a word and answer within 15 seconds. Play against Hops on Easy, Normal or Hard, pass one phone round 2 to 4 players, or try the Daily: one start word for everyone and 60 seconds to make the longest chain you can.",
+      howTo: [
+        "Pick Hops' level, or the number of players for the same device, and press Play.",
+        "Type a word that starts with the letter shown in red at the end of the last word, then press Enter.",
+        "Hops (or the next player) answers with a word that starts with your last letter, and so on.",
+        "Run out of time, give up or leave the other side with no word, and the chain is over. Longer words earn bigger seals.",
+      ],
+      tips: [
+        "End your words on letters few words start with, like x, z or a double letter. Hops has to find an answer in 15 seconds too.",
+        "Keep a few safe words in mind for common letters like e and s, so you never freeze.",
+        "Long words score more, but a short word that ends on an awkward letter can win the game.",
+        "On Hard, Hops may play a killer word that almost nothing follows. Think about where your word leaves him.",
+      ],
+      faq: [
+        ["What words are allowed?", "Words from the game's dictionary with at least three letters. Names and repeats don't count."],
+        ["Do accents matter?", "No. é counts as e, so café can be followed by a word starting with e."],
+        ["What is a killer word?", "A word that no word in the dictionary can follow. On Easy and Normal they are refused so the game stays fair; on Hard anyone can play them."],
+        ["Is there a daily challenge?", "Yes. Everyone gets the same start word each day, and you chain alone for 60 seconds. Your points go on the Daily leaderboard."],
+      ],
+    },
     maze: {
       intro:
         "Play a free maze game online: carry the lantern through a hedge maze at night, from the stone lantern in one corner to the glowing moon gate in the other. Every maze has exactly one way out. Pick Easy, Normal or Hard (a dark night where only your lantern lights the way), try the Daily maze or race a friend through the same maze.",

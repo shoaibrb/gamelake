@@ -14,6 +14,7 @@ export type GameArt =
   | "reaction"
   | "typing"
   | "maze"
+  | "wordchain"
   | "crossword"
   | "sudoku"
   | "minesweeper"
@@ -123,7 +124,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze",
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "reaction", "typing", "maze", "wordchain",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
@@ -635,6 +636,29 @@ export const games: Game[] = [
       sv: "Skriv raden på papperet: tangenter, ord, meningar och långa texter. Fart och träffsäkerhet.",
       ja: "紙に書かれた文を打ちます。ホームポジション、単語、短文、長文。速さと正確さ。",
       ko: "종이에 적힌 문장을 쳐 보세요. 자리 연습, 낱말, 짧은 글, 긴 글. 타수와 정확도.",
+    },
+  },
+  {
+    id: "wordchain",
+    art: "wordchain",
+    category: "word",
+    daily: true,
+    // Ahrefs 21 Nov 2026: US word chain game 12K KD 12; JP しりとり 11K KD 5; KR 끝말잇기 1.3K KD 7 (elsewhere under 900)
+    name: { en: "Word Chain", es: "Cadena de Palabras", pt: "Corrente de Palavras", tr: "Kelime Zinciri", fr: "Chaîne de Mots", de: "Wortkette", it: "Catena di Parole", pl: "Łańcuch Słów", nl: "Woordketting", sv: "Ordkedja", ja: "しりとり", ko: "끝말잇기" },
+    slug: { en: "word-chain-game", es: "cadena-de-palabras", pt: "corrente-de-palavras", tr: "kelime-zinciri", fr: "chaine-de-mots", de: "wortkette", it: "catena-di-parole", pl: "lancuch-slow", nl: "woordketting", sv: "ordkedja", ja: "shiritori", ko: "word-chain-game" },
+    blurb: {
+      en: "Say a word that starts with the last letter of the one before. Beat Hops or friends.",
+      es: "Di una palabra que empiece por la última letra de la anterior. Gana a Hops o a tus amigos.",
+      pt: "Diga uma palavra que comece com a última letra da anterior. Vença o Hops ou os amigos.",
+      tr: "Öncekinin son harfiyle başlayan bir kelime söyle. Hops'u ya da arkadaşlarını yen.",
+      fr: "Dis un mot qui commence par la dernière lettre du précédent. Bats Hops ou tes amis.",
+      de: "Sag ein Wort, das mit dem letzten Buchstaben des vorigen beginnt. Schlag Hops oder Freunde.",
+      it: "Di' una parola che inizia con l'ultima lettera della precedente. Batti Hops o gli amici.",
+      pl: "Powiedz słowo na ostatnią literę poprzedniego. Pokonaj Hopsa albo znajomych.",
+      nl: "Zeg een woord dat begint met de laatste letter van het vorige. Versla Hops of vrienden.",
+      sv: "Säg ett ord som börjar på sista bokstaven i det förra. Slå Hops eller dina vänner.",
+      ja: "前のことばの最後のかなでつなごう。「ん」で終わったら負け。Hopsや友だちと遊べます。",
+      ko: "앞 낱말의 끝 글자로 시작하는 낱말을 이어요. 홉스나 친구들과 겨뤄요.",
     },
   },
   {

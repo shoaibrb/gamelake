@@ -112,6 +112,28 @@ const sv: GuideSet = {
         ["Kan jag tävla mot en kompis?", "Ja. Utmana en kompis online: ni får båda samma fem signaler i samma ögonblick, och de snabbaste trycken vinner."],
       ],
     },
+    wordchain: {
+      intro:
+        "Spela ordkedja gratis: säg ett ord som börjar på sista bokstaven i ordet innan, utan upprepningar och inom 15 sekunder. Spela mot Hops på Lätt, Normal eller Svår, skicka runt en telefon mellan 2 och 4 spelare eller testa dagens utmaning: samma startord för alla och 60 sekunder till den längsta kedjan.",
+      howTo: [
+        "Välj Hops nivå eller antalet spelare på samma enhet och tryck på Spela.",
+        "Skriv ett ord som börjar på den röda bokstaven i slutet av det senaste ordet och tryck Enter.",
+        "Hops (eller nästa spelare) svarar med ett ord som börjar på din sista bokstav, och så vidare.",
+        "Tar tiden slut, ger du upp eller lämnar den andra utan ord är kedjan slut. Långa ord får större sigill.",
+      ],
+      tips: [
+        "Sluta på bokstäver som få ord börjar med, som x eller q. Även Hops har bara 15 sekunder.",
+        "Ha några säkra ord i huvudet för vanliga bokstäver som a och e, så att du aldrig fastnar.",
+        "Långa ord ger mer poäng, men ett kort ord med knepig slutbokstav kan vinna spelet.",
+        "På Svår får Hops spela stoppord som nästan inget följer. Tänk på var ditt ord lämnar honom.",
+      ],
+      faq: [
+        ["Vilka ord gäller?", "Ord ur spelets ordlista med minst tre bokstäver. Namn och upprepningar räknas inte."],
+        ["Räknas å, ä och ö?", "De räknas som a och o, så efter ett ord på ä kan nästa börja på a."],
+        ["Vad är ett stoppord?", "Ett ord som inget ord i ordlistan kan följa. På Lätt och Normal nekas det så att spelet blir rättvist; på Svår får man spela det."],
+        ["Finns det en daglig utmaning?", "Ja. Varje dag får alla samma startord och du kedjar ensam i 60 sekunder. Dina poäng hamnar på dagens topplista."],
+      ],
+    },
     maze: {
       intro:
         "Spela labyrint gratis online: bär lyktan genom en häcklabyrint i natten, från stenlyktan i ena hörnet till den lysande måneporten i det andra. Varje labyrint har exakt en väg ut. Välj Lätt, Normal eller Svår (en mörk natt där bara din lykta lyser), testa dagens labyrint eller tävla mot en vän i samma labyrint.",

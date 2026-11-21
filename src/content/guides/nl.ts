@@ -112,6 +112,28 @@ const nl: GuideSet = {
         ["Kan ik het tegen een vriend opnemen?", "Ja. Daag online een vriend uit: jullie krijgen allebei dezelfde vijf signalen op hetzelfde moment, en de snelste tikken winnen."],
       ],
     },
+    wordchain: {
+      intro:
+        "Speel gratis woordketting: zeg een woord dat begint met de laatste letter van het vorige woord, zonder herhalen en binnen 15 seconden. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, geef één telefoon door aan 2 tot 4 spelers of probeer de dagopdracht: hetzelfde startwoord voor iedereen en 60 seconden voor de langste ketting.",
+      howTo: [
+        "Kies het niveau van Hops of het aantal spelers op één apparaat en druk op Spelen.",
+        "Typ een woord dat begint met de rode letter aan het eind van het laatste woord en druk op Enter.",
+        "Hops (of de volgende speler) antwoordt met een woord dat met jouw laatste letter begint, enzovoort.",
+        "Is de tijd op, geef je op of zit de ander zonder woord, dan is de ketting klaar. Lange woorden krijgen grotere zegels.",
+      ],
+      tips: [
+        "Eindig op letters waar weinig woorden mee beginnen, zoals x of q. Ook Hops heeft maar 15 seconden.",
+        "Houd een paar veilige woorden klaar voor veelvoorkomende letters als e en n, zodat je nooit vastloopt.",
+        "Lange woorden scoren meer, maar een kort woord met een lastige eindletter kan het spel winnen.",
+        "Op Moeilijk mag Hops killerwoorden spelen waar bijna niets op volgt. Denk na waar jouw woord hem laat.",
+      ],
+      faq: [
+        ["Welke woorden tellen?", "Woorden uit het woordenboek van het spel met minstens drie letters. Namen en herhalingen tellen niet."],
+        ["Tellen accenten?", "Nee. é telt als e, dus na \"café\" mag een woord met e."],
+        ["Wat is een killerwoord?", "Een woord waar geen enkel woord uit het woordenboek op kan volgen. Op Makkelijk en Normaal wordt het geweigerd zodat het eerlijk blijft; op Moeilijk mag het."],
+        ["Is er een dagopdracht?", "Ja. Elke dag krijgt iedereen hetzelfde startwoord en maak je 60 seconden lang alleen een ketting. Je punten gaan naar de dagranglijst."],
+      ],
+    },
     maze: {
       intro:
         "Speel gratis een doolhof online: breng de lantaarn 's nachts door een heggendoolhof, van de stenen lantaarn in de ene hoek naar de lichtende maanpoort in de andere. Elk doolhof heeft precies één weg naar buiten. Kies Makkelijk, Normaal of Moeilijk (een donkere nacht waarin alleen je lantaarn licht geeft), probeer het doolhof van de dag of speel tegen een vriend in hetzelfde doolhof.",

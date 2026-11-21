@@ -113,6 +113,28 @@ const tr: GuideSet = {
         ["Bir arkadaşımla yarışabilir miyim?", "Evet. Arkadaşına çevrim içi meydan oku: ikiniz de aynı beş sinyali aynı anda alırsınız, daha hızlı dokunuşlar kazanır."],
       ],
     },
+    wordchain: {
+      intro:
+        "Ücretsiz kelime zinciri oyna: bir önceki kelimenin son harfiyle başlayan bir kelime söyle, tekrar etme ve 15 saniye içinde cevap ver. Hops'a karşı Kolay, Normal ya da Zor oyna, telefonu 2–4 oyuncu arasında dolaştır ya da günün meydan okumasını dene: herkese aynı başlangıç kelimesi ve en uzun zincir için 60 saniye.",
+      howTo: [
+        "Hops'un seviyesini ya da aynı cihazdaki oyuncu sayısını seç ve Oyna'ya bas.",
+        "Son kelimenin sonundaki kırmızı harfle başlayan bir kelime yaz ve Enter'a bas.",
+        "Hops (ya da sıradaki oyuncu) senin son harfinle başlayan bir kelimeyle cevap verir ve böyle devam eder.",
+        "Süre biterse, pes edersen ya da karşı tarafı kelimesiz bırakırsan zincir biter. Uzun kelimeler daha büyük mühür kazanır.",
+      ],
+      tips: [
+        "Kelimelerini az kelimenin başladığı harflerle bitir, örneğin ğ ya da j. Hops'un da sadece 15 saniyesi var.",
+        "Sık gelen harfler için birkaç güvenli kelime aklında olsun, böylece donup kalmazsın.",
+        "Uzun kelimeler daha çok puan getirir, ama zor bir harfle biten kısa bir kelime oyunu kazandırabilir.",
+        "Zor'da Hops neredeyse hiçbir kelimenin devam edemediği bitirici kelimeler oynayabilir. Kelimenin onu nerede bıraktığını düşün.",
+      ],
+      faq: [
+        ["Hangi kelimeler geçerli?", "Oyunun sözlüğündeki en az üç harfli kelimeler. Özel isimler ve tekrarlar sayılmaz."],
+        ["ğ ile biten kelimeler ne olur?", "ğ ile başlayan kelime olmadığı için ondan önceki harf geçerlidir: dağ'dan sonra a ile başlayan bir kelime söylenir."],
+        ["Bitirici kelime nedir?", "Sözlükte hiçbir kelimenin devam ettiremediği kelime. Oyun adil kalsın diye Kolay ve Normal'de kabul edilmez; Zor'da oynanabilir."],
+        ["Günlük bir meydan okuma var mı?", "Evet. Her gün herkes aynı başlangıç kelimesini alır ve 60 saniye boyunca tek başına zincir kurarsın. Puanların günlük sıralamaya girer."],
+      ],
+    },
     maze: {
       intro:
         "Ücretsiz online labirent oyna: feneri gece çit labirentinde, bir köşedeki taş fenerden diğer köşedeki parlayan ay kapısına götür. Her labirentin tek bir çıkış yolu vardır. Kolay, Normal ya da Zor seç (sadece fenerinin aydınlattığı karanlık bir gece), günün labirentini dene ya da aynı labirentte bir arkadaşınla yarış.",

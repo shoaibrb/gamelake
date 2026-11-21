@@ -113,6 +113,28 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde antreten?", "Ja. Fordere online einen Freund heraus: Ihr bekommt beide die gleichen fünf Signale im gleichen Moment, und die schnelleren Tipper gewinnen."],
       ],
     },
+    wordchain: {
+      intro:
+        "Spiel die Wortkette kostenlos: Sag ein Wort, das mit dem letzten Buchstaben des vorigen Wortes beginnt, ohne Wiederholungen und innerhalb von 15 Sekunden. Spiel gegen Hops auf Leicht, Normal oder Schwer, reich ein Handy unter 2 bis 4 Spielern herum oder versuch die Tagesaufgabe: dasselbe Startwort für alle und 60 Sekunden für die längste Kette.",
+      howTo: [
+        "Wähle Hops' Stufe oder die Spielerzahl für ein Gerät und tippe auf Spielen.",
+        "Tipp ein Wort, das mit dem roten Buchstaben am Ende des letzten Wortes beginnt, und drück Enter.",
+        "Hops (oder der nächste Spieler) antwortet mit einem Wort, das mit deinem letzten Buchstaben beginnt, und so weiter.",
+        "Läuft die Zeit ab, gibst du auf oder bleibt die andere Seite ohne Wort, ist die Kette vorbei. Lange Wörter bekommen größere Siegel.",
+      ],
+      tips: [
+        "Ende auf Buchstaben, mit denen wenige Wörter beginnen, etwa x oder y. Auch Hops hat nur 15 Sekunden.",
+        "Halte für häufige Buchstaben wie e und n ein paar sichere Wörter bereit, damit du nie hängen bleibst.",
+        "Lange Wörter bringen mehr Punkte, aber ein kurzes Wort mit kniffligem Ende kann das Spiel gewinnen.",
+        "Auf Schwer darf Hops Killerwörter spielen, auf die fast nichts folgt. Überleg, wo dein Wort ihn hinbringt.",
+      ],
+      faq: [
+        ["Welche Wörter zählen?", "Wörter aus dem Wörterbuch des Spiels mit mindestens drei Buchstaben. Wiederholungen zählen nicht."],
+        ["Zählen Umlaute?", "ä, ö und ü zählen wie a, o und u, und ß wie ss."],
+        ["Was ist ein Killerwort?", "Ein Wort, auf das kein Wort im Wörterbuch folgen kann. Auf Leicht und Normal wird es abgelehnt, damit es fair bleibt; auf Schwer darf es jeder spielen."],
+        ["Gibt es eine Tagesaufgabe?", "Ja. Jeden Tag bekommen alle dasselbe Startwort, und du verkettest 60 Sekunden lang allein. Deine Punkte kommen in die Tagesbestenliste."],
+      ],
+    },
     maze: {
       intro:
         "Spiel kostenlos ein Labyrinth online: Trag die Laterne nachts durch ein Heckenlabyrinth, von der Steinlaterne in einer Ecke zum leuchtenden Mondtor in der anderen. Jedes Labyrinth hat genau einen Weg nach draußen. Wähle Leicht, Normal oder Schwer (eine dunkle Nacht, in der nur deine Laterne leuchtet), probier das Labyrinth des Tages oder tritt gegen einen Freund im selben Labyrinth an.",

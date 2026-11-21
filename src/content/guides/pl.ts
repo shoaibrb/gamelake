@@ -113,6 +113,28 @@ const pl: GuideSet = {
         ["Czy mogę zmierzyć się ze znajomym?", "Tak. Wyzwij znajomego online: oboje dostajecie te same pięć sygnałów w tej samej chwili, a wygrywają szybsze dotknięcia."],
       ],
     },
+    wordchain: {
+      intro:
+        "Zagraj za darmo w łańcuch słów: powiedz słowo zaczynające się na ostatnią literę poprzedniego, bez powtórzeń i w 15 sekund. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, podawaj telefon między 2 a 4 graczy albo spróbuj wyzwania dnia: to samo słowo startowe dla wszystkich i 60 sekund na najdłuższy łańcuch.",
+      howTo: [
+        "Wybierz poziom Hopsa albo liczbę graczy na jednym urządzeniu i naciśnij Graj.",
+        "Wpisz słowo zaczynające się na czerwoną literę z końca ostatniego słowa i naciśnij Enter.",
+        "Hops (lub następny gracz) odpowiada słowem na twoją ostatnią literę i tak dalej.",
+        "Gdy skończy się czas, poddasz się albo zostawisz rywala bez słowa, łańcuch się kończy. Długie słowa dostają większe pieczęcie.",
+      ],
+      tips: [
+        "Kończ na literach, na które zaczyna się mało słów, jak y. Hops też ma tylko 15 sekund.",
+        "Miej w głowie kilka pewnych słów na częste litery, jak a i e, żeby nigdy nie utknąć.",
+        "Długie słowa dają więcej punktów, ale krótkie z trudną końcówką może wygrać grę.",
+        "Na Trudnym Hops może zagrać słowo-pułapkę, po którym prawie nic nie pasuje. Pomyśl, gdzie zostawia go twoje słowo.",
+      ],
+      faq: [
+        ["Jakie słowa są dozwolone?", "Słowa ze słownika gry, co najmniej trzyliterowe. Imiona i powtórzenia się nie liczą."],
+        ["Czy polskie znaki mają znaczenie?", "Nie. ą liczy się jak a, ł jak l, więc po słowie na ą można zacząć od a."],
+        ["Co to jest słowo-pułapka?", "Słowo, po którym nie pasuje żadne słowo ze słownika. Na Łatwym i Normalnym jest odrzucane, żeby gra była uczciwa; na Trudnym wolno nim zagrać."],
+        ["Czy jest wyzwanie dnia?", "Tak. Każdego dnia wszyscy dostają to samo słowo startowe, a ty układasz łańcuch sam przez 60 sekund. Twoje punkty trafiają do rankingu dnia."],
+      ],
+    },
     maze: {
       intro:
         "Zagraj za darmo w labirynt online: przenieś latarnię nocą przez labirynt z żywopłotów, od kamiennej latarni w jednym rogu do świecącej księżycowej bramy w drugim. Każdy labirynt ma dokładnie jedno wyjście. Wybierz Łatwy, Normalny lub Trudny (ciemna noc, w której świeci tylko twoja latarnia), spróbuj labiryntu dnia albo zmierz się z przyjacielem w tym samym labiryncie.",

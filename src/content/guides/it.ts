@@ -112,6 +112,28 @@ const it: GuideSet = {
         ["Posso sfidare un amico?", "Sì. Sfida un amico online: ricevete entrambi gli stessi cinque segnali nello stesso momento e vincono i tocchi più veloci."],
       ],
     },
+    wordchain: {
+      intro:
+        "Gioca gratis alla catena di parole: di' una parola che inizia con l'ultima lettera della precedente, senza ripetere e entro 15 secondi. Sfida Hops in Facile, Normale o Difficile, passa il telefono tra 2 e 4 giocatori o prova la sfida del giorno: la stessa parola iniziale per tutti e 60 secondi per la catena più lunga.",
+      howTo: [
+        "Scegli il livello di Hops, o il numero di giocatori sullo stesso dispositivo, e premi Gioca.",
+        "Scrivi una parola che inizia con la lettera in rosso alla fine dell'ultima parola e premi Invio.",
+        "Hops (o il giocatore successivo) risponde con una parola che inizia con la tua ultima lettera, e così via.",
+        "Se finisce il tempo, ti arrendi o lasci l'altro senza parole, la catena finisce. Le parole lunghe valgono sigilli più grandi.",
+      ],
+      tips: [
+        "Finisci su lettere con cui iniziano poche parole, come z o q. Anche Hops ha solo 15 secondi.",
+        "Tieni pronte alcune parole sicure per le lettere comuni come a e o, così non resti mai bloccato.",
+        "Le parole lunghe valgono di più, ma una corta che finisce con una lettera difficile può vincere la partita.",
+        "In Difficile Hops può giocare parole trappola a cui non segue quasi nulla. Pensa a dove lo lascia la tua parola.",
+      ],
+      faq: [
+        ["Quali parole valgono?", "Le parole del dizionario del gioco con almeno tre lettere. Nomi e ripetizioni non contano."],
+        ["Contano gli accenti?", "No. à conta come a, quindi dopo «città» vale una parola che inizia con a."],
+        ["Cos'è una parola trappola?", "Una parola a cui nessuna parola del dizionario può seguire. In Facile e Normale viene rifiutata perché il gioco resti giusto; in Difficile si può giocare."],
+        ["C'è una sfida del giorno?", "Sì. Ogni giorno tutti hanno la stessa parola iniziale e tu concateni da solo per 60 secondi. I tuoi punti vanno nella classifica del giorno."],
+      ],
+    },
     maze: {
       intro:
         "Gioca gratis a un labirinto online: porta la lanterna in un labirinto di siepi di notte, dalla lanterna di pietra in un angolo fino alla porta della luna nell'altro. Ogni labirinto ha una sola uscita. Scegli Facile, Normale o Difficile (una notte buia in cui solo la tua lanterna fa luce), prova il labirinto del giorno o sfida un amico nello stesso labirinto.",
