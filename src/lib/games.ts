@@ -123,7 +123,8 @@ export type GameArt =
   | "fortune"
   | "coupleshow"
   | "twotruths"
-  | "escaperoom";
+  | "escaperoom"
+  | "cindercove";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
@@ -196,6 +197,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "coupleshow",
   "twotruths",
   "escaperoom",
+  "cindercove",
   ...coupleIds,
 ]);
 
@@ -2457,6 +2459,32 @@ export const games: Game[] = [
       sv: "Ett kooperativt plattformsspel för två: Rosa och Blu är sammanbundna av ett glödande snöre. Hoppa, dra upp varandra och nå lyktdörren tillsammans.",
       ja: "ふたりで協力して進むアクションゲーム。RosaとBluは光るひもでつながっています。ジャンプして引き上げ合い、ランタンのドアまでいっしょに行こう。",
       ko: "둘이 하는 협동 플랫포머: 로사와 블루는 빛나는 실 하나로 묶여 있어요. 점프하고 서로 끌어올려 함께 랜턴 문에 도착하세요.",
+    },
+  },
+  {
+    // Ahrefs 21 Nov 2026 ("fire and water game" and each market's own words): TR ateş ve su 171K KD 3 (+ oyna 33K), PL ogień i woda
+    // 22K KD 4, BR fogo e agua 21K KD 0, ES fuego y agua 10K KD 28, US fire and water game 4.5K KD 56, DE feuer und wasser 2.3K KD 1,
+    // FR feu et eau 800 + jeu 450, SE eld och vatten 500 + spel 250, NL vuur en water 400, IT fuoco e acqua 300 + gioco 300;
+    // JP/KR search no such term (協力ゲーム 2.5K, 2인용 게임 3.3K): those keep the name. The name stays Cinder Cove (Shoaib, 21 Nov).
+    id: "cindercove",
+    art: "cindercove",
+    category: "couples",
+    original: true,
+    name: { en: "Cinder Cove", es: "Cinder Cove", pt: "Cinder Cove", tr: "Cinder Cove", fr: "Cinder Cove", de: "Cinder Cove", it: "Cinder Cove", pl: "Cinder Cove", nl: "Cinder Cove", sv: "Cinder Cove", ja: "シンダーコーブ", ko: "신더 코브" },
+    slug: { en: "fire-and-water-game", es: "fuego-y-agua", pt: "fogo-e-agua", tr: "ates-ve-su", fr: "jeu-feu-et-eau", de: "feuer-und-wasser", it: "fuoco-e-acqua", pl: "ogien-i-woda", nl: "vuur-en-water", sv: "eld-och-vatten", ja: "cinder-cove", ko: "cinder-cove" },
+    blurb: {
+      en: "A fire and water game for two: Wick walks through lava, Drip through the sea. Open gates for each other, ride the steam and reach your doors together.",
+      es: "Un juego de fuego y agua para dos: Wick cruza la lava y Drip el mar. Abríos puertas, subid con el vapor y llegad juntos a vuestras puertas.",
+      pt: "Um jogo de fogo e água para dois: Wick anda na lava e Drip no mar. Abram portões um para o outro, subam no vapor e cheguem juntos às suas portas.",
+      tr: "İki kişilik ateş ve su oyunu: Wick lavdan, Drip denizden geçer. Birbirinize kapı açın, buharla yükselin ve kapılarınıza birlikte varın.",
+      fr: "Un jeu de feu et d'eau à deux : Wick traverse la lave, Drip la mer. Ouvrez-vous les grilles, montez avec la vapeur et rejoignez vos portes ensemble.",
+      de: "Ein Feuer-und-Wasser-Spiel zu zweit: Wick läuft durch Lava, Drip durchs Meer. Öffnet euch Gitter, fahrt mit dem Dampf hoch und erreicht zusammen eure Türen.",
+      it: "Un gioco di fuoco e acqua per due: Wick cammina nella lava, Drip nel mare. Apritevi i cancelli, salite col vapore e raggiungete insieme le vostre porte.",
+      pl: "Gra w ogień i wodę dla dwojga: Wick idzie przez lawę, Drip przez morze. Otwierajcie sobie kraty, wjeżdżajcie parą i dotrzyjcie razem do swoich drzwi.",
+      nl: "Een vuur-en-waterspel voor twee: Wick loopt door lava, Drip door de zee. Open hekken voor elkaar, rijd mee op de stoom en bereik samen je deuren.",
+      sv: "Ett eld- och vattenspel för två: Wick går genom lava, Drip genom havet. Öppna grindar åt varandra, åk med ångan och nå era dörrar tillsammans.",
+      ja: "ふたりで遊ぶ火と水のゲーム。ウィックは溶岩を、ドリップは海を歩けます。おたがいに門を開け、蒸気に乗って、いっしょにドアを目指しましょう。",
+      ko: "둘이 하는 불과 물 게임: 윅은 용암을, 드립은 바다를 걸어요. 서로 문을 열어 주고 증기를 타고 올라 함께 각자의 문에 도착하세요.",
     },
   },
   {

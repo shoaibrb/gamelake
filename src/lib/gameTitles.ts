@@ -1212,6 +1212,56 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "ブラウザで遊べる無料の脱出ゲーム。ふたりが別々の部屋に入り、相手の鍵のヒントを伝え合って脱出します。事件は3つ、ダウンロード不要。友だちを招待するか、クイックマッチで相手を探せます。",
     },
   },
+  cindercove: {
+    en: {
+      title: "Fire and Water Game: Cinder Cove, Co-op for 2 Online",
+      description: "Play a free fire and water game for two: Wick walks through lava, Drip through the sea. Ten co-op levels on one keyboard, one phone or online. No download.",
+    },
+    es: {
+      title: "Fuego y Agua: juego cooperativo para 2 online gratis",
+      description: "Juega gratis a un juego de fuego y agua para dos: Wick cruza la lava y Drip el mar. Diez niveles cooperativos en un teclado, un móvil u online.",
+    },
+    pt: {
+      title: "Fogo e Água: jogo de 2 jogadores online grátis",
+      description: "Jogue grátis um jogo de fogo e água para dois: Wick anda na lava e Drip no mar. Dez fases cooperativas num teclado, num celular ou online.",
+    },
+    tr: {
+      title: "Ateş ve Su Oyna: 2 kişilik ortak oyun, ücretsiz",
+      description: "Ücretsiz ateş ve su oyunu: Wick lavdan, Drip denizden geçer. Tek klavyede, tek telefonda ya da online iki kişilik on ortak bölüm. İndirme yok.",
+    },
+    fr: {
+      title: "Jeu Feu et Eau : jeu coop à 2 en ligne gratuit",
+      description: "Joue gratuitement à un jeu de feu et d'eau à deux : Wick traverse la lave, Drip la mer. Dix niveaux coop sur un clavier, un téléphone ou en ligne.",
+    },
+    de: {
+      title: "Feuer und Wasser Spiel: Koop für 2, online kostenlos",
+      description: "Spiel kostenlos ein Feuer-und-Wasser-Spiel zu zweit: Wick läuft durch Lava, Drip durchs Meer. Zehn Koop-Level an einer Tastatur, einem Handy oder online.",
+    },
+    it: {
+      title: "Fuoco e Acqua: gioco cooperativo a 2 online gratis",
+      description: "Gioca gratis a un gioco di fuoco e acqua per due: Wick nella lava, Drip nel mare. Dieci livelli cooperativi su una tastiera, un telefono o online.",
+    },
+    pl: {
+      title: "Ogień i Woda: gra dla 2 osób online za darmo",
+      description: "Zagraj za darmo w ogień i wodę we dwoje: Wick idzie przez lawę, Drip przez morze. Dziesięć poziomów w kooperacji na klawiaturze, telefonie lub online.",
+    },
+    nl: {
+      title: "Vuur en Water spel: samen spelen met 2, gratis online",
+      description: "Speel gratis een vuur-en-waterspel voor twee: Wick loopt door lava, Drip door de zee. Tien coöplevels op één toetsenbord, één telefoon of online.",
+    },
+    sv: {
+      title: "Eld och Vatten spel: samarbete för två, gratis online",
+      description: "Spela gratis ett eld- och vattenspel för två: Wick går genom lava, Drip genom havet. Tio samarbetsbanor på ett tangentbord, en mobil eller online.",
+    },
+    ja: {
+      title: "シンダーコーブ：2人用の協力ゲーム（火と水）を無料で",
+      description: "ふたりで遊ぶ無料の協力ゲーム。ウィックは溶岩を、ドリップは海を歩けます。キーボード1台、スマホ1台、オンラインで遊べる全10ステージ。",
+    },
+    ko: {
+      title: "신더 코브: 무료 2인용 협동 게임 (불과 물)",
+      description: "둘이 하는 무료 불과 물 협동 게임: 윅은 용암을, 드립은 바다를 걸어요. 키보드 하나, 휴대폰 하나, 온라인으로 즐기는 10개 레벨.",
+    },
+  },
   pool: {
     en: {
       title: "Pool Game: Play 8-Ball Pool Online Free",

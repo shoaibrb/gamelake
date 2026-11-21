@@ -35,7 +35,7 @@ export const couplesGroups: Group[] = [
   { id: "talk", ids: ["compatibility", "thisorthat", "twentyone","wouldyourather","knowme","hottakes","neverhaveiever","redgreen","lovelanguage","mostlikely","truthordare","fallinlove","deepquestions","firstdate","datenight","flirty","longdistance","memories"] },
   { id: "quick", ids: ["lovetester", "mash", "fortune", "connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
   { id: "evening", ids: ["escaperoom", "twotruths", "coupleshow", "minddial", "drawtogether", "mancala", "backgammon", "cribbage", "chess", "ludo"] },
-  { id: "active", ids: ["heartstring", "seesaw", "duet", "minigolf", "pingpong", "airhockey"] },
+  { id: "active", ids: ["heartstring", "cindercove", "seesaw", "duet", "minigolf", "pingpong", "airhockey"] },
 ];
 
 /** One line per game on why it works for two (en, es, pt, tr, fr, de). */

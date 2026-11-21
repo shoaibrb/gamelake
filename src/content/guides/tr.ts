@@ -801,6 +801,27 @@ const tr: GuideSet = {
         ["Üç yıldızı nasıl alırım?", "Bütün ödülleri hızlıca topla. Her bölümün bir hedef süresi var: onu geçersen üç, biraz uzun sürerse iki yıldız alırsın."],
       ],
     },
+    cindercove: {
+      intro:
+        "Cinder Cove, tarayıcıda ücretsiz oynanan iki kişilik bir ateş ve su oyunu. Wick ateşten, Drip sudan: Wick lavdan, Drip denizden geçer ve her adayı ancak birbirinize yardım ederek geçersiniz. Tek klavyede (WASD ve ok tuşları), yan tutulan tek telefonda herkese bir tuş takımıyla ya da iki cihazda online, arkadaşının bağlantısıyla veya hızlı eşleşmeyle oynayın. Fener Adaları'nda elle yapılmış on bölüm, indirme yok.",
+      howTo: [
+        "Wick A ve D ile yürür, W ile zıplar. Drip ok tuşlarını kullanır. Yan tutulan telefonda Wick'in tuşları solda, Drip'inkiler sağda.",
+        "Lav Wick'e, deniz Drip'e zarar vermez. Biri öbürünün havuzuna basarsa ikiniz de başa dönersiniz. Mor katran ikinizi de geri gönderir.",
+        "Wick turuncu kıvılcımları, Drip mavi incileri toplar.",
+        "Kapısını açmak ya da ışık köprüsünü yakmak için bir düğmeye basın. Çoğu zaman biri düğmede beklerken öbürü geçer.",
+        "Wick bir buhar deliğinin üstünde durunca buhar yükselir ve Drip'i yukarı taşır. Bölümü bitirmek için herkes kendi kapısına girsin: Wick güneşli kapıya, Drip dalgalı kapıya.",
+      ],
+      tips: [
+        "Konuşun: çoğu bölümde biriniz düğmede ya da buhar deliğinde beklerken öbürü ilerler.",
+        "Öbürünün havuzu hiçbir zaman bir zıplamadan geniş değil: biraz koşup atlayın.",
+        "Üç yıldız: eve varın, bütün kıvılcım ve incileri toplayın, bölümün süresini geçin.",
+      ],
+      faq: [
+        ["Cinder Cove bir ateş ve su oyunu mu?", "Evet. GameLake için yapılmış özgün bir ateş ve su ortak oyunu: biriniz ateş, öbürü su ve herkes sadece kendi havuzlarından geçebilir."],
+        ["İki cihazda oynayabilir miyiz?", "Evet. Online'ı seçip bağlantıyı arkadaşına gönder ya da yeni biriyle oynamak için hızlı eşleşmeyi kullan. Herkes kendi karakterini kendi cihazında oynar."],
+        ["Tek telefonda iki kişi oynanır mı?", "Evet. Telefonu yan çevirin: Wick'in tuşları solda, Drip'inkiler sağda."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring, tarayıcıda oynanan ücretsiz, iki kişilik ortak bir platform oyunu. İki küçük fener ruhu Rosa ile Blu parlayan tek bir iple birbirine bağlı ve her çatı ancak ikiniz de fenerli kapıya varınca biter. Tek klavyede (WASD ve oklar), herkesin kendi düğmeleriyle tek telefonda ya da davet bağlantısıyla iki telefonda çevrim içi. El yapımı on iki bölüm, indirme yok.",

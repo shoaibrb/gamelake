@@ -800,6 +800,27 @@ const nl: GuideSet = {
         ["Hoe krijg ik drie sterren?", "Pak alle lekkernijen snel. Elk level heeft een doeltijd: versla die voor drie sterren, iets langer geeft er twee."],
       ],
     },
+    cindercove: {
+      intro:
+        "Cinder Cove is een gratis vuur-en-waterspel voor twee, gewoon in je browser. Wick is van vuur en Drip van water: Wick loopt door lava, Drip door de zee, en elk eiland kom je alleen over door elkaar te helpen. Speel op één toetsenbord (WASD en de pijltjes), op één dwars gehouden telefoon met ieder een eigen knoppenset, of online op twee apparaten, met de link van een vriend of via snel spelen. Tien handgemaakte levels op de Vuurtoreneilanden, zonder download.",
+      howTo: [
+        "Wick loopt met A en D en springt met W. Drip gebruikt de pijltjestoetsen. Op een dwars gehouden telefoon zitten Wicks knoppen links en die van Drip rechts.",
+        "Lava doet Wick niets en de zee doet Drip niets. Stapt iemand in de poel van de ander, dan gaan jullie allebei terug naar het begin. Paarse teer stuurt iedereen terug.",
+        "Wick pakt de oranje vonken, Drip de blauwe parels.",
+        "Ga op een plaat staan om het hek te openen of de lichtbrug aan te zetten. Vaak houdt de een de plaat vast terwijl de ander erdoor gaat.",
+        "Staat Wick op een stoomgat, dan stijgt er stoom op die Drip omhoog draagt. Je bent klaar als ieder in de eigen deur staat: de zondeur voor Wick, de golvendeur voor Drip.",
+      ],
+      tips: [
+        "Overleg: bijna elk level vraagt dat de een op een plaat of stoomgat wacht terwijl de ander loopt.",
+        "De poel van de ander is nooit breder dan één sprong: neem een aanloop.",
+        "Drie sterren: thuiskomen, alle vonken en parels pakken en de tijd van het level verslaan.",
+      ],
+      faq: [
+        ["Is Cinder Cove een vuur-en-waterspel?", "Ja. Het is een eigen coöpspel met vuur en water, gemaakt voor GameLake: de een is vuur, de ander water, en ieder kan alleen door de eigen poelen."],
+        ["Kunnen we op twee apparaten spelen?", "Ja. Kies Online en stuur je vriend de link, of gebruik snel spelen om met iemand nieuws te spelen. Ieder speelt het eigen figuurtje op het eigen apparaat."],
+        ["Kunnen twee mensen op één telefoon spelen?", "Ja. Houd de telefoon dwars: Wicks knoppen zitten links, die van Drip rechts."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring is een gratis coöperatief platformspel voor twee, gewoon in je browser. Rosa en Blu, twee kleine lantaarngeesten, zijn met één gloeiend touwtje aan elkaar vastgebonden, en elk dak gaat pas open als jullie samen bij de lantaarndeur komen. Speel op één toetsenbord (WASD en de pijltjes), op één telefoon met elk een eigen set knoppen, of online op twee telefoons met een uitnodigingslink. Twaalf handgemaakte levels, zonder download.",

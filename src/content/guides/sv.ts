@@ -800,6 +800,27 @@ const sv: GuideSet = {
         ["Hur får jag tre stjärnor?", "Ta alla godbitar snabbt. Varje bana har en måltid: slå den för tre stjärnor, lite längre ger två."],
       ],
     },
+    cindercove: {
+      intro:
+        "Cinder Cove är ett gratis eld- och vattenspel för två, direkt i webbläsaren. Wick är gjord av eld och Drip av vatten: Wick går genom lava, Drip genom havet, och varje ö klarar ni bara genom att hjälpa varandra. Spela på ett tangentbord (WASD och piltangenterna), på en mobil på tvären med varsin knappsats, eller online på två enheter, med en väns länk eller snabbmatchning. Tio handgjorda banor på Fyröarna, ingen nedladdning.",
+      howTo: [
+        "Wick går med A och D och hoppar med W. Drip använder piltangenterna. På en mobil på tvären sitter Wicks knappar till vänster och Drips till höger.",
+        "Lava gör inget med Wick och havet gör inget med Drip. Kliver någon i den andras pöl får ni båda börja om. Lila tjära skickar tillbaka vem som helst.",
+        "Wick plockar de orange gnistorna, Drip de blå pärlorna.",
+        "Ställ dig på en platta för att öppna dess grind eller tända dess ljusbro. Ofta håller den ena plattan medan den andra går igenom.",
+        "När Wick står på ett ånghål stiger ånga och bär upp Drip. Ni är klara när var och en står i sin egen dörr: soldörren för Wick, vågdörren för Drip.",
+      ],
+      tips: [
+        "Prata med varandra: nästan varje bana kräver att den ena väntar på en platta eller ett ånghål medan den andra går.",
+        "Den andras pöl är aldrig bredare än ett hopp: ta sats.",
+        "Tre stjärnor: kom hem, plocka alla gnistor och pärlor och slå banans tid.",
+      ],
+      faq: [
+        ["Är Cinder Cove ett eld- och vattenspel?", "Ja. Det är ett eget samarbetsspel med eld och vatten, gjort för GameLake: den ena är eld, den andra vatten, och var och en kan bara gå genom sina egna pölar."],
+        ["Kan vi spela på två enheter?", "Ja. Välj Online och skicka länken till din vän, eller använd snabbmatchning för att spela med någon ny. Var och en styr sin figur på sin egen enhet."],
+        ["Kan två spela på en mobil?", "Ja. Håll mobilen på tvären: Wicks knappar sitter till vänster och Drips till höger."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring är ett gratis samarbetsspel för två i webbläsaren, ett plattformsspel där ni hjälps åt. Rosa och Blu, två små lyktandar, hålls ihop av ett enda glödande snöre, och varje hustak öppnas först när ni båda tagit er till lyktdörren. Spela på samma tangentbord (WASD och piltangenterna), på samma mobil med varsin knappsats, eller online på två mobiler med en inbjudningslänk. Tolv handgjorda banor, ingen nedladdning.",

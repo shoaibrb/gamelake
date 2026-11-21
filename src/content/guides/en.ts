@@ -801,6 +801,27 @@ const en: GuideSet = {
         ["How do I get three stars?", "Collect every treat quickly. Each level has a target time: beat it for three stars, take a little longer for two."],
       ],
     },
+    cindercove: {
+      intro:
+        "Cinder Cove is a free fire and water game for two, right in your browser. Wick is made of fire and Drip is made of water: Wick walks through lava, Drip through the sea, and you only get through each isle by helping each other. Play on one keyboard (WASD and the arrows), on one phone held on its side with a pad each, or online on two devices, with a friend's link or a quick match. Ten hand-made levels on the Lighthouse Isles, no download.",
+      howTo: [
+        "Wick moves with A and D and jumps with W. Drip uses the arrow keys. On a phone held on its side, Wick's buttons are on the left and Drip's on the right.",
+        "Lava is safe for Wick and the sea is safe for Drip. Step into the other one's pool and you both go back to the start. Purple tar sends either of you back.",
+        "Wick picks up the orange sparks, Drip picks up the blue pearls.",
+        "Stand on a plate to open its gate or light its glow bridge. Often one of you holds a plate while the other gets through.",
+        "When Wick stands on a steam vent, steam rises above it and carries Drip up. Finish by getting each of you into your own door: the sun door for Wick, the wave door for Drip.",
+      ],
+      tips: [
+        "Talk it through: most levels need one of you to wait on a plate or a vent while the other moves.",
+        "The pool that isn't yours is never more than a jump wide, so take a run-up.",
+        "Three stars: get home, collect every spark and pearl, and beat the level's time.",
+      ],
+      faq: [
+        ["Is Cinder Cove a fire and water game?", "Yes. It's an original fire and water co-op game made for GameLake: one player is fire, the other is water, and each can only cross their own pools."],
+        ["Can we play on two devices?", "Yes. Pick Online and send your friend the link, or use Quick match to team up with someone new. Each of you plays your own character on your own device."],
+        ["Can two people play on one phone?", "Yes. Turn the phone on its side: Wick's buttons are on the left, Drip's on the right."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring is a free co-op platformer for two, right in your browser. Rosa and Blu, two little lantern spirits, are tied together by one glowing string, and every rooftop only opens when you both reach the lantern door. Play on one keyboard (WASD and the arrows), on one phone with a pad set each, or online on two phones with an invite link. Twelve hand-made levels, no download.",
