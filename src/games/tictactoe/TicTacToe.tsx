@@ -323,7 +323,8 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       }
     >
       <ChalkDefs />
-      <div className={s.board} role="grid" aria-label={gameName("tictactoe", locale)}>
+      <div className={s.board}>
+        <div className={s.cells} role="grid" aria-label={gameName("tictactoe", locale)}>
         <div className={s.grid} aria-hidden="true">
           {[1, 2].map((k) => (
             <span key={`v${k}`} className={`${s.groove} ${s.v}`} style={{ left: `${(k * 100) / 3}%` }} />
@@ -349,6 +350,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
             {v2 === "O" && <Ring />}
           </button>
         ))}
+        </div>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
