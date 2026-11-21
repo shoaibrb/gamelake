@@ -90,7 +90,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'in sürümü oyunu güneşli bir göl kıyısına taşıyor. Köstebekler çayırdaki çamur deliklerinden çıkar ve iki ek, oyunu atari salonundaki aslından daha ilginç kılar: beş kat puan veren **altın köstebekler** ve ona vurursan puan kaybettiren, takkeli bir **uykucu kaplumbağa**. Turlar 60 saniye sürer ve ilerledikçe hızlanır; köstebeklere arka arkaya vurmak da puanını katlayan bir **kombo** oluşturur.",
+          text: "GameLake'in sürümü oyunu gece bir lunapark tezgâhına taşıyor. Köstebekler yeşil keçe tezgâhtaki pirinç çerçeveli deliklerden çıkar ve iki ek, oyunu atari salonundaki aslından daha ilginç kılar: beş kat puan veren **altın köstebekler** ve ona vurursan puan kaybettiren, takkeli bir **uykucu yavru köstebek**. Turlar 60 saniye sürer ve ilerledikçe hızlanır; köstebeklere arka arkaya vurmak da puanını katlayan bir **kombo** oluşturur.",
         },
         {
           type: "diagram",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
               { hole: 4, kind: "gold" },
             ],
           },
-          alt: "GameLake'in Kolay alanı: yeşil bir çayırda iki sıra hâlinde altı çamur deliği. Sol arkada kahverengi bir köstebek, sağ arkada mavi takkeli uykucu kaplumbağa, ön ortada da taçlı bir altın köstebek var.",
+          alt: "GameLake'in Kolay alanı: tezgâhın yeşil keçesinde iki sıra hâlinde altı pirinç çerçeveli delik. Sol arkada kahverengi bir köstebek, sağ arkada mavi takkeli uykucu yavru köstebek, ön ortada da taçlı bir altın köstebek var.",
           caption:
-            "GameLake'in Kolay alanı: kahverengi köstebek (10 puan), uykucu kaplumbağa (rahat bırak) ve altın köstebek (50 puan).",
+            "GameLake'in Kolay alanı: kahverengi köstebek (10 puan), uykucu yavru köstebek (rahat bırak) ve altın köstebek (50 puan).",
         },
         {
           type: "p",

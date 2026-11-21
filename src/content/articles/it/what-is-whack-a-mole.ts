@@ -90,7 +90,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La versione di GameLake porta il gioco su una soleggiata riva di un lago. Le talpe escono da buchi di fango in un prato, e due novità lo rendono più interessante dell'originale da sala giochi: le **talpe dorate**, che valgono cinque volte di più, e una **tartaruga assonnata** con il berretto da notte che ti fa perdere punti se le dai una martellata. I round durano 60 secondi e accelerano man mano, e colpire più talpe di fila costruisce una **combo** che moltiplica i tuoi punti.",
+          text: "La versione di GameLake porta il gioco in un baraccone del luna park, di sera. Le talpe escono da buchi bordati d'ottone in un bancone di feltro verde, e due novità lo rendono più interessante dell'originale da sala giochi: le **talpe dorate**, che valgono cinque volte di più, e una **talpina addormentata** con il berretto da notte che ti fa perdere punti se le dai una martellata. I round durano 60 secondi e accelerano man mano, e colpire più talpe di fila costruisce una **combo** che moltiplica i tuoi punti.",
         },
         {
           type: "diagram",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
               { hole: 4, kind: "gold" },
             ],
           },
-          alt: "Il campo Facile di GameLake: sei buchi di fango su due file in un prato verde. Una talpa marrone è fuori in fondo a sinistra, la tartaruga assonnata con il berretto blu in fondo a destra e una talpa dorata con la corona davanti, al centro.",
+          alt: "Il campo Facile di GameLake: sei buchi bordati d'ottone su due file nel feltro verde del baraccone. Una talpa marrone è fuori in fondo a sinistra, la talpina addormentata con il berretto blu in fondo a destra e una talpa dorata con la corona davanti, al centro.",
           caption:
-            "Il campo Facile di GameLake: una talpa marrone (10 punti), la tartaruga assonnata (lasciala stare) e una talpa dorata (50 punti).",
+            "Il campo Facile di GameLake: una talpa marrone (10 punti), la talpina addormentata (lasciala stare) e una talpa dorata (50 punti).",
         },
         {
           type: "p",

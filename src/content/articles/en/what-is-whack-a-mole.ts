@@ -89,7 +89,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "GameLake's version moves the game to a sunny lake shore. Moles pop out of mud holes in the meadow, and two extras make it more interesting than the arcade original: **golden moles** worth five times as much, and a **sleepy turtle** in a nightcap that costs you points if you bonk him. Rounds last 60 seconds and get faster as they go, and hitting moles in a row builds a **combo** that multiplies your points.",
+          text: "GameLake's version moves the game to a fairground stall at night. Moles pop out of brass-rimmed holes in a green felt counter, and two extras make it more interesting than the arcade original: **golden moles** worth five times as much, and a **sleeping baby mole** in a nightcap that costs you points if you bonk it. Rounds last 60 seconds and get faster as they go, and hitting moles in a row builds a **combo** that multiplies your points.",
         },
         {
           type: "diagram",
@@ -102,9 +102,9 @@ const article: Article = {
               { hole: 4, kind: "gold" },
             ],
           },
-          alt: "GameLake's Easy field: six mud holes in two rows on a green meadow. A brown mole is up at the back left, the sleepy turtle in a blue nightcap at the back right, and a golden mole with a crown in the front middle.",
+          alt: "GameLake's Easy field: six brass-rimmed holes in two rows on the stall's green felt. A brown mole is up at the back left, the sleeping baby mole in a blue nightcap at the back right, and a golden mole with a crown in the front middle.",
           caption:
-            "GameLake's Easy field: a brown mole (10 points), the sleepy turtle (leave him alone) and a golden mole (50 points).",
+            "GameLake's Easy field: a brown mole (10 points), the sleeping baby mole (leave it alone) and a golden mole (50 points).",
         },
         {
           type: "p",

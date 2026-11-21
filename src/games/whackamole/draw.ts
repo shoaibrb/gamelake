@@ -1,6 +1,6 @@
 /**
- * Whack-a-Mole drawing: the lake shore, the holes, moles, golden
- * moles, the sleepy turtle, the mallet and the sparkles. Everything is in a 1000 × 1000 world,
+ * Whack-a-Mole drawing ("County Fair"): a fairground stall at night (striped awning, bulbs,
+ * green felt counter), the holes, moles, golden moles, the sleeping baby mole, the mallet and the sparkles. Everything is in a 1000 × 1000 world,
  * scaled to the canvas (`px` canvas pixels per world unit).
  */
 import {
@@ -10,7 +10,6 @@ import {
   type Level,
   type State,
 } from "./engine";
-import { drawHopsPeek } from "../shared/hopsDraw";
 import type { Tip } from "./teach";
 
 export const WORLD = 1000;
@@ -68,7 +67,7 @@ export type Bit = {
   text?: string;
 };
 
-const STAR_COLORS = ["#FFE36B", "#FFFFFF", "#FFC93C", "#C8F53B"];
+const STAR_COLORS = ["#FFE36B", "#FFFFFF", "#FFC93C", "#FF8A7A"];
 const GOLD_COLORS = ["#FFE36B", "#FFF6C8", "#FFB800", "#FFFFFF"];
 
 /** Stars flying out of a bonk (more for golden moles). */
@@ -243,165 +242,118 @@ function rngFrom(seed: number) {
   };
 }
 
-function lilyPad(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  r: number,
-  notch: number,
-) {
-  for (const [dy, col] of [
-    [r * 0.12, "#2F8F3A"],
-    [0, "#6FC653"],
-  ] as const) {
+/** The stall: night sky over the fair, a striped awning with bulbs, striped posts, the green felt counter. */
+function drawFairBg(ctx: CanvasRenderingContext2D, level: Level) {
+  const rand = rngFrom(7);
+  // night sky
+  const sky = ctx.createLinearGradient(0, 0, 0, 300);
+  sky.addColorStop(0, "#1d1a3a");
+  sky.addColorStop(1, "#3a2a5a");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, WORLD, 300);
+  for (let k = 0; k < 40; k++)
+    ellipse(ctx, rand() * WORLD, rand() * 120, 2 + rand() * 2, 2 + rand() * 2, `rgba(255,248,220,${0.3 + rand() * 0.6})`);
+  // a big wheel turning far behind, lit
+  ctx.save();
+  ctx.translate(800, 170);
+  ctx.strokeStyle = "rgba(255,226,122,0.35)";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(0, 0, 120, 0, Math.PI * 2);
+  ctx.stroke();
+  for (let k = 0; k < 12; k++) {
+    const a = (k / 12) * Math.PI * 2;
     ctx.beginPath();
-    ctx.moveTo(x, y + dy);
-    ctx.ellipse(
-      x,
-      y + dy,
-      r,
-      r * 0.42,
-      0,
-      notch + 0.3,
-      notch - 0.3 + Math.PI * 2,
-    );
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(a) * 120, Math.sin(a) * 120);
+    ctx.stroke();
+    ellipse(ctx, Math.cos(a) * 120, Math.sin(a) * 120, 6, 6, k % 2 ? "#ff8a7a" : "#ffe27a");
+  }
+  ctx.restore();
+  // tent tops
+  for (const [x, w, c] of [[120, 180, "#5a2a5a"], [360, 140, "#3a2a6a"], [560, 160, "#5a2a4a"]] as const) {
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.moveTo(x - w / 2, 300);
+    ctx.lineTo(x, 170);
+    ctx.lineTo(x + w / 2, 300);
     ctx.closePath();
-    ctx.fillStyle = col;
+    ctx.fill();
+    ellipse(ctx, x, 168, 6, 6, "#ffe27a");
+  }
+  // the awning: cream with red stripes, scalloped edge, a row of bulbs
+  const top = 0;
+  const h = 150;
+  ctx.fillStyle = "#fff4e0";
+  ctx.fillRect(0, top, WORLD, h);
+  for (let x = 0; x < WORLD; x += 100) {
+    ctx.fillStyle = "#b8282f";
+    ctx.fillRect(x, top, 50, h);
+  }
+  for (let i = 0; i <= WORLD / 50; i++) {
+    ctx.fillStyle = i % 2 ? "#fff4e0" : "#b8282f";
+    ctx.beginPath();
+    ctx.arc(i * 50 + 25, top + h, 25, 0, Math.PI);
     ctx.fill();
   }
-}
-
-function drawLakeBg(ctx: CanvasRenderingContext2D, level: Level) {
-  const rand = rngFrom(7);
-  // the lake behind the shore
-  const water = ctx.createLinearGradient(0, 0, 0, 280);
-  water.addColorStop(0, "#7FE3F5");
-  water.addColorStop(1, "#22B4CE");
-  ctx.fillStyle = water;
-  ctx.fillRect(0, 0, WORLD, 300);
-  // far shore with round trees
-  ctx.fillStyle = "#3FA85A";
-  ctx.beginPath();
-  ctx.moveTo(0, 70);
-  for (let x = 0; x <= WORLD; x += 50)
-    ctx.lineTo(x, 52 + Math.sin(x * 0.013) * 14 + Math.sin(x * 0.05) * 6);
-  ctx.lineTo(WORLD, 0);
-  ctx.lineTo(0, 0);
-  ctx.closePath();
-  ctx.fill();
-  for (let k = 0; k < 9; k++)
-    ellipse(
-      ctx,
-      40 + k * 118 + rand() * 30,
-      38 + rand() * 12,
-      46 + rand() * 18,
-      38,
-      k % 2 ? "#2E8B4A" : "#35995A",
-    );
-  ctx.fillStyle = "#BEEFF7";
-  ctx.fillRect(0, 70, WORLD, 5);
-  // ripples
-  ctx.strokeStyle = "rgba(255,255,255,0.55)";
-  ctx.lineWidth = 5;
-  ctx.lineCap = "round";
-  for (let k = 0; k < 10; k++) {
-    const x = 60 + rand() * 880;
-    const y = 110 + rand() * 120;
+  ctx.fillStyle = "rgba(0,0,0,0.18)";
+  ctx.fillRect(0, top + h - 8, WORLD, 8);
+  for (let i = 0; i < WORLD / 50; i++) {
+    const x = i * 50 + 25;
+    ellipse(ctx, x, top + 26, 16, 16, "rgba(255,226,122,0.25)");
+    ellipse(ctx, x, top + 26, 8, 8, "#ffe27a");
+  }
+  // striped posts at the sides
+  for (const x of [22, WORLD - 22]) {
+    ctx.save();
     ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.quadraticCurveTo(x + 20, y - 7, x + 40, y);
-    ctx.stroke();
-  }
-  // lily pads and a lotus
-  lilyPad(ctx, 150, 170, 62, -0.5);
-  lilyPad(ctx, 260, 214, 40, 2.2);
-  lilyPad(ctx, 760, 150, 54, 1.0);
-  lilyPad(ctx, 880, 210, 44, -2.4);
-  for (let k = 0; k < 6; k++) {
-    const a = (k / 6) * Math.PI * 2;
-    ellipse(
-      ctx,
-      160 + Math.cos(a) * 14,
-      160 + Math.sin(a) * 7,
-      13,
-      8,
-      "#FF9EC2",
-    );
-  }
-  ellipse(ctx, 160, 158, 9, 6, "#FFE36B");
-  // reeds and cattails at the sides
-  for (const [x0, dir] of [
-    [30, 1],
-    [970, -1],
-  ] as const) {
-    for (let k = 0; k < 5; k++) {
-      const x = x0 + dir * k * 16;
-      const top = 120 + rand() * 60;
-      ctx.strokeStyle = k % 2 ? "#3E9A3A" : "#5DB54A";
-      ctx.lineWidth = 8;
+    ctx.rect(x - 18, h, 36, WORLD - h);
+    ctx.clip();
+    ctx.fillStyle = "#fff4e0";
+    ctx.fillRect(x - 18, h, 36, WORLD - h);
+    ctx.fillStyle = "#b8282f";
+    for (let y = h - 40; y < WORLD; y += 60) {
       ctx.beginPath();
-      ctx.moveTo(x, 300);
-      ctx.quadraticCurveTo(x + dir * 10, (300 + top) / 2, x + dir * 4, top);
-      ctx.stroke();
-      if (k % 2 === 0) {
-        ctx.fillStyle = "#8A5530";
-        ctx.beginPath();
-        ctx.roundRect(x + dir * 4 - 9, top - 4, 18, 46, 9);
-        ctx.fill();
-      }
+      ctx.moveTo(x - 18, y);
+      ctx.lineTo(x + 18, y - 30);
+      ctx.lineTo(x + 18, y);
+      ctx.lineTo(x - 18, y + 30);
+      ctx.closePath();
+      ctx.fill();
     }
+    ctx.restore();
   }
-  // the sandy edge and the meadow
-  ctx.fillStyle = "#F4DFA6";
-  ctx.beginPath();
-  ctx.moveTo(0, 260);
-  for (let x = 0; x <= WORLD; x += 40)
-    ctx.lineTo(x, 252 + Math.sin(x * 0.02) * 10);
-  ctx.lineTo(WORLD, WORLD);
-  ctx.lineTo(0, WORLD);
-  ctx.closePath();
-  ctx.fill();
-  const grass = ctx.createLinearGradient(0, 270, 0, WORLD);
-  grass.addColorStop(0, "#9BE36A");
-  grass.addColorStop(1, "#5EBE47");
-  ctx.fillStyle = grass;
-  ctx.beginPath();
-  ctx.moveTo(0, 290);
-  for (let x = 0; x <= WORLD; x += 40)
-    ctx.lineTo(x, 282 + Math.sin(x * 0.017 + 1) * 12);
-  ctx.lineTo(WORLD, WORLD);
-  ctx.lineTo(0, WORLD);
-  ctx.closePath();
-  ctx.fill();
-  // tufts and flowers, kept away from the holes
+  // the counter: green felt with a fine weave, darker at the back
+  const felt = ctx.createLinearGradient(0, 290, 0, WORLD);
+  felt.addColorStop(0, "#245f3a");
+  felt.addColorStop(1, "#2f7a4a");
+  ctx.fillStyle = felt;
+  ctx.fillRect(40, 290, WORLD - 80, WORLD - 290);
+  ctx.fillStyle = "rgba(0,0,0,0.08)";
+  for (let y = 296; y < WORLD; y += 8)
+    for (let x = 44 + ((y / 8) % 2) * 4; x < WORLD - 40; x += 8) ctx.fillRect(x, y, 2, 2);
+  // brass trim at the back edge of the counter
+  ctx.fillStyle = "#c99a3e";
+  ctx.fillRect(40, 286, WORLD - 80, 8);
+  ctx.fillStyle = "#ffe27a";
+  ctx.fillRect(40, 286, WORLD - 80, 2);
+  // a soft light from above, warm in the middle
+  const glow = ctx.createRadialGradient(WORLD / 2, 420, 60, WORLD / 2, 520, 620);
+  glow.addColorStop(0, "rgba(255,226,140,0.14)");
+  glow.addColorStop(1, "rgba(0,0,0,0.22)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(40, 290, WORLD - 80, WORLD - 290);
+  // tickets and a few stars painted on the felt, kept away from the holes
   const holes = layout(level);
   const clear = (x: number, y: number) =>
-    holes.every(
-      (h) =>
-        Math.abs(x - h.x) > 170 * h.s || Math.abs(y - h.y + 40) > 120 * h.s,
-    );
-  for (let k = 0; k < 70; k++) {
-    const x = rand() * WORLD;
-    const y = 300 + rand() * 690;
+    holes.every((hh) => Math.abs(x - hh.x) > 170 * hh.s || Math.abs(y - hh.y + 40) > 130 * hh.s);
+  for (let k = 0; k < 24; k++) {
+    const x = 80 + rand() * (WORLD - 160);
+    const y = 320 + rand() * 650;
     if (!clear(x, y)) continue;
-    if (k % 4 === 0) {
-      const col = ["#FFFFFF", "#FFE36B", "#FF9EC2"][k % 3];
-      for (let p = 0; p < 5; p++) {
-        const a = (p / 5) * Math.PI * 2;
-        ellipse(ctx, x + Math.cos(a) * 8, y + Math.sin(a) * 8, 7, 7, col);
-      }
-      ellipse(ctx, x, y, 5, 5, "#F2A33A");
-    } else {
-      ctx.strokeStyle = k % 2 ? "#4FAA3E" : "#78CC55";
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(x - 12, y - 18);
-      ctx.lineTo(x - 3, y + 4);
-      ctx.lineTo(x + 2, y - 24);
-      ctx.lineTo(x + 6, y + 4);
-      ctx.lineTo(x + 15, y - 16);
-      ctx.stroke();
-    }
+    ctx.fillStyle = "rgba(255,226,122,0.22)";
+    starPath(ctx, x, y, 10 + rand() * 6, rand() * 6);
+    ctx.fill();
   }
 }
 
@@ -414,18 +366,18 @@ function background(level: Level, size: number): HTMLCanvasElement {
   c.height = size;
   const ctx = c.getContext("2d")!;
   ctx.scale(size / WORLD, size / WORLD);
-  drawLakeBg(ctx, level);
+  drawFairBg(ctx, level);
   // the hole openings (behind the moles)
   for (const h of layout(level)) {
     ctx.save();
     ctx.translate(h.x, h.y);
     ctx.scale(h.s, h.s);
-    ellipse(ctx, 0, 30, 150, 46, "rgba(40,90,30,0.25)");
-    ellipse(ctx, 0, 6, 146, 62, "#A2683C");
-    ellipse(ctx, 0, -2, 140, 56, "#B97B48");
+    ellipse(ctx, 0, 30, 150, 46, "rgba(0,20,8,0.3)");
+    ellipse(ctx, 0, 6, 146, 62, "#b8862e");
+    ellipse(ctx, 0, -2, 140, 56, "#f5d89a");
     const g = ctx.createRadialGradient(0, -10, 10, 0, 0, 120);
-    g.addColorStop(0, "#1E1009");
-    g.addColorStop(1, "#4A2C17");
+    g.addColorStop(0, "#160a08");
+    g.addColorStop(1, "#3a1a12");
     ellipse(ctx, 0, 0, 116, 42, g as unknown as string);
     ctx.restore();
   }
@@ -566,97 +518,78 @@ function drawMole(
   }
 }
 
-/** The sleepy turtle: a green shell, a nightcap and a happy dozing face. */
-function drawTurtle(
+/** The sleeping baby mole: smaller and paler, eyes shut, a blue nightcap and Zzz. Leave it be! */
+function drawBaby(
   ctx: CanvasRenderingContext2D,
   startled: boolean,
   now: number,
 ) {
-  const shell = "#4FB35C";
-  const dark = "#2F8040";
-  // shell dome
+  const body = "#A07A5C";
+  const shade = "#866249";
+  ctx.save();
+  ctx.translate(0, 20);
+  ctx.scale(0.86, 0.86);
   ctx.beginPath();
-  ctx.moveTo(-96, 30);
-  ctx.lineTo(-96, -40);
-  ctx.bezierCurveTo(-96, -150, 96, -150, 96, -40);
-  ctx.lineTo(96, 30);
+  ctx.moveTo(-66, 40);
+  ctx.lineTo(-66, -96);
+  ctx.bezierCurveTo(-66, -190, 66, -190, 66, -96);
+  ctx.lineTo(66, 40);
   ctx.closePath();
-  ctx.fillStyle = shell;
+  ctx.fillStyle = body;
   ctx.fill();
   ctx.save();
   ctx.clip();
-  ctx.strokeStyle = dark;
-  ctx.lineWidth = 6;
-  // plates
-  const hex = (x: number, y: number, r: number) => {
-    ctx.beginPath();
-    for (let k = 0; k < 6; k++) {
-      const a = (k / 6) * Math.PI * 2 + Math.PI / 6;
-      ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.85);
-    }
-    ctx.closePath();
-    ctx.stroke();
-  };
-  hex(0, -84, 30);
-  hex(-56, -56, 26);
-  hex(56, -56, 26);
-  hex(-62, 6, 26);
-  hex(62, 6, 26);
-  ellipse(ctx, 60, -30, 30, 120, "rgba(0,0,0,0.12)");
+  ellipse(ctx, 70, -40, 34, 160, shade);
+  ellipse(ctx, -34, -128, 16, 24, "rgba(255,255,255,0.22)");
   ctx.restore();
-  // rim
-  ctx.fillStyle = "#E8D27A";
-  ctx.beginPath();
-  ctx.roundRect(-100, -14, 200, 22, 11);
-  ctx.fill();
-  // head in front
-  ellipse(ctx, 0, -12, 46, 40, "#A6E07A");
+  ellipse(ctx, 0, -72, 44, 38, "#F7D6BE");
+  ellipse(ctx, -44, -84, 13, 9, "rgba(255,120,150,0.55)");
+  ellipse(ctx, 44, -84, 13, 9, "rgba(255,120,150,0.55)");
   if (startled) {
-    for (const ex of [-17, 17]) {
-      ellipse(ctx, ex, -20, 11, 13, "#ffffff");
-      ellipse(ctx, ex, -19, 5, 6, "#1b1b1b");
+    for (const ex of [-24, 24]) {
+      ellipse(ctx, ex, -113, 12, 14, "#ffffff");
+      ellipse(ctx, ex, -112, 6, 7, "#1b1b1b");
     }
-    ellipse(ctx, 0, 8, 8, 10, "#7a2a2a");
+    ellipse(ctx, 0, -66, 9, 11, "#7a2a2a");
   } else {
-    ctx.strokeStyle = "#1b1b1b";
+    ctx.strokeStyle = "#3a2418";
     ctx.lineWidth = 5;
     ctx.lineCap = "round";
-    for (const ex of [-17, 17]) {
+    for (const ex of [-24, 24]) {
       ctx.beginPath();
-      ctx.moveTo(ex - 10, -20);
-      ctx.quadraticCurveTo(ex, -12, ex + 10, -20);
+      ctx.moveTo(ex - 11, -114);
+      ctx.quadraticCurveTo(ex, -106, ex + 11, -114);
       ctx.stroke();
     }
     ctx.beginPath();
-    ctx.moveTo(-9, 6);
-    ctx.quadraticCurveTo(0, 12, 9, 6);
+    ctx.moveTo(-8, -70);
+    ctx.quadraticCurveTo(0, -64, 8, -70);
     ctx.stroke();
-    ellipse(ctx, -30, -2, 9, 6, "rgba(255,120,150,0.45)");
-    ellipse(ctx, 30, -2, 9, 6, "rgba(255,120,150,0.45)");
   }
+  ellipse(ctx, 0, -90, 14, 10, "#E96D8A");
   // nightcap
-  ctx.fillStyle = "#5B8CFF";
+  ctx.fillStyle = "#6AA9E8";
   ctx.beginPath();
-  ctx.moveTo(-40, -38);
-  ctx.quadraticCurveTo(-6, -96, 52, -78);
-  ctx.quadraticCurveTo(34, -60, 40, -36);
+  ctx.moveTo(-60, -140);
+  ctx.quadraticCurveTo(-10, -222, 76, -186);
+  ctx.quadraticCurveTo(46, -168, 56, -136);
   ctx.closePath();
   ctx.fill();
   ctx.fillStyle = "#ffffff";
   ctx.beginPath();
-  ctx.roundRect(-44, -46, 88, 14, 7);
+  ctx.roundRect(-66, -150, 128, 18, 9);
   ctx.fill();
-  ellipse(ctx, 54, -78, 11, 11, "#ffffff");
-  // Zzz
+  ellipse(ctx, 80, -186, 13, 13, "#ffffff");
+  ctx.restore();
   if (!startled) {
     const z = (now / 900) % 1;
     ctx.fillStyle = "#EAF6FF";
-    ctx.strokeStyle = "#2a4a6a";
+    ctx.strokeStyle = "#2a3a6a";
     ctx.lineWidth = 5;
     ctx.font = `900 ${Math.round(30 + z * 12)}px system-ui, sans-serif`;
     ctx.globalAlpha = 1 - z;
-    ctx.strokeText("z", 70 + z * 30, -100 - z * 50);
-    ctx.fillText("z", 70 + z * 30, -100 - z * 50);
+    ctx.strokeText("z", 74 + z * 30, -150 - z * 50);
+    ctx.fillText("z", 74 + z * 30, -150 - z * 50);
     ctx.globalAlpha = 1;
   }
 }
@@ -677,18 +610,17 @@ function holeLip(ctx: CanvasRenderingContext2D) {
   ctx.ellipse(0, -2, 140, 56, 0, 0, Math.PI);
   ctx.ellipse(0, 0, 116, 42, 0, Math.PI, 0, true);
   ctx.closePath();
-  ctx.fillStyle = "#B97B48";
+  ctx.fillStyle = "#f5d89a";
   ctx.fill();
   ctx.beginPath();
   ctx.ellipse(0, 6, 146, 62, 0, 0, Math.PI);
   ctx.ellipse(0, 4, 138, 54, 0, Math.PI, 0, true);
   ctx.closePath();
-  ctx.fillStyle = "#A2683C";
+  ctx.fillStyle = "#b8862e";
   ctx.fill();
-  // pebbles
-  ellipse(ctx, -84, 38, 9, 6, "#8A5530");
-  ellipse(ctx, 70, 44, 7, 5, "#8A5530");
-  ellipse(ctx, 18, 52, 6, 4, "#CF9560");
+  // brass rivets on the rim
+  for (const a of [0.35, 0.9, 1.57, 2.24, 2.79])
+    ellipse(ctx, Math.cos(a) * 142, 2 + Math.sin(a) * 58, 5, 4, "#7a5a1a");
 }
 
 /* ---------- the mallet ---------- */
@@ -713,14 +645,14 @@ function drawMallet(
   ctx.rotate(angle);
   ctx.translate(-hx, -hy);
   // handle
-  ctx.strokeStyle = "#E9A866";
+  ctx.strokeStyle = "#C98A4A";
   ctx.lineCap = "round";
   ctx.lineWidth = 24;
   ctx.beginPath();
   ctx.moveTo(x + 10, y + 6);
   ctx.lineTo(hx + 10, hy + 6);
   ctx.stroke();
-  ctx.strokeStyle = "#3E9A3A";
+  ctx.strokeStyle = "#B8282F";
   ctx.lineWidth = 28;
   ctx.beginPath();
   ctx.moveTo(hx - 34, hy - 22);
@@ -730,9 +662,9 @@ function drawMallet(
   ctx.translate(x, y);
   ctx.rotate(Math.atan2(110, 150) - Math.PI / 2);
   ctx.scale(1 + squash * 0.12, 1 - squash * 0.12);
-  const body = "#FF5A5F";
-  const band = "#FFD23F";
-  const end = "#FF8A8D";
+  const body = "#D8333A";
+  const band = "#FFF4E0";
+  const end = "#F2E6CC";
   ctx.fillStyle = body;
   ctx.beginPath();
   ctx.roundRect(-74, -46, 148, 92, 22);
@@ -779,7 +711,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
 
   const holes = layout(st.level);
 
-  // Teach me: rings round the hole to tap and the turtle to leave alone (under the creatures)
+  // Teach me: rings round the hole to tap and the sleeping baby to leave alone (under the creatures)
   const tip = f.tip;
   const pulse = 0.5 + 0.5 * Math.sin(now / 160);
   if (tip) {
@@ -802,7 +734,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
       ctx.save();
       ctx.translate(h.x, h.y);
       ctx.scale(h.s, h.s);
-      ctx.strokeStyle = tip.kind === "gold" ? "#FFD23F" : "#C8F53B";
+      ctx.strokeStyle = tip.kind === "gold" ? "#FFD23F" : "#FFF4E0";
       ctx.lineWidth = 10 + pulse * 4;
       ctx.beginPath();
       ctx.ellipse(0, 0, 150 + pulse * 10, 62 + pulse * 6, 0, 0, Math.PI * 2);
@@ -849,7 +781,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
         ctx.translate(0, -30);
       }
       const blink = !dizzy && Math.floor((now + i * 977) / 120) % 28 === 0;
-      if (p.kind === "turtle") drawTurtle(ctx, dizzy, now);
+      if (p.kind === "turtle") drawBaby(ctx, dizzy, now);
       else drawMole(ctx, p.kind, dizzy, now, blink);
       if (dizzy && squash === 0 && p.kind !== "turtle")
         dizzyStars(ctx, -190, now);
@@ -857,8 +789,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
     }
     holeLip(ctx);
     if (f.keys && f.keys[hi]) {
-      ctx.fillStyle =
-        "rgba(10,31,43,0.45)";
+      ctx.fillStyle = "rgba(122,26,16,0.6)";
       ctx.beginPath();
       ctx.roundRect(-24, 62, 48, 40, 10);
       ctx.fill();
@@ -871,26 +802,25 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
     ctx.restore();
   }
 
-  // Hops' pointer: his face, peeking out of his shell, bobbing over the hole to tap
+  // Teach me's pointer: a gold arrow bobbing over the hole to tap
   if (tip && tip.hole !== null && holes[tip.hole]) {
     const h = holes[tip.hole];
-    const bob = f.reduced ? 0 : Math.sin(now / 140) * 8;
-    const x = h.x + 135 * h.s;
-    const y = h.y - 250 * h.s + bob;
+    const bob = f.reduced ? 0 : Math.sin(now / 140) * 10;
     ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(1.4 * h.s, 1.4 * h.s);
-    ellipse(ctx, 0, -6, 70, 56, "rgba(10,31,43,0.35)");
-    drawHopsPeek(ctx, 0, -6, 2, { x: -60, y: 90 }, { lid: 0.3 });
-    // arrow down-left to the hole
-    ctx.fillStyle = tip.kind === "gold" ? "#FFD23F" : "#C8F53B";
-    ctx.strokeStyle = "#14303A";
-    ctx.lineWidth = 4;
+    ctx.translate(h.x, h.y - 270 * h.s + bob);
+    ctx.scale(1.3 * h.s, 1.3 * h.s);
+    ctx.fillStyle = "#FFE27A";
+    ctx.strokeStyle = "#7A1A10";
+    ctx.lineWidth = 6;
+    ctx.lineJoin = "round";
     ctx.beginPath();
-    ctx.moveTo(-36, 30);
-    ctx.lineTo(-74, 76);
-    ctx.lineTo(-52, 74);
-    ctx.lineTo(-46, 96);
+    ctx.moveTo(-20, -60);
+    ctx.lineTo(20, -60);
+    ctx.lineTo(20, -10);
+    ctx.lineTo(44, -10);
+    ctx.lineTo(0, 36);
+    ctx.lineTo(-44, -10);
+    ctx.lineTo(-20, -10);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
@@ -950,7 +880,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
         ctx.textBaseline = "middle";
         ctx.lineWidth = 9;
         ctx.lineJoin = "round";
-        ctx.strokeStyle = "#14303A";
+        ctx.strokeStyle = "#7A1A10";
         ctx.strokeText(b.text ?? "", b.x, b.y);
         ctx.fillStyle = b.color;
         ctx.fillText(b.text ?? "", b.x, b.y);

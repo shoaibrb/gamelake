@@ -1433,7 +1433,7 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   whackamole: {
-    c: ["#2f3a26", "#20281a", "#181e13"],
+    c: ["#3a2a5a", "#241c3a", "#1d1a3a"],
     marks: [
       ["mound", 2, 100, 150, 0],
       ["mound", 98, 100, 150, 0, 0.045],

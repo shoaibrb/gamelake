@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Trucos de whack a mole: cómo hacer una puntuación alta",
   seoTitle: "Trucos de whack a mole: cómo sumar más puntos | GameLake",
   description:
-    "Cómo sumar muchos puntos en Golpea al topo: encadena combos, ve antes a por los dorados y el topo más antiguo, pon la mano en el centro y evita la tortuga.",
+    "Cómo sumar muchos puntos en Golpea al topo: encadena combos, ve antes a por los dorados y el topo más antiguo, pon la mano en el centro y evita al topito.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "Para hacer una puntuación alta en el juego del topo, **no cortes el combo**: no dejar escapar ni un topo vale más que ser rápido. Ve **primero a por los topos dorados**, golpea **el topo que salió antes** cuando haya dos fuera, deja la mano **en el centro** del campo y **no golpees nunca a la tortuga**, que resta puntos y pone el combo a cero.",
+    "Para hacer una puntuación alta en el juego del topo, **no cortes el combo**: no dejar escapar ni un topo vale más que ser rápido. Ve **primero a por los topos dorados**, golpea **el topo que salió antes** cuando haya dos fuera, deja la mano **en el centro** del campo y **no golpees nunca al topito**, que resta puntos y pone el combo a cero.",
   sections: [
     {
       heading: "1. Aprende cuánto vale cada cosa que sale",
@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
               "Suma 1 a tu combo y se esconde antes que un topo marrón",
             ],
             [
-              "Tortuga dormilona (gorro de dormir azul)",
+              "Topito dormilón (gorro de dormir azul)",
               "−25",
               "Pone tu combo a cero",
             ],
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Hay dos cosas que llaman la atención. Un topo dorado vale lo mismo que **cinco** marrones, así que siempre es el primer objetivo. Y tocar un agujero vacío es gratis, así que no pasa nada por golpear antes de tiempo cuando estás seguro de que un agujero va a abrirse. El único golpe que hace daño es el que le das a la tortuga.",
+          text: "Hay dos cosas que llaman la atención. Un topo dorado vale lo mismo que **cinco** marrones, así que siempre es el primer objetivo. Y tocar un agujero vacío es gratis, así que no pasa nada por golpear antes de tiempo cuando estás seguro de que un agujero va a abrirse. El único golpe que hace daño es el que le das al topito.",
         },
         {
           type: "diagram",
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
               { hole: 8, kind: "turtle", ring: "orange" },
             ],
           },
-          alt: "Un campo de nueve agujeros. Un topo dorado en el agujero del centro a la izquierda está rodeado de verde lima y marcado con un 1. Al fondo asoma un topo marrón. La tortuga con gorro de dormir, abajo a la derecha, está rodeada de naranja.",
+          alt: "Un campo de nueve agujeros. Un topo dorado en el agujero del centro a la izquierda está rodeado de verde lima y marcado con un 1. Al fondo asoma un topo marrón. El topito con gorro de dormir, abajo a la derecha, está rodeado de naranja.",
           caption:
-            "Primero el dorado (círculo lima) y luego el topo marrón. El círculo naranja significa que no se toca: es la tortuga.",
+            "Primero el dorado (círculo lima) y luego el topo marrón. El círculo naranja significa que no se toca: es el topito.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "El combo se acaba cuando **un topo o un topo dorado se esconde sin que lo hayas golpeado**, o cuando golpeas a la tortuga. Fallar en un agujero vacío no lo corta. Eso cambia tu forma de jugar: veinte topos marrones golpeados en una sola racha suman **480 puntos**, mientras que los mismos veinte topos en rachas cortas de cuatro solo suman 200. Dejar escapar un topo en mitad de una racha larga te cuesta mucho más que los 10 puntos que valía.",
+          text: "El combo se acaba cuando **un topo o un topo dorado se esconde sin que lo hayas golpeado**, o cuando golpeas al topito. Fallar en un agujero vacío no lo corta. Eso cambia tu forma de jugar: veinte topos marrones golpeados en una sola racha suman **480 puntos**, mientras que los mismos veinte topos en rachas cortas de cuatro solo suman 200. Dejar escapar un topo en mitad de una racha larga te cuesta mucho más que los 10 puntos que valía.",
         },
         {
           type: "tip",
@@ -147,18 +147,18 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. No golpees nunca a la tortuga",
+      heading: "5. No golpees nunca al topito",
       blocks: [
         {
           type: "p",
-          text: "La tortuga dormilona es lo único del juego que castiga la velocidad. Golpearla resta 25 puntos y borra tu combo, así que un toque despistado durante una racha de ×4 te puede costar cientos de puntos. Además, las tortugas se quedan fuera más tiempo que los topos y salen más a menudo al final de la ronda, justo cuando más rápido estás tocando.",
+          text: "El topito dormilón es lo único del juego que castiga la velocidad. Golpearla resta 25 puntos y borra tu combo, así que un toque despistado durante una racha de ×4 te puede costar cientos de puntos. Además, los topitos se quedan fuera más tiempo que los topos y salen más a menudo al final de la ronda, justo cuando más rápido estás tocando.",
         },
         {
           type: "ul",
           items: [
-            "**Aprende su forma.** La tortuga es más ancha que un topo, verde, con caparazón y un gorro de dormir azul. Los topos son altos y marrones (o dorados).",
-            "**Mira y luego toca.** Si ves algo verde por el rabillo del ojo, frena una fracción de segundo.",
-            "**Déjala en paz.** Nunca tienes que hacer nada con la tortuga. Se hunde sola, y dejarla ir no cuesta nada.",
+            "**Aprende a reconocerlo.** El topito es más pequeño y más claro que los demás, con los ojos cerrados y un gorro de dormir azul. Los topos que hay que golpear están bien despiertos y son marrones (o dorados).",
+            "**Mira y luego toca.** Si ves un gorro azul por el rabillo del ojo, frena una fracción de segundo.",
+            "**Déjala en paz.** Nunca tienes que hacer nada con el topito. Se hunde solo, y dejarlo ir no cuesta nada.",
           ],
         },
       ],
@@ -168,11 +168,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada nivel cambia el campo y el ritmo. En **Fácil** hay 6 agujeros y al principio los topos se quedan fuera casi dos segundos. **Medio** tiene 9 agujeros y hasta tres topos a la vez. **Difícil** tiene 9 agujeros, topos que al final de la ronda se esconden en medio segundo más o menos, y más tortugas. Las estrellas se ganan según tu puntuación en cada nivel, así que una ronda de tres estrellas en Fácil es un gran objetivo antes de subir.",
+          text: "Cada nivel cambia el campo y el ritmo. En **Fácil** hay 6 agujeros y al principio los topos se quedan fuera casi dos segundos. **Medio** tiene 9 agujeros y hasta tres topos a la vez. **Difícil** tiene 9 agujeros, topos que al final de la ronda se esconden en medio segundo más o menos, y más topitos. Las estrellas se ganan según tu puntuación en cada nivel, así que una ronda de tres estrellas en Fácil es un gran objetivo antes de subir.",
         },
         {
           type: "p",
-          text: "Activa **Enséñame** para practicar con Hops: te señala el próximo agujero por el que saldrá un topo antes de que salga, te avisa cuando aparece la tortuga y hace la ronda un poco más lenta. Las rondas con ayuda no cuentan para tu récord, así que puedes experimentar tranquilo. Cuando estés listo, el **Diario** da a todo el mundo los mismos topos en los mismos agujeros, así que es la forma más justa de comparar puntuaciones con tus amigos, y la pestaña **Carrera** te deja jugar la misma ronda que otra persona a la vez y ver su puntuación en directo.",
+          text: "Activa **Enséñame** para practicar con Hops: te señala el próximo agujero por el que saldrá un topo antes de que salga, te avisa cuando aparece el topito y hace la ronda un poco más lenta. Las rondas con ayuda no cuentan para tu récord, así que puedes experimentar tranquilo. Cuando estés listo, el **Diario** da a todo el mundo los mismos topos en los mismos agujeros, así que es la forma más justa de comparar puntuaciones con tus amigos, y la pestaña **Carrera** te deja jugar la misma ronda que otra persona a la vez y ver su puntuación en directo.",
         },
         {
           type: "p",
@@ -184,11 +184,11 @@ const article: TranslatedArticle = {
   faq: [
     [
       "¿Cuál es la mejor estrategia para el juego del topo?",
-      "Mantén vivo el combo: golpea cada topo antes de que se esconda, primero los dorados, el más antiguo cuando haya dos fuera, y nunca la tortuga. Un combo largo multiplica tus puntos hasta por cuatro.",
+      "Mantén vivo el combo: golpea cada topo antes de que se esconda, primero los dorados, el más antiguo cuando haya dos fuera, y nunca al topito. Un combo largo multiplica tus puntos hasta por cuatro.",
     ],
     [
       "¿Fallar quita puntos?",
-      "No. Tocar un agujero vacío no cuesta nada y no corta el combo. Solo te perjudica dejar escapar un topo (que acaba con el combo) o golpear a la tortuga (−25 puntos y se acaba el combo).",
+      "No. Tocar un agujero vacío no cuesta nada y no corta el combo. Solo te perjudica dejar escapar un topo (que acaba con el combo) o golpear al topito (−25 puntos y se acaba el combo).",
     ],
     [
       "¿Cuántos puntos vale un topo dorado?",
@@ -200,7 +200,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Por qué siempre pierdo el combo al final?",
-      "Según pasan los 60 segundos, los topos salen más a menudo y se esconden antes, así que hay dos o tres fuera a la vez. Golpea el que salió primero, porque es el primero en esconderse, y no dejes que la tortuga te tiente.",
+      "Según pasan los 60 segundos, los topos salen más a menudo y se esconden antes, así que hay dos o tres fuera a la vez. Golpea el que salió primero, porque es el primero en esconderse, y no dejes que el topito te tiente.",
     ],
   ],
   related: [

@@ -611,7 +611,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
       }
       if (ev.up) {
         moleSfx.comboUp(ev.mult);
-        gg.bits.push(textBit(500, 330, `×${ev.mult}!`, "#C8F53B", 96, 70));
+        gg.bits.push(textBit(500, 330, `×${ev.mult}!`, "#FFE27A", 96, 70));
         if (gg.teach && !gg.streakTaught) {
           gg.streakTaught = true;
           showTip("streak", true);
@@ -912,7 +912,8 @@ export function WhackAMole({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      scene="snake-water"
+      room={{ id: "whackamole", title: gameName("whackamole", locale), board: true }}
+      scene="whackamole"
       modes={modes}
       mode={mode}
       onMode={(m) => {

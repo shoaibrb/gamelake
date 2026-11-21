@@ -90,7 +90,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La version de GameLake installe le jeu sur la rive ensoleillée d'un lac. Les taupes sortent de trous de boue dans la prairie, et deux ajouts rendent le jeu plus intéressant que l'original d'arcade : des **taupes dorées** qui valent cinq fois plus, et une **tortue endormie** en bonnet de nuit qui vous coûte des points si vous la tapez. Les manches durent 60 secondes et accélèrent au fil du temps, et taper des taupes à la suite fait monter un **combo** qui multiplie vos points.",
+          text: "La version de GameLake installe le jeu dans un stand de fête foraine, la nuit. Les taupes sortent de trous cerclés de laiton dans un comptoir en feutre vert, et deux ajouts rendent le jeu plus intéressant que l'original d'arcade : des **taupes dorées** qui valent cinq fois plus, et un **bébé taupe endormi** en bonnet de nuit qui vous coûte des points si vous le tapez. Les manches durent 60 secondes et accélèrent au fil du temps, et taper des taupes à la suite fait monter un **combo** qui multiplie vos points.",
         },
         {
           type: "diagram",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
               { hole: 4, kind: "gold" },
             ],
           },
-          alt: "Le terrain Facile de GameLake : six trous de boue sur deux rangées dans une prairie verte. Une taupe brune est sortie au fond à gauche, la tortue endormie en bonnet de nuit bleu au fond à droite, et une taupe dorée à couronne devant au milieu.",
+          alt: "Le terrain Facile de GameLake : six trous cerclés de laiton sur deux rangées dans le feutre vert du stand. Une taupe brune est sortie au fond à gauche, le bébé taupe endormi en bonnet de nuit bleu au fond à droite, et une taupe dorée à couronne devant au milieu.",
           caption:
-            "Le terrain Facile de GameLake : une taupe brune (10 points), la tortue endormie (laissez-la tranquille) et une taupe dorée (50 points).",
+            "Le terrain Facile de GameLake : une taupe brune (10 points), le bébé taupe endormi (laissez-le tranquille) et une taupe dorée (50 points).",
         },
         {
           type: "p",

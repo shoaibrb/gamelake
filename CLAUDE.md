@@ -998,6 +998,17 @@ Cover from `/home/claude/tools/arcade/cover_bp.py` (not covers.js). Test: `/home
 hints, then careless moves to the end card). Hops' bubble (`HopChip`) no longer catches taps (`pointer-events: none`): it sat over
 the board's top-left and ate the first tap there in every room game.
 
+## Whack-a-Mole "County Fair" (21 Nov 2026)
+Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room`, `ROOMS.whackamole`: red bar, gold line, Rye from
+`/fonts/hangman.css`, its own fairground polka `tune`, track "Carnival Polka"), upright only. draw.ts paints a stall at night (sky with a
+big wheel and tents, a striped awning with bulbs, striped posts, a green felt counter with brass trim, brass-rimmed holes), a red mallet
+with cream ends, and a gold arrow for Teach me (no Hops drawn on the field). The sleepy turtle is now a SLEEPING BABY MOLE (paler,
+smaller, eyes shut, blue nightcap, `drawBaby`); its id stays `turtle` in the engine, the table plugin and diagram specs. Strings,
+quick start, blurbs, gameSeo, page guides and the two articles in every language say baby mole and fairground stall
+(`/home/claude/tools/arcade/wam_text.py`). The field sits centred in the room's table and grows in full screen (`--room-w/h`).
+Diagram `whackamole` draws the felt and brass holes (ring colours lime/orange kept: the articles name them). Cover
+`/home/claude/tools/arcade/cover_wam.py`. Test `/home/claude/tests/wam/play.py pc|ph` (a 60 s round to the end card).
+
 ## Brick Breaker levels
 Sunset Arcade look (Nov 2026: `draw.ts`, own music and effects in `audio.ts`). Endless levels per difficulty (`gen.ts`:
 levels 1–5 are the hand-made ones in `levels.ts`, then `makeLevel(diff, n)` generates level n from diff + n, the same for

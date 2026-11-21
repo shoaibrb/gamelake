@@ -3,8 +3,9 @@ import { layout } from "@/games/whackamole/draw";
 import { Arrow, C, Svg } from "./Diagram";
 
 /*
- * Whack-a-Mole field for the guides: the game's own hole layout (the meadow part of the
- * 1000 × 1000 world), with moles, golden moles and the turtle drawn in the game's colours.
+ * Whack-a-Mole field for the guides: the game's own hole layout (the counter part of the
+ * 1000 × 1000 world, "County Fair": green felt, brass-rimmed holes), with moles, golden moles and the
+ * sleeping baby mole (kind "turtle", the engine's old id) drawn in the game's colours.
  */
 
 const TOP = 200;
@@ -19,26 +20,15 @@ function Creature({
   const dy = low ? 70 : 0;
   if (kind === "turtle")
     return (
-      <g transform={`translate(0 ${dy})`}>
-        <path d="M-96 30 V-40 C-96 -150 96 -150 96 -40 V30Z" fill="#4FB35C" />
-        <path
-          d="M-30 -104 l30 -18 30 18 0 30 -30 18 -30 -18Z M-90 -36 l30 -18 26 18 0 30 M90 -36 l-30 -18 -26 18 0 30"
-          fill="none"
-          stroke="#2F8040"
-          strokeWidth="7"
-        />
-        <rect x="-100" y="-14" width="200" height="22" rx="11" fill="#E8D27A" />
-        <ellipse cx="0" cy="-12" rx="46" ry="40" fill="#A6E07A" />
-        <path
-          d="M-27 -20 q10 9 20 0 M7 -20 q10 9 20 0"
-          stroke="#1b1b1b"
-          strokeWidth="5"
-          fill="none"
-          strokeLinecap="round"
-        />
-        <path d="M-40 -38 Q-6 -96 52 -78 Q34 -60 40 -36Z" fill="#5B8CFF" />
-        <rect x="-44" y="-46" width="88" height="14" rx="7" fill="#fff" />
-        <circle cx="54" cy="-78" r="11" fill="#fff" />
+      <g transform={`translate(0 ${dy + 20}) scale(0.86)`}>
+        <path d="M-66 40 V-96 C-66 -190 66 -190 66 -96 V40Z" fill="#A07A5C" />
+        <path d="M36 40 V-96 C36 -140 26 -165 12 -176 C50 -168 66 -135 66 -96 V40Z" fill="#866249" />
+        <ellipse cx="0" cy="-72" rx="44" ry="38" fill="#F7D6BE" />
+        <path d="M-35 -114 q11 8 22 0 M13 -114 q11 8 22 0" stroke="#3a2418" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <ellipse cx="0" cy="-90" rx="14" ry="10" fill="#E96D8A" />
+        <path d="M-60 -140 Q-10 -222 76 -186 Q46 -168 56 -136Z" fill="#6AA9E8" />
+        <rect x="-66" y="-150" width="128" height="18" rx="9" fill="#fff" />
+        <circle cx="80" cy="-186" r="13" fill="#fff" />
       </g>
     );
   const gold = kind === "gold";
@@ -92,8 +82,8 @@ export function WhackAMole({ d, alt }: { d: WhackAMoleDiagram; alt: string }) {
           x2="0"
           y2="1"
         >
-          <stop offset="0" stopColor="#9BE36A" />
-          <stop offset="1" stopColor="#5EBE47" />
+          <stop offset="0" stopColor="#245f3a" />
+          <stop offset="1" stopColor="#2f7a4a" />
         </linearGradient>
       </defs>
       <rect
@@ -103,6 +93,8 @@ export function WhackAMole({ d, alt }: { d: WhackAMoleDiagram; alt: string }) {
         height={1000 - TOP}
         rx="44"
         fill={`url(#wm-g-${h0.toString(36)})`}
+        stroke="#c99a3e"
+        strokeWidth="14"
       />
       {holes.map((h, i) => {
         const u = up.get(i);
@@ -121,9 +113,9 @@ export function WhackAMole({ d, alt }: { d: WhackAMoleDiagram; alt: string }) {
                 strokeDasharray={u.ring === "orange" ? "26 16" : undefined}
               />
             )}
-            <ellipse cx="0" cy="6" rx="146" ry="62" fill="#A2683C" />
-            <ellipse cx="0" cy="-2" rx="140" ry="56" fill="#B97B48" />
-            <ellipse cx="0" cy="0" rx="116" ry="42" fill="#2A170C" />
+            <ellipse cx="0" cy="6" rx="146" ry="62" fill="#b8862e" />
+            <ellipse cx="0" cy="-2" rx="140" ry="56" fill="#f5d89a" />
+            <ellipse cx="0" cy="0" rx="116" ry="42" fill="#1e0e0a" />
             {u && (
               <>
                 <clipPath id={id}>
@@ -136,7 +128,7 @@ export function WhackAMole({ d, alt }: { d: WhackAMoleDiagram; alt: string }) {
             )}
             <path
               d="M-140 -2 A140 56 0 0 0 140 -2 L116 0 A116 42 0 0 1 -116 0Z"
-              fill="#B97B48"
+              fill="#f5d89a"
             />
             {u?.label && (
               <g transform={`translate(${h.x < 400 ? -118 : 118} -150)`}>

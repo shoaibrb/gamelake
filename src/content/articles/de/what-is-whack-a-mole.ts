@@ -90,7 +90,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Die Version von GameLake verlegt das Spiel an ein sonniges Seeufer. Maulwürfe schauen aus Schlammlöchern in der Wiese, und zwei Extras machen es spannender als das Arcade-Original: **goldene Maulwürfe**, die fünfmal so viel wert sind, und eine **schläfrige Schildkröte** mit Schlafmütze, die dich Punkte kostet, wenn du sie haust. Runden dauern 60 Sekunden und werden immer schneller, und wer Maulwürfe in Folge trifft, baut eine **Combo** auf, die die Punkte vervielfacht.",
+          text: "Die Version von GameLake verlegt das Spiel an eine Jahrmarktsbude bei Nacht. Maulwürfe schauen aus messingumrandeten Löchern in einer grünen Filztheke, und zwei Extras machen es spannender als das Arcade-Original: **goldene Maulwürfe**, die fünfmal so viel wert sind, und ein **schlafendes Maulwurfbaby** mit Schlafmütze, das dich Punkte kostet, wenn du es haust. Runden dauern 60 Sekunden und werden immer schneller, und wer Maulwürfe in Folge trifft, baut eine **Combo** auf, die die Punkte vervielfacht.",
         },
         {
           type: "diagram",
@@ -103,9 +103,9 @@ const article: TranslatedArticle = {
               { hole: 4, kind: "gold" },
             ],
           },
-          alt: "Das Feld von Leicht auf GameLake: sechs Schlammlöcher in zwei Reihen auf einer grünen Wiese. Hinten links ist ein brauner Maulwurf oben, hinten rechts die schläfrige Schildkröte mit blauer Schlafmütze und vorne in der Mitte ein goldener Maulwurf mit Krone.",
+          alt: "Das Feld von Leicht auf GameLake: sechs messingumrandete Löcher in zwei Reihen im grünen Filz der Bude. Hinten links ist ein brauner Maulwurf oben, hinten rechts das schlafende Maulwurfbaby mit blauer Schlafmütze und vorne in der Mitte ein goldener Maulwurf mit Krone.",
           caption:
-            "Das Feld von Leicht auf GameLake: ein brauner Maulwurf (10 Punkte), die schläfrige Schildkröte (in Ruhe lassen) und ein goldener Maulwurf (50 Punkte).",
+            "Das Feld von Leicht auf GameLake: ein brauner Maulwurf (10 Punkte), das schlafende Maulwurfbaby (in Ruhe lassen) und ein goldener Maulwurf (50 Punkte).",
         },
         {
           type: "p",

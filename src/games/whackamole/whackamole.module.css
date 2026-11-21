@@ -10,11 +10,12 @@
   width: min(100%, 600px, max(320px, calc(100dvh - 350px)));
   min-width: min(100%, 280px);
   margin: 4px auto;
-  border-radius: 22px;
+  border-radius: 10px;
   overflow: hidden;
   box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.22),
-    0 10px 24px rgba(2, 20, 26, 0.45);
+    0 0 0 4px #ffe27a,
+    0 0 0 9px #9a1f26,
+    0 14px 30px rgba(10, 4, 20, 0.55);
   transition: filter 0.3s;
 }
 /* with a mouse the mallet follows the pointer, so the arrow is hidden */
@@ -40,9 +41,10 @@
   padding: 12px 24px;
   border: 0;
   border-radius: 999px;
-  background: rgba(6, 21, 30, 0.8);
-  color: #eef6ee;
-  font: 800 18px var(--font-display);
+  background: #b8282f;
+  box-shadow: inset 0 0 0 3px #ffe27a, 0 6px 14px rgba(0, 0, 0, 0.4);
+  color: #fff8ec;
+  font: 400 19px "Rye", Georgia, serif;
   cursor: pointer;
   animation: breathe 1.4s ease-in-out infinite;
 }
@@ -126,8 +128,8 @@
   white-space: nowrap;
 }
 .teachBtn.teachOn {
-  background: #c8f53b;
-  color: #0a1f2b;
+  background: #ffe27a;
+  color: #7a1a10;
   box-shadow: inset 0 0 0 2px rgba(10, 31, 43, 0.25);
 }
 .teachLabel {
@@ -148,4 +150,16 @@
   .field {
     width: min(100%, max(320px, calc(100dvh - 320px)));
   }
+}
+
+/* full screen: the stall grows to the room the frame has left (RoomFrame sets --room-w / --room-h) */
+:global(html.gl-full) [data-room-table] .field {
+  width: min(calc(var(--room-w, 100vw) - 24px), calc(var(--room-h, 100vh) - 110px));
+  max-width: none;
+}
+/* the stall sits in the middle of the frame's table (phones: the table is taller than the square field) */
+:global([data-room-table]):has(.field) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }

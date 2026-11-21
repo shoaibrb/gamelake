@@ -36,8 +36,8 @@ export type WhackStrings = {
 
 export const whackStrings: Record<Locale, WhackStrings> = {
   en: {
-    help: "Click the moles (or press Q W E / A S D / Z X C) before they hide. Golden moles are worth 5×, and don't bonk the sleepy turtle! P to pause.",
-    helpTouch: "Tap the moles. Gold ones score 5×. Let the turtle sleep!",
+    help: "Click the moles (or press Q W E / A S D / Z X C) before they hide. Golden moles are worth 5×, and don't bonk the sleeping baby mole! P to pause.",
+    helpTouch: "Tap the moles. Gold ones score 5×. Let the baby mole sleep!",
     time: "Time",
     combo: "Combo",
     start: "Click or press a key to start",
@@ -62,7 +62,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "That hole is next! Get your mallet ready over it before the mole pops up.",
         gold: "A golden mole! Tap it first: it's worth 5 times more and hides fast.",
         turtle:
-          "Leave the turtle alone! He's only napping, and bonking him costs points.",
+          "Leave the baby mole alone! It's only napping, and bonking it costs points.",
         two: "Two moles up! Tap the one that came up first: it will hide first.",
         streak:
           "Five in a row: double points! Don't let any mole get away, or the combo starts over.",
@@ -72,11 +72,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: ["Mallets ready!", "Here come the moles!", "Bonk time!"],
       combo: (m) => `Combo ×${m}!`,
       gold: ["Golden mole! Shiny!", "Ka-ching!", "Gold bonk!"],
-      turtle: [
-        "Oops! Not the turtle!",
-        "Shh, he was sleeping!",
-        "Poor turtle!",
-      ],
+      turtle: ["Oops! Not the baby!", "Shh, it was sleeping!", "Poor little mole!"],
       lost: "One got away! Combo reset.",
       hurry: "10 seconds left!",
       great: ["What a round!", "Mole master!", "Bonk-tastic!"],
@@ -84,9 +80,9 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   es: {
-    help: "Haz clic en los topos (o pulsa Q W E / A S D / Z X C) antes de que se escondan. Los topos dorados valen 5×, ¡y no golpees a la tortuga dormilona! P para pausar.",
+    help: "Haz clic en los topos (o pulsa Q W E / A S D / Z X C) antes de que se escondan. Los topos dorados valen 5×, ¡y no golpees al topito dormilón! P para pausar.",
     helpTouch:
-      "Toca los topos. Los dorados valen 5×. ¡Deja dormir a la tortuga!",
+      "Toca los topos. Los dorados valen 5×. ¡Deja dormir al topito!",
     time: "Tiempo",
     combo: "Combo",
     start: "Haz clic o pulsa una tecla para empezar",
@@ -112,7 +108,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "¡Ese agujero es el siguiente! Ten el mazo listo encima antes de que salga el topo.",
         gold: "¡Un topo dorado! Tócalo primero: vale 5 veces más y se esconde rápido.",
         turtle:
-          "¡Deja a la tortuga! Solo está durmiendo la siesta y golpearla resta puntos.",
+          "¡Deja al topito! Solo está durmiendo la siesta y golpearlo resta puntos.",
         two: "¡Dos topos fuera! Toca primero el que salió antes: se esconderá antes.",
         streak:
           "Cinco seguidos: ¡puntos dobles! No dejes escapar ningún topo o el combo vuelve a empezar.",
@@ -122,11 +118,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: ["¡Mazos listos!", "¡Ahí vienen los topos!", "¡A golpear!"],
       combo: (m) => `¡Combo ×${m}!`,
       gold: ["¡Topo dorado! ¡Cómo brilla!", "¡Premio!", "¡Golpe de oro!"],
-      turtle: [
-        "¡Uy! ¡La tortuga no!",
-        "¡Chis, estaba durmiendo!",
-        "¡Pobre tortuga!",
-      ],
+      turtle: ["¡Uy! ¡El topito no!", "¡Chis, estaba durmiendo!", "¡Pobre topito!"],
       lost: "¡Se escapó uno! El combo vuelve a cero.",
       hurry: "¡Quedan 10 segundos!",
       great: ["¡Vaya ronda!", "¡Maestro de los topos!", "¡Golpes de campeón!"],
@@ -134,9 +126,9 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   pt: {
-    help: "Clique nas toupeiras (ou aperte Q W E / A S D / Z X C) antes que elas se escondam. Toupeiras douradas valem 5×, e não acerte a tartaruga dorminhoca! P para pausar.",
+    help: "Clique nas toupeiras (ou aperte Q W E / A S D / Z X C) antes que elas se escondam. Toupeiras douradas valem 5×, e não acerte a toupeirinha dorminhoca! P para pausar.",
     helpTouch:
-      "Toque nas toupeiras. As douradas valem 5×. Deixe a tartaruga dormir!",
+      "Toque nas toupeiras. As douradas valem 5×. Deixe a toupeirinha dormir!",
     time: "Tempo",
     combo: "Combo",
     start: "Clique ou aperte uma tecla para começar",
@@ -162,7 +154,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "Esse buraco é o próximo! Deixe o martelo pronto em cima antes de a toupeira sair.",
         gold: "Uma toupeira dourada! Acerte ela primeiro: vale 5 vezes mais e se esconde rápido.",
         turtle:
-          "Deixe a tartaruga em paz! Ela só está cochilando, e acertar ela tira pontos.",
+          "Deixe a toupeirinha em paz! Ela só está cochilando, e acertar ela tira pontos.",
         two: "Duas toupeiras de fora! Acerte primeiro a que saiu antes: ela vai se esconder antes.",
         streak:
           "Cinco seguidas: pontos em dobro! Não deixe nenhuma toupeira escapar, ou o combo recomeça.",
@@ -176,11 +168,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       ],
       combo: (m) => `Combo ×${m}!`,
       gold: ["Toupeira dourada! Que brilho!", "Bingo!", "Martelada de ouro!"],
-      turtle: [
-        "Opa! A tartaruga não!",
-        "Psiu, ela estava dormindo!",
-        "Coitada da tartaruga!",
-      ],
+      turtle: ["Opa! A toupeirinha não!", "Psiu, ela estava dormindo!", "Coitada da toupeirinha!"],
       lost: "Uma escapou! O combo zerou.",
       hurry: "Faltam 10 segundos!",
       great: ["Que rodada!", "Mestre das toupeiras!", "Marteladas de campeão!"],
@@ -188,9 +176,9 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   tr: {
-    help: "Köstebekler saklanmadan tıkla (ya da Q W E / A S D / Z X C tuşlarına bas). Altın köstebekler 5 kat puan verir, uykucu kaplumbağaya vurma! Duraklatmak için P.",
+    help: "Köstebekler saklanmadan tıkla (ya da Q W E / A S D / Z X C tuşlarına bas). Altın köstebekler 5 kat puan verir, uyuyan yavru köstebeğe vurma! Duraklatmak için P.",
     helpTouch:
-      "Köstebeklere dokun. Altın olanlar 5 kat puan! Kaplumbağayı uyut!",
+      "Köstebeklere dokun. Altın olanlar 5 kat puan! Yavru köstebeği uyut!",
     time: "Süre",
     combo: "Kombo",
     start: "Başlamak için tıkla ya da bir tuşa bas",
@@ -216,7 +204,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "Sıradaki delik bu! Köstebek çıkmadan tokmağını üstünde hazır tut.",
         gold: "Altın köstebek! Önce ona vur: 5 kat puan verir ve çabuk saklanır.",
         turtle:
-          "Kaplumbağaya dokunma! Sadece kestiriyor, ona vurursan puan kaybedersin.",
+          "Yavru köstebeğe dokunma! Sadece kestiriyor, ona vurursan puan kaybedersin.",
         two: "İki köstebek dışarıda! Önce çıkana vur: o daha önce saklanacak.",
         streak:
           "Arka arkaya beş: çift puan! Hiçbir köstebeği kaçırma, yoksa kombo sıfırlanır.",
@@ -230,11 +218,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       ],
       combo: (m) => `Kombo ×${m}!`,
       gold: ["Altın köstebek! Parıl parıl!", "Şıngırdak!", "Altın vuruş!"],
-      turtle: [
-        "Eyvah! Kaplumbağa değil!",
-        "Şşş, uyuyordu!",
-        "Zavallı kaplumbağa!",
-      ],
+      turtle: ["Eyvah! Yavru değil!", "Şşş, uyuyordu!", "Zavallı yavru!"],
       lost: "Biri kaçtı! Kombo sıfırlandı.",
       hurry: "10 saniye kaldı!",
       great: ["Ne tur ama!", "Köstebek ustası!", "Şampiyon vuruşlar!"],
@@ -242,9 +226,9 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   fr: {
-    help: "Cliquez sur les taupes (ou appuyez sur A Z E / Q S D / W X C) avant qu'elles se cachent. Les taupes dorées valent 5×, et ne tapez pas la tortue qui dort ! P pour la pause.",
+    help: "Cliquez sur les taupes (ou appuyez sur A Z E / Q S D / W X C) avant qu'elles se cachent. Les taupes dorées valent 5×, et ne tapez pas le bébé taupe qui dort ! P pour la pause.",
     helpTouch:
-      "Touchez les taupes. Les dorées valent 5×. Laissez dormir la tortue !",
+      "Touchez les taupes. Les dorées valent 5×. Laissez dormir le bébé taupe !",
     time: "Temps",
     combo: "Combo",
     start: "Cliquez ou appuyez sur une touche pour commencer",
@@ -270,7 +254,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "Ce trou est le prochain ! Préparez le maillet au-dessus avant que la taupe sorte.",
         gold: "Une taupe dorée ! Tapez-la d'abord : elle vaut 5 fois plus et se cache vite.",
         turtle:
-          "Laissez la tortue tranquille ! Elle fait juste la sieste, et la taper coûte des points.",
+          "Laissez le bébé taupe tranquille ! Il fait juste la sieste, et le taper coûte des points.",
         two: "Deux taupes dehors ! Tapez d'abord celle sortie en premier : elle se cachera en premier.",
         streak:
           "Cinq d'affilée : points doublés ! Ne laissez filer aucune taupe, sinon le combo repart à zéro.",
@@ -284,11 +268,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       ],
       combo: (m) => `Combo ×${m} !`,
       gold: ["Taupe dorée ! Ça brille !", "Jackpot !", "Coup en or !"],
-      turtle: [
-        "Oups ! Pas la tortue !",
-        "Chut, elle dormait !",
-        "Pauvre tortue !",
-      ],
+      turtle: ["Oups ! Pas le bébé !", "Chut, il dormait !", "Pauvre petit !"],
       lost: "Une taupe s'est échappée ! Combo remis à zéro.",
       hurry: "Plus que 10 secondes !",
       great: ["Quelle manche !", "Roi des taupes !", "Des coups de champion !"],
@@ -296,9 +276,9 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   de: {
-    help: "Klick die Maulwürfe an (oder drück Q W E / A S D / Y X C), bevor sie sich verstecken. Goldene Maulwürfe zählen 5×, und hau nicht die schlafende Schildkröte! P für Pause.",
+    help: "Klick die Maulwürfe an (oder drück Q W E / A S D / Y X C), bevor sie sich verstecken. Goldene Maulwürfe zählen 5×, und hau nicht das schlafende Maulwurfbaby! P für Pause.",
     helpTouch:
-      "Tipp die Maulwürfe an. Goldene zählen 5×. Lass die Schildkröte schlafen!",
+      "Tipp die Maulwürfe an. Goldene zählen 5×. Lass das Maulwurfbaby schlafen!",
     time: "Zeit",
     combo: "Combo",
     start: "Klicken oder Taste drücken zum Starten",
@@ -324,7 +304,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "Das Loch ist als Nächstes dran! Halte den Hammer schon darüber, bevor der Maulwurf rauskommt.",
         gold: "Ein goldener Maulwurf! Hau ihn zuerst: Er zählt 5-mal so viel und versteckt sich schnell.",
         turtle:
-          "Lass die Schildkröte in Ruhe! Sie macht nur ein Nickerchen, und sie zu hauen kostet Punkte.",
+          "Lass das Maulwurfbaby in Ruhe! Es macht nur ein Nickerchen, und es zu hauen kostet Punkte.",
         two: "Zwei Maulwürfe draußen! Hau zuerst den, der früher kam: Er versteckt sich zuerst.",
         streak:
           "Fünf am Stück: doppelte Punkte! Lass keinen Maulwurf entkommen, sonst fängt die Combo von vorn an.",
@@ -342,11 +322,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         "Volltreffer!",
         "Goldschlag!",
       ],
-      turtle: [
-        "Hoppla! Nicht die Schildkröte!",
-        "Psst, sie hat geschlafen!",
-        "Arme Schildkröte!",
-      ],
+      turtle: ["Hoppla! Nicht das Baby!", "Psst, es hat geschlafen!", "Armes Kleines!"],
       lost: "Einer ist entwischt! Combo weg.",
       hurry: "Noch 10 Sekunden!",
       great: ["Was für eine Runde!", "Maulwurf-Meister!", "Hammer-Leistung!"],
@@ -354,8 +330,8 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   it: {
-    help: "Clicca le talpe (o premi Q W E / A S D / Z X C) prima che si nascondano. Le talpe dorate valgono 5×, e non colpire la tartaruga addormentata! P per la pausa.",
-    helpTouch: "Tocca le talpe. Quelle d’oro valgono 5×. Lascia dormire la tartaruga!",
+    help: "Clicca le talpe (o premi Q W E / A S D / Z X C) prima che si nascondano. Le talpe dorate valgono 5×, e non colpire la talpina addormentata! P per la pausa.",
+    helpTouch: "Tocca le talpe. Quelle d’oro valgono 5×. Lascia dormire la talpina!",
     time: "Tempo",
     combo: "Combo",
     start: "Clicca o premi un tasto per iniziare",
@@ -380,7 +356,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "Quella buca è la prossima! Tieni pronto il martello lì sopra prima che spunti la talpa.",
         gold: "Una talpa dorata! Colpiscila per prima: vale 5 volte di più e si nasconde in fretta.",
         turtle:
-          "Lascia stare la tartaruga! Sta solo facendo un pisolino, e colpirla ti costa punti.",
+          "Lascia stare la talpina! Sta solo facendo un pisolino, e colpirla ti costa punti.",
         two: "Due talpe fuori! Colpisci quella spuntata per prima: sarà la prima a nascondersi.",
         streak:
           "Cinque di fila: punti doppi! Non lasciarti scappare nessuna talpa, o la combo riparte da zero.",
@@ -390,11 +366,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: ["Martelli pronti!", "Arrivano le talpe!", "È ora di colpire!"],
       combo: (m) => `Combo ×${m}!`,
       gold: ["Talpa dorata! Che brillantezza!", "Cha-ching!", "Colpo d’oro!"],
-      turtle: [
-        "Ops! Non la tartaruga!",
-        "Shh, dormiva!",
-        "Povera tartaruga!",
-      ],
+      turtle: ["Ops! Non la talpina!", "Shh, dormiva!", "Povera talpina!"],
       lost: "Una è scappata! Combo azzerata.",
       hurry: "Mancano 10 secondi!",
       great: ["Che partita!", "Maestro delle talpe!", "Colpi fantastici!"],
@@ -402,8 +374,8 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   pl: {
-    help: "Klikaj krety (albo naciskaj Q W E / A S D / Z X C), zanim się schowają. Złote krety dają 5× więcej, a śpiącego żółwia nie ruszaj! P to pauza.",
-    helpTouch: "Stukaj w krety. Złote dają 5×. Pozwól żółwiowi spać!",
+    help: "Klikaj krety (albo naciskaj Q W E / A S D / Z X C), zanim się schowają. Złote krety dają 5× więcej, a śpiącego krecika nie ruszaj! P to pauza.",
+    helpTouch: "Stukaj w krety. Złote dają 5×. Pozwól krecikowi spać!",
     time: "Czas",
     combo: "Combo",
     start: "Kliknij lub naciśnij klawisz, aby zacząć",
@@ -428,7 +400,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "Ta dziura będzie następna! Przygotuj młotek, zanim kret wyskoczy.",
         gold: "Złoty kret! Uderz go najpierw: jest wart 5 razy więcej i szybko się chowa.",
         turtle:
-          "Zostaw żółwia w spokoju! On tylko drzemie, a uderzenie go kosztuje punkty.",
+          "Zostaw krecika w spokoju! On tylko drzemie, a uderzenie go kosztuje punkty.",
         two: "Dwa krety na wierzchu! Uderz ten, który wyszedł pierwszy: schowa się pierwszy.",
         streak:
           "Pięć pod rząd: podwójne punkty! Nie daj uciec żadnemu kretowi, bo combo zacznie się od nowa.",
@@ -438,11 +410,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: ["Młotki w gotowości!", "Nadchodzą krety!", "Czas na łup!"],
       combo: (m) => `Combo ×${m}!`,
       gold: ["Złoty kret! Błyszczy!", "Ding-ding!", "Złote trafienie!"],
-      turtle: [
-        "Ups! Tylko nie żółw!",
-        "Ciii, on spał!",
-        "Biedny żółw!",
-      ],
+      turtle: ["Ups! Tylko nie krecik!", "Ciii, on spał!", "Biedny krecik!"],
       lost: "Jeden uciekł! Combo od nowa.",
       hurry: "Zostało 10 sekund!",
       great: ["Co za runda!", "Mistrz kretów!", "Mega łupnięcie!"],
@@ -450,8 +418,8 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   nl: {
-    help: "Klik op de mollen (of druk op Q W E / A S D / Z X C) voordat ze zich verstoppen. Gouden mollen zijn 5× zoveel waard, en sla de slapende schildpad niet! P om te pauzeren.",
-    helpTouch: "Tik op de mollen. Gouden scoren 5×. Laat de schildpad slapen!",
+    help: "Klik op de mollen (of druk op Q W E / A S D / Z X C) voordat ze zich verstoppen. Gouden mollen zijn 5× zoveel waard, en sla het slapende molletje niet! P om te pauzeren.",
+    helpTouch: "Tik op de mollen. Gouden scoren 5×. Laat het molletje slapen!",
     time: "Tijd",
     combo: "Combo",
     start: "Klik of druk op een toets om te starten",
@@ -476,7 +444,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "Dat gat is de volgende! Houd je hamer klaar boven dat gat voordat de mol opkomt.",
         gold: "Een gouden mol! Tik hem als eerste aan: hij is 5 keer zoveel waard en verdwijnt snel.",
         turtle:
-          "Blijf van de schildpad af! Hij doet alleen een dutje, en als je hem raakt, verlies je punten.",
+          "Blijf van het molletje af! Het doet alleen een dutje, en als je het raakt, verlies je punten.",
         two: "Twee mollen! Tik de mol aan die als eerste omhoogkwam: die verdwijnt ook als eerste.",
         streak:
           "Vijf op rij: dubbele punten! Laat geen mol ontsnappen, anders begint je combo opnieuw.",
@@ -486,11 +454,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: ["Hamers klaar!", "Daar komen de mollen!", "Tijd om te meppen!"],
       combo: (m) => `Combo ×${m}!`,
       gold: ["Gouden mol! Wat glimt-ie!", "Ka-ching!", "Gouden mep!"],
-      turtle: [
-        "Oeps! Niet de schildpad!",
-        "Sst, hij lag te slapen!",
-        "Arme schildpad!",
-      ],
+      turtle: ["Oeps! Niet het molletje!", "Sst, het lag te slapen!", "Arm molletje!"],
       lost: "Eentje ontsnapt! Combo weg.",
       hurry: "Nog 10 seconden!",
       great: ["Wat een ronde!", "Mollenmeester!", "Meppend mooi!"],
@@ -498,8 +462,8 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   sv: {
-    help: "Klicka på mullvadarna (eller tryck Q W E / A S D / Z X C) innan de gömmer sig. Gyllene mullvadar ger 5× poäng, och klubba inte den sömniga sköldpaddan! P för paus.",
-    helpTouch: "Tryck på mullvadarna. Gyllene ger 5× poäng. Låt sköldpaddan sova!",
+    help: "Klicka på mullvadarna (eller tryck Q W E / A S D / Z X C) innan de gömmer sig. Gyllene mullvadar ger 5× poäng, och klubba inte den sovande mullvadsungen! P för paus.",
+    helpTouch: "Tryck på mullvadarna. Gyllene ger 5× poäng. Låt mullvadsungen sova!",
     time: "Tid",
     combo: "Combo",
     start: "Klicka eller tryck på en tangent för att starta",
@@ -524,7 +488,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "Det hålet är näst på tur! Ha klubban redo över det innan mullvaden dyker upp.",
         gold: "En gyllene mullvad! Ta den först: den ger 5 gånger mer och gömmer sig snabbt.",
         turtle:
-          "Låt sköldpaddan vara! Han tar bara en tupplur, och om du klubbar honom förlorar du poäng.",
+          "Låt mullvadsungen vara! Den tar bara en tupplur, och om du klubbar den förlorar du poäng.",
         two: "Två mullvadar uppe! Ta den som kom upp först: den gömmer sig först.",
         streak:
           "Fem i rad: dubbla poäng! Låt ingen mullvad komma undan, annars börjar kombon om.",
@@ -534,11 +498,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: ["Klubborna redo!", "Här kommer mullvadarna!", "Dags att klubba!"],
       combo: (m) => `Combo ×${m}!`,
       gold: ["Gyllene mullvad! Blänkande!", "Pling!", "Guldsmäll!"],
-      turtle: [
-        "Hoppsan! Inte sköldpaddan!",
-        "Sch, han sov ju!",
-        "Stackars sköldpadda!",
-      ],
+      turtle: ["Hoppsan! Inte ungen!", "Sch, den sov ju!", "Stackars lilla mullvad!"],
       lost: "En smet iväg! Kombon nollställs.",
       hurry: "10 sekunder kvar!",
       great: ["Vilken runda!", "Mullvadsmästare!", "Klubbtastiskt!"],
@@ -546,8 +506,8 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   ja: {
-    help: "モグラをクリック（またはキー Q W E / A S D / Z X C）して、隠れる前にたたきましょう。金のモグラは5倍！眠っているカメはたたかないでくださいね。Pで一時停止。",
-    helpTouch: "モグラをタップ。金色は5倍です。カメは寝かせてあげて！",
+    help: "モグラをクリック（またはキー Q W E / A S D / Z X C）して、隠れる前にたたきましょう。金のモグラは5倍！眠っている赤ちゃんモグラはたたかないでくださいね。Pで一時停止。",
+    helpTouch: "モグラをタップ。金色は5倍です。赤ちゃんモグラは寝かせてあげて！",
     time: "残り時間",
     combo: "コンボ",
     start: "クリックかキーを押してスタート",
@@ -572,7 +532,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "次はその穴です！モグラが出る前に、ハンマーを構えておきましょう。",
         gold: "金のモグラです！先にたたきましょう。5倍の得点ですが、すぐ隠れます。",
         turtle:
-          "カメはたたかないで！お昼寝中なだけです。たたくと減点されます。",
+          "赤ちゃんモグラはたたかないで！お昼寝中なだけです。たたくと減点されます。",
         two: "モグラが2匹！先に出たほうをたたきましょう。先に隠れてしまいます。",
         streak:
           "5連続で得点2倍！逃がさないようにね。逃がすとコンボはリセットです。",
@@ -582,11 +542,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: ["ハンマー準備OK？", "モグラが出てくるよ！", "たたくぞー！"],
       combo: (m) => `コンボ ×${m}！`,
       gold: ["金のモグラ！ピカピカ！", "チャリーン！", "金色ヒット！"],
-      turtle: [
-        "あっ、カメはダメ！",
-        "しーっ、寝てたのに！",
-        "カメさんかわいそう！",
-      ],
+      turtle: ["あっ、赤ちゃんはダメ！", "しーっ、寝てたのに！", "赤ちゃんモグラかわいそう！"],
       lost: "1匹逃げた！コンボリセット。",
       hurry: "あと10秒！",
       great: ["すごいラウンド！", "モグラ名人！", "たたきまくり！"],
@@ -594,8 +550,8 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     },
   },
   ko: {
-    help: "두더지가 숨기 전에 클릭하세요 (또는 Q W E / A S D / Z X C 키). 황금 두더지는 5배 점수예요. 졸린 거북이는 때리지 마세요! P로 일시정지해요.",
-    helpTouch: "두더지를 탭하세요. 황금 두더지는 5배 점수! 거북이는 자게 두세요.",
+    help: "두더지가 숨기 전에 클릭하세요 (또는 Q W E / A S D / Z X C 키). 황금 두더지는 5배 점수예요. 잠든 아기 두더지는 때리지 마세요! P로 일시정지해요.",
+    helpTouch: "두더지를 탭하세요. 황금 두더지는 5배 점수! 아기 두더지는 자게 두세요.",
     time: "시간",
     combo: "콤보",
     start: "클릭하거나 키를 눌러 시작",
@@ -620,7 +576,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
         next: "다음은 저 구멍이야! 두더지가 나오기 전에 망치를 그 위에 준비해.",
         gold: "황금 두더지다! 먼저 쳐: 점수가 5배인데 빨리 숨어.",
         turtle:
-          "거북이는 건드리지 마! 낮잠 자는 중이고, 때리면 점수가 깎여.",
+          "아기 두더지는 건드리지 마! 낮잠 자는 중이고, 때리면 점수가 깎여.",
         two: "두더지가 둘이야! 먼저 나온 걸 쳐: 그게 먼저 숨어.",
         streak:
           "다섯 번 연속: 점수 두 배! 한 마리도 놓치지 마, 놓치면 콤보가 처음부터야.",
@@ -630,11 +586,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: ["망치 준비!", "두더지들이 온다!", "뿅망치 타임!"],
       combo: (m) => `콤보 ×${m}!`,
       gold: ["황금 두더지! 반짝반짝!", "짤랑!", "황금 뿅!"],
-      turtle: [
-        "앗! 거북이는 안 돼!",
-        "쉿, 자고 있었는데!",
-        "불쌍한 거북이!",
-      ],
+      turtle: ["앗! 아기는 안 돼!", "쉿, 자고 있었는데!", "불쌍한 아기 두더지!"],
       lost: "한 마리 놓쳤어! 콤보 초기화.",
       hurry: "10초 남았어!",
       great: ["대단한 판이야!", "두더지 달인!", "뿅뿅 최고!"],

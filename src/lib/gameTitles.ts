@@ -1786,51 +1786,51 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   whackamole: {
     en: {
       title: "Whack-a-Mole Game: Play Free Online",
-      description: "Play Whack-a-Mole free: bonk moles on a lake shore, grab golden moles, skip the sleepy turtle. 60-second rounds, a Daily and online races. No download.",
+      description: "Play Whack-a-Mole free: bonk moles at a fairground stall, grab golden moles, let the baby mole sleep. 60-second rounds, a Daily and online races. No download.",
     },
     es: {
       title: "Whack a Mole gratis: juego de topos online",
-      description: "Juega gratis a Golpea al topo (whack a mole): da a los topos, caza los dorados y no toques a la tortuga. Rondas de 60 s, reto diario y carreras online.",
+      description: "Juega gratis a Golpea al topo (whack a mole): da a los topos, caza los dorados y no toques al topito. Rondas de 60 s, reto diario y carreras online.",
     },
     pt: {
       title: "Whack a Mole grátis: jogo da toupeira",
-      description: "Jogue Acerte a Toupeira (whack a mole): acerte as toupeiras, pegue as douradas e poupe a tartaruga. Rodadas de 60 s, desafio diário e corrida online.",
+      description: "Jogue Acerte a Toupeira (whack a mole): acerte as toupeiras, pegue as douradas e poupe a toupeirinha. Rodadas de 60 s, desafio diário e corrida online.",
     },
     tr: {
       title: "Köstebek Oyunu: Köstebek Vurma, Ücretsiz",
-      description: "Ücretsiz köstebek vurma oyunu: köstebeklere vur, altın köstebekleri kap, uykucu kaplumbağaya dokunma. 60 saniyelik turlar, günlük tur ve online yarış.",
+      description: "Ücretsiz köstebek vurma oyunu: köstebeklere vur, altın köstebekleri kap, uyuyan yavru köstebeğe dokunma. 60 saniyelik turlar, günlük tur ve online yarış.",
     },
     fr: {
       title: "Tape-taupe gratuit : le jeu de la taupe",
-      description: "Jouez gratuitement au tape-taupe : tapez les taupes, visez les dorées, épargnez la tortue qui dort. Manches de 60 s, défi du jour et courses en ligne.",
+      description: "Jouez gratuitement au tape-taupe : tapez les taupes, visez les dorées, épargnez le bébé taupe qui dort. Manches de 60 s, défi du jour et courses en ligne.",
     },
     de: {
       title: "Hau den Maulwurf: Maulwurf-Spiel kostenlos",
-      description: "Hau den Maulwurf kostenlos online: Maulwürfe hauen, goldene schnappen, die schlafende Schildkröte schonen. 60-Sekunden-Runden, Tagesrunde und Wettläufe.",
+      description: "Hau den Maulwurf kostenlos online: Maulwürfe hauen, goldene schnappen, das schlafende Maulwurfbaby schonen. 60-Sekunden-Runden, Tagesrunde und Wettläufe.",
     },
     it: {
       title: "Acchiappa la talpa: gioca gratis online",
-      description: "Gioca ad Acchiappa la talpa gratis: colpisci le talpe sulla riva, prendi quelle dorate, lascia stare la tartaruga. Round da 60 secondi e gare.",
+      description: "Gioca ad Acchiappa la talpa gratis: colpisci le talpe al luna park, prendi quelle dorate, lascia stare la talpina. Round da 60 secondi e gare.",
     },
     pl: {
       title: "Uderz kreta: graj online za darmo",
-      description: "Zagraj w Uderz kreta za darmo: stukaj krety nad brzegiem jeziora, łap złote i omijaj śpiącego żółwia. Rundy po 60 sekund, wyzwanie dnia i wyścigi online. Bez pobierania.",
+      description: "Zagraj w Uderz kreta za darmo: stukaj krety w jarmarcznej budzie, łap złote i omijaj śpiącego krecika. Rundy po 60 sekund, wyzwanie dnia i wyścigi online. Bez pobierania.",
     },
     nl: {
       title: "Mollen meppen: gratis online spelen",
-      description: "Speel gratis Mollen meppen: mep mollen bij het meer, pak gouden mollen, spaar de slaperige schildpad. Rondes van 60 seconden, Dagelijks en races.",
+      description: "Speel gratis Mollen meppen: mep mollen in de kermiskraam, pak gouden mollen, spaar het slapende molletje. Rondes van 60 seconden, Dagelijks en races.",
     },
     sv: {
       title: "Whack-a-Mole: Spela gratis online",
-      description: "Spela Whack-a-Mole gratis: klubba mullvadar vid sjön, fånga guldmullvadar och skona den sömniga sköldpaddan. 60-sekundersrundor, daglig utmaning, race.",
+      description: "Spela Whack-a-Mole gratis: klubba mullvadar i tivolit, fånga guldmullvadar och skona den sovande mullvadsungen. 60-sekundersrundor, daglig utmaning, race.",
     },
     ja: {
       title: "もぐらたたき：無料でオンラインプレイ",
-      description: "無料で遊べるもぐらたたき。湖畔のもぐらをたたき、金のもぐらをねらい、眠そうなカメはよけよう。1ラウンド60秒、デイリー、オンラインレースも。ダウンロード不要。",
+      description: "無料で遊べるもぐらたたき。お祭りの屋台でもぐらをたたき、金のもぐらをねらい、眠る赤ちゃんもぐらはよけよう。1ラウンド60秒、デイリー、オンラインレースも。ダウンロード不要。",
     },
     ko: {
       title: "두더지 게임: 무료 두더지 게임",
-      description: "두더지 게임를 무료로: 호숫가 두더지를 치고 황금 두더지를 잡고 졸린 거북이는 넘기세요. 60초 라운드, 데일리, 온라인 대결. 설치 없이.",
+      description: "두더지 게임를 무료로: 축제 노점에서 두더지를 치고 황금 두더지를 잡고 잠든 아기 두더지는 넘기세요. 60초 라운드, 데일리, 온라인 대결. 설치 없이.",
     },
   },
   dinorun: {
