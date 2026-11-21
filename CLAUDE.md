@@ -1677,6 +1677,10 @@ in-app browser's `iabjs://navigation_performance_logger_android` "Java object is
 frees a renderer's WebGL context once its canvas has left the page (switching games without a reload used to pile contexts up until
 "Error creating WebGL context"); a failed renderer shows `<No3d>` (`src/games/shared/No3d.tsx`, 11 locales, Reload) instead of crashing.
 New three.js games use both.
+Stale pages after a release (21 Nov 2026): a tab opened before a release can fail with webpack's `TypeError: e[c] is not a function`
+(Safari adds "In 'e[c](b,b.exports,d)'") instead of a ChunkLoadError. The inline script in RootHtml.tsx reloads once (15 s guard) on it
+and errorLog.ts ignores it, like the other stale-chunk errors. Its regex avoids backslashes because the script sits in a template
+string (a `\[` there loses its backslash), and `[]]` is an empty class in JS, not a literal bracket.
 `RUNBOOK.md` = rollback / restore guide for Shoaib (also the project doc
 gamelake-rollback-runbook).
 

@@ -40,7 +40,7 @@ export function RootHtml({
             reload once into the new release instead of showing an error. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var k="gl-reloaded";function again(){try{var t=+sessionStorage.getItem(k)||0;if(Date.now()-t<15000)return;sessionStorage.setItem(k,String(Date.now()))}catch(e){}location.reload()}addEventListener("error",function(e){var s=e.target;if(s&&s.tagName&&(s.tagName==="SCRIPT"||s.tagName==="LINK")&&String(s.src||s.href).indexOf("/_next/")>-1)again()},true);addEventListener("unhandledrejection",function(e){var m=String(e.reason&&(e.reason.name+" "+e.reason.message));if(/ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module|Importing a module script failed/i.test(m))again()})})();`,
+            __html: `(function(){var k="gl-reloaded";function again(){try{var t=+sessionStorage.getItem(k)||0;if(Date.now()-t<15000)return;sessionStorage.setItem(k,String(Date.now()))}catch(e){}location.reload()}addEventListener("error",function(e){var s=e.target;if(s&&s.tagName&&(s.tagName==="SCRIPT"||s.tagName==="LINK")&&String(s.src||s.href).indexOf("/_next/")>-1)again()},true);addEventListener("unhandledrejection",function(e){var m=String(e.reason&&(e.reason.name+" "+e.reason.message));if(/ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module|Importing a module script failed|(^| )e.c. is not a function/i.test(m))again()})})();`,
           }}
         />
       </head>

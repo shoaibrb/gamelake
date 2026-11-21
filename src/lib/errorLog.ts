@@ -32,9 +32,10 @@ function step(s: string) {
   if (trail.length > 30) trail.shift();
 }
 
-const IGNORE = /ResizeObserver loop|^Script error\.?$|Non-Error promise rejection captured|Load failed$|AbortError|The play\(\) request was interrupted|NotAllowedError: play\(\)|ChunkLoadError|Loading (CSS )?chunk \S+ failed/;
+const IGNORE = /ResizeObserver loop|^Script error\.?$|Non-Error promise rejection captured|Load failed$|AbortError|The play\(\) request was interrupted|NotAllowedError: play\(\)|ChunkLoadError|Loading (CSS )?chunk \S+ failed|e\[c\] is not a function/;
 // Code files of an older release, asked for by a page opened before a new one went live: RootHtml reloads the page
-// when one fails, so these are not faults.
+// when one fails, so these are not faults. "e[c] is not a function" (Safari adds "In 'e[c](b,b.exports,d)'") is webpack's
+// runtime from one release asking for a module that only exists in another: the same stale page, reloaded the same way.
 const OLD_CHUNK = /^\/_next\/static\//;
 const EXTENSION = /(chrome|moz|safari(-web)?)-extension:|webkit-masked-url/;
 // Facebook's and Instagram's in-app browser on Android adds its own script (iabjs://navigation_performance_logger_android)
