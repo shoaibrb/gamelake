@@ -71,18 +71,18 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: C4_CENTRE,
-              alt: "Une grille de 4 en ligne vide, sauf un jeton vert en bas de la colonne du milieu, avec une flèche au-dessus de cette colonne.",
+              alt: "Une grille de 4 en ligne vide, sauf un jeton rouge en bas de la colonne du milieu, avec une flèche au-dessus de cette colonne.",
               caption: "1. Commencez au milieu. La colonne centrale fait partie de plus d'alignements que les autres.",
             },
             {
               diagram: C4_BLOCK,
-              alt: "Orange a trois jetons alignés en bas, de la quatrième à la sixième colonne, et la case au bout de la rangée, dans la septième colonne, est encore vide. Une flèche au-dessus de la septième colonne montre où le vert doit jouer.",
-              caption: "2. Cherchez les menaces avant chaque coup. Il manque un jeton à l'orange : bloquez tout de suite.",
+              alt: "Jaune a trois jetons alignés en bas, de la quatrième à la sixième colonne, et la case au bout de la rangée, dans la septième colonne, est encore vide. Une flèche au-dessus de la septième colonne montre où le rouge doit jouer.",
+              caption: "2. Cherchez les menaces avant chaque coup. Il manque un jeton à le jaune : bloquez tout de suite.",
             },
             {
               diagram: C4_DOUBLE,
-              alt: "Le vert a trois jetons alignés en bas avec une case vide à chaque bout, toutes deux marquées comme cases gagnantes, et des flèches au-dessus de la première et de la cinquième colonne.",
-              caption: "3. Créez deux menaces à la fois. Le vert gagne d'un côté ou de l'autre ; l'orange ne peut en bloquer qu'un.",
+              alt: "Le rouge a trois jetons alignés en bas avec une case vide à chaque bout, toutes deux marquées comme cases gagnantes, et des flèches au-dessus de la première et de la cinquième colonne.",
+              caption: "3. Créez deux menaces à la fois. Le rouge gagne d'un côté ou de l'autre ; le jaune ne peut en bloquer qu'un.",
             },
           ],
         },

@@ -272,12 +272,12 @@ const es: GuideSet = {
     },
     battleship: {
       intro:
-        "Juega a Hundir la flota gratis online contra Hops, la tortuga: esconde tus barquitos de madera en el lago y dispara por turnos hasta que una de las dos flotas se vaya a pique. Es la batalla naval de toda la vida (como se la conoce en Latinoamérica), pensada para jugar en el móvil. También puedes jugar a Hundir la flota online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
+        "Juega a Hundir la flota gratis online contra Hops, la tortuga: esconde tus barquitos de madera en la carta náutica y dispara por turnos hasta que una de las dos flotas se vaya a pique. Es la batalla naval de toda la vida (como se la conoce en Latinoamérica), pensada para jugar en el móvil. También puedes jugar a Hundir la flota online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
-        "Hops y tú esconden cinco barcos cada uno en un lago de 10×10, de 5, 4, 3, 3 y 2 casillas. Los barcos nunca se tocan entre sí.",
+        "Hops y tú esconden cinco barcos cada uno en una carta náutica de 10×10, de 5, 4, 3, 3 y 2 casillas. Los barcos nunca se tocan entre sí.",
         "Pulsa Mezclar barcos hasta que te guste cómo quedan y luego pulsa Empezar batalla.",
-        "Toca una casilla del lago de Hops para disparar. Un marcador naranja significa tocado y un aro blanco, agua.",
-        "Si tocas un barco (o lo hundes), vuelves a disparar. Cuando fallas, le toca a Hops disparar a tu lago.",
+        "Toca una casilla de las aguas de Hops para disparar. Un marcador naranja significa tocado y un aro blanco, agua.",
+        "Si tocas un barco (o lo hundes), vuelves a disparar. Cuando fallas, le toca a Hops disparar a tus aguas.",
         "Hunde todos los barcos de Hops antes de que él hunda los tuyos y ganarás. Fácil, Medio y Difícil deciden lo bien que apunta Hops.",
       ],
       tips: [
@@ -290,7 +290,7 @@ const es: GuideSet = {
       faq: [
         ["¿Hundir la flota es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas y sin crear cuenta."],
         ["¿Es muy listo Hops?", "En Fácil, Hops dispara al azar, pero remata los barcos que toca. En Medio busca tus barcos siguiendo un patrón. En Difícil calcula en qué casillas es más probable que estén tus barcos."],
-        ["¿Es el clásico juego de hundir barcos?", "Sí. Es el clásico juego naval de adivinar dónde están los barcos, también conocido como batalla naval, pero en un lago tranquilo y con barquitos de juguete."],
+        ["¿Es el clásico juego de hundir barcos?", "Sí. Es el clásico juego naval de adivinar dónde están los barcos, también conocido como batalla naval, pero en una carta náutica y con barquitos de juguete."],
         ["¿Puedo jugar a Hundir la flota online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
         ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
@@ -1187,7 +1187,7 @@ const es: GuideSet = {
         "4 en raya gratis online contra Hops, la tortuga, o contra un amigo. Suelta tus fichas, bloquea a tu rival y sé el primero en alinear cuatro en raya. Es el clásico juego que muchos conocen como Conecta 4. También puedes jugar al 4 en raya online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Toca una columna para soltar una ficha. Caerá hasta el hueco libre más bajo.",
-        "Tú juegas con las fichas verdes y Hops con las naranjas. Por turnos, una ficha cada uno.",
+        "Tú juegas con las fichas rojas y Hops con las amarillas. Por turnos, una ficha cada uno.",
         "Conecta cuatro fichas tuyas en línea, en horizontal, en vertical o en diagonal, para ganar.",
         "Si el tablero se llena sin que nadie haga cuatro en raya, es empate. Elige Fácil, Medio o Difícil, o 2 jugadores en el mismo dispositivo.",
       ],
@@ -1321,13 +1321,13 @@ const es: GuideSet = {
     },
     ludo: {
       intro:
-        "Juega gratis al Ludo, el primo del parchís que se juega en todo el mundo, online contra la tortuga Hops y sus amigos de la charca, o pasa el móvil para jugar de 2 a 4 personas. Tira el dado, lleva tus cuatro fichas por el lago de nenúfares y métenlas en casa antes que nadie. También puedes jugar al Ludo online con amigos, de 2 a 4 jugadores: envíales un enlace y entran desde cualquier móvil u ordenador.",
+        "Juega gratis al Ludo, el primo del parchís que se juega en todo el mundo, online contra la tortuga Hops y sus amigos, o pasa el móvil para jugar de 2 a 4 personas. Tira el dado, lleva tus cuatro fichas por el tablero y métenlas en casa antes que nadie. También puedes jugar al Ludo online con amigos, de 2 a 4 jugadores: envíales un enlace y entran desde cualquier móvil u ordenador.",
       howTo: [
         "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para jugar de 2 a 4 personas en un mismo dispositivo. Elige cuántos juegan y pulsa Empezar.",
-        "Toca el dado para tirar. Necesitas un 6 para sacar una ficha de tu charca a su casilla de salida.",
+        "Toca el dado para tirar. Necesitas un 6 para sacar una ficha de tu base a su casilla de salida.",
         "Toca una ficha que brille para avanzarla lo que marque el dado. Si solo hay un movimiento posible, se mueve sola.",
-        "Con un 6 vuelves a tirar, pero tres 6 seguidos te hacen perder el turno. Cae sobre una ficha rival para mandarla a su charca. Las estrellas y las salidas son seguras.",
-        "Da una vuelta al lago y sube por tu pasillo de color. Necesitas el número exacto para llegar a casa. Gana quien meta primero sus cuatro fichas.",
+        "Con un 6 vuelves a tirar, pero tres 6 seguidos te hacen perder el turno. Cae sobre una ficha rival para mandarla a su base. Las estrellas y las salidas son seguras.",
+        "Da una vuelta al tablero y sube por tu pasillo de color. Necesitas el número exacto para llegar a casa. Gana quien meta primero sus cuatro fichas.",
       ],
       tips: [
         "Usa los 6 para sacar fichas pronto: con más fichas en juego tienes más opciones en cada tirada.",
@@ -1712,7 +1712,7 @@ const es: GuideSet = {
     },
     mancala: {
       intro:
-        "Juega al Mancala gratis online en un tablero de madera tallada que flota en el lago. Toma las perlas de uno de tus hoyos y siémbralas alrededor del tablero, una en cada hoyo. Si la última cae en tu almacén repites turno; si cae en un hoyo vacío tuyo, capturas. Juega contra la tortuga Hops en fácil, medio o difícil, con un amigo en la misma pantalla u online, o resuelve el puzle diario.",
+        "Juega al Mancala gratis online en un tablero de madera tallada. Toma las piedras de cristal de uno de tus hoyos y siémbralas alrededor del tablero, una en cada hoyo. Si la última cae en tu almacén repites turno; si cae en un hoyo vacío tuyo, capturas. Juega contra la tortuga Hops en fácil, medio o difícil, con un amigo en la misma pantalla u online, o resuelve el puzle diario.",
       howTo: [
         "El tablero tiene dos filas de seis hoyos con cuatro piedras cada uno y un almacén en cada extremo. Tus hoyos son la fila de abajo y tu almacén es el de la derecha.",
         "Toca uno de tus hoyos para tomar todas sus piedras. Se siembran de una en una en los hoyos siguientes: hacia la derecha por tu fila, en tu almacén y luego por la fila de arriba. El almacén del rival se salta.",
@@ -2144,7 +2144,7 @@ const es: GuideSet = {
     },
     backgammon: {
       intro:
-        "Juega al backgammon gratis online en un tablero de madera que flota en el lago. Tira los dados, lleva tus 15 fichas alrededor del tablero, come las fichas sueltas del rival y saca todas las tuyas primero. Juega partidos a 1, 3 o 5 puntos contra la tortuga Hops en fácil, medio o difícil, con o sin cubo de doblaje, o contra un amigo en la misma pantalla o en línea.",
+        "Juega al backgammon gratis online en un tablero de madera. Tira los dados, lleva tus 15 fichas alrededor del tablero, come las fichas sueltas del rival y saca todas las tuyas primero. Juega partidos a 1, 3 o 5 puntos contra la tortuga Hops en fácil, medio o difícil, con o sin cubo de doblaje, o contra un amigo en la misma pantalla o en línea.",
       howTo: [
         "Juegas con las fichas verdes y las mueves hacia tu casa, abajo a la derecha, de la punta 24 a la punta 1. Hops juega con las fichas de madera en sentido contrario.",
         "Para empezar, cada uno tira un dado. El dado más alto empieza y juega los dos números. Después, tus dados se tiran solos al comienzo de cada turno.",

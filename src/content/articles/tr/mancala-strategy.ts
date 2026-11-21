@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Başta bu kadar saymak yorucu gelebilir; bu yüzden [GameLake'teki Mangala](/tr/oyunlar/mangala/) her kuyunun üstünde taş sayısını, dağıtırken de elinde kalan taşları açık yeşil bir sayıyla gösterir. Saymayı alıştırmak için Kolay seviyede Hops'a karşı oyna, emin olmadığında **Öğret**'e bas, sonra Zor'a geç: orada Hops yaklaşık on bir hamle ileriyi görür. Temelleri öğrenince Günlük bulmaca her gün kazanman gereken yeni bir oyun sonu getirir.",
+          text: "Başta bu kadar saymak yorucu gelebilir; bu yüzden [GameLake'teki Mangala](/tr/oyunlar/mangala/) her kuyunun üstünde taş sayısını, dağıtırken de elinde kalan taşları altın renkli bir sayıyla gösterir. Saymayı alıştırmak için Kolay seviyede Hops'a karşı oyna, emin olmadığında **Öğret**'e bas, sonra Zor'a geç: orada Hops yaklaşık on bir hamle ileriyi görür. Temelleri öğrenince Günlük bulmaca her gün kazanman gereken yeni bir oyun sonu getirir.",
         },
       ],
     },

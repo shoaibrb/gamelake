@@ -272,12 +272,12 @@ const pl: GuideSet = {
     },
     battleship: {
       intro:
-        "Zagraj w statki online za darmo z żółwiem Hops: ukryj swoje drewniane statki na jeziorze, a potem na zmianę strzelajcie, aż jedna flota pójdzie na dno. Klasyczna gra w statki, stworzona na telefon. W statki zagrasz też online ze znajomym: wyślij link, a dołączy z dowolnego telefonu lub komputera.",
+        "Zagraj w statki online za darmo z żółwiem Hops: ukryj swoje drewniane statki na mapie morskiej, a potem na zmianę strzelajcie, aż jedna flota pójdzie na dno. Klasyczna gra w statki, stworzona na telefon. W statki zagrasz też online ze znajomym: wyślij link, a dołączy z dowolnego telefonu lub komputera.",
       howTo: [
-        "Ty i Hops ukrywacie po pięć statków na jeziorze 10×10: o długości 5, 4, 3, 3 i 2. Statki nigdy nie stykają się ze sobą.",
+        "Ty i Hops ukrywacie po pięć statków na mapie morskiej 10×10: o długości 5, 4, 3, 3 i 2. Statki nigdy nie stykają się ze sobą.",
         "Tasuj statki, aż spodoba ci się ustawienie, i naciśnij Zacznij bitwę.",
-        "Stuknij pole na jeziorze Hopsa, żeby strzelić. Pomarańczowy znacznik to trafienie, biały krąg to pudło.",
-        "Trafienie (albo zatopienie statku) daje ci kolejny strzał. Po pudle strzela Hops, w twoje jezioro.",
+        "Stuknij pole na morzu Hopsa, żeby strzelić. Pomarańczowy znacznik to trafienie, biały krąg to pudło.",
+        "Trafienie (albo zatopienie statku) daje ci kolejny strzał. Po pudle strzela Hops, w twoje morze.",
         "Zatop wszystkie statki Hopsa, zanim on zatopi twoje, i wygrywasz. Poziomy Łatwy, Średni i Trudny określają, jak sprytnie celuje Hops.",
       ],
       tips: [
@@ -290,7 +290,7 @@ const pl: GuideSet = {
       faq: [
         ["Czy gra w statki jest darmowa?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
         ["Jak sprytny jest Hops?", "Na poziomie Łatwym Hops strzela na ślepo, ale dobija trafione statki. Na Średnim poluje według wzoru. Na Trudnym sam wylicza, gdzie najpewniej stoją twoje statki."],
-        ["Czy to klasyczne statki?", "Tak, to klasyczna gra w statki, którą wszyscy znają, tylko rozgrywana na przyjaznym jeziorze z zabawkowymi łódkami."],
+        ["Czy to klasyczne statki?", "Tak, to klasyczna gra w statki, którą wszyscy znają, tylko rozgrywana na mapie morskiej z zabawkowymi łódkami."],
         ["Czy mogę zagrać w statki online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link w wiadomości lub na czacie. Znajomy go stuknie i gra ruszy na jego telefonie lub komputerze. Szybka gra znajdzie ci losowego przeciwnika, a twoje wygrane z ludźmi trafią do rankingu online."],
         ["Czy do gry online potrzebuję konta?", "Nie. Jest za darmo i nie trzeba się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka przyjaznych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
       ],
@@ -1187,7 +1187,7 @@ const pl: GuideSet = {
         "Zagraj w Cztery w rzędzie online za darmo przeciwko żółwiowi Hops albo znajomemu. Wrzucaj krążki, blokuj rywala i jako pierwszy ułóż cztery w jednej linii. To klasyczna gra, którą wiele osób zna jako Connect 4. W Cztery w rzędzie możesz też zagrać online ze znajomym: wyślij link, a on dołączy z dowolnego telefonu albo komputera.",
       howTo: [
         "Kliknij kolumnę, żeby wrzucić krążek. Spadnie na najniższe wolne pole.",
-        "Grasz zielonymi krążkami, a Hops pomarańczowymi. Ruchy wykonujecie na zmianę, po jednym krążku.",
+        "Grasz czerwonymi krążkami, a Hops żółtymi. Ruchy wykonujecie na zmianę, po jednym krążku.",
         "Ułóż cztery swoje krążki w jednej linii: poziomo, pionowo albo po skosie, a wygrasz.",
         "Jeśli plansza się zapełni i nikt nie ułoży czterech w rzędzie, jest remis. Wybierz poziom Łatwy, Średni lub Trudny albo grę dla 2 osób na jednym urządzeniu.",
       ],
@@ -1320,13 +1320,13 @@ const pl: GuideSet = {
     },
     ludo: {
       intro:
-        "Zagraj w chińczyka online za darmo z żółwiem Hopsem i jego znajomymi znad stawu albo podaj telefon dalej i grajcie w 2 do 4 osób. Rzucaj kostką, prowadź cztery pionki dookoła jeziora z liśćmi lilii i dotrzyj z nimi do mety jako pierwszy. W chińczyka możesz też zagrać online ze znajomymi, w 2 do 4 osób: wyślij link, a oni dołączą z dowolnego telefonu lub komputera.",
+        "Zagraj w chińczyka online za darmo z żółwiem Hopsem i jego znajomymi albo podaj telefon dalej i grajcie w 2 do 4 osób. Rzucaj kostką, prowadź cztery pionki dookoła planszy i dotrzyj z nimi do mety jako pierwszy. W chińczyka możesz też zagrać online ze znajomymi, w 2 do 4 osób: wyślij link, a oni dołączą z dowolnego telefonu lub komputera.",
       howTo: [
         "Wybierz Łatwy, Średni lub Trudny, żeby grać z 1 do 3 botami, albo Znajomi, żeby grać w 2 do 4 osób na jednym urządzeniu. Ustaw liczbę graczy i naciśnij Start.",
-        "Dotknij kostki, żeby rzucić. Żeby wyprowadzić pionek ze stawu na pole startowe, potrzebujesz szóstki.",
+        "Dotknij kostki, żeby rzucić. Żeby wyprowadzić pionek z domku na pole startowe, potrzebujesz szóstki.",
         "Dotknij świecącego pionka, żeby przesunąć go o tyle pól, ile wyrzucisz. Gdy jest tylko jeden możliwy ruch, pionek rusza sam.",
-        "Szóstka daje ci dodatkowy rzut, ale trzy szóstki z rzędu oznaczają utratę kolejki. Jeśli staniesz na pionku rywala, wraca on do stawu. Pola z gwiazdką i pola startowe są bezpieczne.",
-        "Okrąż jezioro raz, a potem wejdź na swoją kolorową ścieżkę do mety. Do mety musisz dojść dokładnym rzutem. Wygrywa ten, kto pierwszy doprowadzi wszystkie cztery pionki do mety.",
+        "Szóstka daje ci dodatkowy rzut, ale trzy szóstki z rzędu oznaczają utratę kolejki. Jeśli staniesz na pionku rywala, wraca on do domku. Pola z gwiazdką i pola startowe są bezpieczne.",
+        "Okrąż planszę raz, a potem wejdź na swoją kolorową ścieżkę do mety. Do mety musisz dojść dokładnym rzutem. Wygrywa ten, kto pierwszy doprowadzi wszystkie cztery pionki do mety.",
       ],
       tips: [
         "Wyprowadzaj nowy pionek szóstką już na początku: im więcej pionków na planszy, tym więcej możliwości przy każdym rzucie.",
@@ -1339,7 +1339,7 @@ const pl: GuideSet = {
       faq: [
         ["Jak wyprowadzić pionek w chińczyka?", "Musisz wyrzucić szóstkę. Pionek wskakuje na twoje pole startowe, a że wypadła szóstka, rzucasz jeszcze raz."],
         ["Co się stanie, jeśli wyrzucę trzy szóstki z rzędu?", "Twoja kolejka kończy się od razu, a trzecia szóstka nie jest zagrana. Rzuca następny gracz."],
-        ["Czy można zbić pionek stojący na gwiazdce?", "Nie. Gwiazdki i kolorowe pola startowe są bezpieczne: stojące tam pionki nie wracają do stawu, a pionki różnych kolorów mogą na nich stać razem."],
+        ["Czy można zbić pionek stojący na gwiazdce?", "Nie. Gwiazdki i kolorowe pola startowe są bezpieczne: stojące tam pionki nie wracają do domku, a pionki różnych kolorów mogą na nich stać razem."],
         ["Czy do wejścia na metę trzeba wyrzucić dokładną liczbę?", "Tak. Pionek wejdzie do trójkąta mety tylko dokładnym rzutem. Jeśli wypadnie za dużo, ruszysz innym pionkiem."],
         ["Ile osób może grać w chińczyka?", "Od dwóch do czterech. Możesz grać z 1, 2 lub 3 botami (Hops, kaczka Pip i ślimak Shelly) albo wybrać Znajomi i podawać urządzenie dalej w 2 do 4 osób."],
         ["Jak mądre są boty?", "Łatwy rusza się prawie losowo, Średni gra rozsądnie, choć czasem się potknie, a Trudny zawsze szuka zbić, bezpiecznych pól i najkrótszej drogi do mety."],
@@ -1710,7 +1710,7 @@ const pl: GuideSet = {
     },
     mancala: {
       intro:
-        "Zagraj w Mancalę online za darmo na rzeźbionej drewnianej planszy unoszącej się na jeziorze. Weź perły z jednego ze swoich dołków i rozsiej je po planszy, po jednej do każdego dołka. Ostatnia w twoim magazynie daje dodatkowy ruch, a w pustym dołku po twojej stronie pozwala zbić kamienie rywala. Zagraj z żółwiem Hops na poziomie łatwym, średnim lub trudnym, ze znajomym na jednym ekranie albo online, albo rozwiąż łamigłówkę dnia.",
+        "Zagraj w Mancalę online za darmo na rzeźbionej drewnianej planszy. Weź szklane kamyki z jednego ze swoich dołków i rozsiej je po planszy, po jednej do każdego dołka. Ostatnia w twoim magazynie daje dodatkowy ruch, a w pustym dołku po twojej stronie pozwala zbić kamienie rywala. Zagraj z żółwiem Hops na poziomie łatwym, średnim lub trudnym, ze znajomym na jednym ekranie albo online, albo rozwiąż łamigłówkę dnia.",
       howTo: [
         "Plansza ma dwa rzędy po sześć dołków, w każdym po cztery kamienie, a na obu końcach magazyn. Twoje dołki to dolny rząd, a twój magazyn jest po prawej.",
         "Stuknij jeden ze swoich dołków, żeby wziąć z niego wszystkie kamienie. Rozsiewasz je po jednym do kolejnych dołków: w prawo wzdłuż twojego rzędu, do twojego magazynu i dalej górnym rzędem. Magazyn przeciwnika jest pomijany.",
@@ -2102,7 +2102,7 @@ const pl: GuideSet = {
     },
     backgammon: {
       intro:
-        "Zagraj w tryktraka online za darmo na drewnianej planszy unoszącej się na jeziorze. Rzucaj kośćmi, przeprowadź 15 pionków dookoła planszy, zbijaj samotne pionki rywala i pierwszy wyprowadź swoje z gry. Rozegraj mecz do 1, 3 lub 5 punktów z żółwiem Hops na poziomie Łatwym, Średnim lub Trudnym, z kostką podwajającą albo bez niej. Możesz też zagrać ze znajomym na jednym ekranie albo online.",
+        "Zagraj w tryktraka online za darmo na drewnianej planszy. Rzucaj kośćmi, przeprowadź 15 pionków dookoła planszy, zbijaj samotne pionki rywala i pierwszy wyprowadź swoje z gry. Rozegraj mecz do 1, 3 lub 5 punktów z żółwiem Hops na poziomie Łatwym, Średnim lub Trudnym, z kostką podwajającą albo bez niej. Możesz też zagrać ze znajomym na jednym ekranie albo online.",
       howTo: [
         "Grasz zielonymi pionkami i prowadzisz je do swojego domu w prawym dolnym rogu, od pola 24 do pola 1. Hops gra drewnianymi pionkami w przeciwnym kierunku.",
         "Na początek każdy rzuca jedną kostką. Wyższy wynik zaczyna i gra oba wyrzucone oczka. Potem kości rzucają się za ciebie na początku każdej tury.",

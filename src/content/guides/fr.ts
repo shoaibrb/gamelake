@@ -272,12 +272,12 @@ const fr: GuideSet = {
     },
     battleship: {
       intro:
-        "Jouez à la Bataille navale gratuitement en ligne contre Hops la tortue : cachez vos bateaux en bois sur le lac, puis tirez chacun votre tour jusqu'à ce qu'une flotte soit coulée. Le grand classique du jeu de devinette naval, pensé pour le mobile. Vous pouvez aussi jouer à la bataille navale en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez à la Bataille navale gratuitement en ligne contre Hops la tortue : cachez vos bateaux en bois sur la carte marine, puis tirez chacun votre tour jusqu'à ce qu'une flotte soit coulée. Le grand classique du jeu de devinette naval, pensé pour le mobile. Vous pouvez aussi jouer à la bataille navale en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Hops et vous cachez chacun cinq bateaux sur un lac de 10×10, de 5, 4, 3, 3 et 2 cases. Les bateaux ne se touchent jamais.",
+        "Hops et vous cachez chacun cinq bateaux sur une carte marine de 10×10, de 5, 4, 3, 3 et 2 cases. Les bateaux ne se touchent jamais.",
         "Appuyez sur Mélanger les bateaux jusqu'à ce que la disposition vous plaise, puis sur Lancer la bataille.",
-        "Touchez une case du lac de Hops pour tirer. Un marqueur orange signale un bateau touché, un anneau blanc un tir dans l'eau.",
-        "Si vous touchez un bateau (ou le coulez), vous rejouez. Après un tir dans l'eau, c'est au tour de Hops de tirer sur votre lac.",
+        "Touchez une case des eaux de Hops pour tirer. Un marqueur orange signale un bateau touché, un anneau blanc un tir dans l'eau.",
+        "Si vous touchez un bateau (ou le coulez), vous rejouez. Après un tir dans l'eau, c'est au tour de Hops de tirer sur vos eaux.",
         "Coulez tous les bateaux de Hops avant qu'il ne coule les vôtres pour gagner. Les modes Facile, Moyen et Difficile déterminent l'habileté avec laquelle Hops vise.",
       ],
       tips: [
@@ -290,7 +290,7 @@ const fr: GuideSet = {
       faq: [
         ["La Bataille navale est-elle gratuite ?", "Oui. Jouez gratuitement dans votre navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
         ["Hops est-il fort ?", "En Facile, Hops tire au hasard mais achève les bateaux qu'il touche. En Moyen, il chasse vos bateaux selon un schéma. En Difficile, il calcule les cases où vos bateaux ont le plus de chances de se trouver."],
-        ["Est-ce le jeu classique où l'on coule des navires ?", "Oui. C'est le grand classique du jeu de devinette naval, joué ici sur un lac paisible avec des bateaux-jouets."],
+        ["Est-ce le jeu classique où l'on coule des navires ?", "Oui. C'est le grand classique du jeu de devinette naval, joué ici sur une carte marine avec des bateaux-jouets."],
         ["Peut-on jouer à la bataille navale en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
@@ -1187,7 +1187,7 @@ const fr: GuideSet = {
         "Jouez au 4 en ligne gratuitement en ligne contre Hops la tortue ou contre un ami. Lâchez vos jetons, bloquez votre adversaire et soyez le premier à en aligner quatre. C'est le jeu classique que beaucoup connaissent sous le nom de Puissance 4. Vous pouvez aussi jouer au 4 en ligne sur Internet avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Touchez une colonne pour y lâcher un jeton. Il tombe jusqu'à la case libre la plus basse.",
-        "Vous jouez les jetons verts et Hops les orange. Chacun à votre tour, un jeton à la fois.",
+        "Vous jouez les jetons rouges et Hops les jaunes. Chacun à votre tour, un jeton à la fois.",
         "Alignez quatre de vos jetons à l'horizontale, à la verticale ou en diagonale pour gagner.",
         "Si la grille est pleine sans alignement de quatre, c'est une égalité. Choisissez Facile, Moyen ou Difficile, ou 2 joueurs sur le même appareil.",
       ],
@@ -1321,13 +1321,13 @@ const fr: GuideSet = {
     },
     ludo: {
       intro:
-        "Jouez aux petits chevaux gratuitement en ligne contre Hops la tortue et ses amis de la mare, ou passez-vous le téléphone de 2 à 4 joueurs. Lancez le dé, faites sauter vos quatre pions sur le chemin de nénuphars et rentrez-les les premiers. Vous pouvez aussi jouer aux petits chevaux en ligne avec vos amis, de 2 à 4 joueurs : envoyez-leur un lien et ils vous rejoignent depuis leur téléphone ou leur ordinateur.",
+        "Jouez aux petits chevaux gratuitement en ligne contre Hops la tortue et ses amis, ou passez-vous le téléphone de 2 à 4 joueurs. Lancez le dé, faites sauter vos quatre pions sur le plateau et rentrez-les les premiers. Vous pouvez aussi jouer aux petits chevaux en ligne avec vos amis, de 2 à 4 joueurs : envoyez-leur un lien et ils vous rejoignent depuis leur téléphone ou leur ordinateur.",
       howTo: [
         "Choisissez Facile, Moyen ou Difficile pour jouer contre 1 à 3 robots, ou Entre amis pour jouer de 2 à 4 sur le même appareil. Choisissez le nombre de joueurs puis Commencer.",
-        "Touchez le dé pour le lancer. Il faut un 6 pour sortir un pion de votre mare sur sa case de départ.",
+        "Touchez le dé pour le lancer. Il faut un 6 pour sortir un pion de votre écurie sur sa case de départ.",
         "Touchez un pion qui brille pour l'avancer du nombre obtenu. S'il n'y a qu'un coup possible, il avance tout seul.",
-        "Un 6 vous fait rejouer, mais trois 6 de suite font perdre le tour. Tombez sur un pion adverse pour le renvoyer dans sa mare. Les étoiles et les cases de départ sont protégées.",
-        "Faites le tour du lac puis montez dans votre allée de couleur. Il faut le nombre exact pour arriver. Le premier à rentrer ses quatre pions gagne.",
+        "Un 6 vous fait rejouer, mais trois 6 de suite font perdre le tour. Tombez sur un pion adverse pour le renvoyer à son écurie. Les étoiles et les cases de départ sont protégées.",
+        "Faites le tour du plateau puis montez dans votre allée de couleur. Il faut le nombre exact pour arriver. Le premier à rentrer ses quatre pions gagne.",
       ],
       tips: [
         "Servez-vous des 6 pour sortir vos pions tôt : plus vous avez de pions en jeu, plus chaque lancer offre de choix.",
@@ -1711,7 +1711,7 @@ const fr: GuideSet = {
     },
     mancala: {
       intro:
-        "Jouez au mancala gratuitement en ligne sur un plateau de bois sculpté qui flotte sur le lac. Prenez les perles d'un de vos trous et semez-les autour du plateau, une par trou. Si la dernière tombe dans votre grenier, vous rejouez ; si elle tombe dans un de vos trous vides, vous capturez. Jouez contre Hops la tortue en facile, moyen ou difficile, à deux sur le même écran ou en ligne, ou relevez le défi du jour.",
+        "Jouez au mancala gratuitement en ligne sur un plateau de bois sculpté. Prenez les billes de verre d'un de vos trous et semez-les autour du plateau, une par trou. Si la dernière tombe dans votre grenier, vous rejouez ; si elle tombe dans un de vos trous vides, vous capturez. Jouez contre Hops la tortue en facile, moyen ou difficile, à deux sur le même écran ou en ligne, ou relevez le défi du jour.",
       howTo: [
         "Le plateau a deux rangées de six trous de quatre graines chacun, et un grenier à chaque bout. Vos trous sont la rangée du bas et votre grenier est celui de droite.",
         "Touchez un de vos trous pour prendre toutes ses graines. Elles sont semées une à une dans les trous suivants : vers la droite dans votre rangée, dans votre grenier, puis le long de la rangée du haut. Le grenier adverse est sauté.",
@@ -2143,7 +2143,7 @@ const fr: GuideSet = {
     },
     backgammon: {
       intro:
-        "Jouez au backgammon gratuit en ligne sur un plateau de bois qui flotte sur le lac. Lancez les dés, faites courir vos 15 pions autour du plateau, frappez les pions seuls de l'adversaire et sortez les vôtres le premier. Jouez un match en 1, 3 ou 5 points contre Hops la tortue en facile, moyen ou difficile, avec ou sans videau, ou contre un ami sur le même écran ou en ligne.",
+        "Jouez au backgammon gratuit en ligne sur un plateau de bois. Lancez les dés, faites courir vos 15 pions autour du plateau, frappez les pions seuls de l'adversaire et sortez les vôtres le premier. Jouez un match en 1, 3 ou 5 points contre Hops la tortue en facile, moyen ou difficile, avec ou sans videau, ou contre un ami sur le même écran ou en ligne.",
       howTo: [
         "Vous jouez les pions verts et les menez vers votre jan intérieur, en bas à droite, de la flèche 24 à la flèche 1. Hops joue les pions en bois dans l'autre sens.",
         "Pour commencer, chacun lance un dé. Le plus haut commence et joue les deux nombres. Ensuite, vos dés sont lancés pour vous au début de chaque tour.",

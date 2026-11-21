@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
             kind: "mancala",
             board: [4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0],
           },
-          alt: "Un tablero de Mancala al empezar: dos filas de seis hoyos con 4 perlas en cada uno y un almacén vacío en cada extremo. Tus hoyos son la fila de abajo y tu almacén está a la derecha; el almacén de Hops está a la izquierda.",
+          alt: "Un tablero de Mancala al empezar: dos filas de seis hoyos con 4 piedras en cada uno y un almacén vacío en cada extremo. Tus hoyos son la fila de abajo y tu almacén está a la derecha; el almacén de Hops está a la izquierda.",
           caption:
             "El comienzo: 4 piedras en cada hoyo y los dos almacenes vacíos. Tú juegas con la fila de abajo y vas guardando piedras en el almacén de la derecha.",
         },

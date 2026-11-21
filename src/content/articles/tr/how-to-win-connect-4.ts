@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
             ],
             arrows: [3],
           },
-          alt: "Boş bir 4 Taş tahtası; ortadaki sütunun en altında tek bir yeşil pul ve o sütunun üstünde bir ok.",
+          alt: "Boş bir 4 Taş tahtası; ortadaki sütunun en altında tek bir kırmızı pul ve o sütunun üstünde bir ok.",
           caption: "En güçlü ilk hamle: ortadaki sütunun en altı.",
         },
         {
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
               "GOGGO.G",
             ],
           },
-          alt: "Bir 4 Taş tahtası. Turuncunun alttan ikinci sırada yan yana üç pulu var ve dördüncü kare (işaretli) 6. sütundaki boş bir alt karenin üstünde. Yeşil 6. sütuna oynarsa turuncu bir sonraki hamlede dörtlüyü tamamlayabilir.",
+          alt: "Bir 4 Taş tahtası. Sarının alttan ikinci sırada yan yana üç pulu var ve dördüncü kare (işaretli) 6. sütundaki boş bir alt karenin üstünde. Kırmızı 6. sütuna oynarsa sarı bir sonraki hamlede dörtlüyü tamamlayabilir.",
           caption:
-            "Turuncunun 6. sütundaki işaretli kareye ihtiyacı var. Yeşil şimdi 6. sütuna pul bırakırsa turuncu onun üstüne oynar ve kazanır.",
+            "Sarının 6. sütundaki işaretli kareye ihtiyacı var. Kırmızı şimdi 6. sütuna pul bırakırsa sarı onun üstüne oynar ve kazanır.",
         },
       ],
     },
@@ -145,9 +145,9 @@ const article: TranslatedArticle = {
             arrows: [4],
             rowNumbers: true,
           },
-          alt: "Yeşilin 2. ve 3. sıralarda, ikisi de 5. sütuna ihtiyaç duyan iki üçlüsü olan bir 4 Taş tahtası. Kazandıran iki kare üst üste duruyor ve 5. sütun boş.",
+          alt: "Kırmızının 2. ve 3. sıralarda, ikisi de 5. sütuna ihtiyaç duyan iki üçlüsü olan bir 4 Taş tahtası. Kazandıran iki kare üst üste duruyor ve 5. sütun boş.",
           caption:
-            "Yeşilin kazandıran iki karesi 5. sütunda üst üste (2. ve 3. sıralar). Turuncu oraya oynarsa yeşil 2. sırayı alır. Yeşil oraya oynarsa turuncu 2. sırayı engellemek zorunda kalır ve yeşil 3. sırada kazanır.",
+            "Kırmızının kazandıran iki karesi 5. sütunda üst üste (2. ve 3. sıralar). Sarı oraya oynarsa kırmızı 2. sırayı alır. Kırmızı oraya oynarsa sarı 2. sırayı engellemek zorunda kalır ve kırmızı 3. sırada kazanır.",
         },
       ],
     },

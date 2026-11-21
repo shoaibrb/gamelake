@@ -288,8 +288,33 @@ Burraco, Machiavelli, Truco) sit in one shared frame drawn by GameShell when a g
 - Klaverjassen, Toepen and Plump joined the room (21 Nov 2026, Shoaib: "you missed these 2"): felts bruin-café baize, oak bar, Nordic blue;
   tracks Café Waltz / Bar Polka / Midsummer Polska; their own setup boxes moved onto the start card (`options`: deals/limit, rules,
   trump choice, laundry, preset, length; `setRule` saves them); covers in cardroom.js (beer mats `mat()`). 24 card games in the room now.
-- A new card game: add a `RoomId`, its felt and tune to `rooms.ts`, its track names to `strings.ts`, pass `room` to GameShell, and a cover
+- A new card game (or board game, see below): add a `RoomId`, its felt and tune to `rooms.ts`, its track names to `strings.ts`, pass `room` to GameShell, and a cover
   function in cardroom.js. Fonts: DM Serif Display self-hosted (`/fonts/cardroom.css`).
+
+## Board games: each its own frame (21 Nov 2026)
+Shoaib approved the canvas "Board games: own frame" (https://claude.ai/artifact/8jUNqhUyS8BfrJQ9GP1ZmM; project doc gamelake-board-games-frames):
+Chess, Checkers, Backgammon, Ludo, Reversi, 4 in a Row, Sea Battle, Dominoes and Mancala use the card-room frame mechanics (GameShell `room`,
+`board: true`) but each has its OWN look, not walnut: `ROOMS[id].theme` in `cardroom/rooms.ts` (bar, line = accent, ink/muted, card, serif,
+font css, `light` for Ludo) becomes the walnut/brass/cream tokens through `roomStyle()`, and `felt` is the game's desk. room.module.css
+reads `--rail-a/b`, `--card-a/b`, `--glass` (no hard-coded walnut). Title fonts self-hosted in `/fonts/boardroom.css` (Playfair Display,
+Cinzel, Bebas Neue, Baloo 2, Marcellus; OFL in LICENSES.txt); Lilita One from applegame.css. Board games show their cover on the start card
+(`.boardIcon`), "2 players" is a side card (`twoSub`), and RoomFrame's turn card is skipped (`board`): they're in `UPRIGHT` instead.
+Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0.028). Setup steps live on the start card: Backgammon
+(match length, cube), Ludo (players 2–4); the old in-board boxes are gone. Teach me is Hops' face (never a bulb button).
+- Chess: Celtic pieces (lichess-org/lila `public/piece/celtic`, MIT, Maurizio Monge) filled solid white #f7f2e8 / black #3d3935, as
+  `/public/chess/celtic/{w,b}{P,N,B,R,Q,K}.svg` (`Piece` is an <img>); maple #e0c094 / walnut #88532e squares in a walnut rim.
+- 4 in a Row: a moulded blue board: the discs sit BEHIND `.face` (holes cut with a CSS mask: hole pattern on the content box + the
+  margin ring, `mask-composite: add, exclude`), each hole's bevel is `.hole::before`; flat ridged discs, red = you, yellow = Hops
+  (`.lime`/`.orange` class names kept; the ridges are on `.disc`/`.ghost` only because the bar's turn dot reuses the colours). Guides,
+  articles (3 × 8 languages) and the `connect4` diagram say red/yellow.
+- Mancala "Village Rain": carved warm wood, dark round pits (height = width ÷ 0.4 on the 100 × 40 board), glass stones in THREE colours
+  (amber, sea-glass teal, pearl: Shoaib "2–3 colours are enough"). Ludo: classic red/green/yellow/blue, flat tokens (`TokenArt`), no lily
+  pads; the start area is a "yard" (base/Haus/écurie/boet/陣地… per language). Sea Battle "Night Watch": a parchment sea chart, labels
+  "Your waters" etc. Checkers: red and cream squares, mahogany frame (pieces stay teal/cream: the guides name them). Backgammon:
+  mahogany case, green field, cream/red points (checkers stay green/wood: guides and diagrams name them).
+- Covers: one scene each, rendered from the canvas generator (`/home/claude/tools/boards/covers/themes.py`, `LOCAL=1`), not covers.js.
+- Still to do: the Ludo and Sea Battle ARTICLES (3 each × 9 languages) and their diagrams still describe ponds/lakes and a pink token.
+- `Particles` maps a stage point onto its canvas by both rects (the room frame puts the canvas under its bar): ripples land on the piece.
 
 ## Hangman: gallows look (18 Nov 2026)
 `src/games/hangman/` (id `hangman`), rebuilt to Shoaib's approved canvas "Hangman redesign mockup"

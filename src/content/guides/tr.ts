@@ -272,12 +272,12 @@ const tr: GuideSet = {
     },
     battleship: {
       intro:
-        "Amiral Battı'yı Hops'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Amiral Battı'yı Hops'a karşı ücretsiz online oyna: tahta gemilerini deniz haritasına sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Sen ve Hops, 10×10'luk bir göle beşer gemi saklarsınız; gemilerin uzunlukları 5, 4, 3, 3 ve 2. Gemiler asla birbirine değmez.",
+        "Sen ve Hops, 10×10'luk bir deniz haritasına beşer gemi saklarsınız; gemilerin uzunlukları 5, 4, 3, 3 ve 2. Gemiler asla birbirine değmez.",
         "Dizilişi beğenene kadar Gemileri karıştır'a dokun, ardından Savaşı başlat'a bas.",
-        "Ateş etmek için Hops'un gölünde bir kareye dokun. Turuncu işaret isabet, beyaz halka ıska demektir.",
-        "İsabet ettirirsen (ya da bir gemi batırırsan) bir atış daha yaparsın. Iskaladığında sıra Hops'a geçer ve o senin gölüne ateş eder.",
+        "Ateş etmek için Hops'un denizinde bir kareye dokun. Turuncu işaret isabet, beyaz halka ıska demektir.",
+        "İsabet ettirirsen (ya da bir gemi batırırsan) bir atış daha yaparsın. Iskaladığında sıra Hops'a geçer ve o senin denizine ateş eder.",
         "Kazanmak için Hops senin gemilerini batırmadan önce onun bütün gemilerini batır. Kolay, Orta ve Zor, Hops'un ne kadar akıllıca nişan aldığını belirler.",
       ],
       tips: [
@@ -290,7 +290,7 @@ const tr: GuideSet = {
       faq: [
         ["Amiral Battı ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oyna; indirme yok, hesap yok."],
         ["Hops ne kadar akıllı?", "Kolay'da Hops rastgele ateş eder ama isabet ettirdiği gemileri batırmadan bırakmaz. Orta'da gemilerini belli bir düzenle avlar. Zor'da ise gemilerinin en büyük ihtimalle hangi karelerde olduğunu hesaplar."],
-        ["Bu, klasik gemi batırma oyunu mu?", "Evet. Birçok kişinin bildiği klasik deniz savaşı tahmin oyunu; sadece sevimli bir gölde, oyuncak teknelerle oynanıyor."],
+        ["Bu, klasik gemi batırma oyunu mu?", "Evet. Birçok kişinin bildiği klasik deniz savaşı tahmin oyunu; sadece bir deniz haritasında, oyuncak teknelerle oynanıyor."],
         ["Amiral Battı'yı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
@@ -1187,7 +1187,7 @@ const tr: GuideSet = {
         "Kaplumbağa Hops'a ya da bir arkadaşına karşı ücretsiz online 4 Taş. Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol. Birçok kişinin Connect 4 olarak bildiği klasik oyun. 4 Taş'ı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Pul bırakmak için bir sütuna dokun. Pul, en alttaki boş yere düşer.",
-        "Sen yeşil pullarla, Hops turuncu pullarla oynar. Sırayla birer pul bırakın.",
+        "Sen kırmızı pullarla, Hops sarı pullarla oynar. Sırayla birer pul bırakın.",
         "Kazanmak için dört pulunu yatay, dikey ya da çapraz olarak yan yana getir.",
         "Tahta dolar ve kimse dörtlü yapamazsa oyun berabere biter. Kolay, Orta veya Zor'u seç ya da aynı cihazda 2 oyuncu oyna.",
       ],
@@ -1321,13 +1321,13 @@ const tr: GuideSet = {
     },
     ludo: {
       intro:
-        "Kızma Birader'i ücretsiz online oyna: kaplumbağa Hops ve göldeki arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını nilüfer yolunda ilerlet ve herkesten önce eve sok. Kızma Birader'i arkadaşlarınla online da oynayabilirsin, 2 ile 4 kişi: bir bağlantı gönder, telefondan ya da bilgisayardan katılsınlar.",
+        "Kızma Birader'i ücretsiz online oyna: kaplumbağa Hops ve arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını tahtada ilerlet ve herkesten önce eve sok. Kızma Birader'i arkadaşlarınla online da oynayabilirsin, 2 ile 4 kişi: bir bağlantı gönder, telefondan ya da bilgisayardan katılsınlar.",
       howTo: [
         "1-3 bota karşı oynamak için Kolay, Orta ya da Zor'u, aynı cihazda 2-4 kişi oynamak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya dokun.",
-        "Zar atmak için zara dokun. Bir taşı gölünden başlangıç karesine çıkarmak için 6 atman gerekir.",
+        "Zar atmak için zara dokun. Bir taşı başlangıç alanından başlangıç karesine çıkarmak için 6 atman gerekir.",
         "Parlayan bir taşa dokun, zar kadar ilerlesin. Tek bir hamle varsa taş kendiliğinden gider.",
-        "6 atarsan tekrar atarsın, ama üst üste üç 6 sıranı kaybettirir. Rakip taşın üstüne gelirsen onu gölüne geri yollarsın. Yıldızlar ve başlangıç kareleri güvenlidir.",
-        "Gölün etrafını bir kez dolaş, sonra kendi renkli ev yoluna gir. Eve girmek için tam sayı gerekir. Dört taşını ilk eve sokan kazanır.",
+        "6 atarsan tekrar atarsın, ama üst üste üç 6 sıranı kaybettirir. Rakip taşın üstüne gelirsen onu başlangıç alanına geri yollarsın. Yıldızlar ve başlangıç kareleri güvenlidir.",
+        "Tahtanın etrafını bir kez dolaş, sonra kendi renkli ev yoluna gir. Eve girmek için tam sayı gerekir. Dört taşını ilk eve sokan kazanır.",
       ],
       tips: [
         "6'ları erken taş çıkarmak için kullan: oyunda ne kadar taşın varsa her zarda o kadar seçeneğin olur.",
@@ -1711,7 +1711,7 @@ const tr: GuideSet = {
     },
     mancala: {
       intro:
-        "Mangala oyununu gölde yüzen oymalı ahşap bir tahtada ücretsiz oyna. Kuyularından birindeki inci taşları al ve tahtanın etrafına, her kuyuya birer tane olacak şekilde dağıt. Son taş hazinene düşerse bir daha oynarsın; kendi boş kuyuna düşerse karşıdaki taşları alırsın. Kaplumbağa Hops'a karşı kolay, orta ya da zor seviyede, aynı ekranda ya da online bir arkadaşınla oyna veya günlük bulmacayı çöz.",
+        "Mangala oyununu oymalı ahşap bir tahtada ücretsiz oyna. Kuyularından birindeki cam taşları al ve tahtanın etrafına, her kuyuya birer tane olacak şekilde dağıt. Son taş hazinene düşerse bir daha oynarsın; kendi boş kuyuna düşerse karşıdaki taşları alırsın. Kaplumbağa Hops'a karşı kolay, orta ya da zor seviyede, aynı ekranda ya da online bir arkadaşınla oyna veya günlük bulmacayı çöz.",
       howTo: [
         "Tahtada her biri dört taşlı altışar kuyudan oluşan iki sıra ve iki uçta birer hazine var. Senin kuyuların alt sıra, hazinen de sağdaki.",
         "Kuyularından birine dokunup içindeki bütün taşları al. Taşlar sonraki kuyulara birer birer dağıtılır: kendi sıranda sağa doğru, hazinene ve sonra üst sıra boyunca. Rakibin hazinesi atlanır.",
@@ -2144,7 +2144,7 @@ const tr: GuideSet = {
     },
     backgammon: {
       intro:
-        "Ücretsiz online tavla oyna: göl üstünde yüzen ahşap bir tavlada zar at, 15 pulunu evine taşı, rakibin açık pullarını kır ve pullarını ilk toplayan sen ol. Hops adlı kaplumbağaya karşı Kolay, Orta ve Zor seviyede 1, 3 ya da 5 sayılık maç yap, aynı ekranda bir arkadaşınla ya da online rakiplerle tavla keyfini çıkar. Mars 2, katmerli mars 3 sayı; istersen katlama zarını da açabilirsin.",
+        "Ücretsiz online tavla oyna: ahşap bir tavlada zar at, 15 pulunu evine taşı, rakibin açık pullarını kır ve pullarını ilk toplayan sen ol. Hops adlı kaplumbağaya karşı Kolay, Orta ve Zor seviyede 1, 3 ya da 5 sayılık maç yap, aynı ekranda bir arkadaşınla ya da online rakiplerle tavla keyfini çıkar. Mars 2, katmerli mars 3 sayı; istersen katlama zarını da açabilirsin.",
       howTo: [
         "Sen yeşil pullarla oynarsın ve pullarını 24. haneden 1. haneye, sağ alttaki evine doğru yürütürsün. Hops ahşap pullarla ters yönde oynar.",
         "Oyunun başında herkes bir zar atar; büyük atan başlar ve iki zarı da oynar. Sonra her elin başında zarların senin için atılır.",

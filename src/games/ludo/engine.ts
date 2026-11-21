@@ -2,13 +2,13 @@
  * Ludo rules, board geometry and Hops' bots. Pure functions, no React.
  *
  * Every token has a progress number counted from its own start square:
- *   -1        waiting in its pond (base)
- *   0 … 50    on the shared lily-pad loop (0 = its start square)
+ *   -1        waiting in its yard (base)
+ *   0 … 50    on the shared loop (0 = its start square)
  *   51 … 55   in its own home lane
  *   56        home (finished)
  *
- * Rules (as stated in the help): roll a 6 to leave the pond; a 6 gives another roll, but three 6s in a
- * row lose the turn; landing on an opponent sends it back to its pond, except on star and start squares
+ * Rules (as stated in the help): roll a 6 to leave the yard; a 6 gives another roll, but three 6s in a
+ * row lose the turn; landing on an opponent sends it back to its yard, except on star and start squares
  * (safe); you need the exact roll to reach home; the first player with all four tokens home wins.
  */
 
@@ -41,7 +41,7 @@ export const SEATS: Record<number, number[]> = {
 
 type Cell = [number, number]; // [col, row]
 
-/** The 52-square loop, starting at the top-left pond's start square and going clockwise. */
+/** The 52-square loop, starting at the top-left yard's start square and going clockwise. */
 const LOOP_CELLS: Cell[] = (() => {
   const c: Cell[] = [];
   for (let x = 1; x <= 5; x++) c.push([x, 6]);
@@ -62,7 +62,7 @@ const LOOP_CELLS: Cell[] = (() => {
 
 /** Loop index of each seat's start square. Seat 0 bottom-left, 1 top-left, 2 top-right, 3 bottom-right. */
 export const START = [39, 0, 13, 26];
-/** Seat → base corner [col, row] of its 6×6 pond. */
+/** Seat → base corner [col, row] of its 6×6 yard. */
 export const BASE_CORNER: Cell[] = [
   [0, 9],
   [0, 0],
@@ -93,7 +93,7 @@ export function laneCells(seat: number): Cell[] {
   return HOME_LANE[seat];
 }
 
-/** Absolute loop square for a token on the shared track, or -1 when it's in a pond, lane or home. */
+/** Absolute loop square for a token on the shared track, or -1 when it's in a yard, lane or home. */
 export function absOf(seat: number, p: number) {
   return p >= 0 && p <= LAST_MAIN ? (START[seat] + p) % LOOP : -1;
 }
@@ -201,7 +201,7 @@ export function threatsAt(s: State, pi: number, a: number): number {
     const seat = s.players[oi].seat;
     ts.forEach((p) => {
       if (p < 0) {
-        // a token in its pond threatens its own start square only via a 6, and start squares are safe
+        // a token in its yard threatens its own start square only via a 6, and start squares are safe
         return;
       }
       const oa = absOf(seat, p);

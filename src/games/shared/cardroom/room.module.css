@@ -7,8 +7,14 @@
   --brass-deep: #b88c42;
   --cream: #f6ecd6;
   --cream-muted: #d6c7a6;
-  --brass-line: rgba(226, 180, 100, 0.4);
+  --brass-line: color-mix(in srgb, var(--brass) 40%, transparent);
   --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --rail-a: #4a301e;
+  --rail-b: #24160d;
+  --card-a: #2f1f14;
+  --card-b: #1f140c;
+  /* a light theme (Ludo) turns the frame's dark glass into light glass */
+  --glass: rgba(0, 0, 0, 0.25);
 
   /* the site's own tokens, so the game's buttons, panels and the online card wear wood and brass */
   --splash: var(--brass);
@@ -16,32 +22,32 @@
   --splash-text: var(--brass);
   --splash-press: var(--brass-deep);
   --surface: var(--wal-deep);
-  --surface-raised: #33231a;
+  --surface-raised: var(--card-a);
   --surface-sunken: #170f09;
   --ink: var(--cream);
   --ink-muted: var(--cream-muted);
-  --line: rgba(226, 180, 100, 0.24);
+  --line: color-mix(in srgb, var(--brass) 24%, transparent);
   --focus-ring: 0 0 0 3px var(--wal-b), 0 0 0 6px var(--brass);
 
   /* the Cozy kit's end card */
   --cz-ink: var(--cream);
   --cz-sub: var(--cream-muted);
   --cz-card: rgba(0, 0, 0, 0.24);
-  --cz-line: rgba(226, 180, 100, 0.3);
+  --cz-line: color-mix(in srgb, var(--brass) 30%, transparent);
   --cz-btn: var(--brass);
   --cz-btn-ink: var(--wal-b);
   --cz-btn-shadow: 0 4px 0 var(--brass-deep);
   --cz-accent: var(--brass);
   --cz-title: var(--serif);
   --cz-num: var(--font-sans);
-  --cz-end: linear-gradient(180deg, #35231a, #1f140c);
-  --cz-end-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(226, 180, 100, 0.5);
+  --cz-end: linear-gradient(180deg, var(--card-a), var(--card-b));
+  --cz-end-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 0 1px color-mix(in srgb, var(--brass) 50%, transparent);
   --cz-star: var(--brass);
   --cz-star-off: rgba(246, 236, 214, 0.14);
   --cz-full-bg: var(--wal-deep);
 
   /* the sound card */
-  --am-bg: #2a1a10;
+  --am-bg: var(--wal-b);
   --am-ink: var(--cream);
   --am-muted: var(--cream-muted);
   --am-line: var(--brass-line);
@@ -149,9 +155,9 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid rgba(226, 180, 100, 0.35);
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--glass);
   color: var(--cream);
   cursor: pointer;
 }
@@ -223,9 +229,9 @@
   flex: none !important;
   min-height: 44px;
   padding: 0 14px;
-  border: 1px solid rgba(226, 180, 100, 0.35) !important;
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent) !important;
   border-radius: 12px !important;
-  background: rgba(0, 0, 0, 0.25) !important;
+  background: var(--glass) !important;
   color: var(--cream) !important;
   font: 600 14px var(--font-sans);
   white-space: nowrap;
@@ -271,8 +277,8 @@
 .rail {
   position: relative;
   padding: 10px;
-  background: linear-gradient(160deg, #4a301e, #24160d);
-  box-shadow: inset 0 0 0 1px rgba(226, 180, 100, 0.2);
+  background: linear-gradient(160deg, var(--rail-a), var(--rail-b));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brass) 20%, transparent);
 }
 .felt {
   position: relative;
@@ -280,7 +286,7 @@
   border-radius: 12px;
   background: radial-gradient(ellipse at 50% 38%, var(--felt-a), var(--felt-b) 78%);
   box-shadow:
-    inset 0 0 0 1px rgba(226, 180, 100, 0.45),
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 45%, transparent),
     inset 0 0 44px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
@@ -321,8 +327,8 @@
   gap: 16px;
   padding: 26px 28px 24px;
   border-radius: 22px;
-  background: linear-gradient(180deg, #2f1f14, #1f140c);
-  border: 1px solid rgba(226, 180, 100, 0.5);
+  background: linear-gradient(180deg, var(--card-a), var(--card-b));
+  border: 1px solid color-mix(in srgb, var(--brass) 50%, transparent);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   animation: rise 0.3s ease-out both;
 }
@@ -365,6 +371,13 @@
   color: #b8322b;
   transform: rotate(8deg);
 }
+.boardIcon {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 1px var(--brass-line);
+}
 .startTitle {
   margin: 0;
   font-family: var(--serif);
@@ -402,7 +415,7 @@
   flex: 1;
   min-height: 56px;
   border-radius: 14px;
-  border: 2px solid rgba(226, 180, 100, 0.3);
+  border: 2px solid color-mix(in srgb, var(--brass) 30%, transparent);
   background: rgba(0, 0, 0, 0.2);
   color: var(--cream);
   font: 700 17px var(--font-sans);
@@ -410,7 +423,7 @@
 }
 .tile[aria-checked="true"] {
   border-color: var(--brass);
-  background: rgba(226, 180, 100, 0.16);
+  background: color-mix(in srgb, var(--brass) 16%, transparent);
 }
 .sides {
   display: grid;
@@ -424,7 +437,7 @@
   gap: 12px;
   padding: 14px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(226, 180, 100, 0.3);
+  border: 1px solid color-mix(in srgb, var(--brass) 30%, transparent);
   background: rgba(0, 0, 0, 0.2);
   color: var(--cream);
   text-align: left;

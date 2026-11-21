@@ -71,18 +71,18 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: C4_CENTRE,
-              alt: "Um tabuleiro de 4 em linha vazio, a não ser por uma peça verde no fundo da coluna do meio, com uma seta acima dessa coluna.",
+              alt: "Um tabuleiro de 4 em linha vazio, a não ser por uma peça vermelha no fundo da coluna do meio, com uma seta acima dessa coluna.",
               caption: "1. Comece pelo meio. A coluna central faz parte de mais linhas de quatro do que qualquer outra.",
             },
             {
               diagram: C4_BLOCK,
-              alt: "O laranja tem três peças em linha embaixo, da quarta à sexta coluna, e o espaço no fim dessa linha, na sétima coluna, ainda está vazio. Uma seta acima da sétima coluna mostra onde o verde precisa jogar.",
-              caption: "2. Procure ameaças antes de cada jogada. Falta uma para o laranja: bloqueie agora.",
+              alt: "O amarelo tem três peças em linha embaixo, da quarta à sexta coluna, e o espaço no fim dessa linha, na sétima coluna, ainda está vazio. Uma seta acima da sétima coluna mostra onde o vermelho precisa jogar.",
+              caption: "2. Procure ameaças antes de cada jogada. Falta uma para o amarelo: bloqueie agora.",
             },
             {
               diagram: C4_DOUBLE,
-              alt: "O verde tem três peças em linha embaixo, com um espaço vazio em cada ponta, os dois marcados como espaços da vitória, e setas acima da primeira e da quinta colunas.",
-              caption: "3. Faça duas ameaças ao mesmo tempo. O verde vence por qualquer uma das pontas; o laranja só consegue bloquear uma.",
+              alt: "O vermelho tem três peças em linha embaixo, com um espaço vazio em cada ponta, os dois marcados como espaços da vitória, e setas acima da primeira e da quinta colunas.",
+              caption: "3. Faça duas ameaças ao mesmo tempo. O vermelho vence por qualquer uma das pontas; o amarelo só consegue bloquear uma.",
             },
           ],
         },

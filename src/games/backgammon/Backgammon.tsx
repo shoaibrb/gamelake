@@ -1,5 +1,6 @@
 "use client";
 
+import { gameName } from "@/lib/games";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -469,11 +470,11 @@ export function Backgammon({ locale }: { locale: Locale }) {
         bgSfx.hit();
         haptic([12, 30, 12]);
       } else if (st.to === OFF) {
-        particles.current?.ripple(pt.x, pt.y, 26, "#C8F53B");
+        particles.current?.ripple(pt.x, pt.y, 26, "#E0B05A");
         bgSfx.off();
         haptic(8);
       } else {
-        particles.current?.ripple(pt.x, pt.y, 22, side === 0 ? "#C8F53B" : "#FFB36B");
+        particles.current?.ripple(pt.x, pt.y, 22, side === 0 ? "#E0B05A" : "#FFB36B");
         bgSfx.land();
         haptic(6);
       }
@@ -1239,6 +1240,27 @@ export function Backgammon({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{
+        id: "backgammon",
+        title: gameName("backgammon", locale),
+        board: true,
+        options: online
+          ? undefined
+          : [
+              { label: x.lengthLabel, items: [1, 3, 5].map((n) => ({ id: String(n), label: x.pts(n) })), value: String(setup.to), onPick: (id) => setSetup({ ...setup, to: Number(id) }) },
+              ...(setup.to > 1
+                ? [{ label: x.cubeLabel, items: [{ id: "1", label: x.cubeOn }, { id: "0", label: x.cubeOff }], value: setup.cube ? "1" : "0", onPick: (id: string) => setSetup({ ...setup, cube: id === "1" }) }]
+                : []),
+            ],
+        onPlay: online
+          ? undefined
+          : (md) => {
+              reset(md as AnyVsMode);
+              startMatch(setup.to, setup.cube);
+            },
+        inPlay: g.phase !== "setup" && g.phase !== "idle" && g.phase !== "over",
+        ask: g.phase === "setup" && !online,
+      }}
       scene="chess"
       modes={modes}
       mode={mode}
@@ -1445,41 +1467,6 @@ export function Backgammon({ locale }: { locale: Locale }) {
           </div>
         )}
 
-        {/* before a match */}
-        {g.phase === "setup" && !online && (
-          <div className={s.setup} role="dialog" aria-label={x.setupTitle}>
-            <b className={s.setupTitle}>{x.setupTitle}</b>
-            <div className={s.setupRow}>
-              <span>{x.lengthLabel}</span>
-              <div className={s.chips} role="group" aria-label={x.lengthLabel}>
-                {[1, 3, 5].map((n) => (
-                  <button key={n} type="button" aria-pressed={setup.to === n} className={s.chip} onClick={() => setSetup({ ...setup, to: n })}>
-                    {x.pts(n)}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className={s.setupRow}>
-              <span>{x.cubeLabel}</span>
-              <div className={s.chips} role="group" aria-label={x.cubeLabel}>
-                {[true, false].map((on) => (
-                  <button key={String(on)} type="button" aria-pressed={setup.cube === on && setup.to > 1} disabled={setup.to === 1} className={s.chip} onClick={() => setSetup({ ...setup, cube: on })}>
-                    {on ? x.cubeOn : x.cubeOff}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <small className={s.note}>{x.cubeHelp}</small>
-            {mode !== "2p" && (tally.w > 0 || tally.l > 0) && (
-              <span className={s.tally}>
-                {v.wins} <b>{tally.w}</b> · {v.losses} <b>{tally.l}</b>
-              </span>
-            )}
-            <button type="button" className={s.start} onClick={() => startMatch(setup.to, setup.cube)}>
-              {x.start}
-            </button>
-          </div>
-        )}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
@@ -1489,7 +1476,7 @@ export function Backgammon({ locale }: { locale: Locale }) {
 
 const dieAt = (x: number): CSSProperties => ({ left: pct(x, W), top: pct(H / 2 - DIE / 2, H), width: pct(DIE, W), height: pct(DIE, H) });
 
-/* ---------------- the board: a wooden case on the lake with sand and coral points ---------------- */
+/* ---------------- the board: a wooden case with inlaid points ---------------- */
 
 const BoardArt = memo(function BoardArt({ persp }: { persp: Side }) {
   const S = 100;
@@ -1514,27 +1501,27 @@ const BoardArt = memo(function BoardArt({ persp }: { persp: Side }) {
     <svg className={s.art} viewBox={`0 0 ${W * S} ${H * S}`} preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="bg-wood" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#a36a3a" />
-          <stop offset=".5" stopColor="#7d4b24" />
-          <stop offset="1" stopColor="#5f3518" />
+          <stop offset="0" stopColor="#7a3024" />
+          <stop offset=".5" stopColor="#5e2219" />
+          <stop offset="1" stopColor="#3e1410" />
         </linearGradient>
         <linearGradient id="bg-bar" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#5a3217" />
-          <stop offset=".5" stopColor="#8a5629" />
-          <stop offset="1" stopColor="#5a3217" />
+          <stop offset="0" stopColor="#3e1410" />
+          <stop offset=".5" stopColor="#5a2018" />
+          <stop offset="1" stopColor="#3e1410" />
         </linearGradient>
         <radialGradient id="bg-water" cx=".5" cy=".5" r=".75">
-          <stop offset="0" stopColor="#1d8796" />
-          <stop offset=".7" stopColor="#13606f" />
-          <stop offset="1" stopColor="#0c4652" />
+          <stop offset="0" stopColor="#355a49" />
+          <stop offset=".7" stopColor="#2c4a3c" />
+          <stop offset="1" stopColor="#1f3a2d" />
         </radialGradient>
         <linearGradient id="bg-sand" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f2dcaa" />
-          <stop offset="1" stopColor="#d9b06a" />
+          <stop offset="0" stopColor="#f0e2c2" />
+          <stop offset="1" stopColor="#d8c49a" />
         </linearGradient>
         <linearGradient id="bg-coral" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ee8a5f" />
-          <stop offset="1" stopColor="#c6553a" />
+          <stop offset="0" stopColor="#bf3b30" />
+          <stop offset="1" stopColor="#8e2620" />
         </linearGradient>
         <linearGradient id="bg-tray" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#2b1708" />
@@ -1542,23 +1529,15 @@ const BoardArt = memo(function BoardArt({ persp }: { persp: Side }) {
         </linearGradient>
       </defs>
       <rect x="0" y="0" width={W * S} height={H * S} rx="34" fill="url(#bg-wood)" />
-      <rect x="6" y="6" width={W * S - 12} height={H * S - 12} rx="30" fill="none" stroke="#c89a62" strokeOpacity=".55" strokeWidth="4" />
+      <rect x="6" y="6" width={W * S - 12} height={H * S - 12} rx="30" fill="none" stroke="#c9a24a" strokeOpacity=".7" strokeWidth="3" strokeDasharray="10 7" />
       {[XL, XR].map((x0) => (
         <g key={x0}>
           <rect x={x0 * S} y={F * S} width={6 * S} height={(H - 2 * F) * S} rx="10" fill="url(#bg-water)" />
-          <path
-            d={`M${x0 * S + 40} ${(H / 2) * S - 18} q60 -14 120 0 t120 0 M${x0 * S + 330} ${(H / 2) * S + 22} q50 -12 100 0 t100 0`}
-            stroke="#8fe8ff"
-            strokeOpacity=".16"
-            strokeWidth="5"
-            fill="none"
-            strokeLinecap="round"
-          />
         </g>
       ))}
       {pts.map((A) => (
         <g key={A}>
-          <path d={tri(A)} fill="#062a33" opacity=".28" transform={`translate(0 ${isTop(A) ? 8 : -8})`} />
+          <path d={tri(A)} fill="#0a1a12" opacity=".3" transform={`translate(0 ${isTop(A) ? 8 : -8})`} />
           <path d={tri(A)} fill={A % 2 ? "url(#bg-sand)" : "url(#bg-coral)"} />
         </g>
       ))}

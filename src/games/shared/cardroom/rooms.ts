@@ -9,7 +9,8 @@ export type RoomId =
   | "solitaire" | "spider" | "freecell" | "pyramid" | "tripeaks" | "golf"
   | "hearts" | "spades" | "batak" | "pinochle" | "belote" | "crazyeights" | "cribbage" | "okey"
   | "scopa" | "briscola" | "tressette" | "scala40" | "burraco" | "machiavelli" | "truco"
-  | "klaverjassen" | "toepen" | "plump";
+  | "klaverjassen" | "toepen" | "plump"
+  | "chess" | "checkers" | "backgammon" | "ludo" | "reversi" | "connect4" | "battleship" | "dominoes" | "mancala";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -18,7 +19,21 @@ const MINOR_PENT = [0, 3, 5, 7, 10];
 const MAJOR = [0, 2, 4, 5, 7, 9, 11];
 const DORIAN = [0, 2, 3, 5, 7, 9, 10];
 
-export const ROOMS: Record<RoomId, { felt: [string, string]; tune: TableSpec }> = {
+/** A board game's own frame colours and title font (Shoaib approved the "Board games: own frame" canvas, 21 Nov 2026):
+ *  bar = the top bar and rail, line = brass-like accent lines and buttons, ink/muted = text on the bar and cards,
+ *  card = the start/end card, light = a light frame (dark glass becomes light glass), font = its css file. */
+export interface RoomTheme {
+  bar: [string, string];
+  line: string;
+  ink: string;
+  muted: string;
+  card: [string, string];
+  serif: string;
+  font?: string;
+  light?: boolean;
+}
+
+export const ROOMS: Record<RoomId, { felt: [string, string]; tune: TableSpec; theme?: RoomTheme }> = {
   // patience: calm, one player
   solitaire: {
     felt: ["#2a7350", "#173f2c"],
@@ -118,6 +133,52 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune: TableSpec }> 
   plump: {
     felt: ["#4d6a86", "#1e2c3c"],
     tune: { key: 50, prog: [[0, "min"], [10, "maj"], [3, "maj"], [7, "7"], [0, "min"], [5, "min"], [7, "7"], [0, "min"]], bpm: 126, meter: 3, comp: "guitar", pat: "strum", bass: "pluck", groove: "folk", lead: "violin", scale: DORIAN, seed: 227, busy: 0.6, gain: 1.5 },
+  },
+  // the board games (Shoaib approved the "Board games: own frame" canvas, 21 Nov 2026): each its own desk (felt) and frame (theme);
+  // chess keeps the walnut frame with the Celtic pieces
+  chess: {
+    felt: ["#4a3020", "#1f140c"],
+    tune: { key: 50, prog: [[0, "m9"], [5, "m7"], [10, "maj7"], [3, "maj7"], [8, "maj7"], [2, "m7"], [7, "7"], [0, "m9"]], bpm: 66, meter: 4, comp: "piano", pat: "arp", bass: "sub", groove: "none", lead: "clarinet", scale: DORIAN, pad: true, seed: 301, busy: 0.4, gain: 0.7 },
+  },
+  checkers: {
+    felt: ["#3a1416", "#160607"],
+    theme: { bar: ["#7a1f22", "#4a0f12"], line: "#f0d9a8", ink: "#fbefe0", muted: "#e8c9b4", card: ["#4a1416", "#2a0a0b"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
+    tune: { key: 53, prog: [[0, "6"], [9, "m7"], [2, "m7"], [7, "9"]], bpm: 100, meter: 4, comp: "piano", pat: "stride", bass: "walk", groove: "swing", lead: "clarinet", swing: true, scale: MAJOR, seed: 307, busy: 0.5, gain: 1.88 },
+  },
+  backgammon: {
+    felt: ["#1f4a45", "#0b2220"],
+    theme: { bar: ["#6b3a1e", "#3a1d0c"], line: "#e0b05a", ink: "#f8ecd4", muted: "#e2c9a0", card: ["#3e2112", "#25130a"], serif: 'Cinzel, Georgia, serif', font: "/fonts/boardroom.css" },
+    tune: { key: 45, prog: [[0, "m7"], [1, "maj7"], [0, "m7"], [10, "m7"]], bpm: 92, meter: 4, comp: "saz", pat: "arp", bass: "pluck", groove: "darbuka", lead: "ney", scale: HIJAZ, seed: 311, busy: 0.5, gain: 1.37 },
+  },
+  ludo: {
+    felt: ["#8fd3f5", "#3f9ad8"],
+    theme: { bar: ["#fff6e2", "#ffe9bd"], line: "#e5483c", ink: "#262636", muted: "#5b5a6e", card: ["#ffffff", "#fff3da"], serif: '"Lilita One", system-ui, sans-serif', font: "/fonts/applegame.css", light: true },
+    tune: { key: 55, prog: [[0, "maj"], [5, "maj"], [7, "7"], [0, "maj"]], bpm: 116, meter: 4, comp: "marimba", pat: "offbeat", bass: "pluck", groove: "pop", lead: "whistle", scale: MAJOR, seed: 313, busy: 0.55, gain: 1.91 },
+  },
+  reversi: {
+    felt: ["#24533b", "#0b2216"],
+    theme: { bar: ["#173a2a", "#0c2218"], line: "#d9b45a", ink: "#f4ecd6", muted: "#c9d6c4", card: ["#1d4632", "#0f281b"], serif: '"Playfair Display", Georgia, serif', font: "/fonts/boardroom.css" },
+    tune: { key: 52, prog: [[0, "maj7"], [4, "m7"], [9, "m7"], [5, "maj7"]], bpm: 84, meter: 4, comp: "vibes", pat: "block", bass: "walk", groove: "brush", lead: "flute", scale: MAJOR, seed: 317, busy: 0.45, gain: 1.69 },
+  },
+  connect4: {
+    felt: ["#ffd76f", "#f2a52a"],
+    theme: { bar: ["#2448b0", "#172f78"], line: "#ffc533", ink: "#ffffff", muted: "#c9d6ff", card: ["#2448b0", "#172f78"], serif: '"Lilita One", system-ui, sans-serif', font: "/fonts/applegame.css" },
+    tune: { key: 57, prog: [[0, "add9"], [7, "add9"], [9, "m7"], [5, "add9"]], bpm: 112, meter: 4, comp: "ep", pat: "offbeat", bass: "pluck", groove: "shaker", lead: "whistle", scale: MAJOR, seed: 331, busy: 0.55, gain: 1.26 },
+  },
+  battleship: {
+    felt: ["#1e4b63", "#0b2333"],
+    theme: { bar: ["#22313f", "#121c26"], line: "#c9a45a", ink: "#eef2f4", muted: "#a9b8c2", card: ["#22313f", "#121c26"], serif: '"Bebas Neue", Impact, sans-serif', font: "/fonts/boardroom.css" },
+    tune: { key: 48, prog: [[0, "min"], [8, "maj"], [3, "maj"], [10, "maj"]], bpm: 96, meter: 4, comp: "piano", pat: "sparse", bass: "sub", groove: "brush", lead: "trumpet", scale: DORIAN, pad: true, seed: 337, busy: 0.4, gain: 0.72 },
+  },
+  dominoes: {
+    felt: ["#a8723e", "#5a3a1c"],
+    theme: { bar: ["#2a8a8c", "#1a5e62"], line: "#ff7a59", ink: "#f7f0dc", muted: "#cfe6e2", card: ["#2a8a8c", "#1a5e62"], serif: '"Baloo 2", system-ui, sans-serif', font: "/fonts/boardroom.css" },
+    tune: { key: 50, prog: [[0, "maj"], [5, "maj"], [7, "7"], [0, "maj"]], bpm: 104, meter: 4, comp: "guitar", pat: "strum", bass: "habanera", groove: "bossa", lead: "trumpet", scale: MAJOR, seed: 347, busy: 0.5, gain: 1.65 },
+  },
+  mancala: {
+    felt: ["#5a2a3a", "#1e0e18"],
+    theme: { bar: ["#8a3e1e", "#5a2410"], line: "#f0b44a", ink: "#fbeedc", muted: "#e6c6a8", card: ["#6a2e18", "#3e180a"], serif: 'Marcellus, Georgia, serif', font: "/fonts/boardroom.css" },
+    tune: { key: 48, prog: [[0, "add9"], [5, "add9"], [0, "add9"], [7, "sus"]], bpm: 98, meter: 4, comp: "marimba", pat: "arp", bass: "pluck", groove: "shaker", lead: "flute", scale: MINOR_PENT, seed: 349, busy: 0.5, gain: 1.88 },
   },
 };
 

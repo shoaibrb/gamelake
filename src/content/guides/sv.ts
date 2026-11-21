@@ -271,12 +271,12 @@ const sv: GuideSet = {
     },
     battleship: {
       intro:
-        "Spela Sänka skepp gratis i webbläsaren mot sköldpaddan Hops: göm dina träbåtar på sjön och skjut sedan på tur tills en flotta är sänkt. Det klassiska sjöslagsspelet, gjort för mobilen. Du kan också spela Sänka skepp online med en vän: skicka en länk så hänger de på från valfri mobil eller dator.",
+        "Spela Sänka skepp gratis i webbläsaren mot sköldpaddan Hops: göm dina träbåtar på sjökortet och skjut sedan på tur tills en flotta är sänkt. Det klassiska sjöslagsspelet, gjort för mobilen. Du kan också spela Sänka skepp online med en vän: skicka en länk så hänger de på från valfri mobil eller dator.",
       howTo: [
-        "Du och Hops gömmer fem båtar var på en sjö på 10×10 rutor: längderna är 5, 4, 3, 3 och 2. Båtarna ligger aldrig intill varandra.",
+        "Du och Hops gömmer fem båtar var på ett sjökort på 10×10 rutor: längderna är 5, 4, 3, 3 och 2. Båtarna ligger aldrig intill varandra.",
         "Blanda om dina båtar tills du är nöjd med placeringen och tryck sedan på Starta slaget.",
-        "Tryck på en ruta på Hops sjö för att skjuta. En orange markering betyder träff, en vit ring betyder bom.",
-        "Vid träff (eller när du sänker en båt) får du skjuta igen. Efter en bom är det Hops tur att skjuta på din sjö.",
+        "Tryck på en ruta i Hops vatten för att skjuta. En orange markering betyder träff, en vit ring betyder bom.",
+        "Vid träff (eller när du sänker en båt) får du skjuta igen. Efter en bom är det Hops tur att skjuta på ditt vatten.",
         "Sänk alla Hops båtar innan han sänker dina för att vinna. Lätt, Medel och Svår avgör hur smart Hops siktar.",
       ],
       tips: [
@@ -289,7 +289,7 @@ const sv: GuideSet = {
       faq: [
         ["Är Sänka skepp gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
         ["Hur smart är Hops?", "På Lätt skjuter Hops på måfå men gör slut på båtar han träffar. På Medel jagar han enligt ett mönster. På Svår räknar han ut var dina båtar troligast ligger."],
-        ["Är det här samma sak som Battleship?", "Det är det klassiska sjöslagsspelet som många känner som Battleship, fast spelat på en vänlig sjö med leksaksbåtar."],
+        ["Är det här samma sak som Battleship?", "Det är det klassiska sjöslagsspelet som många känner som Battleship, fast spelat på ett sjökort med leksaksbåtar."],
         ["Kan jag spela Sänka skepp online med en vän?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken i ett meddelande eller en chatt. Din vän trycker på den och spelet startar på deras mobil eller dator. Med Snabbmatch får du en slumpad motståndare i stället, och dina vinster mot andra hamnar på topplistan Online."],
         ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emojis. Du kan skapa ett konto senare för att behålla dina framsteg på en annan enhet."],
       ],
@@ -1186,7 +1186,7 @@ const sv: GuideSet = {
         "Fyra i rad är ett gratis onlinespel där du spelar mot sköldpaddan Hops eller en vän. Släpp dina brickor, blockera motståndaren och bli först med att få fyra på rad. Det är klassikern som många också känner som Connect 4. Du kan också spela Fyra i rad online med en vän: skicka en länk så hänger de på från vilken mobil eller dator som helst.",
       howTo: [
         "Tryck på en kolumn för att släppa en bricka. Den faller ner till den lägsta lediga rutan.",
-        "Du spelar med de gröna brickorna och Hops spelar med de orange. Ni turas om, en bricka var.",
+        "Du spelar med de röda brickorna och Hops spelar med de gula. Ni turas om, en bricka var.",
         "Få fyra av dina brickor på rad, vågrätt, lodrätt eller diagonalt, för att vinna.",
         "Om brädet fylls utan att någon får fyra på rad blir det oavgjort. Välj Lätt, Medel eller Svår, eller 2 spelare på en enhet.",
       ],
@@ -1319,16 +1319,16 @@ const sv: GuideSet = {
     },
     ludo: {
       intro:
-        "Spela Fia gratis i webbläsaren mot sköldpaddan Hops och hans vänner från dammen, eller skicka runt telefonen för 2–4 spelare. Slå tärningen, hoppa med dina fyra pjäser runt sjön med näckrosblad och se till att komma hem först. Du kan också spela Fia online med vänner, 2–4 spelare: skicka en länk så hänger de på från vilken mobil eller dator som helst.",
+        "Spela Fia gratis i webbläsaren mot sköldpaddan Hops och hans vänner, eller skicka runt telefonen för 2–4 spelare. Slå tärningen, hoppa med dina fyra pjäser runt brädet och se till att komma hem först. Du kan också spela Fia online med vänner, 2–4 spelare: skicka en länk så hänger de på från vilken mobil eller dator som helst.",
       howTo: [
         "Välj Lätt, Medel eller Svår för att spela mot 1–3 bottar, eller Vänner för 2–4 personer på samma enhet. Välj antal spelare och tryck på Start.",
-        "Tryck på tärningen för att slå. Du behöver en sexa för att få ut en pjäs från dammen till startrutan.",
+        "Tryck på tärningen för att slå. Du behöver en sexa för att få ut en pjäs från boet till startrutan.",
         "Tryck på en lysande pjäs för att flytta den framåt lika många steg som tärningen visar. Finns det bara ett möjligt drag flyttas pjäsen av sig själv.",
         "En sexa ger dig ett slag till, men tre sexor i rad gör att du förlorar din tur. Landa på en motståndares pjäs så skickas den tillbaka till sin damm. Stjärnrutor och startrutor är säkra.",
-        "Gå ett varv runt sjön och sedan upp längs din färgade hemmabana. Du måste slå exakt för att ta dig hem. Den som först får hem alla fyra pjäserna vinner.",
+        "Gå ett varv runt brädet och sedan upp längs din färgade hemmabana. Du måste slå exakt för att ta dig hem. Den som först får hem alla fyra pjäserna vinner.",
       ],
       tips: [
-        "Använd en sexa för att få ut en ny pjäs tidigt: ju fler pjäser på sjön, desto fler val har du vid varje slag.",
+        "Använd en sexa för att få ut en ny pjäs tidigt: ju fler pjäser på brädet, desto fler val har du vid varje slag.",
         "Stanna inte ett till sex steg framför en motståndare. Det är precis dit den kan landa och slå ut dig. Stjärnrutor och startrutor är säkra platser.",
         "Att slå ut en pjäs som har gått långt drabbar din motståndare mest.",
         "När en pjäs står på din hemmabana kan ingen röra den, så skynda på pjäser som är i fara och låt de säkra vänta.",
@@ -1709,7 +1709,7 @@ const sv: GuideSet = {
     },
     mancala: {
       intro:
-        "Spela Kalaha gratis i webbläsaren, på ett snidat träbräde som flyter på sjön. Plocka upp pärlorna från en av dina gropar och så ut dem runt brädet, en i varje grop. Landar den sista i ditt förråd får du spela igen, och landar den i en tom grop på din sida fångar du stenar. Spela mot Hops på Lätt, Medel eller Svår, mot en vän på samma skärm eller online, eller lös Dagens pussel.",
+        "Spela Kalaha gratis i webbläsaren, på ett snidat träbräde. Plocka upp glasstenarna från en av dina gropar och så ut dem runt brädet, en i varje grop. Landar den sista i ditt förråd får du spela igen, och landar den i en tom grop på din sida fångar du stenar. Spela mot Hops på Lätt, Medel eller Svår, mot en vän på samma skärm eller online, eller lös Dagens pussel.",
       howTo: [
         "Brädet har två rader med sex gropar, med fyra stenar i varje, och ett förråd i varje ände. Dina gropar är nedre raden och ditt förråd är det till höger.",
         "Tryck på en av dina gropar för att ta upp alla stenar i den. De sås ut en i taget i nästa gropar, åt höger längs din rad, in i ditt förråd och vidare längs översta raden. Motståndarens förråd hoppas över.",
@@ -2143,7 +2143,7 @@ const sv: GuideSet = {
     },
     backgammon: {
       intro:
-        "Spela backgammon gratis i webbläsaren på ett träbräde som flyter på sjön. Slå tärningarna, kapplöp med dina 15 brickor runt brädet, slå ut motståndarens ensamma brickor och var först med att ta av alla. Spela en match till 1, 3 eller 5 poäng mot sköldpaddan Hops på Lätt, Medel eller Svår, med eller utan dubbleringskub, eller spela mot en vän på samma skärm eller online.",
+        "Spela backgammon gratis i webbläsaren på ett träbräde. Slå tärningarna, kapplöp med dina 15 brickor runt brädet, slå ut motståndarens ensamma brickor och var först med att ta av alla. Spela en match till 1, 3 eller 5 poäng mot sköldpaddan Hops på Lätt, Medel eller Svår, med eller utan dubbleringskub, eller spela mot en vän på samma skärm eller online.",
       howTo: [
         "Du spelar de gröna brickorna och flyttar dem mot ditt hemmabräde nere till höger, från spets 24 ner till spets 1. Hops spelar träbrickorna åt andra hållet.",
         "I början slår båda en tärning. Den som slår högst börjar och spelar båda siffrorna. Sedan slås dina tärningar automatiskt i början av varje tur.",

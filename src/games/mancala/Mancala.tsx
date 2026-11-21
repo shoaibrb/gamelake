@@ -9,6 +9,7 @@ import {
   type CSSProperties,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/games";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -112,8 +113,9 @@ function slot(i: number, me: Side): Slot {
   return {
     x: COL0 + COLW * (col + 0.5),
     y: mine ? 72 : 28,
-    w: COLW * 0.84,
-    h: 38,
+    // round bowls: the board is 100 × 40, so a pit's height in % is its width ÷ 0.4
+    w: COLW * 0.9,
+    h: (COLW * 0.9) / 0.4,
     store: false,
     top: !mine,
   };
@@ -133,7 +135,8 @@ function spot(k: number, store: boolean): { x: number; y: number } {
   };
 }
 
-const LAKE = ["#fff8ee", "#ffd3e2", "#c4f0ec", "#e2d4ff", "#fff0bf"];
+/** Glass stones in three colours (Shoaib, 21 Nov 2026: "2-3 colours are enough"): amber, sea-glass teal, pearl. */
+const STONES = ["#e9a23b", "#3fa9a1", "#efe4d0"];
 
 export function Mancala({ locale }: { locale: Locale }) {
   const c = chrome(locale);
@@ -807,7 +810,7 @@ export function Mancala({ locale }: { locale: Locale }) {
         ? v.yourTurn
         : v.hopTurn;
 
-  const palette = LAKE;
+  const palette = STONES;
   const hotSet = new Set(frame?.hot ?? []);
   const cells = Array.from({ length: 14 }, (_, i) => i);
   const handSlot = frame?.hand ? slot(frame.hand.at, me) : null;
@@ -815,6 +818,7 @@ export function Mancala({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "mancala", title: gameName("mancala", locale), board: true }}
       scene="chess"
       modes={modes}
       mode={mode}
@@ -869,7 +873,7 @@ export function Mancala({ locale }: { locale: Locale }) {
           <OnlineBar
             table={table}
             locale={locale}
-            colors={["#C8F53B", "#FF8A57"]}
+            colors={["#F0B44A", "#3FA9A1"]}
           />
         ) : (
           <div className={sh.controls}>
@@ -905,7 +909,6 @@ export function Mancala({ locale }: { locale: Locale }) {
               fill="none"
             />
           </svg>
-          <LilyMark />
           {cells.map((i) => {
             const sl = slot(i, me);
             const n = shown[i];
@@ -992,24 +995,5 @@ export function Mancala({ locale }: { locale: Locale }) {
       )}
       <Particles ref={particles} />
     </GameShell>
-  );
-}
-
-/** A lily pad carved into the middle of the board. */
-function LilyMark() {
-  return (
-    <svg className={s.lily} viewBox="0 0 100 100" aria-hidden="true">
-      <path
-        d="M50 50 L58 6 A45 45 0 1 1 42 6 Z"
-        fill="currentColor"
-        opacity="0.5"
-      />
-      <path
-        d="M50 50 L50 90 M50 50 L20 76 M50 50 L80 76 M50 50 L12 44 M50 50 L88 44"
-        stroke="currentColor"
-        strokeWidth="3"
-        opacity="0.6"
-      />
-    </svg>
   );
 }

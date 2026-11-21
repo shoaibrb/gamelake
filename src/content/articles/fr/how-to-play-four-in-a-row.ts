@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Pas besoin de plateau pour apprendre : [le 4 en ligne de GameLake](/fr/jeux/4-en-ligne/) utilise la même grille de 7×6, avec des jetons verts pour vous et orange pour Hops la tortue ou pour un ami.",
+          text: "Pas besoin de plateau pour apprendre : [le 4 en ligne de GameLake](/fr/jeux/4-en-ligne/) utilise la même grille de 7×6, avec des jetons rouges pour vous et jaunes pour Hops la tortue ou pour un ami.",
         },
       ],
     },
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
             arrows: [3],
             highlight: ["3,3"],
           },
-          alt: "Une grille de 4 en ligne avec cinq jetons en bas. Une flèche pointe vers la colonne du milieu, et un anneau marque la case vide juste au-dessus du jeton orange de cette colonne.",
+          alt: "Une grille de 4 en ligne avec cinq jetons en bas. Une flèche pointe vers la colonne du milieu, et un anneau marque la case vide juste au-dessus du jeton jaune de cette colonne.",
           caption:
-            "Le vert lâche un jeton dans la colonne du milieu. Il traverse les cases vides et s'arrête sur le jeton orange (entouré).",
+            "Le rouge lâche un jeton dans la colonne du milieu. Il traverse les cases vides et s'arrête sur le jeton jaune (entouré).",
         },
         {
           type: "p",
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "5,2", "5,3", "5,4"],
               },
-              alt: "Quatre jetons verts côte à côte sur la rangée du bas, entourés, avec trois jetons orange par-dessus.",
+              alt: "Quatre jetons rouges côte à côte sur la rangée du bas, entourés, avec trois jetons jaunes par-dessus.",
               caption: "À l'horizontale.",
             },
             {
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,2", "4,2", "5,2"],
               },
-              alt: "Quatre jetons verts empilés dans une colonne, entourés, à côté de trois jetons orange dans la colonne voisine.",
+              alt: "Quatre jetons rouges empilés dans une colonne, entourés, à côté de trois jetons jaunes dans la colonne voisine.",
               caption: "À la verticale.",
             },
             {
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "4,2", "3,3", "2,4"],
               },
-              alt: "Quatre jetons verts qui montent en diagonale du bas à gauche vers le haut à droite, entourés, posés sur d'autres jetons.",
+              alt: "Quatre jetons rouges qui montent en diagonale du bas à gauche vers le haut à droite, entourés, posés sur d'autres jetons.",
               caption: "En diagonale, montante vers la droite.",
             },
             {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,3", "4,4", "5,5"],
               },
-              alt: "Quatre jetons verts qui descendent en diagonale du haut à gauche vers le bas à droite, entourés, posés sur d'autres jetons.",
+              alt: "Quatre jetons rouges qui descendent en diagonale du haut à gauche vers le bas à droite, entourés, posés sur d'autres jetons.",
               caption: "En diagonale, descendante vers la droite.",
             },
           ],
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Touchez (ou cliquez) une colonne pour lâcher votre jeton vert. Affrontez **Hops la tortue** en Facile, Moyen ou Difficile : en Facile il voit deux coups à l'avance, en Moyen quatre et en Difficile six, ce qui fait du Difficile un vrai défi. Choisissez **2 joueurs** pour affronter un ami sur le même téléphone ou ordinateur, en vous le passant à chaque tour. C'est gratuit, ça marche dans le navigateur et sans téléchargement.",
+          text: "Touchez (ou cliquez) une colonne pour lâcher votre jeton rouge. Affrontez **Hops la tortue** en Facile, Moyen ou Difficile : en Facile il voit deux coups à l'avance, en Moyen quatre et en Difficile six, ce qui fait du Difficile un vrai défi. Choisissez **2 joueurs** pour affronter un ami sur le même téléphone ou ordinateur, en vous le passant à chaque tour. C'est gratuit, ça marche dans le navigateur et sans téléchargement.",
         },
       ],
     },

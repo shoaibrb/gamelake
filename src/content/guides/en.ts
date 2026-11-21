@@ -272,12 +272,12 @@ const en: GuideSet = {
     },
     battleship: {
       intro:
-        "Play Sea Battle free online against Hops the turtle: hide your wooden boats on the lake, then take turns firing until one fleet is sunk. The classic naval guessing game, built for phones. You can also play Sea Battle online with a friend: send a link and they join from any phone or computer.",
+        "Play Sea Battle free online against Hops the turtle: hide your wooden boats on a sea chart, then take turns firing until one fleet is sunk. The classic naval guessing game, built for phones. You can also play Sea Battle online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You and Hops each hide five boats on a 10×10 lake: lengths 5, 4, 3, 3 and 2. Boats never touch each other.",
+        "You and Hops each hide five boats on a 10×10 sea chart: lengths 5, 4, 3, 3 and 2. Boats never touch each other.",
         "Shuffle your boats until you like the layout, then press Start battle.",
-        "Tap a square on Hops' lake to fire. An orange marker means a hit, a white ring means a miss.",
-        "A hit (or sinking a boat) gives you another shot. After a miss, it's Hops' turn to fire at your lake.",
+        "Tap a square in Hops' waters to fire. An orange marker means a hit, a white ring means a miss.",
+        "A hit (or sinking a boat) gives you another shot. After a miss, it's Hops' turn to fire at your waters.",
         "Sink all of Hops' boats before he sinks yours to win. Easy, Medium and Hard set how cleverly Hops aims.",
       ],
       tips: [
@@ -290,7 +290,7 @@ const en: GuideSet = {
       faq: [
         ["Is Sea Battle free to play?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
         ["How smart is Hops?", "On Easy Hops shoots at random but finishes off boats he hits. On Medium he hunts in a pattern. On Hard he works out where your boats are most likely to be."],
-        ["Is this the same as Battleship?", "It's the classic naval guessing game that many people know by that name, played on a friendly lake with toy boats."],
+        ["Is this the same as Battleship?", "It's the classic naval guessing game that many people know by that name, played on a sea chart with toy boats."],
         ["Can I play Sea Battle online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
@@ -1187,7 +1187,7 @@ const en: GuideSet = {
         "Free online 4 in a Row against Hops the turtle or a friend. Drop your discs, block your opponent and be first to line up four in a row. It's the classic game many people know as Connect 4. You can also play 4 in a Row online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "Tap a column to drop a disc. It falls to the lowest empty space.",
-        "You play the green discs and Hops plays orange. Take turns, one disc each.",
+        "You play the red discs and Hops plays yellow. Take turns, one disc each.",
         "Connect four of your discs in a row across, down or diagonally to win.",
         "If the board fills up with no four in a row, it's a draw. Choose Easy, Medium or Hard, or 2 players on one device.",
       ],
@@ -1320,16 +1320,16 @@ const en: GuideSet = {
     },
     ludo: {
       intro:
-        "Play Ludo free online against Hops the turtle and his pond friends, or pass the phone for 2 to 4 players. Roll the die, hop your four tokens around the lily-pad lake and race them home first. You can also play Ludo online with friends, 2 to 4 players: send a link and they join from any phone or computer.",
+        "Play Ludo free online against Hops the turtle and his friends, or pass the phone for 2 to 4 players. Roll the die, move your four tokens around the board and race them home first. You can also play Ludo online with friends, 2 to 4 players: send a link and they join from any phone or computer.",
       howTo: [
         "Choose Easy, Medium or Hard to play against 1 to 3 bots, or Friends to play 2 to 4 people on one device. Pick the number of players and press Start.",
-        "Tap the die to roll. You need a 6 to bring a token out of your pond onto its start square.",
+        "Tap the die to roll. You need a 6 to bring a token out of your yard onto its start square.",
         "Tap a glowing token to move it forward by the number you rolled. With only one possible move it moves by itself.",
-        "A 6 gives you another roll, but three 6s in a row lose your turn. Land on a rival's token to send it back to its pond. Star and start squares are safe.",
-        "Go once around the lake, then up your coloured home lane. You need the exact number to reach home. The first player with all four tokens home wins.",
+        "A 6 gives you another roll, but three 6s in a row lose your turn. Land on a rival's token to send it back to its yard. Star and start squares are safe.",
+        "Go once around the board, then up your coloured home lane. You need the exact number to reach home. The first player with all four tokens home wins.",
       ],
       tips: [
-        "Use a 6 to bring out a new token early: more tokens on the lake means more choices for every roll.",
+        "Use a 6 to bring out a new token early: more tokens on the board means more choices for every roll.",
         "Don't stop one to six squares in front of a rival; that's exactly where it can land on you. Stars and start squares are safe spots.",
         "Capturing a token that has gone a long way hurts your rival the most.",
         "Once a token is in your home lane nobody can touch it, so hurry tokens that are in danger and let safe ones wait.",
@@ -1710,7 +1710,7 @@ const en: GuideSet = {
     },
     mancala: {
       intro:
-        "Play Mancala free online on a carved wooden board floating on the lake. Pick up the pearls from one of your pits and sow them round the board, one per pit. Land the last one in your store to go again, or in an empty pit of yours to capture. Play Hops the turtle on Easy, Medium or Hard, a friend on the same screen or online, or solve the Daily puzzle.",
+        "Play Mancala free online on a carved wooden board. Pick up the glass stones from one of your pits and sow them round the board, one per pit. Land the last one in your store to go again, or in an empty pit of yours to capture. Play Hops the turtle on Easy, Medium or Hard, a friend on the same screen or online, or solve the Daily puzzle.",
       howTo: [
         "The board has two rows of six pits with four stones in each, and a store at each end. Your pits are the bottom row and your store is the one on the right.",
         "Tap one of your pits to pick up all its stones. They are sown one at a time into the next pits, moving right along your row, into your store and on along the top row. Your opponent's store is skipped.",
@@ -2144,7 +2144,7 @@ const en: GuideSet = {
     },
     backgammon: {
       intro:
-        "Play backgammon free online on a wooden board floating on the lake. Roll the dice, race your 15 checkers around the board, hit your opponent's lone checkers and bear off first. Play a match to 1, 3 or 5 points against Hops the turtle on Easy, Medium or Hard, with or without the doubling cube, or play a friend on the same screen or online.",
+        "Play backgammon free online on a wooden case board. Roll the dice, race your 15 checkers around the board, hit your opponent's lone checkers and bear off first. Play a match to 1, 3 or 5 points against Hops the turtle on Easy, Medium or Hard, with or without the doubling cube, or play a friend on the same screen or online.",
       howTo: [
         "You play the green checkers and move them toward your home board at the bottom right, from point 24 down to point 1. Hops plays the wooden checkers the other way round.",
         "To start, each side rolls one die. The higher die moves first and plays both numbers. After that your dice are rolled for you at the start of every turn.",

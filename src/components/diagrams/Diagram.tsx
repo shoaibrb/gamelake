@@ -1050,89 +1050,63 @@ function Sudoku({ d, alt }: { d: SudokuDiagram; alt: string }) {
 /* ---------------- Connect 4 ---------------- */
 
 function Connect4({ d, alt }: { d: Connect4Diagram; alt: string }) {
+  // the game's "Bright Drop" look: a blue moulded board, red discs (you), yellow discs (Hops), gold marks
   const S = 44;
   const left = 8;
   const right = d.rowNumbers ? 26 : 8;
   const topPad = d.arrows?.length ? 34 : 8;
   const w = left + 7 * S + right;
   const h = topPad + 6 * S + 10;
+  const GOLD = "#ffc533";
+  const DISC = { G: ["#e2392b", "#7a1209"], O: ["#f4b526", "#8a5604"] } as const;
   return (
     <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={400}>
-      <rect
-        x={left - 4}
-        y={topPad - 4}
-        width={7 * S + 8}
-        height={6 * S + 8}
-        rx={14}
-        fill={C.deep}
-      />
+      <defs>
+        <linearGradient id="c4dBoard" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4f86f0" />
+          <stop offset="0.12" stopColor="#2f62d0" />
+          <stop offset="1" stopColor="#17378a" />
+        </linearGradient>
+        <linearGradient id="c4dRim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0c1f55" />
+          <stop offset="0.55" stopColor="#1b3f9a" />
+          <stop offset="1" stopColor="#8fb4ff" />
+        </linearGradient>
+      </defs>
+      <rect x={left - 4} y={topPad - 4} width={7 * S + 8} height={6 * S + 8} rx={14} fill="url(#c4dBoard)" />
       {(d.arrows ?? []).map((col) => {
         const x = left + col * S + S / 2;
-        return (
-          <polygon
-            key={col}
-            points={`${x - 10},${6} ${x + 10},${6} ${x},${24}`}
-            fill={C.lime}
-          />
-        );
+        return <polygon key={col} points={`${x - 10},${6} ${x + 10},${6} ${x},${24}`} fill={GOLD} />;
       })}
       {d.rows.map((row, r) =>
         row.split("").map((ch, c) => {
           const cx = left + c * S + S / 2;
           const cy = topPad + r * S + S / 2;
           const k = `${r},${c}`;
+          const disc = ch === "G" || ch === "O" ? DISC[ch] : null;
+          const warn = ch === "g" ? "#ff6a5a" : GOLD;
           return (
             <g key={k}>
-              <circle
-                cx={cx}
-                cy={cy}
-                r={17}
-                fill={ch === "G" ? C.padLight : ch === "O" ? C.orange : C.ink}
-              />
-              {(ch === "G" || ch === "O") && (
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r={11}
-                  fill="none"
-                  stroke={C.ink}
-                  strokeOpacity={0.25}
-                  strokeWidth={2}
-                />
+              <circle cx={cx} cy={cy} r={17} fill="#0a1634" />
+              {disc && (
+                <g>
+                  <circle cx={cx} cy={cy + 1.5} r={16} fill={disc[1]} />
+                  <circle cx={cx} cy={cy} r={16} fill={disc[0]} />
+                  <circle cx={cx} cy={cy} r={12} fill="none" stroke={disc[1]} strokeOpacity={0.4} strokeWidth={1.5} />
+                  <circle cx={cx} cy={cy} r={8} fill="none" stroke={disc[1]} strokeOpacity={0.3} strokeWidth={1.5} />
+                  <path d={`M${cx - 13} ${cy - 2} A13 13 0 0 1 ${cx + 2} ${cy - 13}`} fill="none" stroke="#fff" strokeOpacity={0.5} strokeWidth={2} strokeLinecap="round" />
+                </g>
               )}
+              <circle cx={cx} cy={cy} r={17.5} fill="none" stroke="url(#c4dRim)" strokeWidth={2.5} />
               {(ch === "g" || ch === "o") && (
                 <g>
-                  <circle
-                    cx={cx}
-                    cy={cy}
-                    r={13}
-                    fill="none"
-                    stroke={ch === "g" ? C.padLight : C.orange}
-                    strokeWidth={3}
-                    strokeDasharray="5 4"
-                  />
-                  <text
-                    x={cx}
-                    y={cy + 5}
-                    textAnchor="middle"
-                    fontSize={14}
-                    fontWeight={800}
-                    fill={ch === "g" ? C.padLight : C.orange}
-                  >
+                  <circle cx={cx} cy={cy} r={13} fill="none" stroke={warn} strokeWidth={3} strokeDasharray="5 4" />
+                  <text x={cx} y={cy + 5} textAnchor="middle" fontSize={14} fontWeight={800} fill={warn}>
                     !
                   </text>
                 </g>
               )}
-              {d.highlight?.includes(k) && (
-                <circle
-                  cx={cx}
-                  cy={cy}
-                  r={20}
-                  fill="none"
-                  stroke={C.lime}
-                  strokeWidth={3}
-                />
-              )}
+              {d.highlight?.includes(k) && <circle cx={cx} cy={cy} r={20} fill="none" stroke="#fff6d6" strokeWidth={3} />}
             </g>
           );
         }),

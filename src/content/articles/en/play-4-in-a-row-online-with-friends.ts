@@ -1,13 +1,13 @@
 import type { Article, Connect4Diagram } from "../types";
 
-/** Green's first move: the middle column. */
+/** Red's first move: the middle column. */
 export const C4_CENTRE: Connect4Diagram = {
   kind: "connect4",
   rows: [".......", ".......", ".......", ".......", ".......", "...G..."],
   arrows: [3],
 };
 
-/** Orange threatens three in a row along the bottom; green must block. */
+/** Yellow threatens three in a row along the bottom; red must block. */
 export const C4_BLOCK: Connect4Diagram = {
   kind: "connect4",
   rows: [".......", ".......", ".......", ".......", "...G...", "G.GOOOo"],
@@ -15,7 +15,7 @@ export const C4_BLOCK: Connect4Diagram = {
   highlight: ["5,6"],
 };
 
-/** Green has two winning squares at once: orange can only block one. */
+/** Red has two winning squares at once: yellow can only block one. */
 export const C4_DOUBLE: Connect4Diagram = {
   kind: "connect4",
   rows: [".......", ".......", ".......", ".......", "...O...", "gGGGgOO"],
@@ -91,18 +91,18 @@ const article: Article = {
           items: [
             {
               diagram: C4_CENTRE,
-              alt: "An empty 4 in a Row board except for one green disc at the bottom of the middle column, with an arrow above the middle column.",
+              alt: "An empty 4 in a Row board except for one red disc at the bottom of the middle column, with an arrow above the middle column.",
               caption: "1. Start in the middle. The centre column is part of more lines of four than any other.",
             },
             {
               diagram: C4_BLOCK,
-              alt: "Orange has three discs in a row along the bottom, from the fourth column to the sixth, and the square at the end of that row in the seventh column is still empty. An arrow above the seventh column shows where green must drop.",
-              caption: "2. Check for threats before every move. Orange needs one more: block it now.",
+              alt: "Yellow has three discs in a row along the bottom, from the fourth column to the sixth, and the square at the end of that row in the seventh column is still empty. An arrow above the seventh column shows where red must drop.",
+              caption: "2. Check for threats before every move. Yellow needs one more: block it now.",
             },
             {
               diagram: C4_DOUBLE,
-              alt: "Green has three discs in a row along the bottom with an empty square at each end, both marked as winning squares, and arrows above the first and fifth columns.",
-              caption: "3. Make two threats at once. Green can win on either end; orange can only block one.",
+              alt: "Red has three discs in a row along the bottom with an empty square at each end, both marked as winning squares, and arrows above the first and fifth columns.",
+              caption: "3. Make two threats at once. Red can win on either end; yellow can only block one.",
             },
           ],
         },

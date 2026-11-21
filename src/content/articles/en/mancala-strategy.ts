@@ -176,7 +176,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "It's a lot to count at first, which is why [Mancala on GameLake](/games/mancala/) shows the number of stones on every pit and a lime count of the stones still in hand while sowing. Play Hops on Easy to practise the counting, use **Teach me** when you're unsure, then move up to Hard: Hops looks about eleven moves ahead there. When you know the basics, the Daily puzzle gives you a fresh endgame to win every day.",
+          text: "It's a lot to count at first, which is why [Mancala on GameLake](/games/mancala/) shows the number of stones on every pit and a gold count of the stones still in hand while sowing. Play Hops on Easy to practise the counting, use **Teach me** when you're unsure, then move up to Hard: Hops looks about eleven moves ahead there. When you know the basics, the Daily puzzle gives you a fresh endgame to win every day.",
         },
       ],
     },

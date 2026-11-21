@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "All'inizio sono parecchi conti, ed è per questo che [Mancala su GameLake](/it/giochi/mancala/) mostra il numero di semi di ogni buca e, mentre semini, un conteggio in verde lime dei semi che hai ancora in mano. Gioca contro Hops a Facile per esercitarti col conteggio, usa **Insegnami** quando hai dubbi, poi sali a Difficile: lì Hops guarda avanti circa undici mosse. Quando conosci le basi, la sfida Ogni giorno ti propone un nuovo finale da vincere ogni giorno.",
+          text: "All'inizio sono parecchi conti, ed è per questo che [Mancala su GameLake](/it/giochi/mancala/) mostra il numero di semi di ogni buca e, mentre semini, un conteggio dorato dei semi che hai ancora in mano. Gioca contro Hops a Facile per esercitarti col conteggio, usa **Insegnami** quando hai dubbi, poi sali a Difficile: lì Hops guarda avanti circa undici mosse. Quando conosci le basi, la sfida Ogni giorno ti propone un nuovo finale da vincere ogni giorno.",
         },
       ],
     },

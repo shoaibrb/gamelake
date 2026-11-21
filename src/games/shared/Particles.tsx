@@ -44,13 +44,13 @@ function scaleOf(c: HTMLCanvasElement): number {
 function toCanvas(c: HTMLCanvasElement | null, x: number, y: number): [number, number] {
   if (!c) return [x, y];
   const fit = c.closest("[data-gl-fit]");
-  if (!fit || !document.documentElement.classList.contains("gl-full")) return [x, y];
-  const k = scaleOf(c) || 1;
-  if (c.offsetParent === fit) {
-    // the canvas covers the scaled game box, while the point is measured from the stage
-    const st = c.closest("[data-gl-stage]")?.getBoundingClientRect();
+  const k = fit && document.documentElement.classList.contains("gl-full") ? scaleOf(c) || 1 : 1;
+  // the point is measured from the stage, but the canvas may sit lower in it (the card/board room frame puts it
+  // in the table under its own bar), and in full screen it can cover the scaled game box instead
+  const st = c.closest("[data-gl-stage]")?.getBoundingClientRect();
+  if (st) {
     const cr = c.getBoundingClientRect();
-    if (st) return [(x + st.left - cr.left) / k, (y + st.top - cr.top) / k];
+    return [(x + st.left - cr.left) / k, (y + st.top - cr.top) / k];
   }
   return [x / k, y / k];
 }

@@ -272,12 +272,12 @@ const de: GuideSet = {
     },
     battleship: {
       intro:
-        "Schiffe versenken kostenlos online spielen, gegen Hops, die Schildkröte: Versteck deine Holzboote auf dem See und dann schießt ihr abwechselnd, bis eine Flotte versenkt ist. Das klassische Ratespiel zur See, gemacht fürs Handy. Schiffe versenken kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Schiffe versenken kostenlos online spielen, gegen Hops, die Schildkröte: Versteck deine Holzboote auf der Seekarte und dann schießt ihr abwechselnd, bis eine Flotte versenkt ist. Das klassische Ratespiel zur See, gemacht fürs Handy. Schiffe versenken kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Du und Hops versteckt je fünf Boote auf einem 10×10-See, mit den Längen 5, 4, 3, 3 und 2. Die Boote berühren sich nie.",
+        "Du und Hops versteckt je fünf Boote auf einer 10×10-Seekarte, mit den Längen 5, 4, 3, 3 und 2. Die Boote berühren sich nie.",
         "Tippe auf Boote mischen, bis dir die Aufstellung gefällt, und dann auf Schlacht starten.",
-        "Tippe auf ein Feld in Hops' See, um zu schießen. Eine orange Markierung bedeutet Treffer, ein weißer Ring bedeutet Wasser.",
-        "Nach einem Treffer (oder wenn du ein Boot versenkst) darfst du gleich noch mal schießen. Nach einem Fehlschuss ist Hops dran und schießt auf deinen See.",
+        "Tippe auf ein Feld in Hops' Gewässer, um zu schießen. Eine orange Markierung bedeutet Treffer, ein weißer Ring bedeutet Wasser.",
+        "Nach einem Treffer (oder wenn du ein Boot versenkst) darfst du gleich noch mal schießen. Nach einem Fehlschuss ist Hops dran und schießt auf deine Gewässer.",
         "Versenk alle Boote von Hops, bevor er deine versenkt, und du gewinnst. Leicht, Mittel und Schwer legen fest, wie geschickt Hops zielt.",
       ],
       tips: [
@@ -290,7 +290,7 @@ const de: GuideSet = {
       faq: [
         ["Ist Schiffe versenken kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
         ["Wie schlau ist Hops?", "Auf Leicht schießt Hops zufällig, versenkt aber die Boote, die er trifft. Auf Mittel jagt er deine Boote nach einem Muster. Auf Schwer rechnet er aus, wo deine Boote am wahrscheinlichsten liegen."],
-        ["Ist das der Klassiker, bei dem man Schiffe versenkt?", "Ja. Es ist das klassische Ratespiel zur See, nur auf einem friedlichen See mit Spielzeugbooten."],
+        ["Ist das der Klassiker, bei dem man Schiffe versenkt?", "Ja. Es ist das klassische Ratespiel zur See, nur auf einer Seekarte mit Spielzeugbooten."],
         ["Kann ich Schiffe versenken online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
@@ -1187,7 +1187,7 @@ const de: GuideSet = {
         "Vier in einer Reihe kostenlos online spielen, gegen Hops, die Schildkröte, oder gegen einen Freund. Lass deine Steine fallen, blocke deinen Gegner und bring als Erster vier in eine Reihe. Es ist das klassische Spiel, das viele als „Vier gewinnt“ kennen. Vier in einer Reihe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Tippe auf eine Spalte, um einen Stein fallen zu lassen. Er landet auf dem untersten freien Platz.",
-        "Du spielst die grünen Steine, Hops die orangen. Ihr setzt abwechselnd je einen Stein.",
+        "Du spielst die roten Steine, Hops die gelben. Ihr setzt abwechselnd je einen Stein.",
         "Verbinde vier deiner Steine waagerecht, senkrecht oder diagonal, um zu gewinnen.",
         "Ist das Brett voll, ohne dass jemand vier in einer Reihe hat, ist es unentschieden. Wähle Leicht, Mittel oder Schwer oder 2 Spieler auf einem Gerät.",
       ],
@@ -1321,13 +1321,13 @@ const de: GuideSet = {
     },
     ludo: {
       intro:
-        "Spiele Ludo kostenlos online gegen Hops, die Schildkröte, und seine Teichfreunde oder reich das Handy weiter für 2 bis 4 Spieler. Würfle, lass deine vier Figuren über den Seerosenweg hüpfen und bring sie als Erster ins Ziel. Ludo kannst du auch online mit Freunden spielen, zu zweit bis zu viert: Schick einen Link, und deine Freunde sind vom Handy oder Computer aus dabei.",
+        "Spiele Ludo kostenlos online gegen Hops, die Schildkröte, und seine Freunde oder reich das Handy weiter für 2 bis 4 Spieler. Würfle, lass deine vier Figuren übers Brett ziehen und bring sie als Erster ins Ziel. Ludo kannst du auch online mit Freunden spielen, zu zweit bis zu viert: Schick einen Link, und deine Freunde sind vom Handy oder Computer aus dabei.",
       howTo: [
         "Wähle Leicht, Mittel oder Schwer für 1 bis 3 Computergegner oder Freunde für 2 bis 4 Leute an einem Gerät. Wähle die Spielerzahl und tippe auf Los.",
-        "Tippe auf den Würfel, um zu würfeln. Mit einer 6 kommt eine Figur aus deinem Teich auf ihr Startfeld.",
+        "Tippe auf den Würfel, um zu würfeln. Mit einer 6 kommt eine Figur aus deinem Haus auf ihr Startfeld.",
         "Tippe auf eine leuchtende Figur, um sie um die gewürfelte Zahl zu ziehen. Gibt es nur einen möglichen Zug, zieht sie von selbst.",
-        "Eine 6 darf nochmal würfeln, aber drei 6er hintereinander kosten den Zug. Landest du auf einer fremden Figur, muss sie zurück in ihren Teich. Sterne und Startfelder sind sicher.",
-        "Lauf einmal um den See und dann in deine farbige Zielgerade. Ins Ziel kommst du nur mit der genauen Zahl. Wer zuerst alle vier Figuren im Ziel hat, gewinnt.",
+        "Eine 6 darf nochmal würfeln, aber drei 6er hintereinander kosten den Zug. Landest du auf einer fremden Figur, muss sie zurück in ihr Haus. Sterne und Startfelder sind sicher.",
+        "Lauf einmal ums Brett und dann in deine farbige Zielgerade. Ins Ziel kommst du nur mit der genauen Zahl. Wer zuerst alle vier Figuren im Ziel hat, gewinnt.",
       ],
       tips: [
         "Nutze 6er, um früh neue Figuren rauszubringen: mehr Figuren im Spiel heißt mehr Auswahl bei jedem Wurf.",
@@ -1711,7 +1711,7 @@ const de: GuideSet = {
     },
     mancala: {
       intro:
-        "Spiel Kalaha kostenlos online auf einem geschnitzten Holzbrett, das auf dem See treibt. Nimm die Perlen aus einer deiner Mulden und verteile sie reihum, in jede Mulde eine. Landet die letzte in deinem Speicher, bist du nochmal dran; landet sie in einer leeren Mulde auf deiner Seite, erbeutest du Steine. Spiel gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, zu zweit an einem Gerät oder online, oder löse das Tagesrätsel.",
+        "Spiel Kalaha kostenlos online auf einem geschnitzten Holzbrett. Nimm die Glassteine aus einer deiner Mulden und verteile sie reihum, in jede Mulde eine. Landet die letzte in deinem Speicher, bist du nochmal dran; landet sie in einer leeren Mulde auf deiner Seite, erbeutest du Steine. Spiel gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, zu zweit an einem Gerät oder online, oder löse das Tagesrätsel.",
       howTo: [
         "Das Brett hat zwei Reihen mit je sechs Mulden und vier Steinen darin, dazu an jedem Ende einen Speicher (die Kalaha). Deine Mulden sind die untere Reihe, dein Speicher ist der rechte.",
         "Tippe auf eine deiner Mulden, um alle Steine darin aufzunehmen. Sie werden einzeln in die folgenden Mulden verteilt: nach rechts durch deine Reihe, in deinen Speicher und weiter durch die obere Reihe. Den Speicher des Gegners überspringst du.",
@@ -2143,7 +2143,7 @@ const de: GuideSet = {
     },
     backgammon: {
       intro:
-        "Spiel Backgammon kostenlos online auf einem Holzbrett, das auf dem See schwimmt. Würfle, zieh deine 15 Steine einmal ums Brett, schlag einzelne Steine deines Gegners und trag als Erster alle ab. Spiel ein Match auf 1, 3 oder 5 Punkte gegen die Schildkröte Hops auf Leicht, Mittel oder Schwer, mit oder ohne Dopplerwürfel, oder gegen Freunde am selben Bildschirm oder online.",
+        "Spiel Backgammon kostenlos online in einem hölzernen Spielkasten. Würfle, zieh deine 15 Steine einmal ums Brett, schlag einzelne Steine deines Gegners und trag als Erster alle ab. Spiel ein Match auf 1, 3 oder 5 Punkte gegen die Schildkröte Hops auf Leicht, Mittel oder Schwer, mit oder ohne Dopplerwürfel, oder gegen Freunde am selben Bildschirm oder online.",
       howTo: [
         "Du spielst die grünen Steine und ziehst sie in dein Heimfeld unten rechts, von Zunge 24 bis Zunge 1. Hops spielt die Holzsteine in die andere Richtung.",
         "Zu Beginn würfelt jeder einen Würfel. Die höhere Zahl beginnt und spielt beide Zahlen. Danach wird zu Beginn jedes Zuges automatisch für dich gewürfelt.",

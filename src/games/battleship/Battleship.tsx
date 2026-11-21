@@ -8,6 +8,7 @@ import {
   type CSSProperties,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/games";
 import { useTableSize } from "../cards/useTableSize";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
@@ -70,7 +71,7 @@ function store<T>(k: string, v?: T | null): T | null {
   return null;
 }
 
-/** One lake grid. `reveal` shows every boat; otherwise only sunk boats show. */
+/** One sea grid. `reveal` shows every boat; otherwise only sunk boats show. */
 function Grid({
   board,
   reveal,
@@ -91,7 +92,7 @@ function Grid({
   disabled?: boolean;
   last?: number | null;
   glow?: boolean;
-  /** Cells known to be hits, when `board` only holds the boats you've sunk (the other lake online). */
+  /** Cells known to be hits, when `board` only holds the boats you've sunk (the other sea online). */
   hits?: number[];
   /** "Teach me": the square to fire at glows, the hits that explain it get a ring, `spots` a dashed outline. */
   lesson?: Lesson | null;
@@ -329,7 +330,7 @@ export function Battleship({ locale }: { locale: Locale }) {
     return () => clearTimeout(id);
   }, [phase, mine, theirs, level, say, v, finish, online]);
 
-  /** Splash where a shot landed on the lake labelled `label`. */
+  /** Splash where a shot landed on the grid labelled `label`. */
   const splash = (label: string, cell: number, big: boolean) => {
     const grid = wrap.current?.querySelector(`[aria-label="${label}"]`);
     const st = stage.current;
@@ -455,7 +456,7 @@ export function Battleship({ locale }: { locale: Locale }) {
     if (allSunk(r.board)) finish("won", mine, r.board);
   };
 
-  // "Teach me" (against Hops only): Hops lights up a good square on his lake and says why.
+  // "Teach me" (against Hops only): Hops lights up a good square on his sea and says why.
   const useTeach = () => {
     unlock();
     if (online || phase !== "you" || !theirs) return;
@@ -487,7 +488,7 @@ export function Battleship({ locale }: { locale: Locale }) {
     ...onlineMode(table, embedded, "online", o.online),
   ];
 
-  // Online, the lakes come from the table; while choosing or waiting they're empty water.
+  // Online, the grids come from the table; while choosing or waiting they are empty.
   const live = online && !!view && view.status !== "waiting" && table.phase === "live" && !!og;
   const shownPhase: Phase = !online
     ? phase
@@ -510,6 +511,7 @@ export function Battleship({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "battleship", title: gameName("battleship", locale), board: true }}
       scene="battleship"
       modes={modes}
       mode={online ? "online" : level}
@@ -573,7 +575,7 @@ export function Battleship({ locale }: { locale: Locale }) {
                 setPhase("you");
                 say("idle", v.yourTurn);
                 sfx.flag();
-                // on phones, bring Hops, his lake and yours into one screen
+                // on phones, bring Hops, his sea and yours into one screen
                 const el = wrap.current;
                 if (phone && el) {
                   const y = el.getBoundingClientRect().top + window.scrollY - 120;
@@ -629,7 +631,7 @@ export function Battleship({ locale }: { locale: Locale }) {
                 />
               </div>
               {phone ? (
-                // your lake stays put underneath, small; it lights up while Hops fires
+                // your sea stays put underneath, small; it lights up while Hops fires
                 <div className={s.mineRow}>
                   <Grid
                     board={shownMine}

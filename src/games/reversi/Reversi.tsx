@@ -511,6 +511,7 @@ export function Reversi({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "reversi", title: gameName("reversi", locale), board: true }}
       scene="chess"
       modes={modes}
       mode={mode}

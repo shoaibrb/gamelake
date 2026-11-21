@@ -71,18 +71,18 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: C4_CENTRE,
-              alt: "Ein leeres Vier-in-einer-Reihe-Brett mit nur einem grünen Stein ganz unten in der mittleren Spalte und einem Pfeil über dieser Spalte.",
+              alt: "Ein leeres Vier-in-einer-Reihe-Brett mit nur einem roten Stein ganz unten in der mittleren Spalte und einem Pfeil über dieser Spalte.",
               caption: "1. Fang in der Mitte an. Die mittlere Spalte gehört zu mehr Viererreihen als jede andere.",
             },
             {
               diagram: C4_BLOCK,
-              alt: "Orange hat unten drei Steine nebeneinander, von der vierten bis zur sechsten Spalte, und das Feld am Ende dieser Reihe in der siebten Spalte ist noch frei. Ein Pfeil über der siebten Spalte zeigt, wo Grün einwerfen muss.",
-              caption: "2. Prüf vor jedem Zug, ob dir etwas droht. Orange fehlt nur noch ein Stein: Blockier ihn sofort.",
+              alt: "Gelb hat unten drei Steine nebeneinander, von der vierten bis zur sechsten Spalte, und das Feld am Ende dieser Reihe in der siebten Spalte ist noch frei. Ein Pfeil über der siebten Spalte zeigt, wo Rot einwerfen muss.",
+              caption: "2. Prüf vor jedem Zug, ob dir etwas droht. Gelb fehlt nur noch ein Stein: Blockier ihn sofort.",
             },
             {
               diagram: C4_DOUBLE,
-              alt: "Grün hat unten drei Steine nebeneinander und an beiden Enden ein freies Feld, beide als Gewinnfelder markiert, dazu Pfeile über der ersten und der fünften Spalte.",
-              caption: "3. Bau zwei Drohungen auf einmal. Grün kann an beiden Enden gewinnen, Orange nur eins blockieren.",
+              alt: "Rot hat unten drei Steine nebeneinander und an beiden Enden ein freies Feld, beide als Gewinnfelder markiert, dazu Pfeile über der ersten und der fünften Spalte.",
+              caption: "3. Bau zwei Drohungen auf einmal. Rot kann an beiden Enden gewinnen, Gelb nur eins blockieren.",
             },
           ],
         },

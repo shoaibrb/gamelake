@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
             ],
             arrows: [3],
           },
-          alt: "Pusta plansza Cztery w rzędzie z jednym zielonym krążkiem na dole środkowej kolumny i strzałką nad tą kolumną.",
+          alt: "Pusta plansza Cztery w rzędzie z jednym czerwonym krążkiem na dole środkowej kolumny i strzałką nad tą kolumną.",
           caption: "Najmocniejszy pierwszy ruch: dół środkowej kolumny.",
         },
         {
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
               "GOGGO.G",
             ],
           },
-          alt: "Plansza Cztery w rzędzie. Pomarańczowy ma trzy krążki w rzędzie w drugim rzędzie od dołu, a czwarte pole (oznaczone) leży nad pustym dolnym polem w kolumnie 6. Jeśli zielony zagra w kolumnę 6, pomarańczowy dokończy czwórkę w następnym ruchu.",
+          alt: "Plansza Cztery w rzędzie. Żółty ma trzy krążki w rzędzie w drugim rzędzie od dołu, a czwarte pole (oznaczone) leży nad pustym dolnym polem w kolumnie 6. Jeśli czerwony zagra w kolumnę 6, żółty dokończy czwórkę w następnym ruchu.",
           caption:
-            "Pomarańczowy potrzebuje oznaczonego pola w kolumnie 6. Jeśli zielony wrzuci teraz krążek do kolumny 6, pomarańczowy zagra na wierzch i wygra.",
+            "Żółty potrzebuje oznaczonego pola w kolumnie 6. Jeśli czerwony wrzuci teraz krążek do kolumny 6, żółty zagra na wierzch i wygra.",
         },
       ],
     },
@@ -145,9 +145,9 @@ const article: TranslatedArticle = {
             arrows: [4],
             rowNumbers: true,
           },
-          alt: "Plansza Cztery w rzędzie, na której zielony ma dwie trójki w rzędach 2 i 3, obie potrzebujące kolumny 5. Dwa pola wygrywające leżą jedno nad drugim, a kolumna 5 jest pusta.",
+          alt: "Plansza Cztery w rzędzie, na której czerwony ma dwie trójki w rzędach 2 i 3, obie potrzebujące kolumny 5. Dwa pola wygrywające leżą jedno nad drugim, a kolumna 5 jest pusta.",
           caption:
-            "Dwa zielone pola wygrywające leżą jedno nad drugim w kolumnie 5 (rzędy 2 i 3). Jeśli pomarańczowy tam zagra, zielony bierze rząd 2. Jeśli zagra zielony, pomarańczowy musi zablokować rząd 2, a zielony wygrywa w rzędzie 3.",
+            "Dwa czerwone pola wygrywające leżą jedno nad drugim w kolumnie 5 (rzędy 2 i 3). Jeśli żółty tam zagra, czerwony bierze rząd 2. Jeśli zagra czerwony, żółty musi zablokować rząd 2, a czerwony wygrywa w rzędzie 3.",
         },
       ],
     },

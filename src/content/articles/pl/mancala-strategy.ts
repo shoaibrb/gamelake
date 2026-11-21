@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Na początku to dużo liczenia, dlatego [Mancala w GameLake](/pl/gry/mancala/) pokazuje liczbę kamyków w każdym dołku i limonkowy licznik kamyków, które masz jeszcze w ręku podczas rozsiewania. Zagraj z Hopsem na poziomie Łatwym, żeby poćwiczyć liczenie, użyj **Naucz mnie**, gdy się zawahasz, a potem przejdź na Trudny: Hops patrzy tam mniej więcej jedenaście ruchów w przód. Gdy opanujesz podstawy, Łamigłówka dnia daje ci codziennie nową końcówkę do wygrania.",
+          text: "Na początku to dużo liczenia, dlatego [Mancala w GameLake](/pl/gry/mancala/) pokazuje liczbę kamyków w każdym dołku i złoty licznik kamyków, które masz jeszcze w ręku podczas rozsiewania. Zagraj z Hopsem na poziomie Łatwym, żeby poćwiczyć liczenie, użyj **Naucz mnie**, gdy się zawahasz, a potem przejdź na Trudny: Hops patrzy tam mniej więcej jedenaście ruchów w przód. Gdy opanujesz podstawy, Łamigłówka dnia daje ci codziennie nową końcówkę do wygrania.",
         },
       ],
     },

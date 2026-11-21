@@ -1228,6 +1228,7 @@ export function Chess({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "chess", title: gameName("chess", locale), board: true }}
       scene="chess"
       modes={modes}
       mode={mode}
@@ -1262,7 +1263,6 @@ export function Chess({ locale }: { locale: Locale }) {
       overlay={online && !end && !review ? <OnlineOverlay table={table} locale={locale} game="chess" /> : undefined}
       below={below}
     >
-      <PieceDefs />
       <div className={s.layout}>
         {showEval && (
           <div className={`${s.evalBar} ${flip ? s.evalFlip : ""}`} role="img" aria-label={ui.evalBar(evalText)}>
@@ -1407,90 +1407,13 @@ function ClockIcon() {
 
 /* ---------------- Pieces: an original glossy Staunton-style set, ivory and deep navy ---------------- */
 
-const BASE = "M22 80 Q22 74 30 73 H70 Q78 74 78 80 V84 Q78 89 72 89 H28 Q22 89 22 84 Z";
-const collar = (y: number, w = 16) => `M${50 - w} ${y} H${50 + w} Q${52 + w} ${y + 3} ${50 + w} ${y + 6} H${50 - w} Q${48 - w} ${y + 3} ${50 - w} ${y} Z`;
-const SHAPES: Record<string, string[]> = {
-  p: [
-    "M50 14 C58 14 63 20 63 27 C63 33 59 37 55 39 L56 42 H44 L45 39 C41 37 37 33 37 27 C37 20 42 14 50 14 Z",
-    collar(41, 11),
-    "M43 47 C44 56 38 64 31 72 H69 C62 64 56 56 57 47 Z",
-    BASE,
-  ],
-  r: [
-    "M28 16 H37 V23 H45 V16 H55 V23 H63 V16 H72 V31 Q72 34 68 35 H32 Q28 34 28 31 Z",
-    "M34 35 H66 L63 40 H37 Z",
-    "M37 40 H63 L62 64 Q64 68 68 72 H32 Q36 68 38 64 Z",
-    BASE,
-  ],
-  n: ["M33 72 C31 62 35 55 43 49 C38 49 33 52 28 52 C23 51 22 46 25 42 C31 34 37 28 41 22 C43 16 49 11 55 10 L57 15 C66 18 73 27 74 40 C75 52 70 62 68 72 Z", BASE],
-  b: [
-    "M50 6 C54 6 56 9 56 12 C56 15 54 17 50 17 C46 17 44 15 44 12 C44 9 46 6 50 6 Z",
-    "M50 17 C61 24 66 34 64 43 C63 50 59 53 57 55 H43 C41 53 37 50 36 43 C34 34 39 24 50 17 Z",
-    collar(55, 13),
-    "M41 61 C43 66 39 69 33 72 H67 C61 69 57 66 59 61 Z",
-    BASE,
-  ],
-  q: ["M24 26 L33 52 H67 L76 26 L64 40 L57 20 L50 39 L43 20 L36 40 Z", collar(52, 16), "M38 58 C40 64 36 68 30 72 H70 C64 68 60 64 62 58 Z", BASE],
-  k: [
-    "M46.5 6 H53.5 V12 H59 V18 H53.5 V24 H46.5 V18 H41 V12 H46.5 Z",
-    "M50 24 C60 24 68 29 68 37 C68 44 63 49 60 53 H40 C37 49 32 44 32 37 C32 29 40 24 50 24 Z",
-    collar(53, 15),
-    "M39 59 C41 65 37 68 31 72 H69 C63 68 59 65 61 59 Z",
-    BASE,
-  ],
-};
-const GLOSS: Record<string, string> = { p: "M44 20 Q41 26 44 32", r: "M33 20 V30", n: "M44 24 Q37 32 31 42", b: "M45 26 Q40 34 41 44", q: "M36 46 L32 36", k: "M40 31 Q36 37 39 45" };
-const QUEEN_BALLS: [number, number][] = [[24, 25], [43, 19], [57, 19], [76, 25]];
+const PIECE_FILE: Record<string, string> = { p: "P", n: "N", b: "B", r: "R", q: "Q", k: "K" };
 
-/** The gradients every piece uses, drawn once per page. */
-function PieceDefs() {
-  return (
-    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-      <defs>
-        <linearGradient id="gl-pw" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset=".55" stopColor="#f2ead6" />
-          <stop offset="1" stopColor="#cdbf9b" />
-        </linearGradient>
-        <linearGradient id="gl-pb" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4a5872" />
-          <stop offset=".5" stopColor="#1f2838" />
-          <stop offset="1" stopColor="#0b111c" />
-        </linearGradient>
-        <radialGradient id="gl-psh" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stopColor="#000" stopOpacity=".35" />
-          <stop offset="1" stopColor="#000" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-    </svg>
-  );
-}
-
+/** One Celtic piece (lichess-org/lila, MIT, Maurizio Monge), filled solid white and black for GameLake. */
 const Piece = memo(function Piece({ p }: { p: string }) {
   const white = p === p.toUpperCase();
-  const t = p.toLowerCase();
-  const fill = white ? "url(#gl-pw)" : "url(#gl-pb)";
-  const stroke = white ? "#5c4a2c" : "#05080f";
-  const hl = white ? "#ffffff" : "#9fb4d8";
-  return (
-    <svg viewBox="0 0 100 100" className={s.piece} aria-hidden="true">
-      <ellipse cx="50" cy="90" rx="30" ry="5" fill="url(#gl-psh)" />
-      {SHAPES[t].map((d, k) => (
-        <path key={k} d={d} fill={fill} stroke={stroke} strokeWidth="2.6" strokeLinejoin="round" />
-      ))}
-      {t === "q" && QUEEN_BALLS.map(([cx, cy], k) => <circle key={k} cx={cx} cy={cy} r="4.5" fill={fill} stroke={stroke} strokeWidth="2.4" />)}
-      <path d={GLOSS[t]} stroke={hl} strokeOpacity={white ? 0.85 : 0.55} strokeWidth="3.2" fill="none" strokeLinecap="round" />
-      <path d="M30 79 H70" stroke={hl} strokeOpacity={white ? 0.6 : 0.3} strokeWidth="2" strokeLinecap="round" />
-      {t === "n" && (
-        <>
-          <circle cx="55" cy="26" r="2.6" fill={white ? "#2b2217" : "#c8f53b"} />
-          <path d="M57 15 C64 22 66 34 64 46" stroke={stroke} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-          <path d="M30 46 L34 44" stroke={stroke} strokeWidth="2.2" strokeLinecap="round" />
-        </>
-      )}
-      {t === "b" && <path d="M54 26 L46 38" stroke={stroke} strokeWidth="2.6" strokeLinecap="round" />}
-    </svg>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={s.piece} src={`/chess/celtic/${white ? "w" : "b"}${PIECE_FILE[p.toLowerCase()]}.svg`} alt="" draggable={false} />;
 });
 
 /** An arrow between two screen squares (0–63) on the board's 800×800 overlay. */

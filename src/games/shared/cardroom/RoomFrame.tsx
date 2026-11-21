@@ -41,11 +41,13 @@ export type RoomSpec = {
   inPlay?: boolean;
   /** The game wants its setup (after New game, or at the end of a match): the start card opens. */
   ask?: boolean;
+  /** A board game (Chess, Ludo …): "Daily puzzle" wording, and its own upright card covers sideways phones. */
+  board?: boolean;
 };
 export type RoomOption = { label: string; items: { id: string; label: string }[]; value: string; onPick: (id: string) => void };
 
 type Mode = { id: string; label: string; daily?: boolean; done?: boolean };
-const SPECIAL = new Set(["online", "race"]);
+const SPECIAL = new Set(["online", "race", "2p"]);
 
 /** One track a table, made once. */
 const tracks = new Map<RoomId, ReturnType<typeof tableTrack>>();
@@ -58,7 +60,20 @@ const trackOf = (id: RoomId) => {
 /** The felt colours as CSS variables, set on the shell's root with the look class. */
 export function roomStyle(room: RoomSpec): CSSProperties {
   const [a, b] = room.xmas ? XMAS_FELT : ROOMS[room.id].felt;
-  return { ["--felt-a" as string]: a, ["--felt-b" as string]: b };
+  const v: Record<string, string> = { "--felt-a": a, "--felt-b": b };
+  const t = ROOMS[room.id].theme;
+  if (t) {
+    // a board game's own frame: the walnut, brass and cream tokens take its colours
+    Object.assign(v, {
+      "--wal-a": t.bar[0], "--wal-b": t.bar[1], "--wal-deep": t.card[1],
+      "--rail-a": t.bar[0], "--rail-b": t.bar[1], "--card-a": t.card[0], "--card-b": t.card[1],
+      "--brass": t.line, "--brass-deep": `color-mix(in srgb, ${t.line} 72%, #000)`,
+      "--cream": t.ink, "--cream-muted": t.muted, "--serif": t.serif,
+      "--glass": t.light ? "rgba(255, 255, 255, 0.55)" : "rgba(0, 0, 0, 0.25)",
+      "--surface-sunken": t.light ? "#f3e6c8" : `color-mix(in srgb, ${t.card[1]} 80%, #000)`,
+    });
+  }
+  return v as CSSProperties;
 }
 
 /** The end card in wood and brass, Hops cheering (or not) over it. */
@@ -113,6 +128,8 @@ export function RoomFrame({
   // the table's own music (heard only once the player turns music on)
   useEffect(() => {
     addFontCss("/fonts/cardroom.css");
+    const font = ROOMS[room.id].theme?.font;
+    if (font) addFontCss(font);
     setMusicTrack(trackOf(room.id));
     return () => setMusicTrack(null);
   }, [room.id]);
@@ -121,6 +138,7 @@ export function RoomFrame({
   const daily = modes.find((m) => m.daily);
   const online = modes.find((m) => m.id === "online");
   const race = modes.find((m) => m.id === "race");
+  const two = modes.find((m) => m.id === "2p");
   const current = modes.find((m) => m.id === mode);
 
   // the start card: first thing on the page, and again from Menu
@@ -207,14 +225,19 @@ export function RoomFrame({
             <div className={r.startLayer}>
               <section className={r.start} aria-label={room.title}>
                 <div className={r.startHead}>
-                  <span className={r.fan} aria-hidden="true">
-                    <span className={r.mini} data-s="s">
-                      A<i>♠&#xFE0E;</i>
+                  {room.board ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className={r.boardIcon} src={`/covers/${room.id}.webp`} alt="" width={64} height={64} />
+                  ) : (
+                    <span className={r.fan} aria-hidden="true">
+                      <span className={r.mini} data-s="s">
+                        A<i>♠&#xFE0E;</i>
+                      </span>
+                      <span className={r.mini} data-s="h">
+                        K<i>♥&#xFE0E;</i>
+                      </span>
                     </span>
-                    <span className={r.mini} data-s="h">
-                      K<i>♥&#xFE0E;</i>
-                    </span>
-                  </span>
+                  )}
                   <div>
                     <h2 className={r.startTitle}>{room.title}</h2>
                     <p className={r.blurb}>{help}</p>
@@ -254,7 +277,7 @@ export function RoomFrame({
                     </div>
                   </div>
                 ))}
-                {(daily || online || race) && (
+                {(daily || online || race || two) && (
                   <div className={r.sides}>
                     {daily && (
                       <button type="button" className={r.side} onClick={() => go(daily.id)}>
@@ -262,10 +285,21 @@ export function RoomFrame({
                           <Icon d={ICONS.cal} />
                         </span>
                         <span className={r.sideText}>
-                          <b>{t.daily}</b>
-                          <small>{t.dailySub}</small>
+                          <b>{room.board ? c.daily : t.daily}</b>
+                          <small>{room.board ? c.dailySub : t.dailySub}</small>
                         </span>
                         {daily.done && <span className={r.badge}>{c.dailyDone}</span>}
+                      </button>
+                    )}
+                    {two && (
+                      <button type="button" className={r.side} onClick={() => go("2p")}>
+                        <span className={r.sideIcon}>
+                          <Icon d={ICONS.users} />
+                        </span>
+                        <span className={r.sideText}>
+                          <b>{two.label}</b>
+                          <small>{t.twoSub}</small>
+                        </span>
                       </button>
                     )}
                     {online && (
@@ -304,6 +338,7 @@ export function RoomFrame({
 
       {!room.barBelow && below ? <div className={r.dock}>{below}</div> : null}
       {sideways &&
+        !room.board &&
         createPortal(
           <div className={r.turnCard} role="dialog" aria-label={t.turnTitle}>
             <svg viewBox="0 0 24 24" className={r.turnIcon} aria-hidden="true">

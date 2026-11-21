@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
             ],
             arrows: [3],
           },
-          alt: "Un tablero de 4 en raya vacío con una sola ficha verde en el fondo de la columna central y una flecha encima de esa columna.",
+          alt: "Un tablero de 4 en raya vacío con una sola ficha roja en el fondo de la columna central y una flecha encima de esa columna.",
           caption: "La mejor primera jugada: el fondo de la columna central.",
         },
         {
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
               "GOGGO.G",
             ],
           },
-          alt: "Un tablero de 4 en raya. Las naranjas tienen tres fichas en línea en la segunda fila desde abajo, y la cuarta casilla (marcada) está encima de una casilla vacía del fondo de la columna 6. Si las verdes juegan en la columna 6, las naranjas pueden completar cuatro en la jugada siguiente.",
+          alt: "Un tablero de 4 en raya. Las amarillas tienen tres fichas en línea en la segunda fila desde abajo, y la cuarta casilla (marcada) está encima de una casilla vacía del fondo de la columna 6. Si las rojas juegan en la columna 6, las amarillas pueden completar cuatro en la jugada siguiente.",
           caption:
-            "Las naranjas necesitan la casilla marcada de la columna 6. Si las verdes sueltan ahora una ficha en la columna 6, las naranjas juegan encima y ganan.",
+            "Las amarillas necesitan la casilla marcada de la columna 6. Si las rojas sueltan ahora una ficha en la columna 6, las amarillas juegan encima y ganan.",
         },
       ],
     },
@@ -145,9 +145,9 @@ const article: TranslatedArticle = {
             arrows: [4],
             rowNumbers: true,
           },
-          alt: "Un tablero de 4 en raya en el que las verdes tienen dos tres en línea en las filas 2 y 3, y los dos necesitan la columna 5. Las dos casillas ganadoras están una encima de otra y la columna 5 está vacía.",
+          alt: "Un tablero de 4 en raya en el que las rojas tienen dos tres en línea en las filas 2 y 3, y los dos necesitan la columna 5. Las dos casillas ganadoras están una encima de otra y la columna 5 está vacía.",
           caption:
-            "Las dos casillas ganadoras de las verdes están apiladas en la columna 5 (filas 2 y 3). Si las naranjas juegan ahí, las verdes se quedan la fila 2. Si juegan las verdes, las naranjas tienen que tapar la fila 2 y las verdes ganan en la fila 3.",
+            "Las dos casillas ganadoras de las rojas están apiladas en la columna 5 (filas 2 y 3). Si las amarillas juegan ahí, las rojas se quedan la fila 2. Si juegan las rojas, las amarillas tienen que tapar la fila 2 y las rojas ganan en la fila 3.",
         },
       ],
     },

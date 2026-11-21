@@ -35,7 +35,7 @@ const article: TranslatedArticle = {
             kind: "mancala",
             board: [4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0],
           },
-          alt: "Ein Kalaha-Brett zu Beginn: zwei Reihen mit je sechs Mulden und 4 Perlen in jeder, an jedem Ende ein leerer Speicher. Deine Mulden sind die untere Reihe, dein Speicher liegt rechts, Hops' Speicher links.",
+          alt: "Ein Kalaha-Brett zu Beginn: zwei Reihen mit je sechs Mulden und 4 Steinen in jeder, an jedem Ende ein leerer Speicher. Deine Mulden sind die untere Reihe, dein Speicher liegt rechts, Hops' Speicher links.",
           caption:
             "Der Anfang: 4 Steine in jeder Mulde, beide Speicher leer. Du spielst die untere Reihe und sammelst im rechten Speicher.",
         },

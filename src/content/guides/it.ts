@@ -271,12 +271,12 @@ const it: GuideSet = {
     },
     battleship: {
       intro:
-        "Gioca a Battaglia navale online gratis contro Hops la tartaruga: nascondi le tue barchette di legno sul lago, poi sparate a turno finché una flotta non è affondata. Il classico gioco di navi e coordinate, pensato per il telefono. Puoi anche giocare a Battaglia navale online con un amico: mandagli un link e si unisce da qualsiasi telefono o computer.",
+        "Gioca a Battaglia navale online gratis contro Hops la tartaruga: nascondi le tue barchette di legno sulla carta nautica, poi sparate a turno finché una flotta non è affondata. Il classico gioco di navi e coordinate, pensato per il telefono. Puoi anche giocare a Battaglia navale online con un amico: mandagli un link e si unisce da qualsiasi telefono o computer.",
       howTo: [
-        "Tu e Hops nascondete cinque barche su un lago di 10×10: lunghe 5, 4, 3, 3 e 2. Le barche non si toccano mai.",
+        "Tu e Hops nascondete cinque barche su una carta nautica di 10×10: lunghe 5, 4, 3, 3 e 2. Le barche non si toccano mai.",
         "Rimescola le tue barche finché la disposizione non ti convince, poi premi Inizia la battaglia.",
-        "Tocca una casella del lago di Hops per sparare. Un segno arancione vuol dire colpito, un anello bianco vuol dire acqua.",
-        "Se colpisci (o affondi una barca) hai un altro colpo. Dopo un colpo a vuoto tocca a Hops sparare sul tuo lago.",
+        "Tocca una casella del mare di Hops per sparare. Un segno arancione vuol dire colpito, un anello bianco vuol dire acqua.",
+        "Se colpisci (o affondi una barca) hai un altro colpo. Dopo un colpo a vuoto tocca a Hops sparare sul tuo mare.",
         "Affonda tutte le barche di Hops prima che lui affondi le tue e vinci. Facile, Medio e Difficile stabiliscono quanto Hops mira bene.",
       ],
       tips: [
@@ -289,7 +289,7 @@ const it: GuideSet = {
       faq: [
         ["Battaglia navale è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account."],
         ["Quanto è furbo Hops?", "In Facile Hops spara a caso ma finisce le barche che colpisce. In Medio cerca seguendo uno schema. In Difficile calcola dove è più probabile che siano le tue barche."],
-        ["È lo stesso gioco di Battaglia navale?", "È il classico gioco di navi e coordinate che tutti conoscono come Battaglia navale, giocato su un lago simpatico con barchette giocattolo."],
+        ["È lo stesso gioco di Battaglia navale?", "È il classico gioco di navi e coordinate che tutti conoscono come Battaglia navale, giocato su una carta nautica con barchette giocattolo."],
         ["Posso giocare a Battaglia navale online con un amico?", "Sì. Scegli Online, poi Sfida un amico, e manda il link con un messaggio o in chat. Il tuo amico lo tocca e la partita parte sul suo telefono o computer. Partita veloce invece ti trova un avversario a caso, e le tue vittorie contro altre persone finiscono nella classifica Online."],
         ["Serve un account per giocare online?", "No. È gratis e non devi registrarti: GameLake dà a ogni giocatore un nome ospite in automatico. Non c’è una chat libera, solo qualche simpatica emote. Puoi creare un account più tardi per tenere i tuoi progressi su un altro dispositivo."],
       ],
@@ -1186,7 +1186,7 @@ const it: GuideSet = {
         "Gioca a Forza 4 online gratis contro Hops la tartaruga o contro un amico. Fai cadere i tuoi dischi, blocca l’avversario e allinea quattro dischi per primo. È il classico gioco che molti conoscono anche come Connect 4. Puoi anche giocare a Forza 4 online con un amico: mandagli un link e si unisce da qualsiasi telefono o computer.",
       howTo: [
         "Tocca una colonna per far cadere un disco. Scende fino alla casella libera più in basso.",
-        "Tu giochi con i dischi verdi, Hops con quelli arancioni. Fate un turno a testa, un disco alla volta.",
+        "Tu giochi con i dischi rossi, Hops con quelli gialli. Fate un turno a testa, un disco alla volta.",
         "Allinea quattro dei tuoi dischi in orizzontale, in verticale o in diagonale per vincere.",
         "Se la griglia si riempie senza nessun poker di dischi allineati, è pareggio. Scegli Facile, Medio o Difficile, oppure 2 giocatori sullo stesso dispositivo.",
       ],
@@ -1319,13 +1319,13 @@ const it: GuideSet = {
     },
     ludo: {
       intro:
-        "Gioca a Non t’arrabbiare online gratis contro Hops la tartaruga e i suoi amici dello stagno, oppure passa il telefono e gioca in 2-4 giocatori. Tira il dado, fai saltare le tue quattro pedine intorno al lago delle ninfee e portale a casa prima degli altri. Puoi anche giocare a Non t’arrabbiare online con gli amici, da 2 a 4 giocatori: mandi un link e loro entrano da qualsiasi telefono o computer.",
+        "Gioca a Non t’arrabbiare online gratis contro Hops la tartaruga e i suoi amici, oppure passa il telefono e gioca in 2-4 giocatori. Tira il dado, fai saltare le tue quattro pedine lungo il tabellone e portale a casa prima degli altri. Puoi anche giocare a Non t’arrabbiare online con gli amici, da 2 a 4 giocatori: mandi un link e loro entrano da qualsiasi telefono o computer.",
       howTo: [
         "Scegli Facile, Medio o Difficile per giocare contro 1-3 bot, oppure Amici per giocare in 2-4 persone sullo stesso dispositivo. Scegli quanti giocatori siete e premi Start.",
-        "Tocca il dado per tirarlo. Ti serve un 6 per far uscire una pedina dal tuo stagno e portarla sulla casella di partenza.",
+        "Tocca il dado per tirarlo. Ti serve un 6 per far uscire una pedina dalla tua base e portarla sulla casella di partenza.",
         "Tocca una pedina che brilla per farla avanzare del numero uscito. Se c’è una sola mossa possibile, la pedina si muove da sola.",
-        "Con un 6 tiri di nuovo, ma tre 6 di fila ti fanno perdere il turno. Se arrivi sulla pedina di un avversario, la rimandi nel suo stagno. Le caselle con la stella e quelle di partenza sono sicure.",
-        "Fai un giro completo del lago, poi sali lungo il corridoio colorato fino a casa. Per entrare ti serve il numero esatto. Vince chi per primo porta a casa tutte e quattro le pedine.",
+        "Con un 6 tiri di nuovo, ma tre 6 di fila ti fanno perdere il turno. Se arrivi sulla pedina di un avversario, la rimandi alla sua base. Le caselle con la stella e quelle di partenza sono sicure.",
+        "Fai un giro completo del tabellone, poi sali lungo il corridoio colorato fino a casa. Per entrare ti serve il numero esatto. Vince chi per primo porta a casa tutte e quattro le pedine.",
       ],
       tips: [
         "Usa un 6 per far uscire presto una nuova pedina: più pedine in gioco significano più scelte a ogni tiro.",
@@ -1709,7 +1709,7 @@ const it: GuideSet = {
     },
     mancala: {
       intro:
-        "Gioca a Mancala online gratis su una tavola di legno intagliato che galleggia sul lago. Prendi le perle da una delle tue buche e seminale lungo la tavola, una per buca. Se l’ultima finisce nel tuo magazzino, giochi ancora; se finisce in una tua buca vuota, catturi. Sfida Hops la tartaruga in Facile, Medio o Difficile, un amico sullo stesso schermo o online, oppure risolvi l’enigma del giorno.",
+        "Gioca a Mancala online gratis su una tavola di legno intagliato. Prendi le pietre di vetro da una delle tue buche e seminale lungo la tavola, una per buca. Se l’ultima finisce nel tuo magazzino, giochi ancora; se finisce in una tua buca vuota, catturi. Sfida Hops la tartaruga in Facile, Medio o Difficile, un amico sullo stesso schermo o online, oppure risolvi l’enigma del giorno.",
       howTo: [
         "La tavola ha due file da sei buche con quattro pietre in ciascuna e un magazzino a ogni estremità. Le tue buche sono la fila in basso e il tuo magazzino è quello a destra.",
         "Tocca una delle tue buche per prendere tutte le sue pietre. Vengono seminate una alla volta nelle buche successive, andando verso destra lungo la tua fila, poi nel tuo magazzino e avanti lungo la fila in alto. Il magazzino dell’avversario si salta.",
@@ -2101,7 +2101,7 @@ const it: GuideSet = {
     },
     backgammon: {
       intro:
-        "Gioca a backgammon online gratis su una scacchiera di legno che galleggia sul lago. Tira i dadi, porta le tue 15 pedine in giro per il tavoliere, colpisci le pedine isolate dell'avversario e porta fuori le tue per primo. Gioca una partita a 1, 3 o 5 punti contro Hops, la tartaruga, a livello Facile, Medio o Difficile, con o senza cubo del raddoppio, oppure sfida un amico sullo stesso schermo o online.",
+        "Gioca a backgammon online gratis su una scacchiera di legno. Tira i dadi, porta le tue 15 pedine in giro per il tavoliere, colpisci le pedine isolate dell'avversario e porta fuori le tue per primo. Gioca una partita a 1, 3 o 5 punti contro Hops, la tartaruga, a livello Facile, Medio o Difficile, con o senza cubo del raddoppio, oppure sfida un amico sullo stesso schermo o online.",
       howTo: [
         "Tu giochi con le pedine verdi e le muovi verso la tua casa in basso a destra, dal punto 24 giù fino al punto 1. Hops gioca con le pedine di legno nel senso opposto.",
         "All'inizio ognuno tira un dado. Il dado più alto muove per primo e gioca entrambi i numeri. Dopo, i tuoi dadi vengono tirati per te all'inizio di ogni turno.",

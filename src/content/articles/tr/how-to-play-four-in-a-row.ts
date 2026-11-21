@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Öğrenmek için tahtaya hiç ihtiyacın yok: [GameLake'in 4 Taş'ı](/tr/oyunlar/4-tas/) aynı 7×6'lık tabloyu kullanır; senin pulların yeşil, kaplumbağa Hops'un ya da arkadaşının pulları turuncudur.",
+          text: "Öğrenmek için tahtaya hiç ihtiyacın yok: [GameLake'in 4 Taş'ı](/tr/oyunlar/4-tas/) aynı 7×6'lık tabloyu kullanır; senin pulların kırmızı, kaplumbağa Hops'un ya da arkadaşının pulları sarıdır.",
         },
       ],
     },
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
             arrows: [3],
             highlight: ["3,3"],
           },
-          alt: "Altta beş pulu olan bir 4 Taş tablosu. Bir ok ortadaki sütunu gösteriyor ve bir halka o sütundaki turuncu pulun hemen üstündeki boş yeri işaretliyor.",
+          alt: "Altta beş pulu olan bir 4 Taş tablosu. Bir ok ortadaki sütunu gösteriyor ve bir halka o sütundaki sarı pulun hemen üstündeki boş yeri işaretliyor.",
           caption:
-            "Yeşil ortadaki sütuna bir pul bırakıyor. Pul boş yerlerden geçip turuncu pulun üstünde (halkalı) duruyor.",
+            "Kırmızı ortadaki sütuna bir pul bırakıyor. Pul boş yerlerden geçip sarı pulun üstünde (halkalı) duruyor.",
         },
         {
           type: "p",
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "5,2", "5,3", "5,4"],
               },
-              alt: "En alt sırada yan yana dört halkalı yeşil pul; üstlerinde üç turuncu pul.",
+              alt: "En alt sırada yan yana dört halkalı kırmızı pul; üstlerinde üç sarı pul.",
               caption: "Bir sıra boyunca yatay.",
             },
             {
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,2", "4,2", "5,2"],
               },
-              alt: "Tek bir sütunda üst üste dört halkalı yeşil pul; yanındaki sütunda üç turuncu pul.",
+              alt: "Tek bir sütunda üst üste dört halkalı kırmızı pul; yanındaki sütunda üç sarı pul.",
               caption: "Bir sütunda dikey.",
             },
             {
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,1", "4,2", "3,3", "2,4"],
               },
-              alt: "Sol alttan sağ üste çapraz tırmanan, diğer pulların üstünde duran dört halkalı yeşil pul.",
+              alt: "Sol alttan sağ üste çapraz tırmanan, diğer pulların üstünde duran dört halkalı kırmızı pul.",
               caption: "Sağa doğru yükselen çapraz.",
             },
             {
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["2,2", "3,3", "4,4", "5,5"],
               },
-              alt: "Sol üstten sağ alta çapraz inen, diğer pulların üstünde duran dört halkalı yeşil pul.",
+              alt: "Sol üstten sağ alta çapraz inen, diğer pulların üstünde duran dört halkalı kırmızı pul.",
               caption: "Sağa doğru inen çapraz.",
             },
           ],
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Yeşil pulunu bırakmak için bir sütuna dokun (ya da tıkla). **Kaplumbağa Hops**'a karşı Kolay, Orta ya da Zor oyna: Kolay birkaç hamle, Orta dört, Zor altı hamle ileriyi görür; bu da Zor'u gerçek bir sınav yapar. Aynı telefonda ya da bilgisayarda, sıralar arasında cihazı uzatarak bir arkadaşınla oynamak için **2 oyuncu**'yu seç. Ücretsizdir, tarayıcında çalışır ve indirme gerektirmez.",
+          text: "Kırmızı pulunu bırakmak için bir sütuna dokun (ya da tıkla). **Kaplumbağa Hops**'a karşı Kolay, Orta ya da Zor oyna: Kolay birkaç hamle, Orta dört, Zor altı hamle ileriyi görür; bu da Zor'u gerçek bir sınav yapar. Aynı telefonda ya da bilgisayarda, sıralar arasında cihazı uzatarak bir arkadaşınla oynamak için **2 oyuncu**'yu seç. Ücretsizdir, tarayıcında çalışır ve indirme gerektirmez.",
         },
       ],
     },

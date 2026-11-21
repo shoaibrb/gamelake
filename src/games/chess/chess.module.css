@@ -1,4 +1,4 @@
-/* The board with its player bars, the move list and (on desktop) the evaluation bar. */
+/* Walnut and maple (approved board-games canvas, 21 Nov 2026), Celtic pieces. The board with its player bars, the move list and (on desktop) the evaluation bar. */
 .layout {
   --bw: min(100%, 600px, max(320px, calc(100dvh - 330px)));
   position: relative;
@@ -10,7 +10,7 @@
   gap: 6px;
   width: 100%;
   margin: 2px auto 6px;
-  color: #eef6ee;
+  color: var(--cream);
 }
 @media (max-width: 640px) {
   .layout {
@@ -52,7 +52,7 @@
     padding: 8px 10px;
     height: auto;
     border-radius: 12px;
-    background: rgba(6, 21, 30, 0.55);
+    background: rgba(24, 14, 8, 0.55);
   }
 }
 
@@ -79,15 +79,15 @@
   height: 30px;
 }
 .avatarW {
-  background: #1fd1c1;
+  background: #efe4cc;
 }
 .avatarB {
-  background: #6dbe45;
+  background: #3a2a1e;
 }
 .playerOn .avatar {
   box-shadow:
     inset 0 -3px 0 rgba(0, 0, 0, 0.18),
-    0 0 0 3px #c8f53b;
+    0 0 0 3px var(--brass);
 }
 .pName {
   flex: 1;
@@ -110,7 +110,7 @@
   font: 700 14px/1.2 var(--font-sans);
 }
 .pLine small {
-  color: #8fb0ab;
+  color: var(--cream-muted);
   font: 600 12px var(--font-sans);
 }
 .taken {
@@ -135,7 +135,7 @@
 }
 .taken em {
   margin-left: 9px;
-  color: #8fb0ab;
+  color: var(--cream-muted);
   font: 700 12px var(--font-sans);
   font-style: normal;
 }
@@ -149,7 +149,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #c8f53b;
+  background: var(--brass);
   animation: dot 1s ease-in-out infinite;
 }
 .dots i:nth-child(2) {
@@ -175,6 +175,13 @@
 .boardWrap {
   grid-area: board;
   position: relative;
+  padding: clamp(6px, 1.6%, 12px);
+  border-radius: 12px;
+  background: linear-gradient(155deg, #7a4f30, #4a2c18 60%, #3a2212);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 170, 0.35),
+    inset 0 0 0 1px color-mix(in srgb, var(--brass) 45%, transparent),
+    0 14px 26px rgba(0, 0, 0, 0.45);
 }
 .board {
   position: relative;
@@ -189,9 +196,7 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  box-shadow:
-    0 10px 0 #06151e,
-    0 18px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1px rgba(40, 20, 8, 0.6);
 }
 .dragging,
 .dragging .sq {
@@ -207,22 +212,34 @@
   -webkit-tap-highlight-color: transparent;
 }
 .light {
-  background: #ede4cb;
+  background: #e0c094;
 }
 .dark {
-  background: #5a9c97;
+  background: #88532e;
+}
+/* a faint grain over the squares, drawn once over the whole board */
+.board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(92deg, rgba(90, 50, 20, 0.05) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(88deg, rgba(255, 240, 210, 0.04) 0 1px, transparent 1px 11px);
+  mix-blend-mode: multiply;
 }
 .last.light {
-  background: #f2e27c;
+  background: #ecd287;
 }
 .last.dark {
-  background: #b9c95c;
+  background: #b48a44;
 }
 .sel.light {
-  background: #d8f57a;
+  background: #f3dc8c;
 }
 .sel.dark {
-  background: #a6d24a;
+  background: #c49a4c;
 }
 .mark.light {
   background: #ec9a83;
@@ -257,11 +274,11 @@
 }
 .light .rankLbl,
 .light .fileLbl {
-  color: #5a9c97;
+  color: #88532e;
 }
 .dark .rankLbl,
 .dark .fileLbl {
-  color: #ede4cb;
+  color: #e0c094;
 }
 .pc {
   position: absolute;
@@ -333,12 +350,12 @@
   display: grid;
   place-content: center;
   gap: 10px;
-  background: rgba(6, 21, 30, 0.72);
+  background: rgba(24, 14, 8, 0.72);
   text-align: center;
 }
 .promo p {
   margin: 0;
-  color: #eef6ee;
+  color: var(--cream);
   font: 800 18px var(--font-display);
 }
 .promo div {
@@ -350,7 +367,7 @@
   height: 64px;
   border: 0;
   border-radius: 14px;
-  background: #ede4cb;
+  background: #e0c094;
   cursor: pointer;
 }
 .promo .piece {
@@ -434,7 +451,7 @@
 .opening {
   margin: 0 4px;
   overflow: hidden;
-  color: #8fb0ab;
+  color: var(--cream-muted);
   font: 600 12px var(--font-sans);
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -451,7 +468,7 @@
   white-space: nowrap;
   scrollbar-width: none;
   border-radius: 10px;
-  background: rgba(6, 21, 30, 0.78);
+  background: rgba(24, 14, 8, 0.78);
   box-shadow: inset 0 0 0 1px rgba(238, 246, 238, 0.08);
   font: 600 13px var(--font-sans);
 }
@@ -481,7 +498,7 @@
   font-weight: 800;
 }
 .mvNow {
-  background: #c8f53b;
+  background: var(--brass);
   color: #0a1f2b;
 }
 .mvGap {
@@ -493,17 +510,17 @@
   color: inherit;
 }
 .mvBtn.g_best sup {
-  color: #1fd1c1;
+  color: var(--brass);
 }
 .mvBtn.mvNow.g_best,
 .mvBtn.mvNow.g_good {
-  background: #c8f53b;
+  background: var(--brass);
   color: #0a1f2b;
 }
 .mvBtn.mvNow.g_inaccuracy,
 .mvBtn.mvNow.g_mistake,
 .mvBtn.mvNow.g_blunder {
-  box-shadow: 0 0 0 2px #eef6ee;
+  box-shadow: 0 0 0 2px var(--cream);
 }
 .noMoves {
   color: #6f8f8a;
@@ -522,7 +539,7 @@
     padding: 10px;
     overflow-x: hidden;
     overflow-y: auto;
-    background: rgba(6, 21, 30, 0.55);
+    background: rgba(24, 14, 8, 0.55);
     border-radius: 12px;
   }
   .side {
@@ -564,9 +581,9 @@
   text-align: center;
 }
 .clockOn {
-  background: #eef6ee;
+  background: var(--cream);
   color: #0a1f2b;
-  box-shadow: 0 0 0 3px #c8f53b;
+  box-shadow: 0 0 0 3px var(--brass);
 }
 .clockOn.clockLow {
   background: #ff4d4f;
@@ -582,8 +599,8 @@
   padding: 0 10px;
   border: 1px dashed rgba(238, 246, 238, 0.4);
   border-radius: 10px;
-  background: rgba(6, 21, 30, 0.5);
-  color: #eef6ee;
+  background: rgba(24, 14, 8, 0.5);
+  color: var(--cream);
   font: 700 13px var(--font-sans);
   cursor: pointer;
 }
@@ -640,7 +657,7 @@
   pointer-events: none;
 }
 .g_best {
-  background: #1fd1c1;
+  background: var(--brass);
 }
 .g_good {
   background: #8fd16a;
@@ -676,7 +693,7 @@
 .progress span {
   display: block;
   height: 100%;
-  background: #c8f53b;
+  background: var(--brass);
   transition: width 0.2s;
 }
 .accRow {
@@ -691,7 +708,7 @@
   gap: 2px;
 }
 .acc b {
-  color: #c8f53b;
+  color: var(--brass);
   font: 800 26px/1 var(--font-display);
 }
 .acc + .acc b {
@@ -699,12 +716,12 @@
 }
 .acc small,
 .kind small {
-  color: #8fb0ab;
+  color: var(--cream-muted);
   font: 600 11px/1.1 var(--font-sans);
 }
 .accLbl {
   margin-left: auto;
-  color: #8fb0ab;
+  color: var(--cream-muted);
   font: 700 11px var(--font-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -760,7 +777,7 @@
   padding: 0 4px;
   border: 0;
   background: #12303d;
-  color: #eef6ee;
+  color: var(--cream);
   font: 700 12px var(--font-sans);
   cursor: pointer;
 }
@@ -780,7 +797,7 @@
   color: #fff;
 }
 .ctlMain {
-  background: #c8f53b;
+  background: var(--brass);
   color: #0a1f2b;
 }
 .navRow {
@@ -795,7 +812,7 @@
   border: 0;
   border-radius: 10px;
   background: #12303d;
-  color: #eef6ee;
+  color: var(--cream);
   cursor: pointer;
 }
 .askBtns button {
@@ -806,7 +823,7 @@
   color: #0a1f2b;
 }
 .askBtns button:first-child {
-  background: #c8f53b;
+  background: var(--brass);
 }
 
 @media (max-width: 640px) {

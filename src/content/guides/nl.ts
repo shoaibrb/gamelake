@@ -271,12 +271,12 @@ const nl: GuideSet = {
     },
     battleship: {
       intro:
-        "Speel Zeeslag gratis online tegen Hops de schildpad: verstop je houten bootjes op het meer en schiet om de beurt tot een vloot is gezonken. Het klassieke spel van schepen raden, gemaakt voor je telefoon. Je kunt Zeeslag ook online spelen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",
+        "Speel Zeeslag gratis online tegen Hops de schildpad: verstop je houten bootjes op de zeekaart en schiet om de beurt tot een vloot is gezonken. Het klassieke spel van schepen raden, gemaakt voor je telefoon. Je kunt Zeeslag ook online spelen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",
       howTo: [
-        "Jij en Hops verstoppen elk vijf bootjes op een meer van 10×10: met een lengte van 5, 4, 3, 3 en 2. Bootjes raken elkaar nooit.",
+        "Jij en Hops verstoppen elk vijf bootjes op een zeekaart van 10×10: met een lengte van 5, 4, 3, 3 en 2. Bootjes raken elkaar nooit.",
         "Schud je bootjes door elkaar tot je tevreden bent over de opstelling en druk dan op Start het gevecht.",
-        "Tik op een vakje op het meer van Hops om te schieten. Een oranje markering is een treffer, een witte ring is mis.",
-        "Na een treffer (of als je een bootje laat zinken) mag je nog een keer schieten. Na een misser is Hops aan de beurt om op jouw meer te schieten.",
+        "Tik op een vakje in de wateren van Hops om te schieten. Een oranje markering is een treffer, een witte ring is mis.",
+        "Na een treffer (of als je een bootje laat zinken) mag je nog een keer schieten. Na een misser is Hops aan de beurt om op jouw wateren te schieten.",
         "Laat alle bootjes van Hops zinken voordat hij de jouwe laat zinken en je wint. Makkelijk, Gemiddeld en Moeilijk bepalen hoe slim Hops mikt.",
       ],
       tips: [
@@ -289,7 +289,7 @@ const nl: GuideSet = {
       faq: [
         ["Is Zeeslag gratis te spelen?", "Ja. Speel gratis in je browser op je telefoon, tablet of computer, zonder download en zonder account."],
         ["Hoe slim is Hops?", "Bij Makkelijk schiet Hops willekeurig, maar maakt hij bootjes af die hij raakt. Bij Gemiddeld zoekt hij volgens een patroon. Bij Moeilijk berekent hij waar jouw bootjes het meest waarschijnlijk liggen."],
-        ["Is dit hetzelfde als Battleship?", "Het is het klassieke Zeeslag-spel, dat veel mensen ook kennen als Battleship, gespeeld op een gezellig meer met speelgoedbootjes."],
+        ["Is dit hetzelfde als Battleship?", "Het is het klassieke Zeeslag-spel, dat veel mensen ook kennen als Battleship, gespeeld op een zeekaart met speelgoedbootjes."],
         ["Kan ik Zeeslag online spelen met een vriend?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur de link per bericht of chat. Je vriend tikt erop en het spel begint op zijn of haar telefoon of computer. Met Snel spelen krijg je juist een willekeurige tegenstander, en je winst tegen anderen komt op de online ranglijst."],
         ["Heb ik een account nodig om online te spelen?", "Nee. Het is gratis en je hoeft je nergens voor aan te melden: GameLake geeft elke speler automatisch een gastnaam. Er is geen open chat, alleen een paar vriendelijke emoticons. Later kun je een account maken om je voortgang op een ander apparaat te bewaren."],
       ],
@@ -1186,7 +1186,7 @@ const nl: GuideSet = {
         "Vier op een rij is gratis online te spelen in je browser, tegen Hops de schildpad of een vriend. Laat je schijven vallen, blokkeer je tegenstander en zet als eerste vier op een rij. Het is het klassieke spel dat veel mensen kennen als Connect 4. Je kunt ook online vier op een rij spelen met een vriend: stuur een link en je vriend doet mee vanaf elke telefoon of computer.",
       howTo: [
         "Tik op een kolom om een schijf te laten vallen. Die zakt naar de onderste lege plek.",
-        "Jij speelt met de groene schijven en Hops met oranje. Om en om zet je één schijf.",
+        "Jij speelt met de rode schijven en Hops met gele. Om en om zet je één schijf.",
         "Zet vier van je schijven op een rij, horizontaal, verticaal of diagonaal, om te winnen.",
         "Is het bord vol zonder vier op een rij, dan is het gelijkspel. Kies Makkelijk, Gemiddeld of Moeilijk, of 2 spelers op één apparaat.",
       ],
@@ -1319,16 +1319,16 @@ const nl: GuideSet = {
     },
     ludo: {
       intro:
-        "Speel gratis Ludo online in je browser tegen Hops de schildpad en zijn vijvervrienden, of geef de telefoon door met 2 tot 4 spelers. Gooi de dobbelsteen, laat je vier pionnen over het meer vol waterlelies springen en breng ze als eerste thuis, net als bij Mens erger je niet. Je kunt ook online Ludo spelen met vrienden, met 2 tot 4 spelers: stuur een link en ze doen mee vanaf elke telefoon of computer.",
+        "Speel gratis Ludo online in je browser tegen Hops de schildpad en zijn vrienden, of geef de telefoon door met 2 tot 4 spelers. Gooi de dobbelsteen, laat je vier pionnen over het bord laten lopen en breng ze als eerste thuis, net als bij Mens erger je niet. Je kunt ook online Ludo spelen met vrienden, met 2 tot 4 spelers: stuur een link en ze doen mee vanaf elke telefoon of computer.",
       howTo: [
         "Kies Makkelijk, Gemiddeld of Moeilijk om tegen 1 tot 3 bots te spelen, of Vrienden om met 2 tot 4 mensen op één apparaat te spelen. Kies het aantal spelers en tik op Start.",
-        "Tik op de dobbelsteen om te gooien. Je hebt een 6 nodig om een pion uit je vijver op je startvak te zetten.",
+        "Tik op de dobbelsteen om te gooien. Je hebt een 6 nodig om een pion uit je basis op je startvak te zetten.",
         "Tik op een oplichtende pion om hem vooruit te zetten met het aantal ogen dat je gooide. Is er maar één zet mogelijk, dan gaat die vanzelf.",
-        "Met een 6 mag je nog een keer gooien, maar na drie keer 6 achter elkaar verlies je je beurt. Kom je op de pion van een tegenstander terecht, dan gaat die terug naar zijn vijver. Sterren en startvakken zijn veilig.",
-        "Ga één keer rond het meer en loop daarna de gekleurde thuisbaan op. Je moet precies het juiste aantal gooien om thuis te komen. Wie als eerste alle vier de pionnen thuis heeft, wint.",
+        "Met een 6 mag je nog een keer gooien, maar na drie keer 6 achter elkaar verlies je je beurt. Kom je op de pion van een tegenstander terecht, dan gaat die terug naar zijn basis. Sterren en startvakken zijn veilig.",
+        "Ga één keer rond het bord en loop daarna de gekleurde thuisbaan op. Je moet precies het juiste aantal gooien om thuis te komen. Wie als eerste alle vier de pionnen thuis heeft, wint.",
       ],
       tips: [
-        "Gebruik een 6 om vroeg een nieuwe pion binnen te halen: meer pionnen op het meer betekent meer keuzes bij elke worp.",
+        "Gebruik een 6 om vroeg een nieuwe pion binnen te halen: meer pionnen op het bord betekent meer keuzes bij elke worp.",
         "Blijf niet één tot zes vakken voor een tegenstander staan, want precies daar kan hij je slaan. Sterren en startvakken zijn veilige plekken.",
         "Een pion slaan die al een flink stuk heeft afgelegd, doet je tegenstander het meeste pijn.",
         "Zodra een pion op je thuisbaan staat, kan niemand hem meer aanraken. Haast je dus met pionnen die in gevaar zijn en laat veilige pionnen even wachten.",
@@ -1709,7 +1709,7 @@ const nl: GuideSet = {
     },
     mancala: {
       intro:
-        "Speel Mancala (ook bekend als kalaha) gratis online in je browser, op een uitgesneden houten bord dat op het meer drijft. Pak de parels uit een van je kuiltjes en verdeel ze over het bord, één per kuiltje. Eindig met de laatste in je opslagkuil voor een extra beurt, of in een leeg kuiltje van jezelf om te slaan. Speel tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op één scherm of online, of los de Dagelijkse puzzel op.",
+        "Speel Mancala (ook bekend als kalaha) gratis online in je browser, op een uitgesneden houten bord. Pak de glazen steentjes uit een van je kuiltjes en verdeel ze over het bord, één per kuiltje. Eindig met de laatste in je opslagkuil voor een extra beurt, of in een leeg kuiltje van jezelf om te slaan. Speel tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op één scherm of online, of los de Dagelijkse puzzel op.",
       howTo: [
         "Het bord heeft twee rijen van zes kuiltjes met elk vier stenen, en aan elk uiteinde een opslagkuil. Jouw kuiltjes zijn de onderste rij en jouw opslagkuil is die aan de rechterkant.",
         "Tik op een van je kuiltjes om alle stenen eruit te pakken. Ze worden één voor één in de volgende kuiltjes gelegd: naar rechts langs jouw rij, in je opslagkuil en verder over de bovenste rij. De opslagkuil van je tegenstander sla je over.",
@@ -2143,7 +2143,7 @@ const nl: GuideSet = {
     },
     backgammon: {
       intro:
-        "Speel backgammon gratis online in je browser, op een houten bord dat op het meer drijft. Gooi de dobbelstenen, race met je 15 stenen over het bord, sla de losse stenen van je tegenstander en speel als eerste al je stenen uit. Speel een match tot 1, 3 of 5 punten tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, met of zonder dubbelkubus. Of speel tegen een vriend op hetzelfde scherm of online.",
+        "Speel backgammon gratis online in je browser, op een houten bord. Gooi de dobbelstenen, race met je 15 stenen over het bord, sla de losse stenen van je tegenstander en speel als eerste al je stenen uit. Speel een match tot 1, 3 of 5 punten tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, met of zonder dubbelkubus. Of speel tegen een vriend op hetzelfde scherm of online.",
       howTo: [
         "Jij speelt met de groene stenen en beweegt ze naar je thuisbord rechtsonder, van punt 24 naar punt 1. Hops speelt met de houten stenen de andere kant op.",
         "Om te beginnen gooit elke speler met één dobbelsteen. De hoogste worp mag beginnen en speelt beide getallen. Daarna worden je dobbelstenen aan het begin van elke beurt automatisch voor je gegooid.",

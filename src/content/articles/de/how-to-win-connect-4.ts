@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
             ],
             arrows: [3],
           },
-          alt: "Ein leeres Vier-in-einer-Reihe-Brett mit einem einzigen grünen Stein ganz unten in der mittleren Spalte und einem Pfeil über dieser Spalte.",
+          alt: "Ein leeres Vier-in-einer-Reihe-Brett mit einem einzigen roten Stein ganz unten in der mittleren Spalte und einem Pfeil über dieser Spalte.",
           caption: "Der stärkste erste Zug: ganz unten in die mittlere Spalte.",
         },
         {
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
               "GOGGO.G",
             ],
           },
-          alt: "Ein Vier-in-einer-Reihe-Brett. Orange hat drei Steine nebeneinander in der zweiten Reihe von unten, und das vierte Feld (markiert) liegt über einem leeren Feld in der untersten Reihe von Spalte 6. Spielt Grün in Spalte 6, kann Orange im nächsten Zug vier vollenden.",
+          alt: "Ein Vier-in-einer-Reihe-Brett. Gelb hat drei Steine nebeneinander in der zweiten Reihe von unten, und das vierte Feld (markiert) liegt über einem leeren Feld in der untersten Reihe von Spalte 6. Spielt Rot in Spalte 6, kann Gelb im nächsten Zug vier vollenden.",
           caption:
-            "Orange braucht das markierte Feld in Spalte 6. Wirft Grün jetzt einen Stein in Spalte 6, setzt Orange darauf und gewinnt.",
+            "Gelb braucht das markierte Feld in Spalte 6. Wirft Rot jetzt einen Stein in Spalte 6, setzt Gelb darauf und gewinnt.",
         },
       ],
     },
@@ -145,9 +145,9 @@ const article: TranslatedArticle = {
             arrows: [4],
             rowNumbers: true,
           },
-          alt: "Ein Vier-in-einer-Reihe-Brett, auf dem Grün in den Reihen 2 und 3 je drei Steine nebeneinander hat, die beide Spalte 5 brauchen. Die zwei Gewinnfelder liegen übereinander, und Spalte 5 ist leer.",
+          alt: "Ein Vier-in-einer-Reihe-Brett, auf dem Rot in den Reihen 2 und 3 je drei Steine nebeneinander hat, die beide Spalte 5 brauchen. Die zwei Gewinnfelder liegen übereinander, und Spalte 5 ist leer.",
           caption:
-            "Die zwei Gewinnfelder von Grün liegen in Spalte 5 übereinander (Reihe 2 und 3). Spielt Orange dort, nimmt Grün Reihe 2. Spielt Grün dort, muss Orange Reihe 2 blocken, und Grün gewinnt in Reihe 3.",
+            "Die zwei Gewinnfelder von Rot liegen in Spalte 5 übereinander (Reihe 2 und 3). Spielt Gelb dort, nimmt Rot Reihe 2. Spielt Rot dort, muss Gelb Reihe 2 blocken, und Rot gewinnt in Reihe 3.",
         },
       ],
     },

@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
             ],
             arrows: [3],
           },
-          alt: "Un plateau de 4 en ligne vide avec un seul jeton vert en bas de la colonne du milieu et une flèche au-dessus de cette colonne.",
+          alt: "Un plateau de 4 en ligne vide avec un seul jeton rouge en bas de la colonne du milieu et une flèche au-dessus de cette colonne.",
           caption: "Le premier coup le plus fort : en bas de la colonne du milieu.",
         },
         {
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
               "GOGGO.G",
             ],
           },
-          alt: "Un plateau de 4 en ligne. Orange a trois jetons alignés sur la deuxième rangée en partant du bas, et la quatrième case (marquée) se trouve au-dessus d'une case vide de la rangée du bas, dans la colonne 6. Si vert joue dans la colonne 6, orange complète son alignement au coup suivant.",
+          alt: "Un plateau de 4 en ligne. Jaune a trois jetons alignés sur la deuxième rangée en partant du bas, et la quatrième case (marquée) se trouve au-dessus d'une case vide de la rangée du bas, dans la colonne 6. Si rouge joue dans la colonne 6, jaune complète son alignement au coup suivant.",
           caption:
-            "Orange a besoin de la case marquée dans la colonne 6. Si vert lâche un jeton dans la colonne 6 maintenant, orange joue par-dessus et gagne.",
+            "Jaune a besoin de la case marquée dans la colonne 6. Si rouge lâche un jeton dans la colonne 6 maintenant, jaune joue par-dessus et gagne.",
         },
       ],
     },
@@ -145,9 +145,9 @@ const article: TranslatedArticle = {
             arrows: [4],
             rowNumbers: true,
           },
-          alt: "Un plateau de 4 en ligne où vert a deux alignements de trois sur les rangées 2 et 3, qui ont tous deux besoin de la colonne 5. Les deux cases gagnantes sont empilées l'une au-dessus de l'autre, et la colonne 5 est vide.",
+          alt: "Un plateau de 4 en ligne où rouge a deux alignements de trois sur les rangées 2 et 3, qui ont tous deux besoin de la colonne 5. Les deux cases gagnantes sont empilées l'une au-dessus de l'autre, et la colonne 5 est vide.",
           caption:
-            "Les deux cases gagnantes de vert sont empilées dans la colonne 5 (rangées 2 et 3). Si orange y joue, vert prend la rangée 2. Si vert y joue, orange doit bloquer la rangée 2, et vert gagne sur la rangée 3.",
+            "Les deux cases gagnantes de rouge sont empilées dans la colonne 5 (rangées 2 et 3). Si jaune y joue, rouge prend la rangée 2. Si rouge y joue, jaune doit bloquer la rangée 2, et rouge gagne sur la rangée 3.",
         },
       ],
     },

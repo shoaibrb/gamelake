@@ -167,7 +167,7 @@ export function Connect4({ locale }: { locale: Locale }) {
     const delay = 120 + r * 45;
     setTimeout(() => {
       const pt = pointOf(i);
-      particles.current?.ripple(pt.x, pt.y, 36, who === 1 ? "#C8F53B" : "#FF8A57");
+      particles.current?.ripple(pt.x, pt.y, 36, who === 1 ? "#E2392B" : "#F4B526");
       sfx.pop(who === 1 ? 2 : 5);
       haptic(12);
     }, delay);
@@ -176,7 +176,7 @@ export function Connect4({ locale }: { locale: Locale }) {
     else setTurn(who === 1 ? 2 : 1);
   };
 
-  // Hops plays orange
+  // Hops plays yellow
   useEffect(() => {
     if (mode === "2p" || mode === "online" || turn !== 2 || over) return;
     say("think", pick(v.hop.think));
@@ -270,7 +270,7 @@ export function Connect4({ locale }: { locale: Locale }) {
     const r = Math.floor(i / COLS);
     setTimeout(() => {
       const pt = pointOf(i);
-      particles.current?.ripple(pt.x, pt.y, 36, who === 1 ? "#C8F53B" : "#FF8A57");
+      particles.current?.ripple(pt.x, pt.y, 36, who === 1 ? "#E2392B" : "#F4B526");
       sfx.pop(who === 1 ? 2 : 5);
       haptic(12);
     }, 120 + r * 45);
@@ -298,6 +298,7 @@ export function Connect4({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      room={{ id: "connect4", title: gameName("connect4", locale), board: true }}
       scene="connect4"
       modes={modes}
       mode={mode}
@@ -332,49 +333,52 @@ export function Connect4({ locale }: { locale: Locale }) {
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="connect4" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} />
+          <OnlineBar table={table} locale={locale} colors={["#E2392B", "#F4B526"]} />
         ) : undefined
       }
     >
-      <div className={s.wrap}>
-        <div className={s.preview} aria-hidden="true">
-          {Array.from({ length: COLS }, (_, col) => (
-            <span
-              key={col}
-              className={`${s.ghost} ${ghostDisc === 1 ? s.lime : s.orange} ${hover === col && canPlay ? s.ghostOn : ""} ${showLesson && lesson?.move === col ? s.ghostTeach : ""}`}
-            />
-          ))}
-        </div>
-        <div ref={board} className={s.frame} role="grid" aria-label={gameName("connect4", locale)} onPointerLeave={() => setHover(null)}>
-          {Array.from({ length: COLS }, (_, col) => (
-            <button
-              key={col}
-              type="button"
-              className={`${s.col} ${showLesson && lesson?.move === col ? s.teachCol : ""}`}
-              aria-label={`${col + 1}`}
-              disabled={!canPlay || dropRow(shown, col) < 0}
-              onClick={() => tap(col)}
-              onPointerEnter={() => setHover(col)}
-            >
-              {Array.from({ length: ROWS }, (_, r) => {
-                const i = at(r, col);
-                const d = shown[i];
-                return (
-                  <span
-                    key={r}
-                    className={`${s.hole} ${showLesson ? holeTeach(i) : ""}`}
-                  >
-                    {d !== 0 && (
-                      <span
-                        className={`${s.disc} ${d === 1 ? s.lime : s.orange} ${shownLast === i ? s.falling : ""} ${shownLine?.includes(i) ? s.winDisc : ""}`}
-                        style={{ "--fall": `${-(r + 1) * 112}%`, "--t": `${180 + r * 45}ms` } as CSSProperties}
-                      />
-                    )}
-                  </span>
-                );
-              })}
-            </button>
-          ))}
+      <div className={s.stage}>
+        <div className={s.wrap}>
+          <div className={s.preview} aria-hidden="true">
+            {Array.from({ length: COLS }, (_, col) => (
+              <span
+                key={col}
+                className={`${s.ghost} ${ghostDisc === 1 ? s.lime : s.orange} ${hover === col && canPlay ? s.ghostOn : ""} ${showLesson && lesson?.move === col ? s.ghostTeach : ""}`}
+              />
+            ))}
+          </div>
+          <div ref={board} className={s.frame} role="grid" aria-label={gameName("connect4", locale)} onPointerLeave={() => setHover(null)}>
+            {Array.from({ length: COLS }, (_, col) => (
+              <button
+                key={col}
+                type="button"
+                className={`${s.col} ${showLesson && lesson?.move === col ? s.teachCol : ""}`}
+                aria-label={`${col + 1}`}
+                disabled={!canPlay || dropRow(shown, col) < 0}
+                onClick={() => tap(col)}
+                onPointerEnter={() => setHover(col)}
+              >
+                {Array.from({ length: ROWS }, (_, r) => {
+                  const i = at(r, col);
+                  const d = shown[i];
+                  return (
+                    <span
+                      key={r}
+                      className={`${s.hole} ${showLesson ? holeTeach(i) : ""} ${shownLine?.includes(i) ? s.winHole : ""}`}
+                    >
+                      {d !== 0 && (
+                        <span
+                          className={`${s.disc} ${d === 1 ? s.lime : s.orange} ${shownLast === i ? s.falling : ""} ${shownLine?.includes(i) ? s.winDisc : ""}`}
+                          style={{ "--fall": `${-(r + 1) * 112}%`, "--t": `${180 + r * 45}ms` } as CSSProperties}
+                        />
+                      )}
+                    </span>
+                  );
+                })}
+              </button>
+            ))}
+            <span className={s.face} aria-hidden="true" />
+          </div>
         </div>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}

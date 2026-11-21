@@ -272,12 +272,12 @@ const pt: GuideSet = {
     },
     battleship: {
       intro:
-        "Jogue Batalha Naval grátis online contra o Hops: esconda seus barquinhos de madeira no lago e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular. Você também pode jogar batalha naval online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue Batalha Naval grátis online contra o Hops: esconda seus barquinhos de madeira na carta náutica e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular. Você também pode jogar batalha naval online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você e o Hops escondem cinco barcos cada um num lago de 10×10, com tamanhos 5, 4, 3, 3 e 2. Os barcos nunca encostam uns nos outros.",
+        "Você e o Hops escondem cinco barcos cada um numa carta náutica de 10×10, com tamanhos 5, 4, 3, 3 e 2. Os barcos nunca encostam uns nos outros.",
         "Toque em Embaralhar barcos até gostar da posição e depois toque em Começar batalha.",
-        "Toque num quadrado do lago do Hops para atirar. Um marcador laranja indica acerto, e um anel branco, água.",
-        "Se você acertar um barco (ou afundá-lo), atira de novo. Quando errar, é a vez do Hops atirar no seu lago.",
+        "Toque num quadrado das águas do Hops para atirar. Um marcador laranja indica acerto, e um anel branco, água.",
+        "Se você acertar um barco (ou afundá-lo), atira de novo. Quando errar, é a vez do Hops atirar nas suas águas.",
         "Afunde todos os barcos do Hops antes que ele afunde os seus para vencer. O Fácil, o Médio e o Difícil definem o quanto o Hops mira com esperteza.",
       ],
       tips: [
@@ -290,7 +290,7 @@ const pt: GuideSet = {
       faq: [
         ["Batalha Naval é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem baixar nada e sem criar conta."],
         ["O Hops é esperto?", "No Fácil o Hops atira ao acaso, mas termina de afundar os barcos que acerta. No Médio ele caça seus barcos seguindo um padrão. No Difícil ele calcula onde seus barcos têm mais chance de estar."],
-        ["É o clássico jogo de afundar navios?", "Sim. É o clássico jogo naval de adivinhação que muita gente conhece, só que num lago tranquilo e com barquinhos de brinquedo."],
+        ["É o clássico jogo de afundar navios?", "Sim. É o clássico jogo naval de adivinhação que muita gente conhece, só que numa carta náutica e com barquinhos de brinquedo."],
         ["Dá para jogar batalha naval online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
@@ -1187,7 +1187,7 @@ const pt: GuideSet = {
         "4 em Linha online grátis contra o Hops ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha. É o clássico jogo que muita gente conhece como Lig 4. Você também pode jogar 4 em Linha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Toque numa coluna para soltar uma peça. Ela cai até o espaço vazio mais baixo.",
-        "Você joga com as peças verdes e o Hops com as laranja. Cada um solta uma peça por vez.",
+        "Você joga com as peças vermelhas e o Hops com as amarelas. Cada um solta uma peça por vez.",
         "Ligue quatro peças suas em linha, na horizontal, na vertical ou na diagonal, para vencer.",
         "Se o tabuleiro encher sem ninguém ligar quatro, dá empate. Escolha Fácil, Médio ou Difícil, ou 2 jogadores no mesmo aparelho.",
       ],
@@ -1321,13 +1321,13 @@ const pt: GuideSet = {
     },
     ludo: {
       intro:
-        "Jogue Ludo grátis online contra o Hops e os amigos da lagoa, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pela lagoa de vitórias-régias e chegue em casa primeiro. Você também pode jogar Ludo online com amigos, de 2 a 4 jogadores: mande um link e eles entram pelo celular ou computador.",
+        "Jogue Ludo grátis online contra o Hops e os amigos dele, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pelo tabuleiro e chegue em casa primeiro. Você também pode jogar Ludo online com amigos, de 2 a 4 jogadores: mande um link e eles entram pelo celular ou computador.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para 2 a 4 pessoas no mesmo aparelho. Escolha o número de jogadores e toque em Começar.",
-        "Toque no dado para jogar. Você precisa tirar 6 para levar uma peça da sua lagoa até a casa de saída.",
+        "Toque no dado para jogar. Você precisa tirar 6 para levar uma peça da sua base até a casa de saída.",
         "Toque numa peça brilhando para andar o número que saiu. Se só houver um movimento possível, ela anda sozinha.",
-        "Com 6 você joga de novo, mas três 6 seguidos fazem você perder a vez. Pare em cima de uma peça rival para mandá-la de volta para a lagoa dela. Estrelas e casas de saída são seguras.",
-        "Dê uma volta na lagoa e suba pela sua reta colorida. É preciso o número exato para chegar em casa. Vence quem levar as quatro peças primeiro.",
+        "Com 6 você joga de novo, mas três 6 seguidos fazem você perder a vez. Pare em cima de uma peça rival para mandá-la de volta para a base dela. Estrelas e casas de saída são seguras.",
+        "Dê uma volta no tabuleiro e suba pela sua reta colorida. É preciso o número exato para chegar em casa. Vence quem levar as quatro peças primeiro.",
       ],
       tips: [
         "Use os 6 para tirar peças cedo: com mais peças no tabuleiro, você tem mais opções a cada jogada.",
@@ -1711,7 +1711,7 @@ const pt: GuideSet = {
     },
     mancala: {
       intro:
-        "Jogue Mancala grátis online num tabuleiro de madeira entalhada que flutua na lagoa. Pegue as pérolas de uma das suas covas e semeie pelo tabuleiro, uma em cada cova. Se a última cair no seu depósito, você joga de novo; se cair numa cova vazia sua, você captura. Jogue contra o Hops no fácil, médio ou difícil, com um amigo na mesma tela ou online, ou resolva o desafio diário.",
+        "Jogue Mancala grátis online num tabuleiro de madeira entalhada. Pegue as pedras de vidro de uma das suas covas e semeie pelo tabuleiro, uma em cada cova. Se a última cair no seu depósito, você joga de novo; se cair numa cova vazia sua, você captura. Jogue contra o Hops no fácil, médio ou difícil, com um amigo na mesma tela ou online, ou resolva o desafio diário.",
       howTo: [
         "O tabuleiro tem duas fileiras de seis covas com quatro pedras em cada e um depósito em cada ponta. Suas covas são a fileira de baixo e seu depósito é o da direita.",
         "Toque numa das suas covas para pegar todas as pedras dela. Elas são semeadas uma a uma nas covas seguintes: para a direita na sua fileira, no seu depósito e depois pela fileira de cima. O depósito do adversário é pulado.",
@@ -2143,7 +2143,7 @@ const pt: GuideSet = {
     },
     backgammon: {
       intro:
-        "Jogue gamão grátis online num tabuleiro de madeira que flutua na lagoa. Role os dados, leve suas 15 pedras pelo tabuleiro, bata nas pedras soltas do adversário e retire todas as suas primeiro. Jogue partidas até 1, 3 ou 5 pontos contra o Hops no fácil, médio ou difícil, com ou sem o dado de dobra, ou contra um amigo na mesma tela ou online.",
+        "Jogue gamão grátis online num tabuleiro de madeira. Role os dados, leve suas 15 pedras pelo tabuleiro, bata nas pedras soltas do adversário e retire todas as suas primeiro. Jogue partidas até 1, 3 ou 5 pontos contra o Hops no fácil, médio ou difícil, com ou sem o dado de dobra, ou contra um amigo na mesma tela ou online.",
       howTo: [
         "Você joga com as pedras verdes e leva todas para a sua casa, embaixo à direita, da casa 24 até a casa 1. O Hops joga com as pedras de madeira no sentido contrário.",
         "No começo, cada um rola um dado. O dado maior começa e joga os dois números. Depois disso, seus dados são rolados sozinhos no início de cada vez.",

@@ -1,4 +1,5 @@
-/* A carved driftwood board floating on the lake: water-filled bowls holding pearls. */
+/* "Village Rain" (approved board-games canvas, 21 Nov 2026): a carved warm-wood board with a brass line on a plum desk,
+   dark carved pits and big glass stones in three colours. */
 .wrap {
   position: relative;
   z-index: 1;
@@ -12,13 +13,13 @@
   touch-action: manipulation;
 }
 .board {
-  --wood: #c9955a;
-  --wood-d: #9a6a3a;
-  --wood-l: #e6bb80;
-  --rim: #6b4423;
-  --bowl-a: #3db4be;
-  --bowl-b: #156b78;
-  --grain: rgba(110, 66, 28, 0.16);
+  --wood: #8e4f22;
+  --wood-d: #5e3214;
+  --wood-l: #b06d34;
+  --rim: #3e1e0a;
+  --bowl-a: #3a1c08;
+  --bowl-b: #6a3a18;
+  --grain: rgba(60, 28, 8, 0.2);
   position: relative;
   width: 100%;
   aspect-ratio: 100 / 40;
@@ -44,9 +45,11 @@
   box-shadow:
     inset 0 3px 0 rgba(255, 238, 205, 0.55),
     inset 0 -6px 0 rgba(80, 45, 15, 0.35),
+    inset 0 0 0 7px transparent,
+    inset 0 0 0 8.5px color-mix(in srgb, #f0b44a 45%, transparent),
     0 0 0 3px var(--rim),
-    0 12px 0 3px #4a2c12,
-    0 22px 34px rgba(2, 16, 22, 0.55);
+    0 12px 0 3px #2e1406,
+    0 22px 34px rgba(10, 2, 8, 0.55);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -58,35 +61,19 @@
   color: rgba(90, 52, 20, 0.45);
   pointer-events: none;
 }
-.lily {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 7%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%) rotate(-20deg);
-  color: #7a4b22;
-  pointer-events: none;
-}
-
-/* ---- pits and stores: carved bowls with water inside ---- */
+/* ---- pits and stores: bowls carved into the wood ---- */
 .bowl {
   position: absolute;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background:
-    radial-gradient(
-      70% 55% at 40% 30%,
-      rgba(255, 255, 255, 0.28),
-      transparent 60%
-    ),
-    radial-gradient(90% 90% at 50% 45%, var(--bowl-a), var(--bowl-b));
+    radial-gradient(90% 90% at 50% 40%, var(--bowl-a), var(--bowl-b));
   box-shadow:
-    inset 0 5px 8px rgba(3, 30, 38, 0.6),
-    inset 0 -2px 0 rgba(200, 250, 250, 0.35),
-    0 1px 0 rgba(255, 236, 200, 0.7),
-    0 -1px 0 rgba(70, 40, 12, 0.45);
+    inset 0 6px 10px rgba(20, 6, 0, 0.7),
+    inset 0 -2px 0 rgba(255, 200, 140, 0.22),
+    0 1px 0 rgba(255, 210, 150, 0.45),
+    0 -1px 0 rgba(30, 12, 2, 0.5);
   cursor: default;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -100,7 +87,7 @@
 .legal {
   cursor: pointer;
   box-shadow:
-    inset 0 5px 8px rgba(3, 30, 38, 0.6),
+    inset 0 5px 8px rgba(20, 6, 0, 0.7),
     0 0 0 2.5px rgba(255, 246, 214, 0.85),
     0 0 10px rgba(255, 246, 214, 0.35);
 }
@@ -110,13 +97,13 @@
   }
 }
 .bowl:focus-visible {
-  outline: 3px solid var(--buoy, #ffc93c);
+  outline: 3px solid #f0b44a;
   outline-offset: 2px;
   z-index: 5;
 }
 .storeOn {
   box-shadow:
-    inset 0 5px 8px rgba(3, 30, 38, 0.6),
+    inset 0 5px 8px rgba(20, 6, 0, 0.7),
     0 0 0 3px rgba(255, 246, 214, 0.8);
 }
 .last::before {
@@ -134,18 +121,18 @@
 @keyframes hot {
   from {
     box-shadow:
-      inset 0 5px 8px rgba(3, 30, 38, 0.6),
-      0 0 0 3px #ffc93c;
+      inset 0 5px 8px rgba(20, 6, 0, 0.7),
+      0 0 0 3px #f0b44a;
   }
   to {
     box-shadow:
-      inset 0 5px 8px rgba(3, 30, 38, 0.6),
-      0 0 0 5px #ff8a57,
-      0 0 22px #ffc93c;
+      inset 0 5px 8px rgba(20, 6, 0, 0.7),
+      0 0 0 5px #ffd27a,
+      0 0 22px #f0b44a;
   }
 }
 
-/* "Teach me": lime pulse on the pit to play, orange on the stones it's about */
+/* "Teach me": a gold pulse on the pit to play, a teal ring on the stones it's about */
 .teachGo::after,
 .teachMark::after {
   content: "";
@@ -160,13 +147,13 @@
 }
 .teachGo::after {
   box-shadow:
-    0 0 0 4px #c8f53b,
-    0 0 20px 4px rgba(200, 245, 59, 0.8);
+    0 0 0 4px #ffd27a,
+    0 0 20px 4px rgba(240, 180, 74, 0.85);
 }
 .teachMark::after {
   box-shadow:
-    0 0 0 3px #ff8a57,
-    0 0 16px 2px rgba(255, 138, 87, 0.7);
+    0 0 0 3px #5fd0c6,
+    0 0 16px 2px rgba(63, 169, 161, 0.7);
 }
 @keyframes glow {
   from {
@@ -182,15 +169,15 @@
 /* ---- stones: shiny pearls ---- */
 .stones {
   position: absolute;
-  inset: 12% 14%;
+  inset: 16% 18%;
   pointer-events: none;
 }
 .stone {
   position: absolute;
-  width: clamp(8px, 2.6vw, 23px);
+  --sz: clamp(11px, 3.5vw, 30px);
+  width: var(--sz);
   aspect-ratio: 1;
-  margin: calc(clamp(8px, 2.6vw, 23px) / -2) 0 0
-    calc(clamp(8px, 2.6vw, 23px) / -2);
+  margin: calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);
   border-radius: 50%;
   background:
     radial-gradient(circle at 34% 30%, #fff 0 14%, transparent 34%),
@@ -202,11 +189,11 @@
     radial-gradient(
       circle at 45% 40%,
       var(--c) 0 55%,
-      color-mix(in srgb, var(--c) 70%, #5a6b80) 100%
+      color-mix(in srgb, var(--c) 62%, #2a1206) 100%
     );
   box-shadow:
-    0 1.5px 2px rgba(0, 25, 35, 0.55),
-    inset 0 -1px 2px rgba(60, 70, 100, 0.35);
+    0 2px 3px rgba(20, 6, 0, 0.6),
+    inset 0 -2px 3px rgba(40, 14, 2, 0.35);
 }
 .dropIn {
   animation: drop 0.28s cubic-bezier(0.3, 1.5, 0.5, 1) both;
@@ -232,16 +219,16 @@
   min-width: 1.9em;
   padding: 0.05em 0.35em;
   border-radius: 999px;
-  background: #fff6dc;
-  color: #22303a;
+  background: #fbeedc;
+  color: #3a1a0a;
   font-size: clamp(12px, 2.3vw, 18px);
   font-weight: 900;
   line-height: 1.35;
   text-align: center;
   font-variant-numeric: tabular-nums;
   box-shadow:
-    0 0 0 2px #6b4423,
-    0 2px 0 2px #4a2c12;
+    0 0 0 2px #5e3214,
+    0 2px 0 2px #2e1406;
   transform: translateX(-50%);
   pointer-events: none;
   z-index: 60;
@@ -256,7 +243,7 @@
   font-size: clamp(14px, 2.8vw, 22px);
   top: auto;
   bottom: 5%;
-  background: rgba(255, 246, 220, 0.94);
+  background: rgba(251, 238, 220, 0.94);
 }
 .zero {
   opacity: 0.6;
@@ -271,8 +258,8 @@
   width: clamp(26px, 5vw, 38px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #c8f53b;
-  color: #0f2a17;
+  background: #f0b44a;
+  color: #3a1a0a;
   font-weight: 900;
   font-size: clamp(13px, 2.4vw, 18px);
   box-shadow:
@@ -342,9 +329,6 @@
   }
   .tally {
     display: none;
-  }
-  .lily {
-    width: 9%;
   }
 }
 
