@@ -17,7 +17,7 @@ const UPRIGHT = new Set([
   "karuta",
   "crossword", "2048", "blockpuzzle", "nonograms", "wordchain", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
   "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
-  "chinesecheckers", "yutnori", "janggi", "connect4", "reversi", "brickbreaker", "pinball", "whackamole", "yatzy", "morris", "dotsandboxes",
+  "chinesecheckers", "yutnori", "janggi", "shogi", "connect4", "reversi", "brickbreaker", "pinball", "whackamole", "yatzy", "morris", "dotsandboxes",
 ]);
 
 /**
@@ -55,6 +55,7 @@ const WordChain = dynamic(() => import("@/games/wordchain/WordChain").then((m) =
 const Maze = dynamic(() => import("@/games/maze/Maze").then((m) => m.Maze));
 const YutNori = dynamic(() => import("@/games/yutnori/YutNori").then((m) => m.YutNori));
 const Janggi = dynamic(() => import("@/games/janggi/Janggi").then((m) => m.Janggi));
+const Shogi = dynamic(() => import("@/games/shogi/Shogi").then((m) => m.Shogi));
 const Reaction = dynamic(() => import("@/games/reaction/Reaction").then((m) => m.Reaction));
 const AppleGame = dynamic(() => import("@/games/applegame/AppleGame").then((m) => m.AppleGame));
 const FruitMerge = dynamic(() => import("@/games/fruitmerge/FruitMerge").then((m) => m.FruitMerge));
@@ -210,6 +211,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <YutNori locale={locale} />
       ) : id === "janggi" ? (
         <Janggi locale={locale} />
+      ) : id === "shogi" ? (
+        <Shogi locale={locale} />
       ) : id === "battleship" ? (
         <Battleship locale={locale} />
       ) : id === "ludo" ? (

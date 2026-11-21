@@ -156,6 +156,29 @@ const nl: GuideSet = {
         ["Is het eerlijk?", "Elke worp is toeval. Online gooit de tafel de stokjes, dus niemand kan een worp kiezen."],
       ],
     },
+    shogi: {
+      intro:
+        "Speel shogi gratis online: Japans schaken. Elke kant heeft een koning, twee gouden en twee zilveren generaals, twee paarden, twee lansen, een toren, een loper en negen pionnen op een bord van 9 bij 9. Het bijzondere: stukken die je slaat wisselen van kant en kun je terug op het bord plaatsen. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één apparaat of online met een vriend.",
+      howTo: [
+        "Kies het niveau van Hops en druk op Spelen. Jij bent sente (▲) en zet als eerste vanaf onderen.",
+        "Tik een van je stukken aan: groene velden tonen waar het heen kan. Tik er een aan om te zetten.",
+        "Geslagen stukken gaan naar je standaard (komadai). Tik er in je beurt een aan en dan een leeg veld om het te plaatsen.",
+        "Komt een stuk in de laatste drie rijen, zet het daarbinnen of gaat het eruit, dan mag het promoveren: het bord vraagt het. Pionnen, lansen en paarden die anders geen zet meer hebben, moeten promoveren.",
+        "Zet de koning mat om te winnen. Je mag je koning niet schaak laten staan, geen twee ongepromoveerde pionnen op één lijn hebben en niet matzetten door een pion te plaatsen.",
+      ],
+      tips: [
+        "Bouw een kasteel: zet je koning opzij achter goud en zilver voordat je aanvalt.",
+        "Toren en loper zijn je sterkste stukken; gepromoveerd worden ze draak en drakenpaard, die ook één veld in elke richting gaan.",
+        "Een stuk in de hand is vaak meer waard dan een op het bord: je plaatst het precies waar het pijn doet.",
+        "Gebruik Hint als je leert: Hops laat een goede zet zien en zegt waarom. Terugnemen draait je laatste zet terug.",
+      ],
+      faq: [
+        ["Hoe verschilt shogi van schaken?", "Geslagen stukken komen terug als die van jou, de meeste promoveren in de laatste drie rijen en er is geen rokade of pat: wie geen geldige zet heeft, verliest."],
+        ["Wat doet promoveren?", "Pion, lans, paard en zilver gaan gepromoveerd als goud. De toren krijgt een stap schuin (draak), de loper een stap recht (drakenpaard). Goud en koning promoveren nooit."],
+        ["Wat is nifu?", "Je mag geen twee eigen ongepromoveerde pionnen op dezelfde lijn hebben, dus je plaatst geen pion waar je er al een hebt."],
+        ["En als de stelling zich herhaalt?", "Vier keer dezelfde stelling is sennichite, remise, tenzij één kant elke zet schaak gaf: dan verliest die kant."],
+      ],
+    },
     janggi: {
       intro:
         "Speel Janggi gratis online, het Koreaanse schaken. Elke kant heeft een generaal in een paleis, twee wachters, twee olifanten, twee paarden, twee wagens, twee kanonnen en vijf soldaten op een bord van 9 bij 10 punten. Zet de andere generaal klem voordat de jouwe valt. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, met z'n tweeën op één apparaat of online met een vriend.",

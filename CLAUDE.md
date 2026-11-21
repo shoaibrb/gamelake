@@ -129,6 +129,29 @@ hyakunin-isshu-oboekata (百人一首 覚え方 6.9K KD 0 + 暗記 2.3K, 一日�
 `karuta`. Tests `/home/claude/tests/karuta/play.py` (a bot reads the reader's kana and taps the card; phone en romaji + desktop ja, one fault,
 to the end card), `full.py` (full-screen corners).
 
+## Shogi (将棋, 21 Nov 2026)
+`src/games/shogi/` (id `shogi`, /games/shogi/ in every language; ja 将棋, ko 쇼기; Ahrefs JP 将棋 178K KD 35, 将棋ゲーム 82K, 無料将棋 13K,
+将棋 無料 9.2K, ゲーム 無料 2人 1.8K; US shogi 9.7K KD 72, shogi game 2.7K). Look A 「榧と墨」 of the approved canvas "GameLake Japan games:
+looks and HUDs": washi, kaya board in a gold frame, pentagon pieces with ink kanji (promoted ones red: と 杏 圭 全 馬 龍; sente's king 玉,
+gote's 王), komadai stands, player cards with thinking time (red edge = side to move), kifu column + Hops' ink box + 待った/投了 on wide
+frames (≥ 700 px and a board ≥ 300; side columns 170–250 px), on narrow ones two strips with the hands, a kifu line and 待った/ヒント/投了
+(online: Resign sits in your strip, no kifu line). Own Cozy frame, upright only. `engine.ts` (pure, shared with the worker and the table):
+81 squares, index = row × 9 + col (row 0 = gote's back rank, col 0 = file 9), cell = type | side << 4 (1–8 歩香桂銀金角飛玉, +8 promoted),
+`hand[side][type]`, moves `{from, to, promo}` / drops `{from: -1, drop, to}`; `legalMoves` (own king safe, 二歩 and dead drops in
+`dropMoves`, 打ち歩詰め checked), `apply` (mate = no legal move; 千日手 = 4th repeat of `keys`, draw unless one side checked every ply
+(`checks`) → that side loses; MAX_PLIES 320 → impasse count `points`), `resign`, `why` (Teach me), `hist` = type × 1e6 + 1e5 if it took +
+`encodeMove`. Kifu: Japanese ▲7六歩 / 同 / 打 / 成 in ja, Western P-7f / Bx2b+ / B*5e elsewhere; board coordinates 一–九 (ja) or a–i.
+Bot `bestMove`: alpha-beta over pseudo-legal moves + drops with capture quiescence; Easy depth 1 + wide noise, Normal 2, Hard iterative
+to 4 in 1.8 s (`bot.worker.ts`); sims `/home/claude/tools/shogi/sim.ts` (Normal beat Easy 4–0, Hard beat Normal 6–0), rules
+`/home/claude/tools/shogi/rules.ts`. Take back pops to your last turn (vs Hops two plies) and makes the game practice. Online 1v1: turn
+plugin `tables/src/plugins/shogi.ts` (seat `sente` swaps by round, resign = act `{resign: true}`, Hops = Normal at 200 ms, `turnS` 60),
+`/home/claude/tools/shogi/plugsim.ts`. Diagram kind `shogi` (`ShogiDiagram.tsx`: rows of codes P L N S G B R K +P …, lower case = gote,
+`move` green, `mark` amber, `hand`). Guides (`/home/claude/tools/shogi/articles.py`): en how-to-play-shogi (published), ja shogi-rules
+(将棋 ルール 3.4K KD 0), ja shogi-no-koma (将棋の駒 2.9K KD 0; English source `shogi-pieces` is `noEn`). Page guides
+`/home/claude/tools/shogi/guides.py`. Cover `shogiKaya`. Music gameMusic `shogi`. Tests `/home/claude/tests/shogi/play.py` (phone en
+resign, desktop ja to mate), `rules.py` (2 players: promotion dialog, a drop, kifu), `net.py` (two browsers), `full.py` (corners).
+Light Cozy looks set `--surface-raised`/`--ink`/`--ink-muted` on `.look` so the online seats under the board read on paper (karuta too).
+
 ## Daifugō / President (大富豪, 21 Nov 2026)
 `src/games/daifugo/` (id `daifugo`, /games/president-card-game/, ja /ja/games/daifugo/; Ahrefs JP 大富豪 32K KD 8 (shared with TV dramas),
 大富豪 ルール 6.0K KD 1 (+ ルール 一覧 2.0K), 大富豪 オンライン 2.9K, 無料 1.6K; US president card game 1.1K KD 4; everywhere else under 900.
@@ -613,6 +636,8 @@ No new game, variant page or guide for a language unless its main term has at le
 language's market** (Ahrefs, checked before any work starts; note the term, volume and KD in the code next to it).
 Below 900 = we don't build it, however easy. This replaces the older "about 1K for guides" note. Existing pages under
 900 stay until Shoaib decides otherwise.
+One exception (Shoaib, 21 Nov 2026: "How to plays are always needed"): every game gets a published English how-to-play guide
+(`how-to-play-<game>`), whatever its volume.
 
 ## Every game in its own frame (Shoaib, 20 Nov 2026)
 New games (and revamps) get their OWN frame, like Ragdoll Ruckus, Rooftop Scramble, Pool, Gomoku and the Cozy games: no container inside

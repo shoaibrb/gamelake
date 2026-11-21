@@ -1030,6 +1030,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // Shogi: washi paper, faint ink rings at two corners
+  shogi: {
+    c: ["#f3ecdd", "#efe6d4", "#e6dac2"],
+    ink: "#8a5a28",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
   // Janggi: a dark study desk, faint rings at two corners
   janggi: {
     c: ["#3a2a1c", "#2a1d13", "#1d140d"],

@@ -157,6 +157,29 @@ const tr: GuideSet = {
         ["Adil mi?", "Her atış rastgeledir. Online çubukları masa atar, yani kimse atışını seçemez."],
       ],
     },
+    shogi: {
+      intro:
+        "Shogi'yi ücretsiz online oyna: Japon satrancı. Her tarafın 9'a 9 tahtada bir şahı, iki altını, iki gümüşü, iki atı, iki mızrağı, bir kalesi, bir fili ve dokuz piyonu var. Onu farklı kılan: aldığın taşlar tarafını değiştirir ve tahtaya geri konabilir. Hops'a karşı Kolay, Normal ya da Zor seviyede, tek cihazda iki kişi ya da bir arkadaşınla online oyna.",
+      howTo: [
+        "Hops'un seviyesini seç ve Oyna'ya bas. Sen sente'sin (▲) ve aşağıdan ilk sen oynarsın.",
+        "Taşlarından birine dokun: yeşil kareler gidebileceği yerleri gösterir. Birine dokunarak oynat.",
+        "Aldığın taşlar taş rafına (komadai) gider. Sıran geldiğinde birine, sonra boş bir kareye dokunarak koy.",
+        "Bir taş son üç sıraya girer, orada oynar ya da çıkarsa terfi edebilir: tahta sorar. Hamlesi kalmayacak piyon, mızrak ve atlar terfi etmek zorundadır.",
+        "Kazanmak için şahı mat et. Şahını şahta bırakamaz, aynı sütunda terfi etmemiş iki piyon tutamaz ve piyon koyarak mat edemezsin.",
+      ],
+      tips: [
+        "Bir kale kur: saldırmadan önce şahını altın ve gümüşlerin arkasına, bir kenara çek.",
+        "Kale ve fil en güçlü taşlarındır; terfi edince ejder ve ejder at olurlar ve her yöne bir kare de giderler.",
+        "Eldeki bir taş çoğu zaman tahtadakinden değerlidir: tam acıtacağı yere koyabilirsin.",
+        "Öğrenirken İpucu'nu kullan: Hops iyi bir hamle gösterir ve nedenini söyler. Geri al son hamleni geri alır.",
+      ],
+      faq: [
+        ["Shogi satrançtan nasıl farklı?", "Alınan taşlar senin taşın olarak geri gelir, çoğu taş son üç sırada terfi eder; rok ve pat yoktur: yasal hamlesi kalmayan kaybeder."],
+        ["Terfi ne işe yarar?", "Piyon, mızrak, at ve gümüş terfi edince altın gibi hareket eder. Kale bir çapraz adım (ejder), fil bir düz adım (ejder at) kazanır. Altın ve şah terfi etmez."],
+        ["Nifu nedir?", "Aynı sütunda terfi etmemiş iki piyonun olamaz; zaten piyonun olan bir sütuna piyon koyamazsın."],
+        ["Aynı pozisyon tekrar ederse?", "Aynı pozisyon dört kez gelirse sennichite olur, berabere; ancak bir taraf her hamlede şah çektiyse o taraf kaybeder."],
+      ],
+    },
     janggi: {
       intro:
         "Kore satrancı Janggi'yi ücretsiz online oyna. Her tarafın 9'a 10 noktalı tahtada sarayında bir generali, iki muhafızı, iki fili, iki atı, iki arabası, iki topu ve beş askeri var. Seninki yakalanmadan rakip generali sıkıştır. Hops'a karşı Kolay, Normal ya da Zor oyna, aynı cihazda iki kişi ya da online bir arkadaşla.",

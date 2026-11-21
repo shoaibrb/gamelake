@@ -29,6 +29,10 @@
   --am-line: #c7b48a;
   --am-accent: #3a2b52;
   --am-on: #3a2b52;
+  /* site tokens, so the online seats under the board read on paper like the rest of the game */
+  --surface-raised: #f4ecdc;
+  --ink: #2a2418;
+  --ink-muted: #6e5f3e;
   --mincho: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", serif;
   --plum: #3a2b52;
   --gold: #c9a24a;

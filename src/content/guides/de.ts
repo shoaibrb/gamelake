@@ -157,6 +157,29 @@ const de: GuideSet = {
         ["Ist es fair?", "Jeder Wurf ist Zufall. Online wirft der Tisch die Stäbe, niemand kann sich einen Wurf aussuchen."],
       ],
     },
+    shogi: {
+      intro:
+        "Spiel Shogi kostenlos online, das japanische Schach. Jede Seite hat einen König, zwei Gold- und zwei Silbergeneräle, zwei Springer, zwei Lanzen, einen Turm, einen Läufer und neun Bauern auf einem Brett von 9 mal 9. Das Besondere: Geschlagene Figuren wechseln die Seite und können wieder eingesetzt werden. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit an einem Gerät oder online mit Freunden.",
+      howTo: [
+        "Wähle Hops' Stufe und tippe auf Spielen. Du bist Sente (▲) und ziehst zuerst von unten.",
+        "Tippe eine deiner Figuren an: Grüne Felder zeigen, wohin sie kann. Tippe eins an, um zu ziehen.",
+        "Geschlagene Figuren kommen auf deinen Figurenständer (Komadai). Tippe dort eine an und dann ein freies Feld, um sie einzusetzen.",
+        "Zieht eine Figur in die letzten drei Reihen, darin oder hinaus, darf sie befördert werden: Das Brett fragt. Bauern, Lanzen und Springer, die sonst keinen Zug mehr hätten, müssen befördert werden.",
+        "Setz den König matt, um zu gewinnen. Du darfst deinen König nicht im Schach lassen, keine zwei unbeförderten Bauern auf einer Linie haben und nicht durch einen eingesetzten Bauern mattsetzen.",
+      ],
+      tips: [
+        "Bau eine Burg: Bring deinen König hinter Gold und Silber zur Seite, bevor du angreifst.",
+        "Turm und Läufer sind deine stärksten Figuren; befördert werden sie zu Drache und Drachenpferd, die zusätzlich ein Feld in jede Richtung ziehen.",
+        "Eine Figur in der Hand ist oft mehr wert als eine auf dem Brett: Du setzt sie genau dort ein, wo es wehtut.",
+        "Nutze beim Lernen den Tipp: Hops zeigt einen guten Zug und erklärt ihn. Zurücknehmen macht deinen letzten Zug rückgängig.",
+      ],
+      faq: [
+        ["Was unterscheidet Shogi vom Schach?", "Geschlagene Figuren kommen als deine eigenen zurück, die meisten werden in den letzten drei Reihen befördert, und es gibt weder Rochade noch Patt: Wer keinen legalen Zug hat, verliert."],
+        ["Was bringt die Beförderung?", "Bauer, Lanze, Springer und Silber ziehen befördert wie Gold. Der Turm bekommt einen Diagonalschritt (Drache), der Läufer einen geraden (Drachenpferd). Gold und König werden nie befördert."],
+        ["Was ist Nifu?", "Du darfst keine zwei eigenen unbeförderten Bauern auf derselben Linie haben, also keinen Bauern dort einsetzen, wo schon einer steht."],
+        ["Was, wenn sich die Stellung wiederholt?", "Viermal dieselbe Stellung ist Sennichite, ein Remis, außer eine Seite hat mit jedem Zug Schach gegeben: Dann verliert sie."],
+      ],
+    },
     janggi: {
       intro:
         "Spiel Janggi kostenlos online, das koreanische Schach. Jede Seite hat einen General im Palast, zwei Wächter, zwei Elefanten, zwei Pferde, zwei Wagen, zwei Kanonen und fünf Soldaten auf einem Brett mit 9 mal 10 Punkten. Setz den anderen General fest, bevor deiner fällt. Spiel gegen Hops auf Leicht, Normal oder Schwer, zu zweit an einem Gerät oder online mit einem Freund.",

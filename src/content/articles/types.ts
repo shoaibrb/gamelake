@@ -103,6 +103,20 @@ export type DaifugoDiagram = {
   labels?: string[];
   ring?: number[];
 };
+/**
+ * A piece of a shogi board in the game's 「榧と墨」 look (kaya wood, ink kanji). `rows` are space-separated cells, top row first:
+ * "." empty, sente's pieces in capitals P L N S G B R K and promoted +P +L +N +S +B +R, gote's the same in lower case (drawn
+ * upside down). `move` squares glow green (where the piece can go), `mark` squares amber; [row, col] counted from the top left.
+ * `files` labels the columns from the left (default 9 down to 1 for a full-width board); `hand` shows pieces in hand under it.
+ */
+export type ShogiDiagram = {
+  kind: "shogi";
+  rows: string[];
+  move?: [number, number][];
+  mark?: [number, number][];
+  files?: number[];
+  hand?: string[];
+};
 export type GomokuDiagram = {
   kind: "gomoku";
   rows: string[];
@@ -675,6 +689,7 @@ export type DiagramSpec =
   | GomokuDiagram
   | HanafudaDiagram
   | DaifugoDiagram
+  | ShogiDiagram
   | HeartsDiagram
   | PyramidDiagram
   | LettersDiagram

@@ -157,6 +157,29 @@ const pt: GuideSet = {
         ["É justo?", "Toda jogada é aleatória. Online quem joga os pauzinhos é a mesa, então ninguém escolhe a jogada."],
       ],
     },
+    shogi: {
+      intro:
+        "Jogue shogi grátis online, o xadrez japonês. Cada lado tem um rei, dois ouros, duas pratas, dois cavalos, duas lanças, uma torre, um bispo e nove peões num tabuleiro de 9 por 9. O que o torna diferente: as peças que você captura mudam de lado e podem voltar ao tabuleiro. Jogue contra o Hops no Fácil, Normal ou Difícil, a dois num aparelho ou com um amigo online.",
+      howTo: [
+        "Escolha o nível do Hops e toque em Jogar. Você é o sente (▲) e começa de baixo.",
+        "Toque numa das suas peças: as casas verdes mostram para onde ela pode ir. Toque numa para mover.",
+        "As peças capturadas vão para o seu suporte (komadai). Na sua vez, toque numa delas e depois numa casa vazia para soltá-la.",
+        "Quando uma peça entra, anda ou sai das três últimas fileiras, você pode promovê-la: o tabuleiro pergunta. Peões, lanças e cavalos que ficariam sem movimento são obrigados a promover.",
+        "Dê xeque-mate no rei para vencer. Não pode deixar seu rei em xeque, ter dois peões sem promover na mesma coluna nem dar mate soltando um peão.",
+      ],
+      tips: [
+        "Monte um castelo: leve o rei para um lado, atrás de ouros e pratas, antes de atacar.",
+        "A torre e o bispo são suas peças mais fortes; promovidos viram dragão e cavalo dragão, que também andam uma casa em qualquer direção.",
+        "Uma peça na mão costuma valer mais que uma no tabuleiro: dá para soltá-la bem onde dói.",
+        "Use a Dica enquanto aprende: o Hops mostra um bom lance e explica por quê. Voltar lance desfaz seu último lance.",
+      ],
+      faq: [
+        ["Qual a diferença entre shogi e xadrez?", "As peças capturadas voltam como suas, quase todas promovem nas três últimas fileiras e não há roque nem afogamento: quem não tem lance legal perde."],
+        ["O que a promoção faz?", "Peão, lança, cavalo e prata passam a andar como ouro. A torre ganha um passo na diagonal (dragão) e o bispo um passo reto (cavalo dragão). Ouro e rei não promovem."],
+        ["O que é nifu?", "Você não pode ter dois peões seus sem promover na mesma coluna, então não pode soltar um peão onde já tem um."],
+        ["E se a posição se repetir?", "Quatro vezes a mesma posição é sennichite, empate, a não ser que um lado tenha dado xeque em todos os lances: aí esse lado perde."],
+      ],
+    },
     janggi: {
       intro:
         "Jogue Janggi grátis online, o xadrez coreano. Cada lado tem um general num palácio, dois guardas, dois elefantes, dois cavalos, dois carros, dois canhões e cinco soldados num tabuleiro de 9 por 10 pontos. Encurrale o outro general antes que o seu caia. Jogue contra o Hops no Fácil, Normal ou Difícil, a dois num aparelho ou com um amigo online.",

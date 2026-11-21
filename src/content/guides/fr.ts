@@ -157,6 +157,29 @@ const fr: GuideSet = {
         ["Est-ce équitable ?", "Chaque lancer est aléatoire. En ligne, c'est la table qui lance les bâtons, donc personne ne choisit son lancer."],
       ],
     },
+    shogi: {
+      intro:
+        "Jouez au shogi gratuitement en ligne, les échecs japonais. Chaque camp a un roi, deux ors, deux argents, deux cavaliers, deux lances, une tour, un fou et neuf pions sur un plateau de 9 sur 9. Ce qui le rend unique : les pièces prises changent de camp et peuvent être reparachutées sur le plateau. Jouez contre Hops en Facile, Normal ou Difficile, à deux sur un appareil ou avec un ami en ligne.",
+      howTo: [
+        "Choisissez le niveau de Hops et appuyez sur Jouer. Vous êtes sente (▲) et commencez par le bas.",
+        "Touchez une de vos pièces : les cases vertes montrent où elle peut aller. Touchez-en une pour jouer.",
+        "Les pièces prises vont sur votre support (komadai). À votre tour, touchez-en une puis une case vide pour la parachuter.",
+        "Quand une pièce entre, joue ou sort des trois dernières rangées, vous pouvez la promouvoir : le plateau vous le demande. Pions, lances et cavaliers qui n'auraient plus de coup doivent se promouvoir.",
+        "Matez le roi pour gagner. Interdit de laisser son roi en échec, d'avoir deux pions non promus sur une colonne ou de mater en parachutant un pion.",
+      ],
+      tips: [
+        "Construisez un château : mettez votre roi d'un côté, derrière ors et argents, avant d'attaquer.",
+        "La tour et le fou sont vos pièces les plus fortes ; promus, ils deviennent dragon et cheval-dragon, qui avancent aussi d'une case dans toutes les directions.",
+        "Une pièce en réserve vaut souvent plus qu'une pièce sur le plateau : elle tombe exactement là où ça fait mal.",
+        "Utilisez Indice pour apprendre : Hops montre un bon coup et explique pourquoi. Annuler reprend votre dernier coup.",
+      ],
+      faq: [
+        ["En quoi le shogi diffère-t-il des échecs ?", "Les pièces prises reviennent dans votre camp, la plupart se promeuvent dans les trois dernières rangées, et il n'y a ni roque ni pat : sans coup légal, on a perdu."],
+        ["À quoi sert la promotion ?", "Pion, lance, cavalier et argent se déplacent comme un or une fois promus. La tour gagne un pas en diagonale (dragon), le fou un pas en ligne (cheval-dragon). L'or et le roi ne se promeuvent pas."],
+        ["Qu'est-ce que le nifu ?", "Vous ne pouvez pas avoir deux pions non promus sur la même colonne : impossible de parachuter un pion là où vous en avez déjà un."],
+        ["Et si la même position revient ?", "Quatre fois la même position, c'est le sennichite, une nulle, sauf si un camp a donné échec à chaque coup : ce camp perd."],
+      ],
+    },
     janggi: {
       intro:
         "Joue gratuitement au Janggi en ligne, les échecs coréens. Chaque camp a un général dans un palais, deux gardes, deux éléphants, deux chevaux, deux chars, deux canons et cinq soldats sur un plateau de 9 sur 10 points. Coince le général adverse avant que le tien tombe. Affronte Hops en Facile, Normal ou Difficile, joue à deux sur un appareil ou avec un ami en ligne.",
