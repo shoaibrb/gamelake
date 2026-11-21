@@ -738,6 +738,13 @@ a.endSponsor:focus-visible {
     border-width: 2px;
     border-radius: 16px;
   }
+  /* own-frame games stay edge to edge here too: this rule came after the edge one and put a padded, bordered, rounded frame round
+     every one of them on a phone held sideways (21 Nov 2026) */
+  :global(html.gl-full) .root .stage.stageEdge {
+    padding: 0;
+    border-width: 0;
+    border-radius: 0;
+  }
   :global(html.gl-full) .hop {
     min-height: 34px;
   }

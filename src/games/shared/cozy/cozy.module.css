@@ -735,3 +735,14 @@
 .online :global([data-ol="input"]:focus) {
   border-color: var(--cz-accent);
 }
+
+/* Sideways play fields (Three-Legged Dash, Huddle Up, Cinder Cove): in full screen the field runs under the root's padding to the
+   screen's edges and corners (an iPhone's notch and home bar used to leave bands round it); the pads keep their own safe-area offsets.
+   Bottom only when nothing (the online dock) sits under it. */
+:global(html.gl-full) .edgeField {
+  margin-left: calc(-1 * max(10px, env(safe-area-inset-left)));
+  margin-right: calc(-1 * max(10px, env(safe-area-inset-right)));
+}
+:global(html.gl-full) .edgeField:last-child {
+  margin-bottom: calc(-1 * max(10px, env(safe-area-inset-bottom)));
+}

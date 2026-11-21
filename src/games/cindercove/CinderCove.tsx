@@ -638,7 +638,7 @@ export function CinderCove({ locale }: { locale: Locale }) {
 
   const playScreen = (
     <>
-      <div className={`${cz.body} ${s.field}`} data-land={coarse && land ? "1" : undefined}>
+      <div className={`${cz.body} ${s.field} ${cz.edgeField}`} data-land={coarse && land ? "1" : undefined}>
         <div className={s.stage} ref={stageRef}>
           <canvas ref={canvasRef} className={s.canvas} role="img" aria-label={x.title} />
           {showGame && coarse && land && (

@@ -828,6 +828,11 @@ Turning a phone in full screen (21 Nov 2026, iPhones showed only the sky of all 
 measured on resize kept the upright one. `useCozy` now uses `useFullHeight` (edgeFrame.ts), which follows the stage with a ResizeObserver and
 looks again 120/350/800 ms after resize/orientationchange. Never size a full-screen root from a resize event alone. Test:
 `/home/claude/tests/dash/iosturn.py race` (no element full screen, a resize while upright, none after turning).
+Corner to corner (21 Nov 2026, Shoaib: "a frame inside, not fullscreen"): the play field carries `cz.edgeField`, which runs it under the
+root's safe-area padding to the screen's edges (pads keep their own safe-area offsets); and shell.module.css's sideways-phone rule
+(`html.gl-full .root .stage`: padding 4, border 2, radius 16) no longer touches `.stageEdge` stages: it came after the edge rule and
+framed EVERY own-frame game on a phone held sideways. Scan: `/home/claude/tests/sidescan.py [slugs]` (all game pages, sideways phone,
+page full screen; run 2 workers at most or pages dev falls over).
 
 ## Upright-only games (Shoaib, 21 Nov 2026)
 Games that play better upright show "Turn your phone upright" over the page while a touch screen is on its side (max-height 540, like
