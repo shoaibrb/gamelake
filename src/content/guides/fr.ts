@@ -801,6 +801,27 @@ const fr: GuideSet = {
         ["Comment avoir trois étoiles ?", "Ramasse toutes les friandises vite. Chaque niveau a un temps à battre : fais mieux pour trois étoiles, un peu plus lent pour deux."],
       ],
     },
+    cindercove: {
+      intro:
+        "Cinder Cove est un jeu de feu et d'eau gratuit à deux, directement dans le navigateur. Wick est fait de feu et Drip est faite d'eau : Wick traverse la lave, Drip la mer, et vous ne passez chaque île qu'en vous aidant. Jouez sur un clavier (ZQSD ou WASD et les flèches), sur un téléphone à l'horizontale avec une manette chacun, ou en ligne sur deux appareils, avec le lien d'un ami ou une partie rapide. Dix niveaux faits main sur les Îles du Phare, sans téléchargement.",
+      howTo: [
+        "Wick se déplace avec A et D et saute avec W (touches physiques Q, D et Z sur un clavier AZERTY). Drip utilise les flèches. Sur un téléphone à l'horizontale, les boutons de Wick sont à gauche et ceux de Drip à droite.",
+        "La lave ne fait rien à Wick et la mer ne fait rien à Drip. Si l'un marche dans la flaque de l'autre, vous repartez tous les deux du début. Le goudron violet renvoie n'importe lequel.",
+        "Wick ramasse les étincelles orange, Drip les perles bleues.",
+        "Montez sur une plaque pour ouvrir sa grille ou allumer son pont lumineux. Souvent, l'un tient la plaque pendant que l'autre passe.",
+        "Quand Wick se tient sur une bouche de vapeur, la vapeur monte et soulève Drip. Terminez avec chacun devant sa porte : celle au soleil pour Wick, celle aux vagues pour Drip.",
+      ],
+      tips: [
+        "Parlez-vous : presque tous les niveaux demandent que l'un attende sur une plaque ou une bouche pendant que l'autre avance.",
+        "La flaque de l'autre n'est jamais plus large qu'un saut : prenez de l'élan.",
+        "Trois étoiles : rentrer, ramasser toutes les étincelles et perles, et battre le temps du niveau.",
+      ],
+      faq: [
+        ["Cinder Cove est-il un jeu feu et eau ?", "Oui. C'est un jeu coopératif feu et eau original fait pour GameLake : l'un est le feu, l'autre l'eau, et chacun ne traverse que ses propres flaques."],
+        ["Peut-on jouer sur deux appareils ?", "Oui. Choisis En ligne et envoie le lien à ton ami, ou lance une partie rapide pour jouer avec quelqu'un de nouveau. Chacun joue son personnage sur son appareil."],
+        ["Peut-on jouer à deux sur un téléphone ?", "Oui. Tournez le téléphone à l'horizontale : les boutons de Wick sont à gauche, ceux de Drip à droite."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring est un jeu de plateforme coopératif gratuit à deux, dans le navigateur. Rosa et Blu, deux petits esprits-lanternes, sont reliés par un fil lumineux, et chaque toit ne s'ouvre que lorsque vous atteignez tous les deux la porte-lanterne. Jouez sur un clavier (ZQSD et les flèches), sur un téléphone avec des boutons pour chacun, ou en ligne sur deux téléphones avec un lien. Douze niveaux faits main, sans téléchargement.",

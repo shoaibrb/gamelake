@@ -801,6 +801,27 @@ const pl: GuideSet = {
         ["Jak zdobyć trzy gwiazdki?", "Zbierz szybko wszystkie smakołyki. Każdy poziom ma czas do pobicia: pobij go po trzy gwiazdki, trochę dłużej daje dwie."],
       ],
     },
+    cindercove: {
+      intro:
+        "Cinder Cove to darmowa gra w ogień i wodę dla dwojga, prosto w przeglądarce. Wick jest z ognia, a Drip z wody: Wick przechodzi przez lawę, Drip przez morze, a każdą wyspę przejdziecie tylko, pomagając sobie nawzajem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie trzymanym poziomo, każde ze swoim padem, albo online na dwóch urządzeniach, z linkiem od znajomego lub w szybkiej grze. Dziesięć ręcznie zrobionych poziomów na Wyspach Latarni, bez pobierania.",
+      howTo: [
+        "Wick chodzi klawiszami A i D, a skacze W. Drip używa strzałek. Na telefonie trzymanym poziomo przyciski Wicka są po lewej, a Drip po prawej.",
+        "Lawa nie szkodzi Wickowi, a morze nie szkodzi Drip. Jeśli ktoś wejdzie w kałużę drugiej osoby, oboje wracacie na start. Fioletowa smoła cofa każdego.",
+        "Wick zbiera pomarańczowe iskry, a Drip niebieskie perły.",
+        "Stań na płycie, żeby otworzyć jej kratę albo zapalić świetlny most. Często jedno trzyma płytę, a drugie przechodzi.",
+        "Gdy Wick stoi na kominie, unosi się para i niesie Drip w górę. Skończcie, stając każde w swoich drzwiach: Wick w drzwiach ze słońcem, Drip w drzwiach z falami.",
+      ],
+      tips: [
+        "Rozmawiajcie: prawie każdy poziom wymaga, żeby jedno czekało na płycie albo kominie, a drugie szło dalej.",
+        "Kałuża drugiej osoby nigdy nie jest szersza niż jeden skok: weź rozbieg.",
+        "Trzy gwiazdki: dojść do domu, zebrać wszystkie iskry i perły i pobić czas poziomu.",
+      ],
+      faq: [
+        ["Czy Cinder Cove to gra w ogień i wodę?", "Tak. To oryginalna kooperacyjna gra w ogień i wodę zrobiona dla GameLake: jedno jest ogniem, drugie wodą, a każde przechodzi tylko przez swoje kałuże."],
+        ["Czy możemy grać na dwóch urządzeniach?", "Tak. Wybierz Online i wyślij link znajomemu albo skorzystaj z szybkiej gry, żeby zagrać z kimś nowym. Każde steruje swoją postacią na swoim urządzeniu."],
+        ["Czy dwie osoby mogą grać na jednym telefonie?", "Tak. Obróćcie telefon poziomo: przyciski Wicka są po lewej, a Drip po prawej."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring to darmowa platformówka w kooperacji dla dwojga, prosto w przeglądarce. Rosę i Blu, dwa małe duszki-lampiony, łączy jedna świecąca nitka, a każdy dach kończy się dopiero wtedy, gdy oboje dojdziecie do drzwi z lampionem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie z przyciskami dla każdego albo online na dwóch telefonach z linkiem. Dwanaście ręcznie zrobionych poziomów, bez pobierania.",

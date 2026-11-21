@@ -49,6 +49,7 @@ export const scoreGames = [
   // co-op games for two (17 Nov 2026): Duet's song score, Heartstring's and Seesaw's stars, Escape Room's fastest escape
   "duet",
   "heartstring",
+  "cindercove",
   "seesaw",
   "escaperoom",
 ] as const;

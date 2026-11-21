@@ -287,6 +287,9 @@ export const TABLE_GAMES = {
     friendsOnly: true,
     options: { level: { values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "25"], default: "1" } },
   },
+  // Cinder Cove: two people, Wick and Drip, one each on their own device; friends by invite or strangers by quick match (Hops can't
+  // play a platformer partner, so he never sits in); either of you opens levels from the strip under the game
+  cindercove: { kind: "live", seats: { min: 2, max: 2 }, noHops: true },
   // Seesaw: two people, one friend each on their own device, invited by link; the host picks the world to start in
   seesaw: {
     kind: "live",

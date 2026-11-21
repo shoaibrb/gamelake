@@ -117,6 +117,7 @@ const DrawTogether = dynamic(() => import("@/games/drawtogether/DrawTogether").t
 const Hopsketch = dynamic(() => import("@/games/hopsketch/Hopsketch").then((m) => m.Hopsketch));
 const LoveTester = dynamic(() => import("@/games/lovetester/LoveTester").then((m) => m.LoveTester));
 const Heartstring = dynamic(() => import("@/games/heartstring/Heartstring").then((m) => m.Heartstring));
+const CinderCove = dynamic(() => import("@/games/cindercove/CinderCove").then((m) => m.CinderCove));
 const Pool = dynamic(() => import("@/games/pool/Pool"));
 const Seesaw = dynamic(() => import("@/games/seesaw/Seesaw").then((m) => m.Seesaw));
 const Duet = dynamic(() => import("@/games/duet/Duet").then((m) => m.Duet));
@@ -269,6 +270,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <CoupleGame id={id} locale={locale} />
       ) : id === "heartstring" ? (
         <Heartstring locale={locale} />
+      ) : id === "cindercove" ? (
+        <CinderCove locale={locale} />
       ) : id === "pool" ? (
         <Pool locale={locale} />
       ) : id === "seesaw" ? (

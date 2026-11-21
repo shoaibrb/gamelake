@@ -801,6 +801,27 @@ const de: GuideSet = {
         ["Wie bekomme ich drei Sterne?", "Sammle alle Leckereien schnell. Jedes Level hat eine Zielzeit: Schlag sie für drei Sterne, etwas länger gibt zwei."],
       ],
     },
+    cindercove: {
+      intro:
+        "Cinder Cove ist ein kostenloses Feuer-und-Wasser-Spiel zu zweit, direkt im Browser. Wick ist aus Feuer und Drip aus Wasser: Wick läuft durch Lava, Drip durchs Meer, und über jede Insel kommt ihr nur, wenn ihr euch helft. Spielt an einer Tastatur (WASD und Pfeiltasten), an einem quer gehaltenen Handy mit je einem Steuerkreuz oder online auf zwei Geräten, per Link eines Freundes oder Schnellsuche. Zehn handgebaute Level auf den Leuchtturminseln, ohne Download.",
+      howTo: [
+        "Wick läuft mit A und D und springt mit W. Drip nimmt die Pfeiltasten. Auf einem quer gehaltenen Handy liegen Wicks Tasten links und Drips rechts.",
+        "Lava tut Wick nichts und das Meer tut Drip nichts. Tritt einer in den Tümpel des anderen, geht es für euch beide zurück zum Start. Lila Teer schickt jeden zurück.",
+        "Wick sammelt die orangen Funken, Drip die blauen Perlen.",
+        "Stellt euch auf eine Platte, um ihr Gitter zu öffnen oder ihre Lichtbrücke einzuschalten. Oft hält einer die Platte, während der andere durchgeht.",
+        "Steht Wick auf einem Dampfloch, steigt Dampf auf und trägt Drip nach oben. Geschafft ist es, wenn jeder in seiner Tür steht: Wick in der Sonnentür, Drip in der Wellentür.",
+      ],
+      tips: [
+        "Redet miteinander: Fast jedes Level braucht einen, der auf einer Platte oder einem Dampfloch wartet, während der andere geht.",
+        "Der Tümpel des anderen ist nie breiter als ein Sprung: Nehmt Anlauf.",
+        "Drei Sterne: Nach Hause kommen, alle Funken und Perlen sammeln und die Levelzeit schlagen.",
+      ],
+      faq: [
+        ["Ist Cinder Cove ein Feuer-und-Wasser-Spiel?", "Ja. Es ist ein eigenes Koop-Spiel mit Feuer und Wasser, gemacht für GameLake: Einer ist Feuer, der andere Wasser, und jeder kommt nur durch seine eigenen Tümpel."],
+        ["Können wir auf zwei Geräten spielen?", "Ja. Wähle Online und schick deinem Freund den Link, oder nutz die Schnellsuche, um mit jemand Neuem zu spielen. Jeder spielt seine Figur auf dem eigenen Gerät."],
+        ["Können zwei an einem Handy spielen?", "Ja. Haltet das Handy quer: Wicks Tasten sind links, Drips rechts."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring ist ein kostenloses Koop-Jump-'n'-Run für zwei, direkt im Browser. Rosa und Blu, zwei kleine Laternengeister, hängen an einem leuchtenden Faden, und jedes Dach ist erst geschafft, wenn ihr beide die Laternentür erreicht. Spielt an einer Tastatur (WASD und Pfeiltasten), auf einem Handy mit eigenen Knöpfen für jeden oder online auf zwei Handys per Einladungslink. Zwölf handgebaute Level, kein Download.",

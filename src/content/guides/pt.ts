@@ -801,6 +801,27 @@ const pt: GuideSet = {
         ["Como ganho três estrelas?", "Pegue todos os petiscos rápido. Cada fase tem um tempo-alvo: bata-o para três estrelas ou demore um pouco mais para duas."],
       ],
     },
+    cindercove: {
+      intro:
+        "Cinder Cove é um jogo de fogo e água grátis para dois, direto no navegador. Wick é feito de fogo e Drip é feita de água: Wick anda pela lava, Drip pelo mar, e vocês só passam por cada ilha ajudando um ao outro. Joguem num teclado (WASD e setas), num celular deitado com um controle para cada, ou online em dois aparelhos, com o link de um amigo ou uma partida rápida. Dez fases feitas à mão nas Ilhas do Farol, sem download.",
+      howTo: [
+        "Wick anda com A e D e pula com W. Drip usa as setas. No celular deitado, os botões do Wick ficam à esquerda e os da Drip à direita.",
+        "A lava não machuca o Wick e o mar não machuca a Drip. Se um pisar na poça do outro, os dois voltam ao início. O piche roxo manda qualquer um de volta.",
+        "Wick pega as faíscas laranja e Drip pega as pérolas azuis.",
+        "Pise numa placa para abrir o portão dela ou acender a ponte de luz. Muitas vezes um segura a placa enquanto o outro passa.",
+        "Quando o Wick fica num respiradouro, o vapor sobe e leva a Drip para cima. Terminem com cada um na sua porta: a do sol para o Wick e a das ondas para a Drip.",
+      ],
+      tips: [
+        "Conversem: quase todas as fases pedem que um espere numa placa ou num respiradouro enquanto o outro anda.",
+        "A poça do outro nunca é mais larga que um pulo: pegue impulso.",
+        "Três estrelas: chegar em casa, pegar todas as faíscas e pérolas e bater o tempo da fase.",
+      ],
+      faq: [
+        ["Cinder Cove é um jogo de fogo e água?", "Sim. É um jogo cooperativo original de fogo e água feito para o GameLake: um é fogo, o outro é água, e cada um só atravessa as próprias poças."],
+        ["Dá para jogar em dois aparelhos?", "Sim. Escolha Online e mande o link para o seu amigo, ou use a partida rápida para jogar com alguém novo. Cada um controla seu personagem no próprio aparelho."],
+        ["Dá para jogar a dois num celular?", "Sim. Deite o celular: os botões do Wick ficam à esquerda e os da Drip à direita."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring é um jogo de plataforma cooperativo grátis para dois, direto no navegador. Rosa e Blu, dois espíritos lanterna, estão presos por um fio de luz, e cada telhado só termina quando os dois chegam à porta da lanterna. Joguem num teclado (WASD e setas), num celular com botões para cada um ou online em dois celulares com um link. Doze fases feitas à mão, sem download.",

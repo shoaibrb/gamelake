@@ -704,6 +704,11 @@ export const SCENES: Record<string, Scene> = {
       ["spark", 97, 96, 100, 20],
     ],
   },
+  cindercove: {
+    c: ["#111632", "#28315e", "#3b3566"],
+    blobs: [[84, 14, 300, "rgba(246, 231, 196, 0.12)"], [10, 96, 260, "rgba(255, 138, 61, 0.12)"]],
+    marks: [],
+  },
   heartstring: {
     c: ["#1a1440", "#2c1d55", "#4a2a5e"],
     blobs: [[82, 10, 300, "rgba(255, 231, 191, 0.14)"]],

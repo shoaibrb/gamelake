@@ -89,6 +89,8 @@ const SPECS: Record<string, S> = {
   applegame: s("folk", 55, 104, "nylon", "whistle", "shaker"),
   // Word Chain: a plucked harp like a gayageum over a soft rim groove
   wordchain: s("folk", 46, 88, "harp", "none", "rim"),
+  // Cinder Cove: a warm night by the sea, plucked strings and bells over a soft rim groove
+  cindercove: s("drive", 47, 96, "nylon", "bell", "rim", { pad: true }),
   // Maze: a slow night garden, bells over a held pad with a low flute
   maze: s("dusk", 44, 62, "bell", "flute", "none", { pad: true }),
   sudoku: s("float", 48, 70, "piano", "none", "none", { pad: true }),
