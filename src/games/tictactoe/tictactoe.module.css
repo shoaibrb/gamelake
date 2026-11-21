@@ -44,7 +44,14 @@
   position: absolute;
   inset: -4%;
   pointer-events: none;
-  filter: url(#ttt-chalk);
+}
+/* the chalk grain on the lines and marks: one fixed tiled picture as a mask (cheap on phones, unlike a noise filter) */
+.grid,
+.mark {
+  -webkit-mask-image: url("/tictactoe/chalk.png");
+  mask-image: url("/tictactoe/chalk.png");
+  -webkit-mask-size: 80px;
+  mask-size: 80px;
 }
 .groove {
   position: absolute;
@@ -100,20 +107,28 @@
   outline: 3px solid var(--splash);
   outline-offset: -6px;
 }
-.cell :global(.gl-pop) {
-  animation: draw 0.35s ease-out;
+.stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: chalkStroke 0.13s ease-out both;
+}
+.stroke2 {
+  animation-delay: 0.12s;
+}
+.ring {
+  animation-duration: 0.24s;
 }
 .winCell {
   background: radial-gradient(circle, rgba(233, 196, 106, 0.35), rgba(233, 196, 106, 0) 70%);
   animation: glow 0.9s ease-in-out infinite alternate;
 }
 
-@keyframes draw {
-  0% {
-    clip-path: inset(0 100% 0 0);
+@keyframes chalkStroke {
+  from {
+    stroke-dashoffset: 1;
   }
-  100% {
-    clip-path: inset(0 0 0 0);
+  to {
+    stroke-dashoffset: 0;
   }
 }
 @keyframes glow {
