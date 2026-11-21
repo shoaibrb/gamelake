@@ -184,9 +184,6 @@
 .hop {
   flex: none;
 }
-.hop > :global(button) {
-  box-shadow: 0 0 0 2px var(--brass);
-}
 .tools {
   grid-area: tools;
   display: flex;
@@ -517,11 +514,6 @@
 }
 
 /* ---------- the end card ---------- */
-.endHops {
-  width: 84px;
-  height: 84px;
-  object-fit: contain;
-}
 
 @keyframes rise {
   from {

@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { Mascot, type Mood } from "./Mascot";
+import type { Mood } from "./Mascot";
+import { HopFace } from "./HopFace";
 import type { TeachControl } from "./TeachButton";
 import type { Hat } from "./profile";
 import c from "./hopChip.module.css";
@@ -65,7 +66,7 @@ export function HopChip({ className, quiet }: { className?: string; quiet?: bool
         data-teach={quiet && h.teach ? true : undefined}
         aria-expanded={open}
       >
-        <Mascot mood={h.mood} size={34} hat={h.hat} />
+        <HopFace mood={h.mood} size={quiet ? 40 : 32} />
         {!quiet && (
           <span className={c.lv} aria-hidden="true">
             {h.level}

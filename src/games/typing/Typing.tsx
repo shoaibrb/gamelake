@@ -21,7 +21,7 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -444,6 +444,9 @@ export function Typing({ locale }: { locale: Locale }) {
     if (race) table.leave();
     setPhase("menu");
   };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
   useEffect(() => {
     if (phase !== "menu" || !table.available || embedded || !texts) return;
     if (peekPlayLink()) play("race");

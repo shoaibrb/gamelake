@@ -20,7 +20,8 @@ import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import { chrome } from "./gameStrings";
 import { dailyNumber } from "../minesweeper/engine";
-import { Mascot, type Mood } from "./Mascot";
+import type { Mood } from "./Mascot";
+import { HopFace } from "./HopFace";
 import { CoachHelp, type CoachInfo } from "./Coach";
 import { lookOf, PeekBar, SeeBoardButton, useEndPeek } from "./EndPeek";
 import { ACH_EVENT } from "./achievements";
@@ -586,7 +587,7 @@ export function GameShell(props: Props) {
 
 {!p.hopInside && (
       <div className={`${ms.hopRow} ${s.hop}${p.hideModes && !p.stats ? ` ${s.hopSlim}` : ""}`} data-hop-row>
-        <Mascot mood={p.mood} size={phone ? 34 : 42} hat={hat} />
+        <HopFace mood={p.mood} size={phone ? 34 : 40} />
         <HopsBubble text={p.quip} more={t.moreBtn} />
         <div className={ms.playerStrip}>
           {p.teach && <TeachButton label={t.teachBtn} teach={p.teach} />}
@@ -664,14 +665,6 @@ export function GameShell(props: Props) {
         {p.end && p.profile && !peeking && !p.endSkin && (
           <div ref={endRef} className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={p.end.title} data-fixed={endFixed || undefined}>
             <div className={`${ms.card} ${ms.endCard}`} data-result={p.end.result === "won" ? "won" : "lost"}>
-              <div className={s.endHead}>
-                <Mascot
-                  mood={p.end.result === "won" ? "win" : p.end.result === "lost" ? "lost" : "think"}
-                  size={32}
-                  hat={hat}
-                />
-                {p.quip && p.quip !== p.end.title && p.quip !== p.end.body && <span className={s.endQuip}>{p.quip}</span>}
-              </div>
               <div className={s.endTitleRow}>
                 <h2 className={ms.endTitle}>{p.end.title}</h2>
                 {p.end.stars !== undefined && p.end.result === "won" && (

@@ -15,7 +15,7 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { Mascot } from "../shared/Mascot";
+import { HopFace } from "../shared/HopFace";
 import { AudioMenu } from "../shared/AudioMenu";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
@@ -800,7 +800,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
                 else if (quip) showBubble(quip);
               }}
             >
-              <Mascot mood={mood} size={30} />
+              <HopFace mood={mood} size={32} />
             </button>
             {bubble && (
               <p

@@ -18,7 +18,7 @@ import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
 import { peekPlayLink } from "../shared/playLink";
-import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -440,6 +440,9 @@ export function YutNori({ locale }: { locale: Locale }) {
     clearTimers();
     setPhase("menu");
   };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
 
   // ---- what the player can do now --------------------------------------------------------------
   const live = phase === "play" && !end && (!online || (view?.status === "playing" && table.phase === "live"));

@@ -8,6 +8,7 @@
  * and the end card in the same wood and brass. The games keep their modes, stats and buttons; this only places them.
  */
 
+import { peekPlayLink } from "../playLink";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
@@ -87,16 +88,9 @@ export function roomStyle(room: RoomSpec): CSSProperties {
   return v as CSSProperties;
 }
 
-/** The end card in wood and brass, Hops cheering (or not) over it. */
+/** The end card in the room's own wood and brass (no Hops on it: Shoaib, 21 Nov 2026, "simpler, matching their themes"). */
 export function roomEnd(kicker: string) {
-  return (p: EndParts) => {
-    const face = p.end.result === "won" ? "win" : p.end.result === "lost" ? "lost" : "think";
-    return cozyEnd({
-      kicker,
-      // eslint-disable-next-line @next/next/no-img-element
-      stamp: <img className={r.endHops} src={`/hop/${face}.webp`} alt="" width={84} height={84} />,
-    })(p);
-  };
+  return cozyEnd({ kicker });
 }
 
 /** Links that open a game straight into a mode (a table code, the daily from the hub, a Together invite) skip the start card. */
@@ -180,6 +174,17 @@ export function RoomFrame({
   useEffect(() => {
     if (room.ask) setOpen(true);
   }, [room.ask]);
+  // a Together link (?play=…) opens the online card as soon as the table server has answered (the mode row that
+  // does this for other games is hidden in the room)
+  const linkMode = online?.id ?? race?.id;
+  const linkUsed = useRef(false);
+  useEffect(() => {
+    if (linkUsed.current || !linkMode || !peekPlayLink()) return;
+    linkUsed.current = true;
+    setOpen(false);
+    if (mode !== linkMode) onMode(linkMode);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [linkMode]);
   const showStart = open && !ended;
 
   const go = (id: string) => {

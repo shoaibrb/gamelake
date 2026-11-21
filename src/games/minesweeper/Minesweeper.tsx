@@ -24,6 +24,7 @@ import {
 import { CoachHelp } from "@/games/shared/Coach";
 import type { Locale } from "@/lib/i18n";
 import { Mascot, type Mood } from "../shared/Mascot";
+import { HopFace } from "../shared/HopFace";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import {
   levelFromXp,
@@ -872,7 +873,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
 
       {/* ---- Hops + bubble + player strip ---- */}
       <div className={s.hopRow} data-hop-row>
-        <Mascot mood={mood} size={40} hat={hat} />
+        <HopFace mood={mood} size={40} />
         <HopsBubble text={quip} more={t.moreBtn} />
         <div className={s.playerStrip}>
           {!race && <TeachButton label={t.teachBtn} teach={{ onClick: useTeach, disabled: board.status === "won" || board.status === "lost" }} />}
@@ -1021,11 +1022,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         {race && raceEnd && profile && !peekRace && (
           <div className={`${s.end} ${s.endSheet}`} role="dialog" aria-label={raceEnd.title}>
             <div className={`${s.card} ${s.endCard}`} data-result={raceEnd.result === "won" ? "won" : "lost"}>
-              <Mascot
-                mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
-                size={40}
-                hat={hat}
-              />
               <h2 className={s.endTitle}>{raceEnd.result === "draw" && view?.reason === "draw" ? t.race.bothOut : raceEnd.title}</h2>
               {raceEnd.body && <p className={s.endBody}>{raceEnd.body}</p>}
               <div className={s.endGrid}>
@@ -1066,11 +1062,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             aria-label={board.status === "won" ? t.won : t.lost}
           >
             <div className={`${s.card} ${s.endCard}`} data-result={board.status}>
-              <Mascot
-                mood={board.status === "won" ? "win" : "lost"}
-                size={40}
-                hat={hat}
-              />
               <h2 className={s.endTitle}>
                 {board.status === "won" ? t.won : t.lost}
               </h2>

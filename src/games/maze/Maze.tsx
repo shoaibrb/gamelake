@@ -21,7 +21,7 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -212,6 +212,9 @@ export function Maze({ locale }: { locale: Locale }) {
     drag.current = null;
     setPhase("menu");
   };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
 
   // ---- Challenge: the same maze for both, the table walks every trail ---------------------------
   const table = useTable({

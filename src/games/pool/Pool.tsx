@@ -5,6 +5,7 @@
  * Aim by dragging on the table (top view: the cue points at your finger; 3D view: drag sideways to turn),
  * fine-tune with the thin wheel, pull the power bar down and let go to shoot. Spin from the cue-ball button.
  */
+import { peekPlayLink } from "../shared/playLink";
 import { No3d } from "@/games/shared/No3d";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type Ball, R, MAX_SPEED, castAim, clone, simulate, strike, TABLE, HALF_L, HALF_W } from "./engine";
@@ -21,7 +22,7 @@ import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import type { EndCard } from "../shared/GameShell";
-import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { useOnlineRound } from "../shared/useOnlineRound";
@@ -1115,6 +1116,12 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     st.truth = gv.m;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, gv?.seq, tv?.round]);
+  // a link from Together (?play=…): the Online tile, which shows the online card at once
+  useEffect(() => {
+    if (!table.available || embedded || !peekPlayLink()) return;
+    setMode({ kind: "online" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
   // opened from an invite link: straight to that table
   useEffect(() => {
     const code = new URLSearchParams(location.search).get("table");
@@ -1142,6 +1149,8 @@ export default function Pool({ locale = "en" }: { locale?: Locale }) {
     setMode({ kind: "bot", level: "medium" });
     pushHud({ phase: "menu" });
   };
+  // the online card's × goes back to the start screen
+  useOnlineClose(leaveOnline);
 
   const teach = () => {
     const st = g.current;

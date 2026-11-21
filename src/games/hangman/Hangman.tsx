@@ -15,6 +15,7 @@ import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
 import { dayBefore, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { cz } from "../shared/cozy/Cozy";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -1357,7 +1358,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       overlay={
         online && phase === "play" && !end && table.phase !== "live" ? (
           <div className={s.onlineWrap}>
-            <OnlineOverlay table={table} locale={locale} game="hangman" intro={t.party.intro} />
+            <OnlineOverlay table={table} locale={locale} game="hangman" intro={t.party.intro} look={cz.online} />
           </div>
         ) : undefined
       }

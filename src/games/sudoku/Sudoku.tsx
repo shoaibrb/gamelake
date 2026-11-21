@@ -24,6 +24,7 @@ import {
 import { CoachHelp } from "@/games/shared/Coach";
 import type { Locale } from "@/lib/i18n";
 import { Mascot, type Mood } from "../shared/Mascot";
+import { HopFace } from "../shared/HopFace";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import {
   levelFromXp,
@@ -879,7 +880,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
 
       {/* ---- Hops ---- */}
       <div className={`${ms.hopRow} ${s.hop}`} data-hop-row>
-        <Mascot mood={mood} size={phone ? 34 : 42} hat={hat} />
+        <HopFace mood={mood} size={phone ? 34 : 40} />
         <HopsBubble text={quip} more={t.moreBtn} />
         <div className={ms.playerStrip}>
           {!race && <TeachButton label={t.teachBtn} teach={{ onClick: useTeach, disabled: status !== "playing" }} />}
@@ -1043,11 +1044,6 @@ export function Sudoku({ locale }: { locale: Locale }) {
         {race && raceEnd && profile && !peekRace && (
           <div className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={raceEnd.title}>
             <div className={`${ms.card} ${ms.endCard}`} data-result={raceEnd.result === "won" ? "won" : "lost"}>
-              <Mascot
-                mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
-                size={40}
-                hat={hat}
-              />
               <h2 className={ms.endTitle}>{raceEnd.title}</h2>
               {raceEnd.body && <p className={ms.endBody}>{raceEnd.body}</p>}
               <div className={ms.endGrid}>
@@ -1088,11 +1084,6 @@ export function Sudoku({ locale }: { locale: Locale }) {
             aria-label={status === "won" ? t.won : t.lost}
           >
             <div className={`${ms.card} ${ms.endCard}`} data-result={status}>
-              <Mascot
-                mood={status === "won" ? "win" : "lost"}
-                size={40}
-                hat={hat}
-              />
               <h2 className={ms.endTitle}>
                 {status === "won" ? t.won : t.lost}
               </h2>

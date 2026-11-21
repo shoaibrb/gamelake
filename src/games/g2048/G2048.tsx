@@ -22,7 +22,7 @@ import { addFontCss } from "../shared/fontLink";
 const FONTS = "/fonts/terrazzo.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -157,6 +157,9 @@ export function G2048({ locale }: { locale: Locale }) {
     setLesson(null);
     setPhase("menu");
   };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
 
   // ---- race: same seed for both, the table replays every swipe and keeps the score -------------
   const table = useTable({

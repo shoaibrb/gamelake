@@ -27,6 +27,11 @@
 }
 .face > :first-child {
   margin-top: -2px;
+  transition: transform 0.12s ease;
+}
+/* a tap squashes him a little */
+.face:active > :first-child {
+  transform: scale(0.9, 0.84);
 }
 .lv {
   position: absolute;
@@ -139,5 +144,18 @@
 
 /* quiet chip (HopChip `quiet`): just Hops' face, which is the Teach me button */
 .quiet {
-  padding: 0 1px;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.quiet .face {
+  width: auto;
+  height: auto;
+}
+.quiet .face > :first-child {
+  margin-top: 0;
 }

@@ -19,6 +19,7 @@ import { HopChip } from "../shared/HopChip";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { peekPlayLink } from "../shared/playLink";
 import { TableChat } from "../shared/TableChat";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -216,6 +217,13 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
     round.nameOf(k) || (k === me ? x.you : x.partner);
   // solo: every message says which room it's done in (`r`; a lock that belongs to one seat passes its own)
   const send = (d: Record<string, unknown>) => table.send({ t: "live", d: solo ? { r: me, ...d } : d });
+  // a link from Together (?play=…): the online card for the case on the files (the mode row that does this is hidden)
+  useEffect(() => {
+    if (!table.available || embedded || mode !== "files" || !peekPlayLink()) return;
+    table.setProblem(null);
+    setMode("online");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available]);
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {

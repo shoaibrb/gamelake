@@ -30,7 +30,7 @@ import { Table, type DropResult, type Snapshot } from "./table";
 import s from "./jigsaw.module.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -756,6 +756,9 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
     setPicker(false);
     setPhase("menu");
   };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
   // a link from Together (`?play=…`) skips the start card and opens the Challenge (race) step
   useEffect(() => {
     if (phase !== "menu" || !tbl.available || embedded) return;

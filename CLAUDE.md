@@ -415,12 +415,24 @@ Each has its own track (`rooms.ts` tunes, names in `ROOM_STRINGS.tracks`, RMS ~0
   Their setup dialogs are gone (`options`, `onPlay`, `ask`). Guides, articles and diagrams say the new colours (star/dotsboxes/ttt
   diagrams); "pond friends" lines dropped. Covers from `/home/claude/tools/boards2/covers.py` (draws with the canvas generator `gen.py`).
 
-## KNOWN BUG, fix after the revamps (Shoaib, 21 Nov 2026: "major issue across all games")
-The online play card (`OnlineOverlay` in `src/games/shared/Online.tsx`) still shows the old navy brand look in most own-frame games:
-some take the game's colours on their buttons only, and the rest of the card stays navy / old-looking. Every own-frame game's
-online card (Cozy kit, card-room and board-game rooms, own-frame games) must take the game's own theme throughout. Also its (x)
-close button does not work. Shoaib asked for this to be fixed and shipped once the own-frame revamps are done: check every
-game with an online mode, both the lobby card and the waiting/invite steps, on phone and desktop.
+## Online card in the game's look, and its × (fixed 21 Nov 2026, Shoaib: "major issue across all games")
+Every own-look game's online card (lobby, Play a friend, waiting, Quick match looking) takes the game's colours: the Cozy kit's
+`cz.online` reads the game's `--cz-*` (any game can use it by setting those on its look: Hangman does, a parchment card under the
+lantern), rooms set `--card-bg` on `.look`, Gomoku/Pool/Ruckus/Velvet have their own `olLook`. Every look styles the parts by `data-ol`
+(card, title, close, choice, ico, pill (unpicked too), go, ghost, cancel, code, input, optname); read-only option lines take the card's
+ink (`.optLine b` inherits). Games still in the standard frame (arcade, sports, quizzes, Nonograms, drawing, Minesweeper, Sudoku,
+Word Search) keep the site's navy card until their own revamp. The ×: GameShell switches modes, but own-frame games keep their own
+phase, so they call `useOnlineClose(toMenu)` (Online.tsx) to go back to their start card. Room games follow Together's `?play=` links
+in RoomFrame (its mode row is hidden). No Hops on the online card or on any end card (Shoaib, 21 Nov 2026: "simpler, matching their
+themes"). Audit: `/home/claude/tests/olcard/steps.py` (every online game on wrangler dev 8788 + pages dev 8790: lobby, invite,
+looking, × and Cancel; reads `/tmp/tg.json` = [id, en slug, kind] of TABLE_GAMES).
+
+## Hops in the games: the logo face (21 Nov 2026)
+Shoaib picked the canvas "Hops as the logo" (https://claude.ai/artifact/LaQagBhhEAhaBfY3PEYEKN, tile A): inside games Hops is the
+GameLake logo tile with his face in each mood, no body, no ring or frame round him. `HopFace` (`src/games/shared/HopFace.tsx`,
+public/hop/face-<mood>.svg drawn by `scripts/mascot/hops_logo_faces.py`): HopChip (quiet chip = just the tile, a tap squashes it),
+GameShell's Hops line, Minesweeper/Sudoku/Word Search, Gomoku. The full turtle (`Mascot`) stays on site pages (Me, Daily hub, 404,
+offline) and in the arcade games' own drawings until their revamp. Moods: idle bored, think, nervous, happy pleased, win big grin, lost.
 
 ## Dice and party games: each its own frame (21 Nov 2026)
 Shoaib approved the canvas "Dice and party games: own frame" (https://claude.ai/artifact/JRzR4QbAYzs12zfsFu2YW3): Yatzy "Felt Tray" (walnut tray,
@@ -449,7 +461,7 @@ Christmas page keeps its baubles), Word Groups "Corkboard" (index cards with pus
 mistakes = red pushpins). All five use the room frame (`ROOMS` crossword/crosswordXmas/crosswordVal/wordladder/wordquad/scramble/
 scrambleXmas/groups, tracks Morning Edition, Fireside Puzzle, Love Letter, Reading Room, Type Swing, Kitchen Radio, Cookie Jar, Study
 Notes; music off by default like every game) and are upright-only. The room `.look` sets `--card-bg`/`--card-scrim`, so the Challenge
-and online cards of every room game take the game's colours (the KNOWN BUG below is still open for the other frames). Guides, articles and
+and online cards of every room game take the game's colours. Guides, articles and
 diagrams say the new colours in every language (`/home/claude/tools/words/recolour.py`, `guides.py`): diagram `wordguess` without `cafe`
 is the type case, `letters` takes `look: "fridge" | "ladder"` (none = plain, used by Hangman), `wordsearch` takes `ladder: true`,
 `crossword` is the newspaper, `groups` the corkboard. Covers regenerated from the canvas generator (`/home/claude/tools/words/gen.py`).

@@ -11,7 +11,7 @@ import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { peekPlayLink } from "../shared/playLink";
 import { useTable } from "../shared/useTable";
@@ -258,6 +258,9 @@ export function Karuta({ locale }: { locale: Locale }) {
     setMode("solo");
     setPhase("menu");
   };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
   const start = () => {
     if (online) table.leave();
     setMode("solo");

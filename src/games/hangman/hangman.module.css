@@ -20,6 +20,19 @@
   --am-line: rgba(180, 122, 18, 0.5);
   --am-accent: #f2b33d;
   --am-on: #1a1530;
+  /* the online card (cozy kit's cz.online): a parchment card under the lantern */
+  --cz-end: linear-gradient(180deg, #f7eed8, #ecdcb8);
+  --cz-end-shadow: 0 18px 40px rgba(6, 8, 24, 0.55), inset 0 0 0 1px rgba(180, 122, 18, 0.25);
+  --cz-ink: #1a1530;
+  --cz-sub: #5b4a6e;
+  --cz-title: "Rye", Georgia, serif;
+  --cz-line: rgba(180, 122, 18, 0.45);
+  --cz-tool: rgba(26, 21, 48, 0.06);
+  --cz-card: rgba(255, 252, 242, 0.7);
+  --cz-accent: #b47a12;
+  --cz-btn: #f2b33d;
+  --cz-btn-ink: #1a1530;
+  --cz-btn-shadow: 0 4px 0 #b47a12;
 }
 
 .root {

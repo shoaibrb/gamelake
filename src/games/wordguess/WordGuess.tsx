@@ -44,7 +44,7 @@ import { flushRomaji, romaji } from "../shared/kana";
 import { wgStrings } from "./strings";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -450,17 +450,13 @@ export function WordGuess({ locale }: { locale: Locale }) {
     setPhase("play");
     if (m !== mode || m === "race" || status !== "playing") begin(m);
   };
-  // a link from Together (`?play=…`) skips the start card and opens the Challenge (race) step
-  useEffect(() => {
-    if (phase !== "menu" || !table.available || embedded) return;
-    if (peekPlayLink()) startMode("race");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [table.available]);
   const toMenu = () => {
     if (mode === "race") table.leave();
     setLesson(null);
     setPhase("menu");
   };
+  // the online card's × goes back to the start card
+  useOnlineClose(toMenu);
   const modeLabel = mode === "daily" ? c.dailyTitle(dailyNumber()) : mode === "race" ? o.race : c[mode];
   const endSkin = useMemo(() => cozyEnd({ kicker: modeLabel }), [modeLabel]);
   const beginRef = useRef(begin);
@@ -501,6 +497,13 @@ export function WordGuess({ locale }: { locale: Locale }) {
     else begin(deepLink.current || !done ? "daily" : "medium");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answers]);
+  // a link from Together (`?play=…`) skips the start card and opens the Challenge (race) step
+  // (declared after the load above, which opens the daily behind the start card: run first, that replaced the Challenge)
+  useEffect(() => {
+    if (phase !== "menu" || !table.available || embedded || !answers) return;
+    if (peekPlayLink()) startMode("race");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [table.available, answers]);
 
   const finish = useCallback(
     (rs: Row[], won: boolean) => {

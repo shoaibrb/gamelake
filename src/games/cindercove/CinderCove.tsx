@@ -13,7 +13,7 @@ import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
 import { lockLandscape, TurnSideways } from "../shared/TurnSideways";
-import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -343,6 +343,9 @@ export function CinderCove({ locale }: { locale: Locale }) {
     setEnd(null);
     setPhase("menu");
   };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
   const playOnline = () => {
     wantFull();
     unlock();

@@ -53,7 +53,7 @@ import s from "./watersort.module.css";
 const FONTS = "/fonts/cormorant.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -438,6 +438,9 @@ export function WaterSort({ locale }: { locale: Locale }) {
     setSel(null);
     setPhase("menu");
   };
+  // the online card's × goes back to this game's own start card
+  useOnlineClose(toMenu);
+
 
   // ---- race: the table hands out the level and replays every pour ---------------------------------
   const onReply = useRef<(d: unknown) => void>(() => {});

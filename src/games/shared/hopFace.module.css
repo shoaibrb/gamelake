@@ -1,0 +1,24 @@
+/* Hops' logo face (HopFace.tsx): the moods stacked, the current one shown */
+.face {
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: 22%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+.face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.face img[data-on] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .face img {
+    transition: none;
+  }
+}

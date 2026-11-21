@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
-import { Mascot } from "./Mascot";
 import { fmtTime, onlineStrings, optionLabel, optionText, type OnlineStrings } from "./onlineStrings";
 import {
   cleanCode,
@@ -41,6 +40,17 @@ const TableChat = dynamic(() => import("./TableChat").then((x) => x.TableChat), 
 /** Asks the game to leave Online/Race mode for its normal mode (GameShell and the games with their own frame listen). */
 export const ONLINE_CLOSE_EVENT = "gl-online-close";
 export const closeOnline = () => window.dispatchEvent(new CustomEvent(ONLINE_CLOSE_EVENT));
+/** A game with its own start card goes back to it when the online card's × is pressed (GameShell's own handler only
+ *  switches modes, and own-frame games keep their phase themselves). The latest `back` is always the one called. */
+export function useOnlineClose(back: () => void) {
+  const ref = useRef(back);
+  ref.current = back;
+  useEffect(() => {
+    const on = () => ref.current();
+    window.addEventListener(ONLINE_CLOSE_EVENT, on);
+    return () => window.removeEventListener(ONLINE_CLOSE_EVENT, on);
+  }, []);
+}
 
 /** Seat colours for games that don't have their own (races, the bar's dots). */
 export const SEAT_COLORS = ["#C8F53B", "#FF8A57", "#1FD1C1", "#B79CFF"];
@@ -271,11 +281,6 @@ export function OnlineOverlay({
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
-          {!entering && !look && (
-            <span className={o.cardMascot}>
-              <Mascot mood="happy" size={72} />
-            </span>
-          )}
           <h2 className={o.title} data-ol="title">{picking ? (hasOptions ? t.playFriend : t.seatsTitle) : entering ? t.codeTitle : closed ? t.closedTitle(closed.host) : title}</h2>
           {!picking && !entering && (closed ? <p className={ms.endBody}>{t.closedBody(closed.host)}</p> : intro && <p className={ms.endBody}>{intro}</p>)}
           {((problem && !(closed && !picking && !entering)) || badCode) && (
@@ -514,11 +519,6 @@ export function OnlineOverlay({
   return (
     <div className={`${ms.end} ${o.onBoard}${look ? ` ${look}` : ""}`} role="dialog" aria-label={friend ? t.inviteTitle : t.looking}>
       <div className={`${ms.card} ${o.card}`} data-ol="card">
-        {!look && !rematch && (
-          <span className={friend ? o.cardMascot : undefined}>
-            <Mascot mood="think" size={72} />
-          </span>
-        )}
         {friend ? (
           <>
             {/* a friend who joined a bigger table: they're in, and the host starts the game */}

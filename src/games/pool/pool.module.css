@@ -1528,6 +1528,11 @@
 .olLook :global([data-ol="optname"]) {
   color: #a9b4c4;
 }
+.olLook :global([data-ol="pill"]) {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(216, 166, 79, 0.45);
+  color: #f3e6c8;
+}
 .olLook :global([data-ol="pill"][aria-checked="true"]) {
   background: linear-gradient(180deg, #f6d891, #d8a64f);
   color: #1b1206;

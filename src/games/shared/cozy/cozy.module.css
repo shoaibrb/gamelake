@@ -695,6 +695,13 @@
 .online :global([data-ol="choice"]) small {
   color: var(--cz-sub);
 }
+/* the setup pills (seats, words, time): unpicked ones on the card's own paper, not the site's navy */
+.online :global([data-ol="pill"]) {
+  background: var(--cz-card);
+  border: 1px solid var(--cz-line);
+  color: var(--cz-ink);
+  box-shadow: none;
+}
 .online :global([data-ol="choice"][data-hot]),
 .online :global([data-ol="go"]),
 .online :global([data-ol="pill"][aria-checked="true"]) {

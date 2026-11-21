@@ -11,6 +11,7 @@ Hops changed from a frog to a turtle (decided by Shoaib, 5 Nov 2026). The name s
 
 ## Files
 - `hops_art.py`: the turtle in every mood and seasonal shell, as SVG (lime head #c8f53b, teal hexagon shell #1fd1c1). `hops_face_icon.py`: the app icon (his bored face on a lime tile, shell arch on top). `export_hops.py`: mood and seasonal parameters, plus SVG/PNG export for other uses.
+- `hops_logo_faces.py`: Hops as the logo tile in each mood for inside the games (`public/hop/face-<mood>.svg`, shown by `HopFace`).
 - `render.py` writes the site files: `public/hop/<mood>.webp` (idle, happy, think, win, lost, nervous; 512 px, transparent, cropped to the turtle) and `public/icon.svg`, `apple-icon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`. Run `python3 scripts/mascot/render.py` (needs Python Playwright and Pillow).
 - `src/games/shared/Mascot.tsx` shows the poses. Its `HEAD` table (hat brim and eyewear positions) is measured in render.py's pose crop, so re-measure it if the art moves.
 - `src/games/shared/hopsDraw.ts`: canvas drawings of Hops for games that draw him themselves (`drawHopsPeek`, `drawHopsTop`, `drawHopsKnob`). Use these instead of drawing your own.
