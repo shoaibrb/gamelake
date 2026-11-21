@@ -1207,7 +1207,7 @@ const en: GuideSet = {
       intro:
         "Play River Crossing free online: row foxes and chickens across the river in a small boat without anyone being eaten. A calm logic puzzle with seven levels, from the farmer and the fox to six pairs, star ratings against the fewest possible crossings, a Daily river and a Teach me button that shows the next crossing. No download, made for phones.",
       howTo: [
-        "Everyone starts on the start bank, on the left. Tap an animal to put it in the boat, or tap it again in the boat to take it out.",
+        "Everyone starts on the start bank (on the left on a computer, at the bottom on a phone). Tap an animal to put it in the boat, or tap it again in the boat to take it out.",
         "Press Cross the river. The boat sails to the other bank and the animals climb out.",
         "Never leave a bank with more foxes than chickens, or the chickens are eaten. Hops warns you and the crossing does not count.",
         "The boat only holds a few animals (it says how many), and it can't sail without someone aboard. In the first level the farmer rows, so the boat can sail empty and the fox must never be alone with the chicken, or the chicken with the corn.",

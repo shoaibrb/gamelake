@@ -1206,7 +1206,7 @@ const nl: GuideSet = {
       intro:
         "Speel Rivier oversteken gratis online: roei vossen en kippen in een klein bootje over de rivier zonder dat iemand wordt opgegeten. Een rustige logicapuzzel met zeven levels, van de boer en de vos tot zes paar, met sterren voor zo min mogelijk overtochten, een Dagelijkse rivier en een Leer het me-knop die de volgende overtocht laat zien. Zonder download en gemaakt voor je telefoon.",
       howTo: [
-        "Iedereen begint aan de startoever links. Tik op een dier om het in de boot te zetten, of tik er in de boot nog eens op om het eruit te halen.",
+        "Iedereen begint aan de startoever (links op een computer, onderaan op een telefoon). Tik op een dier om het in de boot te zetten, of tik er in de boot nog eens op om het eruit te halen.",
         "Tik op “Steek over”. De boot vaart naar de andere oever en de dieren stappen uit.",
         "Laat aan geen enkele oever meer vossen dan kippen achter, anders worden de kippen opgegeten. Hops waarschuwt je en de overtocht telt niet mee.",
         "In de boot passen maar een paar dieren (er staat hoeveel) en hij kan niet varen zonder iemand aan boord. In het eerste level roeit de boer, dus de boot mag leeg varen en de vos mag nooit alleen zijn met de kip, of de kip met het graan.",

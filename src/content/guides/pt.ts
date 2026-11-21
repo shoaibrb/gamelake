@@ -1207,7 +1207,7 @@ const pt: GuideSet = {
       intro:
         "Jogue Travessia do Rio grátis online: leve raposas e galinhas para o outro lado do rio em um barquinho, sem que ninguém seja comido. Um quebra-cabeça de lógica tranquilo com sete fases, do fazendeiro e da raposa até seis pares, estrelas conforme o mínimo possível de travessias, um rio diário e um botão Me ensina que mostra a próxima travessia. Sem download, feito para o celular.",
       howTo: [
-        "Todos começam na margem de partida, à esquerda. Toque em um animal para pô-lo no barco ou toque nele de novo, já no barco, para tirá-lo.",
+        "Todos começam na margem de partida (à esquerda no computador, embaixo no celular). Toque em um animal para pô-lo no barco ou toque nele de novo, já no barco, para tirá-lo.",
         "Aperte Atravessar o rio. O barco navega até a outra margem e os animais desembarcam.",
         "Nunca deixe numa margem mais raposas que galinhas, ou as galinhas são comidas. O Hops avisa e a travessia não conta.",
         "O barco só leva alguns animais (o número aparece na tela) e não navega sem ninguém a bordo. Na primeira fase o fazendeiro rema, então o barco pode ir vazio, e a raposa nunca pode ficar sozinha com a galinha, nem a galinha com o milho.",

@@ -1207,7 +1207,7 @@ const es: GuideSet = {
       intro:
         "Juega gratis a Cruzar el río: lleva zorros y gallinas al otro lado del río en una barquita sin que nadie se coma a nadie. Un puzle de lógica tranquilo con siete niveles, desde el granjero y el zorro hasta seis parejas, estrellas según el menor número de travesías, un río Diario y un botón Enséñame que te muestra la siguiente travesía. Sin descargas y pensado para el móvil.",
       howTo: [
-        "Todos empiezan en la orilla de salida, a la izquierda. Toca un animal para subirlo a la barca, o tócalo otra vez en la barca para bajarlo.",
+        "Todos empiezan en la orilla de salida (a la izquierda en el ordenador, abajo en el móvil). Toca un animal para subirlo a la barca, o tócalo otra vez en la barca para bajarlo.",
         "Pulsa Cruzar el río. La barca navega hasta la otra orilla y los animales bajan.",
         "Nunca dejes una orilla con más zorros que gallinas, o se comen a las gallinas. Hops te avisa y la travesía no cuenta.",
         "La barca solo lleva unos pocos animales (te dice cuántos) y no puede navegar sin nadie a bordo. En el primer nivel rema el granjero, así que la barca puede ir vacía, y el zorro nunca debe quedarse a solas con la gallina, ni la gallina con el maíz.",

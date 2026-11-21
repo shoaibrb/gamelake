@@ -1207,7 +1207,7 @@ const tr: GuideSet = {
       intro:
         "Nehri Geç oyununu ücretsiz online oyna: Tilkileri ve tavukları küçük bir tekneyle nehrin karşısına geçir, kimse yenmesin. Çiftçiyle tilkiden altı çifte uzanan yedi seviye, en az geçişe göre yıldız puanı, Günlük nehir ve sıradaki geçişi gösteren Öğret düğmesiyle sakin bir mantık bulmacası. İndirme yok, telefona göre yapıldı.",
       howTo: [
-        "Herkes solda, başlangıç kıyısında başlar. Bir hayvanı tekneye bindirmek için ona dokun, teknedeyken tekrar dokunursan iner.",
+        "Herkes başlangıç kıyısında başlar (bilgisayarda solda, telefonda altta). Bir hayvanı tekneye bindirmek için ona dokun, teknedeyken tekrar dokunursan iner.",
         "Nehri geç'e bas. Tekne karşı kıyıya yüzer ve hayvanlar iner.",
         "Hiçbir kıyıda tilki sayısı tavuk sayısından fazla kalmasın, yoksa tavuklar yenir. Hops seni uyarır ve o geçiş sayılmaz.",
         "Tekne yalnızca birkaç hayvan taşır (kaç tane olduğu yazar) ve içinde kimse yokken yüzemez. İlk seviyede çiftçi kürek çeker, yani tekne boş da gidebilir; tilki tavukla, tavuk da mısırla yalnız kalmamalı.",

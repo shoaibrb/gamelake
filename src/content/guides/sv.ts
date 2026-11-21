@@ -1206,7 +1206,7 @@ const sv: GuideSet = {
       intro:
         "Spela Över floden gratis online: ro rävar och kycklingar över floden i en liten båt utan att någon blir uppäten. Ett lugnt logikspel med sju nivåer, från bonden och räven till sex par, stjärnor för så få överfarter som möjligt, en daglig flod och en Lär mig-knapp som visar nästa överfart. Ingen nedladdning, gjort för mobilen.",
       howTo: [
-        "Alla börjar på startstranden till vänster. Tryck på ett djur för att sätta det i båten, eller tryck på det igen i båten för att ta ut det.",
+        "Alla börjar på startstranden (till vänster på dator, längst ned på mobil). Tryck på ett djur för att sätta det i båten, eller tryck på det igen i båten för att ta ut det.",
         "Tryck på Ro över floden. Båten seglar till andra stranden och djuren kliver av.",
         "Lämna aldrig en strand med fler rävar än kycklingar, annars blir kycklingarna uppätna. Hops varnar dig och överfarten räknas inte.",
         "Båten rymmer bara några få djur (det står hur många) och kan inte ge sig av utan någon ombord. På första nivån ror bonden, så båten kan åka tom och räven får aldrig lämnas ensam med kycklingen, eller kycklingen med majsen.",

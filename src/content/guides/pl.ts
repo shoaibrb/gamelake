@@ -1207,7 +1207,7 @@ const pl: GuideSet = {
       intro:
         "Zagraj w Przeprawę przez rzekę online za darmo: przewoź małą łódką lisy i kury na drugi brzeg tak, żeby nikt nie został zjedzony. Spokojna łamigłówka logiczna z siedmioma poziomami, od gospodarza z lisem po sześć par, z gwiazdkami za jak najmniejszą liczbę przepraw, Rzeką dnia i przyciskiem Naucz mnie, który pokazuje kolejną przeprawę. Bez pobierania, stworzona z myślą o telefonach.",
       howTo: [
-        "Wszyscy zaczynają na brzegu startowym, po lewej. Dotknij zwierzaka, żeby wsadzić go do łódki, albo dotknij go jeszcze raz w łódce, żeby go wyjąć.",
+        "Wszyscy zaczynają na brzegu startowym (na komputerze po lewej, na telefonie na dole). Dotknij zwierzaka, żeby wsadzić go do łódki, albo dotknij go jeszcze raz w łódce, żeby go wyjąć.",
         "Naciśnij Przepłyń rzekę. Łódka płynie na drugi brzeg, a zwierzęta wysiadają.",
         "Nigdy nie zostawiaj na brzegu więcej lisów niż kur, bo kury zostaną zjedzone. Hops cię ostrzeże, a ta przeprawa się nie liczy.",
         "Do łódki zmieści się tylko kilka zwierząt (poziom podaje ile) i nie popłynie bez nikogo na pokładzie. Na pierwszym poziomie wiosłuje gospodarz, więc łódka może płynąć pusta, a lis nie może zostać sam z kurą, ani kura ze zbożem.",

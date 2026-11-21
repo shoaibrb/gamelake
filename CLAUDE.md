@@ -920,7 +920,9 @@ Shoaib approved the fox mockup ("Yeah I guess this works"): the room frame (Game
 the repo (`Art.tsx`: paper-cut characters in a 120-unit box, `ART`, `Sprite`, `Hull`, `Scene`; scenery runs far past the play box so the picture fills the whole
 table, no box inside the frame). `geo.ts` places everything in picture units for two layouts: landscape (river top to bottom, boat rows sideways) and portrait
 (river across, safe bank with the barn on top, start bank at the bottom); `RiverCrossing.tsx` measures its table (`land` when w >= 720) and positions by percent
-with `--u`. Pinned "The rules" note (`t.rules`, 12 locales), red tint on a bank where something would be eaten, level coins + list in `below`, picker over a dimmed scene.
+with `--u`. Phone box is 390 × 660: the button strip (602–654) sits under the near bank, banks hold at most two rows
+(6 a row, places from the level's total so animals keep their spot), the far bank is drawn ×0.82, and the boat docks right so the
+bank tags sit on the water's left (22 Nov 2026, Shoaib: 8+ animals piled up behind the buttons). Pinned "The rules" note (`t.rules`, 12 locales), red tint on a bank where something would be eaten, level coins + list in `below`, picker over a dimmed scene.
 The first dangerous crossing only warns (`gl-rc-warned`): a test must press Cross twice. No Challenge/online (no race plugin). Cover `public/covers/rivercrossing.webp`
 (og regenerated), diagram `CrossingDiagram.tsx` uses the same characters. Test: `/home/claude/tests/rc/play.py` (phone + desktop, loss then level 1 to the end card), `full.py` (corners).
 

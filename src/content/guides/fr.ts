@@ -1207,7 +1207,7 @@ const fr: GuideSet = {
       intro:
         "Jouez gratuitement à Traversée du fleuve en ligne : faites passer renards et poules de l'autre côté du fleuve dans une petite barque, sans que personne ne soit mangé. Un casse-tête de logique apaisant avec sept niveaux, du fermier et du renard jusqu'à six couples, des étoiles selon le nombre minimal de traversées, un fleuve du jour et un bouton Apprends-moi qui montre la prochaine traversée. Sans téléchargement, pensé pour le mobile.",
       howTo: [
-        "Tout le monde commence sur la rive de départ, à gauche. Touchez un animal pour le mettre dans la barque, ou touchez-le à nouveau dans la barque pour l'en faire sortir.",
+        "Tout le monde commence sur la rive de départ (à gauche sur ordinateur, en bas sur téléphone). Touchez un animal pour le mettre dans la barque, ou touchez-le à nouveau dans la barque pour l'en faire sortir.",
         "Appuyez sur Traverser le fleuve. La barque gagne l'autre rive et les animaux débarquent.",
         "Ne laissez jamais sur une rive plus de renards que de poules, sinon les poules sont mangées. Hops vous prévient et la traversée ne compte pas.",
         "La barque ne porte que quelques animaux (le nombre est indiqué) et ne peut pas naviguer sans personne à bord. Au premier niveau, c'est le fermier qui rame : la barque peut donc partir vide, et le renard ne doit jamais rester seul avec la poule, ni la poule avec le maïs.",

@@ -13,7 +13,7 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
-import { FEET, Hull, Scene, Sprite } from "./Art";
+import { FEET, Hull, PORT, Scene, Sprite } from "./Art";
 import { boatOf, boxOf, slotOf } from "./geo";
 import {
   LEVELS,
@@ -156,7 +156,7 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
     };
   }, []);
   const land = dims.w >= 720 && (!full || dims.w > dims.h * 0.9);
-  const rootH = full ? Math.max(300, dims.h) : land ? Math.round(Math.min(dims.w * (664 / 1280), Math.max(420, dims.vh - 200))) : Math.round(Math.min(dims.w * (600 / 390), Math.max(480, dims.vh - 190)));
+  const rootH = full ? Math.max(300, dims.h) : land ? Math.round(Math.min(dims.w * (664 / 1280), Math.max(420, dims.vh - 200))) : Math.round(Math.min(dims.w * (PORT.h / PORT.w), Math.max(480, dims.vh - 190)));
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(setTimeout(fn, ms));
@@ -536,10 +536,10 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
           }
         />
       )}
-      <span className={s.tag} style={land ? { left: pctX(30), top: pctY(290) } : { right: "2%", top: pctY(384) }} aria-hidden="true">
+      <span className={s.tag} style={land ? { left: pctX(30), top: pctY(290) } : { left: "3%", top: pctY(406), maxWidth: pctX(118), whiteSpace: "normal", textAlign: "center" }} aria-hidden="true">
         {t.startBank}
       </span>
-      <span className={s.tag} style={land ? { left: pctX(884), top: pctY(290) } : { right: "3%", top: pctY(258) }} aria-hidden="true">
+      <span className={s.tag} style={land ? { left: pctX(884), top: pctY(290) } : { left: "3%", top: pctY(254), maxWidth: pctX(118), whiteSpace: "normal", textAlign: "center" }} aria-hidden="true">
         {t.safeBank}
       </span>
       {animals
@@ -593,7 +593,7 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
         <p>{spec.farmer ? t.ruleCorn : t.ruleFox}</p>
         <small>{t.boatHolds(cap)}</small>
       </aside>
-      <div className={s.row} style={land ? { left: pctX(392), top: pctY(588), width: pctX(496), height: pctY(64), ["--rw" as string]: 112, ["--cf" as string]: 22 } : { left: pctX(14), top: pctY(542), width: pctX(362), height: pctY(52), ["--rw" as string]: 56, ["--cf" as string]: 19 }}>
+      <div className={s.row} style={land ? { left: pctX(392), top: pctY(588), width: pctX(496), height: pctY(64), ["--rw" as string]: 112, ["--cf" as string]: 22 } : { left: pctX(14), top: pctY(602), width: pctX(362), height: pctY(52), ["--rw" as string]: 56, ["--cf" as string]: 19 }}>
         <button aria-label={t.undo} title={t.undo} type="button" className={s.round} onClick={undo} disabled={!(playing || !!eaten) || !history.length} data-act="undo">
           <UndoSvg />
         </button>

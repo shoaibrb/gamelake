@@ -1207,7 +1207,7 @@ const de: GuideSet = {
       intro:
         "Spiel Fluss überqueren kostenlos online: Rudere Füchse und Hühner in einem kleinen Boot über den Fluss, ohne dass jemand gefressen wird. Ein ruhiges Logikrätsel mit sieben Leveln, vom Bauern mit dem Fuchs bis zu sechs Paaren, mit Sternen für möglichst wenige Überfahrten, einem Tagesfluss und einem Zeig's-mir-Knopf, der die nächste Überfahrt zeigt. Ohne Download, fürs Handy gemacht.",
       howTo: [
-        "Alle starten am Startufer links. Tipp ein Tier an, um es ins Boot zu setzen, oder tipp es im Boot noch einmal an, um es wieder auszuladen.",
+        "Alle starten am Startufer (am Computer links, am Handy unten). Tipp ein Tier an, um es ins Boot zu setzen, oder tipp es im Boot noch einmal an, um es wieder auszuladen.",
         "Drück auf Fluss überqueren. Das Boot fährt ans andere Ufer, und die Tiere steigen aus.",
         "Lass an keinem Ufer mehr Füchse als Hühner zurück, sonst werden die Hühner gefressen. Hops warnt dich, und die Überfahrt zählt nicht.",
         "Das Boot fasst nur ein paar Tiere (die Zahl steht dabei) und kann nicht ohne Passagier ablegen. Im ersten Level rudert der Bauer, das Boot darf also leer fahren, und der Fuchs darf nie allein mit dem Huhn sein, das Huhn nie allein mit dem Mais.",

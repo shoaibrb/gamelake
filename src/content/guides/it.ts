@@ -1206,7 +1206,7 @@ const it: GuideSet = {
       intro:
         "Gioca ad Attraversa il fiume online gratis: porta volpi e galline dall’altra parte del fiume con una piccola barca, senza che nessuno venga mangiato. Un rilassante puzzle di logica con sette livelli, dal contadino con la volpe fino a sei coppie, stelle in base al numero minimo di traversate, un fiume del giorno e un pulsante Insegnami che ti mostra la prossima traversata. Senza scaricare nulla, pensato per il telefono.",
       howTo: [
-        "Tutti partono dalla riva di partenza, a sinistra. Tocca un animale per metterlo sulla barca, oppure toccalo di nuovo sulla barca per farlo scendere.",
+        "Tutti partono dalla riva di partenza (a sinistra sul computer, in basso sul telefono). Tocca un animale per metterlo sulla barca, oppure toccalo di nuovo sulla barca per farlo scendere.",
         "Premi Attraversa il fiume. La barca naviga fino all’altra riva e gli animali scendono.",
         "Non lasciare mai su una riva più volpi che galline, altrimenti le galline vengono mangiate. Hops ti avvisa e la traversata non conta.",
         "La barca porta solo pochi animali (c’è scritto quanti) e non può partire se non c’è nessuno a bordo. Nel primo livello rema il contadino, quindi la barca può partire vuota e la volpe non deve mai restare sola con la gallina, né la gallina con il grano.",
