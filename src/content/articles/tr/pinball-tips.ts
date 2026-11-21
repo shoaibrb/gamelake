@@ -57,12 +57,12 @@ const article: TranslatedArticle = {
               "inlanes",
             ],
           },
-          alt: "Pinball masasının alt kısmı. Limon yeşili noktalı bir çizgi topu sol iç şeritten kalkık sol palete kadar izliyor; top, paletle iç şerit arasındaki köşede duruyor.",
+          alt: "Pinball masasının alt kısmı. Altın rengi noktalı bir çizgi topu sol iç şeritten kalkık sol palete kadar izliyor; top, paletle iç şerit arasındaki köşede duruyor.",
           caption: "Top gelirken paleti yukarıda tut: köşeye yuvarlanır ve durur.",
         },
         {
           type: "tip",
-          text: "Masanın altındaki **Öğret**'e bas, Hops nişanı seninle birlikte alsın: gitmeye değer sıradaki atışı halkayla işaretler, topun olması gereken yere palette limon yeşili bir nokta koyar ve doğru anda **VUR!** gösterir. Masa da biraz yavaşlar. Yardımlı oyunlar pratiktir, rekora sayılmaz.",
+          text: "Masanın altındaki **Öğret**'e bas, Hops nişanı seninle birlikte alsın: gitmeye değer sıradaki atışı halkayla işaretler, topun olması gereken yere palette altın rengi bir nokta koyar ve doğru anda **VUR!** gösterir. Masa da biraz yavaşlar. Yardımlı oyunlar pratiktir, rekora sayılmaz.",
         },
         {
           type: "p",
@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
           items: [
             "**Tabandan ortaya kadar:** neredeyse dik yukarı, üç düşen hedefe. Onlar devrikken aynı atış Girdap'a kadar gider.",
             "**Ortanın biraz ötesinde:** yukarı ve sağa, M-O-O-N hedeflerine.",
-            "**Uca yakın:** daha yatık, masanın karşısına; fener şeridinin dibindeki fırlatma deliğine gider, delik de topu şeritten yukarı fırlatıp tepeyi dolandırır.",
+            "**Uca yakın:** daha yatık, masanın karşısına; teleskop şeridinin dibindeki fırlatma deliğine gider, delik de topu şeritten yukarı fırlatıp tepeyi dolandırır.",
           ],
         },
         {
@@ -122,12 +122,12 @@ const article: TranslatedArticle = {
             ],
             labels: ["drops", "whirlpool", "light"],
           },
-          alt: "Duran sol palette üç topla tüm pinball masası: mile yakın, ortada ve uca yakın. Mildeki toptan limon yeşili bir ok neredeyse dik olarak düşen hedeflere, ötesindeki Girdap'a; ortadaki toptan bir ok yukarı ve sağa, M-O-O-N hedeflerine; uçtaki toptan daha yatık bir ok masayı geçip sağdaki fener şeridinin dibindeki fırlatma deliğine düşüyor, sonra şeritten dümdüz yukarı çıkıyor.",
+          alt: "Duran sol palette üç topla tüm pinball masası: mile yakın, ortada ve uca yakın. Mildeki toptan altın rengi bir ok neredeyse dik olarak düşen hedeflere, ötesindeki Girdap'a; ortadaki toptan bir ok yukarı ve sağa, M-O-O-N hedeflerine; uçtaki toptan daha yatık bir ok masayı geçip sağdaki teleskop şeridinin dibindeki fırlatma deliğine düşüyor, sonra şeritten dümdüz yukarı çıkıyor.",
           caption: "Sol paletten üç atış; oyunun kendi fiziğiyle çizildi.",
         },
         {
           type: "p",
-          text: "Sağ palet bunun aynadaki görüntüsüdür: tabandan ortaya kadar topu yukarı ve sola, ağzı ona bakan **Sazlık Koyu**'na yollar (en temiz atış paletin ortasından gelir); uca yakın vurunca top masayı geçip **sol yörüngenin** dibindeki fırlatma deliğine gider. Paleti indirdiğinde yakalanmış top tabandan uca doğru yuvarlandığı için **erken** vurmak dik atışı, **geç** vurmak çapraz atışı verir. İki yörüngenin zamanlamasını öğrenirsen görevler çok daha hızlı gelir.",
+          text: "Sağ palet bunun aynadaki görüntüsüdür: tabandan ortaya kadar topu yukarı ve sola, ağzı ona bakan **Kuyruklu Yıldız Koyu**'na yollar (en temiz atış paletin ortasından gelir); uca yakın vurunca top masayı geçip **sol yörüngenin** dibindeki fırlatma deliğine gider. Paleti indirdiğinde yakalanmış top tabandan uca doğru yuvarlandığı için **erken** vurmak dik atışı, **geç** vurmak çapraz atışı verir. İki yörüngenin zamanlamasını öğrenirsen görevler çok daha hızlı gelir.",
         },
       ],
     },
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Sol yörünge ve fener şeridi masadaki en zor atışlardır, ama en çok kazandıranlardan da ikisidir (1.000 ve 2.000; çoklu topta 3.000 ve 4.000). İkisi de **çapraz atıştır**: sağdaki fener şeridi **sol** paletten, sol yörünge ise **sağ** paletten yapılır. İkisi de yatık bir atış ister, bu yüzden paletin dış kısmından, uca doğru gelir. Tabana yakın vuruşlar dik çıkar: sağ paletten Sazlık Koyu'na, sol paletten düşen hedeflere, Girdap'a ve M-O-O-N'a.",
+          text: "Sol yörünge ve teleskop şeridi masadaki en zor atışlardır, ama en çok kazandıranlardan da ikisidir (1.000 ve 2.000; çoklu topta 3.000 ve 4.000). İkisi de **çapraz atıştır**: sağdaki teleskop şeridi **sol** paletten, sol yörünge ise **sağ** paletten yapılır. İkisi de yatık bir atış ister, bu yüzden paletin dış kısmından, uca doğru gelir. Tabana yakın vuruşlar dik çıkar: sağ paletten Kuyruklu Yıldız Koyu'na, sol paletten düşen hedeflere, Girdap'a ve M-O-O-N'a.",
         },
         {
           type: "diagram",
@@ -169,7 +169,7 @@ const article: TranslatedArticle = {
             ],
             labels: ["scoops", "light", "orbits"],
           },
-          alt: "İki çapraz atışın olduğu tüm pinball masası. Sol paletin dış kısmındaki bir toptan limon yeşili bir ok masayı geçip sağdaki fener şeridinin dibindeki kesikli plakaya gidiyor, sonra şeritten dümdüz yukarı çıkıyor. Sağ paletin dış kısmındaki bir toptan aynadaki görüntüsü olan bir ok sol yörüngenin dibindeki plakaya gidip o şeritten yukarı çıkıyor. Etiketler iki fırlatma deliğini, fener şeridini ve yörüngeyi gösteriyor.",
+          alt: "İki çapraz atışın olduğu tüm pinball masası. Sol paletin dış kısmındaki bir toptan altın rengi bir ok masayı geçip sağdaki teleskop şeridinin dibindeki kesikli plakaya gidiyor, sonra şeritten dümdüz yukarı çıkıyor. Sağ paletin dış kısmındaki bir toptan aynadaki görüntüsü olan bir ok sol yörüngenin dibindeki plakaya gidip o şeritten yukarı çıkıyor. Etiketler iki fırlatma deliğini, teleskop şeridini ve yörüngeyi gösteriyor.",
           caption: "İki çapraz atış, oyunun kendi fiziğiyle çizildi: her biri topu şeritten yukarı fırlatan bir delikte biter.",
         },
         {
@@ -179,15 +179,15 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "Atışı yapacak palette **topu yakala**: fener şeridi için sol palet, sol yörünge için sağ palet. Top iç şeridin yanındaki köşede durana kadar paleti yukarıda tut.",
+            "Atışı yapacak palette **topu yakala**: teleskop şeridi için sol palet, sol yörünge için sağ palet. Top iç şeridin yanındaki köşede durana kadar paleti yukarıda tut.",
             "**Bırak.** Palet iner ve top uca doğru yuvarlanmaya başlar.",
-            "**Top paletin yaklaşık üçte ikisine gelince vur**, uca varmadan hemen önce. Bir an erken vurursan M-O-O-N'a (sol palet) ya da Sazlık Koyu'na (sağ palet) gider; çok geç vurursan ıskalarsın.",
+            "**Top paletin yaklaşık üçte ikisine gelince vur**, uca varmadan hemen önce. Bir an erken vurursan M-O-O-N'a (sol palet) ya da Kuyruklu Yıldız Koyu'na (sağ palet) gider; çok geç vurursan ıskalarsın.",
             "**Kesikli plakaya nişan al**, şeridin tepesine değil: gerisini fırlatma deliği halleder.",
           ],
         },
         {
           type: "tip",
-          text: "Doğru an çok kısadır ve hareket hâlindeki bir topa yapılan iyi bir vuruş bile yan şeride ancak dört denemeden birinde girer; bu yüzden fırsat buldukça önce topu yakala ve Kolay'da çalış. **Öğret**'e bas, Hops palette vuracağın yere limon yeşili bir nokta koysun.",
+          text: "Doğru an çok kısadır ve hareket hâlindeki bir topa yapılan iyi bir vuruş bile yan şeride ancak dört denemeden birinde girer; bu yüzden fırsat buldukça önce topu yakala ve Kolay'da çalış. **Öğret**'e bas, Hops palette vuracağın yere altın rengi bir nokta koysun.",
         },
       ],
     },
@@ -196,7 +196,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Masadaki her puan ×1'den ×5'e kadar çarpanla çarpılır ve top düşünce çarpan sıfırlanır. Bu yüzden üstteki dört **L-A-K-E şeridi** her topun başında en iyi hedeftir: bir basamak çıkmak için dördünü de yak.",
+          text: "Masadaki her puan ×1'den ×5'e kadar çarpanla çarpılır ve top düşünce çarpan sıfırlanır. Bu yüzden üstteki dört **S-T-A-R şeridi** her topun başında en iyi hedeftir: bir basamak çıkmak için dördünü de yak.",
         },
         {
           type: "tip",
@@ -279,7 +279,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Girdap kilidini yakmak için üç düşen hedefi devir, sonra bir topu Girdap'a sokup kilitle. Bunu üç kez yaparsan çoklu top jackpot yanık olarak başlar. **Jackpot** için topu Girdap'a sok; her jackpottan sonra onu yeniden yakmak için bir **yörünge** ya da **Sazlık Koyu**'na bir atış yap, sonra Girdap'a dön.",
+          text: "Girdap kilidini yakmak için üç düşen hedefi devir, sonra bir topu Girdap'a sokup kilitle. Bunu üç kez yaparsan çoklu top jackpot yanık olarak başlar. **Jackpot** için topu Girdap'a sok; her jackpottan sonra onu yeniden yakmak için bir **yörünge** ya da **Kuyruklu Yıldız Koyu**'na bir atış yap, sonra Girdap'a dön.",
         },
         {
           type: "p",
@@ -292,11 +292,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Masanın üstündeki çubuk o anki görevini gösterir ve her görev 5.000 ile 50.000 arası bonus öder. Görevler seni önemli atışlara mantıklı bir sırayla yönlendirir: önce şeritler, sonra Sazlık Koyu, Girdap, fener şeridi, M-O-O-N ve en sonunda her yörünge, Sazlık Koyu ve Girdap atışının 40 saniye boyunca 10.000 ettiği **Gece Yarısı Gölü**. Top düşünce ilerleme kaybolmaz, o yüzden azar azar devam et.",
+          text: "Masanın üstündeki çubuk o anki görevini gösterir ve her görev 5.000 ile 50.000 arası bonus öder. Görevler seni önemli atışlara mantıklı bir sırayla yönlendirir: önce şeritler, sonra Kuyruklu Yıldız Koyu, Girdap, teleskop şeridi, M-O-O-N ve en sonunda her yörünge, Kuyruklu Yıldız Koyu ve Girdap atışının 40 saniye boyunca 10.000 ettiği **Gece Yarısı Göğü**. Top düşünce ilerleme kaybolmaz, o yüzden azar azar devam et.",
         },
         {
           type: "p",
-          text: "Yörüngeler, Sazlık Koyu, Girdap, M-O-O-N ve düşen hedef dizisi **büyük atış** sayılır. 4 saniye içinde iki tane yaparsan kombo sayısı × 500 puanlık bir kombo alırsın ve zincir sürdükçe sayı artmaya devam eder. Girdap iyi bir başlangıçtır: topu bir an tutar, sonra bir sonraki atışa hazır şekilde sol palete gönderir.",
+          text: "Yörüngeler, Kuyruklu Yıldız Koyu, Girdap, M-O-O-N ve düşen hedef dizisi **büyük atış** sayılır. 4 saniye içinde iki tane yaparsan kombo sayısı × 500 puanlık bir kombo alırsın ve zincir sürdükçe sayı artmaya devam eder. Girdap iyi bir başlangıçtır: topu bir an tutar, sonra bir sonraki atışa hazır şekilde sol palete gönderir.",
         },
       ],
     },
@@ -316,7 +316,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Topu yan şeritlerden nasıl yukarı çıkarırım?",
-      "Çapraz atışla: sağdaki fener şeridi için sol palet, sol yörünge için sağ palet. Topu yakala, paletten aşağı yuvarlanmasına izin ver ve uca giden yolun yaklaşık üçte ikisine gelince vur. Topun yalnızca şeridin dibindeki kesikli plakaya ulaşması yeter: oradaki fırlatma deliği topu yakalayıp şeritten yukarı fırlatır ve tepeyi dolandırır.",
+      "Çapraz atışla: sağdaki teleskop şeridi için sol palet, sol yörünge için sağ palet. Topu yakala, paletten aşağı yuvarlanmasına izin ver ve uca giden yolun yaklaşık üçte ikisine gelince vur. Topun yalnızca şeridin dibindeki kesikli plakaya ulaşması yeter: oradaki fırlatma deliği topu yakalayıp şeritten yukarı fırlatır ve tepeyi dolandırır.",
     ],
     [
       "Pinball'da cradle (topu yakalamak) nedir?",

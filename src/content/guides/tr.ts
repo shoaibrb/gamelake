@@ -1650,19 +1650,19 @@ const tr: GuideSet = {
     },
     pinball: {
       intro:
-        "Ay ışığındaki bir gölün üstünde ücretsiz pinball oyunu; telefon ve bilgisayar için. Topu fener şeridine ve sol yörüngeye, Sazlık Koyu'na ve Girdap'a at, çoklu top için üç top kilitle, altı görevi tamamla ve en yüksek puanı kovala. Üç zorluk seviyesi, herkese aynı Günün masası ve 3 dakikalık çevrim içi puan yarışı.",
+        "Yıldızlı bir gece göğünün altında ücretsiz pinball oyunu; telefon ve bilgisayar için. Topu teleskop şeridine ve sol yörüngeye, Kuyruklu Yıldız Koyu'na ve Girdap'a at, çoklu top için üç top kilitle, altı görevi tamamla ve en yüksek puanı kovala. Üç zorluk seviyesi, herkese aynı Günün masası ve 3 dakikalık çevrim içi puan yarışı.",
       howTo: [
         "Topu fırlatıcıyla at: masada aşağı sürükleyip bırak (ya da Boşluk'a basılı tutup bırak). Ne kadar çekersen o kadar sert gider.",
         "O paleti kaldırmak için masanın sol ya da sağ yarısına dokun; yukarıda tutmak için basılı tut. Klavyede ← ve → (ya da Z ve M) kullan.",
-        "Tamponlar, hedefler, yörüngeler ve Sazlık Koyu'yla puan topla. Çarpanı ×5'e kadar artırmak için üstteki dört L-A-K-E şeridinden de geç.",
+        "Tamponlar, hedefler, yörüngeler ve Kuyruklu Yıldız Koyu'yla puan topla. Çarpanı ×5'e kadar artırmak için üstteki dört S-T-A-R şeridinden de geç.",
         "Girdap kilidini yakmak için üç düşen hedefi devir, sonra bir topu Girdap'a sokup kilitle. Üç top kilitleyince çoklu top başlar: iki top daha gelir ve Girdap jackpot verir.",
         "Top paletlerin arasından ya da iki yandaki dış şeritlerden birinden düşerse kaybolur. 3 topun var (Kolay'da 5); son top düşünce oyun biter.",
       ],
       tips: [
-        "Pinball'a yeni misin? Öğret'e bas: Hops sıradaki atışı işaretler, palete yeşil bir nokta koyar ve ne zaman vuracağını söyler. Yardımlı oyunlar pratiktir, rekora sayılmaz.",
+        "Pinball'a yeni misin? Öğret'e bas: Hops sıradaki atışı işaretler, palete altın rengi bir nokta koyar ve ne zaman vuracağını söyler. Yardımlı oyunlar pratiktir, rekora sayılmaz.",
         "Topu yakalayıp durdurmak için bir paleti yukarıda tut. Sonra sakin bir atışla nişan alabilirsin.",
         "Topun paletteki yeri atışı belirler: tabana yakınsa top neredeyse dik çıkar, uca yakınsa masanın karşısına gider.",
-        "Yan şeritler çapraz atıştır: fener şeridi için sol palet, sol yörünge için sağ palet; uca yakın vur. Dipteki kesikli plakaya ulaşmak yeter: fırlatma deliği topu şeritten yukarı fırlatır.",
+        "Yan şeritler çapraz atıştır: teleskop şeridi için sol palet, sol yörünge için sağ palet; uca yakın vur. Dipteki kesikli plakaya ulaşmak yeter: fırlatma deliği topu şeritten yukarı fırlatır.",
         "Masanın üstündeki görev çubuğunu takip et: her görev sıradaki değerli atışları gösterir ve bitince büyük bir bonus verir.",
         "Alışkanlıkla iki paleti birden kaldırma: ortada boşluk bırakır.",
         "Topu yanıp sönen üst şeritten geçirecek güçte fırlat: 5.000 puanlık ustalık atışı.",
@@ -1672,7 +1672,7 @@ const tr: GuideSet = {
       faq: [
         ["Pinball nasıl oynanır?", "Topu fırlatıcıyla at ve alttaki iki paletle oyunda tut. Topun dokunduğu her tampon, hedef ve şerit puan getirir. Top paletleri geçerse kaybolur; son top da düşünce oyun biter. Amaç en yüksek puan."],
         ["Telefonda paletleri nasıl kullanırım?", "Sol palet için masanın sol yarısına, sağ palet için sağ yarısına dokunup basılı tut. İki başparmağını birden kullanabilirsin. Fırlatmak için aşağı sürükleyip bırak ya da sağdaki atış şeridine dokun."],
-        ["Çoklu top nedir?", "Ortadaki üç düşen hedefi devirerek Girdap kilidini yak, sonra topu Girdap'a sokup kilitle. Üç top kilitleyince iki top daha fırlar. Birden fazla topun varken Girdap 7.500 puanlık jackpot verir (çarpanla birlikte); bir yörünge ya da Sazlık Koyu'na bir atış onu yeniden yakar."],
+        ["Çoklu top nedir?", "Ortadaki üç düşen hedefi devirerek Girdap kilidini yak, sonra topu Girdap'a sokup kilitle. Üç top kilitleyince iki top daha fırlar. Birden fazla topun varken Girdap 7.500 puanlık jackpot verir (çarpanla birlikte); bir yörünge ya da Kuyruklu Yıldız Koyu'na bir atış onu yeniden yakar."],
         ["Ustalık atışı nedir?", "Top fırlatıcıdayken üst şeritlerden biri yanıp söner. Topu tam o şeritten geçecek güçte fırlatırsan 5.000 puan kazanırsın."],
         ["Bu pinball oyununda tilt var mı?", "Hayır. Burada masayı itmek ya da sarsmak yok, yani bu yüzden asla top kaybetmezsin. Ayrıca Kolay'da geri tepme hep açıktır ve fırlattıktan sonra kaybettiğin top daha uzun süre geri verilir."],
         ["Bu pinball oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve hesap yok."],

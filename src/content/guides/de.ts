@@ -1650,19 +1650,19 @@ const de: GuideSet = {
     },
     pinball: {
       intro:
-        "Ein kostenloses Flipper-Spiel auf einem See im Mondlicht, gemacht für Handy und Computer. Schieß die Kugel in die Leuchtturm-Bahn und den linken Orbit, in die Schilfbucht und den Strudel, sperr drei Kugeln für Multiball ein, erfüll sechs Missionen und jag den Highscore. Drei Stufen, ein Tisch des Tages für alle und ein 3-Minuten-Punkterennen online.",
+        "Ein kostenloses Flipper-Spiel unter einem Sternenhimmel, gemacht für Handy und Computer. Schieß die Kugel in die Teleskop-Bahn und den linken Orbit, in die Kometenbucht und den Sternenstrudel, sperr drei Kugeln für Multiball ein, erfüll sechs Missionen und jag den Highscore. Drei Stufen, ein Tisch des Tages für alle und ein 3-Minuten-Punkterennen online.",
       howTo: [
         "Schieß die Kugel mit dem Abzug ab: auf dem Tisch nach unten ziehen und loslassen (oder Leertaste halten und loslassen). Je weiter du ziehst, desto fester.",
         "Tippe auf die linke oder rechte Tischhälfte, um diesen Flipper zu heben; halte den Finger, damit er oben bleibt. Auf der Tastatur: ← und → (oder Z und M).",
-        "Punkte gibt es für Bumper, Ziele, Orbits und die Schilfbucht. Roll durch alle vier L-A-K-E-Bahnen oben, um den Multiplikator zu erhöhen, bis ×5.",
-        "Wirf die drei Fallziele um, damit das Einsperren im Strudel aufleuchtet, und schieß dann eine Kugel in den Strudel, um sie einzusperren. Bei drei eingesperrten Kugeln startet Multiball: Zwei Kugeln kommen dazu, und der Strudel zahlt einen Jackpot.",
+        "Punkte gibt es für Bumper, Ziele, Orbits und die Kometenbucht. Roll durch alle vier S-T-A-R-Bahnen oben, um den Multiplikator zu erhöhen, bis ×5.",
+        "Wirf die drei Fallziele um, damit das Einsperren im Sternenstrudel aufleuchtet, und schieß dann eine Kugel in den Sternenstrudel, um sie einzusperren. Bei drei eingesperrten Kugeln startet Multiball: Zwei Kugeln kommen dazu, und der Sternenstrudel zahlt einen Jackpot.",
         "Fällt die Kugel zwischen den Flippern oder durch eine der beiden Außenbahnen, ist sie verloren. Du hast 3 Kugeln (5 auf Leicht); das Spiel endet, wenn die letzte durchfällt.",
       ],
       tips: [
-        "Neu beim Flippern? Tippe auf Zeig's mir: Hops markiert den nächsten Schuss, setzt einen grünen Punkt auf den Flipper und ruft, wann du flippern sollst. Angeleitete Spiele sind Übung und zählen nicht für den Rekord.",
+        "Neu beim Flippern? Tippe auf Zeig's mir: Hops markiert den nächsten Schuss, setzt einen goldenen Punkt auf den Flipper und ruft, wann du flippern sollst. Angeleitete Spiele sind Übung und zählen nicht für den Rekord.",
         "Halte einen Flipper oben, um die Kugel zu fangen und anzuhalten. Dann kannst du in Ruhe zielen.",
         "Wo die Kugel auf dem Flipper liegt, bestimmt den Schuss: nah am Drehpunkt geht sie fast gerade hoch, nah an der Spitze quer über den Tisch.",
-        "Die Seitenbahnen sind Querschüsse: der linke Flipper für die Leuchtturm-Bahn, der rechte für den linken Orbit, getroffen nah an der Spitze. Es reicht, die gestrichelte Platte am Fuß zu erreichen: Das Auswurfloch schießt die Kugel die Bahn hinauf.",
+        "Die Seitenbahnen sind Querschüsse: der linke Flipper für die Teleskop-Bahn, der rechte für den linken Orbit, getroffen nah an der Spitze. Es reicht, die gestrichelte Platte am Fuß zu erreichen: Das Auswurfloch schießt die Kugel die Bahn hinauf.",
         "Folg der Missionsleiste über dem Tisch: Jede Mission zeigt dir die nächsten lohnenden Schüsse und bringt einen dicken Bonus, wenn sie geschafft ist.",
         "Heb nicht aus Gewohnheit beide Flipper gleichzeitig: das öffnet eine Lücke in der Mitte.",
         "Schieß mit genau der richtigen Kraft durch die blinkende Bahn oben: ein Skill Shot für 5.000 Punkte.",
@@ -1672,7 +1672,7 @@ const de: GuideSet = {
       faq: [
         ["Wie spielt man Flipper?", "Schieß die Kugel mit dem Abzug ab und halte sie mit den zwei Flippern unten im Spiel. Jeder Bumper, jedes Ziel und jede Bahn, die sie trifft, bringt Punkte. Fällt die Kugel an den Flippern vorbei, ist sie weg, und mit der letzten Kugel endet das Spiel. Ziel ist der höchste Punktestand."],
         ["Wie flippere ich auf dem Handy?", "Tippe und halte die linke Tischhälfte für den linken Flipper und die rechte für den rechten. Beide Daumen gleichzeitig gehen auch. Zum Abschießen nach unten ziehen und loslassen, oder auf die Abschussbahn rechts tippen."],
-        ["Was ist Multiball?", "Wirf die drei Fallziele in der Mitte um, damit das Einsperren im Strudel aufleuchtet, und schieß die Kugel hinein, um sie einzusperren. Bei drei eingesperrten Kugeln kommen zwei weitere ins Spiel. Solange mehr als eine rollt, zahlt der Strudel einen Jackpot von 7.500 Punkten (mal Multiplikator), und ein Orbit oder ein Schuss in die Schilfbucht leuchtet ihn wieder auf."],
+        ["Was ist Multiball?", "Wirf die drei Fallziele in der Mitte um, damit das Einsperren im Sternenstrudel aufleuchtet, und schieß die Kugel hinein, um sie einzusperren. Bei drei eingesperrten Kugeln kommen zwei weitere ins Spiel. Solange mehr als eine rollt, zahlt der Sternenstrudel einen Jackpot von 7.500 Punkten (mal Multiplikator), und ein Orbit oder ein Schuss in die Kometenbucht leuchtet ihn wieder auf."],
         ["Was ist ein Skill Shot?", "Eine der Bahnen oben blinkt, während die Kugel auf dem Abzug liegt. Schieß mit genau der richtigen Kraft, damit die Kugel durch diese Bahn rollt, und du bekommst 5.000 Punkte."],
         ["Hat dieser Flipper einen Tilt?", "Nein. Rütteln oder Anstoßen gibt es hier nicht, du verlierst also nie eine Kugel durch Tilt. Bei Leicht leuchtet der Kickback außerdem immer, und nach dem Abschuss bekommst du eine verlorene Kugel länger zurück."],
         ["Ist dieses Flipper-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],

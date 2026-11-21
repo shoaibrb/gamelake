@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Chaque table est différente, mais la plupart partagent les mêmes éléments de base. Les voici sur la table Lac de minuit de GameLake :",
+          text: "Chaque table est différente, mais la plupart partagent les mêmes éléments de base. Les voici sur la table Ciel de minuit de GameLake :",
         },
         {
           type: "diagram",
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "La table de flipper Lac de minuit de GameLake vue du dessus. En haut, quatre couloirs marqués L, A, K et E, avec trois bumpers en forme de lanterne en dessous. À gauche, la Baie des Roseaux : une chambre fermée par des murs, avec trois petits bumpers à l'intérieur et une large entrée tournée vers le flip droit. De chaque côté de la table, un couloir monte et fait le tour du haut : à gauche l'orbite gauche, avec un spinner, et à droite le couloir du phare, chacun avec un trou éjecteur à son pied. À droite du centre, le trou rond du Tourbillon, avec quatre cibles marquées M, O, O et N sur le mur voisin. Au centre, une rangée de trois cibles tombantes. Près du bas, les lampes du multiplicateur, deux slingshots au-dessus de deux flips vert citron, un couloir intérieur et un couloir extérieur de chaque côté, et le trou entre les flips.",
+          alt: "La table de flipper Ciel de minuit de GameLake vue du dessus. En haut, quatre couloirs marqués S, T, A et R, avec trois bumpers en forme de planète en dessous. À gauche, la Baie des Comètes : une chambre fermée par des murs, avec trois petits bumpers à l'intérieur et une large entrée tournée vers le flip droit. De chaque côté de la table, un couloir monte et fait le tour du haut : à gauche l'orbite gauche, avec un spinner, et à droite le couloir du télescope, chacun avec un trou éjecteur à son pied. À droite du centre, le trou rond du Tourbillon, avec quatre cibles marquées M, O, O et N sur le mur voisin. Au centre, une rangée de trois cibles tombantes. Près du bas, les lampes du multiplicateur, deux slingshots au-dessus de deux flips ivoire, un couloir intérieur et un couloir extérieur de chaque côté, et le trou entre les flips.",
           caption: "Les principaux éléments de la table. Le couloir de lancement avec le lanceur remonte le long du côté droit.",
         },
         {
@@ -57,11 +57,11 @@ const article: TranslatedArticle = {
           items: [
             "**Lanceur et couloir de lancement :** le ressort à droite qui lance chaque nouvelle bille.",
             "**Flips :** vos commandes. Chacun se lève quand vous appuyez sur son bouton.",
-            "**Bumpers :** des plots ronds qui repoussent la bille quand elle les touche. Ici, trois lanternes lumineuses sous les couloirs du haut et trois petits bumpers dans la Baie des Roseaux.",
+            "**Bumpers :** des plots ronds qui repoussent la bille quand elle les touche. Ici, trois planètes lumineuses sous les couloirs du haut et trois petits bumpers dans la Baie des Comètes.",
             "**Slingshots :** les triangles au-dessus des flips. Leurs côtés en caoutchouc renvoient la bille d'un côté à l'autre de la table.",
-            "**Couloirs :** des passages étroits où roule la bille. Ici, les quatre couloirs L-A-K-E du haut.",
-            "**Orbites :** des couloirs qui montent le long des côtés de la table et font le tour du haut. L'orbite gauche contient un spinner ; celle de droite est le couloir du phare. Au pied de chacune se trouve un **trou éjecteur** : une bille qui roule sur sa plaque en pointillés tombe dedans et repart tout droit vers le haut du couloir. Une bille envoyée dans une orbite redescend par l'autre et passe par-dessus le trou de ce couloir.",
-            "**Baie des Roseaux :** une poche fermée par des murs, à gauche, avec trois petits bumpers à l'intérieur. Sa large entrée fait face au flip droit, et un tir dedans rapporte gros.",
+            "**Couloirs :** des passages étroits où roule la bille. Ici, les quatre couloirs S-T-A-R du haut.",
+            "**Orbites :** des couloirs qui montent le long des côtés de la table et font le tour du haut. L'orbite gauche contient un spinner ; celle de droite est le couloir du télescope. Au pied de chacune se trouve un **trou éjecteur** : une bille qui roule sur sa plaque en pointillés tombe dedans et repart tout droit vers le haut du couloir. Une bille envoyée dans une orbite redescend par l'autre et passe par-dessus le trou de ce couloir.",
+            "**Baie des Comètes :** une poche fermée par des murs, à gauche, avec trois petits bumpers à l'intérieur. Sa large entrée fait face au flip droit, et un tir dedans rapporte gros.",
             "**Cibles :** des choses à toucher. Les cibles fixes (M, O, O et N, à droite) restent en place ; les cibles tombantes (les trois du centre) s'abaissent quand on les touche.",
             "**Trou de capture :** un trou qui retient la bille. Sur cette table, c'est le Tourbillon, à droite du centre. Il attrape la bille à chaque fois, la garde un instant et la renvoie vers le flip gauche ; quand les trois cibles tombantes sont à terre, il bloque la bille à la place.",
             "**Spinner :** le volet en travers de l'orbite gauche. Il tourne au passage de la bille et marque à chaque tour.",
@@ -177,11 +177,11 @@ const article: TranslatedArticle = {
               "50 par tour",
             ],
             [
-              "Bumper lanterne",
-              "100, 50 ou 25 (chaque lanterne a sa valeur)",
+              "Bumper planète",
+              "100, 50 ou 25 (chaque planète a sa valeur)",
             ],
             [
-              "Bumper de la Baie des Roseaux",
+              "Bumper de la Baie des Comètes",
               "50",
             ],
             [
@@ -193,7 +193,7 @@ const article: TranslatedArticle = {
               "500 quand elle s'allume (les quatre : +2 500 et les deux kickbacks s'allument)",
             ],
             [
-              "Couloir L-A-K-E du haut",
+              "Couloir S-T-A-R du haut",
               "500 quand il s'allume (les quatre : +1 500 et le multiplicateur monte)",
             ],
             [
@@ -201,11 +201,11 @@ const article: TranslatedArticle = {
               "1 000 (3 000 en multibille)",
             ],
             [
-              "Tir dans la Baie des Roseaux",
+              "Tir dans la Baie des Comètes",
               "1 500 (3 000 en multibille)",
             ],
             [
-              "Couloir du phare",
+              "Couloir du télescope",
               "2 000 (4 000 en multibille)",
             ],
             [
@@ -250,12 +250,12 @@ const article: TranslatedArticle = {
           rows: [
             [
               "1",
-              "Allumer les quatre couloirs L-A-K-E",
+              "Allumer les quatre couloirs S-T-A-R",
               "5 000",
             ],
             [
               "2",
-              "Rebondir 25 fois sur les bumpers de la Baie des Roseaux",
+              "Rebondir 25 fois sur les bumpers de la Baie des Comètes",
               "7 500",
             ],
             [
@@ -265,7 +265,7 @@ const article: TranslatedArticle = {
             ],
             [
               "4",
-              "Réussir 5 fois le couloir du phare",
+              "Réussir 5 fois le couloir du télescope",
               "15 000",
             ],
             [
@@ -275,7 +275,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Lac de minuit : 3 gros tirs (orbites, Baie des Roseaux ou Tourbillon) en 40 secondes, à 10 000 chacun",
+              "Ciel de minuit : 3 gros tirs (orbites, Baie des Comètes ou Tourbillon) en 40 secondes, à 10 000 chacun",
               "50 000",
             ],
           ],
@@ -312,7 +312,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Le multibille démarre avec le **jackpot** allumé : envoyez la bille dans le Tourbillon pour 7 500 points (fois votre multiplicateur). Après un jackpot, réussissez une orbite ou un tir dans la Baie des Roseaux pour le rallumer. Pendant le multibille, ces tirs paient aussi davantage. Il s'arrête quand il ne vous reste qu'une bille.",
+          text: "Le multibille démarre avec le **jackpot** allumé : envoyez la bille dans le Tourbillon pour 7 500 points (fois votre multiplicateur). Après un jackpot, réussissez une orbite ou un tir dans la Baie des Comètes pour le rallumer. Pendant le multibille, ces tirs paient aussi davantage. Il s'arrête quand il ne vous reste qu'une bille.",
         },
       ],
     },

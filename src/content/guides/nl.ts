@@ -1648,19 +1648,19 @@ const nl: GuideSet = {
     },
     pinball: {
       intro:
-        "Flipperkast is een gratis flipperspel in je browser, gemaakt voor telefoon en computer, met een maanverlicht meer als decor. Schiet de bal de Lighthouse-baan en de linkerorbit op, naar Reed Bay en de Whirlpool, vang drie ballen voor multiball, werk zes missies af en ga voor een hoge score. Je kiest uit drie moeilijkheidsniveaus, er is een dagelijkse tafel die voor iedereen hetzelfde is en een online scorerace van 3 minuten.",
+        "Flipperkast is een gratis flipperspel in je browser, gemaakt voor telefoon en computer, onder een sterrenhemel. Schiet de bal de telescoopbaan en de linkerorbit op, naar de Komeetbaai en de Sterrennevel, vang drie ballen voor multiball, werk zes missies af en ga voor een hoge score. Je kiest uit drie moeilijkheidsniveaus, er is een dagelijkse tafel die voor iedereen hetzelfde is en een online scorerace van 3 minuten.",
       howTo: [
         "Lanceer de bal met de plunger: sleep omlaag op de tafel en laat los (of houd Spatie ingedrukt en laat los). Hoe verder je trekt, hoe harder de bal gaat.",
         "Tik op de linker- of rechterhelft van de tafel om die flipper omhoog te brengen. Houd vast om hem omhoog te houden. Op een toetsenbord gebruik je ← en → (of Z en M).",
-        "Scoor door de bumpers, doelen, orbits en Reed Bay te raken. Rol door alle vier de L-A-K-E-banen bovenaan om je scoremultiplier te verhogen, tot ×5.",
-        "Schakel de drie drop targets uit om het slot van de Whirlpool te laten oplichten en schiet dan een bal in de Whirlpool om hem vast te zetten. Zet je er drie vast, dan start multiball: er komen twee ballen bij en de Whirlpool geeft een jackpot.",
+        "Scoor door de bumpers, doelen, orbits en de Komeetbaai te raken. Rol door alle vier de S-T-A-R-banen bovenaan om je scoremultiplier te verhogen, tot ×5.",
+        "Schakel de drie drop targets uit om het slot van de Sterrennevel te laten oplichten en schiet dan een bal in de Sterrennevel om hem vast te zetten. Zet je er drie vast, dan start multiball: er komen twee ballen bij en de Sterrennevel geeft een jackpot.",
         "Als de bal tussen de flippers door valt of via een outlane aan de zijkant verdwijnt, ben je hem kwijt. Je hebt 3 ballen (5 op Makkelijk). Het spel is afgelopen als de laatste bal weg is.",
       ],
       tips: [
-        "Nieuw met flipperen? Tik op Leer het me: Hops omcirkelt de volgende schot om voor te gaan, zet een limoengroene stip op de flipper en roept wanneer je moet flipperen. Spellen met coaching tellen als oefening en niet mee voor je records.",
+        "Nieuw met flipperen? Tik op Leer het me: Hops omcirkelt de volgende schot om voor te gaan, zet een gouden stip op de flipper en roept wanneer je moet flipperen. Spellen met coaching tellen als oefening en niet mee voor je records.",
         "Houd een flipper omhoog om de bal op te vangen en stil te leggen. Dan kun je rustig mikken in plaats van wild te slaan.",
         "Waar de bal op de flipper ligt, bepaalt het schot: dicht bij de basis gaat hij bijna recht omhoog, bij de punt gaat hij dwars over de tafel.",
-        "De zijbanen zijn gekruiste schoten: de linkerflipper voor de Lighthouse-baan, de rechterflipper voor de linkerorbit, telkens dicht bij de punt. Haal gewoon de gestippelde plaat onderaan: de scoop schiet de bal de baan op.",
+        "De zijbanen zijn gekruiste schoten: de linkerflipper voor de telescoopbaan, de rechterflipper voor de linkerorbit, telkens dicht bij de punt. Haal gewoon de gestippelde plaat onderaan: de scoop schiet de bal de baan op.",
         "Volg de missiebalk boven de tafel: elke missie wijst je de volgende schoten die het proberen waard zijn en geeft een flinke bonus als je klaar bent.",
         "Flipper niet uit gewoonte met beide flippers tegelijk: dan blijft er een gat in het midden en heb je minder controle over de bal.",
         "Lanceer met precies de juiste trek om door de knipperende baan bovenaan te rollen: dat is een skill shot van 5.000 punten.",
@@ -1670,7 +1670,7 @@ const nl: GuideSet = {
       faq: [
         ["Hoe speel je flipperkast?", "Lanceer de bal met de plunger en houd hem in het spel met de twee flippers onderaan. Elke bumper, elk doel en elke baan die de bal raakt levert punten op. Valt de bal langs de flippers, dan ben je hem kwijt. Is je laatste bal weg, dan is het spel afgelopen. Het doel is de hoogste score."],
         ["Hoe bedien ik de flippers op een telefoon?", "Tik en houd de linkerhelft van de tafel ingedrukt voor de linkerflipper en de rechterhelft voor de rechterflipper. Je kunt beide duimen tegelijk gebruiken. Om te lanceren sleep je ergens op de tafel omlaag en laat je los, of tik je gewoon op de schietbaan rechts."],
-        ["Wat is multiball?", "Schakel de drie drop targets in het midden uit om het slot van de Whirlpool te laten oplichten en schiet dan de bal in de Whirlpool om hem vast te zetten. Zet je drie ballen vast, dan worden er twee extra ballen gelanceerd. Zolang je meer dan één bal hebt, geeft de Whirlpool een jackpot van 7.500 punten (keer je multiplier). Een orbit of een schot in Reed Bay laat hem weer oplichten."],
+        ["Wat is multiball?", "Schakel de drie drop targets in het midden uit om het slot van de Sterrennevel te laten oplichten en schiet dan de bal in de Sterrennevel om hem vast te zetten. Zet je drie ballen vast, dan worden er twee extra ballen gelanceerd. Zolang je meer dan één bal hebt, geeft de Sterrennevel een jackpot van 7.500 punten (keer je multiplier). Een orbit of een schot in de Komeetbaai laat hem weer oplichten."],
         ["Wat is een skill shot?", "Terwijl de bal op de plunger ligt, knippert één baan bovenaan. Lanceer met precies de juiste trek, zodat de bal door die baan valt en je een bonus van 5.000 punten krijgt."],
         ["Heeft deze flipperkast een tilt?", "Nee. Je kunt hier niet tegen de tafel stoten en er is geen tilt, dus je raakt geen bal kwijt door te schudden. Op Makkelijk heb je ook een altijd actieve kickback en een langere ballenredding."],
         ["Is deze flipperkast gratis?", "Ja. Speel gratis in je browser op telefoon, tablet of computer, zonder download en zonder account. Je record wordt per level bewaard."],

@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ogni tavolo è diverso, ma quasi tutti hanno le stesse parti di base. Eccole sul tavolo Midnight Lake di GameLake:",
+          text: "Ogni tavolo è diverso, ma quasi tutti hanno le stesse parti di base. Eccole sul tavolo Cielo di Mezzanotte di GameLake:",
         },
         {
           type: "diagram",
@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "Il tavolo da flipper Midnight Lake di GameLake visto dall'alto. In alto, quattro corsie con le lettere L, A, K ed E e, sotto, tre bumper a forma di lanterna. A sinistra, la Baia delle Canne (Reed Bay): una camera con le pareti, tre piccoli bumper all'interno e un'ampia imboccatura rivolta verso il flipper destro. Una corsia sale lungo ciascun lato del tavolo e gira intorno alla parte alta: l'orbita sinistra, con uno spinner, e a destra la corsia del Faro, ciascuna con una buca di lancio alla base. A destra del centro, la buca rotonda del Vortice, con quattro bersagli con le lettere M, O, O e N sulla parete accanto. Al centro, una fila di tre bersagli a scomparsa. In basso, le luci del moltiplicatore, due slingshot sopra due flipper verde lime, una corsia interna e una esterna per lato e lo scarico tra i flipper.",
+          alt: "Il tavolo da flipper Cielo di Mezzanotte di GameLake visto dall'alto. In alto, quattro corsie con le lettere S, T, A e R e, sotto, tre bumper a forma di pianeta. A sinistra, la Baia della Cometa: una camera con le pareti, tre piccoli bumper all'interno e un'ampia imboccatura rivolta verso il flipper destro. Una corsia sale lungo ciascun lato del tavolo e gira intorno alla parte alta: l'orbita sinistra, con uno spinner, e a destra la corsia del Telescopio, ciascuna con una buca di lancio alla base. A destra del centro, la buca rotonda del Vortice Stellare, con quattro bersagli con le lettere M, O, O e N sulla parete accanto. Al centro, una fila di tre bersagli a scomparsa. In basso, le luci del moltiplicatore, due slingshot sopra due flipper color avorio, una corsia interna e una esterna per lato e lo scarico tra i flipper.",
           caption:
             "Le parti principali del tavolo. La corsia di lancio con la molla sale lungo il lato destro.",
         },
@@ -60,13 +60,13 @@ const article: TranslatedArticle = {
           items: [
             "**Molla e corsia di lancio:** la molla sulla destra che lancia ogni nuova pallina.",
             "**Flipper:** i tuoi comandi. Ognuno si alza quando premi il suo pulsante.",
-            "**Bumper:** paletti rotondi che respingono la pallina quando la toccano. Qui sono tre lanterne luminose sotto le corsie in alto e tre piccoli bumper dentro la Baia delle Canne.",
+            "**Bumper:** paletti rotondi che respingono la pallina quando la toccano. Qui sono tre pianeti luminosi sotto le corsie in alto e tre piccoli bumper dentro la Baia della Cometa.",
             "**Slingshot:** i triangoli sopra i flipper. I loro lati di gomma sparano la pallina attraverso il tavolo.",
-            "**Corsie e rollover:** stretti canali in cui la pallina rotola. Qui sono le quattro corsie L-A-K-E in alto.",
-            "**Orbite:** corsie che salgono lungo i lati del tavolo e girano intorno alla parte alta. L'orbita sinistra ha dentro uno spinner; quella destra è la corsia del Faro. Alla base di ciascuna c'è una **buca di lancio**: una pallina che rotola sulla sua piastra tratteggiata cade dentro e viene sparata dritta su per la corsia. Una pallina mandata su per un'orbita ritorna giù dall'altra, passando davanti alla buca di quella corsia.",
-            "**Baia delle Canne (Reed Bay):** una tasca con le pareti sulla sinistra, con tre piccoli bumper all'interno. L'imboccatura è rivolta verso il flipper destro e un tiro che ci entra vale molto.",
+            "**Corsie e rollover:** stretti canali in cui la pallina rotola. Qui sono le quattro corsie S-T-A-R in alto.",
+            "**Orbite:** corsie che salgono lungo i lati del tavolo e girano intorno alla parte alta. L'orbita sinistra ha dentro uno spinner; quella destra è la corsia del Telescopio. Alla base di ciascuna c'è una **buca di lancio**: una pallina che rotola sulla sua piastra tratteggiata cade dentro e viene sparata dritta su per la corsia. Una pallina mandata su per un'orbita ritorna giù dall'altra, passando davanti alla buca di quella corsia.",
+            "**Baia della Cometa:** una tasca con le pareti sulla sinistra, con tre piccoli bumper all'interno. L'imboccatura è rivolta verso il flipper destro e un tiro che ci entra vale molto.",
             "**Bersagli:** elementi da colpire. I bersagli fissi (M, O, O e N, sulla destra) restano al loro posto; quelli a scomparsa (i tre al centro) si abbassano quando vengono colpiti.",
-            "**Buca di blocco:** una buca che trattiene la pallina. Su questo tavolo è il Vortice, a destra del centro. Prende la pallina ogni volta, la tiene un attimo e la rimanda verso il flipper sinistro; con tutti e tre i bersagli a scomparsa abbassati, invece, la blocca.",
+            "**Buca di blocco:** una buca che trattiene la pallina. Su questo tavolo è il Vortice Stellare, a destra del centro. Prende la pallina ogni volta, la tiene un attimo e la rimanda verso il flipper sinistro; con tutti e tre i bersagli a scomparsa abbassati, invece, la blocca.",
             "**Spinner:** la paletta che attraversa l'orbita sinistra. Gira al passaggio della pallina e fa punti a ogni giro.",
             "**Corsie interne, corsie esterne e scarico:** i canali in basso. Le corsie interne riportano la pallina su un flipper; le corsie esterne ai lati e il varco tra i flipper la fanno perdere.",
           ],
@@ -152,30 +152,30 @@ const article: TranslatedArticle = {
             ["Slingshot", "30"],
             ["Spinner", "50 a ogni giro"],
             [
-              "Bumper a lanterna",
-              "100, 50 o 25 (ogni lanterna paga una cifra diversa)",
+              "Bumper a pianeta",
+              "100, 50 o 25 (ogni pianeta paga una cifra diversa)",
             ],
-            ["Bumper della Baia delle Canne", "50"],
+            ["Bumper della Baia della Cometa", "50"],
             [
               "Bersaglio a scomparsa",
-              "400 (tutti e tre: +2.000 e si accende il blocco del Vortice)",
+              "400 (tutti e tre: +2.000 e si accende il blocco del Vortice Stellare)",
             ],
             [
               "Bersaglio M, O, O o N",
               "500 quando si accende (tutti e quattro: +2.500 e si accendono entrambi i kickback)",
             ],
             [
-              "Corsia L-A-K-E in alto",
+              "Corsia S-T-A-R in alto",
               "500 quando si accende (tutte e quattro: +1.500 e il moltiplicatore sale)",
             ],
             ["Orbita sinistra", "1.000 (3.000 durante il multiball)"],
             [
-              "Tiro nella Baia delle Canne",
+              "Tiro nella Baia della Cometa",
               "1.500 (3.000 durante il multiball)",
             ],
-            ["Corsia del Faro", "2.000 (4.000 durante il multiball)"],
+            ["Corsia del Telescopio", "2.000 (4.000 durante il multiball)"],
             [
-              "Vortice",
+              "Vortice Stellare",
               "1.000; con il blocco acceso, 1.500 per ogni pallina bloccata e 5.000 quando parte il multiball; 7.500 per un jackpot",
             ],
             ["Skill shot", "5.000"],
@@ -208,14 +208,14 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Missione", "Cosa fare", "Bonus"],
           rows: [
-            ["1", "Accendi tutte e quattro le corsie L-A-K-E", "5.000"],
+            ["1", "Accendi tutte e quattro le corsie S-T-A-R", "5.000"],
             [
               "2",
-              "Fai rimbalzare la pallina sui bumper della Baia delle Canne 25 volte",
+              "Fai rimbalzare la pallina sui bumper della Baia della Cometa 25 volte",
               "7.500",
             ],
-            ["3", "Blocca 3 palline nel Vortice", "10.000"],
-            ["4", "Fai la corsia del Faro 5 volte", "15.000"],
+            ["3", "Blocca 3 palline nel Vortice Stellare", "10.000"],
+            ["4", "Fai la corsia del Telescopio 5 volte", "15.000"],
             [
               "5",
               "Forma la parola M-O-O-N con i bersagli sulla destra",
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Midnight Lake: 3 tiri grossi (le orbite, la Baia delle Canne o il Vortice) in 40 secondi, ognuno da 10.000",
+              "Cielo di Mezzanotte: 3 tiri grossi (le orbite, la Baia della Cometa o il Vortice Stellare) in 40 secondi, ognuno da 10.000",
               "50.000",
             ],
           ],
@@ -257,11 +257,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Multiball significa più di una pallina sul tavolo allo stesso tempo ed è qui che si fanno i punteggi più alti. Abbatti i **tre bersagli a scomparsa** per accendere il blocco nel **Vortice**, poi tira la pallina dentro per bloccarla. I bersagli si rialzano dopo ogni blocco. Blocca una terza pallina e ne partono altre due, con 12 secondi di salvapallina per ambientarsi.",
+          text: "Multiball significa più di una pallina sul tavolo allo stesso tempo ed è qui che si fanno i punteggi più alti. Abbatti i **tre bersagli a scomparsa** per accendere il blocco nel **Vortice Stellare**, poi tira la pallina dentro per bloccarla. I bersagli si rialzano dopo ogni blocco. Blocca una terza pallina e ne partono altre due, con 12 secondi di salvapallina per ambientarsi.",
         },
         {
           type: "p",
-          text: "Il multiball parte con il **jackpot** acceso: tira nel Vortice per 7.500 punti (moltiplicati per il tuo moltiplicatore). Dopo un jackpot, fai un'orbita o un tiro nella Baia delle Canne per riaccenderlo. Finché dura il multiball, anche quei tiri pagano di più. Finisce quando resta una sola pallina.",
+          text: "Il multiball parte con il **jackpot** acceso: tira nel Vortice Stellare per 7.500 punti (moltiplicati per il tuo moltiplicatore). Dopo un jackpot, fai un'orbita o un tiro nella Baia della Cometa per riaccenderlo. Finché dura il multiball, anche quei tiri pagano di più. Finisce quando resta una sola pallina.",
         },
       ],
     },
@@ -311,7 +311,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Cos'è il multiball nel flipper?",
-      "Il multiball è una modalità con due o più palline in gioco contemporaneamente, di solito con jackpot che valgono molto più dei tiri normali. Su GameLake parte quando blocchi tre palline nel Vortice, che accetta un blocco solo mentre i tre bersagli a scomparsa sono abbassati.",
+      "Il multiball è una modalità con due o più palline in gioco contemporaneamente, di solito con jackpot che valgono molto più dei tiri normali. Su GameLake parte quando blocchi tre palline nel Vortice Stellare, che accetta un blocco solo mentre i tre bersagli a scomparsa sono abbassati.",
     ],
     [
       "Posso giocare a flipper sul telefono?",

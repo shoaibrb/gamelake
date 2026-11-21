@@ -1650,19 +1650,19 @@ const fr: GuideSet = {
     },
     pinball: {
       intro:
-        "Un jeu de flipper gratuit sur un lac au clair de lune, fait pour mobile et ordinateur. Envoyez la bille dans le couloir du phare et l'orbite gauche, dans la Baie des Roseaux et le Tourbillon, bloquez trois billes pour le multibille, enchaînez six missions et visez le meilleur score. Trois niveaux, une table du jour identique pour tous et une course en ligne de 3 minutes.",
+        "Un jeu de flipper gratuit sous un ciel étoilé, fait pour mobile et ordinateur. Envoyez la bille dans le couloir du télescope et l'orbite gauche, dans la Baie des Comètes et le Tourbillon, bloquez trois billes pour le multibille, enchaînez six missions et visez le meilleur score. Trois niveaux, une table du jour identique pour tous et une course en ligne de 3 minutes.",
       howTo: [
         "Lancez la bille avec le lanceur : glissez vers le bas sur la table puis lâchez (ou maintenez Espace et relâchez). Plus vous tirez, plus elle part fort.",
         "Touchez la moitié gauche ou droite de la table pour lever ce flip ; gardez le doigt pour le maintenir levé. Au clavier : ← et → (ou Z et M).",
-        "Marquez des points sur les bumpers, les cibles, les orbites et la Baie des Roseaux. Passez dans les quatre couloirs L-A-K-E du haut pour monter le multiplicateur, jusqu'à ×5.",
+        "Marquez des points sur les bumpers, les cibles, les orbites et la Baie des Comètes. Passez dans les quatre couloirs S-T-A-R du haut pour monter le multiplicateur, jusqu'à ×5.",
         "Faites tomber les trois cibles tombantes pour allumer le blocage du Tourbillon, puis envoyez une bille dans le Tourbillon pour la bloquer. À trois billes bloquées, le multibille commence : deux billes de plus arrivent et le Tourbillon paie un jackpot.",
         "Si la bille tombe entre les flips ou dans un des couloirs extérieurs, elle est perdue. Vous avez 3 billes (5 en Facile) ; la partie s'arrête quand la dernière tombe.",
       ],
       tips: [
-        "Débutant ? Touchez Apprends-moi : Hops entoure le prochain tir à viser, met un point vert sur le flip et vous dit quand flipper. Les parties aidées sont de l'entraînement et ne comptent pas pour le record.",
+        "Débutant ? Touchez Apprends-moi : Hops entoure le prochain tir à viser, met un point doré sur le flip et vous dit quand flipper. Les parties aidées sont de l'entraînement et ne comptent pas pour le record.",
         "Gardez un flip levé pour attraper la bille et l'arrêter. Vous pourrez ensuite viser tranquillement.",
         "L'endroit du flip décide du tir : près de la base, la bille monte presque tout droit ; près du bout, elle traverse la table.",
-        "Les couloirs latéraux sont des tirs croisés : le flip gauche pour le couloir du phare, le droit pour l'orbite gauche, en frappant près du bout. Il suffit d'atteindre la plaque en pointillés au pied : le trou éjecteur renvoie la bille en haut du couloir.",
+        "Les couloirs latéraux sont des tirs croisés : le flip gauche pour le couloir du télescope, le droit pour l'orbite gauche, en frappant près du bout. Il suffit d'atteindre la plaque en pointillés au pied : le trou éjecteur renvoie la bille en haut du couloir.",
         "Suivez la barre de mission au-dessus de la table : chaque mission vous montre les prochains tirs utiles et rapporte un gros bonus une fois réussie.",
         "Ne levez pas les deux flips en même temps par réflexe : cela ouvre un trou au milieu.",
         "Lancez avec la bonne force pour passer dans le couloir qui clignote : c'est un tir d'adresse à 5 000 points.",
@@ -1672,7 +1672,7 @@ const fr: GuideSet = {
       faq: [
         ["Comment jouer au flipper ?", "Lancez la bille avec le lanceur, puis gardez-la en jeu avec les deux flips du bas. Chaque bumper, cible et couloir touché rapporte des points. Si la bille passe les flips, elle est perdue, et quand la dernière tombe la partie est finie. Le but : le meilleur score."],
         ["Comment utiliser les flips sur mobile ?", "Touchez et maintenez la moitié gauche de la table pour le flip gauche, la moitié droite pour le flip droit. Vous pouvez utiliser les deux pouces. Pour lancer, glissez vers le bas puis lâchez, ou touchez le couloir de lancement à droite."],
-        ["Qu'est-ce que le multibille ?", "Faites tomber les trois cibles du milieu pour allumer le blocage du Tourbillon, puis envoyez-y la bille pour la bloquer. À trois billes bloquées, deux billes de plus sont lancées. Tant que vous en avez plusieurs, le Tourbillon paie un jackpot de 7 500 points (fois votre multiplicateur), et une orbite ou un tir dans la Baie des Roseaux le rallume."],
+        ["Qu'est-ce que le multibille ?", "Faites tomber les trois cibles du milieu pour allumer le blocage du Tourbillon, puis envoyez-y la bille pour la bloquer. À trois billes bloquées, deux billes de plus sont lancées. Tant que vous en avez plusieurs, le Tourbillon paie un jackpot de 7 500 points (fois votre multiplicateur), et une orbite ou un tir dans la Baie des Comètes le rallume."],
         ["Qu'est-ce qu'un tir d'adresse ?", "Un des couloirs du haut clignote quand la bille est sur le lanceur. Lancez avec la bonne force pour que la bille y passe et gagnez 5 000 points."],
         ["Ce flipper a-t-il un tilt ?", "Non. Impossible ici de secouer ou de bousculer la table, donc vous ne perdez jamais une bille à cause d'un tilt. En Facile, le kickback reste en plus toujours allumé et une bille perdue vous est rendue plus longtemps après le lancement."],
         ["Ce jeu de flipper est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],

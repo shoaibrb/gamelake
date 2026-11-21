@@ -23,7 +23,8 @@ export type RoomId =
   | "spacerocks"
   | "rivercrossing"
   | "snake"
-  | "brickbreaker";
+  | "brickbreaker"
+  | "pinball";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -373,6 +374,12 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   brickbreaker: {
     felt: ["#F3E8DB", "#E8D9C6"],
     theme: { bar: ["#A58572", "#957563"], line: "#F0D28F", ink: "#FFFAF4", muted: "#F1E2D4", card: ["#A58572", "#7E604F"], serif: '"Fredoka", system-ui, sans-serif', font: "/fonts/huddleup.css" },
+    ownMusic: true,
+  },
+  // Pinball "Starlit Observatory" (Shoaib picked A, 22 Nov 2026): night-navy bar, brass line, Cinzel; keeps its own pinballMusic
+  pinball: {
+    felt: ["#1a2140", "#0f1428"],
+    theme: { bar: ["#1a2140", "#141a33"], line: "#c9a35c", ink: "#f4ead2", muted: "#b9b2a0", card: ["#1a2140", "#10152a"], serif: '"Cinzel", Georgia, serif', font: "/fonts/boardroom.css" },
     ownMusic: true,
   },
   // Space Rocks "Vector Arcade": deep-space navy bar, cyan line, Orbitron; keeps its own gameMusic track (ownMusic)

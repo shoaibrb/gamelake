@@ -1651,19 +1651,19 @@ const es: GuideSet = {
     },
     pinball: {
       intro:
-        "Un juego de pinball gratis sobre un lago a la luz de la luna, hecho para móvil y ordenador. Lanza la bola por el carril del faro y la órbita izquierda, a la Bahía de Juncos y al Remolino, retén tres bolas para el multibola, completa seis misiones y busca la puntuación más alta. Tres niveles, una mesa del día igual para todos y una carrera online de 3 minutos.",
+        "Un juego de pinball gratis bajo un cielo estrellado, hecho para móvil y ordenador. Lanza la bola por el carril del telescopio y la órbita izquierda, a la Bahía del Cometa y al Remolino Estelar, retén tres bolas para el multibola, completa seis misiones y busca la puntuación más alta. Tres niveles, una mesa del día igual para todos y una carrera online de 3 minutos.",
       howTo: [
         "Lanza la bola con el lanzador: arrastra hacia abajo sobre la mesa y suelta (o mantén Espacio y suelta). Cuanto más tiras, más fuerte sale.",
         "Toca la mitad izquierda o derecha de la mesa para subir ese flipper; mantén el dedo para dejarlo arriba. Con teclado usa ← y → (o Z y M).",
-        "Suma puntos con los bumpers, los blancos, las órbitas y la Bahía de Juncos. Pasa por los cuatro carriles L-A-K-E de arriba para subir el multiplicador, hasta ×5.",
-        "Tumba las tres dianas abatibles para encender la captura del Remolino y mete una bola en el Remolino para retenerla. Con tres retenidas empieza el multibola: entran dos bolas más y el Remolino paga un jackpot.",
+        "Suma puntos con los bumpers, los blancos, las órbitas y la Bahía del Cometa. Pasa por los cuatro carriles S-T-A-R de arriba para subir el multiplicador, hasta ×5.",
+        "Tumba las tres dianas abatibles para encender la captura del Remolino Estelar y mete una bola en el Remolino Estelar para retenerla. Con tres retenidas empieza el multibola: entran dos bolas más y el Remolino Estelar paga un jackpot.",
         "Si la bola cae entre los flippers o por un carril exterior de cualquiera de los lados, se pierde. Tienes 3 bolas (5 en Fácil); la partida termina cuando cae la última.",
       ],
       tips: [
-        "¿Nuevo en el pinball? Pulsa Enséñame: Hops marca el próximo tiro, pone un punto verde en el flipper y te avisa cuándo golpear. Las partidas con ayuda son práctica y no cuentan para el récord.",
+        "¿Nuevo en el pinball? Pulsa Enséñame: Hops marca el próximo tiro, pone un punto dorado en el flipper y te avisa cuándo golpear. Las partidas con ayuda son práctica y no cuentan para el récord.",
         "Mantén un flipper arriba para atrapar la bola y pararla. Así puedes apuntar con calma.",
         "El punto del flipper decide el tiro: cerca de la base la bola sube casi recta, cerca de la punta cruza la mesa.",
-        "Los carriles laterales son tiros cruzados: el flipper izquierdo para el carril del faro y el derecho para la órbita izquierda, golpeando cerca de la punta. Basta con llegar a la placa discontinua del pie: el hoyo lanzador dispara la bola carril arriba.",
+        "Los carriles laterales son tiros cruzados: el flipper izquierdo para el carril del telescopio y el derecho para la órbita izquierda, golpeando cerca de la punta. Basta con llegar a la placa discontinua del pie: el hoyo lanzador dispara la bola carril arriba.",
         "Sigue la barra de misión encima de la mesa: cada misión te indica los próximos tiros que valen la pena y da un buen bonus al completarla.",
         "No levantes los dos flippers a la vez por costumbre: deja un hueco en el centro.",
         "Lanza con la fuerza justa para pasar por el carril que parpadea: es un tiro de habilidad de 5.000 puntos.",
@@ -1673,7 +1673,7 @@ const es: GuideSet = {
       faq: [
         ["¿Cómo se juega al pinball?", "Lanza la bola con el lanzador y mantenla en juego con los dos flippers de abajo. Cada bumper, blanco y carril que toca suma puntos. Si la bola pasa los flippers se pierde, y cuando cae la última termina la partida. Gana la puntuación más alta."],
         ["¿Cómo muevo los flippers en el móvil?", "Toca y mantén la mitad izquierda de la mesa para el flipper izquierdo y la derecha para el derecho. Puedes usar los dos pulgares. Para lanzar, arrastra hacia abajo y suelta, o toca el carril de salida de la derecha."],
-        ["¿Qué es el multibola?", "Tumba las tres dianas abatibles del centro para encender la captura del Remolino y mete la bola en el Remolino para retenerla. Con tres bolas retenidas salen dos bolas más. Mientras tengas más de una, el Remolino paga un jackpot de 7.500 puntos (por tu multiplicador), y una órbita o un tiro a la Bahía de Juncos lo vuelven a encender."],
+        ["¿Qué es el multibola?", "Tumba las tres dianas abatibles del centro para encender la captura del Remolino Estelar y mete la bola en el Remolino Estelar para retenerla. Con tres bolas retenidas salen dos bolas más. Mientras tengas más de una, el Remolino Estelar paga un jackpot de 7.500 puntos (por tu multiplicador), y una órbita o un tiro a la Bahía del Cometa lo vuelven a encender."],
         ["¿Qué es un tiro de habilidad?", "Uno de los carriles de arriba parpadea mientras la bola está en el lanzador. Lanza con la fuerza justa para que la bola pase por él y ganarás 5.000 puntos."],
         ["¿Este pinball tiene tilt?", "No. Aquí no se puede empujar ni sacudir la mesa, así que nunca pierdes una bola por eso. Además, en Fácil el rebote está siempre encendido y, tras lanzar, una bola perdida se te devuelve durante más tiempo."],
         ["¿Este pinball es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],

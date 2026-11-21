@@ -1427,12 +1427,12 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   pinball: {
-    c: ["#251f44", "#1a1631", "#131024"],
-    blobs: [[50, -8, 300, "rgba(150, 120, 255, 0.1)"]],
+    c: ["#1a2140", "#141a33", "#0f1428"],
+    blobs: [[50, -8, 300, "rgba(233, 199, 127, 0.07)"]],
+    a: 0.08,
     marks: [
-      ["bumper", 3, 4, 110, 0],
-      ["bumper", 97, 96, 110, 0],
-      ["bumper", 98, 12, 60, 0, 0.04],
+      ["stars", 3, 4, 200, 0],
+      ["stars", 97, 96, 200, 90],
     ],
   },
   /* New Year's Eve variants (bingo, quiz): a violet-navy night with gold and pink glows, sparks at the edges */

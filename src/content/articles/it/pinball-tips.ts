@@ -52,13 +52,13 @@ const article: TranslatedArticle = {
             ],
             labels: ["inlanes"],
           },
-          alt: "La parte bassa del tavolo da flipper. Una linea tratteggiata verde lime segue la palla lungo la corsia sinistra fino alla paletta sinistra alzata, dove la palla si ferma nell'angolo tra paletta e corsia.",
+          alt: "La parte bassa del tavolo da flipper. Una linea tratteggiata dorata segue la palla lungo la corsia sinistra fino alla paletta sinistra alzata, dove la palla si ferma nell'angolo tra paletta e corsia.",
           caption:
             "Tieni la paletta alzata quando arriva la palla: rotola nell'angolo e si ferma.",
         },
         {
           type: "tip",
-          text: "Premi **Insegnami** sotto il tavolo e Hops mira insieme a te: cerchia il prossimo tiro da fare, mette un puntino lime sulla paletta dove deve stare la palla e mostra **FLIP!** al momento giusto. Il tavolo va anche un po' più piano. Le partite con aiuto sono allenamento, quindi non contano per i record.",
+          text: "Premi **Insegnami** sotto il tavolo e Hops mira insieme a te: cerchia il prossimo tiro da fare, mette un puntino dorato sulla paletta dove deve stare la palla e mostra **FLIP!** al momento giusto. Il tavolo va anche un po' più piano. Le partite con aiuto sono allenamento, quindi non contano per i record.",
         },
         {
           type: "p",
@@ -76,9 +76,9 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Dalla base al centro:** quasi dritta verso l'alto, nei tre bersagli a caduta. Quando sono abbattuti, lo stesso tiro prosegue nel Whirlpool.",
+            "**Dalla base al centro:** quasi dritta verso l'alto, nei tre bersagli a caduta. Quando sono abbattuti, lo stesso tiro prosegue nel Vortice Stellare.",
             "**Appena oltre il centro:** in alto e verso destra, nei bersagli M-O-O-N.",
-            "**Vicino alla punta:** più piatta e di traverso sul tavolo, nella buca ai piedi della corsia del Faro, che spara la palla su per la corsia e attorno alla parte alta.",
+            "**Vicino alla punta:** più piatta e di traverso sul tavolo, nella buca ai piedi della corsia del Telescopio, che spara la palla su per la corsia e attorno alla parte alta.",
           ],
         },
         {
@@ -118,13 +118,13 @@ const article: TranslatedArticle = {
             ],
             labels: ["drops", "whirlpool", "light"],
           },
-          alt: "Il tavolo da flipper intero con tre palle sulla paletta sinistra a riposo: vicino al perno, a metà e vicino alla punta. Dalla palla vicina al perno una freccia lime punta quasi dritta verso i bersagli a caduta, con il Whirlpool oltre; dalla palla centrale una freccia punta in alto a destra verso i bersagli M-O-O-N; dalla palla vicina alla punta una freccia più piatta attraversa il tavolo e cade nella buca ai piedi della corsia del Faro a destra, poi sale dritta lungo la corsia.",
+          alt: "Il tavolo da flipper intero con tre palle sulla paletta sinistra a riposo: vicino al perno, a metà e vicino alla punta. Dalla palla vicina al perno una freccia dorata punta quasi dritta verso i bersagli a caduta, con il Vortice Stellare oltre; dalla palla centrale una freccia punta in alto a destra verso i bersagli M-O-O-N; dalla palla vicina alla punta una freccia più piatta attraversa il tavolo e cade nella buca ai piedi della corsia del Telescopio a destra, poi sale dritta lungo la corsia.",
           caption:
             "Tre tiri dalla paletta sinistra, tracciati con la fisica del gioco.",
         },
         {
           type: "p",
-          text: "La paletta destra è l'immagine speculare: dalla base al centro manda la palla in alto a sinistra, in **Reed Bay**, la cui apertura la guarda (il centro della paletta è il tiro più pulito), e vicino alla punta la manda di traverso nella buca ai piedi dell'**orbita sinistra**. Siccome una palla in cradle rotola dalla base verso la punta quando abbassi la paletta, premere **prima** dà il tiro dritto verso l'alto e premere **dopo** dà il tiro di traverso. Impara i tempi delle due orbite e le missioni diventano molto più facili.",
+          text: "La paletta destra è l'immagine speculare: dalla base al centro manda la palla in alto a sinistra, nella **Baia della Cometa**, la cui apertura la guarda (il centro della paletta è il tiro più pulito), e vicino alla punta la manda di traverso nella buca ai piedi dell'**orbita sinistra**. Siccome una palla in cradle rotola dalla base verso la punta quando abbassi la paletta, premere **prima** dà il tiro dritto verso l'alto e premere **dopo** dà il tiro di traverso. Impara i tempi delle due orbite e le missioni diventano molto più facili.",
         },
       ],
     },
@@ -133,7 +133,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "L'orbita sinistra e la corsia del Faro sono i tiri più difficili del tavolo e due dei più pagati (1.000 e 2.000; 3.000 e 4.000 in multiball). Sono **tiri incrociati**: la corsia del Faro, a destra, si fa con la paletta **sinistra**, e l'orbita sinistra con la paletta **destra**. Servono tiri piatti, quindi partono dalla parte esterna della paletta, verso la punta. I colpi vicino alla base vanno invece ripidi: dalla paletta destra in Reed Bay, da quella sinistra nei bersagli a caduta, nel Whirlpool e in M-O-O-N.",
+          text: "L'orbita sinistra e la corsia del Telescopio sono i tiri più difficili del tavolo e due dei più pagati (1.000 e 2.000; 3.000 e 4.000 in multiball). Sono **tiri incrociati**: la corsia del Telescopio, a destra, si fa con la paletta **sinistra**, e l'orbita sinistra con la paletta **destra**. Servono tiri piatti, quindi partono dalla parte esterna della paletta, verso la punta. I colpi vicino alla base vanno invece ripidi: dalla paletta destra nella Baia della Cometa, da quella sinistra nei bersagli a caduta, nel Vortice Stellare e in M-O-O-N.",
         },
         {
           type: "diagram",
@@ -166,7 +166,7 @@ const article: TranslatedArticle = {
             ],
             labels: ["scoops", "light", "orbits"],
           },
-          alt: "Il tavolo da flipper intero con due tiri incrociati. Da una palla sulla parte esterna della paletta sinistra, una freccia lime attraversa il tavolo fino alla piastra tratteggiata ai piedi della corsia del Faro a destra, poi sale dritta lungo la corsia. Da una palla sulla parte esterna della paletta destra, una freccia speculare attraversa fino alla piastra ai piedi dell'orbita sinistra e poi sale per quella corsia. Le etichette indicano le due buche, la corsia del Faro e l'orbita.",
+          alt: "Il tavolo da flipper intero con due tiri incrociati. Da una palla sulla parte esterna della paletta sinistra, una freccia dorata attraversa il tavolo fino alla piastra tratteggiata ai piedi della corsia del Telescopio a destra, poi sale dritta lungo la corsia. Da una palla sulla parte esterna della paletta destra, una freccia speculare attraversa fino alla piastra ai piedi dell'orbita sinistra e poi sale per quella corsia. Le etichette indicano le due buche, la corsia del Telescopio e l'orbita.",
           caption: "I due tiri incrociati, tracciati con la fisica del gioco: ognuno finisce in una buca che spara la palla su per la corsia.",
         },
         {
@@ -176,15 +176,15 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Blocca la palla** sulla paletta che fa il tiro: la sinistra per la corsia del Faro, la destra per l'orbita sinistra. Tienila alzata finché la palla non si ferma nell'angolo vicino alla corsia laterale.",
+            "**Blocca la palla** sulla paletta che fa il tiro: la sinistra per la corsia del Telescopio, la destra per l'orbita sinistra. Tienila alzata finché la palla non si ferma nell'angolo vicino alla corsia laterale.",
             "**Lascia andare.** La paletta si abbassa e la palla comincia a rotolare verso la punta.",
-            "**Premi quando la palla è a circa due terzi del percorso**, poco prima della punta. Troppo presto e colpisci M-O-O-N (paletta sinistra) o Reed Bay (paletta destra); troppo tardi e manchi il tiro.",
+            "**Premi quando la palla è a circa due terzi del percorso**, poco prima della punta. Troppo presto e colpisci M-O-O-N (paletta sinistra) o la Baia della Cometa (paletta destra); troppo tardi e manchi il tiro.",
             "**Mira alla piastra tratteggiata**, non alla cima della corsia: al resto pensa la buca.",
           ],
         },
         {
           type: "tip",
-          text: "La finestra di tempo è breve, e anche un buon colpo su una palla in movimento riesce nella corsia laterale solo una volta su quattro circa, quindi blocca la palla prima, quando puoi, e allenati in modalità Facile. Premi **Insegnami** e Hops mette un puntino lime sulla paletta nel punto da cui premere.",
+          text: "La finestra di tempo è breve, e anche un buon colpo su una palla in movimento riesce nella corsia laterale solo una volta su quattro circa, quindi blocca la palla prima, quando puoi, e allenati in modalità Facile. Premi **Insegnami** e Hops mette un puntino dorato sulla paletta nel punto da cui premere.",
         },
       ],
     },
@@ -193,7 +193,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ogni punto sul tavolo viene moltiplicato per il moltiplicatore, da ×1 fino a ×5, e si azzera quando la palla va persa. Per questo le quattro **corsie L-A-K-E** in alto sono il miglior bersaglio iniziale a ogni palla: accendile tutte e quattro per salire di un livello.",
+          text: "Ogni punto sul tavolo viene moltiplicato per il moltiplicatore, da ×1 fino a ×5, e si azzera quando la palla va persa. Per questo le quattro **corsie S-T-A-R** in alto sono il miglior bersaglio iniziale a ogni palla: accendile tutte e quattro per salire di un livello.",
         },
         {
           type: "tip",
@@ -273,7 +273,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Abbatti i tre bersagli a caduta per accendere il blocco del Whirlpool, poi manda una palla nel Whirlpool per bloccarla. Fallo tre volte e parte il multiball con il jackpot acceso. Tira nel Whirlpool per il **jackpot**; dopo ognuno, fai un'**orbita** o un tiro in **Reed Bay** per riaccenderlo, poi torna al Whirlpool.",
+          text: "Abbatti i tre bersagli a caduta per accendere il blocco del Vortice Stellare, poi manda una palla nel Vortice Stellare per bloccarla. Fallo tre volte e parte il multiball con il jackpot acceso. Tira nel Vortice Stellare per il **jackpot**; dopo ognuno, fai un'**orbita** o un tiro nella **Baia della Cometa** per riaccenderlo, poi torna al Vortice Stellare.",
         },
         {
           type: "p",
@@ -286,11 +286,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La barra sopra il tavolo mostra la missione in corso, e ognuna paga un bonus da 5.000 fino a 50.000. Le missioni ti portano sui tiri che contano, in un ordine sensato: prima le corsie, poi Reed Bay, il Whirlpool, la corsia del Faro, M-O-O-N e infine **Midnight Lake**, dove ogni orbita, tiro in Reed Bay e nel Whirlpool vale 10.000 per 40 secondi. I progressi non si perdono quando la palla va persa, quindi continua a fare un passo alla volta.",
+          text: "La barra sopra il tavolo mostra la missione in corso, e ognuna paga un bonus da 5.000 fino a 50.000. Le missioni ti portano sui tiri che contano, in un ordine sensato: prima le corsie, poi la Baia della Cometa, il Vortice Stellare, la corsia del Telescopio, M-O-O-N e infine **Cielo di Mezzanotte**, dove ogni orbita, tiro nella Baia della Cometa e nel Vortice Stellare vale 10.000 per 40 secondi. I progressi non si perdono quando la palla va persa, quindi continua a fare un passo alla volta.",
         },
         {
           type: "p",
-          text: "Le orbite, Reed Bay, il Whirlpool, M-O-O-N e la fila di bersagli a caduta contano tutti come **tiri grossi**. Falne due a meno di 4 secondi l'uno dall'altro e fai un combo che vale 500 × il numero del combo, e il conteggio continua a salire finché la catena prosegue. Il Whirlpool è un buon inizio: trattiene la palla un attimo e poi la spara giù verso la paletta sinistra, pronta per il tiro successivo.",
+          text: "Le orbite, la Baia della Cometa, il Vortice Stellare, M-O-O-N e la fila di bersagli a caduta contano tutti come **tiri grossi**. Falne due a meno di 4 secondi l'uno dall'altro e fai un combo che vale 500 × il numero del combo, e il conteggio continua a salire finché la catena prosegue. Il Vortice Stellare è un buon inizio: trattiene la palla un attimo e poi la spara giù verso la paletta sinistra, pronta per il tiro successivo.",
         },
       ],
     },
@@ -310,7 +310,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Come faccio ad arrivare alle corsie laterali?",
-      "Usa il tiro incrociato: la paletta sinistra per la corsia del Faro a destra, la paletta destra per l'orbita sinistra. Blocca la palla, lasciala rotolare lungo la paletta e premi quando è a circa due terzi della strada verso la punta. La palla deve solo raggiungere la piastra tratteggiata in fondo alla corsia: la buca la cattura e la spara su per la corsia e attorno alla parte alta.",
+      "Usa il tiro incrociato: la paletta sinistra per la corsia del Telescopio a destra, la paletta destra per l'orbita sinistra. Blocca la palla, lasciala rotolare lungo la paletta e premi quando è a circa due terzi della strada verso la punta. La palla deve solo raggiungere la piastra tratteggiata in fondo alla corsia: la buca la cattura e la spara su per la corsia e attorno alla parte alta.",
     ],
     [
       "Cos'è una cradle nel flipper?",

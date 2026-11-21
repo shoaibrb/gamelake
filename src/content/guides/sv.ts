@@ -1648,19 +1648,19 @@ const sv: GuideSet = {
     },
     pinball: {
       intro:
-        "Flipper är ett gratis flipperspel i webbläsaren, gjort för mobil och dator, på en månbelyst sjö. Skjut bollen upp i Fyrbanan och den vänstra orbiten, in i Vassviken och Virveln, lås tre bollar för multiball, klara sex uppdrag och jaga rekord. Det finns tre svårighetsnivåer, en dagsbana som är likadan för alla och en poängrace online på 3 minuter.",
+        "Flipper är ett gratis flipperspel i webbläsaren, gjort för mobil och dator, under en stjärnhimmel. Skjut bollen upp i Teleskopbanan och den vänstra orbiten, in i Kometviken och Stjärnvirveln, lås tre bollar för multiball, klara sex uppdrag och jaga rekord. Det finns tre svårighetsnivåer, en dagsbana som är likadan för alla och en poängrace online på 3 minuter.",
       howTo: [
         "Skjut ut bollen med utskjutaren: dra nedåt på banan och släpp (eller håll in mellanslag och släpp). Ju längre du drar, desto hårdare skjuts bollen.",
         "Tryck på vänstra eller högra halvan av banan för att lyfta den flippern. Håll kvar för att hålla flippern uppe. På tangentbord använder du ← och → (eller Z och M).",
-        "Du får poäng när du träffar bumpers, mål, orbits och Vassviken. Rulla igenom alla fyra L-A-K-E-banorna högst upp för att höja din poängmultiplikator, som mest ×5.",
-        "Slå ner de tre fällbara målen så tänds Virvelns lås, och skjut sedan en boll i Virveln för att låsa den. När du har låst tre startar multiball: två bollar till kommer in, och Virveln ger en jackpot.",
+        "Du får poäng när du träffar bumpers, mål, orbits och Kometviken. Rulla igenom alla fyra S-T-A-R-banorna högst upp för att höja din poängmultiplikator, som mest ×5.",
+        "Slå ner de tre fällbara målen så tänds Stjärnvirvelns lås, och skjut sedan en boll i Stjärnvirveln för att låsa den. När du har låst tre startar multiball: två bollar till kommer in, och Stjärnvirveln ger en jackpot.",
         "När bollen faller mellan flipperna eller ner i en sidobana på någon sida är den förlorad. Du har 3 bollar (5 på Lätt), och spelet är slut när den sista är borta.",
       ],
       tips: [
-        "Ny på flipper? Tryck på Lär mig: Hops ringar in nästa skott att sikta på, sätter en limegrön prick på flippern och ropar när du ska slå. Spel med coachning är bara träning och räknas inte till rekorden.",
+        "Ny på flipper? Tryck på Lär mig: Hops ringar in nästa skott att sikta på, sätter en gyllene prick på flippern och ropar när du ska slå. Spel med coachning är bara träning och räknas inte till rekorden.",
         "Håll en flipper uppe för att fånga bollen och stoppa den. Då kan du sikta ett lugnt skott i stället för att slå på måfå.",
         "Var bollen ligger på flippern avgör skottet: nära foten går den nästan rakt upp, nära spetsen går den över banan.",
-        "Sidobanorna kräver korsade skott: vänster flipper för Fyrbanan och höger flipper för den vänstra orbiten, träffa nära spetsen. Det räcker att nå den streckade plattan längst ner: skopan skjuter upp bollen i banan.",
+        "Sidobanorna kräver korsade skott: vänster flipper för Teleskopbanan och höger flipper för den vänstra orbiten, träffa nära spetsen. Det räcker att nå den streckade plattan längst ner: skopan skjuter upp bollen i banan.",
         "Följ uppdragsfältet ovanför banan: varje uppdrag visar vilka skott som är värda att satsa på och ger en rejäl bonus när det är klart.",
         "Slå inte med båda flipperna samtidigt av ren vana: då blir det en lucka i mitten och bollen blir svårare att kontrollera.",
         "Skjut ut med rätt drag så att bollen rullar genom den blinkande banan högst upp: det är ett skill shot värt 5 000 poäng.",
@@ -1670,7 +1670,7 @@ const sv: GuideSet = {
       faq: [
         ["Hur spelar man flipper?", "Skjut ut bollen med utskjutaren och håll den i spel med de två flipperna längst ner. Varje bumper, mål och bana som bollen träffar ger poäng. Om bollen faller förbi flipperna är den förlorad, och när din sista boll är borta är spelet slut. Målet är att få så hög poäng som möjligt."],
         ["Hur styr jag flipperna på mobilen?", "Tryck och håll på vänstra halvan av banan för vänster flipper och på högra halvan för höger flipper. Du kan använda båda tummarna samtidigt. För att skjuta ut drar du nedåt var som helst på banan och släpper, eller så trycker du bara på utskjutningsbanan till höger."],
-        ["Vad är multiball?", "Slå ner de tre fällbara målen i mitten så tänds Virvelns lås, och skjut sedan bollen i Virveln för att låsa den. När du har låst tre bollar skjuts två extra bollar ut. Så länge du har mer än en boll i spel ger Virveln en jackpot på 7 500 poäng (gånger din multiplikator), och en orbit eller ett skott in i Vassviken tänder den igen."],
+        ["Vad är multiball?", "Slå ner de tre fällbara målen i mitten så tänds Stjärnvirvelns lås, och skjut sedan bollen i Stjärnvirveln för att låsa den. När du har låst tre bollar skjuts två extra bollar ut. Så länge du har mer än en boll i spel ger Stjärnvirveln en jackpot på 7 500 poäng (gånger din multiplikator), och en orbit eller ett skott in i Kometviken tänder den igen."],
         ["Vad är ett skill shot?", "En bana högst upp blinkar medan bollen ligger på utskjutaren. Skjut ut med precis rätt drag så att bollen faller genom just den banan, då får du en bonus på 5 000 poäng."],
         ["Har det här flipperspelet tilt?", "Nej. Här finns ingen knuffning eller tilt, så du kan inte förlora en boll genom att skaka bordet. På Lätt finns dessutom en kickback som alltid är på och ett längre bollskydd."],
         ["Är det här flipperspelet gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Ditt rekord sparas för varje nivå."],

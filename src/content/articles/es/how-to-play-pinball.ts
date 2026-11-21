@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada mesa es distinta, pero casi todas comparten las mismas partes básicas. Aquí las tienes en la mesa Lago de medianoche de GameLake:",
+          text: "Cada mesa es distinta, pero casi todas comparten las mismas partes básicas. Aquí las tienes en la mesa Cielo de medianoche de GameLake:",
         },
         {
           type: "diagram",
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "La mesa de pinball Lago de medianoche de GameLake vista desde arriba. Arriba, cuatro carriles marcados con L, A, K y E, con tres bumpers con forma de farol debajo. A la izquierda, la Bahía de Juncos: una cámara con paredes, tres bumpers pequeños dentro y una boca ancha que mira al flipper derecho. Por cada lado de la mesa sube un carril que da la vuelta por arriba: la órbita izquierda, con un molinete, y a la derecha el carril del faro, cada uno con un hoyo lanzador al pie. A la derecha del centro, el agujero redondo del Remolino, con cuatro dianas marcadas con M, O, O y N en la pared de al lado. En el centro, una fila de tres dianas abatibles. Cerca de abajo, las luces del multiplicador, dos gomas sobre dos flippers verde lima, un carril interior y otro exterior a cada lado, y el desagüe entre los flippers.",
+          alt: "La mesa de pinball Cielo de medianoche de GameLake vista desde arriba. Arriba, cuatro carriles marcados con S, T, A y R, con tres bumpers con forma de planeta debajo. A la izquierda, la Bahía del Cometa: una cámara con paredes, tres bumpers pequeños dentro y una boca ancha que mira al flipper derecho. Por cada lado de la mesa sube un carril que da la vuelta por arriba: la órbita izquierda, con un molinete, y a la derecha el carril del telescopio, cada uno con un hoyo lanzador al pie. A la derecha del centro, el agujero redondo del Remolino Estelar, con cuatro dianas marcadas con M, O, O y N en la pared de al lado. En el centro, una fila de tres dianas abatibles. Cerca de abajo, las luces del multiplicador, dos gomas sobre dos flippers de marfil, un carril interior y otro exterior a cada lado, y el desagüe entre los flippers.",
           caption: "Las partes principales de la mesa. El carril de salida con el lanzador sube por el lado derecho.",
         },
         {
@@ -57,13 +57,13 @@ const article: TranslatedArticle = {
           items: [
             "**Lanzador y carril de salida:** el muelle de la derecha que lanza cada bola nueva.",
             "**Flippers:** tus controles. Cada uno sube cuando pulsas su botón.",
-            "**Bumpers:** postes redondos que despiden la bola cuando la tocan. Aquí hay tres faroles brillantes bajo los carriles de arriba y tres pequeños dentro de la Bahía de Juncos.",
+            "**Bumpers:** postes redondos que despiden la bola cuando la tocan. Aquí hay tres planetas brillantes bajo los carriles de arriba y tres pequeños dentro de la Bahía del Cometa.",
             "**Gomas (slingshots):** los triángulos que hay sobre los flippers. Sus lados de goma lanzan la bola de un lado a otro de la mesa.",
-            "**Carriles:** canales estrechos por los que rueda la bola. Aquí, los cuatro carriles L-A-K-E de arriba.",
-            "**Órbitas:** carriles que suben por los lados de la mesa y dan la vuelta por arriba. La órbita izquierda tiene un molinete; la derecha es el carril del faro. Al pie de cada una hay un **hoyo lanzador**: una bola que rueda sobre su placa discontinua cae dentro y sale disparada carril arriba. Una bola que sube por una órbita baja por la otra y pasa por encima del hoyo de ese carril.",
-            "**Bahía de Juncos:** un hueco con paredes a la izquierda, con tres bumpers pequeños dentro. Su boca ancha mira al flipper derecho, y un tiro dentro vale mucho.",
+            "**Carriles:** canales estrechos por los que rueda la bola. Aquí, los cuatro carriles S-T-A-R de arriba.",
+            "**Órbitas:** carriles que suben por los lados de la mesa y dan la vuelta por arriba. La órbita izquierda tiene un molinete; la derecha es el carril del telescopio. Al pie de cada una hay un **hoyo lanzador**: una bola que rueda sobre su placa discontinua cae dentro y sale disparada carril arriba. Una bola que sube por una órbita baja por la otra y pasa por encima del hoyo de ese carril.",
+            "**Bahía del Cometa:** un hueco con paredes a la izquierda, con tres bumpers pequeños dentro. Su boca ancha mira al flipper derecho, y un tiro dentro vale mucho.",
             "**Dianas:** cosas a las que darles. Las fijas (M, O, O y N, a la derecha) se quedan en su sitio; las abatibles (las tres del centro) se tumban al golpearlas.",
-            "**Agujero de captura:** un hueco que retiene la bola. En esta mesa es el Remolino, a la derecha del centro. Atrapa la bola siempre, la retiene un momento y la devuelve al flipper izquierdo; con las tres dianas abatibles tumbadas, en cambio, la retiene para el multibola.",
+            "**Agujero de captura:** un hueco que retiene la bola. En esta mesa es el Remolino Estelar, a la derecha del centro. Atrapa la bola siempre, la retiene un momento y la devuelve al flipper izquierdo; con las tres dianas abatibles tumbadas, en cambio, la retiene para el multibola.",
             "**Molinete:** la paleta que cruza la órbita izquierda. Gira al pasar la bola y puntúa por cada vuelta.",
             "**Carriles interiores, exteriores y desagüe:** los canales de abajo. Los interiores devuelven la bola a un flipper; los carriles exteriores de los lados y el hueco entre los flippers la pierden.",
           ],
@@ -177,23 +177,23 @@ const article: TranslatedArticle = {
               "50 por cada vuelta",
             ],
             [
-              "Bumper farol",
-              "100, 50 o 25 (cada farol paga lo suyo)",
+              "Bumper planeta",
+              "100, 50 o 25 (cada planeta paga lo suyo)",
             ],
             [
-              "Bumper de la Bahía de Juncos",
+              "Bumper de la Bahía del Cometa",
               "50",
             ],
             [
               "Diana abatible",
-              "400 (las tres: +2.000 y se enciende la captura del Remolino)",
+              "400 (las tres: +2.000 y se enciende la captura del Remolino Estelar)",
             ],
             [
               "Diana M, O, O o N",
               "500 al encenderse (las cuatro: +2.500 y se encienden los dos rebotes)",
             ],
             [
-              "Carril L-A-K-E de arriba",
+              "Carril S-T-A-R de arriba",
               "500 al encenderse (los cuatro: +1.500 y sube el multiplicador)",
             ],
             [
@@ -201,15 +201,15 @@ const article: TranslatedArticle = {
               "1.000 (3.000 durante el multibola)",
             ],
             [
-              "Tiro a la Bahía de Juncos",
+              "Tiro a la Bahía del Cometa",
               "1.500 (3.000 durante el multibola)",
             ],
             [
-              "Carril del faro",
+              "Carril del telescopio",
               "2.000 (4.000 durante el multibola)",
             ],
             [
-              "Remolino",
+              "Remolino Estelar",
               "1.000; con la captura encendida, 1.500 por bola retenida y 5.000 al empezar el multibola; 7.500 por jackpot",
             ],
             [
@@ -250,22 +250,22 @@ const article: TranslatedArticle = {
           rows: [
             [
               "1",
-              "Enciende los cuatro carriles L-A-K-E",
+              "Enciende los cuatro carriles S-T-A-R",
               "5.000",
             ],
             [
               "2",
-              "Rebota 25 veces en los bumpers de la Bahía de Juncos",
+              "Rebota 25 veces en los bumpers de la Bahía del Cometa",
               "7.500",
             ],
             [
               "3",
-              "Retén 3 bolas en el Remolino",
+              "Retén 3 bolas en el Remolino Estelar",
               "10.000",
             ],
             [
               "4",
-              "Haz 5 veces el carril del faro",
+              "Haz 5 veces el carril del telescopio",
               "15.000",
             ],
             [
@@ -275,7 +275,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Lago de medianoche: 3 tiros grandes (las órbitas, la Bahía de Juncos o el Remolino) en 40 segundos, de 10.000 cada uno",
+              "Cielo de medianoche: 3 tiros grandes (las órbitas, la Bahía del Cometa o el Remolino Estelar) en 40 segundos, de 10.000 cada uno",
               "50.000",
             ],
           ],
@@ -308,11 +308,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El multibola significa más de una bola en la mesa a la vez, y es donde están las puntuaciones más altas. Tumba las **tres dianas abatibles** para encender la captura del **Remolino** y mete la bola para retenerla. Las dianas vuelven a levantarse tras cada bola retenida. Retén una tercera y salen dos bolas más, con 12 segundos de bola salvada para que te acomodes.",
+          text: "El multibola significa más de una bola en la mesa a la vez, y es donde están las puntuaciones más altas. Tumba las **tres dianas abatibles** para encender la captura del **Remolino Estelar** y mete la bola para retenerla. Las dianas vuelven a levantarse tras cada bola retenida. Retén una tercera y salen dos bolas más, con 12 segundos de bola salvada para que te acomodes.",
         },
         {
           type: "p",
-          text: "El multibola empieza con el **jackpot** encendido: mete la bola en el Remolino para ganar 7.500 puntos (por tu multiplicador). Tras un jackpot, haz una órbita o un tiro a la Bahía de Juncos para volver a encenderlo. Mientras dura el multibola, esos tiros también pagan más. Termina cuando te queda una sola bola.",
+          text: "El multibola empieza con el **jackpot** encendido: mete la bola en el Remolino Estelar para ganar 7.500 puntos (por tu multiplicador). Tras un jackpot, haz una órbita o un tiro a la Bahía del Cometa para volver a encenderlo. Mientras dura el multibola, esos tiros también pagan más. Termina cuando te queda una sola bola.",
         },
       ],
     },
@@ -382,7 +382,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué es el multibola en el pinball?",
-      "Es un modo con dos o más bolas en juego a la vez, normalmente con jackpots que valen mucho más que los tiros normales. En GameLake se empieza reteniendo tres bolas en el Remolino, que las retiene mientras las tres dianas abatibles están tumbadas.",
+      "Es un modo con dos o más bolas en juego a la vez, normalmente con jackpots que valen mucho más que los tiros normales. En GameLake se empieza reteniendo tres bolas en el Remolino Estelar, que las retiene mientras las tres dianas abatibles están tumbadas.",
     ],
     [
       "¿Puedo jugar al pinball en el móvil?",

@@ -8,6 +8,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { gameName } from "@/lib/gameNames";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
@@ -29,7 +30,6 @@ import {
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import sh from "../shared/shell.module.css";
 import {
   CX,
   HZ,
@@ -57,7 +57,6 @@ import {
   drawTeach,
   newFx,
   type Fx,
-  type Imgs,
 } from "./draw";
 import { coach, flipNow, type Aim } from "./teach";
 import { pinballStrings } from "./strings";
@@ -190,7 +189,6 @@ export function Pinball({ locale }: { locale: Locale }) {
     new Map<number, { side: number; pad?: 0 | 1; x0: number; y0: number }>(),
   );
   const [padsDown, setPadsDown] = useState(0);
-  const imgs = useRef<Imgs>({});
   const staticLayer = useRef<{ key: string; c: HTMLCanvasElement | null }>({
     key: "",
     c: null,
@@ -385,11 +383,6 @@ export function Pinball({ locale }: { locale: Locale }) {
     run.current.reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    for (const m of ["idle", "happy", "win", "nervous", "lost"] as const) {
-      const im = new Image();
-      im.src = `/hop/${m}.webp`;
-      imgs.current[m] = im;
-    }
     const deep = takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
@@ -475,7 +468,7 @@ export function Pinball({ locale }: { locale: Locale }) {
           }
           break;
         case "drops":
-          popup(e.x, e.y - 40, `+${e.v}`, true, "#c8f03c");
+          popup(e.x, e.y - 40, `+${e.v}`, true, "#ffd27a");
           pinSfx.stinger(3);
           break;
         case "whirlOpen":
@@ -536,11 +529,11 @@ export function Pinball({ locale }: { locale: Locale }) {
           F.shot[e.i ?? 0] = now;
           pinSfx.shot(e.i ?? 0);
           haptic(10);
-          popup(e.i ? 400 : 175, e.i ? 360 : 470, `+${e.v}`, true, e.i ? "#ffb46b" : "#c8f03c");
+          popup(e.i ? 400 : 175, e.i ? 360 : 470, `+${e.v}`, true, e.i ? "#ffb46b" : "#ffd27a");
           say("happy", e.i ? h.rampLight : h.rampBay);
           break;
         case "mission":
-          popup(CX, 440, t.missions[e.i ?? 0], true, "#c8f03c");
+          popup(CX, 440, t.missions[e.i ?? 0], true, "#ffd27a");
           particles.current?.fireworks();
           pinSfx.fanfare(true);
           haptic([30, 30, 60]);
@@ -559,7 +552,7 @@ export function Pinball({ locale }: { locale: Locale }) {
           break;
         case "multiball":
           F.whirl = now;
-          popup(CX, 380, t.dmd.multiball, true, "#c8f03c");
+          popup(CX, 380, t.dmd.multiball, true, "#ffd27a");
           pinSfx.multiball();
           haptic([30, 30, 60]);
           say("win", h.multiball, true);
@@ -844,7 +837,6 @@ export function Pinball({ locale }: { locale: Locale }) {
         st,
         fx.current,
         now,
-        imgs.current,
         canLaunch(st) && r.status === "play",
       );
       if (r.teach && r.aim && !st.over && !canLaunch(st))
@@ -860,7 +852,7 @@ export function Pinball({ locale }: { locale: Locale }) {
     return () => cancelAnimationFrame(raf);
   }, [syncHud, t.teach.flip]);
 
-  /* pinball's own music while this screen is open; the shared lake music comes back after */
+  /* pinball's own music while this screen is open */
   useEffect(() => {
     setMusicTrack(pinballMusic);
     return () => {
@@ -1181,7 +1173,8 @@ export function Pinball({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
-      scene="tictactoe"
+      scene="pinball"
+      room={{ id: "pinball", title: gameName("pinball", locale), board: true, barBelow: !race }}
       modes={modes}
       mode={mode}
       onMode={(m) => {
@@ -1213,26 +1206,6 @@ export function Pinball({ locale }: { locale: Locale }) {
               <Stat label="×" hot>
                 <b>×{hud.mult}</b>
               </Stat>
-            </span>
-          )}
-          {!race && (
-            <span className={s.fsBtns}>
-              <button
-                type="button"
-                className={s.fsBtn}
-                onClick={() => (status === "play" ? pause() : resume())}
-                disabled={status === "over"}
-                aria-label={status === "paused" ? t.resume : t.pause}
-              >
-                {status === "paused" ? (
-                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="currentColor" /></svg>
-                ) : (
-                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor" /><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor" /></svg>
-                )}
-              </button>
-              <button type="button" className={s.fsBtn} onClick={() => begin(mode)} aria-label={c.newGame}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12 a8 8 0 1 1 -2.4 -5.7" /><path d="M20 4 V9 H15" /></svg>
-              </button>
             </span>
           )}
           {!race && (
@@ -1274,35 +1247,58 @@ export function Pinball({ locale }: { locale: Locale }) {
             <OnlineBar table={table} locale={locale} showTurn={false} />
           </div>
         ) : (
-          <div className={`${sh.controls} ${s.fsHide}`}>
-                        <button
+          <span className={s.fsBtns}>
+            <button
               type="button"
-              className={`${sh.btn} ${s.ctl}`}
+              className={s.fsBtn}
               onClick={() => (status === "play" ? pause() : resume())}
               disabled={status === "over"}
+              aria-label={status === "paused" ? t.resume : t.pause}
             >
-              {status === "paused" ? `▶ ${t.resume}` : `❚❚ ${t.pause}`}
+              {status === "paused" ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="currentColor" /></svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor" /><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor" /></svg>
+              )}
             </button>
-            <button data-newgame
-              type="button"
-              className={`${sh.btn} ${s.ctl}`}
-              onClick={() => begin(mode)}
-            >
-              {c.newGame}
+            <button type="button" data-newgame className={s.fsBtn} onClick={() => begin(mode)} aria-label={c.newGame}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12 a8 8 0 1 1 -2.4 -5.7" /><path d="M20 4 V9 H15" /></svg>
             </button>
-          </div>
+          </span>
         )
       }
     >
       <div className={s.tableWrap}>
+      <aside className={s.keys} aria-label={t.keysTitle}>
+        <b className={s.cardHead}>{t.keysTitle}</b>
+        {t.keys.map(([k, v]) => (
+          <div key={k} className={s.keyRow}>
+            <kbd>{k}</kbd>
+            <span>{v}</span>
+          </div>
+        ))}
+      </aside>
       <div className={s.mission} aria-live="polite">
-        <b>
+        <span className={s.missionNo}>
           {t.missionLabel} {hud.mission + 1}/6
-        </b>
-        <span>{t.missions[hud.mission]}</span>
+        </span>
+        <b className={s.missionName}>{t.missions[hud.mission]}</b>
+        <span className={s.track} aria-hidden="true">
+          <span
+            className={s.fill}
+            style={{ width: `${Math.min(100, (100 * hud.mProg) / MISSION_GOAL[MISSIONS[hud.mission]])}%` }}
+          />
+        </span>
         <span className={s.missionProg}>
           {hud.mProg}/{MISSION_GOAL[MISSIONS[hud.mission]]}
         </span>
+        <ol className={s.missionList}>
+          {t.missions.map((m, i) => (
+            <li key={i} className={i < hud.mission ? s.done : i === hud.mission ? s.now : undefined}>
+              {m}
+            </li>
+          ))}
+        </ol>
       </div>
       <div
         className={s.field}
@@ -1331,7 +1327,7 @@ export function Pinball({ locale }: { locale: Locale }) {
           </span>
         )}
       </div>
-      {/* thumb pads under the table (phones in full screen): your thumbs stay off the flippers */}
+      {/* thumb pads under the table on touch screens: your thumbs stay off the flippers */}
       <div className={s.pads} aria-hidden="true">
         {([0, 1] as const).map((side) => (
           <div
@@ -1346,7 +1342,7 @@ export function Pinball({ locale }: { locale: Locale }) {
             <svg viewBox="0 0 120 60" className={side ? s.padFlipR : undefined}>
               <circle cx="60" cy="30" r="27" className={s.padRing} />
               <path d="M30 22 L94 36 a5 5 0 0 1 -1 9 L30 40 a9 9 0 0 1 0 -18Z" className={s.padBat} />
-              <circle cx="30" cy="31" r="4" fill="#F2F8EC" />
+              <circle cx="30" cy="31" r="4" fill="#1d2547" />
             </svg>
             {side === 1 && hud.launch && <span className={s.padHint}>↓ {t.padPull}</span>}
           </div>

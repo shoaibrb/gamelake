@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Her masa farklıdır ama çoğunda aynı temel parçalar vardır. İşte GameLake'in Gece Yarısı Gölü masasında:",
+          text: "Her masa farklıdır ama çoğunda aynı temel parçalar vardır. İşte GameLake'in Gece Yarısı Göğü masasında:",
         },
         {
           type: "diagram",
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "GameLake'in Gece Yarısı Gölü pinball masası yukarıdan. Üstte L, A, K ve E harfli dört şerit, altlarında fener şeklinde üç tampon. Solda Sazlık Koyu: içinde üç küçük tampon olan, duvarlarla çevrili bir oda; geniş ağzı sağ palete bakıyor. Masanın iki yanından birer şerit yukarı çıkıp tepeyi dolanıyor: solda içinde döner kanat olan sol yörünge, sağda fener şeridi; ikisinin de dibinde bir fırlatma deliği var. Ortanın sağında yuvarlak Girdap deliği ve yanındaki duvarda M, O, O ve N harfli dört hedef. Ortada üç düşen hedeften oluşan bir sıra. Alta yakın çarpan ışıkları, iki limon yeşili paletin üstünde iki sapan, her iki yanda birer iç ve dış şerit; paletlerin arasında çıkış.",
+          alt: "GameLake'in Gece Yarısı Göğü pinball masası yukarıdan. Üstte S, T, A ve R harfli dört şerit, altlarında gezegen şeklinde üç tampon. Solda Kuyruklu Yıldız Koyu: içinde üç küçük tampon olan, duvarlarla çevrili bir oda; geniş ağzı sağ palete bakıyor. Masanın iki yanından birer şerit yukarı çıkıp tepeyi dolanıyor: solda içinde döner kanat olan sol yörünge, sağda teleskop şeridi; ikisinin de dibinde bir fırlatma deliği var. Ortanın sağında yuvarlak Girdap deliği ve yanındaki duvarda M, O, O ve N harfli dört hedef. Ortada üç düşen hedeften oluşan bir sıra. Alta yakın çarpan ışıkları, iki fildişi paletin üstünde iki sapan, her iki yanda birer iç ve dış şerit; paletlerin arasında çıkış.",
           caption: "Masanın ana parçaları. Fırlatıcılı atış şeridi sağ taraftan yukarı çıkar.",
         },
         {
@@ -57,11 +57,11 @@ const article: TranslatedArticle = {
           items: [
             "**Fırlatıcı ve atış şeridi:** her yeni topu fırlatan sağdaki yay.",
             "**Paletler:** kontrolün. Her biri düğmesine bastığında kalkar.",
-            "**Tamponlar:** top dokununca onu iten yuvarlak direkler. Burada üstteki şeritlerin altında üç parlayan fener ve Sazlık Koyu'nun içinde üç küçük tampon var.",
+            "**Tamponlar:** top dokununca onu iten yuvarlak direkler. Burada üstteki şeritlerin altında üç parlayan gezegen ve Kuyruklu Yıldız Koyu'nun içinde üç küçük tampon var.",
             "**Sapanlar:** paletlerin üstündeki üçgenler. Lastik kenarları topu masanın öbür yanına fırlatır.",
-            "**Şeritler:** topun içinden yuvarlandığı dar kanallar. Burada üstteki dört L-A-K-E şeridi.",
-            "**Yörüngeler:** masanın kenarlarından yukarı çıkıp tepeyi dolanan şeritler. Sol yörüngede bir döner kanat var; sağdaki fener şerididir. Her birinin dibinde bir **fırlatma deliği** bulunur: kesikli plakasının üstüne yuvarlanan top deliğe düşer ve şeritten dümdüz yukarı fırlatılır. Bir yörüngeden çıkan top öbüründen geri iner ve o şeridin deliğinin üstünden geçer.",
-            "**Sazlık Koyu:** solda, içinde üç küçük tampon olan duvarlı bir cep. Geniş ağzı sağ palete bakar ve içine yapılan atış çok puan getirir.",
+            "**Şeritler:** topun içinden yuvarlandığı dar kanallar. Burada üstteki dört S-T-A-R şeridi.",
+            "**Yörüngeler:** masanın kenarlarından yukarı çıkıp tepeyi dolanan şeritler. Sol yörüngede bir döner kanat var; sağdaki teleskop şerididir. Her birinin dibinde bir **fırlatma deliği** bulunur: kesikli plakasının üstüne yuvarlanan top deliğe düşer ve şeritten dümdüz yukarı fırlatılır. Bir yörüngeden çıkan top öbüründen geri iner ve o şeridin deliğinin üstünden geçer.",
+            "**Kuyruklu Yıldız Koyu:** solda, içinde üç küçük tampon olan duvarlı bir cep. Geniş ağzı sağ palete bakar ve içine yapılan atış çok puan getirir.",
             "**Hedefler:** vurulacak şeyler. Sabit hedefler (sağdaki M, O, O ve N) yerinde durur; düşen hedefler (ortadaki üç tane) vurulunca devrilir.",
             "**Kilit deliği:** topu tutan bir delik. Bu masada ortanın sağındaki Girdap'tır. Topu her seferinde yakalar, bir an tutar ve sol palete geri fırlatır; üç düşen hedef de devrikken ise topu kilitler.",
             "**Döner kanat:** sol yörüngenin önündeki kanat. Top geçerken döner ve her turda puan verir.",
@@ -177,11 +177,11 @@ const article: TranslatedArticle = {
               "Her turda 50",
             ],
             [
-              "Fener tamponu",
-              "100, 50 ya da 25 (her fener kendi puanını verir)",
+              "Gezegen tamponu",
+              "100, 50 ya da 25 (her gezegen kendi puanını verir)",
             ],
             [
-              "Sazlık Koyu tamponu",
+              "Kuyruklu Yıldız Koyu tamponu",
               "50",
             ],
             [
@@ -193,7 +193,7 @@ const article: TranslatedArticle = {
               "Yandığında 500 (dördü birden: +2.500 ve iki geri tepme de yanar)",
             ],
             [
-              "Üstteki L-A-K-E şeridi",
+              "Üstteki S-T-A-R şeridi",
               "Yandığında 500 (dördü birden: +1.500 ve çarpan artar)",
             ],
             [
@@ -201,11 +201,11 @@ const article: TranslatedArticle = {
               "1.000 (çoklu topta 3.000)",
             ],
             [
-              "Sazlık Koyu'na atış",
+              "Kuyruklu Yıldız Koyu'na atış",
               "1.500 (çoklu topta 3.000)",
             ],
             [
-              "Fener şeridi",
+              "Teleskop şeridi",
               "2.000 (çoklu topta 4.000)",
             ],
             [
@@ -250,12 +250,12 @@ const article: TranslatedArticle = {
           rows: [
             [
               "1",
-              "Dört L-A-K-E şeridini de yak",
+              "Dört S-T-A-R şeridini de yak",
               "5.000",
             ],
             [
               "2",
-              "Sazlık Koyu tamponlarından 25 kez sek",
+              "Kuyruklu Yıldız Koyu tamponlarından 25 kez sek",
               "7.500",
             ],
             [
@@ -265,7 +265,7 @@ const article: TranslatedArticle = {
             ],
             [
               "4",
-              "Fener şeridine 5 kez at",
+              "Teleskop şeridine 5 kez at",
               "15.000",
             ],
             [
@@ -275,7 +275,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Gece Yarısı Gölü: 40 saniyede 3 büyük atış (yörüngeler, Sazlık Koyu ya da Girdap), her biri 10.000",
+              "Gece Yarısı Göğü: 40 saniyede 3 büyük atış (yörüngeler, Kuyruklu Yıldız Koyu ya da Girdap), her biri 10.000",
               "50.000",
             ],
           ],
@@ -312,7 +312,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Çoklu top **jackpot** yanık olarak başlar: 7.500 puan (çarpanla birlikte) için topu Girdap'a sok. Bir jackpottan sonra onu yeniden yakmak için bir yörünge ya da Sazlık Koyu'na bir atış yap. Çoklu top sürerken bu atışlar daha fazla da öder. Tek top kalınca biter.",
+          text: "Çoklu top **jackpot** yanık olarak başlar: 7.500 puan (çarpanla birlikte) için topu Girdap'a sok. Bir jackpottan sonra onu yeniden yakmak için bir yörünge ya da Kuyruklu Yıldız Koyu'na bir atış yap. Çoklu top sürerken bu atışlar daha fazla da öder. Tek top kalınca biter.",
         },
       ],
     },

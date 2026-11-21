@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Jeder Tisch ist anders, aber die meisten haben dieselben Grundteile. Hier sind sie auf dem Tisch Mitternachtssee von GameLake:",
+          text: "Jeder Tisch ist anders, aber die meisten haben dieselben Grundteile. Hier sind sie auf dem Tisch Mitternachtshimmel von GameLake:",
         },
         {
           type: "diagram",
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "Der Flippertisch Mitternachtssee von GameLake von oben. Oben vier Bahnen mit den Buchstaben L, A, K und E, darunter drei Bumper in Laternenform. Links die Schilfbucht: eine ummauerte Kammer mit drei kleinen Bumpern darin und einer breiten Öffnung, die zum rechten Flipper zeigt. An jeder Seite des Tischs führt eine Bahn hinauf und oben herum: links der linke Orbit mit einem Spinner, rechts die Leuchtturm-Bahn, jede mit einem Auswurfloch an ihrem Fuß. Rechts von der Mitte das runde Loch des Strudels, daneben an der Wand vier Ziele mit M, O, O und N. In der Mitte eine Reihe aus drei Fallzielen. Unten die Multiplikator-Lampen, zwei Schleudern über zwei limettengrünen Flippern, auf jeder Seite eine Innen- und eine Außenbahn und dazwischen das Aus.",
+          alt: "Der Flippertisch Mitternachtshimmel von GameLake von oben. Oben vier Bahnen mit den Buchstaben S, T, A und R, darunter drei Bumper in Planetenform. Links die Kometenbucht: eine ummauerte Kammer mit drei kleinen Bumpern darin und einer breiten Öffnung, die zum rechten Flipper zeigt. An jeder Seite des Tischs führt eine Bahn hinauf und oben herum: links der linke Orbit mit einem Spinner, rechts die Teleskop-Bahn, jede mit einem Auswurfloch an ihrem Fuß. Rechts von der Mitte das runde Loch des Sternenstrudels, daneben an der Wand vier Ziele mit M, O, O und N. In der Mitte eine Reihe aus drei Fallzielen. Unten die Multiplikator-Lampen, zwei Schleudern über zwei elfenbeinfarbenen Flippern, auf jeder Seite eine Innen- und eine Außenbahn und dazwischen das Aus.",
           caption: "Die wichtigsten Teile des Tischs. Die Abschussbahn mit dem Abzug läuft rechts hoch.",
         },
         {
@@ -57,13 +57,13 @@ const article: TranslatedArticle = {
           items: [
             "**Abzug und Abschussbahn:** die Feder rechts, die jede neue Kugel abschießt.",
             "**Flipper:** deine Steuerung. Jeder geht hoch, wenn du seine Taste drückst.",
-            "**Bumper:** runde Pfosten, die die Kugel wegstoßen, sobald sie sie berührt. Hier drei leuchtende Laternen unter den Bahnen oben und drei kleine in der Schilfbucht.",
+            "**Bumper:** runde Pfosten, die die Kugel wegstoßen, sobald sie sie berührt. Hier drei leuchtende Planeten unter den Bahnen oben und drei kleine in der Kometenbucht.",
             "**Schleudern (Slingshots):** die Dreiecke über den Flippern. Ihre Gummiseiten schießen die Kugel quer über den Tisch.",
-            "**Bahnen:** schmale Gassen, durch die die Kugel rollt. Hier die vier L-A-K-E-Bahnen oben.",
-            "**Orbits:** Bahnen, die an den Seiten des Tischs hinauf und oben herum führen. Im linken Orbit sitzt ein Spinner; der rechte ist die Leuchtturm-Bahn. Am Fuß jeder Bahn liegt ein **Auswurfloch**: Eine Kugel, die auf seine gestrichelte Platte rollt, fällt hinein und wird gerade die Bahn hinaufgeschossen. Eine Kugel, die einen Orbit hinaufgeht, kommt durch den anderen wieder herunter und rollt dabei über dessen Auswurfloch hinweg.",
-            "**Schilfbucht:** eine ummauerte Tasche links mit drei kleinen Bumpern darin. Ihre breite Öffnung zeigt zum rechten Flipper, und ein Schuss hinein bringt viel.",
+            "**Bahnen:** schmale Gassen, durch die die Kugel rollt. Hier die vier S-T-A-R-Bahnen oben.",
+            "**Orbits:** Bahnen, die an den Seiten des Tischs hinauf und oben herum führen. Im linken Orbit sitzt ein Spinner; der rechte ist die Teleskop-Bahn. Am Fuß jeder Bahn liegt ein **Auswurfloch**: Eine Kugel, die auf seine gestrichelte Platte rollt, fällt hinein und wird gerade die Bahn hinaufgeschossen. Eine Kugel, die einen Orbit hinaufgeht, kommt durch den anderen wieder herunter und rollt dabei über dessen Auswurfloch hinweg.",
+            "**Kometenbucht:** eine ummauerte Tasche links mit drei kleinen Bumpern darin. Ihre breite Öffnung zeigt zum rechten Flipper, und ein Schuss hinein bringt viel.",
             "**Ziele:** Dinge zum Treffen. Feste Ziele (M, O, O und N, rechts) bleiben stehen; Fallziele (die drei in der Mitte) klappen beim Treffen weg.",
-            "**Fangloch:** ein Loch, das die Kugel festhält. Auf diesem Tisch ist es der Strudel rechts von der Mitte. Er fängt die Kugel jedes Mal, hält sie kurz fest und schießt sie zum linken Flipper zurück; sind alle drei Fallziele unten, sperrt er die Kugel stattdessen ein.",
+            "**Fangloch:** ein Loch, das die Kugel festhält. Auf diesem Tisch ist es der Sternenstrudel rechts von der Mitte. Er fängt die Kugel jedes Mal, hält sie kurz fest und schießt sie zum linken Flipper zurück; sind alle drei Fallziele unten, sperrt er die Kugel stattdessen ein.",
             "**Spinner:** die Klappe quer im linken Orbit. Sie dreht sich, wenn die Kugel durchrollt, und zählt jede Umdrehung.",
             "**Innenbahnen, Außenbahnen und Aus:** die Gassen unten. Innenbahnen führen die Kugel zu einem Flipper zurück; die Außenbahnen an den Rändern und die Lücke zwischen den Flippern kosten sie.",
           ],
@@ -177,23 +177,23 @@ const article: TranslatedArticle = {
               "50 pro Umdrehung",
             ],
             [
-              "Laternen-Bumper",
-              "100, 50 oder 25 (jede Laterne zahlt ihren eigenen Wert)",
+              "Planeten-Bumper",
+              "100, 50 oder 25 (jeder Planet zahlt seinen eigenen Wert)",
             ],
             [
-              "Bumper in der Schilfbucht",
+              "Bumper in der Kometenbucht",
               "50",
             ],
             [
               "Fallziel",
-              "400 (alle drei: +2.000 und das Einsperren im Strudel leuchtet)",
+              "400 (alle drei: +2.000 und das Einsperren im Sternenstrudel leuchtet)",
             ],
             [
               "Ziel M, O, O oder N",
               "500, wenn es aufleuchtet (alle vier: +2.500 und beide Kickbacks leuchten)",
             ],
             [
-              "L-A-K-E-Bahn oben",
+              "S-T-A-R-Bahn oben",
               "500, wenn sie aufleuchtet (alle vier: +1.500 und der Multiplikator steigt)",
             ],
             [
@@ -201,15 +201,15 @@ const article: TranslatedArticle = {
               "1.000 (3.000 im Multiball)",
             ],
             [
-              "Schuss in die Schilfbucht",
+              "Schuss in die Kometenbucht",
               "1.500 (3.000 im Multiball)",
             ],
             [
-              "Leuchtturm-Bahn",
+              "Teleskop-Bahn",
               "2.000 (4.000 im Multiball)",
             ],
             [
-              "Strudel",
+              "Sternenstrudel",
               "1.000; leuchtet das Einsperren, 1.500 pro eingesperrter Kugel und 5.000, wenn Multiball startet; 7.500 für einen Jackpot",
             ],
             [
@@ -250,22 +250,22 @@ const article: TranslatedArticle = {
           rows: [
             [
               "1",
-              "Alle vier L-A-K-E-Bahnen aufleuchten lassen",
+              "Alle vier S-T-A-R-Bahnen aufleuchten lassen",
               "5.000",
             ],
             [
               "2",
-              "25-mal von den Bumpern in der Schilfbucht abprallen",
+              "25-mal von den Bumpern in der Kometenbucht abprallen",
               "7.500",
             ],
             [
               "3",
-              "3 Kugeln im Strudel einsperren",
+              "3 Kugeln im Sternenstrudel einsperren",
               "10.000",
             ],
             [
               "4",
-              "5-mal die Leuchtturm-Bahn schaffen",
+              "5-mal die Teleskop-Bahn schaffen",
               "15.000",
             ],
             [
@@ -275,7 +275,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Mitternachtssee: 3 große Treffer (Orbits, Schilfbucht oder Strudel) in 40 Sekunden, je 10.000 wert",
+              "Mitternachtshimmel: 3 große Treffer (Orbits, Kometenbucht oder Sternenstrudel) in 40 Sekunden, je 10.000 wert",
               "50.000",
             ],
           ],
@@ -308,11 +308,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Multiball heißt: mehr als eine Kugel gleichzeitig auf dem Tisch, und dort gibt es die höchsten Punktzahlen. Wirf die **drei Fallziele** um, damit das Einsperren im **Strudel** aufleuchtet, und schieß die Kugel hinein, um sie einzusperren. Nach jeder eingesperrten Kugel kommen die Ziele wieder hoch. Sperrst du die dritte ein, werden zwei weitere Kugeln abgeschossen, und du hast 12 Sekunden Ball Save zum Einfinden.",
+          text: "Multiball heißt: mehr als eine Kugel gleichzeitig auf dem Tisch, und dort gibt es die höchsten Punktzahlen. Wirf die **drei Fallziele** um, damit das Einsperren im **Sternenstrudel** aufleuchtet, und schieß die Kugel hinein, um sie einzusperren. Nach jeder eingesperrten Kugel kommen die Ziele wieder hoch. Sperrst du die dritte ein, werden zwei weitere Kugeln abgeschossen, und du hast 12 Sekunden Ball Save zum Einfinden.",
         },
         {
           type: "p",
-          text: "Multiball startet mit leuchtendem **Jackpot**: Schieß in den Strudel für 7.500 Punkte (mal Multiplikator). Nach einem Jackpot triffst du einen Orbit oder die Schilfbucht, um ihn wieder aufzuleuchten. Solange Multiball läuft, zahlen diese Schüsse außerdem mehr. Er endet, wenn nur noch eine Kugel übrig ist.",
+          text: "Multiball startet mit leuchtendem **Jackpot**: Schieß in den Sternenstrudel für 7.500 Punkte (mal Multiplikator). Nach einem Jackpot triffst du einen Orbit oder die Kometenbucht, um ihn wieder aufzuleuchten. Solange Multiball läuft, zahlen diese Schüsse außerdem mehr. Er endet, wenn nur noch eine Kugel übrig ist.",
         },
       ],
     },
@@ -382,7 +382,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was ist Multiball beim Flipper?",
-      "Ein Modus mit zwei oder mehr Kugeln gleichzeitig im Spiel, meist mit Jackpots, die viel mehr wert sind als normale Treffer. Bei GameLake startest du ihn, indem du drei Kugeln im Strudel einsperrst; das geht, solange alle drei Fallziele unten sind.",
+      "Ein Modus mit zwei oder mehr Kugeln gleichzeitig im Spiel, meist mit Jackpots, die viel mehr wert sind als normale Treffer. Bei GameLake startest du ihn, indem du drei Kugeln im Sternenstrudel einsperrst; das geht, solange alle drei Fallziele unten sind.",
     ],
     [
       "Kann ich auf dem Handy flippern?",

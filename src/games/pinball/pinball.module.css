@@ -1,3 +1,5 @@
+/* "Starlit Observatory" (22 Nov 2026): the table sits in the room frame with no box of its own round it.
+   Its width comes from the height left: the bar, on phones the mission strip and the thumb pads (--pb-off). */
 .field {
   position: relative;
   z-index: 1;
@@ -5,15 +7,11 @@
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
-  /* the table is 560 × 1000: as wide as the height left on screen allows */
-  width: min(100%, 440px, max(250px, calc((100dvh - 290px) * 0.56)));
-  min-width: min(100%, 240px);
-  margin: 4px auto;
-  border-radius: 22px 22px 14px 14px;
+  width: min(100%, 520px, max(240px, calc((100dvh - var(--pb-off, 190px)) * 0.56)));
+  margin: 0 auto;
+  border-radius: 26px 26px 18px 18px;
   overflow: hidden;
-  box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.18),
-    0 12px 28px rgba(2, 20, 26, 0.5);
+  box-shadow: 0 14px 30px rgba(3, 5, 16, 0.45);
   transition: filter 0.3s;
 }
 .canvas {
@@ -33,8 +31,9 @@
   padding: 14px 26px;
   border: 0;
   border-radius: 999px;
-  background: rgba(6, 21, 30, 0.8);
-  color: #eef6ee;
+  background: rgba(16, 21, 42, 0.88);
+  color: #f4ead2;
+  box-shadow: inset 0 0 0 1.5px #c9a35c;
   font: 800 18px var(--font-display);
   cursor: pointer;
   animation: breathe 1.4s ease-in-out infinite;
@@ -55,8 +54,8 @@
   max-width: 46%;
   padding: 6px 10px;
   border-radius: 12px;
-  background: rgba(6, 21, 30, 0.78);
-  color: #eef6ee;
+  background: rgba(16, 21, 42, 0.85);
+  color: #f4ead2;
   font: 700 12px/1.25 var(--font-display);
   text-align: right;
   pointer-events: none;
@@ -90,92 +89,254 @@
   );
   box-shadow: inset 0 0 0 1px rgba(10, 31, 43, 0.4);
 }
-.ctl {
-  min-height: 44px;
-  padding: 0 12px;
-}
-.teachOn {
-  background: #c8f53b;
-  color: #0a1f2b;
-  box-shadow: inset 0 0 0 2px rgba(10, 31, 43, 0.25);
-}
 .raceBox {
   display: grid;
   gap: 8px;
 }
-@media (max-width: 640px) {
-  .field {
-    width: min(100%, max(250px, calc((100dvh - 330px) * 0.56)));
-  }
-}
-
-/* the dots of the matrix */
-
-@keyframes blink {
-  50% {
-    opacity: 0.25;
-  }
-}
 
 
-.mission {
+/* ---- layout: keys card | table | mission card on wide frames; mission strip, table and thumb pads otherwise ---- */
+.tableWrap {
   position: relative;
-  z-index: 1;
-  width: fit-content;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
-  max-width: 100%;
-  margin: 0 auto 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #06100d;
-  border: 1px solid #2c4b57;
-  color: #c8f03c;
-  font-size: 0.85rem;
-  line-height: 1.3;
-  text-align: center;
+  width: 100%;
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  --pb-ink: #1d2547;
+  --pb-muted: #6a6f88;
+  --pb-card: #f4ead2;
+  --pb-soft: #e6dcc4;
+  --pb-gold: #c9a35c;
 }
-.mission b {
+@media (pointer: coarse) {
+  .tableWrap {
+    /* room bar (two rows), the mission strip, the thumb pads and the site's tab bar */
+    --pb-off: 340px;
+  }
+}
+.keys {
+  display: none;
+}
+.mission {
+  width: min(100%, 520px);
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--pb-card);
+  color: var(--pb-ink);
+  box-shadow: 0 6px 16px rgba(3, 5, 16, 0.25);
+  font: 600 13px/1.25 var(--font-display);
+}
+.missionNo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pb-muted);
+  white-space: nowrap;
+}
+.missionName {
   font-weight: 800;
-  color: #f5efdc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.track {
+  position: relative;
+  height: 8px;
+  min-width: 40px;
+  border-radius: 4px;
+  background: var(--pb-soft);
+  overflow: hidden;
+}
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: var(--pb-ink);
+  transition: width 0.3s ease;
 }
 .missionProg {
   font-variant-numeric: tabular-nums;
-  color: #ffb46b;
-  font-weight: 700;
+  font-weight: 800;
+}
+.missionList {
+  display: none;
+}
+@container (max-width: 380px) {
+  .mission {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+  .missionNo {
+    display: none;
+  }
+}
+/* wide frames: the keys on the left, the mission and the list of all six on the right */
+@container (min-width: 860px) {
+  .tableWrap {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 36px;
+    padding: 14px 16px;
+  }
+  .field {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .keys,
+  .mission {
+    align-self: start;
+    width: 260px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: var(--pb-card);
+    color: var(--pb-ink);
+    box-shadow: 0 8px 24px rgba(3, 5, 16, 0.3);
+  }
+  .keys {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    display: grid;
+    gap: 9px;
+    font: 500 14px/1.3 var(--font-display);
+  }
+  .mission {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+  }
+  .missionNo {
+    grid-column: 1 / -1;
+  }
+  .missionName {
+    grid-column: 1 / -1;
+    font: 700 20px/1.2 "Cinzel", Georgia, serif;
+    white-space: normal;
+  }
+  .track {
+    grid-column: 1;
+  }
+  .missionList {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--pb-soft);
+    list-style: none;
+    font: 500 14px/1.3 var(--font-display);
+    color: var(--pb-muted);
+  }
+  .missionList li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .missionList li::before {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--pb-soft);
+  }
+  .missionList .done {
+    color: var(--pb-ink);
+  }
+  .missionList .done::before {
+    background: var(--pb-gold);
+    box-shadow: inset 0 0 0 4px var(--pb-gold), inset 0 0 0 6px #fff;
+  }
+  .missionList .now {
+    color: var(--pb-ink);
+    font-weight: 800;
+  }
+  .missionList .now::before {
+    background: var(--pb-ink);
+  }
+  .pads {
+    display: none !important;
+  }
+}
+.cardHead {
+  font: 700 12px/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pb-muted);
+}
+.keyRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.keyRow kbd {
+  min-width: 62px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--pb-soft);
+  font: 700 13px var(--font-display);
+  text-align: center;
+  white-space: pre;
 }
 
-/* ---- Phones in full screen (Nov 2026): a bigger table, thumb pads under it, Pause / New game in the bar ---- */
-.tableWrap {
-  position: relative;
-  /* fill the column, so the table's own width rule (not this box's content) sets its size */
-  width: 100%;
-}
+/* score: shortened (123K) on narrow bars */
 .multStat {
   display: contents;
 }
-.scoreShort,
-.fsBtns,
-.pads {
+.scoreShort {
   display: none;
+}
+@media (max-width: 420px) {
+  .scoreFull {
+    display: none;
+  }
+  .scoreShort {
+    display: inline;
+  }
+}
+/* Pause and New game sit in the room bar */
+.fsBtns {
+  display: flex;
+  gap: 6px;
 }
 .fsBtn {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: 0;
+  border: 1px solid rgba(201, 163, 92, 0.45);
   border-radius: 10px;
-  background: #183340;
-  color: #eef6ee;
+  background: rgba(255, 255, 255, 0.07);
+  color: inherit;
   cursor: pointer;
 }
 .fsBtn:disabled {
   opacity: 0.4;
+}
+
+/* thumb pads under the table, touch screens only */
+.pads {
+  display: none;
+  width: min(100%, 520px);
+  gap: 10px;
+}
+@media (pointer: coarse) {
+  .pads {
+    display: flex;
+  }
 }
 .pad {
   position: relative;
@@ -183,9 +344,9 @@
   display: grid;
   place-items: center;
   height: 84px;
-  border-radius: 22px;
-  background: #132f3d;
-  box-shadow: inset 0 0 0 2px #2b5568;
+  border-radius: 18px;
+  background: rgba(244, 234, 210, 0.06);
+  box-shadow: inset 0 0 0 2px rgba(201, 163, 92, 0.55);
   touch-action: none;
   -webkit-user-select: none;
   user-select: none;
@@ -203,24 +364,24 @@
 }
 .padRing {
   fill: none;
-  stroke: #c8f53b;
+  stroke: #c9a35c;
   stroke-width: 2;
-  opacity: 0.22;
+  opacity: 0.3;
   transition: opacity 0.12s;
 }
 .padBat {
-  fill: #c8f53b;
-  opacity: 0.55;
+  fill: #efe4c8;
+  opacity: 0.7;
   transition: opacity 0.12s;
 }
 .padOn {
-  background: #1b4250;
+  background: rgba(201, 163, 92, 0.18);
   box-shadow:
-    inset 0 0 0 2px #c8f53b,
-    0 0 18px rgba(200, 245, 59, 0.25);
+    inset 0 0 0 2px #ffd27a,
+    0 0 18px rgba(255, 210, 122, 0.25);
 }
 .padOn .padRing {
-  opacity: 0.7;
+  opacity: 0.8;
 }
 .padOn .padBat {
   opacity: 1;
@@ -229,79 +390,23 @@
   position: absolute;
   top: 7px;
   right: 14px;
-  color: #9fc3cf;
+  color: #b9b2a0;
   font: 700 11px var(--font-display);
   pointer-events: none;
 }
-/* full screen on a computer: the table takes the height (the shell shrinks it if it's still too tall) */
-:global(html.gl-full) .field {
-  width: min(100%, 600px, calc((100dvh - 180px) * 0.56));
+
+/* full screen: the table takes the height of the room's table (the frame measures it as --room-h) */
+:global(html.gl-full) .tableWrap {
+  --pb-off: 40px;
 }
-@media (max-width: 640px) {
-  :global(html.gl-full) .field {
-    /* as big as the screen allows, leaving the bar, Hops' line and the thumb pads */
-    width: min(100%, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 236px) * 0.56));
-    margin: 0 auto;
+@media (pointer: coarse) {
+  :global(html.gl-full) .tableWrap {
+    --pb-off: 180px;
   }
-  :global(html.gl-full) .mission {
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    z-index: 3;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: 92%;
-    margin: 0;
-    padding: 4px 10px;
-    font-size: 0.72rem;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-    background: rgba(6, 16, 13, 0.82);
-    pointer-events: none;
-  }
-  :global(html.gl-full) .pads {
-    display: flex;
-    gap: 10px;
-    margin-top: 8px;
-  }
-  :global(html.gl-full) .fsHide {
-    display: none;
-  }
-  /* the bar: the stats take the room left and shorten the score; Pause and New game keep their place */
-  :global(html.gl-full) .fsBtns {
-    display: flex;
-    gap: 6px;
-    margin-left: auto;
-    flex-shrink: 0;
-    order: 99;
-  }
-  /* tighter stats so a long score never pushes the buttons under sound / music / exit */
-  :global(html.gl-full) :has(> .fsBtns) {
-    flex: 1 1 auto;
-    min-width: 0;
-    gap: 4px;
-  }
-  :global(html.gl-full) :has(> .fsBtns) > span:not(.fsBtns):not(.multStat) {
-    padding: 0 5px;
-    gap: 4px;
-    white-space: nowrap;
-    font-size: 15px;
-  }
-  :global(html.gl-full) .fsBtns {
-    margin-right: 6px;
-  }
-  /* the multiplier already lights the score up; in the slim bar it doesn't get its own chip */
-  :global(html.gl-full) .multStat {
-    display: none;
-  }
-  /* the best score (after the buttons in the bar) waits for the end card */
-  :global(html.gl-full) .fsBtns ~ * {
-    display: none;
-  }
-  :global(html.gl-full) .scoreFull {
-    display: none;
-  }
-  :global(html.gl-full) .scoreShort {
-    display: inline;
-  }
+}
+:global(html.gl-full) .field {
+  width: min(100%, 720px, max(240px, calc((var(--room-h, 100dvh) - var(--pb-off)) * 0.56)));
+}
+:global([data-room-table]):has(.tableWrap) {
+  min-height: 0;
 }

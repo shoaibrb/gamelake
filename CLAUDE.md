@@ -902,7 +902,7 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
-Need a new mockup canvas first: Pinball, Air Hockey, Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
+Need a new mockup canvas first: Air Hockey, Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
 Remove a game from this list when its revamp ships.
 
 ## Space Rocks "Vector Arcade" (21 Nov 2026)
@@ -979,12 +979,30 @@ pages dev (and a node sim for anything timed). Games that can't be played agains
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
 
+## Pinball "Starlit Observatory" (22 Nov 2026)
+Shoaib picked A of the canvas "Pinball: own frame" (https://claude.ai/artifact/BtPsHjMNYJhG78jab7RY3Z). Room frame (GameShell `room` with
+`board: true`, `barBelow: !race`: Pause / New game sit in the bar; `ROOMS.pinball` night-navy bar, brass line, Cinzel from `/fonts/boardroom.css`,
+`ownMusic` = pinballMusic, track name "Star Chart"), upright only (`UPRIGHT`). draw.ts: a navy star field with a brass star chart round the
+bumpers and a constellation in the lower field, brass rails, indigo islands, planet bumpers (gold ringed, pale blue, rose; the bay's are
+lavender), a violet nebula for the lock hole, ivory flippers, gold for Teach me (the "lime dot" is a gold dot in every language). The table's
+geometry and engine are the same. Names (12 languages, `/home/claude/tools/pinball/rename.py`): Midnight Lake → Midnight Sky, L-A-K-E → S-T-A-R
+(lane lamps), Reed Bay → Comet Bay, Lighthouse lane → Telescope lane, Whirlpool → Nebula in English (other languages keep a generic vortex
+word, made starry where it was a water word: de Sternenstrudel, nl Sterrennevel, sv Stjärnvirveln, ja 星雲, es/pt/it + "Estelar/Stellare");
+diagram label keys stay (`whirlpool`, `bay`, `light`). Layout (`.tableWrap` is a size container): ≥ 860 px a Keys card | table | mission card
+with all six missions; narrower a mission strip, the table and, on touch screens, the thumb pads (always, not only in full screen). The table's
+width comes from the height left (`--pb-off`, full screen from `--room-h`). Hops is no longer drawn or loaded on the table. Cover from
+`/home/claude/pbmock/cover.py` (draws the real geometry). Test `/home/claude/tests/pinball/play.py` (phone + desktop to the end card, sideways card).
+
 ## Pinball table
 `src/games/pinball/engine.ts` holds the one table: every wall's points and half-thickness (`T`), bumpers, targets,
 sensors. `draw.ts` and the guide diagram (`PinballDiagram.tsx`) draw from those same values, so the picture
 always matches what the ball hits: never draw a wall, lane end or tube that isn't in the engine, and no hidden
 (virtual) ramps. The engine is deterministic (own sin/cos; the online race replays it on the tables Worker).
 After changing the table, run a bot over many games and check no ball overlaps a wall, gets stuck or escapes.
+Ball speed (22 Nov 2026, Shoaib: "a little slower"): the ball and the flippers run on `BDT` = `DT × BALL_TIME` (0.9); every speed,
+impulse and angle is unchanged, so each path is the same line travelled 10% slower. Timers in ticks (scoop hold, ball save, cooldowns) stay
+in real time. Check flipper shots with `/home/claude/tools/pinball/shots.ts` (old vs new engine: where shots go first must match) and
+`sim.ts` (no ball inside a wall or off the table).
 Scoops (`SCOOPS`) at the foot of both orbits catch balls rolling in from the playfield and fire them up the lane
 (the orbits are crossed shots: left orbit from the right flipper, Lighthouse lane from the left). Measure shot
 rates with real incoming balls before and after any table change (target: each lane about 1 in 4 good flips).
@@ -1039,7 +1057,7 @@ gaps and lake frame are thin and games may shrink to 0.48 before the view scroll
 The shell's full screen adds `gl-full` to `<html>`. A game that sizes its own board should watch that class (MutationObserver +
 the `gl-relayout` event) and grow the board to the space left (Air Hockey: reserve = top offset + 64 px, larger size caps), so
 full screen on a phone actually makes the table bigger.
-Thumb games on phones (Pinball, Nov 2026): in full screen on phones (≤640px) the table grows to the height left and two thumb
+Thumb games on phones (Pinball, Nov 2026; since 22 Nov 2026 the pads show on every touch screen): the table grows to the height left and two thumb
 pads sit under it (`.pads` in `pinball.module.css`, `onDown(e, side)`), so thumbs never cover the play area; Pause/New game
 move into the bar as icon buttons (`.fsBtns`), the stats tighten and the score shortens (`shortScore`: 123K, 1.2M) so a long
 score never pushes the buttons. Reuse this pattern for the other action games.

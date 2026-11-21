@@ -30,7 +30,7 @@ export const pinSfx = {
     osc({ f: 1046 * p, dur: 0.32, type: "square", vol: 0.035, lp: 3000, delay: 0.005 });
     osc({ f: 1046 * p * 1.505, dur: 0.24, type: "sine", vol: 0.05, delay: 0.005 });
   },
-  /** Reed Bay's small bumpers: higher and quicker. */
+  /** Comet Bay's small bumpers: higher and quicker. */
   bayBumper(i: number) {
     hiss({ dur: 0.03, f: 4200, q: 1.2, vol: 0.22 });
     osc({ f: 1568 + i * 140, dur: 0.16, type: "triangle", vol: 0.07 });
@@ -72,7 +72,7 @@ export const pinSfx = {
       t += 0.018 + k * 0.004;
     }
   },
-  /** The Whirlpool takes the ball: a swirl going down. */
+  /** The Nebula takes the ball: a swirl going down. */
   whirlIn() {
     hiss({ dur: 0.9, f: 2400, to: 220, q: 6, vol: 0.18, attack: 0.05 });
     osc({ f: 330, to: 110, dur: 0.8, type: "sine", vol: 0.12, attack: 0.05 });
@@ -82,7 +82,7 @@ export const pinSfx = {
     osc({ f: 120, to: 55, dur: 0.12, type: "sine", vol: 0.35 });
     hiss({ dur: 0.25, f: 600, to: 2400, q: 1, vol: 0.14, delay: 0.02 });
   },
-  /** A lane made (orbit, Lighthouse lane, Reed Bay): a rising run. */
+  /** A lane made (orbit, Telescope lane, Comet Bay): a rising run. */
   shot(kind: number) {
     const base = [440, 523.25, 392][kind % 3];
     [1, 1.25, 1.5, 2].forEach((m, k) =>

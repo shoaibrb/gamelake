@@ -57,12 +57,12 @@ const article: TranslatedArticle = {
               "inlanes",
             ],
           },
-          alt: "A parte de baixo da mesa de pinball. Uma linha pontilhada verde-limão segue a bola pela pista interna esquerda até o flipper esquerdo levantado, onde a bola descansa no canto entre o flipper e a pista interna.",
+          alt: "A parte de baixo da mesa de pinball. Uma linha pontilhada dourada segue a bola pela pista interna esquerda até o flipper esquerdo levantado, onde a bola descansa no canto entre o flipper e a pista interna.",
           caption: "Segure o flipper levantado quando a bola chegar: ela rola até o canto e para.",
         },
         {
           type: "tip",
-          text: "Toque em **Me ensina** embaixo da mesa e o Hops mira junto com você: ele marca com um anel o próximo tiro que vale a pena, põe um ponto verde-limão no flipper onde a bola deve estar e mostra **JÁ!** na hora certa. A mesa também fica um pouco mais lenta. Jogos com ajuda são treino, então não contam para o recorde.",
+          text: "Toque em **Me ensina** embaixo da mesa e o Hops mira junto com você: ele marca com um anel o próximo tiro que vale a pena, põe um ponto dourado no flipper onde a bola deve estar e mostra **JÁ!** na hora certa. A mesa também fica um pouco mais lenta. Jogos com ajuda são treino, então não contam para o recorde.",
         },
         {
           type: "p",
@@ -80,9 +80,9 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Da base ao meio:** quase reta para cima, nos três alvos que caem. Com eles derrubados, o mesmo tiro segue até o Redemoinho.",
+            "**Da base ao meio:** quase reta para cima, nos três alvos que caem. Com eles derrubados, o mesmo tiro segue até o Redemoinho Estelar.",
             "**Logo depois do meio:** para cima e para a direita, nos alvos M-O-O-N.",
-            "**Perto da ponta:** mais rasante, cruzando a mesa, até o buraco lançador no pé da pista do farol, que dispara a bola pista acima e a faz dar a volta pelo topo.",
+            "**Perto da ponta:** mais rasante, cruzando a mesa, até o buraco lançador no pé da pista do telescópio, que dispara a bola pista acima e a faz dar a volta pelo topo.",
           ],
         },
         {
@@ -122,12 +122,12 @@ const article: TranslatedArticle = {
             ],
             labels: ["drops", "whirlpool", "light"],
           },
-          alt: "A mesa de pinball inteira com três bolas no flipper esquerdo em repouso: junto ao eixo, no meio e perto da ponta. Da bola do eixo, uma seta verde-limão aponta quase reta para os alvos que caem, com o Redemoinho além deles; da bola do meio, uma seta vai para cima e para a direita até os alvos M-O-O-N; da bola da ponta, uma seta mais rasante cruza a mesa, cai no buraco lançador no pé da pista do farol, à direita, e sobe reta pela pista.",
+          alt: "A mesa de pinball inteira com três bolas no flipper esquerdo em repouso: junto ao eixo, no meio e perto da ponta. Da bola do eixo, uma seta dourada aponta quase reta para os alvos que caem, com o Redemoinho Estelar além deles; da bola do meio, uma seta vai para cima e para a direita até os alvos M-O-O-N; da bola da ponta, uma seta mais rasante cruza a mesa, cai no buraco lançador no pé da pista do telescópio, à direita, e sobe reta pela pista.",
           caption: "Três tiros do flipper esquerdo, traçados com a própria física do jogo.",
         },
         {
           type: "p",
-          text: "O flipper direito é o espelho: da base ao meio ele manda a bola para cima e para a esquerda, na **Baía dos Juncos**, cuja boca fica virada para ele (o meio do flipper dá o tiro mais limpo), e perto da ponta cruza a mesa até o buraco lançador no pé da **órbita esquerda**. Como a bola presa rola da base para a ponta quando você abaixa o flipper, bater **mais cedo** dá o tiro reto e bater **mais tarde** dá o tiro cruzado. Aprenda o tempo das duas órbitas e as missões vêm bem mais rápido.",
+          text: "O flipper direito é o espelho: da base ao meio ele manda a bola para cima e para a esquerda, na **Baía do Cometa**, cuja boca fica virada para ele (o meio do flipper dá o tiro mais limpo), e perto da ponta cruza a mesa até o buraco lançador no pé da **órbita esquerda**. Como a bola presa rola da base para a ponta quando você abaixa o flipper, bater **mais cedo** dá o tiro reto e bater **mais tarde** dá o tiro cruzado. Aprenda o tempo das duas órbitas e as missões vêm bem mais rápido.",
         },
       ],
     },
@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A órbita esquerda e a pista do farol são os tiros mais difíceis da mesa, e dos que mais pagam (1.000 e 2.000; 3.000 e 4.000 no multibola). São **tiros cruzados**: a pista do farol, à direita, sai do flipper **esquerdo**, e a órbita esquerda do flipper **direito**. Os dois pedem um tiro rasante, então saem da parte de fora do flipper, perto da ponta. Batidas perto da base saem íngremes: do flipper direito, para a Baía dos Juncos; do esquerdo, para os alvos que caem, o Redemoinho e M-O-O-N.",
+          text: "A órbita esquerda e a pista do telescópio são os tiros mais difíceis da mesa, e dos que mais pagam (1.000 e 2.000; 3.000 e 4.000 no multibola). São **tiros cruzados**: a pista do telescópio, à direita, sai do flipper **esquerdo**, e a órbita esquerda do flipper **direito**. Os dois pedem um tiro rasante, então saem da parte de fora do flipper, perto da ponta. Batidas perto da base saem íngremes: do flipper direito, para a Baía do Cometa; do esquerdo, para os alvos que caem, o Redemoinho Estelar e M-O-O-N.",
         },
         {
           type: "diagram",
@@ -169,7 +169,7 @@ const article: TranslatedArticle = {
             ],
             labels: ["scoops", "light", "orbits"],
           },
-          alt: "A mesa de pinball inteira com dois tiros cruzados. De uma bola na parte de fora do flipper esquerdo, uma seta verde-limão cruza a mesa até a placa tracejada no pé da pista do farol, à direita, e sobe reta pela pista. De uma bola na parte de fora do flipper direito, uma seta espelhada cruza até a placa no pé da órbita esquerda e sobe por essa pista. As legendas marcam os dois buracos lançadores, a pista do farol e a órbita.",
+          alt: "A mesa de pinball inteira com dois tiros cruzados. De uma bola na parte de fora do flipper esquerdo, uma seta dourada cruza a mesa até a placa tracejada no pé da pista do telescópio, à direita, e sobe reta pela pista. De uma bola na parte de fora do flipper direito, uma seta espelhada cruza até a placa no pé da órbita esquerda e sobe por essa pista. As legendas marcam os dois buracos lançadores, a pista do telescópio e a órbita.",
           caption: "Os dois tiros cruzados, traçados com a própria física do jogo: cada um termina num buraco lançador que dispara a bola pista acima.",
         },
         {
@@ -179,15 +179,15 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Segure a bola** no flipper que faz o tiro: o esquerdo para a pista do farol, o direito para a órbita esquerda. Mantenha-o erguido até a bola parar no canto junto à pista interna.",
+            "**Segure a bola** no flipper que faz o tiro: o esquerdo para a pista do telescópio, o direito para a órbita esquerda. Mantenha-o erguido até a bola parar no canto junto à pista interna.",
             "**Solte.** O flipper abaixa e a bola começa a rolar em direção à ponta.",
-            "**Bata quando a bola tiver percorrido uns dois terços do flipper**, logo antes da ponta. Um instante antes e você acerta M-O-O-N (flipper esquerdo) ou a Baía dos Juncos (flipper direito); tarde demais e você erra.",
+            "**Bata quando a bola tiver percorrido uns dois terços do flipper**, logo antes da ponta. Um instante antes e você acerta M-O-O-N (flipper esquerdo) ou a Baía do Cometa (flipper direito); tarde demais e você erra.",
             "**Mire na placa tracejada**, não no alto da pista: o buraco lançador faz o resto.",
           ],
         },
         {
           type: "tip",
-          text: "O momento certo é curto, e mesmo uma boa batida numa bola em movimento só entra numa pista lateral mais ou menos uma vez em cada quatro, então segure a bola antes sempre que puder e treine no Fácil. Toque em **Me ensina** e o Hops põe um ponto verde-limão no flipper, no lugar de onde bater.",
+          text: "O momento certo é curto, e mesmo uma boa batida numa bola em movimento só entra numa pista lateral mais ou menos uma vez em cada quatro, então segure a bola antes sempre que puder e treine no Fácil. Toque em **Me ensina** e o Hops põe um ponto dourado no flipper, no lugar de onde bater.",
         },
       ],
     },
@@ -196,7 +196,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Todo ponto da mesa é multiplicado pelo multiplicador, de ×1 a ×5, e ele volta a ×1 quando a bola cai. Por isso as quatro **pistas L-A-K-E** do topo são o melhor alvo no começo de cada bola: acenda as quatro para subir um degrau.",
+          text: "Todo ponto da mesa é multiplicado pelo multiplicador, de ×1 a ×5, e ele volta a ×1 quando a bola cai. Por isso as quatro **pistas S-T-A-R** do topo são o melhor alvo no começo de cada bola: acenda as quatro para subir um degrau.",
         },
         {
           type: "tip",
@@ -279,7 +279,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Derrube os três alvos que caem para acender a captura do Redemoinho e mande uma bola para dentro dele para prendê-la. Faça isso três vezes e o multibola começa com o jackpot aceso. Acerte o Redemoinho para ganhar o **jackpot**; depois de cada um, acerte uma **órbita** ou a **Baía dos Juncos** para acendê-lo de novo e volte ao Redemoinho.",
+          text: "Derrube os três alvos que caem para acender a captura do Redemoinho Estelar e mande uma bola para dentro dele para prendê-la. Faça isso três vezes e o multibola começa com o jackpot aceso. Acerte o Redemoinho Estelar para ganhar o **jackpot**; depois de cada um, acerte uma **órbita** ou a **Baía do Cometa** para acendê-lo de novo e volte ao Redemoinho Estelar.",
         },
         {
           type: "p",
@@ -292,11 +292,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A barra acima da mesa mostra sua missão atual, e cada uma paga um bônus de 5.000 a 50.000. As missões apontam para os tiros que importam, numa ordem lógica: primeiro as pistas, depois a Baía dos Juncos, o Redemoinho, a pista do farol, M-O-O-N e por fim o **Lago da meia-noite**, em que cada tiro numa órbita, na Baía dos Juncos ou no Redemoinho vale 10.000 durante 40 segundos. O progresso não se perde quando uma bola cai, então continue somando.",
+          text: "A barra acima da mesa mostra sua missão atual, e cada uma paga um bônus de 5.000 a 50.000. As missões apontam para os tiros que importam, numa ordem lógica: primeiro as pistas, depois a Baía do Cometa, o Redemoinho Estelar, a pista do telescópio, M-O-O-N e por fim o **Céu da meia-noite**, em que cada tiro numa órbita, na Baía do Cometa ou no Redemoinho Estelar vale 10.000 durante 40 segundos. O progresso não se perde quando uma bola cai, então continue somando.",
         },
         {
           type: "p",
-          text: "As órbitas, a Baía dos Juncos, o Redemoinho, M-O-O-N e a fileira de alvos que caem contam como **tiros grandes**. Faça dois em até 4 segundos e você ganha um combo de 500 × o número do combo, que continua subindo enquanto a sequência não quebrar. O Redemoinho é um bom começo: ele segura a bola por um instante e depois a manda para o flipper esquerdo, pronta para o próximo tiro.",
+          text: "As órbitas, a Baía do Cometa, o Redemoinho Estelar, M-O-O-N e a fileira de alvos que caem contam como **tiros grandes**. Faça dois em até 4 segundos e você ganha um combo de 500 × o número do combo, que continua subindo enquanto a sequência não quebrar. O Redemoinho Estelar é um bom começo: ele segura a bola por um instante e depois a manda para o flipper esquerdo, pronta para o próximo tiro.",
         },
       ],
     },
@@ -316,7 +316,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Como faço a bola subir pelas pistas laterais?",
-      "Com o tiro cruzado: o flipper esquerdo para a pista do farol, à direita, e o direito para a órbita esquerda. Segure a bola, deixe-a rolar pelo flipper e bata quando ela tiver percorrido uns dois terços do caminho até a ponta. A bola só precisa chegar à placa tracejada no pé da pista: o buraco lançador a pega e a dispara pista acima, dando a volta pelo topo.",
+      "Com o tiro cruzado: o flipper esquerdo para a pista do telescópio, à direita, e o direito para a órbita esquerda. Segure a bola, deixe-a rolar pelo flipper e bata quando ela tiver percorrido uns dois terços do caminho até a ponta. A bola só precisa chegar à placa tracejada no pé da pista: o buraco lançador a pega e a dispara pista acima, dando a volta pelo topo.",
     ],
     [
       "O que é segurar a bola (cradle) no pinball?",

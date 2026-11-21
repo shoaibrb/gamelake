@@ -1649,19 +1649,19 @@ const pl: GuideSet = {
     },
     pinball: {
       intro:
-        "Zagraj w flipper online za darmo, na telefonie albo komputerze. Stół stoi nad jeziorem w świetle księżyca. Posyłaj kulkę na tor Latarni i lewą orbitę, do Zatoki Trzcin i Wiru, zablokuj trzy kulki na multiball, wykonaj sześć misji i bij rekordy. Są trzy poziomy trudności, codzienny stół taki sam dla wszystkich i 3-minutowy wyścig na punkty online.",
+        "Zagraj w flipper online za darmo, na telefonie albo komputerze. Stół stoi pod rozgwieżdżonym niebem. Posyłaj kulkę na tor Teleskopu i lewą orbitę, do Zatoki Komety i Wiru, zablokuj trzy kulki na multiball, wykonaj sześć misji i bij rekordy. Są trzy poziomy trudności, codzienny stół taki sam dla wszystkich i 3-minutowy wyścig na punkty online.",
       howTo: [
         "Wystrzel kulkę wyrzutnią: przeciągnij palcem w dół po stole i puść (albo przytrzymaj spację i puść). Im dłuższe pociągnięcie, tym mocniejszy strzał.",
         "Dotknij lewej lub prawej połowy stołu, żeby podnieść daną łapkę. Przytrzymaj, a łapka zostanie w górze. Na klawiaturze użyj ← i → (albo Z i M).",
-        "Punkty zdobywasz za trafianie w bumpery, cele, orbity i Zatokę Trzcin. Przejedź przez wszystkie cztery tory L-A-K-E na górze, żeby podnieść mnożnik punktów, maksymalnie do ×5.",
+        "Punkty zdobywasz za trafianie w bumpery, cele, orbity i Zatokę Komety. Przejedź przez wszystkie cztery tory S-T-A-R na górze, żeby podnieść mnożnik punktów, maksymalnie do ×5.",
         "Zbij trzy opadające cele, żeby odblokować zamek Wiru, a potem wpuść kulkę do Wiru, żeby ją zablokować. Zablokuj trzy, a ruszy multiball: dołączą dwie kolejne kulki, a Wir wypłaci jackpot.",
         "Gdy kulka wpadnie między łapki albo w boczny tor po którejś stronie, przepada. Masz 3 kulki (5 na poziomie Łatwy). Gra kończy się, gdy przepadnie ostatnia.",
       ],
       tips: [
-        "Dopiero zaczynasz z flipperem? Wciśnij Naucz mnie: Hops zakreśla kolejny strzał, który warto zrobić, stawia limonkową kropkę na łapce i woła, kiedy ją podbić. Gry z podpowiedziami to trening i nie liczą się do rekordów.",
+        "Dopiero zaczynasz z flipperem? Wciśnij Naucz mnie: Hops zakreśla kolejny strzał, który warto zrobić, stawia złotą kropkę na łapce i woła, kiedy ją podbić. Gry z podpowiedziami to trening i nie liczą się do rekordów.",
         "Przytrzymaj łapkę w górze, żeby złapać kulkę i ją zatrzymać. Wtedy możesz spokojnie wycelować zamiast machać na oślep.",
         "O strzale decyduje miejsce, w którym kulka leży na łapce: blisko podstawy poleci niemal prosto w górę, blisko czubka poleci w poprzek stołu.",
-        "Boczne tory to strzały na krzyż: lewą łapką trafiasz w tor Latarni, prawą w lewą orbitę, uderzając blisko czubka. Wystarczy dotrzeć do przerywanej płytki na dole: wyrzutnia sama posyła kulkę w górę toru.",
+        "Boczne tory to strzały na krzyż: lewą łapką trafiasz w tor Teleskopu, prawą w lewą orbitę, uderzając blisko czubka. Wystarczy dotrzeć do przerywanej płytki na dole: wyrzutnia sama posyła kulkę w górę toru.",
         "Patrz na pasek misji nad stołem: każda misja pokazuje, jakie strzały warto teraz zrobić, a po wykonaniu daje duży bonus.",
         "Nie podbijaj obu łapek naraz z przyzwyczajenia: robi się dziura na środku i trudniej opanować kulkę.",
         "Wystrzel z odpowiednią siłą, żeby kulka przejechała przez migający tor na górze: to strzał za 5000 punktów.",
@@ -1671,7 +1671,7 @@ const pl: GuideSet = {
       faq: [
         ["Jak grać w flipper?", "Wystrzel kulkę wyrzutnią, a potem utrzymuj ją w grze dwiema łapkami na dole. Każdy bumper, cel i tor, których dotknie kulka, dają punkty. Jeśli kulka przeleci obok łapek, przepada, a gdy przepadnie ostatnia, gra się kończy. Celem jest jak najwyższy wynik."],
         ["Jak sterować łapkami na telefonie?", "Dotknij i przytrzymaj lewą połowę stołu, żeby podbić lewą łapkę, a prawą połowę dla prawej łapki. Możesz używać obu kciuków naraz. Żeby wystrzelić kulkę, przeciągnij palcem w dół w dowolnym miejscu stołu i puść albo po prostu dotknij toru wyrzutni po prawej."],
-        ["Co to jest multiball?", "Zbij trzy opadające cele na środku, żeby odblokować zamek Wiru, a potem wpuść kulkę do Wiru, żeby ją zablokować. Zablokuj trzy kulki, a wystartują dwie dodatkowe. Gdy w grze jest więcej niż jedna kulka, Wir wypłaca jackpot 7500 punktów (razy twój mnożnik), a orbita albo strzał do Zatoki Trzcin zapala go na nowo."],
+        ["Co to jest multiball?", "Zbij trzy opadające cele na środku, żeby odblokować zamek Wiru, a potem wpuść kulkę do Wiru, żeby ją zablokować. Zablokuj trzy kulki, a wystartują dwie dodatkowe. Gdy w grze jest więcej niż jedna kulka, Wir wypłaca jackpot 7500 punktów (razy twój mnożnik), a orbita albo strzał do Zatoki Komety zapala go na nowo."],
         ["Co to jest skill shot?", "Gdy kulka leży na wyrzutni, jeden z torów na górze miga. Wystrzel z odpowiednią siłą, żeby kulka wpadła przez ten tor, a dostaniesz bonus 5000 punktów."],
         ["Czy w tym flipperze jest tilt?", "Nie. Nie da się tu potrząsać stołem ani go popychać, więc nie stracisz kulki przez tilt. Na poziomie Łatwy działa też stały kickback i dłuższa ochrona kulki."],
         ["Czy ten flipper jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie albo komputerze, bez pobierania i bez konta. Twój rekord zapisuje się osobno dla każdego poziomu."],

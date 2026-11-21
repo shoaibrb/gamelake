@@ -1651,19 +1651,19 @@ const en: GuideSet = {
     },
     pinball: {
       intro:
-        "A free pinball game on a moonlit lake, made for phones and computers. Shoot the ball up the Lighthouse lane and the left orbit, into Reed Bay and the Whirlpool, lock three balls for multiball, work through six missions and chase a high score. Three difficulty levels, a Daily table that's the same for everyone, and a 3-minute online score race.",
+        "A free pinball game on a starry night sky, made for phones and computers. Shoot the ball up the Telescope lane and the left orbit, into Comet Bay and the Nebula, lock three balls for multiball, work through six missions and chase a high score. Three difficulty levels, a Daily table that's the same for everyone, and a 3-minute online score race.",
       howTo: [
         "Launch the ball with the plunger: drag down on the table and let go (or hold Space and release). A longer pull shoots harder.",
         "Tap the left or right half of the table to raise that flipper; hold it to keep the flipper up. On a keyboard use ← and → (or Z and M).",
-        "Score by hitting the bumpers, targets, orbits and Reed Bay. Roll through all four L-A-K-E lanes at the top to raise your score multiplier, up to ×5.",
-        "Knock down the three drop targets to light the Whirlpool lock, then shoot a ball into the Whirlpool to lock it. Lock three and multiball starts: two more balls join, and the Whirlpool pays a jackpot.",
+        "Score by hitting the bumpers, targets, orbits and Comet Bay. Roll through all four S-T-A-R lanes at the top to raise your score multiplier, up to ×5.",
+        "Knock down the three drop targets to light the Nebula lock, then shoot a ball into the Nebula to lock it. Lock three and multiball starts: two more balls join, and the Nebula pays a jackpot.",
         "When the ball falls between the flippers or down an outlane at either side it drains. You have 3 balls (5 on Easy); the game ends when the last one drains.",
       ],
       tips: [
-        "New to pinball? Press Teach me: Hops rings the next shot to go for, puts a lime dot on the flipper and shouts when to flip. Coached games are practice and don't count for best scores.",
+        "New to pinball? Press Teach me: Hops rings the next shot to go for, puts a gold dot on the flipper and shouts when to flip. Coached games are practice and don't count for best scores.",
         "Hold a flipper up to catch the ball and stop it. Then you can aim a calm shot instead of flailing.",
         "Where the ball sits on the flipper decides the shot: near the base it goes almost straight up, near the tip it goes across the table.",
-        "The side lanes are crossed shots: the left flipper for the Lighthouse lane, the right flipper for the left orbit, hit near the tip. Just reach the dashed plate at the bottom: the scoop fires the ball up the lane.",
+        "The side lanes are crossed shots: the left flipper for the Telescope lane, the right flipper for the left orbit, hit near the tip. Just reach the dashed plate at the bottom: the scoop fires the ball up the lane.",
         "Follow the mission bar above the table: each mission points you at the next shots worth making and pays a big bonus when it's done.",
         "Don't flip both flippers at once by habit: it leaves a gap in the middle and makes the ball harder to control.",
         "Launch with the right pull to roll through the blinking top lane: that's a skill shot worth 5,000 points.",
@@ -1673,7 +1673,7 @@ const en: GuideSet = {
       faq: [
         ["How do you play pinball?", "Launch the ball with the plunger, then keep it in play with the two flippers at the bottom. Every bumper, target and lane the ball touches scores points. If the ball falls past the flippers it drains, and when your last ball drains the game is over. The aim is the highest score."],
         ["How do I control the flippers on a phone?", "Tap and hold the left half of the table for the left flipper and the right half for the right flipper. You can use both thumbs at once. To launch, drag down anywhere on the table and let go, or just tap the shooter lane on the right."],
-        ["What is multiball?", "Knock down the three drop targets in the middle to light the Whirlpool lock, then shoot the ball into the Whirlpool to lock it. Lock three balls and two extra balls are launched. While you have more than one ball, the Whirlpool pays a 7,500-point jackpot (times your multiplier), and an orbit or a shot into Reed Bay relights it."],
+        ["What is multiball?", "Knock down the three drop targets in the middle to light the Nebula lock, then shoot the ball into the Nebula to lock it. Lock three balls and two extra balls are launched. While you have more than one ball, the Nebula pays a 7,500-point jackpot (times your multiplier), and an orbit or a shot into Comet Bay relights it."],
         ["What is a skill shot?", "One top lane blinks while the ball sits on the plunger. Launch with just the right pull so the ball drops through that lane for a 5,000-point bonus."],
         ["Does this pinball game have a tilt?", "No. There's no nudging or tilt here, so you can't lose a ball by shaking the table. Easy also has an always-on kickback and a longer ball save."],
         ["Is this pinball game free?", "Yes. Play free in your browser on a phone, tablet or computer, with no download and no account. Your best score is saved for each level."],

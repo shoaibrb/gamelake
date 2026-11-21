@@ -1648,19 +1648,19 @@ const it: GuideSet = {
     },
     pinball: {
       intro:
-        "Gioca a flipper online gratis, direttamente nel browser: un flipper sul lago al chiaro di luna, pensato per telefono e computer. Spara la pallina lungo la corsia del Faro e nell'orbita di sinistra, dentro Reed Bay e nel Vortice, blocca tre palline per il multiball, porta a termine sei missioni e insegui il record. Tre livelli di difficoltà, un tavolo Ogni giorno uguale per tutti e una sfida online a punti di 3 minuti.",
+        "Gioca a flipper online gratis, direttamente nel browser: un flipper sotto un cielo stellato, pensato per telefono e computer. Spara la pallina lungo la corsia del Telescopio e nell'orbita di sinistra, dentro la Baia della Cometa e nel Vortice Stellare, blocca tre palline per il multiball, porta a termine sei missioni e insegui il record. Tre livelli di difficoltà, un tavolo Ogni giorno uguale per tutti e una sfida online a punti di 3 minuti.",
       howTo: [
         "Lancia la pallina con la molla: trascina verso il basso sul tavolo e lascia andare (oppure tieni premuta la barra spaziatrice e rilascia). Più tiri, più forte parte.",
         "Tocca la metà sinistra o destra del tavolo per alzare quella paletta; tieni premuto per tenerla alzata. Con la tastiera usa ← e → (oppure Z e M).",
-        "Fai punti colpendo i paraurti, i bersagli, le orbite e Reed Bay. Passa in tutte e quattro le corsie L-A-K-E in alto per aumentare il moltiplicatore del punteggio, fino a ×5.",
-        "Abbatti i tre bersagli a scomparsa per accendere il blocco del Vortice, poi manda una pallina nel Vortice per bloccarla. Bloccane tre e parte il multiball: si aggiungono altre due palline e il Vortice paga un jackpot.",
+        "Fai punti colpendo i paraurti, i bersagli, le orbite e la Baia della Cometa. Passa in tutte e quattro le corsie S-T-A-R in alto per aumentare il moltiplicatore del punteggio, fino a ×5.",
+        "Abbatti i tre bersagli a scomparsa per accendere il blocco del Vortice Stellare, poi manda una pallina nel Vortice Stellare per bloccarla. Bloccane tre e parte il multiball: si aggiungono altre due palline e il Vortice Stellare paga un jackpot.",
         "Se la pallina cade tra le palette o in una corsia laterale di uscita, è persa. Hai 3 palline (5 in modalità Facile): la partita finisce quando perdi l'ultima.",
       ],
       tips: [
-        "Prima volta al flipper? Premi Insegnami: Hops cerchia il prossimo tiro da fare, mette un puntino lime sulla paletta e ti avvisa quando colpire. Le partite con l'aiuto sono solo allenamento e non contano per i record.",
+        "Prima volta al flipper? Premi Insegnami: Hops cerchia il prossimo tiro da fare, mette un puntino dorato sulla paletta e ti avvisa quando colpire. Le partite con l'aiuto sono solo allenamento e non contano per i record.",
         "Tieni alzata una paletta per fermare la pallina e bloccarla. Così puoi mirare con calma invece di agitarti a vuoto.",
         "Il punto della paletta in cui sta la pallina decide il tiro: vicino alla base va quasi dritta verso l'alto, vicino alla punta attraversa il tavolo.",
-        "Le corsie laterali si colpiscono incrociando: paletta sinistra per la corsia del Faro, paletta destra per l'orbita di sinistra, colpendo vicino alla punta. Basta arrivare alla piastra tratteggiata in basso: la buca spara la pallina su per la corsia.",
+        "Le corsie laterali si colpiscono incrociando: paletta sinistra per la corsia del Telescopio, paletta destra per l'orbita di sinistra, colpendo vicino alla punta. Basta arrivare alla piastra tratteggiata in basso: la buca spara la pallina su per la corsia.",
         "Tieni d'occhio la barra delle missioni sopra il tavolo: ogni missione ti indica i prossimi tiri che valgono la pena e paga un bel bonus quando la completi.",
         "Non azionare entrambe le palette insieme per abitudine: lasci un varco al centro e la pallina diventa più difficile da controllare.",
         "Lancia con la trazione giusta per far passare la pallina nella corsia lampeggiante in alto: è un tiro di abilità da 5.000 punti.",
@@ -1670,7 +1670,7 @@ const it: GuideSet = {
       faq: [
         ["Come si gioca a flipper?", "Lancia la pallina con la molla, poi tienila in gioco con le due palette in basso. Ogni paraurti, bersaglio e corsia che la pallina tocca fa punti. Se la pallina cade oltre le palette è persa e, quando perdi l'ultima, la partita finisce. L'obiettivo è fare il punteggio più alto."],
         ["Come si usano le palette dal telefono?", "Tieni premuta la metà sinistra del tavolo per la paletta sinistra e la metà destra per quella destra. Puoi usare tutti e due i pollici insieme. Per lanciare, trascina verso il basso in un punto qualsiasi del tavolo e lascia andare, oppure tocca la corsia di lancio sulla destra."],
-        ["Che cos'è il multiball?", "Abbatti i tre bersagli a scomparsa al centro per accendere il blocco del Vortice, poi manda la pallina nel Vortice per bloccarla. Blocca tre palline e ne partono altre due. Finché hai più di una pallina in gioco, il Vortice paga un jackpot da 7.500 punti (moltiplicato per il tuo moltiplicatore), e un'orbita o un tiro in Reed Bay lo riaccende."],
+        ["Che cos'è il multiball?", "Abbatti i tre bersagli a scomparsa al centro per accendere il blocco del Vortice Stellare, poi manda la pallina nel Vortice Stellare per bloccarla. Blocca tre palline e ne partono altre due. Finché hai più di una pallina in gioco, il Vortice Stellare paga un jackpot da 7.500 punti (moltiplicato per il tuo moltiplicatore), e un'orbita o un tiro nella Baia della Cometa lo riaccende."],
         ["Che cos'è un tiro di abilità?", "Mentre la pallina è sulla molla, una corsia in alto lampeggia. Lancia con la trazione giusta in modo che la pallina passi da quella corsia e ti porti un bonus da 5.000 punti."],
         ["In questo flipper c'è il tilt?", "No. Qui non ci sono spinte né tilt, quindi non puoi perdere una pallina scuotendo il tavolo. In modalità Facile c'è anche un respingente sempre attivo e un salvataggio della pallina più lungo."],
         ["Questo flipper è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account. Il tuo record viene salvato per ogni livello."],
