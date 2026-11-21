@@ -294,6 +294,9 @@ export const TABLE_GAMES = {
   cindercove: { kind: "live", seats: { min: 2, max: 2 }, noHops: true },
   // Huddle Up: 2–8 friends, one each; Hops can't play it, so a table plays with the people at it
   huddleup: { kind: "live", seats: { min: 2, max: 8 }, noHops: true },
+  // Three-Legged Dash: 2–8 people, two to a pair, one runner each on their own device; Hops runs the empty seats (a whole
+  // pair, or the partner of someone who came alone)
+  threelegged: { kind: "live", seats: { min: 2, max: 8 } },
   // Seesaw: two people, one friend each on their own device, invited by link; the host picks the world to start in
   seesaw: {
     kind: "live",

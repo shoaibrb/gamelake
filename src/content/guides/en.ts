@@ -824,6 +824,28 @@ const en: GuideSet = {
         ["How do I get three stars?", "Collect every treat quickly. Each level has a target time: beat it for three stars, take a little longer for two."],
       ],
     },
+    threelegged: {
+      intro:
+        "Three-Legged Dash is a free online three-legged race game for pairs, right in your browser. You and a partner have your inner legs tied together with a red ribbon, and you only run well if you move as one: both of you tap Step on every beat of the music, and both press Jump together at each hurdle. Race Hops' teams in the three-race Sports Day Cup on one keyboard (one or two pairs), on one phone held sideways, or online with up to four pairs, two to a pair, each on your own device. No download.",
+      howTo: [
+        "Tap Step on every beat. The beats take turns: on TIE beats your tied inner legs step forward, on OUT beats your outer legs do. Follow the squares on the step track and tap as each one reaches the yellow line.",
+        "Both partners tap every beat. On the beat and together, you take a full stride; a little off the beat, you wobble and slow down; miss a beat (or tap twice), you trip, and two trips in a row knock you both over.",
+        "When “Jump together!” pops up, both press Jump within a quarter of a second, just before the hurdle. Jump too late and you run into it and fall.",
+        "On one keyboard, player 1 steps with A and jumps with W, player 2 steps with L and jumps with I; a second pair uses V and F, N and J. On a phone held sideways, each partner gets a big Step button and a Jump button in their own corner.",
+        "A cup is three races: Warm-up, Hurdles and The Final, a little faster each time. Every race gives 4, 3, 2 or 1 points by place, and the pair with the most points wins the cup.",
+      ],
+      tips: [
+        "Tap on the beat, not as fast as you can: an extra tap counts as a trip.",
+        "Count out loud together, “tie, out, tie, out”. Pairs who talk stay in step.",
+        "A long streak of strides on the beat makes you a little faster each time, so a clean run beats a frantic one.",
+      ],
+      faq: [
+        ["How many people can play Three-Legged Dash?", "Two players make a pair. Play one pair on a phone, one or two pairs on one keyboard, or 2 to 8 people online, two to a pair. Hops runs any empty lane, and partners anyone who comes alone."],
+        ["How do you win a three-legged race?", "Keep in step: both partners move the tied legs together, then the outer legs together, to a steady count. Short, even steps beat long rushed ones, and talking (\"tie, out\") keeps you together."],
+        ["Is Three-Legged Dash free?", "Yes. It's free in the browser on phones and computers, with no download and no sign-up."],
+        ["Can I play online with friends?", "Yes. Pick Online, invite friends with a link or code, or use Quick match. Each of you runs one leg of a pair on your own device."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up is a free online party game for 2 to 8 friends, right in your browser. Everyone plays a round little clay friend, and each level only ends when every one of you is through the door. Heavy crates need several friends pushing at once, high ledges need someone standing on someone's head, and plates keep gates open only while someone waits on them. Play up to four on one keyboard, two on one phone held sideways, or 2 to 8 online, each on your own device. Ten hand-made levels in the Sunset Hills, no download.",

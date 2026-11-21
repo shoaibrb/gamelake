@@ -438,7 +438,7 @@ export const GENRES: Genre[] = [
     name: { en: "Sports games", es: "Juegos de deportes", pt: "Jogos de esporte", tr: "Spor oyunları", fr: "Jeux de sport", de: "Sportspiele", it: "Giochi sportivi", pl: "Gry sportowe", nl: "Sportspellen", sv: "Sportspel", ja: "スポーツゲーム", ko: "스포츠 게임" } },
   { id: "racing", category: "arcade", games: ["drift", "rooftop"],
     name: { en: "Racing games", es: "Juegos de carreras", pt: "Jogos de corrida", tr: "Yarış oyunları", fr: "Jeux de course", de: "Rennspiele", it: "Giochi di corse", pl: "Gry wyścigowe", nl: "Racespellen", sv: "Racingspel", ja: "レーシングゲーム", ko: "레이싱 게임" } },
-  { id: "partycoop", category: "arcade", games: ["huddleup"],
+  { id: "partycoop", category: "arcade", games: ["huddleup", "threelegged"],
     name: { en: "Party co-op", es: "Fiesta cooperativa", pt: "Festa cooperativa", tr: "Ortak parti oyunları", fr: "Fête en coop", de: "Koop-Partyspiele", it: "Feste cooperative", pl: "Imprezy w kooperacji", nl: "Coöp-partyspellen", sv: "Sällskapsspel i samarbete", ja: "協力パーティー", ko: "협동 파티" } },
   { id: "fighting", category: "arcade", games: ["stickragdoll"],
     name: { en: "Fighting games", es: "Juegos de peleas", pt: "Jogos de luta", tr: "Dövüş oyunları", fr: "Jeux de combat", de: "Kampfspiele", it: "Giochi di combattimento", pl: "Gry bijatyki", nl: "Vechtspellen", sv: "Fightingspel", ja: "格闘ゲーム", ko: "격투 게임" } },

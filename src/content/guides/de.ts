@@ -824,6 +824,28 @@ const de: GuideSet = {
         ["Wie bekomme ich drei Sterne?", "Sammle alle Leckereien schnell. Jedes Level hat eine Zielzeit: Schlag sie für drei Sterne, etwas länger gibt zwei."],
       ],
     },
+    threelegged: {
+      intro:
+        "Dreibeinlauf ist ein kostenloses Dreibeinlauf-Spiel für Paare, direkt im Browser. Du und dein Partner habt die inneren Beine mit einem roten Band zusammengebunden, und ihr lauft nur gut, wenn ihr euch wie eins bewegt: Ihr tippt beide auf jeden Schlag der Musik Schritt und drückt an jeder Hürde zusammen Sprung. Tretet im Sportfest-Pokal mit drei Läufen gegen die Teams von Hops an, an einer Tastatur (ein oder zwei Paare), an einem quer gehaltenen Handy oder online mit bis zu vier Paaren, jede und jeder am eigenen Gerät. Ohne Download.",
+      howTo: [
+        "Tippe auf jeden Schlag Schritt. Die Schläge wechseln sich ab: bei BAND gehen die zusammengebundenen Beine nach vorn, bei AUSSEN die äußeren. Folge den Feldern auf der Schrittspur und tippe, wenn eines die gelbe Linie erreicht.",
+        "Ihr tippt beide auf jeden Schlag. Genau im Takt und zusammen macht ihr einen ganzen Schritt; etwas daneben wackelt ihr und werdet langsamer; ein verpasster Schlag (oder zweimal getippt) lässt euch stolpern, und zweimal hintereinander liegt ihr beide.",
+        "Wenn „Zusammen springen!“ erscheint, drückt ihr beide innerhalb einer Viertelsekunde Sprung, kurz vor der Hürde. Zu spät, und ihr lauft hinein und fallt.",
+        "An einer Tastatur macht Spieler 1 Schritte mit A und springt mit W, Spieler 2 Schritte mit L und springt mit I; ein zweites Paar nimmt V und F, N und J. Am quer gehaltenen Handy hat jede Seite einen großen Schritt-Knopf und einen Sprung-Knopf in ihrer Ecke.",
+        "Ein Pokal hat drei Läufe: Aufwärmen, Hürden und Das Finale, jedes Mal etwas schneller. Jeder Lauf bringt je nach Platz 4, 3, 2 oder 1 Punkt, und das Paar mit den meisten Punkten holt den Pokal.",
+      ],
+      tips: [
+        "Tippe im Takt, nicht so schnell du kannst: Ein Tipp zu viel zählt als Stolpern.",
+        "Zählt laut mit: „Band, außen, Band, außen“. Paare, die reden, bleiben im Takt.",
+        "Eine lange Serie im Takt macht euch jedes Mal ein bisschen schneller: Ein sauberer Lauf schlägt einen hektischen.",
+      ],
+      faq: [
+        ["Wie viele können Dreibeinlauf spielen?", "Zwei Spieler bilden ein Paar. Spielt ein Paar am Handy, ein oder zwei Paare an einer Tastatur oder 2 bis 8 Leute online, je zwei im Paar. Hops läuft auf leeren Bahnen und bildet mit allen, die allein kommen, ein Paar."],
+        ["Wie gewinnt man einen Dreibeinlauf?", "Im Takt bleiben: Ihr bewegt erst die zusammengebundenen Beine gemeinsam, dann die äußeren, zu einem gleichmäßigen Zählen. Kurze, gleiche Schritte schlagen lange, hastige, und Reden („Band, außen“) hält euch zusammen."],
+        ["Ist das Spiel kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy und Computer, ohne Download und ohne Anmeldung."],
+        ["Kann ich online mit Freunden spielen?", "Ja. Wähle Online und lade Freunde mit Link oder Code ein, oder nutze das schnelle Spiel. Jede und jeder steuert ein Bein eines Paars am eigenen Gerät."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up ist ein kostenloses Online-Partyspiel für 2 bis 8 Freunde, direkt im Browser. Jeder spielt einen runden kleinen Freund aus Ton, und ein Level ist erst geschafft, wenn ihr alle durch die Tür seid. Schwere Kisten brauchen mehrere Freunde, die gleichzeitig schieben, hohe Kanten erreicht ihr nur über den Kopf eines anderen, und Platten halten Gitter nur offen, solange jemand darauf wartet. Spielt zu viert an einer Tastatur, zu zweit an einem quer gehaltenen Handy oder mit 2 bis 8 Leuten online, jeder an seinem Gerät. Zehn handgemachte Level in den Abendrot-Hügeln, kein Download.",

@@ -1007,6 +1007,28 @@ the "GameLake co-op games" canvas (https://claude.ai/artifact/DPjXvCbYjRHkB2Nikp
   `plan1.ts`'s keys; phone shots), `net.py` (two browser PROCESSES, a background tab's rAF is paused: table by code, level 1 home on
   both, Next level, a tar fall on level 2 resets both), `full.py` (full screen phone sideways/upright and desktop).
 
+## Three-Legged Dash (pairs race to a beat, 21 Nov 2026)
+`src/games/threelegged/` (id `threelegged`, /games/three-legged-race/, ja 二人三脚ダッシュ /ja/games/ninin-sankyaku/; Ahrefs US "three legged
+race" 1.0K KD 0 + "3 legged race" 700, JP 二人三脚 1.6K KD 0, every other market under 900, so local names with plain slugs; questions
+≤ 20, so no guide articles). "Sports Day" paper-cut look (Shoaib picked B of the canvas https://claude.ai/artifact/DPjXvCbYjRHkB2NikpFETG,
+boards DashFair/DashSports/DashToy): white sticker edges, navy ink, Baloo 2 (`/fonts/boardroom.css`), own Cozy frame, sideways phones.
+- `engine.ts` (deterministic, shared with the table): a race runs to a beat (`beatAt`, 4 count-in beats); beats alternate TIE (tied legs)
+  and OUT; both partners tap Step on every beat; a beat is judged after its window (`WINDOW_MS` + `grace`): both within `PERFECT_MS` of
+  the beat and `SYNC_MS` of each other = a stride (speed `STRIDE` × bpm, a little more with the streak), both tapped but off = wobble, a
+  miss or a double tap = trip, two trips in a row = tumble (`DOWN_MS`). Hurdles across every lane: both Jumps within `JUMP_SYNC` → `AIR_MS`
+  in the air; no jump = crash (hurdle knocked, `CRASH_MS`). Hops pairs and Hops partners tap by `hash01` (order-free), `BOT` per difficulty.
+- `cup.ts`: three races (`COURSES`: Warm-up 40 m, Hurdles 60 m, The Final 80 m; bpm per difficulty), points 4/3/2/1, `BREAK_MS` standings.
+- Same device: one pair on a phone (STEP + JUMP pads in each corner), one or two pairs on a keyboard (A/W, L/I; V/F, N/J; N not M for
+  AZERTY). People's pairs are lanes 3 (and 2). Online 2–8 (`live.ts` + plugin `tables/src/plugins/threelegged.ts`): the TABLE runs the
+  cup and judges every beat (`GRACE_MS` 320 for taps on their way); browsers send each tap/jump on the race clock (table time − `t0`,
+  the clock offset from the smallest snapshot gap) and draw from snapshots; seat pairs fill the front lane first (`laneOf`/`seatOf`);
+  Hops runs empty seats (whole pairs or a partner). The band (`audio.ts` `beat`) is scheduled on the beat: Music switch = the band,
+  Sound only = a click per beat. Boards: vs Hops wins per difficulty + Online (`finishVs`).
+- Checks: `/home/claude/tools/dash/sim.ts` (people of different timing vs Hops on each course/difficulty), `netsim.ts <people> <lag> <jitter>`,
+  `plan.ts <diff> [grace]` (perfect taps + jump times for the browser tests), tests in `/home/claude/tests/dash/`: `cup.py` (desktop, taps
+  scheduled inside the page on the exact beat, whole cup to the end card), `phone.py` (sideways + upright), `net.py` (two browser processes
+  on wrangler dev + pages dev; a WebSocket hook gives the page the snapshots, taps on table time). Cover `/home/claude/tools/dash/cover/`.
+
 ## Huddle Up (party co-op for 2–8, 21 Nov 2026)
 `src/games/huddleup/` (id `huddleup`; slugs on each market's own term: en online-party-game, de partyspiel, it giochi-di-gruppo,
 pl gry-imprezowe, sv sallskapsspel, ja party-game, the rest huddle-up; Ahrefs numbers in games.ts; no guide articles: no

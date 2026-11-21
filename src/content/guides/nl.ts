@@ -823,6 +823,28 @@ const nl: GuideSet = {
         ["Hoe krijg ik drie sterren?", "Pak alle lekkernijen snel. Elk level heeft een doeltijd: versla die voor drie sterren, iets langer geeft er twee."],
       ],
     },
+    threelegged: {
+      intro:
+        "Driebeenrace is een gratis driebeenrace-spel voor duo's, gewoon in je browser. Jij en je partner hebben de binnenste benen vastgebonden met een rood lint, en jullie rennen alleen goed als jullie als één bewegen: allebei tik je op elke tel van de muziek op Stap en bij elke horde druk je samen op Spring. Race tegen de teams van Hops in de Sportdagbeker van drie races, op één toetsenbord (een of twee duo's), op één telefoon op z'n kant of online met tot vier duo's, ieder op een eigen apparaat. Zonder download.",
+      howTo: [
+        "Tik op elke tel op Stap. De tellen wisselen elkaar af: bij VAST stappen de vastgebonden benen naar voren, bij BUITEN de buitenste. Volg de vakjes op het stappenspoor en tik als er een bij de gele lijn komt.",
+        "Jullie tikken allebei op elke tel. Precies op de tel en samen zet je een hele pas; net ernaast wiebel je en ga je langzamer; een gemiste tel (of twee keer tikken) is struikelen, en twee keer achter elkaar en jullie liggen allebei.",
+        "Als „Samen springen!” verschijnt, drukken jullie allebei binnen een kwart seconde op Spring, vlak voor de horde. Te laat en je loopt erop en valt.",
+        "Op één toetsenbord stapt speler 1 met A en springt met W, speler 2 stapt met L en springt met I; een tweede duo gebruikt V en F, N en J. Op een telefoon op z'n kant heeft ieder een grote Stap-knop en een Spring-knop in de eigen hoek.",
+        "Een beker is drie races: Opwarmen, Horden en De finale, elke keer iets sneller. Elke race geeft 4, 3, 2 of 1 punt per plek, en het duo met de meeste punten wint de beker.",
+      ],
+      tips: [
+        "Tik op de tel, niet zo snel als je kunt: een tik te veel telt als struikelen.",
+        "Tel hardop mee: „vast, buiten, vast, buiten”. Duo's die praten blijven in de maat.",
+        "Een lange reeks passen op de tel maakt jullie elke keer een beetje sneller: een nette race verslaat een hectische.",
+      ],
+      faq: [
+        ["Met hoeveel kun je het spelen?", "Twee spelers vormen een duo. Speel één duo op een telefoon, een of twee op één toetsenbord, of met 2 tot 8 mensen online, twee per duo. Hops rent in lege banen en vormt een duo met wie alleen komt."],
+        ["Hoe win je een driebeenrace?", "Door in de maat te blijven: jullie bewegen eerst samen de vastgebonden benen en dan samen de buitenste, op een vaste telling. Korte, gelijke passen winnen van lange, gehaaste, en praten („vast, buiten”) houdt jullie bij elkaar."],
+        ["Is het gratis?", "Ja. Het is gratis in de browser op telefoon en computer, zonder download en zonder account."],
+        ["Kan ik online met vrienden spelen?", "Ja. Kies Online en nodig vrienden uit met een link of code, of gebruik snel spelen. Ieder bestuurt één been van een duo op een eigen apparaat."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up is een gratis online partyspel voor 2 tot 8 vrienden, gewoon in je browser. Iedereen speelt een rond vriendje van klei, en een level is pas klaar als jullie allemaal door de deur zijn. Zware kisten hebben meerdere vrienden nodig die tegelijk duwen, hoge randen haal je alleen via iemands hoofd, en platen houden hekken alleen open zolang er iemand op wacht. Speel met z'n vieren op één toetsenbord, met z'n tweeën op één liggende telefoon of met 2 tot 8 online, ieder op een eigen apparaat. Tien zelfgemaakte levels in de Zonsondergangheuvels, zonder download.",

@@ -704,6 +704,11 @@ export const SCENES: Record<string, Scene> = {
       ["spark", 97, 96, 100, 20],
     ],
   },
+  threelegged: {
+    c: ["#8fd0f5", "#aee0f8", "#cfeefc"],
+    blobs: [[84, 14, 300, "rgba(255, 255, 255, 0.35)"], [10, 96, 260, "rgba(98, 187, 82, 0.18)"]],
+    marks: [],
+  },
   huddleup: {
     c: ["#ffe2b8", "#ffb08a", "#ff9a84"],
     blobs: [[82, 16, 300, "rgba(255, 246, 216, 0.35)"], [12, 92, 260, "rgba(226, 84, 58, 0.12)"]],

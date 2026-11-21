@@ -824,6 +824,28 @@ const pt: GuideSet = {
         ["Como ganho três estrelas?", "Pegue todos os petiscos rápido. Cada fase tem um tempo-alvo: bata-o para três estrelas ou demore um pouco mais para duas."],
       ],
     },
+    threelegged: {
+      intro:
+        "Corrida de três pernas é um jogo grátis de corrida de três pernas em dupla, direto no navegador. Você e seu parceiro estão com as pernas de dentro amarradas por uma fita vermelha, e só correm bem se andarem como um só: os dois tocam Passo em cada batida da música e Pular juntos em cada barreira. Disputem a Copa do Dia do Esporte, de três corridas, contra os times do Hops num teclado (uma ou duas duplas), num celular na horizontal ou online com até quatro duplas, cada um no seu aparelho. Sem download.",
+      howTo: [
+        "Toque Passo em cada batida. As batidas se revezam: na JUNTA as pernas amarradas avançam, no FORA as de fora. Siga os quadrados da trilha de passos e toque quando cada um chegar à linha amarela.",
+        "Os dois tocam em cada batida. No ritmo e juntos, vocês dão uma passada inteira; um pouco fora do ritmo, balançam e ficam lentos; perdendo uma batida (ou tocando duas vezes), tropeçam, e dois tropeços seguidos derrubam vocês.",
+        "Quando aparecer “Pulem juntos!”, os dois tocam Pular em menos de um quarto de segundo, logo antes da barreira. Pulando tarde, vocês batem nela e caem.",
+        "Num teclado, o jogador 1 dá o passo com A e pula com W, o 2 dá o passo com L e pula com I; uma segunda dupla usa V e F, N e J. Num celular na horizontal, cada um tem um botão grande de Passo e um de Pular no seu canto.",
+        "Uma copa tem três corridas: Aquecimento, Barreiras e A final, cada uma um pouco mais rápida. Cada corrida dá 4, 3, 2 ou 1 ponto pela posição, e a dupla com mais pontos ganha a copa.",
+      ],
+      tips: [
+        "Toque no ritmo, não o mais rápido possível: um toque a mais conta como tropeço.",
+        "Contem em voz alta, “junta, fora, junta, fora”. Duplas que conversam ficam no passo.",
+        "Uma sequência longa de passadas no ritmo deixa vocês um pouco mais rápidos a cada vez: uma corrida limpa vence uma afobada.",
+      ],
+      faq: [
+        ["Quantas pessoas podem jogar?", "Dois jogadores formam uma dupla. Joguem uma dupla num celular, uma ou duas num teclado, ou de 2 a 8 pessoas online, duas por dupla. O Hops corre nas raias vazias e faz dupla com quem chega sozinho."],
+        ["Como ganhar uma corrida de três pernas?", "Ficando no passo: os dois mexem juntas as pernas amarradas e depois juntas as de fora, numa contagem constante. Passos curtos e iguais vencem passos longos e apressados, e conversar (“junta, fora”) mantém vocês unidos."],
+        ["É grátis?", "Sim. É grátis no navegador do celular e do computador, sem download e sem cadastro."],
+        ["Dá para jogar online com amigos?", "Sim. Escolha Online e convide amigos com um link ou código, ou use a partida rápida. Cada um controla uma perna de uma dupla no próprio aparelho."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up é um jogo de festa online grátis para 2 a 8 amigos, direto no navegador. Cada um joga com um amiguinho redondo de argila, e uma fase só termina quando todos passaram pela porta. Caixas pesadas precisam de vários empurrando juntos, beiradas altas pedem alguém subindo na cabeça de outro, e placas só seguram os portões abertos enquanto alguém fica em cima. Joguem até quatro num teclado, dois num celular na horizontal ou de 2 a 8 online, cada um no seu aparelho. Dez fases feitas à mão nas Colinas do Pôr do Sol, sem download.",

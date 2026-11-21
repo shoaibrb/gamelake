@@ -824,6 +824,28 @@ const tr: GuideSet = {
         ["Üç yıldızı nasıl alırım?", "Bütün ödülleri hızlıca topla. Her bölümün bir hedef süresi var: onu geçersen üç, biraz uzun sürerse iki yıldız alırsın."],
       ],
     },
+    threelegged: {
+      intro:
+        "Üç Ayaklı Koşu, tarayıcıda oynanan çiftler için ücretsiz bir üç ayaklı koşu oyunudur. Sen ve eşinin iç bacakları kırmızı bir kurdeleyle bağlı; ancak tek vücut gibi hareket ederseniz iyi koşarsınız: ikiniz de müziğin her vuruşunda Adım'a basar, her engelde birlikte Zıpla'ya basarsınız. Üç yarışlık Spor Şenliği Kupası'nda Hops'un takımlarına karşı tek klavyede (bir ya da iki çift), yan tutulan tek telefonda ya da herkes kendi cihazında en çok dört çiftle çevrimiçi yarışın. İndirme yok.",
+      howTo: [
+        "Her vuruşta Adım'a bas. Vuruşlar sırayla gelir: BAĞ vuruşunda bağlı iç bacaklar, DIŞ vuruşunda dış bacaklar adım atar. Adım şeridindeki karelere bak ve her biri sarı çizgiye geldiğinde bas.",
+        "İkiniz de her vuruşa basarsınız. Tam vuruşta ve birlikte tam bir adım atarsınız; biraz kayınca sendeleyip yavaşlarsınız; bir vuruşu kaçırırsanız (ya da iki kez basarsanız) tökezlersiniz, art arda iki tökezleme ikinizi de yere düşürür.",
+        "\"Birlikte zıplayın!\" çıkınca ikiniz de çeyrek saniye içinde, engelden hemen önce Zıpla'ya basın. Geç zıplarsanız engele çarpıp düşersiniz.",
+        "Tek klavyede 1. oyuncu A ile adım atar, W ile zıplar; 2. oyuncu L ile adım atar, I ile zıplar; ikinci çift V ve F, N ve J'yi kullanır. Yan tutulan telefonda herkesin kendi köşesinde büyük bir Adım ve bir Zıpla düğmesi vardır.",
+        "Bir kupa üç yarıştır: Isınma, Engeller ve Final; her biri biraz daha hızlı. Her yarış sıraya göre 4, 3, 2 ya da 1 puan verir, en çok puanı alan çift kupayı kazanır.",
+      ],
+      tips: [
+        "Olabildiğince hızlı değil, vuruşta bas: fazladan dokunuş tökezleme sayılır.",
+        "Birlikte yüksek sesle sayın: \"bağ, dış, bağ, dış\". Konuşan çiftler uyumlu kalır.",
+        "Vuruşta uzun bir adım serisi sizi her seferinde biraz hızlandırır: temiz bir koşu telaşlı bir koşuyu yener.",
+      ],
+      faq: [
+        ["Üç Ayaklı Koşu'yu kaç kişi oynayabilir?", "İki oyuncu bir çift olur. Telefonda bir çift, tek klavyede bir ya da iki çift, ya da çevrimiçi ikişerli 2 ila 8 kişi oynayın. Hops boş kulvarlarda koşar ve yalnız gelenle eş olur."],
+        ["Üç ayaklı koşu nasıl kazanılır?", "Uyumlu kalarak: ikiniz önce bağlı bacakları, sonra dış bacakları birlikte, sabit bir sayıyla hareket ettirirsiniz. Kısa ve eşit adımlar uzun ve aceleci adımları yener, konuşmak (\"bağ, dış\") sizi bir arada tutar."],
+        ["Ücretsiz mi?", "Evet. Telefonda ve bilgisayarda tarayıcıdan ücretsiz, indirme ve kayıt yok."],
+        ["Arkadaşlarımla çevrimiçi oynayabilir miyim?", "Evet. Çevrimiçi'yi seç, arkadaşlarını bağlantı ya da kodla davet et veya hızlı eşleşmeyi kullan. Herkes kendi cihazında bir çiftin bir bacağını yönetir."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up, tarayıcıda oynanan 2 ila 8 arkadaş için ücretsiz çevrimiçi bir parti oyunudur. Herkes yuvarlak, kilden küçük bir arkadaşı oynar ve bir bölüm ancak hepiniz kapıdan geçince biter. Ağır kasaları birkaç kişi aynı anda itmeli, yüksek çıkıntılar için birinin başına çıkmalı, plakalar da kapıları yalnızca üstünde biri beklerken açık tutar. Tek klavyede dört kişiye kadar, yan tutulan tek telefonda iki kişi ya da herkes kendi cihazında 2 ila 8 kişi çevrimiçi oynayın. Gün Batımı Tepeleri'nde elle yapılmış on bölüm, indirme yok.",

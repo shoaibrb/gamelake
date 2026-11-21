@@ -127,7 +127,8 @@ export type GameArt =
   | "twotruths"
   | "escaperoom"
   | "cindercove"
-  | "huddleup";
+  | "huddleup"
+  | "threelegged";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
@@ -202,6 +203,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "escaperoom",
   "cindercove",
   "huddleup",
+  "threelegged",
   ...coupleIds,
 ]);
 
@@ -2538,6 +2540,30 @@ export const games: Game[] = [
       sv: "Ett sällskapsspel för 2 till 8: knuffa tunga lådor tillsammans, kliv upp på varandras huvuden och håll grindarna tills alla är igenom dörren.",
       ja: "2〜8人で遊ぶ協力パーティーゲーム。重い箱をみんなで押し、仲間の頭に乗り、門をおさえて、全員でドアを通りましょう。",
       ko: "2~8명이 함께하는 협동 파티 게임: 무거운 상자를 같이 밀고, 서로 머리를 밟고, 문을 잡아 줘서 모두 문을 통과하세요.",
+    },
+  },
+  {
+    // Ahrefs 21 Nov 2026: US "three legged race" 1.0K KD 0 (+ "3 legged race" 700, "three-legged race" 200), JP "二人三脚" 1.6K KD 0.
+    // Under 900 (they keep a plain name and slug): KR 2인3각 200, DE dreibeinlauf 100, ES/MX/BR/FR/IT/PL/NL/SE/TR about 0.
+    id: "threelegged",
+    art: "threelegged",
+    category: "arcade",
+    original: true,
+    name: { en: "Three-Legged Dash", es: "Carrera a tres piernas", pt: "Corrida de três pernas", tr: "Üç Ayaklı Koşu", fr: "Course à trois jambes", de: "Dreibeinlauf", it: "Corsa a tre gambe", pl: "Bieg na trzech nogach", nl: "Driebeenrace", sv: "Trebensrace", ja: "二人三脚ダッシュ", ko: "2인3각 달리기" },
+    slug: { en: "three-legged-race", es: "carrera-a-tres-piernas", pt: "corrida-de-tres-pernas", tr: "uc-ayakli-kosu", fr: "course-a-trois-jambes", de: "dreibeinlauf", it: "corsa-a-tre-gambe", pl: "bieg-na-trzech-nogach", nl: "driebeenrace", sv: "trebensrace", ja: "ninin-sankyaku", ko: "three-legged-race" },
+    blurb: {
+      en: "A three-legged race for pairs: tap Step on the beat together, jump the hurdles as one and win the Sports Day Cup against Hops' teams or friends.",
+      es: "Una carrera a tres piernas por parejas: pulsad Paso al ritmo a la vez, saltad las vallas juntos y ganad la Copa del Día del Deporte.",
+      pt: "Uma corrida de três pernas em dupla: toquem Passo no ritmo juntos, pulem as barreiras como um só e ganhem a Copa do Dia do Esporte.",
+      tr: "Çiftler için üç ayaklı koşu: ritimde birlikte Adım'a basın, engelleri tek vücut gibi atlayın ve Spor Şenliği Kupası'nı kazanın.",
+      fr: "Une course à trois jambes en duo : tapez Pas en rythme ensemble, sautez les haies d'un seul bond et gagnez la Coupe de la fête du sport.",
+      de: "Ein Dreibeinlauf für Paare: Tippt im Takt zusammen auf Schritt, springt gemeinsam über die Hürden und holt den Sportfest-Pokal.",
+      it: "Una corsa a tre gambe in coppia: toccate Passo a tempo insieme, saltate gli ostacoli come uno solo e vincete la Coppa della Festa dello Sport.",
+      pl: "Bieg na trzech nogach w parach: stukajcie Krok razem w rytm, skaczcie przez płotki jak jeden i zdobądźcie Puchar Dnia Sportu.",
+      nl: "Een driebeenrace voor duo's: tik samen op de maat op Stap, spring als één over de horden en win de Sportdagbeker.",
+      sv: "Ett trebensrace för par: tryck på Steg i takt tillsammans, hoppa över häckarna som en och vinn idrottsdagens pokal.",
+      ja: "ペアで走る二人三脚。拍に合わせて二人でステップを押し、息を合わせてハードルを跳び、運動会カップを目指しましょう。",
+      ko: "둘이 함께 달리는 2인3각: 박자에 맞춰 같이 스텝을 누르고, 한 몸처럼 허들을 넘어 운동회 컵을 차지하세요.",
     },
   },
   {
