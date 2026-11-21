@@ -30,7 +30,7 @@ export const twoAlternates = Object.fromEntries(twoLocales.map((l) => [l, twoPat
 export const twoSwitcher = () => Object.fromEntries(locales.map((l) => [l, twoPath(l) ?? localePath(l)])) as Record<Locale, string>;
 
 /** Co-op: two friends on the same side, against the level. */
-const COOP = ["huddleup", "cindercove", "heartstring", "seesaw", "duet", "escaperoom"];
+const COOP = ["threelegged", "huddleup", "cindercove", "heartstring", "seesaw", "duet", "escaperoom"];
 /** On one screen (one keyboard, one phone or taking turns). */
 const LOCAL = ["airhockey", "pingpong", "connect4", "tictactoe", "dotsandboxes", "wordchain", "hangman", "memory", "ludo", "yutnori", "chinesecheckers", "yatzy", "farkle", "shutthebox", "wordquad"];
 /** Online one on one. */

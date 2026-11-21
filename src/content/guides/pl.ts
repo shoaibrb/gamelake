@@ -824,6 +824,28 @@ const pl: GuideSet = {
         ["Jak zdobyć trzy gwiazdki?", "Zbierz szybko wszystkie smakołyki. Każdy poziom ma czas do pobicia: pobij go po trzy gwiazdki, trochę dłużej daje dwie."],
       ],
     },
+    threelegged: {
+      intro:
+        "Bieg na trzech nogach to darmowa gra w bieg na trzech nogach dla par, prosto w przeglądarce. Ty i partner macie wewnętrzne nogi związane czerwoną wstążką i biegniecie dobrze tylko wtedy, gdy ruszacie się jak jeden: oboje stukacie Krok na każde uderzenie muzyki i razem wciskacie Skok przed każdym płotkiem. Ścigajcie się z drużynami Hopsa w Pucharze Dnia Sportu z trzech biegów na jednej klawiaturze (jedna lub dwie pary), na telefonie trzymanym poziomo albo online, nawet w cztery pary, każde na swoim urządzeniu. Bez pobierania.",
+      howTo: [
+        "Stukaj Krok na każde uderzenie. Uderzenia się zmieniają: przy WIĄŻ idą do przodu związane nogi, przy ZEWN zewnętrzne. Śledź pola na torze kroków i stukaj, gdy każde dotrze do żółtej linii.",
+        "Oboje stukacie na każde uderzenie. W rytm i razem robicie pełny krok; trochę obok rytmu chwiejecie się i zwalniacie; pominięte uderzenie (albo dwa stuknięcia) to potknięcie, a dwa z rzędu przewracają was oboje.",
+        "Gdy pojawi się „Skaczcie razem!”, oboje wciśnijcie Skok w ciągu ćwierć sekundy, tuż przed płotkiem. Za późno, a wpadniecie na niego i upadniecie.",
+        "Na jednej klawiaturze gracz 1 robi krok klawiszem A i skacze W, gracz 2 robi krok L i skacze I; druga para używa V i F oraz N i J. Na telefonie trzymanym poziomo każde ma w swoim rogu duży przycisk Krok i przycisk Skok.",
+        "Puchar to trzy biegi: Rozgrzewka, Płotki i Finał, za każdym razem trochę szybciej. Każdy bieg daje 4, 3, 2 lub 1 punkt za miejsce, a puchar zdobywa para z największą liczbą punktów.",
+      ],
+      tips: [
+        "Stukaj w rytm, nie jak najszybciej: dodatkowe stuknięcie liczy się jak potknięcie.",
+        "Liczcie na głos: „wiąż, zewn, wiąż, zewn”. Pary, które rozmawiają, trzymają rytm.",
+        "Długa seria kroków w rytm za każdym razem trochę was przyspiesza: czysty bieg wygrywa z chaotycznym.",
+      ],
+      faq: [
+        ["Ile osób może grać?", "Dwoje graczy to para. Grajcie jedną parą na telefonie, jedną lub dwiema na klawiaturze albo od 2 do 8 osób online, po dwoje w parze. Hops biega na pustych torach i tworzy parę z każdym, kto przyjdzie sam."],
+        ["Jak wygrać bieg na trzech nogach?", "Trzymając rytm: razem ruszacie związanymi nogami, potem razem zewnętrznymi, w równym tempie. Krótkie, równe kroki wygrywają z długimi i pospiesznymi, a rozmowa („wiąż, zewn”) trzyma was razem."],
+        ["Czy gra jest darmowa?", "Tak. Jest darmowa w przeglądarce na telefonie i komputerze, bez pobierania i rejestracji."],
+        ["Czy mogę grać online ze znajomymi?", "Tak. Wybierz Online i zaproś znajomych linkiem lub kodem albo użyj szybkiej gry. Każde z was prowadzi jedną nogę pary na swoim urządzeniu."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up to darmowa imprezowa gra online dla 2–8 znajomych, prosto w przeglądarce. Każdy gra okrągłym ludzikiem z gliny, a poziom kończy się dopiero wtedy, gdy wszyscy przejdziecie przez drzwi. Ciężkie skrzynie wymagają kilku osób pchających naraz, na wysokie półki wejdziesz tylko po czyjejś głowie, a płyty trzymają kraty otwarte tylko wtedy, gdy ktoś na nich czeka. Grajcie do czterech osób przy jednej klawiaturze, we dwoje na jednym telefonie trzymanym poziomo albo od 2 do 8 osób online, każdy na swoim urządzeniu. Dziesięć ręcznie zrobionych poziomów na Wzgórzach o Zachodzie, bez pobierania.",

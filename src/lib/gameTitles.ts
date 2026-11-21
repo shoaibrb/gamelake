@@ -1212,6 +1212,56 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "ブラウザで遊べる無料の脱出ゲーム。ふたりが別々の部屋に入り、相手の鍵のヒントを伝え合って脱出します。事件は3つ、ダウンロード不要。友だちを招待するか、クイックマッチで相手を探せます。",
     },
   },
+  threelegged: {
+    en: {
+      title: "Three-Legged Race Game: Play Online for 2 Players, Free",
+      description: "Play a free three-legged race game for two: tap in step to the beat, jump the hurdles together and win the Sports Day Cup on one keyboard, one phone or online.",
+    },
+    es: {
+      title: "Carrera a tres piernas: juego online para 2 jugadores, gratis",
+      description: "Juega gratis a una carrera a tres piernas para dos: pulsad al ritmo, saltad las vallas juntos y ganad la Copa del Día del Deporte en un teclado, un móvil u online.",
+    },
+    pt: {
+      title: "Corrida de três pernas: jogo online para 2 jogadores, grátis",
+      description: "Jogue grátis uma corrida de três pernas para dois: toquem no ritmo, pulem as barreiras juntos e ganhem a Copa do Dia do Esporte num teclado, celular ou online.",
+    },
+    tr: {
+      title: "Üç Ayaklı Koşu: 2 kişilik ücretsiz çevrimiçi oyun",
+      description: "İki kişilik ücretsiz üç ayaklı koşu oyunu: ritimde birlikte adım atın, engelleri beraber atlayın ve tek klavyede, telefonda ya da çevrimiçi Spor Şenliği Kupası'nı kazanın.",
+    },
+    fr: {
+      title: "Course à trois jambes : jeu en ligne à 2 joueurs, gratuit",
+      description: "Joue gratuitement à une course à trois jambes à deux : tapez en rythme, sautez les haies ensemble et gagnez la coupe sur un clavier, un téléphone ou en ligne.",
+    },
+    de: {
+      title: "Dreibeinlauf: Online-Spiel für 2 Spieler, kostenlos",
+      description: "Spiel kostenlos einen Dreibeinlauf zu zweit: Tippt im Takt, springt zusammen über die Hürden und holt den Sportfest-Pokal an einer Tastatur, am Handy oder online.",
+    },
+    pl: {
+      title: "Bieg na trzech nogach: gra online dla 2 graczy, za darmo",
+      description: "Zagraj za darmo w bieg na trzech nogach we dwoje: stukajcie w rytm, skaczcie razem przez płotki i zdobądźcie puchar na klawiaturze, telefonie lub online.",
+    },
+    it: {
+      title: "Corsa a tre gambe: gioco online per 2 giocatori, gratis",
+      description: "Gioca gratis a una corsa a tre gambe in due: toccate a tempo, saltate gli ostacoli insieme e vincete la coppa su una tastiera, un telefono o online.",
+    },
+    nl: {
+      title: "Driebeenrace: online spel voor 2 spelers, gratis",
+      description: "Speel gratis een driebeenrace met z'n tweeën: tik in de maat, spring samen over de horden en win de Sportdagbeker op één toetsenbord, een telefoon of online.",
+    },
+    sv: {
+      title: "Trebensrace: onlinespel för 2 spelare, gratis",
+      description: "Spela ett gratis trebensrace för två: tryck i takt, hoppa över häckarna tillsammans och vinn idrottsdagens pokal på ett tangentbord, en telefon eller online.",
+    },
+    ja: {
+      title: "二人三脚ゲーム｜2人で遊べる無料オンラインゲーム",
+      description: "二人三脚を無料で遊ぼう。拍に合わせて二人でステップ、息を合わせてハードルを跳び、運動会カップを目指そう。キーボード・スマホ・オンライン対応。",
+    },
+    ko: {
+      title: "2인3각 달리기 게임: 둘이 하는 무료 온라인 게임",
+      description: "무료 2인3각 게임: 박자에 맞춰 함께 스텝을 밟고, 허들을 같이 넘어 운동회 컵을 차지하세요. 키보드, 휴대폰, 온라인 모두 지원해요.",
+    },
+  },
   huddleup: {
     en: {
       title: "Huddle Up: Online Party Game for 2 to 8 Friends, Free",

@@ -15,7 +15,7 @@
  * full games list) is in homeSettings.ts. `isSolo` says which games one person can start alone (`soloGame` there).
  */
 /** Games that need at least two people (couples games count as two already). Escape Room left it on 21 Nov 2026: one person can play it solo. */
-export const TWO_PLUS = new Set(["huddleup", "twotruths", "minddial", "hopsketch", "drawtogether", "thisorthat"]);
+export const TWO_PLUS = new Set(["huddleup", "threelegged", "twotruths", "minddial", "hopsketch", "drawtogether", "thisorthat"]);
 
 /** Used when there is no data at all (a fresh clone, the site unreachable at build time). */
 export const FALLBACK = ["hangman", "crossword", "sudoku", "wordguess", "2048"];

@@ -1,0 +1,304 @@
+/* Three-Legged Dash "Sports Day" (Shoaib picked the paper-cut option B on the co-op canvas, 21 Nov 2026): white paper cards
+   with a navy edge and a hard offset shadow, Baloo 2 titles, sunny yellow buttons. The race itself is drawn on the canvas. */
+.look {
+  --cz-ink: #1f2a44;
+  --cz-sub: #4a5878;
+  --cz-card: #ffffff;
+  --cz-line: #1f2a44;
+  --cz-tool: rgba(31, 42, 68, 0.08);
+  --cz-btn: #ffd23f;
+  --cz-btn-ink: #1f2a44;
+  --cz-btn-shadow: 4px 4px 0 #1f2a44;
+  --cz-on: #1f2a44;
+  --cz-on-ink: #ffffff;
+  --cz-accent: #e8453c;
+  --cz-card-a: #cfeefc;
+  --cz-card-b: #e3f6d8;
+  --cz-title: "Baloo 2", var(--font-display);
+  --cz-num: "Baloo 2", var(--font-display);
+  --cz-full-bg: #8fd0f5;
+  --cz-end: #ffffff;
+  --cz-end-shadow: 6px 6px 0 #1f2a44, 0 24px 60px rgba(31, 42, 68, 0.3);
+  --cz-star: #ffb300;
+  --cz-star-off: rgba(31, 42, 68, 0.14);
+  --cz-go-radius: 14px;
+  --surface: #ffffff;
+  --surface-raised: #f3fbff;
+  --ink: #1f2a44;
+  --ink-muted: #4a5878;
+  --splash: #ffd23f;
+  --splash-text: #1f2a44;
+  background: linear-gradient(180deg, #8fd0f5, #aee0f8 55%, #62bb52 55.2%, #4aa64a);
+  color: #1f2a44;
+}
+
+.hero {
+  width: 280px;
+  height: 120px;
+}
+
+/* ---------- play ---------- */
+.field {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 8px;
+  padding: 0;
+}
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  touch-action: none;
+  background: #8fd0f5;
+}
+:global(html.gl-full) .stage {
+  border-radius: 0;
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* between races: the standings card over the field */
+.break {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  background: rgba(31, 42, 68, 0.28);
+}
+.breakCard {
+  width: min(420px, calc(100% - 24px));
+  padding: 16px 18px;
+  border: 3px solid #1f2a44;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 6px 6px 0 #1f2a44;
+  display: grid;
+  gap: 10px;
+}
+.breakKicker {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: #4a5878;
+}
+.breakTitle {
+  margin: 0;
+  font-family: "Baloo 2", var(--font-display);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.1;
+}
+.table {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: 26px 18px 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #f3fbff;
+  font-weight: 800;
+}
+.row[data-me] {
+  background: #fff3c4;
+  box-shadow: inset 0 0 0 2px #1f2a44;
+}
+.pos {
+  font-family: "Baloo 2", var(--font-display);
+  font-size: 18px;
+}
+.team {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #1f2a44;
+}
+.who {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gain {
+  color: #3d8f33;
+  font-size: 13px;
+}
+.pts {
+  font-family: "Baloo 2", var(--font-display);
+  font-size: 18px;
+  min-width: 36px;
+  text-align: right;
+}
+.breakFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+  color: #4a5878;
+  font-size: 14px;
+}
+.nextBtn {
+  padding: 10px 16px;
+  border: 3px solid #1f2a44;
+  border-radius: 12px;
+  background: #ffd23f;
+  color: #1f2a44;
+  box-shadow: 3px 3px 0 #1f2a44;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.nextBtn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #1f2a44;
+}
+
+/* ---------- pads (touch screens): STEP big, JUMP smaller, in each player's corner ---------- */
+.padSet {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+.padSet[data-side="r"] {
+  align-items: flex-end;
+}
+.padName {
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 2px solid #1f2a44;
+  background: var(--pc);
+  color: var(--pi);
+  font-size: 12px;
+  font-weight: 800;
+}
+.padRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.padSet[data-side="r"] .padRow {
+  flex-direction: row-reverse;
+}
+.pad {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid #1f2a44;
+  font-family: "Baloo 2", var(--font-display);
+  font-weight: 800;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+.step {
+  width: 92px;
+  height: 92px;
+  background: var(--pc);
+  color: var(--pi);
+  font-size: 20px;
+  box-shadow: 0 6px 0 #1f2a44;
+}
+.jump {
+  width: 64px;
+  height: 64px;
+  background: #fff;
+  color: #1f2a44;
+  font-size: 14px;
+  box-shadow: 0 5px 0 #1f2a44;
+}
+.pad:active,
+.pad[data-down] {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #1f2a44;
+}
+.field[data-land] .padSet {
+  position: absolute;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 3;
+}
+.field[data-land] .padSet[data-side="l"] {
+  left: max(12px, env(safe-area-inset-left));
+}
+.field[data-land] .padSet[data-side="r"] {
+  right: max(12px, env(safe-area-inset-right));
+}
+.padsBelow {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.padsBelow .step {
+  width: 78px;
+  height: 78px;
+}
+.padsBelow .jump {
+  width: 56px;
+  height: 56px;
+}
+.turn {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(31, 42, 68, 0.82);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.keys {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  justify-content: center;
+  color: var(--cz-sub);
+  font-size: 13px;
+  font-weight: 700;
+}
+.keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #1f2a44;
+  background: var(--pc);
+}
+.olDock {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}

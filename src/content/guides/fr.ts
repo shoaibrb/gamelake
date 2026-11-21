@@ -824,6 +824,28 @@ const fr: GuideSet = {
         ["Comment avoir trois étoiles ?", "Ramasse toutes les friandises vite. Chaque niveau a un temps à battre : fais mieux pour trois étoiles, un peu plus lent pour deux."],
       ],
     },
+    threelegged: {
+      intro:
+        "Course à trois jambes est un jeu gratuit de course à trois jambes en duo, directement dans le navigateur. Ton partenaire et toi avez les jambes intérieures attachées par un ruban rouge, et vous ne courez bien qu'en bougeant comme un seul : vous tapez tous les deux Pas à chaque temps de la musique et Saut ensemble devant chaque haie. Affrontez les équipes de Hops dans la Coupe de la fête du sport, en trois courses, sur un clavier (un ou deux duos), sur un téléphone à l'horizontale ou en ligne jusqu'à quatre duos, chacun sur son appareil. Sans téléchargement.",
+      howTo: [
+        "Tape Pas à chaque temps. Les temps alternent : sur LIÉ, les jambes attachées avancent, sur DEHORS, les jambes extérieures. Suis les cases de la piste des pas et tape quand chacune touche la ligne jaune.",
+        "Vous tapez tous les deux à chaque temps. Pile dans le temps et ensemble, vous faites une grande foulée ; un peu à côté, vous vacillez et ralentissez ; un temps raté (ou deux tapes), vous trébuchez, et deux trébuches de suite vous font tomber tous les deux.",
+        "Quand « Sautez ensemble ! » apparaît, tapez Saut tous les deux en moins d'un quart de seconde, juste avant la haie. Trop tard, et vous la percutez.",
+        "Sur un clavier, le joueur 1 fait ses pas avec Q et saute avec Z, le joueur 2 fait ses pas avec L et saute avec I ; un second duo utilise V et F, N et J. Sur un téléphone à l'horizontale, chacun a un grand bouton Pas et un bouton Saut dans son coin.",
+        "Une coupe compte trois courses : Échauffement, Les haies et La finale, un peu plus rapides à chaque fois. Chaque course donne 4, 3, 2 ou 1 points selon la place, et le duo qui a le plus de points gagne la coupe.",
+      ],
+      tips: [
+        "Tape dans le temps, pas le plus vite possible : une tape en trop compte comme une trébuche.",
+        "Comptez à voix haute, « lié, dehors, lié, dehors ». Les duos qui parlent restent en rythme.",
+        "Une longue série de foulées dans le temps vous rend un peu plus rapides à chaque fois : une course propre bat une course affolée.",
+      ],
+      faq: [
+        ["Combien de personnes peuvent jouer ?", "Deux joueurs forment un duo. Jouez un duo sur un téléphone, un ou deux sur un clavier, ou de 2 à 8 en ligne, deux par duo. Hops court dans les couloirs vides et fait équipe avec ceux qui viennent seuls."],
+        ["Comment gagner une course à trois jambes ?", "En restant en rythme : vous bougez ensemble les jambes attachées, puis ensemble les jambes extérieures, sur un compte régulier. Des petits pas égaux battent les grands pas pressés, et se parler (« lié, dehors ») vous garde ensemble."],
+        ["C'est gratuit ?", "Oui. C'est gratuit dans le navigateur sur téléphone et ordinateur, sans téléchargement ni inscription."],
+        ["Peut-on jouer en ligne entre amis ?", "Oui. Choisis En ligne, invite tes amis avec un lien ou un code, ou lance une partie rapide. Chacun dirige une jambe d'un duo sur son appareil."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up est un jeu d'ambiance en ligne gratuit pour 2 à 8 amis, directement dans le navigateur. Chacun joue un petit ami tout rond en argile, et un niveau ne se termine que quand vous avez tous passé la porte. Les caisses lourdes demandent plusieurs amis qui poussent en même temps, les rebords trop hauts demandent de monter sur la tête de quelqu'un, et les dalles ne gardent les grilles ouvertes que tant que quelqu'un reste dessus. Jouez jusqu'à quatre sur un clavier, à deux sur un téléphone à l'horizontale ou de 2 à 8 en ligne, chacun sur son appareil. Dix niveaux faits main dans les Collines du Couchant, sans téléchargement.",

@@ -824,6 +824,28 @@ const es: GuideSet = {
         ["¿Cómo consigo tres estrellas?", "Recoge todos los premios rápido. Cada nivel tiene un tiempo objetivo: bátelo para tres estrellas o tarda un poco más para dos."],
       ],
     },
+    threelegged: {
+      intro:
+        "Carrera a tres piernas es un juego gratis de carrera a tres piernas por parejas, en el navegador. Tu pareja y tú tenéis las piernas de dentro atadas con una cinta roja, y solo corréis bien si os movéis como uno: los dos pulsáis Paso en cada golpe de la música y Saltar a la vez en cada valla. Competid contra los equipos de Hops en la Copa del Día del Deporte, de tres carreras, en un teclado (una o dos parejas), en un móvil en horizontal o online con hasta cuatro parejas, cada uno en su dispositivo. Sin descargas.",
+      howTo: [
+        "Pulsa Paso en cada golpe. Los golpes se turnan: en ATA avanzan las piernas atadas, en FUERA las de fuera. Sigue las casillas de la pista de pasos y pulsa cuando cada una llega a la línea amarilla.",
+        "Pulsáis los dos en cada golpe. A tiempo y juntos dais una zancada completa; un poco fuera de tiempo, os tambaleáis y vais más lentos; si falta un golpe (o pulsáis dos veces) tropezáis, y dos tropiezos seguidos os tiran al suelo.",
+        "Cuando aparezca «¡Saltad a la vez!», pulsad Saltar los dos en menos de un cuarto de segundo, justo antes de la valla. Si saltáis tarde, chocáis y os caéis.",
+        "En un teclado, el jugador 1 da el paso con A y salta con W, el 2 da el paso con L y salta con I; una segunda pareja usa V y F, N y J. En un móvil en horizontal, cada uno tiene un botón grande de Paso y uno de Saltar en su esquina.",
+        "Una copa son tres carreras: Calentamiento, Vallas y La final, cada una algo más rápida. Cada carrera da 4, 3, 2 o 1 puntos según el puesto, y gana la copa la pareja con más puntos.",
+      ],
+      tips: [
+        "Pulsa al ritmo, no lo más rápido posible: un toque de más cuenta como tropiezo.",
+        "Contad en voz alta, «ata, fuera, ata, fuera». Las parejas que hablan van al paso.",
+        "Una racha larga de zancadas a tiempo os hace un poco más rápidos cada vez: una carrera limpia gana a una frenética.",
+      ],
+      faq: [
+        ["¿Cuántos pueden jugar a la Carrera a tres piernas?", "Dos jugadores forman una pareja. Jugad una pareja en un móvil, una o dos en un teclado, o de 2 a 8 personas online, de dos en dos. Hops corre en las calles vacías y hace pareja con quien llega solo."],
+        ["¿Cómo se gana una carrera a tres piernas?", "Yendo al paso: los dos movéis juntas las piernas atadas y luego juntas las de fuera, con una cuenta constante. Pasos cortos e iguales ganan a los largos y con prisa, y hablar («ata, fuera») os mantiene unidos."],
+        ["¿Es gratis?", "Sí. Es gratis en el navegador del móvil y del ordenador, sin descargas ni registro."],
+        ["¿Puedo jugar online con amigos?", "Sí. Elige Online e invita a tus amigos con un enlace o un código, o usa la partida rápida. Cada uno lleva una pierna de una pareja en su propio dispositivo."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up es un juego de fiesta online gratis para 2 a 8 amigos, en el navegador. Cada uno lleva un amiguito redondo de arcilla, y un nivel solo termina cuando todos habéis cruzado la puerta. Las cajas pesadas necesitan a varios empujando a la vez, los salientes altos piden subirse a la cabeza de alguien y las placas solo mantienen abiertas las rejas mientras alguien se queda encima. Jugad hasta cuatro en un teclado, dos en un móvil en horizontal o de 2 a 8 online, cada uno en su dispositivo. Diez niveles hechos a mano en las Colinas del Atardecer, sin descargas.",

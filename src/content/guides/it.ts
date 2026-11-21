@@ -823,6 +823,28 @@ const it: GuideSet = {
         ["Come ottengo tre stelle?", "Raccogli tutte le leccornie in fretta. Ogni livello ha un tempo da battere: battilo per tre stelle, un po' di più per due."],
       ],
     },
+    threelegged: {
+      intro:
+        "Corsa a tre gambe è un gioco gratuito di corsa a tre gambe in coppia, direttamente nel browser. Tu e il tuo compagno avete le gambe interne legate con un nastro rosso, e correte bene solo se vi muovete come uno solo: toccate tutti e due Passo a ogni battito della musica e Salta insieme davanti a ogni ostacolo. Sfidate le squadre di Hops nella Coppa della Festa dello Sport, in tre corse, su una tastiera (una o due coppie), su un telefono in orizzontale oppure online fino a quattro coppie, ognuno sul proprio dispositivo. Senza download.",
+      howTo: [
+        "Tocca Passo a ogni battito. I battiti si alternano: con LEGA avanzano le gambe legate, con FUORI quelle esterne. Segui le caselle sulla pista dei passi e tocca quando ognuna arriva alla linea gialla.",
+        "Toccate tutti e due a ogni battito. A tempo e insieme fate un passo pieno; un po' fuori tempo barcollate e rallentate; un battito saltato (o due tocchi) è un inciampo, e due di fila vi fanno cadere entrambi.",
+        "Quando compare «Saltate insieme!», toccate Salta tutti e due entro un quarto di secondo, subito prima dell'ostacolo. In ritardo, ci finite contro e cadete.",
+        "Su una tastiera il giocatore 1 fa il passo con A e salta con W, il giocatore 2 fa il passo con L e salta con I; una seconda coppia usa V e F, N e J. Su un telefono in orizzontale ognuno ha un grande pulsante Passo e uno Salta nel suo angolo.",
+        "Una coppa è fatta di tre corse: Riscaldamento, Ostacoli e La finale, ogni volta un po' più veloci. Ogni corsa dà 4, 3, 2 o 1 punti in base al posto, e vince la coppa la coppia con più punti.",
+      ],
+      tips: [
+        "Tocca a tempo, non il più veloce possibile: un tocco in più conta come inciampo.",
+        "Contate ad alta voce, «lega, fuori, lega, fuori». Le coppie che parlano restano al passo.",
+        "Una lunga serie di passi a tempo vi rende ogni volta un po' più veloci: una corsa pulita batte una corsa frenetica.",
+      ],
+      faq: [
+        ["Quante persone possono giocare?", "Due giocatori formano una coppia. Giocate una coppia su un telefono, una o due su una tastiera, oppure da 2 a 8 persone online, due per coppia. Hops corre nelle corsie vuote e fa coppia con chi arriva da solo."],
+        ["Come si vince una corsa a tre gambe?", "Restando al passo: muovete insieme le gambe legate, poi insieme quelle esterne, con un conteggio regolare. Passi corti e uguali battono quelli lunghi e frettolosi, e parlarsi («lega, fuori») vi tiene uniti."],
+        ["È gratis?", "Sì. È gratis nel browser su telefono e computer, senza download né registrazione."],
+        ["Posso giocare online con gli amici?", "Sì. Scegli Online e invita gli amici con un link o un codice, oppure usa la partita rapida. Ognuno guida una gamba di una coppia dal proprio dispositivo."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up è un gioco di gruppo online gratis per 2-8 amici, direttamente nel browser. Ognuno gioca con un amichetto tondo di argilla, e un livello finisce solo quando siete passati tutti dalla porta. Le casse pesanti vogliono più amici che spingono insieme, le sporgenze alte si raggiungono salendo sulla testa di qualcuno e le piastre tengono aperti i cancelli solo finché qualcuno ci aspetta sopra. Giocate fino a quattro su una tastiera, in due su un telefono in orizzontale o da 2 a 8 online, ognuno sul suo dispositivo. Dieci livelli fatti a mano sulle Colline del Tramonto, senza download.",

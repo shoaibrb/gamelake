@@ -823,6 +823,28 @@ const sv: GuideSet = {
         ["Hur får jag tre stjärnor?", "Ta alla godbitar snabbt. Varje bana har en måltid: slå den för tre stjärnor, lite längre ger två."],
       ],
     },
+    threelegged: {
+      intro:
+        "Trebensrace är ett gratis trebensrace för par, direkt i webbläsaren. Du och din partner har de inre benen ihopbundna med ett rött band, och ni springer bara bra om ni rör er som en: båda trycker på Steg på varje slag i musiken och på Hopp samtidigt vid varje häck. Tävla mot Hops lag i idrottsdagens pokal på tre lopp, på ett tangentbord (ett eller två par), på en telefon på sidan eller online med upp till fyra par, var och en på sin egen enhet. Ingen nedladdning.",
+      howTo: [
+        "Tryck på Steg på varje slag. Slagen turas om: på BAND tar de ihopbundna benen ett steg, på UT de yttre. Följ rutorna på stegspåret och tryck när varje ruta når den gula linjen.",
+        "Ni trycker båda på varje slag. Exakt i takt och samtidigt tar ni ett helt steg; lite vid sidan vinglar ni och saktar in; ett missat slag (eller två tryck) är ett snubbel, och två i rad får er båda att ramla.",
+        "När ”Hoppa samtidigt!” dyker upp trycker ni båda på Hopp inom en kvarts sekund, precis före häcken. För sent och ni springer in i den och faller.",
+        "På ett tangentbord tar spelare 1 steg med A och hoppar med W, spelare 2 tar steg med L och hoppar med I; ett andra par använder V och F, N och J. På en telefon på sidan har var och en en stor Steg-knapp och en Hopp-knapp i sitt hörn.",
+        "En pokal är tre lopp: Uppvärmning, Häckar och Finalen, lite snabbare varje gång. Varje lopp ger 4, 3, 2 eller 1 poäng efter placering, och paret med flest poäng vinner pokalen.",
+      ],
+      tips: [
+        "Tryck i takt, inte så snabbt du kan: ett extra tryck räknas som ett snubbel.",
+        "Räkna högt tillsammans: ”band, ut, band, ut”. Par som pratar håller takten.",
+        "En lång svit steg i takt gör er lite snabbare varje gång: ett rent lopp slår ett stressat.",
+      ],
+      faq: [
+        ["Hur många kan spela?", "Två spelare blir ett par. Spela ett par på en telefon, ett eller två par på ett tangentbord, eller 2 till 8 personer online, två i varje par. Hops springer på tomma banor och blir partner med den som kommer ensam."],
+        ["Hur vinner man ett trebensrace?", "Genom att hålla takten: ni rör de ihopbundna benen samtidigt och sedan de yttre samtidigt, i en jämn räkning. Korta, jämna steg slår långa och stressade, och att prata (”band, ut”) håller ihop er."],
+        ["Är det gratis?", "Ja. Det är gratis i webbläsaren på telefon och dator, utan nedladdning och utan konto."],
+        ["Kan jag spela online med vänner?", "Ja. Välj Online och bjud in vänner med en länk eller kod, eller använd snabbmatch. Var och en styr ett ben i ett par på sin egen enhet."],
+      ],
+    },
     huddleup: {
       intro:
         "Huddle Up är ett gratis sällskapsspel online för 2 till 8 vänner, direkt i webbläsaren. Var och en spelar en liten rund vän av lera, och en bana är klar först när alla har gått igenom dörren. Tunga lådor behöver flera vänner som knuffar samtidigt, höga avsatser når ni bara via någons huvud, och plattor håller grindar öppna bara så länge någon väntar på dem. Spela upp till fyra vid ett tangentbord, två på en liggande mobil eller 2 till 8 online, var och en på sin enhet. Tio handgjorda banor i Solnedgångskullarna, ingen nedladdning.",
