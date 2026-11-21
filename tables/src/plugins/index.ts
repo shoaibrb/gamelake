@@ -38,6 +38,7 @@ import { go } from "./go";
 import { wordchain } from "./wordchain";
 import { shogi } from "./shogi";
 import { koikoi } from "./koikoi";
+import { penalty } from "./penalty";
 import { daifugo } from "./daifugo";
 import { dinorun } from "./dinorun";
 import { pingpong } from "./pingpong";
@@ -131,6 +132,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   wordchain,
   shogi,
   koikoi,
+  penalty,
   daifugo,
   dinorun,
   pingpong,
