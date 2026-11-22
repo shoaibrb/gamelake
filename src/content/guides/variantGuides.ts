@@ -230,7 +230,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         ["What is a bingo caller?", "The person (or tool) that draws the numbers and announces them. This one draws them at random, shows the board and reads every call aloud."],
         ["Can I print bingo cards for free?", "Yes. Tap Print 6 cards for a printable sheet; print it again for more, each card is different."],
         ["What is the difference between 75-ball and 90-ball bingo?", "75-ball bingo, the US game, uses 5×5 cards with a free square in the middle and wins with a line or a pattern. 90-ball bingo, played in the UK and Europe, uses cards of three rows with 15 numbers and pays out for one line, two lines and a full house."],
-        ["Can I use the caller in a classroom or care home?", "Yes. Put it on a projector or TV, turn on Read aloud and print a sheet of cards for each table. Nothing needs to be installed."],
+        ["How do you play bingo?", "Each player gets a card of numbers. The caller draws balls one at a time and players mark the number if it's on their card. The first to complete a line (or the pattern you agreed, or a full card) shouts Bingo, and the caller checks it against the called numbers."],
       ],
     },
     "wordsearch-christmas": {
