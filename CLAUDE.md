@@ -1628,7 +1628,8 @@ Shoaib wanted the table kept as it is and a frame round it; he picked B of the c
 (https://claude.ai/artifact/1s1hXJbyY22YbqFthS4NHX): the room frame (GameShell `room` with `board: true`, `barBelow: !online`, Party as a side
 card `sides`; `ROOMS.airhockey` night bar, lime line, Orbitron, `ownMusic` = airMusic, track "Arena Pulse"), a glowing plate per player
 (`.plate`: beside the table when it lies on its side, above (Hops) and below (you) when upright; names, score, keys or level), your hardest
-shot (km/h) in the bar, Pause in the bar. The rail's LED score is gone (the plates show it); the speed meter stays. Scene `airhockey`.
+shot (km/h) in the bar, Pause in the bar (SVG icons). Phones play upright only (`UPRIGHT`): the table lies on its side only when the frame
+is ≥ 560 px and wider than tall (computers), so upright tablets get the standing table too. The rail's LED score is gone (the plates show it); the speed meter stays. Scene `airhockey`.
 Hit fix (Shoaib: "shoots in the direction it's meant to without multiple shots in one hit"): the mallet's follow-through used to catch
 the puck again every sub-step (the puck is capped below the hand's speed), each time a new hit with its own sound and spin, pushed out
 along a drifting normal so it squirted sideways. `Puck.touch` (bit per seat) marks a puck still touching a mallet from the step before;

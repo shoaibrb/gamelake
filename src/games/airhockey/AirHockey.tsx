@@ -149,7 +149,9 @@ export function AirHockey({ locale }: { locale: Locale }) {
     };
   }, []);
   const phone = size.w > 0 && size.w < 560;
-  const landscape = size.w >= 560;
+  // the table lies on its side only on wide screens that are wider than tall (computers); phones and upright tablets
+  // play it standing up, and a phone on its side gets the "turn your phone upright" card (UPRIGHT in GameSwitch)
+  const landscape = size.w >= 560 && size.w > size.avail * 0.9;
   // the room's bar grows a row on phones once there's a stat to show (the hardest shot): the table starts lower, measure again
   const hasTop = top > 0;
   useEffect(() => {
@@ -1066,7 +1068,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
     fieldW = Math.max(220, Math.floor(Math.min((size.w || 320) - 4, full ? 900 : 560, (availH - 2 * (plateH + 10)) / ASPECT)));
     fieldH = Math.round(fieldW * ASPECT);
   } else {
-    fieldH = Math.max(220, Math.floor(Math.min((size.w - 2 * (plateW + 14)) / ASPECT, full ? 2000 : 700, availH)));
+    fieldH = Math.max(220, Math.floor(Math.min((size.w - 2 * (plateW + 14) - 32) / ASPECT, full ? 2000 : 700, availH)));
     fieldW = Math.round(fieldH * ASPECT);
   }
 
@@ -1158,7 +1160,16 @@ export function AirHockey({ locale }: { locale: Locale }) {
             title={status === "playing" ? t.pause : t.resume}
             disabled={status === "over"}
           >
-            {status === "playing" ? "❚❚" : "▶"}
+            {status === "playing" ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor" />
+                <rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 4 L20 12 L7 20Z" fill="currentColor" />
+              </svg>
+            )}
           </button>
         )
       }
