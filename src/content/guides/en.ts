@@ -1767,7 +1767,7 @@ const en: GuideSet = {
     },
     pingpong: {
       intro:
-        "Play Ping Pong free online: quick arcade rallies on a blue pro table under the arena lights, seen from above. Slide your paddle, angle the ball off its edge, curve it with a swipe and score when the ball gets past the other paddle. Play Hops the turtle on Easy, Medium or Hard, a friend on the same device, or someone online. Want the real sport, with bounces on the table and spin? Try Table Tennis 3D.",
+        "Play Ping Pong free online: quick arcade rallies on a blue pro table in a club sports hall, seen from above. Slide your paddle, angle the ball off its edge, curve it with a swipe and score when the ball gets past the other paddle. Play Hops the turtle on Easy, Medium or Hard, a friend on the same device, or someone online. Want the real sport, with bounces on the table and spin? Try Table Tennis 3D.",
       howTo: [
         "Slide your paddle along your end of the table: drag anywhere on a phone, or use the mouse (or W/S, ↑/↓) on a computer. Tap, click or press Space to serve.",
         "Meet the ball with your paddle. The middle sends it straight back; the nearer the edge it hits, the wider the angle.",

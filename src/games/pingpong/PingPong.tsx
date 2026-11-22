@@ -9,7 +9,8 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
+import { gameName } from "@/lib/gameNames";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -21,7 +22,6 @@ import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import sh from "../shared/shell.module.css";
 import {
   BOTS,
   botMove,
@@ -49,7 +49,7 @@ import {
 import { LiveClient, type LiveOut } from "./live";
 import { pingStrings } from "./strings";
 import s from "./pingpong.module.css";
-import { STADIUM as LOOK, drawBall as drawBallA, drawPaddle as drawPaddleA, drawTable } from "./arena";
+import { HALL as LOOK, drawBall as drawBallA, drawPaddle as drawPaddleA, drawTable } from "./arena";
 
 type Mode = AnyVsMode;
 type Status = "ready" | "playing" | "paused" | "over";
@@ -61,7 +61,6 @@ const WW = W + 2 * MX;
 const WH = H + 2 * MY;
 /** the two rubbers: yours red, the other side black (its dot gets a light ring so it shows on the dark bar) */
 const RED = "#E8343F";
-const BLACK = "#20242C";
 const RIPPLE: [string, string] = [RED, "#DCE6F5"];
 
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
@@ -108,6 +107,8 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
   const [status, setStatusState] = useState<Status>("ready");
   const [score, setScore] = useState<[number, number]>([0, 0]);
   const [serveTip, setServeTip] = useState<string | null>(null);
+  // the scoreboard beside the table: who serves, this rally and the longest one
+  const [hud, setHud] = useState({ server: 0 as Side, rally: 0, longest: 0 });
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.quips.start[0]);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -124,8 +125,9 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
   } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const wrap = useRef<HTMLDivElement>(null);
-  const size = useTableSize(wrap, true);
+  // the hall (the table, its scoreboard and the floor round them) sets the size; and where it starts on the page
+  const hall = useRef<HTMLDivElement>(null);
+  const size = useTableSize(hall, true);
   // full screen (the player's full-screen button): how far down the page the table starts, so it can take the rest
   const [full, setFull] = useState(false);
   const [fullTop, setFullTop] = useState(0);
@@ -133,10 +135,24 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
     const check = () => {
       const on = document.documentElement.classList.contains("gl-full");
       setFull(on);
-      if (on && wrap.current) setFullTop(Math.max(0, Math.round(wrap.current.getBoundingClientRect().top)));
+      // full screen: where the table starts on screen; on the page: where it starts on the page (the room's bar and the
+      // site's header above it), so the table and the scoreboard fit the window when the page is scrolled to the top
+      // (the hall's top, not the table's: the hall centres the table, so the table's own top moves with its size)
+      if (hall.current) {
+        const top = hall.current.getBoundingClientRect().top;
+        setFullTop(Math.max(0, Math.round(on ? top : top + window.scrollY)));
+      }
+    };
+    // the frame moves the game into full screen after the class changes: measure again once it has
+    const later = () => {
+      requestAnimationFrame(check);
+      setTimeout(check, 250);
     };
     check();
-    const mo = new MutationObserver(check);
+    const mo = new MutationObserver(() => {
+      check();
+      later();
+    });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     window.addEventListener("gl-relayout", check);
     window.addEventListener("resize", check);
@@ -194,6 +210,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
     liveOpp: W / 2,
     livePh: "",
     liveRally: 0,
+    liveLongest: 0,
     you: 0 as Side,
     myPad: { x: W / 2, v: 0 },
   });
@@ -318,6 +335,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
     gg.you = (view.you === 1 ? 1 : 0) as Side;
     gg.live = new LiveClient(gg.you);
     gg.liveSc = [0, 0];
+    gg.liveLongest = 0;
     gg.liveBall = null;
     gg.view.flip = gg.you === 1;
     gg.myPad = { x: W / 2, v: 0 };
@@ -538,6 +556,13 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
     let raf = 0;
     let lastHud = 0;
     let lastTip = "";
+    let lastHudKey = "";
+    const hudOf = (server: Side, rally: number, longest: number) => {
+      const k = `${server}|${rally}|${longest}`;
+      if (k === lastHudKey) return;
+      lastHudKey = k;
+      setHud({ server, rally, longest });
+    };
     const tip = (text: string | null) => {
       if ((text ?? "") === lastTip) return;
       lastTip = text ?? "";
@@ -616,6 +641,8 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
             }
             gg.livePh = snap.ph;
             gg.liveRally = snap.rally;
+            gg.liveLongest = Math.max(gg.liveLongest, snap.rally);
+            hudOf(snap.sv, snap.rally, gg.liveLongest);
             tip(snap.ph === "serve" ? serveTextRef.current(snap.sv) : null);
           }
           if (gg.splashPending && f.ball && (f.ball.y > H + 6 || f.ball.y < -6))
@@ -680,6 +707,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
         if (gg.splashPending && (gm.ball.y > H + 6 || gm.ball.y < -6))
           splash(gm.ball);
         tip(gm.phase === "serve" ? serveTextRef.current(gm.server) : null);
+        hudOf(gm.server, gm.rally, gm.longest);
         teachTickRef.current(now);
         if (now - lastHud > 250) lastHud = now;
       } else if (gg.game && gg.status !== "over") {
@@ -718,19 +746,16 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
       let ball: Ball | null = null;
       let pads: [number, number] = [W / 2, W / 2];
       let padW: [number, number] = TUNE.duel.padW;
-      let sc: [number, number] = [0, 0];
       let rallyBall = false;
       if (onl) {
         ball = gg.liveBall;
         pads[gg.you] = gg.myPad.x;
         pads[gg.you === 0 ? 1 : 0] = gg.liveOpp;
-        sc = gg.liveSc;
         rallyBall = gg.livePh === "rally" || gg.livePh === "point";
       } else if (gm) {
         ball = gm.ball;
         pads = [gm.pads[0].x, gm.pads[1].x];
         padW = gm.tune.padW;
-        sc = gm.score;
         rallyBall = gm.phase === "rally" || gm.phase === "point";
       }
       if (gg.status === "over" && onl && !liveOnRef.current) ball = null;
@@ -758,18 +783,6 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
 
       drawTable(ctx, LOOK, now, MX, MY);
 
-      // big score numbers on each half, upright
-      ctx.save();
-      ctx.setTransform(dpr, 0, 0, dpr, sx, sy);
-      for (const side of [0, 1] as Side[]) {
-        const at = toPx(V, W / 2, side === 0 ? H * 0.75 : H * 0.25);
-        ctx.font = `800 ${Math.round(V.k * 64)}px var(--font-display, system-ui)`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = LOOK.score;
-        ctx.fillText(String(sc[side]), at.x, at.y);
-      }
-      ctx.restore();
 
       // "Teach me": the ball's way to you, the spot and the ghost paddle
       const l =
@@ -1041,28 +1054,27 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
   }, []);
 
   /* ---------- layout ---------- */
+  // The Sports Hall frame (Shoaib picked B of the "Ping Pong: own frame" canvas, 22 Nov 2026): the table as it is, on a maple
+  // floor between low blue barrier boards, with a flip scoreboard beside it when it lies on its side (computers) and above it
+  // when it stands upright (phones, upright only: UPRIGHT in GameSwitch).
   const phone = size.w > 0 && size.w < 560;
-  // wide screens, and phones turned on their side, get the table turned (you on the left); touch still works,
-  // because drags are read in table units
-  const land = size.w >= 560;
-  // phones (and touch screens in full screen) keep pause in the score bar and drop the button row under the table
-  const compact = phone || (full && !desk);
+  const land = size.w >= 560 && size.w > size.avail * 0.9;
   g.current.view.land = land;
-  // full screen: everything below the bar is the table's (it grows past the normal caps); otherwise leave room
-  // for the modes, Hops' line and the page around it
-  const reserve = full
-    ? fullTop + (online ? 96 : 24)
-    : phone
-      ? (online ? 470 : 410)
-      : (online ? 470 : 440);
-  const avail = Math.max(240, size.avail - reserve);
-  const fieldW = land
-    ? Math.max(320, Math.floor(Math.min(size.w - 8, full ? 2400 : 1100, (avail * WH) / WW)))
-    : Math.max(
-        220,
-        Math.floor(Math.min(size.w - (phone ? 0 : 8), full ? 1400 : 520, (avail * WW) / WH)),
-      );
-  const fieldH = Math.round(land ? (fieldW * WW) / WH : (fieldW * WH) / WW);
+  // the scoreboard's column beside a turned table, and its height above a standing one
+  const sideW = size.w >= 1000 ? 250 : 200;
+  const boardH = phone ? 96 : 120;
+  // on a phone's page the site's tab bar covers the bottom; never shrink below ~55% of the window for a tall page header
+  const tabBar = phone && !full ? 76 : 0;
+  const availH = full ? size.avail - fullTop - 8 : Math.max(size.avail * 0.55, size.avail - fullTop - tabBar - 16);
+  let fieldW: number;
+  let fieldH: number;
+  if (land) {
+    fieldH = Math.max(220, Math.floor(Math.min(((size.w - sideW - 56) * WW) / WH, full ? 2000 : 760, availH - 68)));
+    fieldW = Math.round((fieldH * WH) / WW);
+  } else {
+    fieldW = Math.max(220, Math.floor(Math.min((size.w || 320) - 8, full ? 900 : 540, ((availH - boardH - 52) * WW) / WH)));
+    fieldH = Math.round((fieldW * WH) / WW);
+  }
 
   const modes = [
     { id: "easy", label: c.easy },
@@ -1092,9 +1104,60 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
         ? t.helpDesk
         : t.help;
 
+  // the flip scoreboard: two cards a side (an empty tens card under 10), the server's name gets a white dot
+  const cards = (n: number) => (
+    <span className={s.flips}>
+      <span className={s.flip}>{n >= 10 ? Math.floor(n / 10) % 10 : ""}</span>
+      <span className={s.flip}>{n % 10}</span>
+    </span>
+  );
+  const myServe = hud.server === you;
+  const scoreboard = (
+    <div className={`${s.board} ${land ? "" : s.boardSmall}`} aria-hidden="true">
+      <div className={s.rings}>
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className={s.boardFace}>
+        <div className={`${s.col} ${s.colYou}`}>
+          <span className={s.colName}>
+            {myServe && <i className={s.serveDot} />}
+            {leftName}
+          </span>
+          {cards(myScore)}
+        </div>
+        <div className={s.col}>
+          <span className={s.colName}>
+            {!myServe && <i className={s.serveDot} />}
+            {rightName}
+          </span>
+          {cards(theirScore)}
+        </div>
+      </div>
+    </div>
+  );
+  const sheet = (
+    <div className={s.sheet} aria-hidden="true">
+      <div className={s.sheetNow}>{t.rally(hud.rally)}</div>
+      <div>
+        <span>{t.longest}</span>
+        <b>{hud.longest}</b>
+      </div>
+      {mode !== "2p" && !online && (
+        <div>
+          <span>{v.wins}</span>
+          <b>{tally.w}</b>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <GameShell
       locale={locale}
+      room={{ id: "pingpong", title: gameName("pingpong", locale), board: true, barBelow: !online }}
       scene="pingpong"
       modes={modes}
       mode={mode}
@@ -1103,40 +1166,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
         if (m === "online") table.setProblem(null);
         begin(m as Mode, 0);
       }}
-      stats={
-        <>
-          <Stat label={`${leftName} – ${rightName}`}>
-            <span className={s.scoreLine}>
-              <span className={s.dot} style={{ background: RED }} />
-              {!phone && <span className={s.name}>{leftName}</span>}
-              <b>{myScore}</b>
-              <span aria-hidden="true">–</span>
-              <b>{theirScore}</b>
-              {!phone && <span className={s.name}>{rightName}</span>}
-              <span className={s.dot} style={{ background: BLACK, boxShadow: "0 0 0 2px rgba(255,255,255,0.75)" }} />
-            </span>
-          </Stat>
-          {mode !== "2p" && !phone && (
-            <Stat label={v.wins}>
-              <span aria-hidden="true">🏆</span>
-              <b>{tally.w}</b>
-            </Stat>
-          )}
-          
-          {!online && compact && (
-            <button
-              type="button"
-              className={`${sh.btn} ${s.pill}`}
-              onClick={togglePause}
-              disabled={status === "over"}
-              aria-label={status === "playing" ? t.pause : t.resume}
-              title={status === "playing" ? t.pause : t.resume}
-            >
-              {status === "playing" ? "❚❚" : "▶"}
-            </button>
-          )}
-        </>
-      }
+      stats={null}
       mood={mood}
       quip={quip}
       profile={profile}
@@ -1160,73 +1190,81 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
             colors={you === 0 ? [RED, RIPPLE[1]] : [RIPPLE[1], RED]}
             showTurn={false}
           />
-        ) : compact ? undefined : (
-          <div className={sh.controls}>
-            
-            <button
-              type="button"
-              className={`${sh.btn} ${s.ctl}`}
-              onClick={togglePause}
-              disabled={status === "over"}
-            >
-              {status === "playing" ? `❚❚ ${t.pause}` : `▶ ${t.resume}`}
-            </button>
-            <button data-newgame
-              type="button"
-              className={`${sh.btn} ${s.ctl}`}
-              onClick={() => begin(mode, 0)}
-            >
-              {c.newGame}
-            </button>
-          </div>
+        ) : (
+          <button
+            type="button"
+            className={s.pause}
+            onClick={togglePause}
+            disabled={status === "over"}
+            aria-label={status === "playing" ? t.pause : t.resume}
+            title={status === "playing" ? t.pause : t.resume}
+          >
+            {status === "playing" ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor" />
+                <rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 4 L20 12 L7 20Z" fill="currentColor" />
+              </svg>
+            )}
+          </button>
         )
       }
     >
-      <div
-        ref={wrap}
-        className={s.wrap}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        style={hideField ? { filter: "blur(8px)" } : undefined}
-        aria-hidden={hideField || undefined}
-      >
+      <div ref={hall} className={`${s.hall} ${land ? s.hallSide : s.hallUp}`}>
+        <span className={`${s.barrier} ${s.barrierTop}`} aria-hidden="true">GAMELAKE</span>
+        <span className={`${s.barrier} ${s.barrierBottom}`} aria-hidden="true">GAMELAKE</span>
+        {!land && scoreboard}
         <div
-          className={s.field}
-          style={{ width: fieldW, height: fieldH }}
+          className={s.wrap}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
+          style={hideField ? { filter: "blur(8px)" } : undefined}
+          aria-hidden={hideField || undefined}
         >
-          <canvas
-            ref={canvas}
-            className={s.canvas}
-            style={{ width: fieldW, height: fieldH }}
-            role="img"
-            aria-label={`${leftName} ${myScore}, ${rightName} ${theirScore}`}
-          />
-          {(status === "ready" || status === "paused") && !online && (
-            <button
-              type="button"
-              className={s.startHint}
-              onPointerDown={(e) => e.stopPropagation()}
-              onClick={() => startPlay()}
-            >
-              {status === "paused"
-                ? t.paused
-                : mode === "2p"
-                  ? desk
-                    ? t.start2pDesk
-                    : t.start2p
-                  : desk
-                    ? t.startDesk
-                    : t.start}
-            </button>
-          )}
-          {serveTip && status === "playing" && (
-            <span className={`${s.serveTip} ${land ? s.serveTipLand : ""}`}>
-              {serveTip}
-            </span>
-          )}
+          <div className={s.field} style={{ width: fieldW, height: fieldH }}>
+            <canvas
+              ref={canvas}
+              className={s.canvas}
+              style={{ width: fieldW, height: fieldH }}
+              role="img"
+              aria-label={`${leftName} ${myScore}, ${rightName} ${theirScore}`}
+            />
+            {(status === "ready" || status === "paused") && !online && (
+              <button
+                type="button"
+                className={s.startHint}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={() => startPlay()}
+              >
+                {status === "paused"
+                  ? t.paused
+                  : mode === "2p"
+                    ? desk
+                      ? t.start2pDesk
+                      : t.start2p
+                    : desk
+                      ? t.startDesk
+                      : t.start}
+              </button>
+            )}
+            {serveTip && status === "playing" && (
+              <span className={`${s.serveTip} ${land ? s.serveTipLand : ""}`}>
+                {serveTip}
+              </span>
+            )}
+          </div>
         </div>
+        {land && (
+          <div className={s.side} style={{ width: sideW }}>
+            {scoreboard}
+            {sheet}
+          </div>
+        )}
       </div>
       {online && (
         <EmoteBubble

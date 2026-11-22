@@ -1468,14 +1468,15 @@ export const SCENES: Record<string, Scene> = {
       ["stars", 50, 0, 260, 0, 0.08],
     ],
   },
+  // Ping Pong "Sports Hall": warm maple light behind the room
   pingpong: {
-    c: ["#1b3558", "#132845", "#0b1a30"],
+    c: ["#d9a46a", "#c78c50", "#a9713c"],
     blobs: [
-      [50, -6, 260, "rgba(160, 205, 255, 0.10)"],
+      [50, -6, 260, "rgba(255, 240, 210, 0.18)"],
     ],
     marks: [
-      ["rally", 3, 96, 140, 0],
-      ["rally", 97, 4, 120, 180, 0.045],
+      ["rally", 3, 96, 140, 0, 0.05],
+      ["rally", 97, 4, 120, 180, 0.04],
     ],
   },
   drift: {

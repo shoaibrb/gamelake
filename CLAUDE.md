@@ -915,7 +915,7 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
-Need a new mockup canvas first: Ping Pong, Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
+Need a new mockup canvas first: Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
 Remove a game from this list when its revamp ships.
 
 ## Space Rocks "Vector Arcade" (21 Nov 2026)
@@ -1168,11 +1168,18 @@ match over best of 3; progress `gl-tt-tour`, stars `gl-tt-stars`), `draw.ts` (pe
 (the engine's `remote` flag) and sends the ball as it leaves its paddle; the other browser fast-forwards it; the table works out every
 shot's flight (`flight`), checks a return was hit where the ball really was, and scores; test with the node latency sim before shipping.
 Ping Pong (id `pingpong`, /games/ping-pong-game/) is the arcade game only: Easy/Medium/Hard, 2 players and online
-(`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). Look "Stadium" (13 Nov 2026,
-`arena.ts`): blue pro table under a spotlight on a navy arena floor, rubber-and-wood paddles drawn on the engine's pill (yours red, the other
-black), white ball with a streak; no Hops on the table. Cover `pingpongStadium` in covers.js (13 Nov). Size: the table turns sideways on any screen ≥560 px wide (phones held
-sideways too; drags are read in table units), and in full screen it takes the height below the bar (watches `gl-full`, like Air Hockey);
-touch screens in full screen keep pause in the bar and drop the button row. The three ping pong
+(`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). Frame "Sports Hall" (22 Nov 2026, Shoaib picked B of
+the canvas "Ping Pong: own frame", https://claude.ai/artifact/4pijATJhoPNvs8PoV4mg5s): the table as before (`arena.ts` `HALL`: blue pro table,
+rubber-and-wood paddles on the engine's pill, yours red, the other black) in the room frame (GameShell `room` with `board: true`, `barBelow: !online`
+for Pause; `ROOMS.pingpong` blue bar, yellow line, Bebas Neue, `ownMusic` = gameMusic `pingpong`, track "Club Night"), upright only on phones
+(`UPRIGHT`). The canvas draws no floor (`hallFloor` is empty): the room's maple felt shows through, so the table has no box round it; `.hall`
+adds the blue "GAMELAKE" barrier boards at the room table's top and bottom. A flip scoreboard (`.board`, two cards a side, white dot = server,
+`hud` state from the frame loop) stands beside the table when it lies on its side (frame ≥ 560 px and wider than tall: computers) with a score
+sheet (this rally, longest, wins) under it, and above the table when it stands up. The table is sized from the HALL's top (`fullTop`, measured on
+the page or on screen in full screen, again a frame and 250 ms after `gl-full` changes): measuring the table's own top fed back (the hall centres
+it). The on-table score numbers are gone. Cover `public/covers/pingpong.webp` is a capture of the real hall (upright, 9–8), not covers.js.
+Tests `/home/claude/tests/pp/net.py` (two browsers to both end cards) and `/home/claude/ppmock/play.py` (desktop, desktop full screen and phone
+full screen to the end card with `__GL_TEST__` + `__ppScore`). The three ping pong
 guides belong to Table Tennis 3D. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.
 
 ## Drift Racing (12 Nov 2026)

@@ -1764,7 +1764,7 @@ const nl: GuideSet = {
     },
     pingpong: {
       intro:
-        "Speel Pingpong gratis online in je browser: snelle arcade-rally’s op een blauwe wedstrijdtafel onder de lichten van de arena, van bovenaf gezien. Schuif je batje heen en weer, speel de bal onder een hoek van de rand, geef hem effect met een veeg en scoor als de bal langs het batje van de ander komt. Speel tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op hetzelfde apparaat, of tegen iemand online. Wil je de echte sport, met stuiters op de tafel en spin? Probeer dan Tafeltennis 3D.",
+        "Speel Pingpong gratis online in je browser: snelle arcade-rally’s op een blauwe wedstrijdtafel in een clubsporthal, van bovenaf gezien. Schuif je batje heen en weer, speel de bal onder een hoek van de rand, geef hem effect met een veeg en scoor als de bal langs het batje van de ander komt. Speel tegen Hops de schildpad op Makkelijk, Gemiddeld of Moeilijk, tegen een vriend op hetzelfde apparaat, of tegen iemand online. Wil je de echte sport, met stuiters op de tafel en spin? Probeer dan Tafeltennis 3D.",
       howTo: [
         "Schuif je batje langs jouw kant van de tafel: sleep ergens op het scherm op een telefoon, of gebruik de muis (of W/S, ↑/↓) op een computer. Tik, klik of druk op spatie om op te slaan.",
         "Raak de bal met je batje. Het midden stuurt hem recht terug; hoe dichter bij de rand je raakt, hoe groter de hoek.",

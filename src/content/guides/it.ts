@@ -1764,7 +1764,7 @@ const it: GuideSet = {
     },
     pingpong: {
       intro:
-        "Gioca a ping pong online gratis: scambi arcade veloci su un tavolo blu da torneo sotto i riflettori, visto dall'alto. Fai scorrere la racchetta, apri l'angolo con il bordo, fai curvare la pallina mentre colpisci e segna quando la pallina supera l'altra racchetta. Sfida Hops la tartaruga a Facile, Medio o Difficile, un amico sullo stesso dispositivo o qualcuno online. Vuoi lo sport vero, con i rimbalzi sul tavolo e gli effetti? Prova Tennis da tavolo 3D.",
+        "Gioca a ping pong online gratis: scambi arcade veloci su un tavolo blu da torneo nella palestra di un circolo, visto dall'alto. Fai scorrere la racchetta, apri l'angolo con il bordo, fai curvare la pallina mentre colpisci e segna quando la pallina supera l'altra racchetta. Sfida Hops la tartaruga a Facile, Medio o Difficile, un amico sullo stesso dispositivo o qualcuno online. Vuoi lo sport vero, con i rimbalzi sul tavolo e gli effetti? Prova Tennis da tavolo 3D.",
       howTo: [
         "Fai scorrere la racchetta lungo il tuo lato del tavolo: trascina ovunque sul telefono, oppure usa il mouse (o W/S, ↑/↓) sul computer. Tocca, fai clic o premi Spazio per servire.",
         "Vai incontro alla pallina con la racchetta. Il centro la rimanda dritta; più tocca vicino al bordo, più l'angolo è aperto.",

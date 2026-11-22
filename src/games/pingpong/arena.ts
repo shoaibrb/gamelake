@@ -10,7 +10,6 @@ export type Look = {
   line: string;
   net: { tape: string; mesh: string; post: string };
   ball: [string, string, string];
-  score: string;
   glow?: string;
   you: string;
   them: string;
@@ -23,42 +22,17 @@ function rr(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: n
 
 /* ---------- floors ---------- */
 
-function stadiumFloor(ctx: CanvasRenderingContext2D, _now: number, mx: number, my: number) {
-  const g = ctx.createRadialGradient(W / 2, H / 2, 40, W / 2, H / 2, H * 0.85);
-  g.addColorStop(0, "#1E3F66");
-  g.addColorStop(0.55, "#14294A");
-  g.addColorStop(1, "#0B1730");
-  ctx.fillStyle = g;
-  ctx.fillRect(-mx - 2, -my - 2, W + 2 * mx + 4, H + 2 * my + 4);
-  // court boundary and the low barriers at both ends
-  ctx.strokeStyle = "rgba(255,255,255,0.07)";
-  ctx.lineWidth = 1.2;
-  rr(ctx, -mx + 6, -my + 6, W + 2 * mx - 12, H + 2 * my - 12, 6);
-  ctx.stroke();
-  for (const y of [-my + 1, H + my - 6]) {
-    const b = ctx.createLinearGradient(0, y, 0, y + 5);
-    b.addColorStop(0, "#2B5A8F");
-    b.addColorStop(1, "#1A3A63");
-    ctx.fillStyle = b;
-    ctx.fillRect(-mx, y, W + 2 * mx, 5);
-  }
-  // the spotlight on the table
-  const sp = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, H * 0.62);
-  sp.addColorStop(0, "rgba(160, 205, 255, 0.16)");
-  sp.addColorStop(1, "rgba(160, 205, 255, 0)");
-  ctx.fillStyle = sp;
-  ctx.fillRect(-mx, -my, W + 2 * mx, H + 2 * my);
-}
+/** Nothing: the room's own maple floor shows through the canvas, so the table has no box of its own round it. */
+function hallFloor() {}
 
-/** The Stadium look (chosen 13 Nov 2026): a blue pro table under a spotlight in a dark arena. */
-export const STADIUM: Look = {
-  floor: stadiumFloor,
+/** The Sports Hall look (Shoaib, 22 Nov 2026): the blue pro table as before, on a maple gym floor. */
+export const HALL: Look = {
+  floor: hallFloor,
   top: ["#2563B8", "#1A4C94"],
   apron: "#0E2A52",
   line: "rgba(255,255,255,0.95)",
   net: { tape: "#FFFFFF", mesh: "rgba(10, 20, 40, 0.75)", post: "#1B1F27" },
   ball: ["#FFFFFF", "#EDEFF3", "rgba(30, 40, 70, 0.3)"],
-  score: "rgba(255,255,255,0.13)",
   you: "#E8343F",
   them: "#20242C",
 };
@@ -68,7 +42,7 @@ export function drawTable(ctx: CanvasRenderingContext2D, look: Look, now: number
   look.floor(ctx, now, mx, my);
   // soft shadow on the floor, then the table's thickness (apron) and its top
   ctx.save();
-  ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+  ctx.shadowColor = "rgba(70, 35, 0, 0.5)";
   ctx.shadowBlur = 18;
   ctx.shadowOffsetY = 8;
   ctx.fillStyle = look.apron;

@@ -1766,7 +1766,7 @@ const fr: GuideSet = {
     },
     pingpong: {
       intro:
-        "Jouez au ping-pong gratuitement en ligne : des échanges d'arcade rapides sur une table bleue de compétition sous les projecteurs, vue d'en haut. Faites glisser votre raquette, ouvrez l'angle avec le bord, courbez la balle d'un geste et marquez quand la balle passe l'autre raquette. Affrontez Hops la tortue en Facile, Moyen ou Difficile, un ami sur le même appareil ou quelqu'un en ligne. Envie du vrai sport, avec des rebonds sur la table et des effets ? Essayez Tennis de table 3D.",
+        "Jouez au ping-pong gratuitement en ligne : des échanges d'arcade rapides sur une table bleue de compétition dans un gymnase de club, vue d'en haut. Faites glisser votre raquette, ouvrez l'angle avec le bord, courbez la balle d'un geste et marquez quand la balle passe l'autre raquette. Affrontez Hops la tortue en Facile, Moyen ou Difficile, un ami sur le même appareil ou quelqu'un en ligne. Envie du vrai sport, avec des rebonds sur la table et des effets ? Essayez Tennis de table 3D.",
       howTo: [
         "Faites glisser votre raquette le long de votre côté de la table : glissez n'importe où sur téléphone, ou utilisez la souris (ou W/S, ↑/↓) sur ordinateur. Touchez, cliquez ou appuyez sur Espace pour servir.",
         "Allez chercher la balle avec la raquette. Le centre la renvoie droit ; plus elle touche près du bord, plus l'angle est ouvert.",

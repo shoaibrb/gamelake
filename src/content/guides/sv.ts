@@ -1764,7 +1764,7 @@ const sv: GuideSet = {
     },
     pingpong: {
       intro:
-        "Spela Pingis gratis online: snabba arkadmatcher på ett blått proffsbord under arenans strålkastare, sett uppifrån. Skjut din racket åt sidan, vinkla bollen med kanten, skruva den med ett svep och ta poäng när bollen tar sig förbi den andra racketen. Spela mot Hops sköldpadda på Lätt, Medel eller Svår, mot en vän på samma enhet eller mot någon online. Vill du ha riktig sport, med studs på bordet och skruv? Prova Bordtennis 3D.",
+        "Spela Pingis gratis online: snabba arkadmatcher på ett blått proffsbord i en klubbs idrottshall, sett uppifrån. Skjut din racket åt sidan, vinkla bollen med kanten, skruva den med ett svep och ta poäng när bollen tar sig förbi den andra racketen. Spela mot Hops sköldpadda på Lätt, Medel eller Svår, mot en vän på samma enhet eller mot någon online. Vill du ha riktig sport, med studs på bordet och skruv? Prova Bordtennis 3D.",
       howTo: [
         "Skjut din racket längs din kortsida av bordet: dra var som helst på mobilen, eller använd musen (eller W/S, ↑/↓) på datorn. Tryck, klicka eller tryck Space för att serva.",
         "Möt bollen med racketen. Mitten skickar den rakt tillbaka, och ju närmare kanten den träffar, desto större blir vinkeln.",

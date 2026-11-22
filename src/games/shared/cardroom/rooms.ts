@@ -25,7 +25,8 @@ export type RoomId =
   | "snake"
   | "brickbreaker"
   | "pinball"
-  | "airhockey";
+  | "airhockey"
+  | "pingpong";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -388,6 +389,13 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   airhockey: {
     felt: ["#0f2230", "#08121a"],
     theme: { bar: ["#0f1c26", "#0a141c"], line: "#c8f03c", ink: "#e8f3f6", muted: "#8fb3bd", card: ["#0f1c26", "#08121a"], serif: '"Orbitron", system-ui, sans-serif', font: "/fonts/orbitron.css" },
+    ownMusic: true,
+  },
+  // Ping Pong "Sports Hall" (Shoaib picked B, 22 Nov 2026: the table as it is on a maple gym floor, a flip scoreboard beside it):
+  // blue bar, yellow line, Bebas Neue; keeps its own gameMusic track (ownMusic)
+  pingpong: {
+    felt: ["#d6a066", "#c78c50"],
+    theme: { bar: ["#2257ad", "#1f4fa0"], line: "#ffd35a", ink: "#ffffff", muted: "#c9d6ef", card: ["#2257ad", "#173f82"], serif: '"Bebas Neue", system-ui, sans-serif', font: "/fonts/boardroom.css" },
     ownMusic: true,
   },
   // Space Rocks "Vector Arcade": deep-space navy bar, cyan line, Orbitron; keeps its own gameMusic track (ownMusic)
