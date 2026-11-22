@@ -23,6 +23,7 @@ const de: GuideSet = {
         ["Ist das wie das Damen-Spiel?", "Es folgt denselben Regeln wie die beliebten Damen-Rätsel: einer pro Zeile, Spalte und Feld, ohne Berührung. Hier heißt es wie im Original Star Battle."],
         ["Muss man raten?", "Nein. Jedes Rätsel hat genau eine Lösung, geprüft von einem Löser, der nur logische Schritte nutzt."],
         ["Gibt es ein Tagesrätsel?", "Ja. Jeden Tag um Mitternacht kommt ein neues 8×8-Rätsel, für alle dasselbe."],
+        ["Wofür sind die Punkte?", "Ein Punkt markiert ein Feld, auf das kein Stern darf. Ausgeschlossene Felder zu markieren ist der schnellste Weg zu sehen, wo der nächste Stern hin muss."],
       ],
     },
     wordhive: {
@@ -45,6 +46,7 @@ const de: GuideSet = {
         ["Ist das wie Spelling Bee auf Deutsch?", "Ja, es folgt derselben Idee wie die bekannten Spelling-Bee-Wortspiele: sieben Buchstaben, ein Pflichtbuchstabe in der Mitte und Ränge für deine Punkte."],
         ["Welche Wörter zählen?", "Gängige Wörter aus dem Wörterbuch, auch Nomen. Ä, Ö und Ü sind eigene Buchstaben; Wörter mit ß, Namen und Abkürzungen zählen nicht."],
         ["Ist es kostenlos?", "Ja. Spiel kostenlos im Browser, mit einer neuen Wabe jeden Tag."],
+        ["Was ist ein Pangramm?", "Ein Wort, das alle sieben Buchstaben der Wabe mindestens einmal benutzt. Jede Wabe hat mindestens eins, und es bringt 7 Bonuspunkte."],
       ],
     },
     tangram: {
@@ -67,6 +69,8 @@ const de: GuideSet = {
         ["Muss man alle sieben Teile benutzen?", "Ja. Jede Form braucht alle sieben Teile, ohne Überlappung."],
         ["Gibt es nur eine Lösung?", "Manchmal mehrere. Jede Anordnung, die die Form genau füllt, zählt."],
         ["Ist Tangram gut für Kinder?", "Ja. Es schult Formgefühl und räumliches Denken, und auf Leicht helfen Linien in der Form."],
+        ["Was ist ein Tangram?", "Ein chinesisches Legespiel: ein Quadrat, in sieben flache Teile geschnitten, die du ohne Überlappung so legst, dass sie eine Form füllen. GameLake hat über 500 Formen und ein Tages-Tangram, das für alle gleich ist."],
+        ["Was ändert sich zwischen Leicht, Mittel und Schwer?", "Leicht zeigt die Fugen in der Form, Mittel versteckt sie, und Schwer dreht zusätzlich die Teile in der Ablage, sodass du den Winkel jedes Teils selbst findest."],
       ],
     },
     spotdiff: {
@@ -315,6 +319,8 @@ const de: GuideSet = {
         ["Ist das das Wassermelonen-Spiel?", "Ja, es spielt sich wie das bekannte Frucht-Verschmelzen-Spiel: fallen lassen, verschmelzen, Wassermelone schaffen."],
         ["Wann endet das Spiel?", "Wenn eine Frucht zwei Sekunden lang über der roten Linie liegt."],
         ["Gibt es ein Tagesspiel?", "Ja. Die Kiste des Tages gibt allen dieselben Früchte in derselben Reihenfolge, mit einem Versuch pro Tag."],
+        ["Was bedeutet Suika?", "Suika ist Japanisch für Wassermelone, deshalb heißt das ursprüngliche Früchte-Spiel Suika Game. Das Wassermelonen-Spiel spielt sich genauso: Verschmelze bis zur Wassermelone."],
+        ["Wählt das Spiel die Früchte so, dass ich verliere?", "Nein. Die Früchte kommen in einer festen Zufallsreihenfolge, die nie auf deine Kiste schaut: Eine gute Runde hängt davon ab, wo du sie fallen lässt."],
       ],
     },
     wordguess: {
@@ -462,6 +468,8 @@ const de: GuideSet = {
         ["Welche Steine kann ich paaren?", "Gleiche Steine, zum Beispiel zwei Kreis-5er. Die vier Blumen passen alle zueinander, die vier Jahreszeiten ebenso."],
         ["Ist dieses Mahjong kostenlos?", "Ja. Du spielst Mahjong kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
         ["Gibt es ein tägliches Mahjong?", "Ja. Das Spielfeld im Modus Täglich ist an diesem Tag für alle gleich und hat eine eigene Bestenliste."],
+        ["Was ist der Unterschied zwischen Mahjong und Mahjong Solitär?", "Klassisches Mahjong spielen vier Leute, die Steine ziehen und abwerfen, um Hände zu bilden. Mahjong Solitär nutzt dieselben Steine für ein Rätsel allein: Paare freier Steine abräumen, bis das Brett leer ist."],
+        ["Ist Mahjong schwer zu lernen?", "Mahjong Solitär lernst du in einer Minute: Tipp zwei gleiche freie Steine an (nichts darauf, eine Seite offen). Blumen passen zu Blumen, Jahreszeiten zu Jahreszeiten, und auf Leicht sind blockierte Steine abgedunkelt."],
       ],
     },
     solitaire: {
@@ -507,6 +515,8 @@ const de: GuideSet = {
         ["Mit wie vielen Farben soll ich spielen?", "Fang mit 1 Farbe (Leicht) an, um das Spiel zu lernen, steig dann auf 2 Farben (Mittel) um und versuch dich an 4 Farben (Schwer), wenn du eine echte Herausforderung willst."],
         ["Warum kann ich keine neuen Karten geben?", "Jede Spalte braucht mindestens eine Karte, bevor du eine neue Reihe gibst. Leg zuerst eine Karte in die leere Spalte."],
         ["Ist Spider Solitär kostenlos?", "Ja, du kannst es kostenlos im Browser auf jedem Gerät spielen, ohne Download."],
+        ["Was ist Spider Solitär?", "Eine Patience mit zwei Kartenspielen und zehn Spalten. Du baust Reihen vom König bis zum Ass, und jede vollständige Reihe in einer Farbe verlässt den Tisch."],
+        ["Gibt es ein tägliches Spider Solitär?", "Ja. Das Tagesspiel hat zwei Farben, ist an dem Tag für alle gleich und hat eine eigene Bestenliste."],
       ],
     },
     freecell: {
@@ -529,6 +539,8 @@ const de: GuideSet = {
         ["Kann man jedes FreeCell-Spiel gewinnen?", "Fast. Von den klassischen nummerierten Spielen gilt nur eines (#11982) als unlösbar, und das kommt hier nicht vor."],
         ["Was bedeuten die Spielnummern?", "Das sind die klassischen FreeCell-Spielnummern. So kannst du dasselbe Spiel mit Freunden vergleichen."],
         ["Ist FreeCell kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy oder Computer, ohne Download."],
+        ["Was ist FreeCell?", "Eine Patience mit einem Spiel, bei der alle 52 Karten offen in acht Spalten liegen, dazu vier freie Zellen zum Ablegen. Nichts ist verdeckt und es gibt keinen Stapel: Hier gewinnt Planung, nicht Glück."],
+        ["Gibt es ein tägliches FreeCell?", "Ja. Das Tagesspiel ist an dem Tag für alle gleich und hat eine eigene Bestenliste."],
       ],
     },
     minesweeper: {
@@ -552,6 +564,8 @@ const de: GuideSet = {
         ["Muss ich jemals raten?", "Nein. Jedes Spielfeld wird so erzeugt, dass es ab dem ersten Tipp mit Logik lösbar ist."],
         ["Wie setze ich auf dem Handy eine Flagge?", "Drück lange auf ein Feld, oder stell den Modus-Knopf auf Flagge und tippe."],
         ["Was ist das Tagesfeld?", "Ein Spielfeld pro Tag, für alle Spieler gleich. Deine Zeit und deine Punkte kommen in die heutige Bestenliste, und wer jeden Tag löst, baut seine Serie aus."],
+        ["Was bedeuten die Zahlen bei Minesweeper?", "Jede Zahl sagt, wie viele Minen das Feld berühren, gezählt über alle acht Nachbarn, diagonal eingeschlossen. Eine 1 neben genau einem geschlossenen Feld heißt: Dort liegt eine Mine."],
+        ["Wie spielt man Minesweeper?", "Tipp auf ein Feld, um zu graben; das erste ist immer sicher. Schließ aus den Zahlen, wo die Minen liegen, markier sie mit Flaggen und deck alle sicheren Felder auf, um zu gewinnen."],
       ],
     },
     sudoku: {
@@ -573,6 +587,8 @@ const de: GuideSet = {
         ["Wie viele Sudoku-Rätsel gibt es?", "Unbegrenzt viele. Jedes Mal, wenn du auf Neues Spiel tippst, wird ein neues Rätsel erzeugt, dazu gibt es ein Tagesrätsel für alle."],
         ["Was ist der Unterschied zwischen den Stufen?", "Leicht lässt sich mit Einern lösen, Mittel braucht Paare, und Schwer verlangt anspruchsvollere Paar- und Block-Linien-Techniken."],
         ["Kann ich ein Rätsel später weiterspielen?", "Ja. Dein Spiel wird auf deinem Gerät gespeichert und geht genau dort weiter, wo du aufgehört hast."],
+        ["Wie geht Sudoku?", "Füll das 9×9-Gitter so, dass jede Zeile, jede Spalte und jeder 3×3-Block die Zahlen 1 bis 9 genau einmal enthält. Fang bei den vollsten Zeilen und Blöcken an: Dort gibt es die wenigsten Möglichkeiten."],
+        ["Wie löst man ein Sudoku?", "Geh jede Zahl von 1 bis 9 durch die Blöcke durch und trag sie ein, wo sie nur an eine Stelle passt. Bei schweren Rätseln helfen Notizen: Passen in einer Zeile zwei Felder nur zu denselben zwei Zahlen, streich diese Zahlen im Rest der Zeile."],
       ],
     },
     wordsearch: {
@@ -687,6 +703,7 @@ const de: GuideSet = {
       faq: [
         ["Wie funktioniert der Love Tester?", "Er misst Timing, nicht Namen. Bei jedem Schlag tippt ihr beide, und je näher eure Tipper beieinander und am Takt liegen, desto höher euer Liebeswert."],
         ["Können wir auf zwei Handys spielen?", "Ja. Wählt Online und schick deinem Schatz den Link. Ihr tippt beide auf Bereit, und die Maschine zählt euch gleichzeitig ein."],
+        ["Wie bekommt man 100 % beim Liebestest?", "Tippe die ganze Runde lang genau gleichzeitig mit deinem Partner, im Takt. Je näher eure Tipps beieinander landen, desto heißer die Anzeige; bleibt ihr bis zum Ende im Takt, sagt die Maschine Seelenverwandt."],
       ],
     },
     escaperoom: {
@@ -768,6 +785,8 @@ const de: GuideSet = {
       faq: [
         ["Wofür steht MASH?", "Für Mansion, Apartment, Shack und House: die vier Orte, an denen du wohnen könntest. Die anderen Zeilen bestimmst du."],
         ["Wie funktioniert das Zählen?", "Deine Zauberzahl zählt durch alle übrigen Möglichkeiten und streicht jede, auf der sie landet, bis in jeder Zeile eine übrig ist."],
+        ["Was ist das MASH-Spiel?", "Ein Wahrsage-Spiel auf Papier aus der Schulzeit: Du schreibst Möglichkeiten für Zuhause, Beruf, Haustier und mehr auf, zeichnest eine Spirale für eine Zauberzahl und zählst dich zu einer Zukunft. Nur zum Spaß."],
+        ["Wie spielt man MASH auf Papier?", "Schreib MASH oben hin, je vier Möglichkeiten in jede Liste und zeichne eine Spirale, bis jemand Stopp sagt; zähl ihre Ringe. Zähl mit dieser Zahl die Möglichkeiten ab und streich jede, auf die du kommst, bis in jeder Liste eine übrig ist."],
       ],
     },
     fortune: {
@@ -788,6 +807,8 @@ const de: GuideSet = {
         ["Wie funktioniert das Himmel-und-Hölle-Spiel?", "Man wählt eine Farbe, und es öffnet sich einmal pro Buchstabe, dann eine Zahl, und es öffnet sich so oft, dann eine letzte Zahl, deren Lasche man anhebt und den Spruch liest."],
         ["Kann ich eigene Sprüche schreiben?", "Ja. Wähl Selbst gestalten, schreib acht Sprüche und spiel sie selbst oder schick den Link an deinen Partner."],
         ["Ist es kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy oder Computer, ohne Download."],
+        ["Wie faltet man Himmel und Hölle?", "Nimm ein quadratisches Blatt, falte alle vier Ecken zur Mitte, dreh es um und falte die Ecken noch einmal zur Mitte. Falte es in beide Richtungen in der Hälfte und steck die Finger in die vier Taschen. Außen Farben, innen Zahlen und unter jede Klappe eine Botschaft."],
+        ["Was schreibt man in Himmel und Hölle?", "Farben auf die vier Außenseiten, acht Zahlen auf die Innenseiten und acht Botschaften unter die Klappen: Fragen, Aufgaben oder Pläne. Hier wählst du ein Paket oder schreibst deine eigenen acht Botschaften."],
       ],
     },
     coupleshow: {
@@ -808,6 +829,8 @@ const de: GuideSet = {
         ["Wie spielt man eine Paar-Spielshow zu Hause?", "Einer beantwortet heimlich eine Frage über sich, der andere rät, und ein Treffer bringt Punkte. Die Paar-Show übernimmt Fragen, Reihenfolge und Punkte auf einem Handy."],
         ["Punkten wir beide?", "Ja. Wer richtig rät, bekommt die Punkte, also punktet ihr beide."],
         ["Ist es kostenlos?", "Ja. Es ist kostenlos im Browser, ohne Download und ohne Anmeldung."],
+        ["Wie spielt man ein Paar-Quiz zu Hause?", "Einer beantwortet heimlich eine Frage über sich selbst, der andere rät; stimmt es, gibt es Punkte. Die Paar-Quiz-Show führt Fragen, Reihenfolge und Punkte auf einem Handy."],
+        ["Wie viele Fragen gibt es?", "Jede Show hat drei Runden mit je vier Fragen aus einem größeren Pool, also fragt die nächste Show andere Dinge."],
       ],
     },
     duet: {
@@ -1142,6 +1165,8 @@ const de: GuideSet = {
         ["Gibt es jeden Tag ein neues Kreuzworträtsel?", "Ja. Das Tagesrätsel wechselt um Mitternacht, ist für alle Spieler gleich und hat eine eigene Bestenliste."],
         ["Ist das Kreuzworträtsel kostenlos?", "Ja, komplett kostenlos im Browser, ohne Download und ohne Konto."],
         ["In welchen Sprachen gibt es die Hinweise?", "Auf Deutsch, Englisch, Spanisch, Portugiesisch, Türkisch und Französisch. Jede Version hat eigene Wörter und Hinweise, keine Übersetzungen."],
+        ["Wie fängt man ein Kreuzworträtsel an?", "Lies alle Fragen einmal durch und füll zuerst die aus, bei denen du sicher bist, am besten kurze Wörter. Jede Lösung gibt dir Buchstaben für die Wörter, die sie kreuzen, und der Rest wird leichter."],
+        ["Wie wird man besser im Kreuzworträtsel?", "Spiel jeden Tag ein bisschen: Das Tagesrätsel dauert nur ein paar Minuten. Nutz Prüfen vor Aufdecken, damit du die Lösung selbst findest, und geh von Leicht zu Schwer, wenn Leicht schnell geht."],
       ],
     },
     bubbleshooter: {
@@ -1246,6 +1271,8 @@ const de: GuideSet = {
         ["Kann ich Snake auf dem Handy spielen?", "Ja. Wische irgendwo über das Spielfeld, um abzubiegen, oder nutze das Steuerkreuz am Bildschirm."],
         ["Ist Snake kostenlos?", "Ja. Du spielst kostenlos im Browser, ohne Download. Dein Rekord wird für jedes Tempo gespeichert."],
         ["Was ist der Unterschied zwischen den Tempos?", "Leicht ist langsam und ohne feste Ränder, Mittel ist schneller, und Schwer ist am schnellsten, mit festen Wänden und mehr Punkten."],
+        ["Wie gewinnt man bei Snake?", "Snake hat kein letztes Level: Du spielst um den Highscore, und eine Länge von 10 zählt als Sieg. Für lange Runden bleib an den Rändern, wenn die Schlange lang ist, und bieg vor dem Futter ab, nicht erst darauf."],
+        ["Wie funktioniert die Kombo?", "Friss das nächste Futter kurz nach dem letzten, dann steigt der Multiplikator bis ×5. Wartest du zu lange, fällt er auf ×1 zurück."],
       ],
     },
     tictactoe: {

@@ -23,6 +23,7 @@ const pl: GuideSet = {
         ["Czy to to samo co gra w królowe?", "Ma te same zasady co popularne łamigłówki z królowymi: jedna w wierszu, kolumnie i polu, bez stykania się. Tu nosi swoją oryginalną nazwę, Star Battle."],
         ["Czy trzeba zgadywać?", "Nie. Każda łamigłówka ma jedno rozwiązanie, sprawdzone przez program, który używa tylko logiki."],
         ["Czy jest łamigłówka dnia?", "Tak. Codziennie o północy pojawia się nowa plansza 8×8, taka sama dla wszystkich."],
+        ["Do czego służą kropki?", "Kropka oznacza pole, na którym nie może stać gwiazda. Zaznaczanie wykluczonych pól to najszybszy sposób, by zobaczyć, gdzie musi trafić następna."],
       ],
     },
     wordhive: {
@@ -45,6 +46,7 @@ const pl: GuideSet = {
         ["Jakie słowa są poprawne?", "Popularne słowa ze słownika i ich odmiany. Imiona, skróty i wulgaryzmy się nie liczą."],
         ["Czy Ą, Ę, Ł, Ó, Ś, Ż to osobne litery?", "Tak. W polskim to osobne litery i w ulu są osobnymi płytkami."],
         ["Czy to za darmo?", "Tak. Graj za darmo w przeglądarce, z nowym ulem każdego dnia."],
+        ["Co to jest pangram?", "Słowo, które używa wszystkich siedmiu liter ula przynajmniej raz. Każdy ul ma co najmniej jeden i daje on 7 punktów premii."],
       ],
     },
     tangram: {
@@ -67,6 +69,8 @@ const pl: GuideSet = {
         ["Czy trzeba użyć wszystkich elementów?", "Tak. Każdy kształt układa się ze wszystkich siedmiu elementów, bez nakładania."],
         ["Czy jest tylko jedno rozwiązanie?", "Czasem jest ich kilka. Liczy się każde ułożenie, które dokładnie wypełnia kształt."],
         ["Czy tangram jest dobry dla dzieci?", "Tak. Rozwija wyobraźnię przestrzenną, a na Łatwym poziomie widać linie pomocnicze."],
+        ["Co to jest tangram?", "Chińska układanka: kwadrat pocięty na siedem płaskich elementów, które układasz bez nakładania, żeby wypełnić kształt. GameLake ma ponad 500 kształtów i tangram dnia taki sam dla wszystkich."],
+        ["Czym różnią się poziomy Łatwy, Średni i Trudny?", "Łatwy pokazuje łączenia wewnątrz kształtu, Średni je ukrywa, a Trudny dodatkowo obraca elementy na tacy, więc kąt każdego znajdujesz sam."],
       ],
     },
     spotdiff: {
@@ -315,6 +319,8 @@ const pl: GuideSet = {
         ["Czy to gra w arbuza?", "Tak, gra się jak w popularną grę łączenia owoców: upuść, połącz i dojdź do arbuza."],
         ["Kiedy kończy się gra?", "Gdy owoc przez dwie sekundy zostaje nad czerwoną linią."],
         ["Czy jest gra dnia?", "Tak. Skrzynka dnia daje wszystkim te same owoce w tej samej kolejności, z jedną próbą dziennie."],
+        ["Co znaczy suika?", "Suika to po japońsku arbuz, dlatego oryginalna gra w łączenie owoców nazywa się Suika Game. Gra w Arbuza działa tak samo: łącz owoce aż do arbuza."],
+        ["Czy gra dobiera owoce tak, żebym przegrał?", "Nie. Owoce przychodzą w stałej losowej kolejności, która nigdy nie patrzy na twoją skrzynkę: dobra partia zależy od tego, gdzie je upuszczasz."],
       ],
     },
     wordguess: {
@@ -462,6 +468,8 @@ const pl: GuideSet = {
         ["Jakie kafelki mogę ze sobą łączyć?", "Identyczne, na przykład dwie piątki kół. Wszystkie cztery kwiaty pasują do siebie nawzajem, tak samo jak cztery pory roku."],
         ["Czy ten Mahjong jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie albo komputerze, bez pobierania i bez konta."],
         ["Czy jest codzienny Mahjong?", "Tak. Plansza dnia jest taka sama dla wszystkich graczy tego dnia i ma własny ranking."],
+        ["Czym różni się Mahjong od pasjansa Mahjong?", "Klasyczny Mahjong to gra dla czterech osób, które dobierają i odrzucają kamienie, by ułożyć układ. Pasjans Mahjong używa tych samych kamieni w łamigłówce dla jednej osoby: łączysz pary wolnych kamieni, aż plansza będzie pusta."],
+        ["Czy Mahjong jest trudny do nauczenia?", "Pasjansa Mahjong nauczysz się w minutę: dotknij dwóch takich samych wolnych kamieni (nic na nich, jeden bok wolny). Kwiaty pasują do kwiatów, pory roku do pór roku, a na Łatwym zablokowane kamienie są przyciemnione."],
       ],
     },
     solitaire: {
@@ -507,6 +515,8 @@ const pl: GuideSet = {
         ["W ilu kolorach grać w Pasjansa Pająka?", "Zacznij od 1 koloru (Łatwy), żeby poznać grę, potem przejdź na 2 kolory (Średni), a 4 kolory (Trudny) zostaw na prawdziwe wyzwanie."],
         ["Dlaczego nie mogę rozdać nowych kart?", "Przed rozdaniem nowego rzędu w każdej kolumnie musi leżeć co najmniej jedna karta. Najpierw przenieś kartę na puste miejsce."],
         ["Czy Pasjans Pająk jest darmowy?", "Tak, grasz za darmo w przeglądarce na każdym urządzeniu, bez pobierania."],
+        ["Co to jest Pasjans Pająk?", "Pasjans na dwie talie i dziesięć kolumn. Układasz sekwencje od Króla do Asa, a każda pełna sekwencja w jednym kolorze schodzi ze stołu."],
+        ["Czy jest codzienny Pasjans Pająk?", "Tak. Rozdanie dnia ma dwa kolory, jest takie samo dla wszystkich tego dnia i ma własny ranking."],
       ],
     },
     freecell: {
@@ -529,6 +539,8 @@ const pl: GuideSet = {
         ["Czy każde rozdanie FreeCell da się wygrać?", "Prawie każde. Wśród klasycznych ponumerowanych rozdań tylko jedno (nr 11982) jest znane jako nierozwiązywalne i nie używamy go tutaj."],
         ["Co oznaczają numery rozdań?", "To klasyczne numery rozdań FreeCell, więc możesz porównać wyniki z tego samego rozdania ze znajomymi."],
         ["Czy FreeCell jest darmowy?", "Tak. Grasz za darmo w przeglądarce na telefonie lub komputerze, bez pobierania."],
+        ["Co to jest FreeCell?", "Pasjans na jedną talię, w którym wszystkie 52 karty leżą odkryte w ośmiu kolumnach, a cztery wolne komórki służą do odkładania kart. Nic nie jest ukryte i nie ma talii do dobierania: wygrywa plan, nie szczęście."],
+        ["Czy jest codzienny FreeCell?", "Tak. Rozdanie dnia jest takie samo dla wszystkich tego dnia i ma własny ranking."],
       ],
     },
     minesweeper: {
@@ -552,6 +564,8 @@ const pl: GuideSet = {
         ["Czy kiedykolwiek muszę zgadywać?", "Nie. Każda plansza jest tworzona tak, żeby dało się ją rozwiązać logiką od pierwszego dotknięcia."],
         ["Jak postawić flagę na telefonie?", "Przytrzymaj pole albo przełącz przycisk trybu na Flagę i dotknij."],
         ["Czym jest Pole dnia?", "Jedna plansza dziennie, taka sama dla wszystkich graczy. Twój czas i wynik trafiają do dzisiejszego rankingu, a rozwiązywanie codziennie wydłuża serię."],
+        ["Co oznaczają liczby w Saperze?", "Każda liczba mówi, ile min dotyka tego pola, licząc wszystkich ośmiu sąsiadów, także po skosie. Jedynka obok tylko jednego zakrytego pola oznacza, że jest tam mina."],
+        ["Jak grać w Sapera?", "Dotknij pola, żeby kopać; pierwsze jest zawsze bezpieczne. Z liczb wywnioskuj, gdzie są miny, oznacz je flagami i odkryj wszystkie bezpieczne pola, żeby wygrać."],
       ],
     },
     sudoku: {
@@ -573,6 +587,8 @@ const pl: GuideSet = {
         ["Ile jest łamigłówek sudoku?", "Nieskończenie wiele. Nowa łamigłówka generuje się za każdym razem, gdy klikniesz Nowa gra, a do tego jest jedna Łamigłówka dnia dla wszystkich."],
         ["Czym różnią się poziomy?", "Łatwy da się rozwiązać, szukając pojedynczych cyfr, Średni wymaga par, a Trudny trudniejszych technik opartych na parach i liniach w kwadratach."],
         ["Czy mogę wrócić do łamigłówki później?", "Tak. Gra zapisuje się na twoim urządzeniu i wracasz do niej dokładnie w tym samym miejscu."],
+        ["Jak grać w sudoku?", "Wypełnij planszę 9×9 tak, żeby w każdym wierszu, każdej kolumnie i każdym kwadracie 3×3 cyfry od 1 do 9 były dokładnie raz. Zacznij od najbardziej wypełnionych wierszy i kwadratów: tam jest najmniej możliwości."],
+        ["Czy sudoku jest dobre dla mózgu?", "To dobry codzienny trening logiki, skupienia i pamięci roboczej, zwłaszcza gdy rozwiązujesz je myśleniem, a nie zgadywaniem. To przyjemny nawyk, a nie leczenie."],
       ],
     },
     wordsearch: {
@@ -687,6 +703,7 @@ const pl: GuideSet = {
       faq: [
         ["Jak działa Love Tester?", "Mierzy rytm, nie imiona. Przy każdym uderzeniu oboje stukacie, a im bliżej siebie i rytmu, tym wyższy wynik miłości."],
         ["Czy możemy grać na dwóch telefonach?", "Tak. Wybierzcie Online i wyślij partnerowi link. Oboje naciskacie Gotowe, a maszyna odlicza wam start w tej samej chwili."],
+        ["Jak zdobyć 100% w teście miłości?", "Stukajcie razem, równo w rytm, przez całą rundę. Im bliżej siebie trafiają wasze stuknięcia, tym bardziej rośnie wskaźnik; zostańcie zgrani do końca, a maszyna powie Bratnie dusze."],
       ],
     },
     escaperoom: {
@@ -768,6 +785,8 @@ const pl: GuideSet = {
       faq: [
         ["Co znaczy MASH?", "To angielskie inicjały Mansion, Apartment, Shack i House: czterech miejsc, gdzie możesz zamieszkać. Pozostałe linijki wybierasz ty."],
         ["Jak działa liczenie?", "Magiczna liczba odlicza po wszystkich pozostałych opcjach i skreśla tę, na którą trafi, aż w każdej linijce zostanie jedna."],
+        ["Co to jest gra MASH?", "Papierowa wróżba ze szkolnych lat: wpisujesz opcje na dom, pracę, zwierzaka i więcej, rysujesz spiralę, żeby dostać magiczną liczbę, i odliczasz do jednej przyszłości. To tylko zabawa."],
+        ["Jak grać w MASH na papierze?", "Napisz MASH na górze, po cztery opcje na listę i rysuj spiralę, aż ktoś powie stop; policz jej zwoje. Odliczaj opcje tą liczbą i skreślaj tę, na którą trafisz, aż na każdej liście zostanie jedna."],
       ],
     },
     fortune: {
@@ -788,6 +807,8 @@ const pl: GuideSet = {
         ["Jak działa papierowe piekło-niebo?", "Wybierasz kolor i otwiera się raz na literę, wybierasz liczbę i otwiera się tyle razy, potem wybierasz ostatnią liczbę i podnosisz jej klapkę, żeby przeczytać wróżbę."],
         ["Mogę napisać własne wróżby?", "Tak. Wybierz Zrób własne, napisz osiem wróżb i graj nimi albo wyślij link drugiej osobie."],
         ["Czy to jest darmowe?", "Tak. Jest darmowe w przeglądarce na telefonie i komputerze, bez pobierania."],
+        ["Jak zrobić piekło-niebo z papieru?", "Weź kwadratową kartkę, zegnij cztery rogi do środka, odwróć i znów zegnij rogi do środka. Złóż na pół w obie strony i włóż palce w cztery kieszonki. Na zewnątrz napisz kolory, w środku liczby, a pod każdą klapką wiadomość."],
+        ["Co napisać w piekle-niebie?", "Kolory na czterech zewnętrznych ściankach, osiem liczb w środku i osiem wiadomości pod klapkami: pytania, wyzwania albo pomysły. Tutaj możesz wybrać zestaw albo napisać własne osiem wiadomości."],
       ],
     },
     coupleshow: {
@@ -808,6 +829,8 @@ const pl: GuideSet = {
         ["Jak grać w teleturniej dla par w domu?", "Jedno w tajemnicy odpowiada na pytanie o siebie, drugie zgaduje, a trafienie daje punkty. Show dla par prowadzi pytania, kolejkę i punkty na jednym telefonie."],
         ["Czy punktujemy oboje?", "Tak. Punkty dostaje ten, kto trafnie zgadnie, więc zbieracie je oboje."],
         ["Czy to jest darmowe?", "Tak. Jest darmowe w przeglądarce, bez pobierania i rejestracji."],
+        ["Jak zagrać w quiz dla par w domu?", "Jedna osoba w sekrecie odpowiada na pytanie o sobie, a druga zgaduje; jeśli się zgadza, są punkty. Quiz dla par prowadzi pytania, kolejkę i punkty na jednym telefonie."],
+        ["Ile jest pytań?", "Każdy show ma trzy rundy po cztery pytania, wybrane z większej puli, więc następny pyta o co innego."],
       ],
     },
     duet: {
@@ -1142,6 +1165,8 @@ const pl: GuideSet = {
         ["Czy codziennie jest nowa krzyżówka?", "Tak. Krzyżówka dnia zmienia się o północy, jest taka sama dla wszystkich graczy i ma własny ranking."],
         ["Czy krzyżówka jest darmowa?", "Tak, w pełni darmowa. Grasz w przeglądarce, bez pobierania i bez zakładania konta."],
         ["W jakich językach są hasła?", "Po angielsku, hiszpańsku, portugalsku, turecku, francusku i niemiecku. Każda wersja ma własne słowa i hasła, to nie są tłumaczenia."],
+        ["Jak zacząć rozwiązywać krzyżówkę?", "Przeczytaj wszystkie hasła i najpierw wpisz te, których jesteś pewien, zaczynając od krótkich słów. Każda odpowiedź daje litery słowom, które ją krzyżują, więc reszta idzie łatwiej."],
+        ["Jak być lepszym w krzyżówkach?", "Rozwiązuj trochę codziennie: krzyżówka dnia zajmuje kilka minut. Używaj Sprawdź przed Pokaż, żeby odpowiedź znaleźć samemu, i przejdź z Łatwego na Trudny, gdy Łatwy idzie szybko."],
       ],
     },
     bubbleshooter: {
@@ -1246,6 +1271,8 @@ const pl: GuideSet = {
         ["Czy mogę grać w Węża na telefonie?", "Tak. Przesuwaj palcem po planszy, żeby skręcać, albo używaj strzałek na ekranie."],
         ["Czy Wąż jest darmowy?", "Tak. Grasz za darmo w przeglądarce, bez pobierania. Twój rekord zapisuje się osobno dla każdej prędkości."],
         ["Czym różnią się poziomy prędkości?", "Łatwy jest wolny i ma przechodnie krawędzie, średni jest szybszy, a trudny najszybszy, z pełnymi ścianami i większą liczbą punktów."],
+        ["Jak wygrać w Węża?", "Wąż nie ma ostatniego poziomu: grasz o najlepszy wynik, a długość 10 liczy się jako wygrana. Żeby zajść daleko, trzymaj się brzegów, gdy jesteś długi, i skręcaj przed jedzeniem, nie na nim."],
+        ["Jak działa kombo?", "Zjedz następny kąsek tuż po poprzednim, a mnożnik rośnie do ×5. Jeśli zwlekasz za długo, wraca do ×1."],
       ],
     },
     tictactoe: {

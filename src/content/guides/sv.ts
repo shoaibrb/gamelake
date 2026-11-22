@@ -22,6 +22,7 @@ const sv: GuideSet = {
         ["Är det samma som drottningspelet?", "Det följer samma regler som de populära drottningpusslen: en per rad, kolumn och fält, utan beröring. Här heter det som originalet: Star Battle."],
         ["Måste man gissa?", "Nej. Varje pussel har en enda lösning, kontrollerad av en lösare som bara använder logik."],
         ["Finns det ett dagens pussel?", "Ja. Varje dag vid midnatt kommer ett nytt 8×8, samma för alla."],
+        ["Vad är prickarna till för?", "En prick markerar en ruta där ingen stjärna får stå. Att pricka uteslutna rutor är snabbaste sättet att se var nästa stjärna måste ligga."],
       ],
     },
     wordhive: {
@@ -44,6 +45,7 @@ const sv: GuideSet = {
         ["Vilka ord räknas?", "Vanliga ord ur ordboken. Namn, förkortningar och svordomar räknas inte. Å, Ä och Ö är egna bokstäver."],
         ["Är det som Spelling Bee?", "Ja, det bygger på samma idé som de kända spelling bee-ordspelen: sju bokstäver, en obligatorisk i mitten och rang efter poängen."],
         ["Är det gratis?", "Ja. Spela gratis i webbläsaren, med en ny kupa varje dag."],
+        ["Vad är ett pangram?", "Ett ord som använder alla sju bokstäver i kupan minst en gång. Varje kupa har minst ett, och det ger 7 bonuspoäng."],
       ],
     },
     tangram: {
@@ -66,6 +68,8 @@ const sv: GuideSet = {
         ["Måste man använda alla sju bitar?", "Ja. Varje form använder alla sju bitar, utan att de överlappar."],
         ["Finns det bara en lösning?", "Ibland flera. Varje läggning som fyller formen exakt räknas."],
         ["Passar tangram för barn?", "Ja. Det tränar formkänsla och rumsuppfattning, och på Lätt hjälper linjer i formen."],
+        ["Vad är ett tangram?", "Ett kinesiskt läggspel: en kvadrat skuren i sju platta bitar som du lägger utan överlapp för att fylla en form. GameLake har över 500 former och ett dagens tangram som är samma för alla."],
+        ["Vad skiljer Lätt, Medel och Svår?", "Lätt visar skarvarna i formen, Medel döljer dem, och Svår vrider dessutom bitarna i facket, så att du själv hittar vinkeln på varje bit."],
       ],
     },
     spotdiff: {
@@ -314,6 +318,8 @@ const sv: GuideSet = {
         ["Är det vattenmelonspelet?", "Ja, det spelas som det kända fruktsammanslagningsspelet: släpp, slå ihop och nå vattenmelonen."],
         ["När tar spelet slut?", "När en frukt ligger två sekunder ovanför det röda strecket."],
         ["Finns det ett dagens spel?", "Ja. Dagens låda ger alla samma frukt i samma ordning, med ett försök per dag."],
+        ["Vad betyder suika?", "Suika betyder vattenmelon på japanska, därför heter det ursprungliga fruktspelet Suika Game. Vattenmelonspelet spelas likadant: slå ihop frukt ända till vattenmelonen."],
+        ["Väljer spelet frukt för att jag ska förlora?", "Nej. Frukten kommer i en fast slumpad ordning som aldrig tittar på din låda: en bra omgång beror på var du släpper."],
       ],
     },
     wordguess: {
@@ -461,6 +467,8 @@ const sv: GuideSet = {
         ["Vilka brickor kan jag matcha?", "Identiska brickor, som två cirkel 5. De fyra blommorna matchar alla varandra, och det gör de fyra årstiderna också."],
         ["Är det här Mahjong-spelet gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
         ["Finns det en daglig Mahjong?", "Ja. Brädet i Dagens pussel är detsamma för alla spelare den dagen och har en egen topplista."],
+        ["Vad är skillnaden mellan Mahjong och Mahjong Solitaire?", "Klassisk Mahjong spelas av fyra som drar och kastar brickor för att bygga händer. Mahjong Solitaire använder samma brickor i ett pussel för en: para ihop fria brickor tills brädet är tomt."],
+        ["Är Mahjong svårt att lära sig?", "Mahjong Solitaire lär du dig på en minut: tryck på två lika fria brickor (inget ovanpå, en sida fri). Blommor passar med blommor, årstider med årstider, och på Lätt är låsta brickor nedtonade."],
       ],
     },
     solitaire: {
@@ -506,6 +514,8 @@ const sv: GuideSet = {
         ["Hur många färger ska jag spela med?", "Börja med 1 färg (Lätt) för att lära dig spelet, gå vidare till 2 färger (Medel) och testa 4 färger (Svår) när du vill ha en riktig utmaning."],
         ["Varför kan jag inte dela ut nya kort?", "Varje kolumn måste ha minst ett kort innan du delar ut en ny rad. Flytta först ett kort till den tomma kolumnen."],
         ["Är Harpan gratis?", "Ja, du spelar gratis i webbläsaren på valfri enhet, utan nedladdning."],
+        ["Vad är Harpan?", "En patiens med två kortlekar och tio kolumner, även kallad Spider Solitaire. Du bygger serier från kung till ess, och varje hel serie i en färg lämnar bordet."],
+        ["Finns det en daglig Harpan?", "Ja. Dagens giv har två färger, är samma för alla den dagen och har en egen topplista."],
       ],
     },
     freecell: {
@@ -528,6 +538,8 @@ const sv: GuideSet = {
         ["Går det att vinna varje FreeCell-spel?", "Nästan. Av de klassiska numrerade given är bara ett (#11982) känt som olösligt, och det används inte här."],
         ["Vad betyder givnumren?", "Det är de klassiska FreeCell-numren, så du kan jämföra samma giv med dina vänner."],
         ["Är FreeCell gratis?", "Ja. Spela gratis i webbläsaren på mobil eller dator, utan nedladdning."],
+        ["Vad är FreeCell?", "En patiens med en kortlek där alla 52 kort ligger uppvända i åtta kolumner, med fyra fria celler att lägga kort i. Inget är dolt och det finns ingen talong: planering vinner, inte tur."],
+        ["Finns det en daglig FreeCell?", "Ja. Dagens giv är samma för alla den dagen och har en egen topplista."],
       ],
     },
     minesweeper: {
@@ -551,6 +563,8 @@ const sv: GuideSet = {
         ["Måste jag någonsin gissa?", "Nej. Varje bräde skapas så att det kan lösas med logik från första trycket."],
         ["Hur sätter jag en flagga på mobilen?", "Håll inne på en ruta, eller byt lägesknappen till Flagga och tryck."],
         ["Vad är Dagens fält?", "Ett bräde per dag, likadant för alla spelare. Din tid och poäng hamnar på dagens topplista, och löser du det varje dag växer din svit."],
+        ["Vad betyder siffrorna i Minröj?", "Varje siffra säger hur många minor som rör rutan, räknat över alla åtta grannar, diagonalt också. En etta bredvid bara en stängd ruta betyder att där ligger en mina."],
+        ["Hur spelar man Minröj?", "Tryck på en ruta för att gräva; den första är alltid säker. Räkna ut var minorna ligger med hjälp av siffrorna, markera dem med flaggor och öppna alla säkra rutor för att vinna."],
       ],
     },
     sudoku: {
@@ -572,6 +586,8 @@ const sv: GuideSet = {
         ["Hur många sudokun finns det?", "Obegränsat. Ett nytt pussel skapas varje gång du trycker på Nytt spel, plus ett Dagens pussel som alla delar."],
         ["Vad är skillnaden mellan nivåerna?", "Lätt går att lösa genom att hitta singlar, Medel kräver par och Svår kräver svårare par- och ruta-rad-tekniker."],
         ["Kan jag fortsätta ett pussel senare?", "Ja. Ditt spel sparas på din enhet och du fortsätter där du slutade."],
+        ["Hur spelar man sudoku?", "Fyll rutnätet 9×9 så att varje rad, varje kolumn och varje 3×3-ruta har siffrorna 1 till 9 exakt en gång. Börja med de mest ifyllda raderna och rutorna: där finns minst möjligheter."],
+        ["Är sudoku bra för hjärnan?", "Det är bra daglig träning för logik, fokus och arbetsminne, särskilt när du löser det genom att resonera i stället för att gissa. En rolig vana, ingen behandling."],
       ],
     },
     wordsearch: {
@@ -686,6 +702,7 @@ const sv: GuideSet = {
       faq: [
         ["Hur fungerar Kärlekstest?", "Det mäter timing, inte namn. Ni trycker båda i varje takt, och ju närmare varandra och takten era tryck landar, desto högre kärlekspoäng får ni."],
         ["Kan vi spela på två mobiler?", "Ja. Välj Online och skicka länken till din partner. Ni trycker båda på Klar och maskinen räknar ner åt er samtidigt."],
+        ["Hur får man 100 % i kärlekstestet?", "Tryck exakt samtidigt som din partner, i takt, hela rundan. Ju närmare era tryck landar, desto varmare mätare; håll takten ända till slutet så säger maskinen Själsfränder."],
       ],
     },
     escaperoom: {
@@ -767,6 +784,8 @@ const sv: GuideSet = {
       faq: [
         ["Vad står MASH för?", "Mansion, Apartment, Shack och House: de fyra ställen du kan hamna på. Resten av raderna bestämmer du själv."],
         ["Hur fungerar räkningen?", "Ditt magiska tal från spiralen räknas runt bland alla alternativ som fortfarande är med, och varje alternativ det landar på stryks, tills det bara finns ett kvar på varje rad."],
+        ["Vad är MASH-spelet?", "Ett spådomsspel på papper från skolgården: du skriver alternativ för hem, jobb, husdjur och mer, ritar en spiral för att få ett magiskt tal och räknar dig fram till en framtid. Bara på skoj."],
+        ["Hur spelar man MASH på papper?", "Skriv MASH överst, fyra alternativ i varje lista och rita en spiral tills någon säger stopp; räkna varven. Räkna alternativen med det talet och stryk det du hamnar på, tills ett finns kvar i varje lista."],
       ],
     },
     fortune: {
@@ -787,6 +806,8 @@ const sv: GuideSet = {
         ["Hur fungerar en spågumma av papper?", "Välj en färg så öppnas den en gång per bokstav, välj en siffra så öppnas den lika många gånger, välj sedan en sista siffra och lyft fliken för att läsa spådomen."],
         ["Kan jag skriva egna spådomar?", "Ja. Välj ”Gör en egen”, skriv åtta spådomar och spela dem själv eller skicka länken till din partner."],
         ["Är det gratis?", "Ja. Det är gratis i webbläsaren på mobil eller dator, utan nedladdning."],
+        ["Hur viker man en spågumma?", "Ta ett kvadratiskt papper, vik in alla fyra hörn mot mitten, vänd det och vik hörnen mot mitten igen. Vik det på mitten åt båda hållen och stick in fingrarna i de fyra fickorna. Skriv färger utanpå, siffror inuti och ett meddelande under varje flik."],
+        ["Vad skriver man i en spågumma?", "Färger på de fyra yttersidorna, åtta siffror på insidorna och åtta meddelanden under flikarna: frågor, utmaningar eller planer. Här väljer du ett paket eller skriver dina egna åtta meddelanden."],
       ],
     },
     coupleshow: {
@@ -807,6 +828,8 @@ const sv: GuideSet = {
         ["Hur spelar man parquiz hemma?", "Den ena svarar i hemlighet på en fråga om sig själv, den andra gissar, och rätt gissning ger poäng. Parquiz sköter frågor, turer och poäng på en mobil."],
         ["Får vi båda poäng?", "Ja. Den som gissar rätt får poängen, så ni samlar båda två."],
         ["Är det gratis?", "Ja. Det är gratis i webbläsaren, utan nedladdning och utan konto."],
+        ["Hur spelar man ett parquiz hemma?", "En svarar i hemlighet på en fråga om sig själv och den andra gissar; stämmer det blir det poäng. Parquiz sköter frågor, turer och poäng på en mobil."],
+        ["Hur många frågor finns det?", "Varje show har tre rundor med fyra frågor ur en större samling, så nästa show frågar annat."],
       ],
     },
     duet: {
@@ -1141,6 +1164,8 @@ const sv: GuideSet = {
         ["Finns det ett nytt korsord varje dag?", "Ja. Dagens korsord byts vid midnatt och är detsamma för alla spelare, med en egen topplista."],
         ["Är korsordet gratis?", "Ja, helt gratis i webbläsaren, utan nedladdning eller konto."],
         ["På vilka språk finns ledtrådarna?", "Engelska, spanska, portugisiska, turkiska, franska och tyska. Varje version har egna ord och ledtrådar, inte översättningar."],
+        ["Hur börjar man med ett korsord?", "Läs alla ledtrådar en gång och fyll först i dem du är säker på, gärna korta ord. Varje svar ger bokstäver till orden som korsar det, så resten blir lättare."],
+        ["Hur blir man bättre på korsord?", "Spela lite varje dag: dagens korsord tar några minuter. Använd Kontrollera före Visa så att du hittar svaret själv, och gå från Lätt till Svår när Lätt går snabbt."],
       ],
     },
     bubbleshooter: {
@@ -1245,6 +1270,8 @@ const sv: GuideSet = {
         ["Kan jag spela Snake på mobilen?", "Ja. Svep var som helst på spelplanen för att svänga, eller använd pilknapparna på skärmen."],
         ["Är Snake gratis?", "Ja. Spela gratis i webbläsaren, utan nedladdning. Ditt rekord sparas för varje hastighet."],
         ["Vad är skillnaden mellan hastigheterna?", "Lätt är långsam med kanter du kan åka över, Medel är snabbare och Svår är snabbast, med fasta väggar och mer poäng."],
+        ["Hur vinner man i Snake?", "Snake har ingen sista nivå: du spelar för högsta poäng, och längden 10 räknas som vinst. För att komma långt, håll dig längs kanterna när du är lång och sväng före maten, inte på den."],
+        ["Hur fungerar kombon?", "Ät nästa bit strax efter den förra så stiger multiplikatorn upp till ×5. Väntar du för länge går den tillbaka till ×1."],
       ],
     },
     tictactoe: {

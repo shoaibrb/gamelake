@@ -22,6 +22,7 @@ const nl: GuideSet = {
         ["Is dit hetzelfde als het koninginnenspel?", "Het volgt dezelfde regels als de bekende koninginnenpuzzels: één per rij, kolom en vlak, zonder elkaar te raken. Hier heet het zoals het origineel: Star Battle."],
         ["Moet je gokken?", "Nee. Elke puzzel heeft één oplossing, gecontroleerd door een oplosser die alleen logica gebruikt."],
         ["Is er een puzzel van de dag?", "Ja. Elke dag om middernacht komt er een nieuwe 8×8, voor iedereen dezelfde."],
+        ["Waarvoor zijn de puntjes?", "Een puntje markeert een vak waar geen ster mag. Uitgesloten vakken markeren is de snelste manier om te zien waar de volgende ster moet."],
       ],
     },
     wordhive: {
@@ -44,6 +45,7 @@ const nl: GuideSet = {
         ["Is het zoals Spelling Bee in het Nederlands?", "Ja, het volgt hetzelfde idee als de bekende spelling bee-woordspellen: zeven letters, één verplichte letter in het midden en rangen voor je score."],
         ["Welke woorden tellen?", "Gewone woorden uit het woordenboek. Namen, afkortingen en scheldwoorden tellen niet."],
         ["Is het gratis?", "Ja. Speel gratis in je browser, met elke dag een nieuwe korf."],
+        ["Wat is een pangram?", "Een woord dat alle zeven letters van de korf minstens één keer gebruikt. Elke korf heeft er minstens één, en het levert 7 bonuspunten op."],
       ],
     },
     tangram: {
@@ -66,6 +68,8 @@ const nl: GuideSet = {
         ["Moet je alle zeven stukken gebruiken?", "Ja. Elke vorm gebruikt alle zeven stukken, zonder overlap."],
         ["Is er maar één oplossing?", "Soms meer. Elke indeling die de vorm precies vult, telt."],
         ["Is tangram goed voor kinderen?", "Ja. Het traint vormgevoel en ruimtelijk inzicht, en op Makkelijk helpen lijnen in de vorm."],
+        ["Wat is een tangram?", "Een Chinese legpuzzel: een vierkant in zeven platte stukken geknipt, die je zonder overlap legt om een vorm te vullen. GameLake heeft meer dan 500 vormen en een tangram van de dag die voor iedereen hetzelfde is."],
+        ["Wat verandert er tussen Makkelijk, Gemiddeld en Moeilijk?", "Makkelijk toont de naden in de vorm, Gemiddeld verbergt ze, en Moeilijk draait ook de stukken in de bak, zodat je de hoek van elk stuk zelf zoekt."],
       ],
     },
     spotdiff: {
@@ -314,6 +318,8 @@ const nl: GuideSet = {
         ["Is dit het watermeloen spel?", "Ja, het speelt als het bekende fruit-samensmeltspel: laten vallen, samensmelten en de watermeloen halen."],
         ["Wanneer is het spel afgelopen?", "Als een vrucht twee seconden boven de rode lijn blijft."],
         ["Is er een spel van de dag?", "Ja. De kist van de dag geeft iedereen hetzelfde fruit in dezelfde volgorde, met één poging per dag."],
+        ["Wat betekent suika?", "Suika is Japans voor watermeloen; daarom heet het oorspronkelijke fruitspel Suika Game. Het Watermeloen Spel speel je hetzelfde: samenvoegen tot de watermeloen."],
+        ["Kiest het spel fruit zodat ik verlies?", "Nee. Het fruit komt in een vaste willekeurige volgorde die nooit naar je kist kijkt: een goed potje hangt af van waar je laat vallen."],
       ],
     },
     wordguess: {
@@ -461,6 +467,8 @@ const nl: GuideSet = {
         ["Welke stenen kan ik koppelen?", "Gelijke stenen, zoals twee cirkels-5. De vier bloemen passen allemaal bij elkaar, en de vier seizoenen ook."],
         ["Is dit Mahjong-spel gratis?", "Ja. Speel gratis in je browser op je telefoon, tablet of computer, zonder download en zonder account."],
         ["Is er een dagelijkse Mahjong?", "Ja. Het Dagelijkse bord is die dag voor elke speler hetzelfde en heeft een eigen ranglijst."],
+        ["Wat is het verschil tussen Mahjong en Mahjong Solitaire?", "Klassiek Mahjong speel je met vier: je pakt en gooit stenen weg om een hand te vormen. Mahjong Solitaire gebruikt dezelfde stenen voor een puzzel alleen: paren vrije stenen wegspelen tot het bord leeg is."],
+        ["Is Mahjong moeilijk om te leren?", "Mahjong Solitaire leer je in een minuut: tik twee gelijke vrije stenen aan (niets erop, één kant open). Bloemen passen bij bloemen, seizoenen bij seizoenen, en op Makkelijk zijn geblokkeerde stenen donkerder."],
       ],
     },
     solitaire: {
@@ -506,6 +514,8 @@ const nl: GuideSet = {
         ["Met hoeveel kleuren kan ik het best spelen?", "Begin met 1 kleur (Makkelijk) om het spel te leren, ga daarna naar 2 kleuren (Gemiddeld) en probeer 4 kleuren (Moeilijk) als je een echte uitdaging wilt."],
         ["Waarom kan ik geen nieuwe kaarten delen?", "Elke kolom moet minstens één kaart hebben voordat je een nieuwe rij deelt. Verplaats eerst een kaart naar de lege kolom."],
         ["Is Spider Solitaire gratis?", "Ja, je speelt gratis in je browser op elk apparaat, zonder te downloaden."],
+        ["Wat is Spider Solitaire?", "Een patience met twee kaartspellen en tien kolommen. Je bouwt reeksen van Heer tot Aas, en elke complete reeks in één kleur verlaat de tafel."],
+        ["Is er een dagelijkse Spider Solitaire?", "Ja. Het spel van de dag heeft twee kleuren, is die dag voor iedereen hetzelfde en heeft een eigen ranglijst."],
       ],
     },
     freecell: {
@@ -528,6 +538,8 @@ const nl: GuideSet = {
         ["Kun je elk FreeCell-spel winnen?", "Bijna. Van de klassieke genummerde spellen staat alleen nummer 11982 bekend als onoplosbaar, en dat gebruiken we hier niet."],
         ["Wat betekenen de spelnummers?", "Het zijn de klassieke FreeCell-nummers, zodat je hetzelfde spel met vrienden kunt vergelijken."],
         ["Is FreeCell gratis?", "Ja. Speel gratis in je browser op telefoon of computer, zonder te downloaden."],
+        ["Wat is FreeCell?", "Een patience met één spel waarbij alle 52 kaarten open in acht kolommen liggen, met vier vrije vakken om kaarten neer te leggen. Niets is verborgen en er is geen stapel: plannen wint, geen geluk."],
+        ["Is er een dagelijkse FreeCell?", "Ja. Het spel van de dag is die dag voor iedereen hetzelfde en heeft een eigen ranglijst."],
       ],
     },
     minesweeper: {
@@ -551,6 +563,8 @@ const nl: GuideSet = {
         ["Moet ik ooit gokken?", "Nee. Elk bord is zo gemaakt dat het vanaf je eerste tik met logica op te lossen is."],
         ["Hoe zet ik een vlag op mijn telefoon?", "Houd een vakje ingedrukt, of zet de modusknop op Vlag en tik."],
         ["Wat is het Dagveld?", "Eén bord per dag, voor iedereen hetzelfde. Je tijd en score komen op de ranglijst van vandaag, en elke dag oplossen bouwt je reeks op."],
+        ["Wat betekenen de cijfers bij Mijnenveger?", "Elk cijfer zegt hoeveel mijnen dat vak raken, geteld over alle acht buren, schuin inbegrepen. Een 1 naast maar één dicht vak betekent dat daar een mijn ligt."],
+        ["Hoe speel je Mijnenveger?", "Tik op een vak om te graven; het eerste is altijd veilig. Leid uit de cijfers af waar de mijnen liggen, markeer ze met vlaggen en open alle veilige vakken om te winnen."],
       ],
     },
     sudoku: {
@@ -572,6 +586,8 @@ const nl: GuideSet = {
         ["Hoeveel sudoku’s zijn er?", "Onbeperkt. Er wordt elke keer een nieuwe puzzel gemaakt als je op Nieuw spel drukt, plus één dagelijkse puzzel die iedereen deelt."],
         ["Wat is het verschil tussen de niveaus?", "Makkelijk los je op door singles te vinden, Gemiddeld heeft paren nodig en Moeilijk vraagt lastigere paar- en blok-rijtechnieken."],
         ["Kan ik een puzzel later afmaken?", "Ja. Je spel wordt op je apparaat bewaard en je gaat verder waar je gebleven was."],
+        ["Hoe speel je sudoku?", "Vul het 9×9-rooster zo dat elke rij, elke kolom en elk 3×3-vak de cijfers 1 tot en met 9 precies één keer bevat. Begin bij de volste rijen en vakken: daar zijn de minste mogelijkheden."],
+        ["Is sudoku goed voor je hersenen?", "Het is een goede dagelijkse training voor logica, concentratie en werkgeheugen, vooral als je het oplost door te redeneren in plaats van te gokken. Een leuke gewoonte, geen behandeling."],
       ],
     },
     wordsearch: {
@@ -686,6 +702,7 @@ const nl: GuideSet = {
       faq: [
         ["Hoe werkt de Love Tester?", "Hij meet timing, geen namen. Bij elke beat tikken jullie allebei, en hoe dichter jullie tikken bij elkaar en bij de beat liggen, hoe hoger jullie liefdesscore."],
         ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online en stuur je partner de link. Jullie drukken allebei op Klaar en de machine telt jullie op hetzelfde moment af."],
+        ["Hoe haal je 100% bij de Love Tester?", "Tik de hele ronde precies tegelijk met je partner, op de maat. Hoe dichter jullie tikken bij elkaar vallen, hoe heter de meter; blijf tot het eind in de maat en de machine zegt Zielsverwanten."],
       ],
     },
     escaperoom: {
@@ -767,6 +784,8 @@ const nl: GuideSet = {
       faq: [
         ["Waar staat MASH voor?", "Mansion, Apartment, Shack en House: de vier plekken waar je later kunt wonen. De andere regels bepaal je zelf."],
         ["Hoe werkt het tellen?", "Je magische getal uit de spiraal telt rond langs alle opties die nog meedoen en streept elke optie door waar het op uitkomt, tot er op elke regel nog één over is."],
+        ["Wat is het spel MASH?", "Een waarzeggerijspel op papier van het schoolplein: je schrijft keuzes op voor je huis, baan, huisdier en meer, tekent een spiraal voor een tovergetal en telt af tot één toekomst. Gewoon voor de lol."],
+        ["Hoe speel je MASH op papier?", "Schrijf MASH bovenaan, vier keuzes per lijst en teken een spiraal tot iemand stop zegt; tel de rondjes. Tel met dat getal de keuzes af en streep door waar je uitkomt, tot er in elke lijst één over is."],
       ],
     },
     fortune: {
@@ -787,6 +806,8 @@ const nl: GuideSet = {
         ["Hoe werkt een papieren happertje?", "Kies een kleur en het happertje gaat open voor elke letter, kies een getal en het gaat zo vaak open, kies dan een laatste getal en til het flapje op om de voorspelling te lezen."],
         ["Kan ik zelf voorspellingen schrijven?", "Ja. Kies Maak je eigen, schrijf acht voorspellingen en speel ze zelf of stuur de link naar je partner."],
         ["Is het gratis?", "Ja. Je speelt gratis in je browser op je telefoon of computer, zonder iets te downloaden."],
+        ["Hoe vouw je een happertje?", "Neem een vierkant papier, vouw de vier hoeken naar het midden, draai het om en vouw de hoeken weer naar het midden. Vouw het dubbel in beide richtingen en steek je vingers in de vier zakjes. Schrijf kleuren buiten, cijfers binnen en onder elk flapje een boodschap."],
+        ["Wat schrijf je in een happertje?", "Kleuren op de vier buitenkanten, acht cijfers aan de binnenkant en acht boodschappen onder de flapjes: vragen, opdrachten of plannen. Hier kies je een pakket of schrijf je je eigen acht boodschappen."],
       ],
     },
     coupleshow: {
@@ -807,6 +828,7 @@ const nl: GuideSet = {
         ["Hoe speel je een koppelquiz thuis?", "De een beantwoordt stiekem een vraag over zichzelf, de ander raadt, en goed geraden levert punten op. De Koppelquiz regelt vragen, beurten en punten op één telefoon."],
         ["Scoren we allebei?", "Ja. Wie goed raadt, krijgt de punten, dus jullie scoren allebei."],
         ["Is het gratis?", "Ja. Het is gratis in je browser, zonder download en zonder account."],
+        ["Hoeveel vragen zijn er?", "Elke show heeft drie rondes van vier vragen uit een grotere verzameling, dus de volgende vraagt andere dingen."],
       ],
     },
     duet: {
@@ -1141,6 +1163,8 @@ const nl: GuideSet = {
         ["Is er elke dag een nieuwe kruiswoordpuzzel?", "Ja. De dagelijkse kruiswoordpuzzel verandert om middernacht en is voor elke speler hetzelfde, met een eigen ranglijst."],
         ["Is de kruiswoordpuzzel gratis?", "Ja, helemaal gratis in je browser, zonder download of account."],
         ["In welke talen zijn de omschrijvingen?", "Engels, Spaans, Portugees, Turks, Frans en Duits. Elke versie heeft eigen woorden en omschrijvingen, geen vertalingen."],
+        ["Hoe begin je aan een kruiswoordpuzzel?", "Lees alle omschrijvingen één keer en vul eerst in wat je zeker weet, te beginnen met korte woorden. Elk antwoord geeft letters aan de woorden die het kruisen, dus de rest wordt makkelijker."],
+        ["Hoe word je beter in kruiswoordpuzzels?", "Speel elke dag een beetje: de puzzel van de dag duurt een paar minuten. Gebruik Controleer voor Onthul zodat je het antwoord zelf vindt, en ga van Makkelijk naar Moeilijk als Makkelijk snel gaat."],
       ],
     },
     bubbleshooter: {
@@ -1245,6 +1269,8 @@ const nl: GuideSet = {
         ["Kan ik Snake op mijn telefoon spelen?", "Ja. Veeg ergens over het speelveld om te draaien, of gebruik de pijltjes op het scherm."],
         ["Is Snake gratis?", "Ja. Je speelt gratis in je browser, zonder iets te downloaden. Je record wordt per snelheid bewaard."],
         ["Wat is het verschil tussen de snelheden?", "Makkelijk is langzaam met randen waar je doorheen kunt, Gemiddeld is sneller, en Moeilijk is het snelst met vaste muren en meer punten."],
+        ["Hoe win je bij Snake?", "Snake heeft geen laatste level: je speelt voor de hoogste score, en een lengte van 10 telt als winst. Wil je ver komen, blijf dan langs de randen als je lang bent en draai vóór het eten, niet erop."],
+        ["Hoe werkt de combo?", "Eet je het volgende hapje kort na het vorige, dan stijgt de vermenigvuldiger tot ×5. Wacht je te lang, dan valt hij terug naar ×1."],
       ],
     },
     tictactoe: {

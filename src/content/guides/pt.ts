@@ -23,6 +23,7 @@ const pt: GuideSet = {
         ["É o mesmo que o jogo das rainhas?", "Segue as mesmas regras dos populares desafios das rainhas: uma por linha, coluna e região, sem encostar. Aqui ele tem o nome original, Star Battle."],
         ["Preciso chutar?", "Não. Cada desafio tem uma única solução, verificada por um solucionador que só usa lógica."],
         ["Tem desafio do dia?", "Sim. Todo dia à meia-noite sai um novo 8×8, igual para todos."],
+        ["Para que servem os pontos?", "Um ponto marca uma casa onde não pode haver estrela. Marcar as casas descartadas é o jeito mais rápido de ver onde vai a próxima."],
       ],
     },
     wordhive: {
@@ -45,6 +46,7 @@ const pt: GuideSet = {
         ["É parecido com o Soletra?", "Segue a mesma ideia dos jogos de palavras como o Soletra: sete letras, uma obrigatória no centro e níveis conforme a pontuação."],
         ["Quais palavras valem?", "Palavras comuns do dicionário. Acentos e cedilha não contam; nomes e siglas ficam de fora."],
         ["É grátis?", "Sim. Jogue grátis no navegador com uma colmeia nova todo dia."],
+        ["O que é um pangrama?", "Uma palavra que usa as sete letras da colmeia pelo menos uma vez. Toda colmeia tem pelo menos um, e ele vale 7 pontos extras."],
       ],
     },
     tangram: {
@@ -67,6 +69,8 @@ const pt: GuideSet = {
         ["Tem que usar as sete peças?", "Sim. Cada figura usa as sete peças, sem sobrepor."],
         ["Existe só uma solução?", "Às vezes há várias. Qualquer arranjo que preencha a figura exatamente vale."],
         ["Tangram é bom para crianças?", "Sim. Desenvolve noção de formas e espaço, e no Fácil aparecem linhas de ajuda."],
+        ["O que é tangram?", "Um quebra-cabeça chinês: um quadrado cortado em sete peças planas que você encaixa, sem sobrepor, para preencher uma figura. O GameLake tem mais de 500 figuras e um tangram Diário igual para todos."],
+        ["O que muda entre Fácil, Médio e Difícil?", "O Fácil desenha as divisões dentro da figura, o Médio esconde, e o Difícil ainda gira as peças na bandeja, então você precisa achar o ângulo de cada uma."],
       ],
     },
     spotdiff: {
@@ -315,6 +319,8 @@ const pt: GuideSet = {
         ["É o jogo da melancia?", "Sim, joga-se como o famoso jogo de juntar frutas: solte, junte e chegue à melancia."],
         ["Quando o jogo acaba?", "Quando uma fruta fica dois segundos acima da linha vermelha."],
         ["Tem jogo do dia?", "Sim. A caixa do dia dá a todos as mesmas frutas na mesma ordem, com uma chance por dia."],
+        ["O que significa suika?", "Suika é melancia em japonês; por isso o jogo original de juntar frutas se chama Suika Game. O Jogo da Melancia funciona igual: junte frutas até chegar à melancia."],
+        ["O jogo escolhe a fruta para eu perder?", "Não. As frutas vêm numa ordem aleatória fixa que nunca olha para a sua caixa, então uma boa partida depende de onde você solta."],
       ],
     },
     wordguess: {
@@ -462,6 +468,8 @@ const pt: GuideSet = {
         ["Quais peças eu posso combinar?", "Peças idênticas, como dois 5 de círculos. As quatro flores combinam entre si, e as quatro estações também."],
         ["Esse Mahjong é grátis?", "É. Jogue mahjong grátis no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
         ["Tem Mahjong diário?", "Tem. O tabuleiro do Diário é o mesmo para todo mundo naquele dia e tem o seu próprio ranking."],
+        ["Qual a diferença entre Mahjong e Mahjong Paciência?", "O Mahjong clássico é para quatro jogadores que compram e descartam peças para formar mãos. A versão paciência usa as mesmas peças num quebra-cabeça para uma pessoa: juntar pares de peças livres até limpar o tabuleiro."],
+        ["Como jogar Mahjong?", "Toque em duas peças iguais que estejam livres (nada por cima e um lado aberto) e elas somem. Qualquer flor combina com outra flor, e qualquer estação com outra estação. No Fácil, as peças que você ainda não pode pegar ficam escurecidas."],
       ],
     },
     solitaire: {
@@ -507,6 +515,8 @@ const pt: GuideSet = {
         ["Com quantos naipes devo jogar?", "Comece com 1 naipe (Fácil) para aprender, passe para 2 naipes (Médio) e encare os 4 naipes (Difícil) quando quiser um desafio de verdade."],
         ["Por que não consigo distribuir cartas novas?", "Todas as colunas precisam ter pelo menos uma carta antes de você distribuir uma nova fileira. Primeiro, coloque uma carta na coluna vazia."],
         ["A Paciência Spider é grátis?", "Sim, é grátis para jogar no navegador de qualquer aparelho, sem baixar nada."],
+        ["O que é Paciência Spider?", "Uma paciência com dois baralhos e dez colunas. Você monta sequências do Rei ao Ás, e cada sequência completa de um só naipe sai da mesa."],
+        ["Existe Paciência Spider diária?", "Sim. A partida Diária usa dois naipes e é a mesma para todos no dia, com seu próprio ranking."],
       ],
     },
     freecell: {
@@ -529,6 +539,8 @@ const pt: GuideSet = {
         ["Toda partida de FreeCell tem solução?", "Quase. Entre as mãos numeradas clássicas, só uma (a #11982) é comprovadamente impossível, e ela não é usada aqui."],
         ["O que significam os números das mãos?", "São os números clássicos das mãos de FreeCell, então você pode comparar a mesma partida com os amigos."],
         ["O FreeCell é grátis?", "Sim. Jogue grátis no navegador do celular ou do computador, sem baixar nada."],
+        ["O que é FreeCell?", "Uma paciência de um baralho em que as 52 cartas são distribuídas viradas para cima em oito colunas, com quatro células livres para guardar cartas. Sem nada escondido e sem monte, vence quem planeja, não a sorte."],
+        ["Existe FreeCell diário?", "Sim. A partida Diária é a mesma para todos no dia e tem seu próprio ranking."],
       ],
     },
     minesweeper: {
@@ -552,6 +564,8 @@ const pt: GuideSet = {
         ["Algum dia preciso chutar?", "Não. Todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque."],
         ["Como coloco uma bandeira no celular?", "Segure o dedo num quadrado, ou mude o botão de modo para Bandeira e toque."],
         ["O que é o campo Diário?", "Um tabuleiro por dia, o mesmo para todos. Seu tempo e sua pontuação entram no ranking do dia, e resolver todo dia aumenta sua sequência."],
+        ["O que os números do Campo Minado significam?", "Cada número diz quantas minas tocam aquele quadrado, contando os oito vizinhos, inclusive na diagonal. Um 1 ao lado de um único quadrado fechado mostra que ali há uma mina."],
+        ["Como jogar Campo Minado?", "Toque num quadrado para cavar; o primeiro é sempre seguro. Use os números para deduzir onde estão as minas, marque-as com bandeiras e abra todos os quadrados seguros para vencer."],
       ],
     },
     sudoku: {
@@ -573,6 +587,8 @@ const pt: GuideSet = {
         ["Quantos jogos de Sudoku existem?", "Infinitos. Um jogo novo é gerado toda vez que você toca em Novo jogo, além de um Sudoku Diário igual para todo mundo."],
         ["Qual é a diferença entre os níveis?", "O Fácil se resolve achando números únicos, o Médio exige pares, e o Difícil pede técnicas mais avançadas de pares e de caixa e linha."],
         ["Posso continuar um jogo depois?", "Sim. Sua partida fica salva no seu aparelho e continua de onde você parou."],
+        ["Como jogar sudoku?", "Preencha a grade 9×9 para que cada linha, cada coluna e cada caixa 3×3 tenha os números de 1 a 9 uma única vez. Comece pelas linhas e caixas mais cheias: elas têm menos opções."],
+        ["Sudoku faz bem para o cérebro?", "É um bom exercício diário de lógica, foco e memória de trabalho, principalmente quando você resolve raciocinando em vez de chutar. É um hábito divertido, não um tratamento médico."],
       ],
     },
     wordsearch: {
@@ -687,6 +703,7 @@ const pt: GuideSet = {
       faq: [
         ["Como funciona o Love Tester?", "Ele mede o ritmo, não os nomes. A cada batida os dois tocam, e quanto mais juntos e no tempo, maior a pontuação do amor."],
         ["Dá para jogar em dois celulares?", "Sim. Escolham Online e mande o link para seu par. Os dois tocam em Pronto e a máquina conta a entrada ao mesmo tempo."],
+        ["Como tirar 100% no teste do amor?", "Toque junto com seu par, bem no ritmo, a rodada toda. Quanto mais perto os toques caírem, mais o medidor sobe; se ficarem em sincronia até o fim, a máquina diz Almas gêmeas."],
       ],
     },
     escaperoom: {
@@ -768,6 +785,8 @@ const pt: GuideSet = {
       faq: [
         ["O que significa MASH?", "São as iniciais em inglês de Mansion, Apartment, Shack e House: os quatro lugares onde você pode morar. As outras linhas você escolhe."],
         ["Como funciona a contagem?", "Seu número mágico conta por todas as opções que restam e risca cada uma em que cai, até cada linha ficar com uma só."],
+        ["O que é o jogo MASH?", "Um jogo de adivinhação no papel dos tempos de escola: você escreve opções para casa, trabalho, bicho de estimação e mais, desenha uma espiral para tirar um número mágico e conta até sobrar um futuro. É só diversão."],
+        ["Como jogar MASH no papel?", "Escreva MASH no alto, quatro opções em cada lista e desenhe uma espiral até alguém dizer pare; conte as voltas. Conte as opções com esse número, riscando a que cair, até sobrar uma em cada lista."],
       ],
     },
     fortune: {
@@ -788,6 +807,8 @@ const pt: GuideSet = {
         ["Como funciona o come-come de papel?", "Escolha uma cor e ele abre uma vez por letra, escolha um número e ele abre essa quantidade de vezes, depois escolha um último número e levante a aba para ler a sorte."],
         ["Posso escrever minhas próprias sortes?", "Sim. Escolha Faça o seu, escreva oito sortes e jogue com elas ou mande o link para seu par."],
         ["É grátis?", "Sim. É grátis no navegador do celular ou do computador, sem download."],
+        ["Como fazer um come-come de papel?", "Pegue um quadrado de papel, dobre os quatro cantos até o centro, vire e dobre os cantos de novo. Dobre ao meio nos dois sentidos e encaixe os dedos nos quatro bolsos. Escreva cores por fora, números por dentro e uma mensagem sob cada aba."],
+        ["O que escrever no come-come de papel?", "Cores nas quatro faces de fora, oito números nas faces de dentro e oito mensagens sob as abas: perguntas, desafios ou planos. Aqui você pode escolher um pacote ou escrever suas próprias oito mensagens."],
       ],
     },
     coupleshow: {
@@ -808,6 +829,8 @@ const pt: GuideSet = {
         ["Como jogar um show de casais em casa?", "Um responde em segredo uma pergunta sobre si mesmo, o outro adivinha e, se acertar, pontua. O Show dos Casais cuida das perguntas, da vez e dos pontos num celular só."],
         ["Os dois pontuam?", "Sim. Quem acerta leva os pontos, então os dois somam."],
         ["É grátis?", "Sim. É grátis no navegador, sem download e sem cadastro."],
+        ["Como fazer um jogo de perguntas para casal em casa?", "Um responde em segredo uma pergunta sobre si e o outro tenta adivinhar; se bater, ganha pontos. O Show de perguntas para casal cuida das perguntas, da vez e dos pontos num só celular."],
+        ["Quantas perguntas são?", "Cada show tem três rodadas de quatro perguntas, escolhidas de um grupo maior, então o próximo pergunta outras coisas."],
       ],
     },
     duet: {
@@ -1142,6 +1165,8 @@ const pt: GuideSet = {
         ["Tem palavras cruzadas novas todo dia?", "Sim. As palavras cruzadas do Diário mudam à meia-noite e são iguais para todos os jogadores, com ranking próprio."],
         ["As palavras cruzadas são grátis?", "Sim, totalmente grátis no navegador, sem baixar nada e sem precisar criar conta."],
         ["Em quais idiomas estão as dicas?", "Inglês, espanhol, português, turco, francês e alemão. Cada versão tem palavras e dicas próprias, não traduções."],
+        ["Como começar uma palavra cruzada?", "Leia todas as dicas uma vez e preencha primeiro as que você tem certeza, começando pelas palavras curtas. Cada resposta dá letras para as palavras que a cruzam, e o resto fica mais fácil."],
+        ["Como melhorar nas palavras cruzadas?", "Jogue um pouco todo dia: a Diária leva poucos minutos. Use Verificar antes de Revelar para continuar achando a resposta sozinho, e passe do Fácil para o Difícil quando o Fácil ficar rápido."],
       ],
     },
     bubbleshooter: {
@@ -1246,6 +1271,8 @@ const pt: GuideSet = {
         ["Dá para jogar o jogo da cobrinha no celular?", "Sim. Deslize o dedo em qualquer parte do tabuleiro para virar, ou use as setas na tela."],
         ["O jogo da cobrinha é grátis?", "Sim. Jogue grátis no navegador, sem baixar nada. Seu recorde fica salvo para cada velocidade."],
         ["Qual é a diferença entre as velocidades?", "O Fácil é lento e deixa atravessar as bordas, o Médio é mais rápido, e o Difícil é o mais veloz, com paredes sólidas e mais pontos."],
+        ["Como zerar o Jogo da Cobrinha?", "A cobrinha não tem última fase: o objetivo é a maior pontuação, e chegar a tamanho 10 conta como vitória. Para ir longe, fique nas bordas quando estiver grande e vire antes da comida, não em cima dela."],
+        ["Como funciona o combo?", "Coma a próxima comida logo depois da anterior e o multiplicador sobe até ×5. Se demorar demais, ele volta para ×1."],
       ],
     },
     tictactoe: {

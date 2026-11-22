@@ -22,6 +22,7 @@ const it: GuideSet = {
         ["È come il gioco delle regine?", "Segue le stesse regole dei famosi puzzle delle regine: una per riga, colonna e zona, senza toccarsi. Qui ha il suo nome originale, Star Battle."],
         ["Bisogna tirare a indovinare?", "No. Ogni puzzle ha una sola soluzione, verificata da un risolutore che usa solo la logica."],
         ["C'è un puzzle del giorno?", "Sì. Ogni giorno a mezzanotte arriva un nuovo 8×8, uguale per tutti."],
+        ["A cosa servono i puntini?", "Un puntino segna una casella dove non può andare una stella. Segnare le caselle escluse è il modo più veloce per vedere dove va la prossima."],
       ],
     },
     wordhive: {
@@ -44,6 +45,7 @@ const it: GuideSet = {
         ["È come lo Spelling Bee in italiano?", "Sì, segue la stessa idea dei famosi giochi di parole spelling bee: sette lettere, una lettera centrale obbligatoria e livelli in base al punteggio."],
         ["Quali parole valgono?", "Parole comuni del dizionario. Gli accenti non contano; nomi propri, sigle e parolacce sono esclusi."],
         ["È gratis?", "Sì. Gioca gratis nel browser con un alveare nuovo ogni giorno."],
+        ["Cos'è un pangramma?", "Una parola che usa tutte e sette le lettere dell'alveare almeno una volta. Ogni alveare ne ha almeno uno e vale 7 punti extra."],
       ],
     },
     tangram: {
@@ -66,6 +68,8 @@ const it: GuideSet = {
         ["Bisogna usare tutti e sette i pezzi?", "Sì. Ogni figura usa tutti e sette i pezzi, senza sovrapporli."],
         ["C'è una sola soluzione?", "A volte più di una. Qualsiasi disposizione che riempie esattamente la figura vale."],
         ["Il tangram va bene per i bambini?", "Sì. Allena il senso delle forme e dello spazio, e in Facile si vedono le linee di aiuto."],
+        ["Cos'è il tangram?", "Un rompicapo cinese: un quadrato tagliato in sette pezzi piatti da disporre, senza sovrapporli, per riempire una figura. GameLake ha più di 500 figure e un tangram del giorno uguale per tutti."],
+        ["Cosa cambia tra Facile, Medio e Difficile?", "Facile mostra le giunture dentro la figura, Medio le nasconde e Difficile ruota anche i pezzi nel vassoio, così trovi tu l'angolo di ognuno."],
       ],
     },
     spotdiff: {
@@ -314,6 +318,8 @@ const it: GuideSet = {
         ["È il gioco dell'anguria?", "Sì, si gioca come il famoso gioco di fusione della frutta: lascia cadere, unisci e arriva all'anguria."],
         ["Quando finisce la partita?", "Quando un frutto resta due secondi sopra la linea rossa."],
         ["C'è una partita del giorno?", "Sì. La cassetta del giorno dà a tutti la stessa frutta nello stesso ordine, con un tentativo al giorno."],
+        ["Cosa vuol dire suika?", "Suika in giapponese vuol dire anguria: per questo il gioco originale di fusione della frutta si chiama Suika Game. Il Gioco dell'Anguria funziona allo stesso modo: fondi fino all'anguria."],
+        ["Il gioco sceglie la frutta per farmi perdere?", "No. La frutta arriva in un ordine casuale fisso che non guarda mai la tua cassetta: una buona partita dipende da dove la lasci cadere."],
       ],
     },
     wordguess: {
@@ -461,6 +467,8 @@ const it: GuideSet = {
         ["Quali tessere posso abbinare?", "Quelle identiche, per esempio due 5 di cerchi. I quattro fiori si abbinano tutti tra loro, e così le quattro stagioni."],
         ["Questo Mahjong è gratis?", "Sì. Gioca gratis nel browser, da telefono, tablet o computer, senza scaricare nulla e senza account."],
         ["Esiste un Mahjong giornaliero?", "Sì. Lo schema dell'enigma del giorno è uguale per tutti i giocatori di quel giorno e ha la sua classifica."],
+        ["Che differenza c'è tra Mahjong e Mahjong solitario?", "Il Mahjong classico si gioca in quattro: si pescano e scartano tessere per formare mani. Il Mahjong solitario usa le stesse tessere per un rompicapo da soli: abbinare coppie di tessere libere finché il tavolo è vuoto."],
+        ["Il Mahjong è difficile da imparare?", "Il Mahjong solitario si impara in un minuto: tocca due tessere uguali libere (niente sopra, un lato aperto). I fiori vanno con i fiori, le stagioni con le stagioni, e in Facile le tessere bloccate sono scurite."],
       ],
     },
     solitaire: {
@@ -506,6 +514,8 @@ const it: GuideSet = {
         ["Con quanti semi dovrei giocare?", "Parti con 1 seme (Facile) per imparare il gioco, passa a 2 semi (Medio) e prova i 4 semi (Difficile) quando vuoi una vera sfida."],
         ["Perché non posso distribuire nuove carte?", "Ogni colonna deve avere almeno una carta prima di distribuire una nuova fila. Sposta prima una carta nella colonna vuota."],
         ["Il solitario Spider è gratis?", "Sì, si gioca gratis nel browser su qualsiasi dispositivo, senza scaricare nulla."],
+        ["Cos'è il Solitario Spider?", "Un solitario con due mazzi e dieci colonne. Costruisci scale dal Re all'Asso, e ogni scala completa di un solo seme lascia il tavolo."],
+        ["C'è un Solitario Spider del giorno?", "Sì. La partita del giorno usa due semi, è uguale per tutti quel giorno e ha la sua classifica."],
       ],
     },
     freecell: {
@@ -528,6 +538,8 @@ const it: GuideSet = {
         ["Si può vincere ogni partita a FreeCell?", "Quasi. Tra le classiche partite numerate, solo una (la n. 11982) è nota come irrisolvibile, e qui non viene usata."],
         ["Cosa significano i numeri delle partite?", "Sono i numeri delle classiche partite di FreeCell, così puoi confrontare la stessa partita con gli amici."],
         ["FreeCell è gratis?", "Sì. Gioca gratis nel browser da telefono o computer, senza scaricare nulla."],
+        ["Cos'è FreeCell?", "Un solitario con un mazzo in cui tutte le 52 carte sono scoperte in otto colonne, con quattro celle libere dove appoggiarle. Niente è nascosto e non c'è il tallone: si vince pianificando, non per fortuna."],
+        ["C'è un FreeCell del giorno?", "Sì. La partita del giorno è uguale per tutti quel giorno e ha la sua classifica."],
       ],
     },
     minesweeper: {
@@ -551,6 +563,8 @@ const it: GuideSet = {
         ["Devo mai tirare a indovinare?", "No. Ogni campo è generato per essere risolto con la logica fin dal primo tocco."],
         ["Come metto una bandiera sul telefono?", "Tieni premuta una casella, oppure passa il pulsante della modalità su Bandiera e tocca."],
         ["Cos'è il campo Ogni giorno?", "Un campo al giorno, uguale per tutti i giocatori. Il tuo tempo e il tuo punteggio finiscono nella classifica di oggi, e risolverlo ogni giorno allunga la tua serie."],
+        ["Cosa significano i numeri del Campo minato?", "Ogni numero dice quante mine toccano quella casella, contando tutte le otto vicine, diagonali comprese. Un 1 accanto a una sola casella chiusa vuol dire che lì c'è una mina."],
+        ["Come si gioca a Campo minato?", "Tocca una casella per scavare; la prima è sempre sicura. Usa i numeri per capire dove sono le mine, segnale con le bandiere e apri tutte le caselle sicure per vincere."],
       ],
     },
     sudoku: {
@@ -572,6 +586,8 @@ const it: GuideSet = {
         ["Quanti schemi di sudoku ci sono?", "Infiniti. Ogni volta che premi Nuova partita viene generato uno schema nuovo, più un enigma del giorno uguale per tutti."],
         ["Che differenza c’è tra i livelli?", "Facile si risolve trovando i singoli, Medio richiede le coppie e Difficile richiede tecniche più avanzate con coppie e riquadri-riga."],
         ["Posso continuare uno schema più tardi?", "Sì. La partita viene salvata sul tuo dispositivo e riparte da dove eri rimasto."],
+        ["Come si gioca a sudoku?", "Riempi la griglia 9×9 in modo che ogni riga, ogni colonna e ogni riquadro 3×3 contenga i numeri da 1 a 9 una sola volta. Parti dalle righe e dai riquadri più pieni: hanno meno possibilità."],
+        ["Il sudoku fa bene al cervello?", "È un buon esercizio quotidiano di logica, concentrazione e memoria di lavoro, soprattutto se lo risolvi ragionando invece di tirare a indovinare. È un passatempo piacevole, non una cura."],
       ],
     },
     wordsearch: {
@@ -686,6 +702,7 @@ const it: GuideSet = {
       faq: [
         ["Come funziona il Love Tester?", "Misura il tempo, non i nomi. A ogni battito toccate entrambi, e più i tocchi sono vicini tra loro e al tempo, più alto è il punteggio d'amore."],
         ["Possiamo giocare su due telefoni?", "Sì. Scegliete Online e manda il link al partner. Premete entrambi Pronto e la macchina vi dà l'attacco nello stesso momento."],
+        ["Come fare 100% al test dell'amore?", "Tocca insieme al tuo partner, esattamente a tempo, per tutta la manche. Più i vostri tocchi cadono vicini, più il misuratore si scalda; restate a tempo fino alla fine e la macchina dice Anime gemelle."],
       ],
     },
     escaperoom: {
@@ -767,6 +784,8 @@ const it: GuideSet = {
       faq: [
         ["Cosa vuol dire MASH?", "Le iniziali inglesi di Mansion, Apartment, Shack e House: i quattro posti dove potresti vivere. Le altre righe le scegli tu."],
         ["Come funziona il conteggio?", "Il tuo numero magico conta tra tutte le opzioni rimaste e cancella quella su cui cade, finché ogni riga ne ha una sola."],
+        ["Cos'è il gioco MASH?", "Un gioco di divinazione su carta dei tempi della scuola: scrivi opzioni per casa, lavoro, animale e altro, disegni una spirale per avere un numero magico e conti fino a un solo futuro. È solo per ridere."],
+        ["Come si gioca a MASH su carta?", "Scrivi MASH in alto, quattro opzioni per ogni lista e disegna una spirale finché qualcuno dice stop; conta i giri. Conta le opzioni con quel numero cancellando quella su cui cadi, finché in ogni lista ne resta una."],
       ],
     },
     fortune: {
@@ -787,6 +806,8 @@ const it: GuideSet = {
         ["Come funziona il gioco inferno e paradiso?", "Scegli un colore e si apre una volta per lettera, scegli un numero e si apre altrettante volte, poi scegli un ultimo numero e alzi la sua linguetta per leggere la previsione."],
         ["Posso scrivere le mie previsioni?", "Sì. Scegli Crea il tuo, scrivi otto previsioni e gioca con quelle o manda il link al tuo partner."],
         ["È gratis?", "Sì. È gratis nel browser, su telefono o computer, senza download."],
+        ["Come si fa inferno e paradiso di carta?", "Prendi un foglio quadrato, piega i quattro angoli al centro, giralo e piega di nuovo gli angoli al centro. Piegalo a metà nei due sensi e infila le dita nelle quattro tasche. Scrivi colori fuori, numeri dentro e un messaggio sotto ogni linguetta."],
+        ["Cosa scrivere in inferno e paradiso?", "Colori sulle quattro facce esterne, otto numeri sulle facce interne e otto messaggi sotto le linguette: domande, penitenze o idee. Qui puoi scegliere un pacchetto o scrivere i tuoi otto messaggi."],
       ],
     },
     coupleshow: {
@@ -807,6 +828,8 @@ const it: GuideSet = {
         ["Come si gioca a un quiz di coppia in casa?", "Uno risponde in segreto a una domanda su di sé, l'altro indovina e, se coincide, fa punti. Lo show delle coppie gestisce domande, turni e punteggi su un solo telefono."],
         ["Facciamo punti tutti e due?", "Sì. Chi indovina prende i punti, quindi segnate entrambi."],
         ["È gratis?", "Sì. È gratis nel browser, senza download e senza registrazione."],
+        ["Come si gioca a un quiz di coppia a casa?", "Uno risponde in segreto a una domanda su di sé e l'altro prova a indovinare; se coincide, prende punti. Il Quiz di coppia gestisce domande, turni e punti su un solo telefono."],
+        ["Quante domande ci sono?", "Ogni show ha tre manche da quattro domande, scelte da un gruppo più grande, così il successivo chiede altre cose."],
       ],
     },
     duet: {
@@ -1141,6 +1164,8 @@ const it: GuideSet = {
         ["C'è un nuovo cruciverba ogni giorno?", "Sì. Il cruciverba del giorno cambia a mezzanotte ed è uguale per tutti i giocatori, con una classifica tutta sua."],
         ["Il cruciverba online è gratis?", "Sì, è completamente gratis nel browser, senza scaricare nulla e senza bisogno di un account."],
         ["In quali lingue sono le definizioni?", "In otto lingue, tra cui l'italiano. Ogni versione ha le sue parole e le sue definizioni, non sono traduzioni."],
+        ["Come iniziare un cruciverba?", "Leggi tutte le definizioni una volta e riempi prima quelle di cui sei sicuro, partendo dalle parole corte. Ogni risposta dà lettere alle parole che la incrociano, e il resto diventa più facile."],
+        ["Come migliorare con i cruciverba?", "Gioca un po' ogni giorno: il cruciverba del giorno dura pochi minuti. Usa Controlla prima di Rivela per trovare la risposta da solo, e passa da Facile a Difficile quando Facile diventa veloce."],
       ],
     },
     bubbleshooter: {
@@ -1245,6 +1270,8 @@ const it: GuideSet = {
         ["Posso giocare a Serpente sul telefono?", "Sì. Scorri ovunque sul campo per girare, oppure usa i tasti freccia a schermo."],
         ["Serpente è gratis?", "Sì. Gioca gratis nel browser, senza scaricare niente. Il tuo record viene salvato per ogni velocità."],
         ["Che differenza c’è tra le velocità?", "Facile è lento e con bordi che si attraversano, Medio è più veloce, Difficile è velocissimo, con muri solidi e punti più alti."],
+        ["Come si vince a Serpente?", "Il serpente non ha un ultimo livello: si gioca per il record, e arrivare a lunghezza 10 conta come vittoria. Per andare lontano resta lungo i bordi quando sei lungo e gira prima del cibo, non sopra."],
+        ["Come funziona la combo?", "Mangia il cibo successivo poco dopo il precedente e il moltiplicatore sale fino a ×5. Se aspetti troppo torna a ×1."],
       ],
     },
     tictactoe: {

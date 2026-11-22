@@ -1847,6 +1847,9 @@ AdSense review checks (23 Nov 2026, scripts in /home/claude/tools/adsense/): eve
 no game without a guide in any locale: Korean Sudoku was missing), no repeated FAQ question in a guide (`dupfaq.ts`: the repeated
 question breaks FAQPage data and React keys), no English left in translated guides/articles (`articles.mts`), couples decks
 family-friendly (`decks.mts` dumps the English cards). Run them before any new game ships.
+FAQ additions (23 Nov 2026) follow each market's Ahrefs Questions report (Browser 2, Wojciech workspace; the pattern everywhere is
+"how to play X" / "what is X", plus the numbers in Minesweeper, making a paper fortune teller, Sudoku and the brain): English in
+`faq_ahrefs.py`, the other 11 languages in `faq_i18n_a.py` / `faq_i18n_b.py`, spliced by `apply_i18n.py` (skips a question already there).
 Every bottom sheet closes with a swipe down: `useSwipeDown(ref, onClose)` (`src/lib/useSwipeDown.ts`); new sheets use it too.
 Horizontal rows never show a scrollbar (`scrollbar-width: none`).
 Shoaib's picks of 13–14 Nov (keep them): above the games home shows only the friend-code box (`JoinWithCode`; the Today strip
