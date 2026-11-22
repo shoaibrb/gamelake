@@ -51,7 +51,7 @@ export type RoomSpec = {
   /** The label over the mode tiles when they aren't difficulties (Christmas Quiz: Solo / Party under "Players"). */
   modesLabel?: string;
   /** Other modes shown as side cards (with a line under the name) instead of How hard tiles (Bingo's Caller). */
-  sides?: { id: string; sub: string }[];
+  sides?: { id: string; sub: string; /** the card's icon: SVG shapes on a 24 × 24 stroked grid (like ICONS); people by default */ icon?: ReactNode }[];
 };
 /** `locked` = why an item can't be picked yet (a reward look: "Level 8"); the tile shows it and stays shut. */
 export type RoomOption = { label: string; items: { id: string; label: string; locked?: string }[]; value: string; onPick: (id: string) => void };
@@ -334,7 +334,7 @@ export function RoomFrame({
                     {extra.map((x) => (
                       <button key={x.id} type="button" className={r.side} onClick={() => go(x.id)}>
                         <span className={r.sideIcon}>
-                          <Icon d={ICONS.users} />
+                          <Icon d={x.icon ?? ICONS.users} />
                         </span>
                         <span className={r.sideText}>
                           <b>{x.label}</b>

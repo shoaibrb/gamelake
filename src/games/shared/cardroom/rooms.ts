@@ -26,7 +26,8 @@ export type RoomId =
   | "brickbreaker"
   | "pinball"
   | "airhockey"
-  | "pingpong";
+  | "pingpong"
+  | "tabletennis";
 
 const HIJAZ = [0, 1, 4, 5, 7, 8, 10];
 const PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
@@ -396,6 +397,13 @@ export const ROOMS: Record<RoomId, { felt: [string, string]; tune?: TableSpec; t
   pingpong: {
     felt: ["#d6a066", "#c78c50"],
     theme: { bar: ["#2257ad", "#1f4fa0"], line: "#ffd35a", ink: "#ffffff", muted: "#c9d6ef", card: ["#2257ad", "#173f82"], serif: '"Bebas Neue", system-ui, sans-serif', font: "/fonts/boardroom.css" },
+    ownMusic: true,
+  },
+  // Table Tennis 3D "Neon Sign" (Shoaib picked A, 22 Nov 2026: the Neon Club arena as it is, the score as a neon sign over it):
+  // club-purple bar, cyan line, Tilt Neon; keeps its own club music (clubMusic)
+  tabletennis: {
+    felt: ["#1a0b2e", "#0c0618"],
+    theme: { bar: ["#1a0b2e", "#120722"], line: "#3ee6ff", ink: "#f2ecff", muted: "#c9b8ef", card: ["#1d0d33", "#110620"], serif: '"Tilt Neon", system-ui, sans-serif', font: "/fonts/tiltneon.css" },
     ownMusic: true,
   },
   // Space Rocks "Vector Arcade": deep-space navy bar, cyan line, Orbitron; keeps its own gameMusic track (ownMusic)

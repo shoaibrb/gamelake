@@ -5416,47 +5416,6 @@ function minigolfLake() {
   return o;
 }
 
-function pingpongNeon() {
-  const bg = U("pb"), tb = U("pt"), rb = U("pr");
-  let o = `<defs><radialGradient id="${bg}" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#3A1270"/><stop offset=".55" stop-color="#18072F"/><stop offset="1" stop-color="#08021A"/></radialGradient>` +
-    `<linearGradient id="${tb}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0E64"/><stop offset="1" stop-color="#170838"/></linearGradient>` +
-    `<radialGradient id="${rb}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FF7A9A"/><stop offset=".6" stop-color="#D9245C"/><stop offset="1" stop-color="#6A0A2C"/></radialGradient></defs>`;
-  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
-  // lasers from the top
-  [["#FF3EC8", 60, 0.35], ["#3EE6FF", 330, -0.4], ["#B06BFF", 200, 0.1], ["#3EE6FF", 120, -0.15]].forEach(([c, x, a]) => {
-    const ex = x + Math.sin(a) * 520, ey = Math.cos(a) * 520;
-    o += `<polygon points="${x - 2},-10 ${x + 2},-10 ${f(ex + 40)},${f(ey)} ${f(ex - 40)},${f(ey)}" fill="${c}" opacity=".1"/><line x1="${x}" y1="-10" x2="${f(ex)}" y2="${f(ey)}" stroke="${c}" stroke-width="1.6" opacity=".55"/>`;
-  });
-  // crowd glow sticks far away
-  for (let i = 0; i < 18; i++) { const x = 6 + i * 23, y = 120 + (i % 3) * 6, c = ["#FF3EC8", "#3EE6FF", "#C8F53B"][i % 3]; o += `<circle cx="${x}" cy="${y}" r="8" fill="#0C0424"/><rect x="${x - 10}" y="${y + 7}" width="20" height="40" rx="8" fill="#0C0424"/>`; if (i % 3 !== 1) o += `<line x1="${x + 7}" y1="${y + 4}" x2="${x + 7 + (i % 2 ? 8 : -6)}" y2="${y - 14}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>` + glowAt(x + 7, y - 6, 9, c, 0.5, 4); }
-  o += `<rect x="0" y="160" width="400" height="60" fill="#0C0424"/>`;
-  // the table in perspective, its neon edge and the net
-  o += `<polygon points="10,400 390,400 330,215 70,215" fill="url(#${tb})"/>`;
-  o += glowAt(200, 300, 10, "#3EE6FF", 0, 1) + `<polygon points="10,400 390,400 330,215 70,215" fill="none" stroke="#3EE6FF" stroke-width="10" opacity=".35"/><polygon points="10,400 390,400 330,215 70,215" fill="none" stroke="#3EE6FF" stroke-width="4"/><polygon points="10,400 390,400 330,215 70,215" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/>`;
-  o += `<line x1="200" y1="215" x2="200" y2="400" stroke="#FF3EC8" stroke-width="3"/>`;
-  o += `<rect x="38" y="262" width="324" height="26" fill="#FF3EC8" opacity=".14"/>`;
-  for (let i = 0; i <= 26; i++) o += `<line x1="${38 + i * 12.5}" y1="262" x2="${38 + i * 12.5}" y2="288" stroke="#FF3EC8" stroke-width="1" opacity=".5"/>`;
-  o += `<line x1="34" y1="262" x2="366" y2="262" stroke="#FF3EC8" stroke-width="9" opacity=".45"/><line x1="34" y1="262" x2="366" y2="262" stroke="#fff" stroke-width="3"/>`;
-  o += `<rect x="30" y="258" width="8" height="34" rx="2" fill="#FF3EC8"/><rect x="362" y="258" width="8" height="34" rx="2" fill="#FF3EC8"/>`;
-  // bounce ring on the far side
-  o += `<ellipse cx="236" cy="236" rx="22" ry="6" fill="none" stroke="#3EE6FF" stroke-width="2.5" opacity=".8"/><ellipse cx="236" cy="236" rx="36" ry="10" fill="none" stroke="#3EE6FF" stroke-width="1.4" opacity=".4"/>`;
-  // the hero: a big paddle mid-swing, lower right, glowing cyan
-  o += `<g transform="rotate(-28 270 300)">`;
-  o += glowAt(270, 285, 95, "#3EE6FF", 0.5, 20);
-  o += `<rect x="252" y="350" width="36" height="88" rx="14" fill="#C8915A"/><rect x="252" y="350" width="36" height="20" fill="#8A5A30"/><rect x="252" y="350" width="9" height="88" rx="4" fill="#3EE6FF"/>`;
-  o += `<ellipse cx="270" cy="285" rx="82" ry="76" fill="#06141E"/><ellipse cx="270" cy="281" rx="76" ry="70" fill="url(#${rb})"/><ellipse cx="270" cy="281" rx="76" ry="70" fill="none" stroke="#3EE6FF" stroke-width="6"/>`;
-  o += `<ellipse cx="238" cy="248" rx="34" ry="15" fill="#fff" opacity=".22" transform="rotate(-20 238 248)"/>`;
-  o += `</g>`;
-  // the ball leaving the paddle with a comet trail and sparks
-  const bx = 150, by = 170;
-  o += `<path d="M232 236 Q 200 200 ${bx} ${by}" stroke="#3EE6FF" stroke-width="22" stroke-linecap="round" fill="none" opacity=".25"/><path d="M232 236 Q 200 200 ${bx} ${by}" stroke="#E8FFFF" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>`;
-  for (let a = 0; a < 360; a += 30) { const t = (a * Math.PI) / 180; o += `<line x1="${f(222 + Math.cos(t) * 24)}" y1="${f(232 + Math.sin(t) * 20)}" x2="${f(222 + Math.cos(t) * 42)}" y2="${f(232 + Math.sin(t) * 34)}" stroke="${a % 60 ? "#FF3EC8" : "#FFFFFF"}" stroke-width="3.5" stroke-linecap="round" opacity=".9"/>`; }
-  o += glowAt(bx, by, 34, "#3EE6FF", 0.75, 12) + `<circle cx="${bx}" cy="${by}" r="17" fill="#FFFFFF"/><circle cx="${bx - 5}" cy="${by - 5}" r="6" fill="#fff"/>`;
-  o += sparkle(320, 70, 11, "#FFFFFF") + sparkle(70, 230, 8, "#3EE6FF", 0.9) + sparkle(110, 90, 7, "#FF3EC8", 0.9);
-  return o;
-}
-
-// Scopa: the game screen itself. A 7 is lifted out of the hand (lime outline) onto a table holding only a 3 and a 4: 3 + 4 = 7, clear the table = a sweep (the little broom on the side)
 function scopa() {
   const id = U("fe");
   let o = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14495A"/><stop offset="1" stop-color="#0A2733"/></linearGradient><radialGradient id="${id}f" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#34A57C"/><stop offset="1" stop-color="#0E5646"/></radialGradient></defs><rect width="400" height="400" fill="url(#${id})"/>`;
@@ -6625,7 +6584,6 @@ const COVERS = {
   whackamole,
   airhockey,
   dinorun,
-  tabletennis: pingpongNeon,
   mancala,
   scramble,
   groups,

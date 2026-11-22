@@ -915,7 +915,7 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
-Need a new mockup canvas first: Table Tennis 3D, Drift Racing, Mini Golf, Hopsketch.
+Need a new mockup canvas first: Drift Racing, Mini Golf, Hopsketch.
 Remove a game from this list when its revamp ships.
 
 ## Space Rocks "Vector Arcade" (21 Nov 2026)
@@ -1167,6 +1167,19 @@ match over best of 3; progress `gl-tt-tour`, stars `gl-tt-stars`), `draw.ts` (pe
 (club music). Online (12 Nov): shot by shot, `live.ts` + plugin `tables/src/plugins/tabletennis.ts`: each browser plays its own end
 (the engine's `remote` flag) and sends the ball as it leaves its paddle; the other browser fast-forwards it; the table works out every
 shot's flight (`flight`), checks a return was hit where the ball really was, and scores; test with the node latency sim before shipping.
+Table Tennis 3D frame "Neon Sign" (22 Nov 2026, Shoaib picked A of the canvas "Table Tennis 3D: own frame",
+https://claude.ai/artifact/3obZebFRUzR9ZvHCo2tk25, "make these responsive, do not break layout and easy to play on phone"): the arena as before in
+the room frame (GameShell `room` with `board: true`, `barBelow: !online` for Pause, Tour as a side card with a ladder icon (`RoomSpec.sides[].icon`,
+a ReactNode); `ROOMS.tabletennis` club-purple bar, cyan line, Tilt Neon self-hosted in `/fonts/tiltneon.css`, `ownMusic` = clubMusic, track
+"Neon Club"), upright only on phones (`UPRIGHT`). `.hall` holds the neon sign (score, you cyan, the rival in their colour; under it the
+rally/serve line, the Tour match button that opens the map, game dots), the arena edge to edge (`.field` is masked on all four sides so it
+melts into the wall: no box), and the pad (power tube + Smash; the whole hall takes drags, so on a phone the pad is the thumb's slide strip;
+a tall phone pad puts Smash bottom right). Sizing: the hall's top is measured on the page (top + scrollY) or on screen in full screen, again
+when the frame resizes (the bar grows a row on phones) and after `gl-full` changes; the arena fills the room left after the sign and the pad
+(`setVW` widens/narrows the view within VW_MIN..VW_MAX), leftover height goes to the pad. On a phone's page the game ends above the tab bar;
+on a computer's page a tall header may push the pad a little below the window. Rivals have no emoji faces any more (initials in their colour on
+the map; the Hops rival's turtle badge is gone). Cover = a capture of the hall (8–6), not covers.js. Tests `/home/claude/ttmock/vp.py` (8 sizes:
+hall inside the window, no sideways scroll), `play.py` (phone Tour in full screen + desktop to the end card), `/home/claude/tests/tt/net.py`.
 Ping Pong (id `pingpong`, /games/ping-pong-game/) is the arcade game only: Easy/Medium/Hard, 2 players and online
 (`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). Frame "Sports Hall" (22 Nov 2026, Shoaib picked B of
 the canvas "Ping Pong: own frame", https://claude.ai/artifact/4pijATJhoPNvs8PoV4mg5s): the table as before (`arena.ts` `HALL`: blue pro table,

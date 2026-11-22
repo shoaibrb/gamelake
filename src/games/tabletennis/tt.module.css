@@ -1,137 +1,182 @@
-/* Table tennis (Neon Club): the whole stage takes drags; the page never scrolls or zooms here. */
-.wrap {
+/* Table Tennis 3D, the Neon Sign frame: the hall is the room's club wall; the sign, the arena and the pad stand on it. The
+   whole hall takes drags (slide anywhere, the pad too), so the page never scrolls or zooms here. Nothing boxes the arena:
+   its edges fade into the wall. */
+.hall {
   position: relative;
-  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   width: 100%;
-  padding: 4px 0;
+  min-height: 420px;
+  flex: 1 0 auto;
+  box-sizing: border-box;
+  padding: 4px 0 8px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 52px);
+  color: #f2ecff;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
-.board {
-  position: relative;
-  margin: 0 auto;
+
+/* the neon sign: you cyan, the rival in their own colour (--c), a pink colon */
+.signRow {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   max-width: 100%;
-  display: grid;
-  gap: 6px;
 }
-/* the scoreboard over the table */
-.bar {
+.sign {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 18px;
-  background: rgba(7, 6, 26, 0.85);
-  box-shadow: inset 0 0 0 1px rgba(62, 230, 255, 0.3);
-  color: #fff;
+  gap: 18px;
+  padding: 6px 22px;
+  border-radius: 16px;
+  border: 2px solid rgba(62, 230, 255, 0.32);
+  background: rgba(10, 4, 20, 0.55);
+  box-shadow:
+    inset 0 0 22px rgba(62, 230, 255, 0.12),
+    0 0 30px rgba(255, 62, 200, 0.14);
+  font-family: "Tilt Neon", var(--font-display), sans-serif;
 }
-.side {
+.signSide {
+  --c: #ff3ec8;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
-}
-.sideThem {
-  margin-left: auto;
-}
-.face {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 2px solid #ff3ec8;
-  background: rgba(255, 62, 200, 0.14);
-  font: 900 18px/1 var(--font-display);
-}
-.faceYou {
-  border-color: #3ee6ff;
-  background: rgba(62, 230, 255, 0.16);
-  font-size: 11px;
-}
-.pts {
-  min-width: 28px;
-  text-align: center;
-  font: 900 30px/1 var(--font-display);
-  text-shadow: 0 0 10px rgba(62, 230, 255, 0.6);
-}
-.mid {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-  justify-items: center;
   gap: 2px;
-  padding: 2px 4px;
-  border: 0;
-  border-radius: 10px;
-  background: none;
-  color: inherit;
+  min-width: 64px;
+  max-width: 34vw;
+}
+.signYou {
+  --c: #3ee6ff;
+}
+.signSide small,
+.signSide b {
+  color: #fff;
+  font-weight: 400;
+  text-shadow:
+    0 0 4px var(--c),
+    0 0 10px var(--c),
+    0 0 22px var(--c);
+}
+.signSide small {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.signSide b {
+  font-size: 46px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.colon {
+  font-style: normal;
+  font-size: 36px;
+  color: #fff;
+  text-shadow:
+    0 0 6px #ff3ec8,
+    0 0 16px #ff3ec8;
+}
+.signLine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 0 8px;
+}
+.state {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #fff;
+  font: 400 15px "Tilt Neon", var(--font-display), sans-serif;
+  text-shadow:
+    0 0 6px #e9ff4a,
+    0 0 14px rgba(233, 255, 74, 0.7);
+}
+.level {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(62, 230, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(62, 230, 255, 0.08);
+  color: #c9f6ff;
+  font: 700 12px var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
 }
-.mid:disabled {
+.level:disabled {
   cursor: default;
 }
-.mid:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-.mid small {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font: 800 10.5px var(--font-display);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #c8c0f0;
-}
-.mapIcon {
-  color: #3ee6ff;
-}
 .boss {
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 6px;
   background: #ff3ec8;
   color: #fff;
-  font: 800 9px var(--font-display);
-}
-.state {
-  max-width: 100%;
-  font: 700 11px var(--font-display);
-  color: #ff8ad8;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font: 800 10px var(--font-display);
 }
 .dots {
+  flex: none;
   display: flex;
   gap: 5px;
 }
 .dots i {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
 }
 .dots .dotYou {
+  border-color: #3ee6ff;
   background: #3ee6ff;
+  box-shadow: 0 0 8px #3ee6ff;
 }
 .dots .dotThem {
+  border-color: #ff3ec8;
   background: #ff3ec8;
+  box-shadow: 0 0 8px #ff3ec8;
 }
+
+/* the arena: edge to edge, its sides fading into the wall */
 .field {
   position: relative;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow:
-    0 0 0 3px rgba(62, 230, 255, 0.3),
-    0 0 24px rgba(255, 62, 200, 0.2),
-    0 10px 24px rgba(6, 2, 20, 0.5);
+  flex: none;
+  max-width: 100%;
 }
 .canvas {
   display: block;
-  width: 100%;
   touch-action: none;
+}
+/* the arena's own edges melt into the wall (no box): a mask on all four sides */
+.field {
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
 }
 .startHint {
   position: absolute;
@@ -142,88 +187,97 @@
   max-width: calc(100% - 24px);
   min-height: 48px;
   padding: 12px 22px;
-  border: 0;
+  border: 2px solid #3ee6ff;
   border-radius: 999px;
-  background: rgba(10, 4, 30, 0.85);
-  box-shadow: 0 0 0 1px rgba(62, 230, 255, 0.4);
+  background: rgba(10, 4, 30, 0.82);
+  box-shadow: 0 0 18px rgba(62, 230, 255, 0.45);
   color: #fff;
-  font: 800 16px var(--font-display);
+  font: 400 18px "Tilt Neon", var(--font-display), sans-serif;
+  text-shadow: 0 0 8px #3ee6ff;
   cursor: pointer;
 }
-/* under the table: the power meter, the Smash button; on touch screens it's also the strip to slide in */
+
+/* under the arena: the power tube and Smash; on touch screens the whole strip is where a thumb slides */
 .pad {
+  flex: none;
+  max-width: 100%;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px 8px 14px;
-  border-radius: 18px;
-  background:
-    repeating-linear-gradient(90deg, rgba(62, 230, 255, 0.08) 0 1px, transparent 1px 22px),
-    rgba(7, 6, 26, 0.85);
-  box-shadow: inset 0 0 0 1px rgba(62, 230, 255, 0.25);
-  color: #fff;
+  gap: 14px;
+  padding: 8px 14px;
 }
 .meter {
   flex: 1;
   min-width: 0;
   display: grid;
-  gap: 5px;
+  gap: 7px;
 }
 .meter small {
-  font: 800 10.5px var(--font-display);
-  letter-spacing: 0.05em;
+  font: 700 11px var(--font-display);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #c8c0f0;
+  color: #c9b8ef;
 }
 .meter em {
-  font: 700 10px var(--font-display);
+  font: 600 12px var(--font-body, system-ui), sans-serif;
   font-style: normal;
-  color: #9a90c8;
+  color: #a898cc;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.segs {
+.tube {
   display: flex;
-  gap: 4px;
+  gap: 5px;
 }
-.segs i {
+.tube i {
   flex: 1;
-  height: 12px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.12);
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.09);
 }
-.segs .segOn {
-  background: #3ee6ff;
-  box-shadow: 0 0 6px rgba(62, 230, 255, 0.6);
+.tube .on {
+  background: #e9ff4a;
+  box-shadow: 0 0 9px #e9ff4a;
 }
-.segs .segHot {
+.tubeHot .on {
   background: #ff3ec8;
-  box-shadow: 0 0 8px rgba(255, 62, 200, 0.8);
+  box-shadow: 0 0 10px #ff3ec8;
 }
 .smash {
   flex: none;
-  min-width: 112px;
-  height: 52px;
-  border: 0;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #9a90c8;
-  font: 900 16px var(--font-display);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 140px;
+  height: 58px;
+  padding: 0 18px;
+  border: 2px solid rgba(233, 255, 74, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #a898cc;
+  font: 400 21px "Tilt Neon", var(--font-display), sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
 }
 .smash:disabled {
   cursor: default;
 }
 .smashReady {
-  background: #ff3ec8;
-  color: #0a0418;
-  box-shadow: 0 0 18px rgba(255, 62, 200, 0.6);
+  border-color: #e9ff4a;
+  background: rgba(233, 255, 74, 0.14);
+  color: #fff;
+  text-shadow: 0 0 8px #e9ff4a;
+  box-shadow: 0 0 20px rgba(233, 255, 74, 0.45);
   animation: pulse 1s ease-in-out infinite;
 }
 .smashArmed {
-  background: #ff7a3e;
-  box-shadow: 0 0 22px rgba(255, 122, 62, 0.8);
+  border-color: #ff7a3e;
+  background: rgba(255, 122, 62, 0.22);
+  box-shadow: 0 0 24px rgba(255, 122, 62, 0.8);
 }
 @keyframes pulse {
   50% {
@@ -235,23 +289,60 @@
     animation: none;
   }
 }
+/* phones: the pad is the thumb's strip; Smash sits big under the right thumb, the meter and hint above the slide room */
+@media (max-width: 559px) {
+  .sign {
+    gap: 12px;
+    padding: 4px 16px;
+  }
+  .signSide b {
+    font-size: 38px;
+  }
+  .signSide small {
+    font-size: 13px;
+  }
+  .colon {
+    font-size: 30px;
+  }
+  .pad {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    align-content: space-between;
+    padding: 10px 14px;
+    background: repeating-linear-gradient(90deg, rgba(62, 230, 255, 0.05) 0 1px, transparent 1px 24px);
+  }
+  .meter em {
+    white-space: normal;
+  }
+  .smash {
+    min-width: 132px;
+    height: 64px;
+  }
+  /* a tall pad (full screen): Smash drops to the bottom right, under the thumb */
+  .padTall .meter {
+    flex-basis: 100%;
+  }
+  .padTall .smash {
+    margin-left: auto;
+    min-width: 168px;
+  }
+}
 .pauseBtn {
-  min-width: 44px;
-  min-height: 40px;
-  margin-left: auto;
-  padding: 0 12px;
-  border-radius: 999px;
-  background: var(--surface-raised);
-  font-size: 15px;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
 }
-.scoreLine {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.ctl {
-  padding: 0 6px;
-  white-space: nowrap;
+.pauseBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 /* the Tour map */
 .map {
@@ -260,7 +351,6 @@
   z-index: 5;
   display: grid;
   grid-template-rows: auto 1fr;
-  border-radius: 18px;
   background: #12062e;
   box-shadow: inset 0 0 0 1px rgba(62, 230, 255, 0.2);
   color: #fff;
@@ -283,7 +373,8 @@
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  font-size: 16px;
+  display: grid;
+  place-items: center;
   cursor: pointer;
 }
 .mapGrid {
@@ -311,8 +402,24 @@
   font: 900 15px var(--font-display);
 }
 .nodeFace {
-  font-size: 20px;
-  line-height: 1.1;
+  --c: #6a6290;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c) 55%, transparent);
+  color: var(--c);
+  font: 800 14px var(--font-display);
+}
+.nodeName {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 600 10px var(--font-display);
+  color: #c9b8ef;
 }
 .node:disabled {
   background: rgba(255, 255, 255, 0.04);
@@ -326,8 +433,8 @@
 }
 .nodeNow {
   box-shadow:
-    inset 0 0 0 2px #c8f53b,
-    0 0 12px rgba(200, 245, 59, 0.3);
+    inset 0 0 0 2px #3ee6ff,
+    0 0 12px rgba(62, 230, 255, 0.35);
 }
 .nodeStars {
   font-size: 10px;

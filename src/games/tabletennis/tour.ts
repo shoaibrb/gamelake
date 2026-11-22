@@ -6,15 +6,15 @@
  */
 import { STYLES, type Style } from "./engine";
 
-export type Rival = { id: "crab" | "owl" | "frog" | "fox" | "penguin" | "octo"; name: string; face: string; color: string };
+export type Rival = { id: "crab" | "owl" | "frog" | "fox" | "penguin" | "octo"; name: string; color: string };
 export const RIVALS: Rival[] = [
-  { id: "penguin", name: "Pip", face: "🐧", color: "#7FB2FF" },
-  { id: "crab", name: "Pinch", face: "🦀", color: "#FF5A6A" },
-  { id: "owl", name: "Hoot", face: "🦉", color: "#FFB03E" },
-  { id: "frog", name: "Zap", face: "🐸", color: "#3EFF8A" },
+  { id: "penguin", name: "Pip", color: "#7FB2FF" },
+  { id: "crab", name: "Pinch", color: "#FF5A6A" },
+  { id: "owl", name: "Hoot", color: "#FFB03E" },
+  { id: "frog", name: "Zap", color: "#3EFF8A" },
 ];
-export const FOX: Rival = { id: "fox", name: "Dash", face: "🦊", color: "#FF7A3E" };
-export const BOSS: Rival = { id: "octo", name: "DJ Octo", face: "🐙", color: "#FF3EC8" };
+export const FOX: Rival = { id: "fox", name: "Dash", color: "#FF7A3E" };
+export const BOSS: Rival = { id: "octo", name: "DJ Octo", color: "#FF3EC8" };
 
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 
