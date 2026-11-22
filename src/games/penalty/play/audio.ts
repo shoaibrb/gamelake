@@ -1,8 +1,12 @@
-// Stadium sound, synthesized (no files): crowd bed that swells on the run-up, the strike, the net, a roar or a groan. Off until switched on.
+// Stadium sound, synthesized (no files): crowd bed that swells on the run-up, the strike, the net, a roar or a groan.
+// Played through the site's shared sound output (sfx.ts), so it follows the one Sound switch every game uses (off until the
+// player turns it on, remembered for every game) and is unlocked by the first tap like every other game's sound.
+import { isMuted, setMuted, sfxOut, unlock } from "../../shared/sfx";
+
 let ctx: AudioContext | null = null;
-let master: GainNode | null = null;
+let master: AudioNode | null = null;
 let crowd: GainNode | null = null;
-let on = false;
+let on = !isMuted();
 
 function noise(c: AudioContext, sec: number, brown = false) {
   const b = c.createBuffer(1, Math.floor(c.sampleRate * sec), c.sampleRate);
@@ -15,40 +19,50 @@ function noise(c: AudioContext, sec: number, brown = false) {
   return b;
 }
 
-function start() {
-  if (ctx) return;
-  ctx = new AudioContext();
-  master = ctx.createGain();
-  master.gain.value = 0.8;
-  master.connect(ctx.destination);
-  const src = ctx.createBufferSource();
-  src.buffer = noise(ctx, 4, true);
-  src.loop = true;
-  const bp = ctx.createBiquadFilter();
-  bp.type = "bandpass";
-  bp.frequency.value = 520;
-  bp.Q.value = 0.6;
-  crowd = ctx.createGain();
-  crowd.gain.value = 0.12;
-  src.connect(bp).connect(crowd).connect(master);
-  src.start();
+/** The shared output once it is running and switched on; the crowd bed starts with it. */
+function out(): boolean {
+  on = !isMuted();
+  if (!on) return false;
+  const o = sfxOut();
+  if (!o) return false;
+  if (ctx !== o.a) {
+    ctx = o.a;
+    const g = ctx.createGain();
+    g.gain.value = 0.8;
+    g.connect(o.out);
+    master = g;
+    const src = ctx.createBufferSource();
+    src.buffer = noise(ctx, 4, true);
+    src.loop = true;
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 520;
+    bp.Q.value = 0.6;
+    crowd = ctx.createGain();
+    crowd.gain.value = 0.12;
+    src.connect(bp).connect(crowd).connect(g);
+    src.start();
+  }
+  return true;
 }
 
 export const sound = {
-  get on() { return on; },
+  get on() { return !isMuted(); },
+  /** Call from a tap: wakes the shared audio (iPhones need a gesture) and starts the crowd if sound is on. */
+  wake() { unlock(); out(); },
   toggle() {
-    on = !on;
-    if (on) start();
-    if (master && ctx) master.gain.setTargetAtTime(on ? 0.8 : 0, ctx.currentTime, 0.05);
-    return on;
+    setMuted(!isMuted());
+    unlock();
+    out();
+    return !isMuted();
   },
   /** 0 = murmur, 1 = everyone on their feet. */
   crowd(level: number) {
-    if (!on || !ctx || !crowd) return;
+    if (!out() || !ctx || !crowd) return;
     crowd.gain.setTargetAtTime(0.1 + level * 0.32, ctx.currentTime, 0.35);
   },
   kick(power: number) {
-    if (!on || !ctx || !master) return;
+    if (!out() || !ctx || !master) return;
     const t = ctx.currentTime;
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.frequency.setValueAtTime(150, t);
@@ -62,7 +76,7 @@ export const sound = {
   },
   net() { burst(0.35, 1800, 0.35, "highpass"); },
   post() {
-    if (!on || !ctx || !master) return;
+    if (!out() || !ctx || !master) return;
     const t = ctx.currentTime;
     for (const f of [910, 1370, 2210]) {
       const o = ctx.createOscillator(), g = ctx.createGain();
@@ -80,7 +94,7 @@ export const sound = {
 };
 
 function burst(sec: number, freq: number, vol: number, type: BiquadFilterType = "bandpass") {
-  if (!on || !ctx || !master) return;
+  if (!out() || !ctx || !master) return;
   const t = ctx.currentTime;
   const s = ctx.createBufferSource();
   s.buffer = noise(ctx, sec);
@@ -94,7 +108,7 @@ function burst(sec: number, freq: number, vol: number, type: BiquadFilterType = 
   s.start(t);
 }
 function swell(sec: number, freq: number, vol: number) {
-  if (!on || !ctx || !master) return;
+  if (!out() || !ctx || !master) return;
   const t = ctx.currentTime;
   const s = ctx.createBufferSource();
   s.buffer = noise(ctx, sec + 0.5, true);

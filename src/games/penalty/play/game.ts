@@ -13,6 +13,7 @@ import { sound } from "./audio";
 import { makeBall } from "./ball";
 import { HUD } from "./hud";
 import { releaseGL } from "../../shared/gl";
+import { AUDIO_EVENT } from "../../shared/sfx";
 
 /** What the page hands the game: the table, and the frame's buttons. */
 export type Host = {
@@ -539,8 +540,30 @@ function toGoal(px: number, py: number): { x: number; y: number } | null {
   return { x: -hit.x, y: THREE.MathUtils.clamp(hit.y, 0.05, 3.6) }; // engine coordinates
 }
 
+/**
+ * Only the last stroke counts (Shoaib, 22 Nov 2026: dragging back and forth charged the power, and a finger resting before it
+ * let go still shot): walking back from the release, the stroke starts where the finger last turned round (it had been higher
+ * on the screen before that), and a finger that stood still for `STILL_MS` before letting go is no flick at all.
+ */
+const STILL_MS = 160;
+function lastStroke(p: Pt[]): Pt[] | "still" {
+  const end = p[p.length - 1];
+  let k = p.length - 1;
+  while (k > 0 && Math.hypot(p[k - 1].x - end.x, p[k - 1].y - end.y) < 6) k--;
+  if (end.t - p[k].t > STILL_MS) return "still";
+  let m = p.length - 1;
+  for (let i = p.length - 2; i >= 0; i--) {
+    if (p[i].y < p[m].y - 25) break; // it had been higher: the finger came back down to start this stroke
+    if (p[i].y > p[m].y) m = i;
+  }
+  return p.slice(m);
+}
+
 /** A swipe → a shot: the end of the swipe is the target, its speed the power, its bend the curl. */
-function shotFromPath(p: Pt[]): Shot | null {
+function shotFromPath(all: Pt[]): Shot | null {
+  const ls = all.length < 2 ? all : lastStroke(all);
+  if (ls === "still") return null;
+  const p = ls;
   if (p.length < 2) return null;
   const a = p[0], b = p[p.length - 1];
   const len = Math.hypot(b.x - a.x, b.y - a.y);
@@ -671,7 +694,11 @@ canvas.addEventListener("pointerup", (e) => {
   lineFade = performance.now() + 700;
   if (phase === "aim") {
     const s = shotFromPath(p);
-    if (!s) { line = null; ring.visible = false; ui.gauge.classList.remove("show"); bubble("Swipe longer, through the ball towards the goal."); return; }
+    if (!s) {
+      line = null; ring.visible = false; ui.gauge.classList.remove("show");
+      bubble(p.length > 2 && lastStroke(p) === "still" ? "Flick it: let go while your finger is still moving." : "Swipe longer, through the ball towards the goal.");
+      return;
+    }
     s.chip = chip || e.shiftKey;
     setLine(s);
     showGauges(s);
@@ -715,7 +742,13 @@ addEventListener("keyup", onKey);
 function setChip(v: boolean) { chip = v; ui.chip.classList.toggle("on", v); }
 ui.chip.onclick = () => setChip(!chip);
 $("fs").onclick = () => host.full();
-ui.snd.onclick = () => { const on = sound.toggle(); ui.snd.classList.toggle("on", on); ui.snd.setAttribute("aria-pressed", String(on)); };
+const showSnd = () => { ui.snd.classList.toggle("on", sound.on); ui.snd.setAttribute("aria-pressed", String(sound.on)); };
+ui.snd.onclick = () => { sound.toggle(); showSnd(); };
+showSnd();
+const onAudio = () => showSnd();
+addEventListener(AUDIO_EVENT, onAudio);
+const onTap = () => sound.wake();
+root.addEventListener("pointerdown", onTap);
 
 // Teach me: Hops' face reads the moment for you
 ui.teach.onclick = () => {
@@ -907,8 +940,15 @@ function syncOnline() {
 
 // ---------- loop ----------
 /** The in-goal camera: high behind the goal; on an upright phone further back with a wider lens, so both posts are always in view. */
+const KEEP_FOV = 84;
 function keepCam() {
-  if (root.clientWidth < root.clientHeight) { camPosT.set(0, 9.0, 9.0); camLookT.set(0, 0, -6); }
+  // upright phones: as close as the width allows with both posts in view (Shoaib, 22 Nov 2026: it felt too far)
+  // the distance is worked out from the frame's shape so the posts (± 4 m with the frame) just fit the width
+  if (root.clientWidth < root.clientHeight) {
+    const aspect = root.clientWidth / root.clientHeight;
+    const d = 4.0 / (Math.tan(THREE.MathUtils.degToRad(KEEP_FOV / 2)) * aspect);
+    camPosT.set(0, 0.5 + 0.55 * d, 0.84 * d); camLookT.set(0, 0.6, -5);
+  }
   else { camPosT.set(0, 4.6, 8.6); camLookT.set(0, 0.6, -6); }
 }
 function resize() {
@@ -917,7 +957,7 @@ function resize() {
   camera.aspect = w / h;
   const keeping = phase !== "menu" && phase !== "end" && !meShoot;
   // phones held upright: wider lens so the goal fits (wider still in goal)
-  camera.fov = w < h ? (keeping ? 78 : 58) : 42;
+  camera.fov = w < h ? (keeping ? KEEP_FOV : 58) : 42;
   camera.updateProjectionMatrix();
   if (keeping) { keepCam(); cut(); }
 }
@@ -1058,6 +1098,8 @@ const api: PenaltyApi = {
     ro.disconnect();
     removeEventListener("keydown", onKey);
     removeEventListener("keyup", onKey);
+    removeEventListener(AUDIO_EVENT, onAudio);
+    root.removeEventListener("pointerdown", onTap);
     releaseGL(renderer);
     root.innerHTML = "";
   },

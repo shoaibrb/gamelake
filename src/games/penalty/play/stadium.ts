@@ -294,6 +294,7 @@ function hall(glow: THREE.Texture) {
     [0, bf + 0.06, Math.PI, 2 * bx + 0.24], [0, bb - 0.06, 0, 2 * bx + 0.24],
     [-bx - 0.06, (bf + bb) / 2, -Math.PI / 2, bf - bb + 0.24], [bx + 0.06, (bf + bb) / 2, Math.PI / 2, bf - bb + 0.24],
   ];
+  let front: THREE.Mesh | null = null;
   for (const [x, z, ry, len] of ring) {
     const geo = new THREE.BoxGeometry(len, 0.8, 0.12);
     // the same lettering size on every board: the strip repeats by length, not stretched to it
@@ -301,6 +302,7 @@ function hall(glow: THREE.Texture) {
     for (let i = 0; i < uv.count; i++) uv.setX(i, (uv.getX(i) * len) / 17.3);
     const b = new THREE.Mesh(geo, boardMat);
     b.position.set(x, 0.4, z); b.rotation.y = ry; g.add(b);
+    if (!front) { front = b; b.userData.keep = true; }
   }
   // banners on the walls in the kit colours
   const banner = (col: string, text: string) => canvasTex(256, 512, (c) => {
@@ -323,6 +325,8 @@ function hall(glow: THREE.Texture) {
   const fm = new THREE.Mesh(new THREE.PlaneGeometry(26, 8), new THREE.MeshBasicMaterial({ map: fence, transparent: true, opacity: 0.5, depthWrite: false }));
   fm.position.set(0, 4.8, 5.4); fm.rotation.y = Math.PI; fm.userData.keep = true; fenceGroup.add(fm);
   for (let i = 0; i <= 4; i++) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 8.8, 8), steel); p.position.set(-13 + i * 6.5, 4.4, 5.45); p.userData.keep = true; fenceGroup.add(p); }
+  // the board behind the goal goes with the netting: hidden while the in-goal camera sits behind it (it filled the screen)
+  if (front) fenceGroup.add(front);
   g.add(fenceGroup);
 
   // empty bleachers: behind the goal (past the netting) and down the left touchline
