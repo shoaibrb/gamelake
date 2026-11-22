@@ -59,6 +59,8 @@ export type PenaltyApi = {
   menu: () => void;
   /** Kick off a match against Hops. */
   start: (l: Level) => void;
+  /** Hold the match still (the start card is over it, opened from Menu). */
+  pause: (v: boolean) => void;
   destroy: () => void;
 };
 
@@ -1119,6 +1121,8 @@ const api: PenaltyApi = {
     syncOnline();
   },
   menu() { ol = null; openStart(); },
+  // the start card laid over a match from Menu: everything holds still behind it until ✕ (online can't wait, it carries on)
+  pause(v) { if (!ol) frozen = v; },
   start(l) { level = l; startMatch(); },
   destroy() {
     dead = true;

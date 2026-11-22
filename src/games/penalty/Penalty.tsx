@@ -21,6 +21,7 @@ import { finishVs } from "../shared/vs";
 import { texPath } from "../shared/phoneTex";
 import { PHONE_TEX } from "./phoneTex";
 import { peekPlayLink } from "../shared/playLink";
+import { MenuClose, useBlockGameKeys } from "../shared/MenuClose";
 import type { Level } from "./engine";
 import type { EndInfo, OnlineView, PenaltyApi } from "./play/game";
 import { TEXT, fill } from "./strings";
@@ -48,6 +49,9 @@ export function Penalty({ locale }: { locale: Locale }) {
   const [ready, setReady] = useState(false);
   const [queued, setQueued] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Menu pressed during a match: the start card over the match, with ✕ / Escape back to it exactly as it was
+  const [peek, setPeek] = useState(false);
+  const cardRef = useRef<HTMLDivElement | null>(null);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [end, setEnd] = useState<EndCard | null>(null);
@@ -98,6 +102,8 @@ export function Penalty({ locale }: { locale: Locale }) {
   });
 
   const toMenu = () => {
+    setPeek(false);
+    api.current?.pause(false);
     setEnd(null);
     setPhase("menu");
     setQueued(false);
@@ -127,9 +133,8 @@ export function Penalty({ locale }: { locale: Locale }) {
           send: (m) => tableRef.current.send({ t: "move", m }),
           full: () => toggleFull(fullRef.current, coarse),
           menu: () => {
-            if (tableRef.current.view) tableRef.current.leave();
-            setMode("hops");
-            toMenuRef.current();
+            made?.pause(true);
+            setPeek(true);
           },
           ready: () => {
             setReady(true);
@@ -184,7 +189,20 @@ export function Penalty({ locale }: { locale: Locale }) {
     }
   }, [ready, queued, level]);
 
+  const closePeek = () => {
+    setPeek(false);
+    api.current?.pause(false);
+  };
+  useBlockGameKeys(peek, cardRef);
+
   const kickOff = () => {
+    // from Menu during an online match: Kick off leaves that table for a match against Hops
+    if (peek && tableRef.current.view) {
+      tableRef.current.leave();
+      setMode("hops");
+    }
+    setPeek(false);
+    api.current?.pause(false);
     try {
       localStorage.setItem("gl-penalty-level", level);
     } catch {
@@ -228,7 +246,7 @@ export function Penalty({ locale }: { locale: Locale }) {
   useOnlineClose(leave);
 
   const pct = progress == null ? null : Math.round(progress * 100);
-  const showStart = phase === "menu" && !online && !end;
+  const showStart = ((phase === "menu" && !online) || peek) && !end;
 
   return (
     <GameShell
@@ -274,7 +292,8 @@ export function Penalty({ locale }: { locale: Locale }) {
         {showStart && (
           <div className={`${s.root} ${w.layer}`} data-wait={!ready || undefined}>
             <div className="over show">
-              <div className="card">
+              <div className="card" ref={cardRef}>
+                {peek && <MenuClose locale={locale} onClose={closePeek} />}
                 <h1>{t.title}</h1>
                 <div className="lbl">{t.vsHops}</div>
                 <div className="lvs">
@@ -295,7 +314,15 @@ export function Penalty({ locale }: { locale: Locale }) {
                 >
                   <span>{ready ? t.kickOff : queued ? `${t.loading} ${pct ?? 0}%` : t.kickOff}</span>
                 </button>
-                <button type="button" className="alt" onClick={() => setMode("online")}>
+                <button
+                  type="button"
+                  className="alt"
+                  onClick={() => {
+                    if (peek && !online) toMenu();
+                    else setPeek(false);
+                    setMode("online");
+                  }}
+                >
                   {t.online}
                 </button>
                 <div className="note">{failed ? t.loadFail : t.note}</div>
