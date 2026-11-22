@@ -1057,7 +1057,7 @@ page full screen; run 2 workers at most or pages dev falls over).
 Games that play better upright show "Turn your phone upright" over the page while a touch screen is on its side (max-height 540, like
 Pool): the shared `src/games/shared/Upright.tsx` (12 locales, generic line, optional `name`), mounted by `GameSwitch` for the ids in
 `UPRIGHT` (boards, keyboard word games, tall arcade fields). Its full screen also locks the screen upright where the browser allows.
-Pool, Gomoku, Hangman, Star Battle, Word Hive, Tangram and Fruit Merge draw their own card (not in the list). Every word game and quiz plays upright (Shoaib, 21 Nov 2026: "better off as portrait"; Hopsketch, a drawing game, stays out).
+Pool, Gomoku, Hangman, Star Battle, Word Hive, Tangram and Fruit Merge draw their own card (not in the list). Every word game and quiz plays upright (Shoaib, 21 Nov 2026: "better off as portrait"); Hopsketch too since 22 Nov 2026 (Shoaib).
 A new portrait game goes in
 `UPRIGHT`; games that also play well sideways (card tables, Mahjong, Jigsaw, racers, Mini Golf) stay out.
 
@@ -1661,7 +1661,7 @@ Together `?play=` link skips it; `useOnlineClose` brings the × back to it). Gue
 award balloons for local AND online games (`endSkin`). Sizing: the body under the bar is measured (width + height); the bar heights round
 the canvas are fixed in the CSS and mirrored in code (`PLAYERS`, `WORD`, `TOOLS_H`, `GUESS`, `STRIP`, `LOCAL`). Layouts: wide ≥ 880
 (tools rail left, cast + guesses right), mid 760–880 (rail, players over the canvas), phone (stacked); on phones the pick / pass / answer
-cards cover the column under the word bar (`overlayCol`), never only the canvas. Cover `/home/claude/hsmock/cover.py` (lighthouse doodle
+cards cover the column under the word bar (`overlayCol`), never only the canvas. Phones centre the canvas in the room left (`.mainFill > .stage` auto margins: tools and guesses sit at the bottom); computers give the side column's guesses panel the room left (`.side > .feedPanel` flexes, compact cast), so guesses never shrink to a sliver on the page. Upright only (`UPRIGHT`). Cover `/home/claude/hsmock/cover.py` (lighthouse doodle
 in a comic panel, no words). Tests `/home/claude/tests/hopsketch/play.py` (phone, desktop, phone full screen: 2 players to the end card
 with a right guess) and `net.py` (two browsers on wrangler dev + pages dev: invite, a right guess, both screens).
 

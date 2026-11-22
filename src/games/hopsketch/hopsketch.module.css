@@ -313,6 +313,20 @@
   position: relative;
   height: 100%;
 }
+/* phones: the canvas sits in the middle of the room left, the tools and guesses at the bottom under the thumbs */
+.mainFill > .stage {
+  margin-block: auto;
+}
+/* computers: the guesses take whatever the side column has left (never squeezed to a sliver) */
+.side > .feedPanel {
+  flex: 1 1 130px;
+  min-height: 130px;
+}
+.side > .feedPanel > .feed {
+  flex: 1 1 0;
+  max-height: none;
+  min-height: 0;
+}
 .overlay {
   position: absolute;
   inset: 0;
@@ -1278,4 +1292,16 @@
   .bigTitle {
     font-size: 42px;
   }
+}
+/* the side column's cast is compact so the guesses keep the room */
+.side > .players {
+  gap: 4px;
+  padding: 8px 10px;
+  flex: none;
+}
+.side > .players li {
+  min-height: 28px;
+}
+.side > .players li:not(.capRow) {
+  padding-block: 2px;
 }

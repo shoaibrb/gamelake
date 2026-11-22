@@ -742,7 +742,7 @@ export function Hopsketch({ locale, xmas = false }: { locale: Locale; xmas?: boo
       )}
     </p>
   );
-  const feedEl = (online || (screen === "play" && feed.length > 0)) && (
+  const feedEl = (online || screen === "play") && (
     <div className={s.feedPanel}>
       <span className={s.cap}>{t.guesses}</span>
       <div ref={feedRef} className={s.feed} aria-live="polite">
@@ -1129,7 +1129,7 @@ export function Hopsketch({ locale, xmas = false }: { locale: Locale; xmas?: boo
                 {!wide && localControls}
               </div>
               {wide && (
-                <aside className={s.side} style={{ width: SIDE, maxHeight: ch + 58 }}>
+                <aside className={s.side} style={{ width: SIDE, height: ch + 58 }}>
                   {localControls}
                   {guessBox}
                   {playersStrip}
