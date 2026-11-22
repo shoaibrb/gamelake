@@ -311,6 +311,57 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "끝말잇기를 무료로 즐겨요. 두음법칙도 되고, 홉스와 세 난이도로 겨루거나 친구들과 한 기기로, 오늘의 끝말잇기까지. 설치 없이 바로.",
     },
   },
+  // Stop! (23 Nov 2026): US categories game 12K KD 24, BR stop online 8.9K, DE stadt land fluss online 3.4K, TR isim şehir 2.8K
+  stop: {
+    en: {
+      title: "Categories Game: Play Online Free with Friends",
+      description: "Play the categories game free: one letter, eight categories. Write an answer for each and shout STOP first. Play Hops, the daily letter or friends online.",
+    },
+    es: {
+      title: "Stop: juego de palabras online gratis",
+      description: "Juega gratis al Stop: una letra, ocho categorías. Escribe una palabra en cada una y grita STOP antes que nadie. Contra Hops, el reto diario u online.",
+    },
+    pt: {
+      title: "Stop Online (Adedonha): jogue grátis",
+      description: "Jogue Stop online grátis: uma letra, oito categorias. Escreva uma palavra em cada e grite STOP primeiro. Contra o Hops, a letra do dia ou com amigos.",
+    },
+    tr: {
+      title: "İsim Şehir Oyunu: Ücretsiz Online Oyna",
+      description: "İsim Şehir'i ücretsiz oyna: bir harf, sekiz kategori. Her birine bir cevap yaz, ilk STOP diyen sen ol. Hops'a karşı, günün harfi ya da online.",
+    },
+    fr: {
+      title: "Petit Bac en ligne : jeu gratuit",
+      description: "Joue au Petit Bac en ligne gratuitement : une lettre, huit catégories, un mot pour chacune et crie STOP le premier. Contre Hops ou entre amis.",
+    },
+    de: {
+      title: "Stadt Land Fluss online spielen: kostenlos",
+      description: "Stadt Land Fluss online und kostenlos: ein Buchstabe, acht Kategorien, ein Wort pro Kategorie, als Erster STOPP rufen. Gegen Hops oder mit Freunden.",
+    },
+    it: {
+      title: "Nomi Cose Città online: gioca gratis",
+      description: "Gioca a Nomi Cose Città online gratis: una lettera, otto categorie, una parola per ognuna e grida STOP per primo. Contro Hops o con gli amici.",
+    },
+    pl: {
+      title: "Państwa Miasta online: graj za darmo",
+      description: "Zagraj w Państwa Miasta online za darmo: jedna litera, osiem kategorii, słowo do każdej i pierwszy krzycz STOP. Z Hopsem albo ze znajomymi.",
+    },
+    nl: {
+      title: "Stop! Woordspel: gratis online spelen",
+      description: "Speel het categorieënspel gratis: één letter, acht categorieën, een woord per categorie en roep als eerste STOP. Tegen Hops of online met vrienden.",
+    },
+    sv: {
+      title: "Stopp! Kategorispelet: spela gratis online",
+      description: "Spela kategorispelet gratis: en bokstav, åtta kategorier, ett ord i varje och ropa STOPP först. Mot Hops, dagens bokstav eller med vänner online.",
+    },
+    ja: {
+      title: "ストップゲーム：無料で遊べるオンライン版",
+      description: "お題の文字で8つのカテゴリーを埋めて、だれより先にストップ！ Hopsと3つのレベルで対戦、今日の文字、友だちとオンラインでも遊べます。",
+    },
+    ko: {
+      title: "스톱 게임: 무료로 즐기는 초성 카테고리 게임",
+      description: "초성 하나로 카테고리 여덟 개를 채우고 먼저 스톱! 홉스와 세 난이도로 겨루거나 오늘의 초성, 친구들과 온라인으로도 즐겨요.",
+    },
+  },
   // Yut Nori (21 Nov 2026): KR 윷놀이 3.9K KD 13
   yutnori: {
     en: {

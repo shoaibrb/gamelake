@@ -36,6 +36,7 @@ import { hidden } from "./hidden";
 import { janggi } from "./janggi";
 import { go } from "./go";
 import { wordchain } from "./wordchain";
+import { stop } from "./stop";
 import { shogi } from "./shogi";
 import { koikoi } from "./koikoi";
 import { penalty } from "./penalty";
@@ -130,6 +131,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   janggi,
   go,
   wordchain,
+  stop,
   shogi,
   koikoi,
   penalty,

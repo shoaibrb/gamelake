@@ -164,6 +164,29 @@ const fr: GuideSet = {
         ["Peut-on jouer à la chaîne de mots en ligne avec des amis ?", "Oui. Appuie sur En ligne sur la carte de départ pour créer une table et envoyer le lien à tes amis, ou utilise Partie rapide pour jouer avec quelqu’un qui joue dans ta langue. De 2 à 4 personnes jouent chacune leur tour ; si ton temps est écoulé ou si tu abandonnes, tu es éliminé, et le dernier en jeu gagne. Hops prend les places vides."],
       ],
     },
+    stop: {
+      intro:
+        "Joue au Petit Bac en ligne gratuitement : une lettre, huit catégories et une course pour tout remplir. Écris un pays, une ville, un animal et plus encore qui commencent par la lettre, puis appuie sur STOP avant les autres. Contre Hops en Facile, Normal ou Difficile, avec la lettre du jour ou en ligne de 2 à 8 amis.",
+      howTo: [
+        "Choisis le niveau de Hops et appuie sur Jouer. Une lettre apparaît sur la tuile dorée.",
+        "Écris une réponse par catégorie qui commence par cette lettre. La coche verte indique qu'elle commence bien.",
+        "Quand les huit sont remplies, appuie sur STOP. Les autres ont trois secondes pour finir leur mot.",
+        "Puis on compare : une réponse que personne d'autre n'a vaut 10, une réponse partagée 5, une case vide ou fausse 0. Une partie se joue en cinq lettres.",
+      ],
+      tips: [
+        "Remplis d'abord les catégories faciles (prénoms, pays, animaux), puis reviens aux plus dures.",
+        "Les réponses originales rapportent double : Malte bat Maroc si tout le monde écrit Maroc.",
+        "Surveille les autres : si quelqu'un approche des huit, mieux vaut écrire quelque chose partout que chercher le mot parfait.",
+        "Couleurs et objets de la maison sont courts pour certaines lettres. Les nuances comptent : mauve, moutarde, marron.",
+      ],
+      faq: [
+        ["Comment jouer au Petit Bac ?", "On tire une lettre et chacun écrit un mot par catégorie qui commence par elle : pays, ville, animal, prénom… Le premier qui a tout rempli dit STOP, et les réponses uniques rapportent le plus."],
+        ["Le Petit Bac en ligne est-il gratuit ?", "Oui, entièrement, sans inscription ni téléchargement. Une feuille et un crayon ne sont plus nécessaires."],
+        ["Et si ma réponse n'est pas acceptée ?", "Hops vérifie les réponses dans son carnet. Si la tienne existe mais n'y est pas, touche Je la compte : elle rapporte des points et la partie devient un entraînement pour garder le classement juste."],
+        ["Peut-on jouer en ligne entre amis ?", "Oui. Touche En ligne sur la carte de départ et envoie le lien. De 2 à 8 joueurs reçoivent la même lettre, personne ne voit les mots des autres avant la fin et chacun peut barrer une réponse douteuse. Hops prend les places libres."],
+        ["Y a-t-il un défi du jour ?", "Oui. Chaque jour, tout le monde a la même lettre et les mêmes catégories, avec 90 secondes pour les remplir. Tes points vont au classement du jour."],
+      ],
+    },
     yutnori: {
       intro:
         "Joue gratuitement au Yut Nori en ligne, le jeu de plateau coréen du Nouvel An lunaire (Seollal). Lance quatre bâtons de bois, fais avancer tes quatre pions sur le plateau de 29 cases et ramène-les tous avant les autres. Affronte Hops en Facile, Normal ou Difficile, joue à 2 à 4 sur un même appareil ou avec des amis en ligne.",

@@ -164,6 +164,29 @@ const de: GuideSet = {
         ["Kann ich Wortkette online mit Freunden spielen?", "Ja. Tippe auf der Startkarte auf Online, um einen Tisch zu öffnen und deinen Freunden den Link zu schicken, oder nutze Schnelles Spiel, um jemanden zu treffen, der in deiner Sprache spielt. 2 bis 4 Personen sind abwechselnd dran; läuft deine Zeit ab oder gibst du auf, bist du raus, und wer zuletzt übrig ist, gewinnt. Hops setzt sich auf freie Plätze."],
       ],
     },
+    stop: {
+      intro:
+        "Spiel Stadt Land Fluss online und kostenlos: ein Buchstabe, acht Kategorien und ein Wettlauf, sie alle zu füllen. Schreib ein Land, eine Stadt, ein Tier und mehr mit diesem Anfangsbuchstaben und drück STOPP, bevor es jemand anders tut. Gegen Hops auf Leicht, Normal oder Schwer, mit dem Buchstaben des Tages oder online mit 2 bis 8 Freunden.",
+      howTo: [
+        "Wähl Hops' Stufe und drück Spielen. Auf der goldenen Kachel erscheint ein Buchstabe.",
+        "Schreib zu jeder Kategorie eine Antwort mit diesem Anfangsbuchstaben. Der grüne Haken zeigt, dass der Anfang stimmt.",
+        "Sind alle acht gefüllt, drück STOPP. Die anderen haben noch drei Sekunden für ihr Wort.",
+        "Dann wird verglichen: eine Antwort, die sonst niemand hat, gibt 10 Punkte, eine doppelte 5, eine leere oder falsche 0. Ein Spiel hat fünf Buchstaben.",
+      ],
+      tips: [
+        "Füll zuerst die leichten Kategorien (Vornamen, Länder, Tiere) und komm dann zu den schweren zurück.",
+        "Ausgefallene Antworten zählen doppelt: Malta schlägt Mexiko, wenn alle Mexiko schreiben.",
+        "Behalte die anderen im Blick: Ist jemand fast fertig, schreib lieber in jede Zeile etwas als das perfekte Wort.",
+        "Farben und Dinge im Haus sind bei manchen Buchstaben knapp. Farbtöne zählen: Magenta, Mint, Mauve.",
+      ],
+      faq: [
+        ["Wie spielt man Stadt Land Fluss?", "Ein Buchstabe wird gezogen, und alle schreiben zu jeder Kategorie ein Wort mit diesem Anfang: Stadt, Land, Fluss, Tier, Name … Wer zuerst alles hat, ruft STOPP, und Antworten, die nur einer hat, bringen am meisten."],
+        ["Gibt es hier auch Fluss als Kategorie?", "Unsere Runden ziehen acht von zehn Kategorien: Land, Stadt, Tier, Obst oder Gemüse, Vorname, Beruf, Essen, Kleidung, Ding im Haus und Farbe."],
+        ["Was, wenn meine Antwort nicht anerkannt wird?", "Hops prüft die Antworten mit seinem Notizbuch. Fehlt deine, obwohl sie stimmt, tipp auf Gilt: Sie zählt, und das Spiel wird zum Übungsspiel, damit die Bestenliste fair bleibt."],
+        ["Kann ich mit Freunden online spielen?", "Ja. Tipp auf der Startkarte auf Online und schick den Link. 2 bis 8 Leute bekommen denselben Buchstaben, niemand sieht die Wörter der anderen vor dem Ende, und jeder kann eine zweifelhafte Antwort streichen. Freie Plätze übernimmt Hops."],
+        ["Gibt es eine Tagesaufgabe?", "Ja. Jeden Tag bekommen alle denselben Buchstaben und dieselben Kategorien, mit 90 Sekunden Zeit. Deine Punkte kommen auf die Tagesbestenliste."],
+      ],
+    },
     yutnori: {
       intro:
         "Spiel Yut Nori kostenlos online, das koreanische Brettspiel zum Mondneujahr (Seollal). Wirf vier Holzstäbe, zieh deine vier Figuren über das Brett mit 29 Feldern und bring alle vor den anderen nach Hause. Spiel gegen Hops auf Leicht, Normal oder Schwer, abwechselnd mit 2 bis 4 Spielern an einem Gerät oder online mit Freunden.",

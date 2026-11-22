@@ -85,6 +85,8 @@ const SPECS: Record<string, S> = {
   spotdiff: s("bright", 55, 100, "piano", "whistle", "rim", { upright: true }),
   // Hidden Objects plays its look's own track (hidden/looks.ts); this is the fallback
   hidden: s("bright", 60, 108, "piano", "whistle", "shaker", { upright: true }),
+  // Stop!: a bouncy game-show combo, electric piano and bells over a shaker
+  stop: s("drive", 52, 112, "ep", "bell", "shaker"),
   // Word Chain: a plucked harp like a gayageum over a soft rim groove
   wordchain: s("folk", 46, 88, "harp", "none", "rim"),
   // Cinder Cove: a warm night by the sea, plucked strings and bells over a soft rim groove

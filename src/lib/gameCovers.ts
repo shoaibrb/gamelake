@@ -28,6 +28,7 @@ export type GameArt =
   | "typing"
   | "maze"
   | "wordchain"
+  | "stop"
   | "yutnori"
   | "janggi"
   | "shogi"
@@ -144,7 +145,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
-  "crossword", "sudoku", "minesweeper", "chess", "shogi", "go", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "spotdiff", "hidden", "reaction", "typing", "maze", "wordchain", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
+  "crossword", "sudoku", "minesweeper", "chess", "shogi", "go", "snake", "tictactoe", "wordsearch", "connect4", "gomoku", "starbattle", "wordhive", "tangram", "fruitmerge", "applegame", "spotdiff", "hidden", "reaction", "typing", "maze", "wordchain", "stop", "koikoi", "daifugo", "karuta", "yutnori", "janggi",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",

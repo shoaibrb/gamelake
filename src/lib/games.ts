@@ -487,6 +487,31 @@ export const games: Game[] = [
     },
   },
   {
+    id: "stop",
+    art: "stop",
+    category: "word",
+    daily: true,
+    // Ahrefs 23 Nov 2026: US categories game 12K KD 24 (scattergories online 9.4K KD 0: a brand, not our name); BR stop online 8.9K KD 6;
+    // DE stadt land fluss online 3.4K KD 3; TR isim şehir 2.8K KD 0 (+ isim şehir oyunu 2.8K); ES stop juego 1.4K KD 15; IT nomi cose città
+    // online 1.7K KD 2; FR petit bac en ligne 1.1K; PL państwa miasta online 800; NL pim pam pet 3.2K is a brand (generic terms under 100)
+    name: { en: "Stop! Categories", es: "Stop", pt: "Stop (Adedonha)", tr: "İsim Şehir", fr: "Petit Bac", de: "Stadt Land Fluss", it: "Nomi Cose Città", pl: "Państwa Miasta", nl: "Stop!", sv: "Stopp!", ja: "ストップゲーム", ko: "스톱 게임" },
+    slug: { en: "categories-game", es: "juego-stop", pt: "stop-online", tr: "isim-sehir", fr: "petit-bac", de: "stadt-land-fluss", it: "nomi-cose-citta", pl: "panstwa-miasta", nl: "stop-woordspel", sv: "stopp", ja: "stop-game", ko: "stop-game" },
+    blurb: {
+      en: "A letter, eight categories, one race. Fill them all and shout STOP before your friends or Hops do.",
+      es: "Una letra, ocho categorías y una carrera. Rellénalas todas y grita STOP antes que tus amigos o Hops.",
+      pt: "Uma letra, oito categorias, uma corrida. Preencha tudo e grite STOP antes dos amigos ou do Hops.",
+      tr: "Bir harf, sekiz kategori. Hepsini doldur ve arkadaşlarından ya da Hops'tan önce STOP de.",
+      fr: "Une lettre, huit catégories, une course. Remplis tout et crie STOP avant tes amis ou Hops.",
+      de: "Ein Buchstabe, acht Kategorien, ein Wettlauf. Füll alles aus und ruf STOPP vor deinen Freunden oder Hops.",
+      it: "Una lettera, otto categorie, una sfida. Riempile tutte e grida STOP prima degli amici o di Hops.",
+      pl: "Jedna litera, osiem kategorii, jeden wyścig. Wypełnij wszystko i krzyknij STOP przed znajomymi albo Hopsem.",
+      nl: "Eén letter, acht categorieën, één race. Vul alles in en roep STOP voor je vrienden of Hops dat doen.",
+      sv: "En bokstav, åtta kategorier, en kapplöpning. Fyll i allt och ropa STOPP före dina vänner eller Hops.",
+      ja: "お題の文字ひとつで8つのカテゴリーを埋めて、友だちやHopsより先にストップ！",
+      ko: "초성 하나로 카테고리 여덟 개를 채우고, 친구나 홉스보다 먼저 스톱을 외쳐요.",
+    },
+  },
+  {
     id: "maze",
     art: "maze",
     category: "puzzle",

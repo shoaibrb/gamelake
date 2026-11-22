@@ -25,6 +25,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "reaction": { c: "arcade", n: ["Reaction Time Test","Test de Reflejos","Teste de Reflexo","Refleks Testi","Test de Réaction","Reaktionstest","Test Reakcji","Test dei Riflessi","Reactiesnelheid Test","Reaktionstest","反射神経テスト","반응속도 테스트"] },
   "typing": { c: "word", n: ["Typing Practice","Práctica de Mecanografía","Teste de Digitação","Klavye Hız Testi","Test de Dactylographie","10 Finger Schreiben","Test Szybkiego Pisania","Esercizi di Dattilografia","Typetest","Tangentbordsträning","タイピング練習","타자연습"] },
   "wordchain": { c: "word", n: ["Word Chain","Cadena de Palabras","Corrente de Palavras","Kelime Zinciri","Chaîne de Mots","Wortkette","Łańcuch Słów","Catena di Parole","Woordketting","Ordkedja","しりとり","끝말잇기"] },
+  "stop": { c: "word", n: ["Stop! Categories","Stop","Stop (Adedonha)","İsim Şehir","Petit Bac","Stadt Land Fluss","Państwa Miasta","Nomi Cose Città","Stop!","Stopp!","ストップゲーム","스톱 게임"] },
   "maze": { c: "puzzle", n: ["Maze","Laberinto","Labirinto","Labirent","Labyrinthe","Labyrinth","Labirynt","Labirinto","Doolhof","Labyrint","迷路","미로찾기"] },
   "sudoku": { c: "puzzle", n: ["Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","Sudoku","ナンプレ","스도쿠"] },
   "minesweeper": { c: "puzzle", n: ["Minesweeper","Buscaminas","Campo Minado","Mayın Tarlası","Démineur","Minesweeper","Saper","Campo minato","Mijnenveger","Minröj","マインスイーパー","지뢰찾기"] },

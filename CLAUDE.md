@@ -974,6 +974,28 @@ hedge-green wall line; Teach me in cream/honey. The lawn is the table's floor (n
 garden lawn / golden pear / blueberries. Cover from `/home/claude/snakemock/cover.py` (draws with the canvas generator `gen2.py`, saved in the
 project docs as `claude/snake-canvas-gen2.py`). No Daily and no Challenge (Shoaib, 22 Nov 2026: Snake doesn't need them; the mockup's cards were dropped). Test `/home/claude/tests/snake/play.py` (phone + desktop to the end card, sideways card, full-screen corners).
 
+## Stop! (categories game, 23 Nov 2026)
+`src/games/stop/` (id `stop`; names/slugs per market from Ahrefs in games.ts: en Stop! /games/categories-game/, es Stop juego-stop, pt Stop
+stop-online, tr İsim Şehir isim-sehir, fr Petit Bac petit-bac, de Stadt Land Fluss stadt-land-fluss, it Nomi Cose Città, pl Państwa Miasta,
+nl/sv/ja/ko Stop; research in the project doc gamelake-12-market-game-opportunities; Shoaib approved the "Plum Stop" mockup on the canvas
+https://claude.ai/artifact/RYNvayhf1U51nFv9aWYQia). Own Cozy frame, upright only (`UPRIGHT`), Bowlby One (`/fonts/stop.css`).
+- `engine.ts` (shared with the table): 10 categories (`CATS`), 8 a round (`PER_ROUND`), 90 s to write, 3 s "pens down", 5 letters vs Hops
+  (online 3 or 5, option `length`); letters per locale (`LETTERS`: ja kana, ko 초성, tr İ); `fold`/`headOf` keep a language's own letters
+  (sv åäö, tr çğıöşü, pl ą…; ko compares the initial jamo with doubles folded, ja romaji → kana and small/voiced kana to the base);
+  10 points alone, 5 shared (`scoreRound`). An answer in the bank always counts; an unknown one counts unless enough others strike it
+  (`counts`: strikes × 2 ≥ the other people). Hops (`hopsPlan`) knows 45/72/92% of the bank, writes over time and calls STOP only with
+  all eight filled (never reads your answers).
+- Banks: hand-written word lists `scripts/stop/words/<l>.json` + countries/capitals from the flag data, built by
+  `node scripts/stop/build.mjs` into `src/games/stop/banks/<l>.json` (loaded per language with `import()`; it fails on pig/pork words and
+  on a category under 25 words). The table Worker imports all 12.
+- Modes: Easy/Medium/Hard (boards, `stop-<mode>`), Daily (seed `stop-<locale>-<day>`, ONE_SHOT, bit appended to DAILY_BITS), Online 2–8
+  (live plugin `tables/src/plugins/stop.ts`, hz 0: count → write → pens → review (30 s or all Ready) → next letter; others' answers stay
+  on the table until the review, only how many are filled goes out; strikes in the review; Hops fills seats). Offline "Count it" on an
+  unknown answer makes the run practice.
+- Guide how-to-play-categories-game (en). Cover `/home/claude/tools/stop/cover/make.py`. Tests `/home/claude/tools/stop/plugsim.ts`,
+  `/home/claude/tests/stop/play.py` (desktop 5 letters + phone + Daily, out/ on 8791), `net.py` (two browsers on wrangler dev + pages dev
+  8790: hidden answers, a strike, to both end cards), `locales.py` (ja/ko/de/tr/sv typing).
+
 ## Checklist for every new game
 **Online is part of every build (Shoaib, 21 Nov 2026: "for all games, this one and later, online always as part of the build").** A new game
 ships with its online mode in the same release (turn, race or live plugin in `tables/src/plugins/`, `TABLE_GAMES` meta, the online card on

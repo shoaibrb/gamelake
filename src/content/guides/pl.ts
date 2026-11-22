@@ -164,6 +164,29 @@ const pl: GuideSet = {
         ["Czy mogę grać w łańcuch słów online ze znajomymi?", "Tak. Na karcie startowej wybierz Online, aby otworzyć stół i wysłać znajomym link, albo wybierz Szybka gra, żeby zagrać z kimś, kto gra w twoim języku. Od 2 do 4 osób gra po kolei; gdy skończy ci się czas albo się poddasz, odpadasz, a wygrywa ostatnia osoba w grze. Hops zajmuje wolne miejsca."],
       ],
     },
+    stop: {
+      intro:
+        "Zagraj w Państwa Miasta online za darmo: jedna litera, osiem kategorii i wyścig, kto pierwszy wypełni wszystko. Wpisz państwo, miasto, zwierzę i resztę na tę literę, a potem naciśnij STOP przed innymi. Z Hopsem na poziomie Łatwym, Normalnym albo Trudnym, z literą dnia albo online z 2–8 znajomymi.",
+      howTo: [
+        "Wybierz poziom Hopsa i naciśnij Graj. Na złotym kafelku pojawia się litera.",
+        "Do każdej kategorii wpisz odpowiedź na tę literę. Zielony znaczek pokazuje, że początek się zgadza.",
+        "Gdy wszystkie osiem są wypełnione, naciśnij STOP. Pozostali mają trzy sekundy, żeby dokończyć słowo.",
+        "Potem odpowiedzi się porównuje: odpowiedź, której nikt inny nie ma, to 10 punktów, powtórzona 5, pusta albo błędna 0. Gra ma pięć liter.",
+      ],
+      tips: [
+        "Najpierw wypełnij łatwe kategorie (imiona, państwa, zwierzęta), a potem wróć do trudnych.",
+        "Nietypowe odpowiedzi są warte podwójnie: Malta wygrywa z Meksykiem, gdy wszyscy piszą Meksyk.",
+        "Obserwuj innych: jeśli ktoś ma już prawie wszystko, wpisz coś w każdą linię zamiast szukać idealnego słowa.",
+        "Kolorów i rzeczy w domu na niektóre litery jest mało. Odcienie się liczą: miętowy, miedziany, malinowy.",
+      ],
+      faq: [
+        ["Jak grać w Państwa Miasta?", "Losuje się literę i każdy wpisuje do każdej kategorii słowo na tę literę: państwo, miasto, zwierzę, imię… Kto pierwszy wypełni wszystko, woła STOP, a odpowiedzi, których nikt inny nie ma, dają najwięcej."],
+        ["Jakie są kategorie?", "W każdej rundzie losujemy osiem z dziesięciu: państwo, miasto, zwierzę, owoc lub warzywo, imię, zawód, jedzenie, ubranie, rzecz w domu i kolor."],
+        ["Co, jeśli moja odpowiedź nie zostanie przyjęta?", "Hops sprawdza odpowiedzi w swoim notesie. Jeśli twoja jest dobra, ale jej tam nie ma, dotknij Zaliczam: liczy się, a gra staje się treningiem, żeby ranking był uczciwy."],
+        ["Czy mogę grać online ze znajomymi?", "Tak. Dotknij Online na karcie startowej i wyślij link. Od 2 do 8 osób dostaje tę samą literę, nikt nie widzi cudzych słów do końca, a każdy może skreślić wątpliwą odpowiedź. Wolne miejsca zajmuje Hops."],
+        ["Czy jest wyzwanie dnia?", "Tak. Codziennie wszyscy dostają tę samą literę i kategorie, a na wypełnienie mają 90 sekund. Twoje punkty trafiają do rankingu dnia."],
+      ],
+    },
     yutnori: {
       intro:
         "Zagraj za darmo w Yut Nori online, koreańską grę planszową na Nowy Rok Księżycowy (Seollal). Rzuć czterema drewnianymi patyczkami, przesuwaj cztery pionki po planszy z 29 polami i doprowadź wszystkie do domu przed innymi. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym, na zmianę w 2–4 osoby na jednym urządzeniu albo online ze znajomymi.",

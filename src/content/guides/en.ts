@@ -166,6 +166,29 @@ const en: GuideSet = {
         ["Can I play word chain online with friends?", "Yes. Press Online on the start card to make a table and send your friends the link, or use Quick match to meet someone playing in your language. 2 to 4 people take turns; run out of time or give up and you are out, and the last one standing wins. Hops fills any empty seat."],
       ],
     },
+    stop: {
+      intro:
+        "Play the categories game free online: one letter, eight categories, and a race to fill them all. Write a country, a city, an animal and more that start with the letter, then hit STOP before anyone else. Play Hops on Easy, Normal or Hard, try the daily letter, or play 2 to 8 friends online.",
+      howTo: [
+        "Pick Hops' level and press Play. A letter spins up on the gold tile.",
+        "Write one answer per category that starts with that letter. A green tick means it starts right.",
+        "When all eight are filled, press STOP. Everyone else gets three seconds to finish their word.",
+        "Then the answers are compared: an answer nobody else had scores 10, one you share scores 5, an empty or wrong one 0. Five letters make a game.",
+      ],
+      tips: [
+        "Fill the easy categories first (first names, countries, animals), then come back for the hard ones.",
+        "Unusual answers score double: Morocco beats Mexico when everyone writes Mexico.",
+        "Keep an eye on the others: if someone is close to eight, write something in every line rather than the perfect word.",
+        "Colours and things at home are short lists for some letters. Shades count: magenta, mint, mustard.",
+      ],
+      faq: [
+        ["How do you play the categories game?", "A letter is drawn, and everyone writes a word for each category that starts with it: country, city, animal, name and so on. The first to fill all of them calls STOP, and unique answers score the most."],
+        ["Is this the same as Scattergories?", "It is the classic pencil-and-paper game that Scattergories was made from, also called Stop, Stadt Land Fluss, Petit Bac or Name Place Animal Thing. Our version is free and needs no dice or cards."],
+        ["What if my answer isn't accepted?", "Hops checks answers against his notebook of words. If yours is real but missing, tap Count it: it scores, and that game becomes practice so the leaderboard stays fair."],
+        ["Can I play with friends online?", "Yes. Press Online on the start card and send the link. 2 to 8 people get the same letter, nobody sees the others' words until the pens are down, and anyone can strike an answer the table doesn't believe. Hops fills empty seats."],
+        ["Is there a daily challenge?", "Yes. Everyone gets the same letter and categories each day, with 90 seconds to fill them alone. Your points go on the Daily leaderboard."],
+      ],
+    },
     yutnori: {
       intro:
         "Play Yut Nori free online, the Korean board game everyone plays at Seollal (Lunar New Year). Throw four wooden sticks, move your four pieces round the 29-spot board and bring them all home before the others. Play Hops on Easy, Normal or Hard, take turns with 2 to 4 players on one device, or play friends online.",

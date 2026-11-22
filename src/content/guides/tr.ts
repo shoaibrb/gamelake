@@ -164,6 +164,29 @@ const tr: GuideSet = {
         ["Kelime zincirini arkadaşlarımla online oynayabilir miyim?", "Evet. Başlangıç kartında Çevrimiçi'ne bas, bir masa aç ve bağlantıyı arkadaşlarına gönder ya da kendi dilinde oynayan biriyle eşleşmek için Hızlı eşleşme'yi kullan. 2–4 kişi sırayla oynar; süren biter ya da pes edersen oyun dışı kalırsın, son kalan kazanır. Boş koltuklara Hops oturur."],
       ],
     },
+    stop: {
+      intro:
+        "İsim Şehir oyununu ücretsiz online oyna: bir harf, sekiz kategori ve hepsini doldurma yarışı. O harfle başlayan bir ülke, şehir, hayvan ve dahasını yaz, herkesten önce STOP'a bas. Hops'a karşı Kolay, Normal ya da Zor oyna, günün harfini dene ya da 2–8 arkadaşınla online oyna.",
+      howTo: [
+        "Hops'un seviyesini seç ve Oyna'ya bas. Altın taşın üstünde bir harf belirir.",
+        "Her kategoriye o harfle başlayan bir cevap yaz. Yeşil işaret doğru harfle başladığını gösterir.",
+        "Sekizi de dolunca STOP'a bas. Diğerlerinin kelimesini bitirmek için üç saniyesi kalır.",
+        "Sonra cevaplar karşılaştırılır: kimsenin yazmadığı cevap 10, aynı cevap 5, boş ya da yanlış cevap 0 puan. Bir oyun beş harften oluşur.",
+      ],
+      tips: [
+        "Önce kolayları doldur (isim, ülke, hayvan), zorlara sonra dön.",
+        "Farklı cevaplar iki kat değerli: herkes Mısır yazarken Moğolistan yaz.",
+        "Diğerlerini izle: biri yediye geldiyse mükemmel kelimeyi arama, her satıra bir şey yaz.",
+        "Renk ve eşya bazı harflerde zor. Tonlar da sayılır: mor, mürdüm, menekşe.",
+      ],
+      faq: [
+        ["İsim Şehir nasıl oynanır?", "Bir harf seçilir, herkes her kategoriye o harfle başlayan bir kelime yazar: isim, şehir, hayvan, bitki, eşya… Hepsini ilk dolduran STOP der, tek kalan cevaplar en çok puanı alır."],
+        ["Kategoriler hangileri?", "Her harfte on kategoriden sekizi gelir: ülke, şehir, hayvan, meyve-sebze, isim, meslek, yemek, giysi, eşya ve renk."],
+        ["Cevabım kabul edilmezse?", "Hops cevapları defterine bakarak kontrol eder. Cevabın doğru ama defterde yoksa Sayılsın'a dokun: puan alır, o oyun alıştırma sayılır ve sıralama adil kalır."],
+        ["Arkadaşlarla online oynanır mı?", "Evet. Başlangıç kartında Online'a dokun ve bağlantıyı gönder. 2–8 kişi aynı harfi alır, kalemler bırakılana kadar kimse diğerlerinin kelimelerini görmez ve herkes şüpheli bir cevaba itiraz edebilir. Boş koltuklara Hops oturur."],
+        ["Günlük oyun var mı?", "Evet. Her gün herkese aynı harf ve kategoriler, doldurmak için 90 saniye. Puanın günlük sıralamaya girer."],
+      ],
+    },
     yutnori: {
       intro:
         "Kore'nin Ay Yılı (Seollal) tahta oyunu Yut Nori'yi ücretsiz online oyna. Dört tahta çubuğu at, dört taşını 29 noktalı tahtada dolaştır ve hepsini diğerlerinden önce eve götür. Hops'a karşı Kolay, Normal ya da Zor oyna, aynı cihazda 2–4 kişi sırayla oyna ya da arkadaşlarınla online oyna.",

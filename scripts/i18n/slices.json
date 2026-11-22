@@ -335,6 +335,12 @@
   "src/games/stickragdoll/strings.ts": [
    "ruckusStrings"
   ],
+  "src/games/stop/engine.ts": [
+   "LETTERS"
+  ],
+  "src/games/stop/strings.ts": [
+   "stopStrings"
+  ],
   "src/games/sudoku/strings.ts": [
    "own"
   ],

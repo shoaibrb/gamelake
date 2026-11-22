@@ -163,6 +163,29 @@ const it: GuideSet = {
         ["Posso giocare a catena di parole online con gli amici?", "Sì. Tocca Online sulla scheda iniziale per aprire un tavolo e mandare il link agli amici, oppure usa Partita veloce per giocare con qualcuno che gioca nella tua lingua. Da 2 a 4 persone giocano a turno; se finisci il tempo o ti arrendi sei fuori, e vince l’ultimo rimasto. Hops prende i posti liberi."],
       ],
     },
+    stop: {
+      intro:
+        "Gioca a Nomi Cose Città online gratis: una lettera, otto categorie e una sfida a riempirle tutte. Scrivi un paese, una città, un animale e altro che iniziano con la lettera, poi premi STOP prima degli altri. Contro Hops in Facile, Normale o Difficile, con la lettera del giorno o online con 2-8 amici.",
+      howTo: [
+        "Scegli il livello di Hops e premi Gioca. Sulla tessera dorata compare una lettera.",
+        "Scrivi una risposta per categoria che inizi con quella lettera. La spunta verde indica che l'inizio è giusto.",
+        "Quando le hai tutte e otto, premi STOP. Gli altri hanno tre secondi per finire la parola.",
+        "Poi si confrontano: una risposta che nessun altro ha vale 10, una uguale 5, una vuota o sbagliata 0. Una partita dura cinque lettere.",
+      ],
+      tips: [
+        "Riempi prima le categorie facili (nomi, paesi, animali) e torna poi a quelle difficili.",
+        "Le risposte originali valgono il doppio: Malta batte Messico se tutti scrivono Messico.",
+        "Tieni d'occhio gli altri: se qualcuno sta per finire, meglio scrivere qualcosa in ogni riga che cercare la parola perfetta.",
+        "Colori e cose di casa sono pochi per certe lettere. Le sfumature contano: magenta, malva, senape.",
+      ],
+      faq: [
+        ["Come si gioca a Nomi Cose Città?", "Si estrae una lettera e ognuno scrive una parola per categoria che inizi con quella: nome, cosa, città, animale… Chi le riempie tutte per primo dice STOP, e le risposte uniche valgono di più."],
+        ["Ci sono le categorie classiche?", "Ogni lettera usa otto categorie su dieci: paese, città, animale, frutta o verdura, nome, mestiere, cibo, vestito, cosa di casa e colore."],
+        ["E se la mia risposta non viene accettata?", "Hops controlla le risposte nel suo taccuino. Se la tua esiste ma non c'è, tocca Vale: conta, e la partita diventa allenamento così la classifica resta giusta."],
+        ["Si può giocare online con gli amici?", "Sì. Tocca Online nella schermata iniziale e manda il link. Da 2 a 8 persone ricevono la stessa lettera, nessuno vede le parole degli altri fino alla fine e chiunque può contestare una risposta. Hops occupa i posti liberi."],
+        ["C'è una sfida del giorno?", "Sì. Ogni giorno tutti hanno la stessa lettera e le stesse categorie, con 90 secondi per riempirle. I tuoi punti vanno nella classifica del giorno."],
+      ],
+    },
     yutnori: {
       intro:
         "Gioca gratis a Yut Nori online, il gioco da tavolo coreano del Capodanno lunare (Seollal). Lancia quattro bastoncini di legno, muovi le tue quattro pedine sul tabellone da 29 caselle e portale tutte a casa prima degli altri. Sfida Hops in Facile, Normale o Difficile, gioca a turno in 2–4 sullo stesso dispositivo o con gli amici online.",

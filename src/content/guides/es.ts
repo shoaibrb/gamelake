@@ -164,6 +164,29 @@ const es: GuideSet = {
         ["¿Puedo jugar a la cadena de palabras online con amigos?", "Sí. Pulsa En línea en la tarjeta de inicio para crear una mesa y mandar el enlace a tus amigos, o usa Partida rápida para jugar con alguien que juegue en tu idioma. Juegan de 2 a 4 personas por turnos; si se te acaba el tiempo o te rindes, quedas fuera, y gana el último que queda. Hops ocupa los asientos libres."],
       ],
     },
+    stop: {
+      intro:
+        "Juega gratis al Stop online: una letra, ocho categorías y una carrera para rellenarlas todas. Escribe un país, una ciudad, un animal y más que empiecen por la letra y pulsa STOP antes que nadie. Contra Hops en Fácil, Normal o Difícil, con la letra del día o online con 2 a 8 amigos.",
+      howTo: [
+        "Elige el nivel de Hops y pulsa Jugar. Aparece una letra en la ficha dorada.",
+        "Escribe una respuesta por categoría que empiece por esa letra. La marca verde indica que empieza bien.",
+        "Cuando tengas las ocho, pulsa STOP. Los demás tienen tres segundos para acabar su palabra.",
+        "Después se comparan: una respuesta que nadie más tiene vale 10, una repetida 5 y una vacía o incorrecta 0. Cinco letras hacen una partida.",
+      ],
+      tips: [
+        "Rellena primero lo fácil (nombres, países, animales) y vuelve luego a lo difícil.",
+        "Las respuestas raras valen el doble: Marruecos gana a México si todos escriben México.",
+        "Vigila a los demás: si alguien va por siete, mejor escribir algo en cada línea que buscar la palabra perfecta.",
+        "Colores y cosas de casa tienen pocas opciones con algunas letras. Los matices cuentan: magenta, malva, mostaza.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Stop?", "Se saca una letra y cada uno escribe una palabra por categoría que empiece por ella: país, ciudad, animal, nombre… El primero que las rellena todas dice STOP y las respuestas únicas suman más."],
+        ["¿Es lo mismo que el Basta o Tutti Frutti?", "Sí, es el mismo juego de lápiz y papel con otros nombres. Aquí es gratis y no hace falta papel."],
+        ["¿Y si no me aceptan una respuesta?", "Hops comprueba las respuestas con su libreta. Si la tuya existe pero no está, pulsa Que cuente: suma puntos y esa partida pasa a ser de práctica para que la clasificación siga siendo justa."],
+        ["¿Se puede jugar online con amigos?", "Sí. Pulsa Online en la tarjeta de inicio y envía el enlace. De 2 a 8 personas reciben la misma letra, nadie ve las palabras de los demás hasta el final y cualquiera puede tachar una respuesta dudosa. Hops ocupa los asientos libres."],
+        ["¿Hay reto diario?", "Sí. Cada día todos reciben la misma letra y categorías, con 90 segundos para rellenarlas. Tus puntos van a la clasificación diaria."],
+      ],
+    },
     yutnori: {
       intro:
         "Juega gratis al Yut Nori online, el juego de tablero coreano del Año Nuevo lunar (Seollal). Lanza cuatro palos de madera, mueve tus cuatro fichas por el tablero de 29 casillas y llévalas todas a casa antes que los demás. Juega contra Hops en Fácil, Normal o Difícil, por turnos con 2 a 4 jugadores en un dispositivo o con amigos online.",

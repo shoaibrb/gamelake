@@ -1049,6 +1049,16 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 94, 12, 90, 0, 0.05],
     ],
   },
+  // Stop!: a plum game-show stage, faint spotlight rings at two corners
+  stop: {
+    c: ["#3a1858", "#1d0f2e", "#14091f"],
+    ink: "#ffc93c",
+    a: 0.06,
+    marks: [
+      ["rings", 6, 86, 120, 0],
+      ["rings", 94, 12, 90, 0, 0.05],
+    ],
+  },
   // Word Chain: hanji paper, faint rings of ink at two corners
   wordchain: {
     c: ["#f8efdc", "#ead9b6", "#dcc69b"],

@@ -163,6 +163,29 @@ const nl: GuideSet = {
         ["Kan ik woordketting online spelen met vrienden?", "Ja. Tik op Online op de startkaart om een tafel te openen en je vrienden de link te sturen, of gebruik Snel spelen om iemand te treffen die in jouw taal speelt. 2 tot 4 mensen zijn om de beurt; is je tijd op of geef je op, dan lig je eruit, en wie als laatste over is wint. Hops neemt lege plekken in."],
       ],
     },
+    stop: {
+      intro:
+        "Speel het categorieënspel gratis online: één letter, acht categorieën en een race om ze allemaal te vullen. Schrijf een land, een stad, een dier en meer met die beginletter en druk op STOP voor iemand anders dat doet. Tegen Hops op Makkelijk, Normaal of Moeilijk, met de letter van vandaag of online met 2 tot 8 vrienden.",
+      howTo: [
+        "Kies het niveau van Hops en druk op Spelen. Op de gouden tegel verschijnt een letter.",
+        "Schrijf bij elke categorie een antwoord dat met die letter begint. Het groene vinkje betekent dat de beginletter klopt.",
+        "Zijn alle acht gevuld, druk dan op STOP. De anderen hebben nog drie seconden voor hun woord.",
+        "Daarna vergelijken we: een antwoord dat niemand anders heeft is 10 punten, een gedeeld antwoord 5, leeg of fout 0. Een spel heeft vijf letters.",
+      ],
+      tips: [
+        "Vul eerst de makkelijke categorieën (voornamen, landen, dieren) en kom dan terug voor de lastige.",
+        "Bijzondere antwoorden tellen dubbel: Malta wint van Marokko als iedereen Marokko schrijft.",
+        "Let op de anderen: is iemand bijna klaar, schrijf dan liever iets in elke regel dan het perfecte woord.",
+        "Kleuren en dingen in huis zijn bij sommige letters schaars. Tinten tellen mee: mint, mosterd, magenta.",
+      ],
+      faq: [
+        ["Hoe speel je het categorieënspel?", "Er wordt een letter getrokken en iedereen schrijft bij elke categorie een woord met die beginletter: land, stad, dier, naam enzovoort. Wie als eerste alles heeft, roept STOP, en unieke antwoorden leveren het meest op."],
+        ["Is dit hetzelfde als Pim Pam Pet of Stad Land Rivier?", "Het lijkt er sterk op: het is het klassieke spel met pen en papier. Hier speel je het gratis en zonder kaartjes."],
+        ["Wat als mijn antwoord niet wordt goedgekeurd?", "Hops controleert de antwoorden met zijn boekje. Staat het jouwe er niet in terwijl het klopt, tik dan op Telt mee: het telt, en dat spel wordt een oefenspel zodat de ranglijst eerlijk blijft."],
+        ["Kan ik online met vrienden spelen?", "Ja. Tik op Online op de startkaart en stuur de link. 2 tot 8 mensen krijgen dezelfde letter, niemand ziet de woorden van de anderen voor het einde en iedereen kan een twijfelachtig antwoord doorstrepen. Hops neemt lege plekken."],
+        ["Is er een dagopdracht?", "Ja. Elke dag krijgt iedereen dezelfde letter en categorieën, met 90 seconden om ze te vullen. Je punten komen op de dagranglijst."],
+      ],
+    },
     yutnori: {
       intro:
         "Speel Yut Nori gratis online, het Koreaanse bordspel van het maannieuwjaar (Seollal). Gooi vier houten stokjes, zet je vier pionnen over het bord met 29 plekken en breng ze allemaal eerder thuis dan de rest. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, om de beurt met 2 tot 4 spelers op één apparaat of online met vrienden.",

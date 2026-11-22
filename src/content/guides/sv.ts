@@ -163,6 +163,29 @@ const sv: GuideSet = {
         ["Kan jag spela ordkedja online med vänner?", "Ja. Tryck på Online på startkortet för att öppna ett bord och skicka länken till dina vänner, eller använd Snabbmatch för att möta någon som spelar på ditt språk. 2–4 personer turas om; får du slut på tid eller ger upp åker du ut, och den som är kvar sist vinner. Hops tar de tomma platserna."],
       ],
     },
+    stop: {
+      intro:
+        "Spela kategorispelet gratis online: en bokstav, åtta kategorier och en kapplöpning om att fylla i allt. Skriv ett land, en stad, ett djur och mer som börjar på bokstaven och tryck STOPP innan någon annan gör det. Mot Hops på Lätt, Normal eller Svår, med dagens bokstav eller online med 2–8 vänner.",
+      howTo: [
+        "Välj Hops nivå och tryck på Spela. En bokstav dyker upp på den gyllene brickan.",
+        "Skriv ett svar i varje kategori som börjar på bokstaven. Den gröna bocken visar att början stämmer.",
+        "När alla åtta är ifyllda trycker du STOPP. De andra har tre sekunder på sig att skriva klart.",
+        "Sedan jämförs svaren: ett svar ingen annan har ger 10 poäng, ett delat 5 och ett tomt eller fel 0. Ett spel har fem bokstäver.",
+      ],
+      tips: [
+        "Fyll i de lätta kategorierna först (förnamn, länder, djur) och gå sedan tillbaka till de svåra.",
+        "Ovanliga svar ger dubbelt: Malta slår Mexiko när alla skriver Mexiko.",
+        "Håll koll på de andra: är någon nästan klar, skriv något på varje rad i stället för det perfekta ordet.",
+        "Färger och saker i hemmet är få på vissa bokstäver. Nyanser räknas: mint, marinblå, magenta.",
+      ],
+      faq: [
+        ["Hur spelar man kategorispelet?", "En bokstav dras och alla skriver ett ord i varje kategori som börjar på den: land, stad, djur, namn och så vidare. Den som först har allt ropar STOPP, och unika svar ger mest."],
+        ["Vilka kategorier finns?", "Varje bokstav använder åtta av tio: land, stad, djur, frukt eller grönsak, förnamn, yrke, mat, klädesplagg, sak i hemmet och färg."],
+        ["Vad händer om mitt svar inte godkänns?", "Hops kollar svaren i sin anteckningsbok. Saknas ditt fast det stämmer, tryck på Räkna det: det ger poäng och spelet blir ett övningsspel så att topplistan förblir rättvis."],
+        ["Kan jag spela online med vänner?", "Ja. Tryck på Online på startkortet och skicka länken. 2–8 personer får samma bokstav, ingen ser de andras ord förrän pennorna är nere och vem som helst kan stryka ett tveksamt svar. Hops tar tomma platser."],
+        ["Finns det en daglig utmaning?", "Ja. Varje dag får alla samma bokstav och kategorier, med 90 sekunder att fylla i dem. Dina poäng hamnar på dagens topplista."],
+      ],
+    },
     yutnori: {
       intro:
         "Spela Yut Nori gratis online, det koreanska brädspelet som alla spelar på månnyåret (Seollal). Kasta fyra träpinnar, flytta dina fyra pjäser runt brädet med 29 punkter och få hem alla före de andra. Spela mot Hops på Lätt, Normal eller Svår, turas om 2–4 spelare på en enhet eller spela med vänner online.",
