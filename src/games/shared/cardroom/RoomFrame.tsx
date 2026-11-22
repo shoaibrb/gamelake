@@ -19,6 +19,7 @@ import { addFontCss } from "../fontLink";
 import { setMusicTrack } from "../sfx";
 import { COZY, cozyEnd, Icon, ICONS, useCozy } from "../cozy/Cozy";
 import { toggleFull, useSideways } from "../edgeFrame";
+import { MenuClose, useBlockGameKeys } from "../MenuClose";
 import { ROOMS, XMAS_FELT, type RoomId } from "./rooms";
 import { ROOM_STRINGS } from "./strings";
 import { tableTrack } from "./tunes";
@@ -160,6 +161,8 @@ export function RoomFrame({
 
   // the start card: first thing on the page, and again from Menu
   const [open, setOpen] = useState(true);
+  // opened from Menu with a hand on the table: the card gets a ✕ (and Escape) back to it, untouched
+  const [fromMenu, setFromMenu] = useState(false);
   const pickKey = `gl-room-pick-${room.id}`;
   const [pick, setPick] = useState(() => plain.find((m) => m.id === mode)?.id ?? plain.find((m) => m.id === "medium")?.id ?? plain[0]?.id ?? mode);
   useEffect(() => {
@@ -180,7 +183,10 @@ export function RoomFrame({
     lastMode.current = mode;
   }, [mode, daily]);
   useEffect(() => {
-    if (room.ask) setOpen(true);
+    if (room.ask) {
+      setOpen(true);
+      setFromMenu(false);
+    }
   }, [room.ask]);
   // a Together link (?play=…) opens the online card as soon as the table server has answered (the mode row that
   // does this for other games is hidden in the room)
@@ -194,6 +200,12 @@ export function RoomFrame({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [linkMode]);
   const showStart = open && !ended;
+  const peek = showStart && fromMenu;
+  const startRef = useRef<HTMLElement>(null);
+  useBlockGameKeys(peek, startRef);
+  useEffect(() => {
+    if (!open) setFromMenu(false);
+  }, [open]);
 
   const go = (id: string) => {
     setOpen(false);
@@ -243,7 +255,10 @@ export function RoomFrame({
     <div {...ctl.rootProps} className={r.room} data-room={room.id}>
       <header className={r.bar}>
         <div className={r.brand}>
-          <button type="button" className={r.tool} onClick={() => setOpen(true)} aria-label={c.menu} title={c.menu} disabled={showStart}>
+          <button type="button" className={r.tool} onClick={() => {
+              setFromMenu(true);
+              setOpen(true);
+            }} aria-label={c.menu} title={c.menu} disabled={showStart}>
             <Icon d={ICONS.menu} />
           </button>
           <HopChip className={r.hop} quiet />
@@ -269,7 +284,8 @@ export function RoomFrame({
           </div>
           {showStart && (
             <div className={r.startLayer}>
-              <section className={r.start} aria-label={room.title}>
+              <section ref={startRef} className={r.start} aria-label={room.title} onKeyDown={peek ? (e) => e.stopPropagation() : undefined}>
+                {peek && <MenuClose locale={locale} className={r.close} onClose={() => setOpen(false)} />}
                 <div className={r.startHead}>
                   {room.board ? (
                     // eslint-disable-next-line @next/next/no-img-element

@@ -14,7 +14,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -543,6 +543,69 @@ export function WordChain({ locale }: { locale: Locale }) {
   const whoseTurn = online ? (tv && tv.winner === null ? nameOf(tv.turn) : "") : turn < 0 ? t.hops : nameOf(turn);
   const prompt = need ? t.startWith(need[0], need[1]) : t.anyWord;
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={pick === "local" ? t.local : t[pick === "daily" || pick === "online" ? "medium" : pick]}
+      title={t.title}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          {(locale === "ko" ? ["사과", "과자", "자동차"] : locale === "ja" ? ["りんご", "ごりら", "らっぱ"] : ["apple", "eagle", "earth"]).map((w, i) => (
+            <span key={w} className={s.card} style={{ "--tilt": `${(i - 1) * 4}deg` } as CSSProperties}>
+              <b>{w}</b>
+            </span>
+          ))}
+        </div>
+      }
+      diffs={[
+        { id: "easy", label: t.easy, sub: t.easySub },
+        { id: "medium", label: t.medium, sub: t.mediumSub },
+        { id: "hard", label: t.hard, sub: t.hardSub },
+      ]}
+      diff={pick === "local" ? undefined : pick}
+      onDiff={(id) => choose(id as Mode)}
+      extra={
+        <div className={s.localRow}>
+          <span>{t.local}</span>
+          {[2, 3, 4].map((n) => (
+            <button
+              key={n}
+              type="button"
+              className={s.seat}
+              data-on={(pick === "local" && players === n) || undefined}
+              onClick={() => {
+                setPlayers(n);
+                store(PLAYERS, n);
+                choose("local");
+              }}
+            >
+              {t.players(n)}
+            </button>
+          ))}
+        </div>
+      }
+      cards={[
+        {
+          id: "daily",
+          icon: <Icon d={ICONS.cal} />,
+          title: z.daily,
+          sub: t.dailySub,
+          badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+          onClick: () => play("daily"),
+        },
+        ...(onlineMode(table, embedded, "online", o.online).length
+          ? [{ id: "online", icon: <Icon d={ICONS.play} />, title: o.online, sub: t.onlineSub, badge: "2–4", onClick: () => play("online") }]
+          : []),
+      ]}
+      onPlay={() => play(pick)}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -574,7 +637,7 @@ export function WordChain({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" ? (
@@ -585,64 +648,10 @@ export function WordChain({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={pick === "local" ? t.local : t[pick === "daily" || pick === "online" ? "medium" : pick]}
-              title={t.title}
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  {(locale === "ko" ? ["사과", "과자", "자동차"] : locale === "ja" ? ["りんご", "ごりら", "らっぱ"] : ["apple", "eagle", "earth"]).map((w, i) => (
-                    <span key={w} className={s.card} style={{ "--tilt": `${(i - 1) * 4}deg` } as CSSProperties}>
-                      <b>{w}</b>
-                    </span>
-                  ))}
-                </div>
-              }
-              diffs={[
-                { id: "easy", label: t.easy, sub: t.easySub },
-                { id: "medium", label: t.medium, sub: t.mediumSub },
-                { id: "hard", label: t.hard, sub: t.hardSub },
-              ]}
-              diff={pick === "local" ? undefined : pick}
-              onDiff={(id) => choose(id as Mode)}
-              extra={
-                <div className={s.localRow}>
-                  <span>{t.local}</span>
-                  {[2, 3, 4].map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      className={s.seat}
-                      data-on={(pick === "local" && players === n) || undefined}
-                      onClick={() => {
-                        setPlayers(n);
-                        store(PLAYERS, n);
-                        choose("local");
-                      }}
-                    >
-                      {t.players(n)}
-                    </button>
-                  ))}
-                </div>
-              }
-              cards={[
-                {
-                  id: "daily",
-                  icon: <Icon d={ICONS.cal} />,
-                  title: z.daily,
-                  sub: t.dailySub,
-                  badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
-                  onClick: () => play("daily"),
-                },
-                ...(onlineMode(table, embedded, "online", o.online).length
-                  ? [{ id: "online", icon: <Icon d={ICONS.play} />, title: o.online, sub: t.onlineSub, badge: "2–4", onClick: () => play("online") }]
-                  : []),
-              ]}
-              onPlay={() => play(pick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

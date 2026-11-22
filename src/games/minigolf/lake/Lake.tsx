@@ -157,7 +157,7 @@ const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 /** A course's storage name (see ckey), for the start card's stars and best. */
 const ckeyOf = (c: CourseId) => (c === "canyon" ? "canyon9" : c === "neon" ? "neon9" : c === "lily" ? "garden9" : c === "frost" ? "frost9" : c);
 /** A course's best full round over every difficulty, or null. */
-function courseBest(c: CourseId): number | null {
+export function courseBest(c: CourseId): number | null {
   let b: number | null = null;
   for (const m of ["easy", "medium", "hard"]) {
     const v = store<number>(`gl-golf-${ckeyOf(c)}-best-${m}`);
@@ -252,7 +252,7 @@ export function Lake({
   /** The course on screen (the Daily is always Lily Lake) and the one the player picked. */
   course?: CourseId;
   want?: CourseId;
-  onCourse?: (c: CourseId) => void;
+  onCourse?: (c: CourseId, inRound: boolean) => void;
   /** The clubhouse (course picker) is open over the field; `onClub(false)` closes it (Play), `onClub(true)` opens it. */
   club?: boolean;
   onClub?: (open: boolean) => void;
@@ -291,6 +291,11 @@ export function Lake({
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [thinking, setThinking] = useState(false);
   const [ahead, setAhead] = useState(false);
+  // the map was opened from Menu (not the first map of the visit): only then does it get a ✕ back to the round
+  const [fromMenu, setFromMenu] = useState(false);
+  useEffect(() => {
+    if (!club) setFromMenu(false);
+  }, [club]);
   const [dailyDone, setDailyDone] = useState(false);
   const [hint, setHint] = useState(false);
 
@@ -1415,6 +1420,8 @@ export function Lake({
     onClub?.(true);
   };
   const atStart = club && !!onCourse && !!onClub;
+  // the map opened from Menu over a round in progress: a ✕ (and Escape) back to it (Shoaib, 22 Nov 2026)
+  const inRound = !!cd && !g.current.finished && !end && fromMenu;
   const modeName = mode === "daily" ? c.daily : c[mode];
   const courseName = courseNames(lt0, mode === "daily" ? "lily" : course).course;
   const sub = atStart ? lt.club.head : `${courseName} · ${modeName}`;
@@ -1468,7 +1475,14 @@ export function Lake({
           locale={locale}
           title="MINI GOLF"
           sub={sub}
-          onMenu={onClub && !atStart ? () => onClub(true) : undefined}
+          onMenu={
+            onClub && !atStart
+              ? () => {
+                  setFromMenu(true);
+                  onClub(true);
+                }
+              : undefined
+          }
           track={courseName}
           full={full}
           onFull={ctl.toggleFull}
@@ -1564,7 +1578,8 @@ export function Lake({
               locale={locale}
               course={want}
               diff={mode === "daily" ? "easy" : mode}
-              onCourse={onCourse}
+              onCourse={(cid) => onCourse(cid, inRound)}
+              onClose={inRound ? () => onClub?.(false) : undefined}
               onPick={(m: StartPick) => pickMode(m)}
               dailyDone={dailyDone}
               online={!embedded}

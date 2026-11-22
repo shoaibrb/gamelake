@@ -14,7 +14,7 @@ import {
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -865,6 +865,9 @@ export function WordGuess({ locale }: { locale: Locale }) {
     say("think", text);
   };
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
   if (!answers || (!answer && !race)) return <div style={{ minHeight: 640 }} />;
 
   const keys = keyStates(rows.slice(0, shown));
@@ -892,6 +895,56 @@ export function WordGuess({ locale }: { locale: Locale }) {
 
   const z = COZY[locale];
   const raceOk = onlineMode(table, embedded, "race", o.race).length > 0;
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={`${t.streak} ${profile?.dailyStreak ?? 0}`}
+      title={TITLE[locale]}
+      blurb={t.help}
+      hero={
+        <div className={`${s.cafe} ${s.hero}`} aria-hidden="true">
+          <div className={s.board} style={{ "--tile": "40px", "--gap": "6px" } as CSSProperties}>
+            {(HERO_BY[locale] ?? HERO).map(([w, m], r) => (
+              <div key={r} className={s.row}>
+                {Array.from(w).map((ch, i) => (
+                  <span key={i} className={s.tile} data-mark={HERO_MARK[m[i]]}>
+                    {ch}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      }
+      diffs={[
+        { id: "easy", label: c.easy },
+        { id: "medium", label: c.medium },
+        { id: "hard", label: c.hard },
+      ]}
+      diff={diffPick}
+      onDiff={(id) => {
+        setDiffPick(id as "easy" | "medium" | "hard");
+        store(PICK, id);
+        sfx.tap();
+      }}
+      cards={[
+        {
+          id: "daily",
+          icon: <Icon d={ICONS.cal} />,
+          title: z.daily,
+          sub: z.dailySub,
+          badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+          onClick: () => startMode("daily"),
+        },
+        ...(raceOk
+          ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => startMode("race") }]
+          : []),
+      ]}
+      onPlay={() => startMode(diffPick)}
+    />
+  );
 
   return (
     <GameShell
@@ -932,7 +985,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
           locale={locale}
           title={TITLE[locale]}
           mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" ? (
@@ -943,54 +996,10 @@ export function WordGuess({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={`${t.streak} ${profile?.dailyStreak ?? 0}`}
-              title={TITLE[locale]}
-              blurb={t.help}
-              hero={
-                <div className={`${s.cafe} ${s.hero}`} aria-hidden="true">
-                  <div className={s.board} style={{ "--tile": "40px", "--gap": "6px" } as CSSProperties}>
-                    {(HERO_BY[locale] ?? HERO).map(([w, m], r) => (
-                      <div key={r} className={s.row}>
-                        {Array.from(w).map((ch, i) => (
-                          <span key={i} className={s.tile} data-mark={HERO_MARK[m[i]]}>
-                            {ch}
-                          </span>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              }
-              diffs={[
-                { id: "easy", label: c.easy },
-                { id: "medium", label: c.medium },
-                { id: "hard", label: c.hard },
-              ]}
-              diff={diffPick}
-              onDiff={(id) => {
-                setDiffPick(id as "easy" | "medium" | "hard");
-                store(PICK, id);
-                sfx.tap();
-              }}
-              cards={[
-                {
-                  id: "daily",
-                  icon: <Icon d={ICONS.cal} />,
-                  title: z.daily,
-                  sub: z.dailySub,
-                  badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
-                  onClick: () => startMode("daily"),
-                },
-                ...(raceOk
-                  ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => startMode("race") }]
-                  : []),
-              ]}
-              onPlay={() => startMode(diffPick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

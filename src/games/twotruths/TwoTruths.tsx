@@ -539,66 +539,69 @@ export function TwoTruths({ locale }: { locale: Locale }) {
 
   let body: React.ReactNode = null;
 
-  if (!online) {
-    if (!g) {
-      const total = n * laps;
-      body = (
-        <div className={t.col}>
-          <div className={t.group}>
-            <span className={`${t.kick} ${t.red}`}>{x.caseFile}</span>
-            <h2 className={t.h1}>{x.title}</h2>
-            <p className={t.lead}>{x.tagline}</p>
-          </div>
-          <Meter wild seed={3} labels={x.meter} />
-          <div className={t.group}>
-            <span className={t.groupName}>{x.players}</span>
-            <div className={t.names}>
-              {names.map((nm, k) => (
-                <div key={k} className={t.nameRow}>
-                  {av(k, nm || x.namePh(k + 1))}
-                  <input value={nm} maxLength={14} placeholder={x.namePh(k + 1)} aria-label={x.namePh(k + 1)} onChange={(e) => setNames(names.map((v, j) => (j === k ? e.target.value : v)))} />
-                  {names.length > 2 && (
-                    <button type="button" className={t.x} aria-label={x.remove(nameOf(k))} onClick={() => setNames(names.filter((_, j) => j !== k))}>
-                      ×
-                    </button>
-                  )}
-                </div>
-              ))}
-              {names.length < 8 && (
-                <button type="button" className={t.add} onClick={() => setNames([...names, ""])}>
-                  + {x.add}
+  // the title card, also laid over a round in progress by Menu (VelvetFrame's peek)
+  const total = n * laps;
+  const titleCard = (
+    <div className={t.col}>
+      <div className={t.group}>
+        <span className={`${t.kick} ${t.red}`}>{x.caseFile}</span>
+        <h2 className={t.h1}>{x.title}</h2>
+        <p className={t.lead}>{x.tagline}</p>
+      </div>
+      <Meter wild seed={3} labels={x.meter} />
+      <div className={t.group}>
+        <span className={t.groupName}>{x.players}</span>
+        <div className={t.names}>
+          {names.map((nm, k) => (
+            <div key={k} className={t.nameRow}>
+              {av(k, nm || x.namePh(k + 1))}
+              <input value={nm} maxLength={14} placeholder={x.namePh(k + 1)} aria-label={x.namePh(k + 1)} onChange={(e) => setNames(names.map((v, j) => (j === k ? e.target.value : v)))} />
+              {names.length > 2 && (
+                <button type="button" className={t.x} aria-label={x.remove(nameOf(k))} onClick={() => setNames(names.filter((_, j) => j !== k))}>
+                  ×
                 </button>
               )}
             </div>
-          </div>
-          <div className={t.group}>
-            <span className={t.groupName}>{x.pack}</span>
-            <div className={t.chips} role="radiogroup" aria-label={x.pack}>
-              {PACKS.map((p) => (
-                <button key={p} type="button" role="radio" aria-checked={pack === p} className={`${t.chip} ${pack === p ? t.on : ""}`} onClick={() => setPack(p)}>
-                  {x.packs[p]}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className={t.group}>
-            <span className={t.groupName}>{x.length}</span>
-            <div className={t.chips} role="radiogroup" aria-label={x.length}>
-              {TELLS.map((v) => (
-                <button key={v} type="button" role="radio" aria-checked={laps === v} className={`${t.chip} ${laps === v ? t.on : ""}`} onClick={() => setLaps(v)}>
-                  {x.tells(v)}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className={t.foot}>
-            <p className={t.note}>{x.about(Math.max(3, Math.round(total * 1.5)))}</p>
-            <button type="button" className={t.go} onClick={start}>
-              {x.start}
+          ))}
+          {names.length < 8 && (
+            <button type="button" className={t.add} onClick={() => setNames([...names, ""])}>
+              + {x.add}
             </button>
-          </div>
+          )}
         </div>
-      );
+      </div>
+      <div className={t.group}>
+        <span className={t.groupName}>{x.pack}</span>
+        <div className={t.chips} role="radiogroup" aria-label={x.pack}>
+          {PACKS.map((p) => (
+            <button key={p} type="button" role="radio" aria-checked={pack === p} className={`${t.chip} ${pack === p ? t.on : ""}`} onClick={() => setPack(p)}>
+              {x.packs[p]}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className={t.group}>
+        <span className={t.groupName}>{x.length}</span>
+        <div className={t.chips} role="radiogroup" aria-label={x.length}>
+          {TELLS.map((v) => (
+            <button key={v} type="button" role="radio" aria-checked={laps === v} className={`${t.chip} ${laps === v ? t.on : ""}`} onClick={() => setLaps(v)}>
+              {x.tells(v)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className={t.foot}>
+        <p className={t.note}>{x.about(Math.max(3, Math.round(total * 1.5)))}</p>
+        <button type="button" className={t.go} onClick={start} data-v-leave>
+          {x.start}
+        </button>
+      </div>
+    </div>
+  );
+
+  if (!online) {
+    if (!g) {
+      body = titleCard;
     } else if (g.step === "end") {
       body = endView(
         g.score,
@@ -923,7 +926,7 @@ export function TwoTruths({ locale }: { locale: Locale }) {
       noCoach
       look={vel.look}
       lookStyle={vel.style}
-      velvet={{}}
+      velvet={{ peek: !online && g ? titleCard : null }}
       overlay={online && !ov?.done ? <OnlineOverlay table={table} locale={locale} game="twotruths" intro={x.tagline} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={SEAT_COLORS} /> : undefined}
     >

@@ -11,7 +11,7 @@ import { flushSync } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -435,6 +435,36 @@ export function Reaction({ locale }: { locale: Locale }) {
   const modeLabel = race ? o.race : tt.name;
   const hideField = race && (clock.counting || table.phase !== "live");
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={`${t.best} ${(store<number>(bestKey(pick)) ?? 0) || "–"}${store<number>(bestKey(pick)) ? ` ${t.ms}` : ""}`}
+      title={t.title}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          <span className={s.lamp} />
+          <b>219</b>
+          <small>{t.ms}</small>
+        </div>
+      }
+      diffLabel={t.testLabel}
+      diffs={(["visual", "sound", "aim"] as const).map((id) => ({ id, label: t.tests[id].name, sub: t.tests[id].sub }))}
+      diff={pick}
+      onDiff={(id) => {
+        setPick(id as Test);
+        store(PICK, id);
+        sfx.tap();
+      }}
+      cards={raceOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: t.race.intro, badge: z.online, onClick: () => play("race") }] : []}
+      onPlay={() => play(pick)}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -473,35 +503,14 @@ export function Reaction({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? `${modeLabel} · ${Math.min(tries.length + (step === "wait" || step === "go" ? 1 : 0), TRIES)}/${TRIES}` : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={phase === "play" ? <CozyStat label={t.average} value={avg ? `${avg}` : "–"} /> : undefined}
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={`${t.best} ${(store<number>(bestKey(pick)) ?? 0) || "–"}${store<number>(bestKey(pick)) ? ` ${t.ms}` : ""}`}
-              title={t.title}
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  <span className={s.lamp} />
-                  <b>219</b>
-                  <small>{t.ms}</small>
-                </div>
-              }
-              diffLabel={t.testLabel}
-              diffs={(["visual", "sound", "aim"] as const).map((id) => ({ id, label: t.tests[id].name, sub: t.tests[id].sub }))}
-              diff={pick}
-              onDiff={(id) => {
-                setPick(id as Test);
-                store(PICK, id);
-                sfx.tap();
-              }}
-              cards={raceOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: t.race.intro, badge: z.online, onClick: () => play("race") }] : []}
-              onPlay={() => play(pick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

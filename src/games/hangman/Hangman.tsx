@@ -1,5 +1,6 @@
 "use client";
 
+import { MenuLayer, useOwnPeek } from "../shared/MenuClose";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { fromJamo, keyEventJamo } from "../shared/hangul";
 import type { Locale } from "@/lib/i18n";
@@ -456,6 +457,8 @@ export function Hangman({ locale }: { locale: Locale }) {
   );
   const prefsRef = useRef(prefs);
   prefsRef.current = prefs;
+  // Menu lays the menu over the round (Shoaib, 22 Nov 2026): ✕ / Escape go back to it untouched
+  const peek = useOwnPeek(phase === "play");
   const toMenuRef = useRef(toMenu);
   toMenuRef.current = toMenu;
 
@@ -1034,7 +1037,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       <div className={s.brand}>
         <span className={s.title}>{TITLE[locale]}</span>
         {phase === "play" && (
-          <button type="button" className={s.modePill} onClick={toMenu} aria-label={`${u.menu}: ${modeLabel}`}>
+          <button type="button" className={s.modePill} onClick={peek.open} aria-label={`${u.menu}: ${modeLabel}`}>
             <span>{modeLabel}</span>
             {icon(<path d="M6 9l6 6 6-6" />)}
           </button>
@@ -1370,7 +1373,7 @@ export function Hangman({ locale }: { locale: Locale }) {
             <Gallows misses={misses} max={max} state={sceneState} label={t.board(left)} />
             {phase === "play" && !setup && n > 0 && <div className={s.sceneKnots}>{knots}</div>}
             {phase === "play" && (
-              <button type="button" className={`${s.modePill} ${s.scenePill}`} onClick={toMenu} aria-label={`${u.menu}: ${modeLabel}`}>
+              <button type="button" className={`${s.modePill} ${s.scenePill}`} onClick={peek.open} aria-label={`${u.menu}: ${modeLabel}`}>
                 <span>{modeLabel}</span>
                 {icon(<path d="M6 9l6 6 6-6" />)}
               </button>
@@ -1391,7 +1394,15 @@ export function Hangman({ locale }: { locale: Locale }) {
               )
             )}
           </div>
-          {phase === "menu" ? menu : panel}
+          {phase === "menu" ? (
+            menu
+          ) : peek.on ? (
+            <MenuLayer locale={locale} onClose={peek.close} onLeave={toMenu}>
+              {menu}
+            </MenuLayer>
+          ) : (
+            panel
+          )}
         </div>
         {sideways && (
           <div className={s.turn} role="dialog" aria-label={u.turnTitle}>

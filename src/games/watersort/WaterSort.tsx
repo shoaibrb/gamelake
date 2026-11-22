@@ -15,7 +15,7 @@ import { dailyNumber, todayKey } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { addFontCss } from "../shared/fontLink";
 import { chrome } from "../shared/gameStrings";
@@ -991,6 +991,56 @@ export function WaterSort({ locale }: { locale: Locale }) {
   const endSkin = useMemo(() => atelierEnd(kicker), [kicker]);
   const hideJars = race && (counting || table.phase !== "live");
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={t.level(store<number>(levelKey(diffPick)) ?? 1)}
+      title={TITLE[locale]}
+      blurb={t.help}
+      hero={<HeroShelf look={look} />}
+      extra={
+        <LookPicker
+          locale={locale}
+          profile={profile}
+          look={look}
+          onPick={(id) => {
+            setProfile(equip("sort", id));
+            sfx.tap();
+          }}
+        />
+      }
+      diffs={[
+        { id: "easy", label: c.easy },
+        { id: "medium", label: c.medium },
+        { id: "hard", label: c.hard },
+      ]}
+      diff={diffPick}
+      onDiff={(id) => {
+        setDiffPick(id as Mode);
+        store(PICK, id);
+        sfx.tap();
+      }}
+      cards={[
+        {
+          id: "daily",
+          icon: <Icon d={ICONS.cal} />,
+          title: COZY[locale].daily,
+          sub: COZY[locale].dailySub,
+          badge: dailyDone ? COZY[locale].dailyDone : `#${dailyNumber()}`,
+          onClick: () => play("daily"),
+        },
+        ...(raceOk
+          ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: COZY[locale].challenge, sub: COZY[locale].challengeSub, badge: COZY[locale].online, onClick: () => play("race") }]
+          : []),
+      ]}
+      onPlay={() => play(diffPick)}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -1059,7 +1109,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
           locale={locale}
           title={TITLE[locale]}
           mode={phase === "play" ? (race ? o.race : kicker) : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           track={rewardsStrings[locale].names[look]}
           stats={
@@ -1072,51 +1122,10 @@ export function WaterSort({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={t.level(store<number>(levelKey(diffPick)) ?? 1)}
-              title={TITLE[locale]}
-              blurb={t.help}
-              hero={<HeroShelf look={look} />}
-              extra={
-                <LookPicker
-                  locale={locale}
-                  profile={profile}
-                  look={look}
-                  onPick={(id) => {
-                    setProfile(equip("sort", id));
-                    sfx.tap();
-                  }}
-                />
-              }
-              diffs={[
-                { id: "easy", label: c.easy },
-                { id: "medium", label: c.medium },
-                { id: "hard", label: c.hard },
-              ]}
-              diff={diffPick}
-              onDiff={(id) => {
-                setDiffPick(id as Mode);
-                store(PICK, id);
-                sfx.tap();
-              }}
-              cards={[
-                {
-                  id: "daily",
-                  icon: <Icon d={ICONS.cal} />,
-                  title: COZY[locale].daily,
-                  sub: COZY[locale].dailySub,
-                  badge: dailyDone ? COZY[locale].dailyDone : `#${dailyNumber()}`,
-                  onClick: () => play("daily"),
-                },
-                ...(raceOk
-                  ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: COZY[locale].challenge, sub: COZY[locale].challengeSub, badge: COZY[locale].online, onClick: () => play("race") }]
-                  : []),
-              ]}
-              onPlay={() => play(diffPick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

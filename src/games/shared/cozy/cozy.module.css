@@ -189,6 +189,62 @@
   right: 56px;
 }
 
+/* ---------- the start card laid over a game in progress (Menu) ---------- */
+.peek {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  padding: 8px clamp(8px, 2vw, 18px) 10px;
+  background: color-mix(in srgb, var(--cz-full-bg, #f3eadb) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: peekIn 0.18s ease-out both;
+}
+.peekIn {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.peekIn:has(> .close) {
+  padding-top: 46px;
+}
+@keyframes peekIn {
+  from {
+    opacity: 0;
+  }
+}
+.close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cz-tool);
+  color: var(--cz-ink);
+  box-shadow: inset 0 0 0 1px var(--cz-line);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.close:focus-visible {
+  outline: 3px solid var(--cz-accent);
+  outline-offset: 2px;
+}
+/* the title never runs under the ✕ */
+.start[data-peek] > .startHead {
+  padding-right: 46px;
+}
+
 /* ---------- the play area ---------- */
 .body {
   position: relative;
@@ -646,6 +702,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .start,
+  .peek,
   .stars svg[data-on] {
     animation: none;
   }

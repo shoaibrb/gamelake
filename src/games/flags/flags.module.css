@@ -442,22 +442,18 @@
 }
 
 /* ---------- Passport Desk ---------- */
+/* the stamp and the luggage tags lie straight on the desk: no passport card round them (Shoaib, 22 Nov 2026: no container
+   inside the game's container) */
 .card {
   --pp-ink: #1d2f5a;
   box-sizing: border-box;
   width: min(100%, calc(var(--fw) + 64px));
-  padding: 18px 16px 20px;
-  border-radius: 10px;
-  background:
-    repeating-linear-gradient(0deg, rgba(29, 47, 90, 0.05) 0 1px, transparent 1px 22px),
-    radial-gradient(circle at 80% 10%, rgba(185, 68, 58, 0.06), transparent 40%),
-    #f2ead5;
-  color: var(--pp-ink);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(29, 47, 90, 0.12);
+  padding: 6px 0 10px;
 }
 .ask,
 .ask[data-cap] {
-  color: var(--pp-ink);
+  color: #f2ead5;
+  font-size: clamp(15px, 1.5vw, 20px);
   font-family: "Courier Prime", ui-monospace, monospace;
   letter-spacing: 0.02em;
 }
@@ -503,10 +499,10 @@
   background: #b8443a;
   color: #fff;
 }
-.reveal[data-st="ok"] {
+.card[data-compact] .reveal[data-st="ok"] {
   color: #2f7048;
 }
-.reveal[data-st="no"] {
+.card[data-compact] .reveal[data-st="no"] {
   color: #b8443a;
 }
 .field input,
@@ -559,7 +555,7 @@
   background: rgba(29, 47, 90, 0.1);
   color: var(--pp-ink);
 }
-.pips i {
+.card[data-compact] .pips i {
   background: rgba(29, 47, 90, 0.06);
   box-shadow: inset 0 0 0 2px rgba(29, 47, 90, 0.2);
 }

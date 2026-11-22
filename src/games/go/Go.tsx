@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
@@ -687,6 +687,79 @@ export function Go({ locale }: { locale: Locale }) {
   );
   const lastText = lastAt === -2 ? t.none : lastAt === PASS ? t.pass : pointName(n, lastAt);
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={`${pick === "2p" ? t.two : t[pick === "easy" || pick === "hard" ? pick : "medium"]} · ${t.size(size)}`}
+      title={t.title}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          <StoneArt side={BLACK} size={58} />
+          <StoneArt side={WHITE} size={58} />
+        </div>
+      }
+      diffs={[
+        { id: "easy", label: t.easy, sub: t.easySub },
+        { id: "medium", label: t.medium, sub: t.mediumSub },
+        { id: "hard", label: t.hard, sub: t.hardSub },
+      ]}
+      diff={pick === "2p" ? undefined : pick}
+      onDiff={(id) => choose(id as Mode)}
+      extra={
+        <div className={s.sizes}>
+          <span className={cz.label}>{t.board}</span>
+          <div className={cz.diffs} role="radiogroup" aria-label={t.board}>
+            {([9, 13, 19] as Size[]).map((z, i) => (
+              <button
+                key={z}
+                type="button"
+                role="radio"
+                aria-checked={size === z}
+                className={cz.diff}
+                data-on={size === z || undefined}
+                onClick={() => {
+                  setSize(z);
+                  store(SIZE, z);
+                  sfx.tap();
+                }}
+              >
+                <b>{t.size(z)}</b>
+                <small>{t.sizeSub[i]}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+      }
+      cards={[
+        {
+          id: "2p",
+          icon: <Icon d={ICONS.users} />,
+          title: t.two,
+          sub: t.twoSub,
+          onClick: () => (choose("2p"), start("2p")),
+        },
+        ...(onlineMode(table, embedded, "online", o.online).length
+          ? [
+              {
+                id: "online",
+                icon: <Icon d={ICONS.play} />,
+                title: o.online,
+                sub: t.onlineSub,
+                badge: "1:1",
+                onClick: () => start("online"),
+              },
+            ]
+          : []),
+      ]}
+      onPlay={() => start(pick === "2p" ? "medium" : pick)}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -721,78 +794,14 @@ export function Go({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={phase === "play" && wide ? <CozyStat label={t.moves} value={g.ply} /> : undefined}
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={`${pick === "2p" ? t.two : t[pick === "easy" || pick === "hard" ? pick : "medium"]} · ${t.size(size)}`}
-              title={t.title}
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  <StoneArt side={BLACK} size={58} />
-                  <StoneArt side={WHITE} size={58} />
-                </div>
-              }
-              diffs={[
-                { id: "easy", label: t.easy, sub: t.easySub },
-                { id: "medium", label: t.medium, sub: t.mediumSub },
-                { id: "hard", label: t.hard, sub: t.hardSub },
-              ]}
-              diff={pick === "2p" ? undefined : pick}
-              onDiff={(id) => choose(id as Mode)}
-              extra={
-                <div className={s.sizes}>
-                  <span className={cz.label}>{t.board}</span>
-                  <div className={cz.diffs} role="radiogroup" aria-label={t.board}>
-                    {([9, 13, 19] as Size[]).map((z, i) => (
-                      <button
-                        key={z}
-                        type="button"
-                        role="radio"
-                        aria-checked={size === z}
-                        className={cz.diff}
-                        data-on={size === z || undefined}
-                        onClick={() => {
-                          setSize(z);
-                          store(SIZE, z);
-                          sfx.tap();
-                        }}
-                      >
-                        <b>{t.size(z)}</b>
-                        <small>{t.sizeSub[i]}</small>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              }
-              cards={[
-                {
-                  id: "2p",
-                  icon: <Icon d={ICONS.users} />,
-                  title: t.two,
-                  sub: t.twoSub,
-                  onClick: () => (choose("2p"), start("2p")),
-                },
-                ...(onlineMode(table, embedded, "online", o.online).length
-                  ? [
-                      {
-                        id: "online",
-                        icon: <Icon d={ICONS.play} />,
-                        title: o.online,
-                        sub: t.onlineSub,
-                        badge: "1:1",
-                        onClick: () => start("online"),
-                      },
-                    ]
-                  : []),
-              ]}
-              onPlay={() => start(pick === "2p" ? "medium" : pick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

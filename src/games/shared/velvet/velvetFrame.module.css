@@ -192,6 +192,43 @@
 .body > * {
   flex: 1 1 auto;
 }
+.game {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.game > * {
+  flex: 1 1 auto;
+}
+/* the start card laid over a round in progress (Menu): ✕ / Escape go back to it */
+.peek {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--v-bg3) 90%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: peekIn 0.18s ease-out both;
+}
+@keyframes peekIn {
+  from {
+    opacity: 0;
+  }
+}
+.close {
+  position: sticky;
+  top: 10px;
+  float: right;
+  margin: 10px 12px -50px 0;
+  z-index: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .peek {
+    animation: none;
+  }
+}
 
 /* full screen: edge to edge, the bar under the notch, the game takes exactly what's left (its root sizes from --gl-avail-h) */
 :global(html.gl-full) .frame {

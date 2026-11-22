@@ -130,6 +130,8 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   const vel = useVelvet("drawtogether");
   // the title card over the canvas when the game opens (not when joining a table from a link)
   const [intro, setIntro] = useState(true);
+  // the title card opened again from Menu: the drawing is still there, so it gets a ✕ back to it
+  const [introBack, setIntroBack] = useState(false);
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("table") || new URLSearchParams(window.location.search).get("play")) setIntro(false);
   }, []);
@@ -1157,7 +1159,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       endSkin={velvetEnd(locale)}
       look={vel.look}
       lookStyle={vel.style}
-      velvet={{ onMenu: () => setIntro(true) }}
+      velvet={{ onMenu: () => (setIntro(true), setIntroBack(true)) }}
       noCoach
       help={t.help}
       lesson={lesson}
@@ -1169,6 +1171,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
             <VelvetRoot theme={vel.theme}>
               <VelvetTitle
                 locale={locale}
+                onClose={introBack ? () => setIntro(false) : undefined}
                 title={DRAW_TITLE[locale].name}
                 steps={VSTEPS.drawtogether[locale]}
                 alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined}

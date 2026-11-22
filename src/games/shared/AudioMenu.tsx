@@ -77,7 +77,7 @@ export function AudioMenu({
         </svg>
       </button>
       {open && (
-        <div className={a.card} role="group" aria-label={noMusic ? t.sound : `${t.sound} · ${t.music}`}>
+        <div className={a.card} data-am-open role="group" aria-label={noMusic ? t.sound : `${t.sound} · ${t.music}`}>
           <button
             type="button"
             className={a.row}

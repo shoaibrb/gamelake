@@ -1,5 +1,6 @@
 "use client";
 
+import { MenuLayer, useOwnPeek } from "../shared/MenuClose";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
@@ -219,7 +220,9 @@ export function Tangram({ locale }: { locale: Locale }) {
     setEnd(null);
     setPhase("menu");
     setDailyDone(!!store(`gl-tangram-daily-${todayKey()}`));
-  };
+  };  // Menu lays the menu over the game (Shoaib, 22 Nov 2026): ✕ / Escape go back to it untouched
+  const peek = useOwnPeek(phase === "play");
+
 
   const finish = (sec: number) => {
     if (recorded.current) return;
@@ -453,7 +456,7 @@ export function Tangram({ locale }: { locale: Locale }) {
 
   const bar = (
     <div className={s.bar}>
-      <button type="button" className={s.iconBtn} onClick={phase === "play" ? toMenu : undefined} aria-label={t.menu} disabled={phase !== "play"}>
+      <button type="button" className={s.iconBtn} onClick={phase === "play" ? peek.open : undefined} aria-label={t.menu} disabled={phase !== "play"}>
         {icon(<path d="M4 7h16M4 12h16M4 17h16" />)}
       </button>
       <HopChip className={s.hop} quiet />
@@ -532,6 +535,11 @@ export function Tangram({ locale }: { locale: Locale }) {
     >
       <div ref={rootRef} className={s.root} data-phase={phase} data-gl-whole={full || undefined} style={full && fullH ? { height: fullH } : undefined}>
         {bar}
+        {peek.on && (
+          <MenuLayer locale={locale} onClose={peek.close} onLeave={toMenu} className={s.peekLayer} belowPrev>
+            {menu}
+          </MenuLayer>
+        )}
         {phase === "menu" ? (
           menu
         ) : (

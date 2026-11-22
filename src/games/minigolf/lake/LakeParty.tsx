@@ -17,8 +17,8 @@ import { useTable } from "../../shared/useTable";
 import { golfStrings, vsParText } from "../strings";
 import { courseMusic, golfSfx } from "./audio";
 import { bestShot, distField, type Field } from "./brain";
-import { ANG, HZ, POW, angOf, heightAt, type Hole } from "./engine";
-import { lookPoint } from "./Lake";
+import { ANG, HZ, POW, angOf, heightAt, starsFor, type Hole } from "./engine";
+import { courseBest, lookPoint } from "./Lake";
 import {
   ARMED,
   PARTY_STROKES,
@@ -33,7 +33,8 @@ import {
 } from "./party";
 import type { LakeScene } from "./scene";
 import { useBoxSize, useCozy } from "../../shared/cozy/Cozy";
-import { GolfBar, HoleSign, ScoreTicket, golfCss as gs, golfEnd, golfLook, golfOnline, golfRoot, useGolfFont } from "../frame/GolfFrame";
+import { GolfBar, GolfStart, HoleSign, ScoreTicket, golfCss as gs, golfEnd, golfLook, golfOnline, golfRoot, useGolfFont, type StartPick } from "../frame/GolfFrame";
+import { saveCourse } from "./coursePref";
 import { frameStrings } from "../frame/strings";
 import { COURSES, courseNames, isCourse, type CourseId } from "./courses";
 import { lakeStrings } from "./strings";
@@ -887,6 +888,19 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     onSwitch("menu");
   };
   useOnlineClose(toMenu);
+  // Menu lays the course map over the party (Shoaib, 22 Nov 2026): ✕ / Escape go back to it; a pick leaves the party first
+  const [peek, setPeek] = useState(false);
+  const [peekCourse, setPeekCourse] = useState<CourseId>(course);
+  const openPeek = () => {
+    setPeekCourse(course);
+    setPeek(true);
+  };
+  const pickFromPeek = (m: StartPick) => {
+    setPeek(false);
+    if (online) table.leave();
+    saveCourse(peekCourse);
+    onSwitch(m);
+  };
   const timeLeft = hud && hud.ph === "play" ? `${Math.floor(hud.left / 60)}:${String(hud.left % 60).padStart(2, "0")}` : "–";
   const sub = `${lt.course} · ${online ? o.online : f.party}`;
   // the end card: everyone's places, from the last snapshot
@@ -939,8 +953,27 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       below={online && !full ? <OnlineBar table={table} locale={locale} colors={COLORS} showTurn={false} /> : undefined}
     >
       <div {...ctl.rootProps} className={golfRoot}>
-        <GolfBar locale={locale} title="MINI GOLF" sub={sub} onMenu={toMenu} track={lt.course} full={full} onFull={ctl.toggleFull} />
+        <GolfBar locale={locale} title="MINI GOLF" sub={sub} onMenu={openPeek} track={lt.course} full={full} onFull={ctl.toggleFull} />
         <div ref={body} className={gs.body}>
+        {peek && (
+          <GolfStart
+            key={peekCourse}
+            locale={locale}
+            course={peekCourse}
+            diff="easy"
+            onCourse={setPeekCourse}
+            onClose={() => setPeek(false)}
+            onPick={pickFromPeek}
+            dailyDone={false}
+            online={!embedded}
+            best={courseBest(peekCourse)}
+            stars={(id) => {
+              const b = courseBest(id);
+              const hs = COURSES[id].holes;
+              return b === null ? 0 : starsFor(b, hs.reduce((a, h) => a + h.par, 0), hs.length);
+            }}
+          />
+        )}
         <div
           ref={field}
           className={s.field}

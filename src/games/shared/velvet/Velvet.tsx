@@ -5,6 +5,7 @@
  * with its own music (romance.ts). A game wraps its board in <VelvetRoot>, shows <VelvetTitle> before a round,
  * passes `endSkin={velvetEnd(theme, locale)}` to GameShell and `look={v.online}` to OnlineOverlay.
  */
+import { MenuClose } from "../MenuClose";
 import { useEffect, useMemo, type CSSProperties, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../GameShell";
@@ -152,8 +153,11 @@ export function VelvetTitle({
   kicker,
   emblem,
   alone,
+  onClose,
 }: {
   locale: Locale;
+  /** The card was opened from Menu over a game in progress: a ✕ (and Escape) back to it. */
+  onClose?: () => void;
   title: string;
   tagline?: string;
   steps?: readonly string[];
@@ -179,7 +183,7 @@ export function VelvetTitle({
       </ol>
     ) : null;
   const aloneBtn = alone ? (
-    <button type="button" className={v.alone} onClick={() => { unlock(); alone(); }}>
+    <button type="button" className={v.alone} onClick={() => { unlock(); alone(); }} data-v-leave>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
       </svg>
@@ -192,7 +196,8 @@ export function VelvetTitle({
   return (
     // phones (narrow): Start right under the title, the steps after the options, so the first card is one tap away (Shoaib, 21 Nov 2026:
     // most visitors left before ever seeing a question; the Start button sat two screens down)
-    <div className={v.title}>
+    <div className={v.title} data-peek={onClose ? true : undefined}>
+      {onClose && <MenuClose locale={locale} className={v.close} onClose={onClose} />}
       <div className={v.hero}>
         {emblem && <div className={v.emblem}>{emblem}</div>}
         <span className={v.kicker}>{kicker ?? t.kicker}</span>
@@ -200,13 +205,13 @@ export function VelvetTitle({
         {tagline && <p className={v.tagline}>{tagline}</p>}
         {stepList(`${v.steps}${children ? ` ${v.stepsWide}` : ""}`)}
         {children && play && (
-          <button type="button" className={`${v.go} ${v.heroGo} ${v.quickGo}`} onClick={play.onClick} disabled={play.disabled}>
+          <button type="button" className={`${v.go} ${v.heroGo} ${v.quickGo}`} onClick={play.onClick} disabled={play.disabled} data-v-leave>
             {play.label}
           </button>
         )}
         {aloneBtn}
         {!children && play && (
-          <button type="button" className={`${v.go} ${v.heroGo}`} onClick={play.onClick} disabled={play.disabled}>
+          <button type="button" className={`${v.go} ${v.heroGo}`} onClick={play.onClick} disabled={play.disabled} data-v-leave>
             {play.label}
           </button>
         )}
@@ -215,7 +220,7 @@ export function VelvetTitle({
         <div className={v.menu}>
           {children}
           {play && (
-            <button type="button" className={v.go} onClick={play.onClick} disabled={play.disabled}>
+            <button type="button" className={v.go} onClick={play.onClick} disabled={play.disabled} data-v-leave>
               {play.label}
             </button>
           )}

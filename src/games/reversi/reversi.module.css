@@ -2,7 +2,7 @@
 .wrap {
   position: relative;
   z-index: 1;
-  width: min(100%, 600px, max(320px, calc(100dvh - 390px)));
+  width: min(100%, 760px, max(320px, calc(100dvh - 300px)));
   margin: 4px auto;
 }
 .board {
@@ -12,16 +12,12 @@
   grid-template-rows: repeat(8, 1fr);
   gap: 0;
   aspect-ratio: 1;
-  padding: clamp(8px, 2.2vw, 14px);
-  border-radius: 18px;
+  /* the grid itself is the field: no raised rim or plinth round it inside the frame (Shoaib, 22 Nov 2026) */
+  padding: 0;
+  border-radius: 4px;
   background:
     radial-gradient(120% 90% at 46% 30%, rgba(120, 230, 170, 0.22), transparent 60%),
     linear-gradient(160deg, #2e9e6b 0%, #17734c 55%, #0c5236 100%);
-  box-shadow:
-    inset 0 0 0 clamp(8px, 2.2vw, 14px) #0b4a33,
-    inset 0 0 0 calc(clamp(8px, 2.2vw, 14px) + 2px) rgba(4, 30, 20, 0.6),
-    0 8px 0 #06301f,
-    0 20px 30px rgba(2, 16, 12, 0.55);
 }
 .tile {
   position: relative;
@@ -46,7 +42,7 @@
 .board::before {
   content: "";
   position: absolute;
-  inset: clamp(8px, 2.2vw, 14px);
+  inset: 0;
   border-left: 1.5px solid rgba(6, 44, 28, 0.85);
   border-top: 1.5px solid rgba(6, 44, 28, 0.85);
   pointer-events: none;

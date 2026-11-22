@@ -1,5 +1,6 @@
 "use client";
 
+import { MenuLayer, useOwnPeek } from "../shared/MenuClose";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
@@ -638,6 +639,8 @@ export function Hopsketch({ locale, xmas = false }: { locale: Locale; xmas?: boo
   const myLetters = v?.word ? [...v.word].filter((ch) => /[^\s\-'’]/.test(ch)).length : (mask?.filter((c) => c !== " ").length ?? 0);
   const title = gameName("hopsketch", locale);
   const atStart = !online && screen === "setup";
+  // Menu lays the start card over the game (Shoaib, 22 Nov 2026): ✕ / Escape go back to it untouched
+  const menuPeek = useOwnPeek(!atStart);
   const onlineM = modes.find((m) => m.id === "online");
 
   const wordBar = v && (
@@ -930,7 +933,7 @@ export function Hopsketch({ locale, xmas = false }: { locale: Locale; xmas?: boo
       </div>
     </div>
   );
-  const startCard = atStart && (
+  const startCard = (atStart || menuPeek.on) && (
     <div className={s.startWrap}>
       <div className={s.start}>
         <h2 className={s.bigTitle}>{title}!</h2>
@@ -1074,7 +1077,7 @@ export function Hopsketch({ locale, xmas = false }: { locale: Locale; xmas?: boo
     >
       <div {...ctl.rootProps} className={`${cz.root} ${s.root}`}>
         <header className={s.bar}>
-          <button type="button" className={s.btn} onClick={toMenu} aria-label={czs.menu} title={czs.menu}>
+          <button type="button" className={s.btn} onClick={atStart ? toMenu : menuPeek.open} aria-label={czs.menu} title={czs.menu}>
             <CzIcon d={ICONS.menu} />
           </button>
           <HopChip className={s.hop} quiet />
@@ -1088,7 +1091,13 @@ export function Hopsketch({ locale, xmas = false }: { locale: Locale; xmas?: boo
           </button>
         </header>
         <div ref={wrapRef} className={`${s.wrap} ${atStart ? s.wrapStart : ""}`}>
-          {startCard}
+          {atStart
+            ? startCard
+            : menuPeek.on && (
+                <MenuLayer locale={locale} onClose={menuPeek.close} onLeave={toMenu} className={s.peekLayer}>
+                  {startCard}
+                </MenuLayer>
+              )}
           {!atStart && (
             <div className={`${s.layout} ${rail ? s.wideLayout : ""}`}>
               {rail && (

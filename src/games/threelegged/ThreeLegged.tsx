@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
@@ -863,6 +863,35 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
     </div>
   );
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={x.cupName}
+      title={x.title}
+      blurb={x.tagline}
+      hero={<Hero />}
+      diffs={diffs}
+      diff={pick.diff}
+      onDiff={(id) => savePick({ ...pick, diff: id as Diff })}
+      extra={
+        <>
+          {playersPick}
+          {keyTips}
+        </>
+      }
+      cards={onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: o.online, sub: x.onlineSub, badge: "2–8", onClick: playOnline }] : []}
+      playLabel={coarse ? x.playPhone : x.playKeyboard(localN)}
+      onPlay={() => {
+        wantFull();
+        startLocal();
+      }}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -905,7 +934,7 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
           locale={locale}
           title={x.title}
           mode={phase === "play" ? (showGame ? `${x.raceN(hud.ri + 1, COURSES.length)} · ${x.courses[hud.ri]}` : o.online) : undefined}
-          onMenu={phase === "menu" ? undefined : toMenu}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" && showGame ? (
@@ -917,30 +946,10 @@ export function ThreeLegged({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" && (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={x.cupName}
-              title={x.title}
-              blurb={x.tagline}
-              hero={<Hero />}
-              diffs={diffs}
-              diff={pick.diff}
-              onDiff={(id) => savePick({ ...pick, diff: id as Diff })}
-              extra={
-                <>
-                  {playersPick}
-                  {keyTips}
-                </>
-              }
-              cards={onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: o.online, sub: x.onlineSub, badge: "2–8", onClick: playOnline }] : []}
-              playLabel={coarse ? x.playPhone : x.playKeyboard(localN)}
-              onPlay={() => {
-                wantFull();
-                startLocal();
-              }}
-            />
+            {startCard()}
           </div>
         )}
         {phase === "play" && playScreen}

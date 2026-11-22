@@ -74,14 +74,13 @@
   letter-spacing: 2px;
   color: #b8443a;
 }
+/* the chart lies straight on the study's desk: no frame or mount round it (Shoaib, 22 Nov 2026: no container inside the
+   game's container) */
 .mapBox {
   position: relative;
   max-width: 100%;
-  border-radius: 6px;
+  border-radius: 4px;
   overflow: hidden;
-  border: 8px solid #e8d6ae;
-  outline: 2px solid #9c8a66;
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
   background: #c9dbe0;
 }
 .map {

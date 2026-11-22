@@ -6,13 +6,14 @@
  * screen. GameShell draws it for a game that passes `velvet` (like `room`): the shell's mode row, Hops line, level bar and
  * sound switches go. Kept free of Velvet.tsx (music, fonts) so the shared shell stays small.
  */
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { gameName } from "@/lib/gameNames";
 import { AudioMenu } from "../AudioMenu";
 import { HopChip } from "../HopChip";
 import { peekPlayLink } from "../playLink";
 import { useCozy, cz, COZY, Icon, ICONS } from "../cozy/Cozy";
+import { MenuClose, useBlockGameKeys } from "../MenuClose";
 import f from "./velvetFrame.module.css";
 
 export { f as velvetFrameCss };
@@ -20,6 +21,11 @@ export { f as velvetFrameCss };
 export type VelvetFrameSpec = {
   /** Back to the game's start card; without it the menu button picks the current mode again (which resets most games). */
   onMenu?: () => void;
+  /**
+   * While a round is going: the game's own start card (its VelvetTitle or level list). Menu then lays it OVER the round, with a ✕
+   * (and Escape) back to it; Start or a level in it is a real choice and closes the layer (Shoaib, 22 Nov 2026).
+   */
+  peek?: ReactNode;
 };
 
 const MODE: Record<Locale, string> = {
@@ -72,7 +78,22 @@ export function VelvetFrame({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online]);
 
-  const menu = isOnline(mode) ? null : (spec.onMenu ?? (() => onMode(mode)));
+  const [peeking, setPeeking] = useState(false);
+  const canPeek = !!spec.peek && !isOnline(mode);
+  const peekOn = peeking && canPeek;
+  useEffect(() => {
+    if (!canPeek) setPeeking(false);
+  }, [canPeek]);
+  // the game's own "levels" button mid-level asks for the same layer
+  useEffect(() => {
+    if (!canPeek) return;
+    const h = () => setPeeking(true);
+    window.addEventListener("gl-menu-peek", h);
+    return () => window.removeEventListener("gl-menu-peek", h);
+  }, [canPeek]);
+  const layer = useRef<HTMLDivElement>(null);
+  useBlockGameKeys(peekOn, layer);
+  const menu = isOnline(mode) ? null : canPeek ? () => setPeeking(true) : (spec.onMenu ?? (() => onMode(mode)));
   return (
     <div className={f.frame} {...ctl.rootProps}>
       <header className={f.bar}>
@@ -112,7 +133,25 @@ export function VelvetFrame({
           </button>
         </div>
       </header>
-      <div className={f.body}>{children}</div>
+      <div className={f.body}>
+        <div className={f.game} inert={peekOn || undefined}>
+          {children}
+        </div>
+        {peekOn && (
+          <div
+            ref={layer}
+            className={f.peek}
+            onKeyDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              // Start, "partner not with you", a level: a real choice, the layer goes (the game has already moved on)
+              if ((e.target as Element).closest("[data-v-leave]")) setPeeking(false);
+            }}
+          >
+            <MenuClose locale={locale} className={`${cz.tool} ${f.close}`} onClose={() => setPeeking(false)} />
+            {spec.peek}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

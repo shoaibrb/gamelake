@@ -1,5 +1,6 @@
 "use client";
 
+import { MenuLayer, useOwnPeek } from "../shared/MenuClose";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
@@ -146,7 +147,9 @@ export function FruitMerge({ locale }: { locale: Locale }) {
     setEnd(null);
     setPhase("menu");
     setDailyDone(!!store(`gl-fruitmerge-daily-${todayKey()}`));
-  };
+  };  // Menu lays the menu over the game (Shoaib, 22 Nov 2026): ✕ / Escape go back to it untouched
+  const peek = useOwnPeek(phase === "play");
+
 
   const finish = (g: Game) => {
     if (recorded.current) return;
@@ -395,6 +398,35 @@ export function FruitMerge({ locale }: { locale: Locale }) {
     </div>
   );
 
+  const menu = (
+    <div className={s.menu}>
+      <div className={s.menuPile} aria-hidden="true">
+        {[10, 8, 5, 3, 1].map((k, i) => (
+          <span key={k} style={{ left: `${[50, 18, 80, 34, 66][i]}%`, bottom: `${[0, 6, 4, 40, 44][i]}%` }}>
+            <FruitIcon k={k} size={[110, 70, 54, 40, 30][i]} />
+          </span>
+        ))}
+      </div>
+      <h2 className={s.menuTitle}>{t.title}</h2>
+      <p className={s.tagline}>{t.tagline}</p>
+      <ol className={s.rules}>
+        {t.rules.map((r, k) => (
+          <li key={k}>{r}</li>
+        ))}
+      </ol>
+      <button type="button" className={s.primary} onClick={() => begin("solo")}>
+        {t.play}
+      </button>
+      <button type="button" className={s.dailyBtn} onClick={() => !dailyDone && begin("daily")} disabled={dailyDone}>
+        <FruitIcon k={10} size={38} />
+        <span>
+          <b>{t.daily}</b>
+          <small>{dailyDone ? `${t.dailyDone} · ${t.newIn(...untilTomorrow())}` : `${c.dailyTitle(dailyNumber())} · ${t.dailySub}`}</small>
+        </span>
+      </button>
+    </div>
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -422,7 +454,7 @@ export function FruitMerge({ locale }: { locale: Locale }) {
     >
       <div ref={rootRef} className={s.root} data-phase={phase} data-gl-whole={full || undefined} style={full && fullH ? { height: fullH } : undefined}>
         <div className={s.bar}>
-          <button type="button" className={s.iconBtn} onClick={phase === "play" ? toMenu : undefined} disabled={phase !== "play"} aria-label={t.menu}>
+          <button type="button" className={s.iconBtn} onClick={phase === "play" ? peek.open : undefined} disabled={phase !== "play"} aria-label={t.menu}>
             {icon(<path d="M4 7h16M4 12h16M4 17h16" />)}
           </button>
           <HopChip className={s.hop} quiet />
@@ -453,33 +485,13 @@ export function FruitMerge({ locale }: { locale: Locale }) {
             {full ? icon(<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />) : icon(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />)}
           </button>
         </div>
+        {peek.on && (
+          <MenuLayer locale={locale} onClose={peek.close} onLeave={toMenu} className={s.peekLayer} belowPrev>
+            {menu}
+          </MenuLayer>
+        )}
         {phase === "menu" ? (
-          <div className={s.menu}>
-            <div className={s.menuPile} aria-hidden="true">
-              {[10, 8, 5, 3, 1].map((k, i) => (
-                <span key={k} style={{ left: `${[50, 18, 80, 34, 66][i]}%`, bottom: `${[0, 6, 4, 40, 44][i]}%` }}>
-                  <FruitIcon k={k} size={[110, 70, 54, 40, 30][i]} />
-                </span>
-              ))}
-            </div>
-            <h2 className={s.menuTitle}>{t.title}</h2>
-            <p className={s.tagline}>{t.tagline}</p>
-            <ol className={s.rules}>
-              {t.rules.map((r, k) => (
-                <li key={k}>{r}</li>
-              ))}
-            </ol>
-            <button type="button" className={s.primary} onClick={() => begin("solo")}>
-              {t.play}
-            </button>
-            <button type="button" className={s.dailyBtn} onClick={() => !dailyDone && begin("daily")} disabled={dailyDone}>
-              <FruitIcon k={10} size={38} />
-              <span>
-                <b>{t.daily}</b>
-                <small>{dailyDone ? `${t.dailyDone} · ${t.newIn(...untilTomorrow())}` : `${c.dailyTitle(dailyNumber())} · ${t.dailySub}`}</small>
-              </span>
-            </button>
-          </div>
+          menu
         ) : (
           <div className={s.play}>
             {vine}

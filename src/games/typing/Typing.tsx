@@ -12,7 +12,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, ty
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, mulberry32, todayKey } from "../minesweeper/engine";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, cozyEnd, cz, COZY, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, cozyEnd, cz, COZY, Icon, ICONS, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -508,6 +508,46 @@ export function Typing({ locale }: { locale: Locale }) {
   const keyName = (k: string) => (k === ";" ? ";" : k.toLocaleUpperCase(locale === "tr" ? "tr" : "en"));
   const kindArt = { keys: locale === "ko" ? "ㄱ" : "F", words: locale === "ko" ? "가" : ja ? "あ" : "Aa", short: locale === "ko" ? "글" : ja ? "文" : "¶", long: locale === "ko" ? "책" : ja ? "章" : "≡" };
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={`${t.best} ${best ? `${best} ${t.unit}` : "–"}`}
+      title={t.title}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          <span className={s.heroLine}>
+            <i data-m="ok">{locale === "ko" ? "천 리 길도" : ja ? "千里の道も" : "Practice"}</i>
+            <i className={s.caret} />
+            <i data-m="todo">{locale === "ko" ? " 한 걸음부터." : ja ? "一歩から。" : " makes perfect."}</i>
+          </span>
+        </div>
+      }
+      diffLabel={t.kindLabel}
+      diffs={(["keys", "words", "short", "long"] as const).map((k) => ({
+        id: k,
+        label: t[k],
+        sub: k === "keys" && !keyboard ? t.keyboardOnly : t[`${k}Sub` as "keysSub"],
+        art: <span className={s.kindArt}>{kindArt[k]}</span>,
+      }))}
+      diff={pick}
+      onDiff={(id) => {
+        setPick(id as Kind);
+        store(PICK, id);
+        sfx.tap();
+      }}
+      cards={[
+        { id: "daily", icon: <Icon d={ICONS.cal} />, title: z.daily, sub: t.dailySub, badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`, onClick: () => play("daily") },
+        ...(raceOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: t.raceIntro, badge: z.online, onClick: () => play("race") }] : []),
+      ]}
+      onPlay={() => play(pick)}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -546,44 +586,13 @@ export function Typing({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? `${modeLabel} · ${Math.min(li + 1, lines.length || 1)}/${lines.length || 1}` : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" || !texts ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={`${t.best} ${best ? `${best} ${t.unit}` : "–"}`}
-              title={t.title}
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  <span className={s.heroLine}>
-                    <i data-m="ok">{locale === "ko" ? "천 리 길도" : ja ? "千里の道も" : "Practice"}</i>
-                    <i className={s.caret} />
-                    <i data-m="todo">{locale === "ko" ? " 한 걸음부터." : ja ? "一歩から。" : " makes perfect."}</i>
-                  </span>
-                </div>
-              }
-              diffLabel={t.kindLabel}
-              diffs={(["keys", "words", "short", "long"] as const).map((k) => ({
-                id: k,
-                label: t[k],
-                sub: k === "keys" && !keyboard ? t.keyboardOnly : t[`${k}Sub` as "keysSub"],
-                art: <span className={s.kindArt}>{kindArt[k]}</span>,
-              }))}
-              diff={pick}
-              onDiff={(id) => {
-                setPick(id as Kind);
-                store(PICK, id);
-                sfx.tap();
-              }}
-              cards={[
-                { id: "daily", icon: <Icon d={ICONS.cal} />, title: z.daily, sub: t.dailySub, badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`, onClick: () => play("daily") },
-                ...(raceOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: t.raceIntro, badge: z.online, onClick: () => play("race") }] : []),
-              ]}
-              onPlay={() => play(pick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

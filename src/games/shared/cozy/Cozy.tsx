@@ -15,6 +15,7 @@ import { AudioMenu } from "../AudioMenu";
 import { COZY } from "./strings";
 import cz from "./cozy.module.css";
 import { useFull, useFullHeight } from "../edgeFrame";
+import { MenuClose, useBlockGameKeys } from "../MenuClose";
 
 export { cz, COZY };
 
@@ -175,7 +176,92 @@ export function CozyStat({ label, value, sub }: { label: string; value: ReactNod
   );
 }
 
-export type CozyCard = { id: string; icon: ReactNode; title: string; sub: string; badge?: string; onClick: () => void };
+/** `stay`: the card changes the start card itself (Shogi's puzzle menu), so it doesn't leave the game behind it. */
+export type CozyCard = { id: string; icon: ReactNode; title: string; sub: string; badge?: string; onClick: () => void; stay?: boolean };
+
+/** A start card laid over a game in progress (opened from Menu): ✕ / Escape go back to it; any real choice first leaves it. */
+export type PeekProps = { onClose?: () => void; onLeave?: () => void };
+
+/**
+ * Menu without losing the game (Shoaib, 22 Nov 2026): Menu opens the start card OVER the game, which stays as it is. ✕ and
+ * Escape close the card; Play or a card first runs the game's own `toMenu` (leave the table, clear timers) and then the choice.
+ * `playing` = a game is on screen (the card shuts by itself when that ends).
+ */
+export function useMenuPeek(playing: boolean, toMenu: () => void) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (!playing) setOn(false);
+  }, [playing]);
+  const leave = useRef(toMenu);
+  leave.current = toMenu;
+  const live = on && playing;
+  return {
+    on: live,
+    open: () => setOn(true),
+    close: () => setOn(false),
+    props: (live
+      ? {
+          onClose: () => setOn(false),
+          onLeave: () => {
+            setOn(false);
+            leave.current();
+          },
+        }
+      : {}) as PeekProps,
+  };
+}
+
+/** The layer that holds a peeked start card: over the game, under the bar, the game blurred behind it. */
+export function CozyPeek({
+  children,
+  onClose,
+  closeOnButton,
+  locale,
+}: {
+  children: ReactNode;
+  /** For a layer that isn't a CozyStart (a level list): its own ✕. */
+  onClose?: () => void;
+  /** Any button in it (a level) is a choice that closes the layer. */
+  closeOnButton?: boolean;
+  locale?: Locale;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState(0);
+  useBlockGameKeys(true, ref);
+  useEffect(() => {
+    const el = ref.current;
+    const root = el?.parentElement;
+    const bar = root?.querySelector(":scope > header");
+    if (!el || !root || !bar) return;
+    const measure = () => setTop(Math.round(bar.getBoundingClientRect().bottom - root.getBoundingClientRect().top));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(bar);
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className={cz.peek}
+      style={{ top }}
+      onKeyDown={(e) => e.stopPropagation()}
+      onClick={
+        closeOnButton && onClose
+          ? (e) => {
+              const b = (e.target as Element).closest("button");
+              if (b && !b.disabled && !b.hasAttribute("data-menu-close")) onClose();
+            }
+          : undefined
+      }
+    >
+      <div className={cz.peekIn}>
+        {onClose && <MenuClose locale={locale ?? "en"} className={cz.close} onClose={onClose} />}
+        {children}
+      </div>
+    </div>
+  );
+}
 
 /** The start card: the game's name and art, how hard, the daily / online cards and Play. */
 export function CozyStart({
@@ -192,7 +278,9 @@ export function CozyStart({
   extra,
   playLabel,
   onPlay,
-}: {
+  onClose,
+  onLeave,
+}: PeekProps & {
   locale: Locale;
   kicker: string;
   title: ReactNode;
@@ -210,8 +298,13 @@ export function CozyStart({
   onPlay: () => void;
 }) {
   const t = COZY[locale];
+  const act = (fn: () => void, stay?: boolean) => () => {
+    if (!stay) onLeave?.();
+    fn();
+  };
   return (
-    <div className={cz.start}>
+    <div className={cz.start} data-peek={onClose ? true : undefined}>
+      {onClose && <MenuClose locale={locale} className={cz.close} onClose={onClose} />}
       <div className={cz.startHead}>
         <span className={cz.kicker}>{kicker}</span>
         <h2 className={cz.startTitle}>{title}</h2>
@@ -243,7 +336,7 @@ export function CozyStart({
         )}
         {extra}
         {cards.map((c) => (
-          <button key={c.id} type="button" className={cz.card} onClick={c.onClick}>
+          <button key={c.id} type="button" className={cz.card} onClick={act(c.onClick, c.stay)}>
             <span className={cz.cardIcon} data-k={c.id}>
               {c.icon}
             </span>
@@ -254,7 +347,7 @@ export function CozyStart({
             {c.badge && <span className={cz.cardBadge}>{c.badge}</span>}
           </button>
         ))}
-        <button type="button" className={cz.go} onClick={onPlay}>
+        <button type="button" className={cz.go} onClick={act(onPlay)}>
           {icon(ICONS.play, 16)}
           {playLabel ?? t.play}
         </button>

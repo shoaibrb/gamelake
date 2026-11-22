@@ -19,6 +19,8 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   const [want, setWant] = useState<CourseId>("lily");
   // the clubhouse (course picker) over the field: open before the first round, and again from the course button
   const [club, setClub] = useState(false);
+  // the course of the round in progress while the map (opened from Menu) shows another one
+  const [hold, setHold] = useState<CourseId | null>(null);
   useEffect(() => {
     setWant(loadCourse());
     if (new URLSearchParams(window.location.search).get("table")) setWhich({ screen: "party", mode: "online" });
@@ -29,6 +31,9 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     }
   }, []);
   const go = (m: string) => {
+    setHold(null);
+    // the party's own course map may have picked another course
+    setWant(loadCourse());
     // the party's menu button: back to the course map
     if (m === "menu") {
       setWhich({ screen: "lake", mode: "easy" });
@@ -38,7 +43,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   };
   if (!which) return null;
   if (which.screen === "party") return <LakeParty key={`party-${want}`} locale={locale} start={which.mode as PartyKind} onSwitch={go} course={want} />;
-  const course: CourseId = which.mode === "daily" ? "lily" : want;
+  const course: CourseId = hold ?? (which.mode === "daily" ? "lily" : want);
   return (
     <Lake
       key={`lake-${course}`}
@@ -49,10 +54,15 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       want={want}
       club={club}
       onClub={setClub}
-      onCourse={(cid) => {
+      onCourse={(cid, inRound) => {
         saveCourse(cid);
         setWant(cid);
-        setWhich({ screen: "lake", mode: which.mode === "daily" ? "easy" : which.mode });
+        // a round is going (the map came from Menu): only the map changes, the round stays until Play picks the new course
+        if (inRound) setHold(which.mode === "daily" ? "lily" : (hold ?? want));
+        else {
+          setHold(null);
+          setWhich({ screen: "lake", mode: which.mode === "daily" ? "easy" : which.mode });
+        }
       }}
     />
   );

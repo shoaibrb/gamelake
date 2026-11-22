@@ -265,8 +265,9 @@
   }
 }
 
-/* wide: the paper on the left, the clue bar, tools and clue lists on the right */
-@container (min-width: 760px) {
+/* wide: the paper on the left, the clue bar, tools and clue lists on the right (a media query: .desk is the container, and a
+   container can't query its own width, so this never applied before 22 Nov 2026) */
+@media (min-width: 1024px) {
   .desk {
     flex-direction: row;
     align-items: flex-start;
@@ -321,6 +322,45 @@
 @media (orientation: landscape) and (max-height: 500px) {
   .lists {
     display: none;
+  }
+}
+
+/* ---------- the paper straight on the table (Shoaib, 22 Nov 2026: no container inside the game's container) ----------
+   The masthead, the grid and the clue lists lie on the breakfast table itself: no newspaper sheet or clue panels round them.
+   The Valentine page keeps its love letter. */
+.desk:not(.val) .paper {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+.desk:not(.val) .mast {
+  color: #f4f0e6;
+  border-bottom-color: rgba(244, 240, 230, 0.35);
+}
+.desk:not(.val) .mast small {
+  color: #d8ccb4;
+}
+.desk:not(.val) .lists > div {
+  padding: 4px 0 0;
+  background: none;
+  box-shadow: none;
+}
+.desk:not(.val) .lists h3 {
+  color: #ffb3a3;
+}
+.desk:not(.val) .lists button {
+  color: #f4f0e6;
+}
+.desk:not(.val) .liOn button {
+  color: var(--ink);
+}
+.desk:not(.val) .liDone button {
+  color: #b9ad97;
+}
+/* the grid takes the room the page gives it (it used to stop at 58 px a square, small in a big table) */
+@media (min-width: 641px) {
+  :global(html:not(.gl-full)) .desk:not(.val) .board {
+    width: min(100%, calc(var(--cols) * min(76px, max(40px, (100dvh - 330px) / var(--rows)))));
   }
 }
 

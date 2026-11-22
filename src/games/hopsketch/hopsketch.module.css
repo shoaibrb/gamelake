@@ -987,6 +987,18 @@
 }
 
 /* ---- the start card ---- */
+/* the start card laid over a game in progress (Menu) */
+.peekLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: block;
+  box-sizing: border-box;
+  padding: 12px 12px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--hs-half), var(--hs-paper);
+}
 .startWrap {
   min-height: 100%;
   display: grid;

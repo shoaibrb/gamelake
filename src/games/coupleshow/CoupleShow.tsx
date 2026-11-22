@@ -176,32 +176,35 @@ export function CoupleShow({ locale }: { locale: Locale }) {
     </div>
   );
 
+  // the setup card; Menu lays it over a game in progress (VelvetFrame's peek)
+  const setupCard = (
+    <div className={c.setup}>
+      <p className={c.tagline}>{x.tagline}</p>
+      <ol className={c.steps}>
+        {x.steps.map((s, k) => (
+          <li key={k}>
+            <b>{k + 1}</b>
+            {s}
+          </li>
+        ))}
+      </ol>
+      <div className={c.names}>
+        {([0, 1] as const).map((k) => (
+          <label key={k} className={`${c.nameBox} ${k ? c.blue : c.pink}`}>
+            <span>{x.nameLabel(k + 1)}</span>
+            <input value={names[k]} maxLength={14} placeholder={k ? x.p2 : x.p1} onChange={(e) => setNames(k ? [names[0], e.target.value] : [e.target.value, names[1]])} />
+          </label>
+        ))}
+      </div>
+      <button type="button" className={c.buzz} onClick={start} data-v-leave>
+        {x.start}
+      </button>
+    </div>
+  );
+
   let body: React.ReactNode;
   if (step === "setup") {
-    body = (
-      <div className={c.setup}>
-        <p className={c.tagline}>{x.tagline}</p>
-        <ol className={c.steps}>
-          {x.steps.map((s, k) => (
-            <li key={k}>
-              <b>{k + 1}</b>
-              {s}
-            </li>
-          ))}
-        </ol>
-        <div className={c.names}>
-          {([0, 1] as const).map((k) => (
-            <label key={k} className={`${c.nameBox} ${k ? c.blue : c.pink}`}>
-              <span>{x.nameLabel(k + 1)}</span>
-              <input value={names[k]} maxLength={14} placeholder={k ? x.p2 : x.p1} onChange={(e) => setNames(k ? [names[0], e.target.value] : [e.target.value, names[1]])} />
-            </label>
-          ))}
-        </div>
-        <button type="button" className={c.buzz} onClick={start}>
-          {x.start}
-        </button>
-      </div>
-    );
+    body = setupCard;
   } else if (step === "round") {
     body = (
       <div className={c.roundCard}>
@@ -294,6 +297,7 @@ export function CoupleShow({ locale }: { locale: Locale }) {
       look={vel.look}
       lookStyle={vel.style}
       velvet={{
+        peek: step !== "setup" ? setupCard : null,
         onMenu: () => {
           setStep("setup");
           setNames(["", ""]);

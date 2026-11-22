@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
@@ -495,6 +495,69 @@ export function Janggi({ locale }: { locale: Locale }) {
     [modeLabel, winnerSide],
   );
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={pick === "2p" ? t.two : t[pick === "online" ? "medium" : pick]}
+      title={t.title}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          {[R, H, K, C, P].map((tp, i) => (
+            <svg key={i} viewBox="-6 -6 12 12" width={tp === K ? 58 : 46} height={tp === K ? 58 : 46}>
+              <polygon points={oct(0, 0.6, 5.4)} fill="#5a3614" opacity=".5" />
+              <polygon points={oct(0, 0, 5.4)} fill="#f7ecd3" stroke="#8a6a3d" strokeWidth=".4" />
+              <polygon points={oct(0, 0, 4.4)} fill="none" stroke={i % 2 ? RED : GREEN} strokeWidth=".3" />
+              <text y="2.1" textAnchor="middle" fontSize="5.6" className={s.han} fill={i % 2 ? RED : GREEN}>
+                {HANJA[tp][i % 2]}
+              </text>
+            </svg>
+          ))}
+        </div>
+      }
+      diffs={[
+        { id: "easy", label: t.easy, sub: t.easySub },
+        { id: "medium", label: t.medium, sub: t.mediumSub },
+        { id: "hard", label: t.hard, sub: t.hardSub },
+      ]}
+      diff={pick === "2p" ? undefined : pick}
+      onDiff={(id) => choose(id as Mode)}
+      extra={
+        <div className={s.setupRow}>
+          <span>{t.setup}</span>
+          <div>
+            {SETUP_IDS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={s.setupBtn}
+                data-on={setup === id || undefined}
+                onClick={() => {
+                  setSetup(id);
+                  store(SETUP, id);
+                  sfx.tap();
+                }}
+              >
+                {setupHanja(id)}
+              </button>
+            ))}
+          </div>
+        </div>
+      }
+      cards={[
+        { id: "2p", icon: <Icon d={ICONS.users} />, title: t.two, sub: t.twoSub, onClick: () => (choose("2p"), start("2p")) },
+        ...(onlineMode(table, embedded, "online", o.online).length
+          ? [{ id: "online", icon: <Icon d={ICONS.play} />, title: o.online, sub: t.onlineSub, badge: "1:1", onClick: () => start("online") }]
+          : []),
+      ]}
+      onPlay={() => start(pick === "2p" ? "medium" : pick)}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -526,7 +589,7 @@ export function Janggi({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" ? (
@@ -537,64 +600,10 @@ export function Janggi({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={pick === "2p" ? t.two : t[pick === "online" ? "medium" : pick]}
-              title={t.title}
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  {[R, H, K, C, P].map((tp, i) => (
-                    <svg key={i} viewBox="-6 -6 12 12" width={tp === K ? 58 : 46} height={tp === K ? 58 : 46}>
-                      <polygon points={oct(0, 0.6, 5.4)} fill="#5a3614" opacity=".5" />
-                      <polygon points={oct(0, 0, 5.4)} fill="#f7ecd3" stroke="#8a6a3d" strokeWidth=".4" />
-                      <polygon points={oct(0, 0, 4.4)} fill="none" stroke={i % 2 ? RED : GREEN} strokeWidth=".3" />
-                      <text y="2.1" textAnchor="middle" fontSize="5.6" className={s.han} fill={i % 2 ? RED : GREEN}>
-                        {HANJA[tp][i % 2]}
-                      </text>
-                    </svg>
-                  ))}
-                </div>
-              }
-              diffs={[
-                { id: "easy", label: t.easy, sub: t.easySub },
-                { id: "medium", label: t.medium, sub: t.mediumSub },
-                { id: "hard", label: t.hard, sub: t.hardSub },
-              ]}
-              diff={pick === "2p" ? undefined : pick}
-              onDiff={(id) => choose(id as Mode)}
-              extra={
-                <div className={s.setupRow}>
-                  <span>{t.setup}</span>
-                  <div>
-                    {SETUP_IDS.map((id) => (
-                      <button
-                        key={id}
-                        type="button"
-                        className={s.setupBtn}
-                        data-on={setup === id || undefined}
-                        onClick={() => {
-                          setSetup(id);
-                          store(SETUP, id);
-                          sfx.tap();
-                        }}
-                      >
-                        {setupHanja(id)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              }
-              cards={[
-                { id: "2p", icon: <Icon d={ICONS.users} />, title: t.two, sub: t.twoSub, onClick: () => (choose("2p"), start("2p")) },
-                ...(onlineMode(table, embedded, "online", o.online).length
-                  ? [{ id: "online", icon: <Icon d={ICONS.play} />, title: o.online, sub: t.onlineSub, badge: "1:1", onClick: () => start("online") }]
-                  : []),
-              ]}
-              onPlay={() => start(pick === "2p" ? "medium" : pick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

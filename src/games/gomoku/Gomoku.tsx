@@ -1,5 +1,6 @@
 "use client";
 
+import { MenuClose, useOwnPeek } from "../shared/MenuClose";
 import {
   useCallback,
   useEffect,
@@ -269,6 +270,8 @@ export function Gomoku({ locale }: { locale: Locale }) {
     setEnd(null);
     setPhase("menu");
   };
+  // Menu lays the start card over the game (Shoaib, 22 Nov 2026): ✕ / Escape go back to it untouched
+  const peek = useOwnPeek(phase === "play");
   const start = (m: AnyVsMode) => {
     unlock();
     if (mode === "online" && m !== "online") table.leave();
@@ -779,7 +782,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
           <button
             type="button"
             className={s.barBtn}
-            onClick={toMenu}
+            onClick={peek.open}
             aria-label={g.menu}
           >
             <MenuIcon />
@@ -839,16 +842,25 @@ export function Gomoku({ locale }: { locale: Locale }) {
           )}
         </footer>
 
-        {phase === "menu" && (
+        {(phase === "menu" || peek.on) && (
           <StartCard
             locale={locale}
+            onClose={peek.on ? peek.close : undefined}
             levels={modes.filter(
               (m) => m.id === "easy" || m.id === "medium" || m.id === "hard",
             )}
             pick={mode === "2p" || mode === "online" ? "medium" : mode}
             twoPlayer={v.twoPlayer}
             online={canOnline ? o.online : null}
-            onStart={start}
+            onStart={
+              peek.on
+                ? (m) => {
+                    peek.close();
+                    toMenu();
+                    start(m);
+                  }
+                : start
+            }
           />
         )}
       </div>
@@ -971,8 +983,11 @@ function StartCard({
   twoPlayer,
   online,
   onStart,
+  onClose,
 }: {
   locale: Locale;
+  /** Opened from Menu over a game in progress: a ✕ (and Escape) back to it, in the seal's place. */
+  onClose?: () => void;
   levels: { id: AnyVsMode; label: string }[];
   pick: AnyVsMode;
   twoPlayer: string;
@@ -996,9 +1011,13 @@ function StartCard({
   return (
     <div className={s.cover}>
       <section className={s.card} aria-labelledby="gm-title">
-        <span className={s.seal} aria-hidden="true">
-          五
-        </span>
+        {onClose ? (
+          <MenuClose locale={locale} onClose={onClose} className={s.cardClose} />
+        ) : (
+          <span className={s.seal} aria-hidden="true">
+            五
+          </span>
+        )}
         <h2 id="gm-title" className={s.title}>
           {gameName(locale)}
         </h2>

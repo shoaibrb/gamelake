@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import type { Profile } from "../shared/profile";
@@ -413,6 +413,55 @@ export function KoiKoi({ locale }: { locale: Locale }) {
       </div>
     ));
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const toMenu = () => (online && table.leave(), setOnline(false), setPhase("menu"));
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={t.kicker}
+      title={t.title}
+      blurb={t.blurb}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          {[8, 28, 24, 32, 36].map((id, i) => (
+            <span key={id} style={{ transform: `rotate(${(i - 2) * 9}deg) translateY(${Math.abs(i - 2) * 6}px)` }}>
+              <HCard id={id} />
+            </span>
+          ))}
+        </div>
+      }
+      diffs={[
+        { id: "easy", label: t.easy, sub: t.easySub },
+        { id: "medium", label: t.medium, sub: t.mediumSub },
+        { id: "hard", label: t.hard, sub: t.hardSub },
+      ]}
+      diff={level}
+      onDiff={(id) => setLevel(id as Level)}
+      extra={
+        <>
+          <span className={cz.label}>{t.length}</span>
+          <div className={cz.diffs} role="radiogroup" aria-label={t.length}>
+            {LENGTHS.map((n) => (
+              <button key={n} type="button" role="radio" aria-checked={len === n} className={cz.diff} data-on={len === n || undefined} onClick={() => setLen(n)}>
+                <b>{t.months(n)}</b>
+              </button>
+            ))}
+          </div>
+        </>
+      }
+      cards={
+        onlineMode(table, embedded, "online", o.online).length
+          ? [{ id: "online", icon: <Icon d={ICONS.play} />, title: o.online, sub: t.onlineSub, badge: "1:1", onClick: goOnline }]
+          : []
+      }
+      playLabel={z.play}
+      onPlay={start}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -443,7 +492,7 @@ export function KoiKoi({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? levelLabel : undefined}
-          onMenu={phase === "play" ? () => (online && table.leave(), setOnline(false), setPhase("menu")) : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" && (online ? kv : match) ? (
@@ -455,49 +504,10 @@ export function KoiKoi({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" || !r || (!match && !online) ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={t.kicker}
-              title={t.title}
-              blurb={t.blurb}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  {[8, 28, 24, 32, 36].map((id, i) => (
-                    <span key={id} style={{ transform: `rotate(${(i - 2) * 9}deg) translateY(${Math.abs(i - 2) * 6}px)` }}>
-                      <HCard id={id} />
-                    </span>
-                  ))}
-                </div>
-              }
-              diffs={[
-                { id: "easy", label: t.easy, sub: t.easySub },
-                { id: "medium", label: t.medium, sub: t.mediumSub },
-                { id: "hard", label: t.hard, sub: t.hardSub },
-              ]}
-              diff={level}
-              onDiff={(id) => setLevel(id as Level)}
-              extra={
-                <>
-                  <span className={cz.label}>{t.length}</span>
-                  <div className={cz.diffs} role="radiogroup" aria-label={t.length}>
-                    {LENGTHS.map((n) => (
-                      <button key={n} type="button" role="radio" aria-checked={len === n} className={cz.diff} data-on={len === n || undefined} onClick={() => setLen(n)}>
-                        <b>{t.months(n)}</b>
-                      </button>
-                    ))}
-                  </div>
-                </>
-              }
-              cards={
-                onlineMode(table, embedded, "online", o.online).length
-                  ? [{ id: "online", icon: <Icon d={ICONS.play} />, title: o.online, sub: t.onlineSub, badge: "1:1", onClick: goOnline }]
-                  : []
-              }
-              playLabel={z.play}
-              onPlay={start}
-            />
+            {startCard()}
           </div>
         ) : (
           <div className={cz.body}>

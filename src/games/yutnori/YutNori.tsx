@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
@@ -690,6 +690,75 @@ export function YutNori({ locale }: { locale: Locale }) {
     </div>
   );
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={pick === "2p" ? t.local : t[pick === "online" ? "medium" : pick]}
+      title={t.title}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          {[0, 1, 2, 3].map((i) => (
+            <i key={i} className={s.stick} data-flat={i !== 2 || undefined} style={{ "--r": `${[-8, 4, -3, 9][i]}deg` } as CSSProperties} />
+          ))}
+        </div>
+      }
+      diffs={[
+        { id: "easy", label: t.easy, sub: t.easySub },
+        { id: "medium", label: t.medium, sub: t.mediumSub },
+        { id: "hard", label: t.hard, sub: t.hardSub },
+      ]}
+      diff={pick === "2p" ? undefined : pick}
+      onDiff={(id) => choose(id as Mode)}
+      extra={
+        <>
+        <div className={s.localRow}>
+          <span>{t.local}</span>
+          {[2, 3, 4].map((n) => (
+            <button
+              key={n}
+              type="button"
+              className={s.seat}
+              data-on={(pick === "2p" && players === n) || undefined}
+              onClick={() => {
+                setPlayers(n);
+                store(PLAYERS, n);
+                choose("2p");
+              }}
+            >
+              {t.players(n)}
+            </button>
+          ))}
+        </div>
+        <div className={s.localRow}>
+          <span>{o.opt.pieces.label}</span>
+          {[4, 2].map((n) => (
+            <button key={n} type="button" className={s.seat} data-on={rules.pieces === n || undefined} onClick={() => setRule({ ...rules, pieces: n })}>
+              {n}
+            </button>
+          ))}
+          <span>{o.opt.backdo.label}</span>
+          {[true, false].map((b) => (
+            <button key={String(b)} type="button" className={s.seat} data-on={rules.back === b || undefined} onClick={() => setRule({ ...rules, back: b })}>
+              {o.opt.backdo.names[b ? "on" : "off"]}
+            </button>
+          ))}
+        </div>
+        </>
+      }
+      cards={
+        onlineMode(table, embedded, "online", o.online).length
+          ? [{ id: "online", icon: <Icon d={ICONS.users} />, title: o.online, sub: t.onlineSub, badge: "2–4", onClick: () => start("online") }]
+          : []
+      }
+      onPlay={() => start(pick)}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -721,7 +790,7 @@ export function YutNori({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" ? (
@@ -732,70 +801,10 @@ export function YutNori({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={pick === "2p" ? t.local : t[pick === "online" ? "medium" : pick]}
-              title={t.title}
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  {[0, 1, 2, 3].map((i) => (
-                    <i key={i} className={s.stick} data-flat={i !== 2 || undefined} style={{ "--r": `${[-8, 4, -3, 9][i]}deg` } as CSSProperties} />
-                  ))}
-                </div>
-              }
-              diffs={[
-                { id: "easy", label: t.easy, sub: t.easySub },
-                { id: "medium", label: t.medium, sub: t.mediumSub },
-                { id: "hard", label: t.hard, sub: t.hardSub },
-              ]}
-              diff={pick === "2p" ? undefined : pick}
-              onDiff={(id) => choose(id as Mode)}
-              extra={
-                <>
-                <div className={s.localRow}>
-                  <span>{t.local}</span>
-                  {[2, 3, 4].map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      className={s.seat}
-                      data-on={(pick === "2p" && players === n) || undefined}
-                      onClick={() => {
-                        setPlayers(n);
-                        store(PLAYERS, n);
-                        choose("2p");
-                      }}
-                    >
-                      {t.players(n)}
-                    </button>
-                  ))}
-                </div>
-                <div className={s.localRow}>
-                  <span>{o.opt.pieces.label}</span>
-                  {[4, 2].map((n) => (
-                    <button key={n} type="button" className={s.seat} data-on={rules.pieces === n || undefined} onClick={() => setRule({ ...rules, pieces: n })}>
-                      {n}
-                    </button>
-                  ))}
-                  <span>{o.opt.backdo.label}</span>
-                  {[true, false].map((b) => (
-                    <button key={String(b)} type="button" className={s.seat} data-on={rules.back === b || undefined} onClick={() => setRule({ ...rules, back: b })}>
-                      {o.opt.backdo.names[b ? "on" : "off"]}
-                    </button>
-                  ))}
-                </div>
-                </>
-              }
-              cards={
-                onlineMode(table, embedded, "online", o.online).length
-                  ? [{ id: "online", icon: <Icon d={ICONS.users} />, title: o.online, sub: t.onlineSub, badge: "2–4", onClick: () => start("online") }]
-                  : []
-              }
-              onPlay={() => start(pick)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

@@ -16,7 +16,7 @@ import { rewardsStrings } from "@/lib/rewardsStrings";
 import { RewardSwatch } from "@/components/Flair";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -652,6 +652,57 @@ export function Hidden({ locale }: { locale: Locale }) {
     </div>
   ) : null;
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={t.level(level1[pick])}
+      title={t.title}
+      blurb={t.help}
+      hero={<Hero look={look} />}
+      diffs={DIFFS.map((d) => ({ id: d, label: c[d], sub: t.count(COUNT[d]) }))}
+      diff={pick}
+      onDiff={(id) => chooseDiff(id as Difficulty)}
+      extra={
+        <div className={s.looks}>
+          <span className={cz.label}>{t.lookLabel}</span>
+          <div className={s.lookRow} role="radiogroup" aria-label={t.lookLabel}>
+            {HLOOKS.map((id) => {
+              const r = HIDDEN_LOOKS.find((x) => x.id === id)!;
+              const have = mayWear(id);
+              const u = r.unlock;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="radio"
+                  aria-checked={look === id}
+                  aria-disabled={!have || undefined}
+                  className={s.lookTile}
+                  data-on={look === id || undefined}
+                  data-locked={!have || undefined}
+                  onClick={() => chooseLook(id)}
+                >
+                  <RewardSwatch r={r} name="" avatar="letter" size={0.9} />
+                  <b>{rs.names[id]}</b>
+                  <small>{have ? (look === id ? rs.equipped : id === free && !owns(r, earned) ? t.freeHere : rs.use) : "level" in u ? rs.level(u.level) : ""}</small>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      }
+      cards={[
+        { id: "daily", icon: <Icon d={ICONS.cal} />, title: z.daily, sub: t.dailySub, badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`, onClick: () => play("daily") },
+        ...(raceOk ? [{ id: "online", icon: <Icon d={ICONS.users} />, title: o.online, sub: t.onlineSub, badge: "2–4", onClick: () => play("online") }] : []),
+      ]}
+      onPlay={() => play("levels")}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -684,7 +735,7 @@ export function Hidden({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           track={rs.names[look]}
           stats={
@@ -696,52 +747,10 @@ export function Hidden({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={t.level(level1[pick])}
-              title={t.title}
-              blurb={t.help}
-              hero={<Hero look={look} />}
-              diffs={DIFFS.map((d) => ({ id: d, label: c[d], sub: t.count(COUNT[d]) }))}
-              diff={pick}
-              onDiff={(id) => chooseDiff(id as Difficulty)}
-              extra={
-                <div className={s.looks}>
-                  <span className={cz.label}>{t.lookLabel}</span>
-                  <div className={s.lookRow} role="radiogroup" aria-label={t.lookLabel}>
-                    {HLOOKS.map((id) => {
-                      const r = HIDDEN_LOOKS.find((x) => x.id === id)!;
-                      const have = mayWear(id);
-                      const u = r.unlock;
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          role="radio"
-                          aria-checked={look === id}
-                          aria-disabled={!have || undefined}
-                          className={s.lookTile}
-                          data-on={look === id || undefined}
-                          data-locked={!have || undefined}
-                          onClick={() => chooseLook(id)}
-                        >
-                          <RewardSwatch r={r} name="" avatar="letter" size={0.9} />
-                          <b>{rs.names[id]}</b>
-                          <small>{have ? (look === id ? rs.equipped : id === free && !owns(r, earned) ? t.freeHere : rs.use) : "level" in u ? rs.level(u.level) : ""}</small>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              }
-              cards={[
-                { id: "daily", icon: <Icon d={ICONS.cal} />, title: z.daily, sub: t.dailySub, badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`, onClick: () => play("daily") },
-                ...(raceOk ? [{ id: "online", icon: <Icon d={ICONS.users} />, title: o.online, sub: t.onlineSub, badge: "2–4", onClick: () => play("online") }] : []),
-              ]}
-              onPlay={() => play("levels")}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

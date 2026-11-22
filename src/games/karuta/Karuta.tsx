@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, useOnlineClose } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -474,6 +474,55 @@ export function Karuta({ locale }: { locale: Locale }) {
       </div>
     );
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={t.kicker}
+      title={<span className={s.titleText}>{t.title}</span>}
+      blurb={t.blurb}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          {[2, 0, 1, 16, 76].map((i, k) => (
+            <span key={i} style={{ transform: `rotate(${(k - 2) * 7}deg) translateY(${Math.abs(k - 2) * 6}px)` } as CSSProperties}>
+              <Fuda p={poems[i]} romaji={false} />
+            </span>
+          ))}
+        </div>
+      }
+      diffs={[
+        { id: "easy", label: t.easy, sub: t.easySub },
+        { id: "medium", label: t.medium, sub: t.mediumSub },
+        { id: "hard", label: t.hard, sub: t.hardSub },
+      ]}
+      diff={level}
+      onDiff={(id) => setPick((p) => ({ ...p, level: id as Level }))}
+      extra={
+        <>
+          <span className={cz.label}>{t.options}</span>
+          <div className={cz.diffs}>
+            <button type="button" role="switch" aria-checked={romaji} className={cz.diff} data-on={romaji || undefined} onClick={() => setPick((p) => ({ ...p, romaji: !p.romaji }))}>
+              <b>{t.romaji}</b>
+            </button>
+            <button type="button" role="switch" aria-checked={kim} className={cz.diff} data-on={kim || undefined} onClick={() => setPick((p) => ({ ...p, kim: !p.kim }))}>
+              <b>{t.kimariji}</b>
+            </button>
+          </div>
+        </>
+      }
+      cards={
+        onlineMode(table, embedded, "online", o.online).length
+          ? [{ id: "online", icon: <Icon d={ICONS.users} />, title: o.online, sub: t.onlineSub, badge: "2", onClick: startOnline }]
+          : []
+      }
+      playLabel={z.play}
+      onPlay={start}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -506,7 +555,7 @@ export function Karuta({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? (online ? o.online : `${levelLabel} · ${t.cardsEach(SIDE_N[level])}`) : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" && G ? (
@@ -517,52 +566,12 @@ export function Karuta({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "play" && online && !G ? (
           <div className={cz.body} />
         ) : phase === "menu" || !G ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={t.kicker}
-              title={<span className={s.titleText}>{t.title}</span>}
-              blurb={t.blurb}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  {[2, 0, 1, 16, 76].map((i, k) => (
-                    <span key={i} style={{ transform: `rotate(${(k - 2) * 7}deg) translateY(${Math.abs(k - 2) * 6}px)` } as CSSProperties}>
-                      <Fuda p={poems[i]} romaji={false} />
-                    </span>
-                  ))}
-                </div>
-              }
-              diffs={[
-                { id: "easy", label: t.easy, sub: t.easySub },
-                { id: "medium", label: t.medium, sub: t.mediumSub },
-                { id: "hard", label: t.hard, sub: t.hardSub },
-              ]}
-              diff={level}
-              onDiff={(id) => setPick((p) => ({ ...p, level: id as Level }))}
-              extra={
-                <>
-                  <span className={cz.label}>{t.options}</span>
-                  <div className={cz.diffs}>
-                    <button type="button" role="switch" aria-checked={romaji} className={cz.diff} data-on={romaji || undefined} onClick={() => setPick((p) => ({ ...p, romaji: !p.romaji }))}>
-                      <b>{t.romaji}</b>
-                    </button>
-                    <button type="button" role="switch" aria-checked={kim} className={cz.diff} data-on={kim || undefined} onClick={() => setPick((p) => ({ ...p, kim: !p.kim }))}>
-                      <b>{t.kimariji}</b>
-                    </button>
-                  </div>
-                </>
-              }
-              cards={
-                onlineMode(table, embedded, "online", o.online).length
-                  ? [{ id: "online", icon: <Icon d={ICONS.users} />, title: o.online, sub: t.onlineSub, badge: "2", onClick: startOnline }]
-                  : []
-              }
-              playLabel={z.play}
-              onPlay={start}
-            />
+            {startCard()}
           </div>
         ) : (
           <div className={cz.body}>

@@ -11,7 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -422,6 +422,9 @@ export function AppleGame({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [table.available]);
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
   if (!st) return <div style={{ minHeight: 520 }} />;
 
   const raceOk = onlineMode(table, embedded, "race", o.race).length > 0;
@@ -443,6 +446,46 @@ export function AppleGame({ locale }: { locale: Locale }) {
     const z2 = toScreen(nb.c1, nb.r1);
     return { left: pad + a.x * cell - 2, top: pad + a.y * cell - 2, width: (z2.x - a.x + 1) * cell + 4, height: (z2.y - a.y + 1) * cell + 4 };
   };
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={`${t.best} ${Math.max(best, store<number>(bestKey("classic")) ?? 0)}`}
+      title={t.title}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          {[3, 7, 4, 6, 5].map((n, i) => (
+            <span key={i} className={s.apple} data-gold={i === 2 || undefined} style={{ "--cell": `${i === 1 ? 64 : 48}px` } as CSSProperties}>
+              <b>{n}</b>
+            </span>
+          ))}
+        </div>
+      }
+      diffLabel={t.modeLabel}
+      diffs={[
+        { id: "classic", label: t.classic, sub: t.classicSub },
+        { id: "relax", label: t.relax, sub: t.relaxSub },
+      ]}
+      diff={pickMode}
+      onDiff={(id) => chooseMode(id as Pickable)}
+      cards={[
+        {
+          id: "daily",
+          icon: <Icon d={ICONS.cal} />,
+          title: z.daily,
+          sub: t.dailySub,
+          badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+          onClick: () => play("daily"),
+        },
+        ...(raceOk
+          ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => play("race") }]
+          : []),
+      ]}
+      onPlay={() => play(pickMode)}
+    />
+  );
 
   return (
     <GameShell
@@ -483,7 +526,7 @@ export function AppleGame({ locale }: { locale: Locale }) {
           locale={locale}
           title={t.title}
           mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" ? (
@@ -494,44 +537,10 @@ export function AppleGame({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={`${t.best} ${Math.max(best, store<number>(bestKey("classic")) ?? 0)}`}
-              title={t.title}
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  {[3, 7, 4, 6, 5].map((n, i) => (
-                    <span key={i} className={s.apple} data-gold={i === 2 || undefined} style={{ "--cell": `${i === 1 ? 64 : 48}px` } as CSSProperties}>
-                      <b>{n}</b>
-                    </span>
-                  ))}
-                </div>
-              }
-              diffLabel={t.modeLabel}
-              diffs={[
-                { id: "classic", label: t.classic, sub: t.classicSub },
-                { id: "relax", label: t.relax, sub: t.relaxSub },
-              ]}
-              diff={pickMode}
-              onDiff={(id) => chooseMode(id as Pickable)}
-              cards={[
-                {
-                  id: "daily",
-                  icon: <Icon d={ICONS.cal} />,
-                  title: z.daily,
-                  sub: t.dailySub,
-                  badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
-                  onClick: () => play("daily"),
-                },
-                ...(raceOk
-                  ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => play("race") }]
-                  : []),
-              ]}
-              onPlay={() => play(pickMode)}
-            />
+            {startCard()}
           </div>
         ) : (
           <>

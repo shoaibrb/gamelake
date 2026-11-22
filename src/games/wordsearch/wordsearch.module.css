@@ -18,6 +18,9 @@
   .desk > .layout {
     grid-template-columns: auto minmax(220px, 300px);
     align-items: start;
+    /* the grid and its word list side by side in the middle of the desk, not pushed to its far edges */
+    justify-content: center;
+    column-gap: clamp(20px, 4cqi, 56px);
   }
 }
 .layout {
@@ -308,6 +311,63 @@
 .newBtn:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+/* ---------- the field notes straight on the desk (Shoaib, 22 Nov 2026: no container inside the game's container) ----------
+   The grid and the word list lie on the sage desk itself: no paper sheet or pinned card round them. The festive pages keep
+   their own cards (below). */
+.desk:not(.xmas):not(.ny):not(.val) .slab {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  animation: none;
+}
+.desk:not(.xmas):not(.ny):not(.val) .cell,
+.desk:not(.xmas):not(.ny):not(.val) .cellSel {
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .cellTeach {
+  color: #f6cf7a;
+}
+.desk:not(.xmas):not(.ny):not(.val) .themeTag {
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .themeTag span,
+.desk:not(.xmas):not(.ny):not(.val) .notesHead small {
+  color: #c4d3bd;
+}
+.desk:not(.xmas):not(.ny):not(.val) .notesCard {
+  background: none;
+  box-shadow: none;
+  transform: none;
+  padding: 4px 2px 0;
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .word {
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .wordFound {
+  color: #a9b9a3;
+  text-decoration-color: rgba(243, 239, 226, 0.5);
+}
+.desk:not(.xmas):not(.ny):not(.val) .word::before {
+  background: rgba(243, 239, 226, 0.3);
+}
+.desk:not(.xmas):not(.ny):not(.val) .wordFound::before {
+  background: var(--ink, #8fb996);
+}
+.desk:not(.xmas):not(.ny):not(.val) .notesFoot {
+  border-top-color: rgba(243, 239, 226, 0.25);
+}
+.desk:not(.xmas):not(.ny):not(.val) .newBtn {
+  border-color: rgba(243, 239, 226, 0.4);
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .hintChip {
+  color: #f3efe2;
+}
+.desk:not(.xmas):not(.ny):not(.val) .board:focus-visible .cellFocus {
+  outline-color: rgba(243, 239, 226, 0.5);
 }
 
 @keyframes rise {

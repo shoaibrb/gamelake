@@ -857,9 +857,11 @@ export function Memory({ locale }: { locale: Locale }) {
   const size = useTableSize(wrap, ready);
   const phone = size.w > 0 && size.w < 560;
   const gap = phone ? 6 : 10;
-  // the room frame (bar, dock) takes about 300 px of the window
-  const availH = Math.max(phone ? 300 : 340, size.avail - (phone ? 330 : 300) - (strip ? 44 : 0) - 50);
-  const fit = fitBoard(dims.a, dims.b, Math.max(240, size.w || 340), availH, gap, 1.15, phone ? 112 : 116);
+  // the room frame (bar, dock; on the page also the site's header) takes the rest of the window: the cards grow into what's
+  // left, so the board fills the table instead of floating small in it (Shoaib, 22 Nov 2026)
+  const fullNow = typeof document !== "undefined" && document.documentElement.classList.contains("gl-full");
+  const availH = Math.max(phone ? 300 : 340, size.avail - (phone ? 330 : fullNow ? 150 : 280) - (strip ? 44 : 0) - 50);
+  const fit = fitBoard(dims.a, dims.b, Math.max(240, size.w || 340), availH, gap, 1.15, phone ? 112 : 190);
   const tall = fit.cols !== dims.a;
   /** Grid position of each card: the board is turned (not re-flowed) when it stands up, so neighbours stay neighbours. */
   const { posOf, atPos } = useMemo(() => {

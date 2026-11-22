@@ -15,19 +15,12 @@
   --line5: rgba(110, 92, 64, 0.75);
   --ink: #c4284f;
   --ink2: #e0466e;
-  --clueInk: #4a2c4f;
+  /* the clues sit straight on the room's plum (no card round the puzzle: the grid IS the field) */
+  --clueInk: #f6e7ee;
   position: relative;
   display: grid;
   box-sizing: border-box;
   padding: 3px 9px 9px 3px;
-  border-radius: 14px;
-  background:
-    repeating-linear-gradient(0deg, rgba(150, 120, 90, 0.06) 0 2px, transparent 2px 5px),
-    repeating-linear-gradient(90deg, rgba(150, 120, 90, 0.06) 0 2px, transparent 2px 5px),
-    var(--paper);
-  box-shadow:
-    0 0 0 3px rgba(230, 115, 159, 0.35),
-    0 14px 30px rgba(30, 10, 30, 0.5);
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -71,7 +64,7 @@
 }
 .colClue:nth-child(odd),
 .rowClue:nth-child(odd) {
-  background: rgba(74, 44, 79, 0.05);
+  background: rgba(255, 255, 255, 0.06);
 }
 .done {
   opacity: 0.28;
@@ -83,6 +76,7 @@
 }
 .colClue.teachLine,
 .rowClue.teachLine {
+  color: #4a2c4f;
   background: #f4b6cb;
   box-shadow: 0 0 0 2px #b0306a;
   z-index: 1;
@@ -326,12 +320,26 @@
 .xIcon {
   font-weight: 800;
 }
+/* one compact row under the table: Fill / Cross, Auto ✕, New game, each as wide as its words (no stretched bars) */
 .controls {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
   gap: 8px;
 }
-.switch {
+/* the race strip and the online seats keep a whole row */
+.controls > :not(.switch):not(.row2) {
+  flex: 1 0 100%;
+}
+.controls .switch {
   flex: none;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+}
+.controls .switch > button {
+  min-height: 44px;
+  padding: 0 18px;
 }
 .fillIcon {
   width: 16px;
@@ -344,8 +352,9 @@
   font-size: 17px;
 }
 .row2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 .btn {
@@ -354,7 +363,7 @@
   justify-content: center;
   gap: 6px;
   min-height: 48px;
-  padding: 0 8px;
+  padding: 0 16px;
   border: 0;
   border-radius: 16px;
   background: var(--surface-sunken);

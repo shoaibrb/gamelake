@@ -918,21 +918,29 @@ Full list, the recipe and the mockup generator: project doc `gamelake-revamp-que
 Need a new mockup canvas first: Drift Racing.
 Remove a game from this list when its revamp ships.
 
-## Fix queue (Shoaib, 22 Nov 2026): containers inside containers and stretched buttons
-HARD RULE from now on: no container inside the game's container, and no stretched buttons. The play field fills the frame's table
-(no boxed board floating in a big empty table: size the board from the room it has, like Chess/Go do in full screen), and buttons
-are sized to their content or set in a compact row/icon group, never stretched across the frame's width (Nonograms' Fill/Cross and
-Auto ✕/New game bars broke this). Already shipped games that break it, to fix later in one pass (Shoaib: "document this, we will do it
-later"): Nonograms (small board in a boxed card on the table + full-width Fill/Cross and Auto ✕/New game bars), Flag Quiz (passport
-card floating in a boxed table), Map Quiz, Memory Match, Word Search, Crossword, Reversi. Check every new game and revamp against this
-on a phone and a 1920×1080 desktop, page view and full screen, before release.
-Menu needs a way back (Shoaib, 22 Nov 2026, fix queue, ALL games): Menu opens the start card mid-game and the only way back is Play
-on the same choice, which is easy to miss after a mis-tap. HARD RULE: a start card opened from Menu while a game is in progress shows
-a ✕ (top right, aria-label "Back to the game", 12 locales) and Escape does the same: it closes the card and returns to the game exactly
-as it was (no new deal, no restart, clock and turn untouched). The first start card of a visit (nothing in progress) has no ✕. Fix it
-once in the shared kits (RoomFrame's start card, CozyStart, VelvetTitle) and in every own start card (Mini Golf's GolfStart, Hangman,
-Gomoku, Hopsketch, Pool, Escape Room's case files, Rooftop Scramble, Ragdoll Ruckus, Star Battle, Word Hive, Tangram, Fruit Merge, River
-Crossing, Table Tennis 3D, Air Hockey, Ping Pong, the Japanese/Korean Cozy games), then check every game page on a phone and a desktop.
+## No containers in containers, no stretched buttons, Menu's way back (Shoaib, 22 Nov 2026)
+HARD RULE: no container inside the game's container, and no stretched buttons. The play field fills the frame's table (no boxed
+board floating in a big empty table: size the board from the room it has), and buttons are sized to their content or set in a
+compact row/icon group, never stretched across the frame's width. Fixed 22 Nov 2026: Nonograms (clues on the plum, cells up to
+88 px, one row Fill/Cross · Auto ✕ · New game), Flag Quiz (stamp and tags on the desk, stamp up to 660 px), Map Quiz (no frame
+round the chart), Memory Match (cards up to 190 px), Word Search (field notes on the sage desk; festive pages keep their cards),
+Crossword (masthead, grid and clue lists on the table; the wide layout is a media query now: `.desk` can't query itself), Reversi
+(no rim). Check every new game and revamp on a phone and a 1920×1080 desktop, page view and full screen, before release.
+Menu's way back (HARD RULE): a start card opened from Menu while a game is in progress shows a ✕ (top right, "Back to the game",
+12 locales in `src/games/shared/MenuClose.tsx`) and Escape does the same: the game comes back exactly as it was. The first start card
+of a visit has no ✕. How each frame does it (new games use these):
+- Room frame: RoomFrame keeps the table mounted under the card; `fromMenu` adds the ✕.
+- Cozy kit: `useMenuPeek(phase === "play", toMenu)` + `CozyPeek` lays the game's own `CozyStart` OVER the game (`startCard(pk)`);
+  CozyStart's `onLeave` runs the game's `toMenu` before Play or a card (cards that only change the card itself set `stay`).
+  Huddle Up / Cinder Cove peek their level list (`CozyPeek onClose closeOnButton`).
+- Velvet frame: `velvet={{ peek: <the game's title card or level list> }}`; buttons that start something carry `data-v-leave`
+  (VelvetTitle's Start and "Partner not with you?" do); a game's own levels button sends `gl-menu-peek`.
+- Own start cards: `useOwnPeek` + `MenuLayer` (a capture click on any non-choice button runs `onLeave` first; tiles with
+  aria-pressed/aria-checked/role=radio stay); `belowPrev` starts the layer under the game's bar.
+- Mini Golf: the map from Menu keeps the round (`hold` in MiniGolf.tsx: browsing courses no longer remounts the round); the
+  party's Menu opens the map over the party. Not changed: Duet (the song covers the bar), Fortune (no start card), Pool, Rooftop,
+  Escape Room (no mid-game Menu), Ragdoll Ruckus (its pause card has Resume).
+Test: `/home/claude/tests/fixq/menux.py ph|pc [slugs]` (Menu, ✕, Escape, the game unchanged), `shots.py` (the seven boards).
 
 ## Space Rocks "Vector Arcade" (21 Nov 2026)
 Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room` with `board: true`, `ROOMS.spacerocks`: navy bar, cyan line,

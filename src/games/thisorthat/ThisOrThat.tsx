@@ -448,31 +448,34 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
   let topHearts: React.ReactNode = null;
   let counter = "";
 
+  // the title card, also laid over a round in progress by Menu (VelvetFrame's peek)
+  const titleCard =
+    mode === "daily" ? (
+      <VelvetTitle
+        locale={locale}
+        title={t.dailyTitle(dailyNumber())}
+        tagline={dailyDone ? `${t.introDaily} ${t.dailyDone}` : t.introDaily}
+        steps={VSTEPS.thisorthat[locale]}
+        play={{ label: t.start, onClick: () => start("daily") }}
+      />
+    ) : (
+      <VelvetTitle locale={locale} title={gameName("thisorthat", locale)} tagline={t.introSame} steps={VSTEPS.thisorthat[locale]} play={{ label: t.start, onClick: () => start("same") }} alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined}>
+        <VGroup label={t.packTitle}>
+          {(["everyday", "date", "travel", "food", "dreams", "mix"] as PackChoice[]).map((p) => (
+            <VChoice key={p} on={pack === p} onClick={() => { setPack(p); vel.sfx.pick(); }} title={t.packs[p].name} sub={t.packs[p].eg} />
+          ))}
+        </VGroup>
+        <VGroup label={t.roundsTitle} cols={2}>
+          {[8, 12].map((n) => (
+            <VChoice key={n} on={count === n} onClick={() => { setCount(n); vel.sfx.pick(); }} title={t.rounds(n)} />
+          ))}
+        </VGroup>
+      </VelvetTitle>
+    );
+
   if (!online) {
     if (!g) {
-      body =
-        mode === "daily" ? (
-          <VelvetTitle
-            locale={locale}
-            title={t.dailyTitle(dailyNumber())}
-            tagline={dailyDone ? `${t.introDaily} ${t.dailyDone}` : t.introDaily}
-            steps={VSTEPS.thisorthat[locale]}
-            play={{ label: t.start, onClick: () => start("daily") }}
-          />
-        ) : (
-          <VelvetTitle locale={locale} title={gameName("thisorthat", locale)} tagline={t.introSame} steps={VSTEPS.thisorthat[locale]} play={{ label: t.start, onClick: () => start("same") }} alone={modes.some((m) => m.id === "online") ? () => { setPlayLink({ kind: "invite" }); toMode("online"); } : undefined}>
-            <VGroup label={t.packTitle}>
-              {(["everyday", "date", "travel", "food", "dreams", "mix"] as PackChoice[]).map((p) => (
-                <VChoice key={p} on={pack === p} onClick={() => { setPack(p); vel.sfx.pick(); }} title={t.packs[p].name} sub={t.packs[p].eg} />
-              ))}
-            </VGroup>
-            <VGroup label={t.roundsTitle} cols={2}>
-              {[8, 12].map((n) => (
-                <VChoice key={n} on={count === n} onClick={() => { setCount(n); vel.sfx.pick(); }} title={t.rounds(n)} />
-              ))}
-            </VGroup>
-          </VelvetTitle>
-        );
+      body = titleCard;
     } else if (g.phase === "pass") {
       body = (
         <div className={`${s.panel} ${s.pass}`}>
@@ -653,7 +656,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
       endSkin={velvetEnd(locale)}
       look={vel.look}
       lookStyle={vel.style}
-      velvet={{}}
+      velvet={{ peek: !online && g ? titleCard : null }}
       noCoach
       edge
       help={t.help}

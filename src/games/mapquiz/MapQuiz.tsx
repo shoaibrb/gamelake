@@ -527,7 +527,7 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
   const below = level === "hard" && mode !== "daily" ? 76 : 18;
   const maxH = fs.on
     ? Math.max(240, (size.avail || 700) - fs.top - (fixedRegion || mode === "daily" ? 54 : 104) - below)
-    : Math.max(260, (size.avail || 700) - (phone ? 300 : 330));
+    : Math.max(260, (size.avail || 700) - (phone ? 300 : 300));
   const mapW = Math.min(W, maxH / aspect, 1100);
   const mapH = mapW * aspect;
   const k = view.w / mapW; // map units per screen pixel

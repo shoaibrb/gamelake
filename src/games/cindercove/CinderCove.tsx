@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
@@ -663,6 +663,27 @@ export function CinderCove({ locale }: { locale: Locale }) {
     </>
   );
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play" && online, toMenu);
+  // on one device Menu shows the level list over the level being played
+  const levelsPeek = useMenuPeek(phase === "play" && !online, () => undefined);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={`${x.worldName} · ★ ${totalStars}/${LEVELS.length * 3}`}
+      title={x.title}
+      blurb={x.tagline}
+      hero={<Hero />}
+      cards={[
+        { id: "two", icon: <Icon d={ICONS.users} />, title: x.twoPlayers, sub: x.twoSub, onClick: () => setPhase("levels") },
+        ...(onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: o.online, sub: x.onlineSub, badge: o.online, onClick: playOnline }] : []),
+      ]}
+      onPlay={() => setPhase("levels")}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -704,7 +725,7 @@ export function CinderCove({ locale }: { locale: Locale }) {
           locale={locale}
           title={x.title}
           mode={phase === "play" ? (showGame ? `${x.levelN(idx + 1)} · ${x.names[idx]}` : o.online) : phase === "levels" ? x.levels : undefined}
-          onMenu={phase === "menu" ? undefined : phase === "play" && !online ? () => setPhase("levels") : toMenu}
+          onMenu={phase === "play" ? (online ? peek.open : levelsPeek.open) : phase === "levels" ? toMenu : undefined}
           ctl={ctl}
           stats={
             phase === "play" && showGame ? (
@@ -721,20 +742,15 @@ export function CinderCove({ locale }: { locale: Locale }) {
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
+        {levelsPeek.on && (
+          <CozyPeek onClose={levelsPeek.close} closeOnButton locale={locale}>
+            {levelsScreen}
+          </CozyPeek>
+        )}
         {phase === "menu" && (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={`${x.worldName} · ★ ${totalStars}/${LEVELS.length * 3}`}
-              title={x.title}
-              blurb={x.tagline}
-              hero={<Hero />}
-              cards={[
-                { id: "two", icon: <Icon d={ICONS.users} />, title: x.twoPlayers, sub: x.twoSub, onClick: () => setPhase("levels") },
-                ...(onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: o.online, sub: x.onlineSub, badge: o.online, onClick: playOnline }] : []),
-              ]}
-              onPlay={() => setPhase("levels")}
-            />
+            {startCard()}
           </div>
         )}
         {phase === "levels" && levelsScreen}

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, mulberry32, todayKey } from "../minesweeper/engine";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, COZY, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import { peekPlayLink } from "../shared/playLink";
 import { addFontCss } from "../shared/fontLink";
 import { gameName } from "@/lib/gameNames";
@@ -766,6 +766,51 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tbl.available]);
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const startCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={xmas ? "🎄" : c.dailyTitle(dailyNumber())}
+      title={title}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          <i className={s.heroLight} />
+          <div className={s.heroFrame}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
+            <img src={pic.thumb} alt="" decoding="async" />
+          </div>
+        </div>
+      }
+      diffs={(["easy", "medium", "hard"] as const).map((m) => ({ id: m, label: c[m], sub: `${piecesOf(m)} ${t.pieces.toLowerCase()}` }))}
+      diff={diffPick}
+      onDiff={(id) => {
+        setDiffPick(id as Mode);
+        store(PICK, id);
+        sfx.tap();
+      }}
+      cards={[
+        ...(xmas
+          ? []
+          : [
+              {
+                id: "daily",
+                icon: <Icon d={ICONS.cal} />,
+                title: z.daily,
+                sub: z.dailySub,
+                badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
+                onClick: () => play("daily"),
+              },
+            ]),
+        ...(raceOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => play("race") }] : []),
+      ]}
+      onPlay={() => play(diffPick)}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -857,7 +902,7 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
           locale={locale}
           title={title}
           mode={phase === "play" ? (race ? o.race : `${modeLabel} · ${total || piecesOf(mode === "daily" ? "medium" : (mode as Mode))}`) : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={
             phase === "play" ? (
@@ -869,46 +914,10 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
             ) : undefined
           }
         />
+        {peek.on && <CozyPeek>{startCard(peek.props)}</CozyPeek>}
         {phase === "menu" && (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={xmas ? "🎄" : c.dailyTitle(dailyNumber())}
-              title={title}
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  <i className={s.heroLight} />
-                  <div className={s.heroFrame}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
-                    <img src={pic.thumb} alt="" decoding="async" />
-                  </div>
-                </div>
-              }
-              diffs={(["easy", "medium", "hard"] as const).map((m) => ({ id: m, label: c[m], sub: `${piecesOf(m)} ${t.pieces.toLowerCase()}` }))}
-              diff={diffPick}
-              onDiff={(id) => {
-                setDiffPick(id as Mode);
-                store(PICK, id);
-                sfx.tap();
-              }}
-              cards={[
-                ...(xmas
-                  ? []
-                  : [
-                      {
-                        id: "daily",
-                        icon: <Icon d={ICONS.cal} />,
-                        title: z.daily,
-                        sub: z.dailySub,
-                        badge: dailyDone ? z.dailyDone : `#${dailyNumber()}`,
-                        onClick: () => play("daily"),
-                      },
-                    ]),
-                ...(raceOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: z.challenge, sub: z.challengeSub, badge: z.online, onClick: () => play("race") }] : []),
-              ]}
-              onPlay={() => play(diffPick)}
-            />
+            {startCard()}
           </div>
         )}
         {/* the gallery stays mounted behind the start card: the table (and a game in progress) lives on its canvas */}

@@ -977,8 +977,11 @@ export function Nonograms({ locale }: { locale: Locale }) {
     const rw = Math.max(least, Math.ceil(Math.max(...clues.rows.map((cl) => clueW(cl, f)))));
     const ch = Math.max(least, Math.ceil(maxRuns * f * 1.12 + 8));
     const byW = (W - rw - FRAME) / puzzle.w;
-    const byH = phone ? Infinity : (size.avail - 440 - ch) / puzzle.h;
-    const cell = Math.floor(Math.min(byW, byH, phone ? 40 : 44));
+    // the room's bar, rail and the one-row dock (and, on the page, the site's header above the game) are all that's taken
+    // from the window's height: the board fills the rest (Shoaib, 22 Nov 2026: a small board floating in a big table)
+    const full = typeof document !== "undefined" && document.documentElement.classList.contains("gl-full");
+    const byH = phone ? Infinity : (size.avail - (full ? 170 : 290) - ch) / puzzle.h;
+    const cell = Math.floor(Math.min(byW, byH, phone ? 40 : 88));
     return { f, rw, ch, cell };
   };
   let L = fit(
@@ -1110,7 +1113,6 @@ export function Nonograms({ locale }: { locale: Locale }) {
             </button>
           </div>
           <div className={s.row2}>
-            
             <button
               type="button"
               className={s.btn}

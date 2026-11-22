@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
-import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useBoxSize, useCozy } from "../shared/cozy/Cozy";
+import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useBoxSize, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
@@ -976,6 +976,115 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
     [modeLabel],
   );
 
+  // Menu lays the start card over the game; ✕ / Escape go back to it (Shoaib, 22 Nov 2026)
+  const peek = useMenuPeek(phase === "play", toMenu);
+
+  const tsumeCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={ts.n[[1, 3, 5].indexOf(tlevel)]}
+      title={ts.tsume}
+      blurb={ts.tsumeHelp}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          {[K, G, S, NN].map((tp, i) => (
+            <PieceArt key={i} t={tp} up gote={i === 0} size={i === 0 ? 62 : 48} />
+          ))}
+        </div>
+      }
+      diffs={([1, 3, 5] as const).map((n, i) => ({
+        id: String(n),
+        label: ts.n[i],
+        sub: tsets ? ts.solvedOf((solved[String(n)] ?? []).length, tsets[String(n) as "1" | "3" | "5"].length) : "",
+      }))}
+      diff={String(tlevel)}
+      onDiff={(id) => {
+        setTlevel(Number(id) as 1 | 3 | 5);
+        sfx.tap();
+      }}
+      cards={[
+        {
+          id: "daily",
+          icon: <Icon d={ICONS.cal} />,
+          title: ts.daily,
+          sub: dailyDone ? ts.dailyDone : ts.dailySub,
+          onClick: () => void startTsume(3, true),
+        },
+        {
+          id: "vs",
+          icon: <Icon d={ICONS.users} />,
+          title: ts.vsHops,
+          sub: ts.vsHopsSub,
+          stay: true,
+          onClick: () => {
+            setMenu("vs");
+            sfx.tap();
+          },
+        },
+      ]}
+      onPlay={() => void startTsume(tlevel)}
+    />
+  );
+
+  const vsCard = (pk: PeekProps = {}) => (
+    <CozyStart
+      {...pk}
+      locale={locale}
+      kicker={pick === "2p" ? t.two : t[pick === "easy" || pick === "hard" ? pick : "medium"]}
+      title={t.title}
+      blurb={t.help}
+      hero={
+        <div className={s.hero} aria-hidden="true">
+          {[R, B, K, G, P].map((tp, i) => (
+            <PieceArt key={i} t={i === 4 ? 9 : tp} up size={tp === K ? 62 : 48} />
+          ))}
+        </div>
+      }
+      diffs={[
+        { id: "easy", label: t.easy, sub: t.easySub },
+        { id: "medium", label: t.medium, sub: t.mediumSub },
+        { id: "hard", label: t.hard, sub: t.hardSub },
+      ]}
+      diff={pick === "2p" ? undefined : pick}
+      onDiff={(id) => choose(id as Mode)}
+      cards={[
+        {
+          id: "tsume",
+          icon: <Icon d={ICONS.play} />,
+          title: ts.tsume,
+          sub: ts.tsumeSub,
+          stay: true,
+          onClick: () => {
+            setMenu("tsume");
+            if (!tsets) void loadTsume().then(setTsets);
+            sfx.tap();
+          },
+        },
+        {
+          id: "2p",
+          icon: <Icon d={ICONS.users} />,
+          title: t.two,
+          sub: t.twoSub,
+          onClick: () => (choose("2p"), start("2p")),
+        },
+        ...(onlineMode(table, embedded, "online", o.online).length
+          ? [
+              {
+                id: "online",
+                icon: <Icon d={ICONS.play} />,
+                title: o.online,
+                sub: t.onlineSub,
+                badge: "1:1",
+                onClick: () => start("online"),
+              },
+            ]
+          : []),
+      ]}
+      onPlay={() => start(pick === "2p" ? "medium" : pick)}
+    />
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -1011,111 +1120,18 @@ export function Shogi({ locale, tsume = false }: { locale: Locale; tsume?: boole
           locale={locale}
           title={(phase === "menu" ? menu === "tsume" : mode === "tsume") ? ts.tsume : t.title}
           mode={phase === "play" ? modeLabel : undefined}
-          onMenu={phase === "play" ? toMenu : undefined}
+          onMenu={phase === "play" ? peek.open : undefined}
           ctl={ctl}
           stats={phase === "play" && wide ? <CozyStat label={t.moves} value={g.ply} /> : undefined}
         />
+        {peek.on && <CozyPeek>{menu === "tsume" ? tsumeCard(peek.props) : vsCard(peek.props)}</CozyPeek>}
         {phase === "menu" && menu === "tsume" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={ts.n[[1, 3, 5].indexOf(tlevel)]}
-              title={ts.tsume}
-              blurb={ts.tsumeHelp}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  {[K, G, S, NN].map((tp, i) => (
-                    <PieceArt key={i} t={tp} up gote={i === 0} size={i === 0 ? 62 : 48} />
-                  ))}
-                </div>
-              }
-              diffs={([1, 3, 5] as const).map((n, i) => ({
-                id: String(n),
-                label: ts.n[i],
-                sub: tsets ? ts.solvedOf((solved[String(n)] ?? []).length, tsets[String(n) as "1" | "3" | "5"].length) : "",
-              }))}
-              diff={String(tlevel)}
-              onDiff={(id) => {
-                setTlevel(Number(id) as 1 | 3 | 5);
-                sfx.tap();
-              }}
-              cards={[
-                {
-                  id: "daily",
-                  icon: <Icon d={ICONS.cal} />,
-                  title: ts.daily,
-                  sub: dailyDone ? ts.dailyDone : ts.dailySub,
-                  onClick: () => void startTsume(3, true),
-                },
-                {
-                  id: "vs",
-                  icon: <Icon d={ICONS.users} />,
-                  title: ts.vsHops,
-                  sub: ts.vsHopsSub,
-                  onClick: () => {
-                    setMenu("vs");
-                    sfx.tap();
-                  },
-                },
-              ]}
-              onPlay={() => void startTsume(tlevel)}
-            />
+            {tsumeCard()}
           </div>
         ) : phase === "menu" ? (
           <div className={cz.body}>
-            <CozyStart
-              locale={locale}
-              kicker={pick === "2p" ? t.two : t[pick === "easy" || pick === "hard" ? pick : "medium"]}
-              title={t.title}
-              blurb={t.help}
-              hero={
-                <div className={s.hero} aria-hidden="true">
-                  {[R, B, K, G, P].map((tp, i) => (
-                    <PieceArt key={i} t={i === 4 ? 9 : tp} up size={tp === K ? 62 : 48} />
-                  ))}
-                </div>
-              }
-              diffs={[
-                { id: "easy", label: t.easy, sub: t.easySub },
-                { id: "medium", label: t.medium, sub: t.mediumSub },
-                { id: "hard", label: t.hard, sub: t.hardSub },
-              ]}
-              diff={pick === "2p" ? undefined : pick}
-              onDiff={(id) => choose(id as Mode)}
-              cards={[
-                {
-                  id: "tsume",
-                  icon: <Icon d={ICONS.play} />,
-                  title: ts.tsume,
-                  sub: ts.tsumeSub,
-                  onClick: () => {
-                    setMenu("tsume");
-                    if (!tsets) void loadTsume().then(setTsets);
-                    sfx.tap();
-                  },
-                },
-                {
-                  id: "2p",
-                  icon: <Icon d={ICONS.users} />,
-                  title: t.two,
-                  sub: t.twoSub,
-                  onClick: () => (choose("2p"), start("2p")),
-                },
-                ...(onlineMode(table, embedded, "online", o.online).length
-                  ? [
-                      {
-                        id: "online",
-                        icon: <Icon d={ICONS.play} />,
-                        title: o.online,
-                        sub: t.onlineSub,
-                        badge: "1:1",
-                        onClick: () => start("online"),
-                      },
-                    ]
-                  : []),
-              ]}
-              onPlay={() => start(pick === "2p" ? "medium" : pick)}
-            />
+            {vsCard()}
           </div>
         ) : (
           <>

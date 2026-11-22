@@ -5,7 +5,8 @@
  * sign, the score ticket and the tees on the course, the course map start card and the scorecard end card. Lake (solo, Daily) and
  * LakeParty (vs Hops, online) both draw it, so the two screens look the same.
  */
-import { useEffect, useState, type ReactNode } from "react";
+import { MenuClose, useBlockGameKeys } from "../../shared/MenuClose";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../../shared/GameShell";
 import { HopChip } from "../../shared/HopChip";
@@ -157,8 +158,11 @@ export function GolfStart({
   best,
   stars,
   busy,
+  onClose,
 }: {
   locale: Locale;
+  /** A round is going behind the map: a ✕ (and Escape) back to it. */
+  onClose?: () => void;
   course: CourseId;
   diff: "easy" | "medium" | "hard";
   onCourse: (c: CourseId) => void;
@@ -175,8 +179,11 @@ export function GolfStart({
   const o = onlineStrings[locale];
   const [d, setD] = useState(diff);
   const name = (id: CourseId) => courseNames(lt, id).course;
+  const box = useRef<HTMLDivElement>(null);
+  useBlockGameKeys(!!onClose, box);
   return (
-    <div className={g.start} role="dialog" aria-label={lt.club.head}>
+    <div ref={box} className={g.start} role="dialog" aria-label={lt.club.head} onKeyDown={onClose ? (e) => e.stopPropagation() : undefined}>
+      {onClose && <MenuClose locale={locale} onClose={onClose} className={g.startClose} />}
       <div className={g.startIn}>
       <div className={g.map}>
         <div className={g.mapGrid} role="radiogroup" aria-label={lt.club.head}>
