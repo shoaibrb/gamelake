@@ -1184,7 +1184,7 @@ maths). The paddle follows the finger with an exponential glide (`FOLLOW`; the o
 and touch drags use one fixed scale (scaling by the paddle's depth made forward moves surge). Shots read the STROKE: the pointer's path over
 the last `STROKE_MS` 180 ms (`m.stroke`, a fifth of the arena's width = full), classified by `readShot`: still = block, straight forward =
 topspin, pulled back = backspin, sideways = sidespin that way, diagonal (forward and sideways) = smash; keys fall back to the paddle's swing.
-A swiping paddle reaches ×1.7 and a ball that passes the paddle in one step still counts (`crossed`). Sim `/home/claude/tools/tt/sim.ts`
+A fast flick moves the paddle less (`FLICK` 0.6 px/ms) ONLY while the ball is about to reach it; any other time the paddle follows the finger at full speed (gain 1.8 across, 1.4 forward; Shoaib: damping every fast move made it "hell slow"). A swiping paddle reaches ×1.7 and a ball that passes the paddle in one step still counts (`crossed`). Sim `/home/claude/tools/tt/sim.ts`
 (thumb bot: every stroke kind hits 89–100%). Rivals have no emoji faces any more (initials in their colour on
 the map; the Hops rival's turtle badge is gone). Cover = a capture of the hall (8–6), not covers.js. Tests `/home/claude/ttmock/vp.py` (8 sizes:
 hall inside the window, no sideways scroll), `play.py` (phone Tour in full screen + desktop to the end card), `/home/claude/tests/tt/net.py`.

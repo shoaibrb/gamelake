@@ -102,7 +102,7 @@ export const CHOP = 260;
 /** Sideways swing (cm/s) that counts as full sidespin: the ball curves and heads that way. */
 export const SIDE = 320;
 /** How quickly your paddle catches up with your finger (1/s). */
-const FOLLOW = 34;
+const FOLLOW = 45;
 /** Reach while swiping (× your reach): a swipe moves the hand, so the hit window widens with it. */
 const SWIPE_REACH = 1.7;
 /** A stroke smaller than this is a still paddle (a block). */

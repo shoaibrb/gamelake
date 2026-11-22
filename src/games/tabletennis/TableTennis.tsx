@@ -76,7 +76,7 @@ const TOUR_KEY = "gl-tt-tour";
 /** The stroke is the pointer's path over this long before the hit (ms). */
 const STROKE_MS = 180;
 /** Finger speed (CSS px per ms) above which a move counts as a flick: it steers the shot more than it moves the paddle. */
-const FLICK = 0.35;
+const FLICK = 0.6;
 const STARS_KEY = "gl-tt-stars";
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -681,15 +681,16 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     d.moved += dist;
     d.x = e.clientX;
     d.y = e.clientY;
-    // a quick flick is a stroke, not a step: past FLICK px/ms the finger mostly sets the shot and moves the paddle less,
-    // so a swipe as the ball arrives no longer carries the paddle off it
+    // a quick flick as the ball arrives is a stroke, not a step: only then (ball on your side, about to reach the paddle) does a fast
+    // finger move the paddle less, so the swipe doesn't carry it off the ball. Any other time the paddle follows the finger at full
+    // speed (22 Nov 2026, Shoaib: damping every fast move made the racket "hell slow" to move)
     const nowT = e.timeStamp || performance.now();
     const speed = dist / Math.max(4, nowT - (d.t ?? nowT - 16));
     d.t = nowT;
-    const gain = speed > FLICK ? Math.max(0.2, FLICK / speed) : 1;
-    // a flick barely moves the paddle forward or back: pulled back for backspin, it used to back away from the ball
-    const zGain = speed > FLICK ? 0.15 : 1;
-    gg.target = { x: clamp(gg.target.x + dx * 1.5 * gain, -PAD_X, PAD_X), z: clamp(gg.target.z + dz * 1.1 * zGain, PAD_Z_MIN, PAD_Z_MAX) };
+    const near = m.phase === "rally" && m.last === 1 && m.bounces[0] > 0 && m.ball.z < 60 && m.ball.z > -40;
+    const gain = near && speed > FLICK ? Math.max(0.3, FLICK / speed) : 1;
+    const zGain = near && speed > FLICK ? 0.2 : 1;
+    gg.target = { x: clamp(gg.target.x + dx * 1.8 * gain, -PAD_X, PAD_X), z: clamp(gg.target.z + dz * 1.4 * zGain, PAD_Z_MIN, PAD_Z_MAX) };
   };
   const onUp = (e: RPointerEvent) => {
     const d = drag.current;
