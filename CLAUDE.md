@@ -850,7 +850,7 @@ Budgets:
 - A new game page's first scripts ≤ 480 KB gzip (the shared shell is ~330, so the game's own file gets ~150). Known pages may not grow
   more than 15 KB a release (`scripts/weight-baseline.json`; `--update` only lowers numbers, raising one needs Shoaib's OK).
 - three.js is never in a page's first scripts: the start card is plain React and shows at once; the 3D scene comes in with `import()`
-  started on mount (Pool's `scene.ts`, Rooftop). Mini Golf and Escape Room still do (`threeOk`): fix them in their revamps.
+  started on mount (Pool's `scene.ts`, Rooftop, Mini Golf). Escape Room still does (`threeOk`): fix it in its revamp.
 - After the start card a game downloads ≤ 500 KB gzip of code, three.js included (Pool, the heaviest, is ~400).
 - Assets: every .glb meshopt-compressed with webp textures (`gltf-transform meshopt` / `webp`); textures webp, ≤ 2048 px (360° panoramas
   only in Escape Room), no PNG/JPEG over 200 KB, no file over 3 MB, environment maps ≤ 2 MB (1k is plenty; a drawn sky + `skyEnvironment`
@@ -915,7 +915,7 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
-Need a new mockup canvas first: Drift Racing, Mini Golf.
+Need a new mockup canvas first: Drift Racing.
 Remove a game from this list when its revamp ships.
 
 ## Fix queue (Shoaib, 22 Nov 2026): containers inside containers and stretched buttons
@@ -1252,6 +1252,26 @@ car (`stepMine`, bumps only itself off the others) and reports it 15×/s; others
 the table keeps the start time, finish order and drives Hops' bots for empty seats/leavers with the same engine at 120 Hz
 (bumping bots off people). The scene keeps 8 car meshes; `setCar` recolours/hides them per seat. Test with the node latency sim.
 
+## Mini Golf frame "Putt-Putt" (22 Nov 2026)
+Shoaib picked from the canvas "Mini Golf: own frame" (https://claude.ai/artifact/PUQtdfi1J5PfXpg3QDzEGg): C's frame, B's start card, A's end
+card, one palette (the row "Final"). Kit `src/games/minigolf/frame/` (`GolfFrame.tsx`, `golf.module.css`, strings in `strings.ts`, 12 locales):
+Cozy-kit mechanics (`useCozy`, `useBoxSize`, GameShell `edge noCoach hideModes stats={null} hopInside noAudio look endSkin`), the awning bar
+(`GolfBar`: menu, HopChip quiet, the lit MINI GOLF sign with course · mode, AudioMenu with the course's name as the track, full screen),
+the course fills the body edge to edge (`fieldW/H` = the body's box), on it the lit hole sign (`HoleSign`), the paper score ticket
+(`ScoreTicket`: strokes + total vs par; the party shows the hole clock), the round's holes as tees (`Tees`: teal under par, cream par, pink
+over, gold = this hole), SVG camera buttons and the item slots. Palette: awning cream #fff4dc + red #d7263d, night plum #1e1433, gold
+#f6c445, one teal #13808e for under par; Bungee (self-hosted `/fonts/minigolf.css`) only on short labels, Figtree for reading. Start card
+(`GolfStart`, replaces the deleted Clubhouse): the four courses as photo tiles on a paper map with a dashed trail (pictures
+`public/minigolf/courses/<id>.webp`, crops of real captures; offline folder `/minigolf/`), Easy/Medium/Hard, Daily / Party (vs Hops) /
+Online and one red "Play <course>"; wide frames (container ≥ 760 and wider than tall) put the map left and the dock in a side panel with the
+course's tag line, par and your best. It opens before the first round and from Menu (`club` in MiniGolf.tsx; the party's Menu =
+`onSwitch("menu")`); Play with the round's own difficulty carries the round on. End card (`golfEnd`): the scorecard (par row, your strokes,
+birdies ringed teal, over par red) with the under/on/over par stamp, holes in one, stars, best, Play again, Course map, share; the party gets
+its places. three.js left the page's first scripts: Lake and LakeParty `import("./scene")` on mount (the first scripts are game-minigolf only).
+Test `/home/claude/tests/minigolf/play.py ph|pc|phfull|pcfull` (start card, a course swap, a round with Hops' best putts, then the test hook
+`__lake.finish()` for the end card), `party.py` (party vs Hops, Menu back to the map, the online card). Cover `/home/claude/mgmock/cover.py`
+(a real capture of the windmill hole under the awning, `/home/claude/tests/minigolf/covershot.py`).
+
 ## Mini Golf (Lake Course, 3D)
 Since Nov 2026 the main game is the 3D "Lake Course" (`src/games/minigolf/lake/`, three.js + clipper-lib, loaded only in the
 minigolf chunk): `engine.ts` (deterministic physics: pieces = centre lines with widths and heights, rails are their rounded edge;
@@ -1308,9 +1328,7 @@ cover is `minigolfCourses` (the four greens round the cup, two balls knocking to
 Park (and draw neon/garden/frost in their own colours), and the three mini golf articles, page meta and blurbs describe the four courses.
 Frost Peak pars [2,3,3,3,4,3,3,3,4] (par 28); Igloo Hill's plateau is a raw 0.9 high (gentler climb). Party bots plan at most one putt per 8 ticks
 (`Party.plan`) and search fewer putts on holes with many surface pieces (`h.segs.length`), so a table step stays under ~300 ms (Canyon ~200).
-Course picker (14 Nov 2026, like Drift's garage): `Clubhouse.tsx` over the field before a round (cards with a real hole drawn from the
-pieces, levels shaded, tag line and "{n} holes · par {p}"; picking a card swaps the course behind it), reopened by the "Courses" button
-under the game; not for the Daily or a `?table=` link. Each course has its own music (`courseMusic` in `audio.ts`: Hedgerow Park
+Course picker: since 22 Nov 2026 the start card's course map (see "Mini Golf frame" above; Clubhouse.tsx is gone). Each course has its own music (`courseMusic` in `audio.ts`: Hedgerow Park
 `gardenGolfMusic` (harp, wooden flute, birds), Neon City `neonGolfMusic`, Canyon Mesas `canyonGolfMusic`, Frost Peak `frostGolfMusic`; the old
 steel-drum `golfMusic` is only a fallback).
 Look (14 Nov 2026, Shoaib: "not just a basic white ring expanding"): mushroom bumpers that squash, lean and flash with sparks out of the

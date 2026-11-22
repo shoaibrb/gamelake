@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Das [Minigolf](/de/spiele/minigolf-spielen/) von GameLake ist 3D und hat vier Plätze mit je 9 Bahnen: den **Heckenpark** (Gartenrasen und Heckenlabyrinthe), **Neonstadt** (Labyrinthe über einer Stadt bei Nacht), die **Canyon-Tafelberge** (Rätsel-Bahnen aus rotem Fels, die stufenweise abfallen) und den **Frostgipfel** (verschneite Hügel). Wähl einen mit dem Knopf Plätze unter dem Spiel. Wenn der Ball fällt, gleitet die Kamera zur nächsten Bahn; jede Bahn zeigt sich zuerst ganz, dann fährt die Kamera zu deinem Ball. Die Regeln sind dieselben: Wer die wenigsten Schläge braucht, gewinnt, Schlaglöcher und Abstürze kosten einen Schlag, und jede Bahn hat ein Par.",
+          text: "Das [Minigolf](/de/spiele/minigolf-spielen/) von GameLake ist 3D und hat vier Plätze mit je 9 Bahnen: den **Heckenpark** (Gartenrasen und Heckenlabyrinthe), **Neonstadt** (Labyrinthe über einer Stadt bei Nacht), die **Canyon-Tafelberge** (Rätsel-Bahnen aus rotem Fels, die stufenweise abfallen) und den **Frostgipfel** (verschneite Hügel). Wähl einen auf der Bahnenkarte, die sich vor jeder Runde öffnet (der Knopf Menü holt sie zurück). Wenn der Ball fällt, gleitet die Kamera zur nächsten Bahn; jede Bahn zeigt sich zuerst ganz, dann fährt die Kamera zu deinem Ball. Die Regeln sind dieselben: Wer die wenigsten Schläge braucht, gewinnt, Schlaglöcher und Abstürze kosten einen Schlag, und jede Bahn hat ein Par.",
         },
         {
           type: "ul",

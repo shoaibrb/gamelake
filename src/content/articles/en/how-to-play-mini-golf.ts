@@ -135,7 +135,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "GameLake's [Mini Golf](/games/mini-golf-game/) is 3D and has four courses of 9 holes: **Hedgerow Park** (garden lawns and hedge mazes), **Neon City** (mazes over a city at night), **Canyon Mesas** (red-rock puzzle holes that step down) and **Frost Peak** (snowy hills). Pick one with the Courses button under the game. When you sink a putt, the camera glides on to the next hole; each hole opens with a view of the whole hole, then the camera drops down to your ball. The rules are the same: fewest strokes wins, potholes and falls cost a stroke, and every hole has a par.",
+          text: "GameLake's [Mini Golf](/games/mini-golf-game/) is 3D and has four courses of 9 holes: **Hedgerow Park** (garden lawns and hedge mazes), **Neon City** (mazes over a city at night), **Canyon Mesas** (red-rock puzzle holes that step down) and **Frost Peak** (snowy hills). Pick one on the course map that opens before a round (the Menu button brings it back). When you sink a putt, the camera glides on to the next hole; each hole opens with a view of the whole hole, then the camera drops down to your ball. The rules are the same: fewest strokes wins, potholes and falls cost a stroke, and every hole has a par.",
         },
         {
           type: "ul",

@@ -1,7 +1,6 @@
 {
  "note": "First-load scripts (gzip KB) per English game page; written by node scripts/weight-check.mjs --update. Lower only, never raise to pass.",
  "threeOk": [
-  "mini-golf-game",
   "online-escape-room"
  ],
  "pages": {

@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Il [Minigolf](/it/giochi/minigolf/) di GameLake è in 3D e ha quattro percorsi da 9 buche: il **Parco delle Siepi** (prati da giardino e labirinti di siepi), **Città Neon** (labirinti sopra una città di notte), gli **Altopiani del Canyon** (buche rompicapo di roccia rossa che scendono a gradini) e **Picco Gelato** (colline innevate). Scegline uno con il pulsante Percorsi sotto il gioco. Quando la pallina entra, la telecamera scivola alla buca successiva; ogni buca si apre con una vista d'insieme, poi la telecamera scende sulla tua pallina. Le regole sono le stesse: vince chi fa meno colpi, buche nel terreno e cadute costano un colpo e ogni buca ha il suo par.",
+          text: "Il [Minigolf](/it/giochi/minigolf/) di GameLake è in 3D e ha quattro percorsi da 9 buche: il **Parco delle Siepi** (prati da giardino e labirinti di siepi), **Città Neon** (labirinti sopra una città di notte), gli **Altopiani del Canyon** (buche rompicapo di roccia rossa che scendono a gradini) e **Picco Gelato** (colline innevate). Scegline uno sulla mappa dei percorsi che si apre prima di ogni partita (il pulsante Menu la riapre). Quando la pallina entra, la telecamera scivola alla buca successiva; ogni buca si apre con una vista d'insieme, poi la telecamera scende sulla tua pallina. Le regole sono le stesse: vince chi fa meno colpi, buche nel terreno e cadute costano un colpo e ogni buca ha il suo par.",
         },
         {
           type: "ul",

@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O [Mini Golf](/pt/jogos/mini-golf/) do GameLake é em 3D e tem quatro percursos de 9 buracos: o **Parque das Sebes** (gramados e labirintos de sebes), a **Cidade Neon** (labirintos sobre uma cidade à noite), as **Mesas do Cânion** (buracos de quebra-cabeça em rocha vermelha que descem em degraus) e o **Pico Gelado** (morros nevados). Escolha um no botão Percursos abaixo do jogo. Quando a bola cai, a câmera segue para o próximo buraco; cada buraco começa com a vista completa e depois a câmera desce até a sua bola. As regras são as mesmas: ganha quem dá menos tacadas, buracos no chão e quedas custam uma tacada e cada buraco tem seu par.",
+          text: "O [Mini Golf](/pt/jogos/mini-golf/) do GameLake é em 3D e tem quatro percursos de 9 buracos: o **Parque das Sebes** (gramados e labirintos de sebes), a **Cidade Neon** (labirintos sobre uma cidade à noite), as **Mesas do Cânion** (buracos de quebra-cabeça em rocha vermelha que descem em degraus) e o **Pico Gelado** (morros nevados). Escolha um no mapa dos campos que abre antes de cada partida (o botão Menu volta a abri-lo). Quando a bola cai, a câmera segue para o próximo buraco; cada buraco começa com a vista completa e depois a câmera desce até a sua bola. As regras são as mesmas: ganha quem dá menos tacadas, buracos no chão e quedas custam uma tacada e cada buraco tem seu par.",
         },
         {
           type: "ul",

@@ -10,9 +10,8 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../../cards/useTableSize";
 import { dailyNumber, todayKey } from "../../minesweeper/engine";
-import { GameShell, Stat, type EndCard } from "../../shared/GameShell";
+import { GameShell, type EndCard } from "../../shared/GameShell";
 import { chrome } from "../../shared/gameStrings";
 import type { Mood } from "../../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../../shared/Particles";
@@ -24,8 +23,9 @@ import { onlineStrings } from "../../shared/onlineStrings";
 import { useEmbed } from "../../shared/EmbedContext";
 import { golfStrings, vsParText } from "../strings";
 import { LILY_LAKE } from "./course";
-import { COURSES, COURSE_ICON, courseNames, type CourseId } from "./courses";
-import { Clubhouse } from "./Clubhouse";
+import { COURSES, courseNames, type CourseId } from "./courses";
+import { useBoxSize, useCozy } from "../../shared/cozy/Cozy";
+import { GolfBar, GolfStart, HoleSign, ScoreTicket, Tees, golfCss as gs, golfEnd, golfLook, golfRoot, kindOf, useGolfFont, type StartPick, type TeeKind } from "../frame/GolfFrame";
 import {
   ANG,
   HZ,
@@ -58,7 +58,7 @@ import {
   type Candidate,
   type Field,
 } from "./brain";
-import { LakeScene } from "./scene";
+import type { LakeScene } from "./scene";
 import { lakeStrings } from "./strings";
 import s from "./lake.module.css";
 
@@ -154,6 +154,17 @@ function store<T>(k: string, v?: T | null): T | null {
   return null;
 }
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
+/** A course's storage name (see ckey), for the start card's stars and best. */
+const ckeyOf = (c: CourseId) => (c === "canyon" ? "canyon9" : c === "neon" ? "neon9" : c === "lily" ? "garden9" : c === "frost" ? "frost9" : c);
+/** A course's best full round over every difficulty, or null. */
+function courseBest(c: CourseId): number | null {
+  let b: number | null = null;
+  for (const m of ["easy", "medium", "hard"]) {
+    const v = store<number>(`gl-golf-${ckeyOf(c)}-best-${m}`);
+    if (typeof v === "number" && (b === null || v < b)) b = v;
+  }
+  return b;
+}
 const bestKey = (m: LakeMode) =>
   `gl-golf-${m !== "daily" ? ckey() : "lake"}-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
 
@@ -276,22 +287,24 @@ export function Lake({
   const [ready, setReady] = useState(false);
   const [no3d, setNo3d] = useState(false);
   const [desk, setDesk] = useState(false);
-  const [full, setFull] = useState(false);
-  const [fullTop, setFullTop] = useState(0);
   const [teachOn, setTeachOn] = useState(false);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [thinking, setThinking] = useState(false);
   const [ahead, setAhead] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
-  const [best, setBest] = useState<number | null>(null);
   const [hint, setHint] = useState(false);
 
-  const wrap = useRef<HTMLDivElement>(null);
+  const ctl = useCozy();
+  const full = ctl.full;
+  useGolfFont();
+  /** The scorecard of the round just finished, for the end card. */
+  const lastCard = useRef<{ pars: number[]; strokes: number[]; aces: number } | null>(null);
+  const body = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  const size = useTableSize(wrap, true);
+  const size = useBoxSize(body);
   const scn = useRef<LakeScene | null>(null);
 
   const g = useRef({
@@ -463,7 +476,6 @@ export function Lake({
           );
       setMode(md);
       setEnd(null);
-      setBest(store<number>(bestKey(md)));
       scn.current?.trailTo(null);
       if (scn.current) loadHole(!glide);
       say("idle", md === "daily" || sv ? pick(t.hop.start) : CID !== "lily" && !g.current.tipped ? ((g.current.tipped = true), CID === "neon" ? lt.neonTip : CID === "frost" ? lt.frostTip : lt.canyonTip) : lt.modeTip[md]);
@@ -503,13 +515,22 @@ export function Lake({
     begin(first.md, first.sv);
     let cancelled = false;
     // build the course after the first paint, so the page shows "Building the course…" first
-    const id = window.setTimeout(() => {
+    // the 3D scene (three.js) comes in after the start card, in its own file (speed budget: never in the page's first scripts)
+    const sceneMod = import("./scene");
+    const id = window.setTimeout(async () => {
+      let LakeSceneC: typeof LakeScene;
+      try {
+        LakeSceneC = (await sceneMod).LakeScene;
+      } catch {
+        if (!cancelled) setNo3d(true);
+        return;
+      }
       if (cancelled || !canvas.current) return;
       try {
         // only weak devices lose smoothing (phones keep it: without it the rails look stair-stepped)
         const low = (navigator.hardwareConcurrency ?? 8) <= 3;
         const t0 = performance.now();
-        scn.current = new LakeScene(canvas.current, COURSE, { low, theme: COURSES[CID].theme });
+        scn.current = new LakeSceneC(canvas.current, COURSE, { low, theme: COURSES[CID].theme });
         scn.current.setCourse(COURSE);
         scn.current.skinBalls(0, myBall());
         (window as unknown as { __lakeBuildMs?: number }).__lakeBuildMs =
@@ -528,28 +549,6 @@ export function Lake({
       scn.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    const html = document.documentElement;
-    const check = () => {
-      const on = html.classList.contains("gl-full");
-      setFull(on);
-      if (on)
-        requestAnimationFrame(() =>
-          setFullTop(
-            Math.round(field.current?.getBoundingClientRect().top ?? 0),
-          ),
-        );
-    };
-    check();
-    const mo = new MutationObserver(check);
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("gl-relayout", check);
-    return () => {
-      mo.disconnect();
-      window.removeEventListener("gl-relayout", check);
-    };
   }, []);
 
   /* ---------------- the end of the round ---------------- */
@@ -586,9 +585,13 @@ export function Lake({
     const newBest = fromStart && !gg.coached && (prev === null || strokes < prev);
     if (newBest) {
       store(bestKey(gg.mode), strokes);
-      setBest(strokes);
     }
     const stars = starsFor(strokes, par, cd.holes.length);
+    lastCard.current = {
+      pars: cd.holes.map((i) => COURSE[i].par),
+      strokes: cd.strokes.slice(),
+      aces: cd.strokes.filter((x) => x === 1).length,
+    };
     golfSfx.win();
     haptic([20, 40, 20, 40, 60]);
     particles.current?.fireworks();
@@ -1043,18 +1046,9 @@ export function Lake({
   }, [ready, settle, shoot, plan, followCam, giveBox]);
 
   /* ---------------- size ---------------- */
-  const phone = size.w > 0 && size.w < 560;
-  /** Full screen on a phone: the sound, music and exit buttons share the bar, so the stats get shorter. */
-  const compact = full && phone;
-  const fieldW = Math.max(260, size.w);
-  const fieldH = full
-    ? Math.max(320, size.avail - fullTop - 60)
-    : phone
-      ? Math.max(380, Math.min(Math.round(fieldW * 1.32), size.avail - 230))
-      : Math.max(
-          380,
-          Math.min(Math.round(fieldW * 0.66), size.avail - 250, 680),
-        );
+  // the course fills the frame's body under the bar, edge to edge (no box of its own)
+  const fieldW = Math.max(200, size.w);
+  const fieldH = Math.max(200, size.h);
   useEffect(() => {
     const sc = scn.current;
     if (!sc || !ready) return;
@@ -1374,8 +1368,16 @@ export function Lake({
       shootAt: (a: number, p: number, t: number) => {
         g.current.pending = { a, p, t };
       },
+      // ends the round as if every hole was played (birdie, par, bogey in turn): for the end card's tests
+      finish: () => {
+        const cd = g.current.card;
+        if (!cd) return;
+        cd.strokes = cd.holes.map((h, k) => Math.max(1, COURSE[h].par + ((k % 3) - 1)));
+        cd.i = cd.holes.length;
+        finishRound();
+      },
     };
-  }, [shoot]);
+  }, [shoot, finishRound]);
 
   /* ---------------- render ---------------- */
   const cd = hud.card;
@@ -1391,6 +1393,50 @@ export function Lake({
     { id: "hops", label: lt.party.vsHops },
     ...(embedded ? [] : [{ id: "online", label: o.online }]),
   ];
+  /** Switch to a mode (start card, end card): the Daily is played on Hedgerow Park, the rest on the course picked. */
+  const pickMode = (m: string) => {
+    onClub?.(false);
+    // a different course rebuilds the page
+    if ((m === "easy" || m === "medium" || m === "hard" || m === "daily") && (m === "daily" ? "lily" : want) !== course) {
+      onSwitch(m);
+      return;
+    }
+    if (m === "easy" || m === "medium" || m === "hard") {
+      // the same difficulty carries on with the round in progress
+      if (m === mode && cd && !g.current.finished && !end) return;
+      begin(m);
+    } else if (m === "daily") {
+      const sv = store<Save>(saveKey());
+      begin("daily", sv && sv.mode === "daily" && sv.day === todayKey() ? sv : undefined);
+    } else onSwitch(m);
+  };
+  const openMap = () => {
+    setEnd(null);
+    onClub?.(true);
+  };
+  const atStart = club && !!onCourse && !!onClub;
+  const modeName = mode === "daily" ? c.daily : c[mode];
+  const courseName = courseNames(lt0, mode === "daily" ? "lily" : course).course;
+  const sub = atStart ? lt.club.head : `${courseName} · ${modeName}`;
+  const tees: { k: TeeKind; t: string }[] = cd
+    ? cd.holes.map((h, i) =>
+        i < cd.strokes.length
+          ? { k: kindOf(cd.strokes[i], COURSE[h].par), t: String(cd.strokes[i]) }
+          : i === cd.i
+            ? { k: "now", t: String(i + 1) }
+            : { k: "todo", t: String(i + 1) },
+      )
+    : [];
+  const onIcon = (d: string) => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+  const endSkin = golfEnd(locale, {
+    kicker: `${t.card} · ${courseName}`,
+    card: lastCard.current ?? undefined,
+    onMap: onCourse && onClub ? openMap : undefined,
+  });
 
   return (
     <GameShell
@@ -1398,188 +1444,137 @@ export function Lake({
       scene="minigolf"
       modes={modes}
       mode={mode}
-      onMode={(m) => {
-        onClub?.(false);
-        // the Daily is played on Lily Lake, the rest on the course picked: a different course rebuilds the page
-        if ((m === "easy" || m === "medium" || m === "hard" || m === "daily") && (m === "daily" ? "lily" : want) !== course) {
-          onSwitch(m);
-          return;
-        }
-        if (m === "easy" || m === "medium" || m === "hard") begin(m);
-        else if (m === "daily") {
-          const sv = store<Save>(saveKey());
-          begin("daily", sv && sv.mode === "daily" && sv.day === todayKey() ? sv : undefined);
-        } else onSwitch(m);
-      }}
-      stats={
-        <>
-          <Stat label={t.hole}>
-            <span aria-hidden="true">⛳</span>
-            <b>
-              {cd ? Math.min(cd.i + 1, cd.holes.length) : 1}/
-              {cd?.holes.length ?? 9}
-            </b>
-          </Stat>
-          <Stat label={t.par}>
-            <span className={s.statLabel}>{t.par}</span>
-            <b>{par || "–"}</b>
-          </Stat>
-          <Stat label={t.strokes}>
-            <span className={s.statLabel}>{compact ? "🏌" : t.strokes}</span>
-            <b>{cd?.cur ?? 0}</b>
-          </Stat>
-          {!compact && (
-            <Stat label={t.total} hot={done > 0 && done < parDone}>
-              <span className={s.statLabel}>{t.total}</span>
-              <b>{cd?.strokes.length ? vsParText(t, done - parDone) : "–"}</b>
-            </Stat>
-          )}
-        </>
-      }
+      onMode={pickMode}
+      hideModes
+      stats={null}
+      edge
+      noCoach
+      noAudio
+      hopInside
+      look={golfLook}
       mood={mood}
       quip={quip}
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
       end={end}
+      endSkin={endSkin}
       help={desk ? `${lt.helpDesk} ${lt.panDesk}` : `${lt.help} ${lt.pan}`}
       lesson={teachOn ? (lesson?.text ?? null) : null}
-      teach={{ onClick: toggleTeach, on: teachOn, disabled: !ready || !!end }}
-      below={
-        full ? undefined : (
-          <div className={s.below}>
-            <span className={s.course}>
-              ⛳ {lt.course} ·{" "}
-              {COURSE.length <= 9 && mode !== "daily"
-                ? lt.club.par.replace("{n}", String(COURSE.length)).replace(/ · .*/, "")
-                : mode === "easy"
-                ? cd && cd.holes[0] === 9
-                  ? "10–18"
-                  : lt.front
-                : mode === "daily"
-                  ? lt.daily
-                  : lt.full}
-            </span>
-            {best !== null && (
-              <span className={s.best}>
-                🏆 {c.best}: <b>{best}</b>
-              </span>
+      teach={{ onClick: toggleTeach, on: teachOn, disabled: !ready || !!end || atStart }}
+    >
+      <div {...ctl.rootProps} className={golfRoot}>
+        <GolfBar
+          locale={locale}
+          title="MINI GOLF"
+          sub={sub}
+          onMenu={onClub && !atStart ? () => onClub(true) : undefined}
+          track={courseName}
+          full={full}
+          onFull={ctl.toggleFull}
+        />
+        <div ref={body} className={gs.body}>
+          <div
+            ref={field}
+            className={s.field}
+            style={{ height: fieldH }}
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onCancel}
+            onLostPointerCapture={onCancel}
+            onWheel={onWheel}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <canvas
+              ref={canvas}
+              className={s.canvas}
+              style={{ width: fieldW, height: fieldH }}
+              role="img"
+              aria-label={holeIdx !== null ? `${lt.course}: ${t.hole} ${holeIdx + 1}, ${lt.holes[holeIdx]}, ${t.par} ${par}` : lt.course}
+            />
+            {!ready && !no3d && !atStart && <div className={s.loading}>{lt.loading}</div>}
+            {no3d && (
+              <div className={s.loading}>
+                <p>{lt.no3d}</p>
+              </div>
             )}
-            {onCourse && onClub && mode !== "daily" && (
-              <button type="button" className={s.courseOpen} onClick={() => onClub(true)} aria-label={`${lt.pickCourse}: ${courseNames(lt0, want).course}`}>
-                {COURSE_ICON[want]} {courseNames(lt0, want).course} · {lt.club.change}
+            {ready && holeIdx !== null && !atStart && (
+              <>
+                <HoleSign n={cd ? cd.i + 1 : 1} label={t.hole} line={fieldW >= 560 ? `${lt.holes[holeIdx]} · ${t.par} ${par}` : `${t.par} ${par}`} />
+                <ScoreTicket
+                  a={{ label: t.strokes, value: cd?.cur ?? 0 }}
+                  b={{ label: t.total, value: cd?.strokes.length ? vsParText(t, done - parDone) : "–", hot: done > 0 && done < parDone }}
+                />
+                {tees.length > 1 && <Tees tees={tees} label={`${t.card}: ${t.hole} ${(cd?.i ?? 0) + 1}/${tees.length}`} />}
+              </>
+            )}
+            {ready && !atStart && (
+              <div className={s.camBtns} onPointerDown={(e) => e.stopPropagation()}>
+                <button type="button" className={`${s.camBtn} ${ahead ? s.on : ""}`} onClick={lookAhead} aria-label={lt.lookAhead} title={lt.lookAhead} aria-pressed={ahead}>
+                  {onIcon("M11 5a6 6 0 1 0 0 12a6 6 0 1 0 0-12M20 20l-4.5-4.5")}
+                </button>
+                <button type="button" className={s.camBtn} onClick={backToBall} aria-label={lt.back} title={lt.back}>
+                  {onIcon("M4 12a8 8 0 1 0 3-6.3M4 4v5h5")}
+                </button>
+              </div>
+            )}
+            {ready && cd && !atStart && (
+              <div className={s.items} onPointerDown={(e) => e.stopPropagation()}>
+                {/* one slot per kind of item, with a count when there's more than one; empty slots show the room left */}
+                {[...new Set(cd.items)].map((it) => {
+                  const n = cd.items.filter((x) => x === it).length;
+                  return (
+                    <button
+                      key={it}
+                      type="button"
+                      className={`${s.slot} ${hud.armed === it ? s.armed : ""}`}
+                      onClick={() => applyItem(it)}
+                      disabled={hud.rolling || (it === "mulligan" && !cd.prev)}
+                      aria-label={`${lt.items[it].name}${n > 1 ? ` ×${n}` : ""}: ${lt.items[it].info}`}
+                      title={`${lt.items[it].name}: ${lt.items[it].info}`}
+                    >
+                      {ITEM_ICON[it]}
+                      {n > 1 && <span className={s.count}>×{n}</span>}
+                    </button>
+                  );
+                })}
+                {Array.from({ length: Math.max(0, 3 - cd.items.length) }, (_, i) => (
+                  <span key={`e${i}`} className={`${s.slot} ${s.empty}`} aria-hidden="true" />
+                ))}
+              </div>
+            )}
+            {teachOn && lesson && !hud.rolling && !atStart && (
+              <button type="button" className={s.take} onPointerDown={(e) => e.stopPropagation()} onClick={takeLesson}>
+                {t.teach.take}
               </button>
+            )}
+            {thinking && <div className={s.thinking}>…</div>}
+            {hint && ready && !hud.rolling && !atStart && <div className={s.hint}>{lt.turnHint}</div>}
+            {banner && (
+              <div key={banner.key} className={s.banner} aria-live="polite">
+                <b>{banner.big}</b>
+                {banner.small && <small>{banner.small}</small>}
+              </div>
             )}
           </div>
-        )
-      }
-    >
-      <div ref={wrap} className={s.wrap}>
-        <div
-          ref={field}
-          className={s.field}
-          style={{ height: fieldH }}
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerCancel={onCancel}
-          onLostPointerCapture={onCancel}
-          onWheel={onWheel}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          <canvas
-            ref={canvas}
-            className={s.canvas}
-            style={{ width: fieldW, height: fieldH }}
-            role="img"
-            aria-label={
-              holeIdx !== null
-                ? `${lt.course}: ${t.hole} ${holeIdx + 1}, ${lt.holes[holeIdx]}, ${t.par} ${par}`
-                : lt.course
-            }
-          />
-          {!ready && !no3d && <div className={s.loading}>{lt.loading}</div>}
-          {club && onCourse && onClub && mode !== "daily" && <Clubhouse lt={lt0} course={want} onCourse={onCourse} onPlay={() => onClub(false)} />}
-          {no3d && (
-            <div className={s.loading}>
-              <p>{lt.no3d}</p>
-            </div>
-          )}
-          {ready && holeIdx !== null && (
-            <div className={s.holeTag} aria-hidden="true">
-              <b>{holeIdx + 1}</b> {lt.holes[holeIdx]} · {t.par} {par}
-            </div>
-          )}
-          {ready && (
-            <div
-              className={s.camBtns}
-              onPointerDown={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                className={`${s.camBtn} ${ahead ? s.on : ""}`}
-                onClick={lookAhead}
-                aria-label={lt.lookAhead}
-                title={lt.lookAhead}
-                aria-pressed={ahead}
-              >
-                🔭
-              </button>
-              <button
-                type="button"
-                className={s.camBtn}
-                onClick={backToBall}
-                aria-label={lt.back}
-                title={lt.back}
-              >
-                ⟲
-              </button>
-            </div>
-          )}
-          {ready && cd && (
-            <div className={s.items} onPointerDown={(e) => e.stopPropagation()}>
-              {/* one slot per kind of item, with a count when there's more than one; empty slots show the room left */}
-              {[...new Set(cd.items)].map((it) => {
-                const n = cd.items.filter((x) => x === it).length;
-                return (
-                  <button
-                    key={it}
-                    type="button"
-                    className={`${s.slot} ${hud.armed === it ? s.armed : ""}`}
-                    onClick={() => applyItem(it)}
-                    disabled={hud.rolling || (it === "mulligan" && !cd.prev)}
-                    aria-label={`${lt.items[it].name}${n > 1 ? ` ×${n}` : ""}: ${lt.items[it].info}`}
-                    title={`${lt.items[it].name}: ${lt.items[it].info}`}
-                  >
-                    {ITEM_ICON[it]}
-                    {n > 1 && <span className={s.count}>×{n}</span>}
-                  </button>
-                );
-              })}
-              {Array.from({ length: Math.max(0, 3 - cd.items.length) }, (_, i) => (
-                <span key={`e${i}`} className={`${s.slot} ${s.empty}`} aria-hidden="true" />
-              ))}
-            </div>
-          )}
-          {teachOn && lesson && !hud.rolling && (
-            <button
-              type="button"
-              className={s.take}
-              onPointerDown={(e) => e.stopPropagation()}
-              onClick={takeLesson}
-            >
-              {t.teach.take}
-            </button>
-          )}
-          {thinking && <div className={s.thinking}>🐢 …</div>}
-          {hint && ready && !hud.rolling && (
-            <div className={s.hint}>{lt.turnHint}</div>
-          )}
-          {banner && (
-            <div key={banner.key} className={s.banner} aria-live="polite">
-              <b>{banner.big}</b>
-              {banner.small && <small>{banner.small}</small>}
-            </div>
+          {atStart && onCourse && (
+            <GolfStart
+              key={want}
+              locale={locale}
+              course={want}
+              diff={mode === "daily" ? "easy" : mode}
+              onCourse={onCourse}
+              onPick={(m: StartPick) => pickMode(m)}
+              dailyDone={dailyDone}
+              online={!embedded}
+              best={courseBest(want)}
+              stars={(id) => {
+                const b = courseBest(id);
+                const hs = COURSES[id].holes;
+                return b === null ? 0 : starsFor(b, hs.reduce((a, h) => a + h.par, 0), hs.length);
+              }}
+            />
           )}
         </div>
       </div>

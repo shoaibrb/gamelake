@@ -214,6 +214,9 @@
   "src/games/minesweeper/strings.ts": [
    "msStrings"
   ],
+  "src/games/minigolf/frame/strings.ts": [
+   "FRAME"
+  ],
   "src/games/minigolf/lake/strings.ts": [
    "lakeStrings"
   ],

@@ -20,5 +20,3 @@ export const COURSES: Record<CourseId, { holes: Hole[]; theme: Theme }> = {
 export const isCourse = (c: unknown): c is CourseId => c === "lily" || c === "neon" || c === "canyon" || c === "frost";
 /** The course's name and hole names in the page's language. */
 export const courseNames = (lt: LakeStrings, c: CourseId) => (c === "neon" ? lt.neon : c === "canyon" ? lt.canyon : c === "frost" ? lt.frost : lt.garden);
-/** The little picture beside a course's name on its button. */
-export const COURSE_ICON: Record<CourseId, string> = { lily: "🌳", neon: "🌃", canyon: "🏜️", frost: "🏔️" };

@@ -136,7 +136,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El [Minigolf](/es/juegos/minigolf/) de GameLake es en 3D y tiene cuatro recorridos de 9 hoyos: el **Parque de los Setos** (jardines y laberintos de setos), **Ciudad Neón** (laberintos sobre una ciudad de noche), **Mesetas del Cañón** (hoyos de ingenio de roca roja que bajan por escalones) y **Pico Helado** (colinas nevadas). Elige uno con el botón Recorridos bajo el juego. Cuando metes la bola, la cámara pasa al siguiente hoyo; cada hoyo empieza con una vista completa y luego la cámara baja hasta tu bola. Las reglas son las mismas: gana quien menos golpes da, los baches y las caídas cuestan un golpe y cada hoyo tiene su par.",
+          text: "El [Minigolf](/es/juegos/minigolf/) de GameLake es en 3D y tiene cuatro recorridos de 9 hoyos: el **Parque de los Setos** (jardines y laberintos de setos), **Ciudad Neón** (laberintos sobre una ciudad de noche), **Mesetas del Cañón** (hoyos de ingenio de roca roja que bajan por escalones) y **Pico Helado** (colinas nevadas). Elige uno en el mapa de campos que se abre antes de cada partida (el botón Menú lo vuelve a abrir). Cuando metes la bola, la cámara pasa al siguiente hoyo; cada hoyo empieza con una vista completa y luego la cámara baja hasta tu bola. Las reglas son las mismas: gana quien menos golpes da, los baches y las caídas cuestan un golpe y cada hoyo tiene su par.",
         },
         {
           type: "ul",
