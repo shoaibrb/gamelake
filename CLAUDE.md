@@ -711,6 +711,13 @@ Quick match that finds nobody with Hops on: games with an offline game against H
 Christmas Quiz) start the quick table itself with Hops in the empty seat (`useTable` sends `start`, the table allows it for the one
 person at a quick table). Home cards show "2" (not "2–2") and the count in words on hover (`seatText`/`seatWords` in HomeView);
 games that need two people are in `TWO_PLUS` (or the couples category).
+Language card on game pages (22 Nov 2026, Shoaib picked C of the canvas https://claude.ai/artifact/1RaeC3dZouH4BGAN5tJAV1): `LangSuggest`
+(in GameView) offers the page in the browser's first language the site has, when the page is in another one: "Liever in het
+Nederlands?" (in the offered language) + "Stay in English" (in the page's). The target comes from the page's own hreflang links, the
+address keeps ?table= and #. Rules: never once the person has tapped or typed in the game or pressed Play on the How to play card
+(it waits for the next visit), never while a `[role="dialog"]`, the How to play card or full screen is up (gives up after 20 s), never
+in the app or embeds; "Stay in …" sets `gl-lang-stay` and it never comes back. Strings `src/lib/langSuggestStrings.ts`. No redirect:
+search engines see every language page as it is. Test `/home/claude/tests/toepen/lang.py` (serve out/ on 8791).
 Invite links follow the friend's language (22 Nov 2026): `/t/<code>` sends a visitor to the game page in their browser's language
 (Accept-Language, `visitorLocale` in functions/t/[code].ts) when the site has it; `byLocale` games keep the table's. A table plays the
 same from any language's page. A friend opening an invite after the table started gets `tableStarted` (error "started"), not "full".

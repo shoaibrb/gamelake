@@ -14,6 +14,7 @@ import { creditStrings } from "@/lib/developerStrings";
 import { Leaderboard } from "./Leaderboard";
 import { boardWords } from "@/lib/boardWords";
 import { PageTracker } from "./PageTracker";
+import { LangSuggest } from "./LangSuggest";
 import { guideSet } from "@/content/guides";
 import { guideStrings } from "@/lib/guideStrings";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
@@ -255,6 +256,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             {hasBoards(game.id) && <Leaderboard locale={locale} game={game.id} t={boardWords(locale)} />}
             {/* a variation's visits count for its game (analytics and sponsor reports are per game) */}
             <PageTracker page={game.id} locale={locale} game />
+            <LangSuggest locale={locale} />
             {guide ? (
               <>
                 {/* "Full rules" on the first-time How to play card scrolls here (html's scroll-padding keeps it below the header) and focuses it */}
