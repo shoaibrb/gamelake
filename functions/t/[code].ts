@@ -259,6 +259,9 @@ function visitorLocale(header: string | null): Locale | null {
   return null;
 }
 
+/** Table games that only live on a hidden playtest page for now; move them to games.ts when they launch. */
+const PLAYTEST: Record<string, string> = { penalty: "/playtest/penalty-shootout/" };
+
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, params }) => {
@@ -274,6 +277,9 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
   } catch {
     /* table server unreachable */
   }
+  // games still on a hidden playtest page (not in games.ts): the link goes there, with the table
+  const playtest = info.game ? PLAYTEST[info.game] : undefined;
+  if (playtest) return Response.redirect(new URL(`${playtest}?table=${code}`, url).toString(), 302);
   const game = games.find((g) => g.id === info.game);
   if (!game) return Response.redirect(home, 302);
 

@@ -90,6 +90,15 @@ export function Penalty({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playing, g?.n, g?.kicks?.length, g?.phase, view?.round, them]);
 
+  // a friend's link (/t/<code> → ?table=<code>): straight into that table
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (!code) return;
+    setMode("online");
+    void table.join(code.toUpperCase());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const leave = () => {
     table.leave();
     setMode("hops");

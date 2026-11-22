@@ -46,14 +46,16 @@ const W = (ex: number, ey: number, ez: number, v = new THREE.Vector3()) => v.set
 
 const canvas = root.querySelector("[data-pk=c]") as HTMLCanvasElement;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+// speed budgets: phones draw at ≤ 1.5× with plain PCF shadows (soft shadows cost the most per pixel)
+const phone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, phone ? 1.5 : 2));
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = phone ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
-const { net, stands } = buildStadium(scene);
+const { net, stands } = buildStadium(scene, phone);
 // debug switches for measuring what costs frame time
 const QS = new URLSearchParams(location.search);
 if (QS.has("noshadow")) renderer.shadowMap.enabled = false;
@@ -102,8 +104,8 @@ const ui = {
 
 const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let level: Level = (store.get("gl-penalty-level") as Level) || "normal";
-// Shoaib, 22 Nov 2026: no kit picker. You play in white (no. 1), the other side (Hops or your opponent) in black (no. 7);
-// keepers wear 12.
+// Shoaib, 22 Nov 2026: no kit picker. You play in white (no. 11), the other side (Hops or your opponent) in black (no. 7);
+// keepers always wear 1.
 const KIT_YOU = 0xf2f3f5, KIT_THEM = 0x17191e;
 const KEEPER_YOU = 0x18c08a, KEEPER_HOPS = 0xffd23f;
 
@@ -289,8 +291,8 @@ function nextKick() {
   bubble("");
   const you = youShoot();
   // numbers: you wear 10 and 1 in goal; Hops wears 7 and 12
-  kicker.setKit(you ? KIT_YOU : KIT_THEM, you ? 1 : 7);
-  keeper.setKit(you ? KEEPER_HOPS : KEEPER_YOU, 12);
+  kicker.setKit(you ? KIT_YOU : KIT_THEM, you ? 11 : 7);
+  keeper.setKit(you ? KEEPER_HOPS : KEEPER_YOU, 1);
   ui.phase.textContent = (isSudden(match) ? "SUDDEN DEATH · " : "") + (you ? "YOUR KICK" : "IN GOAL");
   ui.chip.style.display = you ? "" : "none";
   phase = you ? "aim" : "run";
@@ -546,14 +548,17 @@ function shotFromPath(p: Pt[]): Shot | null {
   const tgt = aimOf(a, b);
   if (!tgt) return null;
   const H = canvas.getBoundingClientRect().height;
-  // power = the fastest stretch of the swipe (over ~60 ms), not its last moment: a mouse usually slows before letting go
+  // power = how fast the swipe really travels towards the goal: the best stretch of ≥ 80 ms, measured as the NET distance
+  // along the swipe's own direction (Shoaib, 22 Nov 2026: shaking the finger used to pump the power up; a shake goes back
+  // and forth and nets nothing, a mouse slowing before letting go keeps its fast stretch)
+  const ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
   let sp = 0;
   for (let i = 0, j = 0; i < p.length; i++) {
-    while (j < i && p[i].t - p[j].t > 60) j++;
+    while (j < i - 1 && p[i].t - p[j + 1].t >= 80) j++;
     const dt = p[i].t - p[j].t;
-    if (dt >= 16) sp = Math.max(sp, Math.hypot(p[i].x - p[j].x, p[i].y - p[j].y) / dt);
+    if (dt >= 80) sp = Math.max(sp, ((p[i].x - p[j].x) * ux + (p[i].y - p[j].y) * uy) / dt);
   }
-  if (!sp) sp = len / Math.max(16, b.t - a.t);
+  if (!sp) sp = len / Math.max(80, b.t - a.t);
   // on a log curve (screen heights a second): a slow drag ~0.1, an ordinary mouse drag ~0.4, a phone flick ~0.8, a whip 1
   const hs = (sp * 1000) / H;
   const power = THREE.MathUtils.clamp(Math.log(Math.max(hs, 1e-3) / 0.35) / Math.log(4.0 / 0.35), 0, 1);
@@ -609,7 +614,7 @@ function drawSwipe() {
   tg.setTransform(r, 0, 0, r, -box.left * r, -box.top * r);
   tg.clearRect(box.left, box.top, box.width, box.height);
   if (!line) return;
-  const al = path.length ? 1 : Math.max(0, lineFade - performance.now()) / 700;
+  const al = Math.max(0, lineFade - performance.now()) / 700;
   if (al <= 0) { line = null; return; }
   const a = line[0], e = line[line.length - 1], p = line[line.length - 2];
   tg.lineCap = "round"; tg.lineJoin = "round";
@@ -647,7 +652,6 @@ canvas.addEventListener("pointermove", (e) => {
   if (phase === "aim") {
     const s = shotFromPath(path);
     if (s) s.chip = chip || e.shiftKey;
-    setLine(s);
     if (s) {
       showGauges(s);
       const tgt = aimOf(path[0], path[path.length - 1]);
@@ -793,8 +797,8 @@ function openStart() {
   ui.start.classList.add("show");
   ui.hud.classList.add("dim");
   camPosT.set(-6.5, 1.6, -13.5); camLookT.set(0, 1.1, -5);
-  kicker.setKit(KIT_YOU, 1);
-  keeper.setKit(KEEPER_HOPS, 12);
+  kicker.setKit(KIT_YOU, 11);
+  keeper.setKit(KEEPER_HOPS, 1);
 }
 
 function startMatch() {
@@ -868,8 +872,8 @@ function replay(i: number) {
   shot = k.shot; dive = k.dive; flight = null; resolved = false; slow = 1; pendingDive = null; strikeAt = 0; held = false; inNet = false;
   bubble("");
   ui.chip.style.display = "none";
-  kicker.setKit(you ? KIT_YOU : KIT_THEM, you ? 1 : 7);
-  keeper.setKit(you ? KEEPER_HOPS : KEEPER_YOU, 12);
+  kicker.setKit(you ? KIT_YOU : KIT_THEM, you ? 11 : 7);
+  keeper.setKit(you ? KEEPER_HOPS : KEEPER_YOU, 1);
   const clip = shot.chip || shot.power < 0.28 ? PASS : KICK;
   placeKicker(clip, 0);
   if (you) { camPosT.set(0, 1.7, -17.4); camLookT.set(0, 1.25, -1); netOpen(net, false); stands.fence.visible = true; }
@@ -961,6 +965,8 @@ function frame(now: number) {
   net.step(realDt);
   stands.step(now / 1000);
   kicker.update(dt);
+  // the kick clip ended (it holds its last frame): settle into idle at once, never stand frozen until the result's reaction
+  if ((kicker.cur === "kick" || kicker.cur === "pass") && !kicker.actions[kicker.cur].isRunning() && phase !== "aim") kicker.play("idle", { loop: true, keep: true, fade: 0.3 });
   keeper.update(dt);
 
   // camera: follows the ball a little after the strike

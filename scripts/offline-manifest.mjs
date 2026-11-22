@@ -72,9 +72,18 @@ for (const f of allStatic) {
   if (owners.some((o) => !byFolder[o])) common.add(f);
 }
 const claimed = new Set(Object.values(gameCode).flatMap((s) => [...s]));
+// games still on a hidden playtest page (not in games.ts, so not downloadable): their own files never ride along with
+// every downloaded game; files they share with real games (three.js) still do, through those games
+const PLAYTEST_ONLY = ["penalty"];
+const playtestOnly = (f) => {
+  const owners = lazyFolders(f) ?? (mainFolder(f) ? [mainFolder(f)] : null);
+  return !!owners && owners.every((o) => PLAYTEST_ONLY.includes(o));
+};
+for (const f of [...common]) if (playtestOnly(f) || f.includes("/playtest/")) common.delete(f);
 for (const f of allStatic) {
   // chunks no game claims are loaded on demand by shared code: every game may need them
   if (isGameCode(f) && claimed.has(f)) continue;
+  if (playtestOnly(f) || f.includes("/playtest/")) continue;
   if (f.startsWith("/_next/static/chunks/") || f.startsWith("/_next/static/media/")) common.add(f);
 }
 for (const css of [...common].filter((f) => f.endsWith(".css")))

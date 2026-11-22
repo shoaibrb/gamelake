@@ -379,7 +379,7 @@ function mergeStatic(g: THREE.Group) {
   }
 }
 
-export function buildStadium(scene: THREE.Scene) {
+export function buildStadium(scene: THREE.Scene, phone = false) {
   scene.background = new THREE.Color(0x0a0e15);
   scene.fog = new THREE.Fog(0x0a0e15, 16, 46); // everything behind the play fades into the dark
   const glow = glowTex();
@@ -394,7 +394,7 @@ export function buildStadium(scene: THREE.Scene) {
   key.position.set(-4, 14, 6);
   key.target.position.set(0, 0, -5);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048);
   const sc = key.shadow.camera as THREE.OrthographicCamera;
   sc.left = -10; sc.right = 10; sc.top = 16; sc.bottom = -10; sc.near = 2; sc.far = 40;
   key.shadow.bias = -0.0004;
