@@ -12,6 +12,8 @@ import { quickStart } from "@/content/quickstart";
 import { GameArt } from "./GameArt";
 import { isDeck } from "@/games/couples/registry";
 import { GameSwitch } from "./GameSwitch";
+import { GameLoading } from "./GameLoading";
+import lw from "./gameLoading.module.css";
 import s from "./site.module.css";
 import type { Variant } from "@/lib/variants";
 
@@ -36,6 +38,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
       cover: coverUrl(g.art),
       alt: coverAlt(locale, g.name[locale]),
     }));
+  const steps = quickStart(locale, v ?? game.id, game.id) ?? guide?.howTo.slice(0, 3);
+  const title = variant ? variant.name[locale] : game.name[locale];
   return (
     <GameIdProvider id={game.id}>
     <CoachProvider
@@ -44,15 +48,16 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         guide
           ? {
               id: v ?? game.id,
-              title: variant ? variant.name[locale] : game.name[locale],
+              title,
               kicker: gs.labels.howToPlay.replace(/\?$/, ""),
               // three short lines for the first-time card; the full guide stays on the page
-              steps: quickStart(locale, v ?? game.id, game.id) ?? guide.howTo.slice(0, 3),
+              steps: steps ?? [],
             }
           : null
       }
     >
       <GameOff id={game.id} locale={locale} picks={picks}>
+      <div className={lw.wrap}>
       <GameSwitch
         id={game.id}
         locale={locale}
@@ -74,6 +79,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         </div>
         }
       />
+      <GameLoading id={game.id} locale={locale} name={title} cover={coverUrl(game.art)} alt={coverAlt(locale, title)} tip={steps?.[0]} />
+      </div>
       </GameOff>
     </CoachProvider>
     </GameIdProvider>

@@ -853,6 +853,28 @@ const pl: GuideSet = {
         ["Jak zdobyć S?", "Trafcie razem około 94% nut. Idealne trafienia liczą się najbardziej, a pełna Harmonia podwaja wynik."],
       ],
     },
+    penalty: {
+      intro:
+        "Rzuty karne to darmowa gra w karne 3D w przeglądarce. Po pięć strzałów przeciw Hopsowi, potem nagła śmierć: strzelasz i bronisz. Przesuń przez piłkę, by ułożyć strzał, wygnij ruch, by podkręcić ją w okienko, albo zrób podcinkę bramkarzowi, który rzuca się za wcześnie. W bramce czytaj rozbieg strzelca i rzuć się przy strzale. Graj z Hopsem na poziomie Łatwym, Normalnym lub Trudnym albo online ze znajomym przez link. Bez pobierania, bez rejestracji i bez pieniędzy: sam futbol.",
+      howTo: [
+        "Żeby strzelić, przesuń od piłki w stronę punktu w bramce, który chcesz trafić. Im szybciej, tym mocniej; liczy się tylko ostatni ruch, więc puść, gdy palec jeszcze się rusza.",
+        "Wygnij ruch, by podkręcić piłkę: łuk w lewo kręci ją w lewo, łuk w prawo w prawo. Prosty ruch to prosty strzał.",
+        "Naciśnij Podcinka (albo przytrzymaj Shift na komputerze), a piłka spadnie pod poprzeczkę, idealnie na bramkarza, który rusza wcześnie.",
+        "W bramce przesuń tam, gdzie chcesz się rzucić. Rzuć się dokładnie przy strzale: za wcześnie, a dobry strzelec to zobaczy i strzeli w drugi róg.",
+        "Każda strona strzela pięć karnych. Przy remisie jest nagła śmierć: po jednym strzale, aż jeden trafi, a drugi nie.",
+      ],
+      tips: [
+        "Nisko i mocno w róg pokonuje bramkarza częściej niż słaby strzał w okienko. Okienka zostaw na naprawdę mocne strzały.",
+        "Zmieniaj rogi. Na Normalnym i Trudnym Hops pamięta, gdzie strzelasz, i zaczyna zgadywać.",
+        "Patrz na rozbieg: szeroki rozbieg z jednej strony zwykle oznacza strzał po przekątnej. Dotknij twarzy Hopsa, by dostać podpowiedź.",
+      ],
+      faq: [
+        ["Czy mogę strzelać karne ze znajomym?", "Tak. Wybierz Graj online i wyślij link. Wybieracie jednocześnie, strzał i rzut, a potem karny rozgrywa się na obu ekranach."],
+        ["Czy to gra hazardowa?", "Nie. Rzuty karne to darmowa gra piłkarska bez pieniędzy, bez zakładów i bez nagród. Grasz o wynik i miejsce w rankingu."],
+        ["Czy mogę grać na telefonie?", "Tak. Trzymaj telefon pionowo i przesuwaj kciukiem. Na komputerze grasz myszką."],
+        ["Jak podkręcić piłkę?", "Wygnij ruch. Im większy łuk, tym mocniej kręci się piłka; widać to na wskaźniku podkręcenia podczas przesuwania."],
+      ],
+    },
     pool: {
       intro:
         "Bilard to darmowa gra w ósemkę w przeglądarce. Rozbij trójkąt, weź bile całe albo połówki, wyczyść stół ze swojej grupy i wbij czarną do zapowiedzianej łuzy. Stół zachowuje się jak prawdziwy: biała łapie nakrętkę, dociąg i boczną rotację, bile reagują na siebie przy zetknięciu, a od band odbijają się tak, jak powinny. Zagraj z Hopsem na poziomie łatwym, średnim lub trudnym albo podaj telefon drugiemu graczowi. Bez pobierania i bez rejestracji.",

@@ -54,3 +54,115 @@
   flex: 1 1 auto;
   border-radius: 0;
 }
+/* the sound card in the floodlit colours */
+.box {
+  --am-bg: rgba(8, 14, 28, 0.96);
+  --am-ink: #f4f6fb;
+  --am-muted: #a9b8cf;
+  --am-line: rgba(255, 255, 255, 0.16);
+  --am-accent: #ffb547;
+  --am-on: #ffb547;
+}
+/* the start card (plain React, on the page from the first paint) over the 3D game */
+.layer.layer {
+  position: absolute;
+  inset: 0;
+  /* over the 3D root's own fade-in cover ([data-pk=load], z-index 9) */
+  z-index: 10;
+  background: transparent;
+}
+/* before the stadium is in: the cover, blurred, behind the card */
+.layer.layer[data-wait] {
+  background: #050912 url(/covers/penalty.webp) center / cover no-repeat;
+}
+.layer.layer[data-wait]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(14px) brightness(0.55);
+  backdrop-filter: blur(14px) brightness(0.55);
+}
+.layer :global(.over) {
+  z-index: 1;
+}
+/* Kick off fills with what has arrived */
+.layer .fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.layer .fill[data-loading] {
+  background: rgba(255, 197, 107, 0.22);
+  color: #fff3df;
+}
+.layer .fill[data-loading]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--p, 0) * 100%);
+  background: linear-gradient(180deg, #ffc56b, #f39c26);
+  z-index: -1;
+  transition: width 0.25s ease-out;
+}
+.waiting {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  font: italic 800 26px var(--big);
+  letter-spacing: 0.04em;
+}
+.bar {
+  width: min(260px, 70vw);
+  height: 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ffc56b, #f39c26);
+  transition: width 0.25s;
+}
+/* the end card (GameShell's endSkin): the floodlit card, without the game root's own box */
+.endRoot.endRoot {
+  container-type: normal;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.endRoot :global(.card) {
+  width: min(440px, calc(100vw - 32px));
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+.share {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+.foot {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #a9b8cf;
+  text-align: center;
+}
+/* phones in the page: the game ends above the tab bar, the bottom hint always in view */
+@media (max-width: 640px) {
+  .box {
+    height: calc(100svh - 196px);
+    min-height: 440px;
+  }
+}

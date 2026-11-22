@@ -260,7 +260,7 @@ function visitorLocale(header: string | null): Locale | null {
 }
 
 /** Table games that only live on a hidden playtest page for now; move them to games.ts when they launch. */
-const PLAYTEST: Record<string, string> = { penalty: "/playtest/penalty-shootout/" };
+const PLAYTEST: Record<string, string> = {};
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 

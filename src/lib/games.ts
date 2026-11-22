@@ -1328,6 +1328,31 @@ export const games: Game[] = [
     },
   },
   {
+    // Ahrefs (Iftikhar workspace, 23 Nov 2026): US penalty kick online 17K KD 44, penalty kick 12K, penalty kick game 1.9K;
+    // "penalty shoot out" ES 13K KD 14, FR 12K KD 14, IT 5.9K (shared with a casino game: ours has no money in it);
+    // DE elfmeterschießen 3.5K KD 7; TR penaltı oyunu 1.3K KD 0; BR jogo de penalti 1.0K; NL penalty 1.3K KD 0; JP PK戦 1.7K KD 1.
+    // Under 900 (plain local names): PL rzuty karne 250, SE straffläggning 20, KR 승부차기 450.
+    id: "penalty",
+    art: "penalty",
+    category: "arcade",
+    name: { en: "Penalty Shootout", es: "Tanda de penaltis", pt: "Disputa de Pênaltis", tr: "Penaltı Atışları", fr: "Tirs au but", de: "Elfmeterschießen", it: "Calci di rigore", pl: "Rzuty karne", nl: "Penaltyserie", sv: "Straffläggning", ja: "PK戦", ko: "승부차기" },
+    slug: { en: "penalty-kick", es: "penalty-shoot-out", pt: "jogo-de-penalti", tr: "penalti-oyunu", fr: "penalty-shoot-out", de: "elfmeterschiessen", it: "penalty-shoot-out", pl: "rzuty-karne", nl: "penalty", sv: "strafflaggning", ja: "pk-sen", ko: "penalty-shootout" },
+    blurb: {
+      en: "Swipe to curl it in, then dive to save. Five kicks each, then sudden death.",
+      es: "Desliza para colarla con efecto y luego lánzate a pararla. Cinco tiros cada uno y muerte súbita.",
+      pt: "Deslize para colocar com efeito e depois pule para defender. Cinco cobranças e morte súbita.",
+      tr: "Kaydırıp falsolu vur, sonra atlayıp kurtar. Beşer atış, sonra ani ölüm.",
+      fr: "Glisse pour l'enrouler, puis plonge pour arrêter. Cinq tirs chacun, puis mort subite.",
+      de: "Wisch ihn in den Winkel, dann hechte zur Parade. Fünf Schüsse pro Seite, dann Sudden Death.",
+      it: "Scorri per piazzarla a giro, poi tuffati per pararla. Cinque rigori a testa, poi ad oltranza.",
+      pl: "Przesuń, by podkręcić w okienko, potem rzuć się do obrony. Po pięć strzałów, potem nagła śmierć.",
+      nl: "Veeg hem met effect in de hoek en duik dan voor de redding. Vijf penalty's per kant, dan sudden death.",
+      sv: "Svep in den med skruv och kasta dig sedan för att rädda. Fem straffar var, sedan sudden death.",
+      ja: "スワイプでカーブをかけて決め、跳んで止めよう。5本ずつ蹴ってサドンデスへ。",
+      ko: "밀어서 감아 차고, 몸을 날려 막아요. 다섯 번씩 차고 서든데스로.",
+    },
+  },
+  {
     id: "brickbreaker",
     art: "brickbreaker",
     category: "arcade",

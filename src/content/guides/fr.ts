@@ -853,6 +853,28 @@ const fr: GuideSet = {
         ["Comment avoir un S ?", "Réussissez environ 94 % des notes à vous deux. Les coups parfaits comptent le plus, et garder l'Harmonie pleine double le score."],
       ],
     },
+    penalty: {
+      intro:
+        "Tirs au but est un jeu de penalty en 3D gratuit dans ton navigateur. Cinq tirs chacun contre Hops, puis mort subite : tu tires et tu gardes les buts. Glisse à travers le ballon pour placer ton tir, courbe ton geste pour l'enrouler en lucarne, ou tente une panenka face à un gardien qui part trop tôt. Dans les buts, lis la course d'élan du tireur et plonge à la frappe. Joue contre Hops en Facile, Normal ou Difficile, ou contre un ami en ligne avec un lien. Sans téléchargement, sans inscription et sans argent : juste du foot.",
+      howTo: [
+        "Pour tirer, glisse depuis le ballon vers l'endroit du but que tu vises. Plus tu glisses vite, plus la frappe est forte ; seul le dernier geste compte, alors lâche pendant que ton doigt bouge encore.",
+        "Courbe ton geste pour enrouler le ballon : un geste qui s'arrondit vers la gauche l'envoie à gauche, vers la droite à droite. Un geste droit part droit.",
+        "Appuie sur Panenka (ou maintiens Maj sur ordinateur) pour un ballon piqué qui retombe sous la barre, idéal contre un gardien qui part tôt.",
+        "Dans les buts, glisse vers l'endroit où tu veux plonger. Pars à la frappe : trop tôt, un bon tireur le voit et change de côté.",
+        "Chaque équipe tire cinq penalties. En cas d'égalité, mort subite : un tir chacun jusqu'à ce que l'un marque et l'autre rate.",
+      ],
+      tips: [
+        "Ras de terre et fort dans un coin bat le gardien plus souvent qu'un tir mou en lucarne. Garde les lucarnes pour quand tu frappes vraiment fort.",
+        "Varie tes côtés. En Normal et Difficile, Hops se souvient de tes tirs et commence à deviner juste.",
+        "Regarde la course d'élan : une course large d'un côté envoie souvent le ballon en travers. Touche le visage de Hops pour un indice.",
+      ],
+      faq: [
+        ["Je peux tirer des penalties contre un ami ?", "Oui. Choisis Jouer en ligne et envoie-lui le lien. Vous choisissez en même temps, le tir et le plongeon, puis le penalty se joue sur les deux écrans."],
+        ["C'est un jeu d'argent ?", "Non. Tirs au but est un jeu de foot gratuit, sans argent, sans paris et sans gains. Tu joues pour le score et ta place au classement."],
+        ["Je peux jouer sur mon téléphone ?", "Oui. Tiens le téléphone à la verticale et glisse avec le pouce. Sur ordinateur, ça se joue à la souris."],
+        ["Comment je donne de l'effet au ballon ?", "Fais un geste courbé. Plus il s'arrondit, plus le ballon tourne, comme le montre la jauge d'effet pendant que tu glisses."],
+      ],
+    },
     pool: {
       intro:
         "Billard est un jeu de billard américain (8-ball) gratuit, directement dans ton navigateur. Casse le triangle, choisis les pleines ou les rayées, dégage ta série et envoie la noire dans la blouse que tu as annoncée. La table se comporte comme une vraie : la bille blanche accepte l'effet rétro, l'effet coulé et l'effet latéral, les billes se transmettent un léger entraînement au contact et rebondissent franchement sur les bandes. Affronte Hops en Facile, Moyen ou Difficile, ou joue à deux sur le même téléphone. Sans téléchargement ni inscription.",

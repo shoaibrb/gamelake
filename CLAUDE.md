@@ -1016,6 +1016,33 @@ pages dev (and a node sim for anything timed). Games that can't be played agains
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
 
+## Penalty Shootout (23 Nov 2026)
+`src/games/penalty/` (id `penalty`, /games/penalty-kick/; slugs on each market's term, Ahrefs in games.ts and the project doc
+gamelake-penalty-shootout: US penalty kick online 17K, es/fr/it penalty-shoot-out (13K/12K/5.9K, a term shared with a casino game: the page
+guides' FAQ says there is no money), de elfmeterschiessen 3.5K, ja pk-sen (PK戦 1.7K), tr penalti-oyunu, pt jogo-de-penalti, nl penalty).
+3D "Floodlit Final": `engine.ts` (flight, keeper reach, bots, rules; shared with the turn plugin `tables/src/plugins/penalty.ts`, both
+choose at once, `turnS` 12), `play/game.ts` (the three.js game mounted into one element by `mountPenalty(root, host)`: HUD from
+`play/hud.ts`, words from `strings.ts` passed in as `host.t`, test hooks `window.pk`), `play/actor.ts` (Tripo/Mixamo kicker and keeper,
+kit recoloured in the shader: you white no. 11, the other side black no. 7, keepers no. 1), `play/stadium.ts` (indoor arena, boards read
+the game's name in the page's language + GAMELAKE.COM), `play/ball.ts`, `play/audio.ts` (shared sfx switch). Speed budgets: the start card
+is plain React in `Penalty.tsx` (on the page from the first paint), the 3D import starts on mount, Kick off fills with what has arrived
+(`useLoadProgress`, art in `ART`), a press before it's ready is kept (`queued`); graphics level before play (`tierFor("gl-penalty-q")`:
+0 no shadows at 1×, 1 plain shadows at ≤ 1.5×, 2 soft at ≤ 2×), `compileAsync` behind the start card, the frame watch only lowers the
+resolution and saves a lower level (`host.slow`); phones load half-size turf (`phoneTex.ts`). Swipe: only the last flick counts
+(`lastStroke`), a still finger doesn't shoot; curl from the bend of the middle of the swipe; Chip / Shift lobs. End card = GameShell
+`end` + `floodEnd` (kick grid from `EndInfo`), boards easy/medium/hard (`finishVs`, Teach me = practice) + online. The HUD's corner
+buttons: Menu, Hops' face (Teach me), the shared AudioMenu (portalled into `[data-pk=audio]`, music gameMusic `penalty`), full screen.
+Upright only on phones (`UPRIGHT`). Cover = Striker's view, a render of the real scene (`/home/claude/tests/penalty/cover.py` + a grade),
+guide how-to-play-penalty-shootout (diagram kind `penalty`, `PenaltyDiagram.tsx`). Tests `/home/claude/tests/penalty/launch.py pc|ph`
+(start card to the end card), `net.py` (two browsers on wrangler dev + pages dev). Not built yet: Daily Shootout, 2 players on one phone.
+
+## Game page loading card (23 Nov 2026)
+Shoaib picked option A of the canvas "Game loading states" (https://claude.ai/artifact/2qefJ8rg9g7QamUvEp3oSG): `GameLoading.tsx` sits after
+the game inside `.wrap` (display: contents) in GameBody. The box is there at the game's size from the first paint (no jump when a 3D
+game arrives): the cover blurred, its tile, the name, a bar from `useLoadProgress({ game, all: true })` and the first How to play line.
+It hides itself (CSS `:has` + a MutationObserver) the moment the game puts anything on the page, so games drawn on the server never show
+it, and the card fades in after 0.3 s so quick games never flash it.
+
 ## Pinball "Starlit Observatory" (22 Nov 2026)
 Shoaib picked A of the canvas "Pinball: own frame" (https://claude.ai/artifact/BtPsHjMNYJhG78jab7RY3Z). Room frame (GameShell `room` with
 `board: true`, `barBelow: !race`: Pause / New game sit in the bar; `ROOMS.pinball` night-navy bar, brass line, Cinzel from `/fonts/boardroom.css`,

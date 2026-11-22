@@ -1,5 +1,7 @@
 // Floodlit Final: the hall, pitch, goal and net. Built from numbers plus CC0 textures in public/penalty (ambientCG, Poly Haven).
 import * as THREE from "three";
+import { texPath } from "../../shared/phoneTex";
+import { PHONE_TEX } from "../phoneTex";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { GOAL_H, GOAL_W, SPOT } from "../engine";
 
@@ -19,7 +21,8 @@ function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => 
 
 /** A texture from /penalty/ (ambientCG / Poly Haven, CC0: public/penalty/LICENSES.txt). */
 export function shipped(name: string, srgb = true, rep = 1): THREE.Texture {
-  const t = new THREE.TextureLoader().load(`/penalty/${name}.webp`);
+  // phones load the half-size copy where there is one (scripts/textures/phone.py)
+  const t = new THREE.TextureLoader().load(texPath("/penalty/", `${name}.webp`, PHONE_TEX));
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(rep, rep);
@@ -268,8 +271,8 @@ function hall(glow: THREE.Texture) {
   // one strip with each phrase whole, spaced evenly, so where the strip repeats nothing is cut
   const BW = 2048;
   const drawBoards = (c: CanvasRenderingContext2D) => {
-    // the game's name is a placeholder until the Ahrefs check settles it
-    const words = ["PENALTY SHOOTOUT", "COME PLAY BY THE LAKE", "PENALTY SHOOTOUT", "COME PLAY BY THE LAKE"];
+    // the game's name in the page's language, and the site's
+    const words = [boardTitle, "GAMELAKE.COM", boardTitle, "GAMELAKE.COM"];
     c.fillStyle = "#050912"; c.fillRect(0, 0, BW, 64);
     c.textBaseline = "middle";
     // the largest size that leaves at least 140 px between phrases (the fallback font is wider than Barlow)
@@ -383,7 +386,11 @@ function mergeStatic(g: THREE.Group) {
   }
 }
 
-export function buildStadium(scene: THREE.Scene, phone = false) {
+/** The boards' words: the game's name in the page's language (set by buildStadium before the hall is built). */
+let boardTitle = "PENALTY SHOOTOUT";
+
+export function buildStadium(scene: THREE.Scene, phone = false, title = "PENALTY SHOOTOUT") {
+  boardTitle = title;
   scene.background = new THREE.Color(0x0a0e15);
   scene.fog = new THREE.Fog(0x0a0e15, 16, 46); // everything behind the play fades into the dark
   const glow = glowTex();

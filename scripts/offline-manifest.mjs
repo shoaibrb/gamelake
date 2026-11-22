@@ -74,7 +74,7 @@ for (const f of allStatic) {
 const claimed = new Set(Object.values(gameCode).flatMap((s) => [...s]));
 // games still on a hidden playtest page (not in games.ts, so not downloadable): their own files never ride along with
 // every downloaded game; files they share with real games (three.js) still do, through those games
-const PLAYTEST_ONLY = ["penalty"];
+const PLAYTEST_ONLY = [];
 const playtestOnly = (f) => {
   const owners = lazyFolders(f) ?? (mainFolder(f) ? [mainFolder(f)] : null);
   return !!owners && owners.every((o) => PLAYTEST_ONLY.includes(o));
@@ -147,7 +147,7 @@ for (const [l, list] of Object.entries(warmShared)) {
 // sizes for the loading bars of the 3D games (src/games/shared/loadProgress.ts): their big code and their art folders
 const sizes = {};
 for (const list of Object.values(warmGames)) for (const f of list) if (f.includes("__")) sizes[f] = size(`_next/static/${f}`);
-for (const dir of ["pool", "rooftop"]) for (const f of walk(dir)) sizes[`/${f}`] = size(f);
+for (const dir of ["pool", "rooftop", "penalty"]) for (const f of walk(dir)) sizes[`/${f}`] = size(f);
 writeFileSync(join(OUT, "nav-warm.json"), JSON.stringify({ v: buildId, shared, games: warmGames, sizes }));
 // nav-warm-<locale>.json: each game's text in that language (/gl/…), warmed with the game's own files (src/lib/navWarm.ts)
 for (const locale of locales) {

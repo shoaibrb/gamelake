@@ -853,6 +853,28 @@ const de: GuideSet = {
         ["Wie bekommen wir ein S?", "Trefft zusammen etwa 94 % der Noten. Perfekte Treffer zählen am meisten, und eine volle Harmonie verdoppelt die Punkte."],
       ],
     },
+    penalty: {
+      intro:
+        "Elfmeterschießen ist ein kostenloses 3D-Elfmeterspiel im Browser. Fünf Schüsse pro Seite gegen Hops, dann Sudden Death: Du schießt und du hältst. Wisch durch den Ball, um den Schuss zu platzieren, wisch im Bogen, um ihn mit Effet in den Winkel zu drehen, oder lupf ihn über einen Torwart, der zu früh springt. Im Tor liest du den Anlauf des Schützen und hechtest beim Schuss. Spiel gegen Hops auf Leicht, Normal oder Schwer, oder online mit einem Link gegen Freunde. Kein Download, keine Anmeldung und kein Geld: nur Fußball.",
+      howTo: [
+        "Zum Schießen wischst du vom Ball zu der Stelle im Tor, die du treffen willst. Je schneller du wischst, desto härter der Schuss; nur die letzte Bewegung zählt, also lass los, solange sich der Finger noch bewegt.",
+        "Wisch im Bogen für Effet: Ein Bogen nach links dreht den Ball nach links, einer nach rechts nach rechts. Ein gerader Wisch geht gerade.",
+        "Tipp auf Lupfer (oder halt am Computer Shift), dann fällt der Ball unter die Latte, ideal gegen einen Torwart, der früh springt.",
+        "Im Tor wischst du dorthin, wo du hechten willst. Spring genau beim Schuss: Zu früh, und ein guter Schütze sieht es und wählt die andere Ecke.",
+        "Jede Seite schießt fünf Elfmeter. Steht es dann unentschieden, folgt Sudden Death: je ein Schuss, bis einer trifft und der andere nicht.",
+      ],
+      tips: [
+        "Flach und hart in die Ecke schlägt den Torwart öfter als ein lascher Schuss in den Winkel. Heb dir den Winkel für richtig harte Schüsse auf.",
+        "Wechsel die Ecken. Auf Normal und Schwer merkt sich Hops, wohin du schießt, und liegt bald richtig.",
+        "Achte auf den Anlauf: Ein weiter Anlauf von einer Seite schickt den Ball meist über Kreuz. Tipp auf Hops' Gesicht für einen Tipp.",
+      ],
+      faq: [
+        ["Kann ich Elfmeter gegen Freunde schießen?", "Ja. Wähl Online spielen und schick deinem Freund den Link. Ihr wählt gleichzeitig, Schuss und Sprung, dann läuft der Elfmeter auf beiden Bildschirmen."],
+        ["Ist das ein Glücksspiel?", "Nein. Elfmeterschießen ist ein kostenloses Fußballspiel ohne Geld, ohne Wetten und ohne Gewinne. Du spielst um den Spielstand und deinen Platz in der Bestenliste."],
+        ["Kann ich auf dem Handy spielen?", "Ja. Halt das Handy hochkant und wisch mit dem Daumen. Am Computer spielst du mit der Maus."],
+        ["Wie bekomme ich Effet auf den Ball?", "Wisch im Bogen. Je stärker der Bogen, desto mehr dreht der Ball; die Effet-Anzeige zeigt es beim Wischen."],
+      ],
+    },
     pool: {
       intro:
         "Billard ist ein kostenloses 8-Ball-Spiel direkt im Browser. Brich das Dreieck auf, sichere dir Volle oder Halbe, spiel deine Gruppe leer und versenke die 8 in der Tasche, die du angesagt hast. Der Tisch spielt sich wie ein echter: Die weiße Kugel nimmt Nachläufer, Rückläufer und Seiteneffet an, Kugeln werfen sich beim Kontakt leicht ab und die Banden geben realistisch zurück. Du spielst gegen Hops in den Stufen Leicht, Mittel oder Schwer oder zu zweit an einem Gerät. Ohne Download, ohne Anmeldung.",

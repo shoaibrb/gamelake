@@ -106,6 +106,8 @@ const SPECS: Record<string, S> = {
   // Dino Run: a warm sunset groove, bells and flute over a pad, driving along the lava trail
   dinorun: s("drive", 50, 118, "bell", "flute", "shaker", { pad: true, minor: true }),
   pingpong: s("bright", 50, 112, "ep", "bell", "rim"),
+  // Penalty Shootout: a floodlit terrace anthem, piano and whistle over a pad, driving shaker
+  penalty: s("drive", 52, 124, "piano", "whistle", "shaker", { pad: true }),
   // board games: a quiet study, a cosy parlour
   dominoes: s("bossa", 48, 94, "nylon", "hum", "bossa", { upright: true }),
   // the Christmas and New Year Bingo pages (the main page plays its room track, "Pier Pop")

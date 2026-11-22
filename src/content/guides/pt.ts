@@ -853,6 +853,28 @@ const pt: GuideSet = {
         ["Como tirar S?", "Acertem cerca de 94% das notas juntos. Os perfeitos contam mais, e manter a Harmonia cheia dobra a pontuação."],
       ],
     },
+    penalty: {
+      intro:
+        "Disputa de Pênaltis é um jogo de pênalti em 3D grátis no navegador. Cinco cobranças para cada um contra o Hops e depois morte súbita: você bate e defende. Deslize através da bola para colocar o chute, curve o gesto para mandar com efeito no ângulo ou dê uma cavadinha no goleiro que pula antes. No gol, leia a corrida do batedor e pule na batida. Jogue contra o Hops no Fácil, Normal ou Difícil, ou contra um amigo online com um link. Sem download, sem cadastro e sem dinheiro: é só futebol.",
+      howTo: [
+        "Para chutar, deslize da bola até o ponto do gol que você quer. Quanto mais rápido, mais forte; só o último movimento conta, então solte com o dedo ainda em movimento.",
+        "Curve o gesto para dar efeito: se ele faz uma curva para a esquerda, a bola vai para a esquerda; para a direita, para a direita. Gesto reto, chute reto.",
+        "Toque em Cavadinha (ou segure Shift no computador) para uma bola que cai embaixo do travessão, ótima contra goleiro que pula cedo.",
+        "No gol, deslize para onde quer pular. Pule na hora da batida: se pular antes, um bom batedor vê e chuta no outro canto.",
+        "Cada um bate cinco pênaltis. Se empatar, vai para a morte súbita: uma cobrança para cada até um marcar e o outro errar.",
+      ],
+      tips: [
+        "Rasteiro e forte no canto vence o goleiro mais vezes do que um chute fraco no ângulo. Guarde o ângulo para quando tiver força de verdade.",
+        "Varie os cantos. No Normal e no Difícil, o Hops lembra onde você bate e começa a acertar.",
+        "Repare na corrida: uma corrida aberta por um lado costuma cruzar a bola. Toque no rosto do Hops para uma dica.",
+      ],
+      faq: [
+        ["Dá para bater pênaltis contra um amigo?", "Sim. Escolha Jogar online e mande o link. Vocês dois escolhem ao mesmo tempo, o chute e o pulo, e a cobrança aparece nas duas telas."],
+        ["É um jogo de apostas?", "Não. É um jogo de futebol grátis, sem dinheiro, sem apostas e sem prêmios. Você joga pelo placar e pela posição no ranking."],
+        ["Dá para jogar no celular?", "Sim. Segure o celular em pé e deslize com o polegar. No computador, joga com o mouse."],
+        ["Como dou efeito na bola?", "Faça o gesto em curva. Quanto mais curvo, mais efeito, e o medidor mostra enquanto você desliza."],
+      ],
+    },
     pool: {
       intro:
         "Sinuca é um jogo de sinuca bola 8 grátis, direto no navegador. Quebre o triângulo, escolha lisas ou listradas, limpe o seu grupo e enterre a bola 8 na caçapa que você cantar. A mesa joga como uma de verdade: a branca aceita bola rolada, puxada e efeito lateral, as bolas se arrastam no contato e voltam certinho nas tabelas. Enfrente o Hops no Fácil, Médio ou Difícil, ou passe o mesmo celular entre dois jogadores. Sem baixar nada, sem cadastro.",

@@ -11,18 +11,42 @@ import { Actor, FPS } from "./actor";
 import { buildStadium, netOpen, BOARDS } from "./stadium";
 import { sound } from "./audio";
 import { makeBall } from "./ball";
-import { HUD } from "./hud";
+import { hud, fill } from "./hud";
+import type { PenaltyText } from "../strings";
+import type { Tier } from "../../shared/gpuTier";
 import { releaseGL } from "../../shared/gl";
 import { AUDIO_EVENT } from "../../shared/sfx";
 
 /** What the page hands the game: the table, and the frame's buttons. */
 export type Host = {
+  /** The page's language. */
+  t: PenaltyText;
+  /** Graphics level picked before play (gpuTier.ts): 0 budget phones, 1 medium, 2 full. */
+  tier: Tier;
   /** Online: send a move to the table ({ shot } / { dive } / { next }). */
   send: (m: unknown) => void;
-  /** The start card's "Play online". */
-  wantOnline: () => void;
   /** The bar's full-screen button. */
   full: () => void;
+  /** The bar's menu button: back to the page's start card. */
+  menu: () => void;
+  /** Models in and every shader compiled: Kick off can play. */
+  ready: () => void;
+  /** A match against Hops ended. */
+  ended: (e: EndInfo) => void;
+  /** The frame time was too slow for this level: the next visit starts one lower. */
+  slow: () => void;
+};
+/** What the page's end card shows after a match against Hops. */
+export type EndInfo = {
+  won: boolean;
+  level: Level;
+  goals: [number, number];
+  stars: number;
+  sudden: boolean;
+  /** each side's kicks in order: true = scored */
+  kicks: [boolean[], boolean[]];
+  stats: { goals: number; taken: number; saves: number; corners: number; fastest: number };
+  teach: boolean;
 };
 /** The table's view of the match (tables/src/plugins/penalty.ts `view`). */
 export type OnlineView = {
@@ -31,8 +55,10 @@ export type OnlineView = {
 export type PenaltyApi = {
   /** The table's view (null = not online), the other player's name and the round number (a rematch is a new round). */
   online: (v: OnlineView | null, them: string, round: number) => void;
-  /** Back to the start card (leaving online). */
+  /** Back to the start card's camera (the page shows its card). */
   menu: () => void;
+  /** Kick off a match against Hops. */
+  start: (l: Level) => void;
   destroy: () => void;
 };
 
@@ -40,7 +66,8 @@ export type PenaltyApi = {
 const esc = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export function mountPenalty(root: HTMLElement, host: Host): PenaltyApi {
-root.innerHTML = HUD;
+const t = host.t;
+root.innerHTML = hud(t);
 // ---------- world ----------
 /** Engine x is the shooter's right; seen from behind the kicker that is screen right, which is world -x here. */
 const W = (ex: number, ey: number, ez: number, v = new THREE.Vector3()) => v.set(-ex, ey, ez);
@@ -48,15 +75,18 @@ const W = (ex: number, ey: number, ez: number, v = new THREE.Vector3()) => v.set
 const canvas = root.querySelector("[data-pk=c]") as HTMLCanvasElement;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 // speed budgets: phones draw at ≤ 1.5× with plain PCF shadows (soft shadows cost the most per pixel)
+// the graphics level is picked before play (host.tier): 0 = no shadows at 1×, 1 = plain shadows at ≤ 1.5×, 2 = soft shadows at ≤ 2×
 const phone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, phone ? 1.5 : 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = phone ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+const tier = host.tier;
+let ratio = Math.min(window.devicePixelRatio, tier === 0 ? 1 : tier === 1 || phone ? 1.5 : 2);
+renderer.setPixelRatio(ratio);
+renderer.shadowMap.enabled = tier > 0;
+renderer.shadowMap.type = tier < 2 || phone ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
-const { net, stands } = buildStadium(scene, phone);
+const { net, stands } = buildStadium(scene, phone || tier < 2, t.title);
 // debug switches for measuring what costs frame time
 const QS = new URLSearchParams(location.search);
 if (QS.has("noshadow")) renderer.shadowMap.enabled = false;
@@ -96,15 +126,16 @@ function showRing(ex: number, ey: number) { W(ex, ey, 0.05, ring.position); ring
 // ---------- UI ----------
 const $ = (id: string) => root.querySelector(`[data-pk="${id}"]`) as HTMLElement;
 const ui = {
-  load: $("load"), start: $("start"), hud: $("hud"), end: $("end"), banner: $("banner"), hint: $("hint"), phase: $("phase"),
+  load: $("load"), hud: $("hud"), banner: $("banner"), hint: $("hint"), phase: $("phase"),
   gauge: $("gauge"), pw: $("pw"), cu: $("cu"), pwT: $("pwT"), cuT: $("cuT"),
   sYou: $("sYou"), sHops: $("sHops"), dYou: $("dYou"), dHops: $("dHops"), wind: $("wind"), bubble: $("bubble"),
   nThem: $("nThem"), wThem: $("wThem"),
-  chip: $("chip") as HTMLButtonElement, teach: $("teach") as HTMLButtonElement, snd: $("snd") as HTMLButtonElement,
+  chip: $("chip") as HTMLButtonElement, teach: $("teach") as HTMLButtonElement,
 };
 
 const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 let level: Level = (store.get("gl-penalty-level") as Level) || "normal";
+void store;
 // Shoaib, 22 Nov 2026: no kit picker. You play in white (no. 11), the other side (Hops or your opponent) in black (no. 7);
 // keepers always wear 1.
 const KIT_YOU = 0xf2f3f5, KIT_THEM = 0x17191e;
@@ -144,7 +175,7 @@ let meShoot = true; // who shoots this kick (fixed for the kick, while match.kic
 let ol: OnlineView | null = null;
 let olRound = -1;
 let shown = 0;
-let them = "HOPS";
+let them = t.hops;
 
 const youShoot = () => shooterOf(match, match.kicks.length) === 0;
 
@@ -279,7 +310,7 @@ function nextKick() {
   ui.wind.style.display = wind ? "" : "none";
   // wind pushes towards engine +x: screen right from behind the kicker, screen left from behind the goal
   const right = (wind > 0) === youShoot();
-  if (wind) ui.wind.innerHTML = `WIND <b>${right ? "▶" : "◀"}</b> ${Math.abs(wind).toFixed(1)}`;
+  if (wind) ui.wind.innerHTML = `${t.wind} <b>${right ? "▶" : "◀"}</b> ${Math.abs(wind).toFixed(1)}`;
   resetBall();
   placeKeeper();
   clearTrail();
@@ -294,7 +325,7 @@ function nextKick() {
   // numbers: you wear 10 and 1 in goal; Hops wears 7 and 12
   kicker.setKit(you ? KIT_YOU : KIT_THEM, you ? 11 : 7);
   keeper.setKit(you ? KEEPER_HOPS : KEEPER_YOU, 1);
-  ui.phase.textContent = (isSudden(match) ? "SUDDEN DEATH · " : "") + (you ? "YOUR KICK" : "IN GOAL");
+  ui.phase.textContent = (isSudden(match) ? `${t.sudden} · ` : "") + (you ? t.yourKick : t.inGoal);
   ui.chip.style.display = you ? "" : "none";
   phase = you ? "aim" : "run";
   resize();
@@ -303,7 +334,7 @@ function nextKick() {
   if (you) {
     placeKicker(KICK, 0);
     phase = "aim";
-    ui.hint.textContent = level === "easy" ? "Swipe from the ball to where you want it. Bend the swipe to curl it." : "Swipe through the ball to your target. Faster = harder, a bent swipe curls it.";
+    ui.hint.textContent = level === "easy" ? t.hintShootEasy : t.hintShoot;
     camPosT.set(0, 1.7, -17.4); camLookT.set(0, 1.25, -1);
     netOpen(net, false);
     stands.fence.visible = true;
@@ -317,7 +348,7 @@ function nextKick() {
     placeKicker(clip, yaw);
     phase = "run";
     const speed = 0.82 + bk.run.pace * 0.38;
-    ui.hint.textContent = "Swipe to where you dive. Go at the strike: go early and he may see it.";
+    ui.hint.textContent = t.hintKeep;
     // high behind the goal, over the bar, with the net's back and roof hidden: the whole mouth and the kicker in view
     keepCam();
     netOpen(net, true);
@@ -469,14 +500,14 @@ function showResult() {
   const r = flight!.res;
   const shooter = shooterOf(match, match.kicks.length - 1);
   const mine = shooter === 0;
-  const word = r.out === "goal" ? "GOAL!" : r.out === "saved" ? "SAVED!" : r.out === "post" ? "POST!" : r.out === "bar" ? "OFF THE BAR!" : "MISSED!";
+  const word = r.out === "goal" ? t.words.goal : r.out === "saved" ? t.words.saved : r.out === "post" ? t.words.post : r.out === "bar" ? t.words.bar : t.words.miss;
   const z = zoneOf(r.bx, r.by);
-  const place = r.out === "goal" ? (isTopCorner(r.bx, r.by) ? "Top corner" : `${["Low", "High"][z.row]} ${["left", "centre", "right"][z.col + 1]}`) : "";
-  const curl = Math.abs(shot!.curl) > 0.15 ? `${Math.round(Math.abs(shot!.curl) * 100)}% curl` : shot!.chip ? "Chip" : "No curl";
+  const place = r.out === "goal" ? (isTopCorner(r.bx, r.by) ? t.topCorner : t.zones[z.row as 0 | 1][(z.col + 1) as 0 | 1 | 2]) : "";
+  const curl = Math.abs(shot!.curl) > 0.15 ? fill(t.curlPct, { n: Math.round(Math.abs(shot!.curl) * 100) }) : shot!.chip ? t.chip : t.noCurl;
   const good = mine ? r.out === "goal" : r.out !== "goal";
   ui.banner.innerHTML = `<div class="word ${good ? "good" : "bad"}">${word}</div>` +
     (r.out === "goal" ? `<div class="stats"><span><b>${r.kmh}</b> km/h</span><span>${place}</span><span>${curl}</span></div>` :
-      r.out === "saved" ? `<div class="stats"><span>${mine ? `${ol ? esc(them) : "Hops"} reads it` : "What a save"}</span></div>` : "");
+      r.out === "saved" ? `<div class="stats"><span>${mine ? esc(fill(t.readsIt, { name: ol ? them : t.hops })) : t.whatSave}</span></div>` : "");
   later(r.out === "goal" ? 0.3 : 0.15, () => (ui.banner.className = "banner show"));
   if (good) { stands.cheer(mine || r.out === "saved" ? 1 : 0.5); sound.roar(); } else { stands.cheer(0.3); sound.groan(); }
   if (r.out === "goal") later(0.06, () => sound.net());
@@ -659,7 +690,7 @@ function showGauges(s: Shot) {
   ui.pwT.textContent = `${kmhOf(s)} km/h`;
   const c = s.curl;
   ui.cu.style.setProperty("--v", String(c));
-  ui.cuT.textContent = Math.abs(c) < 0.08 ? "straight" : `${Math.round(Math.abs(c) * 100)}% ${c > 0 ? "→" : "←"}`;
+  ui.cuT.textContent = Math.abs(c) < 0.08 ? t.straight : `${Math.round(Math.abs(c) * 100)}% ${c > 0 ? "→" : "←"}`;
 }
 
 canvas.addEventListener("pointerdown", (e) => {
@@ -696,7 +727,7 @@ canvas.addEventListener("pointerup", (e) => {
     const s = shotFromPath(p);
     if (!s) {
       line = null; ring.visible = false; ui.gauge.classList.remove("show");
-      bubble(p.length > 2 && lastStroke(p) === "still" ? "Flick it: let go while your finger is still moving." : "Swipe longer, through the ball towards the goal.");
+      bubble(p.length > 2 && lastStroke(p) === "still" ? t.flick : t.swipeLonger);
       return;
     }
     s.chip = chip || e.shiftKey;
@@ -708,7 +739,7 @@ canvas.addEventListener("pointerup", (e) => {
       shot = clampShot(s);
       phase = "wait";
       ui.chip.style.display = "none";
-      ui.hint.textContent = `Shot locked in. Waiting for ${them}…`;
+      ui.hint.textContent = fill(t.shotLocked, { name: them });
       host.send({ shot });
       return;
     }
@@ -720,7 +751,7 @@ canvas.addEventListener("pointerup", (e) => {
     dive = { x: THREE.MathUtils.clamp(tgt.x, -4.4, 4.4), y: THREE.MathUtils.clamp(tgt.y, 0.1, 2.6), at: 110 };
     showRing(dive.x, dive.y);
     phase = "wait";
-    ui.hint.textContent = `Dive locked in. Waiting for ${them}…`;
+    ui.hint.textContent = fill(t.diveLocked, { name: them });
     host.send({ dive: { x: dive.x, y: dive.y } });
   } else if (!meShoot && !dive && (phase === "run" || phase === "flight") && !resolved) {
     const b = p[p.length - 1];
@@ -742,10 +773,8 @@ addEventListener("keyup", onKey);
 function setChip(v: boolean) { chip = v; ui.chip.classList.toggle("on", v); }
 ui.chip.onclick = () => setChip(!chip);
 $("fs").onclick = () => host.full();
-const showSnd = () => { ui.snd.classList.toggle("on", sound.on); ui.snd.setAttribute("aria-pressed", String(sound.on)); };
-ui.snd.onclick = () => { sound.toggle(); showSnd(); };
-showSnd();
-const onAudio = () => showSnd();
+$("menu").onclick = () => host.menu();
+const onAudio = () => {};
 addEventListener(AUDIO_EVENT, onAudio);
 const onTap = () => sound.wake();
 root.addEventListener("pointerdown", onTap);
@@ -753,18 +782,19 @@ root.addEventListener("pointerdown", onTap);
 // Teach me: Hops' face reads the moment for you
 ui.teach.onclick = () => {
   teachUsed = true;
+  anyTeach = true;
   if (youShoot()) {
     const h = hist.sides;
     const fav = h.length >= 2 ? (h.filter((v) => v === h[h.length - 1]).length / h.length > 0.6 ? h[h.length - 1] : 0) : 0;
-    const tip = level === "easy" ? "On Easy I just guess. Low and hard into a corner beats me most."
-      : fav ? `You keep going ${fav > 0 ? "right" : "left"}. ${level === "hard" ? "I've noticed." : "Mix it up."} Try the other corner.`
-      : "I read your run-up. Hit it hard, and the top corners are the hardest for me to reach.";
+    const tip = level === "easy" ? t.tipEasy
+      : fav ? `${t.tipFav[fav > 0 ? 1 : 0]} ${level === "hard" ? t.tipFavHard : t.tipFavNormal}`
+      : t.tipRead;
     bubble(tip);
   } else if (bk) {
     const r = readRun(bk.run);
     // run.side + = the ball goes to engine +x = your left (you face him)
-    const way = r.side === 0 ? "down the middle" : r.side > 0 ? "to your left" : "to your right";
-    bubble(`${r.side === 0 ? "Straight run-up" : `Wide run-up from your ${r.side > 0 ? "right" : "left"}`}: usually goes ${way}${r.hard ? ", and fast feet mean high and hard" : ""}. Dive at the strike.`);
+    // wide from your right (run.side > 0) usually goes to your left
+    bubble(`${r.side === 0 ? t.runStraight : t.runWide[r.side > 0 ? 1 : 0]}${r.hard ? ` ${t.runHard}` : ""} ${t.runDive}`);
   }
   ui.teach.disabled = true;
 };
@@ -793,41 +823,31 @@ function renderScore() {
   ui.sHops.textContent = String(g[1]);
   ui.dYou.innerHTML = dotsFor(0);
   ui.dHops.innerHTML = dotsFor(1);
-  ui.nThem.textContent = them.toUpperCase();
-  ui.wThem.textContent = them.toUpperCase();
+  ui.nThem.textContent = them.toLocaleUpperCase();
+  ui.wThem.textContent = them.toLocaleUpperCase();
 }
 
+/** Your matches' kicks so far, side by side, and the rest of what the page's end card needs. */
 function showEnd() {
   phase = "end";
   const g = goalsOf(match);
-  const w = winnerOf(match);
   const st = statsOf(match, 0);
-  const stars = starsOf(match, 0);
-  const rounds = Math.ceil(match.kicks.length / 2);
-  let grid = "";
-  for (const side of [0, 1] as const) {
-    let row = `<div class="lbl">${side === 0 ? "You" : "Hops"}</div>`;
-    let k = 0;
-    for (let i = 0; i < match.kicks.length; i++) if (shooterOf(match, i) === side) { const o = match.kicks[i].res.out; row += `<i class="${o === "goal" ? "in" : "out"}">${o === "goal" ? "✓" : "✕"}</i>`; k++; }
-    for (; k < rounds; k++) row += "<i></i>";
-    grid += `<div class="row">${row}</div>`;
-  }
-  ui.end.innerHTML = `<div class="card">
-    <div class="stars">${[1, 2, 3].map((s) => `<span class="${s <= stars ? "on" : ""}">★</span>`).join("")}</div>
-    <h2>${w === 0 ? `You win ${g[0]}–${g[1]}` : `Hops wins ${g[1]}–${g[0]}`}</h2>
-    <div class="sub">${level[0].toUpperCase() + level.slice(1)} · ${match.kicks.length > 10 ? "after sudden death" : "five kicks each"}</div>
-    <div class="grid">${grid}</div>
-    <div class="nums"><div><b>${st.goals}/${st.taken}</b><span>Scored</span></div><div><b>${st.saves}</b><span>Saves</span></div><div><b>${st.corners}</b><span>Top corners</span></div><div><b>${st.fastest || "–"}</b><span>Fastest km/h</span></div></div>
-    <div class="btns"><button class="go" id="again">Rematch</button><button id="menubtn">Menu</button></div></div>`;
-  ui.end.classList.add("show");
-  (ui.end.querySelector("#again") as HTMLElement).onclick = () => { ui.end.classList.remove("show"); startMatch(); };
-  (ui.end.querySelector("#menubtn") as HTMLElement).onclick = () => { ui.end.classList.remove("show"); openStart(); };
+  const kicks: [boolean[], boolean[]] = [[], []];
+  for (let i = 0; i < match.kicks.length; i++) kicks[shooterOf(match, i)].push(match.kicks[i].res.out === "goal");
   ui.hud.classList.add("dim");
+  ui.banner.className = "banner";
+  host.ended({
+    won: winnerOf(match) === 0, level, goals: [g[0], g[1]], stars: starsOf(match, 0), sudden: match.kicks.length > 2 * KICKS_EACH, kicks,
+    stats: { goals: st.goals, taken: st.taken, saves: st.saves, corners: st.corners, fastest: st.fastest }, teach: anyTeach,
+  });
 }
+let anyTeach = false;
 
 function openStart() {
   phase = "menu";
-  ui.start.classList.add("show");
+  timers.length = 0;
+  ui.banner.className = "banner";
+  bubble("");
   ui.hud.classList.add("dim");
   camPosT.set(-6.5, 1.6, -13.5); camLookT.set(0, 1.1, -5);
   kicker.setKit(KIT_YOU, 11);
@@ -836,32 +856,17 @@ function openStart() {
 
 function startMatch() {
   ol = null;
-  them = "HOPS";
+  them = t.hops;
   match = newMatch(0);
   rand = rng((Date.now() ^ 0x5bd1) & 0xffffff);
   seed = Math.floor(Math.random() * 1e6);
   hist = emptyHist();
   keeperSides = [];
-  ui.start.classList.remove("show");
-  ui.end.classList.remove("show");
+  anyTeach = false;
   timers.length = 0;
   ui.hud.classList.remove("dim");
   renderScore();
   nextKick();
-}
-
-function buildStart() {
-  const lv = (["easy", "normal", "hard"] as Level[]).map((l) => `<button class="lv ${l === level ? "on" : ""}" data-l="${l}"><b>${l[0].toUpperCase() + l.slice(1)}</b><span>${l === "easy" ? "keeper guesses" : l === "normal" ? "reads your run-up" : "reads you, plus wind"}</span></button>`).join("");
-  ui.start.innerHTML = `<div class="card">
-    <div class="tag">PLAYTEST</div>
-    <h1>PENALTY<br/>SHOOTOUT</h1>
-    <div class="lbl">Against Hops</div><div class="lvs">${lv}</div>
-    <button class="go big" id="kickoff">Kick off</button>
-    <button class="alt" id="online">Play online</button>
-    <div class="note">Five kicks each, then sudden death. You shoot and you keep. Online: both choose at once, then the kick plays out.</div></div>`;
-  ui.start.querySelectorAll<HTMLButtonElement>(".lv").forEach((b) => (b.onclick = () => { level = b.dataset.l as Level; store.set("gl-penalty-level", level); buildStart(); }));
-  (ui.start.querySelector("#kickoff") as HTMLElement).onclick = startMatch;
-  (ui.start.querySelector("#online") as HTMLElement).onclick = () => host.wantOnline();
 }
 
 // ---------- online ----------
@@ -873,13 +878,13 @@ function setupOnline(you: boolean) {
   placeKicker(KICK, 0);
   if (you) {
     phase = "aim";
-    ui.hint.textContent = `Swipe your shot. ${them} is choosing a dive right now.`;
+    ui.hint.textContent = fill(t.olShoot, { name: them });
     camPosT.set(0, 1.7, -17.4); camLookT.set(0, 1.25, -1);
     netOpen(net, false);
     stands.fence.visible = true;
   } else {
     phase = "pick";
-    ui.hint.textContent = `${them} is about to shoot. Swipe to where you'll dive.`;
+    ui.hint.textContent = fill(t.olKeep, { name: them });
     keepCam();
     netOpen(net, true);
     stands.fence.visible = false;
@@ -935,7 +940,7 @@ function syncOnline() {
     if (v.phase === "choose" && !v.over) { match = olMatch(v, shown); renderScore(); nextKick(); }
     return;
   }
-  if (phase === "wait") ui.hint.textContent = v.theirs ? `${them} has chosen…` : `Waiting for ${them}…`;
+  if (phase === "wait") ui.hint.textContent = fill(v.theirs ? t.chosen : t.waiting, { name: them });
 }
 
 // ---------- loop ----------
@@ -969,6 +974,7 @@ function frame(now: number) {
   const realDt = Math.min(0.05, (now - last) / 1000);
   last = now;
   const dt = frozen ? 0 : realDt * slow;
+  watchFrames(now - last0, realDt);
   clock += dt;
   if (slow < 1 && ballPhase === "free" && clock - afterAt > 0.55) slow = Math.min(1, slow + realDt * 1.2);
 
@@ -1026,6 +1032,25 @@ function frame(now: number) {
 }
 let raf = 0;
 let dead = false;
+/**
+ * Speed budgets: during play the frame-time watch only lowers the resolution (never swaps materials: every shader would
+ * recompile at once), and tells the page so the next visit starts a level lower.
+ */
+const last0 = performance.now();
+let slowSum = 0, slowN = 0, toldSlow = false;
+function watchFrames(age: number, dt: number) {
+  if (age < 8000 || document.hidden || ratio <= 1) return;
+  slowSum += dt; slowN++;
+  if (slowN < 120) return;
+  const avg = slowSum / slowN;
+  slowSum = 0; slowN = 0;
+  if (avg > 1 / 38) {
+    ratio = Math.max(1, ratio - 0.25);
+    renderer.setPixelRatio(ratio);
+    resize();
+    if (!toldSlow) { toldSlow = true; host.slow(); }
+  }
+}
 
 async function boot() {
   resize();
@@ -1037,11 +1062,15 @@ async function boot() {
   placeKicker(KICK, 0);
   placeKeeper();
   camPos.set(-6.5, 1.6, -13.5); camLook.set(0, 1.1, -5);
-  ui.load.classList.add("gone");
-  buildStart();
   openStart();
   renderScore();
+  // compile every shader (shadow ones too) behind the start card, so the first kick never freezes
+  renderer.render(scene, camera);
+  try { await renderer.compileAsync(scene, camera); } catch { /* older three: compiled on the first frame */ }
+  if (dead) return;
+  ui.load.classList.add("gone");
   raf = requestAnimationFrame(frame);
+  host.ready();
   if (ol) { const v = ol; ol = null; api.online(v, them, olRound); }
   // a test hook so automated checks can play without a finger
   (window as unknown as { pk: unknown }).pk = {
@@ -1066,7 +1095,7 @@ async function boot() {
     start: (l: Level) => { level = l; startMatch(); },
   };
 }
-boot().catch((e) => { ui.load.textContent = "Couldn't load: " + e; });
+boot().catch(() => { ui.load.textContent = t.loadFail; ui.load.classList.add("fail"); });
 
 const api: PenaltyApi = {
   online(v, name, round) {
@@ -1074,7 +1103,7 @@ const api: PenaltyApi = {
       if (ol) { ol = null; timers.length = 0; openStart(); }
       return;
     }
-    them = name || "Opponent";
+    them = name || t.opponent;
     if (!kicker) { ol = v; olRound = round; return; } // models still loading: picked up in boot
     const fresh = !ol || round !== olRound || v.kicks.length < shown;
     ol = v;
@@ -1083,15 +1112,14 @@ const api: PenaltyApi = {
       shown = 0;
       timers.length = 0;
       match = olMatch(v, 0);
-      ui.start.classList.remove("show");
-      ui.end.classList.remove("show");
       ui.hud.classList.remove("dim");
       phase = "waitnext";
       renderScore();
     }
     syncOnline();
   },
-  menu() { ol = null; timers.length = 0; openStart(); },
+  menu() { ol = null; openStart(); },
+  start(l) { level = l; startMatch(); },
   destroy() {
     dead = true;
     cancelAnimationFrame(raf);

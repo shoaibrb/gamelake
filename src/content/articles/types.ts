@@ -635,6 +635,25 @@ export type MemoryDiagram = {
  * (head string at x 25, foot spot at 75, 25). `rack` draws the 15 balls racked on the foot spot in the order given
  * (5 rows, apex first); `view: "rack"` zooms to the foot end.
  */
+/**
+ * Penalty Shootout's goal mouth under the floodlights, seen from behind the ball, on a 100 × 70 field: the goal spans x 14–86,
+ * the bar is at y 12 and the goal line at y 48; the ball sits at (50, 62). `swipes`: amber finger paths (`bend` bows the
+ * middle sideways, in units), `flights`: dashed ball paths, `rings`: targets on the goal, `zones` draws the six areas the
+ * game names, `corners` lights the two top corners, `keeper` stands at x (`dive` left or right stretches him that way),
+ * `kicker` shows the run-up from x, `labels` write anywhere.
+ */
+export type PenaltyDiagram = {
+  kind: "penalty";
+  swipes?: { from: [number, number]; to: [number, number]; bend?: number; label?: string }[];
+  flights?: { from: [number, number]; to: [number, number]; bend?: number; lob?: boolean }[];
+  rings?: [number, number][];
+  zones?: boolean;
+  corners?: boolean;
+  keeper?: { x: number; dive?: "left" | "right"; early?: boolean };
+  kicker?: { x: number };
+  labels?: { x: number; y: number; text: string; small?: boolean }[];
+};
+
 export type PoolDiagram = {
   kind: "pool";
   view?: "table" | "rack";
@@ -716,6 +735,7 @@ export type DiagramSpec =
   | DashDiagram
   | HuddleDiagram
   | PoolDiagram
+  | PenaltyDiagram
   | CrossingDiagram
   | DotsBoxesDiagram
   | MemoryDiagram

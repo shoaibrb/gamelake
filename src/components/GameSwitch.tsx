@@ -18,7 +18,7 @@ const UPRIGHT = new Set([
   "daifugo",
   "karuta",
   "crossword", "2048", "blockpuzzle", "nonograms", "wordchain", "maze", "sudoku", "chess", "checkers", "bubbleshooter",
-  "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
+  "penalty", "tictactoe", "wordguess", "wordquad", "flags", "wordsearch", "scramble", "groups", "wordladder", "battleship", "ludo",
   "chinesecheckers", "yutnori", "janggi", "shogi", "go", "connect4", "reversi", "brickbreaker", "pinball", "airhockey", "pingpong", "tabletennis", "whackamole", "spacerocks", "rivercrossing", "snake", "yatzy", "morris", "dotsandboxes",
   "farkle", "shutthebox", "bingo",
   "minesweeper", "xmasquiz", "mapquiz", "typing",
@@ -129,6 +129,7 @@ const CinderCove = dynamic(() => withSlices(import("@/games/cindercove/CinderCov
 const HuddleUp = dynamic(() => withSlices(import("@/games/huddleup/HuddleUp")).then((m) => m.HuddleUp));
 const ThreeLegged = dynamic(() => withSlices(import("@/games/threelegged/ThreeLegged")).then((m) => m.ThreeLegged));
 const Pool = dynamic(() => withSlices(import("@/games/pool/Pool")));
+const Penalty = dynamic(() => withSlices(import("@/games/penalty/Penalty")).then((m) => m.Penalty));
 const Seesaw = dynamic(() => withSlices(import("@/games/seesaw/Seesaw")).then((m) => m.Seesaw));
 const Duet = dynamic(() => withSlices(import("@/games/duet/Duet")).then((m) => m.Duet));
 const MindDial = dynamic(() => withSlices(import("@/games/minddial/MindDial")).then((m) => m.MindDial));
@@ -298,6 +299,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <ThreeLegged locale={locale} />
       ) : id === "pool" ? (
         <Pool locale={locale} />
+      ) : id === "penalty" ? (
+        <Penalty locale={locale} />
       ) : id === "seesaw" ? (
         <Seesaw locale={locale} />
       ) : id === "duet" ? (

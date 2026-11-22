@@ -852,6 +852,28 @@ const it: GuideSet = {
         ["Come si prende una S?", "Prendete circa il 94% delle note in due. I perfetti contano di più, e tenere piena l'Armonia raddoppia il punteggio."],
       ],
     },
+    penalty: {
+      intro:
+        "Calci di rigore è un gioco di rigori in 3D gratis nel browser. Cinque rigori a testa contro Hops, poi ad oltranza: tiri e pari. Scorri attraverso il pallone per piazzare il tiro, curva il gesto per metterla a giro sotto l'incrocio, oppure fai il cucchiaio a un portiere che parte troppo presto. In porta leggi la rincorsa del tiratore e tuffati al tiro. Gioca contro Hops a Facile, Normale o Difficile, oppure online contro un amico con un link. Niente download, niente registrazione e niente soldi: solo calcio.",
+      howTo: [
+        "Per tirare, scorri dal pallone verso il punto della porta che vuoi. Più scorri veloce, più il tiro è forte; conta solo l'ultimo gesto, quindi lascia mentre il dito si muove ancora.",
+        "Curva il gesto per l'effetto: se piega a sinistra, il pallone va a sinistra; se piega a destra, a destra. Un gesto dritto va dritto.",
+        "Premi Cucchiaio (o tieni premuto Maiusc al computer) per un pallonetto che scende sotto la traversa, perfetto contro un portiere che parte presto.",
+        "In porta, scorri dove vuoi tuffarti. Parti al tiro: se parti prima, un buon tiratore se ne accorge e cambia angolo.",
+        "Ognuno tira cinque rigori. In caso di parità si va ad oltranza: un tiro a testa finché uno segna e l'altro sbaglia.",
+      ],
+      tips: [
+        "Rasoterra e forte nell'angolo batte il portiere più spesso di un tiro debole sotto l'incrocio. Tieni l'incrocio per quando tiri davvero forte.",
+        "Cambia angolo. A Normale e Difficile Hops ricorda dove tiri e comincia a indovinare.",
+        "Guarda la rincorsa: una rincorsa larga da un lato di solito incrocia il tiro. Tocca la faccia di Hops per un suggerimento.",
+      ],
+      faq: [
+        ["Posso tirare rigori contro un amico?", "Sì. Scegli Gioca online e mandagli il link. Scegliete insieme, tiro e tuffo, poi il rigore si gioca su entrambi gli schermi."],
+        ["È un gioco d'azzardo?", "No. Calci di rigore è un gioco di calcio gratuito, senza soldi, senza scommesse e senza premi. Giochi per il punteggio e il tuo posto in classifica."],
+        ["Posso giocare sul telefono?", "Sì. Tieni il telefono in verticale e scorri con il pollice. Al computer si gioca con il mouse."],
+        ["Come do l'effetto al pallone?", "Fai un gesto curvo. Più si piega, più il pallone gira, come mostra l'indicatore dell'effetto mentre scorri."],
+      ],
+    },
     pool: {
       intro:
         "Biliardo è un gioco di biliardo americano a 8 palle, gratis, direttamente nel browser. Spacca il triangolo, scegli tra piene e rigate, ripulisci il tuo gruppo e imbuca l'8 nella buca che hai dichiarato. Il tavolo si comporta come uno vero: la bianca prende effetto a seguire, retro e laterale, le biglie si trasmettono il movimento negli urti e rimbalzano in modo realistico sulle sponde. Sfida Hops in modalità Facile, Media o Difficile, oppure passa lo stesso telefono a un amico per una partita in due. Nessun download, nessuna registrazione.",

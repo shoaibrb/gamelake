@@ -853,6 +853,28 @@ const es: GuideSet = {
         ["¿Cómo se saca una S?", "Acertad cerca del 94 % de las notas entre los dos. Los perfectos cuentan más, y mantener la Armonía llena dobla la puntuación."],
       ],
     },
+    penalty: {
+      intro:
+        "Tanda de penaltis es un juego de penaltis en 3D gratis en tu navegador. Cinco tiros cada uno contra Hops y luego muerte súbita: tiras y paras. Desliza a través del balón para colocar el tiro, curva el gesto para meterla con efecto en la escuadra o pica una vaselina si el portero se tira antes. En la portería, lee la carrera del lanzador y lánzate al golpeo. Juega contra Hops en Fácil, Normal o Difícil, o contra un amigo en línea con un enlace. Sin descargas, sin registro y sin dinero: solo fútbol.",
+      howTo: [
+        "Para tirar, desliza desde el balón hacia el punto de la portería que quieres. Cuanto más rápido, más fuerte; solo cuenta el último gesto, así que suelta con el dedo aún en movimiento.",
+        "Curva el gesto para darle efecto: si se arquea a la izquierda, el balón se va a la izquierda; a la derecha, a la derecha. Un gesto recto va recto.",
+        "Pulsa Vaselina (o mantén Mayús en el ordenador) para una vaselina que cae bajo el larguero, ideal contra un portero que se tira antes.",
+        "En la portería, desliza hacia donde quieres lanzarte. Hazlo al golpeo: si te tiras antes, un buen lanzador lo ve y tira al otro lado.",
+        "Cada uno lanza cinco penaltis. Si hay empate, muerte súbita: un tiro cada uno hasta que uno marque y el otro falle.",
+      ],
+      tips: [
+        "Raso y fuerte a una esquina supera al portero más veces que un tiro flojo a la escuadra. Guarda las escuadras para cuando le des de verdad.",
+        "Cambia de esquina. En Normal y Difícil, Hops recuerda dónde tiras y empieza a acertar.",
+        "Fíjate en la carrera: una carrera abierta desde un lado suele cruzar el balón. Toca la cara de Hops para una pista.",
+      ],
+      faq: [
+        ["¿Puedo tirar penaltis contra un amigo?", "Sí. Elige Jugar en línea y mándale el enlace. Los dos elegís a la vez, tiro y estirada, y el penalti se ve en las dos pantallas."],
+        ["¿Es un juego de apuestas?", "No. Es un juego de fútbol gratis sin dinero, sin apuestas y sin premios. Juegas por el marcador y tu puesto en la clasificación."],
+        ["¿Puedo jugar en el móvil?", "Sí. Sujeta el móvil en vertical y desliza con el pulgar. En el ordenador se juega con el ratón."],
+        ["¿Cómo le doy efecto al balón?", "Haz que tu gesto se curve. Cuanto más se arquee, más efecto, y lo ves en el medidor mientras deslizas."],
+      ],
+    },
     pool: {
       intro:
         "Billar es un juego de billar americano (bola 8) gratis y en tu navegador. Rompe el triángulo, quédate con lisas o rayadas, limpia tu grupo y emboca la 8 en la tronera que cantes. La mesa se comporta como una de verdad: la blanca admite efecto natural, retro y lateral, las bolas se arrastran un poco al chocar entre sí y rebotan con precisión en las bandas. Juega contra Hops en nivel Fácil, Medio o Difícil, o pasa el móvil a un amigo para jugar a dobles... perdón, uno contra uno. Sin descargas y sin registro.",

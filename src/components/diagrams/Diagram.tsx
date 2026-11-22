@@ -50,6 +50,7 @@ import { ShogiBoard } from "./ShogiDiagram";
 import { GoBoard } from "./GoDiagram";
 import { FruitMerge, StarBattle, Tangram, WordHive } from "./PuzzleDiagrams";
 import { Pool } from "./PoolDiagram";
+import { Penalty } from "./PenaltyDiagram";
 import { DotsBoxes } from "./DotsBoxesDiagram";
 import { Memory } from "./MemoryDiagram";
 import { Crossing } from "./CrossingDiagram";
@@ -3684,6 +3685,8 @@ export function Diagram({
       return <FruitMerge d={spec} alt={alt} />;
     case "pool":
       return <Pool d={spec} alt={alt} />;
+    case "penalty":
+      return <Penalty d={spec} alt={alt} />;
     case "checkers":
       return <Checkers d={spec} alt={alt} t={t.checkers} />;
     case "bubble":

@@ -63,6 +63,7 @@ export const GAME_INDEX: Record<string, { c: Category; n: readonly string[] }> =
   "spacerocks": { c: "arcade", n: ["Space Rocks","Rocas espaciales","Rochas Espaciais","Uzay Kayaları","Rochers de l'espace","Weltraumfelsen","Asteroidy","Asteroidi","Space Rocks","Space Rocks","隕石シューティング","운석 게임"] },
   "minigolf": { c: "arcade", n: ["Mini Golf","Minigolf","Mini Golf","Mini Golf","Mini-golf","Minigolf","Minigolf","Minigolf","Minigolf","Minigolf","ミニゴルフ","미니골프"] },
   "pool": { c: "arcade", n: ["Pool","Billar","Sinuca","Bilardo","Billard","Billard","Bilard","Biliardo","Pool","Biljard","ビリヤード","당구"] },
+  "penalty": { c: "arcade", n: ["Penalty Shootout","Tanda de penaltis","Disputa de Pênaltis","Penaltı Atışları","Tirs au but","Elfmeterschießen","Rzuty karne","Calci di rigore","Penaltyserie","Straffläggning","PK戦","승부차기"] },
   "brickbreaker": { c: "arcade", n: ["Brick Breaker","Brick Breaker","Quebra-Blocos","Blok Kırma","Casse-briques","Brick Breaker","Łamacz cegieł","Rompi mattoni","Brick Breaker","Brick Breaker","ブロック崩し","벽돌깨기"] },
   "pinball": { c: "arcade", n: ["Pinball","Pinball","Pinball","Pinball","Flipper","Flipper","Flipper","Flipper","Flipperkast","Flipper","ピンボール","핀볼"] },
   "whackamole": { c: "arcade", n: ["Whack-a-Mole","Golpea al topo","Acerte a Toupeira","Köstebek Vurma","Tape-taupe","Hau den Maulwurf","Uderz kreta","Acchiappa la talpa","Mollen meppen","Whack-a-Mole","もぐらたたき","두더지 게임"] },

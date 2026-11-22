@@ -851,6 +851,28 @@ const nl: GuideSet = {
         ["Hoe halen we een S?", "Raak samen zo'n 94% van de noten. Perfecte tikken tellen het zwaarst, en een volle Harmonie verdubbelt je score."],
       ],
     },
+    penalty: {
+      intro:
+        "Penaltyserie is een gratis 3D-penaltyspel in je browser. Vijf penalty's per kant tegen Hops, dan sudden death: je schiet en je keept. Veeg door de bal om je schot te plaatsen, buig je veeg om hem met effect in de kruising te krullen, of stift hem over een keeper die te vroeg duikt. In het doel lees je de aanloop van de nemer en duik je bij het schot. Speel tegen Hops op Makkelijk, Normaal of Moeilijk, of online tegen een vriend met een link. Geen download, geen account en geen geld: gewoon voetbal.",
+      howTo: [
+        "Om te schieten veeg je van de bal naar de plek in het doel die je wilt raken. Hoe sneller je veegt, hoe harder het schot; alleen de laatste beweging telt, dus laat los terwijl je vinger nog beweegt.",
+        "Buig je veeg voor effect: een boog naar links krult de bal naar links, naar rechts naar rechts. Een rechte veeg gaat recht.",
+        "Druk op Stiftje (of houd Shift ingedrukt op de computer) voor een lobje dat onder de lat valt, ideaal tegen een keeper die vroeg gaat.",
+        "In het doel veeg je naar waar je wilt duiken. Duik precies bij het schot: te vroeg, en een goede nemer ziet het en kiest de andere hoek.",
+        "Elke kant neemt vijf penalty's. Staat het gelijk, dan volgt sudden death: om de beurt één penalty tot de een scoort en de ander mist.",
+      ],
+      tips: [
+        "Laag en hard in de hoek verslaat de keeper vaker dan een slap schot in de kruising. Bewaar de kruising voor echt harde schoten.",
+        "Wissel van hoek. Op Normaal en Moeilijk onthoudt Hops waar je schiet en gaat hij goed gokken.",
+        "Let op de aanloop: een brede aanloop van één kant gaat meestal schuin. Tik op het gezicht van Hops voor een tip.",
+      ],
+      faq: [
+        ["Kan ik penalty's nemen tegen een vriend?", "Ja. Kies Online spelen en stuur je vriend de link. Jullie kiezen tegelijk, schot en duik, en dan volgt de penalty op beide schermen."],
+        ["Is dit een gokspel?", "Nee. Penaltyserie is een gratis voetbalspel zonder geld, zonder weddenschappen en zonder prijzen. Je speelt voor de score en je plek op de ranglijst."],
+        ["Kan ik op mijn telefoon spelen?", "Ja. Houd je telefoon rechtop en veeg met je duim. Op de computer speel je met de muis."],
+        ["Hoe geef ik de bal effect?", "Maak je veeg gebogen. Hoe sterker de boog, hoe meer de bal draait; je ziet het op de effectmeter terwijl je veegt."],
+      ],
+    },
     pool: {
       intro:
         "Pool is een gratis potje 8-ball pool in je browser. Breek de driehoek, kies hele of halve ballen, werk je groep weg en pot de 8 in het gat dat je aanwijst. De tafel speelt als een echte: de witte bal krijgt rolleffect, trekeffect en zij-effect, ballen nemen elkaar mee bij het raken en kaatsen netjes van de banden. Speel tegen Hops op Makkelijk, Gemiddeld of Moeilijk, of geef één telefoon door aan een tweede speler. Geen download, geen account nodig.",

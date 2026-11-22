@@ -63,6 +63,7 @@ export type GameArt =
   | "spacerocks"
   | "minigolf"
   | "pool"
+  | "penalty"
   | "brickbreaker"
   | "pinball"
   | "whackamole"
@@ -150,6 +151,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "rivercrossing",
   "minigolf",
   "pool",
+  "penalty",
   "tabletennis",
   "drift",
   "rooftop",

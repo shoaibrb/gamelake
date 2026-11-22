@@ -852,6 +852,28 @@ const tr: GuideSet = {
         ["S nasıl alınır?", "Notaların yaklaşık %94'ünü birlikte vurun. Mükemmel vuruşlar daha çok sayılır, Uyum'u dolu tutmak puanı ikiye katlar."],
       ],
     },
+    penalty: {
+      intro:
+        "Penaltı Atışları, tarayıcında ücretsiz oynanan 3D bir penaltı oyunu. Hops'a karşı beşer atış, sonra ani ölüm: hem vurursun hem kaleyi korursun. Topun içinden kaydırarak şutunu yerleştir, hareketi kıvırarak doksana falsolu gönder ya da erken atlayan kaleciye aşırtma yap. Kalede vurucunun koşusunu oku ve vuruş anında atla. Hops'a karşı Kolay, Normal ya da Zor oyna, ya da bir bağlantıyla arkadaşına karşı çevrim içi oyna. İndirme yok, üyelik yok, para yok: sadece futbol.",
+      howTo: [
+        "Vurmak için toptan kalede istediğin noktaya doğru kaydır. Ne kadar hızlı kaydırırsan şut o kadar sert olur; sadece son hareket sayılır, parmağın hâlâ hareket ederken bırak.",
+        "Falso için hareketi kıvır: sola kavis yapan hareket topu sola, sağa kavis yapan sağa döndürür. Düz hareket düz gider.",
+        "Aşırtma'ya bas (bilgisayarda Shift'e basılı tut): top üst direğin altına düşer, erken atlayan kaleciye karşı birebir.",
+        "Kalede atlamak istediğin yere kaydır. Vuruş anında atla: erken atlarsan iyi bir vurucu bunu görür ve öbür köşeye vurur.",
+        "Her taraf beş penaltı atar. Eşitlikte ani ölüm başlar: biri atıp öbürü kaçırana kadar birer atış.",
+      ],
+      tips: [
+        "Köşeye yerden ve sert vuruş, doksana yavaş bir şuttan daha sık gol olur. Doksanları gerçekten sert vurduğunda dene.",
+        "Köşeleri değiştir. Normal ve Zor'da Hops nereye vurduğunu hatırlar ve doğru tahmin etmeye başlar.",
+        "Koşuyu izle: bir taraftan geniş koşu genelde topu çaprazına gönderir. İpucu için Hops'un yüzüne dokun.",
+      ],
+      faq: [
+        ["Arkadaşımla penaltı atabilir miyim?", "Evet. Çevrim içi oyna'yı seç ve bağlantıyı gönder. İkiniz aynı anda seçersiniz, şutu ve atlayışı, sonra penaltı iki ekranda da oynanır."],
+        ["Bu bir bahis oyunu mu?", "Hayır. Parasız, bahissiz ve ödülsüz ücretsiz bir futbol oyunu. Skor ve sıralamadaki yerin için oynarsın."],
+        ["Telefonda oynayabilir miyim?", "Evet. Telefonu dik tut ve başparmağınla kaydır. Bilgisayarda fareyle de oynanır."],
+        ["Topa nasıl falso veririm?", "Hareketini kıvır. Ne kadar kavis yaparsa o kadar falso alır; kaydırırken falso göstergesinde görürsün."],
+      ],
+    },
     pool: {
       intro:
         "Bilardo, tarayıcında oynayabileceğin ücretsiz bir 8 top bilardo oyunu. Üçgeni kır, düz ya da çizgili grubunu seç, kendi toplarını temizle ve 8 numarayı söylediğin cebe at. Masa gerçeğine çok yakın: beyaz top ileri efekt, geri efekt ve yan efekt alır, toplar birbirine çarpınca sapar, bantlardan doğru açıyla seker. Hops'a karşı Kolay, Orta ya da Zor seviyede oyna, istersen tek telefonu iki kişi sırayla kullan. İndirmek ya da üye olmak yok.",

@@ -11,7 +11,7 @@ import os, sys, json
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SETS = {"pool": "src/games/pool/phoneTex.ts", "rooftop": "src/games/rooftoprush/phoneTex.ts"}
+SETS = {"pool": "src/games/pool/phoneTex.ts", "rooftop": "src/games/rooftoprush/phoneTex.ts", "penalty": "src/games/penalty/phoneTex.ts"}
 
 for folder, out in SETS.items():
     src = os.path.join(ROOT, "public", folder)

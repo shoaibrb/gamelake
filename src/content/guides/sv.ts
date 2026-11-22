@@ -852,6 +852,28 @@ const sv: GuideSet = {
         ["Hur får vi ett S?", "Träffa runt 94 % av tonerna tillsammans. Perfekta träffar räknas mest, och en full Harmoni dubblar poängen."],
       ],
     },
+    penalty: {
+      intro:
+        "Straffläggning är ett gratis straffspel i 3D i webbläsaren. Fem straffar var mot Hops, sedan sudden death: du skjuter och du står i mål. Svep genom bollen för att placera skottet, böj svepet för att skruva in den i krysset, eller chippa över en målvakt som kastar sig för tidigt. I mål läser du skyttens ansats och kastar dig vid skottet. Spela mot Hops på Lätt, Normal eller Svår, eller online mot en vän med en länk. Ingen nedladdning, inget konto och inga pengar: bara fotboll.",
+      howTo: [
+        "För att skjuta sveper du från bollen mot den punkt i målet du vill träffa. Ju snabbare svep, desto hårdare skott; bara den sista rörelsen räknas, så släpp medan fingret fortfarande rör sig.",
+        "Böj svepet för skruv: en båge åt vänster skruvar bollen åt vänster, åt höger åt höger. Ett rakt svep går rakt.",
+        "Tryck på Chip (eller håll in Shift på datorn) för en lobb som faller under ribban, perfekt mot en målvakt som går tidigt.",
+        "I mål sveper du dit du vill kasta dig. Kasta dig precis vid skottet: för tidigt, så ser en bra skytt det och väljer andra hörnet.",
+        "Varje sida skjuter fem straffar. Står det lika blir det sudden death: en straff var tills en gör mål och den andra missar.",
+      ],
+      tips: [
+        "Lågt och hårt i hörnet slår målvakten oftare än ett löst skott i krysset. Spara krysset till riktigt hårda skott.",
+        "Byt hörn. På Normal och Svår minns Hops var du skjuter och börjar gissa rätt.",
+        "Titta på ansatsen: en bred ansats från ena sidan går oftast snett över. Tryck på Hops ansikte för ett tips.",
+      ],
+      faq: [
+        ["Kan jag skjuta straffar mot en vän?", "Ja. Välj Spela online och skicka länken. Ni väljer samtidigt, skott och räddning, sedan spelas straffen upp på båda skärmarna."],
+        ["Är det ett spel om pengar?", "Nej. Straffläggning är ett gratis fotbollsspel utan pengar, utan vadslagning och utan priser. Du spelar för resultatet och din plats på topplistan."],
+        ["Kan jag spela på mobilen?", "Ja. Håll mobilen upprätt och svep med tummen. På datorn spelar du med musen."],
+        ["Hur skruvar jag bollen?", "Gör svepet böjt. Ju större båge, desto mer skruv, som skruvmätaren visar medan du sveper."],
+      ],
+    },
     pool: {
       intro:
         "Biljard är ett gratis 8-ball pool-spel direkt i webbläsaren. Spräng triangeln, ta hela eller halva bollar, rensa bordet på din grupp och sänk åttan i det hål du anropar. Bordet beter sig som ett riktigt poolbord: vita kan få följ, back och sidoskruv, bollarna drar med varandra vid träff och studsar korrekt mot banden. Spela mot Hops på Lätt, Medel eller Svår, eller lämna över mobilen och möt en kompis. Ingen nedladdning och ingen registrering.",

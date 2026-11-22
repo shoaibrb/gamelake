@@ -856,6 +856,28 @@ const en: GuideSet = {
         ["How do we get an S?", "Hit about 94% of the notes between you. Perfect hits count most, and keeping Harmony full doubles your score."],
       ],
     },
+    penalty: {
+      intro:
+        "Penalty Shootout is a free 3D penalty kick game in your browser. Take five penalties each against Hops, then sudden death: you shoot and you keep goal. Swipe through the ball to place your shot, bend the swipe to curl it into the corner, or chip it over a keeper who dives early. In goal, read the kicker's run-up and dive at the strike. Play Hops on Easy, Normal or Hard, or play a friend online with a link. No download, no sign-up, and no money involved: it is just football.",
+      howTo: [
+        "To shoot, swipe from the ball towards the spot in the goal you want. The faster you swipe, the harder the shot; only the last flick counts, so let go while your finger is still moving.",
+        "Bend the swipe to curl the ball: a swipe that bows to the left bends it left, one that bows right bends it right. A straight swipe hits it straight.",
+        "Press Chip (or hold Shift on a computer) for a lob that drops under the bar, good against a keeper who goes early.",
+        "In goal, swipe to where you want to dive. Go at the moment of the strike: dive too early and a smart kicker sees it and goes the other way.",
+        "Each side takes five kicks. If it is level, it goes to sudden death: one kick each until one scores and the other misses.",
+      ],
+      tips: [
+        "Hard and low into a corner beats a keeper more often than a soft shot to the top corner. Save the top corners for when you have real pace.",
+        "Mix up your corners. On Normal and Hard, Hops remembers where you shoot and starts to guess right.",
+        "Watch the run-up: a wide run-up from one side usually means the ball goes across the keeper. Tap Hops' face for a hint.",
+      ],
+      faq: [
+        ["Can I play penalties against a friend?", "Yes. Pick Play online and send your friend the link. You both choose at once, the shot and the dive, then the kick plays out on both screens."],
+        ["Is this a betting game?", "No. Penalty Shootout is a free football game with no money, no bets and no prizes. You play for the score and your leaderboard place."],
+        ["Can I play on my phone?", "Yes. Hold the phone upright and swipe with your thumb. It also plays with a mouse on a computer."],
+        ["How do I curl the ball?", "Make your swipe bend. The more it bows, the more the ball curls, shown as the curl meter while you swipe."],
+      ],
+    },
     pool: {
       intro:
         "Pool is a free 8-ball pool game in your browser. Break the rack, claim solids or stripes, clear your group and sink the 8 in the pocket you call. The table plays like a real one: the cue ball takes topspin, backspin and side spin, balls throw off each other and bounce true off the cushions. Play Hops on Easy, Medium or Hard, or pass one phone between two players. No download, no sign-up.",

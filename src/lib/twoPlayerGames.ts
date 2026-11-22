@@ -35,7 +35,7 @@ const COOP = ["threelegged", "huddleup", "cindercove", "heartstring", "seesaw", 
 /** On one screen (one keyboard, one phone or taking turns). */
 const LOCAL = ["airhockey", "pingpong", "connect4", "tictactoe", "dotsandboxes", "wordchain", "hangman", "memory", "ludo", "yutnori", "chinesecheckers", "yatzy", "farkle", "shutthebox", "wordquad"];
 /** Online one on one. */
-const DUEL = ["chess", "pool", "battleship", "stickragdoll", "tabletennis", "checkers", "backgammon", "reversi", "gomoku", "mancala", "morris", "dominoes", "cribbage", "janggi", "karuta", "truco"];
+const DUEL = ["chess", "pool", "penalty", "battleship", "stickragdoll", "tabletennis", "checkers", "backgammon", "reversi", "gomoku", "mancala", "morris", "dominoes", "cribbage", "janggi", "karuta", "truco"];
 
 export type TwoGame = { game: Game; online: boolean; local: boolean };
 const pick = (ids: string[]): TwoGame[] =>

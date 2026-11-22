@@ -142,6 +142,8 @@ export const ART: Record<string, Prim[]> = {
     { d: "M28 102C29 78 27 54 22 26M40 102C40 80 43 60 50 36M52 102C51 86 48 70 41 56M64 102C65 88 69 74 78 60M72 102C72 92 74 84 80 76", w: 1.6 },
     { d: ell(22.6, 30, 2.4, 8) + ell(49, 40, 2.4, 8), f: true },
   ],
+  // a football: a circle with its middle pentagon
+  football: [{ d: cir(50, 50, 30) + "M50 36L63 45L58 61H42L37 45Z", w: 1.6 }],
   pool: [{ d: cir(30, 60, 14), w: 1.6 }, { d: cir(70, 40, 14), w: 1.4, o: 0.8 }, { d: "M8 92L58 66", w: 2 }],
   seesaw: [{ d: "M6 46L94 30", w: 1.8 }, { d: "M50 38L40 70H60Z", w: 1.5 }, { d: cir(18, 34, 6), w: 1.3 }, { d: cir(82, 16, 6), w: 1.3, o: 0.8 }],
   note: [{ d: "M38 74V26L70 18V66", w: 1.6 }, { d: ell(32, 74, 7, 5.5) + ell(64, 66, 7, 5.5), f: true }],
@@ -734,6 +736,15 @@ export const SCENES: Record<string, Scene> = {
     marks: [
       ["heart", 3, 4, 100, -10],
       ["heart", 97, 96, 100, 170],
+    ],
+  },
+  // Penalty Shootout: a floodlit night pitch, amber floodlight glow
+  penalty: {
+    c: ["#050912", "#0d2a1b", "#070d18"],
+    blobs: [[50, 8, 360, "rgba(255, 181, 71, 0.12)"]],
+    marks: [
+      ["football", 4, 92, 100, -8],
+      ["football", 96, 10, 70, 30],
     ],
   },
   pool: {
