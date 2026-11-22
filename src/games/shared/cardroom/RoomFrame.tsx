@@ -51,6 +51,9 @@ export type RoomSpec = {
   /** The label over the mode tiles when they aren't difficulties (Christmas Quiz: Solo / Party under "Players"). */
   modesLabel?: string;
   /** Other modes shown as side cards (with a line under the name) instead of How hard tiles (Bingo's Caller). */
+  /** The game's field IS the table (Table Tennis 3D, Ping Pong): no wooden rail, rounded felt or outline round it, so nothing
+   *  boxes the game in inside the frame (Shoaib, 22 Nov 2026: "the game is the container"). */
+  flat?: boolean;
   sides?: { id: string; sub: string; /** the card's icon: SVG shapes on a 24 × 24 stroked grid (like ICONS); people by default */ icon?: ReactNode }[];
 };
 /** `locked` = why an item can't be picked yet (a reward look: "Level 8"); the tile shows it and stays shut. */
@@ -259,7 +262,7 @@ export function RoomFrame({
         </div>
       </header>
 
-      <div className={r.rail}>
+      <div className={r.rail} data-flat={room.flat || undefined}>
         <div className={r.felt} data-start={showStart || undefined}>
           <div ref={tableRef} className={r.table} data-room-table data-board={room.board || undefined} inert={showStart || undefined}>
             {children}

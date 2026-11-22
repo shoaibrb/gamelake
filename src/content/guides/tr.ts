@@ -1869,7 +1869,7 @@ const tr: GuideSet = {
         "Raketini sağa sola ve ileri geri oynat: öne çıkmak için yukarı, geri çekilmek için aşağı kaydır (telefonda ekranın herhangi bir yerinde sürükle; bilgisayarda fareyle ya da ok tuşlarıyla). Raket, sekmeden sonra topla nerede buluşursa orada vurur; topu erken karşılamak için öne çık. Servis için dokun, tıkla ya da Boşluk'a bas.",
         "Topa, filenin öbür tarafında sekecek şekilde vur. Raketin ortası güvenli bir dönüştür; kenarı topu açığa gönderir ve masayı ıskalatabilir.",
         "Falso vuruş hareketinden gelir: topspin için raketi topa doğru ileri it (yukarı kaydır ya da ↑'yi basılı tut), top daha hızlı, alçak ve derin gider; backspin için geri çek (↓), top daha yavaş, yüksek ve kısa gider. Vururken sağa ya da sola kaydırırsan top yan falsoyla o tarafa gider ve havada kavis çizer; biraz geri çekmek bile backspin verir.",
-        "Vuruşun fileye takılır, dışarı çıkar ya da masaya düşmezse veya top senin tarafında iki kez sekerse sayıyı kaybedersin. Yüksek bir topa sert vurarak smaç atabilirsin; bir rallideki dönüşlerin ayrıca güç göstergesini doldurur: dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
+        "Vuruşun fileye takılır, dışarı çıkar ya da masaya düşmezse veya top senin tarafında iki kez sekerse sayıyı kaybedersin. Vururken çapraz (ileri ve bir yana) kaydırarak smaç atabilirsin; bir rallideki dönüşlerin ayrıca güç göstergesini doldurur: dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
         "Setler 11 sayıya kadar oynanır ve 2 farkla kazanmak gerekir. Servis her 2 sayıda bir, 10–10'dan sonra her sayıda el değiştirir. Tur'u ya da Hops'a karşı Kolay, Orta veya Zor'u seç.",
       ],
       tips: [

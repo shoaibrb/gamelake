@@ -1870,7 +1870,7 @@ const en: GuideSet = {
         "Move your paddle across and forward or back: slide up to step forward, down to step back (on a phone, drag anywhere on the screen; on a computer, with the mouse or the arrow keys). It hits the ball wherever it meets it after the bounce, so step in to take it early. Tap, click or press Space to serve.",
         "Hit the ball so it bounces on the other side of the net. The middle of your paddle is a safe return; the edge sends the ball wide, and can miss the table.",
         "Spin comes from your swing: push your paddle forward into the ball (slide up, or hold ↑) for topspin, which is faster, lower and deeper, and pull back (↓) for backspin, which is slower, higher and shorter. Swipe right or left as you hit and the ball goes that way with sidespin, curving as it flies; even a small pull back gives backspin.",
-        "You lose the point if your shot hits the net, goes out or misses the table, or if the ball bounces twice on your side. Swing hard into a high ball to smash it; your returns in a rally also fill the power meter: when it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
+        "You lose the point if your shot hits the net, goes out or misses the table, or if the ball bounces twice on your side. Swipe diagonally (forward and to one side) as you hit to smash; your returns in a rally also fill the power meter: when it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
         "Games go to 11, and you must win by 2. The serve switches every 2 points, and after every point from 10–10. Choose the Tour, or Easy, Medium or Hard against Hops.",
       ],
       tips: [

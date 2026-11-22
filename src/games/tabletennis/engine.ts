@@ -101,6 +101,16 @@ const SWING_KEEP = 20;
 export const CHOP = 260;
 /** Sideways swing (cm/s) that counts as full sidespin: the ball curves and heads that way. */
 export const SIDE = 320;
+/** How quickly your paddle catches up with your finger (1/s). */
+const FOLLOW = 34;
+/** Reach while swiping (× your reach): a swipe moves the hand, so the hit window widens with it. */
+const SWIPE_REACH = 1.7;
+/** A stroke smaller than this is a still paddle (a block). */
+const STROKE_MIN = 0.3;
+/** A stroke this big is complete: the ball goes at once. */
+const STROKE_FULL = 0.9;
+/** How long the ball may wait on your paddle for a swipe that starts just after it arrives (s). */
+const GRACE = 0.12;
 export type Match = {
   diff: Diff;
   style: Style;
@@ -136,6 +146,12 @@ export type Match = {
   pace: number;
   /** Your swipe at the moment of the hit (keyboard / old input): topspin (+) / backspin (−) −1 … 1. */
   swipe: number;
+  /** The finger's (or mouse's) stroke over the last moment, from the page: x = sideways (+ right), y = forward (+) / pulled back (−),
+   *  each about −1 … 1 (1 = a quick, full swipe). Null with no pointer stroke (keyboard): the paddle's own swing is read instead. */
+  stroke: { x: number; y: number } | null;
+  /** Seconds the ball has waited on your paddle for your swipe to play out (see GRACE), and the strongest stroke seen meanwhile. */
+  hold: number;
+  peak: { x: number; y: number } | null;
   /** Online: side 1 is a person far away. Their paddle and hits come from the table (see live.ts), the
    *  points and serves too; this browser only plays its own side. */
   remote?: boolean;
@@ -184,6 +200,9 @@ export function newMatch(diff: Diff, style: Style, bestOf = 1, first: Side = 0):
     ai: { aim: 0, wait: 0, plan: 0 },
     pace: 1,
     swipe: 0,
+    stroke: null,
+    hold: 0,
+    peak: null,
   };
   placeServe(m);
   return m;
@@ -203,6 +222,8 @@ function placeServe(m: Match) {
   m.bounces = [0, 0];
   m.rally = 0;
   m.smashing = false;
+  m.hold = 0;
+  m.peak = null;
   m.phase = "serve";
   m.t = 0;
   m.events.push({ t: "serve", side: s });
@@ -351,13 +372,16 @@ export function tick(m: Match, you: { x: number; z: number }, rand: () => number
   dt *= m.pace;
   m.t += dt;
   m.time += dt;
-  // your paddle: follows your finger (fast, but not teleporting)
+  // your paddle: glides after your finger. An even exponential follow (not a speed cap): pointer moves arrive once a
+  // frame and the physics steps twice as often, so a capped step moved, stopped, moved, and the paddle pumped back and forth
   const p0 = m.pads[0];
-  const max = 1100 * dt;
-  const dx = clamp(clamp(you.x, -PAD_X, PAD_X) - p0.x, -max, max);
-  const dz = clamp(clamp(you.z, PAD_Z_MIN, PAD_Z_MAX) - p0.z, -max, max);
-  p0.vx = p0.vx * 0.55 + (dx / dt) * 0.45;
-  p0.vz = p0.vz * 0.55 + (dz / dt) * 0.45;
+  const pzBefore = p0.z;
+  const follow = 1 - Math.exp(-FOLLOW * dt);
+  const dx = (clamp(you.x, -PAD_X, PAD_X) - p0.x) * follow;
+  const dz = (clamp(you.z, PAD_Z_MIN, PAD_Z_MAX) - p0.z) * follow;
+  const ease = 1 - Math.exp(-14 * dt);
+  p0.vx += (dx / dt - p0.vx) * ease;
+  p0.vz += (dz / dt - p0.vz) * ease;
   p0.x += dx;
   p0.z += dz;
   // the swing over the last moment (a short average, so a swipe just before the ball still counts)
@@ -384,6 +408,16 @@ export function tick(m: Match, you: { x: number; z: number }, rand: () => number
   }
 
   const b = m.ball;
+  if (m.hold > 0) {
+    // the ball is on your paddle for a moment while your swipe plays out: the shot takes its strongest part (a swipe read as it
+    // just began looked like a small sideways one, so diagonals came out as sidespin)
+    const st = m.stroke;
+    if (st && Math.hypot(st.x, st.y) > Math.hypot(m.peak?.x ?? 0, m.peak?.y ?? 0)) m.peak = { ...st };
+    const pk = m.peak ? Math.hypot(m.peak.x, m.peak.y) : 0;
+    if (!st || pk >= STROKE_FULL || m.hold >= GRACE) return hitNow(m, 0, rand);
+    m.hold += dt;
+    return;
+  }
   const pz = b.z;
   const r = stepBall(b, dt);
   if (r === "bounce") {
@@ -416,8 +450,20 @@ export function tick(m: Match, you: { x: number; z: number }, rand: () => number
       return;
     }
     const p = m.pads[0];
-    const reach = PLAYER_REACH[m.diff];
-    if (Math.abs(b.x - p.x) <= reach + R && Math.abs(b.z - p.z) <= HIT_DEPTH && b.y <= 85) return hitNow(m, 0, rand);
+    // a swiping paddle reaches further: the swipe itself carries the hand off the line, and that should never cost the shot
+    const st = m.stroke;
+    const reach = PLAYER_REACH[m.diff] * (st && Math.hypot(st.x, st.y) > 0.35 ? SWIPE_REACH : 1.2);
+    // met: the ball is level with the paddle, or the two passed each other this step (a quick swing forward)
+    const crossed = (pz - pzBefore) * (b.z - p.z) <= 0 && Math.abs(b.z - p.z) < 40;
+    if (Math.abs(b.x - p.x) <= reach + R && (Math.abs(b.z - p.z) <= HIT_DEPTH || crossed) && b.y <= 85) {
+      // a pointer player: wait a moment for the swipe to play out (people swipe as they see the ball arrive)
+      if (st && Math.hypot(st.x, st.y) < STROKE_FULL) {
+        m.hold = dt;
+        m.peak = { ...st };
+        return;
+      }
+      return hitNow(m, 0, rand);
+    }
     if (b.z < PAD_Z_MIN - 25) return award(m, 1, "miss");
     return;
   }
@@ -433,32 +479,53 @@ export function tick(m: Match, you: { x: number; z: number }, rand: () => number
   }
 }
 
+/**
+ * What your stroke means (Shoaib, 22 Nov 2026: "swipe sideways for spin, diagonal for smash, pull back for backspin"):
+ * read from the finger's last moment (or, with keys, the paddle's own swing). A still paddle blocks it back with a little topspin;
+ * forward is a topspin drive; pulled back is backspin; sideways curves it with sidespin and sends it that way; forward and
+ * sideways together (a diagonal) is a smash towards that side.
+ */
+export function readShot(m: Match, pad: Pad): { top: number; curve: number; aim: number | null; smash: boolean } {
+  const st = m.stroke;
+  const vz = pad.sz ?? pad.vz;
+  const vx = pad.sx ?? pad.vx;
+  const gx = clamp(st ? st.x : vx / SIDE, -1.5, 1.5);
+  const gy = clamp(st ? st.y : vz >= 0 ? vz / SWING : vz / CHOP, -1.5, 1.5);
+  const mag = Math.hypot(gx, gy);
+  if (mag < STROKE_MIN) return { top: 0.15, curve: 0, aim: null, smash: false };
+  // the stroke's angle: 90° straight forward, −90° straight back, 0° sideways
+  const ang = (Math.atan2(gy, Math.abs(gx)) * 180) / Math.PI;
+  const way = Math.sign(gx);
+  const amt = clamp(mag, 0, 1);
+  if (ang <= -35) return { top: -clamp(0.45 + amt * 0.55, 0, 1), curve: 0, aim: null, smash: false };
+  if (ang >= 18 && ang <= 72 && mag >= 0.4) return { top: 0.5, curve: 0, aim: way * 0.55, smash: true };
+  if (ang > 72) return { top: clamp(0.35 + amt * 0.65, 0, 1), curve: 0, aim: null, smash: false };
+  return { top: 0.2, curve: way * 240 * amt, aim: way * (0.35 + amt * 0.45), smash: false };
+}
+
 /** `side` plays the ball where it is. */
 function hitNow(m: Match, side: Side, rand: () => number) {
+  m.hold = 0;
+  const held = m.peak;
+  m.peak = null;
+  if (side === 0 && held && m.stroke) m.stroke = held;
   const b = m.ball;
   const pad = m.pads[side];
   const reach = side === 0 ? PLAYER_REACH[m.diff] : m.style.reach;
   const off = b.x - pad.x;
   const u = clamp((side === 0 ? off : -off) / (reach + R), -1.2, 1.2);
   if (side === 0) {
-    // the swing: forward into the ball = topspin and pace, pulling back (even gently) = backspin; a hard swing
-    // into a high ball smashes; swiping right / left = sidespin: the ball heads and curves that way
-    const vz = pad.sz ?? pad.vz;
-    const vx = pad.sx ?? pad.vx;
-    const swing = vz >= 0 ? clamp(vz / SWING, 0, 1.4) : clamp(vz / CHOP, -1, 0);
-    const side = clamp(vx / SIDE, -1, 1);
-    const top = clamp(swing + m.swipe, -1, 1);
+    const shot = readShot(m, pad);
     const power = m.armed && m.meter >= SMASH_FILL;
-    const skill = b.y >= SMASH_HEIGHT && swing >= 0.9;
-    const smash = power || skill;
+    const smash = power || shot.smash;
     if (power) {
       m.armed = false;
       m.meter = 0;
     }
-    const pace = PLAYER_PACE[m.diff] * (1 - clamp(swing, -0.3, 1) * 0.12);
-    // aim: where the ball meets the paddle; a sideways swipe takes over and sends it that way
-    const aimU = clamp(u * 0.75 * (1 - Math.abs(side)) + side * 0.9, -0.92, 0.92);
-    strike(m, 0, aimU, top, side * 240, pace, smash);
+    const pace = PLAYER_PACE[m.diff] * (1 - clamp(shot.top, -0.3, 1) * 0.12);
+    // aim: where the ball meets the paddle, unless the swipe points somewhere: then it goes that way
+    const aimU = clamp(shot.aim !== null ? shot.aim : u * 0.75, -0.92, 0.92);
+    strike(m, 0, aimU, smash ? 0.5 : clamp(shot.top + m.swipe, -1, 1), shot.curve, pace, smash);
     if (!power) m.meter = Math.min(SMASH_FILL, m.meter + 1);
   } else aiShot(m, u, rand);
 }

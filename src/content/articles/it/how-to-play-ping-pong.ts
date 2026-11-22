@@ -145,7 +145,7 @@ const article: TranslatedArticle = {
           items: [
             "**Racchetta**: il centro della racchetta è una risposta sicura; il bordo manda la pallina larga e può farle mancare il tavolo.",
             "**Effetto**: spingi la racchetta in avanti contro la pallina mentre colpisci per il topspin, più veloce, basso e profondo; tirala indietro per il backspin, più lento, con un arco più alto e corto. Se muovi la racchetta di lato mentre colpisci, la pallina curva.",
-            "**Schiacciata**: colpisci forte una pallina alta e la schiacci. Le tue risposte in uno scambio riempiono anche una barra della potenza: quando è piena, tocca SCHIACCIATA (o premi S) e il colpo successivo è una schiacciata veloce e profonda.",
+            "**Schiacciata**: scorri in diagonale (avanti e da un lato) mentre colpisci e schiacci. Le tue risposte in uno scambio riempiono anche una barra della potenza: quando è piena, tocca SCHIACCIATA (o premi S) e il colpo successivo è una schiacciata veloce e profonda.",
             "**Modalità**: il Tour, una scala di avversari con il loro stile e un boss ogni 5 partite; Facile, Medio o Difficile contro Hops.",
           ],
         },

@@ -291,6 +291,16 @@
     inset 0 0 44px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
+/* a flat room: the game's own field fills the frame edge to edge, with no rail, rounded felt or outline round it */
+.rail[data-flat] {
+  padding: 0;
+  background: linear-gradient(180deg, var(--felt-a), var(--felt-b));
+  box-shadow: none;
+}
+.rail[data-flat] .felt {
+  border-radius: 0;
+  box-shadow: none;
+}
 .table {
   position: relative;
   grid-area: 1 / 1;

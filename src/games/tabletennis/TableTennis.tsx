@@ -8,7 +8,7 @@
  */
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../cards/useTableSize";
+import { useBoxSize } from "../shared/cozy/Cozy";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import { gameName } from "@/lib/gameNames";
 import { chrome } from "../shared/gameStrings";
@@ -73,6 +73,10 @@ type Hud = { you: number; them: number; games: [number, number]; bestOf: number;
 const HOPS: Rival = { id: "penguin", name: "Hops", color: "#FF8A57" };
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 const TOUR_KEY = "gl-tt-tour";
+/** The stroke is the pointer's path over this long before the hit (ms). */
+const STROKE_MS = 180;
+/** Finger speed (CSS px per ms) above which a move counts as a flick: it steers the shot more than it moves the paddle. */
+const FLICK = 0.35;
 const STARS_KEY = "gl-tt-stars";
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -108,15 +112,14 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   const [teachOn, setTeachOn] = useState(false);
   const [lesson, setLesson] = useState<string | null>(null);
   const [desk, setDesk] = useState(false);
-  const [touch, setTouch] = useState(false);
-  const [full, setFull] = useState(false);
-  const [fullTop, setFullTop] = useState(0);
   const [onlineEnd, setOnlineEnd] = useState<EndCard | null>(null);
   const mapList = useRef<HTMLDivElement>(null);
 
-  // the hall (sign, arena and pad) sets the size and where the game starts on the page
+  // the hall (sign, arena and pad) has a fixed height (CSS: the window on the page, the room in full screen); the arena takes
+  // whatever the sign and the pad leave, measured from its own box, so nothing it draws can change its size
   const hall = useRef<HTMLDivElement>(null);
-  const size = useTableSize(hall, true);
+  const arenaBox = useRef<HTMLDivElement>(null);
+  const size = useBoxSize(arenaBox);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
@@ -153,7 +156,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     live: null as TtLiveClient | null,
     liveRound: 0,
   });
-  const drag = useRef<{ id: number; x: number; y: number; moved: number; mouse: boolean } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number; moved: number; mouse: boolean; t?: number } | null>(null);
 
   const say = useCallback((md: Mood, text: string) => {
     setMood(md);
@@ -224,7 +227,6 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setDesk(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-    setTouch(window.matchMedia("(pointer: coarse)").matches);
     setProfile(loadProfile());
     begin(start);
     setMusicTrack(clubMusic);
@@ -232,43 +234,6 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
       setMusicTrack(null);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    const html = document.documentElement;
-    // full screen: where the hall starts on screen; on the page: where it starts on the page, so the whole game fits the
-    // window when the page is scrolled to the top. Measured again once the frame has moved into (or out of) full screen.
-    const check = () => {
-      const on = html.classList.contains("gl-full");
-      setFull(on);
-      const el = hall.current;
-      if (el) {
-        const top = el.getBoundingClientRect().top;
-        setFullTop(Math.max(0, Math.round(on ? top : top + window.scrollY)));
-      }
-    };
-    const later = () => {
-      requestAnimationFrame(check);
-      setTimeout(check, 250);
-    };
-    check();
-    const mo = new MutationObserver(() => {
-      check();
-      later();
-    });
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    // the frame's bar grows a row on phones once its buttons are in: the hall moves down, so measure again
-    const frame = hall.current?.closest("[data-player]");
-    const ro = frame ? new ResizeObserver(() => check()) : null;
-    if (frame && ro) ro.observe(frame);
-    window.addEventListener("gl-relayout", check);
-    window.addEventListener("resize", check);
-    return () => {
-      mo.disconnect();
-      ro?.disconnect();
-      window.removeEventListener("gl-relayout", check);
-      window.removeEventListener("resize", check);
-    };
   }, []);
 
   /* ---------- online: a live table, shot by shot (./live.ts) ---------- */
@@ -508,6 +473,12 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
             if (sn.ph !== "rally" && sn.ph !== "serve") m.score = lc.myScore();
           }
         }
+        // the stroke: how far the pointer went over the last moment, as a share of the arena's width (a quick swipe of a
+        // fifth of it is a full stroke). A still finger (no moves lately) is no stroke: the paddle just blocks.
+        const tr = trail.current;
+        while (tr.length && now - tr[0].t > STROKE_MS) tr.shift();
+        const cwPx = cv.clientWidth || 360;
+        m.stroke = tr.length >= 2 ? { x: (tr[tr.length - 1].x - tr[0].x) / (cwPx * 0.2), y: -(tr[tr.length - 1].y - tr[0].y) / (cwPx * 0.2) } : now - lastPtr.current < 1500 ? { x: 0, y: 0 } : null;
         let k = 0;
         while (gg.acc >= STEP && k < 10) {
           gg.acc -= STEP;
@@ -664,6 +635,16 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     const p = unproj(((clientX - r.left) / r.width) * VW, ((clientY - r.top) / r.width) * VW);
     return { x: clamp(p.x, -PAD_X, PAD_X), z: clamp(p.z, PAD_Z_MIN, PAD_Z_MAX) };
   };
+  /** The pointer's path over the last moment (CSS px and ms), read as the stroke at the hit. */
+  const trail = useRef<{ x: number; y: number; t: number }[]>([]);
+  const lastPtr = useRef(-1e9);
+  const noteStroke = (x: number, y: number) => {
+    const tr = trail.current;
+    const now = performance.now();
+    lastPtr.current = now;
+    tr.push({ x, y, t: now });
+    while (tr.length && now - tr[0].t > STROKE_MS) tr.shift();
+  };
   const onDown = (e: RPointerEvent) => {
     const gg = g.current;
     if (gg.status === "over" || !gg.m || map) return;
@@ -683,21 +664,32 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     const m = gg.m;
     if (!m || gg.status !== "playing") return;
     const d = drag.current;
+    noteStroke(e.clientX, e.clientY);
     if (e.pointerType === "mouse") {
       gg.target = toTable(e.clientX, e.clientY);
       return;
     }
     if (!d || d.id !== e.pointerId) return;
-    // a finger moves the paddle like a hand: across, and up / down the screen = forward / back
+    // a finger moves the paddle like a hand: across, and up / down the screen = forward / back. One fixed scale (the paddle's
+    // home depth): scaling by the depth the paddle is at made each move forward bigger than the last, so it surged and pumped
     const r = canvas.current?.getBoundingClientRect();
     const kk = r ? r.width / VW : 1;
-    const [, , pk] = proj(0, 24, gg.target.z);
+    const [, , pk] = proj(0, 24, -18);
     const dx = (e.clientX - d.x) / kk / pk;
     const dz = -(e.clientY - d.y) / kk / pk;
-    d.moved += Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y);
+    const dist = Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y);
+    d.moved += dist;
     d.x = e.clientX;
     d.y = e.clientY;
-    gg.target = { x: clamp(gg.target.x + dx * 1.8, -PAD_X, PAD_X), z: clamp(gg.target.z + dz * 1.3, PAD_Z_MIN, PAD_Z_MAX) };
+    // a quick flick is a stroke, not a step: past FLICK px/ms the finger mostly sets the shot and moves the paddle less,
+    // so a swipe as the ball arrives no longer carries the paddle off it
+    const nowT = e.timeStamp || performance.now();
+    const speed = dist / Math.max(4, nowT - (d.t ?? nowT - 16));
+    d.t = nowT;
+    const gain = speed > FLICK ? Math.max(0.2, FLICK / speed) : 1;
+    // a flick barely moves the paddle forward or back: pulled back for backspin, it used to back away from the ball
+    const zGain = speed > FLICK ? 0.15 : 1;
+    gg.target = { x: clamp(gg.target.x + dx * 1.5 * gain, -PAD_X, PAD_X), z: clamp(gg.target.z + dz * 1.1 * zGain, PAD_Z_MIN, PAD_Z_MAX) };
   };
   const onUp = (e: RPointerEvent) => {
     const d = drag.current;
@@ -764,7 +756,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     if (!w.__GL_TEST__) return;
     w.__tt = () => {
       const m = g.current.m;
-      return m && { phase: m.phase, score: m.score, games: m.games, server: m.server, last: m.last, rally: m.rally, ball: m.ball, pads: m.pads, meter: m.meter, status: g.current.status, mode: g.current.mode, levelN: g.current.levelN };
+      return m && { stroke: m.stroke, hold: m.hold, phase: m.phase, score: m.score, games: m.games, server: m.server, last: m.last, rally: m.rally, ball: m.ball, pads: m.pads, meter: m.meter, status: g.current.status, mode: g.current.mode, levelN: g.current.levelN };
     };
     w.__ttMove = (x, z) => (g.current.target = { x, z: z ?? g.current.target.z });
     w.__ttFill = () => {
@@ -780,25 +772,12 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   // The Neon Sign frame (Shoaib picked A of the "Table Tennis 3D: own frame" canvas, 22 Nov 2026): the score hangs over the
   // arena as a neon sign, the arena runs edge to edge (its sides fade into the club wall), and under it the pad: the power
   // tube and Smash, which is also the strip to slide in on a phone so thumbs never cover the table. Phones play upright.
-  const phone = size.w > 0 && size.w < 560;
-  const hallW = Math.max(280, size.w || 360);
-  const signH = phone ? 96 : 116;
-  const minPad = phone ? 96 : 76;
-  // on a phone's page the site's tab bar covers the bottom, so the game ends above it; on a computer's page a tall header
-  // may push the pad a little below the window rather than shrink the arena
-  const tabBar = phone && !full ? 76 : 0;
-  const availH = full
-    ? size.avail - fullTop - 8
-    : phone
-      ? Math.max(360, size.avail - fullTop - tabBar - 8)
-      : Math.max(size.avail * 0.78, size.avail - fullTop - 16);
-  const roomH = Math.max(220, availH - signH - minPad - 12);
-  // the arena is as wide as the hall; its view widens or narrows (VW) to fill the room, within the camera's limits
-  setVW((VH * hallW) / roomH);
-  const fieldW = Math.min(hallW, Math.floor((roomH * VW) / VH));
+  // the arena fills its box: as wide as it is, its view (VW) widening or narrowing to fill the height, within the camera's limits
+  const boxW = Math.max(240, size.w || 360);
+  const boxH = Math.max(200, size.h || 400);
+  setVW((VH * boxW) / boxH);
+  const fieldW = Math.min(boxW, Math.floor((boxH * VW) / VH));
   const fieldH = Math.round((fieldW * VH) / VW);
-  // what's left under a tall phone arena goes to the pad: a big slide strip and a big Smash button
-  const padH = Math.max(minPad, Math.min(phone ? 230 : 110, availH - signH - fieldH - 12));
   const modes = [
     { id: "tour", label: t.modes.tour },
     { id: "tt-easy", label: c.easy },
@@ -822,7 +801,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   return (
     <GameShell
       locale={locale}
-      room={{ id: "tabletennis", title: gameName("tabletennis", locale), board: true, barBelow: !online, sides: [{ id: "tour", sub: tourSub, icon: <path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10" /> }] }}
+      room={{ id: "tabletennis", title: gameName("tabletennis", locale), board: true, flat: true, sides: [{ id: "tour", sub: tourSub, icon: <path d="M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10" /> }] }}
       scene="tabletennis"
       modes={modes}
       mode={mode}
@@ -842,31 +821,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
       help={online ? t.helpOnline : desk ? t.helpDesk : t.help}
       lesson={teachOn && !online ? lesson : null}
       teach={online ? null : { onClick: toggleTeach, on: teachOn }}
-      below={
-        online ? (
-          <OnlineBar table={table} locale={locale} colors={["#3EE6FF", "#FF3EC8"]} showTurn={false} />
-        ) : (
-          <button
-            type="button"
-            className={s.pauseBtn}
-            onClick={togglePause}
-            disabled={status === "over"}
-            aria-label={status === "playing" ? t.pause : t.resume}
-            title={status === "playing" ? t.pause : t.resume}
-          >
-            {status === "playing" ? (
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor" />
-                <rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor" />
-              </svg>
-            ) : (
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 4 L20 12 L7 20Z" fill="currentColor" />
-              </svg>
-            )}
-          </button>
-        )
-      }
+      below={online ? <OnlineBar table={table} locale={locale} colors={["#3EE6FF", "#FF3EC8"]} showTurn={false} /> : undefined}
     >
       <div
         ref={hall}
@@ -876,7 +831,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
         onPointerUp={onUp}
         onPointerCancel={() => (drag.current = null)}
       >
-        <div className={s.signRow} style={{ height: signH }}>
+        <div className={s.signRow}>
           <div className={s.sign} aria-hidden="true">
             <span className={`${s.signSide} ${s.signYou}`}>
               <small>{t.you}</small>
@@ -908,6 +863,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
             <span className={s.state}>{line}</span>
           </div>
         </div>
+        <div ref={arenaBox} className={s.arena}>
         <div className={s.field} style={{ width: fieldW, height: fieldH }}>
           <canvas
             ref={canvas}
@@ -927,7 +883,8 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
             </button>
           )}
         </div>
-        <div className={`${s.pad} ${phone && padH >= 170 ? s.padTall : ""}`} style={{ height: padH, width: Math.min(hallW, Math.max(fieldW, 320)) }}>
+        </div>
+        <div className={s.pad}>
           <div className={s.meter}>
             <small>{ready ? t.smashReady : t.power}</small>
             <span className={`${s.tube} ${ready ? s.tubeHot : ""}`} aria-hidden="true">
@@ -935,7 +892,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
                 <i key={i} className={i < meter ? s.on : undefined} />
               ))}
             </span>
-            <em>{touch ? `⟷ ${t.slide} · ${t.swipeHint}` : t.swipeHint}</em>
+            <em>{t.swipeHint}</em>
           </div>
           <button
             type="button"

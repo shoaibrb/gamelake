@@ -5,9 +5,10 @@
  */
 import { HIT_BACK, NET_H, TL, TW } from "./engine";
 
-/** Screen width in view units: 560 on phones, wider on a big screen (the camera stays in the middle). */
+/** Screen width in view units: 500–560 on phones, wider on a big screen (the camera stays in the middle). */
 export let VW = 560;
-export const VW_MIN = 560;
+// tall phones zoom in a little (down to 500) so the arena fills the screen; the table's near edge (±76 cm) still fits
+export const VW_MIN = 500;
 export const VW_MAX = 900;
 export function setVW(w: number) {
   VW = Math.max(VW_MIN, Math.min(VW_MAX, Math.round(w)));

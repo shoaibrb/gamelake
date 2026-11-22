@@ -1867,7 +1867,7 @@ const sv: GuideSet = {
         "Flytta racketet i sidled och framåt eller bakåt: dra uppåt för att kliva fram, nedåt för att kliva tillbaka (på mobilen drar du var som helst på skärmen, på datorn använder du musen eller piltangenterna). Racketet träffar bollen där det möter den efter studsen, så kliv in och ta den tidigt. Tryck, klicka eller tryck på mellanslag för att serva.",
         "Slå bollen så att den studsar på andra sidan nätet. Mitten av racketet ger ett säkert retur, medan kanten skickar bollen brett och kan missa bordet.",
         "Skruven kommer från din sving: skjut racketet framåt mot bollen (dra uppåt, eller håll ↑) för överskruv, som är snabbare, lägre och djupare, och dra bakåt (↓) för underskruv, som är långsammare, högre och kortare. Svep åt höger eller vänster när du slår, så går bollen åt det hållet med sidoskruv och kröker sig under flykten. Även en liten rörelse bakåt ger underskruv.",
-        "Du förlorar poängen om ditt slag går i nätet, går ut eller missar bordet, eller om bollen studsar två gånger på din sida. Svinga hårt mot en hög boll för att smasha den. Dina returer i en duell fyller också kraftmätaren: när den är full trycker du på SMASH (eller S) så blir nästa slag en snabb, djup smash.",
+        "Du förlorar poängen om ditt slag går i nätet, går ut eller missar bordet, eller om bollen studsar två gånger på din sida. Svep snett (framåt och åt sidan) när du slår för att smasha. Dina returer i en duell fyller också kraftmätaren: när den är full trycker du på SMASH (eller S) så blir nästa slag en snabb, djup smash.",
         "Seten spelas till 11 och du måste vinna med 2. Serven byts var 2:a poäng, och efter varje poäng från 10–10. Välj turnén, eller Lätt, Medel eller Svår mot Hops.",
       ],
       tips: [

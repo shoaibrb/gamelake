@@ -145,7 +145,7 @@ const article: TranslatedArticle = {
           items: [
             "**Raquete**: o meio da raquete é uma devolução segura; a borda manda a bola aberta e pode tirá-la da mesa.",
             "**Efeito**: empurre a raquete para a frente contra a bola ao bater para topspin, mais rápido, baixo e fundo; puxe para trás para backspin, mais lento, com arco mais alto e curto. Mexer a raquete de lado ao bater faz a bola fazer curva.",
-            "**Cortada**: bata forte numa bola alta e você dá a cortada. Suas devoluções num rali também enchem um medidor de força: quando está cheio, toque em CORTADA (ou aperte S) e a próxima batida é uma cortada rápida e funda.",
+            "**Cortada**: deslize na diagonal (para frente e para um lado) ao bater e você dá a cortada. Suas devoluções num rali também enchem um medidor de força: quando está cheio, toque em CORTADA (ou aperte S) e a próxima batida é uma cortada rápida e funda.",
             "**Modos**: a Turnê, uma escada de rivais com estilos próprios e um chefe a cada 5 partidas; Fácil, Médio ou Difícil contra o Hops.",
           ],
         },

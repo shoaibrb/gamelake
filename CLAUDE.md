@@ -1177,7 +1177,15 @@ melts into the wall: no box), and the pad (power tube + Smash; the whole hall ta
 a tall phone pad puts Smash bottom right). Sizing: the hall's top is measured on the page (top + scrollY) or on screen in full screen, again
 when the frame resizes (the bar grows a row on phones) and after `gl-full` changes; the arena fills the room left after the sign and the pad
 (`setVW` widens/narrows the view within VW_MIN..VW_MAX), leftover height goes to the pad. On a phone's page the game ends above the tab bar;
-on a computer's page a tall header may push the pad a little below the window. Rivals have no emoji faces any more (initials in their colour on
+on a computer's page a tall header may push the pad a little below the window. Fix (22 Nov 2026, Shoaib: "layout broken, no Pause, no double boxing, racket pumps, misses swipe shots"): the room is `flat`
+(new RoomSpec flag: no rail, rounded felt or outline, the field is the table); no Pause button (P / Esc still pause); the hall has a fixed CSS
+height (page: `100svh − 170/210`, full screen `--room-h`) and the arena box between sign and pad is measured with `useBoxSize` (no window
+maths). The paddle follows the finger with an exponential glide (`FOLLOW`; the old per-step speed cap made it pump at 120 Hz vs 60 Hz moves)
+and touch drags use one fixed scale (scaling by the paddle's depth made forward moves surge). Shots read the STROKE: the pointer's path over
+the last `STROKE_MS` 180 ms (`m.stroke`, a fifth of the arena's width = full), classified by `readShot`: still = block, straight forward =
+topspin, pulled back = backspin, sideways = sidespin that way, diagonal (forward and sideways) = smash; keys fall back to the paddle's swing.
+A swiping paddle reaches ×1.7 and a ball that passes the paddle in one step still counts (`crossed`). Sim `/home/claude/tools/tt/sim.ts`
+(thumb bot: every stroke kind hits 89–100%). Rivals have no emoji faces any more (initials in their colour on
 the map; the Hops rival's turtle badge is gone). Cover = a capture of the hall (8–6), not covers.js. Tests `/home/claude/ttmock/vp.py` (8 sizes:
 hall inside the window, no sideways scroll), `play.py` (phone Tour in full screen + desktop to the end card), `/home/claude/tests/tt/net.py`.
 Ping Pong (id `pingpong`, /games/ping-pong-game/) is the arcade game only: Easy/Medium/Hard, 2 players and online

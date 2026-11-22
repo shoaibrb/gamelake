@@ -145,7 +145,7 @@ const article: TranslatedArticle = {
           items: [
             "**Paletka**: środek paletki to bezpieczne odbicie; krawędź posyła piłkę szeroko i może sprawić, że minie stół.",
             "**Rotacja**: przy uderzeniu pchnij paletkę do przodu w piłkę, żeby zagrać topspin, szybszy, niższy i dłuższy; cofnij ją, żeby podciąć, wolniej, wyższym łukiem i krócej. Gdy przy uderzeniu przesuniesz paletkę w bok, piłka skręci.",
-            "**Smecz**: uderz mocno w wysoką piłkę, a zrobisz smecz. Twoje odbicia w wymianie napełniają też pasek mocy: gdy jest pełny, dotknij SMECZ (albo naciśnij S), a następne uderzenie będzie szybkim, długim smeczem.",
+            "**Smecz**: przesuń na skos (do przodu i w bok) przy uderzeniu, a zrobisz smecz. Twoje odbicia w wymianie napełniają też pasek mocy: gdy jest pełny, dotknij SMECZ (albo naciśnij S), a następne uderzenie będzie szybkim, długim smeczem.",
             "**Tryby**: Turniej, drabinka rywali z własnym stylem i bossem co 5. mecz; Łatwy, Średni lub Trudny przeciw Hopsowi.",
           ],
         },
