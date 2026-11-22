@@ -926,6 +926,13 @@ Auto ✕/New game bars broke this). Already shipped games that break it, to fix 
 later"): Nonograms (small board in a boxed card on the table + full-width Fill/Cross and Auto ✕/New game bars), Flag Quiz (passport
 card floating in a boxed table), Map Quiz, Memory Match, Word Search, Crossword, Reversi. Check every new game and revamp against this
 on a phone and a 1920×1080 desktop, page view and full screen, before release.
+Menu needs a way back (Shoaib, 22 Nov 2026, fix queue, ALL games): Menu opens the start card mid-game and the only way back is Play
+on the same choice, which is easy to miss after a mis-tap. HARD RULE: a start card opened from Menu while a game is in progress shows
+a ✕ (top right, aria-label "Back to the game", 12 locales) and Escape does the same: it closes the card and returns to the game exactly
+as it was (no new deal, no restart, clock and turn untouched). The first start card of a visit (nothing in progress) has no ✕. Fix it
+once in the shared kits (RoomFrame's start card, CozyStart, VelvetTitle) and in every own start card (Mini Golf's GolfStart, Hangman,
+Gomoku, Hopsketch, Pool, Escape Room's case files, Rooftop Scramble, Ragdoll Ruckus, Star Battle, Word Hive, Tangram, Fruit Merge, River
+Crossing, Table Tennis 3D, Air Hockey, Ping Pong, the Japanese/Korean Cozy games), then check every game page on a phone and a desktop.
 
 ## Space Rocks "Vector Arcade" (21 Nov 2026)
 Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room` with `board: true`, `ROOMS.spacerocks`: navy bar, cyan line,
