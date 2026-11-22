@@ -1847,6 +1847,17 @@ Occasion dropdown last, under Genre (Shoaib, 15 Nov: not at the top; `?occasion=
 variation pages, yearly `window` when it's "now" and listed first, optional hub page); variation pages show in the grid only while their
 occasion is picked. A new festival (Halloween, Lunar New Year, Eid, Diwali …) is one entry there.
 Strings in `src/lib/homeStrings.ts` (11 locales). No Continue playing on home (it moves to My games later).
+Home heading and "About GameLake" (23 Nov 2026, AdSense prep): the h1 (screen-reader only) is a search phrase, "Free online games to
+play alone or with friends", not the slogan (the slogan stays in the hero, splash and mails); a short About GameLake text sits under the
+games. Both in `src/lib/homeIntro.ts` (12 locales; the text takes the game count). The `google-adsense-account` meta in RootHtml is the
+AdSense ownership tag (publisher of public/ads.txt); it loads nothing.
+AdSense review checks (23 Nov 2026, scripts in /home/claude/tools/adsense/): every game page guide ≥ 290 English words (`guides.ts`;
+no game without a guide in any locale: Korean Sudoku was missing), no repeated FAQ question in a guide (`dupfaq.ts`: the repeated
+question breaks FAQPage data and React keys), no English left in translated guides/articles (`articles.mts`), couples decks
+family-friendly (`decks.mts` dumps the English cards). Run them before any new game ships.
+FAQ additions (23 Nov 2026) follow each market's Ahrefs Questions report (Browser 2, Wojciech workspace; the pattern everywhere is
+"how to play X" / "what is X", plus the numbers in Minesweeper, making a paper fortune teller, Sudoku and the brain): English in
+`faq_ahrefs.py`, the other 11 languages in `faq_i18n_a.py` / `faq_i18n_b.py`, spliced by `apply_i18n.py` (skips a question already there).
 Every bottom sheet closes with a swipe down: `useSwipeDown(ref, onClose)` (`src/lib/useSwipeDown.ts`); new sheets use it too.
 Horizontal rows never show a scrollbar (`scrollbar-width: none`).
 Shoaib's picks of 13–14 Nov (keep them): above the games home shows only the friend-code box (`JoinWithCode`; the Today strip

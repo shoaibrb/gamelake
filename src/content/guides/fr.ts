@@ -23,6 +23,7 @@ const fr: GuideSet = {
         ["Est-ce le même que le jeu des reines ?", "Il suit les mêmes règles que les célèbres grilles de reines : une par ligne, colonne et zone, sans contact. Ici il porte son nom d'origine, Star Battle."],
         ["Faut-il deviner ?", "Non. Chaque grille a une seule solution, vérifiée par un solveur qui n'utilise que la logique."],
         ["Y a-t-il une grille du jour ?", "Oui. Une nouvelle grille 8×8 sort chaque jour à minuit, la même pour tous."],
+        ["À quoi servent les points ?", "Un point marque une case où une étoile ne peut pas aller. Pointer les cases éliminées est le moyen le plus rapide de voir où va la prochaine étoile."],
       ],
     },
     wordhive: {
@@ -45,6 +46,7 @@ const fr: GuideSet = {
         ["Est-ce comme le jeu Spelling Bee ?", "C'est la même idée que les jeux de lettres de type spelling bee : sept lettres, une lettre centrale obligatoire et des rangs selon le score."],
         ["Quels mots sont acceptés ?", "Les mots courants du dictionnaire. Les accents ne comptent pas ; noms propres, sigles et grossièretés sont exclus."],
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur, avec une nouvelle ruche chaque jour."],
+        ["Qu'est-ce qu'un pangramme ?", "Un mot qui utilise les sept lettres de la ruche au moins une fois. Chaque ruche en contient au moins un, et il rapporte 7 points de bonus."],
       ],
     },
     tangram: {
@@ -67,6 +69,8 @@ const fr: GuideSet = {
         ["Faut-il utiliser les sept pièces ?", "Oui. Chaque forme utilise les sept pièces, sans chevauchement."],
         ["Y a-t-il une seule solution ?", "Parfois plusieurs. Tout assemblage qui remplit exactement la forme compte."],
         ["Le tangram est-il bien pour les enfants ?", "Oui. Il développe le sens des formes et de l'espace, et le niveau Facile montre des traits d'aide."],
+        ["Qu'est-ce qu'un tangram ?", "Un casse-tête chinois : un carré découpé en sept pièces plates qu'on assemble, sans les superposer, pour remplir une forme. GameLake propose plus de 500 formes et un tangram du jour identique pour tous."],
+        ["Qu'est-ce qui change entre Facile, Moyen et Difficile ?", "Facile dessine les jointures dans la forme, Moyen les cache, et Difficile fait aussi tourner les pièces dans le plateau : à vous de trouver l'angle de chacune."],
       ],
     },
     spotdiff: {
@@ -315,6 +319,8 @@ const fr: GuideSet = {
         ["Est-ce le jeu de la pastèque ?", "Oui, il se joue comme le célèbre jeu de fusion de fruits : lâchez, fusionnez et visez la pastèque."],
         ["Quand la partie s'arrête-t-elle ?", "Quand un fruit reste deux secondes au-dessus de la ligne rouge."],
         ["Y a-t-il une partie du jour ?", "Oui. La caisse du jour donne à tous les mêmes fruits dans le même ordre, avec un essai par jour."],
+        ["Que veut dire suika ?", "Suika signifie pastèque en japonais, d'où le nom Suika Game du jeu de fusion de fruits d'origine. Le Jeu de la Pastèque se joue pareil : fusionnez jusqu'à la pastèque."],
+        ["Le jeu choisit-il les fruits pour me faire perdre ?", "Non. Les fruits arrivent dans un ordre aléatoire fixe qui ne regarde jamais votre caisse : une bonne partie dépend de l'endroit où vous les lâchez."],
       ],
     },
     wordguess: {
@@ -462,6 +468,8 @@ const fr: GuideSet = {
         ["Quelles tuiles puis-je associer ?", "Des tuiles identiques, par exemple deux 5 de cercles. Les quatre fleurs s'associent toutes entre elles, tout comme les quatre saisons."],
         ["Ce jeu de Mahjong est-il gratuit ?", "Oui. Jouez au mahjong gratuit dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
         ["Existe-t-il un mahjong du jour ?", "Oui. Le plateau Quotidien est le même pour tout le monde ce jour-là et possède son propre classement."],
+        ["Quelle différence entre le Mahjong et le Mahjong solitaire ?", "Le Mahjong classique se joue à quatre : on pioche et on défausse des tuiles pour former des mains. Le Mahjong solitaire reprend les mêmes tuiles pour un puzzle en solo : associer des paires de tuiles libres jusqu'à vider le plateau."],
+        ["Le Mahjong est-il difficile à apprendre ?", "Le Mahjong solitaire s'apprend en une minute : touchez deux tuiles identiques libres (rien dessus, un côté ouvert). Les fleurs vont ensemble, les saisons aussi, et en Facile les tuiles bloquées sont assombries."],
       ],
     },
     solitaire: {
@@ -507,6 +515,8 @@ const fr: GuideSet = {
         ["Avec combien de couleurs jouer ?", "Commencez à 1 couleur (Facile) pour apprendre, passez à 2 couleurs (Moyen), puis essayez les 4 couleurs (Difficile) quand vous voulez un vrai défi."],
         ["Pourquoi ne puis-je pas distribuer de nouvelles cartes ?", "Chaque colonne doit contenir au moins une carte avant de distribuer une nouvelle rangée. Déplacez d'abord une carte dans la colonne vide."],
         ["Le Spider Solitaire est-il gratuit ?", "Oui, il se joue gratuitement dans votre navigateur, sur tous vos appareils, sans téléchargement."],
+        ["Qu'est-ce que le Spider Solitaire ?", "Une réussite à deux jeux et dix colonnes. On forme des suites du Roi à l'As, et chaque suite complète d'une même couleur quitte la table."],
+        ["Y a-t-il un Spider Solitaire du jour ?", "Oui. La donne du jour se joue à deux couleurs, elle est la même pour tous ce jour-là et a son propre classement."],
       ],
     },
     freecell: {
@@ -529,6 +539,8 @@ const fr: GuideSet = {
         ["Toutes les parties de FreeCell peuvent-elles être gagnées ?", "Presque. Parmi les donnes numérotées classiques, une seule (la n° 11982) est réputée impossible à résoudre, et elle n'est pas utilisée ici."],
         ["À quoi correspondent les numéros de donne ?", "Ce sont les numéros de donne classiques du FreeCell : vous pouvez ainsi jouer exactement la même partie que vos amis et comparer vos résultats."],
         ["Le FreeCell est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone ou ordinateur, sans téléchargement."],
+        ["Qu'est-ce que le FreeCell ?", "Une réussite à un jeu où les 52 cartes sont distribuées face visible en huit colonnes, avec quatre cellules libres pour y poser des cartes. Rien n'est caché et il n'y a pas de pioche : on gagne en planifiant, pas par chance."],
+        ["Y a-t-il un FreeCell du jour ?", "Oui. La donne du jour est la même pour tous ce jour-là et a son propre classement."],
       ],
     },
     minesweeper: {
@@ -552,6 +564,8 @@ const fr: GuideSet = {
         ["Faut-il parfois deviner ?", "Non. Chaque grille est générée pour se résoudre par la logique dès le premier coup."],
         ["Comment poser un drapeau sur téléphone ?", "Faites un appui long sur une case, ou passez le bouton de mode sur Drapeau et touchez."],
         ["Qu'est-ce que le champ du jour ?", "Une grille par jour, la même pour tous les joueurs. Votre temps et votre score vont dans le classement du jour, et la résoudre chaque jour fait grandir votre série."],
+        ["Que veulent dire les chiffres du Démineur ?", "Chaque chiffre indique combien de mines touchent cette case, en comptant les huit voisines, diagonales comprises. Un 1 à côté d'une seule case fermée signifie qu'elle cache une mine."],
+        ["Comment jouer au Démineur ?", "Touchez une case pour creuser ; la première est toujours sûre. Servez-vous des chiffres pour déduire où sont les mines, posez des drapeaux et ouvrez toutes les cases sûres pour gagner."],
       ],
     },
     sudoku: {
@@ -573,6 +587,8 @@ const fr: GuideSet = {
         ["Combien y a-t-il de grilles de sudoku ?", "Un nombre illimité. Une nouvelle grille est générée chaque fois que vous appuyez sur Nouvelle partie, sans compter la grille du jour, commune à tous."],
         ["Quelle est la différence entre les niveaux ?", "Le niveau Facile se résout avec les singletons, le Moyen demande des paires, et le Difficile des paires plus complexes et des interactions région-ligne."],
         ["Puis-je reprendre une grille plus tard ?", "Oui. Votre partie est enregistrée sur votre appareil et reprend là où vous l'aviez laissée."],
+        ["Comment jouer au sudoku ?", "Remplissez la grille de 9×9 pour que chaque ligne, chaque colonne et chaque carré de 3×3 contienne les chiffres de 1 à 9 une seule fois. Commencez par les lignes et carrés les plus remplis : ils offrent le moins de choix."],
+        ["Le sudoku est-il bon pour le cerveau ?", "C'est un bon exercice quotidien de logique, de concentration et de mémoire de travail, surtout si vous raisonnez au lieu de deviner. C'est un loisir agréable, pas un traitement médical."],
       ],
     },
     wordsearch: {
@@ -687,7 +703,7 @@ const fr: GuideSet = {
       faq: [
         ["Comment marche le Love Tester ?", "Il mesure le rythme, pas les prénoms. À chaque temps vous tapez tous les deux ; plus vos tapes sont proches entre elles et du temps, plus le score d'amour monte."],
         ["Peut-on jouer sur deux téléphones ?", "Oui. Choisissez En ligne et envoie le lien à l'autre. Vous appuyez tous les deux sur Prêt et la machine vous lance en même temps."],
-        ["Peut-on jouer sur deux téléphones ?", "Oui. Choisis En ligne, crée une table et envoie le lien à ton partenaire : chacun joue sur son téléphone."],
+        ["Comment avoir 100 % au test d'amour ?", "Tapez en même temps que votre partenaire, pile sur le rythme, pendant toute la manche. Plus vos tapes tombent ensemble, plus la jauge chauffe ; restez synchronisés jusqu'au bout et la machine annonce Âmes sœurs."],
       ],
     },
     escaperoom: {
@@ -769,6 +785,8 @@ const fr: GuideSet = {
       faq: [
         ["Que veut dire MASH ?", "Les initiales anglaises de Mansion, Apartment, Shack et House : les quatre endroits où tu pourrais vivre. Les autres lignes, c'est toi qui choisis."],
         ["Comment marche le décompte ?", "Ton chiffre magique compte à travers tous les choix restants et barre celui où il tombe, jusqu'à ce que chaque ligne n'en ait plus qu'un."],
+        ["Qu'est-ce que le jeu MASH ?", "Un jeu de divination sur papier venu des cours d'école : vous écrivez des choix pour votre maison, votre métier, votre animal et plus, tracez une spirale pour obtenir un nombre magique et comptez jusqu'à un seul avenir. C'est juste pour rire."],
+        ["Comment jouer au MASH sur papier ?", "Écrivez MASH en haut, quatre choix dans chaque liste, puis tracez une spirale jusqu'à ce qu'on dise stop et comptez ses tours. Comptez les choix avec ce nombre en barrant celui où vous tombez, jusqu'à ce qu'il en reste un par liste."],
       ],
     },
     fortune: {
@@ -789,6 +807,8 @@ const fr: GuideSet = {
         ["Comment marche une cocotte en papier ?", "On choisit une couleur et elle s'ouvre une fois par lettre, un chiffre et elle s'ouvre autant de fois, puis un dernier chiffre dont on soulève le rabat pour lire la prédiction."],
         ["Puis-je écrire mes propres prédictions ?", "Oui. Choisis Crée la tienne, écris huit prédictions et joue avec ou envoie le lien à ton partenaire."],
         ["C'est gratuit ?", "Oui. C'est gratuit dans le navigateur, sur téléphone ou ordinateur, sans téléchargement."],
+        ["Comment faire une cocotte en papier ?", "Prenez un carré de papier, pliez les quatre coins vers le centre, retournez-le et pliez de nouveau les coins au centre. Pliez-le en deux dans les deux sens, puis glissez vos doigts dans les quatre poches. Écrivez des couleurs dehors, des chiffres dedans et un message sous chaque rabat."],
+        ["Qu'écrire dans une cocotte en papier ?", "Des couleurs sur les quatre faces extérieures, huit chiffres à l'intérieur et huit messages sous les rabats : questions, gages ou idées de sortie. Ici, vous pouvez choisir un thème ou écrire vos huit messages."],
       ],
     },
     coupleshow: {
@@ -809,6 +829,8 @@ const fr: GuideSet = {
         ["Comment jouer à un jeu télé de couples à la maison ?", "L'un répond en secret à une question sur lui-même, l'autre devine, et une bonne réponse rapporte des points. Le Show des couples gère les questions, les tours et les scores sur un seul téléphone."],
         ["Est-ce qu'on marque tous les deux ?", "Oui. Celui qui devine juste gagne les points, donc vous marquez tous les deux."],
         ["C'est gratuit ?", "Oui. C'est gratuit dans le navigateur, sans téléchargement ni inscription."],
+        ["Comment jouer à un quiz de couple à la maison ?", "L'un répond en secret à une question sur lui-même, l'autre essaie de deviner ; si ça correspond, il marque des points. Le Show des couples gère les questions, les tours et les points sur un seul téléphone."],
+        ["Combien y a-t-il de questions ?", "Chaque show compte trois manches de quatre questions, tirées d'un ensemble plus grand : le suivant pose d'autres questions."],
       ],
     },
     duet: {
@@ -1143,6 +1165,8 @@ const fr: GuideSet = {
         ["Y a-t-il une nouvelle grille de mots croisés chaque jour ?", "Oui. La grille du jour change à minuit, elle est la même pour tous les joueurs et a son propre classement."],
         ["Les mots croisés sont-ils gratuits ?", "Oui, entièrement gratuits dans votre navigateur, sans téléchargement ni compte."],
         ["Dans quelles langues sont les définitions ?", "En anglais, espagnol, portugais, turc, français et allemand. Chaque version a ses propres mots et définitions : ce ne sont pas des traductions."],
+        ["Comment commencer des mots croisés ?", "Lisez toutes les définitions une fois et remplissez d'abord celles dont vous êtes sûr, en commençant par les mots courts. Chaque réponse donne des lettres aux mots qui la croisent, et la suite devient plus facile."],
+        ["Comment progresser aux mots croisés ?", "Jouez un peu chaque jour : la grille du jour prend quelques minutes. Utilisez Vérifier avant Révéler pour trouver la réponse vous-même, et passez de Facile à Difficile quand Facile devient rapide."],
       ],
     },
     bubbleshooter: {
@@ -1247,6 +1271,8 @@ const fr: GuideSet = {
         ["Peut-on jouer au snake sur téléphone ?", "Oui. Glissez le doigt n'importe où sur le plateau pour tourner, ou utilisez la croix directionnelle à l'écran."],
         ["Le jeu du serpent est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur, sans téléchargement. Votre meilleur score est enregistré pour chaque vitesse."],
         ["Quelle est la différence entre les vitesses ?", "Facile est lent et permet de traverser les bords, Moyen est plus rapide, et Difficile est le plus rapide, avec des murs et plus de points."],
+        ["Comment finir le jeu du serpent ?", "Le jeu du serpent n'a pas de dernier niveau : on joue pour le meilleur score, et atteindre une longueur de 10 compte comme une victoire. Pour aller loin, longez les bords quand le serpent est long et tournez avant la nourriture, pas dessus."],
+        ["Comment marche le combo ?", "Mangez la nourriture suivante peu après la précédente et le multiplicateur grimpe jusqu'à ×5. Si vous tardez trop, il retombe à ×1."],
       ],
     },
     tictactoe: {

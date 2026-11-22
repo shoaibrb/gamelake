@@ -15,6 +15,7 @@ import { CouplesHeart } from "./CouplesHeart";
 import { couplesWords } from "@/lib/couples";
 import { HomeBrowser, type BrowseItem } from "./HomeBrowser";
 import { homeStrings } from "@/lib/homeStrings";
+import { homeIntro } from "@/lib/homeIntro";
 import { GENRES } from "@/lib/categories";
 import { TABLE_GAMES } from "@/games/shared/tableProtocol";
 import { togetherStrings } from "@/lib/togetherStrings";
@@ -113,7 +114,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             ]).replace(/</g, "\\u003c"),
           }}
         />
-        <h1 className="sr-only">{t.tagline}</h1>
+        <h1 className="sr-only">{homeIntro[locale].h1}</h1>
         <HomeBrowser
           locale={locale}
           items={items}
@@ -129,6 +130,12 @@ export function HomeView({ locale }: { locale: Locale }) {
           }
           spotlight={<HomeSpotlight locale={locale} first={firstSpot} info={spotInfo} total={games.length} popular={popularIds} />}
         />
+
+        {/* a few lines saying what the site is (AdSense prep, 23 Nov 2026): plain text under the games, not in the way */}
+        <section className={s.homeAbout} aria-labelledby="home-about">
+          <h2 id="home-about">{homeIntro[locale].title}</h2>
+          <p>{homeIntro[locale].text(games.length)}</p>
+        </section>
 
         <div className={s.installSlot} data-app-hide>
           <InstallCard t={t.install} />

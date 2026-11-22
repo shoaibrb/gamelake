@@ -23,6 +23,7 @@ const tr: GuideSet = {
         ["Kraliçe oyunuyla aynı mı?", "Popüler kraliçe bulmacalarıyla aynı kuralları izler: her satır, sütun ve bölgede bir tane, birbirine değmeden. Burada asıl adıyla Star Battle diye geçer."],
         ["Tahmin etmem gerekir mi?", "Hayır. Her bulmacanın tek bir çözümü var ve yalnızca mantık adımları kullanan bir çözücüyle kontrol edildi."],
         ["Günlük bulmaca var mı?", "Evet. Her gün gece yarısı herkes için aynı olan yeni bir 8×8 bulmaca gelir."],
+        ["Noktalar ne işe yarar?", "Nokta, yıldız konamayacak bir kareyi işaretler. Elediğin kareleri noktalamak, sonraki yıldızın nereye gideceğini görmenin en hızlı yoludur."],
       ],
     },
     wordhive: {
@@ -45,6 +46,7 @@ const tr: GuideSet = {
         ["Hangi kelimeler geçerli?", "Sözlükteki yaygın kelimeler. Özel adlar, kısaltmalar ve kaba sözler sayılmaz."],
         ["Ç, Ğ, I, İ, Ö, Ş, Ü ayrı harf mi?", "Evet. Türkçede bunlar kendi başına harflerdir ve kovanda ayrı görünürler."],
         ["Ücretsiz mi?", "Evet. Tarayıcında ücretsiz oyna; her gün yeni bir kovan var."],
+        ["Pangram nedir?", "Kovandaki yedi harfin hepsini en az bir kez kullanan kelime. Her kovanda en az bir tane vardır ve 7 ek puan kazandırır."],
       ],
     },
     tangram: {
@@ -67,6 +69,8 @@ const tr: GuideSet = {
         ["Yedi parçanın hepsini kullanmak şart mı?", "Evet. Her şekil yedi parçanın hepsini, üst üste bindirmeden kullanır."],
         ["Tek bir çözüm mü var?", "Bazen birden fazla vardır. Şekli tam dolduran her dizilim geçerlidir."],
         ["Tangram çocuklar için iyi mi?", "Evet. Şekil ve uzam algısını geliştirir; Kolay seviyede yardımcı çizgiler de görünür."],
+        ["Tangram nedir?", "Bir Çin bulmacası: yedi düz parçaya kesilmiş bir kare. Parçaları üst üste bindirmeden bir şekli dolduracak gibi yerleştirirsin. GameLake'te 500'den fazla şekil ve herkes için aynı bir Günlük tangram var."],
+        ["Kolay, Orta ve Zor arasında ne değişir?", "Kolay şeklin içindeki birleşim çizgilerini gösterir, Orta gizler, Zor ise ayrıca tepsideki parçaları döndürür; her parçanın açısını kendin bulursun."],
       ],
     },
     spotdiff: {
@@ -315,6 +319,8 @@ const tr: GuideSet = {
         ["Bu karpuz oyunu mu?", "Evet, ünlü meyve birleştirme oyunu gibi oynanır: bırak, birleştir ve karpuza ulaş."],
         ["Oyun ne zaman biter?", "Bir meyve iki saniye boyunca kırmızı çizginin üstünde kalınca."],
         ["Günlük oyun var mı?", "Evet. Günün kasası herkese aynı meyveleri aynı sırayla verir; günde bir hakkın var."],
+        ["Suika ne demek?", "Suika Japoncada karpuz demektir; meyve birleştirme oyununun aslının adı bu yüzden Suika Game'dir. Karpuz Oyunu da aynı oynanır: karpuza ulaşana kadar birleştir."],
+        ["Oyun kaybedeyim diye meyve mi seçiyor?", "Hayır. Meyveler kasana hiç bakmayan sabit, rastgele bir sırayla gelir; iyi bir oyun nereye bıraktığına bağlıdır."],
       ],
     },
     wordguess: {
@@ -462,6 +468,8 @@ const tr: GuideSet = {
         ["Hangi taşları eşleştirebilirim?", "Aynı taşları; örneğin iki daire 5'i. Dört çiçek kendi aralarında eşleşir, dört mevsim de öyle."],
         ["Bu Mahjong oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından indirmeden ve hesap açmadan ücretsiz mahjong oyna."],
         ["Günlük Mahjong var mı?", "Var. Günlük tahta o gün herkes için aynıdır ve kendine ait bir liderlik tablosu vardır."],
+        ["Mahjong ile Mahjong Solitaire arasındaki fark nedir?", "Klasik Mahjong dört oyuncuyla, taş çekip atarak el kurmaya dayanır. Mahjong Solitaire aynı taşlarla tek kişilik bir bulmacadır: tahta boşalana kadar serbest taşları eşleştirirsin."],
+        ["Mahjong nasıl oynanır?", "Serbest olan (üstünde taş olmayan ve bir yanı açık) iki aynı taşa dokun, ikisi de kaybolur. Her çiçek başka bir çiçekle, her mevsim başka bir mevsimle eşleşir. Kolay seviyede henüz alamayacağın taşlar soluk görünür."],
       ],
     },
     solitaire: {
@@ -507,6 +515,8 @@ const tr: GuideSet = {
         ["Kaç türle oynamalıyım?", "Oyunu öğrenmek için 1 türle (Kolay) başla, sonra 2 türe (Orta) geç; gerçek bir meydan okuma istediğinde 4 türü (Zor) dene."],
         ["Neden yeni kart dağıtamıyorum?", "Yeni sıra dağıtmadan önce her sütunda en az bir kart olmalı. Önce boş sütuna bir kart taşı."],
         ["Spider Solitaire ücretsiz mi?", "Evet, her cihazda tarayıcından indirmeden ücretsiz oynayabilirsin."],
+        ["Spider Solitaire nedir?", "İki deste ve on sütunla oynanan bir kart oyunu. Papazdan Asa diziler kurarsın; tek renkten tamamlanan her dizi masadan çıkar."],
+        ["Günlük Spider Solitaire var mı?", "Evet. Günlük oyun iki renkle oynanır, o gün herkes için aynıdır ve kendi sıralaması vardır."],
       ],
     },
     freecell: {
@@ -529,6 +539,8 @@ const tr: GuideSet = {
         ["Her FreeCell oyunu kazanılabilir mi?", "Neredeyse. Klasik numaralı dağıtımlardan yalnızca birinin (#11982) çözülemediği biliniyor ve o burada kullanılmıyor."],
         ["Dağıtım numaraları ne anlama geliyor?", "Bunlar klasik FreeCell dağıtım numaraları; böylece aynı oyunu arkadaşlarınla karşılaştırabilirsin."],
         ["FreeCell ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda tarayıcından indirmeden ücretsiz oyna."],
+        ["FreeCell nedir?", "Tek desteyle oynanan bir kart oyunu: 52 kartın hepsi sekiz sütuna açık dağıtılır, kartları park etmek için dört boş hücre vardır. Gizli kart ve deste olmadığından şans değil plan kazandırır."],
+        ["Günlük FreeCell var mı?", "Evet. Günlük oyun o gün herkes için aynıdır ve kendi sıralaması vardır."],
       ],
     },
     minesweeper: {
@@ -552,6 +564,8 @@ const tr: GuideSet = {
         ["Hiç tahmin etmem gerekir mi?", "Hayır. Her tahta, ilk dokunuştan itibaren mantıkla çözülebilecek şekilde oluşturulur."],
         ["Telefonda nasıl bayrak koyarım?", "Bir kareye basılı tut ya da mod düğmesini Bayrak'a getirip dokun."],
         ["Günlük tarla nedir?", "Her gün bir tahta, herkes için aynı. Süren ve puanın bugünün sıralamasına girer; her gün çözersen serin uzar."],
+        ["Mayın Tarlası'ndaki sayılar ne demek?", "Her sayı, o kareye değen mayın sayısını gösterir; çaprazlar dahil sekiz komşunun hepsi sayılır. Tek bir kapalı kareye değen 1, o karede mayın olduğunu söyler."],
+        ["Mayın Tarlası nasıl oynanır?", "Kazmak için bir kareye dokun; ilk dokunuş hep güvenlidir. Sayılardan mayınların yerini çıkar, onları bayrakla işaretle ve kazanmak için tüm güvenli kareleri aç."],
       ],
     },
     sudoku: {
@@ -573,6 +587,8 @@ const tr: GuideSet = {
         ["Kaç tane Sudoku bulmacası var?", "Sınırsız. Yeni oyun'a her bastığında yeni bir bulmaca oluşturulur; ayrıca herkesin ortak oynadığı bir Günlük bulmaca da var."],
         ["Seviyeler arasındaki fark ne?", "Kolay'ı tekleri bularak çözebilirsin, Orta ikilileri gerektirir, Zor ise daha zorlu ikili ve kutu-satır teknikleri ister."],
         ["Bulmacaya sonra devam edebilir miyim?", "Evet. Oyunun cihazına kaydedilir ve kaldığın yerden devam eder."],
+        ["Sudoku nasıl oynanır?", "9×9'luk tabloyu her satırda, her sütunda ve her 3×3 kutuda 1'den 9'a kadar sayılar birer kez olacak şekilde doldur. En dolu satır ve kutulardan başla: orada seçenek az."],
+        ["Sudoku nasıl çözülür?", "Önce her sayıyı kutular boyunca tara ve tek bir yere sığanları yerleştir. Zor bulmacalarda notları aç: bir satırda iki kare yalnızca aynı iki sayıyı alabiliyorsa, o sayıları satırın geri kalanından sil."],
       ],
     },
     wordsearch: {
@@ -687,7 +703,7 @@ const tr: GuideSet = {
       faq: [
         ["Love Tester nasıl çalışır?", "İsimleri değil zamanlamayı ölçer. Her vuruşta ikiniz de dokunursunuz; dokunuşlar birbirine ve ritme ne kadar yakınsa aşk puanı o kadar yüksek olur."],
         ["İki telefonda oynayabilir miyiz?", "Evet. Çevrimiçi'yi seçin ve partnerinize bağlantıyı gönderin. İkiniz de Hazır'a basınca makine sizi aynı anda saydırır."],
-        ["İki telefonda oynayabilir miyiz?", "Evet. Çevrim içi'yi seçin, bir masa açın ve bağlantıyı partnerinize gönderin: herkes kendi telefonunda oynar."],
+        ["Aşk Testi'nde nasıl %100 alınır?", "Bütün tur boyunca partnerinle aynı anda, tam ritimde dokun. Dokunuşlarınız birbirine ne kadar yakın düşerse ölçer o kadar ısınır; sonuna kadar uyumlu kalırsanız makine Ruh eşi der."],
       ],
     },
     escaperoom: {
@@ -769,6 +785,8 @@ const tr: GuideSet = {
       faq: [
         ["MASH ne demek?", "İngilizce Mansion, Apartment, Shack ve House kelimelerinin baş harfleri: yaşayabileceğin dört yer. Diğer satırları sen seçersin."],
         ["Sayma nasıl işliyor?", "Sihirli sayın kalan tüm seçenekleri sayar ve denk geldiğini çizer; her satırda bir seçenek kalana kadar."],
+        ["MASH oyunu nedir?", "Okul yıllarından bir kağıt falı oyunu: ev, iş, evcil hayvan gibi listelere seçenekler yazarsın, sihirli sayı için bir spiral çizersin ve sayarak tek bir geleceğe varırsın. Sadece eğlence için."],
+        ["MASH kağıtta nasıl oynanır?", "En üste MASH yaz, her listeye dört seçenek ekle ve biri dur diyene kadar spiral çiz; halkalarını say. Bu sayıyla seçenekleri say, denk geleni çiz; her listede bir tane kalana kadar devam et."],
       ],
     },
     fortune: {
@@ -789,6 +807,8 @@ const tr: GuideSet = {
         ["Kağıt falı nasıl oynanır?", "Bir renk seçersin, her harfte bir açılır; bir sayı seçersin, o kadar açılır; sonra son bir sayı seçip kapağını kaldırır ve falı okursun."],
         ["Kendi fallarımı yazabilir miyim?", "Evet. Kendin yap'ı seç, sekiz fal yaz ve onlarla oyna ya da bağlantıyı partnerine gönder."],
         ["Ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda tarayıcıda ücretsiz, indirme yok."],
+        ["Kağıt falı nasıl yapılır?", "Kare bir kağıdın dört köşesini ortaya katla, ters çevir ve köşeleri yine ortaya katla. İki yönde ikiye katla, parmaklarını dört cebe geçir. Dışa renkler, içe sayılar, her kapağın altına bir mesaj yaz."],
+        ["Kağıt falına ne yazılır?", "Dıştaki dört yüze renkler, içteki yüzlere sekiz sayı, kapakların altına sekiz mesaj: soru, cesaret görevi ya da plan. Burada bir paket seçebilir ya da kendi sekiz mesajını yazabilirsin."],
       ],
     },
     coupleshow: {
@@ -809,6 +829,7 @@ const tr: GuideSet = {
         ["Evde çift yarışması nasıl oynanır?", "Biri kendisiyle ilgili bir soruyu gizlice cevaplar, diğeri tahmin eder; tutarsa puan alır. Çift Şov soruları, sırayı ve puanları tek telefonda halleder."],
         ["İkimiz de puan alıyor muyuz?", "Evet. Doğru tahmin eden puanı alır, yani ikiniz de toplarsınız."],
         ["Ücretsiz mi?", "Evet. Tarayıcıda ücretsiz, indirme ya da üyelik yok."],
+        ["Kaç soru var?", "Her şov, daha büyük bir havuzdan seçilen dört soruluk üç turdan oluşur; bir sonraki şov başka şeyler sorar."],
       ],
     },
     duet: {
@@ -1143,6 +1164,8 @@ const tr: GuideSet = {
         ["Her gün yeni bir bulmaca var mı?", "Evet. Günlük bulmaca gece yarısı yenilenir, bütün oyuncular için aynıdır ve kendi liderlik tablosu vardır."],
         ["Bulmaca ücretsiz mi?", "Evet, tamamen ücretsiz; tarayıcında indirme ya da hesap gerekmeden oynayabilirsin."],
         ["İpuçları hangi dillerde?", "İngilizce, İspanyolca, Portekizce, Türkçe, Fransızca ve Almanca. Her sürümün kendi kelimeleri ve ipuçları var; çeviri değil."],
+        ["Bulmacaya nasıl başlanır?", "Tüm ipuçlarını bir kez oku, önce emin olduklarını doldur ve kısa kelimelerden başla. Her cevap kesişen kelimelere harf verir, böylece geri kalanı kolaylaşır."],
+        ["Bulmacada nasıl daha iyi olunur?", "Her gün biraz çöz: Günlük bulmaca birkaç dakika sürer. Cevabı kendin bulmaya devam etmek için Göster'den önce Kontrol Et'i kullan, Kolay hızlı gelmeye başlayınca Zor'a geç."],
       ],
     },
     bubbleshooter: {
@@ -1247,6 +1270,8 @@ const tr: GuideSet = {
         ["Yılan oyununu telefonda oynayabilir miyim?", "Evet. Dönmek için tahtanın herhangi bir yerinde parmağını kaydır ya da ekrandaki yön tuşlarını kullan."],
         ["Yılan oyunu ücretsiz mi?", "Evet. İndirmeden tarayıcında ücretsiz oyna. En iyi skorun her hız için ayrı kaydedilir."],
         ["Hızlar arasındaki fark ne?", "Kolay yavaştır ve kenarlardan geçilebilir, Orta daha hızlıdır, Zor ise en hızlısıdır; kenarlar duvardır ve daha çok puan kazandırır."],
+        ["Yılan Oyunu nasıl bitirilir?", "Yılan oyununun son bölümü yoktur: en yüksek puan için oynarsın, 10 uzunluğa ulaşmak galibiyet sayılır. Uzaklara gitmek için uzunken kenarlarda kal ve yemeğe gelmeden önce dön."],
+        ["Kombo nasıl çalışır?", "Bir sonraki yemi öncekinden hemen sonra yersen çarpan ×5'e kadar çıkar. Çok beklersen ×1'e döner."],
       ],
     },
     tictactoe: {

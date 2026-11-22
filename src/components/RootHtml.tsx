@@ -26,6 +26,9 @@ export function RootHtml({
         <link rel="preload" href="/fonts/files/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="stylesheet" href={fontsHref} />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {/* AdSense site ownership (same publisher as public/ads.txt). Only a tag: Google's ad script still loads
+            nowhere but guide pages, and only when Admin › Ads turns guide ads on (src/components/GuideAd.tsx). */}
+        <meta name="google-adsense-account" content="ca-pub-9795946633198707" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         {splashLinks.map((l) => (
           <link key={l.href} rel="apple-touch-startup-image" href={l.href} media={l.media} />

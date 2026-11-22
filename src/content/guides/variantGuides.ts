@@ -47,6 +47,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["Is New Year's Eve bingo free?", "Yes. It's free in your browser with no money, no sign-up and no download."],
         ["Can I print New Year bingo cards?", "Yes. Open the Caller and choose Print to get 6 bingo cards ready for the party."],
+        ["What is the difference between 75-ball and 90-ball bingo?", "75-ball bingo, the US game, uses 5×5 cards with a free square in the middle and wins with a line or a pattern. 90-ball bingo, played in the UK and Europe, uses cards of three rows with 15 numbers and pays out for one line, two lines and a full house."],
       ],
     },
     "wordsearch-valentine": {
@@ -54,7 +55,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         "Valentine's Day word search puzzles, free in your browser: find love words, a date night, chocolates and love notes, each letter on a candy heart. Four word lists, Easy, Medium and Hard grids and a new puzzle every game.",
       howTo: ["Pick Easy, Medium or Hard: bigger grids hide more words in more directions.", "Drag across the letters of a word from the list (or tap its first and last letter).", "Find every word to finish the puzzle; Hint shows where a word starts."],
       tips: ["Look for the rare letters first: a Y, a K or a double letter stands out.", "Long words like SWEETHEART are easier to spot than short ones like HUG.", "On Hard, words also run backwards and diagonally: scan in every direction."],
-      faq: [["Is the Valentine's word search free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no printing."], ["Can we play it together?", "Yes. Sit side by side and take turns finding words: one spots a word, the other drags it."]],
+      faq: [["Is the Valentine's word search free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no printing."], ["Can we play it together?", "Yes. Sit side by side and take turns finding words: one spots a word, the other drags it."], ["Is the Valentine's word search good for kids?", "Yes. Easy has a small grid with words that only run across and down, and every word is a sweet, family-friendly one."]],
     },
     "wordsearch-newyear": {
       intro:
@@ -72,6 +73,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["Is the New Year word search free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no printing."],
         ["Is it good for kids?", "Yes. Easy has a small grid with words that only run across and down."],
+        ["What words are in the New Year word search?", "Words about the countdown, fireworks, new beginnings and party food, in four lists to choose from. Every game builds a new grid."],
       ],
     },
     "crossword-valentine": {
@@ -227,6 +229,8 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["What is a bingo caller?", "The person (or tool) that draws the numbers and announces them. This one draws them at random, shows the board and reads every call aloud."],
         ["Can I print bingo cards for free?", "Yes. Tap Print 6 cards for a printable sheet; print it again for more, each card is different."],
+        ["What is the difference between 75-ball and 90-ball bingo?", "75-ball bingo, the US game, uses 5×5 cards with a free square in the middle and wins with a line or a pattern. 90-ball bingo, played in the UK and Europe, uses cards of three rows with 15 numbers and pays out for one line, two lines and a full house."],
+        ["How do you play bingo?", "Each player gets a card of numbers. The caller draws balls one at a time and players mark the number if it's on their card. The first to complete a line (or the pattern you agreed, or a full card) shouts Bingo, and the caller checks it against the called numbers."],
       ],
     },
     "wordsearch-christmas": {
@@ -661,6 +665,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["¿Qué es un cantor de bingo?", "Quien saca y anuncia los números. Este los saca al azar, los muestra en el tablero y los lee en voz alta."],
         ["¿Puedo imprimir cartones gratis?", "Sí. Toca Imprimir 6 cartones; repítelo para más, cada cartón es distinto."],
+        ["¿Cómo se juega al bingo?", "Cada jugador tiene un cartón con números. El que canta saca bolas una a una y los jugadores tachan el número si lo tienen. El primero que completa una línea (o el patrón acordado, o el cartón entero) canta Bingo y se comprueba con los números cantados."],
       ],
     },
     "wordsearch-christmas": {
@@ -1095,6 +1100,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["O que é um sorteador de bingo?", "É quem (ou o que) sorteia e anuncia os números. Este sorteia ao acaso, mostra o painel e lê cada número em voz alta."],
         ["Posso imprimir cartelas grátis?", "Sim. Toque em Imprimir 6 cartelas; repita para mais, cada cartela é diferente."],
+        ["Como jogar bingo?", "Cada jogador tem uma cartela com números. Quem canta sorteia bolas uma a uma e os jogadores marcam o número se o tiverem. O primeiro a completar uma linha (ou o padrão combinado, ou a cartela cheia) grita Bingo, e a cartela é conferida com os números cantados."],
       ],
     },
     "wordsearch-christmas": {
@@ -1529,6 +1535,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["Tombala torbası ne işe yarar?", "Sayıları rastgele çeker, tabloda gösterir ve sesli okur; evde, ofiste ya da sınıfta tombala için."],
         ["Kart yazdırmak ücretsiz mi?", "Evet. 6 kart yazdır'a dokun; daha fazlası için tekrarla, her kart farklıdır."],
+        ["Tombala nasıl oynanır?", "Her oyuncunun sayılı bir kartı olur. Çeken kişi topları tek tek çeker, oyuncular kartlarındaki sayıyı işaretler. Bir sırayı (ya da anlaşılan deseni, ya da tüm kartı) ilk tamamlayan seslenir ve kart çekilen sayılarla kontrol edilir."],
       ],
     },
     "wordsearch-christmas": {
@@ -1963,6 +1970,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["À quoi sert un tirage de loto en ligne ?", "Il tire les numéros au hasard, les affiche sur un tableau et les annonce à voix haute, pour un loto en famille, en classe ou en association."],
         ["Les cartons sont-ils gratuits ?", "Oui. Touchez Imprimer 6 cartons ; recommencez pour en avoir plus, chaque carton est différent."],
+        ["Comment jouer au loto ?", "Chaque joueur a un carton de numéros. L'animateur tire les boules une à une et les joueurs couvrent le numéro s'il est sur leur carton. Le premier qui complète une ligne (ou le motif convenu, ou le carton plein) l'annonce, et on vérifie avec les numéros tirés."],
       ],
     },
     "wordsearch-christmas": {
@@ -2402,6 +2410,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["Was macht eine Bingo-Ziehung?", "Sie zieht die Zahlen zufällig, zeigt sie auf einer Tafel und liest sie vor, für Bingo zu Hause, in der Schule oder im Verein."],
         ["Sind die Karten kostenlos?", "Ja. Tippe auf 6 Karten drucken; für mehr einfach wiederholen, jede Karte ist anders."],
+        ["Wie spielt man Bingo?", "Jeder hat eine Karte mit Zahlen. Wer ausruft, zieht die Kugeln einzeln, und alle markieren die Zahl, wenn sie auf ihrer Karte steht. Wer zuerst eine Reihe (oder das vereinbarte Muster oder die volle Karte) hat, ruft Bingo, und die Karte wird mit den gezogenen Zahlen geprüft."],
       ],
     },
     "wordsearch-christmas": {
@@ -2836,6 +2845,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["A cosa serve il tabellone online?", "Estrae i numeri a caso, li mostra sul tabellone e li legge ad alta voce, per la tombola di Natale in famiglia, a scuola o in oratorio."],
         ["Le cartelle sono gratis?", "Sì. Tocca Stampa 6 cartelle; ripeti per averne altre, ognuna è diversa."],
+        ["Come si gioca a tombola?", "Ogni giocatore ha una cartella di numeri. Chi chiama estrae i numeri uno alla volta e i giocatori segnano quelli che hanno. Chi completa per primo una riga (o lo schema concordato, o tutta la cartella) lo annuncia, e si controlla con i numeri estratti."],
       ],
     },
     "wordsearch-christmas": {
@@ -3270,6 +3280,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["Do czego służy losowanie bingo?", "Losuje liczby, pokazuje je na tablicy i czyta na głos: do bingo w domu, w klasie albo na imprezie."],
         ["Czy karty są darmowe?", "Tak. Dotknij Wydrukuj 6 kart; powtórz, by mieć więcej, każda karta jest inna."],
+        ["Jak grać w bingo?", "Każdy gracz ma kartę z liczbami. Prowadzący losuje kule jedna po drugiej, a gracze zaznaczają liczbę, jeśli ją mają. Kto pierwszy ułoży linię (albo umówiony wzór, albo całą kartę), woła Bingo, a kartę sprawdza się z wylosowanymi liczbami."],
       ],
     },
     "wordsearch-christmas": {
@@ -3692,6 +3703,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["Wat is een bingomachine?", "Het apparaat (of de persoon) dat de nummers trekt en omroept. Deze trekt ze willekeurig, toont het bord en leest elk nummer hardop voor."],
         ["Kan ik gratis bingokaarten printen?", "Ja. Tik op 6 kaarten printen voor een vel dat je kunt afdrukken. Print opnieuw voor meer kaarten, elke kaart is anders."],
+        ["Hoe speel je bingo?", "Iedere speler heeft een kaart met getallen. De omroeper trekt de ballen een voor een en spelers strepen het getal af als ze het hebben. Wie als eerste een rij (of het afgesproken patroon, of de volle kaart) heeft, roept Bingo, en de kaart wordt nagekeken met de getrokken getallen."],
       ],
     },
     "wordsearch-christmas": {
@@ -4126,6 +4138,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["Vad är en bingomaskin?", "Det som drar numren och ropar ut dem, förr en person med en trumma, nu ett verktyg. Den här drar numren slumpmässigt, visar tavlan och läser upp varje nummer."],
         ["Kan jag skriva ut bingobrickor gratis?", "Ja. Tryck på Skriv ut 6 kort för ett utskrivbart ark. Skriv ut igen för fler, varje bricka är unik."],
+        ["Hur spelar man bingo?", "Varje spelare har en bricka med nummer. Utroparen drar kulorna en i taget och spelarna markerar numret om de har det. Den som först får en rad (eller det avtalade mönstret, eller full bricka) ropar Bingo, och brickan kontrolleras mot de dragna numren."],
       ],
     },
     "wordsearch-christmas": {
@@ -4576,6 +4589,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["ビンゴコーラーとは？", "数字を引いて読み上げる人（またはツール）のことです。このコーラーはランダムに数字を引き、ボードを表示し、すべてのコールを読み上げます。"],
         ["ビンゴカードは無料で印刷できますか？", "はい。「カード6枚を印刷」をタップすると印刷用のシートが出ます。もう一度印刷すると、カードの中身はすべて違うものになります。"],
+        ["ビンゴのやり方は？", "それぞれ数字の書かれたカードを持ちます。読み上げ役が玉を1つずつ引き、カードにある数字に印をつけます。最初に1列（または決めた形、全部）がそろった人がビンゴと言い、引いた数字と照らし合わせます。"],
       ],
     },
     "wordsearch-christmas": {
@@ -5012,6 +5026,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["빙고 호출기가 뭔가요?", "번호를 뽑아 알려 주는 사람(또는 도구)이에요. 이 호출기는 번호를 무작위로 뽑고, 판을 보여 주고, 번호마다 소리 내어 읽어 줘요."],
         ["빙고 카드를 무료로 인쇄할 수 있나요?", "네. 카드 6장 인쇄를 누르면 인쇄용 종이가 나와요. 더 필요하면 다시 인쇄하세요. 카드마다 모두 달라요."],
+        ["빙고는 어떻게 하나요?", "각자 숫자가 적힌 판을 가져요. 진행자가 공을 하나씩 뽑으면 자기 판에 있는 숫자에 표시해요. 한 줄(또는 정한 모양, 판 전체)을 가장 먼저 채운 사람이 빙고를 외치고, 뽑힌 숫자와 맞춰 봐요."],
       ],
     },
     "wordsearch-christmas": {

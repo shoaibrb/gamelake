@@ -23,6 +23,7 @@ const en: GuideSet = {
         ["Is Star Battle the same as the queens game?", "It follows the same rules as the popular one-star queens puzzles: one per row, column and region, never touching. Here it is called Star Battle, the puzzle's original name."],
         ["Do I ever need to guess?", "No. Every puzzle has exactly one solution and was checked by a solver that only uses logical steps."],
         ["Is there a daily puzzle?", "Yes. A new 8×8 Daily puzzle appears every day at midnight, the same for everyone."],
+        ["What do the dots do?", "A dot marks a cell where a star can't go. Dotting cells you have ruled out is the quickest way to see where the next star must be."],
       ],
     },
     wordhive: {
@@ -45,6 +46,8 @@ const en: GuideSet = {
         ["Is Word Hive like the spelling bee game?", "It follows the same idea as popular spelling bee word puzzles: seven letters, one required centre letter and ranks for your score."],
         ["What counts as a word?", "Common dictionary words. Names, places, abbreviations and rude words are left out."],
         ["Is it free?", "Yes. Play free in your browser with a new Daily hive every day."],
+        ["What is a pangram?", "A word that uses all seven letters of the hive at least once. Every hive has at least one, and it scores 7 bonus points."],
+        ["Can I play Word Hive in other languages?", "Yes. Each language has its own word list and its own Daily hive, not a translation of the English one."],
       ],
     },
     tangram: {
@@ -67,6 +70,9 @@ const en: GuideSet = {
         ["Do you have to use all seven pieces?", "Yes. Every tangram uses all seven pieces, with no overlaps."],
         ["Is there more than one solution?", "Sometimes. Any arrangement that fills the shape exactly counts."],
         ["Is Tangram good for kids?", "Yes. It builds shape sense and spatial thinking, and Easy shows the lines inside the shape as a help."],
+        ["What is a tangram?", "A tangram is a Chinese dissection puzzle: one square cut into seven flat pieces that you rearrange, without overlapping, to fill a shape. GameLake has more than 500 shapes and a Daily tangram that is the same for everyone."],
+        ["What changes between Easy, Medium and Hard?", "Easy draws the seams inside the shape, so you can see where each piece goes. Medium hides them. Hard also turns the pieces in the tray, so you have to work out each piece's angle yourself."],
+        ["What if I get stuck?", "Tap Hops for Teach me. He shows the outline of one piece in its right place, so you get a nudge without the whole answer."],
       ],
     },
     spotdiff: {
@@ -315,6 +321,8 @@ const en: GuideSet = {
         ["Is Fruit Merge the watermelon game?", "Yes, it plays like the popular watermelon merge game: drop, merge and try to reach the watermelon."],
         ["When does the game end?", "When fruit stays above the red line for two seconds."],
         ["Is there a daily game?", "Yes. The Daily crate gives everyone the same fruit in the same order, and you get one try a day."],
+        ["Does the game choose fruit to make me lose?", "No. The fruit comes in a fixed random order that never looks at your crate, so a good run is down to where you drop, not luck the game decides."],
+        ["What does suika mean?", "Suika is Japanese for watermelon, which is why the original fruit-merging game is called Suika Game. Fruit Merge plays the same way: merge your way up to the watermelon."],
       ],
     },
     wordguess: {
@@ -462,6 +470,7 @@ const en: GuideSet = {
         ["Which tiles can I match?", "Identical tiles, like two 5 of circles. The four flowers all match each other, and so do the four seasons."],
         ["Is this Mahjong game free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
         ["Is there a daily Mahjong?", "Yes. The Daily board is the same for every player that day and has its own leaderboard."],
+        ["What is the difference between Mahjong and Mahjong Solitaire?", "Mahjong is a game for four players who draw and discard tiles to build winning hands. Mahjong Solitaire uses the same tiles for a one-player puzzle: match pairs of free tiles until the board is clear."],
       ],
     },
     solitaire: {
@@ -507,6 +516,9 @@ const en: GuideSet = {
         ["How many suits should I play?", "Start with 1 suit (Easy) to learn the game, move to 2 suits (Medium), and try 4 suits (Hard) when you want a real challenge."],
         ["Why can't I deal new cards?", "Every column needs at least one card before you deal a new row. Move a card into the empty column first."],
         ["Is Spider Solitaire free?", "Yes, it's free to play in your browser on any device, with no download."],
+        ["Is there a daily Spider Solitaire game?", "Yes. The Daily deal uses two suits and is the same for every player that day, with its own leaderboard."],
+        ["Can I undo a move?", "Yes. Undo takes back your moves one at a time, even a deal, so you can try a different line."],
+        ["What is Spider Solitaire?", "A two-deck patience game with ten columns. You build runs from King down to Ace, and each complete run in one suit leaves the table. Unlike Klondike Solitaire, there are no foundations to build up from Ace."],
       ],
     },
     freecell: {
@@ -529,6 +541,9 @@ const en: GuideSet = {
         ["Can every FreeCell game be won?", "Almost. Of the classic numbered deals, only one (#11982) is known to be unsolvable, and it isn't used here."],
         ["What do the deal numbers mean?", "They're the classic FreeCell deal numbers, so you can compare the same game with friends."],
         ["Is FreeCell free to play?", "Yes. Play free in your browser on phone or computer with no download."],
+        ["Is there a daily FreeCell game?", "Yes. The Daily deal is the same for every player that day and has its own leaderboard."],
+        ["Can I undo a move?", "Yes. Undo takes moves back one at a time, so you can try another plan without starting over."],
+        ["What is FreeCell Solitaire?", "A one-deck patience game where all 52 cards are dealt face up into eight columns, with four free cells to park cards in. With nothing hidden and no stock to draw from, it's a game of planning rather than luck."],
       ],
     },
     minesweeper: {
@@ -552,6 +567,7 @@ const en: GuideSet = {
         ["Do I ever have to guess?", "No. Every board is generated so it can be solved with logic from your first tap."],
         ["How do I place a flag on a phone?", "Long-press a square, or switch the mode button to Flag and tap."],
         ["What is the Daily field?", "One board per day, the same for every player. Your time and score go on today's leaderboard, and solving it every day builds your streak."],
+        ["What do the numbers mean in Minesweeper?", "A number tells you how many mines touch that square, counting all eight neighbours, diagonals included. A 1 next to a single closed square means that square is a mine; a number whose mines are all flagged makes the rest of its neighbours safe."],
       ],
     },
     sudoku: {
@@ -573,6 +589,8 @@ const en: GuideSet = {
         ["How many Sudoku puzzles are there?", "Unlimited. A new puzzle is generated every time you press New game, plus one Daily puzzle shared by everyone."],
         ["What's the difference between the levels?", "Easy can be solved by finding singles, Medium needs pairs, and Hard needs harder pair and box-line techniques."],
         ["Can I continue a puzzle later?", "Yes. Your game is saved on your device and picks up where you left off."],
+        ["Is there a daily Sudoku?", "Yes. One Daily puzzle a day, the same for every player, with its own leaderboard. Solving it every day builds your streak."],
+        ["Is Sudoku good for your brain?", "It's a good daily workout for logic, focus and working memory, and solving it by reasoning instead of guessing builds those skills. It's a fun habit, not a medical treatment."],
       ],
     },
     wordsearch: {
@@ -687,7 +705,7 @@ const en: GuideSet = {
       faq: [
         ["How does the Love Tester work?", "It measures timing, not names. Each beat you both tap, and the closer your taps land to each other and to the beat, the higher your love score."],
         ["Can we play on two phones?", "Yes. Choose Online and send your partner the link. You both press Ready and the machine counts you in at the same moment."],
-        ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays on your own phone."],
+        ["How do you get 100% on the Love Tester?", "Tap at the same moment as your partner, right on the beat, for the whole round. The closer your taps land together, the hotter the meter; stay in sync to the end and the machine says Soulmates."],
       ],
     },
     escaperoom: {
@@ -769,6 +787,9 @@ const en: GuideSet = {
       faq: [
         ["What does MASH stand for?", "Mansion, Apartment, Shack and House: the four places you might live. The other lines are up to you."],
         ["How does the counting work?", "Your magic number from the spiral counts round all the options still in play, crossing out each one it lands on, until every line has one left."],
+        ["What is the MASH game?", "A paper fortune game from school: you write options for your future home, job, pet and more, draw a spiral to get a magic number, and count your way to one future. It's just for fun, which is why the results make people laugh."],
+        ["How do you play MASH on paper?", "Write MASH at the top, list four options under each heading, then draw a spiral until someone says stop and count its rings. Count round the options by that number, crossing out each one you land on, until one is left in every list."],
+        ["Is MASH free?", "Yes. Play free in your browser on phone or computer, with no download and no sign-up."],
       ],
     },
     fortune: {
@@ -789,6 +810,8 @@ const en: GuideSet = {
         ["How does a paper fortune teller work?", "Pick a colour and it opens once per letter, pick a number and it opens that many times, then pick a last number and lift its flap to read the fortune."],
         ["Can I write my own fortunes?", "Yes. Choose Make your own, write eight fortunes and either play them or send the link to your partner."],
         ["Is it free?", "Yes. It's free in your browser on phone or computer, with no download."],
+        ["What is a cootie catcher?", "Another name for the paper fortune teller: a square of paper folded into four pockets that open and close as you count."],
+        ["How do you make a paper cootie catcher?", "Take a square of paper, fold all four corners into the middle, turn it over and fold the corners in again. Fold it in half both ways, then push your thumbs and fingers into the four pockets. Write colours on the outside, numbers inside and a fortune under each inner flap."],
       ],
     },
     coupleshow: {
@@ -809,6 +832,8 @@ const en: GuideSet = {
         ["How do you play a couples game show at home?", "One partner secretly answers a question about themselves, the other guesses the answer, and a match scores points. Couple Show does the questions, turns and scores for you on one phone."],
         ["Do we both score?", "Yes. Whoever guesses correctly gets the points, so you both score as you play."],
         ["Is it free?", "Yes. It's free in your browser, with no download and no sign-up."],
+        ["How many questions are there?", "Every show has three rounds of four questions, picked from a bigger set, so the next show asks different things."],
+        ["Is Couple Show like the Newlywed Game?", "It's the same idea as the classic TV show: one partner answers about themselves in secret and the other guesses. Couple Show runs the questions, turns and score on one phone, so you can play it at home."],
       ],
     },
     duet: {
@@ -1142,7 +1167,9 @@ const en: GuideSet = {
       faq: [
         ["Is there a new crossword every day?", "Yes. The Daily crossword changes at midnight and is the same for every player, with its own leaderboard."],
         ["Is the crossword free?", "Yes, completely free in your browser with no download or account needed."],
-        ["Which languages are the clues in?", "English, Spanish, Portuguese, Turkish, French and German. Each version has its own words and clues, not translations."],
+        ["Which languages are the clues in?", "All twelve of GameLake's languages: English, Spanish, Portuguese, Turkish, French, German, Polish, Italian, Dutch, Swedish, Japanese and Korean. Each version has its own words and clues, not translations."],
+        ["How do you start a crossword puzzle?", "Read all the clues once, then fill in the ones you're sure of, starting with short words and fill-in-the-blank clues. Every answer gives you letters for the words that cross it, so the grid gets easier as you go."],
+        ["How can I get better at crossword puzzles?", "Play a little every day: the Daily mini takes a few minutes. Learn the short words that crosswords use again and again, use Check before Reveal so you still find the answer yourself, and move up from Easy to Hard when Easy feels quick."],
       ],
     },
     bubbleshooter: {
@@ -1247,6 +1274,8 @@ const en: GuideSet = {
         ["Can I play Snake on my phone?", "Yes. Swipe anywhere on the board to turn, or use the on-screen arrow pad."],
         ["Is Snake free?", "Yes. Play free in your browser, no download needed. Your best score is saved for each speed."],
         ["What's the difference between the speeds?", "Easy is slow with wrap-around edges, Medium is faster, and Hard is fastest with solid walls and higher points."],
+        ["How does the combo work?", "Eat your next piece of food soon after the last one and the multiplier climbs, up to ×5. Wait too long and it drops back to ×1."],
+        ["How do you beat the Snake game?", "Snake has no last level: you play for the highest score. A run of length 10 counts as a win here. To go further, keep to the outside while you're long, turn before the food rather than at it, and only chase golden pears when the path is clear."],
       ],
     },
     tictactoe: {
