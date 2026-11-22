@@ -918,6 +918,15 @@ Full list, the recipe and the mockup generator: project doc `gamelake-revamp-que
 Need a new mockup canvas first: Drift Racing, Mini Golf.
 Remove a game from this list when its revamp ships.
 
+## Fix queue (Shoaib, 22 Nov 2026): containers inside containers and stretched buttons
+HARD RULE from now on: no container inside the game's container, and no stretched buttons. The play field fills the frame's table
+(no boxed board floating in a big empty table: size the board from the room it has, like Chess/Go do in full screen), and buttons
+are sized to their content or set in a compact row/icon group, never stretched across the frame's width (Nonograms' Fill/Cross and
+Auto ✕/New game bars broke this). Already shipped games that break it, to fix later in one pass (Shoaib: "document this, we will do it
+later"): Nonograms (small board in a boxed card on the table + full-width Fill/Cross and Auto ✕/New game bars), Flag Quiz (passport
+card floating in a boxed table), Map Quiz, Memory Match, Word Search, Crossword, Reversi. Check every new game and revamp against this
+on a phone and a 1920×1080 desktop, page view and full screen, before release.
+
 ## Space Rocks "Vector Arcade" (21 Nov 2026)
 Option A of the "Arcade games: own frame" canvas: the room frame (GameShell `room` with `board: true`, `ROOMS.spacerocks`: navy bar, cyan line,
 Orbitron from `/fonts/orbitron.css`, `ownMusic`), upright only (`UPRIGHT`). draw.ts: navy sky with a faint grid and nebula, outline rocks with a
