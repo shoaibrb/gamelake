@@ -687,7 +687,6 @@ const tr: GuideSet = {
       faq: [
         ["Love Tester nasıl çalışır?", "İsimleri değil zamanlamayı ölçer. Her vuruşta ikiniz de dokunursunuz; dokunuşlar birbirine ve ritme ne kadar yakınsa aşk puanı o kadar yüksek olur."],
         ["İki telefonda oynayabilir miyiz?", "Evet. Çevrimiçi'yi seçin ve partnerinize bağlantıyı gönderin. İkiniz de Hazır'a basınca makine sizi aynı anda saydırır."],
-        ["İki telefonda oynayabilir miyiz?", "Evet. Çevrim içi'yi seçin, bir masa açın ve bağlantıyı partnerinize gönderin: herkes kendi telefonunda oynar."],
       ],
     },
     escaperoom: {

@@ -1115,6 +1115,21 @@ span.navIcon {
 .installSlot {
   margin-top: var(--space-8);
 }
+/* "About GameLake" at the foot of the home page: quiet text, no card */
+.homeAbout {
+  margin-top: var(--space-8);
+  max-width: 760px;
+}
+.homeAbout h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+.homeAbout p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
 .installSlot:empty {
   display: none;
 }

@@ -687,7 +687,6 @@ const de: GuideSet = {
       faq: [
         ["Wie funktioniert der Love Tester?", "Er misst Timing, nicht Namen. Bei jedem Schlag tippt ihr beide, und je näher eure Tipper beieinander und am Takt liegen, desto höher euer Liebeswert."],
         ["Können wir auf zwei Handys spielen?", "Ja. Wählt Online und schick deinem Schatz den Link. Ihr tippt beide auf Bereit, und die Maschine zählt euch gleichzeitig ein."],
-        ["Können wir auf zwei Handys spielen?", "Ja. Wähl Online, erstell einen Tisch und schick deinem Partner den Link: Jeder spielt auf seinem eigenen Handy."],
       ],
     },
     escaperoom: {

@@ -686,7 +686,6 @@ const nl: GuideSet = {
       faq: [
         ["Hoe werkt de Love Tester?", "Hij meet timing, geen namen. Bij elke beat tikken jullie allebei, en hoe dichter jullie tikken bij elkaar en bij de beat liggen, hoe hoger jullie liefdesscore."],
         ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online en stuur je partner de link. Jullie drukken allebei op Klaar en de machine telt jullie op hetzelfde moment af."],
-        ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je maatje de link: ieder speelt op zijn eigen telefoon."],
       ],
     },
     escaperoom: {

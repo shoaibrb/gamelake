@@ -686,7 +686,6 @@ const sv: GuideSet = {
       faq: [
         ["Hur fungerar Kärlekstest?", "Det mäter timing, inte namn. Ni trycker båda i varje takt, och ju närmare varandra och takten era tryck landar, desto högre kärlekspoäng får ni."],
         ["Kan vi spela på två mobiler?", "Ja. Välj Online och skicka länken till din partner. Ni trycker båda på Klar och maskinen räknar ner åt er samtidigt."],
-        ["Kan vi spela på två mobiler?", "Ja. Välj Online, skapa ett bord och skicka länken till din kompis: ni spelar på var sin mobil."],
       ],
     },
     escaperoom: {

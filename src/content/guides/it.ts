@@ -686,7 +686,6 @@ const it: GuideSet = {
       faq: [
         ["Come funziona il Love Tester?", "Misura il tempo, non i nomi. A ogni battito toccate entrambi, e più i tocchi sono vicini tra loro e al tempo, più alto è il punteggio d'amore."],
         ["Possiamo giocare su due telefoni?", "Sì. Scegliete Online e manda il link al partner. Premete entrambi Pronto e la macchina vi dà l'attacco nello stesso momento."],
-        ["Possiamo giocare su due telefoni?", "Sì. Scegli Online, crea un tavolo e manda il link al tuo compagno: ognuno gioca sul suo telefono."],
       ],
     },
     escaperoom: {

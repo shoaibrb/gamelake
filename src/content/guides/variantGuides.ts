@@ -47,6 +47,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["Is New Year's Eve bingo free?", "Yes. It's free in your browser with no money, no sign-up and no download."],
         ["Can I print New Year bingo cards?", "Yes. Open the Caller and choose Print to get 6 bingo cards ready for the party."],
+        ["What is the difference between 75-ball and 90-ball bingo?", "75-ball bingo, the US game, uses 5×5 cards with a free square in the middle and wins with a line or a pattern. 90-ball bingo, played in the UK and Europe, uses cards of three rows with 15 numbers and pays out for one line, two lines and a full house."],
       ],
     },
     "wordsearch-valentine": {
@@ -54,7 +55,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         "Valentine's Day word search puzzles, free in your browser: find love words, a date night, chocolates and love notes, each letter on a candy heart. Four word lists, Easy, Medium and Hard grids and a new puzzle every game.",
       howTo: ["Pick Easy, Medium or Hard: bigger grids hide more words in more directions.", "Drag across the letters of a word from the list (or tap its first and last letter).", "Find every word to finish the puzzle; Hint shows where a word starts."],
       tips: ["Look for the rare letters first: a Y, a K or a double letter stands out.", "Long words like SWEETHEART are easier to spot than short ones like HUG.", "On Hard, words also run backwards and diagonally: scan in every direction."],
-      faq: [["Is the Valentine's word search free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no printing."], ["Can we play it together?", "Yes. Sit side by side and take turns finding words: one spots a word, the other drags it."]],
+      faq: [["Is the Valentine's word search free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no printing."], ["Can we play it together?", "Yes. Sit side by side and take turns finding words: one spots a word, the other drags it."], ["Is the Valentine's word search good for kids?", "Yes. Easy has a small grid with words that only run across and down, and every word is a sweet, family-friendly one."]],
     },
     "wordsearch-newyear": {
       intro:
@@ -72,6 +73,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["Is the New Year word search free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no printing."],
         ["Is it good for kids?", "Yes. Easy has a small grid with words that only run across and down."],
+        ["What words are in the New Year word search?", "Words about the countdown, fireworks, new beginnings and party food, in four lists to choose from. Every game builds a new grid."],
       ],
     },
     "crossword-valentine": {
@@ -227,6 +229,8 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       faq: [
         ["What is a bingo caller?", "The person (or tool) that draws the numbers and announces them. This one draws them at random, shows the board and reads every call aloud."],
         ["Can I print bingo cards for free?", "Yes. Tap Print 6 cards for a printable sheet; print it again for more, each card is different."],
+        ["What is the difference between 75-ball and 90-ball bingo?", "75-ball bingo, the US game, uses 5×5 cards with a free square in the middle and wins with a line or a pattern. 90-ball bingo, played in the UK and Europe, uses cards of three rows with 15 numbers and pays out for one line, two lines and a full house."],
+        ["Can I use the caller in a classroom or care home?", "Yes. Put it on a projector or TV, turn on Read aloud and print a sheet of cards for each table. Nothing needs to be installed."],
       ],
     },
     "wordsearch-christmas": {
