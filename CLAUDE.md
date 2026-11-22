@@ -1779,7 +1779,7 @@ Phones get half-size copies of Pool's and Rooftop Scramble's big textures (Shoai
 `public/pool/m/`, `public/rooftop/m/` and the lists `src/games/<game>/phoneTex.ts` from `python3 -I scripts/textures/phone.py`
 (run it after changing a texture); `texPath` in `src/games/shared/phoneTex.ts` picks them (touch screen, short side < 600 px).
 Drift Racing will follow after its rebuild.
-three.js and clipper-lib (21 Nov 2026): their own chunks, `game-drift_escaperoom_minigolf_pool_rooftoprush__three` and
+three.js and clipper-lib (21 Nov 2026): their own chunks, `game-drift_escaperoom_minigolf_penalty_pool_rooftoprush__three` and
 `game-minigolf_pool__clipper` (next.config.ts `groups.three` / `groups.clipper`): every 3D game used to download all of Mini Golf
 (1.3 MB) because three sat in its chunk. A new three.js game adds its folder to that chunk name. offline-manifest puts a lazy file
 whose owner pages don't name it (Rooftop, Drift) in the shared files.

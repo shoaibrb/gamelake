@@ -88,7 +88,7 @@ const nextConfig: NextConfig = {
         // only the core (three/build): the add-ons in three/examples (Pool's area-light tables alone are ~40 KB gzip,
         // the loaders, bloom) stay with the games that import them instead of riding along to every 3D game
         test: /[\\/]node_modules[\\/]three[\\/]build[\\/]/,
-        name: "game-drift_escaperoom_minigolf_pool_rooftoprush__three",
+        name: "game-drift_escaperoom_minigolf_penalty_pool_rooftoprush__three",
         chunks: "all",
         enforce: true,
         priority: 60,

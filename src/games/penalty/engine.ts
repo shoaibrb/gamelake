@@ -29,7 +29,7 @@ export type Shot = {
   /** Aim point on the goal plane (m): x from the centre (right +), y up. */
   x: number;
   y: number;
-  /** 0..1: speed 61–122 km/h (a chip 43–61). */
+  /** 0..1: speed 61–122 km/h; on a chip, how high it loops (apex 1.9–2.8 m). */
   power: number;
   /** -1..1: bends the ball sideways in flight (right +). */
   curl: number;
@@ -70,8 +70,10 @@ export const clampShot = (s: Shot): Shot => ({
 export const clampDive = (d: Dive): Dive => ({ x: clamp(d.x, -4.4, 4.4), y: clamp(d.y, 0.1, 2.6), at: clamp(d.at, -700, 700) });
 
 /** Launch speed in m/s. */
-export const speedOf = (s: Shot) => (s.chip ? 12 + 5 * s.power : 17 + 17 * s.power);
+export const speedOf = (s: Shot) => (s.chip ? Math.hypot(...((b) => [b.vx, b.vy, b.vz])(launch(s))) : 17 + 17 * s.power);
 export const kmhOf = (s: Shot) => Math.round(speedOf(s) * 3.6);
+/** A chip's highest point (m off the ground, at least half a metre over the aim point): a dink loops up and drops in under the bar. */
+export const chipApex = (y: number, power: number) => Math.max(y + 0.5, 1.9 + 0.9 * Math.min(1, Math.max(0, power)));
 
 type Ball = { x: number; y: number; z: number; vx: number; vy: number; vz: number };
 
@@ -97,18 +99,27 @@ function step(b: Ball, curl: number, wind: number) {
 
 /** Launch velocity that reaches the aim point with no curl and no wind (the straight flight, drag included). */
 export function launch(s: Shot): Ball {
-  const sp = speedOf(s);
+  const sp = s.chip ? 0 : speedOf(s);
   const dz = SPOT;
   let tx = s.x;
   let ty = s.y;
   let ball: Ball = { x: 0, y: BALL_R, z: -SPOT, vx: 0, vy: 0, vz: 0 };
   // two passes: aim at a shifted point until the straight flight lands on the real one (drag drops it a little)
-  for (let pass = 0; pass < 3; pass++) {
+  for (let pass = 0; pass < 4; pass++) {
     const gx = tx;
     const gy = ty - BALL_R;
-    const Lg = Math.sqrt(gx * gx + dz * dz + gy * gy);
-    const Tf = Lg / sp;
-    ball = { x: 0, y: BALL_R, z: -SPOT, vx: gx / Tf, vz: dz / Tf, vy: (gy + 0.5 * G * Tf * Tf) / Tf };
+    let Tf: number;
+    let vy: number;
+    if (s.chip) {
+      // a loop: rise to the apex, come down through the aim point (a dink over a keeper who has already gone)
+      const apex = chipApex(gy, s.power);
+      vy = Math.sqrt(2 * G * apex);
+      Tf = (vy + Math.sqrt(Math.max(0, vy * vy - 2 * G * gy))) / G;
+    } else {
+      Tf = Math.sqrt(gx * gx + dz * dz + gy * gy) / sp;
+      vy = (gy + 0.5 * G * Tf * Tf) / Tf;
+    }
+    ball = { x: 0, y: BALL_R, z: -SPOT, vx: gx / Tf, vz: dz / Tf, vy };
     const f = { ...ball };
     let n = 0;
     while (f.z < 0 && n < 900) {
