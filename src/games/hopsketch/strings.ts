@@ -65,6 +65,13 @@ export type HsStrings = {
   tips: string[];
   onlineIntro: string;
   help: string;
+  /** The comic frame: start card line, online card line, panel captions, the end card caption, the burst on a right guess */
+  tag: string;
+  onlineSub: string;
+  guesses: string;
+  cast: string;
+  theEnd: string;
+  gotBurst: string;
 };
 
 const en: HsStrings = {
@@ -132,6 +139,12 @@ const en: HsStrings = {
   ],
   onlineIntro: "Draw and guess with up to 8 friends, each on their own device. Send them the link; the game starts when the host is ready.",
   help: "Take turns drawing a word while the others type guesses. Letters in the right place fill in and score a little; the first to type the whole word wins the turn.",
+  tag: "One draws, everyone guesses. First to type the word wins the turn.",
+  onlineSub: "Everyone on their own device, 2–8",
+  guesses: "Guesses",
+  cast: "The cast",
+  theEnd: "The end",
+  gotBurst: "Got it!",
 };
 
 
@@ -200,6 +213,12 @@ const es: HsStrings = {
   ],
   onlineIntro: "Dibuja y adivina con hasta 8 amigos, cada uno en su dispositivo. Envíales el enlace; la partida empieza cuando el anfitrión esté listo.",
   help: "Por turnos, uno dibuja una palabra y los demás escriben respuestas. Las letras en su sitio aparecen y suman un poco; quien escriba antes la palabra entera gana el turno.",
+  tag: "Uno dibuja y los demás adivinan. Quien escriba primero la palabra gana el turno.",
+  onlineSub: "Cada uno en su dispositivo, de 2 a 8",
+  guesses: "Intentos",
+  cast: "El reparto",
+  theEnd: "Fin",
+  gotBurst: "¡Adivinado!",
 };
 
 const pt: HsStrings = {
@@ -267,6 +286,12 @@ const pt: HsStrings = {
   ],
   onlineIntro: "Desenhe e adivinhe com até 8 amigos, cada um no seu aparelho. Mande o link; o jogo começa quando o anfitrião estiver pronto.",
   help: "Cada um desenha uma palavra na sua vez e os outros digitam palpites. Letras no lugar certo aparecem e valem um pouco; quem digitar primeiro a palavra inteira ganha a vez.",
+  tag: "Um desenha, todos adivinham. Quem escrever a palavra primeiro ganha a vez.",
+  onlineSub: "Cada um no seu aparelho, de 2 a 8",
+  guesses: "Palpites",
+  cast: "O elenco",
+  theEnd: "Fim",
+  gotBurst: "Acertou!",
 };
 
 const tr: HsStrings = {
@@ -334,6 +359,12 @@ const tr: HsStrings = {
   ],
   onlineIntro: "8 arkadaşına kadar, herkes kendi cihazında çizip tahmin etsin. Bağlantıyı gönder; ev sahibi hazır olunca oyun başlar.",
   help: "Sırayla biri bir kelime çizer, diğerleri tahmin yazar. Doğru yerdeki harfler açılır ve biraz puan getirir; kelimenin tamamını ilk yazan turu kazanır.",
+  tag: "Biri çizer, herkes tahmin eder. Kelimeyi ilk yazan turu kazanır.",
+  onlineSub: "Herkes kendi cihazında, 2–8 kişi",
+  guesses: "Tahminler",
+  cast: "Oyuncular",
+  theEnd: "Son",
+  gotBurst: "Bildi!",
 };
 
 const fr: HsStrings = {
@@ -401,6 +432,12 @@ const fr: HsStrings = {
   ],
   onlineIntro: "Dessinez et devinez avec jusqu'à 8 amis, chacun sur son appareil. Envoyez-leur le lien ; la partie commence quand l'hôte est prêt.",
   help: "Chacun son tour dessine un mot pendant que les autres tapent leurs réponses. Les lettres bien placées apparaissent et rapportent un peu ; le premier à taper le mot entier gagne le tour.",
+  tag: "Un dessine, les autres devinent. Le premier à taper le mot gagne le tour.",
+  onlineSub: "Chacun sur son appareil, de 2 à 8",
+  guesses: "Propositions",
+  cast: "La troupe",
+  theEnd: "Fin",
+  gotBurst: "Trouvé !",
 };
 
 const de: HsStrings = {
@@ -468,6 +505,12 @@ const de: HsStrings = {
   ],
   onlineIntro: "Zeichnet und ratet mit bis zu 8 Freunden, jeder auf dem eigenen Gerät. Schick ihnen den Link; los geht's, wenn der Gastgeber bereit ist.",
   help: "Abwechselnd zeichnet einer ein Wort und die anderen tippen ihre Tipps. Richtig platzierte Buchstaben erscheinen und bringen ein paar Punkte; wer zuerst das ganze Wort schreibt, gewinnt die Runde.",
+  tag: "Einer zeichnet, alle raten. Wer das Wort zuerst tippt, gewinnt die Runde.",
+  onlineSub: "Jeder am eigenen Gerät, 2–8",
+  guesses: "Tipps",
+  cast: "Die Truppe",
+  theEnd: "Ende",
+  gotBurst: "Erraten!",
 };
 
 const it: HsStrings = {
@@ -535,6 +578,12 @@ const it: HsStrings = {
   ],
   onlineIntro: "Disegna e indovina con fino a 8 amici, ognuno sul suo dispositivo. Manda loro il link; si parte quando chi ospita è pronto.",
   help: "A turno uno disegna una parola e gli altri scrivono le risposte. Le lettere al posto giusto compaiono e valgono qualcosa; chi scrive per primo la parola intera vince il turno.",
+  tag: "Uno disegna, gli altri indovinano. Chi scrive per primo la parola vince il turno.",
+  onlineSub: "Ognuno sul suo dispositivo, da 2 a 8",
+  guesses: "Tentativi",
+  cast: "Il cast",
+  theEnd: "Fine",
+  gotBurst: "Indovinato!",
 };
 
 const ko: HsStrings = {
@@ -602,6 +651,12 @@ const ko: HsStrings = {
   ],
   onlineIntro: "친구 최대 8명과 각자 자기 기기로 그리고 맞혀요. 링크를 보내 주세요. 방장이 준비되면 게임이 시작돼요.",
   help: "돌아가며 단어를 그리고, 나머지는 정답을 입력해요. 자리가 맞은 글자는 채워지고 점수를 조금 받아요. 단어 전체를 가장 먼저 입력한 사람이 이번 차례를 가져가요.",
+  tag: "한 명이 그리고 모두가 맞혀요. 단어를 먼저 입력한 사람이 그 턴을 가져가요.",
+  onlineSub: "각자 자기 기기로, 2~8명",
+  guesses: "추측",
+  cast: "참가자",
+  theEnd: "끝",
+  gotBurst: "정답!",
 };
 
 const ja: HsStrings = {
@@ -669,6 +724,12 @@ const ja: HsStrings = {
   ],
   onlineIntro: "最大8人で、それぞれ自分のデバイスから絵を描いて当てよう。リンクを送れば、ホストの準備ができたらスタートです。",
   help: "順番にお題の絵を描き、ほかの人は答えを入力します。正しい位置の文字は空欄に入って少し得点になり、お題を最初に全部入力した人がそのターンの勝ちです。",
+  tag: "ひとりが描いて、みんなで当てます。最初に答えを入力した人がそのターンの勝ちです。",
+  onlineSub: "それぞれ自分の端末で、2〜8人",
+  guesses: "回答",
+  cast: "メンバー",
+  theEnd: "おしまい",
+  gotBurst: "正解！",
 };
 
 const nl: HsStrings = {
@@ -736,6 +797,12 @@ const nl: HsStrings = {
   ],
   onlineIntro: "Teken en raad met maximaal 8 vrienden, elk op een eigen apparaat. Stuur ze de link; het spel begint als de host er klaar voor is.",
   help: "Teken om de beurt een woord terwijl de anderen hun gok typen. Letters op de juiste plek worden ingevuld en leveren een paar punten op; wie als eerste het hele woord typt, wint de beurt.",
+  tag: "Eén tekent, de rest raadt. Wie het woord als eerste typt, wint de beurt.",
+  onlineSub: "Iedereen op een eigen apparaat, 2–8",
+  guesses: "Gokjes",
+  cast: "De cast",
+  theEnd: "Einde",
+  gotBurst: "Geraden!",
 };
 
 const sv: HsStrings = {
@@ -803,6 +870,12 @@ const sv: HsStrings = {
   ],
   onlineIntro: "Rita och gissa med upp till 8 vänner, alla på sin egen enhet. Skicka länken till dem, så startar spelet när värden är redo.",
   help: "Ta turer på att rita ett ord medan de andra skriver gissningar. Bokstäver på rätt plats fylls i och ger lite poäng, och den som först skriver hela ordet vinner rundan.",
+  tag: "En ritar, alla gissar. Den som först skriver ordet vinner turen.",
+  onlineSub: "Alla på var sin enhet, 2–8",
+  guesses: "Gissningar",
+  cast: "Gänget",
+  theEnd: "Slut",
+  gotBurst: "Rätt!",
 };
 
 const pl: HsStrings = {
@@ -870,6 +943,12 @@ const pl: HsStrings = {
   ],
   onlineIntro: "Rysujcie i zgadujcie w maks. 8 osób, każdy na swoim urządzeniu. Wyślij im link; gra rusza, gdy gospodarz jest gotowy.",
   help: "Po kolei jedna osoba rysuje hasło, a reszta wpisuje odpowiedzi. Litery na właściwym miejscu się odkrywają i dają trochę punktów; kto pierwszy wpisze całe hasło, wygrywa turę.",
+  tag: "Jedna osoba rysuje, reszta zgaduje. Kto pierwszy wpisze słowo, wygrywa turę.",
+  onlineSub: "Każdy na swoim urządzeniu, 2–8 osób",
+  guesses: "Próby",
+  cast: "Obsada",
+  theEnd: "Koniec",
+  gotBurst: "Zgadnięte!",
 };
 
 export const hsStrings: Record<Locale, HsStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv, ja, ko };

@@ -915,7 +915,7 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
-Need a new mockup canvas first: Drift Racing, Mini Golf, Hopsketch.
+Need a new mockup canvas first: Drift Racing, Mini Golf.
 Remove a game from this list when its revamp ships.
 
 ## Space Rocks "Vector Arcade" (21 Nov 2026)
@@ -1650,6 +1650,20 @@ guess, never the last letter); the FIRST person to type the whole word wins the 
 and the turn ends; the artist gets half the winner's points. Same device: guessers tap their name and type (`guessFrom`). Strokes reuse Draw Together's fast engine and protocol, wiped every turn (`tn`). Same device mode runs the same engine
 in the browser. Word lists in `words/<locale>.ts` (family-friendly, no brands, no frog words,
 nothing Israel-related). Table options `laps` (turns each) and `secs`.
+Frame "Comic Strip" (22 Nov 2026, Shoaib picked B of the canvas "Hopsketch: own frame"; no music at all: GameShell `noMusic`, AudioMenu
+Sound only, no `gameMusic` entry): own frame on the Cozy kit's mechanics (GameShell `edge noCoach hideModes stats={null} hopInside noAudio
+noMusic look={cz.look + s.look} endSkin`, root `cz.root` + `useCozy().rootProps`, so the page height is fixed and full screen is edge to edge).
+Yellow bar (Menu = start card, leaving an online table; HopChip quiet; title + "mode · who draws"; AudioMenu; full screen), halftone
+paper, every part a comic panel (4 px ink border, 5 px hard shadow), Bangers + Comic Neue self-hosted (`/fonts/hopsketch.css`; ja/ko use
+the system font), the drawing itself stays white paper. Start card = players 2–8, names, turns, seconds, Online card, START! (a `?table=` or
+Together `?play=` link skips it; `useOnlineClose` brings the × back to it). Guesses are speech balloons (green = right, yellow = Hops'
+"so close"), a comic "Got it!" burst over the drawing on every right guess (`burst`), the end card = stars podium (2nd, 1st, 3rd) +
+award balloons for local AND online games (`endSkin`). Sizing: the body under the bar is measured (width + height); the bar heights round
+the canvas are fixed in the CSS and mirrored in code (`PLAYERS`, `WORD`, `TOOLS_H`, `GUESS`, `STRIP`, `LOCAL`). Layouts: wide ≥ 880
+(tools rail left, cast + guesses right), mid 760–880 (rail, players over the canvas), phone (stacked); on phones the pick / pass / answer
+cards cover the column under the word bar (`overlayCol`), never only the canvas. Cover `/home/claude/hsmock/cover.py` (lighthouse doodle
+in a comic panel, no words). Tests `/home/claude/tests/hopsketch/play.py` (phone, desktop, phone full screen: 2 players to the end card
+with a right guess) and `net.py` (two browsers on wrangler dev + pages dev: invite, a right guess, both screens).
 
 ## Air Hockey "Midnight Arena" frame and hit fix (22 Nov 2026)
 Shoaib wanted the table kept as it is and a frame round it; he picked B of the canvas "Air Hockey: own frame"

@@ -5152,48 +5152,6 @@ function drawtogetherN() {
 
 /* ---------- Hopsketch (Guess the Drawing), chosen 12 Nov: its own sticker look (bold outlines, yellow halftone),
    a sketchpad with a doodled rocket, a chunky pencil and a guess bubble filling in letters ---------- */
-function hopsketchN() {
-  const d = U("dots");
-  return `<defs><pattern id="${d}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.2" fill="#F2A900" opacity=".55"/></pattern></defs><rect width="400" height="400" fill="#FFD23F"/><rect width="400" height="400" fill="url(#${d})"/><g transform="rotate(-6 200 200)"><rect x="78" y="70" width="250" height="250" rx="22" fill="#1B1B2F" transform="translate(8 10)"/><rect x="78" y="70" width="250" height="250" rx="22" fill="#FFFDF6" stroke="#1B1B2F" stroke-width="8"/><g fill="#1B1B2F"><circle cx="110" cy="66" r="7"/><circle cx="150" cy="66" r="7"/><circle cx="190" cy="66" r="7"/><circle cx="230" cy="66" r="7"/><circle cx="270" cy="66" r="7"/><circle cx="310" cy="66" r="7"/></g><g stroke="#1B1B2F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M203 112 C238 140 246 196 230 238 L176 238 C160 196 168 140 203 112Z" fill="#FF4F79"/><circle cx="203" cy="170" r="16" fill="#3EC6FF"/><path d="M176 222 L150 256 L180 248" fill="#FFD23F"/><path d="M230 222 L256 256 L226 248" fill="#FFD23F"/><path d="M188 244 C192 270 214 270 218 244" fill="#FF8C2B"/></g><path d="M120 290 c10 -8 20 8 30 0 s20 8 30 0" stroke="#1B1B2F" stroke-width="4" fill="none" stroke-linecap="round"/></g><g transform="rotate(38 300 300)"><rect x="230" y="282" width="150" height="34" rx="6" fill="#1B1B2F" transform="translate(5 7)"/><rect x="252" y="282" width="128" height="34" fill="#7ED957" stroke="#1B1B2F" stroke-width="6"/><rect x="352" y="282" width="28" height="34" fill="#FF9FB7" stroke="#1B1B2F" stroke-width="6"/><path d="M252 282 L218 299 L252 316Z" fill="#F7D6A5" stroke="#1B1B2F" stroke-width="6" stroke-linejoin="round"/><path d="M226 295 L218 299 L226 303Z" fill="#1B1B2F"/></g><g transform="rotate(8 92 330)"><path d="M30 300 h110 a18 18 0 0 1 18 18 v28 a18 18 0 0 1 -18 18 h-70 l-22 18 v-18 h-18 a18 18 0 0 1 -18 -18 v-28 a18 18 0 0 1 18 -18Z" fill="#1B1B2F" transform="translate(5 6)"/><path d="M30 300 h110 a18 18 0 0 1 18 18 v28 a18 18 0 0 1 -18 18 h-70 l-22 18 v-18 h-18 a18 18 0 0 1 -18 -18 v-28 a18 18 0 0 1 18 -18Z" fill="#3EC6FF" stroke="#1B1B2F" stroke-width="6"/><g fill="#1B1B2F"><rect x="34" y="344" width="15" height="6" rx="3"/><rect x="54" y="344" width="15" height="6" rx="3"/><rect x="74" y="344" width="15" height="6" rx="3"/><rect x="94" y="344" width="15" height="6" rx="3"/><rect x="114" y="344" width="15" height="6" rx="3"/><rect x="134" y="344" width="15" height="6" rx="3"/></g><text x="41" y="335" text-anchor="middle" font-family="Bric" font-weight="800" font-size="30" fill="#FFFDF6" stroke="#1B1B2F" stroke-width="2">R</text></g><g fill="#FF4F79" stroke="#1B1B2F" stroke-width="4" stroke-linejoin="round"><path d="M340 70 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z"/></g><g fill="#FFFDF6" stroke="#1B1B2F" stroke-width="4" stroke-linejoin="round"><path d="M50 120 l6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6z"/></g>`;
-}
-/* ---------- Hopsketch (Guess the Drawing): a sketch pad mid-doodle, a pencil, and the guesses flying in ---------- */
-function hopsketchOld() {
-  let o = bgFill("#1F5E72", "#0D2A36", { light: "#FFE38A", lo: 0.3, lx: 46, ly: 30, vig: 0.32 });
-  const pencilLine = (d, c, w, op = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
-  // the pad, tilted, with a soft shadow
-  o += ssh(196, 336, 128, 12, 0.45, 10);
-  o += `<g transform="rotate(-6 196 214)">` +
-    `<rect x="82" y="104" width="228" height="228" rx="16" fill="#0A1F2B" opacity=".35" transform="translate(6 8)"/>` +
-    `<rect x="82" y="104" width="228" height="228" rx="16" fill="#FFFDF7"/>` +
-    // spiral rings along the top
-    Array.from({ length: 7 }, (_, i) => `<rect x="${102 + i * 30}" y="94" width="10" height="24" rx="5" fill="#B9C4C8"/><rect x="${102 + i * 30}" y="94" width="10" height="9" rx="4.5" fill="#E6ECEE"/>`).join("") +
-    // the doodle: a house under a sun, drawn in quick strokes
-    pencilLine("M128 290 L128 226 L176 186 L224 226 L224 290 Z", "#1B1B1F", 7) +
-    pencilLine("M164 290 L164 252 L188 252 L188 290", "#E5383B", 7) +
-    pencilLine("M136 300 C170 296 220 302 262 296", "#2A9D5C", 7) +
-    `<circle cx="262" cy="160" r="22" fill="#FFB703"/>` +
-    pencilLine("M262 124 L262 112 M292 136 L301 128 M298 162 L310 162 M232 136 L223 128", "#FFB703", 6) +
-    pencilLine("M226 204 C232 196 238 196 242 204 C246 196 252 196 258 204", "#3A86FF", 5, 0.9) +
-    `</g>`;
-  // the pencil, leaning on the pad
-  o += `<g transform="translate(300 250) rotate(38)">` +
-    `<g transform="translate(5 7)" opacity=".3"><rect x="-11" y="-120" width="22" height="130" rx="4" fill="#08121a"/></g>` +
-    `<rect x="-11" y="-132" width="22" height="16" rx="4" fill="#FF8FB1"/><rect x="-11" y="-118" width="22" height="10" fill="#CBD5D8"/>` +
-    `<rect x="-11" y="-108" width="22" height="104" fill="#FFB703"/><rect x="-11" y="-108" width="7" height="104" fill="#FFD25A"/><rect x="4" y="-108" width="7" height="104" fill="#E09A00"/>` +
-    `<path d="M-11 -4 L11 -4 L0 26 Z" fill="#F2D7AE"/><path d="M-4 15 L4 15 L0 26 Z" fill="#1B1B1F"/>` +
-    `</g>`;
-  // guesses flying in: a question, a near miss, and the right one
-  const bubble = (x, y, w, fill, text, tc, tail) =>
-    `<g transform="translate(${x} ${y})"><rect x="3" y="5" width="${w}" height="44" rx="22" fill="#08121a" opacity=".25"/>` +
-    `<rect width="${w}" height="44" rx="22" fill="${fill}"/><path d="${tail}" fill="${fill}"/>` +
-    `<text x="${w / 2}" y="30" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" fill="${tc}">${text}</text></g>`;
-  o += bubble(40, 52, 64, "#FFFFFF", "?", "#1F5E72", "M18 40 L10 56 L30 42 Z");
-  o += bubble(286, 40, 84, "#FFB8C9", "?!", "#7E2F55", "M60 40 L70 56 L48 42 Z");
-  o += `<g transform="translate(36 214)"><rect x="3" y="5" width="56" height="56" rx="28" fill="#08121a" opacity=".25"/><circle cx="28" cy="28" r="28" fill="#C8F53B"/>` +
-    `<path d="M15 29 L25 39 L42 19" fill="none" stroke="#0A1F2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  return o;
-}
-
 /* ---------- Brick Breaker: Sunset Arcade (Nov 2026), a close-up of the ball smashing a chrome brick ---------- */
 const BBS = {
   p: ["#FFFFFF", "#FFB0D6", "#FF4FA3", "#8A0E52"],
@@ -6617,7 +6575,6 @@ const COVERS = {
   truco,
   thisorthat: thisorthatN,
   drawtogether: drawtogetherN,
-  hopsketch: hopsketchN,
   xmasquiz: xmasquizN,
   bingo: bingoN,
   "wordsearch-christmas": wordsearchXmasN,
@@ -6645,7 +6602,6 @@ const COVERS = {
 // earlier designs kept for reference, and drafts not yet chosen
 void mahjongN, void wordguessN, void g2048N, void watersortN, void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
-void hopsketchOld;
 void airhockeyLake;
 void bubbleshooterN;
 void brickbreakerLake, void brickbreakerSunB, void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;

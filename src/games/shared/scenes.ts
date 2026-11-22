@@ -591,16 +591,10 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   hopsketch: {
-    c: ["#1f5e72", "#164656", "#0d2a36"],
-    blobs: [
-      // the cover's sticker colours, faint: sunny yellow and pink
-      [80, -10, 320, "rgba(255, 210, 63, 0.16)"],
-      [10, 4, 280, "rgba(255, 79, 121, 0.09)"],
-    ],
-    marks: [
-      ["sketchq", 4, 94, 120, -10],
-      ["sketchq", 96, 6, 100, 160],
-    ],
+    // the Comic Strip frame's halftone paper (22 Nov 2026)
+    c: ["#fff8e7", "#fbefd2", "#f5e4bd"],
+    blobs: [[80, -10, 320, "rgba(255, 210, 63, 0.18)"]],
+    marks: [],
   },
   bingo: {
     c: ["#2a2350", "#1b1838", "#120f26"],

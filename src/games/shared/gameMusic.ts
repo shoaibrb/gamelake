@@ -40,7 +40,6 @@ const SPECS: Record<string, S> = {
   typing: s("float", 48, 78, "ep", "none", "rim", { pad: true, upright: true }),
   wordguess: s("bossa", 52, 84, "piano", "flute", "bossa"),
   wordsearch: s("folk", 55, 90, "nylon", "whistle", "shaker"),
-  hopsketch: s("bright", 55, 112, "box", "whistle", "shaker"),
   // card tables: a lounge after hours
   solitaire: s("jazz", 48, 74, "piano", "none", "brush", { upright: true }),
   spider: s("dusk", 45, 70, "piano", "sax", "brush", { upright: true, minor: true }),
