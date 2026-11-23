@@ -1,6 +1,7 @@
 "use client";
 
 import { MenuClose, useOwnPeek } from "../shared/MenuClose";
+import { DndEye } from "../shared/DndEye";
 import {
   useCallback,
   useEffect,
@@ -719,6 +720,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
               <RestartIcon />
             </button>
           )}
+          <DndEye locale={locale} className={s.barBtn} />
           <button
             type="button"
             className={s.barBtn}

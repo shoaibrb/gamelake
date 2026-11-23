@@ -1,20 +1,13 @@
 /*
-  Distraction-free game pages (Shoaib, 23–24 Nov 2026): on phones and small tablets an eye button in the site header hides the
-  game's own toolbar (`data-gl-bar`: Menu, title, sound, full screen), so the game gets that room; the eye-open button in the
-  same place brings it back. The site header and the "Back to games" pill always stay. The choice is kept for every game
-  (localStorage `gl-dnd`) and applied before the first paint (`dndScript`), so the toolbar never flashes on a return visit.
+  Distraction-free full screen (Shoaib, 24 Nov 2026): in full screen an eye in the game's own bar (`DndEye`, right before its
+  full-screen button) hides that bar (`data-gl-bar`), so the game fills the whole screen; a small tab in the top-right corner
+  (PlayerFrame) brings it back. Outside full screen nothing changes: the bar always shows and the eye isn't drawn. Leaving full
+  screen brings the bar back (PlayerFrame clears `data-dnd`), and every new full screen starts with it showing, so nothing is stored.
 
-  No jitter: the toolbar leaves the flow in ONE step (CSS on <html data-dnd>), what sat under it is moved back to where it was
-  with `translate` and slides to its new place (compositor only, no layout per frame), and only then do games re-measure, once
-  (`gl-relayout` + `resize`). Everything is CSS-scoped to touch screens of phone/tablet size (`DND_MEDIA`), so desktops never change.
+  No jitter: the bar leaves the flow in ONE step (CSS on <html data-dnd>), what sat under it is moved back to where it was with
+  `translate` and slides to its new place (compositor only, no layout per frame), and only then do games re-measure, once
+  (`gl-relayout` + `resize`).
 */
-
-export const DND_KEY = "gl-dnd";
-/** Same query as the CSS in site.module.css (`@media` blocks marked "distraction-free"). */
-export const DND_MEDIA = "(pointer: coarse) and (max-width: 940px), (pointer: coarse) and (max-height: 520px)";
-
-/** Inline <head> script: marks <html data-dnd> before anything paints. */
-export const dndScript = `try{localStorage.getItem("${DND_KEY}")==="1"&&(document.documentElement.dataset.dnd="1")}catch(e){}`;
 
 const MS = 280;
 
@@ -47,14 +40,9 @@ export function setDnd(on: boolean) {
   const html = document.documentElement;
   if ((html.dataset.dnd === "1") === on) return;
   finish();
-  try {
-    if (on) localStorage.setItem(DND_KEY, "1");
-    else localStorage.removeItem(DND_KEY);
-  } catch {
-    /* private mode: it still works for this page */
-  }
-  const still = !matchMedia(DND_MEDIA).matches || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // what sits right under the game's own toolbar slides into (or out of) the room the toolbar leaves
+  if (on && !html.classList.contains("gl-full")) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // what sits right under the game's own bar slides into (or out of) the room the toolbar leaves
   const under = Array.from(document.querySelectorAll<HTMLElement>("[data-player] [data-gl-bar]"))
     .map((bar) => bar.nextElementSibling as HTMLElement | null)
     .filter((el): el is HTMLElement => !!el);

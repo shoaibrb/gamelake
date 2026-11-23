@@ -8,6 +8,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { DndEye } from "../DndEye";
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../GameShell";
 import { HopChip } from "../HopChip";
@@ -155,6 +156,7 @@ export function CozyBar({
       <div className={cz.tools}>
         <AudioMenu locale={locale} className={cz.tool} track={track} />
         <HopChip className={cz.hop} quiet />
+        <DndEye locale={locale} className={cz.tool} />
         <button type="button" className={cz.tool} onClick={ctl.toggleFull} aria-label={ctl.full ? t.exitFull : t.full} title={ctl.full ? t.exitFull : t.full}>
           {icon(ctl.full ? ICONS.exitFull : ICONS.full)}
         </button>

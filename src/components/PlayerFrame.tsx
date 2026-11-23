@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { DND_WORDS } from "@/lib/dndWords";
 import { createPortal } from "react-dom";
 import { localePath, type Locale } from "@/lib/i18n";
 import { useAppMode } from "@/lib/appMode";
@@ -133,8 +134,8 @@ export function PlayerFrame({
     };
   }, []);
 
-  // Distraction-free (src/lib/dnd.ts): the header's hide / show buttons are plain server HTML; their code loads on demand
-  // (warmed when the page is idle), so it never adds to a game page's first scripts.
+  // Distraction-free full screen (src/lib/dnd.ts): the eye in the game's bar and the tab below are plain buttons; their code
+  // loads on demand (warmed when the page is idle), so it never adds to a game page's first scripts.
   useEffect(() => {
     const load = () => import("@/lib/dnd");
     const click = (e: MouseEvent) => {
@@ -171,6 +172,9 @@ export function PlayerFrame({
     document.addEventListener("fullscreenchange", onFs);
     return () => {
       document.documentElement.classList.remove("gl-full");
+      // leaving full screen brings the game's bar back; the next full screen starts with it showing
+      delete document.documentElement.dataset.dnd;
+      delete document.documentElement.dataset.dndAnim;
       window.removeEventListener("keydown", onKey);
       document.removeEventListener("fullscreenchange", onFs);
     };
@@ -232,8 +236,17 @@ export function PlayerFrame({
       </button>
   );
 
+  const dndTab = full && (
+    <button type="button" className={s.dndTab} data-dnd-btn="show" aria-label={DND_WORDS[locale][1]} title={DND_WORDS[locale][1]}>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </button>
+  );
+
   return (
     <div ref={boxRef} className={`${s.player} ${full ? s.playerFull : ""} ${slot ? s.playerBar : ""}`} data-player>
+      {dndTab}
       {slot ? (
         createPortal(
           <>

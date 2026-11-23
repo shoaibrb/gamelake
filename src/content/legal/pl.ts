@@ -60,7 +60,7 @@ const pl: LegalSet = {
       {
         heading: "Co jest przechowywane na twoim urządzeniu",
         body: [
-          "Żeby gry działały, zapisujemy kilka rzeczy w pamięci lokalnej (local storage) twojej przeglądarki: postępy w grach i zapisane partie, ustawienia, takie jak dźwięk czy ukryty pasek gry na stronach gier, twój poziom, punkty XP i kapelusze Hopsa oraz, gdy skończysz grę, losowy klucz sesji, który łączy to urządzenie z twoim profilem gościa lub kontem.",
+          "Żeby gry działały, zapisujemy kilka rzeczy w pamięci lokalnej (local storage) twojej przeglądarki: postępy w grach i zapisane partie, ustawienia, takie jak dźwięk, twój poziom, punkty XP i kapelusze Hopsa oraz, gdy skończysz grę, losowy klucz sesji, który łączy to urządzenie z twoim profilem gościa lub kontem.",
           "Dopóki karta jest otwarta, przechowuje też krótki znacznik najnowszych danych, jakie dostała z naszej bazy danych, żeby kolejne strony pokazywały twoje najnowsze wyniki i ustawienia. Nie zawiera niczego o tobie i znika po zamknięciu karty.",
           "Te dane zostają na twoim urządzeniu. Możesz je usunąć w każdej chwili, czyszcząc dane tej strony w przeglądarce.",
         ],

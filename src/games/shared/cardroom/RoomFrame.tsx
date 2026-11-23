@@ -9,6 +9,7 @@
  */
 
 import { peekPlayLink } from "../playLink";
+import { DndEye } from "../DndEye";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
@@ -299,6 +300,7 @@ export function RoomFrame({
         {!showStart && room.barBelow && below ? <div className={r.acts}>{below}</div> : null}
         <div className={r.tools}>
           <AudioMenu locale={locale} className={r.tool} track={t.tracks[room.id]} noMusic={roomQuiet(data)} />
+          <DndEye locale={locale} className={r.tool} />
           <button type="button" className={`${r.tool} ${r.fullBtn}`} onClick={() => toggleFull(ctl.full, touch, room.landscape ? "landscape" : "portrait")} aria-label={ctl.full ? c.exitFull : c.full} title={ctl.full ? c.exitFull : c.full}>
             <Icon d={ctl.full ? ICONS.exitFull : ICONS.full} />
           </button>

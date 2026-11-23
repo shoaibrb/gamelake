@@ -1,6 +1,7 @@
 "use client";
 
 import { MenuLayer, useOwnPeek } from "../shared/MenuClose";
+import { DndEye } from "../shared/DndEye";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
@@ -536,6 +537,7 @@ export function StarBattle({ locale }: { locale: Locale }) {
         {phase === "play" && <small>{modeLabel}</small>}
       </div>
       <AudioMenu locale={locale} className={s.iconBtn} />
+      <DndEye locale={locale} className={s.iconBtn} />
       <button type="button" className={s.iconBtn} onClick={() => toggleFull(full, touch)} aria-label={full ? t.fullOff : t.fullOn}>
         {full
           ? icon(<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />)

@@ -1,6 +1,7 @@
 "use client";
 
 import { MenuLayer, useOwnPeek } from "../shared/MenuClose";
+import { DndEye } from "../shared/DndEye";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard, type EndParts } from "../shared/GameShell";
@@ -1094,6 +1095,7 @@ export function Hopsketch({ locale, xmas = false }: { locale: Locale; xmas?: boo
             <small>{sub}</small>
           </div>
           <AudioMenu locale={locale} className={s.btn} noMusic />
+          <DndEye locale={locale} className={s.btn} />
           <button type="button" className={`${s.btn} ${s.btnHot}`} onClick={ctl.toggleFull} aria-label={ctl.full ? czs.exitFull : czs.full} title={ctl.full ? czs.exitFull : czs.full}>
             <CzIcon d={ctl.full ? ICONS.exitFull : ICONS.full} />
           </button>

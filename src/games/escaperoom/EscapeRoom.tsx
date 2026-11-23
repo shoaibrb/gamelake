@@ -1,5 +1,6 @@
 "use client";
 
+import { DndEye } from "../shared/DndEye";
 import {
   useEffect,
   useMemo,
@@ -1366,6 +1367,7 @@ export function EscapeRoom({ locale }: { locale: Locale }) {
               <small>{mode === "files" ? x.caseFiles : solo ? x.playSolo : o.online}</small>
             </span>
             <AudioMenu locale={locale} className={e.fsBtn} track={tune} />
+            <DndEye locale={locale} className={e.fsBtn} />
             {fullBtn}
           </header>
         )}

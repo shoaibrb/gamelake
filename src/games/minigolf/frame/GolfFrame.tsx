@@ -6,6 +6,7 @@
  * LakeParty (vs Hops, online) both draw it, so the two screens look the same.
  */
 import { MenuClose, useBlockGameKeys } from "../../shared/MenuClose";
+import { DndEye } from "../../shared/DndEye";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { EndParts } from "../../shared/GameShell";
@@ -63,6 +64,7 @@ export function GolfBar({
         <small className={g.sub}>{sub}</small>
       </div>
       <AudioMenu locale={locale} className={g.btn} track={track} />
+      <DndEye locale={locale} className={g.btn} />
       <button type="button" className={`${g.btn} ${g.btnHot}`} onClick={onFull} aria-label={full ? czs.exitFull : czs.full} title={full ? czs.exitFull : czs.full}>
         <Icon d={full ? ICONS.exitFull : ICONS.full} />
       </button>

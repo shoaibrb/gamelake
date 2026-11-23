@@ -60,7 +60,7 @@ const tr: LegalSet = {
       {
         heading: "Cihazınızda neler saklanır",
         body: [
-          "Oyunların çalışması için tarayıcınızın yerel depolama alanında birkaç şey tutarız: oyun ilerlemeniz ve kayıtlı oyunlarınız, ses ve oyun sayfalarında oyun çubuğunun gizli olup olmadığı gibi ayarlar, seviyeniz, XP'niz ve kullandığınız ödüller ve bir oyunu bitirdiğinizde bu cihazı misafir oyuncunuza veya hesabınıza bağlayan rastgele bir oturum anahtarı.",
+          "Oyunların çalışması için tarayıcınızın yerel depolama alanında birkaç şey tutarız: oyun ilerlemeniz ve kayıtlı oyunlarınız, ses gibi ayarlar, seviyeniz, XP'niz ve kullandığınız ödüller ve bir oyunu bitirdiğinizde bu cihazı misafir oyuncunuza veya hesabınıza bağlayan rastgele bir oturum anahtarı.",
           "Bir sekme açıkken, veritabanımızdan aldığı en yeni verilerin kısa bir işaretini de tutar; böylece sonra açtığınız sayfalar en son puanlarınızı ve ayarlarınızı gösterir. Sizinle ilgili hiçbir bilgi içermez ve sekmeyi kapattığınızda silinir.",
           "Bunlar cihazınızda kalır. Tarayıcınızda bu sitenin verilerini temizleyerek istediğiniz zaman kaldırabilirsiniz.",
         ],

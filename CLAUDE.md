@@ -3254,23 +3254,21 @@ Phones (≤620 px, 21 Nov 2026: 21 of 23 phone visits quit) show Play online and
 Case files card (18 Nov 2026, Shoaib picked A of three on the canvas https://claude.ai/artifact/G9JyTuL8ychESnPfKZVfrK): ONE case open
 (`picked`, opening on the first case this browser hasn't solved) with a shelf of cover tiles under it (`.shelf`/`.tile`, ✓ and stars
 for solved ones, scrolls sideways), so more cases never make the page taller; phones drop the steps list and show a 16:9 picture.
-## Distraction-free game pages (23–24 Nov 2026)
-On touch screens of phone/tablet size (`DND_MEDIA` in `src/lib/dnd.ts`, the same query in site.module.css and globals.css) an eye
-button in the site header (`DndHide`) hides the GAME's own toolbar (`data-gl-bar`: Menu, title, sound, full screen); the eye-open button
-in the same place (`DndShow`) brings it back. The site header and "Back to games" ALWAYS stay (Shoaib, 24 Nov 2026: the first version
-hid the site header and that was wrong). The buttons only show on pages whose game has a toolbar (`html:has([data-player] [data-gl-bar])`),
-never in the app. The choice is kept for every game (`gl-dnd`, privacy page in 12 languages) and set before the first paint by
-`dndScript` (RootHtml).
-- No jitter: the toolbar leaves the flow in ONE step (`html[data-dnd="1"]`), `setDnd` slides what sat under it with the `translate`
-  property (never `transform`, height or margin), then fires `gl-relayout` + `resize` once when the slide ends. `data-dnd-anim` (an
-  attribute, NOT a class: games re-measure on <html> class changes) is set while it slides; a second tap finishes the running slide first.
-- Bars marked `data-gl-bar`: CozyBar, RoomFrame, VelvetFrame, GolfBar, Hopsketch, Hangman, Gomoku's top toolbar, Star Battle, Tangram,
-  Word Hive, Fruit Merge, Escape Room's case-files bar. Hidden on the PAGE only: full screen always keeps it (its exit button lives
-  there). A new own-frame game puts `data-gl-bar` on its bar unless the bar holds something you need to play (Escape Room's in-room
-  bar: the clock and the solo room switch). Games whose buttons float over the field (Rooftop, Pool, Penalty, Ragdoll Ruckus) show no eye.
-- The game's frame keeps its height; its body takes the bar's room (frames with a fixed height and a flexing body grow by themselves).
-  No page-height formula changes (the old `--gl-dnd-gain` that grew frames by 80 px is gone: it left empty bands round io games).
-- Weight: the buttons are plain server HTML; PlayerFrame listens for `data-dnd-btn` taps and loads dnd.ts with `import()`.
-- Test: `/home/claude/qa/sweep2.py <port> <out.json> <profiles> [slugs]` (profiles redmi-p, redmi-l, ip13-p, ip13-l, se-l, tab-p; every
-  game page: header stays, toolbar hides, game box doesn't move, canvases never shorter or blurrier, back exactly as it was, 10 fast
-  toggles, remembered at first paint, no eye on games without a toolbar) and `shot2.py <profile> <slugs>` (off/on screenshots).
+## Distraction-free full screen (24 Nov 2026)
+Shoaib approved the mockup ("Yes this is it"): in FULL SCREEN an eye button sits in the game's own bar, right before its
+full-screen button (`DndEye`, `src/games/shared/DndEye.tsx`, labels in `src/lib/dndWords.ts`, 12 locales). A tap hides that bar
+(`html.gl-full[data-dnd="1"] [data-gl-bar]` in globals.css folds it to an empty 22 px strip, not nothing, so the tab never covers a
+game's button or card) and the game takes the rest of the room; a small tab hanging from the top-right corner (PlayerFrame,
+`.dndTab`, `data-dnd-btn="show"`) brings it back. Outside full screen nothing changes: the bar always shows and the eye isn't drawn
+(`html:not(.gl-full) .gl-dnd-eye`). The site header is never touched. Leaving full screen clears `data-dnd` (PlayerFrame's gl-full
+cleanup) and every new full screen starts with the bar showing: nothing is stored.
+- No jitter: the bar folds in ONE step, what sat under it slides with the `translate` property (`setDnd` in src/lib/dnd.ts, FLIP,
+  280 ms), then games re-measure once (`gl-relayout` + `resize`). `data-dnd-anim` is an attribute, not a class (games re-measure on
+  <html> class changes). PlayerFrame catches taps on `data-dnd-btn` and loads dnd.ts on demand (warmed when idle).
+- The eye is in: the Cozy kit, room frame, Velvet frame, Mini Golf, Hangman, Hopsketch, Gomoku, Star Battle, Tangram, Word Hive,
+  Fruit Merge and Escape Room's case-files bar. A new own-frame game puts `<DndEye locale className={its tool class} />` before
+  its full-screen button and `data-gl-bar` on its bar. Games whose buttons float over the field (Rooftop, Pool, Penalty, Ragdoll
+  Ruckus, Tower Defense) have no bar and no eye.
+- Test: `/home/claude/qa/sweep3.py <port> <out.json> <profiles> [slugs]` (profiles redmi-p, redmi-l, ip13-p, ip13-l, se-l, tab-p; every
+  game page: no eye/tab on the page, eye in full screen, hide, tab covers nothing, canvases not blurrier, back, exit clears it,
+  re-entry shows the bar). Its "not back in place" check flakes under load: rerun those pages alone, or compare screenshots.

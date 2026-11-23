@@ -7,6 +7,7 @@
  * sound switches go. Kept free of Velvet.tsx (music, fonts) so the shared shell stays small.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { DndEye } from "../DndEye";
 import type { Locale } from "@/lib/i18n";
 import { gameName } from "@/lib/gameNames";
 import { AudioMenu } from "../AudioMenu";
@@ -122,6 +123,7 @@ export function VelvetFrame({
         <div className={f.tools}>
           <HopChip className={cz.hop} quiet />
           <AudioMenu locale={locale} className={cz.tool} />
+          <DndEye locale={locale} className={cz.tool} />
           <button
             type="button"
             className={cz.tool}

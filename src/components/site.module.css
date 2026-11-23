@@ -1754,46 +1754,47 @@ span.navIcon {
   filter: brightness(1.08);
 }
 
-/* Distraction-free game pages (src/lib/dnd.ts). Only on touch screens of phone/tablet size (DND_MEDIA), and only on pages whose
-   game has its own toolbar (`data-gl-bar`): the eye button in the site header hides that toolbar, the eye-open one brings it back.
-   The site header itself never hides (Shoaib, 24 Nov 2026). */
-.dndHide,
-.dndShow {
+/* Distraction-free full screen (src/lib/dnd.ts): with the game's bar hidden, this small tab hanging from the top-right corner
+   brings it back. Full screen only (PlayerFrame draws it then), shown only while the bar is hidden. */
+.dndTab {
   display: none;
 }
-@media (pointer: coarse) and (max-width: 940px), (pointer: coarse) and (max-height: 520px) {
-  :global(html:not([data-dnd="1"]):has([data-player] [data-gl-bar])) .dndHide,
-  :global(html[data-dnd="1"]:has([data-player] [data-gl-bar])) .dndShow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    position: relative;
-    width: 40px;
-    height: 40px;
-    /* a 44 px tap target that takes no more room than the 40 px logo: the header stays as tall as before */
-    margin: -2px -2px -2px 0;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-md);
-    box-shadow: inset 0 0 0 2px var(--line);
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+:global(html.gl-full[data-dnd="1"]) .dndTab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  z-index: 60;
+  top: env(safe-area-inset-top, 0px);
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  width: 56px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 9px 9px;
+  background: rgba(13, 20, 32, 0.72);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: dndTabIn 0.28s ease-out;
+}
+/* a bigger tap target than it looks */
+.dndTab::after {
+  content: "";
+  position: absolute;
+  inset: 0 -10px;
+}
+.dndTab:active {
+  background: rgba(13, 20, 32, 0.9);
+}
+@keyframes dndTabIn {
+  from {
+    translate: 0 -100%;
   }
-  .dndHide::after,
-  .dndShow::after {
-    content: "";
-    position: absolute;
-    inset: -2px;
-  }
-  .dndHide:active,
-  .dndShow:active {
-    transform: scale(0.94);
-  }
-  :global(html[data-app]) .dndHide,
-  :global(html[data-app]) .dndShow {
-    display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dndTab {
+    animation: none;
   }
 }

@@ -14,7 +14,6 @@ import { guidesIndexPath, hasGuides } from "@/lib/guides";
 import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
 import { HeaderMe } from "./HeaderMe";
-import { DndHide, DndShow } from "./DndSwitch";
 import { RematchInbox } from "./RematchInbox";
 import { TableNotices } from "./TableNotices";
 import { ErrorLogger } from "./ErrorLogger";
@@ -190,9 +189,6 @@ export function SiteShell({
         <div data-app-hide>
           <InstallCard t={t.install} compact />
         </div>
-        {/* game pages on touch screens: hide / show the game's own toolbar (distraction-free, src/lib/dnd.ts) */}
-        {compact && <DndHide locale={locale} />}
-        {compact && <DndShow locale={locale} />}
       </header>
       <ServiceWorker />
       {children}

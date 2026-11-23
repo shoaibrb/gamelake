@@ -438,11 +438,23 @@ html[data-app] [data-app-hide] {
   visibility: hidden;
 }
 
-/* Distraction-free game pages (src/lib/dnd.ts): the eye button in the site header hides the game's own toolbar (`data-gl-bar`
-   on the Cozy, room, Velvet, Mini Golf and own frames' bars), on the page only: full screen always keeps it (its exit button lives
-   there). The site header itself always stays (Shoaib, 24 Nov 2026). Same media query as DND_MEDIA. */
-@media (pointer: coarse) and (max-width: 940px), (pointer: coarse) and (max-height: 520px) {
-  html[data-dnd="1"]:not(.gl-full) [data-gl-bar] {
-    display: none !important;
-  }
+/* Distraction-free full screen (src/lib/dnd.ts): the eye in a game's bar shows in full screen only, and hides that bar
+   (`data-gl-bar`); PlayerFrame's tab brings it back. Outside full screen the bar always shows (Shoaib, 24 Nov 2026). */
+html:not(.gl-full) .gl-dnd-eye {
+  display: none !important;
+}
+/* the bar folds to a thin empty strip (not nothing), so the tab that brings it back hangs in its own room and never covers
+   a game's button or card; the game gets the rest of the bar's height */
+html.gl-full[data-dnd="1"] [data-gl-bar] {
+  display: block !important;
+  box-sizing: border-box !important;
+  height: calc(22px + env(safe-area-inset-top, 0px)) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  flex: none !important;
 }

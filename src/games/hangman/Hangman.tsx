@@ -1,6 +1,7 @@
 "use client";
 
 import { MenuLayer, useOwnPeek } from "../shared/MenuClose";
+import { DndEye } from "../shared/DndEye";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { fromJamo, keyEventJamo } from "../shared/hangul";
 import type { Locale } from "@/lib/i18n";
@@ -1050,6 +1051,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       <div className={s.tools}>
         <AudioMenu locale={locale} className={s.tool} noMusic />
         <HopChip className={s.hop} quiet />
+        <DndEye locale={locale} className={s.tool} />
         <button type="button" className={s.tool} onClick={toggleFull} aria-label={full ? u.exitFull : u.full} title={full ? u.exitFull : u.full}>
           {full ? icon(<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />) : icon(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />)}
         </button>

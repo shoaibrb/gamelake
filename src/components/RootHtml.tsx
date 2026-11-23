@@ -5,7 +5,6 @@ import { appModeScript } from "@/lib/appModeScript";
 import { earlyTapScript, loadScript, thumbScript } from "@/lib/earlyTap";
 import { seasonScript } from "@/lib/christmas";
 import { rewardsScript } from "@/lib/rewards";
-import { dndScript } from "@/lib/dnd";
 import "@/styles/globals.css";
 
 /** Self-hosted (public/fonts): loading fonts from Google would send every visitor's IP address to Google without consent. */
@@ -40,8 +39,6 @@ export function RootHtml({
         <script dangerouslySetInnerHTML={{ __html: earlyTapScript + thumbScript + loadScript }} />
         {/* Christmas header link from 1 Dec (src/lib/christmas.ts) */}
         <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
-        {/* Distraction-free game pages: the header stays hidden from the first paint (src/lib/dnd.ts) */}
-        <script dangerouslySetInnerHTML={{ __html: dndScript }} />
         {/* Your card back (Me → Rewards), before the cards paint (src/lib/rewards.ts) */}
         <script dangerouslySetInnerHTML={{ __html: rewardsScript }} />
         {/* If a page open from before a new release can't load one of its files,
