@@ -58,7 +58,9 @@ const segD2 = (ax: number, ay: number, bx: number, by: number, cx: number, cy: n
 };
 /** How far ahead (s of turning) the heading sent to the table leads the one on screen. */
 const LEAD_S = 0.15;
-const angDiff = (a: number, b: number) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+/** a − b as the shortest turn, −π..π, for any a and b (`% ` keeps the sign, so the old `(a − b + 3π) % 2π` broke once a heading had
+ *  wound past a full turn or two: the kite or blob then turned the wrong way round and wouldn't follow the pointer). */
+const angDiff = (a: number, b: number) => ((((a - b + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0 });
 
 const FONTS = "/fonts/kitefight.css";
@@ -68,7 +70,7 @@ const SHAPES: Shape[] = ["diamond", "fighter", "hexagon"];
 const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 const metres = (u: number) => Math.round(u / M);
-const lerpAng = (a: number, b: number, k: number) => a + ((((b - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI) * k);
+const lerpAng = (a: number, b: number, k: number) => a + angDiff(b, a) * k;
 
 function loadNum(key: string) {
   try {
@@ -987,8 +989,9 @@ export function KiteFight({ locale }: { locale: Locale }) {
             const m = me.current;
             if (m.on) {
               const want = aim.current ?? m.ang;
-              const da = ((want - m.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-              m.ang += clamp(da, -TURN * dt, TURN * dt);
+              const da = angDiff(want, m.ang);
+              // kept within one turn (−π..π) so it never winds up
+              m.ang = angDiff(m.ang + clamp(da, -TURN * dt, TURN * dt), 0);
               const ease = 1 - Math.exp(-dt * 10);
               // half the character's own speed for small differences (a bigger push looks like a jump forward), up to 2.5× for big
               // ones (a late network can leave the table well apart from this page): a quick slide, never a teleport
@@ -1060,7 +1063,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
         const mh = me.current;
         // plus a short lead the way it is still turning (at most LEAD_S of turning): sent bare, the table stopped turning whenever
         // the next message was late and flew straight, so a circle drifted apart from this page's and you were pulled sideways
-        const want = aim.current === null ? null : mh.on ? mh.ang + clamp(angDiff(aim.current, mh.ang), -TURN * LEAD_S, TURN * LEAD_S) : aim.current;
+        const want = aim.current === null ? null : mh.on ? angDiff(mh.ang + clamp(angDiff(aim.current, mh.ang), -TURN * LEAD_S, TURN * LEAD_S), 0) : aim.current;
         const sv = sent.current;
         const bb = pl ? 1 : 0;
         if (play && want !== null && (Math.abs(angDiff(want, sv.a)) > 0.03 || bb !== sv.b || now - sv.at > 400) && now - sv.at > 1000 / LIVE_HZ) {

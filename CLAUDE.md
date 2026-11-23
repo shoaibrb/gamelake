@@ -1831,6 +1831,11 @@ better than the mockup (Shoaib approved the sheet): golden-hour sky, Gabarito se
   table's clock like Kite Fight's (they were placed by arrival time, which wobbled with the network). Goo aims from the blob on screen,
   not the screen's middle, and its camera follows the same at any frame rate. Tests `/home/claude/tests/near/kite5.py <lo> <spread> <cpu>
   <stall>` (each socket message held lo..lo+spread ms, 1.5% held `stall` more; your step, the correction size, others' steps), `goo.py`.
+  Wound-up heading (23 Nov 2026, Shoaib: kite/blob wouldn't go up and kept being pushed down, its string far away, then a teleport):
+  the pages' angle difference was `(a − b + 3π) % 2π − π`, and JS `%` keeps the sign, so once your heading had wound past a turn or two
+  (circling one way) the page turned the WRONG way round and sent that to the table. `angDiff` in the three pages now wraps properly and
+  keeps `me.ang` within −π..π; Goo's engine (shared with the table) wraps its own heading too. Never use that `% 2π` form for angles.
+  Test `/home/claude/tests/wind/wind.py kite|goo|choir [base] [lag] [steps]` (circle one way, then point up: must fly up).
   Safety: no "cerol"/glass-coated line anywhere (dangerous and often illegal in Brazil): the gold part is just the neck (pt pescoço).
 - `art/kite.ts`: each kite drawn ONCE per shape × paint × size into a sprite (ripstop weave, billowed light per sail half, hem, stitching,
   gold rim towards the sun, carbon spars, tip caps) + a blurred shadow sprite; `drawTail` = twisting ribbon tails (twist by length).
