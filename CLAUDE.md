@@ -1918,6 +1918,12 @@ term (tr io-oyunlari, pt jogos-io, es juegos-io, fr jeux-io, de io-spiele, it gi
 ko io-games; Ahrefs in the file's header), all 12 languages since 23 Nov 2026 (see the 900 rule); it still uses the partial-page
 helpers of the two-player hub (`partialMetadata`, `partialEntries`), which also cover a page in every language. Share set `io`. `IO_IDS` = the io games (Goo Squad, Kite Fight), `IO_MORE` = big online rooms under them. A new io game goes in `IO_IDS` and the `io` genre.
 The hub owns each market's "io games" term; Goo Squad's own titles lead with its name (Shoaib, 23 Nov 2026: no competing pages).
+Offline runs on the boards (Shoaib, 23 Nov 2026: "leave it for now but add a check"): with no table server (downloaded game
+offline, embeds) Play falls back to Hops' room and the run still counts on `goosquad-solo` / `kitefight-solo` / `fireflychoir-solo`
+for signed-in players; the boards can't tell offline runs from online ones. CHECK when these boards come up (Admin, a new io game,
+any io release): if the top places are bots-only runs (much bigger than any online run), mark offline runs as practice in
+`outRef` / the end card (offline = `modeRef.current === "solo"`) so they stop counting. Shoaib decided against a separate
+"Play solo" / "Pair up" choice for now (bots-only = the offline fallback is enough).
 Hub pages become categories (Shoaib, 23 Nov 2026: "parkour/io pages for later when we have multiple games; remind me or pick it up
 yourselves"): io and parkour stay hub pages (and genres under arcade) while they hold one or two games. When `IO_IDS` or `PARKOUR_IDS`
 reaches 4 games, the release check WARNs ("Hub pages vs categories", `scripts/hubs/check.ts`): the chat adding that game tells Shoaib
