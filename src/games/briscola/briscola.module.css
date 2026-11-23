@@ -29,7 +29,8 @@
   box-shadow: 0 2px 0 #b9a06a, 0 4px 8px rgba(0, 0, 0, 0.35);
 }
 .face {
-  background: #fff6de;
+  background: #f1e9d4;
+  overflow: hidden;
 }
 .face svg,
 .back svg {
@@ -39,8 +40,8 @@
   height: 100%;
 }
 .back {
-  background: linear-gradient(160deg, #b02e42, #7c1a2c);
-  box-shadow: 0 2px 0 #4c0f1a, 0 4px 8px rgba(0, 0, 0, 0.35);
+  background: #ece4ce center / cover no-repeat;
+  box-shadow: 0 2px 0 #8d9cb8, 0 4px 8px rgba(0, 0, 0, 0.35);
 }
 .face[data-hint="true"] {
   outline: 3px solid var(--splash);

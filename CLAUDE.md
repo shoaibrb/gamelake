@@ -1212,9 +1212,13 @@ do now" line sits above it with the buttons, choices dock above the hand.
 - Trick tables Spades/Batak/Pinochle/Belote: `src/games/cards/trickLayout.ts` (`fitTrick`); `.wrap` fills the frame (page clamp,
   full screen `--room-h`). Hearts and Crazy Eights size from `useTableHeight` (meldLayout.ts: the room's table box in full screen,
   the window less the page chrome otherwise). Klaverjassen, Toepen, Plump already sized by height.
-- Still to do from the canvas: the duels (Scopa, Briscola, Tressette, Truco, Cribbage) with real traditional decks (Napoletane for the
-  Italian games, the Spanish deck for Truco; public-domain/CC sources from Wikimedia Commons or drawn by us, never a printer's scan),
-  then the solitaires.
+- Neapolitan deck (23 Nov 2026, Shoaib approved): Scopa, Briscola, Tressette and Truco show real 19th-century hand-coloured
+  cards (British Museum 1875,1211.172-211, public domain; `public/cards/napoletane/<suit><rank>.webp` + back.webp, source in
+  SOURCE.txt there; helpers `src/games/shared/napoletane/deck.ts`: `faceUrl`, `SUIT_INK`, `warmDeck` preloads all 41 on mount).
+  `CardArt` (briscola/ItalianCard.tsx, also the guide diagrams) draws the picture + a small corner index; Truco maps its suits
+  (swords, clubs, coins, cups → 2, 3, 0, 1) and 10/11/12 → ranks 8/9/10 and keeps the Spanish number in the corner. Cut by
+  `/home/claude/tools/napoletane/cut.py` (sheets saved there), framed by `compose.py <repo>`; offline folders in offline-games.json.
+- Still to do from the canvas: the duels' full layout (capture hint, score card), then the solitaires.
 
 ## Pinball "Starlit Observatory" (22 Nov 2026)
 Shoaib picked A of the canvas "Pinball: own frame" (https://claude.ai/artifact/BtPsHjMNYJhG78jab7RY3Z). Room frame (GameShell `room` with

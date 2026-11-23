@@ -45,6 +45,7 @@ import { ItalianBack, ItalianCard } from "../briscola/ItalianCard";
 import { tressetteStrings } from "./strings";
 import sh from "../shared/shell.module.css";
 import s from "./tressette.module.css";
+import { warmDeck } from "../shared/napoletane/deck";
 
 type Mode = "easy" | "medium" | "hard" | "online";
 type Save = { mode: Mode; m: Match; coached: boolean };
@@ -107,6 +108,7 @@ const sound = {
 };
 
 export function Tressette({ locale }: { locale: Locale }) {
+  useEffect(() => warmDeck(), []);
   const c = chrome(locale);
   const v = vsStrings[locale];
   const t = tressetteStrings[locale];
