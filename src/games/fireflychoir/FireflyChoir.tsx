@@ -51,8 +51,8 @@ const LEAD_S = 0.15;
 const angDiff = (a: number, b: number) => ((((a - b + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0 });
 
-/** The coach line shows for the first 25 s of a run, until 3 beats in a row are sung. */
-const COACH_MS = 25000;
+/** The coach line shows for the first 10 s of a run, until 3 beats in a row are sung. */
+const COACH_MS = 10000;
 const COACH_UNTIL = 3;
 const FONTS = "/fonts/fireflychoir.css";
 const BEST = "gl-fireflychoir-best";

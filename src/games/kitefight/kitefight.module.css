@@ -45,8 +45,7 @@
   padding: 0;
 }
 .frame.frame > :first-child {
-  padding: calc(env(safe-area-inset-top) + 10px) max(clamp(8px, 2vw, 18px), env(safe-area-inset-right)) 10px
-    max(clamp(8px, 2vw, 18px), env(safe-area-inset-left));
+  padding: 10px clamp(8px, 2vw, 18px);
 }
 .field {
   align-items: stretch;
@@ -334,7 +333,7 @@
   font-weight: 700;
   white-space: nowrap;
   pointer-events: none;
-  animation: tip 7s forwards;
+  animation: tip 5s forwards;
 }
 @keyframes tip {
   80% {
@@ -498,5 +497,22 @@
   .feed div {
     font-size: 12px;
     padding: 4px 10px;
+  }
+}
+
+/* The notch padding only in full screen: on the page the bar sits under the site header (23 Nov 2026, Shoaib: the bar was
+   stretched upwards on iPhones). On a phone's page the frame ends above the tab bar, so Play is never under it. */
+:global(html.gl-full) .frame.frame > :first-child {
+  padding: calc(env(safe-area-inset-top) + 10px) max(clamp(8px, 2vw, 18px), env(safe-area-inset-right)) 10px
+    max(clamp(8px, 2vw, 18px), env(safe-area-inset-left));
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  :global(html:not(.gl-full)) .frame.frame {
+    height: max(520px, calc(100svh - 240px));
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .card {
+    width: min(760px, 100%);
   }
 }

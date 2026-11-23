@@ -1439,3 +1439,22 @@
   min-height: 40px;
   padding: 0;
 }
+
+/* Phones held sideways (23 Nov 2026, Shoaib: end cards ran off the bottom): the end card scrolls inside the whole screen and
+   tightens, so Play again is always reachable. */
+.endSheet {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .endSheet,
+  .endSheet[data-fixed] {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+    place-items: start center;
+    overflow-y: auto;
+  }
+}

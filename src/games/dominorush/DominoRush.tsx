@@ -52,8 +52,8 @@ const LEAD_S = 0.15;
 const angDiff = (a: number, b: number) => ((((a - b + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0 });
 
-/** The coach line shows for the first 20 s of a run. */
-const COACH_MS = 20000;
+/** The coach line shows for the first 8 s of a run. */
+const COACH_MS = 8000;
 const FONTS = "/fonts/dominorush.css";
 const BEST = "gl-dominorush-best";
 const LOOK = "gl-dominorush-colour";

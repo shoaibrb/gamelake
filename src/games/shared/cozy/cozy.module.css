@@ -838,3 +838,46 @@
 :global(html.gl-full) .edgeField:last-child {
   margin-bottom: calc(-1 * max(10px, env(safe-area-inset-bottom)));
 }
+
+/* Short sideways screens: the end card tightens (it scrolls inside the screen too, minesweeper.module.css .endSheet). */
+@media (max-height: 520px) and (orientation: landscape) {
+  .endCard {
+    gap: 7px;
+    padding: 16px 18px 12px;
+  }
+  .endTitle {
+    font-size: 26px;
+  }
+  .cells dd {
+    font-size: 19px;
+  }
+  .cells > div {
+    padding: 7px 6px;
+  }
+}
+
+/* Start card on a short sideways screen (23 Nov 2026, Shoaib: the cards became unreadable sideways): the title block left, the
+   choices and Play right, the picture left out, Play always in sight at the bottom of its column. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .start {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .startHead {
+    position: sticky;
+    top: 0;
+  }
+  .startTitle {
+    font-size: clamp(28px, 7vh, 40px);
+  }
+  .hero {
+    display: none;
+  }
+  .startPick > [data-gl-play] {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+  }
+}

@@ -2115,6 +2115,13 @@ games read `e.code`), drawn over the game's root in its own `--cz-*` colours, Es
 its move row to `move` and the card to its `cards` (`stay: true`). Domino Rush's finding card had Shadow Tag's light text on cream:
 it's ink on paper now; check new cards' contrast against their own look.
 
+## io games: phones (23 Nov 2026, Shoaib: sideways was broken, the bar stretched, prompts stayed too long)
+The yard has no 420 px floor in full screen; on short sideways screens (`max-height: 520px` landscape) the HUD tightens (top 3 + you,
+84 px minimap, action button `zoom: 0.8`, hints at the bottom) and the start card is wider; the bar's notch padding applies only in full
+screen (on the page it stretched the bar); on a phone's page the frame ends above the tab bar (`100svh - 240px`); coach lines 8–10 s,
+tips 5 s. Shared: the Cozy start card goes two columns sideways (title | choices + sticky Play, no picture), the Cozy end card tightens,
+and every end card scrolls inside the screen sideways (`.endSheet` in minesweeper.module.css). Test `/home/claude/tests/ioland/*.py`.
+
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
 (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,
