@@ -253,7 +253,9 @@ function facadeMaterial(st: Style, map: THREE.Texture, normalMap: THREE.Texture,
     sh.uniforms.uCells = { value: st.cells };
     sh.uniforms.uLit = { value: st.lit };
     sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute float aSeed;\nvarying float vSeed;\nvarying float vWY;\nvarying vec2 vFU;")
+      // the seed goes over flat (never interpolated): a float seed varied by rounding inside one window, and the hash
+      // blew that up into per-pixel static that shimmered as the camera moved (Shoaib, 23 Nov 2026)
+      .replace("#include <common>", "#include <common>\nattribute float aSeed;\nflat varying float vSeed;\nvarying float vWY;\nvarying vec2 vFU;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvSeed = aSeed;\nvWY = (modelMatrix * vec4(transformed, 1.0)).y;\nvFU = uv;");
     sh.fragmentShader = sh.fragmentShader
       .replace(
@@ -261,10 +263,16 @@ function facadeMaterial(st: Style, map: THREE.Texture, normalMap: THREE.Texture,
         `#include <common>
 uniform float uCells;
 uniform float uLit;
-varying float vSeed;
+flat varying float vSeed;
 varying float vWY;
 varying vec2 vFU;
-float h31(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }`,
+// integer hash of (column, floor, building): exact, so a window is one light from edge to edge
+float h31(ivec3 c, uint salt) {
+  uvec3 v = uvec3(c) * uvec3(1597334677u, 3812015801u, 2798796415u) + salt;
+  uint h = (v.x ^ v.y ^ v.z) * 1664525u + 1013904223u;
+  h ^= h >> 16; h *= 2246822519u; h ^= h >> 13;
+  return float(h >> 8) / 16777216.0;
+}`,
       )
       .replace(
         "#include <emissivemap_fragment>",
@@ -273,15 +281,21 @@ float h31(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fr
   float glass = diffuseColor.a;
   diffuseColor.a = 1.0;
   if (vSeed >= 0.0 && glass > 0.02) {
-    float cx = floor(vFU.x * uCells);
-    float cy = floor(vWY / 3.0);
+    float fx = vFU.x * uCells;
+    int cx = int(floor(fx));
+    int cy = int(floor(vWY / 3.0));
     float shop = step(vWY, 3.0);
-    vec3 cell = vec3(cx, cy, vSeed);
-    float h = h31(cell);
-    float h2 = h31(cell + 17.3);
+    ivec3 cell = ivec3(cx, cy, int(vSeed + 0.5));
+    float h = h31(cell, 0u);
+    float h2 = h31(cell, 7919u);
     ${office
-      ? "float on = step(h31(vec3(0.0, cy, vSeed)), uLit) * step(h, 0.72);"
+      ? "float on = step(h31(ivec3(0, cy, cell.z), 104729u), uLit) * step(h, 0.72);"
       : "float on = step(h, mix(uLit, 0.85, shop));"}
+    // far away a pixel spans several windows: fade each window's own on/off into the street's average glow,
+    // so distant facades hold steady instead of sparkling as the car moves
+    float far = smoothstep(0.35, 0.9, max(fwidth(fx), fwidth(vWY / 3.0)));
+    on = mix(on, ${office ? "uLit * 0.72" : "mix(uLit, 0.85, shop)"}, far);
+    h2 = mix(h2, 0.5, far);
     // warm homes, a few cool screens, shops warmer still with the odd neon tint
     vec3 warm = mix(vec3(1.0, 0.72, 0.42), vec3(1.0, 0.86, 0.62), h2);
     vec3 cool = vec3(0.72, 0.84, 1.0);

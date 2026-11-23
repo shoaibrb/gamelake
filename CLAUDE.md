@@ -1491,7 +1491,10 @@ into `public/drift/city/<style>_a.webp` (colour + window mask in alpha) and `_n.
 style (a few draw calls); the shader lights each window from a hash of module, floor and building (shops on the street, offices by floor)
 and washes the walls with city light. Layout: street walls facing the track both sides (8 m pavement), a taller second row, infill aligned
 to the nearest stretch of track, office skyline (far ones unfogged); rooftop tanks/plant/aerials, red beacons, neon shop signs (made-up
-words). The drawn towers (`markScenery` "towers") hide once it's in. Free-camera viewer: `/home/claude/tools/drift/cityview/` (esbuild
+words). Window lights (23 Nov 2026, Shoaib: they flickered like static): the building seed reaches the fragment shader as a `flat`
+varying and the hash is an integer one (`h31(ivec3, salt)`), so every pixel of a window agrees; once a window is under ~1 px on
+screen (`fwidth`) its own on/off fades into the street's average glow, so far facades never sparkle as the camera moves. Keep both.
+The drawn towers (`markScenery` "towers") hide once it's in. Free-camera viewer: `/home/claude/tools/drift/cityview/` (esbuild
 into out/_cityview, shot.py with x/y/z/lx/ly/lz). The trackside boards on the right-hand wall read mirrored on every circuit: fixed in
 `kit.boards` (uv flipped for o > 0).
 `cars` = one glTF car for every body, `/drift/cars/car.glb` (Concept Car 025, `modelCars.ts`: materials by role name, glass/chrome/rims/tyres/lamps from `shared()`, paint per driver; check it close up with `/home/claude/tools/drift/view/` (esbuild into out/_carview, shot.py)). Licence note in SOURCES.md (title CC0, its license.txt says Sketchfab Standard): settle before it ships. Sources in each folder's SOURCES.md;
