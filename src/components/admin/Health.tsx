@@ -19,7 +19,7 @@ type HealthData = { errors: SiteError[]; open: number; fixed: number; ignored?: 
 type CronErr = { at: number; error: string };
 type Crons = {
   push_last?: { at: number; sent?: number; failed?: number };
-  indexnow_last?: { at: number; urls?: number; submitted?: number; same?: boolean; error?: string };
+  indexnow_last?: { at: number; urls?: number; submitted?: number; left?: number; same?: boolean; waiting?: number; error?: string };
   pages_clean?: { at?: number };
   cron_errors?: Record<string, CronErr>;
 };
@@ -440,10 +440,11 @@ function CronCard({ crons }: { crons?: Crons }) {
     const m = Math.round((Date.now() / 1000 - t) / 60);
     return m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
   };
+  const until = (t: number) => new Date(t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   const ix = crons.indexnow_last;
   const errs = Object.entries(crons.cron_errors ?? {}).filter(([, e]) => Date.now() / 1000 - e.at < 7 * 86400);
   return (
-    <section className={s.card} style={{ flex: "1 1 300px" }} aria-label="Scheduled jobs">
+    <section className={s.card} style={{ flex: "1 1 300px", minWidth: 0, overflowWrap: "anywhere" }} aria-label="Scheduled jobs">
       <h2>Scheduled jobs</h2>
       <p>
         Reminders: {ago(crons.push_last?.at)}
@@ -451,7 +452,15 @@ function CronCard({ crons }: { crons?: Crons }) {
       </p>
       <p>
         IndexNow: {ago(ix?.at)}
-        {ix?.error ? ` (failed: ${ix.error})` : ix?.same ? " (no new pages)" : ix ? ` (${ix.submitted ?? 0} new pages sent to Bing)` : ""}
+        {ix?.error
+          ? ` (failed: ${ix.error})`
+          : ix?.waiting
+            ? ` (search engines asked us to slow down; ${ix.left ?? 0} pages wait, trying again ${until(ix.waiting)})`
+            : ix?.same
+              ? " (no new pages)"
+              : ix
+                ? ` (${ix.submitted ?? 0} new pages sent${ix.left ? `, ${ix.left} more in the next runs` : ""})`
+                : ""}
       </p>
       {errs.length > 0 && (
         <p>

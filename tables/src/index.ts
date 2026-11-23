@@ -1406,6 +1406,12 @@ export default {
         const job = async (name: string, f: () => Promise<unknown>) => {
           try {
             await f();
+            // a job that works again leaves the week's failure list
+            await db
+              .prepare("UPDATE settings SET value = json_remove(value, '$.' || ?) WHERE key = 'cron_errors'")
+              .bind(name)
+              .run()
+              .catch(() => {});
           } catch (e) {
             console.error(name, e);
             const at = Math.floor(Date.now() / 1000);
