@@ -2127,6 +2127,17 @@ The yard has no 420 px floor in full screen; on short sideways screens (`max-hei
 screen (on the page it stretched the bar); on a phone's page the frame ends above the tab bar (`100svh - 240px`); coach lines 8–10 s,
 tips 5 s. Shared: the Cozy start card goes two columns sideways (title | choices + sticky Play, no picture), the Cozy end card tightens,
 and every end card scrolls inside the screen sideways (`.endSheet` in minesweeper.module.css). Test `/home/claude/tests/ioland/*.py`.
+Later the same day (Shoaib, iPhone): the minimap sits TOP LEFT in all five io games (at the bottom it was under the left thumb; Kite
+Fight's sat under Pull), the feed lists under it and the emote/chat dock takes the bottom-left corner (override blocks at the end of
+each io module.css). Play waits for the first drawn frame: `useFirstFrame(id)` (`src/games/shared/firstFrame.ts`: `mark()` in the
+frame loop, `loading` for CozyStart, `whenReady(play)` keeps an early press; gives up waiting after 8 s). A new canvas game uses it.
+The io start card scrolls when taller than the yard and its Play is sticky at the card's bottom edge (`.card [data-gl-play]`), so it
+is always on screen. Cozy's `rise` animation is transform-only: a start card must never begin invisible (a busy iPhone left it at
+opacity 0, showing an empty frame).
+One Play button only (HARD RULE, Shoaib: "double buttons are bad poor design"): `PlayDock` shows its copy only when no part of the
+real Play can be seen (screen above the tab bar, cut by every clipping ancestor; `display: contents` boxes skipped) and hides the
+real one meanwhile (`data-gl-docked` → visibility hidden in globals.css); it copies the loading fill too. Better still, fix the card
+so Play is on screen (sticky) and the dock never appears. Check: `/tmp`-free test = count buttons labelled Play on a 390 × 760 phone.
 
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
