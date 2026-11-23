@@ -15,14 +15,36 @@ const KEY = "2cf8e35285913b557c41e49598178fc3";
 
 export const INDEXNOW_SCHEMA = `CREATE TABLE IF NOT EXISTS indexnow_seen (url TEXT PRIMARY KEY)`;
 
+/** Every run leaves `indexnow_last` (when, what it found, or why it failed), shown in Admin › Health. From 17 to 23 Nov
+ * 2026 this job failed silently and Bing got no new pages: a failure must never be invisible again. */
 export async function indexNow(db: D1Database): Promise<{ checked: boolean; submitted: number }> {
-  const res = await fetch(`${SITE}/sitemap.xml`);
-  if (!res.ok) return { checked: false, submitted: 0 };
+  try {
+    return await run(db);
+  } catch (e) {
+    await note(db, { error: String((e as Error)?.message ?? e).slice(0, 300) });
+    throw e;
+  }
+}
+
+async function note(db: D1Database, v: Record<string, unknown>) {
+  const now = Math.floor(Date.now() / 1000);
+  await db
+    .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('indexnow_last', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+    .bind(JSON.stringify({ at: now, ...v }), now)
+    .run();
+}
+
+async function run(db: D1Database): Promise<{ checked: boolean; submitted: number }> {
+  const res = await fetch(`${SITE}/sitemap.xml`, { headers: { "user-agent": "GameLake-IndexNow/1.0" } });
+  if (!res.ok) throw new Error(`sitemap ${res.status}`);
   const xml = await res.text();
   const sum = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(xml));
   const tag = "sha256:" + [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, "0")).join("");
   const last = await db.prepare("SELECT value FROM settings WHERE key = 'indexnow_tag'").first<{ value: string }>();
-  if (last?.value === tag) return { checked: false, submitted: 0 };
+  if (last?.value === tag) {
+    await note(db, { same: true });
+    return { checked: false, submitted: 0 };
+  }
   await db.prepare(INDEXNOW_SCHEMA).run();
   const urls = [...new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim()))].filter((u) => u.startsWith(SITE));
   const seen = new Set(((await db.prepare("SELECT url FROM indexnow_seen").all<{ url: string }>()).results ?? []).map((r) => r.url));
@@ -31,26 +53,23 @@ export async function indexNow(db: D1Database): Promise<{ checked: boolean; subm
   if (fresh.length && seen.size) {
     for (let i = 0; i < fresh.length; i += 9000) {
       const part = fresh.slice(i, i + 9000);
-      const r = await fetch("https://api.indexnow.org/indexnow", {
-        method: "POST",
-        headers: { "content-type": "application/json; charset=utf-8" },
-        body: JSON.stringify({ host: "gamelake.com", key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: part }),
-      });
-      if (!r.ok && r.status !== 202) throw new Error(`indexnow ${r.status}`);
+      const body = JSON.stringify({ host: "gamelake.com", key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: part });
+      // Bing's own endpoint as well as the shared one: the shared one passes it on, but Bing's report only ever showed direct ones
+      for (const ep of ["https://www.bing.com/indexnow", "https://api.indexnow.org/indexnow"]) {
+        const r = await fetch(ep, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body });
+        if (!r.ok && r.status !== 202) throw new Error(`indexnow ${new URL(ep).host} ${r.status}: ${(await r.text().catch(() => "")).slice(0, 120)}`);
+      }
       submitted += part.length;
     }
   }
   for (let i = 0; i < fresh.length; i += 100) {
     await db.batch(fresh.slice(i, i + 100).map((u) => db.prepare("INSERT OR IGNORE INTO indexnow_seen (url) VALUES (?)").bind(u)));
   }
-  const now = Math.floor(Date.now() / 1000);
+  const at = Math.floor(Date.now() / 1000);
   await db
     .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('indexnow_tag', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
-    .bind(tag, now)
+    .bind(tag, at)
     .run();
-  await db
-    .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('indexnow_last', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
-    .bind(JSON.stringify({ at: now, urls: urls.length, submitted }), now)
-    .run();
+  await note(db, { urls: urls.length, submitted });
   return { checked: true, submitted };
 }

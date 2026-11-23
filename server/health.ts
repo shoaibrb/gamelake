@@ -129,7 +129,7 @@ export async function recordError(db: D1Database, req: Request, b: ErrorReport) 
 /** The admin Health section: errors (open or fixed), the switches, and counts for the badge. */
 export async function healthOverview(db: D1Database, status: string) {
   const t = now();
-  const [rows, counts, sw, today] = await Promise.all([
+  const [rows, counts, sw, today, cron] = await Promise.all([
     db
       .prepare(
         `SELECT sig, msg, src, stack, game, page, level, devices, trail, ver, n, first_at, last_at, status FROM site_errors
@@ -140,7 +140,19 @@ export async function healthOverview(db: D1Database, status: string) {
     db.prepare("SELECT status, COUNT(*) AS n FROM site_errors GROUP BY status").all<{ status: string; n: number }>(),
     readSwitches(db),
     db.prepare("SELECT COUNT(*) AS n FROM site_errors WHERE status = 'open' AND first_at >= ?").bind(t - 86400).first<{ n: number }>(),
+    db
+      .prepare("SELECT key, value FROM settings WHERE key IN ('push_last', 'indexnow_last', 'pages_clean', 'cron_errors')")
+      .all<{ key: string; value: string }>()
+      .catch(() => ({ results: [] as { key: string; value: string }[] })),
   ]);
+  const crons: Record<string, unknown> = {};
+  for (const r of cron.results ?? []) {
+    try {
+      crons[r.key] = JSON.parse(r.value);
+    } catch {
+      /* a value that isn't JSON is left out */
+    }
+  }
   const c = Object.fromEntries((counts.results ?? []).map((r) => [r.status, r.n]));
   return {
     errors: rows.results ?? [],
@@ -148,6 +160,7 @@ export async function healthOverview(db: D1Database, status: string) {
     fixed: c.fixed ?? 0,
     ignored: c.ignored ?? 0,
     newToday: today?.n ?? 0,
+    crons,
     ...sw,
   };
 }

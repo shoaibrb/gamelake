@@ -15,7 +15,14 @@ export type SiteError = {
   sig: string; msg: string; src: string; stack: string; game: string; page: string; level: string; devices: string; trail: string;
   ver: string; n: number; first_at: number; last_at: number; status: string;
 };
-type HealthData = { errors: SiteError[]; open: number; fixed: number; ignored?: number; newToday: number; off: string[]; debug: { game: string; until: number } | null };
+type HealthData = { errors: SiteError[]; open: number; fixed: number; ignored?: number; newToday: number; off: string[]; debug: { game: string; until: number } | null; crons?: Crons };
+type CronErr = { at: number; error: string };
+type Crons = {
+  push_last?: { at: number; sent?: number; failed?: number };
+  indexnow_last?: { at: number; urls?: number; submitted?: number; same?: boolean; error?: string };
+  pages_clean?: { at?: number };
+  cron_errors?: Record<string, CronErr>;
+};
 type Status = "open" | "ignored" | "fixed";
 
 const gameName = (id: string) => games.find((g) => g.id === id)?.name.en ?? id;
@@ -295,6 +302,8 @@ export function HealthPanel() {
           </div>
         </section>
 
+        <CronCard crons={data?.crons} />
+
         <section className={s.card} style={{ flex: "1 1 300px" }} aria-label="Switch a game off">
           <h2>Switch a game off</h2>
           <p className={s.muted} style={{ margin: "0 0 12px" }}>
@@ -420,5 +429,36 @@ function ErrorRow({
         </tr>
       )}
     </>
+  );
+}
+
+/** The tables Worker's 15-minute timer: when each job last ran and its last failure (IndexNow sat silent for six days in Nov 2026). */
+function CronCard({ crons }: { crons?: Crons }) {
+  if (!crons) return null;
+  const ago = (t?: number) => {
+    if (!t) return "never";
+    const m = Math.round((Date.now() / 1000 - t) / 60);
+    return m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
+  };
+  const ix = crons.indexnow_last;
+  const errs = Object.entries(crons.cron_errors ?? {}).filter(([, e]) => Date.now() / 1000 - e.at < 7 * 86400);
+  return (
+    <section className={s.card} style={{ flex: "1 1 300px" }} aria-label="Scheduled jobs">
+      <h2>Scheduled jobs</h2>
+      <p>
+        Reminders: {ago(crons.push_last?.at)}
+        {crons.push_last ? ` (${crons.push_last.sent ?? 0} sent, ${crons.push_last.failed ?? 0} failed)` : ""}
+      </p>
+      <p>
+        IndexNow: {ago(ix?.at)}
+        {ix?.error ? ` (failed: ${ix.error})` : ix?.same ? " (no new pages)" : ix ? ` (${ix.submitted ?? 0} new pages sent to Bing)` : ""}
+      </p>
+      {errs.length > 0 && (
+        <p>
+          Failures this week:{" "}
+          {errs.map(([k, e]) => `${k} ${ago(e.at)}: ${e.error}`).join("; ")}
+        </p>
+      )}
+    </section>
   );
 }

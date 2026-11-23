@@ -1401,29 +1401,46 @@ export default {
     const db = env.DB;
     ctx.waitUntil(
       (async () => {
-        // a few rounds per run; each round stays under the outgoing-request cap
-        let sent = 0, gone = 0, failed = 0, subscribers = 0;
-        for (let i = 0; i < 3; i++) {
-          const r = await sendDueReminders(db, 15);
-          sent += r.sent; gone += r.gone; failed += r.failed; subscribers = r.subscribers;
-          if (r.remaining === 0) break;
-        }
-        // the last run, so "are reminders running?" can be answered from the database
-        const at = Math.floor(Date.now() / 1000);
-        await db
-          .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('push_last', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
-          .bind(JSON.stringify({ at, sent, gone, failed, subscribers }), at)
-          .run();
-        // new pages after a release → IndexNow (server/indexnow.ts); a no-op when the sitemap hasn't changed
-        await indexNow(db).catch((e) => console.error("indexnow", e));
+        // each job runs on its own: one failing never stops the ones after it (a reminder failure kept IndexNow
+        // from running, 17–23 Nov 2026), and every failure is kept in `cron_errors` for Admin › Health
+        const job = async (name: string, f: () => Promise<unknown>) => {
+          try {
+            await f();
+          } catch (e) {
+            console.error(name, e);
+            const at = Math.floor(Date.now() / 1000);
+            await db
+              .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('cron_errors', json_object(?, json_object('at', ?, 'error', ?)), ?) ON CONFLICT(key) DO UPDATE SET value = json_set(value, '$.' || ?, json_object('at', ?, 'error', ?)), updated_at = excluded.updated_at")
+              .bind(name, at, String((e as Error)?.message ?? e).slice(0, 300), at, name, at, String((e as Error)?.message ?? e).slice(0, 300))
+              .run()
+              .catch(() => {});
+          }
+        };
+        await job("push", async () => {
+          // a few rounds per run; each round stays under the outgoing-request cap
+          let sent = 0, gone = 0, failed = 0, subscribers = 0;
+          for (let i = 0; i < 3; i++) {
+            const r = await sendDueReminders(db, 15);
+            sent += r.sent; gone += r.gone; failed += r.failed; subscribers = r.subscribers;
+            if (r.remaining === 0) break;
+          }
+          // the last run, so "are reminders running?" can be answered from the database
+          const at = Math.floor(Date.now() / 1000);
+          await db
+            .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('push_last', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+            .bind(JSON.stringify({ at, sent, gone, failed, subscribers }), at)
+            .run();
+        });
+        // new pages after a release → IndexNow (server/indexnow.ts); records `indexnow_last` itself
+        await job("indexnow", () => indexNow(db));
         // chat: lines after 30 days, reports and moderation steps after a year (server/chat.ts)
-        await cleanChat(db).catch((e) => console.error("chat clean", e));
+        await job("chat", () => cleanChat(db));
         // Admin › Inbox: trash and spam older than 30 days
-        await cleanMail(db).catch((e) => console.error("mail clean", e));
+        await job("mail", () => cleanMail(db));
         // the home page's automatic spotlight (last 7 days per game), at most every 6 hours
-        await refreshHomeAuto(db).catch((e) => console.error("home auto", e));
+        await job("home", () => refreshHomeAuto(db));
         // old Pages deployments (each keeps a live address with its old code): keep the newest 20, delete the rest
-        await cleanPages(db, env.PAGES_TOKEN, env.CF_ACCOUNT_ID).catch((e) => console.error("pages clean", e));
+        await job("pages", () => cleanPages(db, env.PAGES_TOKEN, env.CF_ACCOUNT_ID));
       })(),
     );
   },
