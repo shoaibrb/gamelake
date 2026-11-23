@@ -2992,6 +2992,47 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Jouez au shogi gratuitement : les échecs japonais avec parachutages et promotions. Contre Hops sur trois niveaux, à deux sur un appareil ou en ligne.",
     },
   },
+  penalty: {
+    // Ahrefs 23 Nov 2026 (project doc gamelake-penalty-shootout): US penalty kick online 17K KD 44, ES/FR penalty shoot out 13K/12K KD 14,
+    // IT 5.9K, DE elfmeterschießen 3.5K KD 7, JP PK戦 1.7K KD 1, TR penaltı oyunu 1.3K KD 0, NL penalty 1.3K KD 0, BR jogo de penalti 1.0K.
+    // "penalty shoot out" is also a casino game's name: ours has no money, so those descriptions say so.
+    en: {
+      title: "Penalty Kick Online: Free 3D Penalty Shootout",
+      description: "Play penalty kick online free: swipe to curl it into the corner, then dive to save. Beat Hops on three levels or take on a friend live. No download.",
+    },
+    es: {
+      title: "Penalty Shoot Out: tanda de penaltis gratis",
+      description: "Juega gratis a una tanda de penaltis en 3D: desliza para colocarla en la escuadra y lánzate a parar. Contra Hops o un amigo en directo. Sin dinero.",
+    },
+    fr: {
+      title: "Penalty Shoot Out : tirs au but gratuits en 3D",
+      description: "Tirs au but gratuits en 3D : glisse pour enrouler la frappe en lucarne, puis plonge pour arrêter. Contre Hops ou un ami en direct. Sans argent.",
+    },
+    it: {
+      title: "Penalty Shoot Out: calci di rigore gratis",
+      description: "Calci di rigore gratis in 3D: scorri per tirare all'incrocio, poi tuffati per parare. Contro Hops o un amico in diretta. Nessun soldo, solo gioco.",
+    },
+    de: {
+      title: "Elfmeterschießen online: kostenlos in 3D",
+      description: "Elfmeterschießen kostenlos in 3D: wisch den Ball ins Eck und hechte als Torwart. Gegen Hops auf drei Stufen oder live gegen einen Freund.",
+    },
+    pt: {
+      title: "Jogo de pênalti online grátis em 3D",
+      description: "Jogo de pênalti grátis em 3D: deslize para colocar a bola no ângulo e pule para defender. Contra o Hops ou um amigo ao vivo. Sem download.",
+    },
+    tr: {
+      title: "Penaltı oyunu: ücretsiz 3D penaltı atışları",
+      description: "Ücretsiz penaltı oyunu: kaydırıp topu köşeye gönder, sonra kaleci olarak uçarak kurtar. Hops'a karşı üç seviyede ya da canlı bir arkadaşınla.",
+    },
+    nl: {
+      title: "Penalty schieten: gratis online penaltyserie",
+      description: "Gratis penalty's schieten in 3D: veeg de bal met effect in de hoek en duik als keeper. Tegen Hops op drie niveaus of live tegen een vriend.",
+    },
+    ja: {
+      title: "PK戦 無料ゲーム：3Dでシュートとセーブ",
+      description: "PK戦を無料で。スワイプでカーブをかけて隅へ、キーパーでは跳んでセーブ。Hopsと3段階で対戦、友だちとリアルタイムのオンライン対戦も。",
+    },
+  },
   go: {
     // JP 囲碁 28K KD 30, KR 바둑 4.9K KD 65 (project doc gamelake-ja-ko-game-demand)
     ja: {
