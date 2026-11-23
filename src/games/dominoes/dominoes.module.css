@@ -3,7 +3,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  height: clamp(440px, calc(100dvh - 375px + var(--gl-dnd-gain, 0px)), 620px);
+  height: clamp(440px, calc(100dvh - 375px), 620px);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -381,7 +381,7 @@
 
 @media (max-width: 640px) {
   .game {
-    height: clamp(360px, calc(100dvh - 420px + var(--gl-dnd-gain, 0px)), 520px);
+    height: clamp(360px, calc(100dvh - 420px), 520px);
     gap: 6px;
   }
   .topRow {

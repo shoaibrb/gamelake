@@ -40,7 +40,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: clamp(560px, calc(100svh - 200px + var(--gl-dnd-gain, 0px)), 800px);
+  min-height: clamp(560px, calc(100svh - 200px), 800px);
   box-sizing: border-box;
   color: var(--hm-paper);
   background: var(--hm-night);

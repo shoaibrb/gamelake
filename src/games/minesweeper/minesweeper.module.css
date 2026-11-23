@@ -140,7 +140,7 @@
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: clamp(2px, 0.5vw, 4px);
   /* Tiles grow up to 64px but the whole board always fits the screen height. */
-  width: min(100%, calc(var(--cols) * min(64px, max(30px, (100dvh - 330px + var(--gl-dnd-gain, 0px)) / var(--rows)))));
+  width: min(100%, calc(var(--cols) * min(64px, max(30px, (100dvh - 330px) / var(--rows)))));
   min-width: min(100%, calc(var(--cols) * 30px));
   margin: 0 auto;
   outline: none;

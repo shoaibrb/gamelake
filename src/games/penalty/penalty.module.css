@@ -240,7 +240,7 @@
 /* phones in the page: the game ends above the tab bar, the bottom hint always in view */
 @media (max-width: 640px) {
   .box {
-    height: calc(100svh - 196px + var(--gl-dnd-gain, 0px));
+    height: calc(100svh - 196px);
     min-height: 440px;
   }
 }

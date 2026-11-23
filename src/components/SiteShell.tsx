@@ -14,7 +14,7 @@ import { guidesIndexPath, hasGuides } from "@/lib/guides";
 import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
 import { HeaderMe } from "./HeaderMe";
-import { DndHide, DndTab } from "./DndSwitch";
+import { DndHide, DndShow } from "./DndSwitch";
 import { RematchInbox } from "./RematchInbox";
 import { TableNotices } from "./TableNotices";
 import { ErrorLogger } from "./ErrorLogger";
@@ -131,7 +131,6 @@ export function SiteShell({
       <AppLinks browserPaths={APP_BROWSER_PATHS} />
       <header
         className={`${s.header} ${compact ? s.headerCompact : ""} ${look ? `${ev.hdr} ${ev[look]}` : ""}`}
-        {...(compact ? { "data-dnd-hide": "" } : {})}
       >
         <Link
           href={localePath(locale)}
@@ -191,10 +190,10 @@ export function SiteShell({
         <div data-app-hide>
           <InstallCard t={t.install} compact />
         </div>
-        {/* game pages on touch screens: hide the header and the Back pill (distraction-free, src/lib/dnd.ts) */}
+        {/* game pages on touch screens: hide / show the game's own toolbar (distraction-free, src/lib/dnd.ts) */}
         {compact && <DndHide locale={locale} />}
+        {compact && <DndShow locale={locale} />}
       </header>
-      {compact && <DndTab locale={locale} />}
       <ServiceWorker />
       {children}
       <footer className={`${s.footer} ${look ? `${ev.ftr} ${ev[look]}` : ""}`} data-app-hide data-build={process.env.NEXT_PUBLIC_BUILD}>

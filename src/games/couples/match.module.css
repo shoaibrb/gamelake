@@ -7,7 +7,7 @@
   z-index: 1;
   box-sizing: border-box;
   width: 100%;
-  min-height: clamp(560px, calc(100svh - 230px + var(--gl-dnd-gain, 0px)), 860px);
+  min-height: clamp(560px, calc(100svh - 230px), 860px);
   display: flex;
   flex-direction: column;
   padding: clamp(16px, 3.2vw, 36px);
@@ -24,7 +24,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 :global(html.gl-full) .root {
-  min-height: var(--gl-avail-h, calc(100dvh - 120px + var(--gl-dnd-gain, 0px)));
+  min-height: var(--gl-avail-h, calc(100dvh - 120px));
 }
 .root::before {
   /* faint hearts at the corners */

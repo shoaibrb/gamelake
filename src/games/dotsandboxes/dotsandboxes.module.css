@@ -3,7 +3,7 @@
 .wrap {
   position: relative;
   z-index: 1;
-  width: min(100%, 560px, max(290px, calc(100dvh - 470px + var(--gl-dnd-gain, 0px))));
+  width: min(100%, 560px, max(290px, calc(100dvh - 470px)));
   margin: 0 auto;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -182,7 +182,7 @@
 
 @media (min-width: 900px) {
   .wrap {
-    width: min(100%, 560px, max(300px, calc(100dvh - 445px + var(--gl-dnd-gain, 0px))));
+    width: min(100%, 560px, max(300px, calc(100dvh - 445px)));
   }
 }
 @media (min-width: 700px) {

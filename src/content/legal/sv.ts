@@ -45,7 +45,7 @@ const sv: LegalSet = {
   privacy: {
     title: "Integritetspolicy",
     description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",
-    updated: "2026-11-23",
+    updated: "2026-11-24",
     sections: [
       {
         heading: "Kort version",
@@ -60,7 +60,7 @@ const sv: LegalSet = {
       {
         heading: "Vad som sparas på din enhet",
         body: [
-          "För att spelen ska fungera sparar vi några saker i webbläsarens lokala lagring: dina framsteg och sparade spel, inställningar som ljud och om sidhuvudet är dolt på spelsidor, din nivå, din XP och de belöningar du använder. När du har spelat klart ett spel sparas även en slumpmässig sessionsnyckel som kopplar den här enheten till din gästspelare eller ditt konto.",
+          "För att spelen ska fungera sparar vi några saker i webbläsarens lokala lagring: dina framsteg och sparade spel, inställningar som ljud och om spelets verktygsfält är dolt på spelsidor, din nivå, din XP och de belöningar du använder. När du har spelat klart ett spel sparas även en slumpmässig sessionsnyckel som kopplar den här enheten till din gästspelare eller ditt konto.",
           "Medan en flik är öppen sparar den också en kort markör för de senaste uppgifterna den har fått från vår databas, så att sidorna du öppnar sedan visar dina senaste poäng och inställningar. Den innehåller inget om dig och tas bort när du stänger fliken.",
           "Det här stannar på din enhet. Du kan när som helst ta bort det genom att rensa webbplatsens data i webbläsaren.",
         ],

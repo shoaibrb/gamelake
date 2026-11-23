@@ -13,7 +13,7 @@
 @media (max-width: 640px) {
   .stage {
     aspect-ratio: auto;
-    height: calc(100svh - 266px + var(--gl-dnd-gain, 0px));
+    height: calc(100svh - 266px);
     max-height: none;
     min-height: 440px;
   }

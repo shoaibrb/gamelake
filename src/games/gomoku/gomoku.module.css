@@ -132,7 +132,7 @@
   place-items: center;
 }
 .paper {
-  width: min(100%, max(300px, calc(100dvh - 400px + var(--gl-dnd-gain, 0px))), 860px);
+  width: min(100%, max(300px, calc(100dvh - 400px)), 860px);
   aspect-ratio: 1;
   box-sizing: border-box;
   padding: 3%;

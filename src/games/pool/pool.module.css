@@ -11,7 +11,7 @@
   position: relative;
   width: 100%;
   /* from the window's height only: a width-based height flips the page scrollbar on and off, which re-sizes the table in a loop */
-  height: clamp(560px, calc(100svh - 200px + var(--gl-dnd-gain, 0px)), 900px);
+  height: clamp(560px, calc(100svh - 200px), 900px);
   min-height: 460px;
   border-radius: inherit;
   overflow: hidden;

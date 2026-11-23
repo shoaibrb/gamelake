@@ -639,7 +639,7 @@
 }
 @media (max-width: 640px) and (orientation: portrait) {
   :global(html:not(.gl-full)) .frame.frame {
-    height: max(520px, calc(100svh - 240px + var(--gl-dnd-gain, 0px)));
+    height: max(520px, calc(100svh - 240px));
   }
 }
 @media (max-height: 520px) and (orientation: landscape) {

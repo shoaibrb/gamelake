@@ -1,6 +1,6 @@
 /* Walnut and maple (approved board-games canvas, 21 Nov 2026), Celtic pieces. The board with its player bars, the move list and (on desktop) the evaluation bar. */
 .layout {
-  --bw: min(100%, 600px, max(320px, calc(100dvh - 330px + var(--gl-dnd-gain, 0px))));
+  --bw: min(100%, 600px, max(320px, calc(100dvh - 330px)));
   position: relative;
   z-index: 1;
   display: grid;
@@ -14,7 +14,7 @@
 }
 @media (max-width: 640px) {
   .layout {
-    --bw: min(100%, max(320px, calc(100dvh - 360px + var(--gl-dnd-gain, 0px))));
+    --bw: min(100%, max(320px, calc(100dvh - 360px)));
     gap: 4px;
   }
   .player {
@@ -41,7 +41,7 @@
 /* desktop: the evaluation bar on the left, the players and the moves in a panel on the right */
 @media (min-width: 900px) {
   .layout {
-    --bw: min(600px, max(320px, calc(100dvh - 390px + var(--gl-dnd-gain, 0px))), calc(100vw - 560px));
+    --bw: min(600px, max(320px, calc(100dvh - 390px)), calc(100vw - 560px));
     grid-template-columns: 26px var(--bw) 220px;
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas: "eval board top" "eval board moves" "eval board bot";

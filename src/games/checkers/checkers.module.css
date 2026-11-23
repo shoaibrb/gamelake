@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   grid-template-rows: repeat(8, 1fr);
-  width: min(100%, 600px, max(320px, calc(100dvh - 380px + var(--gl-dnd-gain, 0px))));
+  width: min(100%, 600px, max(320px, calc(100dvh - 380px)));
   aspect-ratio: 1;
   margin: 6px auto;
   border-radius: 12px;
@@ -204,7 +204,7 @@
 }
 @media (max-width: 640px) {
   .board {
-    width: min(100%, max(320px, calc(100dvh - 420px + var(--gl-dnd-gain, 0px))));
+    width: min(100%, max(320px, calc(100dvh - 420px)));
     border-width: 5px;
   }
 }

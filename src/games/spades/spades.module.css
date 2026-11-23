@@ -7,7 +7,7 @@
   width: 100%;
   min-height: 470px;
   /* the table fills the frame (approved table layout, 23 Nov 2026): the seats and trick grow, your hand sits at the bottom */
-  height: clamp(500px, calc(100dvh - 210px + var(--gl-dnd-gain, 0px)), 920px);
+  height: clamp(500px, calc(100dvh - 210px), 920px);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -649,7 +649,7 @@
 
 @media (max-width: 640px) {
   .wrap {
-    height: clamp(470px, calc(100svh - 300px + var(--gl-dnd-gain, 0px)), 760px);
+    height: clamp(470px, calc(100svh - 300px), 760px);
   }
 }
 :global(html.gl-full) [data-room-table] .wrap {

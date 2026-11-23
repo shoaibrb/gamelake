@@ -2,7 +2,7 @@
 .wrap {
   position: relative;
   z-index: 1;
-  width: min(100%, 560px, max(290px, calc(100dvh - 440px + var(--gl-dnd-gain, 0px))));
+  width: min(100%, 560px, max(290px, calc(100dvh - 440px)));
   margin: 2px auto 0;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -19,7 +19,7 @@
   }
   .board {
     flex: none;
-    width: min(540px, calc(100% - 180px), max(320px, calc(100dvh - 400px + var(--gl-dnd-gain, 0px))));
+    width: min(540px, calc(100% - 180px), max(320px, calc(100dvh - 400px)));
   }
   .wrap .dock {
     display: flex;

@@ -1754,22 +1754,24 @@ span.navIcon {
   filter: brightness(1.08);
 }
 
-/* Distraction-free game pages (src/lib/dnd.ts; Shoaib, 23 Nov 2026). Only on touch screens of phone/tablet size: the query is
-   DND_MEDIA. <html data-dnd> takes the header and the Back pill out of the flow in one step (never animate height or margin:
-   that reflows every frame and is what made layouts jitter); dnd.ts slides the game's column with a transform. */
+/* Distraction-free game pages (src/lib/dnd.ts). Only on touch screens of phone/tablet size (DND_MEDIA), and only on pages whose
+   game has its own toolbar (`data-gl-bar`): the eye button in the site header hides that toolbar, the eye-open one brings it back.
+   The site header itself never hides (Shoaib, 24 Nov 2026). */
 .dndHide,
-.dndTab {
+.dndShow {
   display: none;
 }
 @media (pointer: coarse) and (max-width: 940px), (pointer: coarse) and (max-height: 520px) {
-  .dndHide {
+  :global(html:not([data-dnd="1"]):has([data-player] [data-gl-bar])) .dndHide,
+  :global(html[data-dnd="1"]:has([data-player] [data-gl-bar])) .dndShow {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: none;
+    position: relative;
     width: 40px;
     height: 40px;
-    /* a 44 px tap target that takes no more room than the 40 px logo: the header (and every game under it) stays where it was */
+    /* a 44 px tap target that takes no more room than the 40 px logo: the header stays as tall as before */
     margin: -2px -2px -2px 0;
     padding: 0;
     border: 0;
@@ -1780,98 +1782,18 @@ span.navIcon {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .dndHide {
-    position: relative;
-  }
-  .dndHide::after {
+  .dndHide::after,
+  .dndShow::after {
     content: "";
     position: absolute;
     inset: -2px;
   }
-  .dndHide:active {
+  .dndHide:active,
+  .dndShow:active {
     transform: scale(0.94);
   }
-  :global(html[data-dnd="1"]) .headerCompact,
-  :global(html[data-dnd="1"]) .gameMain > .back {
-    display: none;
-  }
-  /* while it hides, the header stays on screen out of the flow and slides up as the game slides over it */
-  :global(html[data-dnd-anim="out"][data-dnd="1"]) .headerCompact {
-    display: flex;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 0;
-    animation: dndUp 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-  /* the strip above the game: the status bar on an installed iPhone app (the header used to pad it) and room for the tab */
-  :global(html[data-dnd="1"]) .gameLayout {
-    position: relative;
-    margin-top: calc(env(safe-area-inset-top) + 30px);
-  }
-  /* games still showing the site's round full-screen button (it sits 12 px above the game): drop the game a little so the
-     button stays clear of the tab's strip (same condition as the 24 px room the page gives that button) */
-  :global(html[data-dnd="1"])
-    .player:not(.playerFull):not(.playerBar):not(:has([data-hop-in])):not(:has([data-own-full])):not(:has([data-game-loading])) {
-    margin-top: 14px;
-  }
-  :global(html[data-dnd="1"]) .dndTab {
-    position: absolute;
-    top: 0;
-    right: max(8px, env(safe-area-inset-right));
-    z-index: 5;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    width: 60px;
-    height: calc(env(safe-area-inset-top) + 30px);
-    padding: env(safe-area-inset-top) 0 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    animation: dndTabIn 0.22s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  }
-  /* what you see: a 40 × 22 tab hanging from the top edge; the button round it (the whole strip's corner) is the tap target */
-  .dndTab::before {
-    content: "";
-    position: absolute;
-    top: env(safe-area-inset-top);
-    left: 10px;
-    width: 40px;
-    height: 22px;
-    border-radius: 0 0 10px 10px;
-    background: var(--surface-raised);
-    box-shadow: inset 0 -1px 0 var(--line);
-  }
-  .dndTab > svg {
-    position: relative;
-    margin-top: 3px;
-  }
-  .dndTab:active::before {
-    filter: brightness(1.15);
-  }
-  :global(html.gl-full) .dndTab,
-  :global(html[data-app]) .dndTab,
-  :global(html[data-app]) .dndHide {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dndTab,
-  .headerCompact {
-    animation: none !important;
-  }
-}
-@keyframes dndUp {
-  to {
-    transform: translateY(-100%);
-  }
-}
-@keyframes dndTabIn {
-  from {
-    transform: translateY(-100%);
+  :global(html[data-app]) .dndHide,
+  :global(html[data-app]) .dndShow {
+    display: none !important;
   }
 }

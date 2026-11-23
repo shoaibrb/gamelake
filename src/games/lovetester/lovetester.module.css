@@ -7,7 +7,7 @@
   z-index: 1;
   box-sizing: border-box;
   width: 100%;
-  min-height: clamp(600px, calc(100svh - 230px + var(--gl-dnd-gain, 0px)), 860px);
+  min-height: clamp(600px, calc(100svh - 230px), 860px);
   display: flex;
   flex-direction: column;
   padding: clamp(14px, 2.6vw, 30px);
@@ -27,7 +27,7 @@
   touch-action: manipulation;
 }
 :global(html.gl-full) .root {
-  min-height: var(--gl-avail-h, calc(100dvh - 120px + var(--gl-dnd-gain, 0px)));
+  min-height: var(--gl-avail-h, calc(100dvh - 120px));
 }
 .stat {
   font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);

@@ -22,7 +22,7 @@
 }
 @media (max-width: 640px) {
   .load {
-    height: calc(100svh - 205px + var(--gl-dnd-gain, 0px));
+    height: calc(100svh - 205px);
     min-height: 420px;
     border-radius: 12px;
   }

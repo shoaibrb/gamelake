@@ -7,7 +7,7 @@
   z-index: 1;
   box-sizing: border-box;
   width: 100%;
-  min-height: clamp(560px, calc(100svh - 230px + var(--gl-dnd-gain, 0px)), 860px);
+  min-height: clamp(560px, calc(100svh - 230px), 860px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -22,7 +22,7 @@
     radial-gradient(120% 60% at 50% 0%, #2a2f4a 0%, #151827 55%, #0d0f1a 100%);
 }
 :global(html.gl-full) .root {
-  min-height: var(--gl-avail-h, calc(100dvh - 120px + var(--gl-dnd-gain, 0px)));
+  min-height: var(--gl-avail-h, calc(100dvh - 120px));
 }
 .col {
   width: min(100%, 560px);

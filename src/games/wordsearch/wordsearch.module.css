@@ -36,7 +36,7 @@
   position: relative;
   z-index: 1;
   box-sizing: border-box;
-  width: min(100cqi - 8px, 600px, max(300px, calc(100dvh - 300px + var(--gl-dnd-gain, 0px))));
+  width: min(100cqi - 8px, 600px, max(300px, calc(100dvh - 300px)));
   padding: clamp(10px, 2.4cqi, 20px);
   border-radius: 6px;
   background:
@@ -47,7 +47,7 @@
 }
 @container (min-width: 760px) {
   .slab {
-    width: min(100cqi - 340px, 620px, max(320px, calc(100dvh - 230px + var(--gl-dnd-gain, 0px))));
+    width: min(100cqi - 340px, 620px, max(320px, calc(100dvh - 230px)));
   }
 }
 :global(html.gl-full) [data-room-table] .slab {

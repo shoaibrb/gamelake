@@ -45,7 +45,7 @@ const de: LegalSet = {
   privacy: {
     title: "Datenschutzerklärung",
     description: "Was GameLake auf deinem Gerät und unseren Servern speichert, warum, wie lange, welche Wahl und Rechte du hast und wie du alles löschen kannst.",
-    updated: "2026-11-23",
+    updated: "2026-11-24",
     sections: [
       {
         heading: "Kurz gesagt",
@@ -60,7 +60,7 @@ const de: LegalSet = {
       {
         heading: "Was auf deinem Gerät gespeichert wird",
         body: [
-          "Damit die Spiele funktionieren, speichern wir einige Dinge im lokalen Speicher (Local Storage) deines Browsers: deinen Spielfortschritt und gespeicherte Spiele, Einstellungen wie den Ton oder ob die Kopfleiste auf Spielseiten ausgeblendet ist, dein Level, deine XP und die Belohnungen, die du nutzt, sowie, sobald du ein Spiel beendet hast, einen zufälligen Sitzungsschlüssel, der dieses Gerät mit deinem Gastspieler oder deinem Konto verknüpft.",
+          "Damit die Spiele funktionieren, speichern wir einige Dinge im lokalen Speicher (Local Storage) deines Browsers: deinen Spielfortschritt und gespeicherte Spiele, Einstellungen wie den Ton oder ob die Spielleiste auf Spielseiten ausgeblendet ist, dein Level, deine XP und die Belohnungen, die du nutzt, sowie, sobald du ein Spiel beendet hast, einen zufälligen Sitzungsschlüssel, der dieses Gerät mit deinem Gastspieler oder deinem Konto verknüpft.",
           "Solange ein Tab offen ist, merkt er sich außerdem eine kurze Markierung der neuesten Daten, die er von unserer Datenbank bekommen hat, damit die Seiten, die du als Nächstes öffnest, deine neuesten Punkte und Einstellungen zeigen. Sie enthält nichts über dich und wird gelöscht, wenn du den Tab schließt.",
           "Diese Daten bleiben auf deinem Gerät. Du kannst sie jederzeit entfernen, indem du die Daten dieser Website in deinem Browser löschst.",
         ],

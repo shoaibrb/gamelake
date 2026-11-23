@@ -438,24 +438,11 @@ html[data-app] [data-app-hide] {
   visibility: hidden;
 }
 
-/* Distraction-free game pages (src/lib/dnd.ts): the game's own toolbar (`data-gl-bar` on the Cozy, room, Velvet, Mini Golf and own
-   frames' bars) leaves with the site header, on the page only: full screen always keeps it (its exit button lives there and the
-   pull tab isn't shown). Same media query as DND_MEDIA. */
+/* Distraction-free game pages (src/lib/dnd.ts): the eye button in the site header hides the game's own toolbar (`data-gl-bar`
+   on the Cozy, room, Velvet, Mini Golf and own frames' bars), on the page only: full screen always keeps it (its exit button lives
+   there). The site header itself always stays (Shoaib, 24 Nov 2026). Same media query as DND_MEDIA. */
 @media (pointer: coarse) and (max-width: 940px), (pointer: coarse) and (max-height: 520px) {
   html[data-dnd="1"]:not(.gl-full) [data-gl-bar] {
     display: none !important;
-  }
-  /* the room the header, the Back pill and their gaps took above the game, handed back to it: games size their page view as
-     "100svh - <the page's chrome>", and those formulas add this (`+ var(--gl-dnd-gain, 0px)`), so in this mode a game grows
-     into the freed space instead of leaving it to the text below. Wider touch screens get all of it back (153 -> 30 px). Phones
-     free 107 px (137 -> 30) but get 80: the page view of most frames reached 25 px under the phone tab bar (Play hidden behind
-     it); in this mode they end just above it instead. */
-  html[data-dnd="1"]:not(.gl-full) {
-    --gl-dnd-gain: 80px;
-  }
-}
-@media (pointer: coarse) and (min-width: 641px) and (max-width: 940px), (pointer: coarse) and (min-width: 641px) and (max-height: 520px) {
-  html[data-dnd="1"]:not(.gl-full) {
-    --gl-dnd-gain: 123px;
   }
 }

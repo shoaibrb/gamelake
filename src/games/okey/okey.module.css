@@ -5,7 +5,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  height: clamp(440px, calc(100dvh - 210px + var(--gl-dnd-gain, 0px)), 860px);
+  height: clamp(440px, calc(100dvh - 210px), 860px);
   display: flex;
   flex-direction: column;
   gap: 6px;

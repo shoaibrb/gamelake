@@ -7,7 +7,7 @@
   z-index: 1;
   box-sizing: border-box;
   width: 100%;
-  min-height: clamp(560px, calc(100svh - 230px + var(--gl-dnd-gain, 0px)), 860px);
+  min-height: clamp(560px, calc(100svh - 230px), 860px);
   display: flex;
   flex-direction: column;
   border-radius: inherit;
@@ -23,9 +23,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 :global(html.gl-full) .root {
-  min-height: var(--gl-avail-h, calc(100dvh - 120px + var(--gl-dnd-gain, 0px)));
+  min-height: var(--gl-avail-h, calc(100dvh - 120px));
   /* exactly the room there is: the level list scrolls inside instead of the game shrinking */
-  height: var(--gl-avail-h, calc(100dvh - 120px + var(--gl-dnd-gain, 0px)));
+  height: var(--gl-avail-h, calc(100dvh - 120px));
 }
 :global(html.gl-full) .levels {
   min-height: 0;
@@ -672,7 +672,7 @@
 .stage {
   flex: none;
   aspect-ratio: 16 / 9;
-  max-height: max(300px, calc(100svh - 340px + var(--gl-dnd-gain, 0px)));
+  max-height: max(300px, calc(100svh - 340px));
 }
 :global(html.gl-full) .stage {
   flex: 1;

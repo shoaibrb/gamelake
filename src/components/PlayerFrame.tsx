@@ -133,19 +133,20 @@ export function PlayerFrame({
     };
   }, []);
 
-  // Distraction-free (src/lib/dnd.ts): the header's hide button and the corner tab are plain server HTML; their code loads on
-  // demand (warmed when the page is idle), so it never adds to a game page's first scripts. The head script may have hidden the
-  // header before React: keep keyboards and screen readers out of it too.
+  // Distraction-free (src/lib/dnd.ts): the header's hide / show buttons are plain server HTML; their code loads on demand
+  // (warmed when the page is idle), so it never adds to a game page's first scripts.
   useEffect(() => {
-    const on = document.documentElement.dataset.dnd === "1";
-    document.querySelectorAll<HTMLElement>("[data-dnd-hide]").forEach((el) => (el.inert = on));
     const load = () => import("@/lib/dnd");
     const click = (e: MouseEvent) => {
       const b = (e.target as Element | null)?.closest?.("[data-dnd-btn]");
       if (!b) return;
       e.stopPropagation();
       const hide = b.getAttribute("data-dnd-btn") === "hide";
-      void load().then((m) => m.setDnd(hide));
+      void load().then((m) => {
+        m.setDnd(hide);
+        // the pressed button has just been swapped for the other one: keep keyboard focus on the toggle
+        document.querySelector<HTMLElement>(`[data-dnd-btn="${hide ? "show" : "hide"}"]`)?.focus({ preventScroll: true });
+      });
     };
     document.addEventListener("click", click, true);
     const idle = window.setTimeout(() => void load(), 2500);

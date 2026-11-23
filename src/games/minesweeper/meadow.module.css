@@ -33,7 +33,7 @@
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: 0;
   /* squares grow up to 46px, but the whole field always fits under the bar */
-  width: min(calc(100vw - 56px), calc(var(--cols) * min(46px, max(24px, (100dvh - 280px + var(--gl-dnd-gain, 0px)) / var(--rows)))));
+  width: min(calc(100vw - 56px), calc(var(--cols) * min(46px, max(24px, (100dvh - 280px) / var(--rows)))));
   border-radius: 6px;
   overflow: hidden;
   outline: none;

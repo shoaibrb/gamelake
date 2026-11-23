@@ -128,7 +128,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
-  width: min(calc(100cqi - 60px), 520px, max(270px, calc(100dvh - 380px + var(--gl-dnd-gain, 0px))));
+  width: min(calc(100cqi - 60px), 520px, max(270px, calc(100dvh - 380px)));
   padding: 2px;
   background: var(--rule);
   outline: none;
@@ -136,7 +136,7 @@
 }
 @container (min-width: 760px) {
   .board {
-    width: min(calc(60cqi - 90px), 520px, max(300px, calc(100dvh - 240px + var(--gl-dnd-gain, 0px))));
+    width: min(calc(60cqi - 90px), 520px, max(300px, calc(100dvh - 240px)));
   }
 }
 :global(html.gl-full) [data-room-table] .board {
