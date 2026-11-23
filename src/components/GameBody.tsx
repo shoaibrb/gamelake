@@ -1,4 +1,6 @@
 import { GameIdProvider } from "@/games/shared/SponsorContext";
+import { ScenePackProvider } from "@/games/shared/scenePack";
+import { scenePack } from "@/games/shared/scenePackServer";
 import { CoachProvider } from "@/games/shared/Coach";
 import type { Game } from "@/lib/games";
 import { games } from "@/lib/games";
@@ -42,6 +44,7 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
   const title = variant ? variant.name[locale] : game.name[locale];
   return (
     <GameIdProvider id={game.id}>
+    <ScenePackProvider pack={scenePack(game.id, v)}>
     <CoachProvider
       locale={locale}
       coach={
@@ -83,6 +86,7 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
       </div>
       </GameOff>
     </CoachProvider>
+    </ScenePackProvider>
     </GameIdProvider>
   );
 }

@@ -2598,6 +2598,17 @@ file whose owners include a folder its pages load. After big changes check the b
 out/index.html out/games/<slug>/index.html | sort -u` must show no game on home and only that game on its page (scripts named in
 a page: home ~1.7 MB, a game page ~2.4 MB).
 
+Backdrops and card-room looks per page (24 Nov 2026, Shoaib: "go for it"; game pages' median 406 -> 390 KB gzip): browser code never
+imports `src/games/shared/scenes.ts` or `cardroom/rooms.ts` (every game's table, ~16 KB gzip on every game page). GameBody (server) builds
+`scenePack(game.id, variant)` (`scenePackServer.ts`): the scenes, motif drawings and rooms whose id is the game's own or `belongsTo` it
+(`watersortMatcha`, `crossword-christmas`, `bingoXmas` …), plus `EXTRA` (scenes a game borrows: bingo and xmasquiz use `newyear`,
+okey101 `mahjong`), and hands it down through `ScenePackProvider`; `SceneBackdrop` and `useRoomData` (scenePack.tsx) read it. A scene
+or room a page wasn't given still shows (the full table loads on demand) but the console says `wasn't in this page's scene pack`:
+give a new scene or room an id that belongs to its game, or add it to `EXTRA`. Check with `/home/claude/t/sweep.py <segment>` (every
+game page: its scene, felt, no pack warnings or hydration errors; saved with the io tools backup).
+Music is fetched when the first bar is due (`shared/lazyTrack.ts`: gameMusic, the card room's tunes.ts, the Velvet band via
+`velvet/romanceLazy.ts`); GameShell takes `dailyNumber` from `shared/dailies.ts`, never from minesweeper/engine.
+
 ## Offline downloads and the Android app
 Any game can be downloaded for offline play, on the website and in the Android app (the Download pill under the game's title,
 and in the app's full-screen bar; My games › Downloads). The Embed button is NOT on game pages: embedding lives only on

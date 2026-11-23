@@ -1,8 +1,10 @@
 "use client";
 
-import { useContext, type CSSProperties } from "react";
+import { useContext, useEffect, useState, type CSSProperties } from "react";
 import { GameIdContext } from "./SponsorContext";
-import { SCENES, artFor, sceneId, type Scene } from "./scenes";
+import type { Prim, Scene } from "./scenes";
+import { pickScene } from "./sceneId";
+import { loadScenes, scenesNow, useScenePack, warnMissing } from "./scenePack";
 import s from "./scenes.module.css";
 
 /**
@@ -12,8 +14,25 @@ import s from "./scenes.module.css";
  */
 export function SceneBackdrop({ scene, game }: { scene: string; game?: string }) {
   const pageGame = useContext(GameIdContext);
-  const id = sceneId(game ?? pageGame, scene);
-  return <SceneArt sc={SCENES[id]} id={id} />;
+  const pack = useScenePack();
+  const full = scenesNow();
+  // the scenes this page was handed (scenePack.tsx); the full table only if it wasn't given what it needs
+  const id = pack ? pickScene((k) => pack.keys.includes(k), game ?? pageGame, scene) : full ? full.sceneId(game ?? pageGame, scene) : null;
+  const sc = (id && pack?.scenes[id]) || (id && full?.SCENES[id]) || null;
+  const [, redraw] = useState(0);
+  useEffect(() => {
+    if (sc) return;
+    if (pack && id) warnMissing("scene", id);
+    let live = true;
+    void loadScenes().then(() => live && redraw((n) => n + 1));
+    return () => {
+      live = false;
+    };
+  }, [sc, pack, id]);
+  if (!sc) return <div className={s.root} aria-hidden="true" />;
+  const art = (k: string): Prim[] =>
+    k.startsWith("ltr:") ? [{ t: k.slice(4), x: 50, y: 52, fs: 72 }] : pack?.art[k] ?? full?.artFor(k) ?? [];
+  return <SceneArt sc={sc} id={id ?? undefined} art={art} />;
 }
 
 /** Light from above, the soft glows, a gentle vignette and the base gradient, as one background. */
@@ -33,12 +52,12 @@ function background(sc: Scene): string {
 }
 
 /** The drawing itself (no hooks), so it can also be shown outside a game page. */
-export function SceneArt({ sc, id }: { sc: Scene; id?: string }) {
+export function SceneArt({ sc, id, art }: { sc: Scene; id?: string; art: (key: string) => Prim[] }) {
   const ink = sc.ink ?? "#ffffff";
   return (
     <div className={s.root} style={{ background: background(sc) }} data-scene={id} aria-hidden="true">
       {sc.tex && <div className={`${s.tex} ${s[sc.tex]}`} />}
-      {sc.marks?.map(([art, x, y, size, rot = 0, alpha], i) => (
+      {sc.marks?.map(([a, x, y, size, rot = 0, alpha], i) => (
         <svg
           key={i}
           className={s.mark}
@@ -55,7 +74,7 @@ export function SceneArt({ sc, id }: { sc: Scene; id?: string }) {
             } as CSSProperties
           }
         >
-          {artFor(art).map((p, j) =>
+          {art(a).map((p, j) =>
             p.t ? (
               <text
                 key={j}

@@ -21,7 +21,11 @@ import { COZY, cozyEnd, Icon, ICONS, useCozy } from "../cozy/Cozy";
 import { toggleFull, useSideways, useUprightPhone } from "../edgeFrame";
 import { lockLandscape, TurnSideways } from "../TurnSideways";
 import { MenuClose, useBlockGameKeys } from "../MenuClose";
-import { ROOMS, XMAS_FELT, type RoomId } from "./rooms";
+import type { RoomId } from "./rooms";
+import { useRoomData, type RoomData } from "../scenePack";
+
+/** The Christmas pages' pine felt (same as rooms.ts XMAS_FELT, kept here so pages don't load the rooms table). */
+const XMAS_FELT: [string, string] = ["#2c6b45", "#123323"];
 import { ROOM_STRINGS } from "./strings";
 import type { MusicTrack } from "../sfx";
 import { lazyTrack } from "../lazyTrack";
@@ -76,22 +80,23 @@ let tunes: Tunes | null = null;
 let tunesLoading: Promise<Tunes> | null = null;
 const loadTunes = () => (tunesLoading ??= import("./tunes").then((m) => (tunes = m)));
 const tracks = new Map<RoomId, MusicTrack>();
-const trackOf = (id: RoomId) => {
+const trackOf = (id: RoomId, data: RoomData) => {
   let t = tracks.get(id);
-  const tune = ROOMS[id].tune;
+  const tune = data.tune;
   if (!tune) return null;
   if (!t) tracks.set(id, (t = lazyTrack(() => tunes, loadTunes, (m) => m.tableTrack(tune), tune.gain, (60 / tune.bpm) * tune.meter)));
   return t;
 };
 
 /** A table with no music (the concentration board games): the shell asks for no music and the speaker card is Sound only. */
-export const roomQuiet = (room: RoomSpec) => !ROOMS[room.id].tune && !ROOMS[room.id].ownMusic;
+/** `data` = the room's look (useRoomData). */
+export const roomQuiet = (data: RoomData) => !data.tune && !data.ownMusic;
 
 /** The felt colours as CSS variables, set on the shell's root with the look class. */
-export function roomStyle(room: RoomSpec): CSSProperties {
-  const [a, b] = room.xmas ? XMAS_FELT : ROOMS[room.id].felt;
+export function roomStyle(room: RoomSpec, data: RoomData): CSSProperties {
+  const [a, b] = room.xmas ? XMAS_FELT : data.felt;
   const v: Record<string, string> = { "--felt-a": a, "--felt-b": b };
-  const t = ROOMS[room.id].theme;
+  const t = data.theme;
   if (t) {
     // a board game's own frame: the walnut, brass and cream tokens take its colours
     Object.assign(v, {
@@ -143,6 +148,7 @@ export function RoomFrame({
   children: ReactNode;
 }) {
   const t = ROOM_STRINGS[locale];
+  const data = useRoomData(room.id);
   // a phone on its side has too little height for a card table: ask for it upright (Shoaib, 21 Nov 2026)
   const { touch, sideways } = useSideways();
   const upright = useUprightPhone();
@@ -152,13 +158,13 @@ export function RoomFrame({
   // the table's own music (heard only once the player turns music on)
   useEffect(() => {
     addFontCss("/fonts/cardroom.css");
-    const font = ROOMS[room.id].theme?.font;
+    const font = data.theme?.font;
     if (font) addFontCss(font);
     // a game with its own soundtrack sets it itself
-    if (ROOMS[room.id].ownMusic) return;
-    setMusicTrack(trackOf(room.id));
+    if (data.ownMusic) return;
+    setMusicTrack(trackOf(room.id, data));
     return () => setMusicTrack(null);
-  }, [room.id]);
+  }, [room.id, data]);
 
   const plain = useMemo(() => modes.filter((m) => !m.daily && !SPECIAL.has(m.id) && !room.sides?.some((x) => x.id === m.id)), [modes, room.sides]);
   const extra = (room.sides ?? []).flatMap((x) => {
@@ -290,7 +296,7 @@ export function RoomFrame({
         {!showStart && stats ? <div className={r.stats}>{stats}</div> : null}
         {!showStart && room.barBelow && below ? <div className={r.acts}>{below}</div> : null}
         <div className={r.tools}>
-          <AudioMenu locale={locale} className={r.tool} track={t.tracks[room.id]} noMusic={roomQuiet(room)} />
+          <AudioMenu locale={locale} className={r.tool} track={t.tracks[room.id]} noMusic={roomQuiet(data)} />
           <button type="button" className={`${r.tool} ${r.fullBtn}`} onClick={() => toggleFull(ctl.full, touch, room.landscape ? "landscape" : "portrait")} aria-label={ctl.full ? c.exitFull : c.full} title={ctl.full ? c.exitFull : c.full}>
             <Icon d={ctl.full ? ICONS.exitFull : ICONS.full} />
           </button>

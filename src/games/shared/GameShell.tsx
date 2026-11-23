@@ -59,6 +59,7 @@ import { HopChipContext } from "./HopChip";
 import { RoomFrame, roomCss, roomEnd, roomQuiet, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
 import { VelvetFrame, velvetFrameCss, type VelvetFrameSpec } from "./velvet/VelvetFrame";
 import { cz } from "./cozy/Cozy";
+import { useRoomData, type RoomData } from "./scenePack";
 // only on end cards: its words, the push code and the game names load when a card first shows
 const ComeBack = dynamic(() => import("./ComeBack").then((m) => m.ComeBack), { ssr: false });
 // phones: the start card's Play pinned above the tab bar while it waits below the screen (loads after the page)
@@ -147,7 +148,7 @@ type Props = {
 };
 
 /** A card game's props as the frame needs them: own bar, own start and end cards, everything inside the felt. */
-function inRoom(q: Props): Props {
+function inRoom(q: Props, data: RoomData): Props {
   const room = q.room;
   if (!room) return q;
   const label = q.modes.find((m) => m.id === q.mode)?.label ?? "";
@@ -158,11 +159,11 @@ function inRoom(q: Props): Props {
     hideModes: true,
     hopInside: true,
     noAudio: true,
-    noMusic: q.noMusic || roomQuiet(room),
+    noMusic: q.noMusic || roomQuiet(data),
     stats: null,
     below: undefined,
     look: `${roomCss.look}${q.look ? ` ${q.look}` : ""}`,
-    lookStyle: { ...roomStyle(room), ...q.lookStyle },
+    lookStyle: { ...roomStyle(room, data), ...q.lookStyle },
     endSkin: q.endSkin ?? roomEnd(label),
     children: (
       <RoomFrame
@@ -234,7 +235,8 @@ const MIN_FIT = 0.6;
 
 export function GameShell(props: Props) {
   const gid = useGameId();
-  const p = inVelvet(inRoom(props), gid ?? "");
+  const roomData = useRoomData(props.room?.id);
+  const p = inVelvet(inRoom(props, roomData), gid ?? "");
   const t = chrome(p.locale);
   const noMusic = !!p.noMusic;
   const [muted, setMutedState] = useState(false);

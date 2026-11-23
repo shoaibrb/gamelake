@@ -1,4 +1,5 @@
 import { COUPLE_SCENES } from "@/games/couples/scenes";
+import { pickScene } from "./sceneId";
 /**
  * The calm backdrops behind the boards, drawn in code (no pictures): a soft gradient in the game's own colours with
  * light from above, plus one quiet motif that belongs to that game, very faint and kept to the edges.
@@ -1623,15 +1624,8 @@ export const SCENES: Record<string, Scene> = {
   },
 };
 
-/** Older shared scene ids that aren't a game of their own. */
-const ALIAS: Record<string, string> = { "snake-water": "lake", g2048: "2048" };
-
 /** Which scene a game gets: its own when it has one, else the one for the scene id it passed, else the lake. */
-export function sceneId(game: string | null | undefined, scene?: string): string {
-  if (game && SCENES[game]) return game;
-  const id = scene ? ALIAS[scene] ?? scene : "lake";
-  return SCENES[id] ? id : "lake";
-}
+export const sceneId = (game: string | null | undefined, scene?: string): string => pickScene((k) => !!SCENES[k], game, scene);
 
 export const resolveScene = (game: string | null | undefined, scene?: string): Scene => SCENES[sceneId(game, scene)];
 
