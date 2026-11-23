@@ -2341,8 +2341,11 @@ Admin upgrades (23 Nov 2026, Shoaib approved the recommendations):
   days (`returns` in server/insights.ts); a window that hasn't ended shows "running", never 0%. A browser that later signed in counts as
   that account (vid → uid map), so pre-sign-in visits no longer look like a different person who never came back.
 - Embeds: `embed_sites.how` = ref | hidden (the page hid its Referer, `location.ancestorOrigins` named it) | copy (our files on another
-  host: `src/lib/copySeen.ts` sends one image GET to `/api/copyseen?h=`, game `_copy`). The admin Embeds page rework (mockup canvas
-  https://claude.ai/artifact/Vxa6E5i9KKbpqyvFNYc27F) waits for Shoaib's OK.
+  host: `src/lib/copySeen.ts` sends one image GET to `/api/copyseen?h=`, game `_copy`). The Embeds page (`EmbedSites` in AdminPortal.tsx)
+  is built to Shoaib's approved mockup (https://claude.ai/artifact/Vxa6E5i9KKbpqyvFNYc27F): four numbers, tabs Sites / Hidden and copied /
+  Games / Blocked, chips (Active, New this week, Partners, Past, Archived), search, 20 rows a page, a row opens its details beside the
+  table (full screen with DrawerBack on phones): Allow (`reviewed_at`), Mark as partner (`partner`), Archive, Block. Site state lives in
+  `embed_site_state` (archived_at, partner, reviewed_at; PUT `admin/embeds/sites` sets any of them).
 
 ## Ads on guide pages and Google's consent banner (20 Nov 2026)
 Shoaib: ads ONLY on guide pages (en /guides/ and every translated guide path); never on the home page, game pages, inside games, in

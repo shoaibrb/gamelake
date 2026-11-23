@@ -2435,3 +2435,247 @@ button.tr:hover {
     display: none;
   }
 }
+
+/* Developers › Embeds (approved mockup, 23 Nov 2026): tabs, chips, a paged table and a detail panel beside it */
+.embHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.embHead h2 {
+  margin: 0;
+}
+.embHead input {
+  width: min(280px, 100%);
+}
+.embTabs {
+  display: flex;
+  gap: 4px;
+  margin: 18px 0 14px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.embTabs button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+}
+.embTabs button[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--splash);
+}
+.embWrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+.embMain {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.embChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.embChips button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 13px var(--font-sans);
+  cursor: pointer;
+}
+.embChips button[aria-pressed="true"] {
+  border-color: var(--splash);
+  background: var(--splash);
+  color: var(--on-splash);
+}
+.embChips button[aria-pressed="true"] .dim {
+  color: inherit;
+  opacity: 0.7;
+}
+.embTableBox {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+}
+.embTable {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.embTable th,
+.embTable td {
+  padding: 11px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+.embTable thead th {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.embTable tbody tr {
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.embTable tbody tr:hover,
+.embTable tbody tr[data-on] {
+  background: var(--surface-raised);
+}
+.embTable .num {
+  text-align: right;
+}
+.embSite {
+  max-width: 260px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 14px var(--font-sans);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.embHow {
+  color: var(--ink-muted);
+}
+.embHow[data-how="hidden"],
+.embHow[data-how="copy"] {
+  padding: 3px 9px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f1826;
+}
+.embHow[data-how="hidden"] {
+  background: #ff8a4c;
+}
+.embHow[data-how="copy"] {
+  background: #1fd1c1;
+}
+.embStatus {
+  color: var(--ink-muted);
+}
+.embStatus[data-st="New"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.embStatus[data-st="Partner"] {
+  color: var(--splash-text, var(--splash));
+  font-weight: 700;
+}
+.embStatus[data-st="Review"] {
+  color: #ff9a6b;
+  font-weight: 700;
+}
+.embStatus[data-st="Blocked"] {
+  color: #ff9a6b;
+  text-decoration: line-through;
+}
+.embFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.embDetail {
+  --drawer-pad: 18px;
+  position: sticky;
+  top: 16px;
+  flex: 1 1 300px;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-sizing: border-box;
+}
+.embDetailHead {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.embDetailHead h3 {
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+.embDetailHead .close {
+  position: static;
+  flex: none;
+}
+.embNums {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.embNums div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+}
+.embNums small {
+  color: var(--ink-muted);
+}
+.embActs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.embChipBtn {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 13px var(--font-sans);
+  cursor: pointer;
+}
+/* phones: the details cover the screen under a Back bar (DrawerBack), like the other admin drawers */
+@media (max-width: 760px) {
+  .embDetail {
+    --drawer-pad: 16px;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    max-width: none;
+    padding: 0 16px calc(24px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    background: var(--surface);
+    overflow-y: auto;
+  }
+  .embDetailHead .close {
+    display: none;
+  }
+}

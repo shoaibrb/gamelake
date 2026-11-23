@@ -214,7 +214,7 @@ const PAGES = new Set(["hidden", "home", "duet", "me", "leaderboard", "cat-board
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv", "ja", "ko"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS];
+const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE game_submissions ADD COLUMN note TEXT`, `ALTER TABLE game_submissions ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE embed_sites ADD COLUMN how TEXT NOT NULL DEFAULT 'ref'`, `ALTER TABLE embed_site_state ADD COLUMN partner INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE embed_site_state ADD COLUMN reviewed_at INTEGER`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS, ...INSIGHTS_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
 
@@ -1870,7 +1870,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
         .prepare("SELECT game, COUNT(DISTINCT day || vid) AS n FROM embed_viewers WHERE day >= ? AND site != '?' GROUP BY game")
         .bind(since)
         .all<{ game: string; n: number }>(),
-      db.prepare("SELECT site, archived_at FROM embed_site_state").all<{ site: string; archived_at: number | null }>(),
+      db.prepare("SELECT site, archived_at, partner, reviewed_at FROM embed_site_state").all<{ site: string; archived_at: number | null; partner: number | null; reviewed_at: number | null }>(),
       db.prepare("SELECT host, reason, created_at FROM embed_blocks ORDER BY created_at DESC").all<{ host: string; reason: string; created_at: number }>(),
       db
         .prepare("SELECT (SELECT COALESCE(SUM(n), 0) FROM embed_counters WHERE day >= ?1) AS loads, (SELECT COUNT(DISTINCT day || vid) FROM embed_viewers WHERE day >= ?1) AS viewers")
@@ -1886,6 +1886,8 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       loads30: number;
       viewers30: number;
       archived_at: number | null;
+      partner: boolean;
+      reviewed_at: number | null;
       /** How we know the site: "ref" its page named itself, "hidden" its page hid its address and the browser told us anyway,
        *  "copy" our game files run on its own server (the strongest wins). */
       how: string;
@@ -1897,7 +1899,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     for (const r of sites.results ?? []) {
       let s = bySite.get(r.site);
       if (!s) {
-        s = { site: r.site, hosts: [], first_seen: r.first_seen, last_seen: r.last_seen, loads: 0, loads30: 0, viewers30: 0, archived_at: null, how: "ref", games: [] };
+        s = { site: r.site, hosts: [], first_seen: r.first_seen, last_seen: r.last_seen, loads: 0, loads30: 0, viewers30: 0, archived_at: null, partner: false, reviewed_at: null, how: "ref", games: [] };
         bySite.set(r.site, s);
       }
       if ((HOW_RANK[r.how] ?? 0) > (HOW_RANK[s.how] ?? 0)) s.how = r.how;
@@ -1915,7 +1917,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     }
     for (const st of states.results ?? []) {
       const s = bySite.get(st.site);
-      if (s) s.archived_at = st.archived_at;
+      if (s) Object.assign(s, { archived_at: st.archived_at, partner: !!st.partner, reviewed_at: st.reviewed_at });
     }
     const vg = new Map((viewersGame30.results ?? []).map((r) => [r.game, r.n]));
     const unknownLoads = (loads30.results ?? []).filter((r) => r.site === "?").reduce((a, r) => a + r.n, 0);
@@ -1931,12 +1933,19 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   }
 
   // archive a site (hide it from the lists until it loads a game again) or bring it back
+  // a site's own state in the Embeds page: archived (hidden until it loads a game again), partner, reviewed ("Allow" on a new site)
   if (path === "embeds/sites" && method === "PUT") {
-    const b = await body<{ site: string; archived: boolean }>(req);
+    const b = await body<{ site: string; archived: boolean; partner: boolean; reviewed: boolean }>(req);
     const site = siteFromRaw(b.site);
     if (!site) return fail(400, "bad_host");
-    if (b.archived) await db.prepare("INSERT INTO embed_site_state (site, archived_at) VALUES (?, ?) ON CONFLICT(site) DO UPDATE SET archived_at = excluded.archived_at").bind(site, now()).run();
-    else await db.prepare("DELETE FROM embed_site_state WHERE site = ?").bind(site).run();
+    const set: string[] = [];
+    const args: (number | null)[] = [];
+    if (typeof b.archived === "boolean") (set.push("archived_at = ?"), args.push(b.archived ? now() : null));
+    if (typeof b.partner === "boolean") (set.push("partner = ?"), args.push(b.partner ? 1 : 0));
+    if (typeof b.reviewed === "boolean") (set.push("reviewed_at = ?"), args.push(b.reviewed ? now() : null));
+    if (!set.length) return fail(400, "nothing");
+    await db.prepare("INSERT INTO embed_site_state (site) VALUES (?) ON CONFLICT(site) DO NOTHING").bind(site).run();
+    await db.prepare(`UPDATE embed_site_state SET ${set.join(", ")} WHERE site = ?`).bind(...args, site).run();
     return json({ ok: true });
   }
 
