@@ -10,7 +10,8 @@ import { haptic, unlock } from "../shared/sfx";
 import { addFontCss } from "../shared/fontLink";
 import { peekPlayLink } from "../shared/playLink";
 import { useEmbed } from "../shared/EmbedContext";
-import { OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { EmotePicker, OnlineOverlay, useOnlineClose } from "../shared/Online";
+import { TableChat } from "../shared/TableChat";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -132,7 +133,10 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const online = mode === "online";
   const isNet = mode !== "solo";
   const onSnap = useRef<(d: GooSnap) => void>(() => undefined);
-  const table = useTable({ game: "goosquad", locale, onLive: (d) => onSnap.current(d as GooSnap) });
+  /** Blob positions on the mat as last drawn (emotes float over the sender's blob). */
+  const visRef = useRef<VBlob[]>([]);
+  const onEmote = useRef<(seat: number, id: number) => void>(() => undefined);
+  const table = useTable({ game: "goosquad", locale, onLive: (d) => onSnap.current(d as GooSnap), onEmote: (seat, id) => onEmote.current(seat, id) });
   const sendRef = useRef(table.send);
   sendRef.current = table.send;
   const round = useOnlineRound({
@@ -172,6 +176,31 @@ export function GooSquad({ locale }: { locale: Locale }) {
     },
     [x],
   );
+
+  // quick emotes (every room; typed chat only in party rooms made by friends): a line in the feed and a bubble over the sender's blob
+  onEmote.current = (seatNo, id) => {
+    const text = onlineStrings[locale].emotes[id];
+    if (!text) return;
+    const b = visRef.current[seatNo];
+    if (b && b.alive) ren.current?.pop(b.x, b.y - 40, text, TEAMS[b.team].css);
+    toast(seatNo === ME.current ? text : `${labelOf(seatNo)}: ${text}`);
+  };
+
+  // someone dropped into the room: a short line in the feed (people only; the first look at the room says nothing)
+  const people = useRef<string[] | null>(null);
+  useEffect(() => {
+    if (!tview || mode === "solo" || table.phase !== "live") {
+      people.current = null;
+      return;
+    }
+    const now = tview.seats.map((p, i) => (p && !p.bot && i !== tview.you ? `${p.name}` : ""));
+    const was = people.current;
+    people.current = now;
+    if (!was || phase !== "play") return;
+    now.forEach((n, i) => {
+      if (n && n !== was[i]) toast(i === (tview.you ^ 1) ? x.mateJoined(n.slice(0, 14)) : x.joined(n.slice(0, 14)));
+    });
+  }, [tview, mode, table.phase, phase, toast, x]);
 
   /** Feed lines, pop-ups and sounds for what happened (both modes). */
   const onEvents = useCallback(
@@ -596,7 +625,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
     let fcnt = 0;
     let fsum = 0;
     let wasPlay = false;
-    const vis: VBlob[] = Array.from({ length: SEATS }, (_, i) => ({ id: i, team: i >> 1, x: 0, y: 0, ang: 0, alive: false, out: true, trailing: false, ghost: 0, gx: 0, gy: 0, norev: false, shield: 0, label: "", you: false }));
+    const vis: VBlob[] = (visRef.current = Array.from({ length: SEATS }, (_, i) => ({ id: i, team: i >> 1, x: 0, y: 0, ang: 0, alive: false, out: true, trailing: false, ghost: 0, gx: 0, gy: 0, norev: false, shield: 0, label: "", you: false })));
     shownRef.current = vis;
     const wantAim = (): number | null => {
       const k = keys.current;
@@ -908,6 +937,12 @@ export function GooSquad({ locale }: { locale: Locale }) {
                   <div className={s.dead}>
                     {hud.dead}
                     <small>{hud.deadSub}</small>
+                  </div>
+                )}
+                {isNet && table.phase === "live" && tview && (
+                  <div className={s.talk} onPointerDown={(e) => e.stopPropagation()} onPointerMove={(e) => e.stopPropagation()}>
+                    <EmotePicker table={table} locale={locale} />
+                    {tview.chat && <TableChat table={table} locale={locale} colors={TEAMS.flatMap((t) => [t.css, t.css])} />}
                   </div>
                 )}
                 <p className={s.tip}>{coarse ? x.touchTip : x.keysTip}</p>

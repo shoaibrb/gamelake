@@ -313,3 +313,18 @@
     animation: none;
   }
 }
+/* quick emotes (and typed chat in party rooms) above the minimap, in the mat's colours */
+.talk {
+  position: absolute;
+  left: 10px;
+  bottom: 142px;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  --surface-raised: rgba(18, 40, 34, 0.86);
+  --surface: rgba(255, 255, 255, 0.12);
+  --ink: #fff;
+  --ink-muted: rgba(255, 255, 255, 0.75);
+  --line: rgba(255, 255, 255, 0.2);
+}

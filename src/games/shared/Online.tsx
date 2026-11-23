@@ -847,7 +847,7 @@ export function OnlineBar({
 }
 
 /** The quick emotes: one smiley button that opens them as a small grid over the game (like chess.com). */
-function EmotePicker({ table, locale }: { table: TableApi; locale: Locale }) {
+export function EmotePicker({ table, locale }: { table: TableApi; locale: Locale }) {
   const t = onlineStrings[locale];
   const v = table.view;
   const [open, setOpen] = useState(false);

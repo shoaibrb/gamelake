@@ -12,6 +12,10 @@ export type GooStrings = {
   stepRoom: string;
   /** How many other people are in the room you joined (0 = you're the first). */
   stepPeople: (n: number) => string;
+  /** Someone dropped into the room (a short line in the feed). */
+  joined: (name: string) => string;
+  /** …and they're your squad partner now. */
+  mateJoined: (name: string) => string;
   stepSquad: (squad: string, mate: string) => string;
   stepGo: string;
   squads: string[];
@@ -66,6 +70,8 @@ const en: GooStrings = {
   finding: "Finding your room…",
   stepRoom: "Finding a room near you",
   stepPeople: (n) => (n === 0 ? "You're the first one here: people drop in as they come" : n === 1 ? "1 other person in this room" : `${n} other people in this room`),
+  joined: (n) => `${n} joined the room`,
+  mateJoined: (n) => `${n} joined: your new partner!`,
   stepSquad: (q, m) => `${q} squad with ${m}`,
   stepGo: "Dropping you in",
   squads: ["Pink", "Teal", "Sunny", "Grape", "Lime", "Peach", "Ocean", "Pearl"],
@@ -126,6 +132,8 @@ const es: GooStrings = {
   finding: "Buscando tu sala…",
   stepRoom: "Buscando una sala cerca de ti",
   stepPeople: (n) => (n === 0 ? "Eres el primero: la gente irá entrando" : n === 1 ? "1 persona más en esta sala" : `${n} personas más en esta sala`),
+  joined: (n) => `${n} entró en la sala`,
+  mateJoined: (n) => `${n} entró: ¡tu nuevo compañero!`,
   stepSquad: (q, m) => `Escuadrón ${q} con ${m}`,
   stepGo: "Te dejamos dentro",
   squads: ["Rosa", "Turquesa", "Sol", "Uva", "Lima", "Melocotón", "Océano", "Perla"],
@@ -186,6 +194,8 @@ const pt: GooStrings = {
   finding: "Procurando sua sala…",
   stepRoom: "Procurando uma sala perto de você",
   stepPeople: (n) => (n === 0 ? "Você é o primeiro: o pessoal vai chegando" : n === 1 ? "Mais 1 pessoa nesta sala" : `Mais ${n} pessoas nesta sala`),
+  joined: (n) => `${n} entrou na sala`,
+  mateJoined: (n) => `${n} entrou: seu novo parceiro!`,
   stepSquad: (q, m) => `Esquadrão ${q} com ${m}`,
   stepGo: "Colocando você no jogo",
   squads: ["Rosa", "Turquesa", "Sol", "Uva", "Lima", "Pêssego", "Oceano", "Pérola"],
@@ -246,6 +256,8 @@ const tr: GooStrings = {
   finding: "Odan aranıyor…",
   stepRoom: "Yakınında bir oda aranıyor",
   stepPeople: (n) => (n === 0 ? "İlk gelen sensin: oyuncular geldikçe katılacak" : `Bu odada ${n} kişi daha var`),
+  joined: (n) => `${n} odaya katıldı`,
+  mateJoined: (n) => `${n} katıldı: yeni takım arkadaşın!`,
   stepSquad: (q, m) => `${m} ile ${q} takımı`,
   stepGo: "Oyuna giriyorsun",
   squads: ["Pembe", "Turkuaz", "Güneş", "Üzüm", "Limon", "Şeftali", "Okyanus", "İnci"],
@@ -306,6 +318,8 @@ const fr: GooStrings = {
   finding: "Recherche de ta salle…",
   stepRoom: "Recherche d'une salle près de chez toi",
   stepPeople: (n) => (n === 0 ? "Tu es le premier : les autres arrivent au fil de l'eau" : n === 1 ? "1 autre personne dans cette salle" : `${n} autres personnes dans cette salle`),
+  joined: (n) => `${n} a rejoint la salle`,
+  mateJoined: (n) => `${n} est arrivé : ton nouveau coéquipier !`,
   stepSquad: (q, m) => `Équipe ${q} avec ${m}`,
   stepGo: "Entrée dans la partie",
   squads: ["Rose", "Turquoise", "Soleil", "Raisin", "Citron vert", "Pêche", "Océan", "Perle"],
@@ -366,6 +380,8 @@ const de: GooStrings = {
   finding: "Dein Raum wird gesucht…",
   stepRoom: "Raum in deiner Nähe wird gesucht",
   stepPeople: (n) => (n === 0 ? "Du bist der Erste: Andere kommen nach und nach dazu" : n === 1 ? "1 weitere Person in diesem Raum" : `${n} weitere Personen in diesem Raum`),
+  joined: (n) => `${n} ist dem Raum beigetreten`,
+  mateJoined: (n) => `${n} ist da: dein neuer Partner!`,
   stepSquad: (q, m) => `Team ${q} mit ${m}`,
   stepGo: "Du bist gleich drin",
   squads: ["Pink", "Türkis", "Sonne", "Traube", "Limette", "Pfirsich", "Ozean", "Perle"],
@@ -426,6 +442,8 @@ const pl: GooStrings = {
   finding: "Szukamy pokoju…",
   stepRoom: "Szukamy pokoju blisko ciebie",
   stepPeople: (n) => (n === 0 ? "Jesteś tu pierwszy: inni dołączą, gdy przyjdą" : `Inni gracze w tym pokoju: ${n}`),
+  joined: (n) => `${n} dołącza do pokoju`,
+  mateJoined: (n) => `${n} dołącza: to twój nowy partner!`,
   stepSquad: (q, m) => `Drużyna ${q} z: ${m}`,
   stepGo: "Wchodzisz do gry",
   squads: ["Różowi", "Turkusowi", "Słoneczni", "Winogronowi", "Limonkowi", "Brzoskwiniowi", "Oceaniczni", "Perłowi"],
@@ -486,6 +504,8 @@ const it: GooStrings = {
   finding: "Cerco la tua stanza…",
   stepRoom: "Cerco una stanza vicino a te",
   stepPeople: (n) => (n === 0 ? "Sei il primo: gli altri arrivano man mano" : n === 1 ? "1 altra persona in questa stanza" : `Altre ${n} persone in questa stanza`),
+  joined: (n) => `${n} è entrato nella stanza`,
+  mateJoined: (n) => `${n} è entrato: il tuo nuovo compagno!`,
   stepSquad: (q, m) => `Squadra ${q} con ${m}`,
   stepGo: "Ti metto in partita",
   squads: ["Rosa", "Turchese", "Sole", "Uva", "Lime", "Pesca", "Oceano", "Perla"],
@@ -546,6 +566,8 @@ const nl: GooStrings = {
   finding: "Je kamer wordt gezocht…",
   stepRoom: "Een kamer bij jou in de buurt zoeken",
   stepPeople: (n) => (n === 0 ? "Je bent de eerste: anderen schuiven aan zodra ze er zijn" : n === 1 ? "Nog 1 persoon in deze kamer" : `Nog ${n} mensen in deze kamer`),
+  joined: (n) => `${n} is de kamer binnengekomen`,
+  mateJoined: (n) => `${n} is er: je nieuwe partner!`,
   stepSquad: (q, m) => `Team ${q} met ${m}`,
   stepGo: "Je stapt in",
   squads: ["Roze", "Turquoise", "Zon", "Druif", "Limoen", "Perzik", "Oceaan", "Parel"],
@@ -606,6 +628,8 @@ const sv: GooStrings = {
   finding: "Letar efter ditt rum…",
   stepRoom: "Letar efter ett rum nära dig",
   stepPeople: (n) => (n === 0 ? "Du är först här: fler hoppar in när de kommer" : n === 1 ? "1 person till i rummet" : `${n} personer till i rummet`),
+  joined: (n) => `${n} gick med i rummet`,
+  mateJoined: (n) => `${n} gick med: din nya partner!`,
   stepSquad: (q, m) => `Lag ${q} med ${m}`,
   stepGo: "Du hoppar in",
   squads: ["Rosa", "Turkos", "Sol", "Druva", "Lime", "Persika", "Hav", "Pärla"],
@@ -666,6 +690,8 @@ const ja: GooStrings = {
   finding: "ルームをさがしています…",
   stepRoom: "近くのルームをさがしています",
   stepPeople: (n) => (n === 0 ? "あなたが最初の1人です。ほかの人もあとから入ってきます" : `このルームにはほかに${n}人います`),
+  joined: (n) => `${n}さんがルームに入りました`,
+  mateJoined: (n) => `${n}さんが入りました。新しい相棒です！`,
   stepSquad: (q, m) => `${q}チーム（相棒：${m}）`,
   stepGo: "まもなく開始",
   squads: ["ピンク", "ターコイズ", "サニー", "グレープ", "ライム", "ピーチ", "オーシャン", "パール"],
@@ -726,6 +752,8 @@ const ko: GooStrings = {
   finding: "방을 찾고 있어요…",
   stepRoom: "가까운 방을 찾는 중",
   stepPeople: (n) => (n === 0 ? "처음 들어왔어요. 다른 사람들도 곧 들어와요" : `이 방에 다른 사람이 ${n}명 있어요`),
+  joined: (n) => `${n} 님이 방에 들어왔어요`,
+  mateJoined: (n) => `${n} 님이 들어왔어요. 새 짝꿍이에요!`,
   stepSquad: (q, m) => `${q} 팀 (짝꿍: ${m})`,
   stepGo: "곧 시작해요",
   squads: ["핑크", "청록", "햇살", "포도", "라임", "복숭아", "바다", "진주"],

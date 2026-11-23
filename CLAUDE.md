@@ -1602,6 +1602,11 @@ io게임 2.5K + 땅따먹기 2.1K; the titles in gameSeo lead with each market's
   kept, trail cleared, shield); a person who drops off past `AWAY_S` gives the seat back to Hops, and the room closes (and leaves the list)
   when no people are left. Party rooms take drop-ins the same way. Public rooms send no left/back notices. The finding card says only
   what the table reports (how many other people are in the room). No /rt (static server, embeds) = the offline Hops room.
+  Talking (23 Nov 2026): the quick emotes button sits above the minimap in every online room (`EmotePicker`, now exported from
+  Online.tsx; the emote floats over the sender's blob and shows in the feed); party rooms add the table chat (`TableChat`, gated as
+  usual: accounts with 3 online games). Public rooms are strangers, so emotes only, like quick match. A person dropping in shows
+  "{name} joined the room" / "… your new partner!" in the feed (`joined`, `mateJoined`). The dock stops pointer events so a tap on it
+  never steers. Test `/home/claude/tests/goo/talk.py`.
   Test `/home/claude/tests/goo/drop.py` / `drop2.py` (wrangler dev + pages dev: A and B land in one room as partners, B leaves,
   an empty room closes and the next Play opens a new one).
 - Tests: `/home/claude/tools/goo/plugsim.ts` (10 min of a room through the plugin: tick time, KB/s), `/home/claude/tests/goo/play.py pc|ph`
