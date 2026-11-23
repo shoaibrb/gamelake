@@ -76,7 +76,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ) as Record<Locale, string>;
   return [
     ...entries(home, 1),
-    ...games.flatMap((g) => entries(gameAlternates(g), 0.8)),
+    ...games.flatMap((g) => {
+      const all = gameAlternates(g);
+      // a game indexed in only some languages lists just those pages
+      return g.indexIn ? partialEntries(Object.fromEntries(g.indexIn.map((l) => [l, all[l]])), 0.8) : entries(all, 0.8);
+    }),
     ...variants.flatMap((v) => entries(variantAlternates(v), 0.7)),
     ...CATEGORIES.flatMap((c) => entries(categoryAlternates(c), 0.9)),
     ...entries(dailyAlternates, 0.9),

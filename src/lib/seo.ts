@@ -148,6 +148,27 @@ export function englishMetadata(opts: {
   });
 }
 
+/**
+ * A page indexed in only some languages (games with `indexIn`): hreflang lists just those versions, and the others say noindex
+ * (still followed, so their links count). No `indexIn` = the metadata as it is.
+ */
+export function indexOnly(md: Metadata, locale: Locale, alternates: Record<Locale, string>, indexIn?: Locale[]): Metadata {
+  if (!indexIn) return md;
+  const kept = locales.filter((l) => indexIn.includes(l));
+  const languages =
+    kept.length > 1
+      ? {
+          ...Object.fromEntries(kept.map((l) => [hreflang[l], `${siteUrl}${alternates[l]}`])),
+          ...(kept.includes("en") ? { "x-default": `${siteUrl}${alternates.en}` } : {}),
+        }
+      : undefined;
+  return {
+    ...md,
+    alternates: { canonical: `${siteUrl}${alternates[locale]}`, ...(languages ? { languages } : {}) },
+    ...(indexIn.includes(locale) ? {} : { robots: { index: false, follow: true } }),
+  };
+}
+
 /** Metadata with canonical URL and hreflang alternates for every language version. */
 export function pageMetadata(opts: {
   locale: Locale;

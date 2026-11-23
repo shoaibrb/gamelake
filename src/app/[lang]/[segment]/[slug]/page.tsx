@@ -16,7 +16,7 @@ import {
 import { isLocale, prefixedLocales } from "@/lib/i18n";
 import { defaultGameDescription, defaultGameTitle, gameSeoFor } from "@/lib/gameTitles";
 import type { Viewport } from "next";
-import { pageMetadata, partialMetadata, textViewport, viewport } from "@/lib/seo";
+import { indexOnly, pageMetadata, partialMetadata, textViewport, viewport } from "@/lib/seo";
 import { findVariantBySlug, parentOf, variantAlternates, variants } from "@/lib/variants";
 
 /**
@@ -87,13 +87,18 @@ export async function generateMetadata({ params }: { params: Params }) {
   }
   const { lang, game } = found;
   const seo = gameSeoFor(game.id, lang);
-  return pageMetadata({
-    locale: lang,
-    title: `${seo?.title ?? defaultGameTitle(game.name[lang], lang)} | GameLake`,
-    description: seo?.description ?? defaultGameDescription(game.blurb[lang], lang),
-    alternates: gameAlternates(game),
-    image: coverImage(game, lang),
-  });
+  return indexOnly(
+    pageMetadata({
+      locale: lang,
+      title: `${seo?.title ?? defaultGameTitle(game.name[lang], lang)} | GameLake`,
+      description: seo?.description ?? defaultGameDescription(game.blurb[lang], lang),
+      alternates: gameAlternates(game),
+      image: coverImage(game, lang),
+    }),
+    lang,
+    gameAlternates(game),
+    game.indexIn,
+  );
 }
 
 export default async function LocaleSectionPage({ params }: { params: Params }) {

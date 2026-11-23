@@ -874,6 +874,7 @@ many of them thin look-alikes (variant pages, low-demand translated guides). Unt
 - No new variant pages, seasonal copies of existing games or translated guides for markets under 900 searches.
 - Games, bug fixes, speed and gameplay work carry on as normal.
 - Pruning (merge/noindex of thin page types) happens once, after the rollout ends, from a list Shoaib approves.
+- A new game's other-language pages can stay for players while not being indexed: `indexIn` in games.ts (Shadow Tag is the first).
 Social (Instagram, Pinterest) is handled in its own chat.
 
 ## Hard rule: 900 searches a month (Shoaib, 21 Nov 2026)
@@ -1941,6 +1942,9 @@ chalk-yellow line, Rubik self-hosted `/fonts/shadowtag.css`); own Cozy frame; mo
   hands, cap with brim, a warm glow halo), canopies over them (you show through as a dashed ring), tag rings, glow flowing out of drained
   players, sunrise/sunset light and the night tint. HUD: sun arc ("Sunset in 0:41"), Brightest glow board, minimap, feed, coach line (20 s),
   "Get out!" while held, Dash button with its wait as a ring. Sound effects `audio.ts`; music gameMusic `shadowtag`.
+- Indexed in English only (`indexIn: ["en"]` in games.ts, Shoaib's pick under the no-thin-translations rule, 23 Nov 2026): the other 11
+  language pages work for players but say noindex and are left out of the sitemap and hreflang (`indexOnly` in seo.ts, sitemap.ts). A new
+  game whose name only one market searches does the same.
 - Board `shadowtag-solo` = brightest glow in a run. Guide how-to-play-shadow-tag (diagram kind `shadow`, `ShadowDiagram.tsx`); page guides in 12
   (`/home/claude/tools/shadowtag/guides_*.py`, `splice_guides.py`). Cover `/home/claude/tools/shadowtag/cover/` (cover.ts staged with the real
   renderer, esbuild, shot.py, a warm grade). Tests `/home/claude/tests/shadowtag/play.py pc|ph <locale>` (out/ on 8791), `net.py` (wrangler dev

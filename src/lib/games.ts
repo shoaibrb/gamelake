@@ -23,6 +23,9 @@ export type Game = {
   daily?: boolean;
   /** Plays by the classic, original rules (shown as an "Original" badge). */
   original?: true;
+  /** Only these languages' pages may be indexed; the others still work for players but are noindex and left out of the sitemap
+   *  and hreflang (Shoaib, 23 Nov 2026: no thin translations while the site recovers from the November core update). */
+  indexIn?: Locale[];
   /** Localized display name. */
   name: Record<Locale, string>;
   /** Localized URL slug, matching the main search term in each language. */
@@ -2606,6 +2609,8 @@ export const games: Game[] = [
     art: "shadowtag",
     category: "arcade",
     original: true,
+    // Nobody searches the name outside English: the other languages' pages are for players only (noindex).
+    indexIn: ["en"],
     name: { en: "Shadow Tag", es: "Shadow Tag", pt: "Shadow Tag", tr: "Shadow Tag", fr: "Shadow Tag", de: "Shadow Tag", it: "Shadow Tag", pl: "Shadow Tag", nl: "Shadow Tag", sv: "Shadow Tag", ja: "シャドウタグ", ko: "섀도 태그" },
     slug: { en: "shadow-tag", es: "shadow-tag", pt: "shadow-tag", tr: "shadow-tag", fr: "shadow-tag", de: "shadow-tag", it: "shadow-tag", pl: "shadow-tag", nl: "shadow-tag", sv: "shadow-tag", ja: "shadow-tag", ko: "shadow-tag" },
     blurb: {
