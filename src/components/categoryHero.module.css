@@ -186,3 +186,26 @@
     flex-basis: 100%;
   }
 }
+/* A game picked in Admin › Home spotlight › Category pages: its label on the card's head line and as a tag on the cover. */
+.cardHead[data-pick] {
+  color: var(--cat-accent);
+}
+.tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--cat-accent);
+  color: #0d1420;
+  font: 800 12px var(--font-sans);
+  letter-spacing: 0.06em;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.nextHead {
+  margin: 4px 0 -4px;
+  color: #8a97ab;
+  font: 700 11px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

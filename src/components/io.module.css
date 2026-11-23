@@ -1,4 +1,533 @@
-/* The io games page: the parkour page's layout under a craft-mat green sky (Goo Squad's look). */
+/* The io category's page (approved canvas of 23 Nov 2026): navy, lime buttons, each game in its own cover colour (--g, --g-ink). */
+.page {
+  position: relative;
+  color: #eef3fa;
+  background: var(--surface, #0d1420);
+}
 .hero {
-  background: linear-gradient(180deg, #123a2c 0%, #1d5a40 40%, #1a4a3a 64%, #0d1420 100%);
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 56px;
+  background: radial-gradient(90% 120% at 85% 10%, #22385a 0%, #0d1420 62%);
+}
+.heroGrid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 22px;
+}
+.heroText {
+  flex: 1 1 480px;
+  max-width: 560px;
+}
+.badge {
+  margin: 0;
+  color: #c8f53b;
+  font: 800 12px/1.3 var(--font-sans);
+  letter-spacing: 0.12em;
+}
+.title {
+  margin: 14px 0 0;
+  font: 800 clamp(54px, 7vw, 84px) / 0.95 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.lead {
+  margin: 18px 0 0;
+  max-width: 520px;
+  color: #c6d2e1;
+  font: 500 clamp(17px, 1.6vw, 20px) / 1.5 var(--font-sans);
+}
+.ctaWrap {
+  margin-top: 26px;
+}
+.label {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #c8f53b;
+  color: #0d1420;
+  font: 800 12px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cta,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font: 800 17px var(--font-sans);
+  text-decoration: none;
+}
+.cta {
+  background: #c8f53b;
+  color: #0d1420;
+  box-shadow: 0 4px 0 #8fb21f;
+}
+.ghost {
+  border: 1px solid #3a4d68;
+  color: #eef3fa;
+  font-weight: 700;
+  font-size: 16px;
+}
+.cta:hover {
+  filter: brightness(1.05);
+}
+.ghost:hover {
+  border-color: #c8f53b;
+}
+/* the five covers, tilted and outlined in their colour */
+.patch {
+  position: relative;
+  flex: none;
+  width: 690px;
+  height: 480px;
+}
+.tile {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  width: var(--s);
+  height: var(--s);
+  transform: rotate(var(--r));
+  border-radius: 22px;
+  overflow: hidden;
+  outline: 3px solid var(--g);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s;
+}
+.tile:hover {
+  transform: rotate(var(--r)) scale(1.04);
+  z-index: 2;
+}
+.tile img,
+.tile > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sec {
+  padding: 56px 0 8px;
+}
+.sec h2 {
+  margin: 0;
+  font: 800 clamp(28px, 3vw, 40px) / 1.1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.sub {
+  margin: 10px 0 0;
+  max-width: 720px;
+  color: #b8c4d6;
+  font-size: 17px;
+  line-height: 1.5;
+}
+/* Pick a room: two cards a row, cover left */
+.rooms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.room {
+  display: flex;
+  gap: 18px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #152031;
+  box-shadow: inset 0 0 0 1px #22324a;
+}
+.roomCover {
+  flex: none;
+  width: 168px;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  outline: 2px solid var(--g);
+}
+.roomCover img,
+.roomCover > span,
+.spotCover img,
+.spotCover > span,
+.moreCard img,
+.moreCard > span:first-child {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.roomBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.roomBody h3 {
+  margin: 2px 0 6px;
+  font: 800 22px var(--font-display);
+}
+.roomBody h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.roomBody p {
+  margin: 0;
+  color: #b8c4d6;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 14px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--g) 40%, transparent);
+  color: var(--g);
+  font: 700 13px var(--font-sans);
+  white-space: nowrap;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: var(--g);
+  color: var(--g-ink);
+  font: 800 15px var(--font-sans);
+  text-decoration: none;
+}
+.play:hover {
+  filter: brightness(1.06);
+}
+/* Which first: a table, cards on phones */
+.tableWrap {
+  margin-top: 22px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px #22324a;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #152031;
+  font-size: 15px;
+}
+.table th,
+.table td {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid #22324a;
+}
+.table thead th {
+  border-top: 0;
+  background: #101a2a;
+  color: #8fa1b8;
+  font: 700 12px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.table tbody th {
+  font: 800 16px var(--font-sans);
+  white-space: nowrap;
+  box-shadow: inset 4px 0 0 var(--g);
+}
+.table tbody th a {
+  color: var(--g);
+  text-decoration: none;
+}
+.table td {
+  color: #d3dbe8;
+}
+/* How each plays: alternating spotlights */
+.spots {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+.spot {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 18px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--g) 14%, #152031), #152031 60%);
+  box-shadow: inset 0 0 0 1px #22324a;
+}
+.flip {
+  flex-direction: row-reverse;
+  background: linear-gradient(270deg, color-mix(in srgb, var(--g) 14%, #152031), #152031 60%);
+}
+.spotCover {
+  flex: none;
+  width: 220px;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  outline: 3px solid var(--g);
+}
+.spotBody {
+  flex: 1;
+  min-width: 0;
+}
+.spotBody h3 {
+  margin: 0;
+  color: var(--g);
+  font: 800 26px var(--font-display);
+}
+.steps {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 18px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li {
+  position: relative;
+  padding-left: 40px;
+  color: #d3dbe8;
+  font-size: 16px;
+  line-height: 1.45;
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--g);
+  color: var(--g-ink);
+  font: 800 14px var(--font-sans);
+}
+.spotLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.textLink {
+  color: #eef3fa;
+  font: 700 15px var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* What are io games */
+.what {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 18px;
+}
+.prose p {
+  margin: 0 0 14px;
+  color: #c6d2e1;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.facts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.facts li,
+.tips li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #152031;
+  box-shadow: inset 0 0 0 1px #22324a;
+}
+.facts b,
+.tips b {
+  font: 800 16px var(--font-sans);
+}
+.facts span,
+.tips li > span:last-child {
+  color: #b8c4d6;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.facts b {
+  color: #c8f53b;
+}
+.tips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.num {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  background: #22324a;
+  color: #c8f53b;
+  font: 800 15px var(--font-sans);
+}
+.more {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.moreCard {
+  display: grid;
+  gap: 8px;
+  color: inherit;
+  font: 700 15px var(--font-sans);
+  text-decoration: none;
+}
+.moreCard img,
+.moreCard > span:first-child {
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 16px;
+}
+@media (max-width: 1180px) {
+  .patch {
+    width: 520px;
+    height: 400px;
+    transform: scale(0.82);
+    transform-origin: right center;
+    margin-left: -100px;
+  }
+}
+@media (max-width: 960px) {
+  .heroGrid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .heroText {
+    flex: none;
+  }
+  /* phones and tablets: a 2-column patchwork, the first cover tall */
+  .patch {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    grid-auto-rows: 118px;
+    gap: 8px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    transform: none;
+  }
+  .tile {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
+    border-radius: 16px;
+    outline-width: 2px;
+    box-shadow: none;
+  }
+  .tile:hover {
+    transform: none;
+  }
+  .tile:first-child {
+    grid-row: span 2;
+  }
+  .rooms,
+  .what {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .sec {
+    padding-top: 40px;
+  }
+  .room {
+    flex-direction: column;
+  }
+  .roomCover {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+  .spot,
+  .flip {
+    flex-direction: column;
+    align-items: stretch;
+    background: #152031;
+  }
+  .spotCover {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+  .tips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* the table becomes one card a game */
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+  .table tr {
+    padding: 12px 16px;
+    border-top: 1px solid #22324a;
+    box-shadow: inset 4px 0 0 var(--g);
+  }
+  .table tr:first-child {
+    border-top: 0;
+  }
+  .table th,
+  .table td {
+    padding: 4px 0;
+    border: 0;
+  }
+  .table tbody th {
+    box-shadow: none;
+    padding-bottom: 6px;
+  }
+  .table td::before {
+    content: attr(data-h) ": ";
+    color: #8fa1b8;
+    font-weight: 700;
+  }
 }

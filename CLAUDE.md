@@ -2107,6 +2107,25 @@ cards open `?play=invite`); a partial page (`partialMetadata`, `partialEntries`,
 `src/lib/localPlay.ts`. Cinder Cove's guide FAQ names Fireboy and Watergirl once, neutrally (US 54K; "fire and water game" 4.5K KD 56 has
 no question terms, so no guide).
 
+## Category pages: the featured game (23 Nov 2026)
+Shoaib: the big game on every category page is this week's most played by default, and the admin can pin a new release there
+with a label. `src/lib/featured.ts` (no imports: `FeaturedSetting {v, cats: {cat: {game, tag, from?, to?}}}`, `activeFeature`,
+labels `FEATURE_WORDS` in 12 locales: new "New on GameLake", exclusive "Only on GameLake", update "Just updated", pick "Our pick
+this week", and the short badge on the cover); `featuredSettings.ts` (`cleanFeatured`: the game must be in that category). D1
+`settings` key `featured`, admin API `admin/featured` GET/PUT (perm `home`), public in `/api/config` `featured`; UI = the
+"Category pages" card in Admin › Home spotlight (Game = Automatic or a game of the category, Label, optional UTC dates). The build
+bakes the picks in (`scripts/popular.mjs` writes `src/data/featured.json` from /api/config) and the page's client card
+(`CategoryFeature.tsx`, `useFeaturedConfig`) swaps to a newer pick once /api/config answers. A pinned game leads with its label and
+the most played list sits under it ("Most played this week", 1–4). The io page's hero buttons do the same (`IoHeroCta.tsx`, category `io`).
+
+## io games page redesign (23 Nov 2026)
+Built to Shoaib's approved canvas "io games page": hero (badge, title, lead, Play the featured io game + Play with friends =
+`?play=invite`, the five covers as a tilted patchwork; a 2-column grid under 960 px), Pick a room (2-up cards: cover, blurb, mode/kind
+chips, Play in the game's colour), "Which io game should you play first?" table (cards on phones), how each plays (the game's three
+quickstart lines + its how-to-play guide), what io games are (+ 3 fact tiles), 6 tips, guides, more big rooms, an 8-question FAQ
+(FAQPage data). Words in `src/lib/ioPage.ts` (12 locales; hooks are the games' blurbs, steps their quickstart lines); colours `COLOUR`
+in IoGamesView.tsx; CSS `io.module.css`. A new io game needs an entry in `ioPage.games`, `COLOUR` and `PATCH`.
+
 ## io games: a category since 23 Nov 2026
 At five io games Shoaib approved making io a category. `Category` has `"io"` (after arcade in `CATEGORIES`), the io games have
 `category: "io"` and the `io` genre sits in it; `categorySlug.io` = the old hub's addresses (`ioSegment` reads it), so the io games page

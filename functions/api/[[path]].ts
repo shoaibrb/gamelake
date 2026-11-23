@@ -24,6 +24,8 @@ import { mailRoutes } from "../../server/mail";
 import { cleanAds, parseAds, publicAds, type AdSettings } from "../../src/lib/adSettings";
 import { FLOOR, advertiseOn, advertiseStats, publicStats, setAdvertise } from "../../server/advertise";
 import { cleanHome, parseHome } from "../../src/lib/homeSettings";
+import { cleanFeatured, parseFeatured } from "../../src/lib/featuredSettings";
+import type { FeaturedSetting } from "../../src/lib/featured";
 import type { HomeAuto, HomeSetting } from "../../src/lib/homeSpotlight";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
@@ -1148,13 +1150,14 @@ async function handle(ctx: EventContext<Env, string, unknown>, db: D1Database, u
     if (path === "config" && method === "GET") {
       // every page asks for this, so the answer is kept 30 s per data centre (an admin change shows within about a minute)
       const conf = await edgeCached(ctx, `config/${utcDay()}`, 30, async () => {
-        const [ads, sp, health, adv, home] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db), readHome(db)]);
+        const [ads, sp, health, adv, home, featured] = await Promise.all([readAds(db), readSponsors(db), readSwitches(db), advertiseOn(db), readHome(db), readFeatured(db)]);
         const sponsors = publicSponsors(sp, utcDay());
         // games switched off for repairs and detailed logging (server/health.ts); adv = the Advertise page is switched on
         // ads = guide ads (null while off) and cmp = Google's consent banner (src/lib/adSettings.ts)
         const pub = publicAds(ads);
         // home = the home page's spotlight: Admin › Home spotlight rules + the automatic pick (src/lib/homeSpotlight.ts)
-        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv, home };
+        // featured = each category page's picked game and its label (src/lib/featured.ts); none = the most played
+        return { ads: pub.ads, cmp: pub.cmp, sponsors, off: health.off, debug: health.debug, adv, home, featured };
       });
       return json(conf, 200, { "cache-control": "public, max-age=60" });
     }
@@ -1484,6 +1487,12 @@ async function readHome(db: D1Database): Promise<{ set: HomeSetting; auto: HomeA
     /* not computed yet */
   }
   return { set: parseHome(val("home")), auto };
+}
+
+/** Admin › Home spotlight › Category pages: the featured game of each category page. */
+async function readFeatured(db: D1Database): Promise<FeaturedSetting> {
+  const row = await db.prepare("SELECT value FROM settings WHERE key = 'featured'").first<{ value: string }>();
+  return parseFeatured(row?.value);
 }
 
 async function readAds(db: D1Database): Promise<AdSettings> {
@@ -1978,6 +1987,18 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       .bind(JSON.stringify(home), now())
       .run();
     return json(await readHome(db));
+  }
+
+  // ---- category pages' featured games (src/lib/featured.ts) ----
+  if (path === "featured" && method === "GET") return json({ featured: await readFeatured(db) });
+  if (path === "featured" && method === "PUT") {
+    const featured = cleanFeatured(await req.json().catch(() => null));
+    if (typeof featured === "string") return fail(400, featured);
+    await db
+      .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('featured', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+      .bind(JSON.stringify(featured), now())
+      .run();
+    return json({ featured: await readFeatured(db) });
   }
 
   // ---- guide ads (src/lib/adSettings.ts) ----

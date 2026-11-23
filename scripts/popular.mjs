@@ -16,3 +16,25 @@ try {
 } catch (e) {
   console.log(`popular: kept the saved ranking (${e.message})`);
 }
+
+// The category pages' featured games picked in Admin › Home spotlight (src/lib/featured.ts), baked into the pages so they are
+// right without a request; the page checks /api/config again in the browser for picks made after this build.
+const confUrl = process.env.CONFIG_URL || "https://gamelake.com/api/config";
+try {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 8000);
+  const res = await fetch(confUrl, { signal: ctrl.signal });
+  clearTimeout(timer);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const f = (await res.json()).featured;
+  if (!f || typeof f.cats !== "object" || Array.isArray(f.cats)) throw new Error("no featured picks");
+  const cats = {};
+  for (const [k, v] of Object.entries(f.cats)) {
+    if (!v || typeof v.game !== "string" || typeof v.tag !== "string") continue;
+    cats[k] = { game: v.game, tag: v.tag, ...(typeof v.from === "string" ? { from: v.from } : {}), ...(typeof v.to === "string" ? { to: v.to } : {}) };
+  }
+  writeFileSync(new URL("../src/data/featured.json", import.meta.url), JSON.stringify({ v: 1, cats }) + "\n");
+  console.log(`featured: ${Object.keys(cats).length} category picks`);
+} catch (e) {
+  console.log(`featured: kept the saved picks (${e.message})`);
+}

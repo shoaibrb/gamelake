@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import type { PublicAds } from "./adSettings";
+import type { FeaturedSetting } from "./featured";
 import type { HomeAuto, HomeSetting } from "./homeSpotlight";
 import type { BundleId, PublicGameSponsor, PublicReward, PublicSponsors } from "./sponsorTypes";
 
@@ -16,15 +17,15 @@ export type SponsorJigsawPic = { id: string; title: string; url: string; src: st
 export type DebugLog = { game: string; until: number };
 /** `adv`: the Advertise page is switched on (Admin › Sponsors), so the footer links to it. `ads` / `cmp`: guide ads and Google's
  * consent banner (Admin › Ads, src/lib/adSettings.ts), null while off. */
-type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null; adv: boolean; ads: PublicAds["ads"]; cmp: PublicAds["cmp"]; home: { set: HomeSetting | null; auto: HomeAuto | null } };
+type SiteConfig = { games: Record<string, GameSponsor>; bundles: PublicSponsors["bundles"]; jigsaw: SponsorJigsawPic[]; off: string[]; debug: DebugLog | null; adv: boolean; ads: PublicAds["ads"]; cmp: PublicAds["cmp"]; home: { set: HomeSetting | null; auto: HomeAuto | null }; featured: FeaturedSetting | null };
 
-const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], debug: null, adv: false, ads: null, cmp: null, home: { set: null, auto: null } };
+const EMPTY: SiteConfig = { games: {}, bundles: {}, jigsaw: [], off: [], debug: null, adv: false, ads: null, cmp: null, home: { set: null, auto: null }, featured: null };
 let pending: Promise<SiteConfig> | null = null;
 function load(): Promise<SiteConfig> {
   if (!pending)
     pending = fetch("/api/config")
       .then((r) => (r.ok ? r.json() : {}))
-      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null; adv?: boolean; home?: Partial<SiteConfig["home"]> } & Partial<PublicAds>) => ({
+      .then((j: { sponsors?: Partial<SiteConfig>; off?: string[]; debug?: DebugLog | null; adv?: boolean; home?: Partial<SiteConfig["home"]>; featured?: FeaturedSetting | null } & Partial<PublicAds>) => ({
         games: j.sponsors?.games ?? {},
         bundles: j.sponsors?.bundles ?? {},
         jigsaw: j.sponsors?.jigsaw ?? [],
@@ -34,6 +35,7 @@ function load(): Promise<SiteConfig> {
         ads: j.ads ?? null,
         cmp: j.cmp ?? null,
         home: { set: j.home?.set ?? null, auto: j.home?.auto ?? null },
+        featured: j.featured && typeof j.featured.cats === "object" ? j.featured : null,
       }))
       .catch(() => EMPTY);
   return pending;
@@ -70,6 +72,11 @@ export function useGameSponsor(gameId: string | null): GameSponsor | undefined {
 /** The home spotlight's rules and automatic pick (null until loaded). */
 export function useHomeConfig(on = true): SiteConfig["home"] | null {
   return useConfig(on)?.home ?? null;
+}
+
+/** The category pages' featured picks (null until loaded or when they couldn't be fetched). */
+export function useFeaturedConfig(on = true): FeaturedSetting | null {
+  return useConfig(on)?.featured ?? null;
 }
 
 /** The settings once loaded (resolves to empty ones if they can't be fetched). For code that has to wait for them. */

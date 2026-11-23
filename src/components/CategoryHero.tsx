@@ -1,17 +1,18 @@
-import { IntentLink } from "@/components/IntentLink";
 import type { Category, Game } from "@/lib/games";
-import { coverAlt, coverUrl } from "@/lib/gameCovers";
+import { coverAlt } from "@/lib/gameCovers";
+import featuredData from "@/data/featured.json";
+import type { FeaturedSetting } from "@/lib/featured";
 import { hasPopular } from "@/lib/popular";
 import type { Locale } from "@/lib/i18n";
-import { GameArt } from "./GameArt";
+import { CategoryFeature, type FeatureItem } from "./CategoryFeature";
 import { gameHref } from "./GameCard";
 import x from "./categoryHero.module.css";
 import g from "./guides.module.css";
 
 /**
  * The banner on every category page (16 Nov 2026, Shoaib: "be consistent", like the parkour page): the category's own
- * sky with one motif, the badge, title and intro, and this week's most played game in the category with its Play
- * button, plus the next four (src/lib/popular.ts). Without play data it shows the category's first game and no ranking.
+ * sky with one motif, the badge, title and intro, and this week's most played game in the category (or the game picked
+ * in Admin › Home spotlight › Category pages, src/lib/featured.ts) with its Play button, plus the next four (src/lib/popular.ts). Without play data it shows the category's first game and no ranking.
  */
 const THEME: Record<Category, { top: string; mid: string; accent: string }> = {
   board: { top: "#3a2a12", mid: "#6b4a1c", accent: "#ffc93c" },
@@ -98,33 +99,6 @@ function Motif({ category, accent }: { category: Category; accent: string }) {
   );
 }
 
-function Cover({
-  game,
-  locale,
-  className,
-}: {
-  game: Game;
-  locale: Locale;
-  className?: string;
-}) {
-  const cv = coverUrl(game.art);
-  return cv ? (
-    // eslint-disable-next-line @next/next/no-img-element -- static export
-    <img
-      className={className}
-      src={cv}
-      alt={coverAlt(locale, game.name[locale])}
-      width={720}
-      height={720}
-      decoding="async"
-    />
-  ) : (
-    <span className={className}>
-      <GameArt art={game.art} alt={coverAlt(locale, game.name[locale])} />
-    </span>
-  );
-}
-
 export function CategoryHero({
   locale,
   category,
@@ -148,8 +122,8 @@ export function CategoryHero({
   play: (name: string) => string;
 }) {
   const th = THEME[category];
-  const first = ranked[0];
-  const next = hasPopular ? ranked.slice(1, 5) : [];
+  // the card picks from these (a pinned game may sit anywhere in the list); 40 keeps every category whole
+  const items: FeatureItem[] = ranked.slice(0, 40).map((gm) => ({ id: gm.id, href: gameHref(locale, gm), name: gm.name[locale], alt: coverAlt(locale, gm.name[locale]), art: gm.art }));
   return (
     <section
       className={x.hero}
@@ -173,40 +147,15 @@ export function CategoryHero({
             </h1>
             <p className={x.lead}>{intro}</p>
           </div>
-          {first && (
-            <div className={x.card}>
-              {hasPopular && <p className={x.cardHead}>{mostPlayed}</p>}
-              <IntentLink href={gameHref(locale, first)} className={x.feature} data-game={first.id}>
-                <Cover game={first} locale={locale} className={x.featureImg} />
-                {hasPopular && <span className={x.rank}>1</span>}
-              </IntentLink>
-              <IntentLink href={gameHref(locale, first)} className={x.cta} data-game={first.id}>
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M7 4.5v15l12.5-7.5z" />
-                </svg>
-                {play(first.name[locale])}
-              </IntentLink>
-              {next.length > 0 && (
-                <ol className={x.next} start={2}>
-                  {next.map((gm, i) => (
-                    <li key={gm.id}>
-                      <IntentLink href={gameHref(locale, gm)} className={x.nextRow} data-game={gm.id}>
-                        <span className={x.nextRank}>{i + 2}</span>
-                        <Cover game={gm} locale={locale} className={x.thumb} />
-                        <span className={x.nextName}>{gm.name[locale]}</span>
-                      </IntentLink>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </div>
-          )}
+          <CategoryFeature
+            locale={locale}
+            category={category}
+            items={items}
+            ranked={hasPopular}
+            built={featuredData as FeaturedSetting}
+            mostPlayed={mostPlayed}
+            play={Object.fromEntries(ranked.slice(0, 40).map((gm) => [gm.id, play(gm.name[locale])]))}
+          />
         </div>
       </div>
     </section>

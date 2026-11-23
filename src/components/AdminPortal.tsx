@@ -66,7 +66,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   sponsors: ["Sponsors", "Who sponsors what, where it shows, and what it earned them. Shown on gamelake.com only, never in embeds."],
   ads: ["Ads", "AdSense on guide pages: switches, ad units, languages and guides left out."],
   developers: ["Developers", "Game submissions and the sites that embed our games."],
-  home: ["Home spotlight", "The big game and the four quick games on the home page: picked here per language, or automatic."],
+  home: ["Home spotlight", "The big game and the four quick games on the home page, and the featured game of each category page: picked here, or automatic."],
   team: ["Team", "Who can use this portal, and what each person may do."],
 };
 /** The period choices on the insight pages (days; 1 = today). */
@@ -89,7 +89,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   health: ["Health", "See errors, switch games off for repairs, turn on detailed logging"],
   moderation: ["Moderation", "Read chat reports and logs, mute, ban and answer appeals"],
   mail: ["Inbox", "Read and answer hello@gamelake.com, edit the email template"],
-  home: ["Home spotlight", "Pick the games at the top of the home page"],
+  home: ["Home spotlight", "Pick the games at the top of the home and category pages"],
   export: ["Export data", "Download reports (PDF/CSV), print case files, sponsor PDFs and share links. Off unless ticked"],
   accounts: ["Account tools", "Make one-time password links, edit scores, give XP, badges and rewards. Off unless ticked"],
 };

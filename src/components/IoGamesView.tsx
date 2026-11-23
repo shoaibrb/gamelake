@@ -1,12 +1,17 @@
 import { IntentLink as Link } from "@/components/IntentLink";
-import { countLine } from "@/lib/countLine";
+import featuredData from "@/data/featured.json";
+import type { FeaturedSetting } from "@/lib/featured";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { coverAlt, coverUrl } from "@/lib/gameCovers";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { ioAlternates, ioEntries, ioHref, ioMore, ioPath, ioSwitcher, ioWords } from "@/lib/ioGames";
+import { ioPage, type IoPageWords } from "@/lib/ioPage";
+import { byPopularity } from "@/lib/popular";
+import { quickStart } from "@/content/quickstart";
 import { partialMetadata, siteUrl } from "@/lib/seo";
 import type { XEntry } from "@/lib/christmas";
 import { GameArt } from "./GameArt";
+import { IoHeroCta } from "./IoHeroCta";
 import { SiteShell } from "./SiteShell";
 import { PageTracker } from "./PageTracker";
 import x from "./parkour.module.css";
@@ -18,39 +23,63 @@ export function ioMetadata(locale: Locale) {
   return partialMetadata({ locale, title: w.title, description: w.description, alternates: ioAlternates, share: "io" });
 }
 
-/** A green cutting mat seen from above: two squads' slime land, a line looping out of one, and the blobs at its ends. */
-function MatArt() {
-  return (
-    <svg className={x.sky} viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-      <g stroke="#d9f2c8" strokeOpacity="0.07" strokeWidth="2">
-        {Array.from({ length: 16 }, (_, i) => (
-          <path key={`v${i}`} d={`M${560 + i * 40} 0 V420`} />
-        ))}
-        {Array.from({ length: 11 }, (_, i) => (
-          <path key={`h${i}`} d={`M560 ${i * 40} H1200`} />
-        ))}
-      </g>
-      <path d="M720 300 q-40 -70 30 -110 q70 -30 120 20 q50 60 0 110 q-70 40 -150 -20z" fill="#ff7aa8" opacity="0.9" />
-      <path d="M980 150 q30 -60 100 -40 q70 30 50 110 q-30 60 -110 40 q-70 -40 -40 -110z" fill="#5fd3e8" opacity="0.9" />
-      <path d="M860 250 C 930 300, 1000 300, 1020 240 S 990 140, 1040 120" fill="none" stroke="#ff7aa8" strokeWidth="14" strokeLinecap="round" strokeDasharray="1 22" opacity="0.85" />
-      <circle cx="1040" cy="120" r="22" fill="#ff7aa8" />
-      <circle cx="1034" cy="114" r="6" fill="#fff" opacity="0.7" />
-      <circle cx="770" cy="240" r="20" fill="#ff4f8a" />
-      <circle cx="1070" cy="200" r="20" fill="#2fb4d0" />
-    </svg>
+/** Each io game's own colour (its cover's) and the ink that reads on it: the cards' Play buttons and outlines. */
+const COLOUR: Record<keyof IoPageWords["games"], [string, string]> = {
+  goosquad: ["#ff6f9f", "#1d0b12"],
+  kitefight: ["#f5b04a", "#2a1600"],
+  fireflychoir: ["#f2c86b", "#1a1400"],
+  shadowtag: ["#f4e04d", "#1c1a05"],
+  dominorush: ["#ff5a4e", "#1f0605"],
+};
+/** Where each cover sits in the hero's patchwork on wide screens: left, top, size, turn. */
+const PATCH: [number, number, number, number][] = [
+  [0, 30, 300, -4],
+  [270, 0, 220, 5],
+  [300, 240, 200, -3],
+  [500, 60, 180, 4],
+  [470, 260, 210, -6],
+];
+
+function Cover({ e, locale, className, lazy = true }: { e: XEntry; locale: Locale; className?: string; lazy?: boolean }) {
+  const cv = coverUrl(e.game.art);
+  return cv ? (
+    // eslint-disable-next-line @next/next/no-img-element -- static export
+    <img className={className} src={cv} alt={coverAlt(locale, e.name[locale])} width={720} height={720} loading={lazy ? "lazy" : undefined} decoding="async" />
+  ) : (
+    <span className={className}>
+      <GameArt art={e.game.art} alt={coverAlt(locale, e.name[locale])} />
+    </span>
   );
 }
 
+const PlayIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M7 4.5v15l12.5-7.5z" />
+  </svg>
+);
+
+/**
+ * The io category's page, built to the canvas Shoaib approved on 23 Nov 2026:
+ * the five covers as a patchwork, "Pick a room", a table to choose the first game, how each plays, what io games are, tips,
+ * guides, more big rooms and an FAQ. Words in src/lib/ioPage.ts; every game's hook is its blurb and its steps its How to play lines.
+ */
 export function IoGamesView({ locale }: { locale: Locale }) {
   const w = ioWords[locale]!;
+  const p = ioPage[locale];
   const home = localePath(locale);
   const url = `${siteUrl}${ioPath(locale)!}`;
   const main = ioEntries();
   const more = ioMore();
   const listed = [...main, ...more];
-  const cover = (e: XEntry) => coverUrl(e.game.art);
   const guides = main.flatMap((e) => localizedArticlesForGame(locale, e.game.id));
-  const first = main[0];
+  const ranked = byPopularity(main.map((e) => ({ id: e.game.id, e }))).map((r) => r.e);
+  const words = (e: XEntry) => p.games[e.game.id as keyof IoPageWords["games"]];
+  const colour = (e: XEntry) => COLOUR[e.game.id as keyof IoPageWords["games"]] ?? ["#c8f53b", "#0d1420"];
+  const style = (e: XEntry) => ({ "--g": colour(e)[0], "--g-ink": colour(e)[1] }) as React.CSSProperties;
+  const howTo = (e: XEntry) => {
+    const arts = localizedArticlesForGame(locale, e.game.id);
+    return arts.find((a) => a.slug.startsWith("how-to-play")) ?? arts[0];
+  };
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -69,7 +98,7 @@ export function IoGamesView({ locale }: { locale: Locale }) {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: w.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
     },
     {
       "@context": "https://schema.org",
@@ -80,80 +109,193 @@ export function IoGamesView({ locale }: { locale: Locale }) {
       ],
     },
   ];
-  const card = (e: XEntry, feature: boolean) => {
-    const id = e.game.id;
-    const cv = cover(e);
-    return (
-      <Link key={id} href={ioHref(locale, e)} className={`${x.game} ${feature ? x.feature : ""}`}>
-        <div className={x.cv}>
-          {cv ? (
-            // eslint-disable-next-line @next/next/no-img-element -- static export
-            <img src={cv} alt={coverAlt(locale, e.name[locale])} width={720} height={720} loading="lazy" decoding="async" />
-          ) : (
-            <GameArt art={e.game.art} alt={coverAlt(locale, e.name[locale])} />
-          )}
-        </div>
-        <h3>{e.name[locale]}</h3>
-        <p>{e.game.blurb[locale]}</p>
-      </Link>
-    );
-  };
   return (
     <SiteShell locale={locale} alternates={ioSwitcher()}>
       <PageTracker page="io" locale={locale} />
-      <main className={x.page}>
-        <section className={`${x.hero} ${io.hero}`} aria-labelledby="io-title">
-          <MatArt />
+      <main className={io.page}>
+        <section className={io.hero} aria-labelledby="io-title">
           <div className={x.inner}>
             <nav aria-label={w.breadcrumb} className={`${g.crumbs} ${x.crumbs}`}>
               <Link href={home}>GameLake</Link>
               <span aria-hidden="true">›</span>
               <span aria-current="page">{w.nav}</span>
             </nav>
-            <div className={x.heroGrid}>
-              <div className={x.heroText}>
-                <p className={x.kicker}>{countLine(locale, listed.map((e) => e.game), false)}</p>
-                <h1 id="io-title" className={x.title}>
+            <div className={io.heroGrid}>
+              <div className={io.heroText}>
+                <p className={io.badge}>{p.badge.replace("{n}", String(main.length))}</p>
+                <h1 id="io-title" className={io.title}>
                   {w.h1}
                 </h1>
-                <p className={x.lead}>{w.intro}</p>
+                <p className={io.lead}>{p.lead}</p>
+                <IoHeroCta
+                  locale={locale}
+                  items={ranked.map((e) => ({ id: e.game.id, href: ioHref(locale, e), name: e.name[locale] }))}
+                  built={featuredData as FeaturedSetting}
+                  play={w.play}
+                  friends={p.friends}
+                />
               </div>
-              {first && (
-                <div className={x.card}>
-                  <Link href={ioHref(locale, first)} className={x.heroCard}>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-                    <img src={cover(first) ?? ""} alt={coverAlt(locale, first.name[locale])} width={720} height={720} />
-                  </Link>
-                  <Link href={ioHref(locale, first)} className={x.cta}>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M7 4.5v15l12.5-7.5z" />
-                    </svg>
-                    {w.play}
-                  </Link>
-                </div>
-              )}
+              <div className={io.patch} aria-hidden="true">
+                {main.map((e, i) => {
+                  const [l, t, s, r] = PATCH[i % PATCH.length];
+                  return (
+                    <Link
+                      key={e.game.id}
+                      href={ioHref(locale, e)}
+                      tabIndex={-1}
+                      className={io.tile}
+                      style={{ ...style(e), "--l": `${l}px`, "--t": `${t}px`, "--s": `${s}px`, "--r": `${r}deg` } as React.CSSProperties}
+                    >
+                      <Cover e={e} locale={locale} lazy={false} />
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
 
         <div className={x.inner}>
-          <section className={x.sec} aria-labelledby="io-games">
-            <h2 id="io-games">{w.gamesH2}</h2>
-            <p className={x.sub}>{w.gamesText}</p>
-            <div className={x.grid}>{main.map((e) => card(e, true))}</div>
+          <section className={io.sec} aria-labelledby="io-pick">
+            <h2 id="io-pick">{p.pickH2}</h2>
+            <p className={io.sub}>{p.pickSub}</p>
+            <div className={io.rooms}>
+              {main.map((e) => {
+                const gw = words(e);
+                return (
+                  <article key={e.game.id} className={io.room} style={style(e)}>
+                    <Link href={ioHref(locale, e)} className={io.roomCover} tabIndex={-1}>
+                      <Cover e={e} locale={locale} />
+                    </Link>
+                    <div className={io.roomBody}>
+                      <h3>
+                        <Link href={ioHref(locale, e)}>{e.name[locale]}</Link>
+                      </h3>
+                      <p>{e.game.blurb[locale]}</p>
+                      <div className={io.chips}>
+                        <span className={io.chip}>{gw.squads ? p.squads : p.solo}</span>
+                        <span className={io.chip}>{gw.kind}</span>
+                      </div>
+                      <Link href={ioHref(locale, e)} className={io.play} data-game={e.game.id}>
+                        <PlayIcon />
+                        {p.playShort}
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </section>
 
-          <section className={x.sec} aria-labelledby="io-more">
-            <h2 id="io-more">{w.moreH2}</h2>
-            <p className={x.sub}>{w.moreText}</p>
-            <div className={x.grid}>{more.map((e) => card(e, false))}</div>
+          <section className={io.sec} aria-labelledby="io-first">
+            <h2 id="io-first">{p.tableH2}</h2>
+            <p className={io.sub}>{p.tableSub}</p>
+            <div className={io.tableWrap}>
+              <table className={io.table}>
+                <thead>
+                  <tr>
+                    {p.heads.map((h) => (
+                      <th key={h} scope="col">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {main.map((e) => {
+                    const gw = words(e);
+                    return (
+                      <tr key={e.game.id} style={style(e)}>
+                        <th scope="row">
+                          <Link href={ioHref(locale, e)}>{e.name[locale]}</Link>
+                        </th>
+                        <td data-h={p.heads[1]}>{gw.win}</td>
+                        <td data-h={p.heads[2]}>{gw.squads ? p.squads : p.solo}</td>
+                        <td data-h={p.heads[3]}>{gw.ctl}</td>
+                        <td data-h={p.heads[4]}>{gw.first}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className={io.sec} aria-labelledby="io-how">
+            <h2 id="io-how">{p.howH2}</h2>
+            <p className={io.sub}>{p.howSub}</p>
+            <div className={io.spots}>
+              {main.map((e, i) => {
+                const steps = quickStart(locale, e.game.id, e.game.id) ?? [];
+                const guide = howTo(e);
+                return (
+                  <div key={e.game.id} className={`${io.spot} ${i % 2 ? io.flip : ""}`} style={style(e)}>
+                    <Link href={ioHref(locale, e)} className={io.spotCover} tabIndex={-1}>
+                      <Cover e={e} locale={locale} />
+                    </Link>
+                    <div className={io.spotBody}>
+                      <h3>{e.name[locale]}</h3>
+                      <ol className={io.steps}>
+                        {steps.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ol>
+                      <div className={io.spotLinks}>
+                        <Link href={ioHref(locale, e)} className={io.play} data-game={e.game.id}>
+                          <PlayIcon />
+                          {w.play.replace("{name}", e.name[locale])}
+                        </Link>
+                        {guide && (
+                          <Link href={localizedArticlePath(guide)} className={io.textLink}>
+                            {p.guide} ›
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className={io.sec} aria-labelledby="io-what">
+            <h2 id="io-what">{p.whatH2}</h2>
+            <div className={io.what}>
+              <div className={io.prose}>
+                {p.what.map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
+              </div>
+              <ul className={io.facts}>
+                {p.facts.map(([t, d]) => (
+                  <li key={t}>
+                    <b>{t}</b>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section className={io.sec} aria-labelledby="io-tips">
+            <h2 id="io-tips">{w.tipsH2}</h2>
+            <p className={io.sub}>{p.tipsSub}</p>
+            <ol className={io.tips}>
+              {p.tips.map(([t, d], i) => (
+                <li key={t}>
+                  <span className={io.num}>{i + 1}</span>
+                  <b>{t}</b>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ol>
           </section>
 
           {guides.length > 0 && (
-            <section className={x.sec} aria-labelledby="io-guides">
+            <section className={io.sec} aria-labelledby="io-guides">
               <h2 id="io-guides">{w.guidesH2}</h2>
               <ul className={x.guides}>
-                {guides.slice(0, 6).map((a) => (
+                {guides.slice(0, 8).map((a) => (
                   <li key={a.slug}>
                     <Link href={localizedArticlePath(a)}>{a.title}</Link>
                   </li>
@@ -162,18 +304,22 @@ export function IoGamesView({ locale }: { locale: Locale }) {
             </section>
           )}
 
-          <section className={x.sec} aria-labelledby="io-tips">
-            <h2 id="io-tips">{w.tipsH2}</h2>
-            <ol className={x.tips}>
-              {w.tips.map((t) => (
-                <li key={t}>{t}</li>
+          <section className={io.sec} aria-labelledby="io-more">
+            <h2 id="io-more">{w.moreH2}</h2>
+            <p className={io.sub}>{w.moreText}</p>
+            <div className={io.more}>
+              {more.map((e) => (
+                <Link key={e.game.id} href={ioHref(locale, e)} className={io.moreCard} data-game={e.game.id}>
+                  <Cover e={e} locale={locale} />
+                  <span>{e.name[locale]}</span>
+                </Link>
               ))}
-            </ol>
+            </div>
           </section>
 
-          <section className={`${x.sec} ${x.faq}`} aria-labelledby="io-faq">
+          <section className={`${io.sec} ${x.faq}`} aria-labelledby="io-faq">
             <h2 id="io-faq">{w.faqH2}</h2>
-            {w.faq.map(([q, a]) => (
+            {p.faq.map(([q, a]) => (
               <div key={q} className={x.qa}>
                 <h3>{q}</h3>
                 <p>{a}</p>

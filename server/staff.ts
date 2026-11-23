@@ -80,6 +80,6 @@ export function permFor(path: string): Perm | null {
   if (path === "health" || path.startsWith("health/")) return "health";
   if (path === "moderation" || path.startsWith("moderation/")) return "moderation";
   if (path === "mail" || path.startsWith("mail/")) return "mail";
-  if (path === "home") return "home";
+  if (path === "home" || path === "featured") return "home";
   return null;
 }
