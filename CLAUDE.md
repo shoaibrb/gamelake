@@ -1218,7 +1218,10 @@ do now" line sits above it with the buttons, choices dock above the hand.
   `CardArt` (briscola/ItalianCard.tsx, also the guide diagrams) draws the picture + a small corner index; Truco maps its suits
   (swords, clubs, coins, cups → 2, 3, 0, 1) and 10/11/12 → ranks 8/9/10 and keeps the Spanish number in the corner. Cut by
   `/home/claude/tools/napoletane/cut.py` (sheets saved there), framed by `compose.py <repo>`; offline folders in offline-games.json.
-- Still to do from the canvas: the duels' full layout (capture hint, score card), then the solitaires.
+- Duels (23 Nov 2026): Scopa has the capture hint pill (`takeLine`, "Your 7 takes 3 + 4 or 7", 12 locales), a "what to do now" line
+  above the hand (`.prompt`/`.line`), table cards sized over 1–3 rows from the room left and capped under the hand, and the score card on
+  wide tables (`.scoreCard`, W ≥ 700). `useTableHeight` measures from the table's own top to the window's bottom (above the phone tab bar,
+  92 px), so every card game sized by it fits on a phone's page. Solitaires checked against the canvas: already sized by height, no change.
 
 ## Keeping phone players and bringing them back (23 Nov 2026)
 Shoaib left the picks to me on the canvas "GameLake: keeping phone players and bringing them back"
