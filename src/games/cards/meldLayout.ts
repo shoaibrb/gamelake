@@ -73,7 +73,10 @@ export function useTableHeight(stage: RefObject<HTMLElement | null>): number {
       const full = root.classList.contains("gl-full");
       const table = stage.current?.querySelector<HTMLElement>("[data-room-table]") ?? stage.current?.closest<HTMLElement>("[data-room-table]");
       const narrow = window.innerWidth < 640;
-      const next = full && table ? table.clientHeight : Math.max(470, Math.min(920, window.innerHeight - (narrow ? 300 : 250)));
+      // on the page: from the table's own top down to the window's bottom (above the phone tab bar), so the whole table is on screen
+      const top = table ? table.getBoundingClientRect().top + window.scrollY : narrow ? 252 : 200;
+      const room = window.innerHeight - Math.min(top, narrow ? 300 : 260) - (narrow ? 92 : 24);
+      const next = full && table ? table.clientHeight : Math.max(420, Math.min(920, room));
       setH((p) => (Math.abs(p - next) > 2 ? next : p));
     };
     measure();

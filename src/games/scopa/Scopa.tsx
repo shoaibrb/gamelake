@@ -562,6 +562,13 @@ export function Scopa({ locale }: { locale: Locale }) {
     return best;
   })();
   const hand = m ? sortHand(m.hands[0]) : [];
+  /** Wide tables get the score card of the approved duel layout; narrow ones keep the score in the bar. */
+  const wide = W >= 700;
+  const teamPile = (tm: number) => {
+    if (!m) return "";
+    const seats = N === 4 ? [tm, tm + 2] : [tm];
+    return t.pileLine(seats.reduce((a, j) => a + m.won[j].length, 0), seats.reduce((a, j) => a + m.scope[j], 0));
+  };
   const shown = linger && linger.view.length ? linger.view : (m?.table ?? []);
   const tot = m?.totals ?? [0, 0];
   const turnLabel = !m ? "" : m.phase !== "play" ? "—" : m.turn > 0 ? t.hopsTurn(seatName(m.turn)) : m.turn === 0 && !linger ? v.yourTurn : "";
@@ -610,9 +617,11 @@ export function Scopa({ locale }: { locale: Locale }) {
             <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "var(--splash)" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
             {turnLabel}
           </span>
-          <Stat label={`${t.pointsLabel} (${TARGET})`}>
-            <b>{tot[0]}</b>–<b>{tot[1]}</b>
-          </Stat>
+          {!wide && (
+            <Stat label={`${t.pointsLabel} (${TARGET})`}>
+              <b>{tot[0]}</b>–<b>{tot[1]}</b>
+            </Stat>
+          )}
         </>
       }
       mood={mood}
@@ -647,6 +656,21 @@ export function Scopa({ locale }: { locale: Locale }) {
           )
         ) : (
           <div className={s.table} role="group" aria-label={t.help} data-phase={m.phase} style={{ "--ct": `${cwT}px` } as CSSProperties}>
+            {wide && (
+              <div className={s.scoreCard} aria-label={`${t.pointsLabel} (${TARGET})`}>
+                <div className={s.scoreHead}>
+                  <span>{t.pointsLabel}</span>
+                  <span>{TARGET}</span>
+                </div>
+                {[0, 1].map((tm) => (
+                  <div key={tm} className={s.scoreRow} data-me={tm === 0 || undefined}>
+                    <span>{teamLabel(tm)}</span>
+                    <small>{teamPile(tm)}</small>
+                    <b>{tot[tm]}</b>
+                  </div>
+                ))}
+              </div>
+            )}
             <div className={s.opps}>
               {opps.map((j) => (
                 <span key={j} className={s.opp} data-turn={(m.turn === j && m.phase === "play") || undefined}>
