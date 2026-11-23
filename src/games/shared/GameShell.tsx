@@ -53,11 +53,14 @@ import { ModeSeg } from "./ModeSeg";
 import { HopsBadge } from "@/components/HopsBadge";
 import { HopsBubble } from "./HopsBubble";
 import { RewardUnlock, newRewards } from "./RewardUnlock";
+import dynamic from "next/dynamic";
 import { HopHide, HopShow, useHopFold } from "./HopFold";
 import { HopChipContext } from "./HopChip";
 import { RoomFrame, roomCss, roomEnd, roomQuiet, roomStyle, type RoomSpec } from "./cardroom/RoomFrame";
 import { VelvetFrame, velvetFrameCss, type VelvetFrameSpec } from "./velvet/VelvetFrame";
 import { cz } from "./cozy/Cozy";
+// only on end cards: its words, the push code and the game names load when a card first shows
+const ComeBack = dynamic(() => import("./ComeBack").then((m) => m.ComeBack), { ssr: false });
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -673,7 +676,12 @@ export function GameShell(props: Props) {
                   ))}
                 </div>
               ),
-              rewards: <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />,
+              rewards: (
+                <>
+                  <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />
+                  <ComeBack locale={p.locale} />
+                </>
+              ),
               share: (
                 <ShareButton
                   locale={p.locale}
@@ -743,6 +751,7 @@ export function GameShell(props: Props) {
                 ))}
               </div>
               <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />
+              <ComeBack locale={p.locale} />
               {goal && <p className={ms.nextHat}>{t.nextHat(goal)}</p>}
               <div className={ms.endActions}>
                 <ShareButton

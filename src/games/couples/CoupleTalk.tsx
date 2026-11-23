@@ -45,6 +45,9 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
   const stage = useRef<HTMLDivElement>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const seenLines = useRef<number[]>([]);
+  // every card of the deck as a list (people from AI answers often came for the questions, not a game of cards)
+  const [list, setList] = useState(false);
+  const [aloneOff, setAloneOff] = useState(false);
 
   const say = useCallback((m: Mood, text: string) => {
     setMood(m);
@@ -95,6 +98,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
     const rounds = pickRounds(items, !!meta.fixed, pack, meta.fixed ? 999 : count, rnd, loadSeen(meta.id));
     saveSeen(meta.id, rounds.map((r) => r.id));
     setG({ rounds, i: 0 });
+    setList(false);
     say("happy", x.startHint);
   };
 
@@ -242,7 +246,36 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
       body = titleCard;
     } else {
       counter = x.card(g.i + 1, g.rounds.length);
-      body = (
+      const canSend = modes.some((m) => m.id === "online");
+      const toPartner = () => {
+        setPlayLink({ kind: "invite" });
+        toMode("online");
+      };
+      body = list ? (
+        <div className={s.allList}>
+          <p className={s.mini}>{x.listHint}</p>
+          <ol>
+            {g.rounds.map((r, k) => (
+              <li key={r.id}>
+                <button type="button" aria-current={k === g.i || undefined} onClick={() => { setG({ ...g, i: k }); setList(false); vel.sfx.pick(); }}>
+                  <span>{k + 1}</span>
+                  {textsOf(items[r.id], locale)[0]}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className={s.aloneRow}>
+            <button type="button" className={s.go} onClick={() => setList(false)}>
+              {x.toCards}
+            </button>
+            {canSend && (
+              <button type="button" className={s.ghost} onClick={toPartner}>
+                {x.sendPartner}
+              </button>
+            )}
+          </div>
+        </div>
+      ) : (
         <>
           {cardView(g.rounds[g.i], g.i, g.rounds.length, t.player((g.i % 2) + 1))}
           <div className={s.nav}>
@@ -253,6 +286,32 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
               {g.i + 1 >= g.rounds.length ? x.finish : x.next}
             </button>
           </div>
+          {g.i >= 2 && !aloneOff && g.rounds.length > 3 && (
+            <div className={s.alone} role="region" aria-label={x.aloneTitle}>
+              <div className={s.aloneHead}>
+                <strong>{x.aloneTitle}</strong>
+                <button type="button" className={s.aloneX} aria-label={x.close} onClick={() => setAloneOff(true)}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+              </div>
+              <p>{x.aloneSub}</p>
+              <div className={s.aloneRow}>
+                <button type="button" className={s.go} onClick={() => { setList(true); setAloneOff(true); }}>
+                  {x.seeAll(g.rounds.length)}
+                </button>
+                {canSend && (
+                  <button type="button" className={s.ghost} onClick={toPartner}>
+                    {x.sendPartner}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+          {(aloneOff || g.i < 2) && g.rounds.length > 3 && (
+            <button type="button" className={s.doneNow} onClick={() => setList(true)}>
+              {x.seeAll(g.rounds.length)}
+            </button>
+          )}
           {g.i >= 4 && g.i + 1 < g.rounds.length && (
             <button type="button" className={s.doneNow} onClick={() => finishLocal(g.i + 1)}>
               {x.doneNow}

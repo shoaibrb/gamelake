@@ -272,3 +272,19 @@
   .jarRow { grid-template-columns: clamp(140px, 22cqi, 200px) minmax(0, 1fr); gap: clamp(20px, 4cqi, 44px); }
   .jarSide { display: block; }
 }
+
+/* Talk decks: every card as a list, and the bar for someone reading on their own (from the 3rd card). */
+.allList { display: flex; flex-direction: column; gap: 10px; width: min(560px, 100%); align-self: center; }
+.allList ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.allList li button { appearance: none; width: 100%; display: flex; gap: 12px; align-items: baseline; text-align: start; padding: 12px 14px; border: 0; border-radius: var(--v-radius, 12px); background: var(--v-card); color: var(--v-card-ink); font: 600 1rem/1.35 var(--v-title-font, var(--font-sans, Figtree, system-ui, sans-serif)); cursor: pointer; }
+.allList li button span { flex: none; min-width: 1.6em; color: color-mix(in srgb, var(--v-card-ink) 60%, transparent); font-weight: 800; }
+.allList li button[aria-current] { outline: 3px solid var(--v-accent); outline-offset: -3px; }
+.allList li button:focus-visible { outline: 3px solid var(--v-accent2); outline-offset: 2px; }
+.alone { width: min(560px, 100%); align-self: center; box-sizing: border-box; padding: 12px 14px 14px; border-radius: var(--v-radius, 14px); background: var(--v-card); color: var(--v-card-ink); display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); animation: deal 260ms ease-out; }
+.alone p { margin: 0; font-size: 0.9rem; line-height: 1.4; color: color-mix(in srgb, var(--v-card-ink) 78%, transparent); }
+.aloneHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.aloneX { appearance: none; flex: none; width: 44px; height: 44px; margin: -8px -8px -8px 0; border: 0; border-radius: 12px; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.aloneX:focus-visible { outline: 3px solid var(--v-accent2); }
+.aloneRow { display: flex; flex-wrap: wrap; gap: 8px; }
+.aloneRow > button { flex: 1 1 140px; }
+@media (prefers-reduced-motion: reduce) { .alone { animation: none; } }

@@ -1220,6 +1220,18 @@ do now" line sits above it with the buttons, choices dock above the hand.
   `/home/claude/tools/napoletane/cut.py` (sheets saved there), framed by `compose.py <repo>`; offline folders in offline-games.json.
 - Still to do from the canvas: the duels' full layout (capture hint, score card), then the solitaires.
 
+## Keeping phone players and bringing them back (23 Nov 2026)
+Shoaib left the picks to me on the canvas "GameLake: keeping phone players and bringing them back"
+(https://claude.ai/artifact/CjgTuKngMkt9Wy7u5K729z), after the first week's numbers (17–23 Nov: talk decks lost 80–95% of phone rounds
+within ~40 s, mostly lone visitors from ChatGPT; only 8% came back the next day).
+- Talk decks (`CoupleTalk.tsx`, same phone): a "See all 21" link under the cards from the first card, and from the 3rd card a "Reading on
+  your own?" bar (See all / Send to partner = the invite step, × hides it) — the deck as a list (`.allList`, tap a question to jump to its
+  card). Strings `aloneTitle`… in couples/strings.ts. Guess decks are unchanged (they need two people's answers).
+- Every end card: `ComeBack` (src/games/shared/ComeBack.tsx, loaded lazily by GameShell inside the `rewards` slot, so every skin shows it)
+  says when tomorrow's daily comes out (this game's if it is in `DAILY_BITS`, else dailies in general; countdown to local midnight) with
+  Remind me = the existing 9 am push (`enablePush`). Drawn in the card's own ink (currentColor), no button when notifications are blocked
+  or unsupported, nothing in embeds.
+
 ## Pinball "Starlit Observatory" (22 Nov 2026)
 Shoaib picked A of the canvas "Pinball: own frame" (https://claude.ai/artifact/BtPsHjMNYJhG78jab7RY3Z). Room frame (GameShell `room` with
 `board: true`, `barBelow: !race`: Pause / New game sit in the bar; `ROOMS.pinball` night-navy bar, brass line, Cinzel from `/fonts/boardroom.css`,
