@@ -2139,6 +2139,23 @@ real Play can be seen (screen above the tab bar, cut by every clipping ancestor;
 real one meanwhile (`data-gl-docked` → visibility hidden in globals.css); it copies the loading fill too. Better still, fix the card
 so Play is on screen (sticky) and the dock never appears. Check: `/tmp`-free test = count buttons labelled Play on a 390 × 760 phone.
 
+## Building another io game: start from the saved tools (23 Nov 2026, Shoaib)
+The /home/claude/tools and /home/claude/tests folders do NOT survive between sessions (a new session started with only that day's
+scripts). The io games' scripts are saved on Shoaib's PC: `Documents\GameLake\backups\tools\gl-tools-2026-11-23.zip` (ask for the
+folder with device_request_folder_access, stage the zip, `unzip -o` it into /home/claude). Inside:
+- `tools/<game>/`: engine sims (`sim.ts`, `naive.ts` = a careless person's run length), `plugsim.ts` (the live plugin: tick time and
+  KB/s a seat), cover makers (`cover/` = a staged frame of the real renderer, esbuild + shot.py), guide writers (`guides.py`,
+  `splice_guides.py` for the 12 page guides), kite sprite sheets.
+- `tests/<game>/play.py pc|ph <locale>` (start card to the end card on out/ served at 8791), `net.py` (two browsers on wrangler dev 8788
+  + pages dev 8790), `full.py` (full-screen corners); shared io checks: `tests/ioland/land.py|start.py|end.py|port.py` (sideways and
+  upright phones, HUD positions), `tests/circle/circle.py` and `tests/wind/wind.py` (prediction: circling and wound-up headings),
+  `tests/near/*.py` (lagged sockets near others), `tests/io/`, `tests/featured/`.
+How to build the next io game fastest: copy Shadow Tag or Domino Rush (the newest; solo FFA, 30 Hz live plugin, `dropIn`, party
+rooms) and keep their shared parts: `predict.ts` (send the heading you fly, `angDiff` wrapped), the table-clock drawing of others,
+`useFirstFrame`, `IoControls`, the start card in `.card` with sticky Play, the HUD override block (minimap top left), `IO_IDS` + the
+`io` genre + `ioPage.games`/`COLOUR`/`PATCH`, `indexIn` where only one market searches it. At the end of a session that made new
+scripts, zip tests + tools again (no pictures) into `backups\tools\gl-tools-<date>.zip` and update this note.
+
 ## Two-player / co-op hub (21 Nov 2026)
 `src/lib/twoPlayerGames.ts` + `TwoPlayerGamesView.tsx` (friends page styles): /2-player-games/ and one page per language on its market's term
 (tr iki-kisilik-oyunlar, pt jogos-cooperativos, es juegos-cooperativos, pl gry-dla-2-osob, de spiele-fuer-2, fr jeux-coop,
