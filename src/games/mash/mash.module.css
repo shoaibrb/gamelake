@@ -19,6 +19,10 @@
 }
 :global(html.gl-full) .root {
   min-height: var(--gl-avail-h, calc(100dvh - 120px));
+  /* the desk runs to the screen's edges, the paper stays clear of the notch and the home bar */
+  padding-left: max(clamp(8px, 2vw, 22px), env(safe-area-inset-left));
+  padding-right: max(clamp(8px, 2vw, 22px), env(safe-area-inset-right));
+  padding-bottom: max(clamp(8px, 2vw, 22px), env(safe-area-inset-bottom));
   /* full screen: exactly the room there is; a long sheet scrolls inside instead of the game shrinking */
   height: var(--gl-avail-h, calc(100dvh - 120px));
 }

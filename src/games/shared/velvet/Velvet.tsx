@@ -132,7 +132,7 @@ export function MotifLayer({ motif }: { motif: Motif }) {
 /** The game's whole frame: backdrop, light, motif. Fills the lake edge to edge (pass `edge` to GameShell). */
 export function VelvetRoot({ theme, children, screen, className }: { theme: VTheme; children: ReactNode; screen?: string; className?: string }) {
   return (
-    <div className={`${v.root}${className ? ` ${className}` : ""}`} data-arch={theme.arch} data-screen={screen}>
+    <div className={`${v.root}${className ? ` ${className}` : ""}`} data-v-safe="" data-arch={theme.arch} data-screen={screen}>
       <MotifLayer motif={theme.motif} />
       {children}
     </div>

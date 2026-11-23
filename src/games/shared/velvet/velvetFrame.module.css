@@ -244,3 +244,7 @@
   overflow: auto;
   padding-bottom: env(safe-area-inset-bottom);
 }
+/* games that keep their own words clear of the home bar (VelvetRoot, MASH, Fortune Teller: data-v-safe) paint their backdrop under it */
+:global(html.gl-full) .body:has([data-v-safe]) {
+  padding-bottom: 0;
+}

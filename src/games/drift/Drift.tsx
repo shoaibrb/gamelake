@@ -821,7 +821,12 @@ export function Drift({ locale }: { locale: Locale }) {
     if (gg.mode === "online") return;
     if (gg.status === "over") return begin(gg.mode);
     if (gg.status !== "ready") return;
-    if (window.matchMedia("(pointer: coarse)").matches) lockLandscape();
+    // phones race in full screen (asked from the tap itself: iPhones have no browser full screen, so
+    // the page view would cut the pads off below the screen)
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      if (!ctl.full) ctl.toggleFull();
+      lockLandscape();
+    }
     gg.countAt = performance.now();
     gg.acc = 0;
     gg.last = performance.now();

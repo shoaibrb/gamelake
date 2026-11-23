@@ -65,8 +65,23 @@
   font-size: clamp(20px, 3.4vw, 26px);
   line-height: 1.15;
 }
+/* full screen: the track runs under the notch and the home bar to every edge; the bar, the HUD and the garage keep clear of them
+   (a padding on the root left dark bands round the race on an iPhone held sideways). The pads have their own safe-area padding. */
 :global(html.gl-full) .root.root {
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  padding: env(safe-area-inset-top) 0 0;
+}
+:global(html.gl-full) .root > :first-child {
+  margin-left: max(10px, env(safe-area-inset-left));
+  margin-right: max(10px, env(safe-area-inset-right));
+}
+:global(html.gl-full) .hud {
+  inset: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+:global(html.gl-full) .garage {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background-origin: border-box;
 }
 .body.body {
   align-items: stretch;

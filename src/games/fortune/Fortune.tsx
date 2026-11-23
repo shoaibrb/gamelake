@@ -466,7 +466,7 @@ export function Fortune({ locale }: { locale: Locale }) {
       lookStyle={vel.style}
       velvet={{}}
     >
-      <div className={f.root} data-mode={mode}>
+      <div className={f.root} data-v-safe="" data-mode={mode}>
         {stage}
       </div>
       <Particles ref={particles} />

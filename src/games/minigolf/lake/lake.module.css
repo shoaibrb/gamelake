@@ -391,3 +391,21 @@
     top: 80px;
   }
 }
+
+/* full screen: the course runs under the notch and the home bar (golf.module.css sets --sl/--sr/--sb), the controls stay clear of them */
+:global(html.gl-full) .camBtns {
+  translate: calc(-1 * var(--sr, 0px)) 0;
+}
+:global(html.gl-full) .take,
+:global(html.gl-full) .thinking {
+  translate: calc(-1 * var(--sr, 0px)) calc(-1 * var(--sb, 0px));
+}
+:global(html.gl-full) .items {
+  translate: var(--sl, 0px) calc(-1 * var(--sb, 0px));
+}
+:global(html.gl-full) .board {
+  translate: var(--sl, 0px) 0;
+}
+:global(html.gl-full) .hint {
+  translate: 0 calc(-1 * var(--sb, 0px));
+}

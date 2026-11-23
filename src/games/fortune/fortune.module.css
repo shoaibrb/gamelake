@@ -20,6 +20,10 @@
 }
 :global(html.gl-full) .root {
   min-height: var(--gl-avail-h, calc(100dvh - 120px));
+  /* the desk runs to the screen's edges, the paper stays clear of the notch and the home bar */
+  padding-left: max(clamp(14px, 3cqi, 40px), env(safe-area-inset-left));
+  padding-right: max(clamp(14px, 3cqi, 40px), env(safe-area-inset-right));
+  padding-bottom: max(clamp(14px, 3cqi, 40px), env(safe-area-inset-bottom));
   height: var(--gl-avail-h, calc(100dvh - 120px));
   overflow-y: auto;
 }

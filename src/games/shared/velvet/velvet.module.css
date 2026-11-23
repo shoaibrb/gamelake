@@ -114,6 +114,10 @@
 }
 :global(html.gl-full) .root {
   min-height: var(--gl-avail-h, calc(100dvh - 120px));
+  /* the backdrop runs to the screen's edges, the words stay clear of the notch and the home bar */
+  padding-left: max(clamp(14px, 2.6cqi, 30px), env(safe-area-inset-left));
+  padding-right: max(clamp(14px, 2.6cqi, 30px), env(safe-area-inset-right));
+  padding-bottom: max(clamp(14px, 2.6cqi, 30px), env(safe-area-inset-bottom));
 }
 @media (orientation: landscape) and (max-height: 520px) {
   .root {

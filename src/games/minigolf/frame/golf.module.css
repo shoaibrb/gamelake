@@ -59,11 +59,37 @@
     height: clamp(520px, calc(100svh - 216px), 900px);
   }
 }
-/* full screen: corner to corner (only the notch and home bar keep their room), never a night margin round the game */
+/* full screen: corner to corner. The course runs under the notch and the home bar; the bar keeps its buttons clear of them with a
+   transparent border it paints under, and the signs, ticket, tees, buttons and map move in by --sl/--sr/--sb (a padding on the root
+   left night bands down both sides of the course on an iPhone held sideways) */
 :global(html.gl-full) .root.root {
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  /* the notch beside the cream bar, the home bar under the night course */
-  background: linear-gradient(var(--mg-cream) 50%, var(--mg-night) 50%);
+  padding: env(safe-area-inset-top) 0 0;
+  background: var(--mg-cream);
+  --sl: env(safe-area-inset-left);
+  --sr: env(safe-area-inset-right);
+  --sb: env(safe-area-inset-bottom);
+}
+:global(html.gl-full) .root > .bar {
+  border-left: var(--sl) solid transparent;
+  border-right: var(--sr) solid transparent;
+  background-origin: border-box;
+}
+:global(html.gl-full) .root > .bar::before,
+:global(html.gl-full) .root > .bar::after {
+  left: calc(-1 * var(--sl));
+  right: calc(-1 * var(--sr));
+}
+:global(html.gl-full) .marquee {
+  translate: var(--sl) 0;
+}
+:global(html.gl-full) .ticket {
+  translate: calc(-1 * var(--sr)) 0;
+}
+:global(html.gl-full) .tees {
+  translate: 0 calc(-1 * var(--sb));
+}
+:global(html.gl-full) .start {
+  padding: 0 var(--sr) var(--sb) var(--sl);
 }
 
 /* ---- the awning bar ---- */

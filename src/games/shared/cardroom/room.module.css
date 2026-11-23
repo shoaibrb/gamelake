@@ -92,12 +92,23 @@
   font-family: var(--font-sans);
 }
 /* in full screen the root takes the stage's height (rootProps) and the table the room left */
+/* The notch and home bar: the bar, rail and dock run to the screen's edges and keep their content clear of them with a
+   transparent border their own background paints under (a padding on the room left walnut bands down the sides of every
+   game on an iPhone held sideways). */
 .room[data-gl-whole] {
   border-radius: 0;
   padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
+}
+.room[data-gl-whole] > .bar,
+.room[data-gl-whole] > .rail,
+.room[data-gl-whole] > .dock {
+  border-left: env(safe-area-inset-left) solid transparent;
+  border-right: env(safe-area-inset-right) solid transparent;
+  background-origin: border-box;
+}
+.room[data-gl-whole] > .rail:last-child,
+.room[data-gl-whole] > .dock:last-child {
+  border-bottom: env(safe-area-inset-bottom) solid transparent;
 }
 .room[data-gl-whole] .rail {
   flex: 1 1 auto;

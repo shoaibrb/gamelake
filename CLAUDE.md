@@ -1376,6 +1376,15 @@ root's safe-area padding to the screen's edges (pads keep their own safe-area of
 framed EVERY own-frame game on a phone held sideways. Scan: `/home/claude/tests/sidescan.py [slugs]` (all game pages, sideways phone,
 page full screen; run 2 workers at most or pages dev falls over).
 
+Notch and home bar (23 Nov 2026, Shoaib: games looked shrunk in full screen on an iPhone held sideways, 49 games had a band
+of padding round them): never pad a frame's ROOT with the safe areas. Its parts run to the screen's edges and keep their content
+clear with a transparent border their own background paints under (`border-*: env(safe-area-inset-*) solid transparent;
+background-origin: border-box`): the room frame's bar/rail/dock, Mini Golf's bar (+ `--sl/--sr/--sb` translates for its signs and
+buttons), Drift's HUD inset and garage border; VelvetRoot, MASH and the Fortune Teller pad their own words (`data-v-safe` drops the
+Velvet frame's bottom padding). Check with Playwright + CDP `Emulation.setSafeAreaInsetsOverride` (left/right 47, bottom 21) and
+iOS-like page full screen (delete `requestFullscreen`): `/home/claude/tests/fs/scan.py`, `play.py`. Drift's Race on a touch screen
+asks for full screen first (iPhones have no browser full screen; the page view cut the pads off).
+
 ## Upright-only games (Shoaib, 21 Nov 2026)
 Games that play better upright show "Turn your phone upright" over the page while a touch screen is on its side (max-height 540, like
 Pool): the shared `src/games/shared/Upright.tsx` (12 locales, generic line, optional `name`), mounted by `GameSwitch` for the ids in

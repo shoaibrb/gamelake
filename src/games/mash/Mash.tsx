@@ -359,7 +359,7 @@ export function Mash({ locale }: { locale: Locale }) {
         },
       }}
     >
-      <div className={m.root} data-screen={screen}>
+      <div className={m.root} data-v-safe="" data-screen={screen}>
         <div className={m.paper}>{body}</div>
       </div>
       <Particles ref={particles} />
