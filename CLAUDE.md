@@ -1795,6 +1795,16 @@ better than the mockup (Shoaib approved the sheet): golden-hour sky, Gabarito se
   split and the page snapped to the table (165 u in one frame). Kite Fight, Goo Squad and Firefly Choir now send the heading the page is
   really flying (`me.ang`), and a correction moves your character at most half its speed a frame. Test `/home/claude/tests/circle/circle.py
   kite|goo|choir [base] [lag]` (mouse orbits the centre; per-frame jumps of your own character). Any new predicted game sends its heading.
+  Near others (23 Nov 2026, Shoaib: "all io games start bugging out near bots/players"): the three games share `src/games/shared/predict.ts`.
+  `reconcile` matches the table's row to the moment this page had you there and measures the miss THERE (it used to measure to where you
+  are now, so a row made late by a network stall snapped you back hundreds of units); only a miss over 320 units moves you to the row,
+  smaller ones slide in (half your speed, up to 2.5× for big ones). `remember` keeps 1.5 s of history by time (144 Hz screens filled 90
+  entries in 0.6 s). The heading sent leads the screen's by up to `LEAD_S` 0.15 s of turning (sent bare, the table stopped turning
+  whenever the next message was late and the circles drifted apart). Others: `chase` moves them at their own speed and pulls them to
+  the rows at most 1.5× it (no racing or 120-unit teleports), on for `EXTRA_MS` 500 past the newest row; Goo Squad's others are now on the
+  table's clock like Kite Fight's (they were placed by arrival time, which wobbled with the network). Goo aims from the blob on screen,
+  not the screen's middle, and its camera follows the same at any frame rate. Tests `/home/claude/tests/near/kite5.py <lo> <spread> <cpu>
+  <stall>` (each socket message held lo..lo+spread ms, 1.5% held `stall` more; your step, the correction size, others' steps), `goo.py`.
   Safety: no "cerol"/glass-coated line anywhere (dangerous and often illegal in Brazil): the gold part is just the neck (pt pescoço).
 - `art/kite.ts`: each kite drawn ONCE per shape × paint × size into a sprite (ripstop weave, billowed light per sail half, hem, stitching,
   gold rim towards the sun, carbon spars, tip caps) + a blurred shadow sprite; `drawTail` = twisting ribbon tails (twist by length).

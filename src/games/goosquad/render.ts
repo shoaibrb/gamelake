@@ -639,7 +639,8 @@ export class Renderer {
     if (f) {
       const tx = f.alive ? f.x : f.gx;
       const ty = f.alive ? f.y : f.gy;
-      const k = o.play ? 0.12 : 0.04;
+      // the same follow at any frame rate (0.12 / 0.04 a frame at 60 Hz): a per-frame step trailed further on slow frames
+      const k = 1 - Math.pow(o.play ? 0.88 : 0.96, Math.min(0.25, o.dt) * 60);
       this.cam[0] += (tx - this.cam[0]) * k;
       this.cam[1] += (ty - this.cam[1]) * k;
     }

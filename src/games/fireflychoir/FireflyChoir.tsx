@@ -1,5 +1,6 @@
 "use client";
 
+import { chase, EXTRA_MS, reconcile, remember } from "../shared/predict";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
@@ -42,6 +43,8 @@ type Me = { x: number; y: number; ang: number; on: boolean; hist: { x: number; y
 const BACK_MS = 4000;
 /** A firefly seen caught on this screen first waits this long for the table to agree. */
 const GUESS_MS = 900;
+/** How far ahead (s of turning) the heading sent to the table leads the one on screen. */
+const LEAD_S = 0.15;
 const angDiff = (a: number, b: number) => ((a - b + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0 });
 
@@ -409,30 +412,14 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
     ME.current = seatRef.current;
     if (row) {
       const alive = !!(row[3] & 1);
-      if (!alive || !m.on || Math.hypot(row[0] - m.x, row[1] - m.y) > 160) {
+      // the row is matched to where this page had you when the table saw you; only a row that matches nothing moves you there
+      if (!alive || !m.on || !reconcile(m, row[0], row[1], lag, 320)) {
         m.x = row[0];
         m.y = row[1];
         m.ang = row[2] / 100;
         m.on = alive;
         m.hist = [];
         m.cx = m.cy = 0;
-      } else {
-        const tNow = performance.now();
-        let bi = -1;
-        let bd = 1e18;
-        m.hist.forEach((h, i) => {
-          const dd = (h.x - row[0]) ** 2 + (h.y - row[1]) ** 2 + 0.09 * (tNow - h.t - lag.current) ** 2;
-          if (dd < bd) {
-            bd = dd;
-            bi = i;
-          }
-        });
-        if (bi >= 0) {
-          const h = m.hist[bi];
-          lag.current = clamp(lag.current * 0.9 + (tNow - h.t) * 0.1, 40, 600);
-          m.cx = (row[0] - h.x) * 0.5;
-          m.cy = (row[1] - h.y) * 0.5;
-        }
       }
       // the table's streak is the one that counts (a blink the table dated differently can disagree)
       const j = judge.current;
@@ -946,8 +933,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
         const b = sn[i];
         const pa = sn[Math.max(0, i - 1)];
         const span = b.at - pa.at;
-        const k = span <= 0 ? 1 : clamp((at - pa.at) / span, 0, 1 + 220 / span);
-        const ease = 1 - Math.exp(-dt * 20);
+        const k = span <= 0 ? 1 : clamp((at - pa.at) / span, 0, 1 + EXTRA_MS / span);
         const newest = sn[sn.length - 1].rows;
         for (let j = 0; j < SEATS; j++) {
           const q = b.rows[j];
@@ -964,17 +950,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
           // sizes and streaks as they are now (a steal shows at once)
           v.n = nw[4];
           v.streak = nw[5];
-          const tx = p0[0] + (q[0] - p0[0]) * k;
-          const ty = p0[1] + (q[1] - p0[1]) * k;
-          if (jump || !wasAlive || span <= 0 || Math.hypot(tx - v.x, ty - v.y) > 120) {
-            v.x = jump ? q[0] : tx;
-            v.y = jump ? q[1] : ty;
-          } else {
-            v.x += ((q[0] - p0[0]) / span) * dt * 1000;
-            v.y += ((q[1] - p0[1]) / span) * dt * 1000;
-            v.x += (tx - v.x) * ease;
-            v.y += (ty - v.y) * ease;
-          }
+          chase(v, q, p0, k, span, dt, jump || !wasAlive, speedOf(nw[4]));
           v.ang = jump ? q[2] / 100 : lerpAng(p0[2] / 100, q[2] / 100, Math.min(1, k));
           v.you = j === meId;
           v.label = labelOf(j);
@@ -990,9 +966,10 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
               const da = ((want - m.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
               m.ang += clamp(da, -TURN * dt, TURN * dt);
               const ez = 1 - Math.exp(-dt * 10);
-              // never faster than half the character's own speed: a bigger push looks like a jump forward
+              // half the character's own speed for small differences (a bigger push looks like a jump forward), up to 2.5× for big
+              // ones (a late network can leave the table well apart from this page): a quick slide, never a teleport
               const spd = speedOf(v.n);
-              const cap = (spd * 0.5 * dt) / Math.max(1e-6, Math.hypot(m.cx, m.cy) * ez);
+              const cap = (spd * (0.5 + Math.min(2, Math.hypot(m.cx, m.cy) / 60)) * dt) / Math.max(1e-6, Math.hypot(m.cx, m.cy) * ez);
               const ex = m.cx * ez * Math.min(1, cap);
               const ey = m.cy * ez * Math.min(1, cap);
               m.cx -= ex;
@@ -1008,8 +985,7 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
                 m.x *= R / d;
                 m.y *= R / d;
               }
-              m.hist.push({ x: m.x, y: m.y, t: now });
-              if (m.hist.length > 90) m.hist.shift();
+              remember(m, now);
               v.x = m.x;
               v.y = m.y;
               v.ang = m.ang;
@@ -1031,7 +1007,9 @@ export function FireflyChoir({ locale }: { locale: Locale }) {
         // and, with the pointer close to straight behind, could turn the other way round (circling made the two paths split and
         // your character lurch or snap to the table's)
         const mh = me.current;
-        const want = aim.current === null ? null : mh.on ? mh.ang : aim.current;
+        // plus a short lead the way it is still turning (at most LEAD_S of turning): sent bare, the table stopped turning whenever
+        // the next message was late and flew straight, so a circle drifted apart from this page's and you were pulled sideways
+        const want = aim.current === null ? null : mh.on ? mh.ang + clamp(angDiff(aim.current, mh.ang), -TURN * LEAD_S, TURN * LEAD_S) : aim.current;
         const sv = sent.current;
         if (play && want !== null && (Math.abs(angDiff(want, sv.a)) > 0.03 || now - sv.at > 400) && now - sv.at > 1000 / LIVE_HZ) {
           sv.a = want;
