@@ -1364,6 +1364,8 @@ export const games: Game[] = [
     category: "arcade",
     // Ahrefs 23 Nov 2026 (browser): JP タワーディフェンス 12K KD 0 (+ ゲーム 2.1K), US tower defense 12K KD 64 (much of it codes for other games),
     // DE 5.8K KD 0, BR 5.5K KD 22, FR 3.6K KD 0, PL 2.9K, ES 1.9K KD 6, IT 1.5K KD 8, NL 1.4K, MX 1.1K, TR 900 (KR 700, SE 500)
+    // ko and sv are under 900: their pages work for players but stay out of the index (no thin translations, 23 Nov 2026)
+    indexIn: ["en", "es", "pt", "tr", "fr", "de", "it", "pl", "nl", "ja"],
     name: { en: "Tower Defense", es: "Tower Defense", pt: "Tower Defense", tr: "Tower Defense", fr: "Tower Defense", de: "Tower Defense", it: "Tower Defense", pl: "Tower Defense", nl: "Tower Defense", sv: "Tower Defense", ja: "タワーディフェンス", ko: "타워 디펜스" },
     slug: { en: "tower-defense", es: "tower-defense", pt: "tower-defense", tr: "tower-defense", fr: "tower-defense", de: "tower-defense", it: "tower-defense", pl: "tower-defense", nl: "tower-defense", sv: "tower-defense", ja: "tower-defense", ko: "tower-defense" },
     blurb: {

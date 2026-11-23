@@ -1147,6 +1147,7 @@ Alegreya SC (self-hosted `/fonts/towerdefense.css`). Own Cozy frame; the island 
   carry only the logged actions (step, seat, action, number) and the step reached; browsers replay it (`follow`) and ask for the whole game
   (`{k:"full"}`) when gold/lives/kills differ. ~0.5 KB/s a seat. The inviter's map and difficulty start the table; `{k:"go"}` = another map.
   Test `/home/claude/tools/td/plugsim.ts <lag> <map>` (two lagged copies must end equal to the table).
+- Indexed only where the market passes 900 (`indexIn`: all but ko and sv, under the no-thin-translations rule).
 - Guide how-to-play-tower-defense (en), page guides in 12 (`/home/claude/tools/td/content/guides.py`).
 
 ## Guides for Stop!, Color by Number, Color Lines (23 Nov 2026)
