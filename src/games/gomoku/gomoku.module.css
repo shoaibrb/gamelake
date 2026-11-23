@@ -337,24 +337,23 @@
   flex: none;
   display: flex;
 }
+/* Hops is just the logo tile, no ring or box round him (rule of 21 Nov 2026, like HopChip quiet); a tap squashes him */
 .hopBtn {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 40px;
   padding: 0;
-  border-radius: 10px;
-  border: 1px solid rgba(194, 53, 43, 0.85);
-  background: rgba(194, 53, 43, 0.14);
+  border: 0;
+  background: none;
   cursor: pointer;
-  overflow: hidden;
+  transition: transform 0.12s ease;
 }
-.hopBtn:hover {
-  background: rgba(194, 53, 43, 0.26);
+.hopBtn:active {
+  transform: scale(0.88, 0.8);
 }
 .hopBtn:focus-visible {
   outline: 2px solid #c2352b;
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 .hopBubble {
   /* anchored to the bar (not the button) so it never runs past the frame's edge */
