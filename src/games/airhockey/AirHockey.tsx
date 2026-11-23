@@ -27,6 +27,7 @@ import {
   KEY_SPEED,
   KMH,
   newGame,
+  PUCK_CAP,
   step,
   stepMallets,
   W,
@@ -52,7 +53,7 @@ import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { AhLiveClient, LIVE_CAP, type LiveOut } from "./live";
+import type { AhLiveClient, LiveOut } from "./live";
 
 type Status = "ready" | "playing" | "paused" | "replay" | "over";
 /** The modes: the usual three levels and 2 players, plus Party (power-ups, against Hops on Medium). */
@@ -219,7 +220,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
       gg.status = "ready";
       gg.bot = m === "2p" || m === "online" ? null : newBot(1, BOT[levelOf(m)]);
       if (m === "online") {
-        gg.st.cap = LIVE_CAP;
+        gg.st.cap = PUCK_CAP.medium;
         gg.teach = false;
         setTeachOn(false);
       }
@@ -287,14 +288,24 @@ export function AirHockey({ locale }: { locale: Locale }) {
     narrate: false,
   });
   const view = round.view;
+  // the online code comes in only for online play (it isn't in the page's first scripts)
+  const liveMod = useRef<Promise<typeof import("./live")> | null>(null);
+  const loadLive = () => (liveMod.current ??= import("./live"));
+  useEffect(() => {
+    if (online) void loadLive();
+  }, [online]);
   // a round starts at the table: a fresh live match, seen from my seat (always at the bottom)
   useEffect(() => {
     if (!online || !view || view.status !== "playing" || view.round === g.current.liveRound) return;
     const gg = g.current;
     gg.liveRound = view.round;
-    gg.live = new AhLiveClient(view.you === 1 ? 1 : 0);
+    const seat = view.you === 1 ? 1 : 0;
+    gg.live = null;
+    void loadLive().then((m) => {
+      if (g.current.liveRound === view.round) g.current.live = new m.AhLiveClient(seat);
+    });
     gg.st = newGame("medium", 0);
-    gg.st.cap = LIVE_CAP;
+    gg.st.cap = PUCK_CAP.medium;
     gg.liveSc = "0|0";
     gg.fx = [];
     gg.trail = [];
@@ -765,8 +776,8 @@ export function AirHockey({ locale }: { locale: Locale }) {
     if (n >= 12) gg.acc = 0;
     // the other player's hits: their sound and sparks here too
     for (const h of lc.oppHits) {
-      gg.fx.push(...hitFx(h.x, h.y, h.power, gg.reduced, h.power > LIVE_CAP * 0.86, 1));
-      ahSfx.hit(h.power / LIVE_CAP, h.power > LIVE_CAP * 0.86);
+      gg.fx.push(...hitFx(h.x, h.y, h.power, gg.reduced, h.power > PUCK_CAP.medium * 0.86, 1));
+      ahSfx.hit(h.power / PUCK_CAP.medium, h.power > PUCK_CAP.medium * 0.86);
       gg.squash.m[1] = 1;
     }
     lc.oppHits.length = 0;
