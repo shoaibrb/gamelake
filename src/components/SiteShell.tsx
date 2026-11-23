@@ -37,7 +37,6 @@ import { valentinePath, valentineWords } from "@/lib/valentine";
 import { newYearPath, newYearWords } from "@/lib/newyear";
 import { parkourPath, parkourWords } from "@/lib/parkour";
 import { twoPath, twoWords } from "@/lib/twoPlayerGames";
-import { ioPath, ioWords } from "@/lib/ioGames";
 import { friendsPath, friendsWords } from "@/lib/friendsGames";
 import { categoryPath } from "@/lib/categories";
 import s from "./site.module.css";
@@ -100,7 +99,7 @@ const APP_BROWSER_PATHS = locales.flatMap((l) => [
 ]);
 
 /** Category links (header Games menu and footer), in this order; each has its own page. */
-const FOOTER_CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade"];
+const FOOTER_CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade", "io"];
 /** Well-known games for the footer's "Popular" line. */
 const POPULAR_IDS = [
   "chess",
@@ -210,7 +209,6 @@ export function SiteShell({
               <Link href={parkourPath(locale)}>{parkourWords[locale].nav}</Link>
               <Link href={friendsPath(locale)}>{friendsWords[locale].nav}</Link>
               {twoPath(locale) && <Link href={twoPath(locale)!}>{twoWords[locale]!.nav}</Link>}
-              {ioPath(locale) && <Link href={ioPath(locale)!}>{ioWords[locale]!.nav}</Link>}
               {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
             </nav>
           </div>

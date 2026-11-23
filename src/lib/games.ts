@@ -2557,7 +2557,7 @@ export const games: Game[] = [
     // FR "jeux io" 2.1K KD 0. Under 900: IT "giochi io" 800. NL/SE search the English "io games" (4.6K / 2.9K, KD 76+).
     id: "goosquad",
     art: "goosquad",
-    category: "arcade",
+    category: "io",
     original: true,
     name: { en: "Goo Squad", es: "Goo Squad", pt: "Goo Squad", tr: "Goo Squad", fr: "Goo Squad", de: "Goo Squad", it: "Goo Squad", pl: "Goo Squad", nl: "Goo Squad", sv: "Goo Squad", ja: "グースクワッド", ko: "구 스쿼드" },
     slug: { en: "goo-squad", es: "goo-squad", pt: "goo-squad", tr: "goo-squad", fr: "goo-squad", de: "goo-squad", it: "goo-squad", pl: "goo-squad", nl: "goo-squad", sv: "goo-squad", ja: "goo-squad", ko: "goo-squad" },
@@ -2582,7 +2582,7 @@ export const games: Game[] = [
     // else (23 Nov 2026). Everywhere else the name and slug stay Kite Fight; the io games hub owns each market's io term.
     id: "kitefight",
     art: "kitefight",
-    category: "arcade",
+    category: "io",
     original: true,
     name: { en: "Kite Fight", es: "Kite Fight", pt: "Kite Fight", tr: "Kite Fight", fr: "Kite Fight", de: "Kite Fight", it: "Kite Fight", pl: "Kite Fight", nl: "Kite Fight", sv: "Kite Fight", ja: "カイトファイト", ko: "카이트 파이트" },
     slug: { en: "kite-fight", es: "kite-fight", pt: "jogo-de-pipa", tr: "kite-fight", fr: "kite-fight", de: "kite-fight", it: "kite-fight", pl: "kite-fight", nl: "kite-fight", sv: "kite-fight", ja: "kite-fight", ko: "kite-fight" },
@@ -2607,7 +2607,7 @@ export const games: Game[] = [
     // games hub owns each market's io term.
     id: "fireflychoir",
     art: "fireflychoir",
-    category: "arcade",
+    category: "io",
     original: true,
     name: { en: "Firefly Choir", es: "Firefly Choir", pt: "Firefly Choir", tr: "Firefly Choir", fr: "Firefly Choir", de: "Firefly Choir", it: "Firefly Choir", pl: "Firefly Choir", nl: "Firefly Choir", sv: "Firefly Choir", ja: "ホタル合唱団", ko: "반딧불 합창단" },
     slug: { en: "firefly-choir", es: "firefly-choir", pt: "firefly-choir", tr: "firefly-choir", fr: "firefly-choir", de: "firefly-choir", it: "firefly-choir", pl: "firefly-choir", nl: "firefly-choir", sv: "firefly-choir", ja: "firefly-choir", ko: "firefly-choir" },
@@ -2632,7 +2632,7 @@ export const games: Game[] = [
     // market's io term.
     id: "shadowtag",
     art: "shadowtag",
-    category: "arcade",
+    category: "io",
     original: true,
     // Nobody searches the name outside English: the other languages' pages are for players only (noindex).
     indexIn: ["en"],
@@ -2659,7 +2659,7 @@ export const games: Game[] = [
     // no-thin-translations rule): the other languages' pages are for players.
     id: "dominorush",
     art: "dominorush",
-    category: "arcade",
+    category: "io",
     original: true,
     indexIn: ["en"],
     name: { en: "Domino Rush", es: "Domino Rush", pt: "Domino Rush", tr: "Domino Rush", fr: "Domino Rush", de: "Domino Rush", it: "Domino Rush", pl: "Domino Rush", nl: "Domino Rush", sv: "Domino Rush", ja: "ドミノラッシュ", ko: "도미노 러시" },
@@ -2856,5 +2856,6 @@ export const categoryNames: Record<Category, Record<Locale, string>> = {
   board: { en: "Board", es: "De mesa", pt: "Tabuleiro", tr: "Masa", fr: "Société", de: "Brettspiele", it: "Da tavolo", pl: "Gry planszowe", nl: "Bordspellen", sv: "Brädspel", ja: "ボードゲーム", ko: "보드" },
   cards: { en: "Cards", es: "Cartas", pt: "Cartas", tr: "Kart", fr: "Cartes", de: "Karten", it: "Carte", pl: "Gry karciane", nl: "Kaartspellen", sv: "Kortspel", ja: "トランプゲーム", ko: "카드" },
   arcade: { en: "Arcade", es: "Arcade", pt: "Arcade", tr: "Arcade", fr: "Arcade", de: "Arcade", it: "Arcade", pl: "Gry zręcznościowe", nl: "Arcadespellen", sv: "Arkadspel", ja: "アーケードゲーム", ko: "아케이드" },
+  io: { en: "io games", es: "Juegos io", pt: "Jogos io", tr: "io oyunları", fr: "Jeux io", de: "io-Spiele", it: "Giochi io", pl: "Gry io", nl: "io games", sv: "io-spel", ja: "ioゲーム", ko: "io 게임" },
   couples: { en: "Couples", es: "Parejas", pt: "Casais", tr: "Çiftler", fr: "Couples", de: "Paare", it: "Per coppie", pl: "Gry dla par", nl: "Voor koppels", sv: "Spel för par", ja: "カップル向けゲーム", ko: "커플" },
 };

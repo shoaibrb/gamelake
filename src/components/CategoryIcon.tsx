@@ -6,6 +6,7 @@ export const catColors: Record<Category, string> = {
   board: "#FFC93C",
   cards: "#FF8FB1",
   arcade: "var(--buoy)",
+  io: "#7be0a8",
   couples: "#ffb8c9",
 };
 
@@ -25,6 +26,16 @@ export function CategoryIcon({ category }: { category: Category }) {
     return (
       <svg {...common}>
         <path d="M12 20s-7-4.4-9-8.6C1.5 8.3 3.4 5 6.6 5c2 0 3.5 1.1 4.4 2.6C12 6.1 13.4 5 15.4 5c3.2 0 5.1 3.3 3.6 6.4C17 15.6 12 20 12 20z" />
+      </svg>
+    );
+  if (category === "io")
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="3" />
+        <circle cx="5" cy="6" r="1.6" />
+        <circle cx="19" cy="7" r="1.6" />
+        <circle cx="6" cy="18" r="1.6" />
+        <circle cx="18" cy="18" r="1.6" />
       </svg>
     );
   if (category === "puzzle")

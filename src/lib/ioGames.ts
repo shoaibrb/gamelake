@@ -1,6 +1,7 @@
 import { games } from "@/lib/games";
 import { gamesSegment } from "@/lib/gameRoute";
 import { localePath, locales, type Locale } from "./i18n";
+import { categorySlug } from "./categories";
 import type { XEntry } from "./christmas";
 
 /**
@@ -11,23 +12,11 @@ import type { XEntry } from "./christmas";
  * KR "io게임" 2.5K KD 12 (+ "땅따먹기" 2.1K), FR "jeux io" 2.1K KD 0 (+ "jeu io" 900). Under 900 but built anyway (Shoaib,
  * 23 Nov 2026: the 900 rule picks the games we make; once a game exists, its pages go in every language): IT "giochi io" 800,
  * NL and SE search the English "io games" (4.6K / 2.9K, KD 76+), so their titles carry it.
- * A new io game goes in IO_IDS (and the `io` genre in categories.ts). This is a hub page, not a category: once
- * the genre holds 4 games, make it a category of its own (the release check warns then: scripts/hubs/check.ts).
+ * A new io game goes in IO_IDS, the `io` genre in categories.ts and `category: "io"` in games.ts. Since 23 Nov 2026 (five io games,
+ * Shoaib approved) this page IS the io category's page: menus, footer, filters and breadcrumbs link here.
  */
-export const ioSegment: Partial<Record<Locale, string>> = {
-  en: "io-games",
-  es: "juegos-io",
-  pt: "jogos-io",
-  tr: "io-oyunlari",
-  fr: "jeux-io",
-  de: "io-spiele",
-  it: "giochi-io",
-  pl: "gry-io",
-  nl: "io-games",
-  sv: "io-spel",
-  ja: "io-game",
-  ko: "io-games",
-};
+/** The io category's address in every language (the same as `categorySlug.io`). */
+export const ioSegment: Partial<Record<Locale, string>> = categorySlug.io;
 export const ioLocales = locales.filter((l) => ioSegment[l]);
 export const ioPath = (l: Locale) => (ioSegment[l] ? localePath(l, `${ioSegment[l]}/`) : undefined);
 export const ioAlternates = Object.fromEntries(ioLocales.map((l) => [l, ioPath(l)!])) as Partial<Record<Locale, string>>;

@@ -475,7 +475,7 @@ export function GamesInsights({ range, initial, health, open }: { range: number;
     ["shares", "SHARES"],
   ];
   if (err) return <p className={s.muted}>Could not load the numbers. Check your connection and reload.</p>;
-  const cats: (Category | "all" | "online")[] = ["all", "online", "cards", "board", "puzzle", "word", "arcade", "couples"];
+  const cats: (Category | "all" | "online")[] = ["all", "online", "cards", "board", "puzzle", "word", "arcade", "io", "couples"];
   const sortName = Object.fromEntries([["name", "name"], ...head.map(([k, l]) => [k, l === "PLAYED" ? "games played" : l === "QUIT" ? "quit rate" : l.toLowerCase()])]);
 
   return (

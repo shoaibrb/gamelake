@@ -2091,6 +2091,13 @@ cards open `?play=invite`); a partial page (`partialMetadata`, `partialEntries`,
 `src/lib/localPlay.ts`. Cinder Cove's guide FAQ names Fireboy and Watergirl once, neutrally (US 54K; "fire and water game" 4.5K KD 56 has
 no question terms, so no guide).
 
+## io games: a category since 23 Nov 2026
+At five io games Shoaib approved making io a category. `Category` has `"io"` (after arcade in `CATEGORIES`), the io games have
+`category: "io"` and the `io` genre sits in it; `categorySlug.io` = the old hub's addresses (`ioSegment` reads it), so the io games page
+(`IoGamesView`) IS the category page: nothing moved, no new pages. `VIEW_CATEGORIES` (every category but io) is what CategoryView's routes
+and the sitemap's category entries use; the io page keeps its own routes (`(en)/io-games`, `[segment]` resolves io first). Menus, footer
+(`FOOTER_CATEGORIES`, `footer.cats.io`), home filter, guides index, breadcrumbs and admin list io like any category.
+
 ## io games hub, and hub pages become categories (23 Nov 2026)
 `src/lib/ioGames.ts` + `IoGamesView.tsx` (parkour page's layout, `io.module.css` mat-green hero): /io-games/ and one page per market whose
 term (tr io-oyunlari, pt jogos-io, es juegos-io, fr jeux-io, de io-spiele, it giochi-io, pl gry-io, nl io-games, sv io-spel, ja io-game,

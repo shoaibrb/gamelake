@@ -27,7 +27,7 @@ import { isLocale, prefixedLocales, type Locale } from "@/lib/i18n";
 import type { Viewport } from "next";
 import { partialMetadata, textViewport, viewport } from "@/lib/seo";
 import { CategoryView, categoryMetadata } from "@/components/CategoryView";
-import { CATEGORIES, categoryFromSlug, categorySlug } from "@/lib/categories";
+import { VIEW_CATEGORIES, categoryFromSlug, categorySlug } from "@/lib/categories";
 import type { Category } from "@/lib/games";
 
 /**
@@ -58,7 +58,7 @@ export function generateStaticParams() {
     .map((lang) => ({ lang, segment: guidesSegment[lang] }));
   const developers = prefixedLocales.map((lang) => ({ lang, segment: developersSegment[lang] }));
   const cats = prefixedLocales.flatMap((lang) =>
-    CATEGORIES.map((c) => ({ lang, segment: categorySlug[c][lang] })),
+    VIEW_CATEGORIES.map((c) => ({ lang, segment: categorySlug[c][lang] })),
   );
   const couples = prefixedLocales.map((lang) => ({ lang, segment: couplesSegment[lang] }));
   const contribute = prefixedLocales.map((lang) => ({ lang, segment: contributeSegment[lang] }));

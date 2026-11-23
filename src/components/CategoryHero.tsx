@@ -19,6 +19,7 @@ const THEME: Record<Category, { top: string; mid: string; accent: string }> = {
   puzzle: { top: "#10304a", mid: "#1d5a72", accent: "#5fe3ff" },
   word: { top: "#24205a", mid: "#3f3a8f", accent: "#c8f53b" },
   arcade: { top: "#2a1050", mid: "#5a1f78", accent: "#ff5fa2" },
+  io: { top: "#123a2c", mid: "#1d5a40", accent: "#7be0a8" },
   couples: { top: "#3a1530", mid: "#7a2a4f", accent: "#ffb8c9" },
 };
 

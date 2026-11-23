@@ -18,7 +18,7 @@ import { parkourAlternates } from "@/lib/parkour";
 import { friendsAlternates } from "@/lib/friendsGames";
 import { twoAlternates } from "@/lib/twoPlayerGames";
 import { ioAlternates } from "@/lib/ioGames";
-import { CATEGORIES, categoryAlternates } from "@/lib/categories";
+import { VIEW_CATEGORIES, categoryAlternates } from "@/lib/categories";
 import { variantAlternates, variants } from "@/lib/variants";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
@@ -82,7 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return g.indexIn ? partialEntries(Object.fromEntries(g.indexIn.map((l) => [l, all[l]])), 0.8) : entries(all, 0.8);
     }),
     ...variants.flatMap((v) => entries(variantAlternates(v), 0.7)),
-    ...CATEGORIES.flatMap((c) => entries(categoryAlternates(c), 0.9)),
+    ...VIEW_CATEGORIES.flatMap((c) => entries(categoryAlternates(c), 0.9)),
     ...entries(dailyAlternates, 0.9),
     ...entries(couplesAlternates, 0.8),
     ...entries(christmasAlternates, 0.8),

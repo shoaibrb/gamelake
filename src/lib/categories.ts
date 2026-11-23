@@ -6,7 +6,11 @@ import { listFormat } from "./guideStrings";
 import { isTableGame } from "@/games/shared/tableProtocol";
 
 /** Category pages, in the order the site lists them. */
-export const CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade"];
+/** io games became a category of their own on 23 Nov 2026 (Shoaib approved it at five io games). Its page is the io games page
+ *  (src/lib/ioGames.ts, IoGamesView): same address in every language, so the hub "became" the category and nothing moved. */
+export const CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade", "io"];
+/** Categories drawn by CategoryView (io has its own page, the former hub). */
+export const VIEW_CATEGORIES: Category[] = CATEGORIES.filter((c) => c !== "io");
 /** Every category games can be in, for lists grouped by category (the couples games have the couples hub, not a category page). */
 export const LISTED_CATEGORIES: Category[] = [...CATEGORIES, "couples"];
 
@@ -17,6 +21,7 @@ export const categorySlug: Record<Category, Record<Locale, string>> = {
   puzzle: { en: "puzzle-games", es: "juegos-de-logica", pt: "jogos-de-quebra-cabeca", tr: "zeka-oyunlari", fr: "jeux-de-reflexion", de: "denkspiele", it: "giochi-di-logica", pl: "gry-logiczne", nl: "puzzelspellen", sv: "pusselspel", ja: "puzzle", ko: "puzzle-games" },
   word: { en: "word-games", es: "juegos-de-palabras", pt: "jogos-de-palavras", tr: "kelime-oyunlari", fr: "jeux-de-mots", de: "wortspiele", it: "giochi-di-parole", pl: "gry-slowne", nl: "woordspellen", sv: "ordspel", ja: "kotoba-asobi", ko: "word-games" },
   arcade: { en: "arcade-games", es: "juegos-arcade", pt: "jogos-de-arcade", tr: "arcade-oyunlari", fr: "jeux-d-arcade", de: "arcade-spiele", it: "giochi-arcade", pl: "gry-zrecznosciowe", nl: "arcadespellen", sv: "arkadspel", ja: "arcade", ko: "arcade-games" },
+  io: { en: "io-games", es: "juegos-io", pt: "jogos-io", tr: "io-oyunlari", fr: "jeux-io", de: "io-spiele", it: "giochi-io", pl: "gry-io", nl: "io-games", sv: "io-spel", ja: "io-game", ko: "io-games" },
   // not a category page: its link is the couples hub (src/lib/couples.ts couplesSegment)
   couples: { en: "couples-games", es: "juegos-para-parejas", pt: "jogos-para-casais", tr: "ciftler-icin-oyunlar", fr: "jeux-pour-couples", de: "spiele-fuer-paare", it: "giochi-per-coppie", pl: "gry-dla-par", nl: "spelletjes-voor-koppels", sv: "spel-for-par", ja: "couple-games", ko: "couples-games" },
 };
@@ -28,6 +33,7 @@ export const categoryPhrase: Record<Category, Record<Locale, string>> = {
   puzzle: { en: "puzzle games", es: "juegos de lógica", pt: "jogos de quebra-cabeça", tr: "zeka oyunları", fr: "jeux de réflexion", de: "Denkspiele", it: "giochi di logica", pl: "gry logiczne", nl: "puzzelspellen", sv: "pusselspel", ja: "パズルゲーム", ko: "퍼즐 게임" },
   word: { en: "word games", es: "juegos de palabras", pt: "jogos de palavras", tr: "kelime oyunları", fr: "jeux de mots", de: "Wortspiele", it: "giochi di parole", pl: "gry słowne", nl: "woordspellen", sv: "ordspel", ja: "言葉遊びゲーム", ko: "단어 게임" },
   arcade: { en: "arcade games", es: "juegos arcade", pt: "jogos de arcade", tr: "arcade oyunları", fr: "jeux d'arcade", de: "Arcade-Spiele", it: "giochi arcade", pl: "gry zręcznościowe", nl: "arcadespellen", sv: "arkadspel", ja: "アーケードゲーム", ko: "아케이드 게임" },
+  io: { en: "io games", es: "juegos io", pt: "jogos io", tr: "io oyunları", fr: "jeux io", de: "io-Spiele", it: "giochi io", pl: "gry io", nl: "io games", sv: "io-spel", ja: "ioゲーム", ko: "io 게임" },
   couples: { en: "couples games", es: "juegos para parejas", pt: "jogos para casais", tr: "çiftler için oyunlar", fr: "jeux pour couples", de: "Spiele für Paare", it: "giochi per coppie", pl: "gry dla par", nl: "spelletjes voor koppels", sv: "spel för par", ja: "カップル向けゲーム", ko: "커플 게임" },
 };
 
@@ -445,7 +451,7 @@ export const GENRES: Genre[] = [
     name: { en: "Racing games", es: "Juegos de carreras", pt: "Jogos de corrida", tr: "Yarış oyunları", fr: "Jeux de course", de: "Rennspiele", it: "Giochi di corse", pl: "Gry wyścigowe", nl: "Racespellen", sv: "Racingspel", ja: "レーシングゲーム", ko: "레이싱 게임" } },
   { id: "partycoop", category: "arcade", games: ["huddleup", "threelegged"],
     name: { en: "Party co-op", es: "Fiesta cooperativa", pt: "Festa cooperativa", tr: "Ortak parti oyunları", fr: "Fête en coop", de: "Koop-Partyspiele", it: "Feste cooperative", pl: "Imprezy w kooperacji", nl: "Coöp-partyspellen", sv: "Sällskapsspel i samarbete", ja: "協力パーティー", ko: "협동 파티" } },
-  { id: "io", category: "arcade", games: ["goosquad", "kitefight", "fireflychoir", "shadowtag", "dominorush"],
+  { id: "io", category: "io", games: ["goosquad", "kitefight", "fireflychoir", "shadowtag", "dominorush"],
     name: { en: "io games", es: "Juegos io", pt: "Jogos io", tr: "io oyunları", fr: "Jeux io", de: "io-Spiele", it: "Giochi io", pl: "Gry io", nl: "io-games", sv: "io-spel", ja: "ioゲーム", ko: "io 게임" } },
   { id: "fighting", category: "arcade", games: ["stickragdoll"],
     name: { en: "Fighting games", es: "Juegos de peleas", pt: "Jogos de luta", tr: "Dövüş oyunları", fr: "Jeux de combat", de: "Kampfspiele", it: "Giochi di combattimento", pl: "Gry bijatyki", nl: "Vechtspellen", sv: "Fightingspel", ja: "格闘ゲーム", ko: "격투 게임" } },
