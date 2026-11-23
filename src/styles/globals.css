@@ -432,3 +432,8 @@ html[data-app] [data-app-hide] {
     animation: none;
   }
 }
+
+/* the start card's Play while PlayDock shows its copy above the tab bar: never two Play buttons on screen */
+[data-gl-docked] {
+  visibility: hidden;
+}

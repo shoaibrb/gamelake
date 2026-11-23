@@ -652,9 +652,10 @@
   color: var(--cz-sub) !important;
 }
 
+/* transform only: a card that starts at opacity 0 stays invisible while a busy page delays the animation (iPhones setting up a
+   renderer showed an empty frame), and a start card must always be readable */
 @keyframes rise {
   from {
-    opacity: 0;
     transform: translateY(10px);
   }
 }

@@ -696,3 +696,43 @@
     width: min(760px, 100%);
   }
 }
+
+/* The minimap sits top left (23 Nov 2026, Shoaib: at the bottom it was under the left thumb); the feed lists under it and the
+   chat/emote dock takes the bottom-left corner the map left. */
+.mini {
+  top: 10px;
+  bottom: auto;
+  left: max(10px, env(safe-area-inset-left));
+  right: auto;
+}
+.feed {
+  top: 146px;
+  bottom: auto;
+}
+.talk {
+  bottom: max(12px, env(safe-area-inset-bottom));
+}
+@container (max-width: 640px) {
+  .mini {
+    top: 8px;
+    bottom: auto;
+    left: 8px;
+    right: auto;
+  }
+  .feed {
+    top: 110px;
+    bottom: auto;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .mini {
+    top: 8px;
+    bottom: auto;
+  }
+  .feed {
+    top: 100px;
+  }
+  .talk {
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}

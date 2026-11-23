@@ -3,6 +3,7 @@
 import { chase, EXTRA_MS, predictStats, reconcile, remember } from "../shared/predict";
 import { IoControls, ioControlsCard, KEYS_ICON } from "../shared/IoControls";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useFirstFrame } from "../shared/firstFrame";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import { CozyBar, CozyStart, CozyStat, cozyEnd, cz, Icon, ICONS, useCozy, useMenuPeek, CozyPeek, type PeekProps } from "../shared/cozy/Cozy";
@@ -137,6 +138,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
   const ctl = useCozy();
   const [mode, setMode] = useState<Mode>("solo");
   const [phase, setPhase] = useState<Phase>("menu");
+  const firstFrame = useFirstFrame("kitefight");
   const [steps, setSteps] = useState(0);
   const [mood, setMood] = useState<Mood>("happy");
   const [quip, setQuip] = useState(x.hopsStart);
@@ -861,6 +863,7 @@ export function KiteFight({ locale }: { locale: Locale }) {
     };
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
+      firstFrame.mark();
       const raw = (now - last) / 1000;
       // the sim and your own kite move by the real time since the last frame (a 50 ms cap left a slow phone behind)
       const dt = Math.min(0.25, Math.max(0, raw));
@@ -1199,7 +1202,8 @@ export function KiteFight({ locale }: { locale: Locale }) {
         ...(onlineOk ? [{ id: "race", icon: <Icon d={ICONS.users} />, title: x.party, sub: x.partySub, badge: "2–16", onClick: playOnline }] : []),
         { id: "controls", icon: <Icon d={KEYS_ICON} />, ...ioControlsCard(locale), onClick: () => setCtlOpen(true), stay: true },
       ]}
-      onPlay={play}
+      onPlay={() => firstFrame.whenReady(play)}
+      loading={firstFrame.loading}
     />
   );
 
