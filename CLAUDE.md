@@ -1672,6 +1672,16 @@ io게임 2.5K + 땅따먹기 2.1K; the titles in gameSeo lead with each market's
   Others' splats show from the newest snapshot, not 110 ms later. Test `/home/claude/tests/goo/jit2.py`.
   Test `/home/claude/tests/goo/drop.py` / `drop2.py` (wrangler dev + pages dev: A and B land in one room as partners, B leaves,
   an empty room closes and the next Play opens a new one).
+- Fixes (23 Nov 2026, Shoaib): a knot in your own line splats (`SELF_GRACE` 3 squares, was 6; the page's foresee uses the same);
+  Play again online waits for the table to put you back (`backAt`, resends `back` each second, `BACK_MS` 4 s) instead of showing the
+  splat card again from snapshots already on their way; your claim is coloured in the moment you get home (`predictClaim`, the
+  engine's claim on the renderer's path) and settled by the table's `cap` or after `CLAIM_MS` 1.6 s (`settleClaim` puts back what
+  the table didn't take; runs that change nothing aren't redrawn); your line is local (`own[cell] !== team`); your blob moves by
+  the real frame time (a 50 ms cap left it behind the table on slow phones and it was pulled back with a jerk); `LIVE_HZ` 30 (was
+  20; ~12 KB/s a person, tick CPU unchanged); others are drawn behind by the measured snapshot gap + jitter (45–160 ms, was 110).
+  The start card hugs its content (`.card` no fixed height). Test hook `window.__goo()` with `__GL_TEST__`; test
+  `/home/claude/tests/goo/fix.py` (wrangler dev + pages dev, 75 ms each way on the socket; Hops sometimes splats the test blob:
+  rerun), engine `/home/claude/tools/goo/knot.ts`, `selfsim.ts`, `hz.ts`.
 - Frame (23 Nov 2026, Shoaib: no corners or box inside the frame): `.frame` on the Cozy root drops its padding, the bar is the top
   strip and the mat runs to the frame's other three edges (rounded on the page, square in full screen); no `edgeField`.
 - Tests: `/home/claude/tools/goo/plugsim.ts` (10 min of a room through the plugin: tick time, KB/s), `/home/claude/tests/goo/play.py pc|ph`

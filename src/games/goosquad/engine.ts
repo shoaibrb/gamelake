@@ -20,6 +20,10 @@ export const GHOST_S = 5;
 export const NO_REVIVE_S = 1.6;
 export const REVIVE_CD_S = 45;
 export const SHIELD_S = 3;
+/** Crossing your own line splats you, except its newest `SELF_GRACE` squares (a turn can brush the square it just left). At
+ *  the tightest turn a blob circles through about four squares, so a knot closes on a square older than this and splats
+ *  (it was 6, and tight knots got away with it: Shoaib, 23 Nov 2026). */
+export const SELF_GRACE = 3;
 /** Squad bases at the start, in cells. */
 const BASES: [number, number][] = [
   [30, 30],
@@ -207,7 +211,7 @@ function enter(g: Game, p: Blob, k: number) {
   const tr = g.trail[k];
   if (tr >= 0) {
     if (tr === p.id) {
-      if (p.tr.lastIndexOf(k) < p.tr.length - 6) {
+      if (p.tr.lastIndexOf(k) < p.tr.length - SELF_GRACE) {
         kill(g, p, -1);
         return;
       }
@@ -353,7 +357,7 @@ function steerBot(g: Game, p: Blob) {
   const bad = (a: number) => {
     for (const d of [1, 1.8, 2.6]) {
       const k = cellOf(p.x + Math.cos(a) * CS * d, p.y + Math.sin(a) * CS * d);
-      if (g.trail[k] === p.id && p.tr.lastIndexOf(k) < p.tr.length - 6) return true;
+      if (g.trail[k] === p.id && p.tr.lastIndexOf(k) < p.tr.length - SELF_GRACE) return true;
     }
     return false;
   };

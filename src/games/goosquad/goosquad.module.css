@@ -87,17 +87,24 @@
 }
 
 /* the start card sits on the live mat as a white card */
+/* as tall as what's on it (Shoaib, 23 Nov 2026: the fixed 540 px left a big empty space above Play) */
 .card {
   position: relative;
   width: min(430px, 100%);
-  height: min(540px, 100%);
+  max-height: 100%;
+  overflow: auto;
   border-radius: 26px;
   background: #fff;
   box-shadow: 0 6px 0 #d5e4df, 0 22px 50px rgba(0, 0, 0, 0.35);
 }
+/* the Cozy start card fills a fixed box elsewhere; here it sits in the flow so the card hugs it */
+.card .cardIn > * {
+  position: relative;
+  inset: auto;
+}
 .cardIn {
-  position: absolute;
-  inset: 12px;
+  position: relative;
+  padding: 12px;
   /* the start card lays itself out for this card's width, not the whole frame's */
   container-type: inline-size;
 }

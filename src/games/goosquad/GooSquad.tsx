@@ -16,7 +16,7 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { No3d } from "../shared/No3d";
-import { CS, N, newGame, respawn, SEATS, SPEED, SQUADS, step, STEP, takeChanges, takeEvents, TURN, WW, GHOST_S, type Ev, type Game } from "./engine";
+import { CS, N, newGame, respawn, SEATS, SELF_GRACE, SPEED, SQUADS, step, STEP, takeChanges, takeEvents, TURN, WW, GHOST_S, type Ev, type Game } from "./engine";
 import { LIVE_HZ, type BlobRow, type GooSnap } from "./live";
 import { botNames } from "./names";
 import { cellOf, Renderer, TEAMS, type VBlob } from "./render";
@@ -42,6 +42,10 @@ type Me = { x: number; y: number; ang: number; on: boolean; hist: { x: number; y
 const freshMe = (): Me => ({ x: 0, y: 0, ang: 0, on: false, hist: [], cx: 0, cy: 0, cell: -1, frozen: 0 });
 /** How long a foreseen splat waits for the table to agree before it's taken back (ms). */
 const GUESS_MS = 700;
+/** How long a land claim shown at once waits for the table's own claim before the squares it didn't take go back (ms). */
+const CLAIM_MS = 1600;
+/** After Play again online: how long the table may still report you off the mat (its snapshots were already on their way). */
+const BACK_MS = 4000;
 
 const FONTS = "/fonts/boardroom.css";
 const BEST = "gl-goosquad-best";
@@ -102,6 +106,16 @@ export function GooSquad({ locale }: { locale: Locale }) {
   const guess = useRef<Map<number, number>>(new Map());
   /** How far behind your prediction the table's rows run (ms), learnt as they come. */
   const lag = useRef(140);
+  /** Squares this page coloured in at once when you got home (cell → its owner before), until the table's claim settles them. */
+  const pend = useRef<{ at: number; cells: Map<number, number>; shown: boolean } | null>(null);
+  /** When Play again was pressed online (0 = not waiting): the table's older snapshots still say you're off the mat. */
+  const backAt = useRef(0);
+  const backSent = useRef(0);
+  /** Snapshot timing: average gap and its jitter (ms), so others are drawn only as far behind as this connection needs. */
+  const gapAvg = useRef(1000 / LIVE_HZ);
+  const gapJit = useRef(10);
+  /** Claims shown at once (for the test hook). */
+  const predicted = useRef(0);
   const sent = useRef({ a: 9, at: 0 });
   const haveMat = useRef(false);
   const shownRef = useRef<VBlob[]>([]);
@@ -211,6 +225,22 @@ export function GooSquad({ locale }: { locale: Locale }) {
     });
   }, [tview, mode, table.phase, phase, toast, x]);
 
+  /** The table has settled your claim (or never made it): squares coloured in at once that it didn't take go back. */
+  const settleClaim = useCallback(() => {
+    const pd = pend.current;
+    pend.current = null;
+    if (!pd || !pd.cells.size) return;
+    const own = netOwner.current;
+    const back: number[] = [];
+    pd.cells.forEach((o, k) => {
+      if (own[k] !== o) {
+        own[k] = o;
+        back.push(k);
+      }
+    });
+    if (back.length) ren.current?.changed(back, ((back[0] % N) + 0.5) * CS, (Math.floor(back[0] / N) + 0.5) * CS, performance.now() / 1000);
+  }, []);
+
   /** Feed lines, pop-ups and sounds for what happened (both modes). */
   const onEvents = useCallback(
     (evs: Ev[], pos: (i: number) => { x: number; y: number; team: number }) => {
@@ -221,6 +251,12 @@ export function GooSquad({ locale }: { locale: Locale }) {
       for (const e of evs) {
         if (e.k === "cap" || e.k === "stitch") {
           const who = e.k === "cap" ? e.p : e.a;
+          // your own claim, already shown when you got home: the table agrees, the rest is said
+          if (pend.current && (who === meId || (e.k === "stitch" && e.b === meId))) {
+            const shown = pend.current.shown;
+            settleClaim();
+            if (shown && e.k === "cap") continue;
+          }
           const p = pos(who);
           if (e.gain > 0.05) r?.pop(p.x, p.y - 30, e.k === "stitch" ? `${x.pStitch} +${e.gain.toFixed(1)}%` : `+${e.gain.toFixed(1)}%`, TEAMS[p.team].css);
           r?.squish(who);
@@ -277,7 +313,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
         }
       }
     },
-    [labelOf, say, toast, x],
+    [labelOf, say, toast, x, settleClaim],
   );
 
   onSnap.current = (d) => {
@@ -312,7 +348,11 @@ export function GooSquad({ locale }: { locale: Locale }) {
         const o2 = d.c[i + 2];
         const list = byTeam.get(o2) ?? [];
         byTeam.set(o2, list);
+        const pc = pend.current?.cells;
         for (let k = d.c[i]; k < d.c[i] + d.c[i + 1]; k++) {
+          pc?.delete(k);
+          // a square this page already coloured the same way (a claim shown at once) isn't drawn again
+          if (own[k] === o2) continue;
           own[k] = o2;
           list.push(k);
         }
@@ -321,6 +361,12 @@ export function GooSquad({ locale }: { locale: Locale }) {
         const a = t < 0 ? null : d.p[t * 2][3] & 1 ? d.p[t * 2] : d.p[t * 2 + 1];
         r?.changed(cells, a ? a[0] : ((cells[0] % N) + 0.5) * CS, a ? a[1] : (Math.floor(cells[0] / N) + 0.5) * CS, now / 1000);
       });
+    }
+    const prevAt = snaps.current.length ? snaps.current[snaps.current.length - 1].at : 0;
+    if (prevAt) {
+      const gap = Math.min(400, now - prevAt);
+      gapJit.current += (Math.abs(gap - gapAvg.current) - gapJit.current) * 0.1;
+      gapAvg.current += (gap - gapAvg.current) * 0.1;
     }
     snaps.current.push({ at: now, rows: d.p });
     if (snaps.current.length > 12) snaps.current.shift();
@@ -370,7 +416,16 @@ export function GooSquad({ locale }: { locale: Locale }) {
       }
     }
     if (d.e?.length) onEvents(d.e, (i) => ({ x: d.p[i][0], y: d.p[i][1], team: i >> 1 }));
-    if (row && row[3] & 4 && !run.current.reported) outRef.current();
+    if (backAt.current && row) {
+      // Play again: wait for the table to put you back (resend once a second in case the message was lost)
+      if (row[3] & 1) backAt.current = 0;
+      else if (now - backAt.current > BACK_MS) backAt.current = 0;
+      else if (now - backSent.current > 1000) {
+        backSent.current = now;
+        sendRef.current({ t: "live", d: { k: "back" } });
+      }
+    }
+    if (row && row[3] & 4 && !run.current.reported && !backAt.current) outRef.current();
   };
 
   /* ---------------- the rooms ---------------- */
@@ -406,6 +461,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
     snaps.current = [];
     me.current = freshMe();
     guess.current.clear();
+    pend.current = null;
+    backAt.current = 0;
     ME.current = -1;
     netOwner.current.fill(-1);
     ren.current?.bind(netOwner.current);
@@ -451,7 +508,10 @@ export function GooSquad({ locale }: { locale: Locale }) {
     unlock();
     setEnd(null);
     freshRun();
-    if (modeRef.current !== "solo") sendRef.current({ t: "live", d: { k: "back" } });
+    if (modeRef.current !== "solo") {
+      backAt.current = backSent.current = performance.now();
+      sendRef.current({ t: "live", d: { k: "back" } });
+    }
     else {
       const p = game.current.p[ME.current];
       if (p) respawn(game.current, p);
@@ -669,7 +729,7 @@ export function GooSquad({ locale }: { locale: Locale }) {
       return null;
     };
     /** Online: your blob just moved onto square k. What the table will decide a moment later is shown now: crossing your own
-     *  line (not its last 6 squares, like the engine) splats you; touching a rival's line splats them. Each guess is taken back
+     *  line (not its newest SELF_GRACE squares, like the engine) splats you; touching a rival's line splats them. Each guess is taken back
      *  if the table hasn't agreed within GUESS_MS. Lines come from the renderer's paths (what the player sees). */
     const foresee = (meId: number, k: number, team: number) => {
       const own = netOwner.current;
@@ -680,11 +740,11 @@ export function GooSquad({ locale }: { locale: Locale }) {
       const at = (pt: [number, number]) => cellOf(pt[0], pt[1]) === k;
       const mine = r.paths[meId];
       if (mine?.length) {
-        // walk back past the newest 6 squares of the line
+        // walk back past the newest squares of the line the engine forgives (SELF_GRACE)
         let len = 0;
         for (let i = mine.length - 1; i > 0; i--) {
           len += Math.hypot(mine[i][0] - mine[i - 1][0], mine[i][1] - mine[i - 1][1]);
-          if (len > CS * 6 && at(mine[i - 1])) {
+          if (len > CS * (SELF_GRACE + 0.5) && at(mine[i - 1])) {
             me.current.frozen = t0;
             guess.current.set(meId, t0);
             onEvents([{ k: "self", v: meId, guess: 1 } as Ev], () => ({ x: me.current.x, y: me.current.y, team }));
@@ -699,6 +759,68 @@ export function GooSquad({ locale }: { locale: Locale }) {
           guess.current.set(b.id, t0);
           onEvents([{ k: "kill", v: b.id, by: meId, guess: 1 } as Ev], () => ({ x: b.x, y: b.y, team: b.team }));
         }
+      }
+    };
+    /** Online: your blob just got home with a line out. The claim (your line and everything it closes off from the mat's edge,
+     *  as the engine's `claim`) is coloured in now; the table's own claim a moment later settles it (`settleClaim`). */
+    const predictClaim = (meId: number, team: number, x0: number, y0: number, t: number) => {
+      const own = netOwner.current;
+      const r = ren.current;
+      const path = r?.paths[meId];
+      if (!r || !path || path.length < 2) return;
+      const wall = new Uint8Array(N * N);
+      for (let k = 0; k < N * N; k++) if (own[k] === team) wall[k] = 1;
+      for (let i = 1; i < path.length; i++) {
+        const [ax, ay] = path[i - 1];
+        const [bx, by] = path[i];
+        const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / (CS / 3)));
+        for (let q = 0; q <= n; q++) wall[cellOf(ax + ((bx - ax) * q) / n, ay + ((by - ay) * q) / n)] ||= 2;
+      }
+      const vis = new Uint8Array(N * N);
+      const Q = new Int32Array(N * N);
+      let qh = 0;
+      let qt = 0;
+      const push = (k: number) => {
+        if (!vis[k] && !wall[k]) {
+          vis[k] = 1;
+          Q[qt++] = k;
+        }
+      };
+      for (let i = 0; i < N; i++) {
+        push(i);
+        push((N - 1) * N + i);
+        push(i * N);
+        push(i * N + N - 1);
+      }
+      while (qh < qt) {
+        const k = Q[qh++];
+        const cx = k % N;
+        if (cx > 0) push(k - 1);
+        if (cx < N - 1) push(k + 1);
+        if (k >= N) push(k - N);
+        if (k < N * (N - 1)) push(k + N);
+      }
+      const pd = pend.current ?? { at: 0, cells: new Map<number, number>(), shown: true };
+      const cells: number[] = [];
+      for (let k = 0; k < N * N; k++)
+        if (!vis[k] && own[k] !== team) {
+          if (!pd.cells.has(k)) pd.cells.set(k, own[k]);
+          own[k] = team;
+          cells.push(k);
+        }
+      if (!cells.length) return;
+      pd.at = t;
+      pd.shown = true;
+      predicted.current++;
+      pend.current = pd;
+      r.changed(cells, x0, y0, t / 1000);
+      const gain = (cells.length / (N * N)) * 100;
+      if (gain > 0.05) r.pop(x0, y0 - 30, `+${gain.toFixed(1)}%`, TEAMS[team].css);
+      r.squish(meId);
+      if (phaseRef.current === "play") {
+        gooSfx.glorp(gain / 4);
+        haptic(20);
+        if (gain > 6) say("win", x.hopsBig);
       }
     };
     const frame = (now: number) => {
@@ -772,7 +894,9 @@ export function GooSquad({ locale }: { locale: Locale }) {
       } else if (haveMat.current && snaps.current.length) {
         // others ~110 ms behind, between two snapshots; you predicted at once
         const sn = snaps.current;
-        const at = now - 110;
+        // as far behind as this connection's snapshot gaps and jitter need (was a fixed 110 ms)
+        const at = now - clamp(gapAvg.current * 1.25 + gapJit.current * 2, 45, 160);
+        if (pend.current && now - pend.current.at > CLAIM_MS) settleClaim();
         let i = sn.length - 1;
         while (i > 0 && sn[i - 1].at > at) i--;
         const b = sn[i];
@@ -806,6 +930,9 @@ export function GooSquad({ locale }: { locale: Locale }) {
           v.label = labelOf(j);
           if (j === meId && alive) {
             const m = me.current;
+            // your blob moves by the real time since the last frame (a slow frame capped at 50 ms left it behind the table,
+            // which then pulled it back with a jerk)
+            const dt = Math.min(1, raw);
             if (m.on && !m.frozen) {
               const want = aim.current ?? m.ang;
               const da = ((want - m.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
@@ -826,8 +953,11 @@ export function GooSquad({ locale }: { locale: Locale }) {
                 m.y = clamp(m.y + (Math.sin(m.ang) * SPEED * dt) / sub + sy / sub, CS * 1.5, WW - CS * 1.5);
                 const kc = cellOf(m.x, m.y);
                 if (kc !== m.cell) {
+                  const from = m.cell;
                   m.cell = kc;
                   foresee(j, kc, v.team);
+                  // home with a line out: claim it now
+                  if (!m.frozen && from >= 0 && own[kc] === v.team && own[from] !== v.team) predictClaim(j, v.team, m.x, m.y, now);
                 }
               }
               m.hist.push({ x: m.x, y: m.y, t: now });
@@ -837,7 +967,8 @@ export function GooSquad({ locale }: { locale: Locale }) {
               v.x = m.x;
               v.y = m.y;
               v.ang = m.ang;
-              v.trailing = v.trailing || own[cellOf(m.x, m.y)] !== v.team;
+              // your line: off your land (the table's flag comes a moment later, and lags your claim)
+              v.trailing = own[cellOf(m.x, m.y)] !== v.team;
             }
             if (m.frozen) {
               v.alive = false;
@@ -946,6 +1077,20 @@ export function GooSquad({ locale }: { locale: Locale }) {
     </div>
   );
 
+  // test hook: only when a test sets window.__GL_TEST__ before the page loads
+  useEffect(() => {
+    const w = window as unknown as { __GL_TEST__?: boolean; __goo?: () => unknown };
+    if (!w.__GL_TEST__) return;
+    w.__goo = () => {
+      const own = modeRef.current === "solo" ? game.current.owner : netOwner.current;
+      const meId = ME.current;
+      const team = meId >= 0 ? meId >> 1 : -1;
+      let cells = 0;
+      for (let k = 0; k < N * N; k++) if (own[k] === team) cells++;
+      const v = shownRef.current[meId];
+      return { mode: modeRef.current, me: meId, cells, pending: pend.current?.cells.size ?? -1, predicted: predicted.current, path: ren.current?.paths[meId]?.length ?? -1, trailing: v?.trailing, onLand: !!v && own[cellOf(v.x, v.y)] === team, alive: v?.alive, out: v?.out, x: v?.x, y: v?.y, ang: v?.ang, back: backAt.current };
+    };
+  }, []);
   const playing = phase === "play" && (mode === "solo" || live);
   return (
     <GameShell

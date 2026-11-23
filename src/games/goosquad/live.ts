@@ -2,7 +2,7 @@
  * Goo Squad online: one room of 16 blobs (8 squads of two, seats 0+1, 2+3, …) run by the table. Plain TypeScript, shared by
  * the tables Worker and the browser.
  *
- * The table is in charge: it steps the engine 60 times a second (three steps every tick at 20 Hz), Hops steers every seat
+ * The table is in charge: it steps the engine 60 times a second (two steps every tick at 30 Hz), Hops steers every seat
  * nobody sits in, and each person only sends where they want their blob to head (`{k:"a", a}`, a few times a second).
  * Every tick each seat gets the blobs (rounded) and what changed on the mat since its last snapshot: owner runs and the
  * events. A browser that just arrived (or lost its place) gets the whole mat once, run-length coded, with every trail.
@@ -12,7 +12,8 @@
 import { newGame, respawn, SEATS, shares, step, STEP, takeChanges, takeEvents, takeOver, type Ev, type Game } from "./engine";
 import { botNames } from "./names";
 
-export const LIVE_HZ = 20;
+/** 30 a second (was 20, 23 Nov 2026): what you do reaches the room ~8 ms sooner on average and others move more smoothly. */
+export const LIVE_HZ = 30;
 const LOG_MAX = 90_000;
 const EV_MAX = 200;
 
