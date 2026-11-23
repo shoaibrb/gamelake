@@ -792,6 +792,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
       noCoach
       hideModes
       noAudio
+      hopInside
       stats={null}
       look={s.look}
       scene="stickragdoll"
@@ -869,21 +870,34 @@ export function Ruckus({ locale }: { locale: Locale }) {
               ))}
               <div className={s.mid}>
                 <div className={s.timer}>{mineHud.time}</div>
-                {!online && status === "fight" && (
-                  <button
-                    type="button"
-                    className={s.icon}
-                    aria-label={paused ? t.resume : t.pause}
-                    onClick={() => {
-                      g.current.paused = !g.current.paused;
-                      setPaused(g.current.paused);
-                    }}
-                  >
-                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
-                      {paused ? <path d="M8 5 L19 12 L8 19 Z" fill="currentColor" /> : <path d="M8 5v14M16 5v14" />}
-                    </svg>
-                  </button>
-                )}
+                <div className={s.midBtns}>
+                  {!online && status === "fight" && (
+                    <button
+                      type="button"
+                      className={s.icon}
+                      aria-label={paused ? t.resume : t.pause}
+                      onClick={() => {
+                        g.current.paused = !g.current.paused;
+                        setPaused(g.current.paused);
+                      }}
+                    >
+                      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
+                        {paused ? <path d="M8 5 L19 12 L8 19 Z" fill="currentColor" /> : <path d="M8 5v14M16 5v14" />}
+                      </svg>
+                    </button>
+                  )}
+                  {!app && (
+                    <button
+                      type="button"
+                      className={s.icon}
+                      aria-label={arcade ? t.app.exitFull : t.app.full}
+                      title={arcade ? t.app.exitFull : t.app.full}
+                      onClick={toggleFull}
+                    >
+                      <FullIcon on={arcade} />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           )}

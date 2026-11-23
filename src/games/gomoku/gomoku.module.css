@@ -296,17 +296,40 @@
   width: min(100cqw, 100cqh);
 }
 
-/* ---- the bar under the board ------------------------------------------------------------------ */
+/* ---- the game's own toolbar across the top, like every own-frame game (Shoaib, 23 Nov 2026) ------ */
 .bar {
   position: relative;
+  z-index: 3;
   flex: none;
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  /* the same width as the plates: one neat column over and under the board */
-  width: min(100%, 580px);
-  margin-inline: auto;
+  /* edge to edge across the frame, over the root's own padding */
+  margin: -10px calc(-1 * clamp(8px, 2vw, 18px)) 0;
+  padding: 7px clamp(8px, 2vw, 18px);
+  background: rgba(10, 8, 7, 0.42);
+  border-bottom: 1px solid rgba(244, 237, 221, 0.1);
+}
+.barTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.barTitle b {
+  font-family: var(--gm-serif);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: #f2e8d5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.barTitle span {
+  font-size: 13px;
+  color: #c9bea8;
 }
 /* Hops beside Menu: his face is the Teach me button (Shoaib, 18 Nov: an icon like the other games' full screen, the words only in a
    bubble when tapped) */
@@ -336,8 +359,8 @@
 .hopBubble {
   /* anchored to the bar (not the button) so it never runs past the frame's edge */
   position: absolute;
-  left: 0;
-  bottom: calc(100% + 10px);
+  left: clamp(8px, 2vw, 18px);
+  top: calc(100% + 10px);
   z-index: 4;
   width: max-content;
   max-width: min(360px, 100%);
@@ -357,14 +380,14 @@
 .hopBubble::after {
   content: "";
   position: absolute;
-  /* points at Hops: Menu (44) + gap (8) + half his button */
+  /* points up at Hops: Menu + gap + half his button */
   left: 66px;
-  bottom: -6px;
+  top: -6px;
   width: 12px;
   height: 12px;
   background: #f4eddd;
   transform: rotate(45deg);
-  box-shadow: 1px 1px 0 #d6cbb6;
+  box-shadow: -1px -1px 0 #d6cbb6;
 }
 .barGap {
   flex: 1 1 auto;
@@ -969,6 +992,17 @@
     padding: 8px 6px 6px;
     gap: 6px;
   }
+  .bar {
+    margin: -8px -6px 0;
+    padding: 6px;
+    gap: 6px;
+  }
+  .barTitle span {
+    display: none;
+  }
+  .hopBubble {
+    left: 6px;
+  }
   .plate {
     padding: 6px 8px;
     gap: 8px;
@@ -1014,7 +1048,7 @@
   .root {
     display: grid;
     grid-template-columns: minmax(150px, 1fr) auto minmax(150px, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
     column-gap: 12px;
   }
   .hud {
@@ -1022,28 +1056,28 @@
   }
   .hud > .plate[data-side="0"] {
     grid-column: 1;
-    grid-row: 1;
+    grid-row: 2;
   }
   .hud > .plate[data-side="1"] {
     grid-column: 3;
-    grid-row: 1;
+    grid-row: 2;
     flex-direction: row;
     text-align: left;
   }
   .mid {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 3;
     align-items: flex-start;
   }
   .hint {
     grid-column: 1;
-    grid-row: 3;
+    grid-row: 4;
     align-self: start;
     text-align: left;
   }
   .area {
     grid-column: 2;
-    grid-row: 1 / span 4;
+    grid-row: 2 / span 3;
   }
   .paper {
     width: min(calc(100dvh - 24px), 56vw);
@@ -1056,10 +1090,8 @@
     width: min(100cqw, 100cqh);
   }
   .bar {
-    grid-column: 3;
-    grid-row: 4;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    grid-column: 1 / -1;
+    grid-row: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {

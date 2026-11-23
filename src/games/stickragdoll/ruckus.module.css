@@ -172,6 +172,12 @@
   align-items: center;
   gap: 8px;
 }
+/* pause and full screen side by side under the clock */
+.midBtns {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
 .timer {
   width: clamp(48px, 6vw, 74px);
   height: clamp(48px, 6vw, 74px);

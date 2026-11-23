@@ -962,6 +962,10 @@ Duet Rhythm keeps its volume button (the song IS the game, it plays with music o
 ## Revamp queue (21 Nov 2026): games still in the old standard frame
 Full list, the recipe and the mockup generator: project doc `gamelake-revamp-queue` (+ `arcade-canvas-gen.py` / `arcade-canvas-base.py`).
 None left: Drift Racing shipped its frame on 23 Nov 2026 (a light pass; the game itself gets a full rebuild later).
+Gomoku and Ragdoll Ruckus still showed the shell's old Hops line, Level/XP pill and lime full-screen switch until 23 Nov 2026: the old
+check counted `edge`/`noCoach` as "own frame", but those only drop the margin and coach. The shell's old row shows on every GameShell call
+without `room=`, `velvet=` or `hopInside`: check THAT (parse each `<GameShell …>`, mind `=>` in props). Both now pass `hopInside`; Gomoku's
+bar moved to the top as a full-width toolbar (Menu, Hops, name + mode, sound, New game, full screen), Ruckus has full screen beside Pause.
 Remove a game from this list when its revamp ships.
 
 ## No containers in containers, no stretched buttons, Menu's way back (Shoaib, 22 Nov 2026)

@@ -624,6 +624,7 @@ export function Gomoku({ locale }: { locale: Locale }) {
       noCoach
       noAudio
       noMusic
+      hopInside
       look={s.look}
       mood={mood}
       quip={phase === "menu" ? g.tagline : quip}
@@ -661,10 +662,74 @@ export function Gomoku({ locale }: { locale: Locale }) {
         data-gl-whole={fullScreen || undefined}
         style={fullScreen && fullH ? { height: fullH } : undefined}
       >
+        <div className={s.bar} role="toolbar" aria-label={gameName(locale)}>
+          <button
+            type="button"
+            className={s.barBtn}
+            onClick={peek.open}
+            aria-label={g.menu}
+          >
+            <MenuIcon />
+            <span>{g.menu}</span>
+          </button>
+          <span className={s.hopWrap}>
+            <button
+              type="button"
+              className={s.hopBtn}
+              data-teach={canTeach && phase === "play" ? "" : undefined}
+              aria-label={canTeach && phase === "play" ? c.teachBtn : "Hops"}
+              aria-expanded={!!bubble}
+              onClick={() => {
+                unlock();
+                if (bubble) return setBubble(null);
+                // against Hops: a hint for this move; otherwise (two players, online) whatever Hops last said
+                if (canTeach && phase === "play" && canPlay) askTeach();
+                else if (quip) showBubble(quip);
+              }}
+            >
+              <HopFace mood={mood} size={32} />
+            </button>
+            {bubble && (
+              <p
+                className={s.hopBubble}
+                role="status"
+                aria-live="polite"
+                onClick={() => setBubble(null)}
+              >
+                {bubble}
+              </p>
+            )}
+          </span>
+          <span className={s.barTitle}>
+            <b>{gameName(locale)}</b>
+            {phase !== "menu" && <span>{levelName}</span>}
+          </span>
+          <span className={s.barGap} aria-hidden="true" />
+          <AudioMenu locale={locale} className={s.barBtn} noMusic />
+          {!online && (
+            <button
+              type="button"
+              className={s.barBtn}
+              onClick={() => reset(mode, blackIs === 1 ? 2 : 1)}
+              aria-label={c.newGame}
+              title={c.newGame}
+            >
+              <RestartIcon />
+            </button>
+          )}
+          <button
+            type="button"
+            className={s.barBtn}
+            onClick={() => window.dispatchEvent(new Event(fullScreen ? "gl-want-exit" : "gl-want-full"))}
+            aria-label={fullLabel(locale, fullScreen)}
+            title={fullLabel(locale, fullScreen)}
+          >
+            {fullScreen ? <ExitIcon /> : <FullIcon />}
+          </button>
+        </div>
         <header className={s.hud}>
           {plate(plates[0], 0)}
           <div className={s.mid} aria-live="polite">
-            <span className={s.level}>{levelName}</span>
             <span className={s.moves}>
               {g.moves} <b>{moves}</b>
             </span>
@@ -779,69 +844,6 @@ export function Gomoku({ locale }: { locale: Locale }) {
               ? "\u00a0"
               : turnLabel || "\u00a0"}
         </p>
-        <footer className={s.bar}>
-          <button
-            type="button"
-            className={s.barBtn}
-            onClick={peek.open}
-            aria-label={g.menu}
-          >
-            <MenuIcon />
-            <span>{g.menu}</span>
-          </button>
-          <span className={s.hopWrap}>
-            <button
-              type="button"
-              className={s.hopBtn}
-              data-teach={canTeach && phase === "play" ? "" : undefined}
-              aria-label={canTeach && phase === "play" ? c.teachBtn : "Hops"}
-              aria-expanded={!!bubble}
-              onClick={() => {
-                unlock();
-                if (bubble) return setBubble(null);
-                // against Hops: a hint for this move; otherwise (two players, online) whatever Hops last said
-                if (canTeach && phase === "play" && canPlay) askTeach();
-                else if (quip) showBubble(quip);
-              }}
-            >
-              <HopFace mood={mood} size={32} />
-            </button>
-            {bubble && (
-              <p
-                className={s.hopBubble}
-                role="status"
-                aria-live="polite"
-                onClick={() => setBubble(null)}
-              >
-                {bubble}
-              </p>
-            )}
-          </span>
-          <span className={s.barGap} aria-hidden="true" />
-          <AudioMenu locale={locale} className={s.barBtn} noMusic />
-          {!online && (
-            <button
-              type="button"
-              className={s.barBtn}
-              onClick={() => reset(mode, blackIs === 1 ? 2 : 1)}
-              aria-label={c.newGame}
-              title={c.newGame}
-            >
-              <RestartIcon />
-            </button>
-          )}
-          {fullScreen && (
-            <button
-              type="button"
-              className={s.barBtn}
-              onClick={() => window.dispatchEvent(new Event("gl-want-exit"))}
-              aria-label={exitLabel(locale)}
-              title={exitLabel(locale)}
-            >
-              <ExitIcon />
-            </button>
-          )}
-        </footer>
 
         {(phase === "menu" || peek.on) && (
           <StartCard
@@ -943,24 +945,40 @@ function ExitIcon() {
     </svg>
   );
 }
-/** The frame's own wording for leaving full screen. */
-function exitLabel(locale: Locale): string {
+/** The frame's own wording for full screen, in and out. */
+function fullLabel(locale: Locale, on: boolean): string {
+  const L: Record<Locale, [string, string]> = {
+    en: ["Full screen", "Exit full screen"],
+    es: ["Pantalla completa", "Salir de pantalla completa"],
+    pt: ["Tela cheia", "Sair da tela cheia"],
+    tr: ["Tam ekran", "Tam ekrandan çık"],
+    fr: ["Plein écran", "Quitter le plein écran"],
+    de: ["Vollbild", "Vollbild beenden"],
+    it: ["Schermo intero", "Esci da schermo intero"],
+    pl: ["Pełny ekran", "Zamknij pełny ekran"],
+    nl: ["Volledig scherm", "Volledig scherm sluiten"],
+    sv: ["Helskärm", "Avsluta helskärm"],
+    ja: ["全画面", "全画面を終了"],
+    ko: ["전체 화면", "전체 화면 끝내기"],
+  };
+  return L[locale][on ? 1 : 0];
+}
+function FullIcon() {
   return (
-    {
-      en: "Exit full screen",
-      es: "Salir de pantalla completa",
-      pt: "Sair da tela cheia",
-      tr: "Tam ekrandan çık",
-      fr: "Quitter le plein écran",
-      de: "Vollbild beenden",
-      it: "Esci da schermo intero",
-      pl: "Zamknij pełny ekran",
-      nl: "Volledig scherm sluiten",
-      sv: "Avsluta helskärm",
-      ja: "全画面を終了",
-      ko: "전체 화면 끝내기",
-    } as Record<Locale, string>
-  )[locale];
+    <svg
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+    </svg>
+  );
 }
 function RestartIcon() {
   return (
